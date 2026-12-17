@@ -33,30 +33,52 @@ All spiking models run the identical 932-neuron connectome with matched training
 
 ---
 
+## NeuroGenesis-GPT — Human-Learning Multi-Column Spiking Cortical Transformer
+
+**NeuroGenesis-GPT** scales NeuroGenesis by combining the 932-neuron sensory-first foundation brain with **12+ tiled cortical columns** (**2,443 total spiking neurons, 335,738 synapses**) into a genuine **Generative Pretrained Transformer (GPT) equivalent** that learns and thinks like a human — **strictly one neuron at a time, zero backpropagation**:
+
+- **Prefrontal Working-Memory Columns (`WM_SLOT_0..3`)** + **Hippocampal Time Cells (`TIME_CELL_0..3`)**: Holds up to 4 grounded multimodal objects in working memory with lateral cross-slot sensory contrast normalization (automatically resolving implicit relative physics such as *"red apple next to hot coffee → bite the cold one"* or *"apple next to ice → bite the warmer one"*).
+- **Layer 1 — 6-Head Spike-Driven Dendritic Self-Attention + TRN Sparse Softmax**: Parallel Visual, Tactile, Taste, Acoustic, Hippocampal Position, and Action heads compute `Q·K` via biophysical NMDA supralinear coincidence thresholds (`theta = 1.42`) while Topographic Thalamic Reticular Nucleus (`TRN_INH_0..3`) lateral cross-slot inhibition selects the winning memory slot **one spike at a time**.
+- **Layer 2 — System-2 Action-Conditioned Thought FFN (`ACTION_MOD_GATE → THOUGHT_FFN`)**: Simulates action-specific sensory consequences (`bite → taste/crunch`, `touch → temp/hardness/sharpness`, `listen → sound`, `safe? → hazard/edible`) learned purely via local STDP before speaking.
+- **Layer 3 — Autoregressive Causal Language Generator (`LM_PLAN_HID → LM_OUT`, 132 tokens)**: Generates grounded sentences token-by-token via Broca syntactic-category abstraction and local causal STDP until `<EOS>`.
+- **Stage 8 Online Adult Neurogenesis + CLS Episodic Recall**: Teaches unseen concepts (`orange`, `soup`, `glass`) in **6 exposures with 0 Transformer retraining**, immediately enabling zero-shot multi-step coreference reasoning without catastrophic forgetting.
+
+### Verified 4-Way Spiking GPT vs Standard Causal Mini-GPT Benchmarks (80 Held-Out Unseen Object Pairs)
+
+| Architecture | Entity Coref (Unseen Pairs) | Sensory Attr Hit | Grounded Sentence | Hallucination Rate | Continual Old → New (`orange, soup, glass`) | Strictly 1-at-a-Time? | Active Neurons |
+|---|---:|---:|---:|---:|---:|:---:|---:|
+| **NeuroGenesis-GPT (Ours — Human Spiking)** | **92.5%** | **88.8%** | **72.5%** | **25.0%** | **91.2% → 95.8%** (6-shot, 0 BP) | **YES (0 ties)** | **14.7%** |
+| Word-First Spiking GPT (No Stages 1–4) | 61.3% | 28.7% | 2.5% | 91.2% | — | YES (0 ties) | 14.1% |
+| Multimodal Mini-GPT (2L 4H, Backprop + AdamW) | 58.8% | 62.5% | 48.8% | 37.5% | 0.0% → 77.8% (forgetting) | NO (sync) | 100.0% |
+| Text-Only Mini-GPT (2L 4H, Backprop + AdamW) | 55.0% | 57.5% | 46.2% | 38.8% | 0.0% → 50.0% (forgetting) | NO (sync) | 100.0% |
+
+---
+
 ## Quick Start
 
 ```bash
 # Install editable package
 pip install -e . --no-deps
 
-# 1. Train all 6 developmental stages (saves checkpoints/stage_1.npz .. stage_6.npz)
+# 1. Train Sensory-First Stages 1–6 (saves checkpoints/stage_1.npz .. stage_6.npz)
 python -m neurogenesis train --seed 42
-
-# 2. Run 4-way scientific ablation & benchmark suite (saves results/benchmark_report.json & benchmarks.png)
 python -m neurogenesis benchmark --views 5
 
-# 3. Inspect asynchronous 1-at-a-time inference across developmental ages
-python -m neurogenesis infer --concept apple --modalities vision --stage 1
-python -m neurogenesis infer --concept apple --modalities vision --stage 6
-python -m neurogenesis infer --words "cold sweet" --stage 6
+# 2. Pretrain NeuroGenesis-GPT Stages 6–7 & run 4-way benchmark vs CausalMiniGPT
+python -m neurogenesis gpt-train --seed 42
+python -m neurogenesis gpt-benchmark --seed 42
 
-# 4. Teach a brand-new unseen concept live (no retraining)
-python -m neurogenesis teach --from-novel orange --exposures 6
+# 3. Live multi-step human thinking & autoregressive generation
+python -m neurogenesis gpt-think --prompt "I see a red apple next to hot coffee. I bite the cold one."
+python -m neurogenesis gpt-think --prompt "I see a cactus next to a pillow. I touch the sharp one."
 
-# 5. Launch the FastAPI NeuroGenesis Brain Studio server
+# 4. Stage 8 Online Continual Teaching + Zero-Shot Reasoning (no Transformer retraining!)
+python -m neurogenesis gpt-teach --word soup --exposures 6 --prompt "I see soup next to ice. I taste the hot one."
+
+# 5. Launch the FastAPI NeuroGenesis Brain Studio server (all 4 tabs incl. Spiking GPT)
 python -m neurogenesis serve --port 8000
 
-# 6. Run automated test suite
+# 6. Run full automated test suite (13 tests)
 pytest -v
 ```
 
@@ -68,23 +90,30 @@ pytest -v
 neurogenesis/
 ├── neurogenesis/
 │   ├── engine/
-│   │   ├── spiking_core.cpp     # C++17 continuous-time min-heap ALIF + STDP + SHY kernel
-│   │   ├── network.py           # Python wrapper + bit-identical pure-Python heap fallback
-│   │   └── encoders.py          # 96D Retina/LGN/V1 + Gaussian Touch/Taste/Sound spike encoders
+│   │   ├── spiking_core.cpp          # C++17 continuous-time min-heap ALIF + STDP + SHY kernel
+│   │   ├── network.py                # Python wrapper + bit-identical pure-Python heap fallback
+│   │   └── encoders.py               # 96D Retina/LGN/V1 + Gaussian Touch/Taste/Sound spike encoders
 │   ├── world/
-│   │   └── sensory_world.py     # 24 core + 6 novel embodied concepts & procedural 24x24 renderer
+│   │   └── sensory_world.py          # 24 core + 6 novel embodied concepts & procedural 24x24 renderer
 │   ├── brain/
-│   │   └── connectome.py        # 932-neuron 6-region developmental connectome & neurogenesis
+│   │   └── connectome.py             # 932-neuron 6-region developmental connectome & neurogenesis
+│   ├── transformer/
+│   │   ├── episodes.py               # Embodied multi-step sequence, coreference & parser dataset
+│   │   ├── spiking_transformer.py    # 2,443-neuron 6-head NeuroGenesis-GPT Spiking Transformer
+│   │   ├── gpt_baseline.py           # Matched 2-layer 4-head CausalMiniGPT (NumPy backprop+AdamW)
+│   │   ├── curriculum.py             # Stages 1–8 developmental pretraining & Word-First ablation
+│   │   └── benchmarks.py             # 4-way GPT ablation, continual reasoning & 4-panel figure
 │   ├── training/
-│   │   └── curriculum.py        # Stages 1–6 curriculum + Word-First & Simultaneous ablations
+│   │   └── curriculum.py             # Stages 1–6 curriculum + Word-First & Simultaneous ablations
 │   ├── benchmarks/
-│   │   └── evaluate.py          # 4-way ablation, phrases, continual learning, lesions & figures
+│   │   └── evaluate.py               # 4-way ablation, phrases, continual learning, lesions & figures
 │   ├── server/
-│   │   └── app.py               # FastAPI REST backend serving live spike traces & studio UI
-│   ├── export_web.py            # Offline pruned connectome bundle exporter
-│   └── cli.py                   # Full CLI (`train`, `benchmark`, `infer`, `teach`, `sleep`, `serve`)
-├── web/                         # Vanilla HTML/CSS/JS NeuroGenesis Brain Studio frontend
-├── checkpoints/                 # Pre-trained checkpoints for Stages 1..6 + training_history.json
-├── results/                     # benchmark_report.json, benchmarks.png, exported bundle
-└── tests/                       # pytest unit, integration, and FastAPI endpoint tests
+│   │   └── app.py                    # FastAPI REST backend (/api/* + /api/gpt/*) & Studio UI
+│   ├── export_web.py                 # Offline pruned connectome bundle exporter
+│   └── cli.py                        # CLI (`train`, `benchmark`, `infer`, `gpt-train`, `gpt-think`, `gpt-teach`, `serve`)
+├── web/                              # 4-Tab NeuroGenesis Brain Studio frontend (incl. Spiking GPT Lab)
+├── checkpoints/                      # Pre-trained checkpoints (Stages 1..6 + gpt_stage_6/7/latest)
+├── results/                          # benchmark_report.json, benchmarks.png, gpt_benchmark_report.json, gpt_benchmarks.png
+└── tests/                            # 13 pytest unit, integration, Transformer & FastAPI endpoint tests
 ```
+

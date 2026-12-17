@@ -1,0 +1,136 @@
+"""
+Human Developmental 8-Stage Pretraining Curriculum for NeuroGenesis-GPT.
+
+Mirrors human cognitive maturation from raw sensory experience to grounded
+contextual reasoning and continual lifelong learning (zero backpropagation):
+  Stages 1-4: Sensory-First Awakening (Sight -> Touch -> Taste -> Sound)
+  Stage 5:    Grounded Vocabulary & Dual-Stream Language (Nouns + Attributes)
+  Stage 6:    Multi-Step Embodied Sequence, Coreference & Autoregressive STDP Pretraining
+  Stage 7:    NREM Sleep Replay & Tononi-Cirelli Synaptic Consolidation (SHY)
+  Stage 8:    Online Few-Shot Adult Neurogenesis (Unseen concepts -> Zero-Shot Reasoning!)
+"""
+
+from __future__ import annotations
+
+import json
+import time
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+from neurogenesis.brain.connectome import NeuroGenesisBrain
+from neurogenesis.training.curriculum import (
+    train_developmental_curriculum,
+    train_word_first_baseline,
+)
+from neurogenesis.transformer.episodes import ReasoningEpisode, build_reasoning_datasets
+from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
+from neurogenesis.world.sensory_world import EmbodiedWorld
+
+
+def pretrain_neurogenesis_gpt(
+    checkpoint_dir: str | Path = "checkpoints",
+    seed: int = 42,
+    reuse_sensory_checkpoint: bool = True,
+    n_seq_epochs: int = 2,
+    verbose: bool = True,
+) -> Dict[str, Any]:
+    """
+    Train NeuroGenesis-GPT through Human Developmental Stages 1 -> 7 and save
+    checkpoints (`gpt_stage_6.npz`, `gpt_stage_7.npz`, `gpt_latest.npz`).
+    """
+    ckpt_dir = Path(checkpoint_dir)
+    ckpt_dir.mkdir(parents=True, exist_ok=True)
+    t0 = time.perf_counter()
+
+    # Stages 1-5/6: Sensory-First Foundation Brain (Sight -> Touch -> Taste -> Sound -> Words -> Sleep)
+    stage6_sens = ckpt_dir / "stage_6.npz"
+    if reuse_sensory_checkpoint and stage6_sens.exists():
+        sensory_brain = NeuroGenesisBrain.load(stage6_sens)
+        if verbose:
+            print(f"[NeuroGenesis-GPT] Loaded pre-trained Stage 1-6 Sensory-First Foundation Brain ({stage6_sens})")
+    else:
+        if verbose:
+            print("[NeuroGenesis-GPT] Running full Stages 1-6 Sensory-First Developmental Curriculum...")
+        sensory_brain, _ = train_developmental_curriculum(checkpoint_dir=ckpt_dir, seed=seed, verbose=verbose)
+
+    datasets = build_reasoning_datasets(seed=seed)
+    train_eps = datasets["train"]
+
+    model = SpikingCorticalTransformer(
+        sensory_brain=sensory_brain,
+        seed=seed,
+        use_cpp=True,
+        sensory_first_grounded=True,
+    )
+
+    # Stage 6: Multi-Step Sequence, Coreference & Autoregressive Local STDP Pretraining
+    t_s6 = time.perf_counter()
+    total_pretrain_spikes = 0
+    total_pretrain_ties = 0
+    for ep_i in range(n_seq_epochs):
+        lr = 0.18 if ep_i == 0 else 0.10
+        for episode in train_eps:
+            r = model.pretrain_episode(episode, lr=lr)
+            total_pretrain_spikes += int(r["total_spikes"])
+            total_pretrain_ties += int(r["simultaneous_count"])
+    model.stage = 6
+    s6_time = time.perf_counter() - t_s6
+    model.save_checkpoint(ckpt_dir / "gpt_stage_6.npz")
+
+    # Stage 7: NREM Sleep Replay & Synaptic Homeostasis (SHY)
+    t_s7 = time.perf_counter()
+    sleep_stats = model.consolidate_sleep(train_eps, n_replay=36)
+    s7_time = time.perf_counter() - t_s7
+    model.save_checkpoint(ckpt_dir / "gpt_stage_7.npz")
+    model.save_checkpoint(ckpt_dir / "gpt_latest.npz")
+
+    elapsed = time.perf_counter() - t0
+    summary = {
+        "seed": seed,
+        "total_neurons": model.total_neurons,
+        "total_synapses": model.total_synapses,
+        "sensory_brain_neurons": model.sensory_brain.net.n_neurons,
+        "transformer_cortex_neurons": model.cortex.n_neurons,
+        "train_episodes": len(train_eps),
+        "seq_epochs": n_seq_epochs,
+        "stage6_time_s": round(s6_time, 3),
+        "stage7_sleep_time_s": round(s7_time, 3),
+        "total_time_s": round(elapsed, 3),
+        "pretrain_total_spikes": total_pretrain_spikes,
+        "pretrain_simultaneous_ties": total_pretrain_ties,
+        "sleep_stats": sleep_stats,
+        "dales_law_valid": bool(model.cortex.verify_dales_law()),
+        "checkpoint": str(ckpt_dir / "gpt_latest.npz"),
+    }
+    (ckpt_dir / "gpt_training_history.json").write_text(json.dumps(summary, indent=2))
+    if verbose:
+        print(
+            f"[NeuroGenesis-GPT] Pretraining complete in {elapsed:.2f}s | "
+            f"{model.total_neurons} neurons | {model.total_synapses:,} synapses | "
+            f"0 simultaneous ties: {total_pretrain_ties == 0}"
+        )
+    return {"model": model, "datasets": datasets, "summary": summary}
+
+
+def train_word_first_spiking_gpt(
+    train_eps: List[ReasoningEpisode],
+    seed: int = 42,
+) -> SpikingCorticalTransformer:
+    """
+    Ablation Baseline: Word-First Spiking Transformer (skips sensory-first developmental
+    grounding — learns words BEFORE senses, then trains the exact same Spiking Cortical
+    Transformer cortex on the exact same reasoning episodes).
+    """
+    wf_sensory = train_word_first_baseline(world=EmbodiedWorld(seed=seed), seed=seed)
+    model = SpikingCorticalTransformer(
+        sensory_brain=wf_sensory,
+        seed=seed,
+        use_cpp=True,
+        sensory_first_grounded=False,  # Ablates Stages 1-4 continuous sensory simulation!
+    )
+    for ep_i in range(2):
+        lr = 0.18 if ep_i == 0 else 0.10
+        for episode in train_eps:
+            model.pretrain_episode(episode, lr=lr)
+    model.consolidate_sleep(train_eps, n_replay=36)
+    return model

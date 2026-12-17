@@ -955,6 +955,268 @@ function wireEvents() {
   });
 }
 
+/* ==================== TAB 4: NEUROGENESIS-GPT CONTROLLER ==================== */
+async function loadGptInfo() {
+  try {
+    const info = await apiGet("/api/gpt/info");
+    const pill = document.getElementById("gptStatusPill");
+    if (!pill) return;
+    if (!info.available) {
+      pill.textContent = "GPT checkpoint not trained yet";
+      return;
+    }
+    pill.textContent = `${info.total_neurons.toLocaleString()} neurons · ${info.attention_heads} heads · Stage ${info.stage} · ${info.known_nouns.length} nouns`;
+  } catch (err) {
+    console.warn("GPT info unavailable:", err);
+  }
+}
+
+async function runGptThink() {
+  const inp = document.getElementById("gptPromptInput");
+  if (!inp) return;
+  const prompt = inp.value.trim();
+  if (!prompt) return;
+
+  document.getElementById("gptGeneratedText").textContent = "Thinking 1-neuron-at-a-time…";
+  try {
+    const res = await apiPost("/api/gpt/think", { prompt, max_gen_tokens: 13 });
+    renderGptResult(res);
+  } catch (err) {
+    document.getElementById("gptGeneratedText").textContent = `Error: ${err.message}`;
+  }
+}
+
+function renderGptResult(res) {
+  document.getElementById("gptGeneratedText").textContent = `"${res.generated_text || "(silent)"}"`;
+  document.getElementById("gptTelemetryLine").textContent =
+    `Attended: [${res.attended_slot}] ${res.attended_entity} · Action: ${res.action_mode} · ` +
+    `Spikes: ${res.total_spikes.toLocaleString()} · Active: ${(res.active_neuron_fraction * 100).toFixed(1)}% (${res.active_neuron_count}/${res.total_neurons}) · SOPs: ${res.synaptic_ops.toLocaleString()}`;
+
+  const seqPill = document.getElementById("gptSeqPill");
+  seqPill.textContent = res.strictly_sequential
+    ? `${res.simultaneous_count} ties · 100% 1-at-a-time`
+    : `${res.simultaneous_count} simultaneous`;
+  document.getElementById("gptAttnSummary").textContent =
+    `TRN Winner: Slot ${res.attended_slot} (${res.attended_entity}) · ${(res.slot_attention[res.attended_slot] * 100).toFixed(0)}%`;
+
+  // 1. Render Working-Memory Slots with live 24x24 mental imagery
+  const wmGrid = document.getElementById("gptWmGrid");
+  wmGrid.innerHTML = "";
+  res.wm_slots.forEach((slot, idx) => {
+    const isWin = idx === res.attended_slot;
+    const attnPct = ((res.slot_attention[idx] || 0) * 100).toFixed(0);
+    const card = document.createElement("div");
+    card.className = `wm-card${isWin ? " winner" : ""}`;
+    const temp = slot.imagined_touch ? slot.imagined_touch[0] : 0;
+    const hard = slot.imagined_touch ? slot.imagined_touch[1] : 0;
+    const sweet = slot.imagined_taste ? slot.imagined_taste[0] : 0;
+    const loud = slot.imagined_sound ? slot.imagined_sound[0] : 0;
+
+    card.innerHTML = `
+      <div class="wm-card-head">
+        <span>Slot ${idx}: ${slot.entity_name.toUpperCase()}</span>
+        <span class="mono" style="color:${isWin ? "var(--accent)" : "var(--ink-muted)"};">${isWin ? "ATTENDED " : ""}${attnPct}%</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <canvas width="24" height="24" style="width:52px;height:52px;image-rendering:pixelated;border-radius:6px;border:1px solid var(--border);flex-shrink:0;"></canvas>
+        <div class="mono" style="font-size:10.5px;line-height:1.45;color:var(--ink-muted);">
+          <div>temp:  <b>${temp.toFixed(2)}</b></div>
+          <div>hard:  <b>${hard.toFixed(2)}</b></div>
+          <div>sweet: <b>${sweet.toFixed(2)}</b></div>
+          <div>loud:  <b>${loud.toFixed(2)}</b></div>
+        </div>
+      </div>
+    `;
+    const c = card.querySelector("canvas");
+    drawGrid24(c, slot.imagined_image);
+    wmGrid.appendChild(card);
+  });
+
+  // 2. Render 6-Head x Slot Spiking Attention Heatmap
+  const heatEl = document.getElementById("gptAttnHeatmap");
+  const heads = [
+    ["H0 Visual", "visual"],
+    ["H1 Tactile", "tactile"],
+    ["H2 Taste", "taste"],
+    ["H3 Acoustic", "acoustic"],
+    ["H4 Position", "position"],
+  ];
+  let tbl = `<table class="data-table"><thead><tr><th>Spiking Head</th>`;
+  res.wm_slots.forEach((s, i) => {
+    tbl += `<th style="text-align:center;">Slot ${i}: ${s.entity_name}</th>`;
+  });
+  tbl += `</tr></thead><tbody>`;
+  heads.forEach(([label, key]) => {
+    const vals = res.head_attention[key] || [];
+    tbl += `<tr><td><strong>${label}</strong></td>`;
+    res.wm_slots.forEach((_, i) => {
+      const v = vals[i] || 0;
+      const alpha = Math.min(0.92, v * 0.85 + 0.04);
+      const bg = v > 0.01 ? `rgba(15, 118, 110, ${alpha.toFixed(2)})` : "transparent";
+      const fg = v > 0.50 ? "#ffffff" : "var(--ink)";
+      tbl += `<td style="text-align:center;"><span class="attn-cell mono" style="background:${bg};color:${fg};">${v.toFixed(2)}</span></td>`;
+    });
+    tbl += `</tr>`;
+  });
+  tbl += `<tr><td><strong>TRN Fused Gate</strong></td>`;
+  res.slot_attention.forEach((v) => {
+    const bg = v > 0.5 ? "rgba(37, 99, 235, 0.85)" : "rgba(100, 116, 139, 0.12)";
+    const fg = v > 0.5 ? "#ffffff" : "var(--ink)";
+    tbl += `<td style="text-align:center;"><span class="attn-cell mono" style="background:${bg};color:${fg};">${v.toFixed(2)}</span></td>`;
+  });
+  tbl += `</tr></tbody></table>`;
+  heatEl.innerHTML = tbl;
+
+  // 3. Token-by-Token Autoregressive Firing Timeline
+  const tl = document.getElementById("gptTokenTimeline");
+  tl.innerHTML = "";
+  const highlightSet = new Set([res.attended_entity, ...(res.thought_attributes || [])]);
+  (res.generation_steps || []).forEach((st) => {
+    const chip = document.createElement("span");
+    const isContent = highlightSet.has(st.token);
+    chip.className = `token-chip mono${isContent ? " content-tok" : ""}`;
+    const tokEsc = String(st.token).replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    chip.innerHTML = `<span>${tokEsc}</span><span style="font-size:10px;opacity:0.7;">${st.spike_time_ms >= 0 ? st.spike_time_ms.toFixed(1) + "ms" : "eos"}</span>`;
+    tl.appendChild(chip);
+  });
+
+  // 4. Thought Mental Imagery + Layer-2 FFN Attributes
+  drawGrid24(document.getElementById("gptThoughtThumb"), res.thought_image);
+  document.getElementById("gptThoughtLabel").textContent = `Thought: ${res.attended_entity}`;
+  const attrBox = document.getElementById("gptThoughtAttrs");
+  attrBox.innerHTML = "";
+  (res.thought_attributes || []).forEach((a) => {
+    const b = document.createElement("span");
+    b.className = "pill pill-ok mono";
+    b.textContent = a;
+    attrBox.appendChild(b);
+  });
+
+  const barsEl = document.getElementById("gptThoughtBars");
+  const rows = [];
+  if (res.thought_touch) {
+    rows.push(["Temperature (S1)", res.thought_touch[0], "#d97706"]);
+    rows.push(["Hardness (S1)", res.thought_touch[1], "#b45309"]);
+  }
+  if (res.thought_taste) {
+    rows.push(["Sweetness (GC)", res.thought_taste[0], "#dc2626"]);
+    rows.push(["Edibility (GC)", res.thought_taste[9], "#0f766e"]);
+  }
+  if (res.thought_sound) {
+    rows.push(["Crunch/Attack (A1)", res.thought_sound[2], "#7c3aed"]);
+  }
+  barsEl.innerHTML = rows.map(([lbl, val, col]) => `
+    <div style="display:grid;grid-template-columns:130px 1fr 38px;gap:6px;align-items:center;">
+      <span>${lbl}</span>
+      <div style="height:7px;background:var(--border);border-radius:4px;overflow:hidden;">
+        <div style="height:100%;width:${Math.round(val * 100)}%;background:${col};"></div>
+      </div>
+      <span style="text-align:right;font-weight:700;">${val.toFixed(2)}</span>
+    </div>
+  `).join("");
+}
+
+async function loadGptBenchmarks() {
+  const tbl = document.getElementById("gptAblationTable");
+  if (!tbl) return;
+  try {
+    const data = await apiGet("/api/gpt/benchmarks");
+    if (!data.available) {
+      document.getElementById("gptBenchMeta").textContent = "Run `python -m neurogenesis gpt-benchmark` to generate report.";
+      return;
+    }
+    const r = data.report;
+    const ab = r.ablation_4way;
+    const cl = r.continual_learning;
+    document.getElementById("gptBenchMeta").textContent =
+      `80 unseen-pair test episodes · ${r.architecture.total_neurons.toLocaleString()} neurons · ${r.architecture.total_synapses.toLocaleString()} synapses`;
+
+    const rows = [
+      ["NeuroGenesis-GPT (Ours — Human Spiking)", "neurogenesis_gpt", true],
+      ["Word-First Spiking GPT (No Sensory-First)", "word_first_spiking_gpt", false],
+      ["Multimodal Mini-GPT (Backprop + AdamW)", "multimodal_mini_gpt", false],
+      ["Text-Only Mini-GPT (Backprop + AdamW)", "text_only_mini_gpt", false],
+    ];
+
+    let html = `<thead><tr>
+      <th>Architecture</th>
+      <th>Entity Coref</th>
+      <th>Sensory Attr Hit</th>
+      <th>Grounded Sentence</th>
+      <th>Hallucination</th>
+      <th>Continual Old → New</th>
+      <th>1-at-a-Time?</th>
+      <th>Active Neurons</th>
+    </tr></thead><tbody>`;
+
+    rows.forEach(([label, key, hl]) => {
+      const m = ab[key];
+      const cInfo = cl[key];
+      const clStr = cInfo
+        ? `${(cInfo.old_unseen_pair_entity_acc * 100).toFixed(0)}% → ${(cInfo.novel_reasoning_entity_acc * 100).toFixed(0)}%`
+        : "—";
+      html += `<tr class="${hl ? "highlight-row" : ""}">
+        <td><strong>${label}</strong></td>
+        <td class="mono">${(m.entity_coref_acc * 100).toFixed(1)}%</td>
+        <td class="mono">${(m.attr_hit_rate * 100).toFixed(1)}%</td>
+        <td class="mono">${(m.grounded_sentence_acc * 100).toFixed(1)}%</td>
+        <td class="mono">${(m.hallucination_rate * 100).toFixed(1)}%</td>
+        <td class="mono">${clStr}</td>
+        <td class="mono">${m.strictly_sequential ? "YES (0 ties)" : "NO (sync)"}</td>
+        <td class="mono">${(m.mean_active_neuron_fraction * 100).toFixed(1)}%</td>
+      </tr>`;
+    });
+    html += `</tbody>`;
+    tbl.innerHTML = html;
+
+    const fig = document.getElementById("gptBenchFigure");
+    if (fig) {
+      fig.style.display = "block";
+      fig.src = `/api/gpt/benchmarks/figure?t=${Date.now()}`;
+    }
+  } catch (err) {
+    console.warn("Failed to load GPT benchmarks:", err);
+  }
+}
+
+function wireGptEvents() {
+  const btn = document.getElementById("btnGptThink");
+  if (!btn) return;
+  btn.addEventListener("click", runGptThink);
+  document.getElementById("gptPromptInput").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") runGptThink();
+  });
+  document.getElementById("btnGptReset").addEventListener("click", async () => {
+    await apiPost("/api/gpt/reset", {});
+    document.getElementById("gptTeachStatus").textContent = "Restored clean Stage-7 checkpoint.";
+    await loadGptInfo();
+    await runGptThink();
+  });
+  document.querySelectorAll(".gpt-preset").forEach((b) => {
+    b.addEventListener("click", () => {
+      document.getElementById("gptPromptInput").value = b.dataset.prompt;
+      runGptThink();
+    });
+  });
+  document.querySelectorAll(".gpt-teach-btn").forEach((b) => {
+    b.addEventListener("click", async () => {
+      const word = b.dataset.word;
+      const testPrompt = b.dataset.test;
+      const st = document.getElementById("gptTeachStatus");
+      st.textContent = `Teaching "${word}" via Stage-8 neurogenesis (6 exposures, 0 backprop)…`;
+      try {
+        const res = await apiPost("/api/gpt/teach", { word, n_exposures: 6, run_sleep: false });
+        st.textContent = `Learned "${word}" (slot #${res.teach.slot}, 0 Transformer retraining)! Testing zero-shot reasoning…`;
+        await loadGptInfo();
+        document.getElementById("gptPromptInput").value = testPrompt;
+        await runGptThink();
+      } catch (err) {
+        st.textContent = `Error: ${err.message}`;
+      }
+    });
+  });
+}
+
 async function bootstrap() {
   state.info = await apiGet("/api/info");
   const cdata = await apiGet("/api/concepts");
@@ -967,10 +1229,14 @@ async function bootstrap() {
   initPaintCanvas();
   initSliders();
   wireEvents();
+  wireGptEvents();
 
   selectConcept("apple", false);
   await runPerception();
   await loadBenchmarks();
+  await loadGptInfo();
+  await runGptThink();
+  await loadGptBenchmarks();
   requestAnimationFrame(animationLoop);
 }
 

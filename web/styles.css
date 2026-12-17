@@ -754,3 +754,72 @@ table.data-table tr.highlight td {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* ==================== Tab 4: Spiking GPT & Multi-Step Reasoning ==================== */
+.wm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+}
+
+.wm-card {
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  padding: 10px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.wm-card.winner {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 2px 10px rgba(15, 118, 110, 0.12);
+}
+
+.wm-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.gpt-output-banner {
+  background: var(--accent-soft);
+  border: 1.5px solid rgba(15, 118, 110, 0.28);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.token-timeline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.token-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+.token-chip.content-tok {
+  background: rgba(15, 118, 110, 0.12);
+  border-color: rgba(15, 118, 110, 0.45);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.attn-cell {
+  text-align: center;
+  font-weight: 700;
+  border-radius: 5px;
+  padding: 5px 8px;
+}
+

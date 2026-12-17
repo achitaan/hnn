@@ -21,6 +21,7 @@
       <button class="nav-tab active" data-tab="lab" role="tab">1. Live Spike Lab</button>
       <button class="nav-tab" data-tab="plasticity" role="tab">2. Neurogenesis, Sleep &amp; Lesions</button>
       <button class="nav-tab" data-tab="benchmarks" role="tab">3. Scientific Benchmarks</button>
+      <button class="nav-tab" data-tab="gpt" role="tab">4. Spiking GPT &amp; Reasoning</button>
     </nav>
 
     <div class="status-pills">
@@ -327,6 +328,104 @@
             <table class="data-table" id="lesionTable"></table>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: SPIKING GPT & MULTI-STEP REASONING ==================== -->
+    <section class="tab-pane" id="tab-gpt">
+      <div class="panel" style="margin-bottom:16px;">
+        <div class="panel-title">
+          <span>NeuroGenesis-GPT — Human-Learning Multi-Column Spiking Transformer</span>
+          <span class="pill pill-ok mono" id="gptStatusPill">2,443 neurons · 6 heads · 0 backprop</span>
+        </div>
+        <p style="margin:0 0 12px;font-size:13px;color:var(--ink-muted);">
+          Combines our Sensory-First Developmental Brain with 4 Prefrontal Working-Memory columns, Hippocampal Time Cells,
+          6 Dendritic NMDA Attention Heads + TRN sparse competition, Layer-2 Thought FFN, and an Autoregressive Causal LM Head —
+          all firing <strong>strictly one neuron at a time</strong>.
+        </p>
+
+        <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+          <input type="text" id="gptPromptInput" style="flex:1;min-width:280px;"
+                 value="I see a red apple next to hot coffee. I bite the cold one."
+                 placeholder="Type a multi-step scene & query (e.g. I see a red apple next to hot coffee. I bite the cold one.)" />
+          <button class="btn btn-primary" id="btnGptThink">Think &amp; Generate</button>
+          <button class="btn" id="btnGptReset">Reset GPT</button>
+        </div>
+
+        <div class="btn-row" style="margin-bottom:10px;" id="gptPresetRow">
+          <button class="btn btn-sm gpt-preset" data-prompt="I see a red apple next to hot coffee. I bite the cold one.">Apple + Coffee (cold)</button>
+          <button class="btn btn-sm gpt-preset" data-prompt="I see hot coffee next to a red apple. I bite the cold one.">Coffee + Apple (reversed)</button>
+          <button class="btn btn-sm gpt-preset" data-prompt="I see a cactus next to a pillow. I touch the sharp one.">Cactus + Pillow (sharp)</button>
+          <button class="btn btn-sm gpt-preset" data-prompt="I see a bell next to snow. I listen to the first one.">Bell + Snow (first)</button>
+          <button class="btn btn-sm gpt-preset" data-prompt="I see ice, honey, and lemon. I taste the sour one.">3 Objects (sour)</button>
+          <button class="btn btn-sm gpt-preset" data-prompt="I see fire next to coffee. Is the loud one safe?">Fire + Coffee (safety?)</button>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--border);">
+          <span style="font-size:12px;font-weight:700;color:var(--ink-muted);">Stage 8 Online Continual Neurogenesis (Zero Retraining):</span>
+          <button class="btn btn-sm btn-accent gpt-teach-btn" data-word="soup" data-test="I see soup next to ice. I taste the hot one.">Teach "soup" + Test</button>
+          <button class="btn btn-sm btn-accent gpt-teach-btn" data-word="orange" data-test="I see orange next to lemon. I bite the sweet one.">Teach "orange" + Test</button>
+          <button class="btn btn-sm btn-accent gpt-teach-btn" data-word="glass" data-test="I see glass next to pillow. I touch the hard one.">Teach "glass" + Test</button>
+          <span class="mono" style="font-size:11.5px;color:var(--accent);" id="gptTeachStatus"></span>
+        </div>
+      </div>
+
+      <div class="two-col" style="margin-bottom:16px;">
+        <div class="panel">
+          <div class="panel-title">
+            <span>Prefrontal Working-Memory Slots &amp; 6-Head Spiking Attention</span>
+            <span class="mono" style="font-size:11px;" id="gptAttnSummary">—</span>
+          </div>
+          <div id="gptWmGrid" class="wm-grid"></div>
+          <div style="margin-top:14px;">
+            <label class="field-label">Live 6-Head Dendritic Attention Matrix (Spike-Derived Softmax)</label>
+            <div id="gptAttnHeatmap" style="overflow-x:auto;"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <span>System-2 Internal Thought &amp; Autoregressive Token Stream</span>
+            <span class="pill pill-ok mono" id="gptSeqPill">0 ties · 1-at-a-time</span>
+          </div>
+
+          <div class="gpt-output-banner">
+            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-muted);margin-bottom:4px;">
+              Autoregressive Grounded Response (Generated Token-by-Token via Local STDP)
+            </div>
+            <div id="gptGeneratedText" style="font-size:20px;font-weight:700;color:var(--ink);line-height:1.35;">—</div>
+            <div id="gptTelemetryLine" class="mono" style="font-size:11.5px;color:var(--ink-muted);margin-top:6px;">—</div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <label class="field-label">Token-by-Token Continuous-Time Firing Log</label>
+            <div id="gptTokenTimeline" class="token-timeline"></div>
+          </div>
+
+          <div style="margin-top:14px;display:grid;grid-template-columns:126px 1fr;gap:14px;align-items:start;">
+            <div style="text-align:center;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:8px;">
+              <canvas id="gptThoughtThumb" width="24" height="24" style="width:96px;height:96px;image-rendering:pixelated;border-radius:6px;border:1px solid var(--border);"></canvas>
+              <div style="font-size:11px;font-weight:600;color:var(--ink-muted);margin-top:4px;" id="gptThoughtLabel">Mental Imagery</div>
+            </div>
+            <div>
+              <label class="field-label">Layer-2 Thought FFN Evoked Attributes</label>
+              <div id="gptThoughtAttrs" class="btn-row" style="margin-bottom:10px;"></div>
+              <label class="field-label">Simulated Sensory Consequences</label>
+              <div id="gptThoughtBars" class="mono" style="font-size:11.5px;display:grid;gap:4px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <span>NeuroGenesis-GPT vs Standard Causal Mini-GPT (4-Way Scientific Benchmark)</span>
+          <span class="mono" style="font-size:11px;" id="gptBenchMeta">Loading…</span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="data-table" id="gptAblationTable"></table>
+        </div>
+        <img id="gptBenchFigure" class="bench-img" src="/api/gpt/benchmarks/figure" alt="NeuroGenesis-GPT vs Standard Causal Transformers 4-panel benchmark" onerror="this.style.display='none'" />
       </div>
     </section>
   </main>

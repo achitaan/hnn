@@ -200,10 +200,93 @@ def cmd_export_web(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_gpt_train(args: argparse.Namespace) -> int:
+    from neurogenesis.transformer.curriculum import pretrain_neurogenesis_gpt
+
+    out = pretrain_neurogenesis_gpt(
+        checkpoint_dir=args.checkpoint_dir,
+        seed=args.seed,
+        reuse_sensory_checkpoint=not args.from_scratch,
+        n_seq_epochs=args.epochs,
+        verbose=True,
+    )
+    print(json.dumps(out["summary"], indent=2))
+    return 0
+
+
+def cmd_gpt_benchmark(args: argparse.Namespace) -> int:
+    from neurogenesis.transformer.benchmarks import run_gpt_benchmark_suite
+
+    report = run_gpt_benchmark_suite(
+        checkpoint_dir=args.checkpoint_dir,
+        results_dir=args.results_dir,
+        seed=args.seed,
+        verbose=True,
+    )
+    print("\n=== NeuroGenesis-GPT 4-Way Benchmark Summary (80 Held-Out Unseen Pairs) ===")
+    print(f"{'Model':<28} {'Coref':>7} {'AttrHit':>8} {'GrdSent':>8} {'Halluc':>7} {'1-at-Time':>10} {'Active%':>8}")
+    for name, k in (
+        ("NeuroGenesis-GPT (Ours)", "neurogenesis_gpt"),
+        ("Word-First Spiking GPT", "word_first_spiking_gpt"),
+        ("Multimodal Mini-GPT (BP)", "multimodal_mini_gpt"),
+        ("Text-Only Mini-GPT (BP)", "text_only_mini_gpt"),
+    ):
+        m = report["ablation_4way"][k]
+        print(
+            f"{name:<28} "
+            f"{100*m['entity_coref_acc']:>6.1f}% "
+            f"{100*m['attr_hit_rate']:>7.1f}% "
+            f"{100*m['grounded_sentence_acc']:>7.1f}% "
+            f"{100*m['hallucination_rate']:>6.1f}% "
+            f"{('YES (0)' if m['strictly_sequential'] else 'NO'):>10} "
+            f"{100*m['mean_active_neuron_fraction']:>7.1f}%"
+        )
+    return 0
+
+
+def cmd_gpt_think(args: argparse.Namespace) -> int:
+    from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
+
+    ckpt = Path(args.checkpoint_dir) / "gpt_latest.npz"
+    if not ckpt.exists():
+        print(f"Spiking GPT checkpoint not found at {ckpt}. Run `python -m neurogenesis gpt-train` first.", file=sys.stderr)
+        return 1
+    gpt = SpikingCorticalTransformer.load_checkpoint(ckpt)
+    res = gpt.think_and_generate(args.prompt)
+    print(f"=== NeuroGenesis-GPT Human-Thinking Cascade ({gpt.total_neurons} neurons, Stage {res.developmental_stage}) ===")
+    print(f"Prompt:              {res.prompt}")
+    print(f"Working Memory:      {[(s.slot_idx, s.entity_name) for s in res.wm_slots]}")
+    print(f"Slot Attention:      {res.slot_attention} -> attended: [{res.attended_slot}] {res.attended_entity}")
+    print(f"6-Head Attention:    { {k: v for k, v in res.head_attention.items() if k != 'action'} }")
+    print(f"Action Modality:     {res.action_mode}")
+    print(f"Internal Thought:    {res.thought_attributes}")
+    print(f"Generated Sentence:  \"{res.generated_text}\"")
+    print(f"Spike Telemetry:     {res.total_spikes:,} spikes | 0 simultaneous ties: {res.strictly_sequential} | active: {100*res.active_neuron_fraction:.1f}% | SOPs: {res.synaptic_ops:,}")
+    return 0
+
+
+def cmd_gpt_teach(args: argparse.Namespace) -> int:
+    from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
+
+    ckpt = Path(args.checkpoint_dir) / "gpt_latest.npz"
+    if not ckpt.exists():
+        print(f"Spiking GPT checkpoint not found at {ckpt}. Run `python -m neurogenesis gpt-train` first.", file=sys.stderr)
+        return 1
+    gpt = SpikingCorticalTransformer.load_checkpoint(ckpt)
+    info = gpt.teach_concept_online(args.word, n_exposures=args.exposures, run_sleep=args.sleep)
+    if args.save:
+        gpt.save_checkpoint(ckpt)
+    print("Online Stage-8 Neurogenesis Result:", json.dumps(info, indent=2))
+    if args.prompt:
+        res = gpt.think_and_generate(args.prompt)
+        print(f"\nZero-Shot Multi-Step Reasoning Test:\n  Prompt:    {res.prompt}\n  Attended:  {res.attended_entity} (attn={res.slot_attention})\n  Generated: \"{res.generated_text}\"")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="neurogenesis",
-        description="NeuroGenesis: Developmental Event-Driven Spiking Brain (Sensory-First, One-at-a-Time Firing)",
+        description="NeuroGenesis: Developmental Event-Driven Spiking Brain & Spiking Cortical Transformer (Sensory-First, One-at-a-Time Firing)",
     )
     p.add_argument("--checkpoint-dir", default="checkpoints", help="Directory for stage checkpoints")
     p.add_argument("--results-dir", default="results", help="Directory for benchmark outputs")
@@ -247,6 +330,28 @@ def build_parser() -> argparse.ArgumentParser:
     p_exp = sub.add_parser("export-web", help="Export standalone self-contained HTML Brain Studio")
     p_exp.add_argument("--out", default="results/neurogenesis_studio.html")
     p_exp.set_defaults(func=cmd_export_web)
+
+    p_gt = sub.add_parser("gpt-train", help="Pretrain NeuroGenesis-GPT (Stages 1-7 developmental Spiking Transformer)")
+    p_gt.add_argument("--seed", type=int, default=42)
+    p_gt.add_argument("--epochs", type=int, default=2)
+    p_gt.add_argument("--from-scratch", action="store_true", help="Retrain Stages 1-6 sensory brain instead of reusing checkpoint")
+    p_gt.set_defaults(func=cmd_gpt_train)
+
+    p_gb = sub.add_parser("gpt-benchmark", help="Run 4-way NeuroGenesis-GPT vs CausalMiniGPT scientific benchmark")
+    p_gb.add_argument("--seed", type=int, default=42)
+    p_gb.set_defaults(func=cmd_gpt_benchmark)
+
+    p_gk = sub.add_parser("gpt-think", help="Run multi-step sensory thinking & autoregressive generation on a prompt")
+    p_gk.add_argument("--prompt", type=str, required=True, help="Natural-language scene & query prompt")
+    p_gk.set_defaults(func=cmd_gpt_think)
+
+    p_gteach = sub.add_parser("gpt-teach", help="Teach a novel unseen concept to NeuroGenesis-GPT online (zero retraining)")
+    p_gteach.add_argument("--word", type=str, required=True, help="Novel concept word (e.g. orange, soup, glass)")
+    p_gteach.add_argument("--exposures", type=int, default=6)
+    p_gteach.add_argument("--sleep", action="store_true")
+    p_gteach.add_argument("--save", action="store_true")
+    p_gteach.add_argument("--prompt", type=str, default=None, help="Optional zero-shot reasoning prompt to test immediately")
+    p_gteach.set_defaults(func=cmd_gpt_teach)
 
     return p
 

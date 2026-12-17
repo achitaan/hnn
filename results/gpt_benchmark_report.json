@@ -1,0 +1,1295 @@
+{
+  "seed": 42,
+  "elapsed_s": 238.32,
+  "architecture": {
+    "total_neurons": 2443,
+    "sensory_foundation_neurons": 932,
+    "transformer_cortex_neurons": 1511,
+    "total_synapses": 335738,
+    "attention_heads": 6,
+    "working_memory_slots": 4,
+    "vocab_size": 132,
+    "zero_backprop": true,
+    "strictly_one_at_a_time": true
+  },
+  "ablation_4way": {
+    "neurogenesis_gpt": {
+      "n_episodes": 80,
+      "entity_coref_acc": 0.925,
+      "attr_hit_rate": 0.8875,
+      "attr_recall": 0.6687,
+      "grounded_sentence_acc": 0.725,
+      "exact_match_acc": 0.2625,
+      "hallucination_rate": 0.25,
+      "strictly_sequential": true,
+      "total_simultaneous_spikes": 0,
+      "mean_spikes_per_episode": 4978.4,
+      "mean_ops_per_episode": 1102966,
+      "mean_active_neuron_fraction": 0.1472,
+      "total_neurons": 2443,
+      "by_category": {
+        "relative_contrast": {
+          "count": 2,
+          "entity_acc": 1.0,
+          "grounded_sentence_acc": 1.0
+        },
+        "implicit_sensory": {
+          "count": 62,
+          "entity_acc": 0.9194,
+          "grounded_sentence_acc": 0.7419
+        },
+        "positional": {
+          "count": 16,
+          "entity_acc": 0.9375,
+          "grounded_sentence_acc": 0.625
+        }
+      },
+      "sample_outputs": [
+        {
+          "episode_id": "te_0001_canonical",
+          "category": "relative_contrast",
+          "prompt": "i see a red apple next to hot coffee . i bite the cold one .",
+          "expected": "it is the apple, it tastes sweet and crunchy.",
+          "generated": "it is the apple, it tastes sweet and edible.",
+          "attended_entity": "apple",
+          "slot_attention": [
+            1.0,
+            0.0
+          ],
+          "head_attention": {
+            "visual": [
+              0.0,
+              0.0
+            ],
+            "tactile": [
+              0.5081,
+              0.4919
+            ],
+            "taste": [
+              0.0,
+              0.0
+            ],
+            "acoustic": [
+              0.0,
+              0.0
+            ],
+            "position": [
+              0.0,
+              0.0
+            ],
+            "action": [
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "thought_attributes": [
+            "sweet",
+            "edible"
+          ],
+          "spikes": 4141,
+          "simultaneous_count": 0,
+          "grounded_ok": true
+        },
+        {
+          "episode_id": "te_0002_canonical_rev",
+          "category": "relative_contrast",
+          "prompt": "i see hot coffee next to a red apple . i bite the cold one .",
+          "expected": "it is the apple, it tastes sweet and crunchy.",
+          "generated": "it is the apple, it tastes sweet and edible.",
+          "attended_entity": "apple",
+          "slot_attention": [
+            0.0,
+            1.0
+          ],
+          "head_attention": {
+            "visual": [
+              0.0,
+              0.0
+            ],
+            "tactile": [
+              0.4906,
+              0.5094
+            ],
+            "taste": [
+              0.0,
+              0.0
+            ],
+            "acoustic": [
+              0.0,
+              0.0
+            ],
+            "position": [
+              0.0,
+              0.0
+            ],
+            "action": [
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "thought_attributes": [
+            "sweet",
+            "edible"
+          ],
+          "spikes": 4141,
+          "simultaneous_count": 0,
+          "grounded_ok": true
+        },
+        {
+          "episode_id": "te_0003",
+          "category": "implicit_sensory",
+          "prompt": "i see a bell next to a strawberry . i touch the dry one .",
+          "expected": "it is the bell, it feels dry and hard.",
+          "generated": "it is the bell, it feels dry and hard.",
+          "attended_entity": "bell",
+          "slot_attention": [
+            1.0,
+            0.0
+          ],
+          "head_attention": {
+            "visual": [
+              0.0,
+              0.0
+            ],
+            "tactile": [
+              0.5092,
+              0.4908
+            ],
+            "taste": [
+              0.0,
+              0.0
+            ],
+            "acoustic": [
+              0.0,
+              0.0
+            ],
+            "position": [
+              0.0,
+              0.0
+            ],
+            "action": [
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "thought_attributes": [
+            "dry",
+            "hard"
+          ],
+          "spikes": 9262,
+          "simultaneous_count": 0,
+          "grounded_ok": true
+        },
+        {
+          "episode_id": "te_0004",
+          "category": "implicit_sensory",
+          "prompt": "i see a mint next to a coin . i tap the crunchy one .",
+          "expected": "it is the coin, it sounds crunchy and loud.",
+          "generated": "it is the coin, it sounds loud and crunchy.",
+          "attended_entity": "coin",
+          "slot_attention": [
+            0.0,
+            1.0
+          ],
+          "head_attention": {
+            "visual": [
+              0.0,
+              0.0
+            ],
+            "tactile": [
+              0.0,
+              0.0
+            ],
+            "taste": [
+              0.0,
+              0.0
+            ],
+            "acoustic": [
+              0.4936,
+              0.5064
+            ],
+            "position": [
+              0.0,
+              0.0
+            ],
+            "action": [
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ]
+          },
+          "thought_attributes": [
+            "loud",
+            "crunchy"
+          ],
+          "spikes": 6975,
+          "simultaneous_count": 0,
+          "grounded_ok": true
+        },
+        {
+          "episode_id": "te_0005",
+          "category": "implicit_sensory",
+          "prompt": "i see a strawberry next to a apple . i bite the soft one .",
+          "expected": "it is the strawberry, it tastes sweet and wet.",
+          "generated": "it is the strawberry, it tastes edible and sweet.",
+          "attended_entity": "strawberry",
+          "slot_attention": [
+            1.0,
+            0.0
+          ],
+          "head_attention": {
+            "visual": [
+              0.0,
+              0.0
+            ],
+            "tactile": [
+              0.5105,
+              0.4895
+            ],
+            "taste": [
+              0.0,
+              0.0
+            ],
+            "acoustic": [
+              0.0,
+              0.0
+            ],
+            "position": [
+              0.0,
+              0.0
+            ],
+            "action": [
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "thought_attributes": [
+            "edible",
+            "sweet"
+          ],
+          "spikes": 7508,
+          "simultaneous_count": 0,
+          "grounded_ok": true
+        },
+        {
+          "episode_id": "te_0006",
+          "category": "implicit_sensory",
+          "prompt": "i see a bell next to a lemon . i hold the loud one .",
+          "expected": "it is the bell, it feels dry and hard.",
+          "generated": "it is the bell, it feels dry and hard.",
+          "attended_entity": "bell",
+          "slot_attention": [
+            1.0,
+            0.0
+          ],
+          "head_attention": {
+            "visual": [
+              0.0,
+              0.0
+            ],
+            "tactile": [
+              0.0,
+              0.0
+            ],
+            "taste": [
+              0.0,
+              0.0
+            ],
+            "acoustic": [
+              0.51,
+              0.49
+            ],
+            "position": [
+              0.0,
+              0.0
+            ],
+            "action": [
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "thought_attributes": [
+            "dry",
+            "hard"
+          ],
+          "spikes": 5404,
+          "simultaneous_count": 0,
+          "grounded_ok": true
+        },
+        {
+          "episode_id": "te_0007",
+          "category": "implicit_sensory",
+          "prompt": "i see a honey next to a sponge . i listen to the sweet one .",
+          "expected": "it is the honey, it sounds quiet and soft.",
+          "generated": "it is the honey, it sounds quiet and soft.",
+          "attended_entity": "honey",
+          "slot_attention": [
+            0.8896,
+            0.1104
+          ],
+          "head_attention": {
+            "visual": [
+              0.0,
+              0.0
+            ],
+            "tactile": [
+              0.0,
+              0.0
+            ],
+            "taste": [
+              0.5009,
+              0.4991
+            ],
+            "acoustic": [
+              0.0,
+              0.0
+            ],
+            "position": [
+              0.0,
+              0.0
+            ],
+            "action": [
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ]
+          },
+          "thought_attributes": [
+            "quiet",
+            "soft"
+          ],
+          "spikes": 1791,
+          "simultaneous_count": 0,
+          "grounded_ok": true
+        },
+        {
+          "episode_id": "te_0008",
+          "category": "implicit_sensory",
+          "prompt": "i see a apple next to a wood . i look at the sweet one .",
+          "expected": "it is the apple, it looks red and round.",
+          "generated": "it is the apple, it looks round and brown.",
+          "attended_entity": "apple",
+          "slot_attention": [
+            1.0,
+            0.0
+          ],
+          "head_attention": {
+            "visual": [
+              0.0,
+              0.0
+            ],
+            "tactile": [
+              0.0,
+              0.0
+            ],
+            "taste": [
+              0.5083,
+              0.4917
+            ],
+            "acoustic": [
+              0.0,
+              0.0
+            ],
+            "position": [
+              0.0,
+              0.0
+            ],
+            "action": [
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "thought_attributes": [
+            "round",
+            "brown"
+          ],
+          "spikes": 8120,
+          "simultaneous_count": 0,
+          "grounded_ok": false
+        }
+      ]
+    },
+    "word_first_spiking_gpt": {
+      "n_episodes": 80,
+      "entity_coref_acc": 0.6125,
+      "attr_hit_rate": 0.2875,
+      "attr_recall": 0.1437,
+      "grounded_sentence_acc": 0.025,
+      "exact_match_acc": 0.0,
+      "hallucination_rate": 0.9125,
+      "strictly_sequential": true,
+      "total_simultaneous_spikes": 0,
+      "mean_spikes_per_episode": 6252.4,
+      "mean_ops_per_episode": 1859205,
+      "mean_active_neuron_fraction": 0.1412,
+      "total_neurons": 2443,
+      "by_category": {
+        "relative_contrast": {
+          "count": 2,
+          "entity_acc": 1.0,
+          "grounded_sentence_acc": 0.0
+        },
+        "implicit_sensory": {
+          "count": 62,
+          "entity_acc": 0.5161,
+          "grounded_sentence_acc": 0.0161
+        },
+        "positional": {
+          "count": 16,
+          "entity_acc": 0.9375,
+          "grounded_sentence_acc": 0.0625
+        }
+      },
+      "sample_outputs": [
+        {
+          "episode_id": "te_0001_canonical",
+          "category": "relative_contrast",
+          "prompt": "i see a red apple next to hot coffee . i bite the cold one .",
+          "expected": "it is the apple, it tastes sweet and crunchy.",
+          "generated": "it is the apple, it tastes spicy and edible.",
+          "attended_entity": "apple",
+          "slot_attention": [
+            0.4995,
+            0.5005
+          ],
+          "head_attention": {
+            "visual": [
+              0.0,
+              0.0
+            ],
+            "tactile": [
+              0.4988,
+              0.5012
+            ],
+            "taste": [
+              0.0,
+              0.0
+            ],
+            "acoustic": [
+              0.0,
+              0.0
+            ],
+            "position": [
+              0.0,
+              0.0
+            ],
+            "action": [
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "thought_attributes": [
+            "spicy",
+            "edible"
+          ],
+          "spikes": 8394,
+          "simultaneous_count": 0,
+          "grounded_ok": false
+        },
+        {
+          "episode_id": "te_0002_canonical_rev",
+          "category": "relative_contrast",
+          "prompt": "i see hot coffee next to a red apple . i bite the cold one .",
+          "expected": "it is the apple, it tastes sweet and crunchy.",
+          "generated": "it is the apple, it tastes edible and bitter.",
+          "attended_entity": "apple",
+          "slot_attention": [
+            0.4995,
+            0.5005
+          ],
+          "head_attention": {
+            "visual": [
+              0.0,
+              0.0
+            ],
+            "tactile": [
+              0.4988,
+              0.5012
+            ],
+            "taste": [
+              0.0,
+              0.0
+            ],
+            "acoustic": [
+              0.0,
+              0.0
+            ],
+            "position": [
+              0.0,
+              0.0
+            ],
+            "action": [
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "thought_attributes": [
+            "edible",
+            "bitter"
+          ],
+          "spikes": 8394,
+          "simultaneous_count": 0,
+          "grounded_ok": false
+        },
+        {
+          "episode_id": "te_0003",
+          "category": "implicit_sensory",
+          "prompt": "i see a bell next to a strawberry . i touch the dry one .",
+          "expected": "it is the bell, it feels dry and hard.",
+          "generated": "it is the strawberry, it feels smooth and dry.",
+          "attended_entity": "strawberry",
+          "slot_attention": [
+            0.0,
+            1.0
+          ],
+          "head_attention": {
+            "visual": [
+              0.0,
+              0.0
+            ],
+            "tactile": [
+              0.4841,
+              0.5159
+            ],
+            "taste": [
+              0.0,
+              0.0
+            ],
+            "acoustic": [
+              0.0,
+              0.0
+            ],
+            "position": [
+              0.0,
+              0.0
+            ],
+            "action": [
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "thought_attributes": [
+            "smooth",
+            "dry"
+          ],
+          "spikes": 1085,
+          "simultaneous_count": 0,
+          "grounded_ok": false
+        },
+        {
+          "episode_id": "te_0004",
+          "category": "implicit_sensory",
+          "prompt": "i see a mint next to a coin . i tap the crunchy one .",
+          "expected": "it is the coin, it sounds crunchy and loud.",
+          "generated": "it is the coin, it sounds smooth and dry.",
+          "attended_entity": "coin",
+          "slot_attention": [
+            0.3324,
+            0.6676
+          ],
+          "head_attention": {
+            "visual": [
+              0.0,
+              0.0
+            ],
+            "tactile": [
+              0.0,
+              0.0
+            ],
+            "taste": [
+              0.0,
+              0.0
+            ],
+            "acoustic": [
+              0.4991,
+              0.5009
+            ],
+            "position": [
+              0.0,
+              0.0
+            ],
+            "action": [
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ]
+          },
+          "thought_attributes": [
+            "smooth",
+            "dry"
+          ],
+          "spikes": 4497,
+          "simultaneous_count": 0,
+          "grounded_ok": false
+        },
+        {
+          "episode_id": "te_0005",
+          "category": "implicit_sensory",
+          "prompt": "i see a strawberry next to a apple . i bite the soft one .",
+          "expected": "it is the strawberry, it tastes sweet and wet.",
+          "generated": "it is the apple, it tastes salty and edible.",
+          "attended_entity": "apple",
+          "slot_attention": [
+            0.0,
+            1.0
+          ],
+          "head_attention": {
+            "visual": [
+              0.0,
+              0.0
+            ],
+            "tactile": [
+              0.4851,
+              0.5149
+            ],
+            "taste": [
+              0.0,
+              0.0
+            ],
+            "acoustic": [
+              0.0,
+              0.0
+            ],
+            "position": [
+              0.0,
+              0.0
+            ],
+            "action": [
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "thought_attributes": [
+            "salty",
+            "edible"
+          ],
+          "spikes": 4717,
+          "simultaneous_count": 0,
+          "grounded_ok": false
+        },
+        {
+          "episode_id": "te_0006",
+          "category": "implicit_sensory",
+          "prompt": "i see a bell next to a lemon . i hold the loud one .",
+          "expected": "it is the bell, it feels dry and hard.",
+          "generated": "it is the lemon, it feels soft and dry.",
+          "attended_entity": "lemon",
+          "slot_attention": [
+            0.5002,
+            0.4998
+          ],
+          "head_attention": {
+            "visual": [
+              0.0,
+              0.0
+            ],
+            "tactile": [
+              0.0,
+              0.0
+            ],
+            "taste": [
+              0.0,
+              0.0
+            ],
+            "acoustic": [
+              0.5007,
+              0.4993
+            ],
+            "position": [
+              0.0,
+              0.0
+            ],
+            "action": [
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "thought_attributes": [
+            "soft",
+            "dry"
+          ],
+          "spikes": 4401,
+          "simultaneous_count": 0,
+          "grounded_ok": false
+        },
+        {
+          "episode_id": "te_0007",
+          "category": "implicit_sensory",
+          "prompt": "i see a honey next to a sponge . i listen to the sweet one .",
+          "expected": "it is the honey, it sounds quiet and soft.",
+          "generated": "it is the honey, it sounds crunchy and soft.",
+          "attended_entity": "honey",
+          "slot_attention": [
+            0.5002,
+            0.4998
+          ],
+          "head_attention": {
+            "visual": [
+              0.0,
+              0.0
+            ],
+            "tactile": [
+              0.0,
+              0.0
+            ],
+            "taste": [
+              0.4996,
+              0.5004
+            ],
+            "acoustic": [
+              0.0,
+              0.0
+            ],
+            "position": [
+              0.0,
+              0.0
+            ],
+            "action": [
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ]
+          },
+          "thought_attributes": [
+            "crunchy",
+            "soft"
+          ],
+          "spikes": 8529,
+          "simultaneous_count": 0,
+          "grounded_ok": false
+        },
+        {
+          "episode_id": "te_0008",
+          "category": "implicit_sensory",
+          "prompt": "i see a apple next to a wood . i look at the sweet one .",
+          "expected": "it is the apple, it looks red and round.",
+          "generated": "it is the apple, it looks brown and smooth.",
+          "attended_entity": "apple",
+          "slot_attention": [
+            0.4998,
+            0.5002
+          ],
+          "head_attention": {
+            "visual": [
+              0.0,
+              0.0
+            ],
+            "tactile": [
+              0.0,
+              0.0
+            ],
+            "taste": [
+              0.4994,
+              0.5006
+            ],
+            "acoustic": [
+              0.0,
+              0.0
+            ],
+            "position": [
+              0.0,
+              0.0
+            ],
+            "action": [
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "thought_attributes": [
+            "brown",
+            "smooth"
+          ],
+          "spikes": 8172,
+          "simultaneous_count": 0,
+          "grounded_ok": false
+        }
+      ]
+    },
+    "multimodal_mini_gpt": {
+      "n_episodes": 80,
+      "entity_coref_acc": 0.5875,
+      "attr_hit_rate": 0.625,
+      "attr_recall": 0.5875,
+      "grounded_sentence_acc": 0.4875,
+      "exact_match_acc": 0.4875,
+      "hallucination_rate": 0.375,
+      "strictly_sequential": false,
+      "total_simultaneous_spikes": 245760,
+      "mean_spikes_per_episode": 0.0,
+      "mean_ops_per_episode": 21609114,
+      "mean_active_neuron_fraction": 1.0,
+      "n_parameters": 85124,
+      "by_category": {
+        "relative_contrast": {
+          "count": 2,
+          "entity_acc": 0.0,
+          "grounded_sentence_acc": 0.0
+        },
+        "implicit_sensory": {
+          "count": 62,
+          "entity_acc": 0.5323,
+          "grounded_sentence_acc": 0.4516
+        },
+        "positional": {
+          "count": 16,
+          "entity_acc": 0.875,
+          "grounded_sentence_acc": 0.6875
+        }
+      },
+      "sample_outputs": [
+        {
+          "episode_id": "te_0001_canonical",
+          "category": "relative_contrast",
+          "prompt": "i see a red apple next to hot coffee . i bite the cold one .",
+          "expected": "it is the apple, it tastes sweet and crunchy.",
+          "generated": "it is the strawberry, it tastes sweet and wet.",
+          "grounded_ok": false
+        },
+        {
+          "episode_id": "te_0002_canonical_rev",
+          "category": "relative_contrast",
+          "prompt": "i see hot coffee next to a red apple . i bite the cold one .",
+          "expected": "it is the apple, it tastes sweet and crunchy.",
+          "generated": "it is the coffee, it tastes bitter and hot.",
+          "grounded_ok": false
+        },
+        {
+          "episode_id": "te_0003",
+          "category": "implicit_sensory",
+          "prompt": "i see a bell next to a strawberry . i touch the dry one .",
+          "expected": "it is the bell, it feels dry and hard.",
+          "generated": "it is the bell, it feels dry and hard.",
+          "grounded_ok": true
+        },
+        {
+          "episode_id": "te_0004",
+          "category": "implicit_sensory",
+          "prompt": "i see a mint next to a coin . i tap the crunchy one .",
+          "expected": "it is the coin, it sounds crunchy and loud.",
+          "generated": "it is the coin, it looks white and bright.",
+          "grounded_ok": false
+        },
+        {
+          "episode_id": "te_0005",
+          "category": "implicit_sensory",
+          "prompt": "i see a strawberry next to a apple . i bite the soft one .",
+          "expected": "it is the strawberry, it tastes sweet and wet.",
+          "generated": "it is the apple, it tastes sweet and crunchy.",
+          "grounded_ok": false
+        },
+        {
+          "episode_id": "te_0006",
+          "category": "implicit_sensory",
+          "prompt": "i see a bell next to a lemon . i hold the loud one .",
+          "expected": "it is the bell, it feels dry and hard.",
+          "generated": "it is the bell, it feels dry and hard.",
+          "grounded_ok": true
+        }
+      ]
+    },
+    "text_only_mini_gpt": {
+      "n_episodes": 80,
+      "entity_coref_acc": 0.55,
+      "attr_hit_rate": 0.575,
+      "attr_recall": 0.525,
+      "grounded_sentence_acc": 0.4625,
+      "exact_match_acc": 0.425,
+      "hallucination_rate": 0.3875,
+      "strictly_sequential": false,
+      "total_simultaneous_spikes": 245760,
+      "mean_spikes_per_episode": 0.0,
+      "mean_ops_per_episode": 21315098,
+      "mean_active_neuron_fraction": 1.0,
+      "n_parameters": 83588,
+      "by_category": {
+        "relative_contrast": {
+          "count": 2,
+          "entity_acc": 0.0,
+          "grounded_sentence_acc": 0.0
+        },
+        "implicit_sensory": {
+          "count": 62,
+          "entity_acc": 0.5484,
+          "grounded_sentence_acc": 0.4677
+        },
+        "positional": {
+          "count": 16,
+          "entity_acc": 0.625,
+          "grounded_sentence_acc": 0.5
+        }
+      },
+      "sample_outputs": [
+        {
+          "episode_id": "te_0001_canonical",
+          "category": "relative_contrast",
+          "prompt": "i see a red apple next to hot coffee . i bite the cold one .",
+          "expected": "it is the apple, it tastes sweet and crunchy.",
+          "generated": "it is the fire, it tastes bitter and hot.",
+          "grounded_ok": false
+        },
+        {
+          "episode_id": "te_0002_canonical_rev",
+          "category": "relative_contrast",
+          "prompt": "i see hot coffee next to a red apple . i bite the cold one .",
+          "expected": "it is the apple, it tastes sweet and crunchy.",
+          "generated": "it is the coffee, it tastes bitter and hot.",
+          "grounded_ok": false
+        },
+        {
+          "episode_id": "te_0003",
+          "category": "implicit_sensory",
+          "prompt": "i see a bell next to a strawberry . i touch the dry one .",
+          "expected": "it is the bell, it feels dry and hard.",
+          "generated": "it is the pillow, it feels dry and soft.",
+          "grounded_ok": false
+        },
+        {
+          "episode_id": "te_0004",
+          "category": "implicit_sensory",
+          "prompt": "i see a mint next to a coin . i tap the crunchy one .",
+          "expected": "it is the coin, it sounds crunchy and loud.",
+          "generated": "it is the cactus, it looks green and rough.",
+          "grounded_ok": false
+        },
+        {
+          "episode_id": "te_0005",
+          "category": "implicit_sensory",
+          "prompt": "i see a strawberry next to a apple . i bite the soft one .",
+          "expected": "it is the strawberry, it tastes sweet and wet.",
+          "generated": "it is the strawberry, it tastes sweet and wet.",
+          "grounded_ok": true
+        },
+        {
+          "episode_id": "te_0006",
+          "category": "implicit_sensory",
+          "prompt": "i see a bell next to a lemon . i hold the loud one .",
+          "expected": "it is the bell, it feels dry and hard.",
+          "generated": "it is the lemon, it feels wet and cold.",
+          "grounded_ok": false
+        }
+      ]
+    }
+  },
+  "baseline_training": {
+    "text_only_loss_start": 3.5962,
+    "text_only_loss_end": 0.1064,
+    "multimodal_loss_start": 3.4077,
+    "multimodal_loss_end": 0.1014
+  },
+  "canonical_demo": {
+    "prompt": "I see a red apple next to hot coffee. I bite the cold one.",
+    "scene_entities": [
+      "apple",
+      "coffee"
+    ],
+    "head_attention": {
+      "visual": [
+        0.0,
+        0.0
+      ],
+      "tactile": [
+        0.5081,
+        0.4919
+      ],
+      "taste": [
+        0.0,
+        0.0
+      ],
+      "acoustic": [
+        0.0,
+        0.0
+      ],
+      "position": [
+        0.0,
+        0.0
+      ],
+      "action": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "slot_attention": [
+      1.0,
+      0.0
+    ],
+    "attended_entity": "apple",
+    "thought_attributes": [
+      "sweet",
+      "edible"
+    ],
+    "generated": "it is the apple, it tastes sweet and edible.",
+    "total_spikes": 4141,
+    "simultaneous_count": 0,
+    "active_neuron_fraction": 0.158
+  },
+  "continual_learning": {
+    "novel_concepts": [
+      "orange",
+      "soup",
+      "glass"
+    ],
+    "neurogenesis_gpt": {
+      "old_unseen_pair_entity_acc": 0.9125,
+      "old_unseen_pair_grounded_acc": 0.675,
+      "novel_reasoning_entity_acc": 0.9583,
+      "novel_reasoning_grounded_acc": 0.375,
+      "novel_samples": [
+        {
+          "episode_id": "nov_0001",
+          "category": "novel_continual",
+          "prompt": "i see a soup next to a ice . i taste the hot one .",
+          "expected": "it is the soup, it tastes savory and salty.",
+          "generated": "it is the soup, it tastes edible and bitter.",
+          "attended_entity": "soup",
+          "slot_attention": [
+            1.0,
+            0.0
+          ],
+          "head_attention": {
+            "visual": [
+              0.0,
+              0.0
+            ],
+            "tactile": [
+              0.5106,
+              0.4894
+            ],
+            "taste": [
+              0.0,
+              0.0
+            ],
+            "acoustic": [
+              0.0,
+              0.0
+            ],
+            "position": [
+              0.0,
+              0.0
+            ],
+            "action": [
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "thought_attributes": [
+            "edible",
+            "bitter"
+          ],
+          "spikes": 5930,
+          "simultaneous_count": 0,
+          "grounded_ok": false
+        },
+        {
+          "episode_id": "nov_0002",
+          "category": "novel_continual",
+          "prompt": "i see a ice next to a soup . i taste the hot one .",
+          "expected": "it is the soup, it tastes savory and salty.",
+          "generated": "it is the soup, it tastes edible and bitter.",
+          "attended_entity": "soup",
+          "slot_attention": [
+            0.0,
+            1.0
+          ],
+          "head_attention": {
+            "visual": [
+              0.0,
+              0.0
+            ],
+            "tactile": [
+              0.4884,
+              0.5116
+            ],
+            "taste": [
+              0.0,
+              0.0
+            ],
+            "acoustic": [
+              0.0,
+              0.0
+            ],
+            "position": [
+              0.0,
+              0.0
+            ],
+            "action": [
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "thought_attributes": [
+            "edible",
+            "bitter"
+          ],
+          "spikes": 5930,
+          "simultaneous_count": 0,
+          "grounded_ok": false
+        },
+        {
+          "episode_id": "nov_0003",
+          "category": "novel_continual",
+          "prompt": "i see a soup next to a pretzel . i taste the wet one .",
+          "expected": "it is the soup, it tastes savory and salty.",
+          "generated": "it is the soup, it tastes edible and bitter.",
+          "attended_entity": "soup",
+          "slot_attention": [
+            1.0,
+            0.0
+          ],
+          "head_attention": {
+            "visual": [
+              0.0,
+              0.0
+            ],
+            "tactile": [
+              0.5106,
+              0.4894
+            ],
+            "taste": [
+              0.0,
+              0.0
+            ],
+            "acoustic": [
+              0.0,
+              0.0
+            ],
+            "position": [
+              0.0,
+              0.0
+            ],
+            "action": [
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "thought_attributes": [
+            "edible",
+            "bitter"
+          ],
+          "spikes": 7787,
+          "simultaneous_count": 0,
+          "grounded_ok": false
+        },
+        {
+          "episode_id": "nov_0004",
+          "category": "novel_continual",
+          "prompt": "i see a soup next to a coffee . i taste the salty one .",
+          "expected": "it is the soup, it tastes savory and salty.",
+          "generated": "it is the coffee, it tastes edible and bitter.",
+          "attended_entity": "coffee",
+          "slot_attention": [
+            0.3324,
+            0.6676
+          ],
+          "head_attention": {
+            "visual": [
+              0.0,
+              0.0
+            ],
+            "tactile": [
+              0.0,
+              0.0
+            ],
+            "taste": [
+              0.4999,
+              0.5001
+            ],
+            "acoustic": [
+              0.0,
+              0.0
+            ],
+            "position": [
+              0.0,
+              0.0
+            ],
+            "action": [
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "thought_attributes": [
+            "edible",
+            "bitter"
+          ],
+          "spikes": 6999,
+          "simultaneous_count": 0,
+          "grounded_ok": false
+        }
+      ],
+      "exposures_per_concept": 6,
+      "transformer_retraining_steps": 0
+    },
+    "multimodal_mini_gpt": {
+      "old_unseen_pair_entity_acc": 0.0,
+      "old_unseen_pair_grounded_acc": 0.0,
+      "novel_reasoning_entity_acc": 0.7778,
+      "novel_reasoning_grounded_acc": 0.7222,
+      "finetune_epochs": 35
+    },
+    "text_only_mini_gpt": {
+      "old_unseen_pair_entity_acc": 0.0,
+      "old_unseen_pair_grounded_acc": 0.0,
+      "novel_reasoning_entity_acc": 0.5,
+      "novel_reasoning_grounded_acc": 0.3889,
+      "finetune_epochs": 35
+    }
+  }
+}

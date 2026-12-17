@@ -23,6 +23,7 @@ from pydantic import BaseModel, Field
 
 from neurogenesis.brain.connectome import DEVELOPMENTAL_STAGES, NeuroGenesisBrain
 from neurogenesis.engine.encoders import SOUND_DIMS, TASTE_DIMS, TOUCH_DIMS
+from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
 from neurogenesis.world.sensory_world import (
     ALL_CONCEPTS,
     ATTRIBUTE_WORDS,
@@ -74,13 +75,24 @@ class LesionRequest(BaseModel):
     seed: int = 42
 
 
+class GptThinkRequest(BaseModel):
+    prompt: str = Field(..., min_length=2, max_length=300)
+    max_gen_tokens: int = Field(13, ge=4, le=14)
+
+
+class GptTeachRequest(BaseModel):
+    word: str = Field(..., min_length=1, max_length=28)
+    n_exposures: int = Field(6, ge=1, le=15)
+    run_sleep: bool = False
+
+
 # ---------------------------------------------------------------------------
 # Stateful Runtime Manager
 # ---------------------------------------------------------------------------
 
 
 class BrainStudioRuntime:
-    """Manages loaded developmental stage checkpoints, live working brain, and world."""
+    """Manages loaded developmental stage checkpoints, live working brain, Spiking GPT, and world."""
 
     def __init__(self, checkpoint_dir: Path, results_dir: Path):
         self.checkpoint_dir = checkpoint_dir
@@ -90,10 +102,13 @@ class BrainStudioRuntime:
         self.active_stage: int = 6
         self.lesion_fraction: float = 0.0
         self.lesioned_indices: List[int] = []
+        self._base_gpt: Optional[SpikingCorticalTransformer] = None
+        self.gpt: Optional[SpikingCorticalTransformer] = None
 
         self._load_checkpoints()
         self.brain: NeuroGenesisBrain = self._clone_stage(self.active_stage)
         self._neuron_meta: List[Tuple[str, str, bool]] = self._build_neuron_meta()
+        self._load_gpt_checkpoint()
 
     def _load_checkpoints(self) -> None:
         for sid in range(1, 7):
@@ -324,6 +339,104 @@ class BrainStudioRuntime:
             "events": events,
         }
 
+    # ---------------- Spiking Cortical Transformer (NeuroGenesis-GPT) ----------------
+    def _load_gpt_checkpoint(self) -> None:
+        gpt_ckpt = self.checkpoint_dir / "gpt_latest.npz"
+        if gpt_ckpt.exists():
+            try:
+                self._base_gpt = SpikingCorticalTransformer.load_checkpoint(gpt_ckpt)
+                self.gpt = copy.deepcopy(self._base_gpt)
+            except Exception:
+                self._base_gpt = None
+                self.gpt = None
+
+    def _ensure_gpt(self) -> SpikingCorticalTransformer:
+        if self.gpt is None:
+            self._load_gpt_checkpoint()
+        if self.gpt is None:
+            raise HTTPException(
+                status_code=503,
+                detail="NeuroGenesis-GPT checkpoint not found. Run `python -m neurogenesis gpt-train` first.",
+            )
+        return self.gpt
+
+    def gpt_info_payload(self) -> Dict[str, Any]:
+        if self.gpt is None:
+            self._load_gpt_checkpoint()
+        if self.gpt is None:
+            return {"available": False}
+        g = self.gpt
+        return {
+            "available": True,
+            "total_neurons": g.total_neurons,
+            "sensory_neurons": g.sensory_brain.net.n_neurons,
+            "transformer_cortex_neurons": g.cortex.n_neurons,
+            "total_synapses": g.total_synapses,
+            "attention_heads": 6,
+            "working_memory_slots": 4,
+            "stage": g.stage,
+            "sleep_cycles": g.sleep_cycles,
+            "vocab_size": len(g.vocab),
+            "known_nouns": sorted(g.sensory_brain.noun_word_to_slot.keys()),
+            "dales_law_verified": bool(g.cortex.verify_dales_law()),
+        }
+
+    def gpt_think_payload(self, req: GptThinkRequest) -> Dict[str, Any]:
+        g = self._ensure_gpt()
+        res = g.think_and_generate(req.prompt, max_gen_tokens=req.max_gen_tokens)
+        return {
+            "prompt": res.prompt,
+            "developmental_stage": res.developmental_stage,
+            "wm_slots": [
+                {
+                    "slot_idx": s.slot_idx,
+                    "entity_name": s.entity_name,
+                    "noun_slot": s.noun_slot,
+                    "imagined_image": np.round(s.imagined_image, 3).tolist() if s.imagined_image is not None else None,
+                    "imagined_touch": [round(float(x), 3) for x in s.imagined_touch] if s.imagined_touch is not None else None,
+                    "imagined_taste": [round(float(x), 3) for x in s.imagined_taste] if s.imagined_taste is not None else None,
+                    "imagined_sound": [round(float(x), 3) for x in s.imagined_sound] if s.imagined_sound is not None else None,
+                    "encoding_spikes": int(s.encoding_spikes),
+                }
+                for s in res.wm_slots
+            ],
+            "head_attention": res.head_attention,
+            "slot_attention": res.slot_attention,
+            "attended_slot": res.attended_slot,
+            "attended_entity": res.attended_entity,
+            "action_mode": res.action_mode,
+            "thought_attributes": res.thought_attributes,
+            "generated_tokens": res.generated_tokens,
+            "generated_text": res.generated_text,
+            "thought_image": np.round(res.thought_image, 3).tolist() if res.thought_image is not None else None,
+            "thought_touch": [round(float(x), 3) for x in res.thought_touch] if res.thought_touch is not None else None,
+            "thought_taste": [round(float(x), 3) for x in res.thought_taste] if res.thought_taste is not None else None,
+            "thought_sound": [round(float(x), 3) for x in res.thought_sound] if res.thought_sound is not None else None,
+            "total_spikes": res.total_spikes,
+            "simultaneous_count": res.simultaneous_count,
+            "strictly_sequential": res.strictly_sequential,
+            "active_neuron_count": res.active_neuron_count,
+            "total_neurons": res.total_neurons,
+            "active_neuron_fraction": res.active_neuron_fraction,
+            "synaptic_ops": res.synaptic_ops,
+            "attention_trace": res.attention_trace,
+            "generation_steps": res.generation_steps,
+        }
+
+    def gpt_teach_payload(self, req: GptTeachRequest) -> Dict[str, Any]:
+        g = self._ensure_gpt()
+        info = g.teach_concept_online(
+            word=req.word,
+            n_exposures=req.n_exposures,
+            run_sleep=req.run_sleep,
+        )
+        return {"teach": info, "gpt_info": self.gpt_info_payload()}
+
+    def gpt_reset_payload(self) -> Dict[str, Any]:
+        if self._base_gpt is not None:
+            self.gpt = copy.deepcopy(self._base_gpt)
+        return self.gpt_info_payload()
+
 
 # ---------------------------------------------------------------------------
 # FastAPI Application Factory
@@ -453,6 +566,37 @@ def create_app(
     @app.post("/api/reset")
     def reset() -> Dict[str, Any]:
         return runtime.reset_active_stage()
+
+    # ---------------- NeuroGenesis-GPT Endpoints ----------------
+    @app.get("/api/gpt/info")
+    def gpt_info() -> Dict[str, Any]:
+        return runtime.gpt_info_payload()
+
+    @app.post("/api/gpt/think")
+    def gpt_think(req: GptThinkRequest) -> Dict[str, Any]:
+        return runtime.gpt_think_payload(req)
+
+    @app.post("/api/gpt/teach")
+    def gpt_teach(req: GptTeachRequest) -> Dict[str, Any]:
+        return runtime.gpt_teach_payload(req)
+
+    @app.post("/api/gpt/reset")
+    def gpt_reset() -> Dict[str, Any]:
+        return runtime.gpt_reset_payload()
+
+    @app.get("/api/gpt/benchmarks")
+    def gpt_benchmarks() -> Any:
+        rep_file = runtime.results_dir / "gpt_benchmark_report.json"
+        if not rep_file.exists():
+            return JSONResponse({"available": False, "detail": "Run `python -m neurogenesis gpt-benchmark` first."})
+        return JSONResponse({"available": True, "report": json.loads(rep_file.read_text())})
+
+    @app.get("/api/gpt/benchmarks/figure")
+    def gpt_benchmark_figure() -> FileResponse:
+        fig_file = runtime.results_dir / "gpt_benchmarks.png"
+        if not fig_file.exists():
+            raise HTTPException(status_code=404, detail="GPT benchmark figure not generated yet.")
+        return FileResponse(fig_file, media_type="image/png")
 
     if web_path.exists():
         app.mount("/static", StaticFiles(directory=str(web_path)), name="static")
