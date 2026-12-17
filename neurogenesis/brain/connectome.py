@@ -1,0 +1,1204 @@
+"""
+NeuroGenesis 6-Region Developmental Spiking Brain Connectome.
+
+Anatomically inspired multi-region cortical architecture built exclusively on our
+strictly asynchronous, one-neuron-at-a-time continuous-time event-driven engine:
+
+  Sensory Input Receptors (304 neurons):
+    - vis_in   (96) : Retina + LGN Color-Opponent + V1 Gabor Oriented Edges
+    - touch_in (48) : Somatosensory Mechanoreceptors & Thermoreceptors (8D x 6)
+    - taste_in (60) : Gustatory Chemoreceptors + Olfactory Bulb + Valence (10D x 6)
+    - sound_in (36) : Cochlear Acoustic Receptors (6D x 6)
+    - noun_in  (36) : Spoken Object Noun Input (24 core nouns + 12 neurogenesis slots)
+    - attr_in  (28) : Spoken Sensory Attribute Input (28 grounded adjectives)
+
+  Cortical Processing Regions (628 neurons: 568 Excitatory Pyramidal + 60 GABAergic Interneurons):
+    1. Visual Cortex (V_IT: 120 E + 12 graded fast-spiking I)
+    2. Somatosensory Cortex (S1_TOUCH: 80 E + 8 graded fast-spiking I)
+    3. Gustatory & Olfactory Cortex (GC_TASTE: 80 E + 8 graded fast-spiking I)
+    4. Auditory Cortex (A1_SOUND: 64 E + 6 graded fast-spiking I)
+    5. Multimodal Association Hub / ATL-Hippocampus (MAC_HUB: 160 E + 16 graded fast-spiking I)
+    6. Dual-Stream Language Cortex (Wernicke/Broca):
+         - LANG_NOUN (36 E + 6 strict WTA I) : Object naming & hub comprehension
+         - LANG_ATTR (28 E + 4 multi-label I): Sensory adjectives & compositional grounding
+
+  Biological Mechanisms Implemented (Zero Global Backpropagation):
+    - Strictly sequential continuous-time event-driven ALIF spiking (1 event popped at a time)
+    - Strict Dale's Law E/I separation + 3-tier graded PV/chandelier lateral inhibition (k-WTA)
+    - Neonatal silent-synapse initialization (Kerchner & Nicoll 2008)
+    - Coincidence-gated multimodal assembly recruitment in MAC_HUB
+    - Developmental critical periods (Sight -> Touch -> Taste -> Sound -> Words -> Sleep)
+    - Hasselmo (1999) cholinergic encoding-vs-retrieval presynaptic gating
+    - Hickok & Poeppel (2007) Dual-Stream speech production vs comprehension gating
+    - Local causal STDP & hippocampal symmetric coincidence STDP (Mishra et al. 2016)
+    - Turrigiano homeostatic synaptic scaling & critical-period intrinsic plasticity
+    - Tononi & Cirelli (SHY) NREM hippocampal sleep replay & synaptic downscaling
+    - Online few-shot adult hippocampal neurogenesis for learning brand-new concepts live
+"""
+
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Sequence, Tuple
+
+import numpy as np
+
+from neurogenesis.engine.encoders import (
+    SOUND_DIMS,
+    TASTE_DIMS,
+    TOUCH_DIMS,
+    PopulationEncoder,
+    VisualRetinaEncoder,
+    encode_to_asynchronous_spikes,
+)
+from neurogenesis.engine.network import EventDrivenSpikingNetwork, SimulationResult
+from neurogenesis.world.sensory_world import (
+    ATTRIBUTE_WORDS,
+    CORE_CONCEPTS,
+    SensorySample,
+)
+
+
+@dataclass(frozen=True)
+class DevelopmentalStage:
+    stage_id: int
+    name: str
+    age_label: str
+    description: str
+    active_modalities: Tuple[str, ...]
+    plastic_tracts: Dict[str, float]
+
+
+DEVELOPMENTAL_STAGES: Tuple[DevelopmentalStage, ...] = (
+    DevelopmentalStage(
+        stage_id=1,
+        name="Sight Awakening",
+        age_label="0-3 Months (Visual Critical Period)",
+        description="Retinal & V1->IT visual cortex self-organizes object shapes, colors, and textures purely from sight without touch, taste, sound, or words.",
+        active_modalities=("vision",),
+        plastic_tracts={"vis_in->V_IT": 0.095},
+    ),
+    DevelopmentalStage(
+        stage_id=2,
+        name="Touch & Visuo-Tactile Binding",
+        age_label="3-6 Months (Somatosensory Integration)",
+        description="Somatosensory cortex S1 matures as the infant grasps objects; coincidence detection in MAC_HUB binds sight and touch into grounded multimodal concepts.",
+        active_modalities=("vision", "touch"),
+        plastic_tracts={
+            "vis_in->V_IT": 0.005,
+            "touch_in->S1_TOUCH": 0.095,
+            "V_IT->MAC_HUB": 0.16,
+            "S1_TOUCH->MAC_HUB": 0.16,
+            "MAC_HUB->V_IT": 0.18,
+            "MAC_HUB->S1_TOUCH": 0.18,
+            "MAC_HUB->MAC_HUB": 0.08,
+            "V_IT->S1_TOUCH": 0.14,
+            "S1_TOUCH->V_IT": 0.14,
+        },
+    ),
+    DevelopmentalStage(
+        stage_id=3,
+        name="Taste, Smell & Oral Grounding",
+        age_label="6-10 Months (Gustatory-Olfactory Grounding)",
+        description="Gustatory & olfactory cortex GC develops during oral exploration, binding sweet/sour/salty/bitter/spicy flavor and edibility/hazard valence onto visuo-tactile objects.",
+        active_modalities=("vision", "touch", "taste"),
+        plastic_tracts={
+            "taste_in->GC_TASTE": 0.095,
+            "GC_TASTE->MAC_HUB": 0.18,
+            "MAC_HUB->GC_TASTE": 0.20,
+            "MAC_HUB->MAC_HUB": 0.03,
+            "V_IT->GC_TASTE": 0.15,
+            "GC_TASTE->V_IT": 0.15,
+            "S1_TOUCH->GC_TASTE": 0.15,
+            "GC_TASTE->S1_TOUCH": 0.15,
+        },
+    ),
+    DevelopmentalStage(
+        stage_id=4,
+        name="Auditory & Acoustic Grounding",
+        age_label="10-14 Months (Acoustic World Integration)",
+        description="Auditory cortex A1 binds environmental acoustics (crunch, splash, crackle, harmonic ring, silence) onto mature multimodal sensorimotor concepts.",
+        active_modalities=("vision", "touch", "taste", "sound"),
+        plastic_tracts={
+            "sound_in->A1_SOUND": 0.095,
+            "A1_SOUND->MAC_HUB": 0.18,
+            "MAC_HUB->A1_SOUND": 0.20,
+            "V_IT->A1_SOUND": 0.14,
+            "A1_SOUND->V_IT": 0.14,
+            "S1_TOUCH->A1_SOUND": 0.14,
+            "A1_SOUND->S1_TOUCH": 0.14,
+            "MAC_HUB->MAC_HUB": 0.02,
+        },
+    ),
+    DevelopmentalStage(
+        stage_id=5,
+        name="Language & Grounded Words",
+        age_label="14-24+ Months (Lexical-Semantic Explosion)",
+        description="Spoken object nouns bind to MAC_HUB engrams while sensory adjectives bind to primary sensory cortices, enabling naming, word-to-imagery simulation, and novel phrase composition.",
+        active_modalities=("vision", "touch", "taste", "sound", "language"),
+        plastic_tracts={
+            "MAC_HUB->LANG_NOUN": 0.22,
+            "LANG_NOUN->MAC_HUB": 0.26,
+            "V_IT->LANG_NOUN": 0.18,
+            "S1_TOUCH->LANG_NOUN": 0.16,
+            "GC_TASTE->LANG_NOUN": 0.16,
+            "A1_SOUND->LANG_NOUN": 0.14,
+            "LANG_NOUN->V_IT": 0.16,
+            "LANG_NOUN->S1_TOUCH": 0.16,
+            "LANG_NOUN->GC_TASTE": 0.16,
+            "LANG_NOUN->A1_SOUND": 0.16,
+            "MAC_HUB->LANG_ATTR": 0.16,
+            "LANG_ATTR->MAC_HUB": 0.16,
+            "V_IT->LANG_ATTR": 0.18,
+            "LANG_ATTR->V_IT": 0.20,
+            "S1_TOUCH->LANG_ATTR": 0.18,
+            "LANG_ATTR->S1_TOUCH": 0.20,
+            "GC_TASTE->LANG_ATTR": 0.18,
+            "LANG_ATTR->GC_TASTE": 0.20,
+            "A1_SOUND->LANG_ATTR": 0.18,
+            "LANG_ATTR->A1_SOUND": 0.20,
+        },
+    ),
+    DevelopmentalStage(
+        stage_id=6,
+        name="Sleep Replay & Consolidation",
+        age_label="NREM Slow-Wave Consolidation",
+        description="Offline hippocampal replay reactivates stored multimodal episodes while Tononi-Cirelli synaptic downscaling (SHY) prunes cross-talk noise and stabilizes long-term engrams.",
+        active_modalities=(),
+        plastic_tracts={
+            "MAC_HUB->MAC_HUB": 0.03,
+            "MAC_HUB->V_IT": 0.03,
+            "MAC_HUB->S1_TOUCH": 0.03,
+            "MAC_HUB->GC_TASTE": 0.03,
+            "MAC_HUB->A1_SOUND": 0.03,
+            "MAC_HUB->LANG_NOUN": 0.04,
+            "LANG_NOUN->MAC_HUB": 0.04,
+            "V_IT->LANG_NOUN": 0.03,
+            "GC_TASTE->MAC_HUB": 0.025,
+            "A1_SOUND->MAC_HUB": 0.025,
+        },
+    ),
+)
+
+
+@dataclass
+class BrainPerception:
+    """Decoded multimodal perception and top-down mental imagery from a single spike cascade."""
+    sim: SimulationResult
+    stage_id: int
+    input_modalities: List[str]
+    imagined_image: Optional[np.ndarray]        # (24, 24, 3) float32 in [0, 1]
+    imagined_touch: Optional[np.ndarray]        # (8,) float32 in [0, 1]
+    imagined_taste: Optional[np.ndarray]        # (10,) float32 in [0, 1]
+    imagined_sound: Optional[np.ndarray]        # (6,) float32 in [0, 1]
+    predicted_nouns: List[Tuple[str, float]]
+    predicted_attributes: List[Tuple[str, float]]
+    region_spike_counts: Dict[str, int]
+    region_first_spike_ms: Dict[str, Optional[float]]
+    region_active_fractions: Dict[str, float]
+    activities: Dict[str, np.ndarray]
+
+
+class NeuroGenesisBrain:
+    """Full 6-region human-inspired developmental spiking brain model."""
+
+    N_VIS_IN = 96
+    N_TOUCH_IN = 48
+    N_TASTE_IN = 60
+    N_SOUND_IN = 36
+    N_NOUN_SLOTS = 36   # 24 core nouns + 12 spare neurogenesis slots [24..35]
+    N_ATTR_SLOTS = 28   # 28 grounded sensory attributes
+
+    N_V_IT = 120
+    N_S1 = 80
+    N_GC = 80
+    N_A1 = 64
+    N_MAC = 160
+
+    NOVEL_NOUN_OFFSET = 24
+
+    def __init__(self, seed: int = 42):
+        self.seed = seed
+        self.rng = np.random.default_rng(seed)
+
+        # Sensory encoders
+        self.vis_encoder = VisualRetinaEncoder()
+        self.touch_encoder = PopulationEncoder(len(TOUCH_DIMS), bins_per_dim=6, sigma=0.21)
+        self.taste_encoder = PopulationEncoder(len(TASTE_DIMS), bins_per_dim=6, sigma=0.21)
+        self.sound_encoder = PopulationEncoder(len(SOUND_DIMS), bins_per_dim=6, sigma=0.21)
+
+        # Dual-stream lexical vocabulary tables
+        self.noun_slot_to_word: List[Optional[str]] = [None] * self.N_NOUN_SLOTS
+        self.noun_word_to_slot: Dict[str, int] = {}
+        for idx, word in enumerate(CORE_CONCEPTS):
+            self.noun_slot_to_word[idx] = word
+            self.noun_word_to_slot[word] = idx
+
+        self.attr_slot_to_word: List[str] = list(ATTRIBUTE_WORDS)
+        self.attr_word_to_slot: Dict[str, int] = {w: i for i, w in enumerate(ATTRIBUTE_WORDS)}
+
+        # Developmental state tracking
+        self.current_stage: int = 0
+        self.total_experiences: int = 0
+        self.sleep_cycles_completed: int = 0
+        self.stage_history: List[Dict[str, Any]] = []
+
+        # Local Hebbian top-down generative fields (predictive-coding imagery feedback, zero backprop)
+        self.gen_vis = np.full((self.N_V_IT, 24, 24, 3), 0.10, dtype=np.float32)
+        self.gen_vis_count = np.zeros(self.N_V_IT, dtype=np.float32)
+
+        self.gen_touch = np.full((self.N_S1, len(TOUCH_DIMS)), 0.5, dtype=np.float32)
+        self.gen_touch_count = np.zeros(self.N_S1, dtype=np.float32)
+
+        self.gen_taste = np.full((self.N_GC, len(TASTE_DIMS)), 0.2, dtype=np.float32)
+        self.gen_taste_count = np.zeros(self.N_GC, dtype=np.float32)
+
+        self.gen_sound = np.full((self.N_A1, len(SOUND_DIMS)), 0.3, dtype=np.float32)
+        self.gen_sound_count = np.zeros(self.N_A1, dtype=np.float32)
+
+        # Hippocampal episodic replay buffer
+        self.episodic_buffer: List[Dict[str, Any]] = []
+        self.max_episodic_buffer: int = 96
+
+        # Build connectome
+        self.net = self._build_connectome(seed)
+
+    @property
+    def all_known_words(self) -> Dict[str, Tuple[str, int]]:
+        out: Dict[str, Tuple[str, int]] = {}
+        for w, s in self.noun_word_to_slot.items():
+            out[w] = ("noun", s)
+        for w, s in self.attr_word_to_slot.items():
+            out[w] = ("attr", s)
+        return out
+
+    def _build_connectome(self, seed: int) -> EventDrivenSpikingNetwork:
+        net = EventDrivenSpikingNetwork(seed=seed)
+        init_rng = np.random.default_rng(seed + 777)
+
+        def silent_synapse_matrix(
+            n_pre: int,
+            n_post: int,
+            active_frac: float,
+            active_range: Tuple[float, float],
+            silent_val: float = 0.001,
+        ) -> np.ndarray:
+            """Biological neonatal silent-synapse initialization (Kerchner & Nicoll 2008)."""
+            mat = np.full((n_pre, n_post), silent_val, dtype=np.float32)
+            k_active = max(2, int(round(n_pre * active_frac)))
+            for j in range(n_post):
+                chosen = init_rng.choice(n_pre, size=min(k_active, n_pre), replace=False)
+                mat[chosen, j] = init_rng.uniform(active_range[0], active_range[1], size=len(chosen)).astype(np.float32)
+            return mat
+
+        # --- 1. Sensory Input Populations (304 neurons) ---
+        net.add_population("vis_in", "retina", self.N_VIS_IN, is_input=True, tau_m=10.0, theta_base=1.0, tau_ref=3.0, theta_adapt_inc=0.0, heterogeneity=0.0)
+        net.add_population("touch_in", "touch_in", self.N_TOUCH_IN, is_input=True, tau_m=10.0, theta_base=1.0, tau_ref=3.0, theta_adapt_inc=0.0, heterogeneity=0.0)
+        net.add_population("taste_in", "taste_in", self.N_TASTE_IN, is_input=True, tau_m=10.0, theta_base=1.0, tau_ref=3.0, theta_adapt_inc=0.0, heterogeneity=0.0)
+        net.add_population("sound_in", "sound_in", self.N_SOUND_IN, is_input=True, tau_m=10.0, theta_base=1.0, tau_ref=3.0, theta_adapt_inc=0.0, heterogeneity=0.0)
+        net.add_population("noun_in", "language_in", self.N_NOUN_SLOTS, is_input=True, tau_m=10.0, theta_base=1.0, tau_ref=2.2, theta_adapt_inc=0.0, heterogeneity=0.0)
+        net.add_population("attr_in", "language_in", self.N_ATTR_SLOTS, is_input=True, tau_m=10.0, theta_base=1.0, tau_ref=2.2, theta_adapt_inc=0.0, heterogeneity=0.0)
+
+        # --- 2. Cortical Excitatory Pyramidal + Fast-Spiking Graded Inhibitory Microcircuits ---
+        # Fast-AHP gamma recovery (tau_theta ~ 9.5ms << 28ms volley period) lets the exact same
+        # selective ~5-neuron SDR assembly phase-lock cleanly across gamma cycles without bystander turnover!
+        net.add_population("V_IT", "visual", self.N_V_IT, tau_m=15.0, tau_theta=9.5, tau_ref=7.0, theta_base=1.00, theta_adapt_inc=0.95, target_rate=0.095, heterogeneity=0.04)
+        net.add_population("V_IT_inh", "visual", 12, is_inhibitory=True, tau_m=14.0, tau_theta=10.0, tau_ref=6.0, theta_base=0.90, theta_adapt_inc=0.10, heterogeneity=0.0)
+
+        net.add_population("S1_TOUCH", "touch", self.N_S1, tau_m=15.0, tau_theta=9.5, tau_ref=7.0, theta_base=1.00, theta_adapt_inc=0.95, target_rate=0.135, heterogeneity=0.04)
+        net.add_population("S1_inh", "touch", 8, is_inhibitory=True, tau_m=14.0, tau_theta=10.0, tau_ref=6.0, theta_base=0.90, theta_adapt_inc=0.10, heterogeneity=0.0)
+
+        net.add_population("GC_TASTE", "taste", self.N_GC, tau_m=15.0, tau_theta=9.5, tau_ref=7.0, theta_base=1.00, theta_adapt_inc=0.95, target_rate=0.135, heterogeneity=0.04)
+        net.add_population("GC_inh", "taste", 8, is_inhibitory=True, tau_m=14.0, tau_theta=10.0, tau_ref=6.0, theta_base=0.90, theta_adapt_inc=0.10, heterogeneity=0.0)
+
+        net.add_population("A1_SOUND", "sound", self.N_A1, tau_m=15.0, tau_theta=9.5, tau_ref=7.0, theta_base=1.00, theta_adapt_inc=0.95, target_rate=0.165, heterogeneity=0.04)
+        net.add_population("A1_inh", "sound", 6, is_inhibitory=True, tau_m=14.0, tau_theta=10.0, tau_ref=6.0, theta_base=0.90, theta_adapt_inc=0.10, heterogeneity=0.0)
+
+        # Multimodal Association Hub (MAC_HUB: 160 E + 16 I -> 24*5 = 120 + 40 neurogenesis reserve!)
+        net.add_population("MAC_HUB", "association", self.N_MAC, tau_m=16.0, tau_theta=9.5, tau_ref=7.0, theta_base=1.00, theta_adapt_inc=0.95, target_rate=0.080, heterogeneity=0.04)
+        net.add_population("MAC_inh", "association", 16, is_inhibitory=True, tau_m=14.0, tau_theta=10.0, tau_ref=6.0, theta_base=0.90, theta_adapt_inc=0.10, heterogeneity=0.0)
+
+        # Dual-Stream Language Cortex (LANG_NOUN + LANG_ATTR)
+        net.add_population("LANG_NOUN", "language", self.N_NOUN_SLOTS, tau_m=13.5, tau_theta=10.0, tau_ref=2.8, theta_base=1.55, theta_adapt_inc=0.45, target_rate=0.0, heterogeneity=0.004)
+        net.add_population("LANG_noun_inh", "language", 6, is_inhibitory=True, tau_m=5.5, tau_theta=8.0, tau_ref=2.2, theta_base=0.52, theta_adapt_inc=0.08, heterogeneity=0.0)
+
+        net.add_population("LANG_ATTR", "language", self.N_ATTR_SLOTS, tau_m=14.0, tau_theta=10.0, tau_ref=3.0, theta_base=1.22, theta_adapt_inc=0.45, target_rate=0.0, heterogeneity=0.004)
+        net.add_population("LANG_attr_inh", "language", 4, is_inhibitory=True, tau_m=6.0, tau_theta=8.0, tau_ref=2.2, theta_base=1.45, theta_adapt_inc=0.12, heterogeneity=0.0)
+
+        # --- 3. Graded 3-Tier Fast-Spiking Inhibitory Microcircuits (Exact k~5 SDR k-WTA!) ---
+        def add_graded_ei(exc_name: str, inh_name: str, n_exc: int, n_inh: int, e_gain: float = 0.28) -> None:
+            e2i = np.full((n_exc, n_inh), e_gain, dtype=np.float32)
+            i2e = np.zeros((n_inh, n_exc), dtype=np.float32)
+            t1 = max(1, n_inh // 3)
+            t2 = max(t1 + 1, (2 * n_inh) // 3)
+            n1 = max(1, t1)
+            n2 = max(1, t2 - t1)
+            n3 = max(1, n_inh - t2)
+            i2e[:t1, :] = -0.35 / n1
+            i2e[t1:t2, :] = -1.00 / n2
+            i2e[t2:, :] = -3.20 / n3
+            net.add_projection(f"{exc_name}->{inh_name}", exc_name, inh_name, weights_matrix=e2i, w_min=0.0, w_max=1.0, delay_range=(0.06, 0.13))
+            net.add_projection(f"{inh_name}->{exc_name}", inh_name, exc_name, weights_matrix=i2e, w_min=-4.0, w_max=0.0, delay_range=(0.06, 0.13))
+
+        add_graded_ei("V_IT", "V_IT_inh", self.N_V_IT, 12, e_gain=0.28)
+        add_graded_ei("S1_TOUCH", "S1_inh", self.N_S1, 8, e_gain=0.28)
+        add_graded_ei("GC_TASTE", "GC_inh", self.N_GC, 8, e_gain=0.28)
+        add_graded_ei("A1_SOUND", "A1_inh", self.N_A1, 6, e_gain=0.29)
+        add_graded_ei("MAC_HUB", "MAC_inh", self.N_MAC, 16, e_gain=0.28)
+
+        # Crisp 1-winner WTA among object nouns & gentle multi-label competition among attributes
+        net.add_projection("LANG_NOUN->LANG_noun_inh", "LANG_NOUN", "LANG_noun_inh", connectivity=1.0, w_init_range=(0.76, 0.80), w_min=0.0, w_max=1.0, delay_range=(0.05, 0.11))
+        net.add_projection("LANG_noun_inh->LANG_NOUN", "LANG_noun_inh", "LANG_NOUN", connectivity=1.0, w_init_range=(-0.62, -0.58), w_min=-1.2, w_max=0.0, delay_range=(0.05, 0.11))
+
+        net.add_projection("LANG_ATTR->LANG_attr_inh", "LANG_ATTR", "LANG_attr_inh", connectivity=1.0, w_init_range=(0.24, 0.28), w_min=0.0, w_max=1.0, delay_range=(0.12, 0.22))
+        net.add_projection("LANG_attr_inh->LANG_ATTR", "LANG_attr_inh", "LANG_ATTR", connectivity=1.0, w_init_range=(-0.18, -0.15), w_min=-1.0, w_max=0.0, delay_range=(0.12, 0.22))
+
+        # --- 4. Feedforward Sensory Input -> Primary Cortical Maps (Calibrated Full-Feature Integration) ---
+        net.add_projection(
+            "vis_in->V_IT", "vis_in", "V_IT",
+            weights_matrix=silent_synapse_matrix(self.N_VIS_IN, self.N_V_IT, 0.35, (0.04, 0.12)),
+            w_min=0.0, w_max=0.35, delay_range=(1.0, 2.2), symmetric_stdp=False, target_weight_sum=3.20,
+        )
+        net.add_projection(
+            "touch_in->S1_TOUCH", "touch_in", "S1_TOUCH",
+            weights_matrix=silent_synapse_matrix(self.N_TOUCH_IN, self.N_S1, 0.35, (0.06, 0.18)),
+            w_min=0.0, w_max=0.42, delay_range=(1.0, 2.2), symmetric_stdp=False, target_weight_sum=3.05,
+        )
+        net.add_projection(
+            "taste_in->GC_TASTE", "taste_in", "GC_TASTE",
+            weights_matrix=silent_synapse_matrix(self.N_TASTE_IN, self.N_GC, 0.35, (0.06, 0.16)),
+            w_min=0.0, w_max=0.40, delay_range=(1.0, 2.2), symmetric_stdp=False, target_weight_sum=3.15,
+        )
+        net.add_projection(
+            "sound_in->A1_SOUND", "sound_in", "A1_SOUND",
+            weights_matrix=silent_synapse_matrix(self.N_SOUND_IN, self.N_A1, 0.40, (0.08, 0.22)),
+            w_min=0.0, w_max=0.48, delay_range=(1.0, 2.2), symmetric_stdp=False, target_weight_sum=2.95,
+        )
+        net.add_projection("noun_in->LANG_NOUN", "noun_in", "LANG_NOUN", one_to_one=True, w_init_range=(3.80, 3.85), w_min=0.0, w_max=4.0, delay_range=(0.7, 1.1), symmetric_stdp=False, target_weight_sum=0.0)
+        net.add_projection("attr_in->LANG_ATTR", "attr_in", "LANG_ATTR", one_to_one=True, w_init_range=(2.60, 2.65), w_min=0.0, w_max=3.0, delay_range=(0.7, 1.1), symmetric_stdp=False, target_weight_sum=0.0)
+
+        # --- 5. Long-Range Myelinated Hub-and-Spoke Tracts (Exact Turrigiano on Vis/Touch->MAC!) ---
+        net.add_projection(
+            "V_IT->MAC_HUB", "V_IT", "MAC_HUB",
+            weights_matrix=silent_synapse_matrix(self.N_V_IT, self.N_MAC, 0.22, (0.06, 0.14), silent_val=0.001),
+            w_min=0.0, w_max=0.90, delay_range=(2.0, 3.4), symmetric_stdp=True, target_weight_sum=5.4,
+        )
+        net.add_projection(
+            "S1_TOUCH->MAC_HUB", "S1_TOUCH", "MAC_HUB",
+            weights_matrix=silent_synapse_matrix(self.N_S1, self.N_MAC, 0.24, (0.07, 0.16), silent_val=0.001),
+            w_min=0.0, w_max=0.85, delay_range=(2.0, 3.4), symmetric_stdp=True, target_weight_sum=4.4,
+        )
+        net.add_projection("GC_TASTE->MAC_HUB", "GC_TASTE", "MAC_HUB", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.80, delay_range=(2.0, 3.4), symmetric_stdp=True, target_weight_sum=-5.0)
+        net.add_projection("A1_SOUND->MAC_HUB", "A1_SOUND", "MAC_HUB", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.80, delay_range=(2.0, 3.4), symmetric_stdp=True, target_weight_sum=-5.0)
+
+        # MAC_HUB -> Sensory (top-down predictive mental imagery!)
+        net.add_projection("MAC_HUB->V_IT", "MAC_HUB", "V_IT", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.82, delay_range=(2.2, 3.8), symmetric_stdp=True, target_weight_sum=-6.0)
+        net.add_projection("MAC_HUB->S1_TOUCH", "MAC_HUB", "S1_TOUCH", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.82, delay_range=(2.2, 3.8), symmetric_stdp=True, target_weight_sum=-6.0)
+        net.add_projection("MAC_HUB->GC_TASTE", "MAC_HUB", "GC_TASTE", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.82, delay_range=(2.2, 3.8), symmetric_stdp=True, target_weight_sum=-6.0)
+        net.add_projection("MAC_HUB->A1_SOUND", "MAC_HUB", "A1_SOUND", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.84, delay_range=(2.2, 3.8), symmetric_stdp=True, target_weight_sum=-6.0)
+
+        # Intra-MAC Hippocampal CA3 Auto-Associative Pattern Completion
+        net.add_projection("MAC_HUB->MAC_HUB", "MAC_HUB", "MAC_HUB", connectivity=0.45, allow_self=False, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.28, delay_range=(1.8, 3.0), symmetric_stdp=True, target_weight_sum=-2.5)
+
+        # Direct Cortico-Cortical Cross-Modal Shortcuts
+        for pre_p, post_p in (
+            ("V_IT", "S1_TOUCH"), ("S1_TOUCH", "V_IT"),
+            ("V_IT", "GC_TASTE"), ("GC_TASTE", "V_IT"),
+            ("S1_TOUCH", "GC_TASTE"), ("GC_TASTE", "S1_TOUCH"),
+            ("V_IT", "A1_SOUND"), ("A1_SOUND", "V_IT"),
+            ("S1_TOUCH", "A1_SOUND"), ("A1_SOUND", "S1_TOUCH"),
+        ):
+            net.add_projection(f"{pre_p}->{post_p}", pre_p, post_p, connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.52, delay_range=(2.4, 4.0), symmetric_stdp=True, target_weight_sum=-4.5)
+
+        # --- 6. Dual-Stream Language Grounding Pathways (Normalized Per-Tract Budgets!) ---
+        net.add_projection("MAC_HUB->LANG_NOUN", "MAC_HUB", "LANG_NOUN", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.62, delay_range=(2.2, 3.6), symmetric_stdp=True, target_weight_sum=-2.65)
+        net.add_projection("LANG_NOUN->MAC_HUB", "LANG_NOUN", "MAC_HUB", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=1.18, delay_range=(2.2, 3.6), symmetric_stdp=True, target_weight_sum=-5.5)
+
+        sens_caps = {"V_IT": -2.85, "S1_TOUCH": -1.70, "GC_TASTE": -1.70, "A1_SOUND": -1.40}
+        for sens_p in ("V_IT", "S1_TOUCH", "GC_TASTE", "A1_SOUND"):
+            net.add_projection(f"{sens_p}->LANG_NOUN", sens_p, "LANG_NOUN", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.62, delay_range=(2.4, 3.8), symmetric_stdp=True, target_weight_sum=sens_caps[sens_p])
+            net.add_projection(f"LANG_NOUN->{sens_p}", "LANG_NOUN", sens_p, connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=1.12, delay_range=(2.4, 3.8), symmetric_stdp=True, target_weight_sum=-5.0)
+
+        net.add_projection("MAC_HUB->LANG_ATTR", "MAC_HUB", "LANG_ATTR", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.42, delay_range=(2.3, 3.8), symmetric_stdp=True, target_weight_sum=-5.0)
+        net.add_projection("LANG_ATTR->MAC_HUB", "LANG_ATTR", "MAC_HUB", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.65, delay_range=(2.3, 3.8), symmetric_stdp=True, target_weight_sum=-5.5)
+
+        for sens_p in ("V_IT", "S1_TOUCH", "GC_TASTE", "A1_SOUND"):
+            net.add_projection(f"{sens_p}->LANG_ATTR", sens_p, "LANG_ATTR", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.48, delay_range=(2.4, 3.8), symmetric_stdp=True, target_weight_sum=-5.0)
+            net.add_projection(f"LANG_ATTR->{sens_p}", "LANG_ATTR", sens_p, connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.95, delay_range=(2.4, 3.8), symmetric_stdp=True, target_weight_sum=-5.5)
+
+        net.compile()
+
+        # Assign 3-tier graded inhibitory interneuron thresholds: Tier-3 locks out on spike #4-5!
+        for inh_name in ("V_IT_inh", "S1_inh", "GC_inh", "A1_inh", "MAC_inh"):
+            pop = net.populations[inh_name]
+            n = pop.size
+            t1 = max(1, n // 3)
+            t2 = max(t1 + 1, (2 * n) // 3)
+            net.theta_base[pop.start_idx:pop.start_idx + t1] = 0.70
+            net.theta_base[pop.start_idx + t1:pop.start_idx + t2] = 0.96
+            net.theta_base[pop.start_idx + t2:pop.end_idx] = 1.12
+
+        return net
+
+    # ------------------------------------------------------------------
+    # Asynchronous Multimodal Spike Encoding
+    # ------------------------------------------------------------------
+
+    def build_external_spikes(
+        self,
+        *,
+        image: Optional[np.ndarray] = None,
+        touch: Optional[np.ndarray] = None,
+        taste: Optional[np.ndarray] = None,
+        sound: Optional[np.ndarray] = None,
+        words: Optional[Sequence[str]] = None,
+        n_volleys: int = 2,
+        use_jitter: bool = True,
+    ) -> Tuple[np.ndarray, np.ndarray, np.ndarray, List[str]]:
+        """Encode any subset of modalities into one unified chronological asynchronous spike train."""
+        t_parts: List[np.ndarray] = []
+        n_parts: List[np.ndarray] = []
+        c_parts: List[np.ndarray] = []
+        active_mods: List[str] = []
+        rng = self.rng if use_jitter else None
+
+        if image is not None:
+            active_mods.append("vision")
+            vis_act = self.vis_encoder.encode(image)
+            t, n, c = encode_to_asynchronous_spikes(
+                vis_act, self.net.populations["vis_in"].start_idx,
+                t_start=0.5, latency_span=13.5, n_volleys=n_volleys, volley_period=28.0,
+                threshold=0.14, spike_current=1.65, rng=rng,
+            )
+            t_parts.append(t); n_parts.append(n); c_parts.append(c)
+
+        if touch is not None:
+            active_mods.append("touch")
+            touch_act = self.touch_encoder.encode(touch)
+            t, n, c = encode_to_asynchronous_spikes(
+                touch_act, self.net.populations["touch_in"].start_idx,
+                t_start=0.8, latency_span=13.0, n_volleys=n_volleys, volley_period=28.0,
+                threshold=0.18, spike_current=1.65, rng=rng,
+            )
+            t_parts.append(t); n_parts.append(n); c_parts.append(c)
+
+        if taste is not None:
+            active_mods.append("taste")
+            taste_act = self.taste_encoder.encode(taste)
+            t, n, c = encode_to_asynchronous_spikes(
+                taste_act, self.net.populations["taste_in"].start_idx,
+                t_start=1.1, latency_span=13.0, n_volleys=n_volleys, volley_period=28.0,
+                threshold=0.18, spike_current=1.65, rng=rng,
+            )
+            t_parts.append(t); n_parts.append(n); c_parts.append(c)
+
+        if sound is not None:
+            active_mods.append("sound")
+            sound_act = self.sound_encoder.encode(sound)
+            t, n, c = encode_to_asynchronous_spikes(
+                sound_act, self.net.populations["sound_in"].start_idx,
+                t_start=0.7, latency_span=13.0, n_volleys=n_volleys, volley_period=28.0,
+                threshold=0.18, spike_current=1.65, rng=rng,
+            )
+            t_parts.append(t); n_parts.append(n); c_parts.append(c)
+
+        if words:
+            noun_hits: List[int] = []
+            attr_hits: List[int] = []
+            for w in words:
+                key = w.strip().lower()
+                if key in self.noun_word_to_slot:
+                    s = self.noun_word_to_slot[key]
+                    if s not in noun_hits:
+                        noun_hits.append(s)
+                elif key in self.attr_word_to_slot:
+                    s = self.attr_word_to_slot[key]
+                    if s not in attr_hits:
+                        attr_hits.append(s)
+            if noun_hits or attr_hits:
+                active_mods.append("language")
+                noun_off = self.net.populations["noun_in"].start_idx
+                attr_off = self.net.populations["attr_in"].start_idx
+                solo_language = (len(active_mods) == 1)
+                # Spoken words evoke a crisp 3-spike syllabic burst in retrieval so even a single
+                # noun reliably crosses cortical imagery thresholds (2.1+ membrane depolarization).
+                burst_starts = (1.5, 4.9, 8.3, 24.0, 27.4, 30.8) if solo_language else (10.0, 14.0, 38.0, 42.0)
+                wt, wn, wc = [], [], []
+                for bi, bt in enumerate(burst_starts):
+                    for si, slot in enumerate(noun_hits):
+                        jitter = float(rng.uniform(-0.08, 0.08)) if rng is not None else 0.0
+                        wt.append(max(0.1, bt + si * 0.37 + bi * 0.05 + jitter))
+                        wn.append(noun_off + slot)
+                        wc.append(1.85)
+                    for si, slot in enumerate(attr_hits):
+                        jitter = float(rng.uniform(-0.08, 0.08)) if rng is not None else 0.0
+                        wt.append(max(0.1, bt + 0.21 + si * 0.39 + bi * 0.06 + jitter))
+                        wn.append(attr_off + slot)
+                        wc.append(1.85)
+                t_parts.append(np.array(wt, dtype=np.float64))
+                n_parts.append(np.array(wn, dtype=np.int32))
+                c_parts.append(np.array(wc, dtype=np.float32))
+
+        if not t_parts:
+            return (
+                np.empty(0, dtype=np.float64),
+                np.empty(0, dtype=np.int32),
+                np.empty(0, dtype=np.float32),
+                active_mods,
+            )
+
+        t_all = np.concatenate(t_parts)
+        n_all = np.concatenate(n_parts)
+        c_all = np.concatenate(c_parts)
+        order = np.argsort(t_all, kind="stable")
+        return t_all[order], n_all[order], c_all[order], active_mods
+
+    # ------------------------------------------------------------------
+    # Local Hebbian Generative Top-Down Field Updates (Zero Backprop)
+    # ------------------------------------------------------------------
+
+    def _update_generative_fields(
+        self,
+        result: SimulationResult,
+        *,
+        image: Optional[np.ndarray] = None,
+        touch: Optional[np.ndarray] = None,
+        taste: Optional[np.ndarray] = None,
+        sound: Optional[np.ndarray] = None,
+        lr: float = 0.16,
+    ) -> None:
+        """Update local Hebbian predictive-coding feedback projections for firing cortical neurons."""
+        def update_bank(pop_name: str, target: Optional[np.ndarray], bank: np.ndarray, counts: np.ndarray) -> None:
+            if target is None:
+                return
+            act = self.net.get_population_activity(result, pop_name, latency_weight=0.25)
+            nz = np.nonzero(act > 0.0)[0]
+            if len(nz) == 0:
+                return
+            max_a = float(act[nz].max()) + 1e-6
+            for k in nz:
+                w_act = float(act[k]) / max_a
+                counts[k] += w_act
+                step = max(lr * w_act, w_act / (counts[k] + 0.5))
+                step = min(step, 0.75)
+                bank[k] += step * (target - bank[k])
+
+        update_bank("V_IT", image, self.gen_vis, self.gen_vis_count)
+        update_bank("S1_TOUCH", touch, self.gen_touch, self.gen_touch_count)
+        update_bank("GC_TASTE", taste, self.gen_taste, self.gen_taste_count)
+        update_bank("A1_SOUND", sound, self.gen_sound, self.gen_sound_count)
+
+    # ------------------------------------------------------------------
+    # Cholinergic Presynaptic Gating (Hasselmo 1999 & Hickok-Poeppel 2007)
+    # ------------------------------------------------------------------
+
+    def _encoding_tx_gains(self, active_modalities: Sequence[str]) -> Dict[str, float]:
+        """High-ACh encoding state: suppresses top-down reverberation while STDP writes cleanly."""
+        gains: Dict[str, float] = {}
+        for gname in self.net.group_order:
+            if "inh" in gname or "_in->" in gname:
+                continue
+            if gname in ("V_IT->MAC_HUB", "S1_TOUCH->MAC_HUB", "GC_TASTE->MAC_HUB", "A1_SOUND->MAC_HUB"):
+                gains[gname] = 1.0
+            elif gname == "MAC_HUB->MAC_HUB":
+                gains[gname] = 0.05
+            else:
+                gains[gname] = 0.02
+        return gains
+
+    def _retrieval_tx_gains(self, input_modalities: Sequence[str], words: Optional[Sequence[str]] = None) -> Dict[str, float]:
+        """
+        Dual-Stream + Predictive-Coding Retrieval State (Hickok & Poeppel 2007; Rao & Ballard 1999):
+          - Never gates external sensory/word inputs (*_in->*).
+          - Sensory-only perception: Wernicke top-down projections (LANG_*->*) are gated off
+            so produced adjectives like 'edible' don't hallucinate unrelated foods back into MAC.
+          - Spoken-word comprehension: Wernicke top-down projections open at full gain (1.0)
+            to ignite MAC_HUB & all 4 sensory cortices for vivid cross-modal mental imagery.
+          - Predictive-coding precision weighting: top-down cross-modal feedback into a primary
+            sensory cortex is attenuated (0.15) when that sense is already driven bottom-up,
+            and stays fully open (1.0) for unstimulated senses to generate crisp mental imagery.
+        """
+        gains: Dict[str, float] = {}
+        mods = set(input_modalities)
+        has_lang = "language" in mods
+        has_sensory = any(m != "language" for m in mods)
+        has_spoken_noun = bool(words and any(w.strip().lower() in self.noun_word_to_slot for w in words))
+
+        pop_to_mod = {
+            "V_IT": "vision",
+            "S1_TOUCH": "touch",
+            "GC_TASTE": "taste",
+            "A1_SOUND": "sound",
+        }
+
+        for gname in self.net.group_order:
+            if "_in->" in gname or "inh" in gname:
+                continue
+            pre_pop, post_pop = gname.split("->", 1)
+
+            if gname.startswith(("LANG_NOUN->", "LANG_ATTR->")):
+                if not has_lang:
+                    gains[gname] = 0.0
+                elif has_sensory:
+                    gains[gname] = 0.45
+                else:
+                    gains[gname] = 1.0
+            elif has_lang and not has_sensory and gname.endswith(("->LANG_NOUN", "->LANG_ATTR")):
+                if gname == "MAC_HUB->LANG_ATTR":
+                    gains[gname] = 0.80
+                elif gname == "MAC_HUB->LANG_NOUN" and not has_spoken_noun:
+                    gains[gname] = 1.0
+                else:
+                    gains[gname] = 0.0
+            elif post_pop in pop_to_mod and pop_to_mod[post_pop] in mods:
+                # Bottom-up primary sensory evidence dominates over top-down cross-modal feedback
+                gains[gname] = 0.12
+            elif pre_pop in pop_to_mod and post_pop == "MAC_HUB" and pop_to_mod[pre_pop] not in mods and has_sensory:
+                # Suppress echo loop from top-down imagined sensory cortices back into MAC_HUB
+                gains[gname] = 0.12
+        return gains
+
+    # ------------------------------------------------------------------
+    # Waking Experience Step (Online Developmental Learning)
+    # ------------------------------------------------------------------
+
+    def experience(
+        self,
+        sample: SensorySample,
+        *,
+        stage_id: int,
+        plastic_tracts: Optional[Dict[str, float]] = None,
+        neuromod_gain: float = 1.0,
+        active_modalities: Optional[Sequence[str]] = None,
+        t_max: float = 70.0,
+        record_episode: bool = True,
+        apply_homeo: bool = True,
+        backend: str = "cpp",
+    ) -> SimulationResult:
+        """Process one embodied multimodal experience with asynchronous STDP learning."""
+        stage_spec = DEVELOPMENTAL_STAGES[stage_id - 1]
+        mods = set(active_modalities if active_modalities is not None else stage_spec.active_modalities)
+        tracts = dict(plastic_tracts if plastic_tracts is not None else stage_spec.plastic_tracts)
+
+        img = sample.image if "vision" in mods else None
+        tch = sample.touch if "touch" in mods else None
+        tst = sample.taste if "taste" in mods else None
+        snd = sample.sound if "sound" in mods else None
+        wds = sample.words if "language" in mods else None
+
+        ext_t, ext_n, ext_c, active_list = self.build_external_spikes(
+            image=img, touch=tch, taste=tst, sound=snd, words=wds, n_volleys=2, use_jitter=True
+        )
+
+        # Gate inactive sensory cortices during early developmental stages (pre-myelination)
+        prev_lesion = self.net.is_lesioned.copy()
+        if "touch" not in mods:
+            self.net.is_lesioned[self.net.populations["S1_TOUCH"].slice] = 1
+        if "taste" not in mods:
+            self.net.is_lesioned[self.net.populations["GC_TASTE"].slice] = 1
+        if "sound" not in mods:
+            self.net.is_lesioned[self.net.populations["A1_SOUND"].slice] = 1
+        if "language" not in mods:
+            self.net.is_lesioned[self.net.populations["LANG_NOUN"].slice] = 1
+            self.net.is_lesioned[self.net.populations["LANG_ATTR"].slice] = 1
+        if stage_id == 1 and len(mods) == 1 and "vision" in mods:
+            self.net.is_lesioned[self.net.populations["MAC_HUB"].slice] = 1
+
+        group_mod = {k: float(neuromod_gain) for k in tracts}
+        tx_gains = self._encoding_tx_gains(active_list)
+
+        primary_homeo = {1: ("V_IT",), 2: ("S1_TOUCH",), 3: ("GC_TASTE",), 4: ("A1_SOUND",)}.get(stage_id, ())
+        ltd_val = 0.42 if stage_id <= 2 else (0.30 if stage_id <= 4 else 0.24)
+
+        try:
+            res = self.net.run(
+                ext_t, ext_n, ext_c,
+                t_max=t_max,
+                max_spikes=6000,
+                reset_state=True,
+                enable_learning=True,
+                group_lr=tracts,
+                group_mod=group_mod,
+                group_tx_gain=tx_gains,
+                a_plus=1.30,
+                a_minus=0.40,
+                ltd_inactive=ltd_val,
+                backend=backend,
+            )
+            # Gentle post-gamma-cycle local Calcium Covariance LTD (Shouval, Bear & Cooper 2002):
+            # Scoped ONLY to already-established language readout tracts during Stage 5 training
+            # (never during MAC_HUB recruitment in Stage 2 or online few-shot neurogenesis!).
+            if stage_id == 5 and neuromod_gain <= 1.05:
+                cov_ltd_map: Dict[str, float] = {}
+                for gname, glr in tracts.items():
+                    if glr <= 0.0 or "_in->" in gname:
+                        continue
+                    if gname.endswith("->LANG_NOUN"):
+                        cov_ltd_map[gname] = 0.09 * glr
+                    elif gname.endswith("->LANG_ATTR"):
+                        cov_ltd_map[gname] = 0.04 * glr
+                if cov_ltd_map:
+                    self.net.apply_calcium_covariance_ltd(cov_ltd_map)
+
+            if apply_homeo:
+                if primary_homeo:
+                    self.net.apply_homeostasis(
+                        list(tracts.keys()),
+                        homeo_pops=primary_homeo,
+                        theta_adapt_lr=0.036,
+                        theta_min=0.80,
+                        theta_max=1.85,
+                    )
+                else:
+                    self.net.apply_homeostasis(list(tracts.keys()), homeo_pops=(), theta_adapt_lr=0.0)
+                if stage_id == 2:
+                    self.net.apply_homeostasis(
+                        (),
+                        homeo_pops=("MAC_HUB",),
+                        theta_adapt_lr=0.032,
+                        theta_min=0.92,
+                        theta_max=1.38,
+                    )
+                elif stage_id == 3:
+                    self.net.apply_homeostasis(
+                        (),
+                        homeo_pops=("MAC_HUB",),
+                        theta_adapt_lr=0.004,
+                        theta_min=0.92,
+                        theta_max=1.40,
+                    )
+        finally:
+            self.net.is_lesioned[:] = prev_lesion
+
+        self._update_generative_fields(res, image=img, touch=tch, taste=tst, sound=snd, lr=0.16)
+
+        self.current_stage = max(self.current_stage, stage_id)
+        self.total_experiences += 1
+
+        if record_episode and len(mods) >= 2:
+            ep = {
+                "concept": sample.concept,
+                "image": img.copy() if img is not None else None,
+                "touch": tch.copy() if tch is not None else None,
+                "taste": tst.copy() if tst is not None else None,
+                "sound": snd.copy() if snd is not None else None,
+                "words": tuple(wds) if wds is not None else None,
+            }
+            existing = [i for i, e in enumerate(self.episodic_buffer) if e["concept"] == sample.concept]
+            if len(existing) >= 3:
+                self.episodic_buffer[existing[0]] = ep
+            else:
+                self.episodic_buffer.append(ep)
+                if len(self.episodic_buffer) > self.max_episodic_buffer:
+                    self.episodic_buffer.pop(0)
+
+        return res
+
+    def developmental_prune(self, tracts: Sequence[str], prune_threshold: float = 0.36, passes: int = 3) -> int:
+        """
+        Biological infant synaptic pruning (Huttenlocher 1979):
+        Eliminates un-potentiated neonatal exploratory synapses after a critical period
+        closes so unused random seed connections never hijack single-modality recall.
+        """
+        pruned_count = 0
+        for name in tracts:
+            if name not in self.net.groups:
+                continue
+            sl = self.net.groups[name].slice
+            w = self.net.syn_weight[sl]
+            weak = (w > 0.001) & (w < prune_threshold)
+            pruned_count += int(np.sum(weak))
+        for _ in range(passes):
+            self.net.apply_sleep_downscaling(
+                tracts,
+                downscale_factor=0.99,
+                prune_threshold=prune_threshold,
+            )
+        return pruned_count
+
+    # ------------------------------------------------------------------
+    # Stage 6: Biological Sleep Replay & Synaptic Homeostasis (SHY)
+    # ------------------------------------------------------------------
+
+    def sleep_consolidate(
+        self,
+        n_replay_cycles: int = 2,
+        *,
+        downscale_factor: float = 0.98,
+        prune_threshold: float = 0.03,
+    ) -> Dict[str, Any]:
+        """Run offline NREM hippocampal replay + Tononi-Cirelli synaptic downscaling (SHY)."""
+        stage6 = DEVELOPMENTAL_STAGES[5]
+        consolidate_groups = list(stage6.plastic_tracts.keys())
+
+        if not self.episodic_buffer:
+            self.net.apply_sleep_downscaling(consolidate_groups, downscale_factor=downscale_factor, prune_threshold=prune_threshold)
+            self.sleep_cycles_completed += 1
+            return {"replayed_episodes": 0, "sleep_cycles": self.sleep_cycles_completed}
+
+        replayed = 0
+        total_replay_spikes = 0
+        indices = np.arange(len(self.episodic_buffer))
+        tx_gains = self._encoding_tx_gains(())
+
+        for _ in range(n_replay_cycles):
+            self.rng.shuffle(indices)
+            for idx in indices:
+                ep = self.episodic_buffer[int(idx)]
+                ext_t, ext_n, ext_c, _ = self.build_external_spikes(
+                    image=ep["image"],
+                    touch=ep["touch"],
+                    taste=ep["taste"],
+                    sound=ep["sound"],
+                    words=ep["words"],
+                    n_volleys=2,
+                    use_jitter=True,
+                )
+                if len(ext_t) == 0:
+                    continue
+                res = self.net.run(
+                    ext_t, ext_n, ext_c,
+                    t_max=60.0,
+                    max_spikes=6000,
+                    reset_state=True,
+                    enable_learning=True,
+                    group_lr=stage6.plastic_tracts,
+                    group_tx_gain=tx_gains,
+                    a_plus=1.0,
+                    a_minus=0.45,
+                    ltd_inactive=0.18,
+                )
+                self.net.apply_homeostasis(consolidate_groups, homeo_pops=(), theta_adapt_lr=0.0)
+                total_replay_spikes += res.total_spikes
+                replayed += 1
+
+            self.net.apply_sleep_downscaling(
+                consolidate_groups,
+                downscale_factor=downscale_factor,
+                prune_threshold=prune_threshold,
+            )
+
+        self.sleep_cycles_completed += n_replay_cycles
+        self.current_stage = max(self.current_stage, 6)
+        return {
+            "replayed_episodes": replayed,
+            "total_replay_spikes": total_replay_spikes,
+            "sleep_cycles": self.sleep_cycles_completed,
+        }
+
+    # ------------------------------------------------------------------
+    # Online Few-Shot Adult Neurogenesis (Learn a Brand-New Concept Live!)
+    # ------------------------------------------------------------------
+
+    def allocate_word_slot(self, word: str) -> int:
+        """Allocate a spare neurogenesis noun slot (24..35) for a brand-new word."""
+        key = word.strip().lower()
+        if key in self.noun_word_to_slot:
+            return self.noun_word_to_slot[key]
+        for slot in range(self.NOVEL_NOUN_OFFSET, self.N_NOUN_SLOTS):
+            if self.noun_slot_to_word[slot] is None:
+                self.noun_slot_to_word[slot] = key
+                self.noun_word_to_slot[key] = slot
+                return slot
+        raise RuntimeError("All 12 neurogenesis noun slots are full")
+
+    def teach_concept(
+        self,
+        word: str,
+        *,
+        image: Optional[np.ndarray] = None,
+        touch: Optional[np.ndarray] = None,
+        taste: Optional[np.ndarray] = None,
+        sound: Optional[np.ndarray] = None,
+        attributes: Optional[Sequence[str]] = None,
+        n_exposures: int = 6,
+        sleep_after: bool = True,
+    ) -> Dict[str, Any]:
+        """
+        Teach the trained brain a brand-new concept in just a few live exposures via
+        novelty-gated online STDP + adult hippocampal neurogenesis — without retraining!
+        """
+        key = word.strip().lower()
+        slot = self.allocate_word_slot(key)
+
+        # Recruit 3 least-committed (silent/reserve) MAC_HUB neurons via norepinephrine novelty boost
+        mac_pop = self.net.populations["MAC_HUB"]
+        w_lm = self.net.get_group_weights_matrix("LANG_NOUN->MAC_HUB")  # [36, 96]
+        mac_load = w_lm.max(axis=0)
+        reserve_local = np.argsort(mac_load)[:3]
+        for loc in reserve_local:
+            g_idx = mac_pop.start_idx + int(loc)
+            self.net.theta_base[g_idx] = 0.84
+
+        valid_attrs = [a.strip().lower() for a in (attributes or []) if a.strip().lower() in self.attr_word_to_slot]
+        sample = SensorySample(
+            concept=key,
+            image=image if image is not None else np.full((24, 24, 3), 0.08, dtype=np.float32),
+            touch=touch if touch is not None else np.full(len(TOUCH_DIMS), 0.5, dtype=np.float32),
+            taste=taste if taste is not None else np.full(len(TASTE_DIMS), 0.2, dtype=np.float32),
+            sound=sound if sound is not None else np.full(len(SOUND_DIMS), 0.3, dtype=np.float32),
+            words=tuple([key] + valid_attrs),
+        )
+
+        novel_tracts = {
+            "V_IT->MAC_HUB": 0.14 if image is not None else 0.0,
+            "S1_TOUCH->MAC_HUB": 0.14 if touch is not None else 0.0,
+            "GC_TASTE->MAC_HUB": 0.14 if taste is not None else 0.0,
+            "A1_SOUND->MAC_HUB": 0.14 if sound is not None else 0.0,
+            "MAC_HUB->V_IT": 0.16 if image is not None else 0.0,
+            "MAC_HUB->S1_TOUCH": 0.16 if touch is not None else 0.0,
+            "MAC_HUB->GC_TASTE": 0.16 if taste is not None else 0.0,
+            "MAC_HUB->A1_SOUND": 0.16 if sound is not None else 0.0,
+            "MAC_HUB->LANG_NOUN": 0.24,
+            "LANG_NOUN->MAC_HUB": 0.28,
+            "V_IT->LANG_NOUN": 0.14 if image is not None else 0.0,
+            "LANG_NOUN->V_IT": 0.18 if image is not None else 0.0,
+            "S1_TOUCH->LANG_NOUN": 0.14 if touch is not None else 0.0,
+            "LANG_NOUN->S1_TOUCH": 0.18 if touch is not None else 0.0,
+            "GC_TASTE->LANG_NOUN": 0.14 if taste is not None else 0.0,
+            "LANG_NOUN->GC_TASTE": 0.18 if taste is not None else 0.0,
+            "A1_SOUND->LANG_NOUN": 0.14 if sound is not None else 0.0,
+            "LANG_NOUN->A1_SOUND": 0.18 if sound is not None else 0.0,
+        }
+        novel_tracts = {k: v for k, v in novel_tracts.items() if v > 0.0}
+
+        active_mods = ["language"]
+        if image is not None:
+            active_mods.append("vision")
+        if touch is not None:
+            active_mods.append("touch")
+        if taste is not None:
+            active_mods.append("taste")
+        if sound is not None:
+            active_mods.append("sound")
+
+        total_spikes = 0
+        for _ in range(n_exposures):
+            res = self.experience(
+                sample,
+                stage_id=5,
+                plastic_tracts=novel_tracts,
+                neuromod_gain=1.35,
+                active_modalities=active_mods,
+                record_episode=True,
+                apply_homeo=True,
+            )
+            total_spikes += res.total_spikes
+
+        sleep_info = None
+        if sleep_after:
+            sleep_info = self.sleep_consolidate(n_replay_cycles=1, downscale_factor=0.992, prune_threshold=0.02)
+
+        return {
+            "word": key,
+            "slot": slot,
+            "exposures": n_exposures,
+            "total_spikes": total_spikes,
+            "recruited_mac_neurons": [int(x) for x in reserve_local],
+            "sleep_info": sleep_info,
+        }
+
+    # ------------------------------------------------------------------
+    # Pure Inference & Top-Down Mental Imagery Decoding
+    # ------------------------------------------------------------------
+
+    def perceive(
+        self,
+        *,
+        image: Optional[np.ndarray] = None,
+        touch: Optional[np.ndarray] = None,
+        taste: Optional[np.ndarray] = None,
+        sound: Optional[np.ndarray] = None,
+        words: Optional[Sequence[str]] = None,
+        t_max: float = 92.0,
+        use_jitter: bool = False,
+        backend: str = "cpp",
+    ) -> BrainPerception:
+        """
+        Run strictly asynchronous one-neuron-at-a-time inference (no learning) on ANY
+        subset of sensory modalities or words, and decode all emergent cross-modal
+        mental imagery and spoken lexical predictions.
+        """
+        ext_t, ext_n, ext_c, active_mods = self.build_external_spikes(
+            image=image, touch=touch, taste=taste, sound=sound, words=words,
+            n_volleys=3, use_jitter=use_jitter,
+        )
+
+        # Respect developmental maturation stage
+        prev_lesion = self.net.is_lesioned.copy()
+        if self.current_stage == 1:
+            for p in ("S1_TOUCH", "GC_TASTE", "A1_SOUND", "MAC_HUB", "LANG_NOUN", "LANG_ATTR"):
+                self.net.is_lesioned[self.net.populations[p].slice] = 1
+        elif self.current_stage == 2:
+            for p in ("GC_TASTE", "A1_SOUND", "LANG_NOUN", "LANG_ATTR"):
+                self.net.is_lesioned[self.net.populations[p].slice] = 1
+        elif self.current_stage == 3:
+            for p in ("A1_SOUND", "LANG_NOUN", "LANG_ATTR"):
+                self.net.is_lesioned[self.net.populations[p].slice] = 1
+        elif self.current_stage == 4:
+            for p in ("LANG_NOUN", "LANG_ATTR"):
+                self.net.is_lesioned[self.net.populations[p].slice] = 1
+
+        tx_gains = self._retrieval_tx_gains(active_mods, words=words)
+
+        try:
+            sim = self.net.run(
+                ext_t, ext_n, ext_c,
+                t_max=t_max,
+                max_spikes=7000,
+                reset_state=True,
+                enable_learning=False,
+                group_tx_gain=tx_gains,
+                backend=backend,
+            )
+        finally:
+            self.net.is_lesioned[:] = prev_lesion
+
+        cortical_pops = ("V_IT", "S1_TOUCH", "GC_TASTE", "A1_SOUND", "MAC_HUB", "LANG_NOUN", "LANG_ATTR")
+        activities = {p: self.net.get_population_activity(sim, p, latency_weight=0.40) for p in cortical_pops}
+
+        def decode_bank(act: np.ndarray, bank: np.ndarray, counts: np.ndarray) -> Optional[np.ndarray]:
+            valid = (act > 0.0) & (counts > 0.0)
+            if not np.any(valid):
+                return None
+            weights = np.power(act[valid], 1.45)
+            weights = weights / (weights.sum() + 1e-8)
+            if bank.ndim == 4:
+                return np.clip(np.tensordot(weights, bank[valid], axes=(0, 0)), 0.0, 1.0).astype(np.float32)
+            return np.clip(weights @ bank[valid], 0.0, 1.0).astype(np.float32)
+
+        imagined_image = decode_bank(activities["V_IT"], self.gen_vis, self.gen_vis_count)
+        imagined_touch = decode_bank(activities["S1_TOUCH"], self.gen_touch, self.gen_touch_count)
+        imagined_taste = decode_bank(activities["GC_TASTE"], self.gen_taste, self.gen_taste_count)
+        imagined_sound = decode_bank(activities["A1_SOUND"], self.gen_sound, self.gen_sound_count)
+
+        # Decode spoken lexical output from LANG_NOUN & LANG_ATTR
+        noun_act = activities["LANG_NOUN"]
+        noun_scores: List[Tuple[str, float]] = []
+        for s, w in enumerate(self.noun_slot_to_word):
+            if w is not None and noun_act[s] > 0.0:
+                noun_scores.append((w, float(noun_act[s])))
+        noun_scores.sort(key=lambda x: x[1], reverse=True)
+        if noun_scores:
+            tot_n = sum(v for _, v in noun_scores) + 1e-8
+            noun_scores = [(w, float(v / tot_n)) for w, v in noun_scores[:6]]
+
+        attr_act = activities["LANG_ATTR"]
+        attr_scores: List[Tuple[str, float]] = []
+        for s, w in enumerate(self.attr_slot_to_word):
+            if attr_act[s] > 0.0:
+                attr_scores.append((w, float(attr_act[s])))
+        attr_scores.sort(key=lambda x: x[1], reverse=True)
+        if attr_scores:
+            max_a = attr_scores[0][1] + 1e-8
+            attr_scores = [(w, float(v / max_a)) for w, v in attr_scores[:10]]
+
+        # Region-level physiological telemetry
+        all_monitored = ("vis_in", "touch_in", "taste_in", "sound_in", "noun_in", "attr_in") + cortical_pops
+        region_spike_counts: Dict[str, int] = {}
+        region_first_spike: Dict[str, Optional[float]] = {}
+        region_active_frac: Dict[str, float] = {}
+        for p in all_monitored:
+            pop = self.net.populations[p]
+            sc = sim.spike_counts[pop.slice]
+            ft = sim.first_spike_times[pop.slice]
+            region_spike_counts[p] = int(sc.sum())
+            fired_ft = ft[ft >= 0.0]
+            region_first_spike[p] = float(fired_ft.min()) if len(fired_ft) > 0 else None
+            region_active_frac[p] = float(np.count_nonzero(sc) / max(1, pop.size))
+
+        return BrainPerception(
+            sim=sim,
+            stage_id=self.current_stage,
+            input_modalities=active_mods,
+            imagined_image=imagined_image,
+            imagined_touch=imagined_touch,
+            imagined_taste=imagined_taste,
+            imagined_sound=imagined_sound,
+            predicted_nouns=noun_scores,
+            predicted_attributes=attr_scores,
+            region_spike_counts=region_spike_counts,
+            region_first_spike_ms=region_first_spike,
+            region_active_fractions=region_active_frac,
+            activities=activities,
+        )
+
+    # ------------------------------------------------------------------
+    # Serialization (Checkpoints)
+    # ------------------------------------------------------------------
+
+    def save(self, path: str | Path) -> Path:
+        p = Path(path)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        meta = {
+            "seed": self.seed,
+            "current_stage": self.current_stage,
+            "total_experiences": self.total_experiences,
+            "sleep_cycles_completed": self.sleep_cycles_completed,
+            "noun_slot_to_word": self.noun_slot_to_word,
+            "attr_slot_to_word": self.attr_slot_to_word,
+            "stage_history": self.stage_history,
+        }
+        np.savez_compressed(
+            p,
+            syn_weight=self.net.syn_weight,
+            syn_delay=self.net.syn_delay,
+            theta_base=self.net.theta_base,
+            gen_vis=self.gen_vis,
+            gen_vis_count=self.gen_vis_count,
+            gen_touch=self.gen_touch,
+            gen_touch_count=self.gen_touch_count,
+            gen_taste=self.gen_taste,
+            gen_taste_count=self.gen_taste_count,
+            gen_sound=self.gen_sound,
+            gen_sound_count=self.gen_sound_count,
+            meta_json=np.array(json.dumps(meta)),
+        )
+        return p
+
+    @classmethod
+    def load(cls, path: str | Path) -> "NeuroGenesisBrain":
+        data = np.load(path, allow_pickle=False)
+        meta = json.loads(str(data["meta_json"]))
+        brain = cls(seed=int(meta["seed"]))
+        brain.net.syn_weight[:] = data["syn_weight"]
+        brain.net.syn_delay[:] = data["syn_delay"]
+        brain.net.theta_base[:] = data["theta_base"]
+        brain.gen_vis[:] = data["gen_vis"]
+        brain.gen_vis_count[:] = data["gen_vis_count"]
+        brain.gen_touch[:] = data["gen_touch"]
+        brain.gen_touch_count[:] = data["gen_touch_count"]
+        brain.gen_taste[:] = data["gen_taste"]
+        brain.gen_taste_count[:] = data["gen_taste_count"]
+        brain.gen_sound[:] = data["gen_sound"]
+        brain.gen_sound_count[:] = data["gen_sound_count"]
+        brain.current_stage = int(meta["current_stage"])
+        brain.total_experiences = int(meta["total_experiences"])
+        brain.sleep_cycles_completed = int(meta["sleep_cycles_completed"])
+        brain.stage_history = list(meta.get("stage_history", []))
+        brain.noun_slot_to_word = list(meta["noun_slot_to_word"])
+        brain.noun_word_to_slot = {w: i for i, w in enumerate(brain.noun_slot_to_word) if w is not None}
+        brain.attr_slot_to_word = list(meta["attr_slot_to_word"])
+        brain.attr_word_to_slot = {w: i for i, w in enumerate(brain.attr_slot_to_word)}
+        return brain
+
+    def summary(self) -> Dict[str, Any]:
+        return {
+            "n_neurons": self.net.n_neurons,
+            "n_excitatory": int(np.sum(self.net.is_inhibitory == 0)),
+            "n_inhibitory": int(np.sum(self.net.is_inhibitory == 1)),
+            "n_synapses": self.net.n_synapses,
+            "n_tracts": self.net.n_groups,
+            "dales_law_verified": self.net.verify_dales_law(),
+            "current_stage": self.current_stage,
+            "total_experiences": self.total_experiences,
+            "sleep_cycles_completed": self.sleep_cycles_completed,
+            "vocabulary_size": len(self.noun_word_to_slot) + len(self.attr_word_to_slot),
+            "known_nouns": [w for w in self.noun_slot_to_word if w is not None],
+            "known_attributes": list(self.attr_slot_to_word),
+            "free_neurogenesis_slots": sum(
+                1 for s in range(self.NOVEL_NOUN_OFFSET, self.N_NOUN_SLOTS) if self.noun_slot_to_word[s] is None
+            ),
+        }

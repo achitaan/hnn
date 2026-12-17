@@ -1,0 +1,58 @@
+"""FastAPI endpoint tests for NeuroGenesis Brain Studio."""
+
+from __future__ import annotations
+
+from fastapi.testclient import TestClient
+
+from neurogenesis.server.app import create_app
+
+
+def test_api_end_to_end_lifecycle() -> None:
+    app = create_app()
+    client = TestClient(app)
+
+    r = client.get("/api/health")
+    assert r.status_code == 200
+    body = r.json()
+    assert body["status"] == "ok"
+    assert body["dales_law_verified"] is True
+
+    info = client.get("/api/info").json()
+    assert len(info["stages"]) == 6
+    assert info["summary"]["n_neurons"] == 932
+
+    concepts = client.get("/api/concepts").json()
+    assert len(concepts["core_concepts"]) == 24
+    assert len(concepts["novel_concepts"]) == 6
+
+    # Perception by concept (Vision only)
+    p = client.post("/api/perceive", json={"concept": "apple", "modalities": ["vision"]})
+    assert p.status_code == 200
+    pdata = p.json()
+    assert pdata["strictly_sequential"] is True
+    assert pdata["simultaneous_count"] == 0
+    assert pdata["total_spikes"] > 0
+    assert len(pdata["events"]) == pdata["total_spikes"]
+
+    # Perception by novel compositional phrase
+    p_phr = client.post("/api/perceive", json={"words": ["cold", "sweet"]})
+    assert p_phr.status_code == 200
+    assert p_phr.json()["strictly_sequential"] is True
+
+    # Lesion simulation and reset
+    les = client.post("/api/lesion", json={"fraction": 0.15, "seed": 7})
+    assert les.status_code == 200
+    assert les.json()["lesioned_count"] > 0
+
+    rst = client.post("/api/reset")
+    assert rst.status_code == 200
+    assert rst.json()["lesioned_count"] == 0
+
+    # Live teaching + sleep
+    teach = client.post("/api/teach", json={"word": "orange", "from_novel": "orange", "n_exposures": 4, "sleep_after": False})
+    assert teach.status_code == 200
+    assert teach.json()["teach"]["word"] == "orange"
+
+    slp = client.post("/api/sleep", json={"cycles": 1})
+    assert slp.status_code == 200
+    assert slp.json()["sleep"]["sleep_cycles"] >= 1

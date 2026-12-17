@@ -1,0 +1,1080 @@
+{
+  "generated_at": "2026-12-17T05:54:00Z",
+  "elapsed_sec": 164.79,
+  "brain_summary": {
+    "n_neurons": 932,
+    "n_excitatory": 872,
+    "n_inhibitory": 60,
+    "n_synapses": 297370,
+    "n_tracts": 59,
+    "dales_law_verified": true,
+    "current_stage": 6,
+    "total_experiences": 1440,
+    "sleep_cycles_completed": 2,
+    "vocabulary_size": 52,
+    "known_nouns": [
+      "apple",
+      "lemon",
+      "strawberry",
+      "banana",
+      "chili",
+      "honey",
+      "coffee",
+      "bread",
+      "pretzel",
+      "mint",
+      "watermelon",
+      "chocolate",
+      "ice",
+      "fire",
+      "water",
+      "snow",
+      "rock",
+      "cactus",
+      "wood",
+      "flower",
+      "pillow",
+      "bell",
+      "coin",
+      "sponge"
+    ],
+    "known_attributes": [
+      "red",
+      "yellow",
+      "green",
+      "blue",
+      "brown",
+      "white",
+      "bright",
+      "round",
+      "hot",
+      "cold",
+      "soft",
+      "hard",
+      "smooth",
+      "rough",
+      "sharp",
+      "wet",
+      "dry",
+      "sweet",
+      "sour",
+      "salty",
+      "bitter",
+      "spicy",
+      "savory",
+      "edible",
+      "hazard",
+      "loud",
+      "quiet",
+      "crunchy"
+    ],
+    "free_neurogenesis_slots": 12
+  },
+  "ablations": {
+    "developmental": {
+      "n_test_trials": 120,
+      "four_sense_naming_top1": 0.9667,
+      "vision_naming_top1": 0.5667,
+      "vision_naming_top3": 0.7417,
+      "touch_taste_naming_top1": 0.9667,
+      "vision_to_touch_cos": 0.8879,
+      "vision_to_touch_coverage": 1.0,
+      "vision_to_taste_cos": 0.8472,
+      "vision_to_taste_coverage": 1.0,
+      "vision_to_sound_cos": 0.9245,
+      "vision_to_sound_coverage": 1.0,
+      "word_to_mac_rate": 1.0,
+      "word_to_vision_cos": 0.8474,
+      "word_to_touch_cos": 0.9189,
+      "word_to_taste_cos": 0.8669,
+      "word_to_sound_cos": 0.9349,
+      "strictly_sequential": true,
+      "simultaneous_spikes_total": 0,
+      "mean_active_neuron_fraction": 0.1902,
+      "mean_spikes_per_inference": 372.4,
+      "mean_synaptic_ops": 49561,
+      "mean_inter_spike_interval_ms": 0.1956,
+      "mean_region_latency_ms": {
+        "vis_in": 0.55,
+        "V_IT": 5.02,
+        "MAC_HUB": 9.6,
+        "S1_TOUCH": 11.34,
+        "GC_TASTE": 12.9,
+        "A1_SOUND": 11.73,
+        "LANG_NOUN": 13.5,
+        "LANG_ATTR": 11.42
+      }
+    },
+    "word_first_snn": {
+      "n_test_trials": 120,
+      "four_sense_naming_top1": 0.8167,
+      "vision_naming_top1": 0.0667,
+      "vision_naming_top3": 0.15,
+      "touch_taste_naming_top1": 0.7417,
+      "vision_to_touch_cos": 0.8039,
+      "vision_to_touch_coverage": 1.0,
+      "vision_to_taste_cos": 0.7337,
+      "vision_to_taste_coverage": 1.0,
+      "vision_to_sound_cos": 0.8598,
+      "vision_to_sound_coverage": 1.0,
+      "word_to_mac_rate": 1.0,
+      "word_to_vision_cos": 0.8086,
+      "word_to_touch_cos": 0.8462,
+      "word_to_taste_cos": 0.7813,
+      "word_to_sound_cos": 0.8829,
+      "strictly_sequential": true,
+      "simultaneous_spikes_total": 0,
+      "mean_active_neuron_fraction": 0.2958,
+      "mean_spikes_per_inference": 721.9,
+      "mean_synaptic_ops": 125920,
+      "mean_inter_spike_interval_ms": 0.0997,
+      "mean_region_latency_ms": {
+        "vis_in": 0.55,
+        "V_IT": 4.3,
+        "MAC_HUB": 7.45,
+        "S1_TOUCH": 10.05,
+        "GC_TASTE": 10.09,
+        "A1_SOUND": 10.05,
+        "LANG_NOUN": 10.12,
+        "LANG_ATTR": 8.4
+      }
+    },
+    "simultaneous_snn": {
+      "n_test_trials": 120,
+      "four_sense_naming_top1": 0.6667,
+      "vision_naming_top1": 0.05,
+      "vision_naming_top3": 0.1667,
+      "touch_taste_naming_top1": 0.6917,
+      "vision_to_touch_cos": 0.8029,
+      "vision_to_touch_coverage": 1.0,
+      "vision_to_taste_cos": 0.739,
+      "vision_to_taste_coverage": 1.0,
+      "vision_to_sound_cos": 0.8692,
+      "vision_to_sound_coverage": 1.0,
+      "word_to_mac_rate": 1.0,
+      "word_to_vision_cos": 0.8106,
+      "word_to_touch_cos": 0.8576,
+      "word_to_taste_cos": 0.7942,
+      "word_to_sound_cos": 0.9079,
+      "strictly_sequential": true,
+      "simultaneous_spikes_total": 0,
+      "mean_active_neuron_fraction": 0.3121,
+      "mean_spikes_per_inference": 781.7,
+      "mean_synaptic_ops": 139360,
+      "mean_inter_spike_interval_ms": 0.0952,
+      "mean_region_latency_ms": {
+        "vis_in": 0.55,
+        "V_IT": 3.87,
+        "MAC_HUB": 6.71,
+        "S1_TOUCH": 7.94,
+        "GC_TASTE": 7.87,
+        "A1_SOUND": 9.4,
+        "LANG_NOUN": 9.78,
+        "LANG_ATTR": 7.87
+      }
+    },
+    "synchronous_ann": {
+      "n_test_trials": 120,
+      "four_sense_naming_top1": 1.0,
+      "vision_naming_top1": 0.2583,
+      "vision_naming_top3": 0.6583,
+      "touch_taste_naming_top1": 0.775,
+      "vision_to_touch_cos": null,
+      "vision_to_taste_cos": null,
+      "vision_to_sound_cos": null,
+      "word_to_vision_cos": null,
+      "word_to_touch_cos": null,
+      "word_to_taste_cos": null,
+      "word_to_sound_cos": null,
+      "strictly_sequential": false,
+      "simultaneous_spikes_total": 54720,
+      "mean_active_neuron_fraction": 1.0,
+      "mean_synaptic_ops": 106720
+    }
+  },
+  "stage_progression": [
+    {
+      "stage_id": 1,
+      "name": "Sight Awakening",
+      "short_name": "Sight",
+      "age_label": "0-3 Months (Visual Critical Period)",
+      "four_sense_naming_acc": 0.0,
+      "vision_naming_top1": 0.0,
+      "vision_to_touch_cos": null,
+      "vision_to_taste_cos": null,
+      "vision_to_sound_cos": null,
+      "word_to_vision_cos": null,
+      "apple_vision_cascade": {
+        "V_IT": 19,
+        "S1_TOUCH": 0,
+        "GC_TASTE": 0,
+        "A1_SOUND": 0,
+        "MAC_HUB": 0,
+        "LANG_NOUN": 0,
+        "LANG_ATTR": 0
+      }
+    },
+    {
+      "stage_id": 2,
+      "name": "Touch & Visuo-Tactile Binding",
+      "short_name": "Touch",
+      "age_label": "3-6 Months (Somatosensory Integration)",
+      "four_sense_naming_acc": 0.0,
+      "vision_naming_top1": 0.0,
+      "vision_to_touch_cos": 0.9059,
+      "vision_to_taste_cos": null,
+      "vision_to_sound_cos": null,
+      "word_to_vision_cos": null,
+      "apple_vision_cascade": {
+        "V_IT": 16,
+        "S1_TOUCH": 15,
+        "GC_TASTE": 0,
+        "A1_SOUND": 0,
+        "MAC_HUB": 28,
+        "LANG_NOUN": 0,
+        "LANG_ATTR": 0
+      }
+    },
+    {
+      "stage_id": 3,
+      "name": "Taste, Smell & Oral Grounding",
+      "short_name": "Taste",
+      "age_label": "6-10 Months (Gustatory-Olfactory Grounding)",
+      "four_sense_naming_acc": 0.0,
+      "vision_naming_top1": 0.0,
+      "vision_to_touch_cos": 0.9049,
+      "vision_to_taste_cos": 0.8608,
+      "vision_to_sound_cos": null,
+      "word_to_vision_cos": null,
+      "apple_vision_cascade": {
+        "V_IT": 14,
+        "S1_TOUCH": 14,
+        "GC_TASTE": 12,
+        "A1_SOUND": 0,
+        "MAC_HUB": 20,
+        "LANG_NOUN": 0,
+        "LANG_ATTR": 0
+      }
+    },
+    {
+      "stage_id": 4,
+      "name": "Auditory & Acoustic Grounding",
+      "short_name": "Sound",
+      "age_label": "10-14 Months (Acoustic World Integration)",
+      "four_sense_naming_acc": 0.0,
+      "vision_naming_top1": 0.0,
+      "vision_to_touch_cos": 0.8978,
+      "vision_to_taste_cos": 0.8581,
+      "vision_to_sound_cos": 0.915,
+      "word_to_vision_cos": null,
+      "apple_vision_cascade": {
+        "V_IT": 13,
+        "S1_TOUCH": 11,
+        "GC_TASTE": 10,
+        "A1_SOUND": 12,
+        "MAC_HUB": 18,
+        "LANG_NOUN": 0,
+        "LANG_ATTR": 0
+      }
+    },
+    {
+      "stage_id": 5,
+      "name": "Language & Grounded Words",
+      "short_name": "Words",
+      "age_label": "14-24+ Months (Lexical-Semantic Explosion)",
+      "four_sense_naming_acc": 0.9583,
+      "vision_naming_top1": 0.6667,
+      "vision_to_touch_cos": 0.8973,
+      "vision_to_taste_cos": 0.8625,
+      "vision_to_sound_cos": 0.9204,
+      "word_to_vision_cos": 0.8406,
+      "apple_vision_cascade": {
+        "V_IT": 13,
+        "S1_TOUCH": 11,
+        "GC_TASTE": 10,
+        "A1_SOUND": 12,
+        "MAC_HUB": 18,
+        "LANG_NOUN": 2,
+        "LANG_ATTR": 28
+      }
+    },
+    {
+      "stage_id": 6,
+      "name": "Sleep Replay & Consolidation",
+      "short_name": "Sleep",
+      "age_label": "NREM Slow-Wave Consolidation",
+      "four_sense_naming_acc": 0.9583,
+      "vision_naming_top1": 0.6667,
+      "vision_to_touch_cos": 0.9202,
+      "vision_to_taste_cos": 0.8946,
+      "vision_to_sound_cos": 0.9211,
+      "word_to_vision_cos": 0.8474,
+      "apple_vision_cascade": {
+        "V_IT": 13,
+        "S1_TOUCH": 12,
+        "GC_TASTE": 10,
+        "A1_SOUND": 12,
+        "MAC_HUB": 18,
+        "LANG_NOUN": 2,
+        "LANG_ATTR": 30
+      }
+    }
+  ],
+  "compositional_phrases": [
+    {
+      "phrase": "cold sweet",
+      "words": [
+        "cold",
+        "sweet"
+      ],
+      "expectation": "temperature < 0.45 and sweet > 0.45",
+      "evoked_nouns": [
+        [
+          "watermelon",
+          1.0
+        ]
+      ],
+      "evoked_attributes": [
+        [
+          "cold",
+          1.0
+        ],
+        [
+          "sweet",
+          1.0
+        ],
+        [
+          "sour",
+          0.663
+        ]
+      ],
+      "touch": {
+        "temperature": 0.291,
+        "hardness": 0.48,
+        "roughness": 0.234,
+        "moisture": 0.791,
+        "weight": 0.586,
+        "sharpness": 0.076,
+        "stickiness": 0.226,
+        "elasticity": 0.301
+      },
+      "taste": {
+        "sweet": 0.829,
+        "sour": 0.159,
+        "salty": 0.032,
+        "bitter": 0.057,
+        "umami": 0.054,
+        "spicy": 0.016,
+        "aroma_fruity_floral": 0.818,
+        "aroma_roasted_earthy": 0.056,
+        "aroma_fresh_mint": 0.155,
+        "edibility_valence": 0.93
+      },
+      "sound": {
+        "loudness": 0.513,
+        "pitch": 0.472,
+        "attack_crunch": 0.621,
+        "harmonicity": 0.175,
+        "decay_sustain": 0.315,
+        "liquid_crackle": 0.48
+      },
+      "total_spikes": 638,
+      "strictly_sequential": true
+    },
+    {
+      "phrase": "hot bitter",
+      "words": [
+        "hot",
+        "bitter"
+      ],
+      "expectation": "temperature > 0.50 and bitter > 0.35",
+      "evoked_nouns": [
+        [
+          "coffee",
+          0.843
+        ],
+        [
+          "water",
+          0.157
+        ]
+      ],
+      "evoked_attributes": [
+        [
+          "hot",
+          1.0
+        ],
+        [
+          "bitter",
+          1.0
+        ],
+        [
+          "blue",
+          0.783
+        ],
+        [
+          "wet",
+          0.347
+        ],
+        [
+          "cold",
+          0.235
+        ],
+        [
+          "brown",
+          0.12
+        ]
+      ],
+      "touch": {
+        "temperature": 0.52,
+        "hardness": 0.133,
+        "roughness": 0.074,
+        "moisture": 0.882,
+        "weight": 0.473,
+        "sharpness": 0.063,
+        "stickiness": 0.093,
+        "elasticity": 0.157
+      },
+      "taste": {
+        "sweet": 0.13,
+        "sour": 0.069,
+        "salty": 0.029,
+        "bitter": 0.302,
+        "umami": 0.12,
+        "spicy": 0.029,
+        "aroma_fruity_floral": 0.075,
+        "aroma_roasted_earthy": 0.322,
+        "aroma_fresh_mint": 0.278,
+        "edibility_valence": 0.706
+      },
+      "sound": {
+        "loudness": 0.5,
+        "pitch": 0.453,
+        "attack_crunch": 0.381,
+        "harmonicity": 0.217,
+        "decay_sustain": 0.594,
+        "liquid_crackle": 0.745
+      },
+      "total_spikes": 904,
+      "strictly_sequential": true
+    },
+    {
+      "phrase": "red sweet",
+      "words": [
+        "red",
+        "sweet"
+      ],
+      "expectation": "sweet > 0.45 and warm reddish imagery",
+      "evoked_nouns": [
+        [
+          "honey",
+          0.528
+        ],
+        [
+          "strawberry",
+          0.36
+        ],
+        [
+          "watermelon",
+          0.112
+        ]
+      ],
+      "evoked_attributes": [
+        [
+          "red",
+          1.0
+        ],
+        [
+          "sweet",
+          1.0
+        ],
+        [
+          "sour",
+          0.718
+        ],
+        [
+          "soft",
+          0.718
+        ],
+        [
+          "wet",
+          0.718
+        ],
+        [
+          "round",
+          0.648
+        ]
+      ],
+      "touch": {
+        "temperature": 0.444,
+        "hardness": 0.449,
+        "roughness": 0.358,
+        "moisture": 0.407,
+        "weight": 0.391,
+        "sharpness": 0.163,
+        "stickiness": 0.129,
+        "elasticity": 0.346
+      },
+      "taste": {
+        "sweet": 0.293,
+        "sour": 0.102,
+        "salty": 0.074,
+        "bitter": 0.227,
+        "umami": 0.093,
+        "spicy": 0.069,
+        "aroma_fruity_floral": 0.329,
+        "aroma_roasted_earthy": 0.287,
+        "aroma_fresh_mint": 0.178,
+        "edibility_valence": 0.589
+      },
+      "sound": {
+        "loudness": 0.331,
+        "pitch": 0.408,
+        "attack_crunch": 0.389,
+        "harmonicity": 0.171,
+        "decay_sustain": 0.23,
+        "liquid_crackle": 0.302
+      },
+      "total_spikes": 5336,
+      "strictly_sequential": true
+    },
+    {
+      "phrase": "hard loud",
+      "words": [
+        "hard",
+        "loud"
+      ],
+      "expectation": "hardness > 0.55 and loudness > 0.45",
+      "evoked_nouns": [
+        [
+          "bell",
+          0.794
+        ],
+        [
+          "coin",
+          0.103
+        ],
+        [
+          "rock",
+          0.103
+        ]
+      ],
+      "evoked_attributes": [
+        [
+          "hard",
+          1.0
+        ],
+        [
+          "loud",
+          1.0
+        ],
+        [
+          "bright",
+          0.788
+        ],
+        [
+          "smooth",
+          0.788
+        ],
+        [
+          "white",
+          0.788
+        ],
+        [
+          "salty",
+          0.788
+        ]
+      ],
+      "touch": {
+        "temperature": 0.447,
+        "hardness": 0.521,
+        "roughness": 0.37,
+        "moisture": 0.342,
+        "weight": 0.425,
+        "sharpness": 0.186,
+        "stickiness": 0.106,
+        "elasticity": 0.288
+      },
+      "taste": {
+        "sweet": 0.206,
+        "sour": 0.08,
+        "salty": 0.082,
+        "bitter": 0.241,
+        "umami": 0.089,
+        "spicy": 0.065,
+        "aroma_fruity_floral": 0.236,
+        "aroma_roasted_earthy": 0.329,
+        "aroma_fresh_mint": 0.159,
+        "edibility_valence": 0.497
+      },
+      "sound": {
+        "loudness": 0.379,
+        "pitch": 0.438,
+        "attack_crunch": 0.441,
+        "harmonicity": 0.201,
+        "decay_sustain": 0.254,
+        "liquid_crackle": 0.298
+      },
+      "total_spikes": 5369,
+      "strictly_sequential": true
+    },
+    {
+      "phrase": "soft quiet",
+      "words": [
+        "soft",
+        "quiet"
+      ],
+      "expectation": "hardness < 0.45 and loudness < 0.35",
+      "evoked_nouns": [
+        [
+          "honey",
+          0.885
+        ],
+        [
+          "strawberry",
+          0.115
+        ]
+      ],
+      "evoked_attributes": [
+        [
+          "soft",
+          1.0
+        ],
+        [
+          "quiet",
+          1.0
+        ],
+        [
+          "sweet",
+          0.719
+        ],
+        [
+          "wet",
+          0.718
+        ],
+        [
+          "red",
+          0.718
+        ],
+        [
+          "edible",
+          0.718
+        ]
+      ],
+      "touch": {
+        "temperature": 0.447,
+        "hardness": 0.444,
+        "roughness": 0.362,
+        "moisture": 0.4,
+        "weight": 0.387,
+        "sharpness": 0.168,
+        "stickiness": 0.123,
+        "elasticity": 0.349
+      },
+      "taste": {
+        "sweet": 0.256,
+        "sour": 0.095,
+        "salty": 0.075,
+        "bitter": 0.23,
+        "umami": 0.089,
+        "spicy": 0.069,
+        "aroma_fruity_floral": 0.297,
+        "aroma_roasted_earthy": 0.29,
+        "aroma_fresh_mint": 0.186,
+        "edibility_valence": 0.562
+      },
+      "sound": {
+        "loudness": 0.321,
+        "pitch": 0.408,
+        "attack_crunch": 0.374,
+        "harmonicity": 0.173,
+        "decay_sustain": 0.231,
+        "liquid_crackle": 0.301
+      },
+      "total_spikes": 5590,
+      "strictly_sequential": true
+    },
+    {
+      "phrase": "wet cold",
+      "words": [
+        "wet",
+        "cold"
+      ],
+      "expectation": "moisture > 0.55 and temperature < 0.40",
+      "evoked_nouns": [
+        [
+          "water",
+          1.0
+        ]
+      ],
+      "evoked_attributes": [
+        [
+          "wet",
+          1.0
+        ],
+        [
+          "cold",
+          1.0
+        ],
+        [
+          "blue",
+          0.772
+        ],
+        [
+          "hot",
+          0.697
+        ],
+        [
+          "bitter",
+          0.697
+        ],
+        [
+          "white",
+          0.697
+        ]
+      ],
+      "touch": {
+        "temperature": 0.435,
+        "hardness": 0.436,
+        "roughness": 0.347,
+        "moisture": 0.432,
+        "weight": 0.397,
+        "sharpness": 0.151,
+        "stickiness": 0.12,
+        "elasticity": 0.343
+      },
+      "taste": {
+        "sweet": 0.227,
+        "sour": 0.09,
+        "salty": 0.073,
+        "bitter": 0.22,
+        "umami": 0.089,
+        "spicy": 0.063,
+        "aroma_fruity_floral": 0.264,
+        "aroma_roasted_earthy": 0.277,
+        "aroma_fresh_mint": 0.208,
+        "edibility_valence": 0.574
+      },
+      "sound": {
+        "loudness": 0.337,
+        "pitch": 0.417,
+        "attack_crunch": 0.385,
+        "harmonicity": 0.179,
+        "decay_sustain": 0.251,
+        "liquid_crackle": 0.319
+      },
+      "total_spikes": 4925,
+      "strictly_sequential": true
+    },
+    {
+      "phrase": "spicy hot",
+      "words": [
+        "spicy",
+        "hot"
+      ],
+      "expectation": "spicy > 0.35 and temperature > 0.55",
+      "evoked_nouns": [
+        [
+          "cactus",
+          0.5
+        ],
+        [
+          "chili",
+          0.5
+        ]
+      ],
+      "evoked_attributes": [
+        [
+          "spicy",
+          1.0
+        ],
+        [
+          "sharp",
+          0.773
+        ],
+        [
+          "hot",
+          0.701
+        ],
+        [
+          "hazard",
+          0.698
+        ],
+        [
+          "green",
+          0.548
+        ],
+        [
+          "quiet",
+          0.548
+        ]
+      ],
+      "touch": {
+        "temperature": 0.535,
+        "hardness": 0.42,
+        "roughness": 0.49,
+        "moisture": 0.289,
+        "weight": 0.289,
+        "sharpness": 0.397,
+        "stickiness": 0.063,
+        "elasticity": 0.374
+      },
+      "taste": {
+        "sweet": 0.128,
+        "sour": 0.128,
+        "salty": 0.047,
+        "bitter": 0.449,
+        "umami": 0.097,
+        "spicy": 0.306,
+        "aroma_fruity_floral": 0.216,
+        "aroma_roasted_earthy": 0.441,
+        "aroma_fresh_mint": 0.209,
+        "edibility_valence": 0.408
+      },
+      "sound": {
+        "loudness": 0.213,
+        "pitch": 0.378,
+        "attack_crunch": 0.293,
+        "harmonicity": 0.107,
+        "decay_sustain": 0.131,
+        "liquid_crackle": 0.173
+      },
+      "total_spikes": 1549,
+      "strictly_sequential": true
+    },
+    {
+      "phrase": "sharp hazard",
+      "words": [
+        "sharp",
+        "hazard"
+      ],
+      "expectation": "sharpness > 0.40 and edibility_valence < 0.45",
+      "evoked_nouns": [
+        [
+          "cactus",
+          0.683
+        ],
+        [
+          "chili",
+          0.317
+        ]
+      ],
+      "evoked_attributes": [
+        [
+          "sharp",
+          1.0
+        ],
+        [
+          "hazard",
+          0.93
+        ],
+        [
+          "spicy",
+          0.719
+        ],
+        [
+          "green",
+          0.51
+        ],
+        [
+          "quiet",
+          0.44
+        ],
+        [
+          "hot",
+          0.3
+        ]
+      ],
+      "touch": {
+        "temperature": 0.578,
+        "hardness": 0.514,
+        "roughness": 0.516,
+        "moisture": 0.225,
+        "weight": 0.333,
+        "sharpness": 0.536,
+        "stickiness": 0.052,
+        "elasticity": 0.26
+      },
+      "taste": {
+        "sweet": 0.118,
+        "sour": 0.127,
+        "salty": 0.047,
+        "bitter": 0.486,
+        "umami": 0.1,
+        "spicy": 0.311,
+        "aroma_fruity_floral": 0.199,
+        "aroma_roasted_earthy": 0.488,
+        "aroma_fresh_mint": 0.191,
+        "edibility_valence": 0.374
+      },
+      "sound": {
+        "loudness": 0.185,
+        "pitch": 0.363,
+        "attack_crunch": 0.255,
+        "harmonicity": 0.098,
+        "decay_sustain": 0.117,
+        "liquid_crackle": 0.159
+      },
+      "total_spikes": 1190,
+      "strictly_sequential": true
+    }
+  ],
+  "continual_learning": {
+    "novel_concepts": [
+      "orange",
+      "soup",
+      "glass"
+    ],
+    "neurogenesis_with_sleep": {
+      "core_retention_acc": 0.9167,
+      "novel_four_sense_acc": 1.0,
+      "novel_vision_acc": 1.0,
+      "novel_word_to_vis_cos": 0.8505,
+      "per_novel": {
+        "orange": {
+          "four_sense_top1": true,
+          "vision_top1": true,
+          "word_to_vis_cos": 0.883,
+          "predicted": [
+            [
+              "orange",
+              0.587
+            ],
+            [
+              "lemon",
+              0.413
+            ]
+          ]
+        },
+        "soup": {
+          "four_sense_top1": true,
+          "vision_top1": true,
+          "word_to_vis_cos": 0.855,
+          "predicted": [
+            [
+              "soup",
+              0.333
+            ],
+            [
+              "coffee",
+              0.333
+            ],
+            [
+              "water",
+              0.333
+            ]
+          ]
+        },
+        "glass": {
+          "four_sense_top1": true,
+          "vision_top1": true,
+          "word_to_vis_cos": 0.813,
+          "predicted": [
+            [
+              "glass",
+              0.655
+            ],
+            [
+              "coin",
+              0.345
+            ]
+          ]
+        }
+      }
+    },
+    "neurogenesis_without_sleep": {
+      "core_retention_acc": 1.0,
+      "novel_four_sense_acc": 1.0,
+      "novel_vision_acc": 1.0,
+      "novel_word_to_vis_cos": 0.8438,
+      "per_novel": {
+        "orange": {
+          "four_sense_top1": true,
+          "vision_top1": true,
+          "word_to_vis_cos": 0.879,
+          "predicted": [
+            [
+              "orange",
+              0.587
+            ],
+            [
+              "lemon",
+              0.413
+            ]
+          ]
+        },
+        "soup": {
+          "four_sense_top1": true,
+          "vision_top1": true,
+          "word_to_vis_cos": 0.836,
+          "predicted": [
+            [
+              "soup",
+              0.531
+            ],
+            [
+              "coffee",
+              0.234
+            ],
+            [
+              "water",
+              0.234
+            ]
+          ]
+        },
+        "glass": {
+          "four_sense_top1": true,
+          "vision_top1": true,
+          "word_to_vis_cos": 0.817,
+          "predicted": [
+            [
+              "glass",
+              0.655
+            ],
+            [
+              "coin",
+              0.345
+            ]
+          ]
+        }
+      }
+    },
+    "synchronous_ann_finetune": {
+      "core_retention_acc": 0.0417,
+      "novel_four_sense_acc": 1.0
+    }
+  },
+  "lesion_tolerance": [
+    {
+      "lesion_fraction": 0.0,
+      "four_sense_naming_top1": 0.9583,
+      "vision_naming_top1": 0.6667,
+      "word_to_vision_cos": 0.8474
+    },
+    {
+      "lesion_fraction": 0.1,
+      "four_sense_naming_top1": 0.9583,
+      "vision_naming_top1": 0.6806,
+      "word_to_vision_cos": 0.8534
+    },
+    {
+      "lesion_fraction": 0.2,
+      "four_sense_naming_top1": 0.9583,
+      "vision_naming_top1": 0.6389,
+      "word_to_vision_cos": 0.8642
+    },
+    {
+      "lesion_fraction": 0.3,
+      "four_sense_naming_top1": 0.9444,
+      "vision_naming_top1": 0.5556,
+      "word_to_vision_cos": 0.8597
+    }
+  ],
+  "engine_parity": {
+    "cpp_latency_ms": 22.08,
+    "python_latency_ms": 694.651,
+    "speedup_factor": 31.46,
+    "spike_count_cpp": 649,
+    "spike_count_python": 649,
+    "exact_parity": true
+  }
+}

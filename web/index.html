@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeuroGenesis — Developmental Event-Driven Spiking Brain Studio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='14' fill='%23ffffff'%3ENG%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">NG</div>
+      <div>
+        <h1>NeuroGenesis Brain Studio</h1>
+        <p>Sensory-First Developmental SNN · Strictly One-Neuron-at-a-Time Asynchronous Firing · Zero Backprop</p>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" role="tablist">
+      <button class="nav-tab active" data-tab="lab" role="tab">1. Live Spike Lab</button>
+      <button class="nav-tab" data-tab="plasticity" role="tab">2. Neurogenesis, Sleep &amp; Lesions</button>
+      <button class="nav-tab" data-tab="benchmarks" role="tab">3. Scientific Benchmarks</button>
+    </nav>
+
+    <div class="status-pills">
+      <span class="pill ok" id="pillSeq">1-at-a-time: Verified</span>
+      <span class="pill mono" id="pillStats">932 neurons · 297k synapses</span>
+    </div>
+  </header>
+
+  <section class="stage-bar">
+    <div class="stage-strip" id="stageStrip"></div>
+    <div class="stage-desc-row">
+      <div id="stageDesc">Loading developmental stage checkpoints…</div>
+      <div class="btn-row">
+        <span class="pill" id="lesionPill" style="display:none;">Lesion: 0%</span>
+        <button class="btn btn-sm" id="btnResetStage" title="Restore clean checkpoint for current stage">Restore Clean Stage</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="main-wrap">
+    <!-- ==================== TAB 1: LIVE SPIKE LAB ==================== -->
+    <section class="tab-pane active" id="tab-lab">
+      <div class="lab-grid">
+        <!-- LEFT PANEL: MULTIMODAL STIMULUS BENCH -->
+        <aside class="panel">
+          <div class="panel-title">
+            <span>Multimodal Stimulus Bench</span>
+            <span class="mono" style="font-size:11px;" id="activeConceptBadge">apple</span>
+          </div>
+
+          <div class="section-block">
+            <label class="field-label">Embodied Objects (24 Core + 6 Unseen Novel)</label>
+            <div class="concept-grid" id="conceptGrid"></div>
+          </div>
+
+          <div class="section-block">
+            <label class="field-label">Active Sensory Modalities</label>
+            <div class="mod-toggles">
+              <label class="mod-toggle"><input type="checkbox" id="modVision" checked /><span class="dot" style="background:var(--vis)"></span>Sight</label>
+              <label class="mod-toggle"><input type="checkbox" id="modTouch" /><span class="dot" style="background:var(--touch)"></span>Touch</label>
+              <label class="mod-toggle"><input type="checkbox" id="modTaste" /><span class="dot" style="background:var(--taste)"></span>Taste</label>
+              <label class="mod-toggle"><input type="checkbox" id="modSound" /><span class="dot" style="background:var(--sound)"></span>Sound</label>
+              <label class="mod-toggle"><input type="checkbox" id="modWord" /><span class="dot" style="background:var(--lang)"></span>Word</label>
+            </div>
+            <div class="btn-row" style="margin-top:8px;">
+              <button class="btn btn-sm" data-preset="vision">Sight Only</button>
+              <button class="btn btn-sm" data-preset="all4">All 4 Senses</button>
+              <button class="btn btn-sm" data-preset="touchtaste">Touch + Taste</button>
+              <button class="btn btn-sm" data-preset="word">Word Only</button>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <label class="field-label">Retinal Input Canvas (24×24 RGB — Paint Directly)</label>
+            <div class="paint-row">
+              <canvas id="paintCanvas" width="24" height="24"></canvas>
+              <div style="flex:1;">
+                <div class="palette" id="paintPalette"></div>
+                <div class="btn-row">
+                  <button class="btn btn-sm" id="btnPaintClear">Clear</button>
+                  <button class="btn btn-sm" id="btnPaintReload">Reload</button>
+                </div>
+                <p style="font-size:11px;color:var(--ink-faint);margin:6px 0 0;">
+                  Draw any shape/color directly on the retina to test live generalization.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <label class="field-label">Spoken Word or Novel Compositional Phrase</label>
+            <input type="text" id="wordInput" placeholder="e.g. apple, cold sweet, hot bitter, hard loud" />
+            <div class="chip-list">
+              <button class="mini-chip" data-phrase="apple">apple</button>
+              <button class="mini-chip" data-phrase="fire">fire</button>
+              <button class="mini-chip" data-phrase="ice">ice</button>
+              <button class="mini-chip" data-phrase="cold sweet">cold sweet</button>
+              <button class="mini-chip" data-phrase="hot bitter">hot bitter</button>
+              <button class="mini-chip" data-phrase="red sweet">red sweet</button>
+              <button class="mini-chip" data-phrase="hard loud">hard loud</button>
+              <button class="mini-chip" data-phrase="sharp hazard">sharp hazard</button>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <details class="sensory-sliders">
+              <summary>Fine-Tune Touch, Taste &amp; Sound Receptors</summary>
+              <div id="sliderContainer"></div>
+            </details>
+          </div>
+
+          <button class="btn btn-primary" id="btnPerceive" style="width:100%;padding:10px;">
+            Fire Asynchronous Spike Cascade
+          </button>
+        </aside>
+
+        <!-- CENTER PANEL: LIVE ONE-AT-A-TIME CORTICAL CASCADE -->
+        <section class="panel">
+          <div class="panel-title">
+            <span>Live One-at-a-Time Asynchronous Cortical Cascade</span>
+            <span class="pill ok mono" id="auditBadge">0 simultaneous · 100% sequential</span>
+          </div>
+
+          <div class="brain-canvas-wrap">
+            <canvas id="brainCanvas"></canvas>
+          </div>
+
+          <div class="playback-bar">
+            <div class="btn-row">
+              <button class="btn btn-accent btn-sm" id="btnPlayPause">Pause</button>
+              <button class="btn btn-sm" id="btnStepOne" title="Advance exactly ONE individual neuron spike">Step +1 Spike</button>
+              <button class="btn btn-sm" id="btnReplay">Restart</button>
+              <button class="btn btn-sm" id="btnJumpEnd">Show Full Cascade</button>
+            </div>
+            <div class="clock-readout mono">
+              <span>Speed: <input type="range" id="speedSlider" min="0.05" max="1.5" step="0.05" value="0.35" style="width:78px;vertical-align:middle;" /> <span id="speedLabel">0.35×</span></span>
+              <span>t = <span class="clock-val" id="clockMs">0.00 ms</span></span>
+              <span>Spike <span class="clock-val" id="spikeCounter">0 / 0</span></span>
+            </div>
+          </div>
+
+          <div class="event-inspector mono">
+            <span id="eventInspectorLeft">Waiting for first spike…</span>
+            <span id="eventInspectorRight" style="color:var(--ink-muted);">Causal source: —</span>
+          </div>
+
+          <canvas id="rasterCanvas"></canvas>
+
+          <div class="telemetry-row">
+            <div class="metric-box">
+              <div class="mk">Total Spikes</div>
+              <div class="mv mono" id="mTotalSpikes">—</div>
+            </div>
+            <div class="metric-box">
+              <div class="mk">Active Neurons</div>
+              <div class="mv mono" id="mActiveFrac">—</div>
+            </div>
+            <div class="metric-box">
+              <div class="mk">Synaptic Ops (SOP)</div>
+              <div class="mv mono" id="mSynOps">—</div>
+            </div>
+            <div class="metric-box">
+              <div class="mk">Simultaneous Spikes</div>
+              <div class="mv mono" id="mSimul" style="color:var(--accent);">0</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- RIGHT PANEL: EMERGENT MENTAL IMAGERY & GROUNDED SPEECH -->
+        <aside class="panel">
+          <div class="panel-title">
+            <span>Emergent Mind Readout</span>
+            <span class="mono" style="font-size:11px;" id="readoutStageTag">Stage 6</span>
+          </div>
+
+          <div class="section-block">
+            <label class="field-label">Spoken Object Naming (<span class="mono">LANG_NOUN</span>)</label>
+            <div id="nounPredictions"><span class="empty-note">Run a stimulus to observe language activation.</span></div>
+          </div>
+
+          <div class="section-block">
+            <label class="field-label">Grounded Sensory Attributes (<span class="mono">LANG_ATTR</span>)</label>
+            <div class="attr-tags" id="attrPredictions"><span class="empty-note">—</span></div>
+          </div>
+
+          <div class="section-block">
+            <label class="field-label">Visual Cortex Mental Imagery (<span class="mono">V_IT</span> Top-Down)</label>
+            <div class="imagery-pair">
+              <div class="imagery-card">
+                <canvas id="inputThumb" width="24" height="24"></canvas>
+                <span>Retinal Input</span>
+              </div>
+              <div class="imagery-card">
+                <canvas id="imaginedThumb" width="24" height="24"></canvas>
+                <span>Brain's Mental Image</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <label class="field-label">Imagined Touch (<span class="mono">S1_TOUCH</span>)</label>
+            <div id="touchBars"><span class="empty-note">Inactive at current stage.</span></div>
+          </div>
+
+          <div class="section-block">
+            <label class="field-label">Imagined Taste, Smell &amp; Valence (<span class="mono">GC_TASTE</span>)</label>
+            <div id="tasteBars"><span class="empty-note">Inactive at current stage.</span></div>
+          </div>
+
+          <div class="section-block">
+            <label class="field-label">Imagined Sound (<span class="mono">A1_SOUND</span>)</label>
+            <div id="soundBars"><span class="empty-note">Inactive at current stage.</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: NEUROGENESIS, SLEEP & LESIONS ==================== -->
+    <section class="tab-pane" id="tab-plasticity">
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-title">
+            <span>Live Few-Shot Adult Neurogenesis (No Retraining)</span>
+            <span class="pill mono" id="freeSlotsPill">12 spare slots</span>
+          </div>
+          <p style="margin:0 0 12px;font-size:13px;color:var(--ink-muted);">
+            Teach the mature brain a brand-new unseen object in 6 exposures. Norepinephrine novelty
+            gating recruits silent reserve neurons in <code class="mono">MAC_HUB</code> and binds a new lexical slot
+            in <code class="mono">LANG_NOUN</code> while hippocampal sleep replay prevents catastrophic forgetting.
+          </p>
+          <div class="section-block">
+            <label class="field-label">Template Unseen Object (or use current Retinal Paint Canvas)</label>
+            <select id="teachTemplate">
+              <option value="orange">orange — Bright sweet-tart citrus fruit (unseen)</option>
+              <option value="peach">peach — Fuzzy warm-sweet stone fruit (unseen)</option>
+              <option value="glass">glass — Transparent hard resonant cup (unseen)</option>
+              <option value="feather">feather — Ultra-light soft silent plume (unseen)</option>
+              <option value="soup">soup — Steaming hot savory liquid bowl (unseen)</option>
+              <option value="ember">ember — Glowing hot sharp charcoal hazard (unseen)</option>
+              <option value="__custom__">Current Retinal Paint Canvas + Sliders</option>
+            </select>
+          </div>
+          <div class="section-block" style="display:grid;grid-template-columns:1fr 110px;gap:10px;">
+            <div>
+              <label class="field-label">New Spoken Word</label>
+              <input type="text" id="teachWord" value="orange" />
+            </div>
+            <div>
+              <label class="field-label">Exposures</label>
+              <input type="number" id="teachExposures" value="6" min="2" max="15" />
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" id="btnTeachNow">Teach Concept Live</button>
+            <button class="btn" id="btnTestTaught" disabled>Test Word → Mental Imagery</button>
+          </div>
+          <div class="log-box mono" id="teachLog">Ready to recruit new hippocampal assemblies live.</div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <span>NREM Sleep Consolidation &amp; Cortical Lesion Lab</span>
+          </div>
+
+          <div class="section-block">
+            <label class="field-label">Offline Hippocampal Sleep Replay (Tononi–Cirelli SHY)</label>
+            <p style="margin:0 0 10px;font-size:12.5px;color:var(--ink-muted);">
+              Replays stored multimodal episodes offline while gently downscaling weak cross-talk
+              synapses and stabilizing consolidated engrams.
+            </p>
+            <div class="btn-row">
+              <button class="btn btn-accent" id="btnSleep1">Run 1 Sleep Cycle</button>
+              <button class="btn" id="btnSleep2">Run 2 Sleep Cycles</button>
+            </div>
+            <div class="log-box mono" id="sleepLog">Sleep cycles completed: —</div>
+          </div>
+
+          <div class="section-block">
+            <label class="field-label">Cortical Damage / Lesion Simulation (<span class="mono">V_IT + MAC_HUB</span>)</label>
+            <p style="margin:0 0 8px;font-size:12.5px;color:var(--ink-muted);">
+              Randomly silence cortical pyramidal neurons to verify graceful degradation across sparse distributed assemblies.
+            </p>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <input type="range" id="lesionSlider" min="0" max="40" step="5" value="0" style="flex:1;accent-color:var(--taste);" />
+              <span class="mono" style="font-weight:700;min-width:44px;" id="lesionVal">0%</span>
+              <button class="btn btn-sm" id="btnApplyLesion">Apply Lesion</button>
+              <button class="btn btn-sm" id="btnClearLesion">Heal</button>
+            </div>
+            <div class="log-box mono" id="lesionLog">Intact cortex (0 neurons silenced).</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: SCIENTIFIC BENCHMARKS ==================== -->
+    <section class="tab-pane" id="tab-benchmarks">
+      <div class="kpi-grid" id="benchKpis"></div>
+
+      <div class="panel" style="margin-bottom:16px;">
+        <div class="panel-title">
+          <span>4-Way Architectural &amp; Developmental Curriculum Ablation (Held-Out Unseen Noisy Views)</span>
+          <span class="mono" style="font-size:11px;" id="benchMeta">Loading report…</span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="data-table" id="ablationTable"></table>
+        </div>
+        <img id="benchFigure" class="bench-img" src="/api/benchmarks/figure" alt="NeuroGenesis 4-panel scientific benchmark chart" onerror="this.style.display='none'" />
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-title"><span>Zero-Shot Compositional Phrase Grounding</span></div>
+          <div style="overflow-x:auto;">
+            <table class="data-table" id="phraseTable"></table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title"><span>Continual Learning &amp; Lesion Graceful Degradation</span></div>
+          <div style="overflow-x:auto;margin-bottom:14px;">
+            <table class="data-table" id="continualTable"></table>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="data-table" id="lesionTable"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
