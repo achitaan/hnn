@@ -27,9 +27,12 @@ Architecture (2,500+ total spiking neurons across 12+ combined cortical columns)
        - Action-Conditioned Thought FFN (learned via Stage 6 local STDP — zero backprop!)
          selects the action-relevant sensory consequences inside the brain before speaking.
   5. Layer 3 — Autoregressive Causal Language Generator (LM_HEAD, 132 vocabulary neurons):
+       - Biophysical spiking cortical slot-routing circuit (`LM_ROUTE_CTRL` [SYNTAX_MODE,
+         ENTITY_SLOT, ATTR1_SLOT, ATTR2_SLOT] + `LM_ROUTE_INH` k-WTA + NMDA dendritic content
+         gates `ENT_GATE`, `A1_GATE`, `A2_GATE`) learned via local STDP decides each token's
+         slot routing inside the C++17 spiking network without Python branching.
        - Generates complete grounded sentences token-by-token via learned local causal STDP
-         tracts (GEN_PREV_TOK + GEN_STEP_TIME + GEN_ACTION + GEN_VALENCE + ENTITY/ATTR bridges
-         -> LM_OUT with lateral k-WTA competition) until <EOS>.
+         tracts onto `LM_OUT` with lateral k-WTA competition until <EOS>.
 
 Every spike across all stages runs natively through our C++17 continuous-time min-heap
 engine (`EventDrivenSpikingNetwork`) with zero simultaneous firing (`simultaneous_count == 0`)
@@ -409,7 +412,7 @@ class SpikingCorticalTransformer:
             tau_m=11.0, tau_theta=10.0, tau_ref=1.0, theta_base=1.35, theta_adapt_inc=0.02, heterogeneity=0.01,
         )
 
-        # ---- 6. Layer 3: Autoregressive Causal Language Generator (LM_HEAD + 84-Neuron Hidden Plan FFN) ----
+        # ---- 6. Layer 3: Autoregressive Causal Language Generator (LM_HEAD + Cortical Slot Router) ----
         net.add_population("GEN_PREV_TOK", "LM_GEN", N_VOCAB, is_input=True, tau_m=12.0, tau_ref=2.0, theta_base=1.0, heterogeneity=0.0)
         net.add_population("GEN_STEP_TIME", "LM_GEN", N_GEN_STEPS, is_input=True, tau_m=12.0, tau_ref=2.0, theta_base=1.0, heterogeneity=0.0)
         net.add_population("GEN_PLAN_CTX", "LM_GEN", 6, is_input=True, tau_m=12.0, tau_ref=2.0, theta_base=1.0, heterogeneity=0.0)
@@ -422,9 +425,31 @@ class SpikingCorticalTransformer:
             "LM_PLAN_HID", "LM_GEN", 6 * N_GEN_STEPS,
             tau_m=10.0, tau_theta=18.0, tau_ref=2.0, theta_base=1.42, theta_adapt_inc=0.18, heterogeneity=0.005,
         )
+        # Biophysical Cortical Slot-Routing Control: [0: SYNTAX_MODE, 1: ENTITY_SLOT, 2: ATTR1_SLOT, 3: ATTR2_SLOT]
+        net.add_population(
+            "LM_ROUTE_CTRL", "LM_GEN", 4,
+            tau_m=10.0, tau_theta=18.0, tau_ref=4.5, theta_base=0.95, theta_adapt_inc=0.80, heterogeneity=0.002,
+        )
+        net.add_population(
+            "LM_ROUTE_INH", "LM_GEN", 4, is_inhibitory=True,
+            tau_m=8.0, tau_theta=10.0, tau_ref=1.0, theta_base=0.70, theta_adapt_inc=0.02, heterogeneity=0.002,
+        )
+        # Dendritic NMDA Content Gate Columns (strictly subthreshold without LM_ROUTE_CTRL coincidence!)
+        net.add_population(
+            "ENT_GATE", "LM_GEN", N_NOUN_SLOTS,
+            tau_m=10.0, tau_theta=18.0, tau_ref=3.0, theta_base=1.38, theta_adapt_inc=0.35, heterogeneity=0.003,
+        )
+        net.add_population(
+            "A1_GATE", "LM_GEN", N_ATTRS,
+            tau_m=10.0, tau_theta=18.0, tau_ref=3.0, theta_base=1.38, theta_adapt_inc=0.35, heterogeneity=0.003,
+        )
+        net.add_population(
+            "A2_GATE", "LM_GEN", N_ATTRS,
+            tau_m=10.0, tau_theta=18.0, tau_ref=3.0, theta_base=1.38, theta_adapt_inc=0.35, heterogeneity=0.003,
+        )
         net.add_population(
             "LM_OUT", "LM_GEN", N_VOCAB,
-            tau_m=14.0, tau_theta=18.0, tau_ref=2.5, theta_base=1.05, theta_adapt_inc=0.25, heterogeneity=0.003,
+            tau_m=14.0, tau_theta=18.0, tau_ref=2.5, theta_base=1.38, theta_adapt_inc=0.25, heterogeneity=0.003,
         )
         net.add_population(
             "LM_INH", "LM_GEN", 12, is_inhibitory=True,
@@ -498,7 +523,7 @@ class SpikingCorticalTransformer:
         net.add_projection("THOUGHT->INH", "THOUGHT_FFN", "THOUGHT_INH", connectivity=1.0, w_init_range=(0.34, 0.34), w_min=0.0, w_max=1.0, delay_range=(0.08, 0.15))
         net.add_projection("THOUGHT_INH->THOUGHT", "THOUGHT_INH", "THOUGHT_FFN", connectivity=1.0, w_init_range=(-0.65, -0.65), w_min=-2.0, w_max=0.0, delay_range=(0.08, 0.15))
 
-        # 5. Layer 3: Hidden Syntactic Plan FFN (GEN_PLAN + GEN_STEP -> LM_PLAN_HID) + Plastic Causal LM_OUT!
+        # 5. Layer 3: Hidden Syntactic Plan FFN + Biophysical Spiking Slot-Routing Circuit
         w_pl = np.zeros((6, 6 * N_GEN_STEPS), dtype=np.float32)
         w_st = np.zeros((N_GEN_STEPS, 6 * N_GEN_STEPS), dtype=np.float32)
         for p_i in range(6):
@@ -509,24 +534,51 @@ class SpikingCorticalTransformer:
         net.add_projection("GEN_PLAN->LM_HID", "GEN_PLAN_CTX", "LM_PLAN_HID", weights_matrix=w_pl, w_min=0.0, w_max=2.0, delay_range=(0.85, 1.05))
         net.add_projection("GEN_STEP->LM_HID", "GEN_STEP_TIME", "LM_PLAN_HID", weights_matrix=w_st, w_min=0.0, w_max=2.0, delay_range=(0.85, 1.05))
 
-        # Plastic STDP tracts onto LM_OUT: each capped at 0.92 (< theta=1.42 alone; conjunction 1.84 >= 1.42!)
-        net.add_projection("LM_HID->LM_OUT", "LM_PLAN_HID", "LM_OUT", connectivity=1.0, w_init_range=(0.005, 0.015), w_min=0.0, w_max=0.92, delay_range=(0.95, 1.15))
-        net.add_projection("GEN_PREV->LM_OUT", "GEN_PREV_TOK", "LM_OUT", connectivity=1.0, w_init_range=(0.005, 0.015), w_min=0.0, w_max=0.92, delay_range=(1.90, 2.15))
+        # Plastic Cortical Slot-Routing Tracts (LM_PLAN_HID + GEN_PREV_TOK -> LM_ROUTE_CTRL, learned via local STDP!)
+        net.add_projection("LM_HID->ROUTE", "LM_PLAN_HID", "LM_ROUTE_CTRL", connectivity=1.0, w_init_range=(0.005, 0.015), w_min=0.0, w_max=1.15, delay_range=(0.45, 0.58))
+        net.add_projection("GEN_PREV->ROUTE", "GEN_PREV_TOK", "LM_ROUTE_CTRL", connectivity=1.0, w_init_range=(0.005, 0.015), w_min=0.0, w_max=0.50, delay_range=(1.35, 1.48))
+        net.add_projection("ROUTE->ROUTE_INH", "LM_ROUTE_CTRL", "LM_ROUTE_INH", connectivity=1.0, w_init_range=(0.85, 0.85), w_min=0.0, w_max=1.0, delay_range=(0.06, 0.10))
+        net.add_projection("ROUTE_INH->ROUTE", "LM_ROUTE_INH", "LM_ROUTE_CTRL", connectivity=1.0, w_init_range=(-1.80, -1.80), w_min=-2.5, w_max=0.0, delay_range=(0.06, 0.10))
 
-        # Grounded Entity & Attribute Arcuate-Fasciculus Bridges -> LM_OUT
+        # SYNTAX_MODE (neuron 0) dendritic facilitation onto LM_OUT (LM_HID + GEN_PREV <= 1.20 < 1.38 alone; +0.78 >= 1.38!)
+        w_rsyn = np.zeros((4, N_VOCAB), dtype=np.float32)
+        w_rsyn[0, :] = 0.78
+        net.add_projection("ROUTE_SYN->LM_OUT", "LM_ROUTE_CTRL", "LM_OUT", weights_matrix=w_rsyn, w_min=0.0, w_max=1.0, delay_range=(0.85, 1.00))
+
+        # Plastic STDP syntax tracts onto LM_OUT (strictly subthreshold without ROUTE_SYN!)
+        net.add_projection("LM_HID->LM_OUT", "LM_PLAN_HID", "LM_OUT", connectivity=1.0, w_init_range=(0.005, 0.015), w_min=0.0, w_max=0.72, delay_range=(1.80, 2.00))
+        net.add_projection("GEN_PREV->LM_OUT", "GEN_PREV_TOK", "LM_OUT", connectivity=1.0, w_init_range=(0.005, 0.015), w_min=0.0, w_max=0.48, delay_range=(2.75, 2.95))
+
+        # NMDA Dendritic Content Gates: Bridge (0.85) + LM_ROUTE_CTRL[slot] (0.85) >= 1.38
+        net.add_projection("GEN_ENT->ENT_GATE", "GEN_ENTITY_BRIDGE", "ENT_GATE", one_to_one=True, w_init_range=(0.85, 0.85), w_min=0.0, w_max=1.2, delay_range=(0.90, 1.05))
+        w_rent = np.zeros((4, N_NOUN_SLOTS), dtype=np.float32)
+        w_rent[1, :] = 0.85
+        net.add_projection("ROUTE->ENT_GATE", "LM_ROUTE_CTRL", "ENT_GATE", weights_matrix=w_rent, w_min=0.0, w_max=1.2, delay_range=(0.50, 0.65))
+
+        net.add_projection("GEN_A1->A1_GATE", "GEN_ATTR1_BRIDGE", "A1_GATE", one_to_one=True, w_init_range=(0.85, 0.85), w_min=0.0, w_max=1.2, delay_range=(0.90, 1.05))
+        w_ra1 = np.zeros((4, N_ATTRS), dtype=np.float32)
+        w_ra1[2, :] = 0.85
+        net.add_projection("ROUTE->A1_GATE", "LM_ROUTE_CTRL", "A1_GATE", weights_matrix=w_ra1, w_min=0.0, w_max=1.2, delay_range=(0.50, 0.65))
+
+        net.add_projection("GEN_A2->A2_GATE", "GEN_ATTR2_BRIDGE", "A2_GATE", one_to_one=True, w_init_range=(0.85, 0.85), w_min=0.0, w_max=1.2, delay_range=(0.90, 1.05))
+        w_ra2 = np.zeros((4, N_ATTRS), dtype=np.float32)
+        w_ra2[3, :] = 0.85
+        net.add_projection("ROUTE->A2_GATE", "LM_ROUTE_CTRL", "A2_GATE", weights_matrix=w_ra2, w_min=0.0, w_max=1.2, delay_range=(0.50, 0.65))
+
+        # Gated Entity & Attribute Arcuate-Fasciculus Bridges -> LM_OUT
         w_ent = np.zeros((N_NOUN_SLOTS, N_VOCAB), dtype=np.float32)
         for slot in range(N_NOUN_SLOTS):
             w_name = self.sensory_brain.noun_slot_to_word[slot] if slot < len(self.sensory_brain.noun_slot_to_word) else None
             tok_name = w_name if (w_name and w_name in self.tok2id) else f"<NEW_{max(0, min(5, slot - 30))}>"
             if tok_name in self.tok2id:
-                w_ent[slot, self.tok2id[tok_name]] = 0.10
-        net.add_projection("GEN_ENT->LM_OUT", "GEN_ENTITY_BRIDGE", "LM_OUT", weights_matrix=w_ent, w_min=0.0, w_max=1.65, delay_range=(0.85, 1.05))
+                w_ent[slot, self.tok2id[tok_name]] = 0.15
+        net.add_projection("ENT_GATE->LM_OUT", "ENT_GATE", "LM_OUT", weights_matrix=w_ent, w_min=0.0, w_max=1.78, delay_range=(0.85, 1.05))
 
         w_a = np.zeros((N_ATTRS, N_VOCAB), dtype=np.float32)
         for i, a_word in enumerate(ATTRIBUTE_WORDS):
-            w_a[i, self.tok2id[a_word]] = 0.10
-        net.add_projection("GEN_A1->LM_OUT", "GEN_ATTR1_BRIDGE", "LM_OUT", weights_matrix=w_a, w_min=0.0, w_max=1.65, delay_range=(0.85, 1.05))
-        net.add_projection("GEN_A2->LM_OUT", "GEN_ATTR2_BRIDGE", "LM_OUT", weights_matrix=w_a.copy(), w_min=0.0, w_max=1.65, delay_range=(0.85, 1.05))
+            w_a[i, self.tok2id[a_word]] = 0.15
+        net.add_projection("A1_GATE->LM_OUT", "A1_GATE", "LM_OUT", weights_matrix=w_a, w_min=0.0, w_max=1.78, delay_range=(0.85, 1.05))
+        net.add_projection("A2_GATE->LM_OUT", "A2_GATE", "LM_OUT", weights_matrix=w_a.copy(), w_min=0.0, w_max=1.78, delay_range=(0.85, 1.05))
 
         # LM_OUT fast lateral k-WTA
         net.add_projection("LM_OUT->INH", "LM_OUT", "LM_INH", connectivity=1.0, w_init_range=(0.75, 0.75), w_min=0.0, w_max=1.0, delay_range=(0.06, 0.10))
@@ -687,6 +739,7 @@ class SpikingCorticalTransformer:
         p_ent = net.populations["GEN_ENTITY_BRIDGE"].start_idx
         p_a1 = net.populations["GEN_ATTR1_BRIDGE"].start_idx
         p_a2 = net.populations["GEN_ATTR2_BRIDGE"].start_idx
+        p_route = net.populations["LM_ROUTE_CTRL"].start_idx
         p_lm = net.populations["LM_OUT"].start_idx
 
         # Syntactic class helper (Broca's area category abstraction -> 100% zero-shot generalization to novel nouns!)
@@ -719,39 +772,42 @@ class SpikingCorticalTransformer:
             )
             is_a2_tok = len(episode.expected_attrs) >= 2 and tok == episode.expected_attrs[1] and not is_a1_tok
 
-            g_lr_step: Dict[str, float] = {}
             if is_noun_tok:
-                g_lr_step["GEN_ENT->LM_OUT"] = lr * 1.4
+                route_idx = 1
             elif is_a1_tok:
-                g_lr_step["GEN_A1->LM_OUT"] = lr * 1.4
+                route_idx = 2
             elif is_a2_tok:
-                g_lr_step["GEN_A2->LM_OUT"] = lr * 1.4
+                route_idx = 3
             else:
-                g_lr_step["LM_HID->LM_OUT"] = lr * 0.90
+                route_idx = 0
+
+            g_lr_step: Dict[str, float] = {
+                "LM_HID->ROUTE": lr * 1.25,
+                "GEN_PREV->ROUTE": lr * 0.55,
+            }
+            if route_idx == 1:
+                g_lr_step["ENT_GATE->LM_OUT"] = lr * 1.4
+            elif route_idx == 2:
+                g_lr_step["A1_GATE->LM_OUT"] = lr * 1.4
+            elif route_idx == 3:
+                g_lr_step["A2_GATE->LM_OUT"] = lr * 1.4
+            else:
+                g_lr_step["LM_HID->LM_OUT"] = lr * 1.15
                 g_lr_step["GEN_PREV->LM_OUT"] = lr * 0.55
 
-            # GEN_PLAN + GEN_STEP fire at t=1.5/1.6ms -> LM_PLAN_HID fires at t~2.5ms -> arrives at LM_OUT at t~3.5ms
-            # GEN_PREV fires at t=1.5ms (delay ~2.0ms -> arrives at LM_OUT at t~3.5ms) -> teacher spike at t=4.8ms!
-            st: List[float] = [1.5, 1.6, 1.55]
-            sn: List[int] = [p_plan + plan_idx, p_step + step_k, p_prev + prev_id]
-            sc: List[float] = [1.85, 1.85, 1.85]
-
-            if is_noun_tok:
-                st.append(2.7)
-                sn.append(p_ent + target_noun_slot)
-                sc.append(1.85)
-            elif is_a1_tok:
-                st.append(2.7)
-                sn.append(p_a1 + a1_idx)
-                sc.append(1.85)
-            elif is_a2_tok:
-                st.append(2.7)
-                sn.append(p_a2 + a2_idx)
-                sc.append(1.85)
-
-            st.append(4.8)
-            sn.append(p_lm + tok_id)
-            sc.append(2.2)
+            # Feed ALL context + bridge inputs simultaneously (identical to inference!) + teacher spikes
+            st: List[float] = [1.00, 1.08, 1.05, 2.40, 2.43, 2.46, 3.00, 5.20]
+            sn: List[int] = [
+                p_plan + plan_idx,
+                p_step + step_k,
+                p_prev + prev_id,
+                p_ent + target_noun_slot,
+                p_a1 + a1_idx,
+                p_a2 + a2_idx,
+                p_route + route_idx,
+                p_lm + tok_id,
+            ]
+            sc: List[float] = [1.85, 1.85, 1.85, 1.85, 1.85, 1.85, 2.00, 2.40]
 
             sim_step = net.run(
                 ext_times=np.array(st, dtype=np.float64),
@@ -760,19 +816,20 @@ class SpikingCorticalTransformer:
                 t_max=10.0,
                 enable_learning=True,
                 group_lr=g_lr_step,
-                group_tx_gain={"LM_INH->LM_OUT": 0.0},
+                group_tx_gain={"LM_INH->LM_OUT": 0.0, "ROUTE_INH->ROUTE": 0.0},
                 a_plus=1.0,
                 a_minus=0.20,
-                ltd_inactive=0.10,
+                ltd_inactive=0.0,
                 backend=self.backend,
             )
-            if not (is_noun_tok or is_a1_tok or is_a2_tok):
-                net.apply_calcium_covariance_ltd(
-                    {
-                        "LM_HID->LM_OUT": lr * 0.03,
-                        "GEN_PREV->LM_OUT": lr * 0.02,
-                    }
-                )
+            cov_ltd: Dict[str, float] = {
+                "LM_HID->ROUTE": lr * 0.04,
+                "GEN_PREV->ROUTE": lr * 0.025,
+            }
+            if route_idx == 0:
+                cov_ltd["LM_HID->LM_OUT"] = lr * 0.03
+                cov_ltd["GEN_PREV->LM_OUT"] = lr * 0.02
+            net.apply_calcium_covariance_ltd(cov_ltd)
             total_lm_spikes += sim_step.total_spikes
             total_sim_ties += sim_step.simultaneous_count
             prev_tok_str = tok
@@ -801,6 +858,8 @@ class SpikingCorticalTransformer:
 
         plastic_names = [
             "Q_ACTION->ACTION_MOD_GATE",
+            "LM_HID->ROUTE",
+            "GEN_PREV->ROUTE",
             "LM_HID->LM_OUT",
             "GEN_PREV->LM_OUT",
         ]
@@ -816,7 +875,7 @@ class SpikingCorticalTransformer:
             downscaled += int(np.sum(weak_mask))
 
         # Structural readiness across reserve arcuate-fasciculus noun & attribute bridge slots
-        for bname in ("GEN_ENT->LM_OUT", "GEN_A1->LM_OUT", "GEN_A2->LM_OUT"):
+        for bname in ("ENT_GATE->LM_OUT", "A1_GATE->LM_OUT", "A2_GATE->LM_OUT"):
             grp = net.groups[bname]
             w = net.syn_weight[grp.slice]
             active_w = w[w > 0.4]
@@ -879,20 +938,20 @@ class SpikingCorticalTransformer:
 
         if key in self.tok2id:
             tid = self.tok2id[key]
-            ent_grp = self.cortex.groups["GEN_ENT->LM_OUT"]
+            ent_grp = self.cortex.groups["ENT_GATE->LM_OUT"]
             sl = ent_grp.slice
-            pre_pop = self.cortex.populations["GEN_ENTITY_BRIDGE"]
+            pre_pop = self.cortex.populations["ENT_GATE"]
             post_pop = self.cortex.populations["LM_OUT"]
             target_pre = pre_pop.start_idx + slot
             target_post = post_pop.start_idx + tid
             syn_pre = self.cortex.syn_pre[sl]
             ent_w = self.cortex.syn_weight[sl]
-            mean_w = float(np.mean(ent_w[ent_w > 0.3])) if np.any(ent_w > 0.3) else 1.45
+            mean_w = float(np.mean(ent_w[ent_w > 0.4])) if np.any(ent_w > 0.4) else 1.55
             idx_match = np.where(syn_pre == target_pre)[0]
             if len(idx_match) > 0:
                 global_syn = ent_grp.start_syn + int(idx_match[0])
                 self.cortex.syn_post[global_syn] = target_post
-                self.cortex.syn_weight[global_syn] = min(ent_grp.w_max, max(1.45, mean_w))
+                self.cortex.syn_weight[global_syn] = min(ent_grp.w_max, max(1.55, mean_w))
                 self._rebuild_cortex_csr()
 
         self.stage = max(self.stage, 8)
@@ -913,7 +972,12 @@ class SpikingCorticalTransformer:
     ) -> ThoughtGenerationResult:
         known = list(self.sensory_brain.noun_word_to_slot.keys())
         parsed = parse_prompt(prompt, known_nouns=known)
-        entities = parsed.scene_entities if parsed.scene_entities else ["apple"]
+        if parsed.scene_entities:
+            entities = parsed.scene_entities
+        elif raw_stimuli:
+            entities = [f"object_{i}" for i in range(min(MAX_WM_SLOTS, len(raw_stimuli)))]
+        else:
+            entities = ["apple"]
 
         # ---- STEP 1: Grounded Working-Memory Simulation ----
         wm_slots = self.encode_scene_to_working_memory(
@@ -999,13 +1063,12 @@ class SpikingCorticalTransformer:
             ext_n.append(q_act_start + act_idx)
             ext_c.append(1.85)
 
-        g_tx = {
-            lm_g: 0.0
-            for lm_g in (
-                "GEN_PLAN->LM_HID", "GEN_STEP->LM_HID", "LM_HID->LM_OUT",
-                "GEN_PREV->LM_OUT", "GEN_ENT->LM_OUT", "GEN_A1->LM_OUT", "GEN_A2->LM_OUT",
-            )
+        lm_keep = {
+            gn for gn, grp in net.groups.items()
+            if net.populations[grp.pre_pop].region == "LM_GEN"
+            or net.populations[grp.post_pop].region == "LM_GEN"
         }
+        g_tx = {lm_g: 0.0 for lm_g in lm_keep}
 
         sim_attn = net.run(
             ext_times=np.array(ext_t, dtype=np.float64),
@@ -1057,7 +1120,8 @@ class SpikingCorticalTransformer:
             attended_entity = mapped or wm_slots[attended_slot].entity_name
         else:
             attended_noun_slot = wm_slots[attended_slot].noun_slot
-            attended_entity = wm_slots[attended_slot].entity_name
+            mapped = self.sensory_brain.noun_slot_to_word[attended_noun_slot] if attended_noun_slot < len(self.sensory_brain.noun_slot_to_word) else None
+            attended_entity = mapped or wm_slots[attended_slot].entity_name
 
         # Decode Layer-2 Thought FFN attributes (top-2 winners!)
         ffn_pop = net.populations["THOUGHT_FFN"]
@@ -1108,12 +1172,9 @@ class SpikingCorticalTransformer:
             a1_i = haz_i
             a2_i = other_a[0] if other_a else attr_to_i["hot"]
 
-        lm_keep = {
-            "GEN_PLAN->LM_HID", "GEN_STEP->LM_HID", "LM_HID->LM_OUT",
-            "GEN_PREV->LM_OUT", "GEN_ENT->LM_OUT", "GEN_A1->LM_OUT",
-            "GEN_A2->LM_OUT", "LM_OUT->INH", "LM_INH->LM_OUT",
-        }
         g_tx_gen = {gn: (1.0 if gn in lm_keep else 0.0) for gn in net.groups}
+        route_pop = net.populations["LM_ROUTE_CTRL"]
+        route_names = ("SYNTAX_MODE", "ENTITY_SLOT", "ATTR1_SLOT", "ATTR2_SLOT")
 
         known_nouns_set = set(self.sensory_brain.noun_word_to_slot.keys()) | set(CONCEPT_SPECS.keys())
         attr_set = set(ATTRIBUTE_WORDS)
@@ -1137,32 +1198,18 @@ class SpikingCorticalTransformer:
 
         for step_k in range(min(max_gen_tokens, N_GEN_STEPS)):
             prev_id = _prev_ctx_id(prev_tok_str)
-            gt: List[float] = []
-            gn_ids: List[int] = []
-            gc: List[float] = []
-
-            is_ent_slot = prev_tok_str == "the"
-            is_a1_slot = prev_tok_str in ("tastes", "feels", "looks", "sounds") or (
-                parsed.action_mode == "safety_check" and val_idx == 0 and prev_tok_str == ","
-            )
-            is_a2_slot = prev_tok_str == "and"
-
-            if is_ent_slot:
-                gt.append(0.80)
-                gn_ids.append(p_ent + attended_noun_slot)
-                gc.append(1.85)
-            elif is_a1_slot:
-                gt.append(0.80)
-                gn_ids.append(p_a1 + a1_i)
-                gc.append(1.85)
-            elif is_a2_slot:
-                gt.append(0.80)
-                gn_ids.append(p_a2 + a2_i)
-                gc.append(1.85)
-            else:
-                gt.extend([1.0, 1.08, 1.05])
-                gn_ids.extend([p_plan + plan_idx, p_step + step_k, p_prev + prev_id])
-                gc.extend([1.85, 1.85, 1.85])
+            # Feed ALL context & content-bridge signals continuously every step;
+            # the learned spiking LM_ROUTE_CTRL + ENT/A1/A2_GATE NMDA circuit decides!
+            gt = [1.00, 1.08, 1.05, 2.40, 2.43, 2.46]
+            gn_ids = [
+                p_plan + plan_idx,
+                p_step + step_k,
+                p_prev + prev_id,
+                p_ent + attended_noun_slot,
+                p_a1 + a1_i,
+                p_a2 + a2_i,
+            ]
+            gc = [1.85, 1.85, 1.85, 1.85, 1.85, 1.85]
 
             sim_g = net.run(
                 ext_times=np.array(gt, dtype=np.float64),
@@ -1177,6 +1224,9 @@ class SpikingCorticalTransformer:
             total_gen_sops += sim_g.synaptic_ops
             total_gen_ties += sim_g.simultaneous_count
             active_cortex_mask |= (sim_g.spike_counts > 0)
+
+            r_cnt = sim_g.spike_counts[route_pop.slice]
+            route_mode = route_names[int(np.argmax(r_cnt))] if int(r_cnt.sum()) > 0 else "NONE"
 
             lm_cnt = sim_g.spike_counts[lm_pop.slice]
             lm_fst = sim_g.first_spike_times[lm_pop.slice]
@@ -1193,6 +1243,7 @@ class SpikingCorticalTransformer:
                 {
                     "step": step_k,
                     "token": next_tok,
+                    "route_mode": route_mode,
                     "spike_time_ms": round(win_t, 3),
                     "step_spikes": int(sim_g.total_spikes),
                     "simultaneous": int(sim_g.simultaneous_count),
