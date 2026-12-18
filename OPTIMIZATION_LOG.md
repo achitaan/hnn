@@ -1,0 +1,26 @@
+# NeuroGenesis & NeuroGenesis-GPT — 5-Hour Parallel Optimization Log
+
+This file records every wave of our continuous 5-hour multi-worktree parallel optimization campaign on `achitaan/hnn` (`--retrain-sensory`, `--retrain-gpt`, strict 1-neuron-at-a-time firing `simultaneous_count == 0`, strict Dale's Law, zero backprop, and untouched held-out benchmark evaluators).
+
+## Baseline Champion (Commit `8cfb864`)
+- **GPT 80 Held-Out Unseen Pairs**:
+  - `entity_coref_acc`: **92.50%**
+  - `attr_hit_rate`: **88.75%**
+  - `grounded_sentence_acc`: **72.50%**
+  - `exact_match_acc`: **26.25%**
+  - `hallucination_rate`: **25.00%**
+  - `latency_ms_per_ep`: **346.8 ms/ep** (`1,102,966` SynOps/ep, `4,978.4` spikes/ep, `14.72%` active neurons, `0` simultaneous spikes)
+- **Stage-8 Online Continual Learning (`orange`, `soup`, `glass`, 6 exposures, 0 Transformer retraining)**:
+  - `old_unseen_pair_entity_acc`: **91.25%** / `old_unseen_pair_grounded_acc`: **67.50%**
+  - `novel_reasoning_entity_acc`: **95.83%** / `novel_reasoning_grounded_acc`: **37.50%**
+- **Sensory Foundation Brain (120 Held-Out Noisy Trials)**:
+  - `four_sense_naming_top1`: **96.67%**
+  - `vision_naming_top1`: **56.67%** (canonical `66.7%`, `16/24`)
+  - `vision_naming_top3`: **74.17%**
+  - `touch_taste_naming_top1`: **96.67%**
+  - `word_to_vision_cos`: **0.8474**, `word_to_touch_cos`: **0.9189**, `word_to_taste_cos`: **0.8669**, `word_to_sound_cos`: **0.9349**
+
+---
+
+## Wave Progression
+*(Updated continuously after each 4-worktree parallel wave)*
