@@ -15,25 +15,275 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
-#include <queue>
 #include <vector>
 
 namespace {
 
 struct SpikeEvent {
     double time;         // Exact continuous time in ms
+    uint64_t seq_id;     // Strict deterministic tie-breaker
     int32_t target;      // Target neuron index
     int32_t syn_idx;     // Synapse index (-1 for external sensory spike)
     int32_t source;      // Source pre-synaptic neuron (-1 for external sensory spike)
     float ext_current;   // Current amplitude for external spikes
-    uint64_t seq_id;     // Strict deterministic tie-breaker
+};
 
-    // Min-heap comparator (earliest continuous timestamp popped first)
-    bool operator>(const SpikeEvent& other) const {
-        if (time != other.time) {
-            return time > other.time;
+inline bool event_less(const SpikeEvent& a, const SpikeEvent& b) {
+    return (a.time < b.time) || (a.time == b.time && a.seq_id < b.seq_id);
+}
+
+inline void heap_push(std::vector<SpikeEvent>& heap, const SpikeEvent& ev) {
+    size_t idx = heap.size();
+    heap.emplace_back();
+    while (idx > 0) {
+        size_t parent = (idx - 1) >> 2;
+        if (event_less(ev, heap[parent])) {
+            heap[idx] = heap[parent];
+            idx = parent;
+        } else {
+            break;
         }
-        return seq_id > other.seq_id;
+    }
+    heap[idx] = ev;
+}
+
+inline SpikeEvent heap_pop(std::vector<SpikeEvent>& heap) {
+    SpikeEvent top = heap[0];
+    SpikeEvent last = heap.back();
+    heap.pop_back();
+    const size_t n = heap.size();
+    if (n > 0) {
+        size_t idx = 0;
+        while (true) {
+            size_t c0 = (idx << 2) + 1;
+            if (c0 >= n) break;
+            size_t best;
+            if (c0 + 3 < n) {
+                size_t b01 = event_less(heap[c0 + 1], heap[c0]) ? (c0 + 1) : c0;
+                size_t b23 = event_less(heap[c0 + 3], heap[c0 + 2]) ? (c0 + 3) : (c0 + 2);
+                best = event_less(heap[b23], heap[b01]) ? b23 : b01;
+            } else {
+                best = c0;
+                for (size_t c = c0 + 1; c < n; ++c) {
+                    if (event_less(heap[c], heap[best])) {
+                        best = c;
+                    }
+                }
+            }
+            if (event_less(heap[best], last)) {
+                heap[idx] = heap[best];
+                idx = best;
+            } else {
+                break;
+            }
+        }
+        heap[idx] = last;
+    }
+    return top;
+}
+
+struct ActiveEdge {
+    float delay;
+    int32_t post_k;
+    int32_t syn_idx;
+};
+
+// Sort vector in DESCENDING order of (time, seq_id) so minimum element is at .back()
+inline void sort_desc(std::vector<SpikeEvent>& v) {
+    const size_t n = v.size();
+    if (n <= 1) return;
+    if (n <= 32) {
+        for (size_t i = 1; i < n; ++i) {
+            SpikeEvent key = v[i];
+            size_t j = i;
+            while (j > 0 && event_less(v[j - 1], key)) {
+                v[j] = v[j - 1];
+                --j;
+            }
+            v[j] = key;
+        }
+    } else {
+        std::sort(v.begin(), v.end(), [](const SpikeEvent& a, const SpikeEvent& b) {
+            return event_less(b, a);
+        });
+    }
+}
+
+struct HierWheelQueue {
+    // Level 1: 64 coarse slots x 0.25 ms = 16.0 ms ring window
+    static constexpr double L1_INV = 4.0;
+    static constexpr int64_t L1_SLOTS = 64;
+    static constexpr int64_t L1_MASK = L1_SLOTS - 1;
+    // Level 2: 64 fine sub-slots per 0.25 ms slice -> 1/256 ms = 0.00390625 ms
+    static constexpr double L2_INV = 256.0;
+    static constexpr int64_t L2_SLOTS = 64;
+    static constexpr int64_t L2_MASK = L2_SLOTS - 1;
+    static constexpr double MAX_WHEEL_T = 1e12;
+
+    std::vector<SpikeEvent> l1_wheel[L1_SLOTS];
+    uint64_t l1_occ = 0;
+    std::vector<SpikeEvent> l2_wheel[L2_SLOTS];
+    uint64_t l2_occ = 0;
+    std::vector<SpikeEvent> overflow;
+
+    int64_t l1_win_start = 0;
+    int64_t l1_win_end = L1_SLOTS;
+    int64_t cur_l1_tick = 0;
+    int64_t cur_l2_tick = 0;
+    uint32_t cur_l1_slot = 0;
+    uint32_t cur_l2_slot = 0;
+    bool initialized = false;
+
+    void reset() {
+        if (!initialized) {
+            for (int i = 0; i < L1_SLOTS; ++i) l1_wheel[i].reserve(64);
+            for (int i = 0; i < L2_SLOTS; ++i) l2_wheel[i].reserve(32);
+            overflow.reserve(2048);
+            initialized = true;
+        } else {
+            uint64_t m1 = l1_occ;
+            while (m1) {
+                uint32_t b = static_cast<uint32_t>(__builtin_ctzll(m1));
+                l1_wheel[b].clear();
+                m1 &= (m1 - 1);
+            }
+            l1_occ = 0;
+            uint64_t m2 = l2_occ;
+            while (m2) {
+                uint32_t b = static_cast<uint32_t>(__builtin_ctzll(m2));
+                l2_wheel[b].clear();
+                m2 &= (m2 - 1);
+            }
+            l2_occ = 0;
+            overflow.clear();
+        }
+        l1_win_start = 0;
+        l1_win_end = L1_SLOTS;
+        cur_l1_tick = 0;
+        cur_l2_tick = 0;
+        cur_l1_slot = 0;
+        cur_l2_slot = 0;
+    }
+
+    inline void push_l2_sorted(uint32_t s2, const SpikeEvent& ev) {
+        auto& vec = l2_wheel[s2];
+        size_t pos = vec.size();
+        vec.emplace_back();
+        while (pos > 0 && event_less(vec[pos - 1], ev)) {
+            vec[pos] = vec[pos - 1];
+            --pos;
+        }
+        vec[pos] = ev;
+        l2_occ |= (1ULL << s2);
+    }
+
+    inline void push(const SpikeEvent& ev) {
+        double t_arr = ev.time;
+        if (t_arr >= 0.0 && t_arr < MAX_WHEEL_T) {
+            int64_t t2 = static_cast<int64_t>(t_arr * L2_INV);
+            if (t2 < cur_l2_tick) t2 = cur_l2_tick;
+            int64_t t1 = t2 >> 6;
+            if (t1 == cur_l1_tick) {
+                uint32_t s2 = static_cast<uint32_t>(t2 & L2_MASK);
+                if (t2 == cur_l2_tick) {
+                    push_l2_sorted(s2, ev);
+                } else {
+                    l2_wheel[s2].push_back(ev);
+                    l2_occ |= (1ULL << s2);
+                }
+                return;
+            }
+            if (t1 < l1_win_end) {
+                uint32_t s1 = static_cast<uint32_t>(t1 & L1_MASK);
+                l1_wheel[s1].push_back(ev);
+                l1_occ |= (1ULL << s1);
+                return;
+            }
+        }
+        heap_push(overflow, ev);
+    }
+
+    inline bool advance() {
+        uint64_t m2 = l2_occ & (~0ULL << cur_l2_slot);
+        if (m2 != 0) {
+            uint32_t next_s2 = static_cast<uint32_t>(__builtin_ctzll(m2));
+            cur_l2_slot = next_s2;
+            cur_l2_tick = (cur_l1_tick << 6) | next_s2;
+            sort_desc(l2_wheel[cur_l2_slot]);
+            return true;
+        }
+
+        while (true) {
+            uint64_t m1 = l1_occ & (~0ULL << cur_l1_slot);
+            if (m1 != 0) {
+                uint32_t next_s1 = static_cast<uint32_t>(__builtin_ctzll(m1));
+                cur_l1_slot = next_s1;
+                cur_l1_tick = l1_win_start + next_s1;
+                l1_occ &= ~(1ULL << next_s1);
+                auto& src_vec = l1_wheel[next_s1];
+                for (const auto& ev : src_vec) {
+                    int64_t t2 = static_cast<int64_t>(ev.time * L2_INV);
+                    uint32_t s2 = static_cast<uint32_t>(t2 & L2_MASK);
+                    l2_wheel[s2].push_back(ev);
+                    l2_occ |= (1ULL << s2);
+                }
+                src_vec.clear();
+                if (l2_occ != 0) {
+                    uint32_t first_s2 = static_cast<uint32_t>(__builtin_ctzll(l2_occ));
+                    cur_l2_slot = first_s2;
+                    cur_l2_tick = (cur_l1_tick << 6) | first_s2;
+                    sort_desc(l2_wheel[cur_l2_slot]);
+                    return true;
+                }
+                continue;
+            }
+
+            if (overflow.empty()) return false;
+            double t0 = overflow[0].time;
+            if (t0 >= MAX_WHEEL_T || t0 < 0.0) return true;
+            int64_t min_t1 = static_cast<int64_t>(t0 * L1_INV);
+            if (min_t1 < l1_win_end) min_t1 = l1_win_end;
+            l1_win_start = min_t1 & ~L1_MASK;
+            l1_win_end = l1_win_start + L1_SLOTS;
+            cur_l1_slot = 0;
+
+            while (!overflow.empty()) {
+                double ot = overflow[0].time;
+                if (ot >= MAX_WHEEL_T || ot < 0.0) break;
+                int64_t t1 = static_cast<int64_t>(ot * L1_INV);
+                if (t1 >= l1_win_end) break;
+                SpikeEvent ev = heap_pop(overflow);
+                uint32_t s1 = static_cast<uint32_t>(t1 & L1_MASK);
+                l1_wheel[s1].push_back(ev);
+                l1_occ |= (1ULL << s1);
+            }
+            if (l1_occ == 0 && !overflow.empty()) return true;
+        }
+    }
+
+    inline bool ensure_nonempty(double t_max) {
+        if (!l2_wheel[cur_l2_slot].empty()) {
+            return l2_wheel[cur_l2_slot].back().time <= t_max;
+        }
+        l2_occ &= ~(1ULL << cur_l2_slot);
+        if (!advance()) return false;
+        if (!l2_wheel[cur_l2_slot].empty()) {
+            return l2_wheel[cur_l2_slot].back().time <= t_max;
+        }
+        return !overflow.empty() && overflow[0].time <= t_max;
+    }
+
+    inline SpikeEvent pop() {
+        auto& vec = l2_wheel[cur_l2_slot];
+        if (!vec.empty()) {
+            SpikeEvent ev = vec.back();
+            vec.pop_back();
+            if (vec.empty()) {
+                l2_occ &= ~(1ULL << cur_l2_slot);
+            }
+            return ev;
+        }
+        return heap_pop(overflow);
     }
 };
 
@@ -58,68 +308,68 @@ int run_event_driven_sim(
     int32_t /*n_synapses*/,
     int32_t n_groups,
     // Neuron static parameters [n_neurons]
-    const uint8_t* is_inhibitory,
-    const uint8_t* is_lesioned,
-    const float* tau_m,
-    const float* tau_theta,
-    const float* tau_ref,
-    const float* v_rest,
-    const float* v_reset,
-    const float* theta_base,
-    const float* theta_adapt_inc,
-    const float* tau_trace_pre,
-    const float* tau_trace_post,
+    const uint8_t* __restrict__ is_inhibitory,
+    const uint8_t* __restrict__ is_lesioned,
+    const float* __restrict__ tau_m,
+    const float* __restrict__ tau_theta,
+    const float* __restrict__ tau_ref,
+    const float* __restrict__ v_rest,
+    const float* __restrict__ v_reset,
+    const float* __restrict__ theta_base,
+    const float* __restrict__ theta_adapt_inc,
+    const float* __restrict__ tau_trace_pre,
+    const float* __restrict__ tau_trace_post,
     // Neuron dynamic state [n_neurons] (in/out)
-    float* v,
-    float* theta,
-    double* t_last,
-    double* t_ref_end,
-    float* x_trace,
-    float* y_trace,
-    double* t_last_spike,
-    int32_t* spike_count,
-    double* first_spike_time,
+    float* __restrict__ v,
+    float* __restrict__ theta,
+    double* __restrict__ t_last,
+    double* __restrict__ t_ref_end,
+    float* __restrict__ x_trace,
+    float* __restrict__ y_trace,
+    double* __restrict__ t_last_spike,
+    int32_t* __restrict__ spike_count,
+    double* __restrict__ first_spike_time,
     // Synapse arrays [n_synapses]
-    const int32_t* syn_pre,
-    const int32_t* syn_post,
-    float* syn_weight,           // in/out (modified by STDP if learning enabled)
-    const float* syn_delay,
-    const int32_t* syn_group,
-    const float* syn_w_min,
-    const float* syn_w_max,
+    const int32_t* __restrict__ syn_pre,
+    const int32_t* __restrict__ syn_post,
+    float* __restrict__ syn_weight,           // in/out (modified by STDP if learning enabled)
+    const float* __restrict__ syn_delay,
+    const int32_t* __restrict__ syn_group,
+    const float* __restrict__ syn_w_min,
+    const float* __restrict__ syn_w_max,
     // Outgoing CSR [n_neurons + 1], [n_synapses]
-    const int32_t* out_row_ptr,
-    const int32_t* out_syn_idx,
+    const int32_t* __restrict__ out_row_ptr,
+    const int32_t* __restrict__ out_syn_idx,
     // Incoming CSR [n_neurons + 1], [n_synapses]
-    const int32_t* in_row_ptr,
-    const int32_t* in_syn_idx,
+    const int32_t* __restrict__ in_row_ptr,
+    const int32_t* __restrict__ in_syn_idx,
     // External sensory spike train [n_ext]
     int32_t n_ext,
-    const double* ext_times,
-    const int32_t* ext_neurons,
-    const float* ext_currents,
+    const double* __restrict__ ext_times,
+    const int32_t* __restrict__ ext_neurons,
+    const float* __restrict__ ext_currents,
     // Learning & simulation parameters
     double t_max,
     int32_t max_spikes,
     int32_t reset_state,
     int32_t enable_learning,
-    const float* group_lr,        // [n_groups]
-    const float* group_mod,       // [n_groups] neuromodulator gain
-    const float* group_tx_gain,   // [n_groups] cholinergic presynaptic transmission gain (Hasselmo 1999)
-    const uint8_t* group_sym,     // [n_groups] 0=causal STDP, 1=symmetric coincidence STDP
+    const float* __restrict__ group_lr,        // [n_groups]
+    const float* __restrict__ group_mod,       // [n_groups] neuromodulator gain
+    const float* __restrict__ group_tx_gain,   // [n_groups] cholinergic presynaptic transmission gain (Hasselmo 1999)
+    const uint8_t* __restrict__ group_sym,     // [n_groups] 0=causal STDP, 1=symmetric coincidence STDP
     float a_plus,
     float a_minus,
     float ltd_inactive,
     double min_spike_dt_epsilon,  // Biophysical micro-separation (e.g. 1e-4 ms) preventing exact ties
     // Outputs
-    double* out_spike_times,      // [max_spikes]
-    int32_t* out_spike_neurons,   // [max_spikes]
-    int32_t* out_spike_sources,   // [max_spikes]
-    float* out_spike_v,           // [max_spikes]
-    float* out_spike_theta,       // [max_spikes]
-    int32_t* out_n_spikes,
-    int64_t* out_syn_ops,
-    int32_t* out_simultaneous_count
+    double* __restrict__ out_spike_times,      // [max_spikes]
+    int32_t* __restrict__ out_spike_neurons,   // [max_spikes]
+    int32_t* __restrict__ out_spike_sources,   // [max_spikes]
+    float* __restrict__ out_spike_v,           // [max_spikes]
+    float* __restrict__ out_spike_theta,       // [max_spikes]
+    int32_t* __restrict__ out_n_spikes,
+    int64_t* __restrict__ out_syn_ops,
+    int32_t* __restrict__ out_simultaneous_count
 ) {
     if (reset_state) {
         for (int32_t i = 0; i < n_neurons; ++i) {
@@ -140,7 +390,65 @@ int run_event_driven_sim(
         }
     }
 
-    std::priority_queue<SpikeEvent, std::vector<SpikeEvent>, std::greater<SpikeEvent>> pq;
+    // Reusable per-thread scratch buffers (zero heap allocation overhead across calls)
+    thread_local HierWheelQueue tq;
+    tq.reset();
+    thread_local std::vector<ActiveEdge> active_edges;
+    thread_local std::vector<int32_t> edge_start;
+    thread_local std::vector<int32_t> edge_count;
+    if (!enable_learning) {
+        active_edges.clear();
+        if (static_cast<int32_t>(edge_start.size()) < n_neurons) {
+            edge_start.resize(n_neurons);
+            edge_count.resize(n_neurons);
+        }
+        std::fill(edge_start.begin(), edge_start.begin() + n_neurons, -1);
+    }
+
+    thread_local std::vector<double> inv_tau_m;
+    thread_local std::vector<double> inv_tau_theta;
+    thread_local std::vector<double> inv_tau_trace_pre;
+    thread_local std::vector<double> inv_tau_trace_post;
+    thread_local std::vector<uint8_t> group_plastic;
+
+    if (static_cast<int32_t>(inv_tau_m.size()) < n_neurons) {
+        inv_tau_m.resize(n_neurons);
+        inv_tau_theta.resize(n_neurons);
+    }
+    for (int32_t i = 0; i < n_neurons; ++i) {
+        inv_tau_m[i] = 1.0 / static_cast<double>(tau_m[i]);
+        inv_tau_theta[i] = 1.0 / static_cast<double>(tau_theta[i]);
+    }
+    if (enable_learning) {
+        if (static_cast<int32_t>(inv_tau_trace_pre.size()) < n_neurons) {
+            inv_tau_trace_pre.resize(n_neurons);
+            inv_tau_trace_post.resize(n_neurons);
+        }
+        for (int32_t i = 0; i < n_neurons; ++i) {
+            inv_tau_trace_pre[i] = 1.0 / static_cast<double>(tau_trace_pre[i]);
+            inv_tau_trace_post[i] = 1.0 / static_cast<double>(tau_trace_post[i]);
+        }
+    }
+
+    if (static_cast<int32_t>(group_plastic.size()) < n_groups) {
+        group_plastic.resize(n_groups);
+    }
+    if (enable_learning) {
+        for (int32_t g = 0; g < n_groups; ++g) {
+            group_plastic[g] = (group_lr[g] * group_mod[g] > 0.0f) ? 1 : 0;
+        }
+    } else {
+        for (int32_t g = 0; g < n_groups; ++g) {
+            group_plastic[g] = 0;
+        }
+    }
+
+    const double* __restrict__ inv_m_ptr = inv_tau_m.data();
+    const double* __restrict__ inv_th_ptr = inv_tau_theta.data();
+    const double* __restrict__ inv_pre_ptr = enable_learning ? inv_tau_trace_pre.data() : nullptr;
+    const double* __restrict__ inv_post_ptr = enable_learning ? inv_tau_trace_post.data() : nullptr;
+    const uint8_t* __restrict__ g_plastic_ptr = group_plastic.data();
+
     uint64_t seq_counter = 0;
 
     for (int32_t e = 0; e < n_ext; ++e) {
@@ -149,7 +457,7 @@ int run_event_driven_sim(
         if (is_lesioned[target]) continue;
         double t_ev = ext_times[e];
         if (t_ev < 0.0 || t_ev > t_max) continue;
-        pq.push(SpikeEvent{t_ev, target, -1, -1, ext_currents[e], ++seq_counter});
+        tq.push(SpikeEvent{t_ev, ++seq_counter, target, -1, -1, ext_currents[e]});
     }
 
     int32_t n_emitted = 0;
@@ -157,40 +465,48 @@ int run_event_driven_sim(
     int32_t simultaneous_count = 0;
     double last_global_spike_time = -1e9;
 
-    while (!pq.empty()) {
-        SpikeEvent ev = pq.top();
-        pq.pop();
-
-        double t = ev.time;
-        if (t > t_max) break;
+    while (tq.ensure_nonempty(t_max)) {
         if (n_emitted >= max_spikes) break;
 
+        SpikeEvent ev = tq.pop();
+        double t = ev.time;
         int32_t j = ev.target;
         if (is_lesioned[j]) continue;
+        if (!enable_learning && t < t_ref_end[j]) continue;
 
         // 1. Exact analytical exponential decay of neuron j from t_last[j] to t
         double dt = t - t_last[j];
         if (dt > 0.0) {
-            float decay_m = std::exp(static_cast<float>(-dt / tau_m[j]));
-            float decay_th = std::exp(static_cast<float>(-dt / tau_theta[j]));
-            v[j] = v_rest[j] + (v[j] - v_rest[j]) * decay_m;
-            theta[j] = theta_base[j] + (theta[j] - theta_base[j]) * decay_th;
+            float vj = v[j];
+            float vr = v_rest[j];
+            if (vj != vr) {
+                float decay_m = std::exp(static_cast<float>(-dt * inv_m_ptr[j]));
+                v[j] = vr + (vj - vr) * decay_m;
+            }
+            float thj = theta[j];
+            float thb = theta_base[j];
+            if (thj != thb) {
+                float decay_th = std::exp(static_cast<float>(-dt * inv_th_ptr[j]));
+                theta[j] = thb + (thj - thb) * decay_th;
+            }
             t_last[j] = t;
         }
+
+        const bool not_refractory = (t >= t_ref_end[j]);
 
         // 2. Deliver the single incoming event impulse
         if (ev.syn_idx >= 0) {
             syn_ops += 1;
             int32_t s = ev.syn_idx;
-            int32_t g_s = syn_group[s];
-            float tx_gain = (g_s >= 0 && g_s < n_groups) ? group_tx_gain[g_s] : 1.0f;
-            float w = syn_weight[s];
-            float eff_w = w * tx_gain;
             // During the absolute refractory period, high-conductance K+ rectifier channels
             // clamp membrane voltage at V_reset (preventing sub-E_K double-hyperpolarization).
-            if (t >= t_ref_end[j]) {
-                v[j] += eff_w;
-                if (v[j] < -8.0f) v[j] = -8.0f;
+            if (not_refractory) {
+                int32_t g_s = syn_group[s];
+                float tx_gain = (g_s >= 0 && g_s < n_groups) ? group_tx_gain[g_s] : 1.0f;
+                float eff_w = syn_weight[s] * tx_gain;
+                float new_v = v[j] + eff_w;
+                if (new_v < -8.0f) new_v = -8.0f;
+                v[j] = new_v;
             }
 
             // Pre-synaptic arrival plasticity (anti-causal LTD or Mishra-2016 symmetric coincidence LTP)
@@ -198,11 +514,12 @@ int run_event_driven_sim(
                 int32_t g = syn_group[s];
                 if (g >= 0 && g < n_groups) {
                     float lr = group_lr[g] * group_mod[g];
-                    if (lr > 0.0f && t_last_spike[j] > -1e8) {
+                    if (lr > 0.0f && t_last_spike[j] > -1e8 && y_trace[j] > 0.03f) {
                         double dt_post = t - t_last_spike[j];
                         if (dt_post > 0.05 && dt_post < 4.5 * tau_trace_post[j]) {
-                            float y_now = y_trace[j] * std::exp(static_cast<float>(-dt_post / tau_trace_post[j]));
+                            float y_now = y_trace[j] * std::exp(static_cast<float>(-dt_post * inv_post_ptr[j]));
                             if (y_now > 0.03f) {
+                                float w = syn_weight[s];
                                 float dw = 0.0f;
                                 if (group_sym[g]) {
                                     dw = lr * (0.75f * a_plus) * y_now * (syn_w_max[s] - w);
@@ -220,13 +537,13 @@ int run_event_driven_sim(
             }
         } else {
             // External sensory receptor trigger
-            if (t >= t_ref_end[j]) {
+            if (not_refractory) {
                 v[j] += ev.ext_current;
             }
         }
 
         // 3. Check firing threshold strictly for THIS single neuron j
-        if (v[j] >= theta[j] && t >= t_ref_end[j]) {
+        if (not_refractory && v[j] >= theta[j]) {
             // Ensure biophysical strict monotonicity in spike timestamp log
             double spike_t = t;
             if (spike_t <= last_global_spike_time) {
@@ -260,8 +577,13 @@ int run_event_driven_sim(
             if (t_last_spike[j] > -1e8) {
                 double dt_sp = spike_t - t_last_spike[j];
                 if (dt_sp > 0.0) {
-                    x_trace[j] *= std::exp(static_cast<float>(-dt_sp / tau_trace_pre[j]));
-                    y_trace[j] *= std::exp(static_cast<float>(-dt_sp / tau_trace_post[j]));
+                    if (enable_learning) {
+                        x_trace[j] *= std::exp(static_cast<float>(-dt_sp * inv_pre_ptr[j]));
+                        y_trace[j] *= std::exp(static_cast<float>(-dt_sp * inv_post_ptr[j]));
+                    } else {
+                        x_trace[j] *= std::exp(static_cast<float>(-dt_sp / tau_trace_pre[j]));
+                        y_trace[j] *= std::exp(static_cast<float>(-dt_sp / tau_trace_post[j]));
+                    }
                 }
             }
             x_trace[j] = std::min(x_trace[j] + 1.0f, 4.0f);
@@ -290,12 +612,13 @@ int run_event_driven_sim(
                     float dw = 0.0f;
 
                     bool causal_hit = false;
-                    if (t_last_spike[pre_i] > -1e8) {
+                    if (t_last_spike[pre_i] > -1e8 && x_trace[pre_i] > 0.02f) {
                         double t_arr = t_last_spike[pre_i] + static_cast<double>(syn_delay[s]);
                         double dt_causal = spike_t - t_arr;
                         if (dt_causal >= -0.25 && dt_causal < 4.5 * tau_trace_pre[pre_i]) {
-                            float x_now = x_trace[pre_i] *
-                                std::exp(static_cast<float>(-std::max(0.0, dt_causal) / tau_trace_pre[pre_i]));
+                            float x_now = (dt_causal <= 0.0)
+                                ? x_trace[pre_i]
+                                : x_trace[pre_i] * std::exp(static_cast<float>(-dt_causal * inv_pre_ptr[pre_i]));
                             if (x_now > 0.02f) {
                                 // Multiplicative soft-bound causal LTP
                                 dw = lr * a_plus * x_now * (syn_w_max[s] - w);
@@ -320,20 +643,50 @@ int run_event_driven_sim(
             }
 
             // 5. Schedule outgoing axonal spikes strictly into the future (spike_t + delay[s])
-            int32_t start_out = out_row_ptr[j];
-            int32_t end_out = out_row_ptr[j + 1];
-            for (int32_t idx = start_out; idx < end_out; ++idx) {
-                int32_t s = out_syn_idx[idx];
-                int32_t g_s = syn_group[s];
-                float tx_g = (g_s >= 0 && g_s < n_groups) ? group_tx_gain[g_s] : 1.0f;
-                bool plastic_here = enable_learning && g_s >= 0 && g_s < n_groups && (group_lr[g_s] * group_mod[g_s] > 0.0f);
-                if (tx_g == 0.0f && !plastic_here) continue;
-                if (!plastic_here && std::fabs(syn_weight[s] * tx_g) <= 1e-4f) continue;
-                int32_t post_k = syn_post[s];
-                if (is_lesioned[post_k]) continue;
-                double t_arr = spike_t + static_cast<double>(syn_delay[s]);
-                if (t_arr <= t_max) {
-                    pq.push(SpikeEvent{t_arr, post_k, s, j, 0.0f, ++seq_counter});
+            if (!enable_learning) {
+                if (edge_start[j] < 0) {
+                    int32_t est = static_cast<int32_t>(active_edges.size());
+                    edge_start[j] = est;
+                    int32_t start_out = out_row_ptr[j];
+                    int32_t end_out = out_row_ptr[j + 1];
+                    for (int32_t idx = start_out; idx < end_out; ++idx) {
+                        int32_t s = out_syn_idx[idx];
+                        int32_t g_s = syn_group[s];
+                        float tx_g = (g_s >= 0 && g_s < n_groups) ? group_tx_gain[g_s] : 1.0f;
+                        if (tx_g == 0.0f || std::fabs(syn_weight[s] * tx_g) <= 0.003f) continue;
+                        int32_t post_k = syn_post[s];
+                        if (is_lesioned[post_k]) continue;
+                        active_edges.push_back(ActiveEdge{syn_delay[s], post_k, s});
+                    }
+                    edge_count[j] = static_cast<int32_t>(active_edges.size()) - est;
+                }
+                int32_t est = edge_start[j];
+                int32_t ecnt = edge_count[j];
+                const ActiveEdge* __restrict__ eptr = active_edges.data() + est;
+                for (int32_t k = 0; k < ecnt; ++k) {
+                    int32_t post_k = eptr[k].post_k;
+                    double t_arr = spike_t + static_cast<double>(eptr[k].delay);
+                    if (t_arr <= t_max && t_arr >= t_ref_end[post_k]) {
+                        tq.push(SpikeEvent{t_arr, ++seq_counter, post_k, eptr[k].syn_idx, j, 0.0f});
+                    }
+                }
+            } else {
+                int32_t start_out = out_row_ptr[j];
+                int32_t end_out = out_row_ptr[j + 1];
+                for (int32_t idx = start_out; idx < end_out; ++idx) {
+                    int32_t s = out_syn_idx[idx];
+                    int32_t g_s = syn_group[s];
+                    const bool valid_g = (g_s >= 0 && g_s < n_groups);
+                    float tx_g = valid_g ? group_tx_gain[g_s] : 1.0f;
+                    uint8_t plastic_here = valid_g ? g_plastic_ptr[g_s] : 0;
+                    if (tx_g == 0.0f && !plastic_here) continue;
+                    if (!plastic_here && std::fabs(syn_weight[s] * tx_g) <= 0.003f) continue;
+                    int32_t post_k = syn_post[s];
+                    if (is_lesioned[post_k]) continue;
+                    double t_arr = spike_t + static_cast<double>(syn_delay[s]);
+                    if (t_arr <= t_max && (plastic_here || t_arr >= t_ref_end[post_k])) {
+                        tq.push(SpikeEvent{t_arr, ++seq_counter, post_k, s, j, 0.0f});
+                    }
                 }
             }
         }

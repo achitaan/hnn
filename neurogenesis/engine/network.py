@@ -28,6 +28,12 @@ _CPP_SRC = _ENGINE_DIR / "spiking_core.cpp"
 _SO_PATH = _ENGINE_DIR / "libspiking_core.so"
 _LIB_CACHE: Optional[ctypes.CDLL] = None
 
+_C_I32_P = ctypes.POINTER(ctypes.c_int32)
+_C_U8_P = ctypes.POINTER(ctypes.c_uint8)
+_C_F32_P = ctypes.POINTER(ctypes.c_float)
+_C_F64_P = ctypes.POINTER(ctypes.c_double)
+_C_I64_P = ctypes.POINTER(ctypes.c_int64)
+
 
 def _load_cpp_kernel() -> Optional[ctypes.CDLL]:
     """Compile (if needed) and load the C++17 continuous-time spiking kernel."""
@@ -38,7 +44,7 @@ def _load_cpp_kernel() -> Optional[ctypes.CDLL]:
     if not _SO_PATH.exists() or (_CPP_SRC.exists() and _CPP_SRC.stat().st_mtime > _SO_PATH.stat().st_mtime):
         if _CPP_SRC.exists():
             cmd = [
-                "g++", "-O3", "-std=c++17", "-shared", "-fPIC",
+                "g++", "-O3", "-march=native", "-funroll-loops", "-std=c++17", "-shared", "-fPIC",
                 str(_CPP_SRC), "-o", str(_SO_PATH),
             ]
             res = subprocess.run(cmd, capture_output=True, text=True)
@@ -50,11 +56,11 @@ def _load_cpp_kernel() -> Optional[ctypes.CDLL]:
 
     lib = ctypes.CDLL(str(_SO_PATH))
 
-    c_i32_p = ctypes.POINTER(ctypes.c_int32)
-    c_u8_p = ctypes.POINTER(ctypes.c_uint8)
-    c_f32_p = ctypes.POINTER(ctypes.c_float)
-    c_f64_p = ctypes.POINTER(ctypes.c_double)
-    c_i64_p = ctypes.POINTER(ctypes.c_int64)
+    c_i32_p = _C_I32_P
+    c_u8_p = _C_U8_P
+    c_f32_p = _C_F32_P
+    c_f64_p = _C_F64_P
+    c_i64_p = _C_I64_P
 
     lib.run_event_driven_sim.argtypes = [
         ctypes.c_int32, ctypes.c_int32, ctypes.c_int32,
@@ -264,15 +270,50 @@ class EventDrivenSpikingNetwork:
         self.group_sym: np.ndarray = np.empty(0, dtype=np.uint8)
         self.group_target_sum: np.ndarray = np.empty(0, dtype=np.float32)
 
+        self._init_runtime_scratch()
+
+    def _init_runtime_scratch(self) -> None:
+        self._scratch_cap: int = 0
+        self._out_times: Optional[np.ndarray] = None
+        self._out_neurons: Optional[np.ndarray] = None
+        self._out_sources: Optional[np.ndarray] = None
+        self._out_v: Optional[np.ndarray] = None
+        self._out_theta: Optional[np.ndarray] = None
+        self._out_ptrs: Optional[Tuple[object, object, object, object, object]] = None
+        self._out_n_spikes = ctypes.c_int32(0)
+        self._out_syn_ops = ctypes.c_int64(0)
+        self._out_sim_count = ctypes.c_int32(0)
+        self._out_n_spikes_ref = ctypes.byref(self._out_n_spikes)
+        self._out_syn_ops_ref = ctypes.byref(self._out_syn_ops)
+        self._out_sim_count_ref = ctypes.byref(self._out_sim_count)
+        self._lr_arr: Optional[np.ndarray] = None
+        self._mod_arr: Optional[np.ndarray] = None
+        self._tx_arr: Optional[np.ndarray] = None
+        self._group_ptrs: Optional[Tuple[object, object, object]] = None
+        self._ptr_cache: Optional[Tuple[object, ...]] = None
+        self._ptr_cache_refs: Optional[Tuple[object, ...]] = None
+
     def __deepcopy__(self, memo: Dict[int, object]) -> "EventDrivenSpikingNetwork":
         cls = self.__class__
         dup = cls.__new__(cls)
         memo[id(self)] = dup
+        skip_reset = {
+            "_scratch_cap",
+            "_out_times", "_out_neurons", "_out_sources", "_out_v", "_out_theta",
+            "_out_ptrs",
+            "_out_n_spikes", "_out_syn_ops", "_out_sim_count",
+            "_out_n_spikes_ref", "_out_syn_ops_ref", "_out_sim_count_ref",
+            "_lr_arr", "_mod_arr", "_tx_arr", "_group_ptrs",
+            "_ptr_cache", "_ptr_cache_refs",
+        }
         for k, v in self.__dict__.items():
             if k == "_lib":
                 setattr(dup, k, v)
+            elif k in skip_reset:
+                continue
             else:
                 setattr(dup, k, copy.deepcopy(v, memo))
+        dup._init_runtime_scratch()
         return dup
 
     def add_population(
@@ -541,6 +582,85 @@ class EventDrivenSpikingNetwork:
         self._syn_w_max_parts.clear()
 
         self.compiled = True
+        self._ensure_out_scratch(8000)
+        self._ensure_group_scratch()
+        self._refresh_ptr_cache()
+
+    def _ensure_out_scratch(self, max_spikes: int) -> None:
+        cap = max(8000, int(max_spikes))
+        if self._out_times is None or cap > self._scratch_cap:
+            self._scratch_cap = cap
+            self._out_times = np.empty(cap, dtype=np.float64)
+            self._out_neurons = np.empty(cap, dtype=np.int32)
+            self._out_sources = np.empty(cap, dtype=np.int32)
+            self._out_v = np.empty(cap, dtype=np.float32)
+            self._out_theta = np.empty(cap, dtype=np.float32)
+            self._out_ptrs = (
+                self._out_times.ctypes.data_as(_C_F64_P),
+                self._out_neurons.ctypes.data_as(_C_I32_P),
+                self._out_sources.ctypes.data_as(_C_I32_P),
+                self._out_v.ctypes.data_as(_C_F32_P),
+                self._out_theta.ctypes.data_as(_C_F32_P),
+            )
+
+    def _ensure_group_scratch(self) -> None:
+        n_g = self.n_groups
+        if self._lr_arr is None or len(self._lr_arr) != n_g:
+            self._lr_arr = np.zeros(n_g, dtype=np.float32)
+            self._mod_arr = np.ones(n_g, dtype=np.float32)
+            self._tx_arr = np.ones(n_g, dtype=np.float32)
+            self._group_ptrs = (
+                self._lr_arr.ctypes.data_as(_C_F32_P),
+                self._mod_arr.ctypes.data_as(_C_F32_P),
+                self._tx_arr.ctypes.data_as(_C_F32_P),
+            )
+
+    def _refresh_ptr_cache(self) -> None:
+        self._ptr_cache_refs = (
+            self.out_row_ptr,
+            self.out_syn_idx,
+            self.in_row_ptr,
+            self.in_syn_idx,
+            self.syn_weight,
+            self.syn_post,
+            self.is_lesioned,
+            self.v,
+            self.theta_base,
+        )
+        self._ptr_cache = (
+            self.is_inhibitory.ctypes.data_as(_C_U8_P),
+            self.is_lesioned.ctypes.data_as(_C_U8_P),
+            self.tau_m.ctypes.data_as(_C_F32_P),
+            self.tau_theta.ctypes.data_as(_C_F32_P),
+            self.tau_ref.ctypes.data_as(_C_F32_P),
+            self.v_rest.ctypes.data_as(_C_F32_P),
+            self.v_reset.ctypes.data_as(_C_F32_P),
+            self.theta_base.ctypes.data_as(_C_F32_P),
+            self.theta_adapt_inc.ctypes.data_as(_C_F32_P),
+            self.tau_trace_pre.ctypes.data_as(_C_F32_P),
+            self.tau_trace_post.ctypes.data_as(_C_F32_P),
+            self.v.ctypes.data_as(_C_F32_P),
+            self.theta.ctypes.data_as(_C_F32_P),
+            self.t_last.ctypes.data_as(_C_F64_P),
+            self.t_ref_end.ctypes.data_as(_C_F64_P),
+            self.x_trace.ctypes.data_as(_C_F32_P),
+            self.y_trace.ctypes.data_as(_C_F32_P),
+            self.t_last_spike.ctypes.data_as(_C_F64_P),
+            self.spike_count.ctypes.data_as(_C_I32_P),
+            self.first_spike_time.ctypes.data_as(_C_F64_P),
+            self.syn_pre.ctypes.data_as(_C_I32_P),
+            self.syn_post.ctypes.data_as(_C_I32_P),
+            self.syn_weight.ctypes.data_as(_C_F32_P),
+            self.syn_delay.ctypes.data_as(_C_F32_P),
+            self.syn_group.ctypes.data_as(_C_I32_P),
+            self.syn_w_min.ctypes.data_as(_C_F32_P),
+            self.syn_w_max.ctypes.data_as(_C_F32_P),
+            self.out_row_ptr.ctypes.data_as(_C_I32_P),
+            self.out_syn_idx.ctypes.data_as(_C_I32_P),
+            self.in_row_ptr.ctypes.data_as(_C_I32_P),
+            self.in_syn_idx.ctypes.data_as(_C_I32_P),
+            self.group_sym.ctypes.data_as(_C_U8_P),
+        )
 
     def _build_group_arrays(
         self,
@@ -548,21 +668,30 @@ class EventDrivenSpikingNetwork:
         group_mod: Optional[Dict[str, float]],
         group_tx_gain: Optional[Dict[str, float]] = None,
     ) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
-        lr_arr = np.zeros(self.n_groups, dtype=np.float32)
-        mod_arr = np.ones(self.n_groups, dtype=np.float32)
-        tx_arr = np.ones(self.n_groups, dtype=np.float32)
+        self._ensure_group_scratch()
+        lr_arr = self._lr_arr
+        mod_arr = self._mod_arr
+        tx_arr = self._tx_arr
+        assert lr_arr is not None and mod_arr is not None and tx_arr is not None
+        lr_arr.fill(0.0)
+        mod_arr.fill(1.0)
+        tx_arr.fill(1.0)
+        groups_get = self.groups.get
         if group_lr:
             for name, val in group_lr.items():
-                if name in self.groups:
-                    lr_arr[self.groups[name].group_id] = float(val)
+                grp = groups_get(name)
+                if grp is not None:
+                    lr_arr[grp.group_id] = float(val)
         if group_mod:
             for name, val in group_mod.items():
-                if name in self.groups:
-                    mod_arr[self.groups[name].group_id] = float(val)
+                grp = groups_get(name)
+                if grp is not None:
+                    mod_arr[grp.group_id] = float(val)
         if group_tx_gain:
             for name, val in group_tx_gain.items():
-                if name in self.groups:
-                    tx_arr[self.groups[name].group_id] = float(val)
+                grp = groups_get(name)
+                if grp is not None:
+                    tx_arr[grp.group_id] = float(val)
         return lr_arr, mod_arr, tx_arr
 
     def run(
@@ -625,49 +754,52 @@ class EventDrivenSpikingNetwork:
                 min_spike_dt_epsilon=min_spike_dt_epsilon,
             )
 
-        out_times = np.empty(max_spikes, dtype=np.float64)
-        out_neurons = np.empty(max_spikes, dtype=np.int32)
-        out_sources = np.empty(max_spikes, dtype=np.int32)
-        out_v = np.empty(max_spikes, dtype=np.float32)
-        out_theta = np.empty(max_spikes, dtype=np.float32)
-        out_n_spikes = ctypes.c_int32(0)
-        out_syn_ops = ctypes.c_int64(0)
-        out_sim_count = ctypes.c_int32(0)
+        self._ensure_out_scratch(max_spikes)
+        refs = self._ptr_cache_refs
+        if (
+            refs is None
+            or refs[0] is not self.out_row_ptr
+            or refs[1] is not self.out_syn_idx
+            or refs[2] is not self.in_row_ptr
+            or refs[3] is not self.in_syn_idx
+            or refs[4] is not self.syn_weight
+            or refs[5] is not self.syn_post
+            or refs[6] is not self.is_lesioned
+            or refs[7] is not self.v
+            or refs[8] is not self.theta_base
+        ):
+            self._refresh_ptr_cache()
 
-        p_i32 = lambda a: a.ctypes.data_as(ctypes.POINTER(ctypes.c_int32))
-        p_u8 = lambda a: a.ctypes.data_as(ctypes.POINTER(ctypes.c_uint8))
-        p_f32 = lambda a: a.ctypes.data_as(ctypes.POINTER(ctypes.c_float))
-        p_f64 = lambda a: a.ctypes.data_as(ctypes.POINTER(ctypes.c_double))
+        ptrs = self._ptr_cache
+        g_ptrs = self._group_ptrs
+        out_ptrs = self._out_ptrs
+        assert ptrs is not None and g_ptrs is not None and out_ptrs is not None
 
         rc = self._lib.run_event_driven_sim(
             self.n_neurons, self.n_synapses, self.n_groups,
-            p_u8(self.is_inhibitory), p_u8(self.is_lesioned),
-            p_f32(self.tau_m), p_f32(self.tau_theta), p_f32(self.tau_ref),
-            p_f32(self.v_rest), p_f32(self.v_reset),
-            p_f32(self.theta_base), p_f32(self.theta_adapt_inc),
-            p_f32(self.tau_trace_pre), p_f32(self.tau_trace_post),
-            p_f32(self.v), p_f32(self.theta), p_f64(self.t_last), p_f64(self.t_ref_end),
-            p_f32(self.x_trace), p_f32(self.y_trace), p_f64(self.t_last_spike),
-            p_i32(self.spike_count), p_f64(self.first_spike_time),
-            p_i32(self.syn_pre), p_i32(self.syn_post), p_f32(self.syn_weight),
-            p_f32(self.syn_delay), p_i32(self.syn_group),
-            p_f32(self.syn_w_min), p_f32(self.syn_w_max),
-            p_i32(self.out_row_ptr), p_i32(self.out_syn_idx),
-            p_i32(self.in_row_ptr), p_i32(self.in_syn_idx),
-            len(ext_t), p_f64(ext_t), p_i32(ext_n), p_f32(ext_c),
+            *ptrs[:31],
+            len(ext_t),
+            ext_t.ctypes.data_as(_C_F64_P),
+            ext_n.ctypes.data_as(_C_I32_P),
+            ext_c.ctypes.data_as(_C_F32_P),
             float(t_max), int(max_spikes),
             1 if reset_state else 0,
             1 if enable_learning else 0,
-            p_f32(lr_arr), p_f32(mod_arr), p_f32(tx_arr), p_u8(self.group_sym),
+            g_ptrs[0], g_ptrs[1], g_ptrs[2], ptrs[31],
             float(a_plus), float(a_minus), float(ltd_inactive),
             float(min_spike_dt_epsilon),
-            p_f64(out_times), p_i32(out_neurons), p_i32(out_sources),
-            p_f32(out_v), p_f32(out_theta),
-            ctypes.byref(out_n_spikes), ctypes.byref(out_syn_ops), ctypes.byref(out_sim_count),
+            *out_ptrs,
+            self._out_n_spikes_ref, self._out_syn_ops_ref, self._out_sim_count_ref,
         )
         assert rc == 0, f"C++ spiking kernel failed with code {rc}"
 
-        k = int(out_n_spikes.value)
+        k = int(self._out_n_spikes.value)
+        out_times = self._out_times
+        out_neurons = self._out_neurons
+        out_sources = self._out_sources
+        out_v = self._out_v
+        out_theta = self._out_theta
+        assert out_times is not None and out_neurons is not None and out_sources is not None and out_v is not None and out_theta is not None
         return SimulationResult(
             spike_times=out_times[:k].copy(),
             spike_neurons=out_neurons[:k].copy(),
@@ -676,8 +808,8 @@ class EventDrivenSpikingNetwork:
             spike_theta=out_theta[:k].copy(),
             spike_counts=self.spike_count.copy(),
             first_spike_times=self.first_spike_time.copy(),
-            synaptic_ops=int(out_syn_ops.value),
-            simultaneous_count=int(out_sim_count.value),
+            synaptic_ops=int(self._out_syn_ops.value),
+            simultaneous_count=int(self._out_sim_count.value),
             n_neurons=self.n_neurons,
             t_max=float(t_max),
         )
@@ -740,6 +872,8 @@ class EventDrivenSpikingNetwork:
             if t > t_max or len(out_times) >= max_spikes:
                 break
             if self.is_lesioned[j]:
+                continue
+            if not enable_learning and t < float(self.t_ref_end[j]):
                 continue
 
             dt = t - float(self.t_last[j])
@@ -850,13 +984,13 @@ class EventDrivenSpikingNetwork:
                     plastic_here = enable_learning and (float(lr_arr[g_s]) * float(mod_arr[g_s]) > 0.0)
                     if tx_g == 0.0 and not plastic_here:
                         continue
-                    if not plastic_here and abs(float(self.syn_weight[s]) * tx_g) <= 1e-4:
+                    if not plastic_here and abs(float(self.syn_weight[s]) * tx_g) <= 0.003:
                         continue
                     post_k = int(self.syn_post[s])
                     if self.is_lesioned[post_k]:
                         continue
                     t_arr = spike_t + float(self.syn_delay[s])
-                    if t_arr <= t_max:
+                    if t_arr <= t_max and (plastic_here or t_arr >= float(self.t_ref_end[post_k])):
                         seq += 1
                         heapq.heappush(pq, (t_arr, seq, post_k, s, j, 0.0))
 
@@ -900,19 +1034,22 @@ class EventDrivenSpikingNetwork:
             target_rates = self.neuron_target_rate
 
         if self._lib is not None:
-            p_i32 = lambda a: a.ctypes.data_as(ctypes.POINTER(ctypes.c_int32))
-            p_u8 = lambda a: a.ctypes.data_as(ctypes.POINTER(ctypes.c_uint8))
-            p_f32 = lambda a: a.ctypes.data_as(ctypes.POINTER(ctypes.c_float))
             self._lib.apply_homeostasis(
                 self.n_neurons, self.n_groups,
-                p_u8(self.is_inhibitory), p_u8(self.is_lesioned), p_i32(self.spike_count),
-                p_i32(self.in_row_ptr), p_i32(self.in_syn_idx),
-                p_i32(self.syn_group), p_f32(self.syn_w_min), p_f32(self.syn_w_max),
-                p_f32(self.syn_weight),
-                p_f32(self.group_target_sum), p_u8(active_arr),
-                p_f32(target_rates),
+                self.is_inhibitory.ctypes.data_as(_C_U8_P),
+                self.is_lesioned.ctypes.data_as(_C_U8_P),
+                self.spike_count.ctypes.data_as(_C_I32_P),
+                self.in_row_ptr.ctypes.data_as(_C_I32_P),
+                self.in_syn_idx.ctypes.data_as(_C_I32_P),
+                self.syn_group.ctypes.data_as(_C_I32_P),
+                self.syn_w_min.ctypes.data_as(_C_F32_P),
+                self.syn_w_max.ctypes.data_as(_C_F32_P),
+                self.syn_weight.ctypes.data_as(_C_F32_P),
+                self.group_target_sum.ctypes.data_as(_C_F32_P),
+                active_arr.ctypes.data_as(_C_U8_P),
+                target_rates.ctypes.data_as(_C_F32_P),
                 float(theta_adapt_lr), float(theta_min), float(theta_max),
-                p_f32(self.theta_base),
+                self.theta_base.ctypes.data_as(_C_F32_P),
             )
             return
 
@@ -971,12 +1108,13 @@ class EventDrivenSpikingNetwork:
             if name in self.groups:
                 arr[self.groups[name].group_id] = 1
         if self._lib is not None:
-            p_i32 = lambda a: a.ctypes.data_as(ctypes.POINTER(ctypes.c_int32))
-            p_u8 = lambda a: a.ctypes.data_as(ctypes.POINTER(ctypes.c_uint8))
-            p_f32 = lambda a: a.ctypes.data_as(ctypes.POINTER(ctypes.c_float))
             self._lib.apply_sleep_downscaling(
-                self.n_synapses, p_i32(self.syn_group), p_u8(arr),
-                p_f32(self.syn_w_min), p_f32(self.syn_w_max), p_f32(self.syn_weight),
+                self.n_synapses,
+                self.syn_group.ctypes.data_as(_C_I32_P),
+                arr.ctypes.data_as(_C_U8_P),
+                self.syn_w_min.ctypes.data_as(_C_F32_P),
+                self.syn_w_max.ctypes.data_as(_C_F32_P),
+                self.syn_weight.ctypes.data_as(_C_F32_P),
                 float(downscale_factor), float(prune_threshold),
             )
             return
@@ -997,15 +1135,18 @@ class EventDrivenSpikingNetwork:
             if name in self.groups and val > 0.0:
                 arr[self.groups[name].group_id] = float(val)
         if self._lib is not None:
-            p_i32 = lambda a: a.ctypes.data_as(ctypes.POINTER(ctypes.c_int32))
-            p_u8 = lambda a: a.ctypes.data_as(ctypes.POINTER(ctypes.c_uint8))
-            p_f32 = lambda a: a.ctypes.data_as(ctypes.POINTER(ctypes.c_float))
             self._lib.apply_calcium_covariance_ltd(
                 self.n_synapses,
-                p_i32(self.syn_pre), p_i32(self.syn_post), p_i32(self.syn_group),
-                p_f32(self.syn_w_min), p_f32(self.syn_w_max), p_f32(self.syn_weight),
-                p_i32(self.spike_count), p_u8(self.is_lesioned), p_u8(self.is_inhibitory),
-                p_f32(arr),
+                self.syn_pre.ctypes.data_as(_C_I32_P),
+                self.syn_post.ctypes.data_as(_C_I32_P),
+                self.syn_group.ctypes.data_as(_C_I32_P),
+                self.syn_w_min.ctypes.data_as(_C_F32_P),
+                self.syn_w_max.ctypes.data_as(_C_F32_P),
+                self.syn_weight.ctypes.data_as(_C_F32_P),
+                self.spike_count.ctypes.data_as(_C_I32_P),
+                self.is_lesioned.ctypes.data_as(_C_U8_P),
+                self.is_inhibitory.ctypes.data_as(_C_U8_P),
+                arr.ctypes.data_as(_C_F32_P),
             )
             return
         for s in range(self.n_synapses):
@@ -1038,13 +1179,11 @@ class EventDrivenSpikingNetwork:
         counts = result.spike_counts[pop.slice].astype(np.float32)
         first_t = result.first_spike_times[pop.slice]
         fired = counts > 0
-        score = counts.copy()
         if np.any(fired) and latency_weight > 0.0:
             # Earlier first-spike within t_max adds a rank-order boost
-            latency_boost = np.zeros_like(score)
-            latency_boost[fired] = np.clip(1.0 - first_t[fired] / max(1.0, result.t_max), 0.0, 1.0)
-            score = score + latency_weight * latency_boost
-        return score
+            inv_tmax = 1.0 / max(1.0, result.t_max)
+            counts[fired] += latency_weight * np.clip(1.0 - first_t[fired] * inv_tmax, 0.0, 1.0)
+        return counts
 
     def set_lesion_fraction(
         self,

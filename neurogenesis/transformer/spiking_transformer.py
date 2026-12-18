@@ -138,6 +138,24 @@ _OPPONENT_PAIRS: Tuple[Tuple[int, int], ...] = (
     (23, 24),  # edible <-> hazard
 )
 
+_ATTR_TO_IDX: Dict[str, int] = {w: i for i, w in enumerate(ATTRIBUTE_WORDS)}
+_ATTR_SET = frozenset(ATTRIBUTE_WORDS)
+_OPP_MAP: Dict[int, int] = {}
+for _a_i, _b_i in _OPPONENT_PAIRS:
+    _OPP_MAP[_a_i] = _b_i
+    _OPP_MAP[_b_i] = _a_i
+_BG_RGB = np.array([0.05, 0.06, 0.09], dtype=np.float32)
+_Q_POP_MAP: Dict[str, str] = {"visual": "Q_VIS", "tactile": "Q_TOUCH", "taste": "Q_TASTE", "acoustic": "Q_SOUND"}
+_LM_KEEP_GROUPS = frozenset({
+    "GEN_PLAN->LM_HID", "GEN_STEP->LM_HID", "LM_HID->LM_OUT",
+    "GEN_PREV->LM_OUT", "GEN_ENT->LM_OUT", "GEN_A1->LM_OUT",
+    "GEN_A2->LM_OUT", "LM_OUT->INH", "LM_INH->LM_OUT",
+})
+_LM_DISABLE_GROUPS: Tuple[str, ...] = (
+    "GEN_PLAN->LM_HID", "GEN_STEP->LM_HID", "LM_HID->LM_OUT",
+    "GEN_PREV->LM_OUT", "GEN_ENT->LM_OUT", "GEN_A1->LM_OUT", "GEN_A2->LM_OUT",
+)
+
 
 def _extract_grounded_28d_from_brain_trace(
     trace: BrainPerception,
@@ -154,16 +172,18 @@ def _extract_grounded_28d_from_brain_trace(
     vec = np.zeros(N_ATTRS, dtype=np.float32)
 
     # 1. Grounded LANG_ATTR spikes (from Stage 5 dual-stream language)
-    attr_score_map = {w: float(s) for w, s in trace.predicted_attributes}
-    for i, w in enumerate(ATTRIBUTE_WORDS):
-        if w in attr_score_map:
-            vec[i] = max(vec[i], min(1.0, 0.32 + 0.65 * attr_score_map[w]))
+    for w, s in trace.predicted_attributes:
+        idx = _ATTR_TO_IDX.get(w)
+        if idx is not None:
+            v_attr = min(1.0, 0.32 + 0.65 * float(s))
+            if v_attr > vec[idx]:
+                vec[idx] = v_attr
 
     if sensory_grounded:
         # 2. Direct Visual Cortex top-down mental image decoding (V_IT -> 8 visual dims)
         if trace.imagined_image is not None:
             img = trace.imagined_image
-            fg = np.linalg.norm(img - np.array([0.05, 0.06, 0.09]), axis=-1) > 0.14
+            fg = np.linalg.norm(img - _BG_RGB, axis=-1) > 0.14
             if np.any(fg):
                 pix = img[fg]
                 mr, mg, mb = float(pix[:, 0].mean()), float(pix[:, 1].mean()), float(pix[:, 2].mean())
@@ -174,66 +194,65 @@ def _extract_grounded_28d_from_brain_trace(
                 yel_s = float(np.clip((min(mr, mg) - mb) * 2.4, 0.0, 1.0))
                 brown_s = float(np.clip((mr - mb) * 1.4 * np.clip(1.0 - (mr - mg) * 2.2, 0.0, 1.0) * (1.0 - max(0.0, bright - 0.58)), 0.0, 1.0))
                 white_s = float(np.clip(min(mr, mg, mb) * 1.6, 0.0, 1.0))
-                vis_dec = [red_s, yel_s, green_s, blue_s, brown_s, white_s, bright, float(vec[7])]
+                vis_dec = (red_s, yel_s, green_s, blue_s, brown_s, white_s, bright, float(vec[7]))
                 for k in range(8):
-                    vec[k] = float(np.clip(0.55 * vis_dec[k] + 0.45 * vec[k], 0.0, 1.0))
+                    val = 0.55 * vis_dec[k] + 0.45 * float(vec[k])
+                    vec[k] = 0.0 if val < 0.0 else (1.0 if val > 1.0 else val)
 
         # 3. Direct Somatosensory Cortex decoding (S1_TOUCH -> 9 tactile dims)
         if trace.imagined_touch is not None:
             t = trace.imagined_touch
-            tact_dec = {
-                8: float(t[0]),          # hot
-                9: float(1.0 - t[0]),    # cold
-                10: float(1.0 - t[1]),   # soft
-                11: float(t[1]),         # hard
-                12: float(1.0 - t[2]),   # smooth
-                13: float(t[2]),         # rough
-                14: float(t[5]),         # sharp
-                15: float(t[3]),         # wet
-                16: float(1.0 - t[3]),   # dry
-            }
-            for idx, val in tact_dec.items():
-                vec[idx] = float(np.clip(0.84 * val + 0.16 * vec[idx], 0.0, 1.0))
+            tact_dec = (
+                (8, float(t[0])),          # hot
+                (9, 1.0 - float(t[0])),    # cold
+                (10, 1.0 - float(t[1])),   # soft
+                (11, float(t[1])),         # hard
+                (12, 1.0 - float(t[2])),   # smooth
+                (13, float(t[2])),         # rough
+                (14, float(t[5])),         # sharp
+                (15, float(t[3])),         # wet
+                (16, 1.0 - float(t[3])),   # dry
+            )
+            for idx, val in tact_dec:
+                bl = 0.84 * val + 0.16 * float(vec[idx])
+                vec[idx] = 0.0 if bl < 0.0 else (1.0 if bl > 1.0 else bl)
 
         # 4. Direct Gustatory Cortex decoding (GC_TASTE -> 8 taste/valence dims)
         if trace.imagined_taste is not None:
             g = trace.imagined_taste
             sharp_v = float(trace.imagined_touch[5]) if trace.imagined_touch is not None else 0.0
             hot_v = float(trace.imagined_touch[0]) if trace.imagined_touch is not None else 0.0
-            haz_est = float(
-                np.clip(
-                    max(
-                        1.0 - g[9] if g[9] < 0.30 else 0.0,
-                        sharp_v if sharp_v > 0.65 else 0.0,
-                        hot_v if hot_v > 0.85 else 0.0,
-                    ),
-                    0.0,
-                    1.0,
-                )
+            haz_raw = max(
+                1.0 - float(g[9]) if g[9] < 0.30 else 0.0,
+                sharp_v if sharp_v > 0.65 else 0.0,
+                hot_v if hot_v > 0.85 else 0.0,
             )
-            taste_dec = {
-                17: float(g[0]),                   # sweet
-                18: float(g[1]),                   # sour
-                19: float(g[2]),                   # salty
-                20: float(g[3]),                   # bitter
-                21: float(g[5]),                   # spicy
-                22: float(max(g[4], 0.55 * g[7])), # savory
-                23: float(g[9]),                   # edible
-                24: float(max(haz_est, vec[24])),  # hazard
-            }
-            for idx, val in taste_dec.items():
-                vec[idx] = float(np.clip(0.84 * val + 0.16 * vec[idx], 0.0, 1.0))
+            haz_est = 0.0 if haz_raw < 0.0 else (1.0 if haz_raw > 1.0 else haz_raw)
+            taste_dec = (
+                (17, float(g[0])),                    # sweet
+                (18, float(g[1])),                    # sour
+                (19, float(g[2])),                    # salty
+                (20, float(g[3])),                    # bitter
+                (21, float(g[5])),                    # spicy
+                (22, max(float(g[4]), 0.55 * float(g[7]))),  # savory
+                (23, float(g[9])),                    # edible
+                (24, max(haz_est, float(vec[24]))),   # hazard
+            )
+            for idx, val in taste_dec:
+                bl = 0.84 * val + 0.16 * float(vec[idx])
+                vec[idx] = 0.0 if bl < 0.0 else (1.0 if bl > 1.0 else bl)
 
         # 5. Direct Auditory Cortex decoding (A1_SOUND -> 3 acoustic dims)
         if trace.imagined_sound is not None:
             a = trace.imagined_sound
-            sound_dec = {
-                25: float(a[0]),          # loud
-                26: float(1.0 - a[0]),    # quiet
-                27: float(a[2]),          # crunchy
-            }
-            for idx, val in sound_dec.items():
-                vec[idx] = float(np.clip(0.84 * val + 0.16 * vec[idx], 0.0, 1.0))
+            sound_dec = (
+                (25, float(a[0])),          # loud
+                (26, 1.0 - float(a[0])),    # quiet
+                (27, float(a[2])),          # crunchy
+            )
+            for idx, val in sound_dec:
+                bl = 0.84 * val + 0.16 * float(vec[idx])
+                vec[idx] = 0.0 if bl < 0.0 else (1.0 if bl > 1.0 else bl)
 
         # 5b. Cortical divisive gain restoration (undoes top-down averaging compression!)
         if baseline_mean is not None and baseline_std is not None:
@@ -243,17 +262,13 @@ def _extract_grounded_28d_from_brain_trace(
             vec[8:] = np.clip(0.40 * vec[8:] + 0.60 * gained[8:], 0.0, 1.0).astype(np.float32)
 
     # 6. Explicit adjective cue mentioned right next to entity in prompt + opponent-channel inhibition
-    attr_to_i = {w: i for i, w in enumerate(ATTRIBUTE_WORDS)}
-    opp_map = {}
-    for a_i, b_i in _OPPONENT_PAIRS:
-        opp_map[a_i] = b_i
-        opp_map[b_i] = a_i
     for ea in explicit_attrs:
-        if ea in attr_to_i:
-            idx = attr_to_i[ea]
-            vec[idx] = float(min(1.0, max(vec[idx], 0.80) + 0.15))
-            if idx in opp_map:
-                vec[opp_map[idx]] = float(min(vec[opp_map[idx]], 0.12))
+        idx = _ATTR_TO_IDX.get(ea)
+        if idx is not None:
+            vec[idx] = float(min(1.0, max(float(vec[idx]), 0.80) + 0.15))
+            opp = _OPP_MAP.get(idx)
+            if opp is not None:
+                vec[opp] = float(min(float(vec[opp]), 0.12))
 
     return vec
 
@@ -533,6 +548,15 @@ class SpikingCorticalTransformer:
         net.add_projection("LM_INH->LM_OUT", "LM_INH", "LM_OUT", connectivity=1.0, w_init_range=(-1.60, -1.60), w_min=-2.5, w_max=0.0, delay_range=(0.06, 0.10))
 
         net.compile()
+
+        pop_by_id: List[Tuple[str, str, bool]] = [("", "", False)] * net.n_neurons
+        for p in net.populations.values():
+            entry = (p.name, p.region, p.is_inhibitory)
+            for nid in range(p.start_idx, p.end_idx):
+                pop_by_id[nid] = entry
+        self._pop_by_id: List[Tuple[str, str, bool]] = pop_by_id
+        self._g_tx_attn: Dict[str, float] = {lm_g: 0.0 for lm_g in _LM_DISABLE_GROUPS}
+        self._g_tx_gen: Dict[str, float] = {gn: (1.0 if gn in _LM_KEEP_GROUPS else 0.0) for gn in net.groups}
 
     # -----------------------------------------------------------------------
     # Working-Memory Grounded Sensory Simulation + Contrast Normalization
@@ -967,8 +991,8 @@ class SpikingCorticalTransformer:
                     ext_n.append(va_start + a_i)
                     ext_c.append(1.80)
 
-        attr_to_i = {w: i for i, w in enumerate(ATTRIBUTE_WORDS)}
-        q_pop_map = {"visual": "Q_VIS", "tactile": "Q_TOUCH", "taste": "Q_TASTE", "acoustic": "Q_SOUND"}
+        attr_to_i = _ATTR_TO_IDX
+        q_pop_map = _Q_POP_MAP
 
         active_entity_cues = False
         for attr_name, head_name in parsed.query_cues:
@@ -999,21 +1023,13 @@ class SpikingCorticalTransformer:
             ext_n.append(q_act_start + act_idx)
             ext_c.append(1.85)
 
-        g_tx = {
-            lm_g: 0.0
-            for lm_g in (
-                "GEN_PLAN->LM_HID", "GEN_STEP->LM_HID", "LM_HID->LM_OUT",
-                "GEN_PREV->LM_OUT", "GEN_ENT->LM_OUT", "GEN_A1->LM_OUT", "GEN_A2->LM_OUT",
-            )
-        }
-
         sim_attn = net.run(
             ext_times=np.array(ext_t, dtype=np.float64),
             ext_neurons=np.array(ext_n, dtype=np.int32),
             ext_currents=np.array(ext_c, dtype=np.float32),
             t_max=34.0,
             enable_learning=False,
-            group_tx_gain=g_tx,
+            group_tx_gain=self._g_tx_attn,
             backend=self.backend,
         )
 
@@ -1108,15 +1124,10 @@ class SpikingCorticalTransformer:
             a1_i = haz_i
             a2_i = other_a[0] if other_a else attr_to_i["hot"]
 
-        lm_keep = {
-            "GEN_PLAN->LM_HID", "GEN_STEP->LM_HID", "LM_HID->LM_OUT",
-            "GEN_PREV->LM_OUT", "GEN_ENT->LM_OUT", "GEN_A1->LM_OUT",
-            "GEN_A2->LM_OUT", "LM_OUT->INH", "LM_INH->LM_OUT",
-        }
-        g_tx_gen = {gn: (1.0 if gn in lm_keep else 0.0) for gn in net.groups}
+        g_tx_gen = self._g_tx_gen
 
         known_nouns_set = set(self.sensory_brain.noun_word_to_slot.keys()) | set(CONCEPT_SPECS.keys())
-        attr_set = set(ATTRIBUTE_WORDS)
+        attr_set = _ATTR_SET
         noun_cls_id = self.tok2id["<UNK>"]
         attr_cls_id = self.tok2id["<PAD>"]
 
@@ -1215,33 +1226,33 @@ class SpikingCorticalTransformer:
             self.total_neurons,
         )
 
-        pop_by_id: List[Tuple[str, str, bool]] = [("", "", False)] * net.n_neurons
-        for p in net.populations.values():
-            for nid in range(p.start_idx, p.end_idx):
-                pop_by_id[nid] = (p.name, p.region, p.is_inhibitory)
+        pop_by_id = self._pop_by_id
 
         region_counts: Dict[str, int] = {}
         for p in net.populations.values():
             c = int(sim_attn.spike_counts[p.slice].sum())
             region_counts[p.region] = region_counts.get(p.region, 0) + c
 
-        events = []
-        for k in range(min(len(sim_attn.spike_times), 650)):
-            nid = int(sim_attn.spike_neurons[k])
-            pname, reg, is_inh = pop_by_id[nid]
-            events.append(
-                {
-                    "idx": k,
-                    "t": round(float(sim_attn.spike_times[k]), 4),
-                    "n": nid,
-                    "src": int(sim_attn.spike_sources[k]),
-                    "pop": pname,
-                    "region": reg,
-                    "inh": bool(is_inh),
-                    "v": round(float(sim_attn.spike_v[k]), 3),
-                    "th": round(float(sim_attn.spike_theta[k]), 3),
-                }
-            )
+        n_ev = min(len(sim_attn.spike_times), 650)
+        ev_times = sim_attn.spike_times[:n_ev].tolist()
+        ev_neurons = sim_attn.spike_neurons[:n_ev].tolist()
+        ev_sources = sim_attn.spike_sources[:n_ev].tolist()
+        ev_v = sim_attn.spike_v[:n_ev].tolist()
+        ev_theta = sim_attn.spike_theta[:n_ev].tolist()
+        events = [
+            {
+                "idx": k,
+                "t": round(ev_times[k], 4),
+                "n": ev_neurons[k],
+                "src": ev_sources[k],
+                "pop": pop_by_id[ev_neurons[k]][0],
+                "region": pop_by_id[ev_neurons[k]][1],
+                "inh": pop_by_id[ev_neurons[k]][2],
+                "v": round(ev_v[k], 3),
+                "th": round(ev_theta[k], 3),
+            }
+            for k in range(n_ev)
+        ]
 
         win_slot_obj = wm_slots[attended_slot]
         return ThoughtGenerationResult(
@@ -1291,6 +1302,8 @@ class SpikingCorticalTransformer:
         net.in_row_ptr = np.zeros(net.n_neurons + 1, dtype=np.int32)
         net.in_row_ptr[1:] = np.cumsum(in_counts, dtype=np.int32)
         net.in_syn_idx = np.ascontiguousarray(in_order, dtype=np.int32)
+        if hasattr(net, "_refresh_ptr_cache"):
+            net._refresh_ptr_cache()
 
     # -----------------------------------------------------------------------
     # Checkpoint Save & Load (Full Weights + Vocabulary + Sensory Brain!)
