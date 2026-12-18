@@ -647,17 +647,30 @@ class NeuroGenesisBrain:
                     gains[gname] = 1.0
             elif has_lang and not has_sensory and gname.endswith(("->LANG_NOUN", "->LANG_ATTR")):
                 if gname == "MAC_HUB->LANG_ATTR":
-                    gains[gname] = 0.80
+                    gains[gname] = 1.0
+                elif pre_pop in pop_to_mod and post_pop == "LANG_ATTR":
+                    gains[gname] = 0.28
                 elif gname == "MAC_HUB->LANG_NOUN" and not has_spoken_noun:
                     gains[gname] = 1.0
                 else:
                     gains[gname] = 0.0
+            elif has_lang and not has_sensory:
+                if pre_pop in pop_to_mod and post_pop in pop_to_mod and pre_pop != post_pop:
+                    gains[gname] = 0.16
+                elif pre_pop in pop_to_mod and post_pop == "MAC_HUB":
+                    gains[gname] = 0.40
+                elif gname == "MAC_HUB->MAC_HUB":
+                    gains[gname] = 0.40
             elif post_pop in pop_to_mod and pop_to_mod[post_pop] in mods:
                 # Bottom-up primary sensory evidence dominates over top-down cross-modal feedback
                 gains[gname] = 0.12
-            elif pre_pop in pop_to_mod and post_pop == "MAC_HUB" and pop_to_mod[pre_pop] not in mods and has_sensory:
-                # Suppress echo loop from top-down imagined sensory cortices back into MAC_HUB
-                gains[gname] = 0.12
+            elif pre_pop in pop_to_mod and pop_to_mod[pre_pop] not in mods and has_sensory:
+                if post_pop == "MAC_HUB":
+                    # Suppress echo loop from top-down imagined sensory cortices back into MAC_HUB
+                    gains[gname] = 0.10
+                elif post_pop == "LANG_NOUN":
+                    # Bottom-up active senses dominate lexical readout over imagined unstimulated cortices
+                    gains[gname] = 0.60
         return gains
 
     # ------------------------------------------------------------------

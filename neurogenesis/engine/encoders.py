@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
+from numpy.lib.stride_tricks import sliding_window_view
+from scipy.ndimage import binary_fill_holes, label
 
 
 # Physical sensory dimension definitions (ordered canonically across the entire system)
@@ -86,20 +88,33 @@ def _conv2d_same(img: np.ndarray, kernel: np.ndarray) -> np.ndarray:
 
 class VisualRetinaEncoder:
     """
-    Biological Retina + LGN + V1 Visual Encoder.
+    Biological Retina + LGN + V1/V2/V4 Visual Encoder.
 
     Converts a 24x24x3 RGB retinal image into 96 receptor activations in [0, 1]:
-      - [0:48]  4x4 retinotopic color-grid (LGN spatial color/silhouette map)
-      - [48:64] 2x2 quadrant V1 Gabor oriented-edge energies (4 orientations)
-      - [64:80] 16 ganglion color-opponent, contrast, texture & shape descriptors
-      - [80:96] 16 fine hue-saturation-brightness population channels
+      - [0:15]  5-zone object-centered RGB color map (Center, Top, Bottom, Left, Right)
+      - [15:24] 5-zone + 4-corner foreground occupancy / silhouette density map
+      - [24:40] Contrast-normalized V1 Gabor oriented edges (Upper, Lower, Interior, Global)
+      - [40:64] V2/V4 population-coded topology (holes/concavity), aspect, eccentricity,
+                vertical taper/flare, size, interior texture, components & specular channels
+      - [64:74] Zone chromaticity, LGN color opponents, dark/white & luminance contrast
+      - [74:96] Fine 12-bin circular Hue + 5-bin Value + 5-bin Saturation population channels
     """
 
     N_RECEPTORS = 96
 
     def __init__(self) -> None:
         self.gabor_kernels = _make_gabor_kernels(5)
+        self._gabor_mat = np.ascontiguousarray(self.gabor_kernels.reshape(4, 25).T, dtype=np.float32)
         self.laplacian = np.array([[0, -1, 0], [-1, 4, -1], [0, -1, 0]], dtype=np.float32)
+        self._struct3 = np.ones((3, 3), dtype=int)
+        self._ar_centers = np.array([0.22, 0.50, 0.78], dtype=np.float32)
+        self._ecc_centers = np.array([0.10, 0.42, 0.78], dtype=np.float32)
+        self._taper_centers = np.array([0.22, 0.50, 0.80], dtype=np.float32)
+        self._area_centers = np.array([0.20, 0.52, 0.85], dtype=np.float32)
+        self._tex_centers = np.array([0.15, 0.48, 0.85], dtype=np.float32)
+        self._hue_centers = np.linspace(0.0, 1.0, 12, endpoint=False, dtype=np.float32)
+        self._val_centers = np.linspace(0.20, 0.92, 5, dtype=np.float32)
+        self._sat_centers = np.linspace(0.06, 0.92, 5, dtype=np.float32)
 
     def encode(self, rgb: np.ndarray) -> np.ndarray:
         """Encode a 24x24x3 float32 RGB image in [0, 1] into 96 visual receptor activations."""
@@ -112,115 +127,201 @@ class VisualRetinaEncoder:
 
         feats = np.zeros(self.N_RECEPTORS, dtype=np.float32)
 
-        # 1. [0:48] 4x4 Retinotopic spatial RGB map (each cell is 6x6 pixels)
-        grid = img.reshape(4, 6, 4, 6, 3).mean(axis=(1, 3))  # (4, 4, 3)
-        feats[0:48] = grid.reshape(-1)
-
-        # Luminance & foreground mask (background is dark/low-contrast or near-neutral border)
+        # Luminance & noise-robust foreground segmentation (captures dark grooves without border noise)
         lum = 0.299 * img[:, :, 0] + 0.587 * img[:, :, 1] + 0.114 * img[:, :, 2]
         bg_ref = np.median(
             np.concatenate([img[0, :, :], img[-1, :, :], img[:, 0, :], img[:, -1, :]], axis=0),
             axis=0,
         )
         fg_dist = np.linalg.norm(img - bg_ref[None, None, :], axis=2)
-        fg_mask = fg_dist > 0.14
+        pd = np.pad(fg_dist, 1, mode="edge")
+        fg_box = (
+            pd[:-2, :-2] + pd[:-2, 1:-1] + pd[:-2, 2:]
+            + pd[1:-1, :-2] + pd[1:-1, 1:-1] + pd[1:-1, 2:]
+            + pd[2:, :-2] + pd[2:, 1:-1] + pd[2:, 2:]
+        ) * (1.0 / 9.0)
+        fg_mask = (fg_dist > 0.13) | ((fg_dist > 0.09) & (fg_box > 0.105))
         fg_count = float(np.sum(fg_mask))
-        fg_pixels = img[fg_mask] if fg_count >= 4 else img.reshape(-1, 3)
+        if fg_count < 4.0:
+            fg_mask = fg_dist > np.percentile(fg_dist, 75)
+            fg_count = float(np.sum(fg_mask))
+        if fg_count < 4.0:
+            fg_mask = np.ones((24, 24), dtype=bool)
+            fg_count = 576.0
+        fg_pixels = img[fg_mask]
+        fg_lum = lum[fg_mask]
 
-        # 2. [48:64] 2x2 Quadrant V1 Gabor oriented edge energy (4 orientations)
-        idx = 48
-        for k in range(4):
-            resp = np.abs(_conv2d_same(lum, self.gabor_kernels[k]))
-            q = resp.reshape(2, 12, 2, 12).mean(axis=(1, 3)).reshape(-1)
-            feats[idx:idx + 4] = np.clip(q * 3.8, 0.0, 1.0)
-            idx += 4
+        ys, xs = np.nonzero(fg_mask)
+        y0, y1 = int(ys.min()), int(ys.max())
+        x0, x1 = int(xs.min()), int(xs.max())
+        h_span = float(y1 - y0 + 1)
+        w_span = float(x1 - x0 + 1)
 
-        # 3. [64:80] Ganglion color-opponent, texture, specular, & geometry channels
-        mean_r, mean_g, mean_b = fg_pixels.mean(axis=0)
-        rg_pos = np.clip((mean_r - mean_g) * 1.6, 0.0, 1.0)
-        rg_neg = np.clip((mean_g - mean_r) * 1.6, 0.0, 1.0)
-        yb = 0.5 * (mean_r + mean_g) - mean_b
-        yb_pos = np.clip(yb * 1.6, 0.0, 1.0)
-        yb_neg = np.clip(-yb * 1.6, 0.0, 1.0)
+        # 1. [0:24] Object-centered 5-zone RGB + 5-zone & 4-corner silhouette occupancies
+        yh1 = y0 + max(1, int(round(h_span / 3.0)))
+        yh2 = min(y1, max(yh1 + 1, y1 + 1 - max(1, int(round(h_span / 3.0)))))
+        xh1 = x0 + max(1, int(round(w_span / 3.0)))
+        xh2 = min(x1, max(xh1 + 1, x1 + 1 - max(1, int(round(w_span / 3.0)))))
+        yc0 = y0 + max(1, int(round(h_span * 0.25)))
+        yc1 = min(y1 + 1, y1 + 1 - max(1, int(round(h_span * 0.25))))
+        xc0 = x0 + max(1, int(round(w_span * 0.25)))
+        xc1 = min(x1 + 1, x1 + 1 - max(1, int(round(w_span * 0.25))))
+        if yc1 <= yc0:
+            yc0, yc1 = y0, y1 + 1
+        if xc1 <= xc0:
+            xc0, xc1 = x0, x1 + 1
 
-        center_lum = float(lum[6:18, 6:18].mean())
-        surround_lum = float((lum.sum() - lum[6:18, 6:18].sum()) / (24 * 24 - 12 * 12))
-        cs_on = np.clip((center_lum - surround_lum) * 2.2, 0.0, 1.0)
-        cs_off = np.clip((surround_lum - center_lum) * 2.2, 0.0, 1.0)
+        zones = (
+            (yc0, yc1, xc0, xc1),
+            (y0, yh1, x0, x1 + 1),
+            (yh2, y1 + 1, x0, x1 + 1),
+            (y0, y1 + 1, x0, xh1),
+            (y0, y1 + 1, xh2, x1 + 1),
+        )
+        for zi, (zy0, zy1, zx0, zx1) in enumerate(zones):
+            sub_fg = fg_mask[zy0:zy1, zx0:zx1]
+            occ = float(sub_fg.mean()) if sub_fg.size > 0 else 0.0
+            feats[15 + zi] = occ * 0.85
+            if np.any(sub_fg):
+                zrgb = img[zy0:zy1, zx0:zx1][sub_fg].mean(axis=0)
+                feats[zi * 3 : zi * 3 + 3] = zrgb * (0.25 + 0.75 * occ) * 0.58
 
-        lap = np.abs(_conv2d_same(lum, self.laplacian))
-        tex_energy = float(np.clip(lap[fg_mask].mean() * 2.8 if fg_count >= 4 else lap.mean() * 2.8, 0.0, 1.0))
-        specular = float(np.clip(np.mean(lum[fg_mask] > 0.85) * 3.0 if fg_count >= 4 else 0.0, 0.0, 1.0))
-        fill_ratio = float(np.clip(fg_count / (24.0 * 24.0) * 1.8, 0.0, 1.0))
+        corners = (
+            (y0, yh1, x0, xh1),
+            (y0, yh1, xh2, x1 + 1),
+            (yh2, y1 + 1, x0, xh1),
+            (yh2, y1 + 1, xh2, x1 + 1),
+        )
+        for ci, (cy0, cy1, cx0, cx1) in enumerate(corners):
+            sub = fg_mask[cy0:cy1, cx0:cx1]
+            feats[20 + ci] = (float(sub.mean()) if sub.size > 0 else 0.0) * 0.90
 
-        # Shape bounding box & aspect ratio & circularity
-        if fg_count >= 6:
-            ys, xs = np.nonzero(fg_mask)
-            h_span = float(ys.max() - ys.min() + 1)
-            w_span = float(xs.max() - xs.min() + 1)
-            tallness = np.clip((h_span / max(1.0, w_span) - 0.5) / 1.5, 0.0, 1.0)
-            wideness = np.clip((w_span / max(1.0, h_span) - 0.5) / 1.5, 0.0, 1.0)
-            # Compactness relative to bounding box
-            box_fill = np.clip(fg_count / max(1.0, h_span * w_span), 0.0, 1.0)
-        else:
-            tallness, wideness, box_fill = 0.33, 0.33, 0.5
+        # 2. [24:40] Contrast-normalized V1 Gabor oriented edges (Upper, Lower, Interior, Global)
+        mean_fg_lum = float(fg_lum.mean())
+        lum_norm = (lum - float(lum.min())) / max(0.20, mean_fg_lum)
+        padded5 = np.pad(lum_norm, 2, mode="edge")
+        gabor_all = np.abs(sliding_window_view(padded5, (5, 5)).reshape(576, 25) @ self._gabor_mat).reshape(24, 24, 4)
 
-        h_sym = float(1.0 - np.mean(np.abs(lum - lum[:, ::-1])) * 2.5)
-        h_sym = float(np.clip(h_sym, 0.0, 1.0))
+        pf = np.pad(fg_mask, 1, mode="constant", constant_values=False)
+        interior = (
+            pf[:-2, :-2] & pf[:-2, 1:-1] & pf[:-2, 2:]
+            & pf[1:-1, :-2] & pf[1:-1, 1:-1] & pf[1:-1, 2:]
+            & pf[2:, :-2] & pf[2:, 1:-1] & pf[2:, 2:]
+        )
+        if int(np.sum(interior)) < 4:
+            interior = fg_mask
+        ymid = (y0 + y1 + 1) // 2
+        feats[24:28] = np.clip(gabor_all[y0:max(y0 + 1, ymid), x0:x1 + 1].mean(axis=(0, 1)) * 1.35, 0.0, 1.0)
+        feats[28:32] = np.clip(gabor_all[min(y1, ymid):y1 + 1, x0:x1 + 1].mean(axis=(0, 1)) * 1.35, 0.0, 1.0)
+        feats[32:36] = np.clip(gabor_all[interior].mean(axis=0) * 2.0, 0.0, 1.0)
+        g_totals = gabor_all[y0:y1 + 1, x0:x1 + 1].mean(axis=(0, 1))
+        feats[36:40] = np.clip((g_totals / (float(g_totals.sum()) + 1e-6) - 0.15) * 4.0, 0.0, 1.0)
 
-        # Top-zone green accent (stems/leaves/caps) & warm-vs-cool pixel fraction
-        top_zone = img[0:10, 6:18, :]
-        top_green = float(np.clip(np.mean(np.maximum(0.0, top_zone[:, :, 1] - 0.5 * (top_zone[:, :, 0] + top_zone[:, :, 2]))) * 5.0, 0.0, 1.0))
-        dark_ratio = float(np.clip(np.mean(lum[fg_mask] < 0.30) * 1.6 if fg_count >= 4 else 0.0, 0.0, 1.0))
-        white_ratio = float(np.clip(np.mean((fg_pixels.min(axis=1) > 0.72)) * 1.8, 0.0, 1.0))
+        # 3. [40:64] V2/V4 Population-coded Topology, Shape Geometry, Size, Texture & Core-vs-Rim
+        holes = binary_fill_holes(fg_mask) & (~fg_mask)
+        hole_ratio = float(np.clip(float(holes.sum()) / max(1.0, fg_count) * 5.0, 0.0, 1.0))
 
-        feats[64:80] = np.array([
-            rg_pos, rg_neg, yb_pos, yb_neg,
-            cs_on, cs_off, tex_energy, specular,
-            fill_ratio, tallness, wideness, box_fill,
-            h_sym, top_green, dark_ratio, white_ratio,
-        ], dtype=np.float32)
+        row_l = np.maximum.accumulate(fg_mask, axis=1)
+        row_r = np.maximum.accumulate(fg_mask[:, ::-1], axis=1)[:, ::-1]
+        col_t = np.maximum.accumulate(fg_mask, axis=0)
+        col_b = np.maximum.accumulate(fg_mask[::-1, :], axis=0)[::-1, :]
+        ortho_hull = (row_l & row_r) | (col_t & col_b)
+        concavity = float(np.clip(float((ortho_hull & (~fg_mask)).sum()) / max(1.0, float(ortho_hull.sum())) * 2.8, 0.0, 1.0))
 
-        # 4. [80:96] Fine Hue-Saturation-Value population channels
+        feats[40] = float(np.exp(-(concavity ** 2) / (2.0 * 0.22 ** 2))) * (1.0 - hole_ratio)
+        feats[41] = float(np.clip(concavity * (1.0 - 0.35 * hole_ratio), 0.0, 1.0))
+        feats[42] = hole_ratio
+
+        yc_a = ys.astype(np.float32) - float(ys.mean())
+        xc_a = xs.astype(np.float32) - float(xs.mean())
+        cxx = float(np.mean(xc_a * xc_a)) + 1e-4
+        cyy = float(np.mean(yc_a * yc_a)) + 1e-4
+        cxy = float(np.mean(xc_a * yc_a))
+        tr = cxx + cyy
+        det = cxx * cyy - cxy * cxy
+        disc = float(np.sqrt(max(0.0, tr * tr * 0.25 - det)))
+        l1 = max(1e-4, 0.5 * tr + disc)
+        l2 = max(1e-4, 0.5 * tr - disc)
+        ecc = float(np.clip(1.0 - np.sqrt(l2 / l1), 0.0, 1.0))
+
+        ar_norm = float(np.clip((np.log2(h_span / max(1.0, w_span)) + 1.0) / 2.0, 0.0, 1.0))
+        feats[43:46] = np.exp(-((ar_norm - self._ar_centers) ** 2) / (2.0 * 0.13 ** 2))
+        feats[46:49] = np.exp(-((ecc - self._ecc_centers) ** 2) / (2.0 * 0.14 ** 2))
+
+        row_widths = fg_mask[y0:y1 + 1].sum(axis=1).astype(np.float32)
+        wide_rows = np.nonzero(row_widths >= 0.85 * (float(row_widths.max()) + 1e-4))[0]
+        y_widest_norm = float(np.mean(wide_rows)) / max(1.0, h_span - 1.0)
+        feats[49:52] = np.exp(-((y_widest_norm - self._taper_centers) ** 2) / (2.0 * 0.13 ** 2))
+
+        area_norm = float(np.clip((fg_count - 45.0) / 175.0, 0.0, 1.0))
+        feats[52:55] = np.exp(-((area_norm - self._area_centers) ** 2) / (2.0 * 0.14 ** 2))
+
+        p1 = np.pad(lum_norm, 1, mode="edge")
+        lap = np.abs(4.0 * lum_norm - p1[:-2, 1:-1] - p1[2:, 1:-1] - p1[1:-1, :-2] - p1[1:-1, 2:])
+        tex_norm = float(np.clip(float(lap[interior].mean()) * 1.15, 0.0, 1.0))
+        feats[55:58] = np.exp(-((tex_norm - self._tex_centers) ** 2) / (2.0 * 0.15 ** 2))
+
+        _, n_comp = label(fg_mask, structure=self._struct3)
+        com_low = float(np.clip((float(ys.mean()) - 11.8) / 4.2, 0.0, 1.0))
+        multi_comp = float(np.clip((n_comp - 1) / 3.5, 0.0, 1.0))
+        feats[58] = float(np.clip((fg_count / max(1.0, h_span * w_span) - 0.35) / 0.65, 0.0, 1.0))
+        feats[59] = com_low
+        feats[60] = multi_comp
+
+        r_norm = np.sqrt((xc_a / max(1.0, 0.5 * w_span)) ** 2 + (yc_a / max(1.0, 0.5 * h_span)) ** 2)
+        core_sel = r_norm < 0.45
+        ring_sel = (r_norm >= 0.60) & (r_norm <= 0.88)
+        core_lum = float(fg_lum[core_sel].mean()) if np.any(core_sel) else mean_fg_lum
+        ring_lum = float(fg_lum[ring_sel].mean()) if np.any(ring_sel) else mean_fg_lum
+        cmax_fg = fg_pixels.max(axis=1)
+        cmin_fg = fg_pixels.min(axis=1)
+        sat_fg = np.where(cmax_fg > 1e-4, (cmax_fg - cmin_fg) / np.maximum(cmax_fg, 1e-4), 0.0)
+        feats[61] = float(np.clip((core_lum - ring_lum) * 3.0, 0.0, 1.0))
+        feats[62] = float(np.clip((ring_lum - core_lum) * 3.5, 0.0, 1.0))
+        feats[63] = float(np.clip(float(np.mean((fg_lum > mean_fg_lum + 0.15) & (cmax_fg > 0.78))) * 3.0, 0.0, 1.0))
+
+        # 4. [64:74] Chromatic zone detectors, LGN color-opponents & luminance statistics
+        top_fg = fg_mask[y0:yh1, x0:x1 + 1]
+        bot_fg = fg_mask[yh2:y1 + 1, x0:x1 + 1]
+        top_rgb = img[y0:yh1, x0:x1 + 1][top_fg] if np.any(top_fg) else fg_pixels
+        bot_rgb = img[yh2:y1 + 1, x0:x1 + 1][bot_fg] if np.any(bot_fg) else fg_pixels
+        feats[64] = float(np.clip(float(np.mean(np.maximum(0.0, top_rgb[:, 1] - np.maximum(top_rgb[:, 0], top_rgb[:, 2])))) * 2.5, 0.0, 1.0))
+        feats[65] = float(np.clip(float(np.mean(np.maximum(0.0, bot_rgb[:, 1] - np.maximum(bot_rgb[:, 0], bot_rgb[:, 2])))) * 2.5, 0.0, 1.0))
+        feats[66] = float(np.clip(float(np.mean((top_rgb.min(axis=1) > 0.55) & ((top_rgb.max(axis=1) - top_rgb.min(axis=1)) < 0.20))) * 1.4, 0.0, 1.0))
+
+        mr, mg, mb = fg_pixels.mean(axis=0)
+        yb = 0.5 * (mr + mg) - mb
+        feats[67] = float(np.clip((mr - mg) * 1.5, 0.0, 1.0))
+        feats[68] = float(np.clip((mg - mr) * 1.5, 0.0, 1.0))
+        feats[69] = float(np.clip(yb * 1.3, 0.0, 1.0))
+        feats[70] = float(np.clip(-yb * 1.3, 0.0, 1.0))
+        feats[71] = float(np.clip(float(np.mean(fg_lum < 0.34)) * 1.4, 0.0, 1.0))
+        feats[72] = float(np.clip(float(np.mean((cmin_fg > 0.65) & (sat_fg < 0.24))) * 1.4, 0.0, 1.0))
+        feats[73] = float(np.clip(float(fg_lum.std()) * 3.2, 0.0, 1.0))
+
+        # 5. [74:96] Fine 12-Hue + 5-Value + 5-Saturation population tuning curves
         r, g, b = fg_pixels[:, 0], fg_pixels[:, 1], fg_pixels[:, 2]
-        cmax = np.maximum(np.maximum(r, g), b)
-        cmin = np.minimum(np.minimum(r, g), b)
-        delta = cmax - cmin
-        sat = np.where(cmax > 1e-4, delta / np.maximum(cmax, 1e-4), 0.0)
-
-        hue = np.zeros_like(cmax)
+        delta = cmax_fg - cmin_fg
+        hue = np.zeros_like(cmax_fg)
         nz = delta > 1e-4
-        r_max = nz & (cmax == r)
-        g_max = nz & (cmax == g)
-        b_max = nz & (cmax == b)
+        r_max = nz & (cmax_fg == r)
+        g_max = nz & (cmax_fg == g)
+        b_max = nz & (cmax_fg == b)
         hue[r_max] = ((g[r_max] - b[r_max]) / delta[r_max]) % 6.0
         hue[g_max] = ((b[g_max] - r[g_max]) / delta[g_max]) + 2.0
         hue[b_max] = ((r[b_max] - g[b_max]) / delta[b_max]) + 4.0
         hue = (hue / 6.0) % 1.0
 
-        # 8 circular Gaussian hue tuning curves weighted by saturation
-        hue_centers = np.linspace(0.0, 1.0, 8, endpoint=False)
-        for bi, hc in enumerate(hue_centers):
-            d = np.abs(hue - hc)
-            d = np.minimum(d, 1.0 - d)
-            resp = np.exp(-(d ** 2) / (2.0 * 0.08 ** 2)) * sat
-            feats[80 + bi] = float(np.clip(resp.mean() * 2.4, 0.0, 1.0))
+        d = np.abs(hue[:, None] - self._hue_centers[None, :])
+        d = np.minimum(d, 1.0 - d)
+        feats[74:86] = np.clip((np.exp(-(d ** 2) / (2.0 * 0.048 ** 2)) * sat_fg[:, None]).mean(axis=0) * 2.2, 0.0, 1.0)
+        feats[86:91] = np.clip(np.exp(-((cmax_fg[:, None] - self._val_centers[None, :]) ** 2) / (2.0 * 0.095 ** 2)).mean(axis=0) * 1.25, 0.0, 1.0)
+        feats[91:96] = np.clip(np.exp(-((sat_fg[:, None] - self._sat_centers[None, :]) ** 2) / (2.0 * 0.10 ** 2)).mean(axis=0) * 1.25, 0.0, 1.0)
 
-        # 4 brightness bins + 4 saturation bins
-        val_centers = np.linspace(0.12, 0.92, 4)
-        for bi, vc in enumerate(val_centers):
-            feats[88 + bi] = float(np.clip(np.exp(-((cmax - vc) ** 2) / (2.0 * 0.18 ** 2)).mean() * 1.3, 0.0, 1.0))
-        sat_centers = np.linspace(0.08, 0.90, 4)
-        for bi, sc in enumerate(sat_centers):
-            feats[92 + bi] = float(np.clip(np.exp(-((sat - sc) ** 2) / (2.0 * 0.20 ** 2)).mean() * 1.3, 0.0, 1.0))
-
-        # 5. Biological retinal divisive contrast gain control (Shapley & Enroth-Cugell):
-        # Keeps total receptor energy balanced between dark objects (coffee, chocolate)
-        # and bright objects (snow, pillow, lemon) while preserving distinct color/shape contrast.
+        # 6. Biological retinal divisive contrast gain control (Shapley & Enroth-Cugell)
         l2 = float(np.linalg.norm(feats))
         if l2 > 1e-4:
-            # Target consistent L2 energy (~4.6 across 96 receptors) with soft saturation
-            feats = feats * (4.6 / l2)
+            feats = feats * (4.0 / l2)
         return np.clip(feats, 0.0, 1.0)
 
 
