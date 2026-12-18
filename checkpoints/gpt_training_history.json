@@ -1,22 +1,22 @@
 {
   "seed": 42,
-  "total_neurons": 2443,
-  "total_synapses": 335738,
+  "total_neurons": 2555,
+  "total_synapses": 336998,
   "sensory_brain_neurons": 932,
-  "transformer_cortex_neurons": 1511,
+  "transformer_cortex_neurons": 1623,
   "train_episodes": 326,
   "seq_epochs": 2,
-  "stage6_time_s": 4.105,
-  "stage7_sleep_time_s": 0.231,
-  "total_time_s": 8.652,
-  "pretrain_total_spikes": 141206,
+  "stage6_time_s": 2.525,
+  "stage7_sleep_time_s": 0.132,
+  "total_time_s": 3.503,
+  "pretrain_total_spikes": 196456,
   "pretrain_simultaneous_ties": 0,
   "sleep_stats": {
     "sleep_cycles": 3,
     "sensory_replayed": 0,
     "reasoning_replayed": 36,
-    "replay_spikes": 7805,
-    "downscaled_weak_synapses": 28535
+    "replay_spikes": 10524,
+    "downscaled_weak_synapses": 29310
   },
   "dales_law_valid": true,
   "checkpoint": "checkpoints/gpt_latest.npz"

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-17T05:54:00Z",
-  "elapsed_sec": 164.79,
+  "generated_at": "2026-12-18T04:15:03Z",
+  "elapsed_sec": 88.86,
   "brain_summary": {
     "n_neurons": 932,
     "n_excitatory": 872,
@@ -73,112 +73,112 @@
   "ablations": {
     "developmental": {
       "n_test_trials": 120,
-      "four_sense_naming_top1": 0.9667,
-      "vision_naming_top1": 0.5667,
-      "vision_naming_top3": 0.7417,
-      "touch_taste_naming_top1": 0.9667,
-      "vision_to_touch_cos": 0.8879,
+      "four_sense_naming_top1": 0.975,
+      "vision_naming_top1": 0.9667,
+      "vision_naming_top3": 0.9917,
+      "touch_taste_naming_top1": 0.925,
+      "vision_to_touch_cos": 0.938,
       "vision_to_touch_coverage": 1.0,
-      "vision_to_taste_cos": 0.8472,
+      "vision_to_taste_cos": 0.9121,
       "vision_to_taste_coverage": 1.0,
-      "vision_to_sound_cos": 0.9245,
+      "vision_to_sound_cos": 0.9374,
       "vision_to_sound_coverage": 1.0,
       "word_to_mac_rate": 1.0,
-      "word_to_vision_cos": 0.8474,
-      "word_to_touch_cos": 0.9189,
-      "word_to_taste_cos": 0.8669,
-      "word_to_sound_cos": 0.9349,
+      "word_to_vision_cos": 0.8803,
+      "word_to_touch_cos": 0.9489,
+      "word_to_taste_cos": 0.9252,
+      "word_to_sound_cos": 0.9615,
       "strictly_sequential": true,
       "simultaneous_spikes_total": 0,
-      "mean_active_neuron_fraction": 0.1902,
-      "mean_spikes_per_inference": 372.4,
-      "mean_synaptic_ops": 49561,
-      "mean_inter_spike_interval_ms": 0.1956,
+      "mean_active_neuron_fraction": 0.1712,
+      "mean_spikes_per_inference": 365.6,
+      "mean_synaptic_ops": 37964,
+      "mean_inter_spike_interval_ms": 0.2009,
       "mean_region_latency_ms": {
-        "vis_in": 0.55,
-        "V_IT": 5.02,
-        "MAC_HUB": 9.6,
-        "S1_TOUCH": 11.34,
-        "GC_TASTE": 12.9,
-        "A1_SOUND": 11.73,
-        "LANG_NOUN": 13.5,
-        "LANG_ATTR": 11.42
+        "vis_in": 0.95,
+        "V_IT": 7.23,
+        "MAC_HUB": 10.63,
+        "S1_TOUCH": 12.44,
+        "GC_TASTE": 13.95,
+        "A1_SOUND": 13.39,
+        "LANG_NOUN": 12.86,
+        "LANG_ATTR": 12.97
       }
     },
     "word_first_snn": {
       "n_test_trials": 120,
-      "four_sense_naming_top1": 0.8167,
-      "vision_naming_top1": 0.0667,
-      "vision_naming_top3": 0.15,
-      "touch_taste_naming_top1": 0.7417,
-      "vision_to_touch_cos": 0.8039,
-      "vision_to_touch_coverage": 1.0,
-      "vision_to_taste_cos": 0.7337,
-      "vision_to_taste_coverage": 1.0,
-      "vision_to_sound_cos": 0.8598,
-      "vision_to_sound_coverage": 1.0,
-      "word_to_mac_rate": 1.0,
-      "word_to_vision_cos": 0.8086,
-      "word_to_touch_cos": 0.8462,
-      "word_to_taste_cos": 0.7813,
-      "word_to_sound_cos": 0.8829,
+      "four_sense_naming_top1": 0.7167,
+      "vision_naming_top1": 0.3083,
+      "vision_naming_top3": 0.4333,
+      "touch_taste_naming_top1": 0.7917,
+      "vision_to_touch_cos": 0.7937,
+      "vision_to_touch_coverage": 0.8833,
+      "vision_to_taste_cos": 0.7391,
+      "vision_to_taste_coverage": 0.8917,
+      "vision_to_sound_cos": 0.8543,
+      "vision_to_sound_coverage": 0.8833,
+      "word_to_mac_rate": 0.9583,
+      "word_to_vision_cos": 0.8266,
+      "word_to_touch_cos": 0.8755,
+      "word_to_taste_cos": 0.8094,
+      "word_to_sound_cos": 0.902,
       "strictly_sequential": true,
       "simultaneous_spikes_total": 0,
-      "mean_active_neuron_fraction": 0.2958,
-      "mean_spikes_per_inference": 721.9,
-      "mean_synaptic_ops": 125920,
-      "mean_inter_spike_interval_ms": 0.0997,
+      "mean_active_neuron_fraction": 0.2255,
+      "mean_spikes_per_inference": 494.2,
+      "mean_synaptic_ops": 31341,
+      "mean_inter_spike_interval_ms": 0.1704,
       "mean_region_latency_ms": {
-        "vis_in": 0.55,
-        "V_IT": 4.3,
-        "MAC_HUB": 7.45,
-        "S1_TOUCH": 10.05,
-        "GC_TASTE": 10.09,
-        "A1_SOUND": 10.05,
-        "LANG_NOUN": 10.12,
-        "LANG_ATTR": 8.4
+        "vis_in": 0.95,
+        "V_IT": 6.6,
+        "MAC_HUB": 12.42,
+        "S1_TOUCH": 14.57,
+        "GC_TASTE": 14.85,
+        "A1_SOUND": 14.89,
+        "LANG_NOUN": 15.1,
+        "LANG_ATTR": 11.35
       }
     },
     "simultaneous_snn": {
       "n_test_trials": 120,
-      "four_sense_naming_top1": 0.6667,
-      "vision_naming_top1": 0.05,
-      "vision_naming_top3": 0.1667,
-      "touch_taste_naming_top1": 0.6917,
-      "vision_to_touch_cos": 0.8029,
-      "vision_to_touch_coverage": 1.0,
-      "vision_to_taste_cos": 0.739,
-      "vision_to_taste_coverage": 1.0,
-      "vision_to_sound_cos": 0.8692,
-      "vision_to_sound_coverage": 1.0,
+      "four_sense_naming_top1": 0.85,
+      "vision_naming_top1": 0.425,
+      "vision_naming_top3": 0.6583,
+      "touch_taste_naming_top1": 0.75,
+      "vision_to_touch_cos": 0.8533,
+      "vision_to_touch_coverage": 0.9833,
+      "vision_to_taste_cos": 0.7402,
+      "vision_to_taste_coverage": 0.9667,
+      "vision_to_sound_cos": 0.8646,
+      "vision_to_sound_coverage": 0.9333,
       "word_to_mac_rate": 1.0,
-      "word_to_vision_cos": 0.8106,
-      "word_to_touch_cos": 0.8576,
-      "word_to_taste_cos": 0.7942,
-      "word_to_sound_cos": 0.9079,
+      "word_to_vision_cos": 0.8211,
+      "word_to_touch_cos": 0.8843,
+      "word_to_taste_cos": 0.7982,
+      "word_to_sound_cos": 0.8991,
       "strictly_sequential": true,
       "simultaneous_spikes_total": 0,
-      "mean_active_neuron_fraction": 0.3121,
-      "mean_spikes_per_inference": 781.7,
-      "mean_synaptic_ops": 139360,
-      "mean_inter_spike_interval_ms": 0.0952,
+      "mean_active_neuron_fraction": 0.2228,
+      "mean_spikes_per_inference": 466.2,
+      "mean_synaptic_ops": 34557,
+      "mean_inter_spike_interval_ms": 0.1661,
       "mean_region_latency_ms": {
-        "vis_in": 0.55,
-        "V_IT": 3.87,
-        "MAC_HUB": 6.71,
-        "S1_TOUCH": 7.94,
-        "GC_TASTE": 7.87,
-        "A1_SOUND": 9.4,
-        "LANG_NOUN": 9.78,
-        "LANG_ATTR": 7.87
+        "vis_in": 0.95,
+        "V_IT": 6.32,
+        "MAC_HUB": 11.86,
+        "S1_TOUCH": 12.5,
+        "GC_TASTE": 13.81,
+        "A1_SOUND": 16.97,
+        "LANG_NOUN": 15.95,
+        "LANG_ATTR": 12.91
       }
     },
     "synchronous_ann": {
       "n_test_trials": 120,
       "four_sense_naming_top1": 1.0,
-      "vision_naming_top1": 0.2583,
-      "vision_naming_top3": 0.6583,
-      "touch_taste_naming_top1": 0.775,
+      "vision_naming_top1": 0.5417,
+      "vision_naming_top3": 0.7583,
+      "touch_taste_naming_top1": 0.7917,
       "vision_to_touch_cos": null,
       "vision_to_taste_cos": null,
       "vision_to_sound_cos": null,
@@ -205,7 +205,7 @@
       "vision_to_sound_cos": null,
       "word_to_vision_cos": null,
       "apple_vision_cascade": {
-        "V_IT": 19,
+        "V_IT": 16,
         "S1_TOUCH": 0,
         "GC_TASTE": 0,
         "A1_SOUND": 0,
@@ -221,16 +221,16 @@
       "age_label": "3-6 Months (Somatosensory Integration)",
       "four_sense_naming_acc": 0.0,
       "vision_naming_top1": 0.0,
-      "vision_to_touch_cos": 0.9059,
+      "vision_to_touch_cos": 0.931,
       "vision_to_taste_cos": null,
       "vision_to_sound_cos": null,
       "word_to_vision_cos": null,
       "apple_vision_cascade": {
         "V_IT": 16,
-        "S1_TOUCH": 15,
+        "S1_TOUCH": 13,
         "GC_TASTE": 0,
         "A1_SOUND": 0,
-        "MAC_HUB": 28,
+        "MAC_HUB": 13,
         "LANG_NOUN": 0,
         "LANG_ATTR": 0
       }
@@ -242,16 +242,16 @@
       "age_label": "6-10 Months (Gustatory-Olfactory Grounding)",
       "four_sense_naming_acc": 0.0,
       "vision_naming_top1": 0.0,
-      "vision_to_touch_cos": 0.9049,
-      "vision_to_taste_cos": 0.8608,
+      "vision_to_touch_cos": 0.9156,
+      "vision_to_taste_cos": 0.8979,
       "vision_to_sound_cos": null,
       "word_to_vision_cos": null,
       "apple_vision_cascade": {
-        "V_IT": 14,
-        "S1_TOUCH": 14,
-        "GC_TASTE": 12,
+        "V_IT": 16,
+        "S1_TOUCH": 13,
+        "GC_TASTE": 9,
         "A1_SOUND": 0,
-        "MAC_HUB": 20,
+        "MAC_HUB": 13,
         "LANG_NOUN": 0,
         "LANG_ATTR": 0
       }
@@ -263,16 +263,16 @@
       "age_label": "10-14 Months (Acoustic World Integration)",
       "four_sense_naming_acc": 0.0,
       "vision_naming_top1": 0.0,
-      "vision_to_touch_cos": 0.8978,
-      "vision_to_taste_cos": 0.8581,
-      "vision_to_sound_cos": 0.915,
+      "vision_to_touch_cos": 0.9423,
+      "vision_to_taste_cos": 0.9233,
+      "vision_to_sound_cos": 0.9377,
       "word_to_vision_cos": null,
       "apple_vision_cascade": {
-        "V_IT": 13,
-        "S1_TOUCH": 11,
+        "V_IT": 15,
+        "S1_TOUCH": 14,
         "GC_TASTE": 10,
         "A1_SOUND": 12,
-        "MAC_HUB": 18,
+        "MAC_HUB": 12,
         "LANG_NOUN": 0,
         "LANG_ATTR": 0
       }
@@ -282,20 +282,20 @@
       "name": "Language & Grounded Words",
       "short_name": "Words",
       "age_label": "14-24+ Months (Lexical-Semantic Explosion)",
-      "four_sense_naming_acc": 0.9583,
-      "vision_naming_top1": 0.6667,
-      "vision_to_touch_cos": 0.8973,
-      "vision_to_taste_cos": 0.8625,
-      "vision_to_sound_cos": 0.9204,
-      "word_to_vision_cos": 0.8406,
+      "four_sense_naming_acc": 1.0,
+      "vision_naming_top1": 0.9583,
+      "vision_to_touch_cos": 0.9432,
+      "vision_to_taste_cos": 0.9228,
+      "vision_to_sound_cos": 0.9386,
+      "word_to_vision_cos": 0.8676,
       "apple_vision_cascade": {
-        "V_IT": 13,
-        "S1_TOUCH": 11,
+        "V_IT": 15,
+        "S1_TOUCH": 14,
         "GC_TASTE": 10,
         "A1_SOUND": 12,
-        "MAC_HUB": 18,
-        "LANG_NOUN": 2,
-        "LANG_ATTR": 28
+        "MAC_HUB": 12,
+        "LANG_NOUN": 3,
+        "LANG_ATTR": 31
       }
     },
     {
@@ -303,20 +303,20 @@
       "name": "Sleep Replay & Consolidation",
       "short_name": "Sleep",
       "age_label": "NREM Slow-Wave Consolidation",
-      "four_sense_naming_acc": 0.9583,
-      "vision_naming_top1": 0.6667,
-      "vision_to_touch_cos": 0.9202,
-      "vision_to_taste_cos": 0.8946,
-      "vision_to_sound_cos": 0.9211,
-      "word_to_vision_cos": 0.8474,
+      "four_sense_naming_acc": 1.0,
+      "vision_naming_top1": 0.9583,
+      "vision_to_touch_cos": 0.9384,
+      "vision_to_taste_cos": 0.9298,
+      "vision_to_sound_cos": 0.938,
+      "word_to_vision_cos": 0.8803,
       "apple_vision_cascade": {
-        "V_IT": 13,
-        "S1_TOUCH": 12,
-        "GC_TASTE": 10,
-        "A1_SOUND": 12,
-        "MAC_HUB": 18,
-        "LANG_NOUN": 2,
-        "LANG_ATTR": 30
+        "V_IT": 16,
+        "S1_TOUCH": 16,
+        "GC_TASTE": 9,
+        "A1_SOUND": 13,
+        "MAC_HUB": 13,
+        "LANG_NOUN": 3,
+        "LANG_ATTR": 35
       }
     }
   ],
@@ -330,55 +330,79 @@
       "expectation": "temperature < 0.45 and sweet > 0.45",
       "evoked_nouns": [
         [
+          "honey",
+          0.364
+        ],
+        [
           "watermelon",
-          1.0
+          0.192
+        ],
+        [
+          "apple",
+          0.177
+        ],
+        [
+          "chocolate",
+          0.177
         ]
       ],
       "evoked_attributes": [
-        [
-          "cold",
-          1.0
-        ],
         [
           "sweet",
           1.0
         ],
         [
-          "sour",
-          0.663
+          "cold",
+          0.87
+        ],
+        [
+          "red",
+          0.802
+        ],
+        [
+          "wet",
+          0.737
+        ],
+        [
+          "green",
+          0.737
+        ],
+        [
+          "quiet",
+          0.665
         ]
       ],
       "touch": {
-        "temperature": 0.291,
-        "hardness": 0.48,
-        "roughness": 0.234,
-        "moisture": 0.791,
-        "weight": 0.586,
-        "sharpness": 0.076,
-        "stickiness": 0.226,
-        "elasticity": 0.301
+        "temperature": 0.43,
+        "hardness": 0.379,
+        "roughness": 0.318,
+        "moisture": 0.536,
+        "weight": 0.389,
+        "sharpness": 0.105,
+        "stickiness": 0.193,
+        "elasticity": 0.396
       },
       "taste": {
-        "sweet": 0.829,
-        "sour": 0.159,
-        "salty": 0.032,
-        "bitter": 0.057,
-        "umami": 0.054,
-        "spicy": 0.016,
-        "aroma_fruity_floral": 0.818,
-        "aroma_roasted_earthy": 0.056,
-        "aroma_fresh_mint": 0.155,
-        "edibility_valence": 0.93
+        "sweet": 0.424,
+        "sour": 0.131,
+        "salty": 0.051,
+        "bitter": 0.193,
+        "umami": 0.077,
+        "spicy": 0.069,
+        "aroma_fruity_floral": 0.483,
+        "aroma_roasted_earthy": 0.194,
+        "aroma_fresh_mint": 0.198,
+        "edibility_valence": 0.681
       },
       "sound": {
-        "loudness": 0.513,
-        "pitch": 0.472,
-        "attack_crunch": 0.621,
-        "harmonicity": 0.175,
-        "decay_sustain": 0.315,
-        "liquid_crackle": 0.48
+        "loudness": 0.295,
+        "pitch": 0.386,
+        "attack_crunch": 0.351,
+        "harmonicity": 0.151,
+        "decay_sustain": 0.215,
+        "liquid_crackle": 0.341
       },
-      "total_spikes": 638,
+      "total_spikes": 2567,
       "strictly_sequential": true
     },
     {
@@ -391,11 +415,7 @@
       "evoked_nouns": [
         [
           "coffee",
-          0.843
-        ],
-        [
-          "water",
-          0.157
+          1.0
         ]
       ],
       "evoked_attributes": [
@@ -405,56 +425,56 @@
         ],
         [
           "bitter",
-          1.0
+          0.824
         ],
         [
           "blue",
-          0.783
-        ],
-        [
-          "wet",
-          0.347
-        ],
-        [
-          "cold",
-          0.235
+          0.732
         ],
         [
           "brown",
-          0.12
+          0.38
+        ],
+        [
+          "wet",
+          0.373
+        ],
+        [
+          "smooth",
+          0.285
         ]
       ],
       "touch": {
-        "temperature": 0.52,
-        "hardness": 0.133,
-        "roughness": 0.074,
-        "moisture": 0.882,
-        "weight": 0.473,
-        "sharpness": 0.063,
-        "stickiness": 0.093,
-        "elasticity": 0.157
+        "temperature": 0.545,
+        "hardness": 0.075,
+        "roughness": 0.064,
+        "moisture": 0.946,
+        "weight": 0.498,
+        "sharpness": 0.021,
+        "stickiness": 0.182,
+        "elasticity": 0.161
       },
       "taste": {
-        "sweet": 0.13,
-        "sour": 0.069,
-        "salty": 0.029,
-        "bitter": 0.302,
-        "umami": 0.12,
-        "spicy": 0.029,
-        "aroma_fruity_floral": 0.075,
-        "aroma_roasted_earthy": 0.322,
-        "aroma_fresh_mint": 0.278,
-        "edibility_valence": 0.706
+        "sweet": 0.161,
+        "sour": 0.072,
+        "salty": 0.057,
+        "bitter": 0.397,
+        "umami": 0.16,
+        "spicy": 0.117,
+        "aroma_fruity_floral": 0.095,
+        "aroma_roasted_earthy": 0.44,
+        "aroma_fresh_mint": 0.24,
+        "edibility_valence": 0.669
       },
       "sound": {
-        "loudness": 0.5,
-        "pitch": 0.453,
-        "attack_crunch": 0.381,
-        "harmonicity": 0.217,
-        "decay_sustain": 0.594,
-        "liquid_crackle": 0.745
+        "loudness": 0.436,
+        "pitch": 0.427,
+        "attack_crunch": 0.317,
+        "harmonicity": 0.207,
+        "decay_sustain": 0.611,
+        "liquid_crackle": 0.833
       },
-      "total_spikes": 904,
+      "total_spikes": 607,
       "strictly_sequential": true
     },
     {
@@ -464,20 +484,7 @@
         "sweet"
       ],
       "expectation": "sweet > 0.45 and warm reddish imagery",
-      "evoked_nouns": [
-        [
-          "honey",
-          0.528
-        ],
-        [
-          "strawberry",
-          0.36
-        ],
-        [
-          "watermelon",
-          0.112
-        ]
-      ],
+      "evoked_nouns": [],
       "evoked_attributes": [
         [
           "red",
@@ -488,53 +495,53 @@
           1.0
         ],
         [
-          "sour",
-          0.718
+          "quiet",
+          0.589
         ],
         [
           "soft",
-          0.718
+          0.588
         ],
         [
           "wet",
-          0.718
+          0.453
         ],
         [
-          "round",
-          0.648
+          "green",
+          0.318
         ]
       ],
       "touch": {
-        "temperature": 0.444,
-        "hardness": 0.449,
-        "roughness": 0.358,
-        "moisture": 0.407,
-        "weight": 0.391,
-        "sharpness": 0.163,
-        "stickiness": 0.129,
-        "elasticity": 0.346
+        "temperature": 0.405,
+        "hardness": 0.236,
+        "roughness": 0.47,
+        "moisture": 0.69,
+        "weight": 0.281,
+        "sharpness": 0.057,
+        "stickiness": 0.245,
+        "elasticity": 0.617
       },
       "taste": {
-        "sweet": 0.293,
-        "sour": 0.102,
-        "salty": 0.074,
-        "bitter": 0.227,
-        "umami": 0.093,
-        "spicy": 0.069,
-        "aroma_fruity_floral": 0.329,
-        "aroma_roasted_earthy": 0.287,
-        "aroma_fresh_mint": 0.178,
-        "edibility_valence": 0.589
+        "sweet": 0.867,
+        "sour": 0.16,
+        "salty": 0.025,
+        "bitter": 0.055,
+        "umami": 0.061,
+        "spicy": 0.028,
+        "aroma_fruity_floral": 0.848,
+        "aroma_roasted_earthy": 0.055,
+        "aroma_fresh_mint": 0.117,
+        "edibility_valence": 0.938
       },
       "sound": {
-        "loudness": 0.331,
-        "pitch": 0.408,
-        "attack_crunch": 0.389,
-        "harmonicity": 0.171,
-        "decay_sustain": 0.23,
-        "liquid_crackle": 0.302
+        "loudness": 0.205,
+        "pitch": 0.306,
+        "attack_crunch": 0.226,
+        "harmonicity": 0.11,
+        "decay_sustain": 0.179,
+        "liquid_crackle": 0.444
       },
-      "total_spikes": 5336,
+      "total_spikes": 504,
       "strictly_sequential": true
     },
     {
@@ -547,74 +554,66 @@
       "evoked_nouns": [
         [
           "bell",
-          0.794
-        ],
-        [
-          "coin",
-          0.103
-        ],
-        [
-          "rock",
-          0.103
+          1.0
         ]
       ],
       "evoked_attributes": [
-        [
-          "hard",
-          1.0
-        ],
         [
           "loud",
           1.0
         ],
         [
+          "hard",
+          0.943
+        ],
+        [
+          "dry",
+          0.71
+        ],
+        [
+          "rough",
+          0.71
+        ],
+        [
           "bright",
-          0.788
-        ],
-        [
-          "smooth",
-          0.788
-        ],
-        [
-          "white",
-          0.788
+          0.651
         ],
         [
           "salty",
-          0.788
+          0.651
         ]
       ],
       "touch": {
-        "temperature": 0.447,
-        "hardness": 0.521,
-        "roughness": 0.37,
-        "moisture": 0.342,
-        "weight": 0.425,
-        "sharpness": 0.186,
-        "stickiness": 0.106,
-        "elasticity": 0.288
+        "temperature": 0.4,
+        "hardness": 0.775,
+        "roughness": 0.424,
+        "moisture": 0.19,
+        "weight": 0.545,
+        "sharpness": 0.201,
+        "stickiness": 0.061,
+        "elasticity": 0.136
       },
       "taste": {
-        "sweet": 0.206,
-        "sour": 0.08,
-        "salty": 0.082,
-        "bitter": 0.241,
-        "umami": 0.089,
-        "spicy": 0.065,
-        "aroma_fruity_floral": 0.236,
-        "aroma_roasted_earthy": 0.329,
-        "aroma_fresh_mint": 0.159,
-        "edibility_valence": 0.497
+        "sweet": 0.065,
+        "sour": 0.046,
+        "salty": 0.108,
+        "bitter": 0.294,
+        "umami": 0.094,
+        "spicy": 0.096,
+        "aroma_fruity_floral": 0.073,
+        "aroma_roasted_earthy": 0.449,
+        "aroma_fresh_mint": 0.087,
+        "edibility_valence": 0.303
       },
       "sound": {
-        "loudness": 0.379,
-        "pitch": 0.438,
-        "attack_crunch": 0.441,
-        "harmonicity": 0.201,
-        "decay_sustain": 0.254,
-        "liquid_crackle": 0.298
+        "loudness": 0.575,
+        "pitch": 0.544,
+        "attack_crunch": 0.689,
+        "harmonicity": 0.328,
+        "decay_sustain": 0.283,
+        "liquid_crackle": 0.185
       },
-      "total_spikes": 5369,
+      "total_spikes": 2362,
       "strictly_sequential": true
     },
     {
@@ -624,16 +623,7 @@
         "quiet"
       ],
       "expectation": "hardness < 0.45 and loudness < 0.35",
-      "evoked_nouns": [
-        [
-          "honey",
-          0.885
-        ],
-        [
-          "strawberry",
-          0.115
-        ]
-      ],
+      "evoked_nouns": [],
       "evoked_attributes": [
         [
           "soft",
@@ -644,53 +634,45 @@
           1.0
         ],
         [
-          "sweet",
-          0.719
+          "green",
+          0.207
         ],
         [
-          "wet",
-          0.718
-        ],
-        [
-          "red",
-          0.718
-        ],
-        [
-          "edible",
-          0.718
+          "sour",
+          0.207
         ]
       ],
       "touch": {
-        "temperature": 0.447,
-        "hardness": 0.444,
-        "roughness": 0.362,
-        "moisture": 0.4,
-        "weight": 0.387,
-        "sharpness": 0.168,
-        "stickiness": 0.123,
-        "elasticity": 0.349
+        "temperature": 0.391,
+        "hardness": 0.165,
+        "roughness": 0.545,
+        "moisture": 0.59,
+        "weight": 0.166,
+        "sharpness": 0.044,
+        "stickiness": 0.132,
+        "elasticity": 0.738
       },
       "taste": {
-        "sweet": 0.256,
-        "sour": 0.095,
-        "salty": 0.075,
-        "bitter": 0.23,
-        "umami": 0.089,
-        "spicy": 0.069,
-        "aroma_fruity_floral": 0.297,
-        "aroma_roasted_earthy": 0.29,
-        "aroma_fresh_mint": 0.186,
-        "edibility_valence": 0.562
+        "sweet": 0.355,
+        "sour": 0.09,
+        "salty": 0.053,
+        "bitter": 0.209,
+        "umami": 0.065,
+        "spicy": 0.071,
+        "aroma_fruity_floral": 0.413,
+        "aroma_roasted_earthy": 0.136,
+        "aroma_fresh_mint": 0.427,
+        "edibility_valence": 0.637
       },
       "sound": {
-        "loudness": 0.321,
-        "pitch": 0.408,
-        "attack_crunch": 0.374,
-        "harmonicity": 0.173,
-        "decay_sustain": 0.231,
-        "liquid_crackle": 0.301
+        "loudness": 0.137,
+        "pitch": 0.291,
+        "attack_crunch": 0.145,
+        "harmonicity": 0.093,
+        "decay_sustain": 0.157,
+        "liquid_crackle": 0.369
       },
-      "total_spikes": 5590,
+      "total_spikes": 303,
       "strictly_sequential": true
     },
     {
@@ -702,67 +684,75 @@
       "expectation": "moisture > 0.55 and temperature < 0.40",
       "evoked_nouns": [
         [
+          "coffee",
+          0.596
+        ],
+        [
           "water",
-          1.0
+          0.255
+        ],
+        [
+          "mint",
+          0.149
         ]
       ],
       "evoked_attributes": [
-        [
-          "wet",
-          1.0
-        ],
         [
           "cold",
           1.0
         ],
         [
+          "wet",
+          0.943
+        ],
+        [
+          "green",
+          0.825
+        ],
+        [
           "blue",
-          0.772
-        ],
-        [
-          "hot",
-          0.697
-        ],
-        [
-          "bitter",
-          0.697
+          0.825
         ],
         [
           "white",
-          0.697
+          0.768
+        ],
+        [
+          "quiet",
+          0.768
         ]
       ],
       "touch": {
-        "temperature": 0.435,
-        "hardness": 0.436,
-        "roughness": 0.347,
-        "moisture": 0.432,
-        "weight": 0.397,
-        "sharpness": 0.151,
-        "stickiness": 0.12,
-        "elasticity": 0.343
+        "temperature": 0.43,
+        "hardness": 0.329,
+        "roughness": 0.334,
+        "moisture": 0.524,
+        "weight": 0.345,
+        "sharpness": 0.106,
+        "stickiness": 0.154,
+        "elasticity": 0.42
       },
       "taste": {
-        "sweet": 0.227,
-        "sour": 0.09,
-        "salty": 0.073,
-        "bitter": 0.22,
-        "umami": 0.089,
-        "spicy": 0.063,
-        "aroma_fruity_floral": 0.264,
-        "aroma_roasted_earthy": 0.277,
-        "aroma_fresh_mint": 0.208,
-        "edibility_valence": 0.574
+        "sweet": 0.246,
+        "sour": 0.102,
+        "salty": 0.05,
+        "bitter": 0.207,
+        "umami": 0.064,
+        "spicy": 0.078,
+        "aroma_fruity_floral": 0.321,
+        "aroma_roasted_earthy": 0.196,
+        "aroma_fresh_mint": 0.249,
+        "edibility_valence": 0.584
       },
       "sound": {
-        "loudness": 0.337,
-        "pitch": 0.417,
-        "attack_crunch": 0.385,
-        "harmonicity": 0.179,
-        "decay_sustain": 0.251,
-        "liquid_crackle": 0.319
+        "loudness": 0.288,
+        "pitch": 0.399,
+        "attack_crunch": 0.327,
+        "harmonicity": 0.168,
+        "decay_sustain": 0.238,
+        "liquid_crackle": 0.343
       },
-      "total_spikes": 4925,
+      "total_spikes": 3490,
       "strictly_sequential": true
     },
     {
@@ -775,11 +765,11 @@
       "evoked_nouns": [
         [
           "cactus",
-          0.5
+          0.713
         ],
         [
           "chili",
-          0.5
+          0.287
         ]
       ],
       "evoked_attributes": [
@@ -788,57 +778,53 @@
           1.0
         ],
         [
-          "sharp",
-          0.773
+          "hot",
+          0.68
         ],
         [
-          "hot",
-          0.701
+          "sharp",
+          0.463
         ],
         [
           "hazard",
-          0.698
+          0.463
         ],
         [
           "green",
-          0.548
-        ],
-        [
-          "quiet",
-          0.548
+          0.241
         ]
       ],
       "touch": {
-        "temperature": 0.535,
-        "hardness": 0.42,
-        "roughness": 0.49,
-        "moisture": 0.289,
-        "weight": 0.289,
-        "sharpness": 0.397,
-        "stickiness": 0.063,
-        "elasticity": 0.374
+        "temperature": 0.601,
+        "hardness": 0.579,
+        "roughness": 0.514,
+        "moisture": 0.214,
+        "weight": 0.365,
+        "sharpness": 0.592,
+        "stickiness": 0.05,
+        "elasticity": 0.226
       },
       "taste": {
-        "sweet": 0.128,
-        "sour": 0.128,
-        "salty": 0.047,
-        "bitter": 0.449,
-        "umami": 0.097,
-        "spicy": 0.306,
-        "aroma_fruity_floral": 0.216,
-        "aroma_roasted_earthy": 0.441,
-        "aroma_fresh_mint": 0.209,
-        "edibility_valence": 0.408
+        "sweet": 0.105,
+        "sour": 0.099,
+        "salty": 0.052,
+        "bitter": 0.497,
+        "umami": 0.107,
+        "spicy": 0.354,
+        "aroma_fruity_floral": 0.171,
+        "aroma_roasted_earthy": 0.455,
+        "aroma_fresh_mint": 0.193,
+        "edibility_valence": 0.378
       },
       "sound": {
-        "loudness": 0.213,
-        "pitch": 0.378,
-        "attack_crunch": 0.293,
-        "harmonicity": 0.107,
-        "decay_sustain": 0.131,
-        "liquid_crackle": 0.173
+        "loudness": 0.399,
+        "pitch": 0.478,
+        "attack_crunch": 0.485,
+        "harmonicity": 0.196,
+        "decay_sustain": 0.263,
+        "liquid_crackle": 0.21
       },
-      "total_spikes": 1549,
+      "total_spikes": 337,
       "strictly_sequential": true
     },
     {
@@ -851,11 +837,7 @@
       "evoked_nouns": [
         [
           "cactus",
-          0.683
-        ],
-        [
-          "chili",
-          0.317
+          1.0
         ]
       ],
       "evoked_attributes": [
@@ -865,56 +847,48 @@
         ],
         [
           "hazard",
-          0.93
+          0.864
         ],
         [
           "spicy",
-          0.719
+          0.318
         ],
         [
           "green",
-          0.51
-        ],
-        [
-          "quiet",
-          0.44
-        ],
-        [
-          "hot",
-          0.3
+          0.181
         ]
       ],
       "touch": {
-        "temperature": 0.578,
-        "hardness": 0.514,
-        "roughness": 0.516,
-        "moisture": 0.225,
-        "weight": 0.333,
-        "sharpness": 0.536,
-        "stickiness": 0.052,
-        "elasticity": 0.26
+        "temperature": 0.608,
+        "hardness": 0.579,
+        "roughness": 0.534,
+        "moisture": 0.207,
+        "weight": 0.363,
+        "sharpness": 0.619,
+        "stickiness": 0.046,
+        "elasticity": 0.223
       },
       "taste": {
-        "sweet": 0.118,
-        "sour": 0.127,
-        "salty": 0.047,
-        "bitter": 0.486,
-        "umami": 0.1,
-        "spicy": 0.311,
-        "aroma_fruity_floral": 0.199,
-        "aroma_roasted_earthy": 0.488,
-        "aroma_fresh_mint": 0.191,
-        "edibility_valence": 0.374
+        "sweet": 0.045,
+        "sour": 0.117,
+        "salty": 0.083,
+        "bitter": 0.597,
+        "umami": 0.117,
+        "spicy": 0.151,
+        "aroma_fruity_floral": 0.083,
+        "aroma_roasted_earthy": 0.634,
+        "aroma_fresh_mint": 0.093,
+        "edibility_valence": 0.261
       },
       "sound": {
-        "loudness": 0.185,
-        "pitch": 0.363,
-        "attack_crunch": 0.255,
-        "harmonicity": 0.098,
-        "decay_sustain": 0.117,
-        "liquid_crackle": 0.159
+        "loudness": 0.092,
+        "pitch": 0.312,
+        "attack_crunch": 0.095,
+        "harmonicity": 0.089,
+        "decay_sustain": 0.099,
+        "liquid_crackle": 0.123
       },
-      "total_spikes": 1190,
+      "total_spikes": 186,
       "strictly_sequential": true
     }
   ],
@@ -925,95 +899,87 @@
       "glass"
     ],
     "neurogenesis_with_sleep": {
-      "core_retention_acc": 0.9167,
-      "novel_four_sense_acc": 1.0,
-      "novel_vision_acc": 1.0,
-      "novel_word_to_vis_cos": 0.8505,
+      "core_retention_acc": 0.9583,
+      "novel_four_sense_acc": 0.6667,
+      "novel_vision_acc": 0.6667,
+      "novel_word_to_vis_cos": 0.845,
       "per_novel": {
         "orange": {
-          "four_sense_top1": true,
+          "four_sense_top1": false,
           "vision_top1": true,
-          "word_to_vis_cos": 0.883,
+          "word_to_vis_cos": 0.91,
           "predicted": [
             [
-              "orange",
-              0.587
+              "lemon",
+              0.614
             ],
             [
-              "lemon",
-              0.413
+              "orange",
+              0.386
             ]
           ]
         },
         "soup": {
           "four_sense_top1": true,
-          "vision_top1": true,
-          "word_to_vis_cos": 0.855,
+          "vision_top1": false,
+          "word_to_vis_cos": 0.832,
           "predicted": [
             [
               "soup",
-              0.333
+              0.37
             ],
             [
               "coffee",
-              0.333
+              0.369
             ],
             [
               "water",
-              0.333
+              0.26
             ]
           ]
         },
         "glass": {
           "four_sense_top1": true,
           "vision_top1": true,
-          "word_to_vis_cos": 0.813,
+          "word_to_vis_cos": 0.793,
           "predicted": [
             [
               "glass",
-              0.655
-            ],
-            [
-              "coin",
-              0.345
+              1.0
             ]
           ]
         }
       }
     },
     "neurogenesis_without_sleep": {
-      "core_retention_acc": 1.0,
+      "core_retention_acc": 0.9583,
       "novel_four_sense_acc": 1.0,
-      "novel_vision_acc": 1.0,
-      "novel_word_to_vis_cos": 0.8438,
+      "novel_vision_acc": 0.6667,
+      "novel_word_to_vis_cos": 0.8497,
       "per_novel": {
         "orange": {
           "four_sense_top1": true,
           "vision_top1": true,
-          "word_to_vis_cos": 0.879,
+          "word_to_vis_cos": 0.906,
           "predicted": [
             [
               "orange",
-              0.587
-            ],
-            [
-              "lemon",
-              0.413
+              1.0
             ]
           ]
         },
         "soup": {
           "four_sense_top1": true,
-          "vision_top1": true,
-          "word_to_vis_cos": 0.836,
+          "vision_top1": false,
+          "word_to_vis_cos": 0.816,
           "predicted": [
             [
               "soup",
-              0.531
+              0.432
             ],
             [
               "coffee",
-              0.234
+              0.333
             ],
             [
               "water",
@@ -1024,57 +990,53 @@
         "glass": {
           "four_sense_top1": true,
           "vision_top1": true,
-          "word_to_vis_cos": 0.817,
+          "word_to_vis_cos": 0.828,
           "predicted": [
             [
               "glass",
-              0.655
-            ],
-            [
-              "coin",
-              0.345
+              1.0
             ]
           ]
         }
       }
     },
     "synchronous_ann_finetune": {
-      "core_retention_acc": 0.0417,
+      "core_retention_acc": 0.0833,
       "novel_four_sense_acc": 1.0
     }
   },
   "lesion_tolerance": [
     {
       "lesion_fraction": 0.0,
-      "four_sense_naming_top1": 0.9583,
-      "vision_naming_top1": 0.6667,
-      "word_to_vision_cos": 0.8474
+      "four_sense_naming_top1": 1.0,
+      "vision_naming_top1": 0.9583,
+      "word_to_vision_cos": 0.8803
     },
     {
       "lesion_fraction": 0.1,
-      "four_sense_naming_top1": 0.9583,
-      "vision_naming_top1": 0.6806,
-      "word_to_vision_cos": 0.8534
+      "four_sense_naming_top1": 0.9861,
+      "vision_naming_top1": 0.9444,
+      "word_to_vision_cos": 0.8843
     },
     {
       "lesion_fraction": 0.2,
-      "four_sense_naming_top1": 0.9583,
-      "vision_naming_top1": 0.6389,
-      "word_to_vision_cos": 0.8642
+      "four_sense_naming_top1": 0.9722,
+      "vision_naming_top1": 0.8194,
+      "word_to_vision_cos": 0.8816
     },
     {
       "lesion_fraction": 0.3,
-      "four_sense_naming_top1": 0.9444,
-      "vision_naming_top1": 0.5556,
-      "word_to_vision_cos": 0.8597
+      "four_sense_naming_top1": 0.9722,
+      "vision_naming_top1": 0.75,
+      "word_to_vision_cos": 0.8842
     }
   ],
   "engine_parity": {
-    "cpp_latency_ms": 22.08,
-    "python_latency_ms": 694.651,
-    "speedup_factor": 31.46,
-    "spike_count_cpp": 649,
-    "spike_count_python": 649,
+    "cpp_latency_ms": 14.143,
+    "python_latency_ms": 646.785,
+    "speedup_factor": 45.73,
+    "spike_count_cpp": 759,
+    "spike_count_python": 759,
     "exact_parity": true
   }
 }

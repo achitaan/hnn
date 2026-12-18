@@ -24,3 +24,6 @@ This file records every wave of our continuous 5-hour multi-worktree parallel op
 
 ## Wave Progression
 *(Updated continuously after each 4-worktree parallel wave)*
+
+## Wave 1 (merged)
+Kernel+sensory+attention+arch merged. Latency 366.3 -> 17.95 ms/ep, ops 1.21M -> 57k, grounded 71.25% -> 92.5%, entity coref 90% -> 100%, vision top-1 56.7% -> 96.7%, hard-stress composite 41.8 -> 78.6. Branches: exp/wave1-{kernel,sensory,attention,arch}.
