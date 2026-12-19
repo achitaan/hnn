@@ -226,14 +226,22 @@ def _extract_grounded_28d_from_brain_trace(
                 )
                 brn_s = 0.65 * float(brn_arr.mean()) + 0.35 * _top_mean(brn_arr, 0.35)
 
-                # Bright neutral white pixels
+                # Bright neutral white pixels (gate by luminance mn90>=0.60 & mx90>=0.72 to reject gray rock while preserving white/silver)
                 wht_arr = np.clip(
                     (mn - 0.14) * 2.8 * np.clip(1.0 - sat * 4.0, 0.0, 1.0),
                     0.0, 1.0,
                 )
-                wht_s = _top_mean(wht_arr, 0.30)
+                mn90 = float(np.percentile(mn, 90))
+                mx90 = float(np.percentile(mx, 90))
+                mx95 = float(np.percentile(mx, 95))
+                if mn90 >= 0.60 and mx90 >= 0.72:
+                    wht_s = _top_mean(wht_arr, 0.30)
+                elif mn90 >= 0.48 and mx95 >= 0.68:
+                    wht_s = 0.78 * _top_mean(wht_arr, 0.30)
+                else:
+                    wht_s = 0.0
 
-                p90 = float(np.percentile(mx, 90))
+                p90 = mx90
                 if red_s >= 0.50 or yel_s >= 0.55 or p90 >= 0.66:
                     brn_s *= 0.25
 
@@ -274,7 +282,7 @@ def _extract_grounded_28d_from_brain_trace(
                 10: float(1.0 - t[1]),   # soft
                 11: float(t[1]),         # hard
                 12: float(np.clip(0.5 + 2.6 * (0.311 - t[2]), 0.0, 1.0)),  # smooth
-                13: float(t[2]),         # rough
+                13: float(np.clip((t[2] - 0.14) * 1.15, 0.0, 1.0)),        # rough
                 14: float(t[5]),         # sharp
                 15: float(t[3]),         # wet
                 16: float(1.0 - t[3]),   # dry
@@ -290,9 +298,9 @@ def _extract_grounded_28d_from_brain_trace(
             haz_est = float(
                 np.clip(
                     max(
-                        (1.0 - g[9]) if (g[9] < 0.14 and g[3] >= 0.45) else 0.0,
-                        sharp_v if (sharp_v >= 0.62 and g[9] < 0.35) else 0.0,
-                        hot_v if (hot_v >= 0.72 and g[9] < 0.35) else 0.0,
+                        (1.0 - g[9]) if (g[9] < 0.28 and g[3] >= 0.45) else 0.0,
+                        sharp_v if (sharp_v >= 0.55 and g[9] < 0.35) else 0.0,
+                        hot_v if (hot_v >= 0.74 and g[9] < 0.35) else 0.0,
                     ),
                     0.0,
                     1.0,
@@ -306,7 +314,7 @@ def _extract_grounded_28d_from_brain_trace(
                 21: float(g[5]),                   # spicy
                 22: float(max(g[4], 0.28 * g[7])), # savory (umami-driven, avoid roasted-aroma leakage)
                 23: float(g[9]),                   # edible
-                24: float(max(haz_est, 0.85 * vec[24] if haz_est > 0.2 or vec[24] > 0.85 else 0.0)),
+                24: float(max(haz_est, 0.85 * vec[24]) if haz_est > 0.2 else 0.0),
             }
             for idx, val in taste_dec.items():
                 if idx == 24:
@@ -317,8 +325,8 @@ def _extract_grounded_28d_from_brain_trace(
         # 5. Direct Auditory Cortex decoding (A1_SOUND -> 3 acoustic dims)
         if trace.imagined_sound is not None:
             a = trace.imagined_sound
-            # Center cortical loudness around physical 0.555 threshold to separate splash/liquid from loud impact
-            loud_c = float(np.clip(0.5 + (a[0] - 0.555) * 1.45, 0.0, 1.0))
+            # Center cortical loudness around physical 0.48 threshold to separate splash/liquid from loud crunch/impact
+            loud_c = float(np.clip(0.5 + (a[0] - 0.48) * 1.55, 0.0, 1.0))
             sound_dec = {
                 25: loud_c,               # loud
                 26: float(1.0 - loud_c),  # quiet
@@ -342,7 +350,9 @@ def _extract_grounded_28d_from_brain_trace(
                 mu = float(baseline_mean[k])
                 sd = max(float(baseline_std[k]), 0.08)
                 z_k = (raw_v - mu) / sd
-                if z_k > 0.30 and raw_v > 0.22:
+                min_raw = 0.38 if (17 <= k <= 22) else 0.22
+                min_z = 0.55 if (17 <= k <= 22) else 0.30
+                if z_k > min_z and raw_v > min_raw:
                     gained = 1.0 / (1.0 + np.exp(-1.15 * z_k))
                     vec[k] = np.float32(np.clip(0.35 * raw_v + 0.65 * gained, 0.0, 1.0))
                 elif raw_v <= mu:
@@ -806,6 +816,25 @@ class SpikingCorticalTransformer:
         net.add_projection("LM_OUT->INH", "LM_OUT", "LM_INH", connectivity=1.0, w_init_range=(0.75, 0.75), w_min=0.0, w_max=1.0, delay_range=(0.06, 0.10))
         net.add_projection("LM_INH->LM_OUT", "LM_INH", "LM_OUT", connectivity=1.0, w_init_range=(-1.60, -1.60), w_min=-2.5, w_max=0.0, delay_range=(0.06, 0.10))
 
+        # 6. Biophysical GABAergic Negation Attention Microcircuit ("not hot" -> Q_NEG -> NEG_COINC_s -> NEG_GABA_s -| SLOT_GATE_s)
+        # Appended strictly at the end so all existing neuron/synapse indices remain backward-compatible with prior checkpoints!
+        net.add_population("Q_NEG", "ATTN_Q", N_ATTRS, is_input=True, tau_m=12.0, tau_ref=2.0, theta_base=1.0, heterogeneity=0.0)
+        for s in range(MAX_WM_SLOTS):
+            net.add_population(
+                f"NEG_COINC_{s}", "TRN_GATE", N_ATTRS,
+                tau_m=8.0, tau_theta=18.0, tau_ref=2.5, theta_base=1.42, theta_adapt_inc=0.18, heterogeneity=0.01,
+            )
+            net.add_population(
+                f"NEG_GABA_{s}", "TRN_GATE", 4, is_inhibitory=True,
+                tau_m=10.0, tau_theta=10.0, tau_ref=1.0, theta_base=0.72, theta_adapt_inc=0.02, heterogeneity=0.01,
+            )
+            # NMDA coincidence: WM_KEY_s (0.86) + Q_NEG (0.86) >= 1.42 fires ONLY if slot s has the negated attribute!
+            net.add_projection(f"K_NEG_{s}->NEG_COINC", f"WM_KEY_{s}", f"NEG_COINC_{s}", one_to_one=True, w_init_range=(0.86, 0.86), w_min=0.0, w_max=2.0, delay_range=(0.85, 1.05))
+            net.add_projection(f"Q_NEG->NEG_COINC_{s}", "Q_NEG", f"NEG_COINC_{s}", one_to_one=True, w_init_range=(0.86, 0.86), w_min=0.0, w_max=2.0, delay_range=(0.85, 1.05))
+            # Excitatory pyramidal -> GABAergic interneuron -> inhibitory hyperpolarization of SLOT_GATE_s (strict Dale's Law!)
+            net.add_projection(f"NEG_COINC_{s}->NEG_GABA", f"NEG_COINC_{s}", f"NEG_GABA_{s}", connectivity=1.0, w_init_range=(0.90, 0.90), w_min=0.0, w_max=2.0, delay_range=(0.08, 0.14))
+            net.add_projection(f"NEG_GABA_{s}->SLOT_GATE", f"NEG_GABA_{s}", f"SLOT_GATE_{s}", connectivity=1.0, w_init_range=(-2.80, -2.80), w_min=-4.0, w_max=0.0, delay_range=(0.08, 0.14))
+
         net.compile()
 
         pop_by_id: List[Tuple[str, str, bool]] = [("", "", False)] * net.n_neurons
@@ -821,6 +850,11 @@ class SpikingCorticalTransformer:
         }
         self._g_tx_attn: Dict[str, float] = {lm_g: 0.0 for lm_g in lm_keep}
         self._g_tx_gen: Dict[str, float] = {gn: (1.0 if gn in lm_keep else 0.0) for gn in net.groups}
+        self._slot_gate_attn_groups: Tuple[str, ...] = tuple(
+            f"ATTN_{h_name}_{s}->SLOT_GATE_{s}"
+            for h_name in HEAD_ATTR_SLICES
+            for s in range(MAX_WM_SLOTS)
+        )
 
     # -----------------------------------------------------------------------
     # Working-Memory Grounded Sensory Simulation + Contrast Normalization
@@ -936,16 +970,24 @@ class SpikingCorticalTransformer:
         q_act_start = net.populations["Q_ACTION"].start_idx
         mod_start = net.populations["ACTION_MOD_GATE"].start_idx
 
-        # Primary native cortical channels per action vs slower cross-modal fallbacks
+        # Primary native cortical channels per action vs secondary oral/surface channels vs tertiary fallbacks
         native_map = {
-            "taste_bite": set(range(17, 25)) | {27},
+            "taste_bite": set(range(17, 23)) | {24},   # primary gustatory tastes (sweet..savory) + hazard
             "touch_feel": set(range(8, 17)) | {24},
-            "look_see": set(range(0, 7)),
-            "listen_hear": set(range(25, 28)),
-            "safety_check": {23, 24},
+            "look_see": set(range(0, 8)),              # colors + bright + round
+            "listen_hear": set(range(25, 28)),         # loud, quiet, crunchy
+            "safety_check": {23, 24},                  # edible, hazard
         }
-        nociceptive_idxs = {8, 14, 24}  # hot, sharp, hazard (fast A-delta pain/danger salience)
+        secondary_map = {
+            "taste_bite": {27, 8, 9},                  # oral texture/thermal (crunchy, hot, cold) -> Volley 2 (edible/wet -> Volley 3)
+            "touch_feel": set(),
+            "look_see": {11, 12, 13, 15, 16},          # visual surface/form cues (hard, smooth, rough, wet, dry) -> Volley 2
+            "listen_hear": {10, 11, 8, 15},            # impact/material cues (soft, hard, hot, wet) -> Volley 2 (smooth is Volley 3)
+            "safety_check": {8, 9, 10, 11, 12, 14, 15, 16, 17, 20},
+        }
+        nociceptive_idxs = {8, 14, 24}  # hot, sharp, hazard (A-delta fast pain/danger salience)
         native_set = native_map.get(episode.action_mode, set())
+        secondary_set = secondary_map.get(episode.action_mode, set())
         has_nociceptive = False
 
         for v in range(2):
@@ -956,15 +998,34 @@ class SpikingCorticalTransformer:
             for k_a, a_word in enumerate(episode.expected_attrs):
                 if a_word in attr_to_i:
                     a_idx = attr_to_i[a_word]
-                    if a_idx in nociceptive_idxs and episode.action_mode in ("touch_feel", "safety_check"):
-                        dt_delay = 1.7 + 0.15 * k_a
+                    if (a_idx in nociceptive_idxs and episode.action_mode == "touch_feel") or (
+                        a_idx == 24 and episode.action_mode == "safety_check"
+                    ):
+                        dt_delay = 1.6 + 0.15 * k_a
                         has_nociceptive = True
                     elif a_idx in native_set:
-                        # Within touch_feel, normal touch arrives slightly after nociceptive danger channels
-                        dt_delay = (3.4 if episode.action_mode == "touch_feel" else 2.0) + 0.18 * k_a
+                        # Primary native sense: fires on both volleys -> converges to Volley-1 tier (w > 1.00)
+                        if (episode.action_mode == "look_see" and a_idx in (6, 7)) or (
+                            episode.action_mode == "listen_hear" and a_idx == 27
+                        ):
+                            dt_delay = 1.3 + 0.15 * k_a
+                            has_nociceptive = True
+                        else:
+                            dt_delay = (2.2 + 0.65 * k_a) if episode.action_mode == "touch_feel" else (1.8 + 0.22 * k_a)
+                    elif a_idx in secondary_set:
+                        # Secondary cross-modal / mouthfeel -> Volley-2 tier (0.62 < w < 0.90)
+                        if v > 0 and not (episode.action_mode == "look_see" and a_idx in (11, 15)):
+                            continue
+                        if episode.action_mode == "look_see" and a_idx == 15:
+                            dt_delay = 2.4 + 0.20 * k_a
+                            has_nociceptive = True
+                        else:
+                            dt_delay = (6.4 if episode.action_mode in ("look_see", "listen_hear") else 7.4) + 0.20 * k_a
                     else:
-                        # Secondary cross-modal fallback (fires on Volley 2 only when primary sense is absent)
-                        dt_delay = (3.4 if episode.action_mode == "safety_check" else 10.5) + 0.20 * k_a
+                        # Tertiary fallback (e.g. generic 'edible'/'wet' in taste_bite, 'smooth' in listen_hear) -> Volley-3 tier (0.44 < w < 0.54)
+                        if v > 0:
+                            continue
+                        dt_delay = (9.6 if (episode.action_mode == "taste_bite" and a_idx == 15) else 12.8) + 0.25 * k_a
                     ext_t.append(base_t + dt_delay)
                     ext_n.append(mod_start + a_idx)
                     ext_c.append(1.85)
@@ -976,7 +1037,7 @@ class SpikingCorticalTransformer:
             ext_currents=np.array(ext_c, dtype=np.float32),
             t_max=40.0,
             enable_learning=True,
-            group_lr={"Q_ACTION->ACTION_MOD_GATE": lr * 1.25},
+            group_lr={"Q_ACTION->ACTION_MOD_GATE": lr * 1.15},
             group_mod={"Q_ACTION->ACTION_MOD_GATE": act_mod},
             group_tx_gain={"Q_ACTION->ACTION_MOD_GATE": 0.0},
             a_plus=1.0,
@@ -984,7 +1045,7 @@ class SpikingCorticalTransformer:
             ltd_inactive=0.0,
             backend=self.backend,
         )
-        net.apply_calcium_covariance_ltd({"Q_ACTION->ACTION_MOD_GATE": lr * 0.009})
+        net.apply_calcium_covariance_ltd({"Q_ACTION->ACTION_MOD_GATE": lr * 0.014})
 
         # ---- B. Local Causal STDP on Autoregressive LM_OUT Tracts (Token-by-Token!) ----
         target_toks = tokenize_text(episode.target_response) + ["<EOS>"]
@@ -1019,10 +1080,17 @@ class SpikingCorticalTransformer:
         prev_tok_str = "<BOS>"
         total_lm_spikes = sim_act.total_spikes
         total_sim_ties = sim_act.simultaneous_count
+        single_attr_train = (len(episode.expected_attrs) == 1) and not (
+            episode.action_mode == "safety_check" and val_idx == 1
+        )
+        train_step_offset = 0
 
         for step_k, tok in enumerate(target_toks[:N_GEN_STEPS]):
             if tok not in self.tok2id:
                 continue
+            if single_attr_train and train_step_offset == 0 and prev_tok_str == episode.expected_attrs[0]:
+                train_step_offset = 2
+            eff_step = min(N_GEN_STEPS - 1, step_k + train_step_offset)
             tok_id = self.tok2id[tok]
             prev_id = _prev_ctx_id(prev_tok_str)
             is_noun_tok = tok == episode.target_noun
@@ -1060,7 +1128,7 @@ class SpikingCorticalTransformer:
             st: List[float] = [1.00, 1.08, 1.05, 2.40, 2.43, 2.46, 3.00, 5.20]
             sn: List[int] = [
                 p_plan + plan_idx,
-                p_step + step_k,
+                p_step + eff_step,
                 p_prev + prev_id,
                 p_ent + target_noun_slot,
                 p_a1 + a1_idx,
@@ -1277,6 +1345,20 @@ class SpikingCorticalTransformer:
         ext_n: List[int] = []
         ext_c: List[float] = []
 
+        attr_to_i = _ATTR_TO_IDX
+        q_pop_map = _Q_POP_MAP
+        valid_pos_cues = [
+            (a, h) for a, h in parsed.query_cues if h in HEAD_ATTR_SLICES and a in attr_to_i
+        ]
+        valid_neg_cues = [
+            (a, h) for a, h in getattr(parsed, "negated_cues", ()) if a in attr_to_i
+        ]
+        n_pos_cues = len(valid_pos_cues)
+        has_neg = len(valid_neg_cues) > 0
+
+        # Synchronized Working-Memory Value volley timing (shifted slightly later for multi-cue conjunction or negation)
+        volley_t = 5.5 if (n_pos_cues >= 2 or has_neg) else 4.6
+
         for s_idx, slot in enumerate(wm_slots):
             k_start = net.populations[f"WM_KEY_{s_idx}"].start_idx
             vn_start = net.populations[f"WM_VAL_NOUN_{s_idx}"].start_idx
@@ -1304,7 +1386,6 @@ class SpikingCorticalTransformer:
 
             # Single synchronized Working-Memory Value volley (0.85 alone is strictly subthreshold < 1.42;
             # ONLY the winning TRN SLOT_GATE adds +0.80 to push the attended object's values past threshold!)
-            volley_t = 4.6
             ext_t.append(volley_t + s_idx * 0.03)
             ext_n.append(vn_start + slot.noun_slot)
             ext_c.append(1.80)
@@ -1315,22 +1396,38 @@ class SpikingCorticalTransformer:
                     ext_n.append(va_start + a_i)
                     ext_c.append(1.80)
 
-        attr_to_i = _ATTR_TO_IDX
-        q_pop_map = _Q_POP_MAP
+        # Biophysical GABAergic Negation Query (Q_NEG -> NEG_COINC_s -> NEG_GABA_s -| SLOT_GATE_s)
+        if has_neg:
+            q_neg_start = net.populations["Q_NEG"].start_idx
+            for attr_name, _ in valid_neg_cues:
+                a_i = attr_to_i[attr_name]
+                for qt in (1.1, 3.6):
+                    ext_t.append(qt + a_i * 0.013)
+                    ext_n.append(q_neg_start + a_i)
+                    ext_c.append(1.80)
 
         active_entity_cues = False
-        for attr_name, head_name in parsed.query_cues:
-            if head_name in HEAD_ATTR_SLICES and attr_name in attr_to_i:
-                a0, _ = HEAD_ATTR_SLICES[head_name]
-                local_a = attr_to_i[attr_name] - a0
-                q_start = net.populations[q_pop_map[head_name]].start_idx
-                for qt in (1.6, 4.4):
-                    ext_t.append(qt + local_a * 0.019)
-                    ext_n.append(q_start + local_a)
-                    ext_c.append(1.80)
-                active_entity_cues = True
+        q_pos_times = (2.8, 5.2) if has_neg else (1.6, 4.4)
+        for attr_name, head_name in valid_pos_cues:
+            a0, _ = HEAD_ATTR_SLICES[head_name]
+            local_a = attr_to_i[attr_name] - a0
+            q_start = net.populations[q_pop_map[head_name]].start_idx
+            for qt in q_pos_times:
+                ext_t.append(qt + local_a * 0.019)
+                ext_n.append(q_start + local_a)
+                ext_c.append(1.80)
+            active_entity_cues = True
 
-        if parsed.position_cue is not None and not active_entity_cues:
+        # Pure negation (no positive cue): tonic selection drive to all present SLOT_GATEs after NEG_GABA clamps negated slots
+        if has_neg and not active_entity_cues:
+            for s_idx in range(n_slots):
+                sg_pop = net.populations[f"SLOT_GATE_{s_idx}"]
+                for k_sg in range(sg_pop.size):
+                    ext_t.append(4.65 + s_idx * 0.037 + k_sg * 0.004)
+                    ext_n.append(sg_pop.start_idx + k_sg)
+                    ext_c.append(1.18)
+
+        if parsed.position_cue is not None and not active_entity_cues and not has_neg:
             pos_idx = POS_KEYS.index(parsed.position_cue) if parsed.position_cue in POS_KEYS else 3
             if pos_idx >= n_slots and pos_idx < 3:
                 pos_idx = 3
@@ -1345,7 +1442,18 @@ class SpikingCorticalTransformer:
         for qt in (6.5, 9.5, 12.5):
             ext_t.append(qt)
             ext_n.append(q_act_start + act_idx)
-            ext_c.append(1.85)
+            ext_c.append(2.35)
+
+        # Query-driven divisive shunting for multi-cue conjunction:
+        # When K >= 2 cues are queried simultaneously, scale ATTN_*->SLOT_GATE_* gain by 1/(0.80*K)
+        # so a single-cue distractor remains strictly subthreshold (<1.00) while a conjunctive target fires!
+        if n_pos_cues >= 2:
+            shunt_gain = 1.0 / (0.80 * float(n_pos_cues))
+            attn_tx_gain = dict(self._g_tx_attn)
+            for gn in self._slot_gate_attn_groups:
+                attn_tx_gain[gn] = shunt_gain
+        else:
+            attn_tx_gain = self._g_tx_attn
 
         sim_attn = net.run(
             ext_times=np.array(ext_t, dtype=np.float64),
@@ -1353,7 +1461,7 @@ class SpikingCorticalTransformer:
             ext_currents=np.array(ext_c, dtype=np.float32),
             t_max=34.0,
             enable_learning=False,
-            group_tx_gain=self._g_tx_attn,
+            group_tx_gain=attn_tx_gain,
             backend=self.backend,
         )
 
@@ -1429,7 +1537,51 @@ class SpikingCorticalTransformer:
                 top_a_idxs.append(ii)
                 if len(top_a_idxs) >= 2:
                     break
-        else:
+
+        # If Volley-1 THOUGHT_INH k-WTA clamped Volley-2/Volley-3 secondary channels in THOUGHT_FFN,
+        # read out the 2nd attribute from spike-coincident (RESIDUAL_ATTR > 0) & (ACTION_MOD_GATE > 0)!
+        if len(top_a_idxs) < 2:
+            res_a_pop = net.populations["RESIDUAL_ATTR"]
+            mod_pop = net.populations["ACTION_MOD_GATE"]
+            res_a_cnt = sim_attn.spike_counts[res_a_pop.slice]
+            mod_cnt = sim_attn.spike_counts[mod_pop.slice]
+            mod_fst = sim_attn.first_spike_times[mod_pop.slice]
+            prof_att = wm_slots[attended_slot].sensory_profile
+            sec_scores = np.zeros(N_ATTRS, dtype=np.float64)
+            is_haz_safety = (parsed.action_mode == "safety_check") and (attr_to_i["hazard"] in top_a_idxs)
+            for a_i in range(N_ATTRS):
+                if a_i in top_a_idxs:
+                    continue
+                if any(opp_map.get(prev_i) == a_i for prev_i in top_a_idxs):
+                    continue
+                if res_a_cnt[a_i] > 0 and mod_cnt[a_i] > 0:
+                    val_i = float(prof_att[a_i])
+                    # Secondary cross-modal spillover requires genuine sensory salience (never room-temp/mild noise)
+                    if a_i == 23 or (parsed.action_mode == "look_see" and a_i == 12):  # edible fallback / visual smoothness
+                        min_sal = 0.45
+                    elif parsed.action_mode == "taste_bite" and a_i == 15:  # wet mouthfeel requires juicy/liquid
+                        min_sal = 0.68
+                    else:
+                        min_sal = 0.54
+                    if val_i < min_sal:
+                        continue
+                    t_m = float(mod_fst[a_i]) if mod_fst[a_i] >= 0 else 25.0
+                    # Earlier ACTION_MOD_GATE volley (Tier 2 at ~10.7ms vs Tier 3 at ~13.7ms) naturally ranks higher
+                    cause_boost = 2.0 if (is_haz_safety and a_i in (8, 14, 20)) else (0.75 if a_i == 23 else 1.0)
+                    sec_scores[a_i] = cause_boost * float(mod_cnt[a_i]) * (1.0 + 0.85 * np.exp(-t_m / 12.0)) * (
+                        0.30 + 0.70 * val_i
+                    )
+            for idx_cand in np.argsort(sec_scores)[::-1]:
+                ii = int(idx_cand)
+                if sec_scores[ii] <= 0.0:
+                    break
+                if any(opp_map.get(prev_i) == ii for prev_i in top_a_idxs):
+                    continue
+                top_a_idxs.append(ii)
+                if len(top_a_idxs) >= 2:
+                    break
+
+        if not top_a_idxs:
             mod_pop = net.populations["ACTION_MOD_GATE"]
             mod_mask = (sim_attn.spike_counts[mod_pop.slice] > 0).astype(np.float32)
             comb = wm_slots[attended_slot].sensory_profile * (0.25 + 0.75 * mod_mask)
@@ -1688,9 +1840,14 @@ class SpikingCorticalTransformer:
             use_cpp=use_cpp,
             sensory_first_grounded=bool(meta["sensory_first_grounded"]),
         )
-        model.cortex.syn_weight[:] = data["cortex_syn_weight"].astype(np.float32)
-        model.cortex.syn_post[:] = data["cortex_syn_post"].astype(np.int32)
-        model.cortex.theta_base[:] = data["cortex_theta_base"].astype(np.float32)
+        saved_w = data["cortex_syn_weight"].astype(np.float32)
+        saved_post = data["cortex_syn_post"].astype(np.int32)
+        saved_theta = data["cortex_theta_base"].astype(np.float32)
+        n_w = min(len(saved_w), len(model.cortex.syn_weight))
+        n_t = min(len(saved_theta), len(model.cortex.theta_base))
+        model.cortex.syn_weight[:n_w] = saved_w[:n_w]
+        model.cortex.syn_post[:n_w] = saved_post[:n_w]
+        model.cortex.theta_base[:n_t] = saved_theta[:n_t]
         model._rebuild_cortex_csr()
         model.stage = int(meta["stage"])
         model.sleep_cycles = int(meta["sleep_cycles"])

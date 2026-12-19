@@ -27,6 +27,7 @@ def test_stress_suites_separated_deterministic_and_unambiguous() -> None:
     assert len(s1["continual_6_novel"]) == 24
     assert len(s1["continual_old_24_retention"]) == 24
     assert len(s1["adversarial_order_swaps"]) == 28
+    assert len(s1["gabaergic_negation"]) == 12
 
     for key, items in s1.items():
         prompts_1 = [x.episode.prompt for x in items]
@@ -37,8 +38,12 @@ def test_stress_suites_separated_deterministic_and_unambiguous() -> None:
         for st in items:
             ep = st.episode
             parsed = parse_prompt(ep.prompt)
-            if parsed.query_cues:
-                scores = [sum(profs[ent][c] for c, _ in parsed.query_cues) for ent in ep.scene_entities]
+            if parsed.query_cues or parsed.negated_cues:
+                scores = [
+                    sum(profs[ent][c] for c, _ in parsed.query_cues)
+                    - sum(profs[ent][c] for c, _ in parsed.negated_cues)
+                    for ent in ep.scene_entities
+                ]
                 t_sc = scores[ep.target_slot]
                 best_other = max(scores[i] for i in range(len(scores)) if i != ep.target_slot)
                 assert t_sc > best_other, f"Ambiguous cue in {ep.episode_id}: {ep.prompt}"
@@ -60,9 +65,21 @@ def test_stress_suites_separated_deterministic_and_unambiguous() -> None:
 def test_biophysical_cortical_slot_routing_circuit_and_raw_stimuli() -> None:
     model = SpikingCorticalTransformer(seed=42)
     assert model.cortex.verify_dales_law()
-    for pop_name in ("LM_ROUTE_CTRL", "LM_ROUTE_INH", "ENT_GATE", "A1_GATE", "A2_GATE", "LM_PLAN_HID", "LM_OUT"):
+    for pop_name in (
+        "LM_ROUTE_CTRL",
+        "LM_ROUTE_INH",
+        "ENT_GATE",
+        "A1_GATE",
+        "A2_GATE",
+        "LM_PLAN_HID",
+        "LM_OUT",
+        "Q_NEG",
+        "NEG_COINC_0",
+        "NEG_GABA_0",
+    ):
         assert pop_name in model.cortex.populations
     assert model.cortex.populations["LM_ROUTE_CTRL"].size == 4
+    assert model.cortex.populations["NEG_GABA_0"].is_inhibitory is True
 
     ds = build_reasoning_datasets(seed=42)
     ep = ds["train"][0]
@@ -84,3 +101,69 @@ def test_biophysical_cortical_slot_routing_circuit_and_raw_stimuli() -> None:
     assert len(res.wm_slots) == 2
     assert res.strictly_sequential and res.simultaneous_count == 0
     assert all("route_mode" in step for step in res.generation_steps)
+
+
+def test_gabaergic_negation_and_multicue_divisive_shunting() -> None:
+    from pathlib import Path
+    from neurogenesis.transformer.episodes import ParsedPrompt
+
+    # 1. Backward compatibility of ParsedPrompt (omitting negated_cues defaults to [])
+    legacy_p = ParsedPrompt(
+        raw_text="test",
+        tokens=["test"],
+        scene_entities=["apple"],
+        entity_explicit_attrs={0: []},
+        query_cues=[],
+        position_cue="pos_0",
+        action_mode="taste_bite",
+        action_word="bite",
+    )
+    assert legacy_p.negated_cues == []
+
+    # 2. Negation prompt parsing
+    p1 = parse_prompt("I see a red apple next to hot coffee. I bite the not hot one.")
+    assert p1.negated_cues == [("hot", "tactile")]
+    assert p1.query_cues == []
+    assert p1.position_cue is None
+
+    p2 = parse_prompt("I see a fire next to water. I touch the one that is not hot.")
+    assert p2.negated_cues == [("hot", "tactile")]
+    assert p2.position_cue is None
+
+    p3 = parse_prompt("I see a strawberry, a pretzel, and an apple. I bite the red not soft one.")
+    assert p3.query_cues == [("red", "visual")]
+    assert p3.negated_cues == [("soft", "tactile")]
+
+    # 3. Live spiking GABAergic negation + multi-cue divisive shunting + C++/Python exact parity
+    ckpt = Path(__file__).resolve().parents[1] / "checkpoints" / "gpt_latest.npz"
+    model_cpp = SpikingCorticalTransformer.load_checkpoint(ckpt, use_cpp=True)
+    model_py = SpikingCorticalTransformer.load_checkpoint(ckpt, use_cpp=False)
+    assert model_cpp.cortex.verify_dales_law()
+
+    # Pure negation (both orders -> order-invariant GABAergic inhibition!)
+    r_fwd = model_cpp.think_and_generate("I see a red apple next to hot coffee. I bite the not hot one.")
+    r_rev = model_cpp.think_and_generate("I see hot coffee next to a red apple. I bite the not hot one.")
+    r_py = model_py.think_and_generate("I see a red apple next to hot coffee. I bite the not hot one.")
+    assert r_fwd.strictly_sequential and r_fwd.simultaneous_count == 0
+    assert r_rev.strictly_sequential and r_rev.simultaneous_count == 0
+    assert r_fwd.attended_entity == "apple" and r_fwd.attended_slot == 0
+    assert r_rev.attended_entity == "apple" and r_rev.attended_slot == 1
+    # Exact C++/Python parity on negation cascade
+    assert r_py.attended_entity == r_fwd.attended_entity
+    assert r_py.generated_text == r_fwd.generated_text
+    assert r_py.total_spikes == r_fwd.total_spikes
+
+    # Conjunctive positive + negation ("red not soft" -> apple, NOT strawberry)
+    r_mix = model_cpp.think_and_generate(
+        "I see a strawberry, a pretzel, and an apple. I bite the red not soft one."
+    )
+    assert r_mix.strictly_sequential and r_mix.simultaneous_count == 0
+    assert r_mix.attended_entity == "apple"
+
+    # Multi-cue conjunction with single-cue distractor traps (divisive shunting!)
+    r_conj1 = model_cpp.think_and_generate("I see ice, honey, and watermelon. I eat the cold sweet one.")
+    r_conj2 = model_cpp.think_and_generate("I see an apple, coffee, and chili. I bite the red hot one.")
+    assert r_conj1.strictly_sequential and r_conj1.simultaneous_count == 0
+    assert r_conj2.strictly_sequential and r_conj2.simultaneous_count == 0
+    assert r_conj1.attended_entity == "watermelon"
+    assert r_conj2.attended_entity == "chili"
