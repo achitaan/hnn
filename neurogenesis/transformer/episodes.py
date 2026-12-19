@@ -404,6 +404,7 @@ class ParsedPrompt:
     position_cue: Optional[str]          # pos_0, pos_1, pos_2, pos_last, or None
     action_mode: str                     # taste_bite, touch_feel, look_see, listen_hear, safety_check
     action_word: str                     # Original surface verb (e.g., "bite", "touch", "listen")
+    relation_cue: Optional[str] = None   # Layer-2 relational cross-slot cue: rel_other, rel_adjacent, rel_left, rel_right, or None
 
 
 def parse_prompt(
@@ -412,13 +413,14 @@ def parse_prompt(
 ) -> ParsedPrompt:
     """
     Parse a multi-sentence natural prompt into ordered working-memory entities,
-    query cues (sensory/comparative/positional), and action intent.
+    query cues (sensory/comparative/positional/relational), and action intent.
 
     Works on free-form inputs like:
       - "I see a red apple next to hot coffee. I bite the cold one."
       - "I saw ice, honey, and cactus. I touch the sharp one."
       - "There is a bell next to a pillow. I listen to the first one."
       - "I see soup next to ice. I taste the hot one."
+      - "I see a red apple next to hot coffee. I bite the one next to the hot one."
     """
     toks = tokenize_text(text)
     noun_set = set(known_nouns) if known_nouns is not None else set(ALL_CONCEPTS)
@@ -506,6 +508,27 @@ def parse_prompt(
             if (attr_name, head_name) not in query_cues:
                 query_cues.append((attr_name, head_name))
 
+    # Extract Layer-2 relational cross-slot cues from query clause ONLY
+    relation_cue: Optional[str] = None
+    q_len = len(query_clause)
+    for qi, qt in enumerate(query_clause):
+        if qt in ("left", "before"):
+            relation_cue = "rel_left"
+            break
+        if qt in ("right", "after"):
+            relation_cue = "rel_right"
+            break
+        if qt in ("beside", "adjacent", "near") or (
+            qt == "next" and qi + 1 < q_len and query_clause[qi + 1] == "to"
+        ):
+            relation_cue = "rel_adjacent"
+            break
+        if qt in ("other", "except") or (
+            qt == "not" and qi + 1 < q_len and query_clause[qi + 1] == "the"
+        ):
+            relation_cue = "rel_other"
+            break
+
     # If a specific entity was named in the query clause AND there are multiple entities
     if not query_cues and position_cue is None:
         for t in query_clause:
@@ -524,6 +547,7 @@ def parse_prompt(
         position_cue=position_cue,
         action_mode=action_mode,
         action_word=action_word,
+        relation_cue=relation_cue,
     )
 
 

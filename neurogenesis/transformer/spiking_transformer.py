@@ -79,6 +79,9 @@ HEAD_ATTR_SLICES: Dict[str, Tuple[int, int]] = {
     "acoustic": (25, 28), # loud, quiet, crunchy
 }
 POS_KEYS: Tuple[str, ...] = ("pos_0", "pos_1", "pos_2", "pos_last")
+REL_KEYS: Tuple[str, ...] = ("rel_other", "rel_adjacent", "rel_left", "rel_right")
+_SCENE_INTRO_WORDS = frozenset({"see", "saw", "there", "here"})
+_EXPLICIT_POS_WORDS = frozenset({"first", "1st", "former", "second", "2nd", "third", "3rd", "last", "latter"})
 
 
 @dataclass
@@ -404,6 +407,12 @@ class SpikingCorticalTransformer:
         self.pretrain_episodes_seen: int = 0
         self.sensory_baseline_mean: Optional[np.ndarray] = None
         self.sensory_baseline_std: Optional[np.ndarray] = None
+
+        # Persistent multi-turn prefrontal working-memory buffer
+        self._wm_slots: List[WorkingMemorySlotState] = []
+        self._wm_turn_count: int = 0
+        self._wm_last_attended_slot: Optional[int] = None
+        self._wm_last_attended_entity: Optional[str] = None
 
         # Build the multi-column Spiking Transformer cortex
         self.cortex = EventDrivenSpikingNetwork(seed=seed + 500)
@@ -806,6 +815,91 @@ class SpikingCorticalTransformer:
         net.add_projection("LM_OUT->INH", "LM_OUT", "LM_INH", connectivity=1.0, w_init_range=(0.75, 0.75), w_min=0.0, w_max=1.0, delay_range=(0.06, 0.10))
         net.add_projection("LM_INH->LM_OUT", "LM_INH", "LM_OUT", connectivity=1.0, w_init_range=(-1.60, -1.60), w_min=-2.5, w_max=0.0, delay_range=(0.06, 0.10))
 
+        # ---- 7. Layer-2 Relational Cross-Slot Attention Microcircuit (Biophysical Slot-to-Slot Routing) ----
+        # Appended after core cortical populations/synapses so prior checkpoints remain 100% index-compatible.
+        # Implements "the other one", "next to / beside the X one", "left/before", "right/after" via:
+        #   - NMDA coincidence bridges: SLOT_GATE_{src} + Q_REL[r] -> REL_BRIDGE_{r}[dst]
+        #   - GABAergic anchor self-inhibition: SLOT_GATE_{s} -> REL_SELF_INH[s] -| REL_SLOT_GATE_{s}
+        #   - PFC occupancy gating: WM_OCCUPANCY[dst] + REL_BRIDGE_{r}[dst] -> REL_SLOT_GATE_{dst}
+        #   - Fast lateral k-WTA: REL_SLOT_GATE_{s} <-> REL_TRN_INH_{s} -| REL_SLOT_GATE_{other}
+        #   - Value routing: REL_SLOT_GATE_{s} -> VAL_GATE_NOUN_{s} / VAL_GATE_ATTR_{s}
+        net.add_population("Q_REL", "REL_ATTN", len(REL_KEYS), is_input=True, tau_m=12.0, tau_ref=2.0, theta_base=1.0, heterogeneity=0.0)
+        net.add_population("WM_OCCUPANCY", "REL_ATTN", MAX_WM_SLOTS, is_input=True, tau_m=12.0, tau_ref=2.0, theta_base=1.0, heterogeneity=0.0)
+        rel_short_names = ("other", "adjacent", "left", "right")
+        for r_name in rel_short_names:
+            net.add_population(
+                f"REL_BRIDGE_{r_name}", "REL_ATTN", MAX_WM_SLOTS,
+                tau_m=10.0, tau_theta=18.0, tau_ref=2.5, theta_base=1.42, theta_adapt_inc=0.18, heterogeneity=0.008,
+            )
+        net.add_population(
+            "REL_SELF_INH", "REL_ATTN", MAX_WM_SLOTS, is_inhibitory=True,
+            tau_m=10.0, tau_theta=10.0, tau_ref=1.0, theta_base=0.72, theta_adapt_inc=0.02, heterogeneity=0.005,
+        )
+        for s in range(MAX_WM_SLOTS):
+            net.add_population(
+                f"REL_SLOT_GATE_{s}", "REL_ATTN", 8,
+                tau_m=10.0, tau_theta=14.0, tau_ref=2.2, theta_base=1.42, theta_adapt_inc=0.14, heterogeneity=0.01,
+            )
+            net.add_population(
+                f"REL_TRN_INH_{s}", "REL_ATTN", 4, is_inhibitory=True,
+                tau_m=12.0, tau_theta=10.0, tau_ref=1.0, theta_base=0.72, theta_adapt_inc=0.02, heterogeneity=0.01,
+            )
+
+        for r_idx, r_name in enumerate(rel_short_names):
+            w_qr = np.zeros((len(REL_KEYS), MAX_WM_SLOTS), dtype=np.float32)
+            w_qr[r_idx, :] = 0.86
+            net.add_projection(f"Q_REL->REL_BR_{r_name}", "Q_REL", f"REL_BRIDGE_{r_name}", weights_matrix=w_qr, w_min=0.0, w_max=2.0, delay_range=(0.75, 0.95))
+
+            for s_src in range(MAX_WM_SLOTS):
+                w_sb = np.zeros((8, MAX_WM_SLOTS), dtype=np.float32)
+                for s_dst in range(MAX_WM_SLOTS):
+                    if r_name == "other" and s_dst != s_src:
+                        w_sb[:, s_dst] = 0.11
+                    elif r_name == "adjacent" and abs(s_dst - s_src) == 1:
+                        w_sb[:, s_dst] = 0.11
+                    elif r_name == "left" and s_dst == s_src - 1:
+                        w_sb[:, s_dst] = 0.11
+                    elif r_name == "right" and s_dst == s_src + 1:
+                        w_sb[:, s_dst] = 0.11
+                if np.any(w_sb > 0.0):
+                    net.add_projection(
+                        f"SG_{s_src}->REL_BR_{r_name}", f"SLOT_GATE_{s_src}", f"REL_BRIDGE_{r_name}",
+                        weights_matrix=w_sb, w_min=0.0, w_max=1.5, delay_range=(0.80, 1.05),
+                    )
+
+            for s_dst in range(MAX_WM_SLOTS):
+                w_br2rsg = np.zeros((MAX_WM_SLOTS, 8), dtype=np.float32)
+                w_br2rsg[s_dst, :] = 0.90
+                net.add_projection(
+                    f"REL_BR_{r_name}->RSG_{s_dst}", f"REL_BRIDGE_{r_name}", f"REL_SLOT_GATE_{s_dst}",
+                    weights_matrix=w_br2rsg, w_min=0.0, w_max=2.0, delay_range=(0.85, 1.10),
+                )
+
+        for s in range(MAX_WM_SLOTS):
+            w_occ = np.zeros((MAX_WM_SLOTS, 8), dtype=np.float32)
+            w_occ[s, :] = 0.85
+            net.add_projection(f"WM_OCC->RSG_{s}", "WM_OCCUPANCY", f"REL_SLOT_GATE_{s}", weights_matrix=w_occ, w_min=0.0, w_max=2.0, delay_range=(0.80, 1.00))
+
+            w_self = np.zeros((8, MAX_WM_SLOTS), dtype=np.float32)
+            w_self[:, s] = 0.25
+            net.add_projection(f"SG_{s}->REL_SELF_INH", f"SLOT_GATE_{s}", "REL_SELF_INH", weights_matrix=w_self, w_min=0.0, w_max=1.5, delay_range=(0.08, 0.14))
+
+            w_sinh = np.zeros((MAX_WM_SLOTS, 8), dtype=np.float32)
+            w_sinh[s, :] = -2.80
+            net.add_projection(f"REL_SELF_INH->RSG_{s}", "REL_SELF_INH", f"REL_SLOT_GATE_{s}", weights_matrix=w_sinh, w_min=-4.0, w_max=0.0, delay_range=(0.08, 0.14))
+
+            net.add_projection(f"RSG_{s}->REL_TRN_{s}", f"REL_SLOT_GATE_{s}", f"REL_TRN_INH_{s}", connectivity=1.0, w_init_range=(0.85, 0.85), w_min=0.0, w_max=1.5, delay_range=(0.06, 0.12))
+            for s_other in range(MAX_WM_SLOTS):
+                if s_other == s:
+                    continue
+                net.add_projection(
+                    f"REL_TRN_{s}->RSG_{s_other}", f"REL_TRN_INH_{s}", f"REL_SLOT_GATE_{s_other}",
+                    connectivity=1.0, w_init_range=(-2.50, -2.50), w_min=-4.0, w_max=0.0, delay_range=(0.06, 0.12),
+                )
+
+            net.add_projection(f"RSG_{s}->VG_N", f"REL_SLOT_GATE_{s}", f"VAL_GATE_NOUN_{s}", connectivity=1.0, w_init_range=(0.10, 0.10), w_min=0.0, w_max=0.5, delay_range=(1.0, 1.25))
+            net.add_projection(f"RSG_{s}->VG_A", f"REL_SLOT_GATE_{s}", f"VAL_GATE_ATTR_{s}", connectivity=1.0, w_init_range=(0.10, 0.10), w_min=0.0, w_max=0.5, delay_range=(1.0, 1.25))
+
         net.compile()
 
         pop_by_id: List[Tuple[str, str, bool]] = [("", "", False)] * net.n_neurons
@@ -819,7 +913,14 @@ class SpikingCorticalTransformer:
             if net.populations[grp.pre_pop].region == "LM_GEN"
             or net.populations[grp.post_pop].region == "LM_GEN"
         }
-        self._g_tx_attn: Dict[str, float] = {lm_g: 0.0 for lm_g in lm_keep}
+        rel_groups = {
+            gn for gn, grp in net.groups.items()
+            if net.populations[grp.pre_pop].region == "REL_ATTN"
+            or net.populations[grp.post_pop].region == "REL_ATTN"
+        }
+        l1_val_gates = {f"SG_{s}->VG_N" for s in range(MAX_WM_SLOTS)} | {f"SG_{s}->VG_A" for s in range(MAX_WM_SLOTS)}
+        self._g_tx_attn: Dict[str, float] = {gn: 0.0 for gn in (lm_keep | rel_groups)}
+        self._g_tx_attn_rel: Dict[str, float] = {gn: 0.0 for gn in (lm_keep | l1_val_gates)}
         self._g_tx_gen: Dict[str, float] = {gn: (1.0 if gn in lm_keep else 0.0) for gn in net.groups}
 
     # -----------------------------------------------------------------------
@@ -1246,6 +1347,116 @@ class SpikingCorticalTransformer:
         }
 
     # -----------------------------------------------------------------------
+    # Multi-Turn Persistent Prefrontal Working Memory API
+    # -----------------------------------------------------------------------
+    @property
+    def working_memory_slots(self) -> List[WorkingMemorySlotState]:
+        """Read-only snapshot of currently held working-memory entity slots."""
+        return list(self._wm_slots)
+
+    def reset_working_memory(self) -> None:
+        """Clear persistent prefrontal working-memory slots and multi-turn state."""
+        self._wm_slots = []
+        self._wm_turn_count = 0
+        self._wm_last_attended_slot = None
+        self._wm_last_attended_entity = None
+
+    def think_turn(
+        self,
+        prompt: str,
+        raw_stimuli: Optional[Dict[int, Dict[str, Any]]] = None,
+        max_gen_tokens: int = 13,
+        reset: bool = False,
+    ) -> ThoughtGenerationResult:
+        """
+        Multi-turn conversational reasoning with persistent prefrontal working memory.
+
+        - Turn 1 (or any turn introducing a new scene or `raw_stimuli` or `reset=True`):
+          encodes the scene's entities into `self._wm_slots` via full 4-sense mental imagery.
+        - Follow-up turns (e.g. "Now I touch the hot one.", "Is it safe?", "Now I bite the other one."):
+          REUSE the already-encoded working-memory slots with ZERO sensory re-encoding spikes!
+          Anaphoric references ("it", "that") and cue-less relational queries ("the other one")
+          anchor on `self._wm_last_attended_slot`.
+        """
+        if reset:
+            self.reset_working_memory()
+
+        known = list(self.sensory_brain.noun_word_to_slot.keys())
+        parsed = parse_prompt(prompt, known_nouns=known)
+
+        existing_names = [s.entity_name for s in self._wm_slots]
+        existing_set = set(existing_names)
+        tok_set = set(parsed.tokens)
+        has_scene_intro = bool(tok_set & _SCENE_INTRO_WORDS)
+        has_clause_split = any(t in (".", "?", ";", "->") for t in parsed.tokens[:-1])
+
+        can_reuse = (
+            len(self._wm_slots) > 0
+            and raw_stimuli is None
+            and (
+                not parsed.scene_entities
+                or (
+                    set(parsed.scene_entities).issubset(existing_set)
+                    and not has_scene_intro
+                    and not has_clause_split
+                )
+            )
+        )
+
+        if can_reuse:
+            wm_slots = self._wm_slots
+            wm_reused = True
+            # Remap named entity references in follow-up query to their persistent WM slot index
+            if (
+                not parsed.query_cues
+                and parsed.scene_entities
+                and not (tok_set & _EXPLICIT_POS_WORDS)
+                and not (tok_set & {"it", "that"})
+            ):
+                ref_ent = parsed.scene_entities[0]
+                if ref_ent in existing_names:
+                    slot_i = existing_names.index(ref_ent)
+                    parsed.position_cue = POS_KEYS[min(slot_i, 3)]
+            # Anaphoric "it" / "that" or cue-less relational follow-up anchors on last attended slot
+            elif (
+                not parsed.query_cues
+                and self._wm_last_attended_slot is not None
+                and not (tok_set & _EXPLICIT_POS_WORDS)
+            ):
+                if (tok_set & {"it", "that"}) or parsed.relation_cue is not None or parsed.position_cue is None:
+                    parsed.position_cue = POS_KEYS[min(self._wm_last_attended_slot, 3)]
+        else:
+            if parsed.scene_entities:
+                entities = parsed.scene_entities
+            elif raw_stimuli:
+                entities = [f"object_{i}" for i in range(min(MAX_WM_SLOTS, len(raw_stimuli)))]
+            else:
+                entities = ["apple"]
+            wm_slots = self.encode_scene_to_working_memory(
+                entities=entities,
+                explicit_attrs=parsed.entity_explicit_attrs,
+                raw_stimuli=raw_stimuli,
+            )
+            self._wm_slots = wm_slots
+            self._wm_turn_count = 0
+            self._wm_last_attended_slot = None
+            self._wm_last_attended_entity = None
+            wm_reused = False
+
+        self._wm_turn_count += 1
+        res = self._think_and_generate_with_slots(
+            prompt=prompt,
+            parsed=parsed,
+            wm_slots=wm_slots,
+            wm_reused=wm_reused,
+            turn_index=self._wm_turn_count,
+            max_gen_tokens=max_gen_tokens,
+        )
+        self._wm_last_attended_slot = res.attended_slot
+        self._wm_last_attended_entity = res.attended_entity
+        return res
+
+    # -----------------------------------------------------------------------
     # Live Inference: Think in Senses (1-at-a-Time) -> Autoregressively Generate!
     # -----------------------------------------------------------------------
     def think_and_generate(
@@ -1269,14 +1480,34 @@ class SpikingCorticalTransformer:
             explicit_attrs=parsed.entity_explicit_attrs,
             raw_stimuli=raw_stimuli,
         )
-        n_slots = len(wm_slots)
+        return self._think_and_generate_with_slots(
+            prompt=prompt,
+            parsed=parsed,
+            wm_slots=wm_slots,
+            wm_reused=False,
+            turn_index=1,
+            max_gen_tokens=max_gen_tokens,
+        )
 
-        # ---- STEP 2: 6-Head Dendritic Spiking Attention + Layer 2 Thought FFN ----
+    def _think_and_generate_with_slots(
+        self,
+        prompt: str,
+        parsed: ParsedPrompt,
+        wm_slots: List[WorkingMemorySlotState],
+        wm_reused: bool = False,
+        turn_index: int = 1,
+        max_gen_tokens: int = 13,
+    ) -> ThoughtGenerationResult:
+        n_slots = len(wm_slots)
+        use_relational = (parsed.relation_cue in REL_KEYS) and (n_slots >= 2)
+
+        # ---- STEP 2: 6-Head Dendritic Spiking Attention + Optional Layer-2 Relational Routing + Thought FFN ----
         net = self.cortex
         ext_t: List[float] = []
         ext_n: List[int] = []
         ext_c: List[float] = []
 
+        volley_t = 8.2 if use_relational else 4.6
         for s_idx, slot in enumerate(wm_slots):
             k_start = net.populations[f"WM_KEY_{s_idx}"].start_idx
             vn_start = net.populations[f"WM_VAL_NOUN_{s_idx}"].start_idx
@@ -1303,8 +1534,7 @@ class SpikingCorticalTransformer:
                 ext_c.append(1.80)
 
             # Single synchronized Working-Memory Value volley (0.85 alone is strictly subthreshold < 1.42;
-            # ONLY the winning TRN SLOT_GATE adds +0.80 to push the attended object's values past threshold!)
-            volley_t = 4.6
+            # ONLY the winning TRN SLOT_GATE or Layer-2 REL_SLOT_GATE adds +0.80 to push values past threshold!)
             ext_t.append(volley_t + s_idx * 0.03)
             ext_n.append(vn_start + slot.noun_slot)
             ext_c.append(1.80)
@@ -1340,20 +1570,36 @@ class SpikingCorticalTransformer:
                 ext_n.append(q_pos_start + pos_idx)
                 ext_c.append(1.80)
 
+        if use_relational:
+            rel_idx = REL_KEYS.index(str(parsed.relation_cue))
+            q_rel_start = net.populations["Q_REL"].start_idx
+            for qt in (4.13, 6.93):
+                ext_t.append(qt)
+                ext_n.append(q_rel_start + rel_idx)
+                ext_c.append(1.80)
+            occ_start = net.populations["WM_OCCUPANCY"].start_idx
+            for s_idx in range(n_slots):
+                for qt in (5.31, 8.11):
+                    ext_t.append(qt + s_idx * 0.037)
+                    ext_n.append(occ_start + s_idx)
+                    ext_c.append(1.80)
+
         act_idx = ACTION_MODES.index(parsed.action_mode)
         q_act_start = net.populations["Q_ACTION"].start_idx
-        for qt in (6.5, 9.5, 12.5):
+        act_times = (10.2, 13.2, 16.2) if use_relational else (6.5, 9.5, 12.5)
+        for qt in act_times:
             ext_t.append(qt)
             ext_n.append(q_act_start + act_idx)
             ext_c.append(1.85)
 
+        t_max_attn = 38.0 if use_relational else 34.0
         sim_attn = net.run(
             ext_times=np.array(ext_t, dtype=np.float64),
             ext_neurons=np.array(ext_n, dtype=np.int32),
             ext_currents=np.array(ext_c, dtype=np.float32),
-            t_max=34.0,
+            t_max=t_max_attn,
             enable_learning=False,
-            group_tx_gain=self._g_tx_attn,
+            group_tx_gain=self._g_tx_attn_rel if use_relational else self._g_tx_attn,
             backend=self.backend,
         )
 
@@ -1371,7 +1617,7 @@ class SpikingCorticalTransformer:
         q_act_cnt = int(sim_attn.spike_counts[net.populations["Q_ACTION"].slice].sum())
         head_attention["action"] = [1.0 if i == act_idx and q_act_cnt > 0 else 0.0 for i in range(len(ACTION_MODES))]
 
-        slot_scores = np.zeros(n_slots, dtype=np.float64)
+        l1_slot_scores = np.zeros(n_slots, dtype=np.float64)
         for s_idx in range(n_slots):
             sg_pop = net.populations[f"SLOT_GATE_{s_idx}"]
             cnts = sim_attn.spike_counts[sg_pop.slice]
@@ -1379,14 +1625,34 @@ class SpikingCorticalTransformer:
             fired = cnts > 0
             if np.any(fired):
                 earliest = float(fst[fired].min())
-                slot_scores[s_idx] = float(cnts.sum()) * (1.0 + 0.8 * np.exp(-earliest / 12.0))
+                l1_slot_scores[s_idx] = float(cnts.sum()) * (1.0 + 0.8 * np.exp(-earliest / 12.0))
 
-        if float(slot_scores.sum()) > 1e-8:
-            slot_probs = (slot_scores / slot_scores.sum()).tolist()
-            attended_slot = int(np.argmax(slot_scores))
+        anchor_slot = int(np.argmax(l1_slot_scores)) if float(l1_slot_scores.sum()) > 1e-8 else (n_slots - 1)
+
+        if use_relational:
+            slot_scores = np.zeros(n_slots, dtype=np.float64)
+            for s_idx in range(n_slots):
+                rsg_pop = net.populations[f"REL_SLOT_GATE_{s_idx}"]
+                cnts = sim_attn.spike_counts[rsg_pop.slice]
+                fst = sim_attn.first_spike_times[rsg_pop.slice]
+                fired = cnts > 0
+                if np.any(fired):
+                    earliest = float(fst[fired].min())
+                    slot_scores[s_idx] = float(cnts.sum()) * (1.0 + 0.8 * np.exp(-earliest / 12.0))
+            if float(slot_scores.sum()) > 1e-8:
+                slot_probs = (slot_scores / slot_scores.sum()).tolist()
+                attended_slot = int(np.argmax(slot_scores))
+            else:
+                slot_probs = [1.0 if i == anchor_slot else 0.0 for i in range(n_slots)]
+                attended_slot = anchor_slot
         else:
-            slot_probs = [1.0 if i == n_slots - 1 else 0.0 for i in range(n_slots)]
-            attended_slot = n_slots - 1
+            slot_scores = l1_slot_scores
+            if float(slot_scores.sum()) > 1e-8:
+                slot_probs = (slot_scores / slot_scores.sum()).tolist()
+                attended_slot = int(np.argmax(slot_scores))
+            else:
+                slot_probs = [1.0 if i == n_slots - 1 else 0.0 for i in range(n_slots)]
+                attended_slot = n_slots - 1
 
         # Decode attended entity from RESIDUAL_NOUN spikes
         res_n_pop = net.populations["RESIDUAL_NOUN"]
@@ -1560,13 +1826,13 @@ class SpikingCorticalTransformer:
 
         gen_text = decode_tokens([self.tok2id.get(t, 0) for t in gen_toks])
 
-        enc_spikes = sum(s.encoding_spikes for s in wm_slots)
-        enc_sops = sum(s.encoding_sops for s in wm_slots)
+        enc_spikes = 0 if wm_reused else sum(s.encoding_spikes for s in wm_slots)
+        enc_sops = 0 if wm_reused else sum(s.encoding_sops for s in wm_slots)
         total_spikes = enc_spikes + sim_attn.total_spikes + total_gen_spikes
         total_sops = enc_sops + sim_attn.synaptic_ops + total_gen_sops
         total_ties = sim_attn.simultaneous_count + total_gen_ties
         active_cnt = min(
-            int(np.sum(active_cortex_mask)) + int(round(0.19 * self.sensory_brain.net.n_neurons)),
+            int(np.sum(active_cortex_mask)) + (0 if wm_reused else int(round(0.19 * self.sensory_brain.net.n_neurons))),
             self.total_neurons,
         )
 
@@ -1598,6 +1864,26 @@ class SpikingCorticalTransformer:
             for k in range(n_ev)
         ]
 
+        attn_trace: Dict[str, Any] = {
+            "t_max": t_max_attn,
+            "cascade_spikes": int(sim_attn.total_spikes),
+            "simultaneous_count": int(sim_attn.simultaneous_count),
+            "region_counts": region_counts,
+            "working_memory_reused": bool(wm_reused),
+            "turn_index": int(turn_index),
+            "wm_encoding_spikes": int(enc_spikes),
+            "events": events,
+        }
+        if use_relational:
+            attn_trace["relational_routing"] = {
+                "relation_cue": parsed.relation_cue,
+                "anchor_slot": int(anchor_slot),
+                "anchor_entity": wm_slots[anchor_slot].entity_name,
+                "target_slot": int(attended_slot),
+                "target_entity": attended_entity,
+                "rel_attn_spikes": int(region_counts.get("REL_ATTN", 0)),
+            }
+
         win_slot_obj = wm_slots[attended_slot]
         return ThoughtGenerationResult(
             prompt=prompt,
@@ -1623,13 +1909,7 @@ class SpikingCorticalTransformer:
             total_neurons=self.total_neurons,
             active_neuron_fraction=round(active_cnt / max(1, self.total_neurons), 4),
             synaptic_ops=int(total_sops),
-            attention_trace={
-                "t_max": 34.0,
-                "cascade_spikes": int(sim_attn.total_spikes),
-                "simultaneous_count": int(sim_attn.simultaneous_count),
-                "region_counts": region_counts,
-                "events": events,
-            },
+            attention_trace=attn_trace,
             generation_steps=gen_step_logs,
         )
 
@@ -1688,9 +1968,30 @@ class SpikingCorticalTransformer:
             use_cpp=use_cpp,
             sensory_first_grounded=bool(meta["sensory_first_grounded"]),
         )
-        model.cortex.syn_weight[:] = data["cortex_syn_weight"].astype(np.float32)
-        model.cortex.syn_post[:] = data["cortex_syn_post"].astype(np.int32)
-        model.cortex.theta_base[:] = data["cortex_theta_base"].astype(np.float32)
+        saved_w = data["cortex_syn_weight"].astype(np.float32)
+        saved_post = data["cortex_syn_post"].astype(np.int32)
+        saved_th = data["cortex_theta_base"].astype(np.float32)
+        n_saved_syn = len(saved_w)
+        n_cur_syn = len(model.cortex.syn_weight)
+        if n_saved_syn == n_cur_syn:
+            model.cortex.syn_weight[:] = saved_w
+            model.cortex.syn_post[:] = saved_post
+        elif n_saved_syn < n_cur_syn:
+            # Backward-compatible load of pre-relational checkpoints (appended REL_ATTN wiring stays intact)
+            model.cortex.syn_weight[:n_saved_syn] = saved_w
+            model.cortex.syn_post[:n_saved_syn] = saved_post
+        else:
+            raise ValueError(f"Checkpoint has more synapses ({n_saved_syn}) than cortex ({n_cur_syn})")
+
+        n_saved_neu = len(saved_th)
+        n_cur_neu = len(model.cortex.theta_base)
+        if n_saved_neu == n_cur_neu:
+            model.cortex.theta_base[:] = saved_th
+        elif n_saved_neu < n_cur_neu:
+            model.cortex.theta_base[:n_saved_neu] = saved_th
+        else:
+            raise ValueError(f"Checkpoint has more neurons ({n_saved_neu}) than cortex ({n_cur_neu})")
+
         model._rebuild_cortex_csr()
         model.stage = int(meta["stage"])
         model.sleep_cycles = int(meta["sleep_cycles"])

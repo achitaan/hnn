@@ -477,6 +477,245 @@ def build_all_stress_suites(seed: int = 42) -> Dict[str, Any]:
 
 
 # ---------------------------------------------------------------------------
+# 6. Layer-2 Relational Cross-Slot Attention Suite
+# ---------------------------------------------------------------------------
+def build_relational_cross_slot_suite(seed: int = 42) -> List[StressEpisode]:
+    """
+    16 deterministic episodes testing biophysical Layer-2 relational cross-slot
+    routing ("next to the X one", "beside the X one", "not the X one, ... the other one",
+    "left of / before", "right of / after") across 2-, 3-, and 4-entity scenes.
+    """
+    # (entities, target_slot, query_str, action_mode, primary_head, adj_map)
+    specs: List[Tuple[Tuple[str, ...], int, str, str, str, Optional[Dict[int, str]]]] = [
+        # "next to the <cue> one" (both orders)
+        (("apple", "coffee"), 0, "i bite the one next to the hot one .", "taste_bite", "tactile", {0: "red", 1: "hot"}),
+        (("coffee", "apple"), 1, "i bite the one next to the hot one .", "taste_bite", "tactile", {0: "hot", 1: "red"}),
+        (("cactus", "pillow"), 1, "i touch the one next to the sharp one .", "touch_feel", "tactile", None),
+        (("pillow", "cactus"), 0, "i touch the one next to the sharp one .", "touch_feel", "tactile", None),
+        # "beside the <cue> one"
+        (("apple", "coffee"), 1, "i touch the one beside the red one .", "touch_feel", "visual", {0: "red", 1: "hot"}),
+        (("bell", "snow"), 1, "i touch the one beside the loud one .", "touch_feel", "acoustic", None),
+        (("lemon", "honey"), 1, "i taste the one beside the sour one .", "taste_bite", "taste", None),
+        (("fire", "water"), 1, "i touch the one beside the hot one .", "touch_feel", "tactile", None),
+        # "not the <cue> one, ... the other one" (rel_other complement)
+        (("apple", "coffee"), 0, "not the hot one , i bite the other one .", "taste_bite", "tactile", {0: "red", 1: "hot"}),
+        (("cactus", "pillow"), 1, "not the sharp one , i touch the other one .", "touch_feel", "tactile", None),
+        (("bell", "pillow"), 0, "not the soft one , i listen to the other one .", "listen_hear", "tactile", None),
+        (("fire", "ice"), 1, "not the hot one , i touch the other one .", "touch_feel", "tactile", None),
+        # Directional 3-entity & 4-entity relational cross-slot (rel_left / rel_right)
+        (("apple", "coffee", "bell"), 2, "i listen to the one right of the hot one .", "listen_hear", "tactile", {1: "hot"}),
+        (("apple", "coffee", "bell"), 0, "i bite the one left of the hot one .", "taste_bite", "tactile", {1: "hot"}),
+        (("ice", "honey", "coffee", "cactus"), 3, "is the one after the hot one safe ?", "safety_check", "tactile", {2: "hot"}),
+        (("ice", "honey", "coffee", "cactus"), 1, "i taste the one before the hot one .", "taste_bite", "tactile", {2: "hot"}),
+    ]
+    out: List[StressEpisode] = []
+    for idx, (ents, tslot, q_str, amode, head, adj_map) in enumerate(specs, 1):
+        prompt = f"{_format_scene(ents, adj_map)} {q_str}"
+        ep = _make_episode(
+            ep_id=f"stress_rel_{idx:03d}",
+            category="relational_cross_slot",
+            prompt=prompt,
+            entities=ents,
+            target_slot=tslot,
+            action_mode=amode,
+            primary_head=head,
+        )
+        out.append(StressEpisode(episode=ep))
+    return out
+
+
+# ---------------------------------------------------------------------------
+# 7. Multi-Turn Persistent Working Memory Suite
+# ---------------------------------------------------------------------------
+@dataclass
+class MultiTurnStep:
+    episode: ReasoningEpisode
+    expect_reused: bool
+    raw_stimuli: Optional[Dict[int, Dict[str, Any]]] = None
+
+
+@dataclass
+class MultiTurnDialogue:
+    dialogue_id: str
+    turns: List[MultiTurnStep]
+
+
+def build_multi_turn_wm_suite(seed: int = 42) -> List[MultiTurnDialogue]:
+    """
+    6 multi-turn conversations (20 turns total) testing persistent prefrontal
+    working-memory reuse (`think_turn` / `reset_working_memory`), anaphoric "it",
+    relational follow-ups ("the other one", "beside", "right of"), and raw-sensory
+    multi-turn retention without re-encoding.
+    """
+    rng = np.random.default_rng(seed + 909)
+    world = EmbodiedWorld(seed=seed + 911)
+    s_apple = world.sample("apple", variation=0.8, sensory_noise=0.04, rng=rng)
+    s_coffee = world.sample("coffee", variation=0.8, sensory_noise=0.04, rng=rng)
+    raw_pair = {
+        0: {"image": s_apple.image, "touch": s_apple.touch, "taste": s_apple.taste, "sound": s_apple.sound},
+        1: {"image": s_coffee.image, "touch": s_coffee.touch, "taste": s_coffee.taste, "sound": s_coffee.sound},
+    }
+
+    dialogues_spec: List[Tuple[str, Tuple[str, ...], List[Tuple[str, int, str, str, bool, Optional[Dict[int, Dict[str, Any]]]]]]] = [
+        (
+            "mt_01_apple_coffee",
+            ("apple", "coffee"),
+            [
+                ("i see a red apple next to hot coffee . i bite the cold one .", 0, "taste_bite", "tactile", False, None),
+                ("is it safe ?", 0, "safety_check", "position", True, None),
+                ("i touch the other one .", 1, "touch_feel", "position", True, None),
+                ("i look at the one beside the hot one .", 0, "look_see", "tactile", True, None),
+            ],
+        ),
+        (
+            "mt_02_three_entity_dir",
+            ("apple", "coffee", "bell"),
+            [
+                ("i see an apple , hot coffee , and a bell . i drink the hot one .", 1, "taste_bite", "tactile", False, None),
+                ("i listen to the one right of it .", 2, "listen_hear", "position", True, None),
+                ("i bite the first one .", 0, "taste_bite", "position", True, None),
+            ],
+        ),
+        (
+            "mt_03_four_entity_wm",
+            ("ice", "honey", "coffee", "cactus"),
+            [
+                ("i see ice , honey , coffee , and a cactus . i touch the sharp one .", 3, "touch_feel", "tactile", False, None),
+                ("is it safe ?", 3, "safety_check", "position", True, None),
+                ("i taste the sweet one .", 1, "taste_bite", "taste", True, None),
+                ("i hold the cold one .", 0, "touch_feel", "tactile", True, None),
+            ],
+        ),
+        (
+            "mt_04_hazard_complement",
+            ("fire", "water"),
+            [
+                ("i see fire next to water . is the hot one safe ?", 0, "safety_check", "tactile", False, None),
+                ("i touch the other one .", 1, "touch_feel", "position", True, None),
+                ("is it safe ?", 1, "safety_check", "position", True, None),
+            ],
+        ),
+        (
+            "mt_05_named_followup",
+            ("bell", "pillow"),
+            [
+                ("i see a bell next to a pillow . i listen to the loud one .", 0, "listen_hear", "acoustic", False, None),
+                ("i touch the other one .", 1, "touch_feel", "position", True, None),
+                ("i tap the bell .", 0, "listen_hear", "position", True, None),
+            ],
+        ),
+        (
+            "mt_06_raw_sensory_multiturn",
+            ("apple", "coffee"),
+            [
+                ("i see an object next to another object . i bite the cold one .", 0, "taste_bite", "tactile", False, raw_pair),
+                ("i touch the other one .", 1, "touch_feel", "position", True, None),
+                ("i bite the one next to the hot one .", 0, "taste_bite", "tactile", True, None),
+            ],
+        ),
+    ]
+
+    out: List[MultiTurnDialogue] = []
+    for dlg_id, ents, turn_specs in dialogues_spec:
+        steps: List[MultiTurnStep] = []
+        for t_idx, (prompt, tslot, amode, head, exp_reused, raw_st) in enumerate(turn_specs, 1):
+            ep = _make_episode(
+                ep_id=f"{dlg_id}_t{t_idx}",
+                category="multi_turn_wm",
+                prompt=prompt,
+                entities=ents,
+                target_slot=tslot,
+                action_mode=amode,
+                primary_head=head,
+            )
+            steps.append(MultiTurnStep(episode=ep, expect_reused=exp_reused, raw_stimuli=raw_st))
+        out.append(MultiTurnDialogue(dialogue_id=dlg_id, turns=steps))
+    return out
+
+
+def evaluate_multi_turn_wm_suite(
+    model: SpikingCorticalTransformer,
+    dialogues: Sequence[MultiTurnDialogue],
+    *,
+    collect_failures: int = 6,
+) -> Dict[str, Any]:
+    rows: List[Dict[str, Any]] = []
+    spoken_rows: List[Dict[str, Any]] = []
+    turn1_spikes: List[int] = []
+    followup_spikes: List[int] = []
+    followup_reused_ok = 0
+    n_followups = 0
+    tot_ties = 0
+    failures: List[Dict[str, Any]] = []
+
+    t0 = time.perf_counter()
+    for dlg in dialogues:
+        model.reset_working_memory()
+        for step in dlg.turns:
+            ep = step.episode
+            res = model.think_turn(ep.prompt, raw_stimuli=step.raw_stimuli)
+            sc = _score_generation(
+                res.generated_text,
+                res.generated_tokens,
+                ep,
+                predicted_entity=res.attended_entity,
+                predicted_attrs=res.thought_attributes,
+            )
+            sc_spoken = _score_generation(res.generated_text, res.generated_tokens, ep)
+            rows.append(sc)
+            spoken_rows.append(sc_spoken)
+            tot_ties += res.simultaneous_count
+
+            reused = bool(res.attention_trace.get("working_memory_reused", False))
+            enc_spk = int(res.attention_trace.get("wm_encoding_spikes", 0))
+            if step.expect_reused:
+                n_followups += 1
+                followup_spikes.append(res.total_spikes)
+                if reused and enc_spk == 0:
+                    followup_reused_ok += 1
+            else:
+                turn1_spikes.append(res.total_spikes)
+
+            if not sc["grounded_sentence_ok"] and len(failures) < collect_failures:
+                failures.append(
+                    {
+                        "episode_id": ep.episode_id,
+                        "prompt": ep.prompt,
+                        "expected": ep.target_response.replace(" ,", ",").replace(" .", "."),
+                        "generated": res.generated_text,
+                        "attended_entity": res.attended_entity,
+                        "target_noun": ep.target_noun,
+                        "reused": reused,
+                    }
+                )
+    model.reset_working_memory()
+    elapsed = time.perf_counter() - t0
+    n = max(1, len(rows))
+    m_t1 = float(np.mean(turn1_spikes)) if turn1_spikes else 1.0
+    m_fu = float(np.mean(followup_spikes)) if followup_spikes else 0.0
+    spike_red = max(0.0, (m_t1 - m_fu) / max(1.0, m_t1))
+
+    return {
+        "n_dialogues": len(dialogues),
+        "n_episodes": len(rows),
+        "n_followup_turns": n_followups,
+        "entity_coref_acc": round(sum(r["entity_hit"] for r in rows) / n, 4),
+        "attr_hit_rate": round(sum(r["attr_any_hit"] for r in rows) / n, 4),
+        "grounded_sentence_acc": round(sum(r["grounded_sentence_ok"] for r in rows) / n, 4),
+        "spoken_grounded_acc": round(sum(r["grounded_sentence_ok"] for r in spoken_rows) / n, 4),
+        "hallucination_rate": round(sum(r["hallucinated"] for r in rows) / n, 4),
+        "wm_reuse_rate": round(followup_reused_ok / max(1, n_followups), 4),
+        "mean_turn1_spikes": round(m_t1, 1),
+        "mean_followup_spikes": round(m_fu, 1),
+        "spike_reduction_pct": round(100.0 * spike_red, 1),
+        "strictly_sequential": (tot_ties == 0),
+        "total_simultaneous_spikes": int(tot_ties),
+        "latency_ms_per_turn": round((elapsed / n) * 1000.0, 2),
+        "failure_samples": failures,
+    }
+
+
+# ---------------------------------------------------------------------------
 # Suite & Multi-Seed Evaluators
 # ---------------------------------------------------------------------------
 def evaluate_stress_suite(
@@ -740,6 +979,8 @@ def run_stress_benchmark(
     res_raw = evaluate_stress_suite(model, suites["noisy_raw_sensory"])
     res_swap = evaluate_stress_suite(model, suites["adversarial_order_swaps"])
     res_cl6 = evaluate_continual_6_novel(model, seed=seed)
+    res_rel = evaluate_stress_suite(model, build_relational_cross_slot_suite(seed=seed))
+    res_mt = evaluate_multi_turn_wm_suite(model, build_multi_turn_wm_suite(seed=seed))
 
     sens_ckpt = ckpt_path.with_suffix(".sensory.npz")
     res_ms = evaluate_multi_seed_stability(
@@ -757,6 +998,8 @@ def run_stress_benchmark(
         + res_swap["total_simultaneous_spikes"]
         + res_cl6["novel_6_reasoning"]["total_simultaneous_spikes"]
         + res_cl6["old_24_retention"]["total_simultaneous_spikes"]
+        + res_rel["total_simultaneous_spikes"]
+        + res_mt["total_simultaneous_spikes"]
         + res_ms["total_simultaneous_spikes"]
     )
     assert total_ties == 0, f"Simultaneous spikes detected in stress benchmark: {total_ties}"
@@ -791,6 +1034,8 @@ def run_stress_benchmark(
             "noisy_raw_sensory": res_raw,
             "adversarial_order_swaps": res_swap,
             "continual_6_novel": res_cl6,
+            "relational_cross_slot": res_rel,
+            "multi_turn_working_memory": res_mt,
         },
         "multi_seed_stability": res_ms,
     }
@@ -810,17 +1055,21 @@ def run_stress_benchmark(
             ("4. Adversarial Order Swaps", res_swap),
             ("5a. Continual 6-Novel", res_cl6["novel_6_reasoning"]),
             ("5b. Old 24-Retention", res_cl6["old_24_retention"]),
+            ("6. Relational Cross-Slot", res_rel),
+            ("7. Multi-Turn Persistent WM", res_mt),
         ):
             extra = ""
             if "pair_swap_grounded_consistency" in r:
                 extra = f" | SwapPairEnt={100*r['pair_swap_entity_consistency']:5.1f}% SwapPairGrd={100*r['pair_swap_grounded_consistency']:5.1f}%"
+            if "wm_reuse_rate" in r:
+                extra += f" | WMReuse={100*r['wm_reuse_rate']:5.1f}% SpikeRed={r['spike_reduction_pct']:4.1f}%"
             print(
-                f"  {label:26s} | N={r['n_episodes']:2d} | Ent={100*r['entity_coref_acc']:5.1f}% | "
+                f"  {label:27s} | N={r['n_episodes']:2d} | Ent={100*r['entity_coref_acc']:5.1f}% | "
                 f"Grd={100*r['grounded_sentence_acc']:5.1f}% | SpkGrd={100*r['spoken_grounded_acc']:5.1f}% | "
                 f"Halluc={100*r['hallucination_rate']:4.1f}%{extra}"
             )
         print(
-            f"  6. Multi-Seed ({res_ms['seeds']}, retrain={res_ms['retrain_per_seed']}) | "
+            f"  8. Multi-Seed ({res_ms['seeds']}, retrain={res_ms['retrain_per_seed']}) | "
             f"Ent={100*res_ms['entity_coref_mean']:5.1f}%±{100*res_ms['entity_coref_std']:4.1f}% | "
             f"Grd={100*res_ms['grounded_sentence_mean']:5.1f}%±{100*res_ms['grounded_sentence_std']:4.1f}%"
         )
