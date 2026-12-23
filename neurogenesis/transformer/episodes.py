@@ -405,6 +405,7 @@ class ParsedPrompt:
     action_mode: str                     # taste_bite, touch_feel, look_see, listen_hear, safety_check
     action_word: str                     # Original surface verb (e.g., "bite", "touch", "listen")
     negated_cues: List[Tuple[str, str]] = field(default_factory=list)  # Negated cues (e.g., "not hot")
+    relation_cue: Optional[str] = None   # Layer-2 relational cross-slot cue: rel_other, rel_adjacent, rel_left, rel_right, or None
 
 
 def parse_prompt(
@@ -413,7 +414,7 @@ def parse_prompt(
 ) -> ParsedPrompt:
     """
     Parse a multi-sentence natural prompt into ordered working-memory entities,
-    query cues (sensory/comparative/positional/negated), and action intent.
+    query cues (sensory/comparative/positional/negated/relational), and action intent.
 
     Works on free-form inputs like:
       - "I see a red apple next to hot coffee. I bite the cold one."
@@ -421,6 +422,7 @@ def parse_prompt(
       - "There is a bell next to a pillow. I listen to the first one."
       - "I see soup next to ice. I taste the hot one."
       - "I see a red apple next to hot coffee. I bite the not hot one."
+      - "I see a red apple next to hot coffee. I bite the one next to the hot one."
     """
     toks = tokenize_text(text)
     noun_set = set(known_nouns) if known_nouns is not None else set(ALL_CONCEPTS)
@@ -524,6 +526,33 @@ def parse_prompt(
             if neg_window > 0 and t not in ("very", "too", "so", "really", "the", "a", "an", "is", "be"):
                 neg_window -= 1
 
+    # Extract Layer-2 relational cross-slot cues from query clause ONLY
+    relation_cue: Optional[str] = None
+    q_len = len(query_clause)
+    for qi, qt in enumerate(query_clause):
+        if qt in ("left", "before"):
+            relation_cue = "rel_left"
+            break
+        if qt in ("right", "after"):
+            relation_cue = "rel_right"
+            break
+        if qt in ("beside", "adjacent", "near") or (
+            qt == "next" and qi + 1 < q_len and query_clause[qi + 1] == "to"
+        ):
+            relation_cue = "rel_adjacent"
+            break
+        if qt in ("other", "except") or (
+            qt == "not" and qi + 1 < q_len and query_clause[qi + 1] == "the"
+        ):
+            relation_cue = "rel_other"
+            break
+
+    # Avoid double-negation when "not the <cue> one, ... the other one" triggers rel_other:
+    # move the negated anchor cue into query_cues so Layer-2 rel_other takes the complement once.
+    if relation_cue == "rel_other" and negated_cues and not query_cues:
+        query_cues = list(negated_cues)
+        negated_cues = []
+
     # If a specific entity was named in the query clause AND there are multiple entities
     if not query_cues and not negated_cues and position_cue is None:
         for t in query_clause:
@@ -543,6 +572,7 @@ def parse_prompt(
         action_mode=action_mode,
         action_word=action_word,
         negated_cues=negated_cues,
+        relation_cue=relation_cue,
     )
 
 
