@@ -1,0 +1,100 @@
+# AGENTS.md — NeuroGenesis & NeuroGenesis-GPT (`achitaan/hnn`)
+
+Guidance for AI coding agents working on this repository.
+
+---
+
+## 1. Project Overview
+This repository implements a biologically grounded, sensory-first, event-driven spiking neural system:
+- **NeuroGenesis (`neurogenesis/brain/`)**: A 932-neuron multi-sensory spiking brain trained developmentally (vision → touch → taste → sound → words → sleep consolidation) using local plasticity (STDP, calcium-covariance LTD, homeostasis, NREM synaptic downscaling).
+- **NeuroGenesis-GPT (`neurogenesis/transformer/`)**: A multi-column, 6-head **Spiking Cortical Transformer** built on top of the sensory brain, featuring dendritic coincidence attention, query-driven divisive shunting, GABAergic negation (`Q_NEG`), Layer-2 relational cross-slot attention (`REL_ATTN`), multi-turn persistent working memory (`think_turn` / `reset_working_memory`), and spike-driven autoregressive language generation.
+
+---
+
+## 2. Hard Biophysical & Evaluation Guardrails
+Every change **must** preserve these invariants:
+1. **Zero backpropagation**: No gradient descent, autograd, or global error backprop anywhere in training or inference. Use only local spiking plasticity (STDP, Hebbian/anti-Hebbian, homeostasis, sleep replay/SHY, metaplasticity).
+2. **Strictly sequential, 1-neuron-at-a-time firing**: Every simulation run must satisfy `strictly_sequential == True` and `simultaneous_count == 0` (zero timestamp ties in the event-driven priority queue).
+3. **Dale's Law**: Excitatory neurons only have non-negative outgoing weights (`>= 0`); inhibitory neurons only have non-positive outgoing weights (`<= 0`). Must hold on both the sensory brain and the transformer cortex.
+4. **No label leakage at inference**: Never look up `CONCEPT_SPECS` (ground-truth concept metadata) during inference or decoding.
+5. **Exact C++/Python kernel parity**: `tests/test_engine.py::test_cpp_python_exact_parity_and_strict_sequentiality` must always pass. Any math or skip-threshold change in `spiking_core.cpp` must be mirrored identically in `network.py`'s Python reference engine.
+6. **Locked evaluators & benchmark datasets**: Do **not** weaken or modify:
+   - `build_reasoning_datasets(seed=42)` (80 `test_unseen_pairs`, 24 `test_novel_continual`)
+   - `_score_generation()` in `neurogenesis/transformer/benchmarks.py`
+   - `neurogenesis/benchmarks/evaluate.py`
+
+---
+
+## 3. Repository Layout
+- `neurogenesis/engine/` — Event-driven LIF + STDP engine:
+  - `spiking_core.cpp` + compiled `libspiking_core.so` (C++17 hierarchical timing wheel + 4-ary heap, CSR group-run fast-skip).
+  - `network.py` — `EventDrivenSpikingNetwork` wrapper, ctypes bridge, and exact Python reference simulator.
+  - `encoders.py` — `VisualRetinaEncoder` (96-receptor), asynchronous spike encoders, external spike builders.
+- `neurogenesis/brain/` — `connectome.py` (`NeuroGenesisBrain`, sensory modalities, developmental stages, sleep consolidation, `teach_concept`).
+- `neurogenesis/transformer/` —
+  - `spiking_transformer.py` — `SpikingCorticalTransformer` (working memory, 6-head attention, GABAergic negation, Layer-2 relational routing, Thought FFN, LM generation, multi-turn API).
+  - `episodes.py` — `ParsedPrompt`, `parse_prompt`, `ReasoningEpisode`, `build_reasoning_datasets`.
+  - `benchmarks.py` — 80-episode unseen-pair evaluator and Stage-8 continual-learning benchmark.
+  - `stress_benchmark.py` — Hard stress suite (3/4-entity WM, multi-cue conjunction, noisy raw sensory, adversarial swaps, 6-novel continual + old-24 retention, GABAergic negation, relational cross-slot, multi-turn WM, multi-seed stability).
+- `neurogenesis/world/` — Synthetic multi-sensory concept stimuli.
+- `neurogenesis/training/` — Developmental & GPT training pipelines.
+- `neurogenesis/server/` & `web/` — FastAPI server and interactive Brain / Spiking GPT Studio UI.
+- `tests/` — Pytest suite (`test_engine.py`, `test_brain.py`, `test_transformer.py`, `test_api.py`, `test_stress_benchmark.py`, `test_relational_and_multiturn.py`).
+- `checkpoints/` — Trained `.npz` weights and training history JSONs (committed on `main` only).
+- `results/` — Benchmark JSONs and PNG plots (committed on `main` only).
+- `OPTIMIZATION_LOG.md` & `HANDOFF.md` — Campaign progression ledger and resume notes.
+
+---
+
+## 4. Build, Train, Test, and Benchmark Commands
+
+### Recompile C++17 Spiking Kernel (required after any `spiking_core.cpp` edit)
+```bash
+rm -f neurogenesis/engine/libspiking_core.so && \
+g++ -O3 -march=native -funroll-loops -std=c++17 -shared -fPIC \
+  neurogenesis/engine/spiking_core.cpp -o neurogenesis/engine/libspiking_core.so
+```
+**Never use `-ffast-math`** (it breaks exact C++/Python floating-point spike parity).
+
+### Run Tests
+```bash
+pytest -v
+```
+*(Note: `tests/test_brain.py` and `tests/test_transformer.py` load `checkpoints/*.npz`; retrain checkpoints on `main` after architectural or plasticity changes.)*
+
+### Train Checkpoints
+```bash
+python3 -m neurogenesis train       # Sensory brain (Stages 1-6)
+python3 -m neurogenesis gpt-train   # Spiking Cortical Transformer (Stages 6-7)
+```
+
+### Run Benchmarks
+```bash
+python3 -m neurogenesis benchmark
+python3 -m neurogenesis gpt-benchmark
+python3 -m neurogenesis.transformer.stress_benchmark
+```
+
+---
+
+## 5. Git Worktree & Experiment Branch Workflow
+When running parallel optimization tracks in `git worktree`s (e.g., `/home/antigravity/worktrees/wt-{kernel,sensory,attention,architecture}`):
+- **Always set `PYTHONPATH=<worktree_path>`** for every `python3` and `pytest` invocation inside a worktree, because the global editable install points at the main repository.
+- **Experiment branches (`exp/wave*`)**: Commit **only** source code, tests, JSON reports, and markdown — **never** commit `.npz` checkpoints or `.png` plots on experiment branches.
+- **Merging to `main`**:
+  1. Merge verified experiment branches onto `main`.
+  2. Recompile `neurogenesis/engine/libspiking_core.so` if `spiking_core.cpp` changed.
+  3. Retrain `checkpoints/*.npz` (`neurogenesis train` and `neurogenesis gpt-train`).
+  4. Verify `pytest -v` (100% pass), `gpt-benchmark`, and `stress_benchmark`.
+  5. Update `OPTIMIZATION_LOG.md` and `results/optimization_history.json`, commit, and `git push origin main`.
+- **Backward-compatible cortex additions**: Append new cortical populations/projections strictly at the end of `_build_transformer_cortex()` so earlier checkpoints remain index-compatible when loaded.
+
+---
+
+## 6. Current State & Open Optimization Targets
+As of Wave 2 (`main` commit `591e962`):
+- **80-episode unseen pairs**: `100.0%` entity coreference, `100.0%` grounded sentence accuracy, `0.0%` hallucination, `61.25%` exact match, `8.18 ms/ep` (down from `366.3 ms/ep` baseline), `0` simultaneous spikes, Dale's Law `True`, `20/20` tests passing.
+- **High-priority next targets** (see `HANDOFF.md` for full details):
+  1. **Sensory recovery & metaplasticity**: Raise `touch_taste_naming_top1` back to `>=97%` (from `92.5%`), `word_to_vision_cos >= 0.90`, and add synaptic-tagging consolidation in `NeuroGenesisBrain.teach_concept` so old-24 retention on `stress_benchmark` reaches `>=92%`.
+  2. **Exact-match & multi-seed stability**: Push `exact_match_acc` toward `>=85%` and verify 5-seed stability (`[42, 7, 101, 202, 999]`).
+  3. **Sparsity / SynOps Pareto**: Reduce active neuron fraction (`<10%`), spikes/episode (`<650`), and SynOps (`<35k`) via sleep-SHY pruning and kernel refinements.
