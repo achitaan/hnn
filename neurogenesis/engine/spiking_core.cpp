@@ -84,6 +84,7 @@ inline SpikeEvent heap_pop(std::vector<SpikeEvent>& heap) {
 
 struct ActiveEdge {
     float delay;
+    float eff_w;
     int32_t post_k;
     int32_t syn_idx;
 };
@@ -310,8 +311,8 @@ int run_event_driven_sim(
     // Neuron static parameters [n_neurons]
     const uint8_t* __restrict__ is_inhibitory,
     const uint8_t* __restrict__ is_lesioned,
-    const float* __restrict__ tau_m,
-    const float* __restrict__ tau_theta,
+    const float* __restrict__ /*tau_m*/,
+    const float* __restrict__ /*tau_theta*/,
     const float* __restrict__ tau_ref,
     const float* __restrict__ v_rest,
     const float* __restrict__ v_reset,
@@ -319,6 +320,11 @@ int run_event_driven_sim(
     const float* __restrict__ theta_adapt_inc,
     const float* __restrict__ tau_trace_pre,
     const float* __restrict__ tau_trace_post,
+    // Compile-time cached 1.0 / tau [n_neurons]
+    const double* __restrict__ inv_m_ptr,
+    const double* __restrict__ inv_th_ptr,
+    const double* __restrict__ inv_pre_ptr,
+    const double* __restrict__ inv_post_ptr,
     // Neuron dynamic state [n_neurons] (in/out)
     float* __restrict__ v,
     float* __restrict__ theta,
@@ -337,12 +343,20 @@ int run_event_driven_sim(
     const int32_t* __restrict__ syn_group,
     const float* __restrict__ syn_w_min,
     const float* __restrict__ syn_w_max,
-    // Outgoing CSR [n_neurons + 1], [n_synapses]
+    // Outgoing CSR [n_neurons + 1], [n_synapses] + group-run headers
     const int32_t* __restrict__ out_row_ptr,
     const int32_t* __restrict__ out_syn_idx,
-    // Incoming CSR [n_neurons + 1], [n_synapses]
+    const int32_t* __restrict__ out_grp_ptr,
+    const int32_t* __restrict__ out_grp_id,
+    const int32_t* __restrict__ out_grp_start,
+    const int32_t* __restrict__ out_grp_end,
+    // Incoming CSR [n_neurons + 1], [n_synapses] + group-run headers
     const int32_t* __restrict__ in_row_ptr,
     const int32_t* __restrict__ in_syn_idx,
+    const int32_t* __restrict__ in_grp_ptr,
+    const int32_t* __restrict__ in_grp_id,
+    const int32_t* __restrict__ in_grp_start,
+    const int32_t* __restrict__ in_grp_end,
     // External sensory spike train [n_ext]
     int32_t n_ext,
     const double* __restrict__ ext_times,
@@ -353,6 +367,7 @@ int run_event_driven_sim(
     int32_t max_spikes,
     int32_t reset_state,
     int32_t enable_learning,
+    int32_t reuse_edge_cache,
     const float* __restrict__ group_lr,        // [n_groups]
     const float* __restrict__ group_mod,       // [n_groups] neuromodulator gain
     const float* __restrict__ group_tx_gain,   // [n_groups] cholinergic presynaptic transmission gain (Hasselmo 1999)
@@ -371,6 +386,8 @@ int run_event_driven_sim(
     int64_t* __restrict__ out_syn_ops,
     int32_t* __restrict__ out_simultaneous_count
 ) {
+    (void)out_row_ptr;
+    (void)in_row_ptr;
     if (reset_state) {
         for (int32_t i = 0; i < n_neurons; ++i) {
             v[i] = v_rest[i];
@@ -396,58 +413,48 @@ int run_event_driven_sim(
     thread_local std::vector<ActiveEdge> active_edges;
     thread_local std::vector<int32_t> edge_start;
     thread_local std::vector<int32_t> edge_count;
+    thread_local const float* cached_weight_ptr = nullptr;
+    thread_local int32_t cached_n_neurons = -1;
     if (!enable_learning) {
-        active_edges.clear();
-        if (static_cast<int32_t>(edge_start.size()) < n_neurons) {
-            edge_start.resize(n_neurons);
-            edge_count.resize(n_neurons);
+        const bool can_reuse = (reuse_edge_cache != 0)
+            && (cached_weight_ptr == syn_weight)
+            && (cached_n_neurons == n_neurons)
+            && (static_cast<int32_t>(edge_start.size()) >= n_neurons);
+        if (!can_reuse) {
+            active_edges.clear();
+            if (static_cast<int32_t>(edge_start.size()) < n_neurons) {
+                edge_start.resize(n_neurons);
+                edge_count.resize(n_neurons);
+            }
+            std::fill(edge_start.begin(), edge_start.begin() + n_neurons, -1);
+            cached_weight_ptr = syn_weight;
+            cached_n_neurons = n_neurons;
         }
-        std::fill(edge_start.begin(), edge_start.begin() + n_neurons, -1);
+    } else {
+        cached_weight_ptr = nullptr;
     }
 
-    thread_local std::vector<double> inv_tau_m;
-    thread_local std::vector<double> inv_tau_theta;
-    thread_local std::vector<double> inv_tau_trace_pre;
-    thread_local std::vector<double> inv_tau_trace_post;
     thread_local std::vector<uint8_t> group_plastic;
-
-    if (static_cast<int32_t>(inv_tau_m.size()) < n_neurons) {
-        inv_tau_m.resize(n_neurons);
-        inv_tau_theta.resize(n_neurons);
-    }
-    for (int32_t i = 0; i < n_neurons; ++i) {
-        inv_tau_m[i] = 1.0 / static_cast<double>(tau_m[i]);
-        inv_tau_theta[i] = 1.0 / static_cast<double>(tau_theta[i]);
-    }
-    if (enable_learning) {
-        if (static_cast<int32_t>(inv_tau_trace_pre.size()) < n_neurons) {
-            inv_tau_trace_pre.resize(n_neurons);
-            inv_tau_trace_post.resize(n_neurons);
-        }
-        for (int32_t i = 0; i < n_neurons; ++i) {
-            inv_tau_trace_pre[i] = 1.0 / static_cast<double>(tau_trace_pre[i]);
-            inv_tau_trace_post[i] = 1.0 / static_cast<double>(tau_trace_post[i]);
-        }
-    }
-
+    thread_local std::vector<float> group_eff_lr;
     if (static_cast<int32_t>(group_plastic.size()) < n_groups) {
         group_plastic.resize(n_groups);
+        group_eff_lr.resize(n_groups);
     }
     if (enable_learning) {
         for (int32_t g = 0; g < n_groups; ++g) {
-            group_plastic[g] = (group_lr[g] * group_mod[g] > 0.0f) ? 1 : 0;
+            float elr = group_lr[g] * group_mod[g];
+            group_eff_lr[g] = elr;
+            group_plastic[g] = (elr > 0.0f) ? 1 : 0;
         }
     } else {
         for (int32_t g = 0; g < n_groups; ++g) {
+            group_eff_lr[g] = 0.0f;
             group_plastic[g] = 0;
         }
     }
 
-    const double* __restrict__ inv_m_ptr = inv_tau_m.data();
-    const double* __restrict__ inv_th_ptr = inv_tau_theta.data();
-    const double* __restrict__ inv_pre_ptr = enable_learning ? inv_tau_trace_pre.data() : nullptr;
-    const double* __restrict__ inv_post_ptr = enable_learning ? inv_tau_trace_post.data() : nullptr;
     const uint8_t* __restrict__ g_plastic_ptr = group_plastic.data();
+    const float* __restrict__ g_eff_lr_ptr = group_eff_lr.data();
 
     uint64_t seq_counter = 0;
 
@@ -501,9 +508,14 @@ int run_event_driven_sim(
             // During the absolute refractory period, high-conductance K+ rectifier channels
             // clamp membrane voltage at V_reset (preventing sub-E_K double-hyperpolarization).
             if (not_refractory) {
-                int32_t g_s = syn_group[s];
-                float tx_gain = (g_s >= 0 && g_s < n_groups) ? group_tx_gain[g_s] : 1.0f;
-                float eff_w = syn_weight[s] * tx_gain;
+                float eff_w;
+                if (!enable_learning) {
+                    eff_w = ev.ext_current;
+                } else {
+                    int32_t g_s = syn_group[s];
+                    float tx_gain = (g_s >= 0 && g_s < n_groups) ? group_tx_gain[g_s] : 1.0f;
+                    eff_w = syn_weight[s] * tx_gain;
+                }
                 float new_v = v[j] + eff_w;
                 if (new_v < -8.0f) new_v = -8.0f;
                 v[j] = new_v;
@@ -513,7 +525,7 @@ int run_event_driven_sim(
             if (enable_learning && !is_inhibitory[j]) {
                 int32_t g = syn_group[s];
                 if (g >= 0 && g < n_groups) {
-                    float lr = group_lr[g] * group_mod[g];
+                    float lr = g_eff_lr_ptr[g];
                     if (lr > 0.0f && t_last_spike[j] > -1e8 && y_trace[j] > 0.03f) {
                         double dt_post = t - t_last_spike[j];
                         if (dt_post > 0.05 && dt_post < 4.5 * tau_trace_post[j]) {
@@ -577,13 +589,8 @@ int run_event_driven_sim(
             if (t_last_spike[j] > -1e8) {
                 double dt_sp = spike_t - t_last_spike[j];
                 if (dt_sp > 0.0) {
-                    if (enable_learning) {
-                        x_trace[j] *= std::exp(static_cast<float>(-dt_sp * inv_pre_ptr[j]));
-                        y_trace[j] *= std::exp(static_cast<float>(-dt_sp * inv_post_ptr[j]));
-                    } else {
-                        x_trace[j] *= std::exp(static_cast<float>(-dt_sp / tau_trace_pre[j]));
-                        y_trace[j] *= std::exp(static_cast<float>(-dt_sp / tau_trace_post[j]));
-                    }
+                    x_trace[j] *= std::exp(static_cast<float>(-dt_sp * inv_pre_ptr[j]));
+                    y_trace[j] *= std::exp(static_cast<float>(-dt_sp * inv_post_ptr[j]));
                 }
             }
             x_trace[j] = std::min(x_trace[j] + 1.0f, 4.0f);
@@ -596,48 +603,51 @@ int run_event_driven_sim(
                 first_spike_time[j] = spike_t;
             }
 
-            // 4. Post-synaptic spike causal STDP + heterosynaptic competition
+            // 4. Post-synaptic spike causal STDP + heterosynaptic competition (active-group fast-skip)
             if (enable_learning && !is_inhibitory[j]) {
-                int32_t start_in = in_row_ptr[j];
-                int32_t end_in = in_row_ptr[j + 1];
-                for (int32_t idx = start_in; idx < end_in; ++idx) {
-                    int32_t s = in_syn_idx[idx];
-                    int32_t g = syn_group[s];
+                int32_t r_start = in_grp_ptr[j];
+                int32_t r_end = in_grp_ptr[j + 1];
+                for (int32_t r = r_start; r < r_end; ++r) {
+                    int32_t g = in_grp_id[r];
                     if (g < 0 || g >= n_groups) continue;
-                    float lr = group_lr[g] * group_mod[g];
+                    float lr = g_eff_lr_ptr[g];
                     if (lr <= 0.0f) continue;
 
-                    int32_t pre_i = syn_pre[s];
-                    float w = syn_weight[s];
-                    float dw = 0.0f;
+                    int32_t idx_end = in_grp_end[r];
+                    for (int32_t idx = in_grp_start[r]; idx < idx_end; ++idx) {
+                        int32_t s = in_syn_idx[idx];
+                        int32_t pre_i = syn_pre[s];
+                        float w = syn_weight[s];
+                        float dw = 0.0f;
 
-                    bool causal_hit = false;
-                    if (t_last_spike[pre_i] > -1e8 && x_trace[pre_i] > 0.02f) {
-                        double t_arr = t_last_spike[pre_i] + static_cast<double>(syn_delay[s]);
-                        double dt_causal = spike_t - t_arr;
-                        if (dt_causal >= -0.25 && dt_causal < 4.5 * tau_trace_pre[pre_i]) {
-                            float x_now = (dt_causal <= 0.0)
-                                ? x_trace[pre_i]
-                                : x_trace[pre_i] * std::exp(static_cast<float>(-dt_causal * inv_pre_ptr[pre_i]));
-                            if (x_now > 0.02f) {
-                                // Multiplicative soft-bound causal LTP
-                                dw = lr * a_plus * x_now * (syn_w_max[s] - w);
-                                causal_hit = true;
+                        bool causal_hit = false;
+                        if (t_last_spike[pre_i] > -1e8 && x_trace[pre_i] > 0.02f) {
+                            double t_arr = t_last_spike[pre_i] + static_cast<double>(syn_delay[s]);
+                            double dt_causal = spike_t - t_arr;
+                            if (dt_causal >= -0.25 && dt_causal < 4.5 * tau_trace_pre[pre_i]) {
+                                float x_now = (dt_causal <= 0.0)
+                                    ? x_trace[pre_i]
+                                    : x_trace[pre_i] * std::exp(static_cast<float>(-dt_causal * inv_pre_ptr[pre_i]));
+                                if (x_now > 0.02f) {
+                                    // Multiplicative soft-bound causal LTP
+                                    dw = lr * a_plus * x_now * (syn_w_max[s] - w);
+                                    causal_hit = true;
+                                }
                             }
                         }
-                    }
 
-                    if (!causal_hit && ltd_inactive > 0.0f) {
-                        // Heterosynaptic competition: silent pre-synaptic inputs onto a firing
-                        // neuron weaken slightly, carving crisp selective receptive fields.
-                        dw = -lr * ltd_inactive * (w - syn_w_min[s]);
-                    }
+                        if (!causal_hit && ltd_inactive > 0.0f) {
+                            // Heterosynaptic competition: silent pre-synaptic inputs onto a firing
+                            // neuron weaken slightly, carving crisp selective receptive fields.
+                            dw = -lr * ltd_inactive * (w - syn_w_min[s]);
+                        }
 
-                    if (dw != 0.0f) {
-                        float new_w = clampf(w + dw, syn_w_min[s], syn_w_max[s]);
-                        if (!is_inhibitory[pre_i] && new_w < 0.0f) new_w = 0.0f;
-                        if (is_inhibitory[pre_i] && new_w > 0.0f) new_w = 0.0f;
-                        syn_weight[s] = new_w;
+                        if (dw != 0.0f) {
+                            float new_w = clampf(w + dw, syn_w_min[s], syn_w_max[s]);
+                            if (!is_inhibitory[pre_i] && new_w < 0.0f) new_w = 0.0f;
+                            if (is_inhibitory[pre_i] && new_w > 0.0f) new_w = 0.0f;
+                            syn_weight[s] = new_w;
+                        }
                     }
                 }
             }
@@ -647,16 +657,21 @@ int run_event_driven_sim(
                 if (edge_start[j] < 0) {
                     int32_t est = static_cast<int32_t>(active_edges.size());
                     edge_start[j] = est;
-                    int32_t start_out = out_row_ptr[j];
-                    int32_t end_out = out_row_ptr[j + 1];
-                    for (int32_t idx = start_out; idx < end_out; ++idx) {
-                        int32_t s = out_syn_idx[idx];
-                        int32_t g_s = syn_group[s];
+                    int32_t r_start = out_grp_ptr[j];
+                    int32_t r_end = out_grp_ptr[j + 1];
+                    for (int32_t r = r_start; r < r_end; ++r) {
+                        int32_t g_s = out_grp_id[r];
                         float tx_g = (g_s >= 0 && g_s < n_groups) ? group_tx_gain[g_s] : 1.0f;
-                        if (tx_g == 0.0f || std::fabs(syn_weight[s] * tx_g) <= 0.003f) continue;
-                        int32_t post_k = syn_post[s];
-                        if (is_lesioned[post_k]) continue;
-                        active_edges.push_back(ActiveEdge{syn_delay[s], post_k, s});
+                        if (tx_g == 0.0f) continue;
+                        int32_t idx_end = out_grp_end[r];
+                        for (int32_t idx = out_grp_start[r]; idx < idx_end; ++idx) {
+                            int32_t s = out_syn_idx[idx];
+                            float eff_w = syn_weight[s] * tx_g;
+                            if (std::fabs(eff_w) <= 0.003f) continue;
+                            int32_t post_k = syn_post[s];
+                            if (is_lesioned[post_k]) continue;
+                            active_edges.push_back(ActiveEdge{syn_delay[s], eff_w, post_k, s});
+                        }
                     }
                     edge_count[j] = static_cast<int32_t>(active_edges.size()) - est;
                 }
@@ -667,25 +682,28 @@ int run_event_driven_sim(
                     int32_t post_k = eptr[k].post_k;
                     double t_arr = spike_t + static_cast<double>(eptr[k].delay);
                     if (t_arr <= t_max && t_arr >= t_ref_end[post_k]) {
-                        tq.push(SpikeEvent{t_arr, ++seq_counter, post_k, eptr[k].syn_idx, j, 0.0f});
+                        tq.push(SpikeEvent{t_arr, ++seq_counter, post_k, eptr[k].syn_idx, j, eptr[k].eff_w});
                     }
                 }
             } else {
-                int32_t start_out = out_row_ptr[j];
-                int32_t end_out = out_row_ptr[j + 1];
-                for (int32_t idx = start_out; idx < end_out; ++idx) {
-                    int32_t s = out_syn_idx[idx];
-                    int32_t g_s = syn_group[s];
+                int32_t r_start = out_grp_ptr[j];
+                int32_t r_end = out_grp_ptr[j + 1];
+                for (int32_t r = r_start; r < r_end; ++r) {
+                    int32_t g_s = out_grp_id[r];
                     const bool valid_g = (g_s >= 0 && g_s < n_groups);
                     float tx_g = valid_g ? group_tx_gain[g_s] : 1.0f;
                     uint8_t plastic_here = valid_g ? g_plastic_ptr[g_s] : 0;
                     if (tx_g == 0.0f && !plastic_here) continue;
-                    if (!plastic_here && std::fabs(syn_weight[s] * tx_g) <= 0.003f) continue;
-                    int32_t post_k = syn_post[s];
-                    if (is_lesioned[post_k]) continue;
-                    double t_arr = spike_t + static_cast<double>(syn_delay[s]);
-                    if (t_arr <= t_max && (plastic_here || t_arr >= t_ref_end[post_k])) {
-                        tq.push(SpikeEvent{t_arr, ++seq_counter, post_k, s, j, 0.0f});
+                    int32_t idx_end = out_grp_end[r];
+                    for (int32_t idx = out_grp_start[r]; idx < idx_end; ++idx) {
+                        int32_t s = out_syn_idx[idx];
+                        if (!plastic_here && std::fabs(syn_weight[s] * tx_g) <= 0.003f) continue;
+                        int32_t post_k = syn_post[s];
+                        if (is_lesioned[post_k]) continue;
+                        double t_arr = spike_t + static_cast<double>(syn_delay[s]);
+                        if (t_arr <= t_max && (plastic_here || t_arr >= t_ref_end[post_k])) {
+                            tq.push(SpikeEvent{t_arr, ++seq_counter, post_k, s, j, 0.0f});
+                        }
                     }
                 }
             }
@@ -705,65 +723,86 @@ int run_event_driven_sim(
 void apply_homeostasis(
     int32_t n_neurons,
     int32_t n_groups,
-    const uint8_t* is_inhibitory,
-    const uint8_t* is_lesioned,
-    const int32_t* spike_count,
-    const int32_t* in_row_ptr,
-    const int32_t* in_syn_idx,
-    const int32_t* syn_group,
-    const float* syn_w_min,
-    const float* syn_w_max,
-    float* syn_weight,
-    const float* group_target_sum,   // >0 exact scaling target; <0 upper-bound cap (-val); 0 skip
-    const uint8_t* group_active,     // [n_groups] 1 if group is undergoing plasticity
-    const float* neuron_target_rate, // [n_neurons] <= 0 means skip intrinsic plasticity
+    const uint8_t* __restrict__ is_inhibitory,
+    const uint8_t* __restrict__ is_lesioned,
+    const int32_t* __restrict__ spike_count,
+    const int32_t* __restrict__ syn_post,
+    const int32_t* __restrict__ group_start_syn,
+    const int32_t* __restrict__ group_count,
+    const float* __restrict__ syn_w_min,
+    const float* __restrict__ syn_w_max,
+    float* __restrict__ syn_weight,
+    const float* __restrict__ group_target_sum,   // >0 exact scaling target; <0 upper-bound cap (-val); 0 skip
+    const uint8_t* __restrict__ group_active,     // [n_groups] 1 if group is undergoing plasticity
+    const float* __restrict__ neuron_target_rate, // [n_neurons] <= 0 means skip intrinsic plasticity
     float theta_adapt_lr,
     float theta_min,
     float theta_max,
-    float* theta_base
+    float* __restrict__ theta_base
 ) {
-    std::vector<float> group_sums(n_groups, 0.0f);
-
-    for (int32_t j = 0; j < n_neurons; ++j) {
-        if (is_inhibitory[j] || is_lesioned[j]) continue;
-
-        // 1. Intrinsic excitability homeostasis (target firing rate regulation)
-        if (neuron_target_rate[j] > 0.0f && theta_adapt_lr > 0.0f) {
-            float err = static_cast<float>(spike_count[j]) - neuron_target_rate[j];
-            theta_base[j] = clampf(theta_base[j] + theta_adapt_lr * err, theta_min, theta_max);
+    // 1. Intrinsic excitability homeostasis (target firing rate regulation)
+    if (theta_adapt_lr > 0.0f) {
+        for (int32_t j = 0; j < n_neurons; ++j) {
+            if (is_inhibitory[j] || is_lesioned[j]) continue;
+            if (neuron_target_rate[j] > 0.0f) {
+                float err = static_cast<float>(spike_count[j]) - neuron_target_rate[j];
+                theta_base[j] = clampf(theta_base[j] + theta_adapt_lr * err, theta_min, theta_max);
+            }
         }
+    }
 
-        // 2. Synaptic scaling (exact normalization for >0, upper-bound cap only for <0)
-        int32_t start_in = in_row_ptr[j];
-        int32_t end_in = in_row_ptr[j + 1];
-        if (start_in >= end_in) continue;
+    // 2. Synaptic scaling (exact normalization for >0, upper-bound cap only for <0)
+    // Active-group fast-skip: only iterate over synapses in active groups with non-zero target
+    thread_local std::vector<float> post_sums;
+    if (static_cast<int32_t>(post_sums.size()) < n_neurons) {
+        post_sums.resize(n_neurons);
+    }
 
-        std::fill(group_sums.begin(), group_sums.end(), 0.0f);
+    for (int32_t g = 0; g < n_groups; ++g) {
+        if (!group_active[g]) continue;
+        float target = group_target_sum[g];
+        if (target == 0.0f) continue;
 
-        for (int32_t idx = start_in; idx < end_in; ++idx) {
-            int32_t s = in_syn_idx[idx];
-            int32_t g = syn_group[s];
-            if (g >= 0 && g < n_groups && group_active[g] && group_target_sum[g] != 0.0f) {
-                group_sums[g] += syn_weight[s];
+        int32_t s0 = group_start_syn[g];
+        int32_t s1 = s0 + group_count[g];
+        if (s0 >= s1) continue;
+
+        int32_t j_min = n_neurons;
+        int32_t j_max = -1;
+        for (int32_t s = s0; s < s1; ++s) {
+            int32_t j = syn_post[s];
+            if (j < j_min) j_min = j;
+            if (j > j_max) j_max = j;
+        }
+        if (j_min > j_max) continue;
+
+        std::fill(post_sums.begin() + j_min, post_sums.begin() + j_max + 1, 0.0f);
+        for (int32_t s = s0; s < s1; ++s) {
+            int32_t j = syn_post[s];
+            if (!is_inhibitory[j] && !is_lesioned[j]) {
+                post_sums[j] += syn_weight[s];
             }
         }
 
-        for (int32_t idx = start_in; idx < end_in; ++idx) {
-            int32_t s = in_syn_idx[idx];
-            int32_t g = syn_group[s];
-            if (g < 0 || g >= n_groups || !group_active[g] || group_target_sum[g] == 0.0f) continue;
-
-            float target = group_target_sum[g];
-            if (target > 0.0f) {
-                if (group_sums[g] > 1e-6f) {
-                    float scale = target / group_sums[g];
+        if (target > 0.0f) {
+            for (int32_t s = s0; s < s1; ++s) {
+                int32_t j = syn_post[s];
+                if (is_inhibitory[j] || is_lesioned[j]) continue;
+                float gsum = post_sums[j];
+                if (gsum > 1e-6f) {
+                    float scale = target / gsum;
                     float blended = 1.0f + 0.5f * (scale - 1.0f);
                     syn_weight[s] = clampf(syn_weight[s] * blended, syn_w_min[s], syn_w_max[s]);
                 }
-            } else {
-                float cap = -target;
-                if (group_sums[g] > cap) {
-                    float scale = cap / group_sums[g];
+            }
+        } else {
+            float cap = -target;
+            for (int32_t s = s0; s < s1; ++s) {
+                int32_t j = syn_post[s];
+                if (is_inhibitory[j] || is_lesioned[j]) continue;
+                float gsum = post_sums[j];
+                if (gsum > cap) {
+                    float scale = cap / gsum;
                     syn_weight[s] = clampf(syn_weight[s] * scale, syn_w_min[s], syn_w_max[s]);
                 }
             }
@@ -776,28 +815,27 @@ void apply_homeostasis(
  * weak noise synapses while preserving strong consolidated memories.
  */
 void apply_sleep_downscaling(
-    int32_t n_synapses,
-    const int32_t* syn_group,
-    const uint8_t* group_consolidate,
-    const float* syn_w_min,
-    const float* syn_w_max,
-    float* syn_weight,
+    int32_t n_groups,
+    const int32_t* __restrict__ group_start_syn,
+    const int32_t* __restrict__ group_count,
+    const uint8_t* __restrict__ group_consolidate,
+    const float* __restrict__ syn_w_min,
+    const float* __restrict__ syn_w_max,
+    float* __restrict__ syn_weight,
     float downscale_factor,
     float prune_threshold
 ) {
-    for (int32_t s = 0; s < n_synapses; ++s) {
-        int32_t g = syn_group[s];
-        if (g < 0 || !group_consolidate[g]) continue;
-        float w = syn_weight[s];
-        if (w <= 0.0f) continue;
-        if (w < prune_threshold) {
-            // Prune weak noisy cross-talk synapses
-            w *= downscale_factor * 0.65f;
-        } else {
-            // Mild uniform renormalization
-            w *= downscale_factor;
+    const float prune_scale = downscale_factor * 0.65f;
+    for (int32_t g = 0; g < n_groups; ++g) {
+        if (!group_consolidate[g]) continue;
+        int32_t s0 = group_start_syn[g];
+        int32_t s1 = s0 + group_count[g];
+        for (int32_t s = s0; s < s1; ++s) {
+            float w = syn_weight[s];
+            if (w <= 0.0f) continue;
+            w *= (w < prune_threshold) ? prune_scale : downscale_factor;
+            syn_weight[s] = clampf(w, syn_w_min[s], syn_w_max[s]);
         }
-        syn_weight[s] = clampf(w, syn_w_min[s], syn_w_max[s]);
     }
 }
 
@@ -810,33 +848,35 @@ void apply_sleep_downscaling(
  * co-active synapses or causing premature refractory depression.
  */
 void apply_calcium_covariance_ltd(
-    int32_t n_synapses,
-    const int32_t* syn_pre,
-    const int32_t* syn_post,
-    const int32_t* syn_group,
-    const float* syn_w_min,
-    const float* syn_w_max,
-    float* syn_weight,
-    const int32_t* spike_count,
-    const uint8_t* is_lesioned,
-    const uint8_t* is_inhibitory,
-    const float* group_cov_ltd
+    int32_t n_groups,
+    const int32_t* __restrict__ group_start_syn,
+    const int32_t* __restrict__ group_count,
+    const int32_t* __restrict__ syn_pre,
+    const int32_t* __restrict__ syn_post,
+    const float* __restrict__ syn_w_min,
+    const float* __restrict__ syn_w_max,
+    float* __restrict__ syn_weight,
+    const int32_t* __restrict__ spike_count,
+    const uint8_t* __restrict__ is_lesioned,
+    const uint8_t* __restrict__ is_inhibitory,
+    const float* __restrict__ group_cov_ltd
 ) {
-    for (int32_t s = 0; s < n_synapses; ++s) {
-        int32_t g = syn_group[s];
-        if (g < 0) continue;
+    for (int32_t g = 0; g < n_groups; ++g) {
         float ltd = group_cov_ltd[g];
         if (ltd <= 0.0f) continue;
+        int32_t s0 = group_start_syn[g];
+        int32_t s1 = s0 + group_count[g];
+        for (int32_t s = s0; s < s1; ++s) {
+            int32_t pre_i = syn_pre[s];
+            int32_t post_j = syn_post[s];
+            if (is_inhibitory[pre_i] || is_inhibitory[post_j] || is_lesioned[post_j]) continue;
 
-        int32_t pre_i = syn_pre[s];
-        int32_t post_j = syn_post[s];
-        if (is_inhibitory[pre_i] || is_inhibitory[post_j] || is_lesioned[post_j]) continue;
-
-        if (spike_count[pre_i] > 0 && spike_count[post_j] == 0) {
-            float w = syn_weight[s];
-            if (w > syn_w_min[s]) {
-                float new_w = w - ltd * (w - syn_w_min[s]);
-                syn_weight[s] = clampf(new_w, syn_w_min[s], syn_w_max[s]);
+            if (spike_count[pre_i] > 0 && spike_count[post_j] == 0) {
+                float w = syn_weight[s];
+                if (w > syn_w_min[s]) {
+                    float new_w = w - ltd * (w - syn_w_min[s]);
+                    syn_weight[s] = clampf(new_w, syn_w_min[s], syn_w_max[s]);
+                }
             }
         }
     }

@@ -66,11 +66,13 @@ def _load_cpp_kernel() -> Optional[ctypes.CDLL]:
         ctypes.c_int32, ctypes.c_int32, ctypes.c_int32,
         c_u8_p, c_u8_p,
         c_f32_p, c_f32_p, c_f32_p, c_f32_p, c_f32_p, c_f32_p, c_f32_p, c_f32_p, c_f32_p,
+        c_f64_p, c_f64_p, c_f64_p, c_f64_p,
         c_f32_p, c_f32_p, c_f64_p, c_f64_p, c_f32_p, c_f32_p, c_f64_p, c_i32_p, c_f64_p,
         c_i32_p, c_i32_p, c_f32_p, c_f32_p, c_i32_p, c_f32_p, c_f32_p,
-        c_i32_p, c_i32_p, c_i32_p, c_i32_p,
+        c_i32_p, c_i32_p, c_i32_p, c_i32_p, c_i32_p, c_i32_p,
+        c_i32_p, c_i32_p, c_i32_p, c_i32_p, c_i32_p, c_i32_p,
         ctypes.c_int32, c_f64_p, c_i32_p, c_f32_p,
-        ctypes.c_double, ctypes.c_int32, ctypes.c_int32, ctypes.c_int32,
+        ctypes.c_double, ctypes.c_int32, ctypes.c_int32, ctypes.c_int32, ctypes.c_int32,
         c_f32_p, c_f32_p, c_f32_p, c_u8_p,
         ctypes.c_float, ctypes.c_float, ctypes.c_float, ctypes.c_double,
         c_f64_p, c_i32_p, c_i32_p, c_f32_p, c_f32_p,
@@ -88,13 +90,13 @@ def _load_cpp_kernel() -> Optional[ctypes.CDLL]:
     lib.apply_homeostasis.restype = None
 
     lib.apply_sleep_downscaling.argtypes = [
-        ctypes.c_int32, c_i32_p, c_u8_p, c_f32_p, c_f32_p, c_f32_p,
+        ctypes.c_int32, c_i32_p, c_i32_p, c_u8_p, c_f32_p, c_f32_p, c_f32_p,
         ctypes.c_float, ctypes.c_float,
     ]
     lib.apply_sleep_downscaling.restype = None
 
     lib.apply_calcium_covariance_ltd.argtypes = [
-        ctypes.c_int32, c_i32_p, c_i32_p, c_i32_p,
+        ctypes.c_int32, c_i32_p, c_i32_p, c_i32_p, c_i32_p,
         c_f32_p, c_f32_p, c_f32_p,
         c_i32_p, c_u8_p, c_u8_p, c_f32_p,
     ]
@@ -548,19 +550,11 @@ class EventDrivenSpikingNetwork:
 
         self.n_synapses = int(len(self.syn_pre))
 
-        # Build outgoing CSR (sorted by pre neuron)
-        out_order = np.argsort(self.syn_pre, kind="stable").astype(np.int32)
-        out_counts = np.bincount(self.syn_pre, minlength=self.n_neurons)
-        self.out_row_ptr = np.zeros(self.n_neurons + 1, dtype=np.int32)
-        self.out_row_ptr[1:] = np.cumsum(out_counts, dtype=np.int32)
-        self.out_syn_idx = np.ascontiguousarray(out_order, dtype=np.int32)
-
-        # Build incoming CSR (sorted by post neuron)
-        in_order = np.argsort(self.syn_post, kind="stable").astype(np.int32)
-        in_counts = np.bincount(self.syn_post, minlength=self.n_neurons)
-        self.in_row_ptr = np.zeros(self.n_neurons + 1, dtype=np.int32)
-        self.in_row_ptr[1:] = np.cumsum(in_counts, dtype=np.int32)
-        self.in_syn_idx = np.ascontiguousarray(in_order, dtype=np.int32)
+        # Cache compile-time 1.0 / tau reciprocals (eliminates per-call divisions in C++ kernel)
+        self.inv_tau_m = np.ascontiguousarray(1.0 / self.tau_m.astype(np.float64), dtype=np.float64)
+        self.inv_tau_theta = np.ascontiguousarray(1.0 / self.tau_theta.astype(np.float64), dtype=np.float64)
+        self.inv_tau_trace_pre = np.ascontiguousarray(1.0 / self.tau_trace_pre.astype(np.float64), dtype=np.float64)
+        self.inv_tau_trace_post = np.ascontiguousarray(1.0 / self.tau_trace_post.astype(np.float64), dtype=np.float64)
 
         self.group_sym = np.array(
             [1 if self.groups[g].symmetric_stdp else 0 for g in self.group_order],
@@ -569,6 +563,14 @@ class EventDrivenSpikingNetwork:
         self.group_target_sum = np.array(
             [self.groups[g].target_weight_sum for g in self.group_order],
             dtype=np.float32,
+        )
+        self.group_start_syn = np.array(
+            [self.groups[g].start_syn for g in self.group_order],
+            dtype=np.int32,
+        )
+        self.group_count = np.array(
+            [self.groups[g].count for g in self.group_order],
+            dtype=np.int32,
         )
 
         # Clear temporary builder buffers
@@ -584,7 +586,81 @@ class EventDrivenSpikingNetwork:
         self.compiled = True
         self._ensure_out_scratch(8000)
         self._ensure_group_scratch()
+        self.rebuild_csr()
+
+    @staticmethod
+    def _build_group_runs(
+        row_ptr: np.ndarray,
+        syn_idx: np.ndarray,
+        syn_group: np.ndarray,
+        n_neurons: int,
+    ) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+        n_syn = int(len(syn_idx))
+        if n_syn == 0:
+            return (
+                np.zeros(n_neurons + 1, dtype=np.int32),
+                np.empty(0, dtype=np.int32),
+                np.empty(0, dtype=np.int32),
+                np.empty(0, dtype=np.int32),
+            )
+        g_ord = syn_group[syn_idx]
+        is_start = np.zeros(n_syn, dtype=bool)
+        is_start[0] = True
+        is_start[1:] = g_ord[1:] != g_ord[:-1]
+        row_starts = row_ptr[:-1]
+        non_empty = row_starts < row_ptr[1:]
+        is_start[row_starts[non_empty]] = True
+
+        run_starts = np.nonzero(is_start)[0].astype(np.int32)
+        run_ends = np.empty_like(run_starts)
+        run_ends[:-1] = run_starts[1:]
+        run_ends[-1] = n_syn
+        run_groups = g_ord[run_starts].astype(np.int32)
+        grp_ptr = np.searchsorted(run_starts, row_ptr, side="left").astype(np.int32)
+        return (
+            np.ascontiguousarray(grp_ptr, dtype=np.int32),
+            np.ascontiguousarray(run_groups, dtype=np.int32),
+            np.ascontiguousarray(run_starts, dtype=np.int32),
+            np.ascontiguousarray(run_ends, dtype=np.int32),
+        )
+
+    def rebuild_csr(self) -> None:
+        """Build outgoing/incoming CSR adjacency and per-neuron group-run headers for active-group fast-skip."""
+        out_order = np.argsort(self.syn_pre, kind="stable").astype(np.int32)
+        out_counts = np.bincount(self.syn_pre, minlength=self.n_neurons)
+        self.out_row_ptr = np.zeros(self.n_neurons + 1, dtype=np.int32)
+        self.out_row_ptr[1:] = np.cumsum(out_counts, dtype=np.int32)
+        self.out_syn_idx = np.ascontiguousarray(out_order, dtype=np.int32)
+        (
+            self.out_grp_ptr,
+            self.out_grp_id,
+            self.out_grp_start,
+            self.out_grp_end,
+        ) = self._build_group_runs(self.out_row_ptr, self.out_syn_idx, self.syn_group, self.n_neurons)
+
+        in_order = np.argsort(self.syn_post, kind="stable").astype(np.int32)
+        in_counts = np.bincount(self.syn_post, minlength=self.n_neurons)
+        self.in_row_ptr = np.zeros(self.n_neurons + 1, dtype=np.int32)
+        self.in_row_ptr[1:] = np.cumsum(in_counts, dtype=np.int32)
+        self.in_syn_idx = np.ascontiguousarray(in_order, dtype=np.int32)
+        (
+            self.in_grp_ptr,
+            self.in_grp_id,
+            self.in_grp_start,
+            self.in_grp_end,
+        ) = self._build_group_runs(self.in_row_ptr, self.in_syn_idx, self.syn_group, self.n_neurons)
         self._refresh_ptr_cache()
+
+    def build_group_array(self, values: Optional[Dict[str, float]], default: float = 1.0) -> np.ndarray:
+        """Pre-compile a per-group float32 array for zero-overhead repeated run() calls."""
+        arr = np.full(self.n_groups, default, dtype=np.float32)
+        if values:
+            groups_get = self.groups.get
+            for name, val in values.items():
+                grp = groups_get(name)
+                if grp is not None:
+                    arr[grp.group_id] = float(val)
+        return np.ascontiguousarray(arr, dtype=np.float32)
 
     def _ensure_out_scratch(self, max_spikes: int) -> None:
         cap = max(8000, int(max_spikes))
@@ -639,6 +715,10 @@ class EventDrivenSpikingNetwork:
             self.theta_adapt_inc.ctypes.data_as(_C_F32_P),
             self.tau_trace_pre.ctypes.data_as(_C_F32_P),
             self.tau_trace_post.ctypes.data_as(_C_F32_P),
+            self.inv_tau_m.ctypes.data_as(_C_F64_P),
+            self.inv_tau_theta.ctypes.data_as(_C_F64_P),
+            self.inv_tau_trace_pre.ctypes.data_as(_C_F64_P),
+            self.inv_tau_trace_post.ctypes.data_as(_C_F64_P),
             self.v.ctypes.data_as(_C_F32_P),
             self.theta.ctypes.data_as(_C_F32_P),
             self.t_last.ctypes.data_as(_C_F64_P),
@@ -657,41 +737,62 @@ class EventDrivenSpikingNetwork:
             self.syn_w_max.ctypes.data_as(_C_F32_P),
             self.out_row_ptr.ctypes.data_as(_C_I32_P),
             self.out_syn_idx.ctypes.data_as(_C_I32_P),
+            self.out_grp_ptr.ctypes.data_as(_C_I32_P),
+            self.out_grp_id.ctypes.data_as(_C_I32_P),
+            self.out_grp_start.ctypes.data_as(_C_I32_P),
+            self.out_grp_end.ctypes.data_as(_C_I32_P),
             self.in_row_ptr.ctypes.data_as(_C_I32_P),
             self.in_syn_idx.ctypes.data_as(_C_I32_P),
+            self.in_grp_ptr.ctypes.data_as(_C_I32_P),
+            self.in_grp_id.ctypes.data_as(_C_I32_P),
+            self.in_grp_start.ctypes.data_as(_C_I32_P),
+            self.in_grp_end.ctypes.data_as(_C_I32_P),
             self.group_sym.ctypes.data_as(_C_U8_P),
         )
 
     def _build_group_arrays(
         self,
-        group_lr: Optional[Dict[str, float]],
-        group_mod: Optional[Dict[str, float]],
-        group_tx_gain: Optional[Dict[str, float]] = None,
+        group_lr: Optional[Dict[str, float] | np.ndarray],
+        group_mod: Optional[Dict[str, float] | np.ndarray],
+        group_tx_gain: Optional[Dict[str, float] | np.ndarray] = None,
     ) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
         self._ensure_group_scratch()
         lr_arr = self._lr_arr
         mod_arr = self._mod_arr
         tx_arr = self._tx_arr
         assert lr_arr is not None and mod_arr is not None and tx_arr is not None
-        lr_arr.fill(0.0)
-        mod_arr.fill(1.0)
-        tx_arr.fill(1.0)
         groups_get = self.groups.get
-        if group_lr:
-            for name, val in group_lr.items():
-                grp = groups_get(name)
-                if grp is not None:
-                    lr_arr[grp.group_id] = float(val)
-        if group_mod:
-            for name, val in group_mod.items():
-                grp = groups_get(name)
-                if grp is not None:
-                    mod_arr[grp.group_id] = float(val)
-        if group_tx_gain:
-            for name, val in group_tx_gain.items():
-                grp = groups_get(name)
-                if grp is not None:
-                    tx_arr[grp.group_id] = float(val)
+
+        if isinstance(group_lr, np.ndarray):
+            lr_arr = group_lr
+        else:
+            lr_arr.fill(0.0)
+            if group_lr:
+                for name, val in group_lr.items():
+                    grp = groups_get(name)
+                    if grp is not None:
+                        lr_arr[grp.group_id] = float(val)
+
+        if isinstance(group_mod, np.ndarray):
+            mod_arr = group_mod
+        else:
+            mod_arr.fill(1.0)
+            if group_mod:
+                for name, val in group_mod.items():
+                    grp = groups_get(name)
+                    if grp is not None:
+                        mod_arr[grp.group_id] = float(val)
+
+        if isinstance(group_tx_gain, np.ndarray):
+            tx_arr = group_tx_gain
+        else:
+            tx_arr.fill(1.0)
+            if group_tx_gain:
+                for name, val in group_tx_gain.items():
+                    grp = groups_get(name)
+                    if grp is not None:
+                        tx_arr[grp.group_id] = float(val)
+
         return lr_arr, mod_arr, tx_arr
 
     def run(
@@ -704,14 +805,15 @@ class EventDrivenSpikingNetwork:
         max_spikes: int = 8000,
         reset_state: bool = True,
         enable_learning: bool = False,
-        group_lr: Optional[Dict[str, float]] = None,
-        group_mod: Optional[Dict[str, float]] = None,
-        group_tx_gain: Optional[Dict[str, float]] = None,
+        group_lr: Optional[Dict[str, float] | np.ndarray] = None,
+        group_mod: Optional[Dict[str, float] | np.ndarray] = None,
+        group_tx_gain: Optional[Dict[str, float] | np.ndarray] = None,
         a_plus: float = 1.0,
         a_minus: float = 0.55,
         ltd_inactive: float = 0.14,
         min_spike_dt_epsilon: float = 1e-4,
         backend: str = "cpp",
+        reuse_edge_cache: bool = False,
     ) -> SimulationResult:
         """
         Execute a continuous-time, strictly one-spike-at-a-time simulation.
@@ -731,9 +833,9 @@ class EventDrivenSpikingNetwork:
         """
         assert self.compiled, "Must call compile() before run()"
 
-        ext_t = np.ascontiguousarray(ext_times, dtype=np.float64)
-        ext_n = np.ascontiguousarray(ext_neurons, dtype=np.int32)
-        ext_c = np.ascontiguousarray(ext_currents, dtype=np.float32)
+        ext_t = ext_times if (ext_times.dtype == np.float64 and ext_times.flags.c_contiguous) else np.ascontiguousarray(ext_times, dtype=np.float64)
+        ext_n = ext_neurons if (ext_neurons.dtype == np.int32 and ext_neurons.flags.c_contiguous) else np.ascontiguousarray(ext_neurons, dtype=np.int32)
+        ext_c = ext_currents if (ext_currents.dtype == np.float32 and ext_currents.flags.c_contiguous) else np.ascontiguousarray(ext_currents, dtype=np.float32)
         assert len(ext_t) == len(ext_n) == len(ext_c)
 
         lr_arr, mod_arr, tx_arr = self._build_group_arrays(group_lr, group_mod, group_tx_gain)
@@ -775,9 +877,13 @@ class EventDrivenSpikingNetwork:
         out_ptrs = self._out_ptrs
         assert ptrs is not None and g_ptrs is not None and out_ptrs is not None
 
+        lr_p = g_ptrs[0] if lr_arr is self._lr_arr else lr_arr.ctypes.data_as(_C_F32_P)
+        mod_p = g_ptrs[1] if mod_arr is self._mod_arr else mod_arr.ctypes.data_as(_C_F32_P)
+        tx_p = g_ptrs[2] if tx_arr is self._tx_arr else tx_arr.ctypes.data_as(_C_F32_P)
+
         rc = self._lib.run_event_driven_sim(
             self.n_neurons, self.n_synapses, self.n_groups,
-            *ptrs[:31],
+            *ptrs[:43],
             len(ext_t),
             ext_t.ctypes.data_as(_C_F64_P),
             ext_n.ctypes.data_as(_C_I32_P),
@@ -785,7 +891,8 @@ class EventDrivenSpikingNetwork:
             float(t_max), int(max_spikes),
             1 if reset_state else 0,
             1 if enable_learning else 0,
-            g_ptrs[0], g_ptrs[1], g_ptrs[2], ptrs[31],
+            1 if reuse_edge_cache else 0,
+            lr_p, mod_p, tx_p, ptrs[43],
             float(a_plus), float(a_minus), float(ltd_inactive),
             float(min_spike_dt_epsilon),
             *out_ptrs,
@@ -1039,9 +1146,9 @@ class EventDrivenSpikingNetwork:
                 self.is_inhibitory.ctypes.data_as(_C_U8_P),
                 self.is_lesioned.ctypes.data_as(_C_U8_P),
                 self.spike_count.ctypes.data_as(_C_I32_P),
-                self.in_row_ptr.ctypes.data_as(_C_I32_P),
-                self.in_syn_idx.ctypes.data_as(_C_I32_P),
-                self.syn_group.ctypes.data_as(_C_I32_P),
+                self.syn_post.ctypes.data_as(_C_I32_P),
+                self.group_start_syn.ctypes.data_as(_C_I32_P),
+                self.group_count.ctypes.data_as(_C_I32_P),
                 self.syn_w_min.ctypes.data_as(_C_F32_P),
                 self.syn_w_max.ctypes.data_as(_C_F32_P),
                 self.syn_weight.ctypes.data_as(_C_F32_P),
@@ -1109,8 +1216,9 @@ class EventDrivenSpikingNetwork:
                 arr[self.groups[name].group_id] = 1
         if self._lib is not None:
             self._lib.apply_sleep_downscaling(
-                self.n_synapses,
-                self.syn_group.ctypes.data_as(_C_I32_P),
+                self.n_groups,
+                self.group_start_syn.ctypes.data_as(_C_I32_P),
+                self.group_count.ctypes.data_as(_C_I32_P),
                 arr.ctypes.data_as(_C_U8_P),
                 self.syn_w_min.ctypes.data_as(_C_F32_P),
                 self.syn_w_max.ctypes.data_as(_C_F32_P),
@@ -1136,10 +1244,11 @@ class EventDrivenSpikingNetwork:
                 arr[self.groups[name].group_id] = float(val)
         if self._lib is not None:
             self._lib.apply_calcium_covariance_ltd(
-                self.n_synapses,
+                self.n_groups,
+                self.group_start_syn.ctypes.data_as(_C_I32_P),
+                self.group_count.ctypes.data_as(_C_I32_P),
                 self.syn_pre.ctypes.data_as(_C_I32_P),
                 self.syn_post.ctypes.data_as(_C_I32_P),
-                self.syn_group.ctypes.data_as(_C_I32_P),
                 self.syn_w_min.ctypes.data_as(_C_F32_P),
                 self.syn_w_max.ctypes.data_as(_C_F32_P),
                 self.syn_weight.ctypes.data_as(_C_F32_P),

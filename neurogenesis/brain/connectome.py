@@ -264,6 +264,15 @@ class NeuroGenesisBrain:
 
         # Build connectome
         self.net = self._build_connectome(seed)
+        self._vis_off = self.net.populations["vis_in"].start_idx
+        self._touch_off = self.net.populations["touch_in"].start_idx
+        self._taste_off = self.net.populations["taste_in"].start_idx
+        self._sound_off = self.net.populations["sound_in"].start_idx
+        self._noun_off = self.net.populations["noun_in"].start_idx
+        self._attr_off = self.net.populations["attr_in"].start_idx
+        self._encoding_tx_arr = self.net.build_group_array(self._encoding_tx_gains(()), default=1.0)
+        self._solo_lang_bursts = np.array((1.5, 4.9, 8.3, 24.0, 27.4, 30.8), dtype=np.float64)
+        self._multi_lang_bursts = np.array((10.0, 14.0, 38.0, 42.0), dtype=np.float64)
 
     @property
     def all_known_words(self) -> Dict[str, Tuple[str, int]]:
@@ -463,12 +472,13 @@ class NeuroGenesisBrain:
         c_parts: List[np.ndarray] = []
         active_mods: List[str] = []
         rng = self.rng if use_jitter else None
+        single_pre_sorted = True
 
         if image is not None:
             active_mods.append("vision")
             vis_act = self.vis_encoder.encode(image)
             t, n, c = encode_to_asynchronous_spikes(
-                vis_act, self.net.populations["vis_in"].start_idx,
+                vis_act, self._vis_off,
                 t_start=0.5, latency_span=13.5, n_volleys=n_volleys, volley_period=28.0,
                 threshold=0.14, spike_current=1.65, rng=rng,
             )
@@ -478,7 +488,7 @@ class NeuroGenesisBrain:
             active_mods.append("touch")
             touch_act = self.touch_encoder.encode(touch)
             t, n, c = encode_to_asynchronous_spikes(
-                touch_act, self.net.populations["touch_in"].start_idx,
+                touch_act, self._touch_off,
                 t_start=0.8, latency_span=13.0, n_volleys=n_volleys, volley_period=28.0,
                 threshold=0.18, spike_current=1.65, rng=rng,
             )
@@ -488,7 +498,7 @@ class NeuroGenesisBrain:
             active_mods.append("taste")
             taste_act = self.taste_encoder.encode(taste)
             t, n, c = encode_to_asynchronous_spikes(
-                taste_act, self.net.populations["taste_in"].start_idx,
+                taste_act, self._taste_off,
                 t_start=1.1, latency_span=13.0, n_volleys=n_volleys, volley_period=28.0,
                 threshold=0.18, spike_current=1.65, rng=rng,
             )
@@ -498,7 +508,7 @@ class NeuroGenesisBrain:
             active_mods.append("sound")
             sound_act = self.sound_encoder.encode(sound)
             t, n, c = encode_to_asynchronous_spikes(
-                sound_act, self.net.populations["sound_in"].start_idx,
+                sound_act, self._sound_off,
                 t_start=0.7, latency_span=13.0, n_volleys=n_volleys, volley_period=28.0,
                 threshold=0.18, spike_current=1.65, rng=rng,
             )
@@ -507,39 +517,56 @@ class NeuroGenesisBrain:
         if words:
             noun_hits: List[int] = []
             attr_hits: List[int] = []
+            noun_map = self.noun_word_to_slot
+            attr_map = self.attr_word_to_slot
             for w in words:
                 key = w.strip().lower()
-                if key in self.noun_word_to_slot:
-                    s = self.noun_word_to_slot[key]
+                s = noun_map.get(key)
+                if s is not None:
                     if s not in noun_hits:
                         noun_hits.append(s)
-                elif key in self.attr_word_to_slot:
-                    s = self.attr_word_to_slot[key]
-                    if s not in attr_hits:
+                else:
+                    s = attr_map.get(key)
+                    if s is not None and s not in attr_hits:
                         attr_hits.append(s)
             if noun_hits or attr_hits:
                 active_mods.append("language")
-                noun_off = self.net.populations["noun_in"].start_idx
-                attr_off = self.net.populations["attr_in"].start_idx
                 solo_language = (len(active_mods) == 1)
-                # Spoken words evoke a crisp 3-spike syllabic burst in retrieval so even a single
-                # noun reliably crosses cortical imagery thresholds (2.1+ membrane depolarization).
-                burst_starts = (1.5, 4.9, 8.3, 24.0, 27.4, 30.8) if solo_language else (10.0, 14.0, 38.0, 42.0)
-                wt, wn, wc = [], [], []
-                for bi, bt in enumerate(burst_starts):
-                    for si, slot in enumerate(noun_hits):
-                        jitter = float(rng.uniform(-0.08, 0.08)) if rng is not None else 0.0
-                        wt.append(max(0.1, bt + si * 0.37 + bi * 0.05 + jitter))
-                        wn.append(noun_off + slot)
-                        wc.append(1.85)
-                    for si, slot in enumerate(attr_hits):
-                        jitter = float(rng.uniform(-0.08, 0.08)) if rng is not None else 0.0
-                        wt.append(max(0.1, bt + 0.21 + si * 0.39 + bi * 0.06 + jitter))
-                        wn.append(attr_off + slot)
-                        wc.append(1.85)
-                t_parts.append(np.array(wt, dtype=np.float64))
-                n_parts.append(np.array(wn, dtype=np.int32))
-                c_parts.append(np.array(wc, dtype=np.float32))
+                bursts = self._solo_lang_bursts if solo_language else self._multi_lang_bursts
+                nb = bursts.shape[0]
+                bi_arr = np.arange(nb, dtype=np.float64)
+                wt_parts: List[np.ndarray] = []
+                wn_parts: List[np.ndarray] = []
+                if noun_hits:
+                    n_arr = np.array(noun_hits, dtype=np.int32)
+                    si_arr = np.arange(n_arr.shape[0], dtype=np.float64)
+                    t_mat = bursts[:, None] + si_arr[None, :] * 0.37 + bi_arr[:, None] * 0.05
+                    t_flat = t_mat.reshape(-1)
+                    if rng is not None:
+                        t_flat = t_flat + rng.uniform(-0.08, 0.08, size=t_flat.shape[0])
+                    wt_parts.append(np.maximum(0.1, t_flat))
+                    wn_parts.append(np.tile(self._noun_off + n_arr, nb))
+                if attr_hits:
+                    a_arr = np.array(attr_hits, dtype=np.int32)
+                    si_arr = np.arange(a_arr.shape[0], dtype=np.float64)
+                    t_mat = bursts[:, None] + 0.21 + si_arr[None, :] * 0.39 + bi_arr[:, None] * 0.06
+                    t_flat = t_mat.reshape(-1)
+                    if rng is not None:
+                        t_flat = t_flat + rng.uniform(-0.08, 0.08, size=t_flat.shape[0])
+                    wt_parts.append(np.maximum(0.1, t_flat))
+                    wn_parts.append(np.tile(self._attr_off + a_arr, nb))
+                if len(wt_parts) == 1:
+                    wt_arr = wt_parts[0]
+                    wn_arr = wn_parts[0]
+                    single_pre_sorted = (len(noun_hits) + len(attr_hits) == 1)
+                else:
+                    wt_arr = np.concatenate(wt_parts)
+                    wn_arr = np.concatenate(wn_parts)
+                    single_pre_sorted = False
+                wc_arr = np.full(wt_arr.shape[0], 1.85, dtype=np.float32)
+                t_parts.append(wt_arr)
+                n_parts.append(wn_arr)
+                c_parts.append(wc_arr)
 
         if not t_parts:
             return (
@@ -548,6 +575,13 @@ class NeuroGenesisBrain:
                 np.empty(0, dtype=np.float32),
                 active_mods,
             )
+
+        if len(t_parts) == 1:
+            t_all, n_all, c_all = t_parts[0], n_parts[0], c_parts[0]
+            if single_pre_sorted:
+                return t_all, n_all, c_all, active_mods
+            order = np.argsort(t_all, kind="stable")
+            return t_all[order], n_all[order], c_all[order], active_mods
 
         t_all = np.concatenate(t_parts)
         n_all = np.concatenate(n_parts)
@@ -570,20 +604,24 @@ class NeuroGenesisBrain:
         lr: float = 0.16,
     ) -> None:
         """Update local Hebbian predictive-coding feedback projections for firing cortical neurons."""
+        lr_f = np.float32(lr)
+        half_f = np.float32(0.5)
+        cap_f = np.float32(0.75)
+
         def update_bank(pop_name: str, target: Optional[np.ndarray], bank: np.ndarray, counts: np.ndarray) -> None:
             if target is None:
                 return
             act = self.net.get_population_activity(result, pop_name, latency_weight=0.25)
             nz = np.nonzero(act > 0.0)[0]
-            if len(nz) == 0:
+            if nz.size == 0:
                 return
-            max_a = float(act[nz].max()) + 1e-6
-            for k in nz:
-                w_act = float(act[k]) / max_a
-                counts[k] += w_act
-                step = max(lr * w_act, w_act / (counts[k] + 0.5))
-                step = min(step, 0.75)
-                bank[k] += step * (target - bank[k])
+            w_act = act[nz] * np.float32(1.0 / (float(act[nz].max()) + 1e-6))
+            counts[nz] += w_act
+            step = np.minimum(np.maximum(lr_f * w_act, w_act / (counts[nz] + half_f)), cap_f)
+            if bank.ndim == 4:
+                bank[nz] += step[:, None, None, None] * (target[None, :, :, :] - bank[nz])
+            else:
+                bank[nz] += step[:, None] * (target[None, :] - bank[nz])
 
         update_bank("V_IT", image, self.gen_vis, self.gen_vis_count)
         update_bank("S1_TOUCH", touch, self.gen_touch, self.gen_touch_count)
@@ -720,7 +758,7 @@ class NeuroGenesisBrain:
             self.net.is_lesioned[self.net.populations["MAC_HUB"].slice] = 1
 
         group_mod = {k: float(neuromod_gain) for k in tracts}
-        tx_gains = self._encoding_tx_gains(active_list)
+        tx_gains = self._encoding_tx_arr
 
         primary_homeo = {1: ("V_IT",), 2: ("S1_TOUCH",), 3: ("GC_TASTE",), 4: ("A1_SOUND",)}.get(stage_id, ())
         ltd_val = 0.42 if stage_id <= 2 else (0.30 if stage_id <= 4 else 0.24)

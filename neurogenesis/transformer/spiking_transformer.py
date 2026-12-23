@@ -39,6 +39,7 @@ and zero global backpropagation.
 from __future__ import annotations
 
 import json
+import math
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
@@ -63,6 +64,10 @@ from neurogenesis.world.sensory_world import (
     CONCEPT_SPECS,
     EmbodiedWorld,
 )
+
+
+def _clip01(x: float) -> float:
+    return 0.0 if x < 0.0 else (1.0 if x > 1.0 else x)
 
 
 MAX_WM_SLOTS = 4
@@ -145,6 +150,7 @@ for _a_i, _b_i in _OPPONENT_PAIRS:
     _OPP_MAP[_a_i] = _b_i
     _OPP_MAP[_b_i] = _a_i
 _Q_POP_MAP: Dict[str, str] = {"visual": "Q_VIS", "tactile": "Q_TOUCH", "taste": "Q_TASTE", "acoustic": "Q_SOUND"}
+_BORDER_BUF_28D = np.empty((96, 3), dtype=np.float32)
 
 
 def _extract_grounded_28d_from_brain_trace(
@@ -160,206 +166,232 @@ def _extract_grounded_28d_from_brain_trace(
     and LANG_ATTR). Zero dictionary lookups of ground-truth ConceptSpec!
     """
     vec = np.zeros(N_ATTRS, dtype=np.float32)
+    attr_to_i = _ATTR_TO_IDX
 
     # 1. Grounded LANG_ATTR spikes (from Stage 5 dual-stream language)
-    attr_score_map = {w: float(s) for w, s in trace.predicted_attributes}
-    for i, w in enumerate(ATTRIBUTE_WORDS):
-        if w in attr_score_map:
-            vec[i] = max(vec[i], min(1.0, 0.15 + 0.80 * attr_score_map[w]))
+    for w, s in trace.predicted_attributes:
+        idx = attr_to_i.get(w)
+        if idx is not None:
+            v_a = 0.15 + 0.80 * float(s)
+            if v_a > 1.0:
+                v_a = 1.0
+            if v_a > vec[idx]:
+                vec[idx] = v_a
 
     if sensory_grounded:
         # 2. Direct Visual Cortex V1/V4 pixel-level color & brightness decoding (V_IT -> 8 visual dims)
-        if trace.imagined_image is not None:
-            img = trace.imagined_image
-            bg = np.median(
-                np.concatenate([img[0, :], img[-1, :], img[:, 0], img[:, -1]], axis=0),
-                axis=0,
-            )
-            fg = np.linalg.norm(img - bg[None, None, :], axis=-1) > 0.08
-            ys_fg, xs_fg = np.where(fg)
-            pix = img[fg] if np.any(fg) else img.reshape(-1, 3)
-            if len(pix) > 0:
-                r, g, bl = pix[:, 0], pix[:, 1], pix[:, 2]
-                mx = pix.max(axis=1)
-                mn = pix.min(axis=1)
+        img = trace.imagined_image
+        if img is not None:
+            bb = _BORDER_BUF_28D
+            bb[:24] = img[0]
+            bb[24:48] = img[23]
+            bb[48:72] = img[:, 0]
+            bb[72:96] = img[:, 23]
+            bb_p = np.partition(bb, (47, 48), axis=0)
+            bg_r = np.float32(0.5) * (bb_p[47, 0] + bb_p[48, 0])
+            bg_g = np.float32(0.5) * (bb_p[47, 1] + bb_p[48, 1])
+            bg_b = np.float32(0.5) * (bb_p[47, 2] + bb_p[48, 2])
+            dr = img[:, :, 0] - bg_r
+            dg = img[:, :, 1] - bg_g
+            db = img[:, :, 2] - bg_b
+            fg = (dr * dr + dg * dg + db * db) > np.float32(0.08 * 0.08)
+            ys_fg, xs_fg = np.nonzero(fg)
+            n_fg = ys_fg.size
+            pix = img[fg] if n_fg > 0 else img.reshape(-1, 3)
+            n_pix = pix.shape[0]
+            if n_pix > 0:
+                inv_n = 1.0 / n_pix
+                r = pix[:, 0]
+                g = pix[:, 1]
+                bl = pix[:, 2]
+                mx = np.maximum(np.maximum(r, g), bl)
+                mn = np.minimum(np.minimum(r, g), bl)
                 sat = mx - mn
 
                 def _top_mean(arr: np.ndarray, frac: float = 0.30) -> float:
-                    k = max(1, int(len(arr) * frac))
-                    return 0.40 * float(arr.mean()) + 0.60 * float(np.sort(arr)[-k:].mean())
+                    k = max(1, int(n_pix * frac))
+                    m_all = float(arr.sum()) * inv_n
+                    if k >= n_pix:
+                        return m_all
+                    part = np.partition(arr, n_pix - k)[n_pix - k:]
+                    return 0.40 * m_all + 0.60 * (float(part.sum()) / k)
 
                 # Vivid crimson/red pixels (separates red from dark brown & pink)
                 red_arr = np.clip(
-                    (r - np.maximum(g, bl)) * 3.2
-                    * np.clip((r - 1.22 * g) * 4.0 + 0.12, 0.0, 1.0)
-                    * np.clip((mx - 0.24) * 2.5, 0.0, 1.0),
+                    (r - np.maximum(g, bl)) * np.float32(3.2)
+                    * np.clip((r - np.float32(1.22) * g) * np.float32(4.0) + np.float32(0.12), 0.0, 1.0)
+                    * np.clip((mx - np.float32(0.24)) * np.float32(2.5), 0.0, 1.0),
                     0.0, 1.0,
                 )
                 red_s = _top_mean(red_arr, 0.25)
 
                 # Yellow pixels (high R & G, low B, R ~ G)
                 yel_arr = np.clip(
-                    (np.minimum(r, g) - bl) * 3.4
-                    * np.clip(mx * 1.8, 0.0, 1.0)
-                    * np.clip(1.0 - np.abs(r - g) * 2.6, 0.0, 1.0),
+                    (np.minimum(r, g) - bl) * np.float32(3.4)
+                    * np.clip(mx * np.float32(1.8), 0.0, 1.0)
+                    * np.clip(np.float32(1.0) - np.abs(r - g) * np.float32(2.6), 0.0, 1.0),
                     0.0, 1.0,
                 )
                 yel_s = _top_mean(yel_arr, 0.30)
 
                 # Green pixels (suppress tiny <15% leafy crown accents vs main body green)
-                grn_arr = np.clip((g - np.maximum(r, bl)) * 3.8, 0.0, 1.0)
-                grn_s = 0.65 * float(grn_arr.mean()) + 0.35 * _top_mean(grn_arr, 0.28)
+                grn_arr = np.clip((g - np.maximum(r, bl)) * np.float32(3.8), 0.0, 1.0)
+                grn_s = 0.65 * (float(grn_arr.sum()) * inv_n) + 0.35 * _top_mean(grn_arr, 0.28)
 
                 # Blue pixels (require genuine chromatic saturation so white highlights stay white)
                 blu_arr = np.clip(
-                    (bl - np.maximum(r, g)) * 4.8 * np.clip((sat - 0.06) * 8.0, 0.0, 1.0),
+                    (bl - np.maximum(r, g)) * np.float32(4.8) * np.clip((sat - np.float32(0.06)) * np.float32(8.0), 0.0, 1.0),
                     0.0, 1.0,
                 )
                 blu_s = _top_mean(blu_arr, 0.30)
 
                 # Warm medium-dark brown pixels (suppressed when vivid crimson/gold dominates)
                 brn_arr = np.clip(
-                    (r - bl) * 3.4
-                    * np.clip(1.0 - np.abs(g - 0.62 * r) * 2.6, 0.0, 1.0)
-                    * np.clip((0.64 - mx) * 3.0, 0.0, 1.0),
+                    (r - bl) * np.float32(3.4)
+                    * np.clip(np.float32(1.0) - np.abs(g - np.float32(0.62) * r) * np.float32(2.6), 0.0, 1.0)
+                    * np.clip((np.float32(0.64) - mx) * np.float32(3.0), 0.0, 1.0),
                     0.0, 1.0,
                 )
-                brn_s = 0.65 * float(brn_arr.mean()) + 0.35 * _top_mean(brn_arr, 0.35)
+                brn_s = 0.65 * (float(brn_arr.sum()) * inv_n) + 0.35 * _top_mean(brn_arr, 0.35)
 
                 # Bright neutral white pixels
                 wht_arr = np.clip(
-                    (mn - 0.14) * 2.8 * np.clip(1.0 - sat * 4.0, 0.0, 1.0),
+                    (mn - np.float32(0.14)) * np.float32(2.8) * np.clip(np.float32(1.0) - sat * np.float32(4.0), 0.0, 1.0),
                     0.0, 1.0,
                 )
                 wht_s = _top_mean(wht_arr, 0.30)
 
-                p90 = float(np.percentile(mx, 90))
+                # Fast 90th percentile via partition
+                pos90 = 0.90 * (n_pix - 1)
+                i_lo = int(pos90)
+                i_hi = min(n_pix - 1, i_lo + 1)
+                frac90 = pos90 - i_lo
+                if i_lo == i_hi:
+                    p90 = float(np.partition(mx, i_lo)[i_lo])
+                else:
+                    mp = np.partition(mx, (i_lo, i_hi))
+                    p90 = float(mp[i_lo]) + frac90 * (float(mp[i_hi]) - float(mp[i_lo]))
+
                 if red_s >= 0.50 or yel_s >= 0.55 or p90 >= 0.66:
                     brn_s *= 0.25
 
-                bright_raw = 0.35 * float(mx.mean()) + 0.65 * p90
-                bright_s = float(np.clip((bright_raw - 0.52) * 1.8, 0.0, 1.0))
+                bright_raw = 0.35 * (float(mx.sum()) * inv_n) + 0.65 * p90
+                bright_s = _clip01((bright_raw - 0.52) * 1.8)
 
                 round_v = float(vec[7])
-                if len(ys_fg) > 10:
-                    cy_fg, cx_fg = float(ys_fg.mean()), float(xs_fg.mean())
-                    h_fg = int(ys_fg.max() - ys_fg.min() + 1)
+                if n_fg > 10:
+                    cy_fg = float(ys_fg.sum()) / n_fg
+                    cx_fg = float(xs_fg.sum()) / n_fg
+                    h_fg = int(ys_fg[-1] - ys_fg[0] + 1)
                     w_fg = int(xs_fg.max() - xs_fg.min() + 1)
                     asp_fg = min(h_fg, w_fg) / max(h_fg, w_fg)
-                    pad_fg = np.pad(fg, 1, constant_values=False)
-                    er_fg = fg & pad_fg[:-2, 1:-1] & pad_fg[2:, 1:-1] & pad_fg[1:-1, :-2] & pad_fg[1:-1, 2:]
-                    bys, bxs = np.where(fg & ~er_fg)
-                    if len(bys) > 4:
+                    er_fg = np.zeros_like(fg)
+                    er_fg[1:-1, 1:-1] = fg[1:-1, 1:-1] & fg[:-2, 1:-1] & fg[2:, 1:-1] & fg[1:-1, :-2] & fg[1:-1, 2:]
+                    bys, bxs = np.nonzero(fg & (~er_fg))
+                    n_bd = bys.size
+                    if n_bd > 4:
                         rs_bd = np.sqrt((bys - cy_fg) ** 2 + (bxs - cx_fg) ** 2)
-                        rcov = float(rs_bd.std() / (rs_bd.mean() + 1e-6))
+                        rm = float(rs_bd.sum()) / n_bd
+                        rd = rs_bd - rm
+                        rstd = math.sqrt(float(np.dot(rd, rd)) / n_bd)
+                        rcov = rstd / (rm + 1e-6)
                         if rcov > 0.105 or asp_fg < 0.84:
                             round_v *= 0.25
 
-                vis_dec = [red_s, yel_s, grn_s, blu_s, brn_s, wht_s, bright_s, round_v]
+                vis_dec = (red_s, yel_s, grn_s, blu_s, brn_s, wht_s)
                 for k in range(6):
-                    # V_IT pixel evidence leads; LANG_ATTR reinforces only when visually plausible
-                    if vis_dec[k] >= 0.20:
-                        vec[k] = float(np.clip(max(vis_dec[k], 0.72 * vis_dec[k] + 0.28 * vec[k]), 0.0, 1.0))
+                    vd = vis_dec[k]
+                    vk = float(vec[k])
+                    if vd >= 0.20:
+                        m = 0.72 * vd + 0.28 * vk
+                        vec[k] = _clip01(vd if vd >= m else m)
                     else:
-                        vec[k] = float(np.clip(0.80 * vis_dec[k] + 0.20 * vec[k], 0.0, 1.0))
-                vec[6] = float(np.clip(0.60 * bright_s + 0.40 * vec[6], 0.0, 1.0))
-                vec[7] = float(np.clip(round_v, 0.0, 1.0))
+                        vec[k] = _clip01(0.80 * vd + 0.20 * vk)
+                vec[6] = _clip01(0.60 * bright_s + 0.40 * float(vec[6]))
+                vec[7] = _clip01(round_v)
 
         # 3. Direct Somatosensory Cortex decoding (S1_TOUCH -> 9 tactile dims)
-        if trace.imagined_touch is not None:
-            t = trace.imagined_touch
-            tact_dec = {
-                8: float(t[0]),          # hot
-                9: float(1.0 - t[0]),    # cold
-                10: float(1.0 - t[1]),   # soft
-                11: float(t[1]),         # hard
-                12: float(np.clip(0.5 + 2.6 * (0.311 - t[2]), 0.0, 1.0)),  # smooth
-                13: float(t[2]),         # rough
-                14: float(t[5]),         # sharp
-                15: float(t[3]),         # wet
-                16: float(1.0 - t[3]),   # dry
-            }
-            for idx, val in tact_dec.items():
-                vec[idx] = float(np.clip(0.84 * val + 0.16 * vec[idx], 0.0, 1.0))
+        t = trace.imagined_touch
+        if t is not None:
+            t0 = float(t[0]); t1 = float(t[1]); t2 = float(t[2]); t3 = float(t[3]); t5 = float(t[5])
+            vec[8] = _clip01(0.84 * t0 + 0.16 * float(vec[8]))
+            vec[9] = _clip01(0.84 * (1.0 - t0) + 0.16 * float(vec[9]))
+            vec[10] = _clip01(0.84 * (1.0 - t1) + 0.16 * float(vec[10]))
+            vec[11] = _clip01(0.84 * t1 + 0.16 * float(vec[11]))
+            vec[12] = _clip01(0.84 * _clip01(0.5 + 2.6 * (0.311 - t2)) + 0.16 * float(vec[12]))
+            vec[13] = _clip01(0.84 * t2 + 0.16 * float(vec[13]))
+            vec[14] = _clip01(0.84 * t5 + 0.16 * float(vec[14]))
+            vec[15] = _clip01(0.84 * t3 + 0.16 * float(vec[15]))
+            vec[16] = _clip01(0.84 * (1.0 - t3) + 0.16 * float(vec[16]))
 
         # 4. Direct Gustatory Cortex decoding (GC_TASTE -> 8 taste/valence dims)
-        if trace.imagined_taste is not None:
-            g = trace.imagined_taste
-            sharp_v = float(trace.imagined_touch[5]) if trace.imagined_touch is not None else 0.0
-            hot_v = float(trace.imagined_touch[0]) if trace.imagined_touch is not None else 0.0
-            haz_est = float(
-                np.clip(
-                    max(
-                        (1.0 - g[9]) if (g[9] < 0.14 and g[3] >= 0.45) else 0.0,
-                        sharp_v if (sharp_v >= 0.62 and g[9] < 0.35) else 0.0,
-                        hot_v if (hot_v >= 0.72 and g[9] < 0.35) else 0.0,
-                    ),
-                    0.0,
-                    1.0,
+        g_t = trace.imagined_taste
+        if g_t is not None:
+            g0 = float(g_t[0]); g1 = float(g_t[1]); g2 = float(g_t[2]); g3 = float(g_t[3])
+            g4 = float(g_t[4]); g5 = float(g_t[5]); g7 = float(g_t[7]); g9 = float(g_t[9])
+            sharp_v = float(t[5]) if t is not None else 0.0
+            hot_v = float(t[0]) if t is not None else 0.0
+            haz_est = _clip01(
+                max(
+                    (1.0 - g9) if (g9 < 0.14 and g3 >= 0.45) else 0.0,
+                    sharp_v if (sharp_v >= 0.62 and g9 < 0.35) else 0.0,
+                    hot_v if (hot_v >= 0.72 and g9 < 0.35) else 0.0,
                 )
             )
-            taste_dec = {
-                17: float(g[0]),                   # sweet
-                18: float(g[1]),                   # sour
-                19: float(g[2]),                   # salty
-                20: float(g[3]),                   # bitter
-                21: float(g[5]),                   # spicy
-                22: float(max(g[4], 0.28 * g[7])), # savory (umami-driven, avoid roasted-aroma leakage)
-                23: float(g[9]),                   # edible
-                24: float(max(haz_est, 0.85 * vec[24] if haz_est > 0.2 or vec[24] > 0.85 else 0.0)),
-            }
-            for idx, val in taste_dec.items():
-                if idx == 24:
-                    vec[idx] = float(np.clip(val, 0.0, 1.0))
-                else:
-                    vec[idx] = float(np.clip(0.82 * val + 0.18 * vec[idx], 0.0, 1.0))
+            vec[17] = _clip01(0.82 * g0 + 0.18 * float(vec[17]))
+            vec[18] = _clip01(0.82 * g1 + 0.18 * float(vec[18]))
+            vec[19] = _clip01(0.82 * g2 + 0.18 * float(vec[19]))
+            vec[20] = _clip01(0.82 * g3 + 0.18 * float(vec[20]))
+            vec[21] = _clip01(0.82 * g5 + 0.18 * float(vec[21]))
+            sav = g4 if g4 >= 0.28 * g7 else 0.28 * g7
+            vec[22] = _clip01(0.82 * sav + 0.18 * float(vec[22]))
+            vec[23] = _clip01(0.82 * g9 + 0.18 * float(vec[23]))
+            v24 = float(vec[24])
+            vec[24] = _clip01(max(haz_est, 0.85 * v24 if (haz_est > 0.2 or v24 > 0.85) else 0.0))
 
         # 5. Direct Auditory Cortex decoding (A1_SOUND -> 3 acoustic dims)
-        if trace.imagined_sound is not None:
-            a = trace.imagined_sound
-            # Center cortical loudness around physical 0.555 threshold to separate splash/liquid from loud impact
-            loud_c = float(np.clip(0.5 + (a[0] - 0.555) * 1.45, 0.0, 1.0))
-            sound_dec = {
-                25: loud_c,               # loud
-                26: float(1.0 - loud_c),  # quiet
-                27: float(a[2]),          # crunchy
-            }
-            for idx, val in sound_dec.items():
-                vec[idx] = float(np.clip(0.84 * val + 0.16 * vec[idx], 0.0, 1.0))
+        a_s = trace.imagined_sound
+        if a_s is not None:
+            loud_c = _clip01(0.5 + (float(a_s[0]) - 0.555) * 1.45)
+            vec[25] = _clip01(0.84 * loud_c + 0.16 * float(vec[25]))
+            vec[26] = _clip01(0.84 * (1.0 - loud_c) + 0.16 * float(vec[26]))
+            vec[27] = _clip01(0.84 * float(a_s[2]) + 0.16 * float(vec[27]))
 
         # 5b. Cortical divisive gain restoration:
         #   - Bipolar opponent axes preserve strict p + (1-p) = 1.0 complementarity around 0.5
         #   - Unipolar sparse channels ONLY amplify genuine above-baseline activations (never resting noise!)
         if baseline_mean is not None and baseline_std is not None:
             for a_i, b_i in ((8, 9), (10, 11), (15, 16), (25, 26)):
-                p = float(np.clip(0.5 + 0.5 * (vec[a_i] - vec[b_i]), 0.0, 1.0))
-                stretched = float(0.5 + 0.5 * np.tanh(2.1 * (p - 0.5)))
-                vec[a_i] = np.float32(stretched)
-                vec[b_i] = np.float32(1.0 - stretched)
+                p = _clip01(0.5 + 0.5 * (float(vec[a_i]) - float(vec[b_i])))
+                stretched = 0.5 + 0.5 * math.tanh(2.1 * (p - 0.5))
+                vec[a_i] = stretched
+                vec[b_i] = 1.0 - stretched
 
             for k in (14, 17, 18, 19, 20, 21, 22, 23, 24, 27):
                 raw_v = float(vec[k])
                 mu = float(baseline_mean[k])
-                sd = max(float(baseline_std[k]), 0.08)
+                sd = float(baseline_std[k])
+                if sd < 0.08:
+                    sd = 0.08
                 z_k = (raw_v - mu) / sd
                 if z_k > 0.30 and raw_v > 0.22:
-                    gained = 1.0 / (1.0 + np.exp(-1.15 * z_k))
-                    vec[k] = np.float32(np.clip(0.35 * raw_v + 0.65 * gained, 0.0, 1.0))
+                    gained = 1.0 / (1.0 + math.exp(-1.15 * z_k))
+                    vec[k] = _clip01(0.35 * raw_v + 0.65 * gained)
                 elif raw_v <= mu:
-                    vec[k] = np.float32(np.clip(raw_v * 0.78, 0.0, 1.0))
+                    vec[k] = _clip01(raw_v * 0.78)
 
     # 6. Explicit adjective cue mentioned right next to entity in prompt + opponent-channel inhibition
-    attr_to_i = {w: i for i, w in enumerate(ATTRIBUTE_WORDS)}
-    opp_map = {}
-    for a_i, b_i in _OPPONENT_PAIRS:
-        opp_map[a_i] = b_i
-        opp_map[b_i] = a_i
-    for ea in explicit_attrs:
-        if ea in attr_to_i:
-            idx = attr_to_i[ea]
-            vec[idx] = float(min(1.0, max(vec[idx], 0.80) + 0.15))
-            if idx in opp_map:
-                vec[opp_map[idx]] = float(min(vec[opp_map[idx]], 0.12))
+    if explicit_attrs:
+        opp_map = _OPP_MAP
+        for ea in explicit_attrs:
+            idx = attr_to_i.get(ea)
+            if idx is not None:
+                v_cur = float(vec[idx])
+                v_new = (v_cur if v_cur > 0.80 else 0.80) + 0.15
+                vec[idx] = 1.0 if v_new > 1.0 else v_new
+                opp_idx = opp_map.get(idx)
+                if opp_idx is not None and vec[opp_idx] > 0.12:
+                    vec[opp_idx] = 0.12
 
     return vec
 
@@ -405,11 +437,46 @@ class SpikingCorticalTransformer:
         self.sensory_baseline_mean: Optional[np.ndarray] = None
         self.sensory_baseline_std: Optional[np.ndarray] = None
 
+        # Precomputed recall buffers & efference-gated tx_gain array for fast sensory recall
+        self._recall_ext_t = np.array((1.50, 4.95, 8.40, 24.15, 27.60, 31.05), dtype=np.float64)
+        self._recall_ext_c = np.full(6, 1.85, dtype=np.float32)
+        self._recall_ext_n = np.empty(6, dtype=np.int32)
+        self._recall_tx_arr: Optional[np.ndarray] = None
+        self._recall_tx_groups: int = -1
+        self._recall_cache: Dict[str, Tuple[BrainPerception, np.ndarray]] = {}
+        self._recall_cache_version: Tuple[Any, ...] = ()
+
         # Build the multi-column Spiking Transformer cortex
         self.cortex = EventDrivenSpikingNetwork(seed=seed + 500)
         self._build_transformer_cortex()
         if self.sensory_first_grounded and len(self.sensory_brain.noun_word_to_slot) >= 4:
             self._calibrate_sensory_gain()
+
+    def _sensory_state_version(self) -> Tuple[Any, ...]:
+        br = self.sensory_brain
+        return (
+            br.total_experiences,
+            br.sleep_cycles_completed,
+            br.current_stage,
+            len(br.episodic_buffer),
+            id(br.net),
+            int(br.net.is_lesioned.sum()),
+            self.sensory_first_grounded,
+            self.sensory_baseline_mean is not None,
+        )
+
+    def _get_recall_tx_arr(self, word: str) -> np.ndarray:
+        br = self.sensory_brain
+        if self._recall_tx_arr is None or self._recall_tx_groups != br.net.n_groups:
+            tx_gains = br._retrieval_tx_gains(["language"], words=[word])
+            for gname in br.net.group_order:
+                if gname.startswith("LANG_ATTR->"):
+                    tx_gains[gname] = 0.0
+                elif gname.endswith("->MAC_HUB") and not gname.startswith("LANG_"):
+                    tx_gains[gname] = 0.0
+            self._recall_tx_arr = br.net.build_group_array(tx_gains, default=1.0)
+            self._recall_tx_groups = br.net.n_groups
+        return self._recall_tx_arr
 
     def _calibrate_sensory_gain(self) -> None:
         """
@@ -435,84 +502,124 @@ class SpikingCorticalTransformer:
         sensory->MAC_HUB cross-talk echo loops so recalled sensory maps stay crisp.
         """
         br = self.sensory_brain
-        ext_t, ext_n, ext_c, active_mods = br.build_external_spikes(
-            words=[word], n_volleys=3, use_jitter=False,
-        )
-        prev_lesion = br.net.is_lesioned.copy()
-        if br.current_stage == 1:
-            for p in ("S1_TOUCH", "GC_TASTE", "A1_SOUND", "MAC_HUB", "LANG_NOUN", "LANG_ATTR"):
-                br.net.is_lesioned[br.net.populations[p].slice] = 1
-        elif br.current_stage == 2:
-            for p in ("GC_TASTE", "A1_SOUND", "LANG_NOUN", "LANG_ATTR"):
-                br.net.is_lesioned[br.net.populations[p].slice] = 1
-        elif br.current_stage == 3:
-            for p in ("A1_SOUND", "LANG_NOUN", "LANG_ATTR"):
-                br.net.is_lesioned[br.net.populations[p].slice] = 1
-        elif br.current_stage == 4:
-            for p in ("LANG_NOUN", "LANG_ATTR"):
-                br.net.is_lesioned[br.net.populations[p].slice] = 1
+        slot = br.noun_word_to_slot.get(word)
+        if slot is not None:
+            ext_t = self._recall_ext_t
+            ext_n = self._recall_ext_n
+            ext_n.fill(br._noun_off + slot)
+            ext_c = self._recall_ext_c
+            active_mods = ["language"]
+            tx_arg: Any = self._get_recall_tx_arr(word)
+        else:
+            ext_t, ext_n, ext_c, active_mods = br.build_external_spikes(
+                words=[word], n_volleys=3, use_jitter=False,
+            )
+            tx_gains = br._retrieval_tx_gains(active_mods, words=[word])
+            for gname in br.net.group_order:
+                if gname.startswith("LANG_ATTR->"):
+                    tx_gains[gname] = 0.0
+                elif gname.endswith("->MAC_HUB") and not gname.startswith("LANG_"):
+                    tx_gains[gname] = 0.0
+            tx_arg = tx_gains
 
-        tx_gains = br._retrieval_tx_gains(active_mods, words=[word])
-        for gname in br.net.group_order:
-            if gname.startswith("LANG_ATTR->"):
-                tx_gains[gname] = 0.0
-            elif gname.endswith("->MAC_HUB") and not gname.startswith("LANG_"):
-                tx_gains[gname] = 0.0
-
-        try:
+        stage = br.current_stage
+        if stage in (1, 2, 3, 4):
+            prev_lesion = br.net.is_lesioned.copy()
+            if stage == 1:
+                for p in ("S1_TOUCH", "GC_TASTE", "A1_SOUND", "MAC_HUB", "LANG_NOUN", "LANG_ATTR"):
+                    br.net.is_lesioned[br.net.populations[p].slice] = 1
+            elif stage == 2:
+                for p in ("GC_TASTE", "A1_SOUND", "LANG_NOUN", "LANG_ATTR"):
+                    br.net.is_lesioned[br.net.populations[p].slice] = 1
+            elif stage == 3:
+                for p in ("A1_SOUND", "LANG_NOUN", "LANG_ATTR"):
+                    br.net.is_lesioned[br.net.populations[p].slice] = 1
+            else:
+                for p in ("LANG_NOUN", "LANG_ATTR"):
+                    br.net.is_lesioned[br.net.populations[p].slice] = 1
+            try:
+                sim = br.net.run(
+                    ext_t, ext_n, ext_c,
+                    t_max=48.0,
+                    max_spikes=7000,
+                    reset_state=True,
+                    enable_learning=False,
+                    group_tx_gain=tx_arg,
+                    backend="cpp" if self.use_cpp else "python",
+                )
+            finally:
+                br.net.is_lesioned[:] = prev_lesion
+        else:
             sim = br.net.run(
                 ext_t, ext_n, ext_c,
                 t_max=48.0,
                 max_spikes=7000,
                 reset_state=True,
                 enable_learning=False,
-                group_tx_gain=tx_gains,
+                group_tx_gain=tx_arg,
                 backend="cpp" if self.use_cpp else "python",
             )
-        finally:
-            br.net.is_lesioned[:] = prev_lesion
 
-        cortical_pops = ("V_IT", "S1_TOUCH", "GC_TASTE", "A1_SOUND", "MAC_HUB", "LANG_NOUN", "LANG_ATTR")
-        activities = {p: br.net.get_population_activity(sim, p, latency_weight=0.40) for p in cortical_pops}
+        get_act = br.net.get_population_activity
+        v_act = get_act(sim, "V_IT", latency_weight=0.40)
+        s1_act = get_act(sim, "S1_TOUCH", latency_weight=0.40)
+        gc_act = get_act(sim, "GC_TASTE", latency_weight=0.40)
+        a1_act = get_act(sim, "A1_SOUND", latency_weight=0.40)
+        noun_act = get_act(sim, "LANG_NOUN", latency_weight=0.40)
+        attr_act = get_act(sim, "LANG_ATTR", latency_weight=0.40)
+        activities = {
+            "V_IT": v_act,
+            "S1_TOUCH": s1_act,
+            "GC_TASTE": gc_act,
+            "A1_SOUND": a1_act,
+            "MAC_HUB": get_act(sim, "MAC_HUB", latency_weight=0.40),
+            "LANG_NOUN": noun_act,
+            "LANG_ATTR": attr_act,
+        }
 
         def decode_bank(act: np.ndarray, bank: np.ndarray, counts: np.ndarray) -> Optional[np.ndarray]:
-            valid = (act > 0.0) & (counts > 0.0)
-            if not np.any(valid):
+            idx = np.nonzero((act > 0.0) & (counts > 0.0))[0]
+            if idx.size == 0:
                 return None
-            weights = np.power(act[valid], 1.45)
-            weights = weights / (weights.sum() + 1e-8)
+            weights = np.power(act[idx], 1.45)
+            weights *= np.float32(1.0 / (float(weights.sum()) + 1e-8))
             if bank.ndim == 4:
-                return np.clip(np.tensordot(weights, bank[valid], axes=(0, 0)), 0.0, 1.0).astype(np.float32)
-            return np.clip(weights @ bank[valid], 0.0, 1.0).astype(np.float32)
+                flat = bank[idx].reshape(idx.size, 1728)
+                return np.clip((weights @ flat).reshape(24, 24, 3), 0.0, 1.0).astype(np.float32)
+            return np.clip(weights @ bank[idx], 0.0, 1.0).astype(np.float32)
 
-        imagined_image = decode_bank(activities["V_IT"], br.gen_vis, br.gen_vis_count)
-        imagined_touch = decode_bank(activities["S1_TOUCH"], br.gen_touch, br.gen_touch_count)
-        imagined_taste = decode_bank(activities["GC_TASTE"], br.gen_taste, br.gen_taste_count)
-        imagined_sound = decode_bank(activities["A1_SOUND"], br.gen_sound, br.gen_sound_count)
+        imagined_image = decode_bank(v_act, br.gen_vis, br.gen_vis_count)
+        imagined_touch = decode_bank(s1_act, br.gen_touch, br.gen_touch_count)
+        imagined_taste = decode_bank(gc_act, br.gen_taste, br.gen_taste_count)
+        imagined_sound = decode_bank(a1_act, br.gen_sound, br.gen_sound_count)
 
-        noun_act = activities["LANG_NOUN"]
         noun_scores: List[Tuple[str, float]] = []
-        for s, w in enumerate(br.noun_slot_to_word):
-            if w is not None and noun_act[s] > 0.0:
-                noun_scores.append((w, float(noun_act[s])))
-        noun_scores.sort(key=lambda x: x[1], reverse=True)
-        if noun_scores:
-            tot_n = sum(v for _, v in noun_scores) + 1e-8
-            noun_scores = [(w, float(v / tot_n)) for w, v in noun_scores[:6]]
+        nz_n = np.nonzero(noun_act > 0.0)[0]
+        if nz_n.size > 0:
+            n_words = br.noun_slot_to_word
+            for s in nz_n:
+                w = n_words[int(s)]
+                if w is not None:
+                    noun_scores.append((w, float(noun_act[s])))
+            noun_scores.sort(key=lambda x: x[1], reverse=True)
+            if noun_scores:
+                tot_n = sum(v for _, v in noun_scores) + 1e-8
+                noun_scores = [(w, v / tot_n) for w, v in noun_scores[:6]]
 
-        attr_act = activities["LANG_ATTR"]
         attr_scores: List[Tuple[str, float]] = []
-        for s, w in enumerate(br.attr_slot_to_word):
-            if attr_act[s] > 0.0:
-                attr_scores.append((w, float(attr_act[s])))
-        attr_scores.sort(key=lambda x: x[1], reverse=True)
-        if attr_scores:
-            max_a = attr_scores[0][1] + 1e-8
-            attr_scores = [(w, float(v / max_a)) for w, v in attr_scores[:10]]
+        nz_a = np.nonzero(attr_act > 0.0)[0]
+        if nz_a.size > 0:
+            a_words = br.attr_slot_to_word
+            for s in nz_a:
+                attr_scores.append((a_words[int(s)], float(attr_act[s])))
+            attr_scores.sort(key=lambda x: x[1], reverse=True)
+            if attr_scores:
+                max_a = attr_scores[0][1] + 1e-8
+                attr_scores = [(w, v / max_a) for w, v in attr_scores[:10]]
 
         return BrainPerception(
             sim=sim,
-            stage_id=br.current_stage,
+            stage_id=stage,
             input_modalities=active_mods,
             imagined_image=imagined_image,
             imagined_touch=imagined_touch,
@@ -821,6 +928,11 @@ class SpikingCorticalTransformer:
         }
         self._g_tx_attn: Dict[str, float] = {lm_g: 0.0 for lm_g in lm_keep}
         self._g_tx_gen: Dict[str, float] = {gn: (1.0 if gn in lm_keep else 0.0) for gn in net.groups}
+        self._g_tx_attn_arr: np.ndarray = net.build_group_array(self._g_tx_attn, default=1.0)
+        self._g_tx_gen_arr: np.ndarray = net.build_group_array(self._g_tx_gen, default=1.0)
+        self._gen_ext_t = np.array((1.00, 1.08, 1.05, 2.40, 2.43, 2.46), dtype=np.float64)
+        self._gen_ext_c = np.full(6, 1.85, dtype=np.float32)
+        self._gen_ext_n = np.empty(6, dtype=np.int32)
 
     # -----------------------------------------------------------------------
     # Working-Memory Grounded Sensory Simulation + Contrast Normalization
@@ -834,12 +946,21 @@ class SpikingCorticalTransformer:
         explicit_attrs = explicit_attrs or {}
         raw_stimuli = raw_stimuli or {}
 
+        ver = self._sensory_state_version()
+        if ver != self._recall_cache_version:
+            self._recall_cache.clear()
+            self._recall_cache_version = ver
+
         slots: List[WorkingMemorySlotState] = []
         raw_profiles: List[np.ndarray] = []
+        noun_map = self.sensory_brain.noun_word_to_slot
+        attr_to_i = _ATTR_TO_IDX
+        opp_map = _OPP_MAP
 
         for s_idx, ent in enumerate(entities[:MAX_WM_SLOTS]):
             ent_key = ent.strip().lower()
             stim = raw_stimuli.get(s_idx)
+            ea_list = explicit_attrs.get(s_idx, ())
 
             if stim is not None:
                 trace = self.sensory_brain.perceive(
@@ -847,43 +968,74 @@ class SpikingCorticalTransformer:
                     touch=stim.get("touch"),
                     taste=stim.get("taste"),
                     sound=stim.get("sound"),
-                    words=[ent_key] if ent_key in self.sensory_brain.noun_word_to_slot else None,
+                    words=[ent_key] if ent_key in noun_map else None,
                 )
-            elif ent_key in self.sensory_brain.noun_word_to_slot:
-                trace = self._recall_concept_imagery(ent_key)
-                # Complementary Learning Systems (CLS): if this concept has a fresh hippocampal
-                # episodic trace in sensory_brain.episodic_buffer (e.g. from Stage-8 online teaching),
-                # hippocampal pattern completion sharpens neocortical top-down sensory recall!
-                ep_match = None
-                for ep_mem in reversed(self.sensory_brain.episodic_buffer):
-                    if ep_mem.get("concept") == ent_key or (ep_mem.get("words") and ep_mem["words"][0] == ent_key):
-                        ep_match = ep_mem
-                        break
-                if ep_match is not None and self.sensory_first_grounded:
-                    if ep_match.get("touch") is not None and trace.imagined_touch is not None:
-                        trace.imagined_touch = (0.35 * trace.imagined_touch + 0.65 * np.asarray(ep_match["touch"], dtype=np.float32)).astype(np.float32)
-                    if ep_match.get("taste") is not None and trace.imagined_taste is not None:
-                        trace.imagined_taste = (0.35 * trace.imagined_taste + 0.65 * np.asarray(ep_match["taste"], dtype=np.float32)).astype(np.float32)
-                    if ep_match.get("sound") is not None and trace.imagined_sound is not None:
-                        trace.imagined_sound = (0.35 * trace.imagined_sound + 0.65 * np.asarray(ep_match["sound"], dtype=np.float32)).astype(np.float32)
-                    if ep_match.get("image") is not None and trace.imagined_image is not None:
-                        trace.imagined_image = (0.35 * trace.imagined_image + 0.65 * np.asarray(ep_match["image"], dtype=np.float32)).astype(np.float32)
-            else:
-                trace = self.sensory_brain.perceive(words=explicit_attrs.get(s_idx, []))
+                prof = _extract_grounded_28d_from_brain_trace(
+                    trace,
+                    explicit_attrs=ea_list,
+                    sensory_grounded=self.sensory_first_grounded,
+                    baseline_mean=self.sensory_baseline_mean,
+                    baseline_std=self.sensory_baseline_std,
+                )
+            elif ent_key in noun_map:
+                cached = self._recall_cache.get(ent_key)
+                if cached is None:
+                    trace = self._recall_concept_imagery(ent_key)
+                    # Complementary Learning Systems (CLS): if this concept has a fresh hippocampal
+                    # episodic trace in sensory_brain.episodic_buffer (e.g. from Stage-8 online teaching),
+                    # hippocampal pattern completion sharpens neocortical top-down sensory recall!
+                    ep_match = None
+                    for ep_mem in reversed(self.sensory_brain.episodic_buffer):
+                        if ep_mem.get("concept") == ent_key or (ep_mem.get("words") and ep_mem["words"][0] == ent_key):
+                            ep_match = ep_mem
+                            break
+                    if ep_match is not None and self.sensory_first_grounded:
+                        if ep_match.get("touch") is not None and trace.imagined_touch is not None:
+                            trace.imagined_touch = (0.35 * trace.imagined_touch + 0.65 * np.asarray(ep_match["touch"], dtype=np.float32)).astype(np.float32)
+                        if ep_match.get("taste") is not None and trace.imagined_taste is not None:
+                            trace.imagined_taste = (0.35 * trace.imagined_taste + 0.65 * np.asarray(ep_match["taste"], dtype=np.float32)).astype(np.float32)
+                        if ep_match.get("sound") is not None and trace.imagined_sound is not None:
+                            trace.imagined_sound = (0.35 * trace.imagined_sound + 0.65 * np.asarray(ep_match["sound"], dtype=np.float32)).astype(np.float32)
+                        if ep_match.get("image") is not None and trace.imagined_image is not None:
+                            trace.imagined_image = (0.35 * trace.imagined_image + 0.65 * np.asarray(ep_match["image"], dtype=np.float32)).astype(np.float32)
+                    base_prof = _extract_grounded_28d_from_brain_trace(
+                        trace,
+                        explicit_attrs=(),
+                        sensory_grounded=self.sensory_first_grounded,
+                        baseline_mean=self.sensory_baseline_mean,
+                        baseline_std=self.sensory_baseline_std,
+                    )
+                    self._recall_cache[ent_key] = (trace, base_prof)
+                else:
+                    trace, base_prof = cached
 
-            noun_slot = self.sensory_brain.noun_word_to_slot.get(ent_key, -1)
+                prof = base_prof.copy()
+                if ea_list:
+                    for ea in ea_list:
+                        idx = attr_to_i.get(ea)
+                        if idx is not None:
+                            v_cur = float(prof[idx])
+                            v_new = (v_cur if v_cur > 0.80 else 0.80) + 0.15
+                            prof[idx] = 1.0 if v_new > 1.0 else v_new
+                            opp_idx = opp_map.get(idx)
+                            if opp_idx is not None and prof[opp_idx] > 0.12:
+                                prof[opp_idx] = 0.12
+            else:
+                trace = self.sensory_brain.perceive(words=ea_list)
+                prof = _extract_grounded_28d_from_brain_trace(
+                    trace,
+                    explicit_attrs=ea_list,
+                    sensory_grounded=self.sensory_first_grounded,
+                    baseline_mean=self.sensory_baseline_mean,
+                    baseline_std=self.sensory_baseline_std,
+                )
+
+            noun_slot = noun_map.get(ent_key, -1)
             if noun_slot < 0 and trace.predicted_nouns:
-                noun_slot = self.sensory_brain.noun_word_to_slot.get(trace.predicted_nouns[0][0], 0)
+                noun_slot = noun_map.get(trace.predicted_nouns[0][0], 0)
             if noun_slot < 0:
                 noun_slot = 0
 
-            prof = _extract_grounded_28d_from_brain_trace(
-                trace,
-                explicit_attrs=explicit_attrs.get(s_idx, ()),
-                sensory_grounded=self.sensory_first_grounded,
-                baseline_mean=self.sensory_baseline_mean,
-                baseline_std=self.sensory_baseline_std,
-            )
             raw_profiles.append(prof)
             slots.append(
                 WorkingMemorySlotState(
@@ -1353,7 +1505,7 @@ class SpikingCorticalTransformer:
             ext_currents=np.array(ext_c, dtype=np.float32),
             t_max=34.0,
             enable_learning=False,
-            group_tx_gain=self._g_tx_attn,
+            group_tx_gain=self._g_tx_attn_arr,
             backend=self.backend,
         )
 
@@ -1379,7 +1531,7 @@ class SpikingCorticalTransformer:
             fired = cnts > 0
             if np.any(fired):
                 earliest = float(fst[fired].min())
-                slot_scores[s_idx] = float(cnts.sum()) * (1.0 + 0.8 * np.exp(-earliest / 12.0))
+                slot_scores[s_idx] = float(cnts.sum()) * (1.0 + 0.8 * math.exp(-earliest / 12.0))
 
         if float(slot_scores.sum()) > 1e-8:
             slot_probs = (slot_scores / slot_scores.sum()).tolist()
@@ -1401,22 +1553,28 @@ class SpikingCorticalTransformer:
             attended_entity = mapped or wm_slots[attended_slot].entity_name
 
         # Decode Layer-2 Thought FFN attributes (top-2 non-opponent winners!)
-        opp_map: Dict[int, int] = {}
-        for a_o, b_o in _OPPONENT_PAIRS:
-            opp_map[a_o] = b_o
-            opp_map[b_o] = a_o
+        opp_map = _OPP_MAP
 
         ffn_pop = net.populations["THOUGHT_FFN"]
         ffn_cnt = sim_attn.spike_counts[ffn_pop.slice].reshape(N_ATTRS, 2).sum(axis=1)
         ffn_fst = sim_attn.first_spike_times[ffn_pop.slice].reshape(N_ATTRS, 2)
         ffn_scores = np.zeros(N_ATTRS, dtype=np.float64)
-        for a_i in range(N_ATTRS):
-            if ffn_cnt[a_i] > 0:
-                valid_t = ffn_fst[a_i][ffn_fst[a_i] >= 0]
-                t0 = float(valid_t.min()) if len(valid_t) else 30.0
-                ffn_scores[a_i] = float(ffn_cnt[a_i]) * (1.0 + 0.65 * np.exp(-t0 / 16.0)) * (
-                    0.45 + 0.55 * float(wm_slots[attended_slot].sensory_profile[a_i])
-                )
+        att_prof = wm_slots[attended_slot].sensory_profile
+        for a_i in np.nonzero(ffn_cnt > 0)[0]:
+            ai = int(a_i)
+            t0a = float(ffn_fst[ai, 0])
+            t0b = float(ffn_fst[ai, 1])
+            if t0a >= 0.0 and t0b >= 0.0:
+                t0 = t0a if t0a < t0b else t0b
+            elif t0a >= 0.0:
+                t0 = t0a
+            elif t0b >= 0.0:
+                t0 = t0b
+            else:
+                t0 = 30.0
+            ffn_scores[ai] = float(ffn_cnt[ai]) * (1.0 + 0.65 * math.exp(-t0 / 16.0)) * (
+                0.45 + 0.55 * float(att_prof[ai])
+            )
 
         top_a_idxs: List[int] = []
         if float(ffn_scores.sum()) > 1e-8:
@@ -1432,7 +1590,7 @@ class SpikingCorticalTransformer:
         else:
             mod_pop = net.populations["ACTION_MOD_GATE"]
             mod_mask = (sim_attn.spike_counts[mod_pop.slice] > 0).astype(np.float32)
-            comb = wm_slots[attended_slot].sensory_profile * (0.25 + 0.75 * mod_mask)
+            comb = att_prof * (0.25 + 0.75 * mod_mask)
             for idx_cand in np.argsort(comb)[::-1]:
                 ii = int(idx_cand)
                 if any(opp_map.get(prev_i) == ii for prev_i in top_a_idxs):
@@ -1464,13 +1622,13 @@ class SpikingCorticalTransformer:
             if other_a:
                 a2_i = other_a[0]
             else:
-                prof_att = wm_slots[attended_slot].sensory_profile.copy()
+                prof_att = att_prof.copy()
                 prof_att[haz_i] = -1.0
                 if opp_map.get(haz_i) is not None:
                     prof_att[opp_map[haz_i]] = -1.0
                 a2_i = int(np.argmax(prof_att))
 
-        g_tx_gen = self._g_tx_gen
+        g_tx_gen_arr = self._g_tx_gen_arr
         route_pop = net.populations["LM_ROUTE_CTRL"]
         route_names = ("SYNTAX_MODE", "ENTITY_SLOT", "ATTR1_SLOT", "ATTR2_SLOT")
 
@@ -1478,6 +1636,7 @@ class SpikingCorticalTransformer:
         attr_set = _ATTR_SET
         noun_cls_id = self.tok2id["<UNK>"]
         attr_cls_id = self.tok2id["<PAD>"]
+        eos_id = self.tok2id["<EOS>"]
 
         def _prev_ctx_id(tok_str: str) -> int:
             if tok_str in known_nouns_set:
@@ -1485,6 +1644,14 @@ class SpikingCorticalTransformer:
             if tok_str in attr_set:
                 return attr_cls_id
             return self.tok2id.get(tok_str, noun_cls_id)
+
+        gt_arr = self._gen_ext_t
+        gc_arr = self._gen_ext_c
+        gn_arr = self._gen_ext_n
+        gn_arr[0] = p_plan + plan_idx
+        gn_arr[3] = p_ent + attended_noun_slot
+        gn_arr[4] = p_a1 + a1_i
+        gn_arr[5] = p_a2 + a2_i
 
         prev_tok_str = "<BOS>"
         gen_toks: List[str] = []
@@ -1504,25 +1671,18 @@ class SpikingCorticalTransformer:
 
             # Feed ALL context & content-bridge signals continuously every step;
             # the learned spiking LM_ROUTE_CTRL + ENT/A1/A2_GATE NMDA circuit decides!
-            gt = [1.00, 1.08, 1.05, 2.40, 2.43, 2.46]
-            gn_ids = [
-                p_plan + plan_idx,
-                p_step + eff_step,
-                p_prev + prev_id,
-                p_ent + attended_noun_slot,
-                p_a1 + a1_i,
-                p_a2 + a2_i,
-            ]
-            gc = [1.85, 1.85, 1.85, 1.85, 1.85, 1.85]
+            gn_arr[1] = p_step + eff_step
+            gn_arr[2] = p_prev + prev_id
 
             sim_g = net.run(
-                ext_times=np.array(gt, dtype=np.float64),
-                ext_neurons=np.array(gn_ids, dtype=np.int32),
-                ext_currents=np.array(gc, dtype=np.float32),
+                ext_times=gt_arr,
+                ext_neurons=gn_arr,
+                ext_currents=gc_arr,
                 t_max=10.0,
                 enable_learning=False,
-                group_tx_gain=g_tx_gen,
+                group_tx_gain=g_tx_gen_arr,
                 backend=self.backend,
+                reuse_edge_cache=(step_k > 0),
             )
             total_gen_spikes += sim_g.total_spikes
             total_gen_sops += sim_g.synaptic_ops
@@ -1534,12 +1694,18 @@ class SpikingCorticalTransformer:
 
             lm_cnt = sim_g.spike_counts[lm_pop.slice]
             lm_fst = sim_g.first_spike_times[lm_pop.slice]
-            if int(lm_cnt.sum()) > 0:
-                lm_sc = np.where(lm_cnt > 0, lm_cnt * (1.0 + 0.8 * np.exp(-np.maximum(0.0, lm_fst) / 8.0)), -1.0)
-                next_id = int(np.argmax(lm_sc))
+            nz_lm = np.nonzero(lm_cnt > 0)[0]
+            if nz_lm.size > 0:
+                if nz_lm.size == 1:
+                    next_id = int(nz_lm[0])
+                else:
+                    c_nz = lm_cnt[nz_lm]
+                    f_nz = lm_fst[nz_lm]
+                    sc_nz = c_nz * (1.0 + 0.8 * np.exp(-np.maximum(0.0, f_nz) / 8.0))
+                    next_id = int(nz_lm[int(np.argmax(sc_nz))])
                 win_t = float(lm_fst[next_id])
             else:
-                next_id = self.tok2id["<EOS>"]
+                next_id = eos_id
                 win_t = -1.0
 
             next_tok = self.id2tok.get(next_id, "<EOS>")
@@ -1578,22 +1744,22 @@ class SpikingCorticalTransformer:
             region_counts[p.region] = region_counts.get(p.region, 0) + c
 
         n_ev = min(len(sim_attn.spike_times), 650)
-        ev_times = sim_attn.spike_times[:n_ev].tolist()
+        ev_times = np.round(sim_attn.spike_times[:n_ev], 4).tolist()
         ev_neurons = sim_attn.spike_neurons[:n_ev].tolist()
         ev_sources = sim_attn.spike_sources[:n_ev].tolist()
-        ev_v = sim_attn.spike_v[:n_ev].tolist()
-        ev_theta = sim_attn.spike_theta[:n_ev].tolist()
+        ev_v = np.round(sim_attn.spike_v[:n_ev].astype(np.float64), 3).tolist()
+        ev_theta = np.round(sim_attn.spike_theta[:n_ev].astype(np.float64), 3).tolist()
         events = [
             {
                 "idx": k,
-                "t": round(ev_times[k], 4),
+                "t": ev_times[k],
                 "n": ev_neurons[k],
                 "src": ev_sources[k],
                 "pop": pop_by_id[ev_neurons[k]][0],
                 "region": pop_by_id[ev_neurons[k]][1],
                 "inh": pop_by_id[ev_neurons[k]][2],
-                "v": round(ev_v[k], 3),
-                "th": round(ev_theta[k], 3),
+                "v": ev_v[k],
+                "th": ev_theta[k],
             }
             for k in range(n_ev)
         ]
@@ -1634,20 +1800,7 @@ class SpikingCorticalTransformer:
         )
 
     def _rebuild_cortex_csr(self) -> None:
-        net = self.cortex
-        out_order = np.argsort(net.syn_pre, kind="stable").astype(np.int32)
-        out_counts = np.bincount(net.syn_pre, minlength=net.n_neurons)
-        net.out_row_ptr = np.zeros(net.n_neurons + 1, dtype=np.int32)
-        net.out_row_ptr[1:] = np.cumsum(out_counts, dtype=np.int32)
-        net.out_syn_idx = np.ascontiguousarray(out_order, dtype=np.int32)
-
-        in_order = np.argsort(net.syn_post, kind="stable").astype(np.int32)
-        in_counts = np.bincount(net.syn_post, minlength=net.n_neurons)
-        net.in_row_ptr = np.zeros(net.n_neurons + 1, dtype=np.int32)
-        net.in_row_ptr[1:] = np.cumsum(in_counts, dtype=np.int32)
-        net.in_syn_idx = np.ascontiguousarray(in_order, dtype=np.int32)
-        if hasattr(net, "_refresh_ptr_cache"):
-            net._refresh_ptr_cache()
+        self.cortex.rebuild_csr()
 
     # -----------------------------------------------------------------------
     # Checkpoint Save & Load (Full Weights + Vocabulary + Sensory Brain!)
