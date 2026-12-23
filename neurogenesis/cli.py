@@ -208,6 +208,7 @@ def cmd_gpt_train(args: argparse.Namespace) -> int:
         seed=args.seed,
         reuse_sensory_checkpoint=not args.from_scratch,
         n_seq_epochs=args.epochs,
+        size=args.size,
         verbose=True,
     )
     print(json.dumps(out["summary"], indent=2))
@@ -335,6 +336,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_gt.add_argument("--seed", type=int, default=42)
     p_gt.add_argument("--epochs", type=int, default=2)
     p_gt.add_argument("--from-scratch", action="store_true", help="Retrain Stages 1-6 sensory brain instead of reusing checkpoint")
+    p_gt.add_argument("--size", type=int, default=1, help="How many times larger to grow the sensory brain")
     p_gt.set_defaults(func=cmd_gpt_train)
 
     p_gb = sub.add_parser("gpt-benchmark", help="Run 4-way NeuroGenesis-GPT vs CausalMiniGPT scientific benchmark")

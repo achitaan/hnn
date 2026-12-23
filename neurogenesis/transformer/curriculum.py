@@ -32,11 +32,15 @@ def pretrain_neurogenesis_gpt(
     seed: int = 42,
     reuse_sensory_checkpoint: bool = True,
     n_seq_epochs: int = 2,
+    size: int = 1,
     verbose: bool = True,
 ) -> Dict[str, Any]:
     """
     Train NeuroGenesis-GPT through Human Developmental Stages 1 -> 7 and save
     checkpoints (`gpt_stage_6.npz`, `gpt_stage_7.npz`, `gpt_latest.npz`).
+
+    `size` grows the sensory brain (see `NeuroGenesisBrain`). A reused sensory
+    checkpoint must have been trained at the same size.
     """
     ckpt_dir = Path(checkpoint_dir)
     ckpt_dir.mkdir(parents=True, exist_ok=True)
@@ -46,12 +50,19 @@ def pretrain_neurogenesis_gpt(
     stage6_sens = ckpt_dir / "stage_6.npz"
     if reuse_sensory_checkpoint and stage6_sens.exists():
         sensory_brain = NeuroGenesisBrain.load(stage6_sens)
+        if sensory_brain.size != size:
+            raise ValueError(
+                f"{stage6_sens} has size {sensory_brain.size}, not {size}; use another "
+                "checkpoint_dir or reuse_sensory_checkpoint=False"
+            )
         if verbose:
             print(f"[NeuroGenesis-GPT] Loaded pre-trained Stage 1-6 Sensory-First Foundation Brain ({stage6_sens})")
     else:
         if verbose:
             print("[NeuroGenesis-GPT] Running full Stages 1-6 Sensory-First Developmental Curriculum...")
-        sensory_brain, _ = train_developmental_curriculum(checkpoint_dir=ckpt_dir, seed=seed, verbose=verbose)
+        sensory_brain, _ = train_developmental_curriculum(
+            brain=NeuroGenesisBrain(seed=seed, size=size), checkpoint_dir=ckpt_dir, seed=seed, verbose=verbose
+        )
 
     datasets = build_reasoning_datasets(seed=seed)
     train_eps = datasets["train"]

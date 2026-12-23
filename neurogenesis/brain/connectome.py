@@ -219,7 +219,18 @@ class NeuroGenesisBrain:
 
     NOVEL_NOUN_OFFSET = 24
 
-    def __init__(self, seed: int = 42):
+    def __init__(self, seed: int = 42, size: int = 1):
+        """
+        `size` multiplies every sensory cortex and the hub. Each memory is then carried by
+        `size` times more neurons with proportionally weaker synapses, so the total drive
+        onto any neuron stays the same. (Adding neurons without that keeps memories as
+        coarse as before and makes naming from sight worse.)
+        """
+        if size < 1:
+            raise ValueError("size must be at least 1")
+        self.size = int(size)
+        for name in ("N_V_IT", "N_S1", "N_GC", "N_A1", "N_MAC"):
+            setattr(self, name, getattr(type(self), name) * self.size)
         self.seed = seed
         self.rng = np.random.default_rng(seed)
 
@@ -302,6 +313,18 @@ class NeuroGenesisBrain:
                 mat[chosen, j] = init_rng.uniform(active_range[0], active_range[1], size=len(chosen)).astype(np.float32)
             return mat
 
+        grown = {"V_IT", "S1_TOUCH", "GC_TASTE", "A1_SOUND", "MAC_HUB"}
+
+        def add_projection(name: str, pre: str, post: str, **kw: Any) -> None:
+            """Project from a grown population with synapses weakened in proportion to `size`."""
+            if self.size > 1 and pre in grown:
+                if kw.get("weights_matrix") is not None:
+                    kw["weights_matrix"] = kw["weights_matrix"] / self.size
+                if "w_init_range" in kw:
+                    kw["w_init_range"] = tuple(w / self.size for w in kw["w_init_range"])
+                kw["w_max"] = kw["w_max"] / self.size
+            net.add_projection(name, pre, post, **kw)
+
         # --- 1. Sensory Input Populations (304 neurons) ---
         net.add_population("vis_in", "retina", self.N_VIS_IN, is_input=True, tau_m=10.0, theta_base=1.0, tau_ref=3.0, theta_adapt_inc=0.0, heterogeneity=0.0)
         net.add_population("touch_in", "touch_in", self.N_TOUCH_IN, is_input=True, tau_m=10.0, theta_base=1.0, tau_ref=3.0, theta_adapt_inc=0.0, heterogeneity=0.0)
@@ -348,8 +371,8 @@ class NeuroGenesisBrain:
             i2e[:t1, :] = -0.35 / n1
             i2e[t1:t2, :] = -1.00 / n2
             i2e[t2:, :] = -3.20 / n3
-            net.add_projection(f"{exc_name}->{inh_name}", exc_name, inh_name, weights_matrix=e2i, w_min=0.0, w_max=1.0, delay_range=(0.06, 0.13))
-            net.add_projection(f"{inh_name}->{exc_name}", inh_name, exc_name, weights_matrix=i2e, w_min=-4.0, w_max=0.0, delay_range=(0.06, 0.13))
+            add_projection(f"{exc_name}->{inh_name}", exc_name, inh_name, weights_matrix=e2i, w_min=0.0, w_max=1.0, delay_range=(0.06, 0.13))
+            add_projection(f"{inh_name}->{exc_name}", inh_name, exc_name, weights_matrix=i2e, w_min=-4.0, w_max=0.0, delay_range=(0.06, 0.13))
 
         add_graded_ei("V_IT", "V_IT_inh", self.N_V_IT, 12, e_gain=0.28)
         add_graded_ei("S1_TOUCH", "S1_inh", self.N_S1, 8, e_gain=0.28)
@@ -358,58 +381,58 @@ class NeuroGenesisBrain:
         add_graded_ei("MAC_HUB", "MAC_inh", self.N_MAC, 16, e_gain=0.28)
 
         # Crisp 1-winner WTA among object nouns & gentle multi-label competition among attributes
-        net.add_projection("LANG_NOUN->LANG_noun_inh", "LANG_NOUN", "LANG_noun_inh", connectivity=1.0, w_init_range=(0.76, 0.80), w_min=0.0, w_max=1.0, delay_range=(0.05, 0.11))
-        net.add_projection("LANG_noun_inh->LANG_NOUN", "LANG_noun_inh", "LANG_NOUN", connectivity=1.0, w_init_range=(-0.62, -0.58), w_min=-1.2, w_max=0.0, delay_range=(0.05, 0.11))
+        add_projection("LANG_NOUN->LANG_noun_inh", "LANG_NOUN", "LANG_noun_inh", connectivity=1.0, w_init_range=(0.76, 0.80), w_min=0.0, w_max=1.0, delay_range=(0.05, 0.11))
+        add_projection("LANG_noun_inh->LANG_NOUN", "LANG_noun_inh", "LANG_NOUN", connectivity=1.0, w_init_range=(-0.62, -0.58), w_min=-1.2, w_max=0.0, delay_range=(0.05, 0.11))
 
-        net.add_projection("LANG_ATTR->LANG_attr_inh", "LANG_ATTR", "LANG_attr_inh", connectivity=1.0, w_init_range=(0.24, 0.28), w_min=0.0, w_max=1.0, delay_range=(0.12, 0.22))
-        net.add_projection("LANG_attr_inh->LANG_ATTR", "LANG_attr_inh", "LANG_ATTR", connectivity=1.0, w_init_range=(-0.18, -0.15), w_min=-1.0, w_max=0.0, delay_range=(0.12, 0.22))
+        add_projection("LANG_ATTR->LANG_attr_inh", "LANG_ATTR", "LANG_attr_inh", connectivity=1.0, w_init_range=(0.24, 0.28), w_min=0.0, w_max=1.0, delay_range=(0.12, 0.22))
+        add_projection("LANG_attr_inh->LANG_ATTR", "LANG_attr_inh", "LANG_ATTR", connectivity=1.0, w_init_range=(-0.18, -0.15), w_min=-1.0, w_max=0.0, delay_range=(0.12, 0.22))
 
         # --- 4. Feedforward Sensory Input -> Primary Cortical Maps (Calibrated Full-Feature Integration) ---
-        net.add_projection(
+        add_projection(
             "vis_in->V_IT", "vis_in", "V_IT",
             weights_matrix=silent_synapse_matrix(self.N_VIS_IN, self.N_V_IT, 0.35, (0.04, 0.12)),
             w_min=0.0, w_max=0.35, delay_range=(1.0, 2.2), symmetric_stdp=False, target_weight_sum=3.20,
         )
-        net.add_projection(
+        add_projection(
             "touch_in->S1_TOUCH", "touch_in", "S1_TOUCH",
             weights_matrix=silent_synapse_matrix(self.N_TOUCH_IN, self.N_S1, 0.35, (0.06, 0.18)),
             w_min=0.0, w_max=0.42, delay_range=(1.0, 2.2), symmetric_stdp=False, target_weight_sum=3.05,
         )
-        net.add_projection(
+        add_projection(
             "taste_in->GC_TASTE", "taste_in", "GC_TASTE",
             weights_matrix=silent_synapse_matrix(self.N_TASTE_IN, self.N_GC, 0.35, (0.06, 0.16)),
             w_min=0.0, w_max=0.40, delay_range=(1.0, 2.2), symmetric_stdp=False, target_weight_sum=3.15,
         )
-        net.add_projection(
+        add_projection(
             "sound_in->A1_SOUND", "sound_in", "A1_SOUND",
             weights_matrix=silent_synapse_matrix(self.N_SOUND_IN, self.N_A1, 0.40, (0.08, 0.22)),
             w_min=0.0, w_max=0.48, delay_range=(1.0, 2.2), symmetric_stdp=False, target_weight_sum=2.95,
         )
-        net.add_projection("noun_in->LANG_NOUN", "noun_in", "LANG_NOUN", one_to_one=True, w_init_range=(3.80, 3.85), w_min=0.0, w_max=4.0, delay_range=(0.7, 1.1), symmetric_stdp=False, target_weight_sum=0.0)
-        net.add_projection("attr_in->LANG_ATTR", "attr_in", "LANG_ATTR", one_to_one=True, w_init_range=(2.60, 2.65), w_min=0.0, w_max=3.0, delay_range=(0.7, 1.1), symmetric_stdp=False, target_weight_sum=0.0)
+        add_projection("noun_in->LANG_NOUN", "noun_in", "LANG_NOUN", one_to_one=True, w_init_range=(3.80, 3.85), w_min=0.0, w_max=4.0, delay_range=(0.7, 1.1), symmetric_stdp=False, target_weight_sum=0.0)
+        add_projection("attr_in->LANG_ATTR", "attr_in", "LANG_ATTR", one_to_one=True, w_init_range=(2.60, 2.65), w_min=0.0, w_max=3.0, delay_range=(0.7, 1.1), symmetric_stdp=False, target_weight_sum=0.0)
 
         # --- 5. Long-Range Myelinated Hub-and-Spoke Tracts (Exact Turrigiano on Vis/Touch->MAC!) ---
-        net.add_projection(
+        add_projection(
             "V_IT->MAC_HUB", "V_IT", "MAC_HUB",
             weights_matrix=silent_synapse_matrix(self.N_V_IT, self.N_MAC, 0.22, (0.06, 0.14), silent_val=0.001),
             w_min=0.0, w_max=0.90, delay_range=(2.0, 3.4), symmetric_stdp=True, target_weight_sum=5.4,
         )
-        net.add_projection(
+        add_projection(
             "S1_TOUCH->MAC_HUB", "S1_TOUCH", "MAC_HUB",
             weights_matrix=silent_synapse_matrix(self.N_S1, self.N_MAC, 0.24, (0.07, 0.16), silent_val=0.001),
             w_min=0.0, w_max=0.85, delay_range=(2.0, 3.4), symmetric_stdp=True, target_weight_sum=4.4,
         )
-        net.add_projection("GC_TASTE->MAC_HUB", "GC_TASTE", "MAC_HUB", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.80, delay_range=(2.0, 3.4), symmetric_stdp=True, target_weight_sum=-5.0)
-        net.add_projection("A1_SOUND->MAC_HUB", "A1_SOUND", "MAC_HUB", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.80, delay_range=(2.0, 3.4), symmetric_stdp=True, target_weight_sum=-5.0)
+        add_projection("GC_TASTE->MAC_HUB", "GC_TASTE", "MAC_HUB", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.80, delay_range=(2.0, 3.4), symmetric_stdp=True, target_weight_sum=-5.0)
+        add_projection("A1_SOUND->MAC_HUB", "A1_SOUND", "MAC_HUB", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.80, delay_range=(2.0, 3.4), symmetric_stdp=True, target_weight_sum=-5.0)
 
         # MAC_HUB -> Sensory (top-down predictive mental imagery!)
-        net.add_projection("MAC_HUB->V_IT", "MAC_HUB", "V_IT", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.82, delay_range=(2.2, 3.8), symmetric_stdp=True, target_weight_sum=-6.0)
-        net.add_projection("MAC_HUB->S1_TOUCH", "MAC_HUB", "S1_TOUCH", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.82, delay_range=(2.2, 3.8), symmetric_stdp=True, target_weight_sum=-6.0)
-        net.add_projection("MAC_HUB->GC_TASTE", "MAC_HUB", "GC_TASTE", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.82, delay_range=(2.2, 3.8), symmetric_stdp=True, target_weight_sum=-6.0)
-        net.add_projection("MAC_HUB->A1_SOUND", "MAC_HUB", "A1_SOUND", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.84, delay_range=(2.2, 3.8), symmetric_stdp=True, target_weight_sum=-6.0)
+        add_projection("MAC_HUB->V_IT", "MAC_HUB", "V_IT", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.82, delay_range=(2.2, 3.8), symmetric_stdp=True, target_weight_sum=-6.0)
+        add_projection("MAC_HUB->S1_TOUCH", "MAC_HUB", "S1_TOUCH", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.82, delay_range=(2.2, 3.8), symmetric_stdp=True, target_weight_sum=-6.0)
+        add_projection("MAC_HUB->GC_TASTE", "MAC_HUB", "GC_TASTE", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.82, delay_range=(2.2, 3.8), symmetric_stdp=True, target_weight_sum=-6.0)
+        add_projection("MAC_HUB->A1_SOUND", "MAC_HUB", "A1_SOUND", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.84, delay_range=(2.2, 3.8), symmetric_stdp=True, target_weight_sum=-6.0)
 
         # Intra-MAC Hippocampal CA3 Auto-Associative Pattern Completion
-        net.add_projection("MAC_HUB->MAC_HUB", "MAC_HUB", "MAC_HUB", connectivity=0.45, allow_self=False, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.28, delay_range=(1.8, 3.0), symmetric_stdp=True, target_weight_sum=-2.5)
+        add_projection("MAC_HUB->MAC_HUB", "MAC_HUB", "MAC_HUB", connectivity=0.45, allow_self=False, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.28, delay_range=(1.8, 3.0), symmetric_stdp=True, target_weight_sum=-2.5)
 
         # Direct Cortico-Cortical Cross-Modal Shortcuts
         for pre_p, post_p in (
@@ -419,23 +442,23 @@ class NeuroGenesisBrain:
             ("V_IT", "A1_SOUND"), ("A1_SOUND", "V_IT"),
             ("S1_TOUCH", "A1_SOUND"), ("A1_SOUND", "S1_TOUCH"),
         ):
-            net.add_projection(f"{pre_p}->{post_p}", pre_p, post_p, connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.52, delay_range=(2.4, 4.0), symmetric_stdp=True, target_weight_sum=-4.5)
+            add_projection(f"{pre_p}->{post_p}", pre_p, post_p, connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.52, delay_range=(2.4, 4.0), symmetric_stdp=True, target_weight_sum=-4.5)
 
         # --- 6. Dual-Stream Language Grounding Pathways (Normalized Per-Tract Budgets!) ---
-        net.add_projection("MAC_HUB->LANG_NOUN", "MAC_HUB", "LANG_NOUN", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.62, delay_range=(2.2, 3.6), symmetric_stdp=True, target_weight_sum=-2.65)
-        net.add_projection("LANG_NOUN->MAC_HUB", "LANG_NOUN", "MAC_HUB", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=1.18, delay_range=(2.2, 3.6), symmetric_stdp=True, target_weight_sum=-5.5)
+        add_projection("MAC_HUB->LANG_NOUN", "MAC_HUB", "LANG_NOUN", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.62, delay_range=(2.2, 3.6), symmetric_stdp=True, target_weight_sum=-2.65)
+        add_projection("LANG_NOUN->MAC_HUB", "LANG_NOUN", "MAC_HUB", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=1.18, delay_range=(2.2, 3.6), symmetric_stdp=True, target_weight_sum=-5.5)
 
         sens_caps = {"V_IT": -2.85, "S1_TOUCH": -1.70, "GC_TASTE": -1.70, "A1_SOUND": -1.40}
         for sens_p in ("V_IT", "S1_TOUCH", "GC_TASTE", "A1_SOUND"):
-            net.add_projection(f"{sens_p}->LANG_NOUN", sens_p, "LANG_NOUN", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.62, delay_range=(2.4, 3.8), symmetric_stdp=True, target_weight_sum=sens_caps[sens_p])
-            net.add_projection(f"LANG_NOUN->{sens_p}", "LANG_NOUN", sens_p, connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=1.12, delay_range=(2.4, 3.8), symmetric_stdp=True, target_weight_sum=-5.0)
+            add_projection(f"{sens_p}->LANG_NOUN", sens_p, "LANG_NOUN", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.62, delay_range=(2.4, 3.8), symmetric_stdp=True, target_weight_sum=sens_caps[sens_p])
+            add_projection(f"LANG_NOUN->{sens_p}", "LANG_NOUN", sens_p, connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=1.12, delay_range=(2.4, 3.8), symmetric_stdp=True, target_weight_sum=-5.0)
 
-        net.add_projection("MAC_HUB->LANG_ATTR", "MAC_HUB", "LANG_ATTR", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.42, delay_range=(2.3, 3.8), symmetric_stdp=True, target_weight_sum=-5.0)
-        net.add_projection("LANG_ATTR->MAC_HUB", "LANG_ATTR", "MAC_HUB", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.65, delay_range=(2.3, 3.8), symmetric_stdp=True, target_weight_sum=-5.5)
+        add_projection("MAC_HUB->LANG_ATTR", "MAC_HUB", "LANG_ATTR", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.42, delay_range=(2.3, 3.8), symmetric_stdp=True, target_weight_sum=-5.0)
+        add_projection("LANG_ATTR->MAC_HUB", "LANG_ATTR", "MAC_HUB", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.65, delay_range=(2.3, 3.8), symmetric_stdp=True, target_weight_sum=-5.5)
 
         for sens_p in ("V_IT", "S1_TOUCH", "GC_TASTE", "A1_SOUND"):
-            net.add_projection(f"{sens_p}->LANG_ATTR", sens_p, "LANG_ATTR", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.48, delay_range=(2.4, 3.8), symmetric_stdp=True, target_weight_sum=-5.0)
-            net.add_projection(f"LANG_ATTR->{sens_p}", "LANG_ATTR", sens_p, connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.95, delay_range=(2.4, 3.8), symmetric_stdp=True, target_weight_sum=-5.5)
+            add_projection(f"{sens_p}->LANG_ATTR", sens_p, "LANG_ATTR", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.48, delay_range=(2.4, 3.8), symmetric_stdp=True, target_weight_sum=-5.0)
+            add_projection(f"LANG_ATTR->{sens_p}", "LANG_ATTR", sens_p, connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.95, delay_range=(2.4, 3.8), symmetric_stdp=True, target_weight_sum=-5.5)
 
         net.compile()
 
@@ -1185,6 +1208,7 @@ class NeuroGenesisBrain:
         p.parent.mkdir(parents=True, exist_ok=True)
         meta = {
             "seed": self.seed,
+            "size": self.size,
             "current_stage": self.current_stage,
             "total_experiences": self.total_experiences,
             "sleep_cycles_completed": self.sleep_cycles_completed,
@@ -1213,7 +1237,7 @@ class NeuroGenesisBrain:
     def load(cls, path: str | Path) -> "NeuroGenesisBrain":
         data = np.load(path, allow_pickle=False)
         meta = json.loads(str(data["meta_json"]))
-        brain = cls(seed=int(meta["seed"]))
+        brain = cls(seed=int(meta["seed"]), size=int(meta.get("size", 1)))
         brain.net.syn_weight[:] = data["syn_weight"]
         brain.net.syn_delay[:] = data["syn_delay"]
         brain.net.theta_base[:] = data["theta_base"]
