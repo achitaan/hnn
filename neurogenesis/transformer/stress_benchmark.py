@@ -464,6 +464,48 @@ def build_adversarial_swap_suite(seed: int = 42) -> List[StressEpisode]:
     return out
 
 
+# ---------------------------------------------------------------------------
+# 6. Biophysical GABAergic Negation Attention Suite ("not hot", "red not soft")
+# ---------------------------------------------------------------------------
+def build_gabaergic_negation_suite(seed: int = 42) -> List[StressEpisode]:
+    """
+    12 deterministic negation-attention episodes testing biophysical GABAergic
+    inhibition (`Q_NEG -> NEG_COINC_s -> NEG_GABA_s -| SLOT_GATE_s`), including
+    both pure negation ("the not hot one", "the one that is not sharp") in both
+    slot orders and positive+negation conjunction ("the red not soft one").
+    """
+    # (entities, target_slot, ref_phrase, primary_head, action_mode, verb)
+    specs: List[Tuple[Tuple[str, ...], int, str, str, str, str]] = [
+        (("apple", "coffee"), 0, "the not hot one", "tactile", "taste_bite", "bite"),
+        (("coffee", "apple"), 1, "the not hot one", "tactile", "taste_bite", "bite"),
+        (("fire", "water"), 1, "the one that is not hot", "tactile", "touch_feel", "touch"),
+        (("water", "fire"), 0, "the one that is not hot", "tactile", "touch_feel", "touch"),
+        (("cactus", "pillow"), 1, "the not sharp one", "tactile", "touch_feel", "touch"),
+        (("pillow", "cactus"), 0, "the not sharp one", "tactile", "touch_feel", "hold"),
+        (("bell", "snow"), 1, "the not loud one", "acoustic", "listen_hear", "listen to"),
+        (("snow", "bell"), 0, "the not loud one", "acoustic", "listen_hear", "listen to"),
+        (("lemon", "banana"), 1, "the not sour one", "taste", "taste_bite", "eat"),
+        (("pretzel", "honey"), 1, "the not crunchy one", "acoustic", "taste_bite", "taste"),
+        (("strawberry", "pretzel", "apple"), 2, "the red not soft one", "visual", "taste_bite", "bite"),
+        (("lemon", "apple", "banana"), 2, "the yellow not sour one", "visual", "taste_bite", "eat"),
+    ]
+    out: List[StressEpisode] = []
+    for idx, (ents, tslot, ref_phrase, head, amode, verb) in enumerate(specs, 1):
+        scene = _format_scene(ents)
+        prompt = f"{scene} {_format_query(amode, verb, ref_phrase)}"
+        ep = _make_episode(
+            ep_id=f"stress_neg_{idx:03d}",
+            category="gabaergic_negation",
+            prompt=prompt,
+            entities=ents,
+            target_slot=tslot,
+            action_mode=amode,
+            primary_head=head,
+        )
+        out.append(StressEpisode(episode=ep))
+    return out
+
+
 def build_all_stress_suites(seed: int = 42) -> Dict[str, Any]:
     novel_6_eps, old_24_eps = build_continual_6_novel_suite(seed=seed)
     return {
@@ -473,6 +515,7 @@ def build_all_stress_suites(seed: int = 42) -> Dict[str, Any]:
         "continual_6_novel": novel_6_eps,
         "continual_old_24_retention": old_24_eps,
         "adversarial_order_swaps": build_adversarial_swap_suite(seed=seed),
+        "gabaergic_negation": build_gabaergic_negation_suite(seed=seed),
     }
 
 
@@ -739,6 +782,7 @@ def run_stress_benchmark(
     res_conj = evaluate_stress_suite(model, suites["multi_cue_conjunction"])
     res_raw = evaluate_stress_suite(model, suites["noisy_raw_sensory"])
     res_swap = evaluate_stress_suite(model, suites["adversarial_order_swaps"])
+    res_neg = evaluate_stress_suite(model, suites["gabaergic_negation"])
     res_cl6 = evaluate_continual_6_novel(model, seed=seed)
 
     sens_ckpt = ckpt_path.with_suffix(".sensory.npz")
@@ -755,6 +799,7 @@ def run_stress_benchmark(
         + res_conj["total_simultaneous_spikes"]
         + res_raw["total_simultaneous_spikes"]
         + res_swap["total_simultaneous_spikes"]
+        + res_neg["total_simultaneous_spikes"]
         + res_cl6["novel_6_reasoning"]["total_simultaneous_spikes"]
         + res_cl6["old_24_retention"]["total_simultaneous_spikes"]
         + res_ms["total_simultaneous_spikes"]
@@ -790,6 +835,7 @@ def run_stress_benchmark(
             "multi_cue_conjunction": res_conj,
             "noisy_raw_sensory": res_raw,
             "adversarial_order_swaps": res_swap,
+            "gabaergic_negation": res_neg,
             "continual_6_novel": res_cl6,
         },
         "multi_seed_stability": res_ms,
@@ -810,6 +856,7 @@ def run_stress_benchmark(
             ("4. Adversarial Order Swaps", res_swap),
             ("5a. Continual 6-Novel", res_cl6["novel_6_reasoning"]),
             ("5b. Old 24-Retention", res_cl6["old_24_retention"]),
+            ("6. GABAergic Negation", res_neg),
         ):
             extra = ""
             if "pair_swap_grounded_consistency" in r:

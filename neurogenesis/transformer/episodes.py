@@ -404,6 +404,7 @@ class ParsedPrompt:
     position_cue: Optional[str]          # pos_0, pos_1, pos_2, pos_last, or None
     action_mode: str                     # taste_bite, touch_feel, look_see, listen_hear, safety_check
     action_word: str                     # Original surface verb (e.g., "bite", "touch", "listen")
+    negated_cues: List[Tuple[str, str]] = field(default_factory=list)  # Negated cues (e.g., "not hot")
 
 
 def parse_prompt(
@@ -412,13 +413,14 @@ def parse_prompt(
 ) -> ParsedPrompt:
     """
     Parse a multi-sentence natural prompt into ordered working-memory entities,
-    query cues (sensory/comparative/positional), and action intent.
+    query cues (sensory/comparative/positional/negated), and action intent.
 
     Works on free-form inputs like:
       - "I see a red apple next to hot coffee. I bite the cold one."
       - "I saw ice, honey, and cactus. I touch the sharp one."
       - "There is a bell next to a pillow. I listen to the first one."
       - "I see soup next to ice. I taste the hot one."
+      - "I see a red apple next to hot coffee. I bite the not hot one."
     """
     toks = tokenize_text(text)
     noun_set = set(known_nouns) if known_nouns is not None else set(ALL_CONCEPTS)
@@ -492,27 +494,43 @@ def parse_prompt(
             action_mode = "look_see"
             action_word = "look"
 
-    # Extract sensory/comparative query cues & positional cues from query clause
+    # Extract sensory/comparative query cues, negated cues, & positional cues from query clause
+    neg_triggers = {"not", "non", "never", "no"}
     query_cues: List[Tuple[str, str]] = []
+    negated_cues: List[Tuple[str, str]] = []
     position_cue: Optional[str] = None
-    for t in query_clause:
+    neg_window = 0
+    for idx_q, t in enumerate(query_clause):
+        if t in neg_triggers:
+            neg_window = 2
+            continue
         if t in POSITION_CUES and position_cue is None:
-            position_cue = POSITION_CUES[t]
+            # Avoid treating relative pronoun "that" in "the one that is not hot" as pos_last
+            if not (t == "that" and any(nt in query_clause[idx_q:] for nt in neg_triggers)):
+                position_cue = POSITION_CUES[t]
         elif t in COMPARATIVE_CUES:
             attr_name, head_name, _ = COMPARATIVE_CUES[t]
             # Avoid treating the action keyword "hazard" in "is it hazard?" as a cue unless paired with "one"
             if t == "hazard" and "one" not in query_clause and len(scene_entities) == 1:
                 continue
-            if (attr_name, head_name) not in query_cues:
-                query_cues.append((attr_name, head_name))
+            if neg_window > 0:
+                if (attr_name, head_name) not in negated_cues:
+                    negated_cues.append((attr_name, head_name))
+                neg_window = 0
+            else:
+                if (attr_name, head_name) not in query_cues:
+                    query_cues.append((attr_name, head_name))
+        else:
+            if neg_window > 0 and t not in ("very", "too", "so", "really", "the", "a", "an", "is", "be"):
+                neg_window -= 1
 
     # If a specific entity was named in the query clause AND there are multiple entities
-    if not query_cues and position_cue is None:
+    if not query_cues and not negated_cues and position_cue is None:
         for t in query_clause:
             if t in scene_entities:
                 position_cue = f"pos_{scene_entities.index(t)}"
                 break
-    if not query_cues and position_cue is None and len(scene_entities) >= 1:
+    if not query_cues and not negated_cues and position_cue is None and len(scene_entities) >= 1:
         position_cue = "pos_last"
 
     return ParsedPrompt(
@@ -524,6 +542,7 @@ def parse_prompt(
         position_cue=position_cue,
         action_mode=action_mode,
         action_word=action_word,
+        negated_cues=negated_cues,
     )
 
 
