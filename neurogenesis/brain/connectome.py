@@ -235,10 +235,12 @@ class NeuroGenesisBrain:
     NAMING_DRIVE = 2.7       # total evidence the active senses may send to one word neuron
     NAMING_HUB_SHARE = 0.3   # strength of the hub's vote relative to a sense that is really active
 
+    REPLAYED_PER_WORD = 3    # memories of each object that sleep goes through
     # The direct path from the eye to the word neurons (only with `eye_to_words`)
     EYE_TO_WORD_RATE = 0.02   # least that a look moves a word's picture; the first looks move it more
     EYE_TO_WORD_NORM = 0.5    # total strength (root of summed squares) of a word's picture
     EYE_TO_WORD_DRIVE = 0.8
+    NAMED_TO_SENSES = 2.0     # gain from a word that sight has found onto the senses it is imagined with
     URGE = 1.6                # total push given to every word neuron at the end of a look
     URGE_MS = (74.0, 90.0)
     URGE_STEPS = 80
@@ -322,7 +324,11 @@ class NeuroGenesisBrain:
 
         # Hippocampal episodic replay buffer
         self.episodic_buffer: List[Dict[str, Any]] = []
-        self.max_episodic_buffer: int = 96
+        # Things that look different each time take more than a few memories to know again
+        self.memories_per_word: int = 12 if self.eye_to_words else self.REPLAYED_PER_WORD
+        self.max_episodic_buffer: int = (
+            max(96, self.memories_per_word * self.N_NOUN_SLOTS) if self.eye_to_words else 96
+        )
 
         # Build connectome
         self.growths: List[int] = []   # how many noun slots were added each time room ran out
@@ -914,6 +920,10 @@ class NeuroGenesisBrain:
             share = 1.0 / len(active_modalities)
             gains = {g: v * (1.0 - share) for g, v in gains.items()}
             gains["vis_in->LANG_NOUN"] = gains["EYE_inh->LANG_NOUN"] = share * self.EYE_TO_WORD_DRIVE
+            # What the eye has named brings the other senses to mind, as hearing the name would
+            for sense, area in (("touch", "S1_TOUCH"), ("taste", "GC_TASTE"), ("sound", "A1_SOUND")):
+                if sense not in active_modalities:
+                    gains[f"LANG_NOUN->{area}"] = self.NAMED_TO_SENSES
         return gains
 
     # ------------------------------------------------------------------
@@ -1047,8 +1057,8 @@ class NeuroGenesisBrain:
                 "words": tuple(wds) if wds is not None else None,
             }
             existing = [i for i, e in enumerate(self.episodic_buffer) if e["concept"] == sample.concept]
-            if len(existing) >= 3:
-                # Forget the oldest memory of this object, so all three stay recent
+            if len(existing) >= self.memories_per_word:
+                # Forget the oldest memory of this object, so all of them stay recent
                 self.episodic_buffer.pop(existing[0])
             self.episodic_buffer.append(ep)
             if len(self.episodic_buffer) > self.max_episodic_buffer:
@@ -1138,7 +1148,11 @@ class NeuroGenesisBrain:
 
         replayed = 0
         total_replay_spikes = 0
-        indices = np.arange(len(self.episodic_buffer))
+        # Sleep dwells on the newest memories of each object, however many are kept
+        newest: Dict[str, List[int]] = {}
+        for i, e in enumerate(self.episodic_buffer):
+            newest.setdefault(e["concept"], []).append(i)
+        indices = np.array(sorted(i for kept in newest.values() for i in kept[-self.REPLAYED_PER_WORD:]))
         tx_gains = self._encoding_tx_gains(())
 
         for _ in range(n_replay_cycles):

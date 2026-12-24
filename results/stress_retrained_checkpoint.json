@@ -1,14 +1,14 @@
 {
   "checkpoint": "/home/user/hnn/checkpoints/gpt_latest.npz",
   "seed": 42,
-  "timestamp_utc": "2026-12-24T07:59:34Z",
-  "elapsed_s": 3.67,
+  "timestamp_utc": "2026-12-24T09:58:32Z",
+  "elapsed_s": 4.45,
   "total_neurons": 3413,
   "total_synapses": 366918,
   "dales_law_valid": true,
   "strictly_sequential": true,
   "total_simultaneous_spikes": 0,
-  "hard_stress_composite": 98.374,
+  "hard_stress_composite": 99.374,
   "suites": {
     "wm_3_4_entity": {
       "n_episodes": 24,
@@ -21,47 +21,28 @@
       "hallucination_rate": 0.0,
       "strictly_sequential": true,
       "total_simultaneous_spikes": 0,
-      "mean_spikes_per_episode": 1284.2,
-      "mean_ops_per_episode": 91167,
-      "mean_active_neuron_fraction": 0.1228,
-      "latency_ms_per_ep": 5.02,
+      "mean_spikes_per_episode": 1285.5,
+      "mean_ops_per_episode": 91168,
+      "mean_active_neuron_fraction": 0.1231,
+      "latency_ms_per_ep": 13.78,
       "failure_samples": []
     },
     "multi_cue_conjunction": {
       "n_episodes": 20,
-      "entity_coref_acc": 0.95,
+      "entity_coref_acc": 1.0,
       "attr_hit_rate": 1.0,
-      "attr_recall": 0.975,
-      "grounded_sentence_acc": 0.95,
-      "spoken_grounded_acc": 0.95,
-      "exact_match_acc": 0.95,
+      "attr_recall": 1.0,
+      "grounded_sentence_acc": 1.0,
+      "spoken_grounded_acc": 1.0,
+      "exact_match_acc": 1.0,
       "hallucination_rate": 0.0,
       "strictly_sequential": true,
       "total_simultaneous_spikes": 0,
-      "mean_spikes_per_episode": 1177.5,
-      "mean_ops_per_episode": 82463,
-      "mean_active_neuron_fraction": 0.1225,
-      "latency_ms_per_ep": 2.84,
-      "failure_samples": [
-        {
-          "episode_id": "stress_conj_014",
-          "category": "multi_cue_conjunction",
-          "prompt": "i see a snow , a chili , and a water . i touch the blue cold one .",
-          "expected": "it is the water, it feels wet and soft.",
-          "generated": "it is the snow, it feels cold and soft.",
-          "attended_entity": "snow",
-          "target_noun": "water",
-          "thought_attributes": [
-            "cold",
-            "soft"
-          ],
-          "slot_attention": [
-            1.0,
-            0.0,
-            0.0
-          ]
-        }
-      ]
+      "mean_spikes_per_episode": 1180.2,
+      "mean_ops_per_episode": 82504,
+      "mean_active_neuron_fraction": 0.1233,
+      "latency_ms_per_ep": 5.77,
+      "failure_samples": []
     },
     "noisy_raw_sensory": {
       "n_episodes": 20,
@@ -74,10 +55,10 @@
       "hallucination_rate": 0.0,
       "strictly_sequential": true,
       "total_simultaneous_spikes": 0,
-      "mean_spikes_per_episode": 1866.2,
-      "mean_ops_per_episode": 158565,
-      "mean_active_neuron_fraction": 0.1144,
-      "latency_ms_per_ep": 27.99,
+      "mean_spikes_per_episode": 1883.7,
+      "mean_ops_per_episode": 160255,
+      "mean_active_neuron_fraction": 0.1146,
+      "latency_ms_per_ep": 44.24,
       "failure_samples": []
     },
     "adversarial_order_swaps": {
@@ -91,10 +72,10 @@
       "hallucination_rate": 0.0,
       "strictly_sequential": true,
       "total_simultaneous_spikes": 0,
-      "mean_spikes_per_episode": 873.4,
-      "mean_ops_per_episode": 60711,
-      "mean_active_neuron_fraction": 0.1126,
-      "latency_ms_per_ep": 2.91,
+      "mean_spikes_per_episode": 874.4,
+      "mean_ops_per_episode": 60713,
+      "mean_active_neuron_fraction": 0.1129,
+      "latency_ms_per_ep": 5.02,
       "failure_samples": [],
       "n_pairs": 14,
       "pair_swap_entity_consistency": 1.0,
@@ -112,10 +93,10 @@
       "hallucination_rate": 0.0,
       "strictly_sequential": true,
       "total_simultaneous_spikes": 0,
-      "mean_spikes_per_episode": 941.2,
-      "mean_ops_per_episode": 66074,
-      "mean_active_neuron_fraction": 0.1154,
-      "latency_ms_per_ep": 2.56,
+      "mean_spikes_per_episode": 942.0,
+      "mean_ops_per_episode": 66075,
+      "mean_active_neuron_fraction": 0.1157,
+      "latency_ms_per_ep": 5.95,
       "failure_samples": []
     },
     "continual_6_novel": {
@@ -129,39 +110,39 @@
       ],
       "exposures_per_concept": 6,
       "transformer_retraining_steps": 0,
-      "elapsed_s": 0.79,
+      "elapsed_s": 0.89,
       "dales_law_valid": true,
       "novel_6_reasoning": {
         "n_episodes": 24,
         "entity_coref_acc": 0.9583,
-        "attr_hit_rate": 0.9583,
-        "attr_recall": 0.8125,
+        "attr_hit_rate": 1.0,
+        "attr_recall": 0.8333,
         "grounded_sentence_acc": 0.9583,
         "spoken_grounded_acc": 0.9583,
         "exact_match_acc": 0.625,
-        "hallucination_rate": 0.0417,
+        "hallucination_rate": 0.0,
         "strictly_sequential": true,
         "total_simultaneous_spikes": 0,
-        "mean_spikes_per_episode": 866.4,
-        "mean_ops_per_episode": 60726,
-        "mean_active_neuron_fraction": 0.1123,
-        "latency_ms_per_ep": 5.93,
+        "mean_spikes_per_episode": 864.2,
+        "mean_ops_per_episode": 60675,
+        "mean_active_neuron_fraction": 0.1116,
+        "latency_ms_per_ep": 10.25,
         "failure_samples": [
           {
-            "episode_id": "stress_nov6_018",
-            "category": "novel_6_soup",
-            "prompt": "i see a apple next to a soup . i taste the salty one .",
-            "expected": "it is the soup, it tastes savory and salty.",
-            "generated": "it is the apple, it tastes sweet and crunchy.",
-            "attended_entity": "apple",
-            "target_noun": "soup",
+            "episode_id": "stress_nov6_003",
+            "category": "novel_6_orange",
+            "prompt": "i see a orange next to a peach . i taste the sour one .",
+            "expected": "it is the orange, it tastes sweet and sour.",
+            "generated": "it is the peach, it tastes sweet and edible.",
+            "attended_entity": "peach",
+            "target_noun": "orange",
             "thought_attributes": [
               "sweet",
-              "crunchy"
+              "edible"
             ],
             "slot_attention": [
-              1.0,
-              0.0
+              0.0,
+              1.0
             ]
           }
         ]
@@ -170,24 +151,24 @@
         "n_episodes": 24,
         "entity_coref_acc": 1.0,
         "attr_hit_rate": 1.0,
-        "attr_recall": 1.0,
+        "attr_recall": 0.9792,
         "grounded_sentence_acc": 1.0,
         "spoken_grounded_acc": 1.0,
-        "exact_match_acc": 0.9583,
+        "exact_match_acc": 0.9167,
         "hallucination_rate": 0.0,
         "strictly_sequential": true,
         "total_simultaneous_spikes": 0,
-        "mean_spikes_per_episode": 799.8,
-        "mean_ops_per_episode": 52609,
-        "mean_active_neuron_fraction": 0.1135,
-        "latency_ms_per_ep": 4.6,
+        "mean_spikes_per_episode": 796.5,
+        "mean_ops_per_episode": 52582,
+        "mean_active_neuron_fraction": 0.1124,
+        "latency_ms_per_ep": 9.6,
         "failure_samples": []
       },
       "per_novel_concept": {
         "orange": {
-          "entity_acc": 1.0,
-          "grounded_acc": 1.0,
-          "spoken_grounded_acc": 1.0
+          "entity_acc": 0.75,
+          "grounded_acc": 0.75,
+          "spoken_grounded_acc": 0.75
         },
         "peach": {
           "entity_acc": 1.0,
@@ -205,9 +186,9 @@
           "spoken_grounded_acc": 1.0
         },
         "soup": {
-          "entity_acc": 0.8,
-          "grounded_acc": 0.8,
-          "spoken_grounded_acc": 0.8
+          "entity_acc": 1.0,
+          "grounded_acc": 1.0,
+          "spoken_grounded_acc": 1.0
         },
         "ember": {
           "entity_acc": 1.0,
@@ -259,10 +240,10 @@
       "hallucination_rate": 0.0,
       "strictly_sequential": true,
       "total_simultaneous_spikes": 0,
-      "mean_spikes_per_episode": 979.0,
-      "mean_ops_per_episode": 66813,
-      "mean_active_neuron_fraction": 0.1201,
-      "latency_ms_per_ep": 3.91,
+      "mean_spikes_per_episode": 983.4,
+      "mean_ops_per_episode": 66856,
+      "mean_active_neuron_fraction": 0.1214,
+      "latency_ms_per_ep": 7.06,
       "failure_samples": []
     },
     "multi_turn_working_memory": {
@@ -275,12 +256,12 @@
       "spoken_grounded_acc": 1.0,
       "hallucination_rate": 0.0,
       "wm_reuse_rate": 1.0,
-      "mean_turn1_spikes": 1147.7,
-      "mean_followup_spikes": 442.0,
-      "spike_reduction_pct": 61.5,
+      "mean_turn1_spikes": 1149.2,
+      "mean_followup_spikes": 444.4,
+      "spike_reduction_pct": 61.3,
       "strictly_sequential": true,
       "total_simultaneous_spikes": 0,
-      "latency_ms_per_turn": 4.77,
+      "latency_ms_per_turn": 6.23,
       "failure_samples": []
     }
   },
