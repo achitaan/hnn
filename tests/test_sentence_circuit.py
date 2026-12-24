@@ -5,7 +5,6 @@ import numpy as np
 from neurogenesis.language import corpus
 from neurogenesis.language.expecting import Expecting
 from neurogenesis.language.grammar import SentenceCircuit
-from neurogenesis.language.kinds import WordKinds, company
 
 
 def _toy(rng, n):
@@ -125,14 +124,22 @@ def test_swapped_changes_only_the_order():
         assert t != s and sorted(t) == sorted(s) and t[-1] == "?"
 
 
-def test_what_it_expects_survives_saving(tmp_path):
+def test_a_saved_circuit_judges_as_before(tmp_path):
+    from neurogenesis.language.kinds import WordKinds, company
+
     rng = np.random.default_rng(2)
-    heard = _language(rng, 200, lambda a, b: True)
-    kinds = WordKinds(6, seed=1)
-    kinds.learn(company(heard, sorted({w for s in heard for w in s})), {w: 1.0 for s in heard for w in s})
-    circuit = SentenceCircuit(kinds.kind_of, COMMON, seed=1, guess=kinds.guess)
+    heard = _language(rng, 150, lambda a, b: True)
+    words = sorted({w for s in heard for w in s})
+    kinds = WordKinds(6, seed=2)
+    kinds.learn(company(heard, words, n_context=10, n_cues=6), {w: 1.0 for w in words})
+    circuit = SentenceCircuit(kinds.kind_of, COMMON, seed=2, guess=kinds.guess)
+    circuit.expecting = type(circuit.expecting)(seed=2, n_cues=64, n_next=8)   # small, so that it has to grow
+    circuit.expecting.SEEN = 1
     circuit.listen(heard)
-    circuit.save(tmp_path / "ear.npz")
-    loaded = SentenceCircuit.load(tmp_path / "ear.npz")
-    said = [*heard[:20], ("the", "blicks", "are", "big", ".")]
-    assert np.array_equal(circuit.wrongness(said), loaded.wrongness(said))
+    assert len(circuit.expecting.sizes) > 1
+    test = _language(rng, 12, lambda a, b: True) + [("the", "blicks", "that", "the", "dog", "sees", "are", "wuggy", ".")]
+    path = tmp_path / "ear.npz"
+    circuit.save(path)
+    again = SentenceCircuit.load(path)
+    assert np.array_equal(again.wrongness(test), circuit.wrongness(test))
+    assert again.thing("blicks") == circuit.thing("blicks") is not None

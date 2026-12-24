@@ -64,7 +64,7 @@ class WordKinds:
     BATCH = 400
 
     def __init__(self, n_kinds: int, seed: int):
-        self.n_kinds, self.seed = n_kinds, seed
+        self.n_kinds = n_kinds
         self.sorter = Sorter([f"K{k}" for k in range(n_kinds)], seed=seed, n_cues=4096)
         self.rng = np.random.default_rng(seed)
         self.kind_of: Dict[str, int] = {}
@@ -138,14 +138,13 @@ class WordKinds:
         return {w: k for w, k in zip(words, chosen) if k is not None}
 
     def state(self) -> Dict[str, object]:
-        return {"seed": self.seed, "n_kinds": self.n_kinds, "kind_of": self.kind_of, "sorter": self.sorter.state()}
+        return {"n_kinds": self.n_kinds, "seed": self.sorter.seed, "sorter": self.sorter.state()}
 
     @classmethod
     def restore(cls, state: Dict[str, object], weights: np.ndarray) -> "WordKinds":
-        new = cls(state["n_kinds"], state["seed"])
-        new.sorter.restore(state["sorter"], weights)
-        new.kind_of = dict(state["kind_of"])
-        return new
+        out = cls(int(state["n_kinds"]), seed=int(state["seed"]))
+        out.sorter.restore(state["sorter"], weights)
+        return out
 
     def members(self) -> Dict[int, List[str]]:
         out: Dict[int, List[str]] = {}
