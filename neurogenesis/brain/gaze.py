@@ -16,7 +16,7 @@ with things that move (`NeuroGenesisBrain.look`).
 
 from __future__ import annotations
 
-from typing import List, Optional, Tuple
+from typing import List, NamedTuple, Optional, Tuple
 
 import numpy as np
 from scipy.ndimage import gaussian_filter, label, map_coordinates, uniform_filter
@@ -24,10 +24,12 @@ from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 
 FOVEA = 24
-EDGE = 0.13             # colour step between neighbouring pixels that counts as an edge
-SAME_COLOR = 0.16       # patches closer than this in colour may belong to one object
+EDGE = 0.13             # colour difference from a plain ground that counts as standing out
+FINE_EDGE = 0.08        # colour step between neighbouring pixels that separates two patches
+SAME_COLOR = 0.18       # patches closer than this in colour may belong to one object
 SMALLEST, LARGEST = 20, 750   # pixels an object may cover
 UNSURE = 0.01           # mismatch that a shift of one pixel must save to be believed
+STILL_THE_SAME = 0.5     # overlap from which a patch in another frame is taken for the same thing
 GROUND = 0.08           # brightness of the plain ground around what is looked at
 
 
@@ -45,8 +47,8 @@ def shrink(picture: np.ndarray) -> np.ndarray:
 def _patches(picture: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
     """Label connected pixels of like colour; also returns each patch's mean colour."""
     index = np.arange(picture[..., 0].size).reshape(picture.shape[:2])
-    across = np.linalg.norm(np.diff(picture, axis=1), axis=-1) < EDGE
-    down = np.linalg.norm(np.diff(picture, axis=0), axis=-1) < EDGE
+    across = np.linalg.norm(np.diff(picture, axis=1), axis=-1) < FINE_EDGE
+    down = np.linalg.norm(np.diff(picture, axis=0), axis=-1) < FINE_EDGE
     a = np.r_[index[:, :-1][across], index[:-1][down]]
     b = np.r_[index[:, 1:][across], index[1:][down]]
     _, labels = connected_components(coo_matrix((np.ones(len(a)), (a, b)), (index.size,) * 2), directed=False)
@@ -79,20 +81,35 @@ def candidates(picture: np.ndarray) -> np.ndarray:
     touching[labels[:, 1:], labels[:, :-1]] = True
     touching[labels[1:], labels[:-1]] = True
     touching |= touching.T
-    size = np.bincount(labels.ravel(), minlength=n)
-    seen, masks = set(), []
+    size = np.bincount(labels.ravel(), minlength=n).tolist()
+
+    # Sets of patches are whole numbers here, one bit per patch, which is much faster than arrays
+    def as_sets(table: np.ndarray) -> List[int]:
+        return [int.from_bytes(row.tobytes(), "little") for row in np.packbits(table, axis=1, bitorder="little")]
+
+    def members(group: int) -> List[int]:
+        return [i for i in range(n) if group >> i & 1]
+
+    beside, similar = as_sets(touching), as_sets(alike)
+    seen, groups = set(), []
     for a in range(n):
-        for b in (a, *(x for x in np.flatnonzero(touching[a]) if x > a)):
-            colored = alike[a] | alike[b]
-            _, part = connected_components(touching & colored[:, None] & colored[None], directed=False)
-            pair = np.zeros(n, dtype=bool)
-            pair[[a, b]] = True
-            for group in (colored & ((part == part[a]) | (part == part[b])), pair):
-                key = group.tobytes()
-                if key not in seen and SMALLEST <= size[group].sum() <= LARGEST:
-                    masks.append(group[labels])
-                seen.add(key)
-    return np.array(masks, dtype=bool).reshape(-1, *labels.shape)
+        for b in (a, *(x for x in members(beside[a]) if x > a)):
+            colored, pair = similar[a] | similar[b], 1 << a | 1 << b
+            group = edge = pair
+            while edge:  # spread to touching patches of either colour
+                lowest = edge & -edge
+                new = beside[lowest.bit_length() - 1] & colored & ~group
+                group, edge = group | new, (edge ^ lowest) | new
+            for g in (group, pair):
+                if g not in seen:
+                    seen.add(g)
+                    parts = members(g)
+                    if SMALLEST <= sum(size[i] for i in parts) <= LARGEST:
+                        groups.append(parts)
+    chosen = np.zeros((len(groups), n), dtype=bool)
+    for row, parts in zip(chosen, groups):
+        row[parts] = True
+    return chosen[:, labels]
 
 
 def on_bare_ground(picture: np.ndarray) -> Optional[np.ndarray]:
@@ -122,7 +139,7 @@ def looked_at(picture: np.ndarray) -> bool:
 # -- Movement -------------------------------------------------------------------
 
 
-def _steady(film: np.ndarray) -> np.ndarray:
+def steady(film: np.ndarray) -> np.ndarray:
     """
     Undo the trembling of the eye: shift each frame to match the middle one. Only what most of
     the picture agrees on counts. On a bare ground nothing but the object itself could tell,
@@ -154,14 +171,37 @@ def _sample(picture: np.ndarray, x: np.ndarray, y: np.ndarray) -> np.ndarray:
             + (picture[j + 1, i] * (1 - a) + picture[j + 1, i + 1] * a) * b)
 
 
-def movement(film: np.ndarray) -> np.ndarray:
+class Motion(NamedTuple):
+    """How something moves: drift, turning and growth per frame, around a point in the middle frame."""
+
+    vx: float
+    vy: float
+    turn: float
+    growth: float
+    about: Tuple[float, float]
+
+    def carry(self, x: np.ndarray, y: np.ndarray, t: int) -> Tuple[np.ndarray, np.ndarray]:
+        """Where points of the middle frame are `t` frames later."""
+        c, s, k = np.cos(self.turn * t), np.sin(self.turn * t), 1.0 + self.growth * t
+        dx, dy = x - self.about[0], y - self.about[1]
+        return self.about[0] + self.vx * t + k * (dx * c + dy * s), self.about[1] + self.vy * t + k * (dy * c - dx * s)
+
+    def back(self, x: np.ndarray, y: np.ndarray, t: int) -> Tuple[np.ndarray, np.ndarray]:
+        """Where points `t` frames later were in the middle frame."""
+        c, s, k = np.cos(self.turn * t), np.sin(self.turn * t), 1.0 + self.growth * t
+        dx, dy = (x - self.about[0] - self.vx * t) / k, (y - self.about[1] - self.vy * t) / k
+        return self.about[0] + dx * c - dy * s, self.about[1] + dy * c + dx * s
+
+
+def movement(film: np.ndarray) -> Tuple[np.ndarray, Motion]:
     """
-    For each pixel of the middle frame, how much better it is explained by moving along with
-    the main moving thing (positive) than by standing still (negative), like motion detectors.
+    How the main moving thing in a steadied film moves, and for each pixel of the middle frame
+    how much better it is explained by moving along (positive) than by standing still (negative),
+    like motion detectors.
     """
     middle = len(film) // 2
     times = [t for t in range(-middle, len(film) - middle) if t != 0]
-    film = np.array([gaussian_filter(f, (0.6, 0.6, 0)) for f in _steady(film)])
+    film = np.array([gaussian_filter(f, (0.6, 0.6, 0)) for f in film])
     n = film.shape[1]
     yy, xx = np.mgrid[0:n, 0:n].astype(np.float32)
 
@@ -172,12 +212,10 @@ def movement(film: np.ndarray) -> np.ndarray:
     def evidence(vx, vy, turn, growth, about, every):
         part = (slice(None, None, every),) * 2
         now = film[middle][part]
-        dx, dy = xx[part] - about[0], yy[part] - about[1]
+        motion = Motion(vx, vy, turn, growth, about)
         still, moving = [], []
         for t in times:
-            c, s, k = np.cos(turn * t), np.sin(turn * t), 1.0 + growth * t
-            x = about[0] + vx * t + k * (dx * c + dy * s)
-            y = about[1] + vy * t + k * (dy * c - dx * s)
+            x, y = motion.carry(xx[part], yy[part], t)
             still.append(_mismatch(film[middle + t][part], now))
             moving.append(_mismatch(_sample(film[middle + t], x, y), now))
         out = best_half(still) - best_half(moving)
@@ -200,13 +238,37 @@ def movement(film: np.ndarray) -> np.ndarray:
         vx, vy, turn, growth = best
         around = [(vx + a, vy + b, turn + w, growth + g) for a, b in nudges for w in turns for g in growths]
         best = max(around, key=lambda m: explained(m, centre))
-    return evidence(*best, centre, 1)
+    return evidence(*best, centre, 1), Motion(*best, centre)
 
 
 def moving_together(evidence: np.ndarray, masks: np.ndarray) -> np.ndarray:
     """How well each candidate covers what moves and leaves out what stands still."""
     votes = np.clip(np.sign(evidence) * np.maximum(np.abs(evidence) - 0.002, 0.0), -0.01, 0.01)
     return np.tensordot(masks.astype(np.float32), votes.astype(np.float32), axes=2)
+
+
+def follow(film: np.ndarray, mask: np.ndarray, motion: Motion) -> List[Tuple[np.ndarray, np.ndarray]]:
+    """
+    The other frames of a steadied film, each with the mask of the candidate that best matches
+    where `mask` has moved to. Frames in which nothing matches it well are left out.
+    """
+    middle, n = len(film) // 2, film.shape[1]
+    yy, xx = np.mgrid[0:n, 0:n].astype(np.float32)
+    found = []
+    for i, picture in enumerate(film):
+        if i == middle:
+            continue
+        x, y = (np.rint(a).astype(int) for a in motion.back(xx, yy, i - middle))
+        inside = (x >= 0) & (x < n) & (y >= 0) & (y < n)
+        moved = np.zeros_like(mask)
+        moved[inside] = mask[y[inside], x[inside]]
+        masks = candidates(picture)
+        if len(masks) == 0:
+            continue
+        overlap = (masks & moved).sum(axis=(1, 2)) / (masks | moved).sum(axis=(1, 2))
+        if overlap.max() >= STILL_THE_SAME:
+            found.append((picture, masks[overlap.argmax()]))
+    return found
 
 
 # -- What a candidate is like, whatever object it is ------------------------------

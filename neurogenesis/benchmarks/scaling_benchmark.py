@@ -10,7 +10,8 @@ milestone it is asked to name what it senses:
   all      everything it knows
 
   before   word neurons listen to the sensory cortices and the hub, except for sight. Such a
-           brain has room for 12 new words; here it is given room for all of them from birth
+           brain has room for 12 new words; here it is given room for all of them from birth.
+           (Recorded before `_tune_eye`, which it would now have as well)
   after    word neurons also listen to the receptors of every sense, and more of them grow
            when they run out (the default)
 

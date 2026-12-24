@@ -32,6 +32,7 @@ class Explorer:
     CURIOUS_ABOVE_PICTURED = 0.8    # that for brains with pictures of words, to which known things look less strange
     BLUR = 1.0              # pixels; graininess would otherwise swamp the edge detectors
     PICTURE_SHARE = 2 / 3   # say of a word's average picture, against single memories, in what is seen
+    PICTURE_ERROR = 0.018   # mismatch always allowed for, so that a grainy look at a well-known thing is not strange
     UNKNOWN_SENSE = 3.0     # strangeness of a sense never met with a word, when choosing between words
     MEMORIES_PER_WORD = 8   # at least: room for two of each sense, enough to know how much it varies
 
@@ -151,7 +152,8 @@ class Explorer:
                     strange = mismatch / expected[sense]
                     if sense == "image" and word in pictured:
                         # Senses noisier than usual blur the comparison with pictures just as much
-                        unlike = pictured[word] / self.usual_picture_mismatch * self.usual_mismatch[sense] / expected[sense]
+                        unlike = (pictured[word] + self.PICTURE_ERROR) / (self.usual_picture_mismatch + self.PICTURE_ERROR)
+                        unlike *= self.usual_mismatch[sense] / expected[sense]
                         strange = (1.0 - self.PICTURE_SHARE) * strange + self.PICTURE_SHARE * unlike
                     strangeness.append(strange)
             if not strangeness:
