@@ -83,10 +83,12 @@ def with_rule(base: str, meaning: str) -> Set[str]:
 
 
 def split(forms: Sequence[Tuple[Example, int]], final: bool) -> Tuple[List[Tuple[Example, int]], List[Example]]:
-    """Words to hear, and held-out words. Words held out for the other kind of seeds are left out of both."""
-    fold = lambda w: zlib.crc32(w.encode()) % 10   # noqa: E731
-    mine, other = (0, 1) if final else (1, 0)
-    return [x for x in forms if fold(x[0].base) > 1], [e for e, _ in forms if fold(e.base) == mine and fold(e.base) != other]
+    """
+    Words to hear, and held-out words. Words held out for the other kind of seeds are left out of
+    both. The first version was reported on fold 0, which is for tuning since.
+    """
+    folds = [zlib.crc32(e.base.encode()) % 10 for e, _ in forms]
+    return [x for x, k in zip(forms, folds) if k > 2], [e for (e, _), k in zip(forms, folds) if (k == 2 if final else k < 2)]
 
 
 def made_up(seed: int, n: int, real: Set[str]) -> List[str]:
@@ -168,7 +170,7 @@ def grow_up(seed: int, heard: int = HEARD, final: bool = False, itself: Optional
                 "changes": len(brain.changes),
             })
     real = {e.base for e, _ in forms} | {e.form for e, _ in forms}
-    invented = [(w, m) for w in made_up(seed, 60, real) for m in MEANINGS]
+    invented = [(w, m) for w in made_up(seed + 5000 * final, 60, real) for m in MEANINGS]
     held = {"brain": brain, "copying": Copying(set(met)), "commonest": Copying(set(met), True)}
     out: Dict[str, Any] = {"seed": seed, "path": path, "said_first": said_first, "kinds_met": len(met)}
     for name, who in held.items():

@@ -34,6 +34,12 @@ ACT_VERBS: Dict[str, Tuple[str, ...]] = {
     "taste_bite": ("bite", "taste"), "touch_feel": ("touch", "hold"), "look_see": ("look at",), "listen_hear": ("listen to",),
 }
 
+# The same, going on ({ving}) and done ({ved})
+ACT_FORMS: Dict[str, Tuple[str, str]] = {
+    "bite": ("biting", "bit"), "taste": ("tasting", "tasted"), "touch": ("touching", "touched"), "hold": ("holding", "held"),
+    "look": ("looking", "looked"), "listen": ("listening", "listened"),
+}
+
 Tagged = List[Tuple[str, str]]   # words with the part each one plays
 
 LESSONS: Dict[str, Tuple[str, ...]] = {
@@ -61,6 +67,13 @@ LESSONS: Dict[str, Tuple[str, ...]] = {
         "why do people {v} {r} ?", "how did {r} {s} when you had it ?", "show me how to {v} {r} .",
         "what can you say about how {r} {s}s ?",
         "why do we not {v} {r} ?", "why do you not {v} {r} ?", "you could {v} {r} , could you not ?",
+    ),
+    "doing": (
+        "i am {ving} {r} .", "i was {ving} {r} .", "she is {ving} {r} .", "he was {ving} {r} .", "now i am {ving} {r} .",
+        "you are {ving} {r} .", "we are {ving} {r} .", "they were {ving} {r} .", "my sister is {ving} {r} .", "are you {ving} {r} ?",
+        "what do you feel when you are {ving} {r} ?", "what if you were {ving} {r} ?", "somebody is {ving} {r} .",
+        "i {ved} {r} .", "she {ved} {r} .", "now he {ved} {r} .", "you {ved} {r} .", "we {ved} {r} together .", "they {ved} {r} .",
+        "my mother {ved} {r} .", "somebody {ved} {r} .", "today i {ved} {r} .", "i have {ved} {r} .",
     ),
     "safe": (
         "is {r} safe ?", "and is {r} safe ?", "do you think {r} is safe ?", "tell me if {r} is safe .", "i want to know if {r} is safe .",
@@ -256,9 +269,9 @@ def tag_reference(form: str, **slots: str) -> Tagged:
 
 
 def tag(template: str, reference: Tagged = (), **slots: str) -> Tagged:
-    """Fill in a sentence. Slots: n, q, q2, w, m, s (sense verb), v (what is done), a (a list of things)."""
+    """Fill in a sentence. Slots: n, q, q2, w, m, s (sense verb), v (what is done), ving, ved, a (a list of things)."""
     parts = {
-        "n": THING, "q": SAID, "q2": SAID, "s": ACT, "v": ACT, "w": DEFINED, "m": MEANS,
+        "n": THING, "q": SAID, "q2": SAID, "s": ACT, "v": ACT, "ving": ACT, "ved": ACT, "w": DEFINED, "m": MEANS,
     }
     out: Tagged = []
     for word in template.split():
@@ -275,7 +288,9 @@ def tag(template: str, reference: Tagged = (), **slots: str) -> Tagged:
                 out.append((thing, THING))
             out.append((".", LITTLE))
         else:
-            first, *rest = slots[slot[1]].split()   # "look at"
+            first, *rest = slots["v" if slot[1] in ("ving", "ved") else slot[1]].split()   # "look at"
+            if slot[1] in ("ving", "ved"):
+                first = ACT_FORMS[first][slot[1] == "ved"]
             out += [(first + slot[2], parts[slot[1]])] + [(w, LITTLE) for w in rest]
     return out
 
@@ -286,6 +301,7 @@ class Lesson:
     words: Tuple[str, ...]
     parts: Tuple[str, ...]
     act: str = ""     # what the grown-up is seen doing, if anything
+    known: bool = False     # whether no word in it is there to practise guessing what an unknown word could be
 
 
 def build_lessons(n: int, seed: int, wordings: Mapping[str, Sequence[str]] = LESSONS,
@@ -300,7 +316,9 @@ def build_lessons(n: int, seed: int, wordings: Mapping[str, Sequence[str]] = LES
         return tag_reference(pick(references[kind]), q=pick(ATTRIBUTE_WORDS), n=pick(things), p=pick(PLACES))
 
     out: List[Lesson] = []
-    groups = list(wordings)
+    groups = [k for k in wordings if k != "doing"]
+    # Few of these are enough, and many would make every unknown word pass for something one does
+    groups = [*groups * 3, "doing"] if "doing" in wordings else groups
     for i in range(n):
         group = groups[i % len(groups)]
         act = pick(list(SENSE_VERBS))
@@ -318,6 +336,6 @@ def build_lessons(n: int, seed: int, wordings: Mapping[str, Sequence[str]] = LES
             words = [(x, PICKS if p == SAID else p) for x, p in words]
         if group == "new_thing":
             words = [(x, THING if p == DEFINED else p) for x, p in words]
-        kind = {"scene": ADD, "safe": DESCRIBE, "new_thing": TELL}.get(group, group)
-        out.append(Lesson(kind, tuple(x for x, _ in words), tuple(p for _, p in words), "safety_check" if group == "safe" else act))
+        kind = {"scene": ADD, "safe": DESCRIBE, "doing": DESCRIBE, "new_thing": TELL}.get(group, group)
+        out.append(Lesson(kind, tuple(x for x, _ in words), tuple(p for _, p in words), "safety_check" if group == "safe" else act, group == "doing"))
     return out

@@ -13,328 +13,328 @@
  "summary": {
   "brain": {
    "held_out/many": [
-    0.9974,
-    0.0036
+    0.9866,
+    0.0091
    ],
    "held_out/now": [
-    0.9783,
-    0.0145
+    0.992,
+    0.011
    ],
    "held_out/before": [
-    0.7844,
-    0.0234
+    0.9398,
+    0.0144
    ],
    "held_out/going on": [
-    0.9587,
-    0.0148
+    0.9763,
+    0.0083
    ],
    "held_out/who does": [
-    0.7798,
-    0.0712
+    0.7438,
+    0.0916
    ],
    "held_out/more": [
-    0.8654,
-    0.0333
+    0.9333,
+    0.0
    ],
    "held_out/most": [
-    0.9432,
-    0.0779
+    0.65,
+    0.1581
    ],
    "held_out": [
-    0.9417,
-    0.0057
+    0.9612,
+    0.0067
    ],
    "held_out_exceptions": [
-    0.1458,
-    0.0551
+    0.1161,
+    0.0794
    ],
    "made_up/many": [
-    0.9708,
-    0.0161
+    0.9479,
+    0.0294
    ],
    "made_up/now": [
-    0.9458,
-    0.0232
+    0.95,
+    0.0391
    ],
    "made_up/before": [
-    0.8625,
-    0.0331
+    0.9229,
+    0.0589
    ],
    "made_up/going on": [
-    0.9604,
-    0.0276
+    0.9729,
+    0.0249
    ],
    "made_up/who does": [
-    0.7812,
-    0.0536
+    0.7125,
+    0.0916
    ],
    "made_up/more": [
-    0.8417,
-    0.0449
+    0.8375,
+    0.0491
    ],
    "made_up/most": [
-    0.8146,
-    0.0603
+    0.7146,
+    0.1232
    ],
    "made_up": [
-    0.8824,
-    0.0208
+    0.8655,
+    0.0256
    ],
    "berko": [
-    0.7303,
+    0.7434,
     0.0614
    ]
   },
   "copying": {
    "held_out/many": [
-    0.9961,
-    0.0043
+    0.993,
+    0.0023
    ],
    "held_out/now": [
-    0.9982,
-    0.0048
+    0.9808,
+    0.0111
    ],
    "held_out/before": [
-    0.7808,
-    0.0223
+    0.8333,
+    0.0151
    ],
    "held_out/going on": [
-    0.9275,
-    0.007
+    0.9246,
+    0.0103
    ],
    "held_out/who does": [
-    0.7798,
-    0.0231
+    0.8438,
+    0.0464
    ],
    "held_out/more": [
-    0.8462,
+    0.9333,
     0.0
    ],
    "held_out/most": [
-    0.9886,
-    0.0301
+    1.0,
+    0.0
    ],
    "held_out": [
-    0.9369,
-    0.0041
+    0.9451,
+    0.0031
    ],
    "held_out_exceptions": [
-    0.2812,
-    0.0403
+    0.3839,
+    0.0346
    ],
    "made_up/many": [
-    0.975,
-    0.0186
+    0.9688,
+    0.0176
    ],
    "made_up/now": [
-    0.9729,
-    0.0143
+    0.9688,
+    0.0194
    ],
    "made_up/before": [
-    0.8104,
-    0.0416
+    0.825,
+    0.0449
    ],
    "made_up/going on": [
-    0.9354,
-    0.0155
+    0.9167,
+    0.04
    ],
    "made_up/who does": [
-    0.7354,
-    0.042
+    0.6833,
+    0.0546
    ],
    "made_up/more": [
-    0.8375,
-    0.0462
+    0.8354,
+    0.0437
    ],
    "made_up/most": [
-    0.8354,
-    0.046
+    0.8229,
+    0.0399
    ],
    "made_up": [
-    0.8717,
-    0.0207
+    0.8601,
+    0.0234
    ],
    "berko": [
-    0.7566,
-    0.0255
+    0.7763,
+    0.0574
    ]
   },
   "commonest": {
    "held_out/many": [
-    0.9381,
+    0.9116,
     0.0
    ],
    "held_out/now": [
-    0.9275,
+    0.8846,
     0.0
    ],
    "held_out/before": [
-    0.4076,
-    0.0772
+    0.4568,
+    0.0
    ],
    "held_out/going on": [
-    0.5179,
+    0.5,
     0.0
    ],
    "held_out/who does": [
-    0.2857,
+    0.35,
     0.0
    ],
    "held_out/more": [
-    0.4615,
+    0.4667,
     0.0
    ],
    "held_out/most": [
-    0.4545,
+    0.4,
     0.0
    ],
    "held_out": [
-    0.714,
-    0.0109
+    0.7065,
+    0.0
    ],
    "held_out_exceptions": [
     0.0,
     0.0
    ],
    "made_up/many": [
-    0.775,
-    0.0612
+    0.7333,
+    0.0786
    ],
    "made_up/now": [
-    0.775,
-    0.0612
+    0.7333,
+    0.0786
    ],
    "made_up/before": [
-    0.3187,
-    0.1383
+    0.4979,
+    0.0358
    ],
    "made_up/going on": [
-    0.6104,
-    0.0697
+    0.6312,
+    0.0598
    ],
    "made_up/who does": [
-    0.5042,
-    0.0665
+    0.4979,
+    0.0358
    ],
    "made_up/more": [
-    0.5042,
-    0.0665
+    0.4979,
+    0.0358
    ],
    "made_up/most": [
-    0.5042,
-    0.0665
+    0.4979,
+    0.0358
    ],
    "made_up": [
-    0.5702,
-    0.0422
+    0.5842,
+    0.0334
    ],
    "berko": [
-    0.3947,
-    0.1019
+    0.5263,
+    0.0
    ]
   }
  },
  "path": [
   {
    "heard": 256.0,
-   "exceptions_met": 20.5,
-   "right": 0.8456,
-   "rule": 0.0486,
-   "other": 0.1058,
-   "rule_by_use": 0.0177,
-   "held_out": 0.7651,
-   "changes": 35.125
+   "exceptions_met": 21.375,
+   "right": 0.9385,
+   "rule": 0.0493,
+   "other": 0.0123,
+   "rule_by_use": 0.0464,
+   "held_out": 0.7944,
+   "changes": 33.5
   },
   {
    "heard": 512.0,
-   "exceptions_met": 29.125,
-   "right": 0.8609,
-   "rule": 0.061,
-   "other": 0.0781,
-   "rule_by_use": 0.0159,
-   "held_out": 0.7855,
-   "changes": 42.875
+   "exceptions_met": 29.375,
+   "right": 0.9327,
+   "rule": 0.0577,
+   "other": 0.0096,
+   "rule_by_use": 0.0157,
+   "held_out": 0.8285,
+   "changes": 40.75
   },
   {
    "heard": 1024.0,
-   "exceptions_met": 37.0,
-   "right": 0.8418,
-   "rule": 0.0884,
-   "other": 0.0698,
-   "rule_by_use": 0.0173,
-   "held_out": 0.8359,
+   "exceptions_met": 40.125,
+   "right": 0.9309,
+   "rule": 0.0601,
+   "other": 0.009,
+   "rule_by_use": 0.01,
+   "held_out": 0.8717,
    "changes": 47.75
   },
   {
    "heard": 2048.0,
-   "exceptions_met": 46.5,
-   "right": 0.8569,
-   "rule": 0.0763,
-   "other": 0.0668,
-   "rule_by_use": 0.0093,
-   "held_out": 0.8714,
-   "changes": 52.75
+   "exceptions_met": 48.25,
+   "right": 0.9143,
+   "rule": 0.0683,
+   "other": 0.0174,
+   "rule_by_use": 0.0086,
+   "held_out": 0.8946,
+   "changes": 52.375
   },
   {
    "heard": 4032.0,
-   "exceptions_met": 55.5,
-   "right": 0.8716,
-   "rule": 0.0627,
-   "other": 0.0657,
-   "rule_by_use": 0.0045,
-   "held_out": 0.899,
-   "changes": 57.125
+   "exceptions_met": 57.875,
+   "right": 0.9029,
+   "rule": 0.0818,
+   "other": 0.0153,
+   "rule_by_use": 0.0063,
+   "held_out": 0.9194,
+   "changes": 57.625
   },
   {
    "heard": 7040.0,
-   "exceptions_met": 63.375,
-   "right": 0.8459,
-   "rule": 0.0948,
-   "other": 0.0593,
+   "exceptions_met": 64.875,
+   "right": 0.8906,
+   "rule": 0.096,
+   "other": 0.0134,
    "rule_by_use": 0.0045,
-   "held_out": 0.9215,
-   "changes": 61.125
+   "held_out": 0.9383,
+   "changes": 60.875
   },
   {
    "heard": 10048.0,
-   "exceptions_met": 69.0,
-   "right": 0.8554,
-   "rule": 0.0939,
-   "other": 0.0507,
-   "rule_by_use": 0.0039,
-   "held_out": 0.9289,
-   "changes": 63.25
+   "exceptions_met": 69.25,
+   "right": 0.9026,
+   "rule": 0.081,
+   "other": 0.0164,
+   "rule_by_use": 0.003,
+   "held_out": 0.9472,
+   "changes": 62.5
   },
   {
    "heard": 15040.0,
-   "exceptions_met": 74.125,
-   "right": 0.8605,
-   "rule": 0.0992,
-   "other": 0.0403,
-   "rule_by_use": 0.0029,
-   "held_out": 0.9381,
-   "changes": 64.5
+   "exceptions_met": 74.75,
+   "right": 0.9185,
+   "rule": 0.0732,
+   "other": 0.0084,
+   "rule_by_use": 0.002,
+   "held_out": 0.953,
+   "changes": 64.75
   },
   {
    "heard": 20000.0,
-   "exceptions_met": 78.25,
-   "right": 0.8681,
-   "rule": 0.0969,
-   "other": 0.035,
-   "rule_by_use": 0.0024,
-   "held_out": 0.9417,
-   "changes": 65.5
+   "exceptions_met": 78.0,
+   "right": 0.9043,
+   "rule": 0.0909,
+   "other": 0.0048,
+   "rule_by_use": 0.0018,
+   "held_out": 0.9612,
+   "changes": 65.75
   }
  ],
  "exceptions": {
-  "exceptions_learned": 67.875,
-  "rule_then_right": 0.1997,
-  "right_rule_right": 0.1031,
-  "kinds_met": 2080.5,
+  "exceptions_learned": 70.5,
+  "rule_then_right": 0.1718,
+  "right_rule_right": 0.1029,
+  "kinds_met": 2070.625,
   "before_heard": {
-   "right": 0.1861,
-   "rule": 0.5052,
-   "other": 0.3088
+   "right": 0.0987,
+   "rule": 0.6858,
+   "other": 0.2155
   }
  },
  "per_seed": [
@@ -343,93 +343,93 @@
    "path": [
     {
      "heard": 256,
-     "exceptions_met": 20,
-     "right": 0.75,
-     "rule": 0.05,
-     "other": 0.2,
-     "rule_by_use": 0.014705882352941176,
-     "held_out": 0.7586912065439673,
-     "changes": 38
+     "exceptions_met": 25,
+     "right": 1.0,
+     "rule": 0.0,
+     "other": 0.0,
+     "rule_by_use": 0.0,
+     "held_out": 0.7495327102803738,
+     "changes": 37
     },
     {
      "heard": 512,
-     "exceptions_met": 30,
-     "right": 0.8,
-     "rule": 0.13333333333333333,
-     "other": 0.06666666666666667,
-     "rule_by_use": 0.03731343283582089,
-     "held_out": 0.7668711656441718,
-     "changes": 48
+     "exceptions_met": 31,
+     "right": 0.9354838709677419,
+     "rule": 0.06451612903225806,
+     "other": 0.0,
+     "rule_by_use": 0.015384615384615385,
+     "held_out": 0.8037383177570093,
+     "changes": 42
     },
     {
      "heard": 1024,
-     "exceptions_met": 42,
-     "right": 0.6666666666666666,
-     "rule": 0.23809523809523808,
-     "other": 0.09523809523809523,
-     "rule_by_use": 0.04411764705882353,
-     "held_out": 0.8732106339468303,
-     "changes": 52
+     "exceptions_met": 46,
+     "right": 0.9565217391304348,
+     "rule": 0.021739130434782608,
+     "other": 0.021739130434782608,
+     "rule_by_use": 0.0037735849056603774,
+     "held_out": 0.8299065420560747,
+     "changes": 48
     },
     {
      "heard": 2048,
-     "exceptions_met": 49,
-     "right": 0.7755102040816326,
-     "rule": 0.16326530612244897,
-     "other": 0.061224489795918366,
-     "rule_by_use": 0.026,
-     "held_out": 0.8916155419222904,
-     "changes": 55
+     "exceptions_met": 50,
+     "right": 0.9,
+     "rule": 0.08,
+     "other": 0.02,
+     "rule_by_use": 0.010080645161290322,
+     "held_out": 0.8897196261682243,
+     "changes": 52
     },
     {
      "heard": 4032,
-     "exceptions_met": 53,
-     "right": 0.8679245283018868,
-     "rule": 0.05660377358490566,
-     "other": 0.07547169811320754,
-     "rule_by_use": 0.003033367037411527,
-     "held_out": 0.8997955010224948,
-     "changes": 56
+     "exceptions_met": 58,
+     "right": 0.8448275862068966,
+     "rule": 0.1206896551724138,
+     "other": 0.034482758620689655,
+     "rule_by_use": 0.010351966873706004,
+     "held_out": 0.9158878504672897,
+     "changes": 55
     },
     {
      "heard": 7040,
-     "exceptions_met": 59,
-     "right": 0.8983050847457628,
-     "rule": 0.05084745762711865,
-     "other": 0.05084745762711865,
-     "rule_by_use": 0.0017605633802816902,
-     "held_out": 0.9202453987730062,
-     "changes": 62
+     "exceptions_met": 64,
+     "right": 0.90625,
+     "rule": 0.09375,
+     "other": 0.0,
+     "rule_by_use": 0.004941321803582459,
+     "held_out": 0.930841121495327,
+     "changes": 60
     },
     {
      "heard": 10048,
-     "exceptions_met": 68,
-     "right": 0.8676470588235294,
-     "rule": 0.058823529411764705,
-     "other": 0.07352941176470588,
-     "rule_by_use": 0.002036659877800407,
-     "held_out": 0.9427402862985685,
-     "changes": 65
+     "exceptions_met": 67,
+     "right": 0.9253731343283582,
+     "rule": 0.05970149253731343,
+     "other": 0.014925373134328358,
+     "rule_by_use": 0.0017219113215669393,
+     "held_out": 0.9439252336448598,
+     "changes": 61
     },
     {
      "heard": 15040,
-     "exceptions_met": 73,
-     "right": 0.8493150684931506,
-     "rule": 0.0821917808219178,
-     "other": 0.0684931506849315,
-     "rule_by_use": 0.0024363833243096914,
-     "held_out": 0.934560327198364,
-     "changes": 66
+     "exceptions_met": 71,
+     "right": 0.9295774647887324,
+     "rule": 0.07042253521126761,
+     "other": 0.0,
+     "rule_by_use": 0.0014413375612568463,
+     "held_out": 0.9401869158878504,
+     "changes": 62
     },
     {
      "heard": 20000,
-     "exceptions_met": 77,
-     "right": 0.8701298701298701,
-     "rule": 0.05194805194805195,
-     "other": 0.07792207792207792,
-     "rule_by_use": 0.0016306563391765185,
-     "held_out": 0.934560327198364,
-     "changes": 66
+     "exceptions_met": 75,
+     "right": 0.92,
+     "rule": 0.08,
+     "other": 0.0,
+     "rule_by_use": 0.0013074743952930922,
+     "held_out": 0.9514018691588785,
+     "changes": 63
     }
    ],
    "said_first": {
@@ -439,72 +439,82 @@
       "went"
      ]
     ],
-    "teach": [
-     [
-      64,
-      "teaching"
-     ],
-     [
-      128,
-      "teached"
-     ],
-     [
-      512,
-      "teuch"
-     ],
-     [
-      704,
-      "teached"
-     ],
-     [
-      832,
-      "teech"
-     ],
-     [
-      896,
-      "teached"
-     ],
-     [
-      9472,
-      "taught"
-     ]
-    ],
+    "teach": [],
     "mouse": [
      [
       64,
-      "mouses"
-     ],
-     [
-      192,
-      "mice"
-     ],
-     [
-      256,
-      "mouses"
-     ],
-     [
-      8704,
-      "mice"
-     ],
-     [
-      8768,
-      "mouses"
-     ],
-     [
-      9024,
-      "mice"
-     ]
-    ],
-    "child": [],
-    "foot": [],
-    "run": [],
-    "eat": [
-     [
-      64,
-      "eating"
+      "moused"
      ],
      [
       128,
+      "mouses"
+     ],
+     [
+      3264,
+      "mice"
+     ],
+     [
+      3520,
+      "mouses"
+     ]
+    ],
+    "child": [
+     [
+      64,
+      "childes"
+     ],
+     [
+      128,
+      "childs"
+     ],
+     [
+      192,
+      "children"
+     ]
+    ],
+    "foot": [
+     [
+      64,
+      "foots"
+     ],
+     [
+      576,
+      "feet"
+     ]
+    ],
+    "run": [
+     [
+      64,
+      "run"
+     ],
+     [
+      128,
+      "runed"
+     ],
+     [
+      512,
+      "run"
+     ],
+     [
+      576,
+      "ran"
+     ],
+     [
+      2624,
+      "runed"
+     ],
+     [
+      2688,
+      "ran"
+     ]
+    ],
+    "eat": [
+     [
+      64,
+      "eat"
+     ],
+     [
+      320,
       "eated"
      ],
      [
@@ -513,42 +523,6 @@
      ],
      [
       512,
-      "at"
-     ],
-     [
-      640,
-      "eatter"
-     ],
-     [
-      704,
-      "eated"
-     ],
-     [
-      768,
-      "eat"
-     ],
-     [
-      896,
-      "eated"
-     ],
-     [
-      1088,
-      "ate"
-     ],
-     [
-      5504,
-      "eat"
-     ],
-     [
-      7360,
-      "eated"
-     ],
-     [
-      7744,
-      "eat"
-     ],
-     [
-      8192,
       "ate"
      ]
     ],
@@ -570,70 +544,46 @@
      ],
      [
       128,
-      "falled"
+      "falles"
      ],
      [
       256,
-      "fallr"
-     ],
-     [
-      320,
       "falled"
-     ],
-     [
-      384,
-      "fallr"
      ],
      [
       512,
-      "full"
-     ],
-     [
-      576,
-      "faller"
-     ],
-     [
-      640,
-      "full"
-     ],
-     [
-      768,
-      "falled"
-     ],
-     [
-      832,
       "fell"
      ],
      [
-      1024,
+      960,
       "falled"
      ],
      [
-      1152,
+      1024,
       "fell"
      ]
     ]
    },
-   "kinds_met": 2062,
+   "kinds_met": 2004,
    "brain": {
-    "held_out/many": 1.0,
-    "held_out/now": 0.9855072463768116,
-    "held_out/before": 0.7391304347826086,
-    "held_out/going on": 0.9642857142857143,
-    "held_out/who does": 0.7142857142857143,
-    "held_out/more": 0.8461538461538461,
-    "held_out/most": 0.9090909090909091,
-    "held_out": 0.934560327198364,
-    "held_out_exceptions": 0.08333333333333333,
-    "made_up/many": 0.9666666666666667,
-    "made_up/now": 0.9666666666666667,
-    "made_up/before": 0.8166666666666667,
-    "made_up/going on": 0.9666666666666667,
-    "made_up/who does": 0.75,
-    "made_up/more": 0.7833333333333333,
-    "made_up/most": 0.6666666666666666,
-    "made_up": 0.8452380952380952,
-    "berko": 0.7368421052631579
+    "held_out/many": 0.9767441860465116,
+    "held_out/now": 0.9743589743589743,
+    "held_out/before": 0.9629629629629629,
+    "held_out/going on": 0.9741379310344828,
+    "held_out/who does": 0.65,
+    "held_out/more": 0.9333333333333333,
+    "held_out/most": 0.5,
+    "held_out": 0.9514018691588785,
+    "held_out_exceptions": 0.07142857142857142,
+    "made_up/many": 0.9166666666666666,
+    "made_up/now": 0.8833333333333333,
+    "made_up/before": 0.9333333333333333,
+    "made_up/going on": 0.9833333333333333,
+    "made_up/who does": 0.7,
+    "made_up/more": 0.8166666666666667,
+    "made_up/most": 0.55,
+    "made_up": 0.8261904761904761,
+    "berko": 0.6842105263157895
    },
    "berko_said": {
     "wug (many)": "wugs",
@@ -647,624 +597,560 @@
     "niz (many)": "nizs",
     "spow (before)": "spowed",
     "rick (before)": "ricked",
-    "mot (before)": "mot",
-    "bod (before)": "bed",
-    "gling (before)": "glung",
-    "bing (before)": "bung",
+    "mot (before)": "moted",
+    "bod (before)": "boded",
+    "gling (before)": "glinged",
+    "bing (before)": "binged",
     "zib (going on)": "zibbing",
-    "zib (who does)": "zibber",
+    "zib (who does)": "ziber",
     "naz (now)": "nazs",
     "loodge (now)": "loodges"
    },
    "made_up_wrong": [
     [
-     "thuve",
-     "before",
-     "thud"
-    ],
-    [
-     "dop",
-     "who does",
-     "doper"
-    ],
-    [
-     "dop",
-     "more",
-     "doper"
-    ],
-    [
-     "dop",
+     "gletch",
      "most",
-     "dopest"
+     "gletching"
     ],
     [
-     "skenky",
-     "who does",
-     "skenkyr"
-    ],
-    [
-     "skenky",
+     "frutch",
      "most",
-     "skenkyst"
+     "frutching"
     ],
     [
-     "slom",
-     "before",
-     "slomed"
-    ],
-    [
-     "slom",
-     "who does",
-     "slomer"
-    ],
-    [
-     "slom",
-     "more",
-     "slomer"
-    ],
-    [
-     "slom",
+     "snitch",
      "most",
-     "slomest"
+     "snitching"
     ],
     [
-     "klogy",
-     "who does",
-     "klogyr"
-    ],
-    [
-     "jorny",
-     "who does",
-     "jornyr"
-    ],
-    [
-     "jorny",
-     "most",
-     "jornies"
-    ],
-    [
-     "thed",
-     "who does",
-     "theder"
-    ],
-    [
-     "thed",
-     "more",
-     "theder"
-    ],
-    [
-     "thed",
-     "most",
-     "thedest"
-    ],
-    [
-     "vid",
-     "before",
-     "vad"
-    ],
-    [
-     "vid",
-     "who does",
-     "vider"
-    ],
-    [
-     "vid",
-     "more",
-     "vider"
-    ],
-    [
-     "vid",
-     "most",
-     "videst"
-    ],
-    [
-     "prizz",
+     "slix",
      "many",
-     "prizzs"
+     "slixs"
     ],
     [
-     "prizz",
+     "slix",
      "now",
-     "prizzs"
+     "slixs"
     ],
     [
-     "geg",
-     "more",
-     "geger"
-    ],
-    [
-     "geg",
-     "most",
-     "gegest"
-    ],
-    [
-     "flob",
-     "before",
-     "fleb"
-    ],
-    [
-     "flob",
-     "more",
-     "flober"
-    ],
-    [
-     "flob",
-     "most",
-     "flobest"
-    ],
-    [
-     "jid",
-     "before",
-     "jad"
-    ],
-    [
-     "jid",
-     "who does",
-     "jider"
-    ],
-    [
-     "jid",
-     "more",
-     "jider"
-    ],
-    [
-     "jid",
-     "most",
-     "jidest"
-    ],
-    [
-     "vun",
-     "most",
-     "vunest"
-    ],
-    [
-     "trun",
-     "most",
-     "trunest"
-    ],
-    [
-     "brud",
+     "slix",
      "going on",
-     "bruding"
+     "slixxing"
     ],
     [
-     "brud",
-     "who does",
-     "bruder"
-    ],
-    [
-     "brud",
-     "more",
-     "bruder"
-    ],
-    [
-     "brud",
+     "slix",
      "most",
-     "brudest"
+     "slixed"
     ],
     [
-     "splam",
+     "strib",
      "who does",
-     "splamer"
+     "striber"
     ],
     [
-     "splam",
+     "strib",
      "more",
-     "splamer"
+     "striber"
     ],
     [
-     "splam",
+     "strib",
      "most",
-     "splamest"
+     "stribest"
+    ],
+    [
+     "gritch",
+     "most",
+     "gritching"
+    ],
+    [
+     "dat",
+     "before",
+     "dated"
+    ],
+    [
+     "dat",
+     "more",
+     "dater"
+    ],
+    [
+     "dat",
+     "most",
+     "datest"
+    ],
+    [
+     "jity",
+     "who does",
+     "jityer"
+    ],
+    [
+     "jity",
+     "most",
+     "jityst"
+    ],
+    [
+     "rody",
+     "who does",
+     "rodyer"
+    ],
+    [
+     "rody",
+     "most",
+     "rodyst"
+    ],
+    [
+     "vagy",
+     "who does",
+     "vagyer"
+    ],
+    [
+     "vagy",
+     "most",
+     "vagyst"
+    ],
+    [
+     "pleb",
+     "who does",
+     "pleber"
+    ],
+    [
+     "pleb",
+     "more",
+     "pleber"
+    ],
+    [
+     "pleb",
+     "most",
+     "plebest"
+    ],
+    [
+     "pizz",
+     "many",
+     "pizzs"
+    ],
+    [
+     "pizz",
+     "now",
+     "pizzs"
+    ],
+    [
+     "klesty",
+     "who does",
+     "klestyer"
+    ],
+    [
+     "klesty",
+     "most",
+     "klesties"
+    ],
+    [
+     "dim",
+     "before",
+     "dimed"
+    ],
+    [
+     "dim",
+     "who does",
+     "dimer"
+    ],
+    [
+     "dim",
+     "more",
+     "dimer"
+    ],
+    [
+     "dim",
+     "most",
+     "dims"
+    ],
+    [
+     "skog",
+     "who does",
+     "skoger"
+    ],
+    [
+     "skog",
+     "more",
+     "skoger"
+    ],
+    [
+     "skog",
+     "most",
+     "skogest"
+    ],
+    [
+     "smeny",
+     "who does",
+     "smenyer"
+    ],
+    [
+     "smeny",
+     "most",
+     "smenyst"
+    ],
+    [
+     "splazz",
+     "many",
+     "splazzs"
+    ],
+    [
+     "splazz",
+     "now",
+     "splazzs"
+    ],
+    [
+     "titch",
+     "most",
+     "titching"
+    ],
+    [
+     "sneg",
+     "who does",
+     "sneger"
     ]
    ],
    "held_out_wrong": [
     [
-     "call",
-     "before",
-     "called",
-     "cell"
+     "box",
+     "many",
+     "boxes",
+     "boxs"
     ],
     [
-     "chat",
-     "before",
-     "chatted",
-     "chat"
-    ],
-    [
-     "close",
-     "before",
-     "closed",
-     "clase"
-    ],
-    [
-     "echo",
-     "before",
-     "echoed",
-     "echod"
-    ],
-    [
-     "echo",
-     "now",
-     "echoes",
-     "echos"
-    ],
-    [
-     "elevate",
-     "who does",
-     "elevator",
-     "elevater"
-    ],
-    [
-     "exhibit",
+     "chew",
      "going on",
-     "exhibiting",
-     "exhibitting"
+     "chewing",
+     "chewwing"
     ],
     [
-     "facilitate",
+     "couch",
+     "many",
+     "couches",
+     "couchs"
+    ],
+    [
+     "execute",
      "who does",
-     "facilitator",
-     "facilitater"
+     "executor",
+     "executer"
     ],
     [
-     "flow",
+     "expel",
      "before",
-     "flowed",
-     "flew"
+     "expelled",
+     "expeled"
     ],
     [
-     "limit",
-     "going on",
-     "limiting",
-     "limitting"
+     "fight",
+     "who does",
+     "fighter",
+     "fightor"
     ],
     [
-     "mad",
+     "finish",
+     "many",
+     "finishes",
+     "finishs"
+    ],
+    [
+     "flat",
      "more",
-     "madder",
-     "mader"
+     "flatter",
+     "flater"
     ],
     [
-     "pacify",
-     "who does",
-     "pacifier",
-     "pacifyr"
-    ],
-    [
-     "peel",
-     "before",
-     "peeled",
-     "pelt"
-    ],
-    [
-     "pour",
-     "before",
-     "poured",
-     "pourd"
-    ],
-    [
-     "prefer",
-     "before",
-     "preferred",
-     "prefered"
-    ],
-    [
-     "realise",
-     "before",
-     "realised",
-     "realose"
-    ],
-    [
-     "reek",
-     "before",
-     "reeked",
-     "rought"
-    ],
-    [
-     "rip",
-     "who does",
-     "ripper",
-     "riper"
-    ],
-    [
-     "see",
-     "going on",
-     "seeing",
-     "seing"
-    ],
-    [
-     "silly",
+     "harsh",
      "most",
-     "silliest",
-     "sillies"
+     "harshest",
+     "harshing"
     ],
     [
-     "sin",
+     "hiss",
+     "now",
+     "hisses",
+     "hisss"
+    ],
+    [
+     "holy",
+     "most",
+     "holiest",
+     "holyst"
+    ],
+    [
+     "indicate",
+     "who does",
+     "indicator",
+     "indicater"
+    ],
+    [
+     "lovely",
+     "most",
+     "loveliest",
+     "lovelyst"
+    ],
+    [
+     "nasty",
+     "most",
+     "nastiest",
+     "nasties"
+    ],
+    [
+     "occur",
      "before",
-     "sinned",
-     "san"
+     "occurred",
+     "occured"
     ],
     [
-     "stall",
-     "before",
-     "stalled",
-     "stell"
-    ],
-    [
-     "stay",
-     "before",
-     "stayed",
-     "staid"
-    ],
-    [
-     "target",
-     "before",
-     "targeted",
-     "target"
-    ],
-    [
-     "target",
+     "occur",
      "going on",
-     "targeting",
-     "targetting"
+     "occurring",
+     "occuring"
     ],
     [
-     "terminate",
+     "put",
      "who does",
-     "terminator",
-     "terminater"
+     "putter",
+     "puter"
     ],
     [
-     "toy",
-     "before",
-     "toyed",
-     "toid"
-    ],
-    [
-     "up",
-     "before",
-     "upped",
-     "uped"
-    ],
-    [
-     "ventilate",
+     "sail",
      "who does",
-     "ventilator",
-     "ventilater"
+     "sailor",
+     "sailer"
     ],
     [
-     "veto",
+     "sandwich",
+     "many",
+     "sandwiches",
+     "sandwichs"
+    ],
+    [
+     "solicit",
+     "who does",
+     "solicitor",
+     "soliciter"
+    ],
+    [
+     "splash",
+     "many",
+     "splashes",
+     "splashs"
+    ],
+    [
+     "stress",
+     "now",
+     "stresses",
+     "stresss"
+    ],
+    [
+     "stun",
      "before",
-     "vetoed",
-     "vetid"
+     "stunned",
+     "stan"
     ],
     [
-     "waive",
-     "before",
-     "waived",
-     "waave"
+     "transmit",
+     "going on",
+     "transmitting",
+     "transmiting"
     ],
     [
-     "wet",
-     "more",
-     "wetter",
-     "weter"
+     "transmit",
+     "who does",
+     "transmitter",
+     "transmiter"
+    ],
+    [
+     "ugly",
+     "most",
+     "ugliest",
+     "uglied"
     ]
    ],
    "exceptions_wrong": [
     [
-     "deal",
+     "abide",
      "before",
-     "dealt",
-     "dole",
-     2
+     "abode",
+     "abided",
+     1
     ],
     [
-     "fight",
+     "bleed",
      "before",
-     "fought",
-     "fit",
-     2
+     "bled",
+     "bleeded",
+     1
     ],
     [
-     "flee",
+     "dig",
      "before",
-     "fled",
-     "fleed",
-     3
+     "dug",
+     "digged",
+     1
     ],
     [
-     "knife",
+     "mouse",
      "many",
-     "knives",
-     "knifes",
-     2
-    ],
-    [
-     "ride",
-     "before",
-     "rode",
-     "rided",
+     "mice",
+     "mouses",
      1
     ],
     [
-     "shrink",
+     "overtake",
      "before",
-     "shrank",
-     "shrought",
+     "overtook",
+     "overtaked",
      1
     ],
     [
-     "sink",
+     "slide",
      "before",
-     "sank",
-     "sought",
-     2
-    ],
-    [
-     "slay",
-     "before",
-     "slew",
-     "slaid",
-     1
-    ],
-    [
-     "strike",
-     "before",
-     "struck",
-     "striked",
-     2
-    ],
-    [
-     "swear",
-     "before",
-     "swore",
-     "sweard",
+     "slid",
+     "slided",
      1
     ]
    ],
    "copying": {
-    "held_out/many": 1.0,
+    "held_out/many": 0.9906976744186047,
     "held_out/now": 1.0,
-    "held_out/before": 0.782608695652174,
-    "held_out/going on": 0.9196428571428571,
-    "held_out/who does": 0.8095238095238095,
-    "held_out/more": 0.8461538461538461,
+    "held_out/before": 0.8148148148148148,
+    "held_out/going on": 0.9137931034482759,
+    "held_out/who does": 0.85,
+    "held_out/more": 0.9333333333333333,
     "held_out/most": 1.0,
-    "held_out": 0.9386503067484663,
-    "held_out_exceptions": 0.25,
-    "made_up/many": 0.9833333333333333,
-    "made_up/now": 0.9666666666666667,
-    "made_up/before": 0.7833333333333333,
-    "made_up/going on": 0.9166666666666666,
-    "made_up/who does": 0.7,
-    "made_up/more": 0.75,
-    "made_up/most": 0.75,
-    "made_up": 0.8357142857142857,
-    "berko": 0.7894736842105263
+    "held_out": 0.9420560747663551,
+    "held_out_exceptions": 0.42857142857142855,
+    "made_up/many": 0.9333333333333333,
+    "made_up/now": 0.95,
+    "made_up/before": 0.8333333333333334,
+    "made_up/going on": 0.9333333333333333,
+    "made_up/who does": 0.6333333333333333,
+    "made_up/more": 0.8333333333333334,
+    "made_up/most": 0.8166666666666667,
+    "made_up": 0.8476190476190476,
+    "berko": 0.6842105263157895
    },
    "commonest": {
-    "held_out/many": 0.9381443298969072,
-    "held_out/now": 0.927536231884058,
-    "held_out/before": 0.5072463768115942,
-    "held_out/going on": 0.5178571428571429,
-    "held_out/who does": 0.2857142857142857,
-    "held_out/more": 0.46153846153846156,
-    "held_out/most": 0.45454545454545453,
-    "held_out": 0.7280163599182005,
+    "held_out/many": 0.9116279069767442,
+    "held_out/now": 0.8846153846153846,
+    "held_out/before": 0.4567901234567901,
+    "held_out/going on": 0.5,
+    "held_out/who does": 0.35,
+    "held_out/more": 0.4666666666666667,
+    "held_out/most": 0.4,
+    "held_out": 0.7065420560747664,
     "held_out_exceptions": 0.0,
-    "made_up/many": 0.8166666666666667,
-    "made_up/now": 0.8166666666666667,
-    "made_up/before": 0.36666666666666664,
-    "made_up/going on": 0.4666666666666667,
-    "made_up/who does": 0.36666666666666664,
-    "made_up/more": 0.36666666666666664,
-    "made_up/most": 0.36666666666666664,
-    "made_up": 0.5095238095238095,
+    "made_up/many": 0.6333333333333333,
+    "made_up/now": 0.6333333333333333,
+    "made_up/before": 0.48333333333333334,
+    "made_up/going on": 0.6333333333333333,
+    "made_up/who does": 0.48333333333333334,
+    "made_up/more": 0.48333333333333334,
+    "made_up/most": 0.48333333333333334,
+    "made_up": 0.5476190476190477,
     "berko": 0.5263157894736842
    },
    "before_heard": {
-    "right": 0.18333333333333332,
-    "rule": 0.5285714285714286,
-    "other": 0.28809523809523807
+    "right": 0.13075060532687652,
+    "rule": 0.6053268765133172,
+    "other": 0.2639225181598063
    },
-   "exceptions_learned": 67,
-   "rule_then_right": 0.31343283582089554,
-   "right_rule_right": 0.1791044776119403
+   "exceptions_learned": 69,
+   "rule_then_right": 0.13043478260869565,
+   "right_rule_right": 0.11594202898550725
   },
   {
    "seed": 1002,
    "path": [
     {
      "heard": 256,
-     "exceptions_met": 19,
-     "right": 0.8421052631578947,
-     "rule": 0.15789473684210525,
+     "exceptions_met": 20,
+     "right": 0.9,
+     "rule": 0.1,
      "other": 0.0,
-     "rule_by_use": 0.05454545454545454,
-     "held_out": 0.8159509202453987,
-     "changes": 31
+     "rule_by_use": 0.05,
+     "held_out": 0.822429906542056,
+     "changes": 34
     },
     {
      "heard": 512,
-     "exceptions_met": 26,
-     "right": 0.8076923076923077,
-     "rule": 0.038461538461538464,
-     "other": 0.15384615384615385,
-     "rule_by_use": 0.008849557522123894,
-     "held_out": 0.787321063394683,
-     "changes": 38
+     "exceptions_met": 30,
+     "right": 0.9666666666666667,
+     "rule": 0.03333333333333333,
+     "other": 0.0,
+     "rule_by_use": 0.008064516129032258,
+     "held_out": 0.8579439252336448,
+     "changes": 42
     },
     {
      "heard": 1024,
-     "exceptions_met": 33,
-     "right": 0.9090909090909091,
-     "rule": 0.06060606060606061,
-     "other": 0.030303030303030304,
-     "rule_by_use": 0.01809954751131222,
-     "held_out": 0.8179959100204499,
-     "changes": 45
+     "exceptions_met": 39,
+     "right": 0.9487179487179487,
+     "rule": 0.05128205128205128,
+     "other": 0.0,
+     "rule_by_use": 0.008733624454148471,
+     "held_out": 0.8990654205607477,
+     "changes": 48
     },
     {
      "heard": 2048,
      "exceptions_met": 45,
-     "right": 0.8888888888888888,
-     "rule": 0.044444444444444446,
-     "other": 0.06666666666666667,
-     "rule_by_use": 0.004301075268817204,
-     "held_out": 0.8773006134969326,
-     "changes": 50
+     "right": 0.9555555555555556,
+     "rule": 0.022222222222222223,
+     "other": 0.022222222222222223,
+     "rule_by_use": 0.002127659574468085,
+     "held_out": 0.9121495327102803,
+     "changes": 51
     },
     {
      "heard": 4032,
-     "exceptions_met": 53,
-     "right": 0.8867924528301887,
-     "rule": 0.05660377358490566,
-     "other": 0.05660377358490566,
-     "rule_by_use": 0.0031914893617021275,
-     "held_out": 0.8895705521472392,
-     "changes": 57
+     "exceptions_met": 56,
+     "right": 0.9285714285714286,
+     "rule": 0.03571428571428571,
+     "other": 0.03571428571428571,
+     "rule_by_use": 0.00331858407079646,
+     "held_out": 0.908411214953271,
+     "changes": 56
     },
     {
      "heard": 7040,
-     "exceptions_met": 60,
-     "right": 0.7666666666666667,
-     "rule": 0.11666666666666667,
-     "other": 0.11666666666666667,
-     "rule_by_use": 0.0040887850467289715,
-     "held_out": 0.9243353783231084,
-     "changes": 59
+     "exceptions_met": 63,
+     "right": 0.9365079365079365,
+     "rule": 0.015873015873015872,
+     "other": 0.047619047619047616,
+     "rule_by_use": 0.0006337135614702154,
+     "held_out": 0.930841121495327,
+     "changes": 56
     },
     {
      "heard": 10048,
-     "exceptions_met": 67,
-     "right": 0.7761194029850746,
-     "rule": 0.1791044776119403,
-     "other": 0.04477611940298507,
-     "rule_by_use": 0.006234413965087282,
-     "held_out": 0.9263803680981595,
-     "changes": 62
+     "exceptions_met": 71,
+     "right": 0.9154929577464789,
+     "rule": 0.04225352112676056,
+     "other": 0.04225352112676056,
+     "rule_by_use": 0.0013568521031207597,
+     "held_out": 0.9420560747663551,
+     "changes": 61
     },
     {
      "heard": 15040,
-     "exceptions_met": 72,
-     "right": 0.8611111111111112,
-     "rule": 0.1111111111111111,
-     "other": 0.027777777777777776,
-     "rule_by_use": 0.0022396416573348264,
-     "held_out": 0.9243353783231084,
-     "changes": 64
+     "exceptions_met": 75,
+     "right": 0.88,
+     "rule": 0.10666666666666667,
+     "other": 0.013333333333333334,
+     "rule_by_use": 0.0029559562518474726,
+     "held_out": 0.9607476635514018,
+     "changes": 65
     },
     {
      "heard": 20000,
-     "exceptions_met": 75,
-     "right": 0.88,
-     "rule": 0.09333333333333334,
-     "other": 0.02666666666666667,
-     "rule_by_use": 0.0016684045881126173,
-     "held_out": 0.9386503067484663,
-     "changes": 65
+     "exceptions_met": 79,
+     "right": 0.8734177215189873,
+     "rule": 0.11392405063291139,
+     "other": 0.012658227848101266,
+     "rule_by_use": 0.0024542614904060687,
+     "held_out": 0.9551401869158879,
+     "changes": 66
     }
    ],
    "said_first": {
@@ -1274,81 +1160,103 @@
       "gid"
      ],
      [
-      320,
+      128,
       "went"
      ]
     ],
-    "teach": [
-     [
-      64,
-      "teached"
-     ],
-     [
-      128,
-      "teaching"
-     ],
-     [
-      192,
-      "teached"
-     ],
-     [
-      2560,
-      "taught"
-     ],
-     [
-      3008,
-      "teached"
-     ],
-     [
-      3136,
-      "taught"
-     ],
-     [
-      3200,
-      "teached"
-     ],
-     [
-      4544,
-      "taught"
-     ],
-     [
-      4608,
-      "teached"
-     ],
-     [
-      5504,
-      "taught"
-     ],
-     [
-      5568,
-      "teached"
-     ],
-     [
-      7424,
-      "taught"
-     ]
-    ],
+    "teach": [],
     "mouse": [
      [
       64,
       "mouses"
      ],
      [
-      10496,
+      11136,
       "mice"
      ],
      [
-      10560,
+      11520,
       "mouses"
-     ],
-     [
-      10944,
-      "mice"
      ]
     ],
-    "child": [],
-    "foot": [],
-    "run": [],
+    "child": [
+     [
+      64,
+      "childs"
+     ],
+     [
+      320,
+      "children"
+     ]
+    ],
+    "foot": [
+     [
+      64,
+      "foots"
+     ],
+     [
+      192,
+      "feet"
+     ],
+     [
+      704,
+      "foots"
+     ],
+     [
+      768,
+      "feet"
+     ]
+    ],
+    "run": [
+     [
+      64,
+      "runs"
+     ],
+     [
+      128,
+      "runned"
+     ],
+     [
+      320,
+      "runner"
+     ],
+     [
+      512,
+      "runed"
+     ],
+     [
+      576,
+      "run"
+     ],
+     [
+      704,
+      "runned"
+     ],
+     [
+      768,
+      "runed"
+     ],
+     [
+      832,
+      "runned"
+     ],
+     [
+      896,
+      "run"
+     ],
+     [
+      1472,
+      "runned"
+     ],
+     [
+      1728,
+      "run"
+     ],
+     [
+      2432,
+      "ran"
+     ]
+    ],
     "eat": [
      [
       64,
@@ -1360,109 +1268,45 @@
      ],
      [
       192,
-      "eated"
+      "eet"
      ],
      [
       256,
-      "eatted"
+      "eating"
      ],
      [
       320,
-      "eated"
-     ],
-     [
-      512,
       "eat"
      ],
      [
-      960,
-      "eated"
+      448,
+      "et"
      ],
      [
-      1088,
+      576,
       "eat"
      ],
      [
-      1216,
+      640,
       "eated"
      ],
      [
-      1280,
+      704,
       "eat"
      ],
      [
-      1344,
+      768,
       "eated"
-     ],
-     [
-      1536,
-      "at"
      ],
      [
       1600,
-      "eat"
-     ],
-     [
-      1664,
-      "eatted"
-     ],
-     [
-      1728,
-      "eat"
-     ],
-     [
-      2304,
-      "at"
-     ],
-     [
-      2816,
-      "eated"
-     ],
-     [
-      3008,
-      "eatd"
-     ],
-     [
-      3072,
-      "at"
-     ],
-     [
-      3200,
-      "eated"
-     ],
-     [
-      3456,
-      "eat"
-     ],
-     [
-      3584,
-      "at"
-     ],
-     [
-      3712,
-      "eat"
-     ],
-     [
-      3904,
-      "eated"
-     ],
-     [
-      3968,
       "ate"
      ]
     ],
     "come": [
      [
       64,
-      "comeed"
-     ],
-     [
-      128,
-      "comed"
-     ],
-     [
-      192,
-      "come"
+      "came"
      ],
      [
       256,
@@ -1477,58 +1321,38 @@
     "fall": [
      [
       64,
-      "falled"
+      "falls"
      ],
      [
       128,
-      "falling"
+      "fallled"
      ],
      [
       192,
-      "falled"
-     ],
-     [
-      896,
-      "fell"
-     ],
-     [
-      1344,
-      "falled"
-     ],
-     [
-      1536,
-      "fell"
-     ],
-     [
-      1792,
-      "falled"
-     ],
-     [
-      1856,
       "fell"
      ]
     ]
    },
-   "kinds_met": 2123,
+   "kinds_met": 2095,
    "brain": {
-    "held_out/many": 0.9896907216494846,
-    "held_out/now": 0.9855072463768116,
-    "held_out/before": 0.7971014492753623,
-    "held_out/going on": 0.9553571428571429,
-    "held_out/who does": 0.8095238095238095,
-    "held_out/more": 0.8461538461538461,
-    "held_out/most": 0.8181818181818182,
-    "held_out": 0.9386503067484663,
-    "held_out_exceptions": 0.08333333333333333,
+    "held_out/many": 0.9953488372093023,
+    "held_out/now": 1.0,
+    "held_out/before": 0.9259259259259259,
+    "held_out/going on": 0.9568965517241379,
+    "held_out/who does": 0.7,
+    "held_out/more": 0.9333333333333333,
+    "held_out/most": 0.5,
+    "held_out": 0.9551401869158879,
+    "held_out_exceptions": 0.14285714285714285,
     "made_up/many": 0.9833333333333333,
-    "made_up/now": 0.9,
-    "made_up/before": 0.8166666666666667,
-    "made_up/going on": 0.9666666666666667,
-    "made_up/who does": 0.7,
-    "made_up/more": 0.8666666666666667,
-    "made_up/most": 0.8666666666666667,
-    "made_up": 0.8714285714285714,
-    "berko": 0.6842105263157895
+    "made_up/now": 1.0,
+    "made_up/before": 0.9666666666666667,
+    "made_up/going on": 1.0,
+    "made_up/who does": 0.6333333333333333,
+    "made_up/more": 0.95,
+    "made_up/most": 0.6333333333333333,
+    "made_up": 0.8809523809523809,
+    "berko": 0.7368421052631579
    },
    "berko_said": {
     "wug (many)": "wugs",
@@ -1538,14 +1362,14 @@
     "cra (many)": "cras",
     "tass (many)": "tasses",
     "gutch (many)": "gutches",
-    "kazh (many)": "kazhs",
+    "kazh (many)": "kazhes",
     "niz (many)": "nizs",
-    "spow (before)": "spew",
+    "spow (before)": "spowed",
     "rick (before)": "ricked",
-    "mot (before)": "motted",
+    "mot (before)": "moted",
     "bod (before)": "bod",
-    "gling (before)": "glinged",
-    "bing (before)": "binged",
+    "gling (before)": "glang",
+    "bing (before)": "bang",
     "zib (going on)": "zibbing",
     "zib (who does)": "ziber",
     "naz (now)": "nazs",
@@ -1553,436 +1377,393 @@
    },
    "made_up_wrong": [
     [
-     "frin",
+     "snixy",
      "who does",
-     "friner"
+     "snixyr"
     ],
     [
-     "frin",
-     "more",
-     "friner"
-    ],
-    [
-     "frin",
+     "snixy",
      "most",
-     "frinning"
+     "snixying"
     ],
     [
-     "rox",
-     "now",
-     "roxs"
-    ],
-    [
-     "rox",
-     "going on",
-     "roxxing"
-    ],
-    [
-     "spesh",
-     "now",
-     "speshs"
-    ],
-    [
-     "freg",
+     "lutch",
      "who does",
-     "freger"
+     "lutches"
     ],
     [
-     "freg",
-     "more",
-     "fregging"
-    ],
-    [
-     "freg",
+     "lutch",
      "most",
-     "fregged"
+     "lutches"
     ],
     [
-     "klizzy",
+     "mog",
      "who does",
-     "klizzyr"
+     "moger"
     ],
     [
-     "blesty",
-     "who does",
-     "blestyr"
-    ],
-    [
-     "pruve",
-     "before",
-     "prud"
-    ],
-    [
-     "jive",
-     "before",
-     "jid"
-    ],
-    [
-     "jud",
-     "before",
-     "jud"
-    ],
-    [
-     "jud",
-     "who does",
-     "juder"
-    ],
-    [
-     "jud",
+     "mog",
      "more",
-     "juder"
+     "moger"
     ],
     [
-     "jud",
+     "mog",
      "most",
-     "judding"
+     "mogest"
     ],
     [
-     "puss",
-     "now",
-     "pusss"
-    ],
-    [
-     "puss",
+     "tempy",
      "who does",
-     "pussor"
+     "tempyr"
     ],
     [
-     "chosh",
-     "now",
-     "choshs"
+     "tempy",
+     "most",
+     "tempies"
     ],
     [
-     "stute",
+     "kam",
      "who does",
-     "stutor"
+     "kamer"
     ],
     [
-     "wift",
-     "who does",
-     "wiftor"
-    ],
-    [
-     "trell",
-     "before",
-     "trold"
-    ],
-    [
-     "druss",
-     "now",
-     "drusss"
-    ],
-    [
-     "druss",
-     "who does",
-     "drussor"
-    ],
-    [
-     "paft",
-     "who does",
-     "paftor"
-    ],
-    [
-     "skon",
-     "who does",
-     "skoner"
-    ],
-    [
-     "skon",
+     "kam",
      "more",
-     "skoner"
+     "kamer"
     ],
     [
-     "skon",
+     "kam",
      "most",
-     "skonning"
+     "kams"
     ],
     [
-     "chalpy",
+     "prep",
      "who does",
-     "chalpyr"
+     "preper"
     ],
     [
-     "blolpy",
-     "who does",
-     "blolpyr"
-    ],
-    [
-     "nazz",
-     "many",
-     "nazzs"
-    ],
-    [
-     "nazz",
-     "now",
-     "nazzs"
-    ],
-    [
-     "spug",
-     "who does",
-     "spuger"
-    ],
-    [
-     "spug",
+     "prep",
      "more",
-     "spuger"
+     "preper"
     ],
     [
-     "spug",
+     "prep",
      "most",
-     "spugest"
+     "prepest"
     ],
     [
-     "gruke",
-     "before",
-     "grude"
+     "gofty",
+     "who does",
+     "goftyr"
     ],
     [
-     "snit",
-     "before",
-     "snat"
-    ],
-    [
-     "snit",
-     "more",
-     "sniter"
-    ],
-    [
-     "snit",
+     "gofty",
      "most",
-     "snitest"
+     "gofties"
+    ],
+    [
+     "din",
+     "before",
+     "dun"
+    ],
+    [
+     "din",
+     "who does",
+     "diner"
+    ],
+    [
+     "din",
+     "most",
+     "dinest"
+    ],
+    [
+     "glasty",
+     "who does",
+     "glastyr"
+    ],
+    [
+     "glasty",
+     "most",
+     "glasties"
+    ],
+    [
+     "thizzy",
+     "who does",
+     "thizzyr"
+    ],
+    [
+     "thizzy",
+     "most",
+     "thizzyest"
+    ],
+    [
+     "glarmy",
+     "who does",
+     "glarmyr"
+    ],
+    [
+     "glarmy",
+     "most",
+     "glarmies"
+    ],
+    [
+     "seny",
+     "who does",
+     "senyr"
+    ],
+    [
+     "seny",
+     "most",
+     "senying"
+    ],
+    [
+     "pritchy",
+     "who does",
+     "pritchyr"
+    ],
+    [
+     "pritchy",
+     "most",
+     "pritchyest"
+    ],
+    [
+     "rirmy",
+     "who does",
+     "rirmyr"
+    ],
+    [
+     "rirmy",
+     "most",
+     "rirmies"
+    ],
+    [
+     "plofty",
+     "who does",
+     "ploftyr"
+    ],
+    [
+     "plofty",
+     "most",
+     "plofties"
+    ],
+    [
+     "slampy",
+     "who does",
+     "slampyr"
+    ],
+    [
+     "slampy",
+     "most",
+     "slampies"
+    ],
+    [
+     "smosty",
+     "who does",
+     "smostyr"
+    ],
+    [
+     "smosty",
+     "most",
+     "smosties"
+    ],
+    [
+     "spifty",
+     "who does",
+     "spiftyr"
+    ],
+    [
+     "spifty",
+     "most",
+     "spifties"
     ]
    ],
    "held_out_wrong": [
     [
-     "bonus",
+     "box",
+     "before",
+     "boxed",
+     "box"
+    ],
+    [
+     "box",
      "many",
-     "bonuses",
-     "bonuss"
+     "boxes",
+     "boxs"
     ],
     [
-     "busy",
-     "most",
-     "busiest",
-     "busyst"
-    ],
-    [
-     "call",
-     "before",
-     "called",
-     "cell"
-    ],
-    [
-     "echo",
-     "before",
-     "echoed",
-     "echod"
-    ],
-    [
-     "echo",
-     "now",
-     "echoes",
-     "echos"
-    ],
-    [
-     "edit",
-     "before",
-     "edited",
-     "editted"
-    ],
-    [
-     "edit",
-     "who does",
-     "editor",
-     "editter"
-    ],
-    [
-     "flow",
-     "before",
-     "flowed",
-     "flew"
-    ],
-    [
-     "grab",
-     "who does",
-     "grabber",
-     "graber"
-    ],
-    [
-     "kidnap",
+     "con",
      "going on",
-     "kidnapping",
-     "kidnaping"
+     "conning",
+     "coning"
     ],
     [
-     "mad",
+     "drop",
+     "going on",
+     "dropping",
+     "droping"
+    ],
+    [
+     "execute",
+     "who does",
+     "executor",
+     "executer"
+    ],
+    [
+     "expel",
+     "before",
+     "expelled",
+     "expeled"
+    ],
+    [
+     "expel",
+     "going on",
+     "expelling",
+     "expeling"
+    ],
+    [
+     "flat",
      "more",
-     "madder",
-     "mader"
+     "flatter",
+     "flater"
     ],
     [
-     "ostrich",
-     "many",
-     "ostriches",
-     "ostrichs"
-    ],
-    [
-     "pacify",
-     "who does",
-     "pacifier",
-     "pacifyer"
-    ],
-    [
-     "peel",
-     "before",
-     "peeled",
-     "pelt"
-    ],
-    [
-     "permit",
-     "going on",
-     "permitting",
-     "permiting"
-    ],
-    [
-     "prefer",
-     "before",
-     "preferred",
-     "prefered"
-    ],
-    [
-     "reek",
-     "before",
-     "reeked",
-     "rought"
-    ],
-    [
-     "rip",
-     "who does",
-     "ripper",
-     "riper"
-    ],
-    [
-     "scary",
+     "harsh",
      "most",
-     "scariest",
-     "scaryst"
+     "harshest",
+     "harshes"
     ],
     [
-     "see",
+     "holy",
+     "most",
+     "holiest",
+     "holies"
+    ],
+    [
+     "indicate",
+     "who does",
+     "indicator",
+     "indicater"
+    ],
+    [
+     "lovely",
+     "most",
+     "loveliest",
+     "lovelies"
+    ],
+    [
+     "nasty",
+     "most",
+     "nastiest",
+     "nasties"
+    ],
+    [
+     "occur",
+     "before",
+     "occurred",
+     "occured"
+    ],
+    [
+     "occur",
      "going on",
-     "seeing",
-     "seing"
+     "occurring",
+     "occuring"
     ],
     [
-     "sin",
+     "sail",
+     "who does",
+     "sailor",
+     "sailer"
+    ],
+    [
+     "scoop",
      "before",
-     "sinned",
-     "sun"
+     "scooped",
+     "scoopped"
     ],
     [
-     "stall",
+     "solicit",
+     "who does",
+     "solicitor",
+     "soliciter"
+    ],
+    [
+     "stun",
      "before",
-     "stalled",
-     "stell"
+     "stunned",
+     "stuned"
     ],
     [
-     "stay",
+     "stun",
+     "who does",
+     "stunner",
+     "stuner"
+    ],
+    [
+     "thaw",
      "before",
-     "stayed",
-     "staid"
+     "thawed",
+     "thaw"
     ],
     [
-     "tax",
+     "transmit",
      "going on",
-     "taxing",
-     "taxxing"
+     "transmitting",
+     "transmiting"
     ],
     [
-     "thank",
-     "before",
-     "thanked",
-     "thook"
+     "transmit",
+     "who does",
+     "transmitter",
+     "transmiter"
     ],
     [
-     "toy",
-     "before",
-     "toyed",
-     "toid"
-    ],
-    [
-     "up",
-     "going on",
-     "upping",
-     "uping"
-    ],
-    [
-     "veto",
-     "before",
-     "vetoed",
-     "vetid"
-    ],
-    [
-     "waive",
-     "before",
-     "waived",
-     "waid"
-    ],
-    [
-     "wet",
-     "more",
-     "wetter",
-     "weter"
+     "ugly",
+     "most",
+     "ugliest",
+     "uglies"
     ]
    ],
    "exceptions_wrong": [
     [
-     "flee",
+     "burst",
      "before",
-     "fled",
-     "fleed",
+     "burst",
+     "bursted",
      1
     ],
     [
-     "forecast",
+     "deal",
      "before",
-     "forecast",
-     "forecasted",
+     "dealt",
+     "dealed",
      1
     ],
     [
-     "hide",
+     "lie",
      "before",
-     "hid",
-     "hided",
+     "lay",
+     "lied",
+     1
+    ],
+    [
+     "mouse",
+     "many",
+     "mice",
+     "mouses",
      2
     ],
     [
-     "knife",
-     "many",
-     "knives",
-     "knifes",
-     1
-    ],
-    [
-     "oversee",
+     "overthrow",
      "before",
-     "oversaw",
-     "overseed",
-     1
-    ],
-    [
-     "sink",
-     "before",
-     "sank",
-     "sought",
+     "overthrew",
+     "overthrowed",
      1
     ],
     [
      "slay",
      "before",
      "slew",
-     "slaid",
+     "slayed",
      1
     ],
     [
@@ -1993,61 +1774,75 @@
      1
     ],
     [
+     "speed",
+     "before",
+     "sped",
+     "speeded",
+     1
+    ],
+    [
      "strike",
      "before",
      "struck",
      "striked",
+     2
+    ],
+    [
+     "string",
+     "before",
+     "strung",
+     "strang",
      1
     ]
    ],
    "copying": {
-    "held_out/many": 0.9948453608247423,
-    "held_out/now": 1.0,
-    "held_out/before": 0.7391304347826086,
-    "held_out/going on": 0.9285714285714286,
-    "held_out/who does": 0.7619047619047619,
-    "held_out/more": 0.8461538461538461,
+    "held_out/many": 0.9953488372093023,
+    "held_out/now": 0.9743589743589743,
+    "held_out/before": 0.8271604938271605,
+    "held_out/going on": 0.9396551724137931,
+    "held_out/who does": 0.8,
+    "held_out/more": 0.9333333333333333,
     "held_out/most": 1.0,
-    "held_out": 0.9304703476482618,
-    "held_out_exceptions": 0.3333333333333333,
-    "made_up/many": 0.95,
+    "held_out": 0.9457943925233645,
+    "held_out_exceptions": 0.35714285714285715,
+    "made_up/many": 0.9833333333333333,
     "made_up/now": 0.9833333333333333,
     "made_up/before": 0.9,
-    "made_up/going on": 0.9333333333333333,
-    "made_up/who does": 0.7333333333333333,
-    "made_up/more": 0.8833333333333333,
-    "made_up/most": 0.8833333333333333,
-    "made_up": 0.8952380952380953,
-    "berko": 0.7368421052631579
+    "made_up/going on": 0.9833333333333333,
+    "made_up/who does": 0.65,
+    "made_up/more": 0.9333333333333333,
+    "made_up/most": 0.9166666666666666,
+    "made_up": 0.9071428571428571,
+    "berko": 0.7894736842105263
    },
    "commonest": {
-    "held_out/many": 0.9381443298969072,
-    "held_out/now": 0.927536231884058,
-    "held_out/before": 0.5072463768115942,
-    "held_out/going on": 0.5178571428571429,
-    "held_out/who does": 0.2857142857142857,
-    "held_out/more": 0.46153846153846156,
-    "held_out/most": 0.45454545454545453,
-    "held_out": 0.7280163599182005,
+    "held_out/many": 0.9116279069767442,
+    "held_out/now": 0.8846153846153846,
+    "held_out/before": 0.4567901234567901,
+    "held_out/going on": 0.5,
+    "held_out/who does": 0.35,
+    "held_out/more": 0.4666666666666667,
+    "held_out/most": 0.4,
+    "held_out": 0.7065420560747664,
     "held_out_exceptions": 0.0,
-    "made_up/many": 0.8,
-    "made_up/now": 0.8,
-    "made_up/before": 0.5833333333333334,
-    "made_up/going on": 0.6833333333333333,
-    "made_up/who does": 0.5833333333333334,
-    "made_up/more": 0.5833333333333334,
-    "made_up/most": 0.5833333333333334,
-    "made_up": 0.6595238095238095,
+    "made_up/many": 0.6166666666666667,
+    "made_up/now": 0.6166666666666667,
+    "made_up/before": 0.5333333333333333,
+    "made_up/going on": 0.7833333333333333,
+    "made_up/who does": 0.5333333333333333,
+    "made_up/more": 0.5333333333333333,
+    "made_up/most": 0.5333333333333333,
+    "made_up": 0.5928571428571429,
     "berko": 0.5263157894736842
    },
    "before_heard": {
-    "right": 0.16326530612244897,
-    "rule": 0.6099773242630385,
-    "other": 0.22675736961451248
+    "right": 0.08530805687203792,
+    "rule": 0.7132701421800948,
+    "other": 0.2014218009478673
    },
-   "exceptions_learned": 66,
-   "rule_then_right": 0.25757575757575757,
-   "right_rule_right": 0.10606060606060606
+   "exceptions_learned": 69,
+   "rule_then_right": 0.13043478260869565,
+   "right_rule_right": 0.043478260869565216
   },
   {
    "seed": 1003,
@@ -2055,274 +1850,220 @@
     {
      "heard": 256,
      "exceptions_met": 18,
-     "right": 0.7777777777777778,
-     "rule": 0.05555555555555555,
-     "other": 0.16666666666666666,
-     "rule_by_use": 0.034482758620689655,
-     "held_out": 0.7811860940695297,
-     "changes": 34
+     "right": 1.0,
+     "rule": 0.0,
+     "other": 0.0,
+     "rule_by_use": 0.0,
+     "held_out": 0.8355140186915888,
+     "changes": 31
     },
     {
      "heard": 512,
      "exceptions_met": 26,
-     "right": 0.8461538461538461,
-     "rule": 0.07692307692307693,
-     "other": 0.07692307692307693,
-     "rule_by_use": 0.016,
-     "held_out": 0.8077709611451943,
+     "right": 0.9615384615384616,
+     "rule": 0.038461538461538464,
+     "other": 0.0,
+     "rule_by_use": 0.008403361344537815,
+     "held_out": 0.8598130841121495,
      "changes": 41
     },
     {
      "heard": 1024,
-     "exceptions_met": 35,
-     "right": 0.9142857142857143,
-     "rule": 0.02857142857142857,
-     "other": 0.05714285714285714,
-     "rule_by_use": 0.004016064257028112,
-     "held_out": 0.8282208588957055,
-     "changes": 46
+     "exceptions_met": 37,
+     "right": 0.918918918918919,
+     "rule": 0.08108108108108109,
+     "other": 0.0,
+     "rule_by_use": 0.013392857142857142,
+     "held_out": 0.8897196261682243,
+     "changes": 48
     },
     {
      "heard": 2048,
-     "exceptions_met": 47,
-     "right": 0.8085106382978723,
-     "rule": 0.0851063829787234,
-     "other": 0.10638297872340426,
-     "rule_by_use": 0.009652509652509652,
-     "held_out": 0.8588957055214724,
-     "changes": 53
+     "exceptions_met": 48,
+     "right": 1.0,
+     "rule": 0.0,
+     "other": 0.0,
+     "rule_by_use": 0.0,
+     "held_out": 0.8841121495327103,
+     "changes": 51
     },
     {
      "heard": 4032,
-     "exceptions_met": 58,
-     "right": 0.8793103448275862,
-     "rule": 0.05172413793103448,
-     "other": 0.06896551724137931,
-     "rule_by_use": 0.003067484662576687,
-     "held_out": 0.8997955010224948,
+     "exceptions_met": 56,
+     "right": 0.9107142857142857,
+     "rule": 0.05357142857142857,
+     "other": 0.03571428571428571,
+     "rule_by_use": 0.003278688524590164,
+     "held_out": 0.9252336448598131,
      "changes": 57
     },
     {
      "heard": 7040,
-     "exceptions_met": 67,
-     "right": 0.8955223880597015,
-     "rule": 0.04477611940298507,
-     "other": 0.05970149253731343,
-     "rule_by_use": 0.0018203883495145632,
-     "held_out": 0.9120654396728016,
+     "exceptions_met": 68,
+     "right": 0.8823529411764706,
+     "rule": 0.10294117647058823,
+     "other": 0.014705882352941176,
+     "rule_by_use": 0.00506649778340722,
+     "held_out": 0.930841121495327,
      "changes": 60
     },
     {
      "heard": 10048,
-     "exceptions_met": 70,
-     "right": 0.8571428571428571,
-     "rule": 0.1,
-     "other": 0.04285714285714286,
-     "rule_by_use": 0.0076045627376425855,
-     "held_out": 0.9222903885480572,
+     "exceptions_met": 73,
+     "right": 0.9178082191780822,
+     "rule": 0.0684931506849315,
+     "other": 0.0136986301369863,
+     "rule_by_use": 0.0026654820079964462,
+     "held_out": 0.9457943925233645,
      "changes": 62
     },
     {
      "heard": 15040,
-     "exceptions_met": 74,
-     "right": 0.9054054054054054,
-     "rule": 0.05405405405405406,
-     "other": 0.04054054054054054,
-     "rule_by_use": 0.001941747572815534,
-     "held_out": 0.9447852760736196,
-     "changes": 62
+     "exceptions_met": 76,
+     "right": 0.9473684210526315,
+     "rule": 0.02631578947368421,
+     "other": 0.02631578947368421,
+     "rule_by_use": 0.0005961251862891207,
+     "held_out": 0.9588785046728971,
+     "changes": 65
     },
     {
      "heard": 20000,
-     "exceptions_met": 77,
-     "right": 0.8961038961038961,
-     "rule": 0.07792207792207792,
-     "other": 0.025974025974025976,
-     "rule_by_use": 0.00186219739292365,
-     "held_out": 0.9468302658486708,
-     "changes": 64
+     "exceptions_met": 79,
+     "right": 0.9367088607594937,
+     "rule": 0.06329113924050633,
+     "other": 0.0,
+     "rule_by_use": 0.0011093854004881295,
+     "held_out": 0.9607476635514018,
+     "changes": 66
     }
    ],
    "said_first": {
     "go": [
      [
       64,
+      "gid"
+     ],
+     [
+      128,
       "went"
      ]
     ],
-    "teach": [
-     [
-      64,
-      "teached"
-     ],
-     [
-      320,
-      "taught"
-     ],
-     [
-      3648,
-      "teached"
-     ],
-     [
-      4032,
-      "taught"
-     ],
-     [
-      4352,
-      "teached"
-     ],
-     [
-      4480,
-      "taught"
-     ],
-     [
-      4928,
-      "teached"
-     ],
-     [
-      4992,
-      "taught"
-     ],
-     [
-      5120,
-      "teached"
-     ],
-     [
-      5376,
-      "taught"
-     ],
-     [
-      5952,
-      "teached"
-     ],
-     [
-      6144,
-      "taught"
-     ],
-     [
-      6912,
-      "teached"
-     ],
-     [
-      6976,
-      "taught"
-     ]
-    ],
+    "teach": [],
     "mouse": [
      [
       64,
       "mouses"
-     ],
-     [
-      13504,
-      "mice"
-     ],
-     [
-      14144,
-      "mouses"
-     ],
-     [
-      14464,
-      "mice"
-     ],
-     [
-      14528,
-      "mouses"
-     ],
-     [
-      14976,
-      "mice"
-     ],
-     [
-      15104,
-      "mouses"
-     ],
-     [
-      15872,
-      "mice"
-     ],
-     [
-      16192,
-      "mouses"
-     ],
-     [
-      16256,
-      "mice"
-     ],
-     [
-      16384,
-      "mouses"
-     ],
-     [
-      16448,
-      "mice"
-     ],
-     [
-      16576,
-      "mouses"
-     ],
-     [
-      17920,
-      "mice"
-     ],
-     [
-      18048,
-      "mouses"
-     ],
-     [
-      18432,
-      "mice"
-     ],
-     [
-      18496,
-      "mouses"
-     ],
-     [
-      18560,
-      "mice"
-     ],
-     [
-      19072,
-      "mouses"
-     ],
-     [
-      19200,
-      "mice"
-     ],
-     [
-      19840,
-      "mouses"
-     ],
-     [
-      19904,
-      "mice"
      ]
     ],
-    "child": [],
-    "foot": [],
-    "run": [],
-    "eat": [
+    "child": [
      [
       64,
-      "eated"
+      "childs"
      ],
      [
       128,
-      "eatd"
+      "children"
      ],
      [
-      192,
+      320,
+      "childs"
+     ],
+     [
+      1024,
+      "children"
+     ]
+    ],
+    "foot": [
+     [
+      64,
+      "foots"
+     ],
+     [
+      640,
+      "feet"
+     ]
+    ],
+    "run": [
+     [
+      64,
+      "run"
+     ],
+     [
+      128,
+      "ran"
+     ]
+    ],
+    "eat": [
+     [
+      64,
       "eat"
      ],
      [
-      384,
+      128,
+      "eating"
+     ],
+     [
+      512,
+      "eator"
+     ],
+     [
+      576,
+      "eating"
+     ],
+     [
+      640,
+      "eated"
+     ],
+     [
+      768,
+      "eat"
+     ],
+     [
+      896,
+      "eated"
+     ],
+     [
+      1216,
+      "at"
+     ],
+     [
+      1344,
+      "eated"
+     ],
+     [
+      1792,
+      "eatd"
+     ],
+     [
+      1920,
+      "at"
+     ],
+     [
+      2048,
+      "et"
+     ],
+     [
+      2112,
+      "eated"
+     ],
+     [
+      5824,
+      "eat"
+     ],
+     [
+      5952,
+      "eated"
+     ],
+     [
+      6656,
       "ate"
      ]
     ],
     "come": [
      [
       64,
-      "comed"
+      "coming"
      ],
      [
       128,
@@ -2333,41 +2074,57 @@
     "fall": [
      [
       64,
-      "falled"
+      "fall"
      ],
      [
-      320,
-      "fell"
+      128,
+      "falls"
+     ],
+     [
+      192,
+      "falled"
      ],
      [
       384,
+      "fell"
+     ],
+     [
+      704,
       "falled"
      ],
      [
-      576,
+      768,
+      "fell"
+     ],
+     [
+      896,
+      "falled"
+     ],
+     [
+      960,
       "fell"
      ]
     ]
    },
-   "kinds_met": 2068,
+   "kinds_met": 2077,
    "brain": {
-    "held_out/many": 0.9948453608247423,
-    "held_out/now": 0.9710144927536232,
-    "held_out/before": 0.782608695652174,
-    "held_out/going on": 0.9821428571428571,
-    "held_out/who does": 0.7619047619047619,
-    "held_out/more": 0.9230769230769231,
-    "held_out/most": 1.0,
-    "held_out": 0.9468302658486708,
-    "held_out_exceptions": 0.25,
-    "made_up/many": 0.95,
-    "made_up/now": 0.9333333333333333,
-    "made_up/before": 0.85,
-    "made_up/going on": 1.0,
-    "made_up/who does": 0.85,
-    "made_up/more": 0.85,
-    "made_up/most": 0.8333333333333334,
-    "made_up": 0.8952380952380953,
+    "held_out/many": 0.9767441860465116,
+    "held_out/now": 0.9871794871794872,
+    "held_out/before": 0.9382716049382716,
+    "held_out/going on": 0.9741379310344828,
+    "held_out/who does": 0.9,
+    "held_out/more": 0.9333333333333333,
+    "held_out/most": 0.6,
+    "held_out": 0.9607476635514018,
+    "held_out_exceptions": 0.14285714285714285,
+    "made_up/many": 0.9166666666666666,
+    "made_up/now": 0.9166666666666666,
+    "made_up/before": 0.9666666666666667,
+    "made_up/going on": 0.9666666666666667,
+    "made_up/who does": 0.8666666666666667,
+    "made_up/more": 0.8666666666666667,
+    "made_up/most": 0.7,
+    "made_up": 0.8857142857142857,
     "berko": 0.7894736842105263
    },
    "berko_said": {
@@ -2384,1733 +2141,6 @@
     "rick (before)": "ricked",
     "mot (before)": "motted",
     "bod (before)": "bodded",
-    "gling (before)": "glung",
-    "bing (before)": "bung",
-    "zib (going on)": "zibbing",
-    "zib (who does)": "zibber",
-    "naz (now)": "nazs",
-    "loodge (now)": "loodges"
-   },
-   "made_up_wrong": [
-    [
-     "tesh",
-     "now",
-     "teshs"
-    ],
-    [
-     "wum",
-     "who does",
-     "wumer"
-    ],
-    [
-     "wum",
-     "more",
-     "wumer"
-    ],
-    [
-     "wum",
-     "most",
-     "wumming"
-    ],
-    [
-     "beb",
-     "more",
-     "beber"
-    ],
-    [
-     "beb",
-     "most",
-     "bebest"
-    ],
-    [
-     "slad",
-     "before",
-     "slad"
-    ],
-    [
-     "slad",
-     "who does",
-     "slader"
-    ],
-    [
-     "slad",
-     "more",
-     "slader"
-    ],
-    [
-     "slad",
-     "most",
-     "slads"
-    ],
-    [
-     "splix",
-     "many",
-     "splixs"
-    ],
-    [
-     "splix",
-     "now",
-     "splixs"
-    ],
-    [
-     "splix",
-     "before",
-     "splixxed"
-    ],
-    [
-     "spum",
-     "who does",
-     "spumer"
-    ],
-    [
-     "spum",
-     "more",
-     "spumer"
-    ],
-    [
-     "spum",
-     "most",
-     "spumming"
-    ],
-    [
-     "frand",
-     "before",
-     "frood"
-    ],
-    [
-     "blitch",
-     "before",
-     "bliught"
-    ],
-    [
-     "strang",
-     "before",
-     "strung"
-    ],
-    [
-     "chazz",
-     "many",
-     "chazzs"
-    ],
-    [
-     "chazz",
-     "now",
-     "chazzs"
-    ],
-    [
-     "stratch",
-     "before",
-     "straught"
-    ],
-    [
-     "rit",
-     "before",
-     "rit"
-    ],
-    [
-     "rit",
-     "most",
-     "ritest"
-    ],
-    [
-     "keby",
-     "who does",
-     "kebyr"
-    ],
-    [
-     "smig",
-     "more",
-     "smiger"
-    ],
-    [
-     "smig",
-     "most",
-     "smigging"
-    ],
-    [
-     "botch",
-     "before",
-     "bought"
-    ],
-    [
-     "chan",
-     "more",
-     "chaner"
-    ],
-    [
-     "chan",
-     "most",
-     "channing"
-    ],
-    [
-     "zotch",
-     "before",
-     "zought"
-    ],
-    [
-     "snom",
-     "who does",
-     "snomer"
-    ],
-    [
-     "snom",
-     "more",
-     "snomer"
-    ],
-    [
-     "snom",
-     "most",
-     "snomming"
-    ],
-    [
-     "nazz",
-     "many",
-     "nazzs"
-    ],
-    [
-     "nazz",
-     "now",
-     "nazzs"
-    ],
-    [
-     "smepy",
-     "who does",
-     "smepyr"
-    ],
-    [
-     "gashy",
-     "who does",
-     "gashyr"
-    ],
-    [
-     "gleny",
-     "who does",
-     "glenyr"
-    ],
-    [
-     "crab",
-     "more",
-     "craber"
-    ]
-   ],
-   "held_out_wrong": [
-    [
-     "bonus",
-     "many",
-     "bonuses",
-     "bonuss"
-    ],
-    [
-     "call",
-     "before",
-     "called",
-     "cell"
-    ],
-    [
-     "chat",
-     "before",
-     "chatted",
-     "chat"
-    ],
-    [
-     "close",
-     "before",
-     "closed",
-     "clost"
-    ],
-    [
-     "confess",
-     "who does",
-     "confessor",
-     "confesser"
-    ],
-    [
-     "echo",
-     "before",
-     "echoed",
-     "echod"
-    ],
-    [
-     "echo",
-     "now",
-     "echoes",
-     "echos"
-    ],
-    [
-     "edit",
-     "before",
-     "edited",
-     "editted"
-    ],
-    [
-     "edit",
-     "who does",
-     "editor",
-     "editter"
-    ],
-    [
-     "elevate",
-     "who does",
-     "elevator",
-     "elevater"
-    ],
-    [
-     "flow",
-     "before",
-     "flowed",
-     "flew"
-    ],
-    [
-     "mad",
-     "more",
-     "madder",
-     "mader"
-    ],
-    [
-     "pacify",
-     "who does",
-     "pacifier",
-     "pacifyr"
-    ],
-    [
-     "peel",
-     "before",
-     "peeled",
-     "pelt"
-    ],
-    [
-     "permit",
-     "going on",
-     "permitting",
-     "permiting"
-    ],
-    [
-     "pour",
-     "before",
-     "poured",
-     "pourd"
-    ],
-    [
-     "prefer",
-     "before",
-     "preferred",
-     "prefered"
-    ],
-    [
-     "push",
-     "now",
-     "pushes",
-     "pushs"
-    ],
-    [
-     "rip",
-     "who does",
-     "ripper",
-     "riper"
-    ],
-    [
-     "sin",
-     "before",
-     "sinned",
-     "sined"
-    ],
-    [
-     "stall",
-     "before",
-     "stalled",
-     "stell"
-    ],
-    [
-     "stay",
-     "before",
-     "stayed",
-     "staid"
-    ],
-    [
-     "target",
-     "before",
-     "targeted",
-     "target"
-    ],
-    [
-     "target",
-     "going on",
-     "targeting",
-     "targetting"
-    ],
-    [
-     "toy",
-     "before",
-     "toyed",
-     "toid"
-    ],
-    [
-     "veto",
-     "before",
-     "vetoed",
-     "vetid"
-    ]
-   ],
-   "exceptions_wrong": [
-    [
-     "abide",
-     "before",
-     "abode",
-     "abided",
-     1
-    ],
-    [
-     "hide",
-     "before",
-     "hid",
-     "hided",
-     4
-    ],
-    [
-     "overthrow",
-     "before",
-     "overthrew",
-     "overthrowed",
-     1
-    ],
-    [
-     "ride",
-     "before",
-     "rode",
-     "rided",
-     1
-    ],
-    [
-     "sink",
-     "before",
-     "sank",
-     "sought",
-     2
-    ],
-    [
-     "spring",
-     "before",
-     "sprang",
-     "sprung",
-     1
-    ],
-    [
-     "strike",
-     "before",
-     "struck",
-     "striked",
-     1
-    ],
-    [
-     "withdraw",
-     "before",
-     "withdrew",
-     "withdrawed",
-     1
-    ]
-   ],
-   "copying": {
-    "held_out/many": 1.0,
-    "held_out/now": 1.0,
-    "held_out/before": 0.7971014492753623,
-    "held_out/going on": 0.9375,
-    "held_out/who does": 0.7619047619047619,
-    "held_out/more": 0.8461538461538461,
-    "held_out/most": 1.0,
-    "held_out": 0.9427402862985685,
-    "held_out_exceptions": 0.25,
-    "made_up/many": 0.9666666666666667,
-    "made_up/now": 0.9666666666666667,
-    "made_up/before": 0.7666666666666667,
-    "made_up/going on": 0.95,
-    "made_up/who does": 0.7666666666666667,
-    "made_up/more": 0.85,
-    "made_up/most": 0.8333333333333334,
-    "made_up": 0.8714285714285714,
-    "berko": 0.7894736842105263
-   },
-   "commonest": {
-    "held_out/many": 0.9381443298969072,
-    "held_out/now": 0.927536231884058,
-    "held_out/before": 0.34782608695652173,
-    "held_out/going on": 0.5178571428571429,
-    "held_out/who does": 0.2857142857142857,
-    "held_out/more": 0.46153846153846156,
-    "held_out/most": 0.45454545454545453,
-    "held_out": 0.7055214723926381,
-    "held_out_exceptions": 0.0,
-    "made_up/many": 0.7666666666666667,
-    "made_up/now": 0.7666666666666667,
-    "made_up/before": 0.23333333333333334,
-    "made_up/going on": 0.6,
-    "made_up/who does": 0.5333333333333333,
-    "made_up/more": 0.5333333333333333,
-    "made_up/most": 0.5333333333333333,
-    "made_up": 0.5666666666666667,
-    "berko": 0.3157894736842105
-   },
-   "before_heard": {
-    "right": 0.17899761336515513,
-    "rule": 0.5584725536992841,
-    "other": 0.26252983293556087
-   },
-   "exceptions_learned": 69,
-   "rule_then_right": 0.13043478260869565,
-   "right_rule_right": 0.057971014492753624
-  },
-  {
-   "seed": 1004,
-   "path": [
-    {
-     "heard": 256,
-     "exceptions_met": 23,
-     "right": 0.8260869565217391,
-     "rule": 0.0,
-     "other": 0.17391304347826086,
-     "rule_by_use": 0.0,
-     "held_out": 0.7239263803680982,
-     "changes": 37
-    },
-    {
-     "heard": 512,
-     "exceptions_met": 32,
-     "right": 0.875,
-     "rule": 0.09375,
-     "other": 0.03125,
-     "rule_by_use": 0.021739130434782608,
-     "held_out": 0.7811860940695297,
-     "changes": 44
-    },
-    {
-     "heard": 1024,
-     "exceptions_met": 35,
-     "right": 0.8,
-     "rule": 0.11428571428571428,
-     "other": 0.08571428571428572,
-     "rule_by_use": 0.02681992337164751,
-     "held_out": 0.8425357873210634,
-     "changes": 46
-    },
-    {
-     "heard": 2048,
-     "exceptions_met": 45,
-     "right": 0.8666666666666667,
-     "rule": 0.1111111111111111,
-     "other": 0.022222222222222223,
-     "rule_by_use": 0.009689922480620155,
-     "held_out": 0.8711656441717791,
-     "changes": 51
-    },
-    {
-     "heard": 4032,
-     "exceptions_met": 59,
-     "right": 0.864406779661017,
-     "rule": 0.1016949152542373,
-     "other": 0.03389830508474576,
-     "rule_by_use": 0.008832188420019628,
-     "held_out": 0.901840490797546,
-     "changes": 58
-    },
-    {
-     "heard": 7040,
-     "exceptions_met": 63,
-     "right": 0.8095238095238095,
-     "rule": 0.15873015873015872,
-     "other": 0.031746031746031744,
-     "rule_by_use": 0.009855072463768115,
-     "held_out": 0.918200408997955,
-     "changes": 61
-    },
-    {
-     "heard": 10048,
-     "exceptions_met": 68,
-     "right": 0.8529411764705882,
-     "rule": 0.07352941176470588,
-     "other": 0.07352941176470588,
-     "rule_by_use": 0.002025111381125962,
-     "held_out": 0.9304703476482618,
-     "changes": 64
-    },
-    {
-     "heard": 15040,
-     "exceptions_met": 74,
-     "right": 0.8648648648648649,
-     "rule": 0.0945945945945946,
-     "other": 0.04054054054054054,
-     "rule_by_use": 0.0019021739130434783,
-     "held_out": 0.9366053169734151,
-     "changes": 65
-    },
-    {
-     "heard": 20000,
-     "exceptions_met": 76,
-     "right": 0.8552631578947368,
-     "rule": 0.13157894736842105,
-     "other": 0.013157894736842105,
-     "rule_by_use": 0.0026584867075664623,
-     "held_out": 0.934560327198364,
-     "changes": 65
-    }
-   ],
-   "said_first": {
-    "go": [
-     [
-      64,
-      "gid"
-     ],
-     [
-      448,
-      "went"
-     ]
-    ],
-    "teach": [
-     [
-      64,
-      "teached"
-     ],
-     [
-      128,
-      "teaching"
-     ],
-     [
-      192,
-      "teached"
-     ],
-     [
-      256,
-      "teaching"
-     ],
-     [
-      320,
-      "teached"
-     ],
-     [
-      384,
-      "teacher"
-     ],
-     [
-      448,
-      "teached"
-     ],
-     [
-      1280,
-      "taught"
-     ],
-     [
-      1600,
-      "teached"
-     ],
-     [
-      1664,
-      "taught"
-     ],
-     [
-      1792,
-      "teached"
-     ],
-     [
-      1920,
-      "taught"
-     ],
-     [
-      2432,
-      "teached"
-     ],
-     [
-      2496,
-      "taught"
-     ],
-     [
-      2560,
-      "teached"
-     ],
-     [
-      2624,
-      "taught"
-     ],
-     [
-      2752,
-      "teached"
-     ],
-     [
-      2880,
-      "taught"
-     ],
-     [
-      4416,
-      "teached"
-     ],
-     [
-      4480,
-      "taught"
-     ]
-    ],
-    "mouse": [
-     [
-      64,
-      "mouses"
-     ]
-    ],
-    "child": [],
-    "foot": [],
-    "run": [],
-    "eat": [
-     [
-      64,
-      "eated"
-     ],
-     [
-      128,
-      "eatd"
-     ],
-     [
-      192,
-      "at"
-     ],
-     [
-      448,
-      "eated"
-     ],
-     [
-      576,
-      "eat"
-     ],
-     [
-      640,
-      "eatd"
-     ],
-     [
-      704,
-      "eated"
-     ],
-     [
-      2304,
-      "eat"
-     ],
-     [
-      2496,
-      "at"
-     ],
-     [
-      2560,
-      "ate"
-     ],
-     [
-      5376,
-      "eat"
-     ],
-     [
-      5440,
-      "ate"
-     ]
-    ],
-    "come": [
-     [
-      64,
-      "came"
-     ]
-    ],
-    "bring": [],
-    "fall": [
-     [
-      64,
-      "falled"
-     ],
-     [
-      256,
-      "falling"
-     ],
-     [
-      320,
-      "falled"
-     ],
-     [
-      1280,
-      "fell"
-     ],
-     [
-      1536,
-      "falled"
-     ],
-     [
-      1920,
-      "fell"
-     ],
-     [
-      2112,
-      "falled"
-     ],
-     [
-      3136,
-      "fell"
-     ]
-    ]
-   },
-   "kinds_met": 2078,
-   "brain": {
-    "held_out/many": 1.0,
-    "held_out/now": 0.9855072463768116,
-    "held_out/before": 0.7971014492753623,
-    "held_out/going on": 0.9285714285714286,
-    "held_out/who does": 0.6666666666666666,
-    "held_out/more": 0.8461538461538461,
-    "held_out/most": 1.0,
-    "held_out": 0.934560327198364,
-    "held_out_exceptions": 0.16666666666666666,
-    "made_up/many": 0.95,
-    "made_up/now": 0.95,
-    "made_up/before": 0.8833333333333333,
-    "made_up/going on": 0.9,
-    "made_up/who does": 0.7333333333333333,
-    "made_up/more": 0.7833333333333333,
-    "made_up/most": 0.7833333333333333,
-    "made_up": 0.8547619047619047,
-    "berko": 0.631578947368421
-   },
-   "berko_said": {
-    "wug (many)": "wugs",
-    "lun (many)": "luns",
-    "tor (many)": "tors",
-    "heaf (many)": "heafs",
-    "cra (many)": "cras",
-    "tass (many)": "tasses",
-    "gutch (many)": "gutches",
-    "kazh (many)": "kazhs",
-    "niz (many)": "nizs",
-    "spow (before)": "spew",
-    "rick (before)": "ricked",
-    "mot (before)": "met",
-    "bod (before)": "bed",
-    "gling (before)": "glinged",
-    "bing (before)": "binged",
-    "zib (going on)": "zibing",
-    "zib (who does)": "zibber",
-    "naz (now)": "nazs",
-    "loodge (now)": "loodges"
-   },
-   "made_up_wrong": [
-    [
-     "ven",
-     "before",
-     "vened"
-    ],
-    [
-     "ven",
-     "going on",
-     "vening"
-    ],
-    [
-     "ven",
-     "more",
-     "vener"
-    ],
-    [
-     "ven",
-     "most",
-     "venest"
-    ],
-    [
-     "skeke",
-     "before",
-     "skede"
-    ],
-    [
-     "hote",
-     "who does",
-     "hotor"
-    ],
-    [
-     "plip",
-     "who does",
-     "pliper"
-    ],
-    [
-     "plip",
-     "more",
-     "pliper"
-    ],
-    [
-     "plip",
-     "most",
-     "plipest"
-    ],
-    [
-     "snatchy",
-     "who does",
-     "snatchyr"
-    ],
-    [
-     "grub",
-     "more",
-     "gruber"
-    ],
-    [
-     "grub",
-     "most",
-     "grubest"
-    ],
-    [
-     "mand",
-     "before",
-     "mood"
-    ],
-    [
-     "bin",
-     "before",
-     "ban"
-    ],
-    [
-     "bin",
-     "more",
-     "biner"
-    ],
-    [
-     "bin",
-     "most",
-     "binest"
-    ],
-    [
-     "brib",
-     "going on",
-     "bribing"
-    ],
-    [
-     "brib",
-     "more",
-     "briber"
-    ],
-    [
-     "brib",
-     "most",
-     "bribest"
-    ],
-    [
-     "vone",
-     "who does",
-     "vonor"
-    ],
-    [
-     "blapy",
-     "who does",
-     "blapyer"
-    ],
-    [
-     "zoze",
-     "who does",
-     "zozor"
-    ],
-    [
-     "meg",
-     "more",
-     "meger"
-    ],
-    [
-     "meg",
-     "most",
-     "megest"
-    ],
-    [
-     "brig",
-     "more",
-     "briger"
-    ],
-    [
-     "brig",
-     "most",
-     "brigest"
-    ],
-    [
-     "karky",
-     "who does",
-     "karkyr"
-    ],
-    [
-     "pote",
-     "who does",
-     "potor"
-    ],
-    [
-     "chib",
-     "going on",
-     "chibing"
-    ],
-    [
-     "chib",
-     "more",
-     "chiber"
-    ],
-    [
-     "chib",
-     "most",
-     "chibest"
-    ],
-    [
-     "lezz",
-     "many",
-     "lezzs"
-    ],
-    [
-     "lezz",
-     "now",
-     "lezzs"
-    ],
-    [
-     "slib",
-     "going on",
-     "slibing"
-    ],
-    [
-     "slib",
-     "more",
-     "sliber"
-    ],
-    [
-     "slib",
-     "most",
-     "slibest"
-    ],
-    [
-     "prom",
-     "before",
-     "prem"
-    ],
-    [
-     "prom",
-     "going on",
-     "proming"
-    ],
-    [
-     "prom",
-     "more",
-     "promer"
-    ],
-    [
-     "prom",
-     "most",
-     "promest"
-    ]
-   ],
-   "held_out_wrong": [
-    [
-     "call",
-     "before",
-     "called",
-     "cell"
-    ],
-    [
-     "chat",
-     "going on",
-     "chatting",
-     "chating"
-    ],
-    [
-     "close",
-     "before",
-     "closed",
-     "clase"
-    ],
-    [
-     "confess",
-     "who does",
-     "confessor",
-     "confesses"
-    ],
-    [
-     "echo",
-     "before",
-     "echoed",
-     "echod"
-    ],
-    [
-     "echo",
-     "now",
-     "echoes",
-     "echos"
-    ],
-    [
-     "edit",
-     "who does",
-     "editor",
-     "editter"
-    ],
-    [
-     "flow",
-     "before",
-     "flowed",
-     "flew"
-    ],
-    [
-     "freeze",
-     "who does",
-     "freezer",
-     "freezor"
-    ],
-    [
-     "grab",
-     "going on",
-     "grabbing",
-     "grabing"
-    ],
-    [
-     "hug",
-     "going on",
-     "hugging",
-     "huging"
-    ],
-    [
-     "kidnap",
-     "going on",
-     "kidnapping",
-     "kidnaping"
-    ],
-    [
-     "mad",
-     "more",
-     "madder",
-     "mader"
-    ],
-    [
-     "pacify",
-     "who does",
-     "pacifier",
-     "pacifyer"
-    ],
-    [
-     "peel",
-     "before",
-     "peeled",
-     "pelt"
-    ],
-    [
-     "permit",
-     "going on",
-     "permitting",
-     "permiting"
-    ],
-    [
-     "prefer",
-     "before",
-     "preferred",
-     "prefered"
-    ],
-    [
-     "reek",
-     "before",
-     "reeked",
-     "rought"
-    ],
-    [
-     "rip",
-     "who does",
-     "ripper",
-     "riper"
-    ],
-    [
-     "see",
-     "going on",
-     "seeing",
-     "seing"
-    ],
-    [
-     "stall",
-     "before",
-     "stalled",
-     "stell"
-    ],
-    [
-     "stay",
-     "before",
-     "stayed",
-     "staid"
-    ],
-    [
-     "sympathize",
-     "who does",
-     "sympathizer",
-     "sympathizor"
-    ],
-    [
-     "target",
-     "before",
-     "targeted",
-     "targt"
-    ],
-    [
-     "thank",
-     "before",
-     "thanked",
-     "thook"
-    ],
-    [
-     "toy",
-     "before",
-     "toyed",
-     "toid"
-    ],
-    [
-     "up",
-     "before",
-     "upped",
-     "uped"
-    ],
-    [
-     "up",
-     "going on",
-     "upping",
-     "uping"
-    ],
-    [
-     "veto",
-     "before",
-     "vetoed",
-     "vetid"
-    ],
-    [
-     "waive",
-     "who does",
-     "waiver",
-     "wais"
-    ],
-    [
-     "wet",
-     "more",
-     "wetter",
-     "weter"
-    ],
-    [
-     "win",
-     "going on",
-     "winning",
-     "wining"
-    ]
-   ],
-   "exceptions_wrong": [
-    [
-     "abide",
-     "before",
-     "abode",
-     "abided",
-     1
-    ],
-    [
-     "arise",
-     "before",
-     "arose",
-     "arised",
-     2
-    ],
-    [
-     "burst",
-     "before",
-     "burst",
-     "bursted",
-     1
-    ],
-    [
-     "flee",
-     "before",
-     "fled",
-     "fleed",
-     2
-    ],
-    [
-     "foresee",
-     "before",
-     "foresaw",
-     "foreseed",
-     1
-    ],
-    [
-     "knife",
-     "many",
-     "knives",
-     "knifes",
-     1
-    ],
-    [
-     "mouse",
-     "many",
-     "mice",
-     "mouses",
-     2
-    ],
-    [
-     "shoe",
-     "before",
-     "shod",
-     "shoed",
-     1
-    ],
-    [
-     "sink",
-     "before",
-     "sank",
-     "sought",
-     2
-    ],
-    [
-     "slide",
-     "before",
-     "slid",
-     "slided",
-     1
-    ],
-    [
-     "strike",
-     "before",
-     "struck",
-     "striked",
-     1
-    ]
-   ],
-   "copying": {
-    "held_out/many": 0.9896907216494846,
-    "held_out/now": 1.0,
-    "held_out/before": 0.782608695652174,
-    "held_out/going on": 0.9196428571428571,
-    "held_out/who does": 0.7619047619047619,
-    "held_out/more": 0.8461538461538461,
-    "held_out/most": 1.0,
-    "held_out": 0.9325153374233128,
-    "held_out_exceptions": 0.3333333333333333,
-    "made_up/many": 0.95,
-    "made_up/now": 0.9666666666666667,
-    "made_up/before": 0.8333333333333334,
-    "made_up/going on": 0.9333333333333333,
-    "made_up/who does": 0.7,
-    "made_up/more": 0.7833333333333333,
-    "made_up/most": 0.7833333333333333,
-    "made_up": 0.85,
-    "berko": 0.7368421052631579
-   },
-   "commonest": {
-    "held_out/many": 0.9381443298969072,
-    "held_out/now": 0.927536231884058,
-    "held_out/before": 0.5072463768115942,
-    "held_out/going on": 0.5178571428571429,
-    "held_out/who does": 0.2857142857142857,
-    "held_out/more": 0.46153846153846156,
-    "held_out/most": 0.45454545454545453,
-    "held_out": 0.7280163599182005,
-    "held_out_exceptions": 0.0,
-    "made_up/many": 0.7333333333333333,
-    "made_up/now": 0.7333333333333333,
-    "made_up/before": 0.48333333333333334,
-    "made_up/going on": 0.6,
-    "made_up/who does": 0.48333333333333334,
-    "made_up/more": 0.48333333333333334,
-    "made_up/most": 0.48333333333333334,
-    "made_up": 0.5714285714285714,
-    "berko": 0.5263157894736842
-   },
-   "before_heard": {
-    "right": 0.19951923076923078,
-    "rule": 0.4182692307692308,
-    "other": 0.38221153846153844
-   },
-   "exceptions_learned": 65,
-   "rule_then_right": 0.16923076923076924,
-   "right_rule_right": 0.07692307692307693
-  },
-  {
-   "seed": 1005,
-   "path": [
-    {
-     "heard": 256,
-     "exceptions_met": 22,
-     "right": 0.9090909090909091,
-     "rule": 0.0,
-     "other": 0.09090909090909091,
-     "rule_by_use": 0.0,
-     "held_out": 0.7443762781186094,
-     "changes": 34
-    },
-    {
-     "heard": 512,
-     "exceptions_met": 29,
-     "right": 0.9655172413793104,
-     "rule": 0.034482758620689655,
-     "other": 0.0,
-     "rule_by_use": 0.016260162601626018,
-     "held_out": 0.8159509202453987,
-     "changes": 40
-    },
-    {
-     "heard": 1024,
-     "exceptions_met": 41,
-     "right": 0.8780487804878049,
-     "rule": 0.04878048780487805,
-     "other": 0.07317073170731707,
-     "rule_by_use": 0.0125,
-     "held_out": 0.8282208588957055,
-     "changes": 48
-    },
-    {
-     "heard": 2048,
-     "exceptions_met": 47,
-     "right": 0.9574468085106383,
-     "rule": 0.0,
-     "other": 0.0425531914893617,
-     "rule_by_use": 0.0,
-     "held_out": 0.8895705521472392,
-     "changes": 51
-    },
-    {
-     "heard": 4032,
-     "exceptions_met": 60,
-     "right": 0.8833333333333333,
-     "rule": 0.05,
-     "other": 0.06666666666666667,
-     "rule_by_use": 0.0031545741324921135,
-     "held_out": 0.8916155419222904,
-     "changes": 58
-    },
-    {
-     "heard": 7040,
-     "exceptions_met": 67,
-     "right": 0.7910447761194029,
-     "rule": 0.11940298507462686,
-     "other": 0.08955223880597014,
-     "rule_by_use": 0.004711425206124852,
-     "held_out": 0.9120654396728016,
-     "changes": 61
-    },
-    {
-     "heard": 10048,
-     "exceptions_met": 73,
-     "right": 0.863013698630137,
-     "rule": 0.0958904109589041,
-     "other": 0.0410958904109589,
-     "rule_by_use": 0.003714403631861329,
-     "held_out": 0.9284253578732107,
-     "changes": 63
-    },
-    {
-     "heard": 15040,
-     "exceptions_met": 77,
-     "right": 0.7792207792207793,
-     "rule": 0.16883116883116883,
-     "other": 0.05194805194805195,
-     "rule_by_use": 0.004418668876001105,
-     "held_out": 0.9488752556237219,
-     "changes": 65
-    },
-    {
-     "heard": 20000,
-     "exceptions_met": 82,
-     "right": 0.8048780487804879,
-     "rule": 0.14634146341463414,
-     "other": 0.04878048780487805,
-     "rule_by_use": 0.003744539213646765,
-     "held_out": 0.9427402862985685,
-     "changes": 66
-    }
-   ],
-   "said_first": {
-    "go": [
-     [
-      64,
-      "going"
-     ],
-     [
-      128,
-      "gid"
-     ],
-     [
-      320,
-      "went"
-     ],
-     [
-      384,
-      "gid"
-     ],
-     [
-      448,
-      "went"
-     ]
-    ],
-    "teach": [
-     [
-      64,
-      "teached"
-     ],
-     [
-      256,
-      "teaching"
-     ],
-     [
-      320,
-      "teached"
-     ],
-     [
-      5504,
-      "taught"
-     ],
-     [
-      5632,
-      "teached"
-     ],
-     [
-      5760,
-      "taught"
-     ],
-     [
-      5888,
-      "teached"
-     ],
-     [
-      5952,
-      "taught"
-     ],
-     [
-      6464,
-      "teached"
-     ],
-     [
-      6528,
-      "taught"
-     ],
-     [
-      7040,
-      "teached"
-     ],
-     [
-      7744,
-      "taught"
-     ],
-     [
-      12928,
-      "teached"
-     ],
-     [
-      12992,
-      "taught"
-     ]
-    ],
-    "mouse": [
-     [
-      64,
-      "moused"
-     ],
-     [
-      128,
-      "mouses"
-     ]
-    ],
-    "child": [],
-    "foot": [],
-    "run": [],
-    "eat": [
-     [
-      64,
-      "eat"
-     ],
-     [
-      128,
-      "eated"
-     ],
-     [
-      192,
-      "eating"
-     ],
-     [
-      320,
-      "eated"
-     ],
-     [
-      448,
-      "eatd"
-     ],
-     [
-      704,
-      "eat"
-     ],
-     [
-      768,
-      "at"
-     ],
-     [
-      832,
-      "eat"
-     ],
-     [
-      960,
-      "eatd"
-     ],
-     [
-      1216,
-      "eat"
-     ],
-     [
-      1472,
-      "eated"
-     ],
-     [
-      1728,
-      "eatt"
-     ],
-     [
-      1856,
-      "eat"
-     ],
-     [
-      1920,
-      "eatt"
-     ],
-     [
-      1984,
-      "eated"
-     ],
-     [
-      2176,
-      "eat"
-     ],
-     [
-      2304,
-      "eated"
-     ],
-     [
-      2368,
-      "eat"
-     ],
-     [
-      2432,
-      "eated"
-     ],
-     [
-      2560,
-      "eat"
-     ],
-     [
-      3456,
-      "eated"
-     ],
-     [
-      3584,
-      "eat"
-     ],
-     [
-      5504,
-      "ate"
-     ],
-     [
-      6784,
-      "eat"
-     ],
-     [
-      7552,
-      "eated"
-     ],
-     [
-      7616,
-      "eat"
-     ],
-     [
-      7808,
-      "eated"
-     ],
-     [
-      8256,
-      "ate"
-     ],
-     [
-      8320,
-      "eated"
-     ],
-     [
-      8384,
-      "ate"
-     ],
-     [
-      8448,
-      "eated"
-     ],
-     [
-      8640,
-      "ate"
-     ],
-     [
-      10752,
-      "eat"
-     ],
-     [
-      11200,
-      "ate"
-     ]
-    ],
-    "come": [
-     [
-      64,
-      "comed"
-     ],
-     [
-      128,
-      "came"
-     ]
-    ],
-    "bring": [],
-    "fall": [
-     [
-      64,
-      "falled"
-     ],
-     [
-      256,
-      "falling"
-     ],
-     [
-      320,
-      "falled"
-     ],
-     [
-      384,
-      "fell"
-     ],
-     [
-      576,
-      "falled"
-     ],
-     [
-      896,
-      "fell"
-     ]
-    ]
-   },
-   "kinds_met": 2054,
-   "brain": {
-    "held_out/many": 1.0,
-    "held_out/now": 0.9855072463768116,
-    "held_out/before": 0.7681159420289855,
-    "held_out/going on": 0.9464285714285714,
-    "held_out/who does": 0.8571428571428571,
-    "held_out/more": 0.8461538461538461,
-    "held_out/most": 1.0,
-    "held_out": 0.9427402862985685,
-    "held_out_exceptions": 0.08333333333333333,
-    "made_up/many": 1.0,
-    "made_up/now": 0.9833333333333333,
-    "made_up/before": 0.85,
-    "made_up/going on": 0.95,
-    "made_up/who does": 0.85,
-    "made_up/more": 0.8333333333333334,
-    "made_up/most": 0.8333333333333334,
-    "made_up": 0.9,
-    "berko": 0.6842105263157895
-   },
-   "berko_said": {
-    "wug (many)": "wugs",
-    "lun (many)": "luns",
-    "tor (many)": "tors",
-    "heaf (many)": "heafs",
-    "cra (many)": "cras",
-    "tass (many)": "tasses",
-    "gutch (many)": "gutches",
-    "kazh (many)": "kazhs",
-    "niz (many)": "nizs",
-    "spow (before)": "spew",
-    "rick (before)": "ricked",
-    "mot (before)": "mot",
-    "bod (before)": "bed",
     "gling (before)": "glang",
     "bing (before)": "bang",
     "zib (going on)": "zibbing",
@@ -4120,389 +2150,340 @@
    },
    "made_up_wrong": [
     [
-     "fed",
-     "going on",
-     "feding"
-    ],
-    [
-     "fed",
+     "noshy",
      "who does",
-     "feder"
+     "noshyer"
     ],
     [
-     "fed",
-     "more",
-     "feder"
-    ],
-    [
-     "fed",
+     "noshy",
      "most",
-     "fedder"
+     "noshied"
     ],
     [
-     "jell",
-     "before",
-     "jold"
-    ],
-    [
-     "dreb",
-     "before",
-     "dreb"
-    ],
-    [
-     "dreb",
+     "thot",
      "more",
-     "dreber"
+     "thoter"
     ],
     [
-     "dreb",
+     "thot",
      "most",
-     "drebs"
+     "thotest"
     ],
     [
-     "strasty",
+     "strim",
+     "more",
+     "strimer"
+    ],
+    [
+     "strim",
+     "most",
+     "strims"
+    ],
+    [
+     "grelpy",
      "who does",
-     "strastyr"
+     "grelpyer"
     ],
     [
-     "glom",
-     "before",
-     "glem"
-    ],
-    [
-     "glom",
-     "more",
-     "glomer"
-    ],
-    [
-     "glom",
+     "grelpy",
      "most",
-     "gloms"
+     "grelpied"
     ],
     [
-     "deg",
-     "more",
-     "deger"
+     "prax",
+     "many",
+     "praxs"
     ],
     [
-     "deg",
-     "most",
-     "degest"
-    ],
-    [
-     "blop",
-     "who does",
-     "bloper"
-    ],
-    [
-     "blop",
-     "more",
-     "bloper"
-    ],
-    [
-     "blop",
-     "most",
-     "blopest"
-    ],
-    [
-     "frut",
-     "before",
-     "frut"
-    ],
-    [
-     "frut",
-     "more",
-     "fruter"
-    ],
-    [
-     "frut",
-     "most",
-     "frutest"
-    ],
-    [
-     "nank",
-     "before",
-     "nook"
-    ],
-    [
-     "hud",
-     "before",
-     "hud"
-    ],
-    [
-     "hud",
-     "going on",
-     "huding"
-    ],
-    [
-     "hud",
-     "who does",
-     "huder"
-    ],
-    [
-     "hud",
-     "more",
-     "huder"
-    ],
-    [
-     "hud",
-     "most",
-     "hudder"
-    ],
-    [
-     "prerny",
+     "prax",
      "now",
-     "prernys"
+     "praxs"
     ],
     [
-     "prerny",
-     "who does",
-     "prernyr"
-    ],
-    [
-     "skap",
-     "who does",
-     "skaper"
-    ],
-    [
-     "skap",
-     "more",
-     "skaper"
-    ],
-    [
-     "skap",
-     "most",
-     "skapest"
-    ],
-    [
-     "smeg",
-     "more",
-     "smeger"
-    ],
-    [
-     "smeg",
-     "most",
-     "smegest"
-    ],
-    [
-     "spaby",
-     "who does",
-     "spabyr"
-    ],
-    [
-     "josty",
-     "who does",
-     "jostyr"
-    ],
-    [
-     "crink",
+     "prax",
      "before",
-     "crought"
+     "praxxed"
     ],
     [
-     "prud",
-     "before",
-     "prud"
+     "freb",
+     "most",
+     "frebest"
     ],
     [
-     "prud",
+     "skim",
+     "more",
+     "skimer"
+    ],
+    [
+     "skim",
+     "most",
+     "skims"
+    ],
+    [
+     "plag",
+     "more",
+     "plager"
+    ],
+    [
+     "plag",
+     "most",
+     "plagging"
+    ],
+    [
+     "licky",
+     "who does",
+     "lickyer"
+    ],
+    [
+     "licky",
+     "most",
+     "lickied"
+    ],
+    [
+     "thizz",
+     "many",
+     "thizzs"
+    ],
+    [
+     "thizz",
+     "now",
+     "thizzs"
+    ],
+    [
+     "slon",
      "going on",
-     "pruding"
+     "sloning"
     ],
     [
-     "prud",
+     "slon",
+     "most",
+     "slons"
+    ],
+    [
+     "plin",
+     "most",
+     "plinner"
+    ],
+    [
+     "prote",
      "who does",
-     "pruder"
+     "protor"
     ],
     [
-     "prud",
+     "chesh",
+     "many",
+     "cheshs"
+    ],
+    [
+     "chesh",
+     "now",
+     "cheshs"
+    ],
+    [
+     "pozz",
+     "many",
+     "pozzs"
+    ],
+    [
+     "pozz",
+     "now",
+     "pozzs"
+    ],
+    [
+     "smip",
      "more",
-     "pruder"
+     "smiper"
+    ],
+    [
+     "smip",
+     "most",
+     "smipping"
+    ],
+    [
+     "snon",
+     "going on",
+     "snoning"
+    ],
+    [
+     "snon",
+     "most",
+     "snons"
+    ],
+    [
+     "spid",
+     "who does",
+     "spider"
+    ],
+    [
+     "spid",
+     "more",
+     "spider"
+    ],
+    [
+     "spid",
+     "most",
+     "spidest"
+    ],
+    [
+     "zum",
+     "more",
+     "zumer"
+    ],
+    [
+     "zum",
+     "most",
+     "zumming"
+    ],
+    [
+     "blicky",
+     "who does",
+     "blickyer"
+    ],
+    [
+     "blicky",
+     "most",
+     "blickied"
+    ],
+    [
+     "lesh",
+     "many",
+     "leshs"
     ]
    ],
    "held_out_wrong": [
     [
-     "call",
+     "box",
      "before",
-     "called",
-     "cell"
+     "boxed",
+     "boxxed"
     ],
     [
-     "chat",
-     "before",
-     "chatted",
-     "chat"
+     "box",
+     "many",
+     "boxes",
+     "boxs"
     ],
     [
-     "chat",
+     "con",
      "going on",
-     "chatting",
-     "chating"
+     "conning",
+     "coning"
     ],
     [
-     "echo",
-     "before",
-     "echoed",
-     "echod"
+     "couch",
+     "many",
+     "couches",
+     "couchs"
     ],
     [
-     "echo",
+     "expel",
+     "going on",
+     "expelling",
+     "expeling"
+    ],
+    [
+     "finish",
+     "many",
+     "finishes",
+     "finishs"
+    ],
+    [
+     "finish",
      "now",
-     "echoes",
-     "echos"
+     "finishes",
+     "finishs"
     ],
     [
-     "edit",
-     "who does",
-     "editor",
-     "editter"
-    ],
-    [
-     "exhibit",
-     "going on",
-     "exhibiting",
-     "exhibitting"
-    ],
-    [
-     "flow",
-     "before",
-     "flowed",
-     "flew"
-    ],
-    [
-     "grab",
-     "before",
-     "grabbed",
-     "grab"
-    ],
-    [
-     "kidnap",
-     "going on",
-     "kidnapping",
-     "kidnaping"
-    ],
-    [
-     "limit",
-     "going on",
-     "limiting",
-     "limitting"
-    ],
-    [
-     "mad",
+     "flat",
      "more",
-     "madder",
-     "mader"
+     "flatter",
+     "flater"
     ],
     [
-     "pacify",
-     "who does",
-     "pacifier",
-     "pacifyr"
+     "holy",
+     "most",
+     "holiest",
+     "holyst"
     ],
     [
-     "peel",
-     "before",
-     "peeled",
-     "pelt"
+     "lovely",
+     "most",
+     "loveliest",
+     "lovelyst"
     ],
     [
-     "pour",
-     "before",
-     "poured",
-     "pourd"
+     "nasty",
+     "most",
+     "nastiest",
+     "nastied"
     ],
     [
-     "prefer",
-     "before",
-     "preferred",
-     "prefered"
-    ],
-    [
-     "reek",
-     "before",
-     "reeked",
-     "rought"
-    ],
-    [
-     "rip",
-     "who does",
-     "ripper",
-     "riper"
-    ],
-    [
-     "see",
+     "occur",
      "going on",
-     "seeing",
-     "seing"
+     "occurring",
+     "occuring"
     ],
     [
-     "sin",
+     "sail",
+     "who does",
+     "sailor",
+     "sailer"
+    ],
+    [
+     "sandwich",
+     "many",
+     "sandwiches",
+     "sandwichs"
+    ],
+    [
+     "skyrocket",
      "before",
-     "sinned",
-     "sined"
+     "skyrocketed",
+     "skyrocketted"
     ],
     [
-     "stall",
+     "solicit",
+     "who does",
+     "solicitor",
+     "solicitter"
+    ],
+    [
+     "sow",
      "before",
-     "stalled",
-     "stell"
+     "sowed",
+     "sew"
     ],
     [
-     "stay",
+     "spike",
      "before",
-     "stayed",
-     "staid"
+     "spiked",
+     "spuck"
     ],
     [
-     "target",
+     "splash",
+     "many",
+     "splashes",
+     "splashs"
+    ],
+    [
+     "thaw",
      "before",
-     "targeted",
-     "target"
+     "thawed",
+     "thawwed"
     ],
     [
-     "thank",
-     "before",
-     "thanked",
-     "thook"
-    ],
-    [
-     "toy",
-     "before",
-     "toyed",
-     "toid"
-    ],
-    [
-     "up",
-     "going on",
-     "upping",
-     "uping"
-    ],
-    [
-     "veto",
-     "before",
-     "vetoed",
-     "vetid"
-    ],
-    [
-     "wet",
-     "more",
-     "wetter",
-     "weter"
+     "ugly",
+     "most",
+     "ugliest",
+     "uglied"
     ]
    ],
    "exceptions_wrong": [
     [
-     "bleed",
+     "bid",
      "before",
-     "bled",
-     "bleeded",
-     1
-    ],
-    [
-     "cling",
-     "before",
-     "clung",
-     "clang",
+     "bid",
+     "bidded",
      1
     ],
     [
@@ -4510,35 +2491,747 @@
      "before",
      "dealt",
      "dealed",
-     3
-    ],
-    [
-     "dig",
-     "before",
-     "dug",
-     "digged",
      1
     ],
     [
-     "fight",
+     "lie",
      "before",
-     "fought",
-     "fit",
-     2
-    ],
-    [
-     "forecast",
-     "before",
-     "forecast",
-     "forecasted",
+     "lay",
+     "lied",
      1
     ],
     [
-     "hide",
+     "mouse",
+     "many",
+     "mice",
+     "mouses",
+     1
+    ],
+    [
+     "spin",
      "before",
-     "hid",
-     "hided",
-     3
+     "spun",
+     "spinned",
+     1
+    ]
+   ],
+   "copying": {
+    "held_out/many": 0.9953488372093023,
+    "held_out/now": 0.9743589743589743,
+    "held_out/before": 0.8148148148148148,
+    "held_out/going on": 0.9224137931034483,
+    "held_out/who does": 0.85,
+    "held_out/more": 0.9333333333333333,
+    "held_out/most": 1.0,
+    "held_out": 0.9420560747663551,
+    "held_out_exceptions": 0.42857142857142855,
+    "made_up/many": 0.9666666666666667,
+    "made_up/now": 0.95,
+    "made_up/before": 0.75,
+    "made_up/going on": 0.9,
+    "made_up/who does": 0.7333333333333333,
+    "made_up/more": 0.8333333333333334,
+    "made_up/most": 0.8,
+    "made_up": 0.8476190476190476,
+    "berko": 0.8421052631578947
+   },
+   "commonest": {
+    "held_out/many": 0.9116279069767442,
+    "held_out/now": 0.8846153846153846,
+    "held_out/before": 0.4567901234567901,
+    "held_out/going on": 0.5,
+    "held_out/who does": 0.35,
+    "held_out/more": 0.4666666666666667,
+    "held_out/most": 0.4,
+    "held_out": 0.7065420560747664,
+    "held_out_exceptions": 0.0,
+    "made_up/many": 0.7666666666666667,
+    "made_up/now": 0.7666666666666667,
+    "made_up/before": 0.5,
+    "made_up/going on": 0.6,
+    "made_up/who does": 0.5,
+    "made_up/more": 0.5,
+    "made_up/most": 0.5,
+    "made_up": 0.5904761904761905,
+    "berko": 0.5263157894736842
+   },
+   "before_heard": {
+    "right": 0.1026252983293556,
+    "rule": 0.7350835322195705,
+    "other": 0.162291169451074
+   },
+   "exceptions_learned": 74,
+   "rule_then_right": 0.17567567567567569,
+   "right_rule_right": 0.08108108108108109
+  },
+  {
+   "seed": 1004,
+   "path": [
+    {
+     "heard": 256,
+     "exceptions_met": 23,
+     "right": 0.9130434782608695,
+     "rule": 0.08695652173913043,
+     "other": 0.0,
+     "rule_by_use": 0.045454545454545456,
+     "held_out": 0.8280373831775701,
+     "changes": 35
+    },
+    {
+     "heard": 512,
+     "exceptions_met": 29,
+     "right": 0.9310344827586207,
+     "rule": 0.06896551724137931,
+     "other": 0.0,
+     "rule_by_use": 0.016129032258064516,
+     "held_out": 0.8429906542056075,
+     "changes": 42
+    },
+    {
+     "heard": 1024,
+     "exceptions_met": 40,
+     "right": 0.875,
+     "rule": 0.1,
+     "other": 0.025,
+     "rule_by_use": 0.01568627450980392,
+     "held_out": 0.874766355140187,
+     "changes": 49
+    },
+    {
+     "heard": 2048,
+     "exceptions_met": 50,
+     "right": 0.88,
+     "rule": 0.12,
+     "other": 0.0,
+     "rule_by_use": 0.017857142857142856,
+     "held_out": 0.8953271028037383,
+     "changes": 56
+    },
+    {
+     "heard": 4032,
+     "exceptions_met": 61,
+     "right": 0.8852459016393442,
+     "rule": 0.09836065573770492,
+     "other": 0.01639344262295082,
+     "rule_by_use": 0.0081799591002045,
+     "held_out": 0.9233644859813084,
+     "changes": 60
+    },
+    {
+     "heard": 7040,
+     "exceptions_met": 65,
+     "right": 0.8923076923076924,
+     "rule": 0.1076923076923077,
+     "other": 0.0,
+     "rule_by_use": 0.004199160167966407,
+     "held_out": 0.9551401869158879,
+     "changes": 62
+    },
+    {
+     "heard": 10048,
+     "exceptions_met": 71,
+     "right": 0.9295774647887324,
+     "rule": 0.056338028169014086,
+     "other": 0.014084507042253521,
+     "rule_by_use": 0.002107037505267594,
+     "held_out": 0.9401869158878504,
+     "changes": 63
+    },
+    {
+     "heard": 15040,
+     "exceptions_met": 75,
+     "right": 0.9066666666666666,
+     "rule": 0.09333333333333334,
+     "other": 0.0,
+     "rule_by_use": 0.0019835647492207425,
+     "held_out": 0.9457943925233645,
+     "changes": 65
+    },
+    {
+     "heard": 20000,
+     "exceptions_met": 79,
+     "right": 0.8607594936708861,
+     "rule": 0.13924050632911392,
+     "other": 0.0,
+     "rule_by_use": 0.0027813436029097134,
+     "held_out": 0.9588785046728971,
+     "changes": 67
+    }
+   ],
+   "said_first": {
+    "go": [
+     [
+      64,
+      "went"
+     ]
+    ],
+    "teach": [],
+    "mouse": [
+     [
+      64,
+      "mouses"
+     ]
+    ],
+    "child": [
+     [
+      64,
+      "childs"
+     ],
+     [
+      128,
+      "children"
+     ]
+    ],
+    "foot": [
+     [
+      64,
+      "foots"
+     ],
+     [
+      768,
+      "feet"
+     ]
+    ],
+    "run": [
+     [
+      64,
+      "runed"
+     ],
+     [
+      256,
+      "ran"
+     ]
+    ],
+    "eat": [
+     [
+      64,
+      "eated"
+     ],
+     [
+      256,
+      "eat"
+     ],
+     [
+      448,
+      "eated"
+     ],
+     [
+      576,
+      "eatter"
+     ],
+     [
+      640,
+      "eat"
+     ],
+     [
+      704,
+      "eated"
+     ],
+     [
+      768,
+      "eat"
+     ],
+     [
+      896,
+      "eated"
+     ],
+     [
+      1152,
+      "eatr"
+     ],
+     [
+      1216,
+      "eatd"
+     ],
+     [
+      1280,
+      "eated"
+     ],
+     [
+      1344,
+      "eat"
+     ],
+     [
+      1408,
+      "eated"
+     ],
+     [
+      1728,
+      "at"
+     ],
+     [
+      1984,
+      "eated"
+     ],
+     [
+      2496,
+      "ate"
+     ],
+     [
+      3712,
+      "eat"
+     ],
+     [
+      4096,
+      "ate"
+     ],
+     [
+      4288,
+      "eated"
+     ],
+     [
+      4800,
+      "ate"
+     ],
+     [
+      5184,
+      "eated"
+     ],
+     [
+      5312,
+      "ate"
+     ],
+     [
+      5376,
+      "eated"
+     ],
+     [
+      5440,
+      "ate"
+     ]
+    ],
+    "come": [
+     [
+      64,
+      "comes"
+     ],
+     [
+      128,
+      "came"
+     ]
+    ],
+    "bring": [],
+    "fall": [
+     [
+      64,
+      "fell"
+     ],
+     [
+      448,
+      "falled"
+     ],
+     [
+      2240,
+      "fell"
+     ]
+    ]
+   },
+   "kinds_met": 2083,
+   "brain": {
+    "held_out/many": 0.9906976744186047,
+    "held_out/now": 1.0,
+    "held_out/before": 0.9382716049382716,
+    "held_out/going on": 0.9827586206896551,
+    "held_out/who does": 0.65,
+    "held_out/more": 0.9333333333333333,
+    "held_out/most": 0.5,
+    "held_out": 0.9588785046728971,
+    "held_out_exceptions": 0.07142857142857142,
+    "made_up/many": 0.9333333333333333,
+    "made_up/now": 0.9333333333333333,
+    "made_up/before": 0.95,
+    "made_up/going on": 0.9833333333333333,
+    "made_up/who does": 0.5666666666666667,
+    "made_up/more": 0.85,
+    "made_up/most": 0.7,
+    "made_up": 0.8452380952380952,
+    "berko": 0.7368421052631579
+   },
+   "berko_said": {
+    "wug (many)": "wugs",
+    "lun (many)": "luns",
+    "tor (many)": "tors",
+    "heaf (many)": "heafs",
+    "cra (many)": "cras",
+    "tass (many)": "tasses",
+    "gutch (many)": "gutches",
+    "kazh (many)": "kazhs",
+    "niz (many)": "nizs",
+    "spow (before)": "spew",
+    "rick (before)": "ricked",
+    "mot (before)": "motted",
+    "bod (before)": "bodded",
+    "gling (before)": "glinged",
+    "bing (before)": "binged",
+    "zib (going on)": "zibbing",
+    "zib (who does)": "ziber",
+    "naz (now)": "nazs",
+    "loodge (now)": "loodges"
+   },
+   "made_up_wrong": [
+    [
+     "clozzy",
+     "who does",
+     "clozzyr"
+    ],
+    [
+     "clozzy",
+     "most",
+     "clozzyst"
+    ],
+    [
+     "nake",
+     "before",
+     "nook"
+    ],
+    [
+     "nake",
+     "who does",
+     "nakor"
+    ],
+    [
+     "frake",
+     "before",
+     "frook"
+    ],
+    [
+     "frake",
+     "who does",
+     "frakor"
+    ],
+    [
+     "reze",
+     "who does",
+     "rezor"
+    ],
+    [
+     "trem",
+     "who does",
+     "tremer"
+    ],
+    [
+     "trem",
+     "more",
+     "tremer"
+    ],
+    [
+     "trem",
+     "most",
+     "trems"
+    ],
+    [
+     "hene",
+     "who does",
+     "henor"
+    ],
+    [
+     "clig",
+     "who does",
+     "cliger"
+    ],
+    [
+     "clig",
+     "more",
+     "cliger"
+    ],
+    [
+     "clig",
+     "most",
+     "cligging"
+    ],
+    [
+     "crub",
+     "more",
+     "cruber"
+    ],
+    [
+     "crub",
+     "most",
+     "crubs"
+    ],
+    [
+     "ritch",
+     "most",
+     "ritches"
+    ],
+    [
+     "fune",
+     "who does",
+     "funor"
+    ],
+    [
+     "spifty",
+     "who does",
+     "spiftyr"
+    ],
+    [
+     "spifty",
+     "most",
+     "spifties"
+    ],
+    [
+     "mit",
+     "more",
+     "miter"
+    ],
+    [
+     "mit",
+     "most",
+     "mits"
+    ],
+    [
+     "spab",
+     "who does",
+     "spaber"
+    ],
+    [
+     "spab",
+     "more",
+     "spaber"
+    ],
+    [
+     "spab",
+     "most",
+     "spabs"
+    ],
+    [
+     "foke",
+     "who does",
+     "fokor"
+    ],
+    [
+     "stene",
+     "who does",
+     "stenor"
+    ],
+    [
+     "choze",
+     "who does",
+     "chozor"
+    ],
+    [
+     "thampy",
+     "who does",
+     "thampyr"
+    ],
+    [
+     "thampy",
+     "most",
+     "thampies"
+    ],
+    [
+     "flane",
+     "who does",
+     "flanor"
+    ],
+    [
+     "klut",
+     "more",
+     "kluter"
+    ],
+    [
+     "klut",
+     "most",
+     "kluts"
+    ],
+    [
+     "hazz",
+     "many",
+     "hazzs"
+    ],
+    [
+     "hazz",
+     "now",
+     "hazzs"
+    ],
+    [
+     "splove",
+     "who does",
+     "splovor"
+    ],
+    [
+     "thazz",
+     "many",
+     "thazzs"
+    ],
+    [
+     "thazz",
+     "now",
+     "thazzs"
+    ],
+    [
+     "wete",
+     "who does",
+     "wetor"
+    ],
+    [
+     "juze",
+     "who does",
+     "juzor"
+    ]
+   ],
+   "held_out_wrong": [
+    [
+     "box",
+     "before",
+     "boxed",
+     "boxxed"
+    ],
+    [
+     "box",
+     "many",
+     "boxes",
+     "boxs"
+    ],
+    [
+     "cater",
+     "who does",
+     "caterer",
+     "caters"
+    ],
+    [
+     "compose",
+     "who does",
+     "composer",
+     "composor"
+    ],
+    [
+     "examine",
+     "who does",
+     "examiner",
+     "examinor"
+    ],
+    [
+     "expel",
+     "going on",
+     "expelling",
+     "expeling"
+    ],
+    [
+     "flat",
+     "more",
+     "flatter",
+     "flater"
+    ],
+    [
+     "harsh",
+     "most",
+     "harshest",
+     "harshes"
+    ],
+    [
+     "holy",
+     "most",
+     "holiest",
+     "holies"
+    ],
+    [
+     "invade",
+     "who does",
+     "invader",
+     "invador"
+    ],
+    [
+     "lovely",
+     "most",
+     "loveliest",
+     "lovelies"
+    ],
+    [
+     "nasty",
+     "most",
+     "nastiest",
+     "nasties"
+    ],
+    [
+     "occur",
+     "going on",
+     "occurring",
+     "occuring"
+    ],
+    [
+     "rear",
+     "before",
+     "reared",
+     "rore"
+    ],
+    [
+     "sail",
+     "who does",
+     "sailor",
+     "sailer"
+    ],
+    [
+     "sandwich",
+     "many",
+     "sandwiches",
+     "sandwichs"
+    ],
+    [
+     "save",
+     "who does",
+     "saver",
+     "savor"
+    ],
+    [
+     "skyrocket",
+     "before",
+     "skyrocketed",
+     "skyrocketted"
+    ],
+    [
+     "solicit",
+     "who does",
+     "solicitor",
+     "solicitter"
+    ],
+    [
+     "sow",
+     "before",
+     "sowed",
+     "sew"
+    ],
+    [
+     "thaw",
+     "before",
+     "thawed",
+     "thew"
+    ],
+    [
+     "ugly",
+     "most",
+     "ugliest",
+     "uglies"
+    ]
+   ],
+   "exceptions_wrong": [
+    [
+     "bid",
+     "before",
+     "bid",
+     "bidded",
+     1
+    ],
+    [
+     "cling",
+     "before",
+     "clung",
+     "clinged",
+     1
+    ],
+    [
+     "deal",
+     "before",
+     "dealt",
+     "dealed",
+     1
+    ],
+    [
+     "foresee",
+     "before",
+     "foresaw",
+     "foreseed",
+     1
     ],
     [
      "lie",
@@ -4555,18 +3248,18 @@
      1
     ],
     [
-     "ride",
+     "overcome",
      "before",
-     "rode",
-     "rided",
+     "overcame",
+     "overcomed",
      1
     ],
     [
-     "sink",
+     "ring",
      "before",
-     "sank",
-     "sought",
-     2
+     "rang",
+     "ringed",
+     1
     ],
     [
      "slide",
@@ -4576,274 +3269,314 @@
      1
     ],
     [
-     "spin",
+     "speed",
      "before",
-     "spun",
-     "spined",
-     1
-    ],
-    [
-     "strike",
-     "before",
-     "struck",
-     "striked",
-     2
-    ],
-    [
-     "string",
-     "before",
-     "strung",
-     "strang",
+     "sped",
+     "speeded",
      1
     ],
     [
      "swim",
      "before",
      "swam",
-     "swimed",
-     1
+     "swimmed",
+     2
     ]
    ],
    "copying": {
-    "held_out/many": 0.9896907216494846,
-    "held_out/now": 1.0,
-    "held_out/before": 0.7536231884057971,
-    "held_out/going on": 0.9375,
-    "held_out/who does": 0.8095238095238095,
-    "held_out/more": 0.8461538461538461,
+    "held_out/many": 0.9953488372093023,
+    "held_out/now": 0.9743589743589743,
+    "held_out/before": 0.8271604938271605,
+    "held_out/going on": 0.9310344827586207,
+    "held_out/who does": 0.75,
+    "held_out/more": 0.9333333333333333,
     "held_out/most": 1.0,
-    "held_out": 0.934560327198364,
-    "held_out_exceptions": 0.3333333333333333,
-    "made_up/many": 1.0,
-    "made_up/now": 1.0,
-    "made_up/before": 0.7666666666666667,
-    "made_up/going on": 0.9166666666666666,
+    "held_out": 0.9420560747663551,
+    "held_out_exceptions": 0.35714285714285715,
+    "made_up/many": 0.95,
+    "made_up/now": 0.95,
+    "made_up/before": 0.8833333333333333,
+    "made_up/going on": 0.9666666666666667,
     "made_up/who does": 0.7666666666666667,
-    "made_up/more": 0.8333333333333334,
-    "made_up/most": 0.8333333333333334,
-    "made_up": 0.8738095238095238,
-    "berko": 0.7368421052631579
+    "made_up/more": 0.85,
+    "made_up/most": 0.85,
+    "made_up": 0.888095238095238,
+    "berko": 0.6842105263157895
    },
    "commonest": {
-    "held_out/many": 0.9381443298969072,
-    "held_out/now": 0.927536231884058,
-    "held_out/before": 0.34782608695652173,
-    "held_out/going on": 0.5178571428571429,
-    "held_out/who does": 0.2857142857142857,
-    "held_out/more": 0.46153846153846156,
-    "held_out/most": 0.45454545454545453,
-    "held_out": 0.7055214723926381,
+    "held_out/many": 0.9116279069767442,
+    "held_out/now": 0.8846153846153846,
+    "held_out/before": 0.4567901234567901,
+    "held_out/going on": 0.5,
+    "held_out/who does": 0.35,
+    "held_out/more": 0.4666666666666667,
+    "held_out/most": 0.4,
+    "held_out": 0.7065420560747664,
     "held_out_exceptions": 0.0,
-    "made_up/many": 0.9,
-    "made_up/now": 0.9,
-    "made_up/before": 0.26666666666666666,
-    "made_up/going on": 0.5666666666666667,
-    "made_up/who does": 0.5,
-    "made_up/more": 0.5,
-    "made_up/most": 0.5,
-    "made_up": 0.5904761904761905,
-    "berko": 0.3157894736842105
+    "made_up/many": 0.7166666666666667,
+    "made_up/now": 0.7166666666666667,
+    "made_up/before": 0.48333333333333334,
+    "made_up/going on": 0.6,
+    "made_up/who does": 0.48333333333333334,
+    "made_up/more": 0.48333333333333334,
+    "made_up/most": 0.48333333333333334,
+    "made_up": 0.5666666666666667,
+    "berko": 0.5263157894736842
    },
    "before_heard": {
-    "right": 0.178117048346056,
-    "rule": 0.46564885496183206,
-    "other": 0.356234096692112
+    "right": 0.10810810810810811,
+    "rule": 0.6805896805896806,
+    "other": 0.2113022113022113
    },
-   "exceptions_learned": 66,
-   "rule_then_right": 0.13636363636363635,
-   "right_rule_right": 0.09090909090909091
+   "exceptions_learned": 68,
+   "rule_then_right": 0.19117647058823528,
+   "right_rule_right": 0.14705882352941177
   },
   {
-   "seed": 1006,
+   "seed": 1005,
    "path": [
     {
      "heard": 256,
-     "exceptions_met": 16,
-     "right": 0.875,
-     "rule": 0.125,
+     "exceptions_met": 17,
+     "right": 0.8823529411764706,
+     "rule": 0.11764705882352941,
      "other": 0.0,
-     "rule_by_use": 0.03773584905660377,
-     "held_out": 0.7566462167689162,
-     "changes": 34
+     "rule_by_use": 0.24,
+     "held_out": 0.822429906542056,
+     "changes": 35
     },
     {
      "heard": 512,
-     "exceptions_met": 27,
-     "right": 0.8148148148148148,
-     "rule": 0.1111111111111111,
-     "other": 0.07407407407407407,
-     "rule_by_use": 0.026785714285714284,
-     "held_out": 0.7832310838445807,
-     "changes": 43
+     "exceptions_met": 24,
+     "right": 0.9166666666666666,
+     "rule": 0.08333333333333333,
+     "other": 0.0,
+     "rule_by_use": 0.019230769230769232,
+     "held_out": 0.8149532710280374,
+     "changes": 40
     },
     {
      "heard": 1024,
-     "exceptions_met": 34,
-     "right": 0.8823529411764706,
-     "rule": 0.058823529411764705,
-     "other": 0.058823529411764705,
-     "rule_by_use": 0.00847457627118644,
-     "held_out": 0.8261758691206544,
-     "changes": 46
+     "exceptions_met": 39,
+     "right": 1.0,
+     "rule": 0.0,
+     "other": 0.0,
+     "rule_by_use": 0.0,
+     "held_out": 0.8579439252336448,
+     "changes": 50
     },
     {
      "heard": 2048,
-     "exceptions_met": 43,
-     "right": 0.9069767441860465,
-     "rule": 0.023255813953488372,
-     "other": 0.06976744186046512,
-     "rule_by_use": 0.002145922746781116,
-     "held_out": 0.8670756646216768,
-     "changes": 54
+     "exceptions_met": 47,
+     "right": 0.9148936170212766,
+     "rule": 0.06382978723404255,
+     "other": 0.02127659574468085,
+     "rule_by_use": 0.006711409395973154,
+     "held_out": 0.8785046728971962,
+     "changes": 53
     },
     {
      "heard": 4032,
-     "exceptions_met": 52,
-     "right": 0.8461538461538461,
-     "rule": 0.057692307692307696,
-     "other": 0.09615384615384616,
-     "rule_by_use": 0.003131524008350731,
-     "held_out": 0.8895705521472392,
-     "changes": 56
+     "exceptions_met": 55,
+     "right": 0.9272727272727272,
+     "rule": 0.07272727272727272,
+     "other": 0.0,
+     "rule_by_use": 0.0044994375703037125,
+     "held_out": 0.9177570093457944,
+     "changes": 58
     },
     {
      "heard": 7040,
-     "exceptions_met": 63,
-     "right": 0.9523809523809523,
-     "rule": 0.031746031746031744,
-     "other": 0.015873015873015872,
-     "rule_by_use": 0.0011890606420927466,
-     "held_out": 0.9161554192229039,
-     "changes": 60
+     "exceptions_met": 62,
+     "right": 0.8709677419354839,
+     "rule": 0.12903225806451613,
+     "other": 0.0,
+     "rule_by_use": 0.005089058524173028,
+     "held_out": 0.9345794392523364,
+     "changes": 63
     },
     {
      "heard": 10048,
-     "exceptions_met": 69,
-     "right": 0.9130434782608695,
-     "rule": 0.043478260869565216,
-     "other": 0.043478260869565216,
-     "rule_by_use": 0.0012536564981195152,
-     "held_out": 0.9161554192229039,
-     "changes": 62
-    },
-    {
-     "heard": 15040,
-     "exceptions_met": 77,
-     "right": 0.8961038961038961,
-     "rule": 0.06493506493506493,
-     "other": 0.03896103896103896,
-     "rule_by_use": 0.0016680567139282735,
-     "held_out": 0.9386503067484663,
+     "exceptions_met": 65,
+     "right": 0.8769230769230769,
+     "rule": 0.07692307692307693,
+     "other": 0.046153846153846156,
+     "rule_by_use": 0.003550821127385708,
+     "held_out": 0.9345794392523364,
      "changes": 64
     },
     {
-     "heard": 20000,
-     "exceptions_met": 84,
-     "right": 0.8571428571428571,
-     "rule": 0.10714285714285714,
-     "other": 0.03571428571428571,
-     "rule_by_use": 0.0029124193883919283,
-     "held_out": 0.950920245398773,
+     "heard": 15040,
+     "exceptions_met": 72,
+     "right": 0.9583333333333334,
+     "rule": 0.027777777777777776,
+     "other": 0.013888888888888888,
+     "rule_by_use": 0.001474491300501327,
+     "held_out": 0.9495327102803738,
      "changes": 65
+    },
+    {
+     "heard": 20000,
+     "exceptions_met": 75,
+     "right": 0.9333333333333333,
+     "rule": 0.05333333333333334,
+     "other": 0.013333333333333334,
+     "rule_by_use": 0.0017817371937639199,
+     "held_out": 0.9626168224299065,
+     "changes": 67
     }
    ],
    "said_first": {
     "go": [
      [
       64,
+      "going"
+     ],
+     [
+      128,
       "gid"
      ],
      [
-      128,
+      192,
       "went"
      ]
     ],
-    "teach": [
-     [
-      64,
-      "teaching"
-     ],
-     [
-      128,
-      "teached"
-     ],
-     [
-      704,
-      "teech"
-     ],
-     [
-      768,
-      "teached"
-     ],
-     [
-      10944,
-      "taught"
-     ]
-    ],
+    "teach": [],
     "mouse": [
      [
       64,
-      "mouser"
-     ],
-     [
-      128,
       "mouses"
      ],
      [
-      18240,
+      8320,
       "mice"
      ],
      [
-      18304,
+      8640,
+      "mouses"
+     ],
+     [
+      8704,
+      "mice"
+     ],
+     [
+      8960,
+      "mouses"
+     ],
+     [
+      9152,
+      "mice"
+     ],
+     [
+      9472,
+      "mouses"
+     ],
+     [
+      9600,
+      "mice"
+     ],
+     [
+      9792,
+      "mouses"
+     ],
+     [
+      10432,
+      "mice"
+     ],
+     [
+      10560,
+      "mouses"
+     ],
+     [
+      10752,
+      "mice"
+     ],
+     [
+      11136,
       "mouses"
      ]
     ],
-    "child": [],
-    "foot": [],
-    "run": [],
-    "eat": [
+    "child": [
      [
       64,
-      "eating"
+      "children"
      ],
      [
       128,
-      "at"
+      "childs"
      ],
      [
-      448,
-      "eated"
+      192,
+      "children"
+     ]
+    ],
+    "foot": [
+     [
+      64,
+      "foots"
      ],
      [
-      832,
+      576,
+      "feet"
+     ]
+    ],
+    "run": [
+     [
+      64,
+      "ran"
+     ]
+    ],
+    "eat": [
+     [
+      64,
+      "eatting"
+     ],
+     [
+      128,
+      "eats"
+     ],
+     [
+      192,
       "eat"
      ],
      [
+      256,
+      "eated"
+     ],
+     [
+      384,
+      "eat"
+     ],
+     [
+      448,
+      "eats"
+     ],
+     [
+      512,
+      "eat"
+     ],
+     [
+      576,
+      "eats"
+     ],
+     [
+      640,
+      "eat"
+     ],
+     [
+      704,
+      "eated"
+     ],
+     [
+      768,
+      "eating"
+     ],
+     [
+      832,
+      "eated"
+     ],
+     [
       960,
-      "at"
-     ],
-     [
-      1024,
-      "eated"
-     ],
-     [
-      1856,
-      "at"
-     ],
-     [
-      1984,
-      "eated"
-     ],
-     [
-      2048,
-      "ate"
-     ],
-     [
-      2624,
-      "at"
-     ],
-     [
-      2688,
       "ate"
      ]
     ],
@@ -4857,49 +3590,2228 @@
     "fall": [
      [
       64,
-      "falling"
+      "falls"
+     ],
+     [
+      128,
+      "falled"
+     ],
+     [
+      768,
+      "fell"
+     ],
+     [
+      1088,
+      "falled"
+     ],
+     [
+      2176,
+      "fell"
+     ]
+    ]
+   },
+   "kinds_met": 2071,
+   "brain": {
+    "held_out/many": 0.9953488372093023,
+    "held_out/now": 1.0,
+    "held_out/before": 0.9135802469135802,
+    "held_out/going on": 0.9741379310344828,
+    "held_out/who does": 0.65,
+    "held_out/more": 0.9333333333333333,
+    "held_out/most": 0.9,
+    "held_out": 0.9626168224299065,
+    "held_out_exceptions": 0.2857142857142857,
+    "made_up/many": 0.9833333333333333,
+    "made_up/now": 1.0,
+    "made_up/before": 0.85,
+    "made_up/going on": 0.9166666666666666,
+    "made_up/who does": 0.7333333333333333,
+    "made_up/more": 0.7833333333333333,
+    "made_up/most": 1.0,
+    "made_up": 0.8952380952380953,
+    "berko": 0.7368421052631579
+   },
+   "berko_said": {
+    "wug (many)": "wugs",
+    "lun (many)": "luns",
+    "tor (many)": "tors",
+    "heaf (many)": "heafs",
+    "cra (many)": "cras",
+    "tass (many)": "tasses",
+    "gutch (many)": "gutches",
+    "kazh (many)": "kazhs",
+    "niz (many)": "nizs",
+    "spow (before)": "spew",
+    "rick (before)": "ricked",
+    "mot (before)": "motted",
+    "bod (before)": "bed",
+    "gling (before)": "glinged",
+    "bing (before)": "binged",
+    "zib (going on)": "zibbing",
+    "zib (who does)": "zibber",
+    "naz (now)": "nazs",
+    "loodge (now)": "loodges"
+   },
+   "made_up_wrong": [
+    [
+     "thady",
+     "who does",
+     "thadies"
+    ],
+    [
+     "blone",
+     "who does",
+     "blonor"
+    ],
+    [
+     "drote",
+     "who does",
+     "drotor"
+    ],
+    [
+     "hamy",
+     "who does",
+     "hamies"
+    ],
+    [
+     "mone",
+     "who does",
+     "monor"
+    ],
+    [
+     "gut",
+     "before",
+     "gut"
+    ],
+    [
+     "gut",
+     "more",
+     "guter"
+    ],
+    [
+     "splad",
+     "before",
+     "spladed"
+    ],
+    [
+     "splad",
+     "going on",
+     "splading"
+    ],
+    [
+     "splad",
+     "more",
+     "splader"
+    ],
+    [
+     "mize",
+     "who does",
+     "mizor"
+    ],
+    [
+     "skoze",
+     "who does",
+     "skozor"
+    ],
+    [
+     "vene",
+     "who does",
+     "venor"
+    ],
+    [
+     "flud",
+     "before",
+     "fluded"
+    ],
+    [
+     "flud",
+     "going on",
+     "fluding"
+    ],
+    [
+     "flud",
+     "more",
+     "fluder"
+    ],
+    [
+     "strod",
+     "before",
+     "stred"
+    ],
+    [
+     "strod",
+     "more",
+     "stroder"
+    ],
+    [
+     "blun",
+     "before",
+     "bluned"
+    ],
+    [
+     "blun",
+     "more",
+     "bluner"
+    ],
+    [
+     "vake",
+     "who does",
+     "vakor"
+    ],
+    [
+     "jid",
+     "before",
+     "jided"
+    ],
+    [
+     "jid",
+     "more",
+     "jider"
+    ],
+    [
+     "brate",
+     "who does",
+     "brator"
+    ],
+    [
+     "vust",
+     "who does",
+     "vustor"
+    ],
+    [
+     "bot",
+     "more",
+     "boter"
+    ],
+    [
+     "lad",
+     "before",
+     "laded"
+    ],
+    [
+     "lad",
+     "going on",
+     "lading"
+    ],
+    [
+     "lad",
+     "more",
+     "lader"
+    ],
+    [
+     "stroke",
+     "who does",
+     "strokor"
+    ],
+    [
+     "splast",
+     "who does",
+     "splastor"
+    ],
+    [
+     "shoke",
+     "who does",
+     "shokor"
+    ],
+    [
+     "theb",
+     "more",
+     "theber"
+    ],
+    [
+     "teke",
+     "who does",
+     "tekor"
+    ],
+    [
+     "sap",
+     "more",
+     "saper"
+    ],
+    [
+     "daff",
+     "many",
+     "dafves"
+    ],
+    [
+     "hixy",
+     "who does",
+     "hixies"
+    ],
+    [
+     "klam",
+     "more",
+     "klamer"
+    ],
+    [
+     "pud",
+     "before",
+     "puded"
+    ],
+    [
+     "pud",
+     "going on",
+     "puding"
+    ]
+   ],
+   "held_out_wrong": [
+    [
+     "box",
+     "before",
+     "boxed",
+     "boxxed"
+    ],
+    [
+     "box",
+     "many",
+     "boxes",
+     "boxs"
+    ],
+    [
+     "cater",
+     "who does",
+     "caterer",
+     "catering"
+    ],
+    [
+     "compose",
+     "who does",
+     "composer",
+     "composor"
+    ],
+    [
+     "examine",
+     "who does",
+     "examiner",
+     "examinor"
+    ],
+    [
+     "expel",
+     "before",
+     "expelled",
+     "expeled"
+    ],
+    [
+     "expel",
+     "going on",
+     "expelling",
+     "expeling"
+    ],
+    [
+     "flat",
+     "more",
+     "flatter",
+     "flater"
+    ],
+    [
+     "harsh",
+     "most",
+     "harshest",
+     "harshes"
+    ],
+    [
+     "invade",
+     "who does",
+     "invader",
+     "invador"
+    ],
+    [
+     "occur",
+     "before",
+     "occurred",
+     "occured"
+    ],
+    [
+     "occur",
+     "going on",
+     "occurring",
+     "occuring"
+    ],
+    [
+     "rear",
+     "before",
+     "reared",
+     "rore"
+    ],
+    [
+     "sail",
+     "who does",
+     "sailor",
+     "sailer"
+    ],
+    [
+     "save",
+     "who does",
+     "saver",
+     "savor"
+    ],
+    [
+     "solicit",
+     "who does",
+     "solicitor",
+     "solicitter"
+    ],
+    [
+     "sow",
+     "before",
+     "sowed",
+     "sew"
+    ],
+    [
+     "stun",
+     "before",
+     "stunned",
+     "stuned"
+    ],
+    [
+     "thaw",
+     "before",
+     "thawed",
+     "thew"
+    ],
+    [
+     "transmit",
+     "going on",
+     "transmitting",
+     "transmiting"
+    ]
+   ],
+   "exceptions_wrong": [
+    [
+     "lie",
+     "before",
+     "lay",
+     "lied",
+     3
+    ],
+    [
+     "mouse",
+     "many",
+     "mice",
+     "mouses",
+     3
+    ],
+    [
+     "overcome",
+     "before",
+     "overcame",
+     "overcomed",
+     1
+    ],
+    [
+     "ride",
+     "before",
+     "rode",
+     "rided",
+     1
+    ],
+    [
+     "string",
+     "before",
+     "strung",
+     "strang",
+     1
+    ]
+   ],
+   "copying": {
+    "held_out/many": 0.9906976744186047,
+    "held_out/now": 0.9743589743589743,
+    "held_out/before": 0.8395061728395061,
+    "held_out/going on": 0.9396551724137931,
+    "held_out/who does": 0.85,
+    "held_out/more": 0.9333333333333333,
+    "held_out/most": 1.0,
+    "held_out": 0.9476635514018692,
+    "held_out_exceptions": 0.42857142857142855,
+    "made_up/many": 0.9833333333333333,
+    "made_up/now": 1.0,
+    "made_up/before": 0.8,
+    "made_up/going on": 0.85,
+    "made_up/who does": 0.7333333333333333,
+    "made_up/more": 0.7833333333333333,
+    "made_up/most": 0.7833333333333333,
+    "made_up": 0.8476190476190476,
+    "berko": 0.7894736842105263
+   },
+   "commonest": {
+    "held_out/many": 0.9116279069767442,
+    "held_out/now": 0.8846153846153846,
+    "held_out/before": 0.4567901234567901,
+    "held_out/going on": 0.5,
+    "held_out/who does": 0.35,
+    "held_out/more": 0.4666666666666667,
+    "held_out/most": 0.4,
+    "held_out": 0.7065420560747664,
+    "held_out_exceptions": 0.0,
+    "made_up/many": 0.8666666666666667,
+    "made_up/now": 0.8666666666666667,
+    "made_up/before": 0.5333333333333333,
+    "made_up/going on": 0.5833333333333334,
+    "made_up/who does": 0.5333333333333333,
+    "made_up/more": 0.5333333333333333,
+    "made_up/most": 0.5333333333333333,
+    "made_up": 0.6357142857142857,
+    "berko": 0.5263157894736842
+   },
+   "before_heard": {
+    "right": 0.08333333333333333,
+    "rule": 0.6936936936936937,
+    "other": 0.22297297297297297
+   },
+   "exceptions_learned": 70,
+   "rule_then_right": 0.17142857142857143,
+   "right_rule_right": 0.07142857142857142
+  },
+  {
+   "seed": 1006,
+   "path": [
+    {
+     "heard": 256,
+     "exceptions_met": 27,
+     "right": 0.9629629629629629,
+     "rule": 0.037037037037037035,
+     "other": 0.0,
+     "rule_by_use": 0.01694915254237288,
+     "held_out": 0.7327102803738318,
+     "changes": 33
+    },
+    {
+     "heard": 512,
+     "exceptions_met": 35,
+     "right": 0.8857142857142857,
+     "rule": 0.11428571428571428,
+     "other": 0.0,
+     "rule_by_use": 0.042735042735042736,
+     "held_out": 0.822429906542056,
+     "changes": 38
+    },
+    {
+     "heard": 1024,
+     "exceptions_met": 43,
+     "right": 0.9302325581395349,
+     "rule": 0.06976744186046512,
+     "other": 0.0,
+     "rule_by_use": 0.013513513513513514,
+     "held_out": 0.8672897196261682,
+     "changes": 45
+    },
+    {
+     "heard": 2048,
+     "exceptions_met": 53,
+     "right": 0.7924528301886793,
+     "rule": 0.1320754716981132,
+     "other": 0.07547169811320754,
+     "rule_by_use": 0.01735357917570499,
+     "held_out": 0.8878504672897196,
+     "changes": 50
+    },
+    {
+     "heard": 4032,
+     "exceptions_met": 60,
+     "right": 0.8666666666666667,
+     "rule": 0.13333333333333333,
+     "other": 0.0,
+     "rule_by_use": 0.008620689655172414,
+     "held_out": 0.9252336448598131,
+     "changes": 57
+    },
+    {
+     "heard": 7040,
+     "exceptions_met": 64,
+     "right": 0.84375,
+     "rule": 0.140625,
+     "other": 0.015625,
+     "rule_by_use": 0.005632040050062578,
+     "held_out": 0.9439252336448598,
+     "changes": 61
+    },
+    {
+     "heard": 10048,
+     "exceptions_met": 68,
+     "right": 0.8529411764705882,
+     "rule": 0.14705882352941177,
+     "other": 0.0,
+     "rule_by_use": 0.004364906154517678,
+     "held_out": 0.9607476635514018,
+     "changes": 61
+    },
+    {
+     "heard": 15040,
+     "exceptions_met": 78,
+     "right": 0.8717948717948718,
+     "rule": 0.1282051282051282,
+     "other": 0.0,
+     "rule_by_use": 0.002907822041291073,
+     "held_out": 0.9532710280373832,
+     "changes": 66
+    },
+    {
+     "heard": 20000,
+     "exceptions_met": 81,
+     "right": 0.8641975308641975,
+     "rule": 0.13580246913580246,
+     "other": 0.0,
+     "rule_by_use": 0.0024234412866270105,
+     "held_out": 0.9738317757009346,
+     "changes": 67
+    }
+   ],
+   "said_first": {
+    "go": [
+     [
+      64,
+      "went"
+     ]
+    ],
+    "teach": [],
+    "mouse": [
+     [
+      64,
+      "mouses"
+     ],
+     [
+      3456,
+      "mice"
+     ],
+     [
+      3840,
+      "mouses"
+     ],
+     [
+      7936,
+      "mice"
+     ]
+    ],
+    "child": [
+     [
+      64,
+      "children"
+     ]
+    ],
+    "foot": [
+     [
+      64,
+      "feet"
+     ]
+    ],
+    "run": [
+     [
+      64,
+      "run"
+     ],
+     [
+      128,
+      "ran"
+     ]
+    ],
+    "eat": [
+     [
+      64,
+      "eat"
+     ],
+     [
+      576,
+      "ate"
+     ],
+     [
+      1920,
+      "at"
+     ],
+     [
+      2240,
+      "ate"
+     ]
+    ],
+    "come": [
+     [
+      64,
+      "came"
+     ]
+    ],
+    "bring": [],
+    "fall": [
+     [
+      64,
+      "falled"
      ],
      [
       128,
       "fell"
+     ]
+    ]
+   },
+   "kinds_met": 2106,
+   "brain": {
+    "held_out/many": 0.9953488372093023,
+    "held_out/now": 1.0,
+    "held_out/before": 0.9382716049382716,
+    "held_out/going on": 0.9827586206896551,
+    "held_out/who does": 0.8,
+    "held_out/more": 0.9333333333333333,
+    "held_out/most": 0.9,
+    "held_out": 0.9738317757009346,
+    "held_out_exceptions": 0.14285714285714285,
+    "made_up/many": 0.9833333333333333,
+    "made_up/now": 0.9833333333333333,
+    "made_up/before": 0.9666666666666667,
+    "made_up/going on": 1.0,
+    "made_up/who does": 0.7333333333333333,
+    "made_up/more": 0.8,
+    "made_up/most": 0.75,
+    "made_up": 0.888095238095238,
+    "berko": 0.7894736842105263
+   },
+   "berko_said": {
+    "wug (many)": "wugs",
+    "lun (many)": "luns",
+    "tor (many)": "tors",
+    "heaf (many)": "heafs",
+    "cra (many)": "cras",
+    "tass (many)": "tasses",
+    "gutch (many)": "gutches",
+    "kazh (many)": "kazhs",
+    "niz (many)": "nizs",
+    "spow (before)": "spowed",
+    "rick (before)": "ricked",
+    "mot (before)": "moted",
+    "bod (before)": "bodded",
+    "gling (before)": "glinged",
+    "bing (before)": "binged",
+    "zib (going on)": "zibbing",
+    "zib (who does)": "zibber",
+    "naz (now)": "nazs",
+    "loodge (now)": "loodges"
+   },
+   "made_up_wrong": [
+    [
+     "tarky",
+     "who does",
+     "tarkies"
+    ],
+    [
+     "tarky",
+     "most",
+     "tarkies"
+    ],
+    [
+     "fup",
+     "who does",
+     "fuper"
+    ],
+    [
+     "fup",
+     "more",
+     "fuper"
+    ],
+    [
+     "fup",
+     "most",
+     "fupest"
+    ],
+    [
+     "stitchy",
+     "who does",
+     "stitchies"
+    ],
+    [
+     "kuzz",
+     "many",
+     "kuzzs"
+    ],
+    [
+     "kuzz",
+     "now",
+     "kuzzs"
+    ],
+    [
+     "trun",
+     "more",
+     "truner"
+    ],
+    [
+     "trun",
+     "most",
+     "trunning"
+    ],
+    [
+     "jutch",
+     "who does",
+     "jutches"
+    ],
+    [
+     "jutch",
+     "most",
+     "jutches"
+    ],
+    [
+     "gran",
+     "more",
+     "graner"
+    ],
+    [
+     "gran",
+     "most",
+     "granning"
+    ],
+    [
+     "wib",
+     "more",
+     "wiber"
+    ],
+    [
+     "wib",
+     "most",
+     "wibest"
+    ],
+    [
+     "londy",
+     "who does",
+     "londies"
+    ],
+    [
+     "zete",
+     "who does",
+     "zetor"
+    ],
+    [
+     "jan",
+     "more",
+     "janer"
+    ],
+    [
+     "jan",
+     "most",
+     "janning"
+    ],
+    [
+     "jorny",
+     "who does",
+     "jornies"
+    ],
+    [
+     "zengy",
+     "who does",
+     "zengies"
+    ],
+    [
+     "zengy",
+     "most",
+     "zengies"
+    ],
+    [
+     "snab",
+     "more",
+     "snaber"
+    ],
+    [
+     "snab",
+     "most",
+     "snabest"
+    ],
+    [
+     "kip",
+     "who does",
+     "kiper"
+    ],
+    [
+     "kip",
+     "more",
+     "kiper"
+    ],
+    [
+     "kip",
+     "most",
+     "kipest"
+    ],
+    [
+     "snat",
+     "before",
+     "snated"
+    ],
+    [
+     "snat",
+     "more",
+     "snater"
+    ],
+    [
+     "snat",
+     "most",
+     "snatest"
+    ],
+    [
+     "lig",
+     "more",
+     "liger"
+    ],
+    [
+     "lig",
+     "most",
+     "ligest"
+    ],
+    [
+     "gad",
+     "before",
+     "gad"
+    ],
+    [
+     "gad",
+     "who does",
+     "gader"
+    ],
+    [
+     "gad",
+     "more",
+     "gader"
+    ],
+    [
+     "gad",
+     "most",
+     "gadest"
+    ],
+    [
+     "spirny",
+     "who does",
+     "spirnies"
+    ],
+    [
+     "fute",
+     "who does",
+     "futor"
+    ],
+    [
+     "slaffy",
+     "who does",
+     "slaffies"
+    ]
+   ],
+   "held_out_wrong": [
+    [
+     "box",
+     "before",
+     "boxed",
+     "boxxed"
+    ],
+    [
+     "box",
+     "many",
+     "boxes",
+     "boxs"
+    ],
+    [
+     "cater",
+     "who does",
+     "caterer",
+     "caterrer"
+    ],
+    [
+     "compose",
+     "who does",
+     "composer",
+     "composor"
+    ],
+    [
+     "expel",
+     "going on",
+     "expelling",
+     "expeling"
+    ],
+    [
+     "flat",
+     "more",
+     "flatter",
+     "flater"
+    ],
+    [
+     "head",
+     "before",
+     "headed",
+     "hed"
+    ],
+    [
+     "occur",
+     "before",
+     "occurred",
+     "occured"
+    ],
+    [
+     "occur",
+     "going on",
+     "occurring",
+     "occuring"
+    ],
+    [
+     "rear",
+     "before",
+     "reared",
+     "rore"
+    ],
+    [
+     "sail",
+     "who does",
+     "sailor",
+     "sailer"
+    ],
+    [
+     "solicit",
+     "who does",
+     "solicitor",
+     "solicitter"
+    ],
+    [
+     "thaw",
+     "before",
+     "thawed",
+     "thew"
+    ],
+    [
+     "ugly",
+     "most",
+     "ugliest",
+     "uglies"
+    ]
+   ],
+   "exceptions_wrong": [
+    [
+     "deal",
+     "before",
+     "dealt",
+     "dealed",
+     1
+    ],
+    [
+     "forecast",
+     "before",
+     "forecast",
+     "forecasted",
+     1
+    ],
+    [
+     "lie",
+     "before",
+     "lay",
+     "lied",
+     1
+    ],
+    [
+     "overcome",
+     "before",
+     "overcame",
+     "overcomed",
+     1
+    ],
+    [
+     "oversee",
+     "before",
+     "oversaw",
+     "overseed",
+     1
+    ],
+    [
+     "ride",
+     "before",
+     "rode",
+     "rided",
+     1
+    ],
+    [
+     "ring",
+     "before",
+     "rang",
+     "ringed",
+     1
+    ],
+    [
+     "sink",
+     "before",
+     "sank",
+     "sinked",
+     1
+    ],
+    [
+     "slide",
+     "before",
+     "slid",
+     "slided",
+     1
+    ],
+    [
+     "stink",
+     "before",
+     "stank",
+     "stinked",
+     1
+    ],
+    [
+     "stink",
+     "before",
+     "stunk",
+     "stinked",
+     1
+    ]
+   ],
+   "copying": {
+    "held_out/many": 0.9953488372093023,
+    "held_out/now": 1.0,
+    "held_out/before": 0.8641975308641975,
+    "held_out/going on": 0.9137931034482759,
+    "held_out/who does": 0.85,
+    "held_out/more": 0.9333333333333333,
+    "held_out/most": 1.0,
+    "held_out": 0.9514018691588785,
+    "held_out_exceptions": 0.35714285714285715,
+    "made_up/many": 0.9833333333333333,
+    "made_up/now": 0.9833333333333333,
+    "made_up/before": 0.8166666666666667,
+    "made_up/going on": 0.9,
+    "made_up/who does": 0.65,
+    "made_up/more": 0.8333333333333334,
+    "made_up/most": 0.8,
+    "made_up": 0.8523809523809524,
+    "berko": 0.7894736842105263
+   },
+   "commonest": {
+    "held_out/many": 0.9116279069767442,
+    "held_out/now": 0.8846153846153846,
+    "held_out/before": 0.4567901234567901,
+    "held_out/going on": 0.5,
+    "held_out/who does": 0.35,
+    "held_out/more": 0.4666666666666667,
+    "held_out/most": 0.4,
+    "held_out": 0.7065420560747664,
+    "held_out_exceptions": 0.0,
+    "made_up/many": 0.7666666666666667,
+    "made_up/now": 0.7666666666666667,
+    "made_up/before": 0.45,
+    "made_up/going on": 0.6166666666666667,
+    "made_up/who does": 0.45,
+    "made_up/more": 0.45,
+    "made_up/most": 0.45,
+    "made_up": 0.5642857142857143,
+    "berko": 0.5263157894736842
+   },
+   "before_heard": {
+    "right": 0.08951406649616368,
+    "rule": 0.6879795396419437,
+    "other": 0.22250639386189258
+   },
+   "exceptions_learned": 70,
+   "rule_then_right": 0.18571428571428572,
+   "right_rule_right": 0.11428571428571428
+  },
+  {
+   "seed": 1007,
+   "path": [
+    {
+     "heard": 256,
+     "exceptions_met": 19,
+     "right": 0.8947368421052632,
+     "rule": 0.05263157894736842,
+     "other": 0.05263157894736842,
+     "rule_by_use": 0.018518518518518517,
+     "held_out": 0.7476635514018691,
+     "changes": 31
+    },
+    {
+     "heard": 512,
+     "exceptions_met": 26,
+     "right": 0.9230769230769231,
+     "rule": 0.0,
+     "other": 0.07692307692307693,
+     "rule_by_use": 0.0,
+     "held_out": 0.8280373831775701,
+     "changes": 38
+    },
+    {
+     "heard": 1024,
+     "exceptions_met": 39,
+     "right": 0.9230769230769231,
+     "rule": 0.05128205128205128,
+     "other": 0.02564102564102564,
+     "rule_by_use": 0.00816326530612245,
+     "held_out": 0.874766355140187,
+     "changes": 47
+    },
+    {
+     "heard": 2048,
+     "exceptions_met": 47,
+     "right": 0.8936170212765957,
+     "rule": 0.10638297872340426,
+     "other": 0.0,
+     "rule_by_use": 0.010660980810234541,
+     "held_out": 0.914018691588785,
+     "changes": 53
+    },
+    {
+     "heard": 4032,
+     "exceptions_met": 61,
+     "right": 0.9672131147540983,
+     "rule": 0.03278688524590164,
+     "other": 0.0,
+     "rule_by_use": 0.0021598272138228943,
+     "held_out": 0.9121495327102803,
+     "changes": 59
+    },
+    {
+     "heard": 7040,
+     "exceptions_met": 69,
+     "right": 0.855072463768116,
+     "rule": 0.11594202898550725,
+     "other": 0.028985507246376812,
+     "rule_by_use": 0.006215040397762586,
+     "held_out": 0.9420560747663551,
+     "changes": 63
+    },
+    {
+     "heard": 10048,
+     "exceptions_met": 73,
+     "right": 0.863013698630137,
+     "rule": 0.136986301369863,
+     "other": 0.0,
+     "rule_by_use": 0.004751619870410367,
+     "held_out": 0.9476635514018692,
+     "changes": 65
+    },
+    {
+     "heard": 15040,
+     "exceptions_met": 76,
+     "right": 0.9605263157894737,
+     "rule": 0.039473684210526314,
+     "other": 0.0,
+     "rule_by_use": 0.0011524056467876692,
+     "held_out": 0.9570093457943926,
+     "changes": 65
+    },
+    {
+     "heard": 20000,
+     "exceptions_met": 77,
+     "right": 0.922077922077922,
+     "rule": 0.07792207792207792,
+     "other": 0.0,
+     "rule_by_use": 0.001519426958975472,
+     "held_out": 0.9588785046728971,
+     "changes": 65
+    }
+   ],
+   "said_first": {
+    "go": [
+     [
+      64,
+      "went"
+     ]
+    ],
+    "teach": [],
+    "mouse": [
+     [
+      64,
+      "mouses"
+     ],
+     [
+      14720,
+      "mice"
+     ],
+     [
+      16640,
+      "mouses"
+     ],
+     [
+      17792,
+      "mice"
+     ],
+     [
+      18432,
+      "mouses"
+     ],
+     [
+      19712,
+      "mice"
+     ]
+    ],
+    "child": [
+     [
+      64,
+      "childs"
+     ],
+     [
+      256,
+      "children"
+     ]
+    ],
+    "foot": [
+     [
+      64,
+      "foots"
+     ],
+     [
+      320,
+      "feet"
+     ]
+    ],
+    "run": [
+     [
+      64,
+      "runs"
+     ],
+     [
+      128,
+      "runed"
      ],
      [
       384,
-      "falled"
+      "runs"
      ],
      [
-      640,
-      "fell"
+      448,
+      "runed"
+     ],
+     [
+      512,
+      "runned"
+     ],
+     [
+      576,
+      "runed"
      ],
      [
       896,
+      "runned"
+     ],
+     [
+      1152,
+      "ran"
+     ]
+    ],
+    "eat": [
+     [
+      64,
+      "eated"
+     ],
+     [
+      256,
+      "at"
+     ],
+     [
+      576,
+      "eated"
+     ],
+     [
+      640,
+      "at"
+     ],
+     [
+      704,
+      "eat"
+     ],
+     [
+      768,
+      "eated"
+     ],
+     [
+      832,
+      "eat"
+     ],
+     [
+      896,
+      "eated"
+     ],
+     [
+      1344,
+      "eat"
+     ],
+     [
+      1536,
+      "eated"
+     ],
+     [
+      1600,
+      "eatted"
+     ],
+     [
+      1728,
+      "eat"
+     ],
+     [
+      1792,
+      "eated"
+     ],
+     [
+      2368,
+      "eat"
+     ],
+     [
+      2752,
+      "eated"
+     ],
+     [
+      2816,
+      "ate"
+     ],
+     [
+      4160,
+      "eat"
+     ],
+     [
+      4416,
+      "ate"
+     ],
+     [
+      4672,
+      "eat"
+     ],
+     [
+      5504,
+      "ate"
+     ]
+    ],
+    "come": [
+     [
+      64,
+      "came"
+     ]
+    ],
+    "bring": [],
+    "fall": [
+     [
+      64,
+      "falls"
+     ],
+     [
+      128,
+      "falled"
+     ],
+     [
+      384,
+      "falls"
+     ],
+     [
+      448,
       "falled"
      ],
      [
       960,
       "fell"
+     ],
+     [
+      1152,
+      "falled"
+     ],
+     [
+      1280,
+      "fell"
+     ],
+     [
+      1344,
+      "falled"
+     ],
+     [
+      1472,
+      "fell"
      ]
     ]
    },
-   "kinds_met": 2086,
+   "kinds_met": 2050,
    "brain": {
-    "held_out/many": 0.9948453608247423,
-    "held_out/now": 0.9855072463768116,
-    "held_out/before": 0.8115942028985508,
-    "held_out/going on": 0.9642857142857143,
-    "held_out/who does": 0.8571428571428571,
-    "held_out/more": 0.8461538461538461,
-    "held_out/most": 1.0,
-    "held_out": 0.950920245398773,
-    "held_out_exceptions": 0.16666666666666666,
-    "made_up/many": 0.9833333333333333,
+    "held_out/many": 0.9720930232558139,
+    "held_out/now": 0.9743589743589743,
+    "held_out/before": 0.9506172839506173,
+    "held_out/going on": 0.9827586206896551,
+    "held_out/who does": 0.85,
+    "held_out/more": 0.9333333333333333,
+    "held_out/most": 0.6,
+    "held_out": 0.9588785046728971,
+    "held_out_exceptions": 0.07142857142857142,
+    "made_up/many": 0.9166666666666666,
     "made_up/now": 0.9333333333333333,
-    "made_up/before": 0.8833333333333333,
+    "made_up/before": 0.8,
     "made_up/going on": 0.9666666666666667,
-    "made_up/who does": 0.8333333333333334,
+    "made_up/who does": 0.65,
+    "made_up/more": 0.8166666666666667,
+    "made_up/most": 0.7333333333333333,
+    "made_up": 0.830952380952381,
+    "berko": 0.631578947368421
+   },
+   "berko_said": {
+    "wug (many)": "wugs",
+    "lun (many)": "luns",
+    "tor (many)": "tors",
+    "heaf (many)": "heafs",
+    "cra (many)": "cras",
+    "tass (many)": "tasses",
+    "gutch (many)": "gutchs",
+    "kazh (many)": "kazhs",
+    "niz (many)": "nizs",
+    "spow (before)": "spowed",
+    "rick (before)": "ricked",
+    "mot (before)": "moted",
+    "bod (before)": "boded",
+    "gling (before)": "glinged",
+    "bing (before)": "binged",
+    "zib (going on)": "zibbing",
+    "zib (who does)": "ziber",
+    "naz (now)": "nazs",
+    "loodge (now)": "loodges"
+   },
+   "made_up_wrong": [
+    [
+     "grost",
+     "who does",
+     "grostor"
+    ],
+    [
+     "clip",
+     "before",
+     "cliped"
+    ],
+    [
+     "clip",
+     "who does",
+     "cliper"
+    ],
+    [
+     "clip",
+     "more",
+     "cliper"
+    ],
+    [
+     "clip",
+     "most",
+     "clipest"
+    ],
+    [
+     "spink",
+     "before",
+     "spank"
+    ],
+    [
+     "tempy",
+     "who does",
+     "tempyer"
+    ],
+    [
+     "tempy",
+     "most",
+     "tempies"
+    ],
+    [
+     "jod",
+     "before",
+     "joded"
+    ],
+    [
+     "jod",
+     "who does",
+     "joder"
+    ],
+    [
+     "jod",
+     "more",
+     "joder"
+    ],
+    [
+     "jod",
+     "most",
+     "jodest"
+    ],
+    [
+     "slash",
+     "many",
+     "slashs"
+    ],
+    [
+     "slash",
+     "now",
+     "slashs"
+    ],
+    [
+     "bup",
+     "before",
+     "buped"
+    ],
+    [
+     "bup",
+     "who does",
+     "buper"
+    ],
+    [
+     "bup",
+     "more",
+     "buper"
+    ],
+    [
+     "bup",
+     "most",
+     "bupest"
+    ],
+    [
+     "snip",
+     "before",
+     "sniped"
+    ],
+    [
+     "snip",
+     "who does",
+     "sniper"
+    ],
+    [
+     "snip",
+     "more",
+     "sniper"
+    ],
+    [
+     "snip",
+     "most",
+     "snipest"
+    ],
+    [
+     "parmy",
+     "who does",
+     "parmies"
+    ],
+    [
+     "parmy",
+     "most",
+     "parmies"
+    ],
+    [
+     "tumpy",
+     "who does",
+     "tumpyer"
+    ],
+    [
+     "tumpy",
+     "most",
+     "tumpies"
+    ],
+    [
+     "jate",
+     "who does",
+     "jator"
+    ],
+    [
+     "clob",
+     "before",
+     "clobed"
+    ],
+    [
+     "clob",
+     "who does",
+     "clober"
+    ],
+    [
+     "clob",
+     "more",
+     "clober"
+    ],
+    [
+     "clob",
+     "most",
+     "clobest"
+    ],
+    [
+     "brup",
+     "before",
+     "bruped"
+    ],
+    [
+     "brup",
+     "who does",
+     "bruper"
+    ],
+    [
+     "brup",
+     "more",
+     "bruper"
+    ],
+    [
+     "brup",
+     "most",
+     "brupest"
+    ],
+    [
+     "retchy",
+     "who does",
+     "retchyr"
+    ],
+    [
+     "retchy",
+     "most",
+     "retchies"
+    ],
+    [
+     "dutch",
+     "many",
+     "dutchs"
+    ],
+    [
+     "dutch",
+     "who does",
+     "dutchor"
+    ],
+    [
+     "smin",
+     "before",
+     "smined"
+    ]
+   ],
+   "held_out_wrong": [
+    [
+     "box",
+     "many",
+     "boxes",
+     "boxs"
+    ],
+    [
+     "couch",
+     "many",
+     "couches",
+     "couchs"
+    ],
+    [
+     "drop",
+     "before",
+     "dropped",
+     "droped"
+    ],
+    [
+     "execute",
+     "who does",
+     "executor",
+     "executer"
+    ],
+    [
+     "expel",
+     "before",
+     "expelled",
+     "expeled"
+    ],
+    [
+     "expel",
+     "going on",
+     "expelling",
+     "expeling"
+    ],
+    [
+     "finish",
+     "many",
+     "finishes",
+     "finishs"
+    ],
+    [
+     "finish",
+     "now",
+     "finishes",
+     "finishs"
+    ],
+    [
+     "holy",
+     "most",
+     "holiest",
+     "holies"
+    ],
+    [
+     "lovely",
+     "more",
+     "lovelier",
+     "lovelyr"
+    ],
+    [
+     "lovely",
+     "most",
+     "loveliest",
+     "lovelies"
+    ],
+    [
+     "nasty",
+     "most",
+     "nastiest",
+     "nasties"
+    ],
+    [
+     "notch",
+     "many",
+     "notches",
+     "notchs"
+    ],
+    [
+     "occur",
+     "before",
+     "occurred",
+     "occured"
+    ],
+    [
+     "occur",
+     "going on",
+     "occurring",
+     "occuring"
+    ],
+    [
+     "sail",
+     "who does",
+     "sailor",
+     "sailer"
+    ],
+    [
+     "sandwich",
+     "many",
+     "sandwiches",
+     "sandwichs"
+    ],
+    [
+     "solicit",
+     "who does",
+     "solicitor",
+     "solicitter"
+    ],
+    [
+     "splash",
+     "many",
+     "splashes",
+     "splashs"
+    ],
+    [
+     "stun",
+     "before",
+     "stunned",
+     "stuned"
+    ],
+    [
+     "teach",
+     "now",
+     "teaches",
+     "teachs"
+    ],
+    [
+     "ugly",
+     "most",
+     "ugliest",
+     "uglies"
+    ]
+   ],
+   "exceptions_wrong": [
+    [
+     "bid",
+     "before",
+     "bid",
+     "bided",
+     1
+    ],
+    [
+     "cling",
+     "before",
+     "clung",
+     "clinged",
+     1
+    ],
+    [
+     "deal",
+     "before",
+     "dealt",
+     "dealed",
+     2
+    ],
+    [
+     "lie",
+     "before",
+     "lay",
+     "lied",
+     1
+    ],
+    [
+     "rebuild",
+     "before",
+     "rebuilt",
+     "rebuilded",
+     1
+    ],
+    [
+     "spin",
+     "before",
+     "spun",
+     "spined",
+     1
+    ]
+   ],
+   "copying": {
+    "held_out/many": 0.9906976744186047,
+    "held_out/now": 0.9743589743589743,
+    "held_out/before": 0.8395061728395061,
+    "held_out/going on": 0.9137931034482759,
+    "held_out/who does": 0.9,
+    "held_out/more": 0.9333333333333333,
+    "held_out/most": 1.0,
+    "held_out": 0.9439252336448598,
+    "held_out_exceptions": 0.35714285714285715,
+    "made_up/many": 0.9666666666666667,
+    "made_up/now": 0.9833333333333333,
+    "made_up/before": 0.8166666666666667,
+    "made_up/going on": 0.9,
+    "made_up/who does": 0.7,
     "made_up/more": 0.8333333333333334,
-    "made_up/most": 0.8333333333333334,
-    "made_up": 0.8952380952380953,
+    "made_up/most": 0.8166666666666667,
+    "made_up": 0.8595238095238096,
+    "berko": 0.7894736842105263
+   },
+   "commonest": {
+    "held_out/many": 0.9116279069767442,
+    "held_out/now": 0.8846153846153846,
+    "held_out/before": 0.4567901234567901,
+    "held_out/going on": 0.5,
+    "held_out/who does": 0.35,
+    "held_out/more": 0.4666666666666667,
+    "held_out/most": 0.4,
+    "held_out": 0.7065420560747664,
+    "held_out_exceptions": 0.0,
+    "made_up/many": 0.8,
+    "made_up/now": 0.8,
+    "made_up/before": 0.55,
+    "made_up/going on": 0.6333333333333333,
+    "made_up/who does": 0.55,
+    "made_up/more": 0.55,
+    "made_up/most": 0.55,
+    "made_up": 0.6333333333333333,
+    "berko": 0.5263157894736842
+   },
+   "before_heard": {
+    "right": 0.09685230024213075,
+    "rule": 0.6707021791767555,
+    "other": 0.2324455205811138
+   },
+   "exceptions_learned": 71,
+   "rule_then_right": 0.22535211267605634,
+   "right_rule_right": 0.1267605633802817
+  },
+  {
+   "seed": 1008,
+   "path": [
+    {
+     "heard": 256,
+     "exceptions_met": 22,
+     "right": 0.9545454545454546,
+     "rule": 0.0,
+     "other": 0.045454545454545456,
+     "rule_by_use": 0.0,
+     "held_out": 0.8168224299065421,
+     "changes": 32
+    },
+    {
+     "heard": 512,
+     "exceptions_met": 34,
+     "right": 0.9411764705882353,
+     "rule": 0.058823529411764705,
+     "other": 0.0,
+     "rule_by_use": 0.015748031496062992,
+     "held_out": 0.7981308411214953,
+     "changes": 43
+    },
+    {
+     "heard": 1024,
+     "exceptions_met": 38,
+     "right": 0.8947368421052632,
+     "rule": 0.10526315789473684,
+     "other": 0.0,
+     "rule_by_use": 0.01646090534979424,
+     "held_out": 0.8803738317757009,
+     "changes": 47
+    },
+    {
+     "heard": 2048,
+     "exceptions_met": 46,
+     "right": 0.9782608695652174,
+     "rule": 0.021739130434782608,
+     "other": 0.0,
+     "rule_by_use": 0.004210526315789474,
+     "held_out": 0.8953271028037383,
+     "changes": 53
+    },
+    {
+     "heard": 4032,
+     "exceptions_met": 56,
+     "right": 0.8928571428571429,
+     "rule": 0.10714285714285714,
+     "other": 0.0,
+     "rule_by_use": 0.009698275862068966,
+     "held_out": 0.9271028037383178,
+     "changes": 59
+    },
+    {
+     "heard": 7040,
+     "exceptions_met": 64,
+     "right": 0.9375,
+     "rule": 0.0625,
+     "other": 0.0,
+     "rule_by_use": 0.004331683168316832,
+     "held_out": 0.9383177570093458,
+     "changes": 62
+    },
+    {
+     "heard": 10048,
+     "exceptions_met": 66,
+     "right": 0.9393939393939394,
+     "rule": 0.06060606060606061,
+     "other": 0.0,
+     "rule_by_use": 0.003532008830022075,
+     "held_out": 0.9626168224299065,
+     "changes": 63
+    },
+    {
+     "heard": 15040,
+     "exceptions_met": 75,
+     "right": 0.8933333333333333,
+     "rule": 0.09333333333333334,
+     "other": 0.013333333333333334,
+     "rule_by_use": 0.0038541357841683963,
+     "held_out": 0.9588785046728971,
+     "changes": 65
+    },
+    {
+     "heard": 20000,
+     "exceptions_met": 79,
+     "right": 0.9240506329113924,
+     "rule": 0.06329113924050633,
+     "other": 0.012658227848101266,
+     "rule_by_use": 0.0011069293779056896,
+     "held_out": 0.9682242990654205,
+     "changes": 65
+    }
+   ],
+   "said_first": {
+    "go": [
+     [
+      64,
+      "went"
+     ]
+    ],
+    "teach": [],
+    "mouse": [
+     [
+      64,
+      "mouses"
+     ],
+     [
+      4352,
+      "mice"
+     ],
+     [
+      5696,
+      "mouses"
+     ],
+     [
+      5760,
+      "mice"
+     ]
+    ],
+    "child": [
+     [
+      64,
+      "childs"
+     ],
+     [
+      128,
+      "children"
+     ]
+    ],
+    "foot": [
+     [
+      64,
+      "foots"
+     ],
+     [
+      320,
+      "feet"
+     ],
+     [
+      448,
+      "foots"
+     ],
+     [
+      960,
+      "feet"
+     ]
+    ],
+    "run": [
+     [
+      64,
+      "runed"
+     ],
+     [
+      448,
+      "runer"
+     ],
+     [
+      512,
+      "runed"
+     ],
+     [
+      640,
+      "running"
+     ],
+     [
+      832,
+      "runs"
+     ],
+     [
+      896,
+      "runed"
+     ],
+     [
+      1216,
+      "runer"
+     ],
+     [
+      1280,
+      "running"
+     ],
+     [
+      1344,
+      "runed"
+     ],
+     [
+      1600,
+      "ran"
+     ]
+    ],
+    "eat": [
+     [
+      64,
+      "eated"
+     ],
+     [
+      192,
+      "eatd"
+     ],
+     [
+      256,
+      "eated"
+     ],
+     [
+      320,
+      "at"
+     ],
+     [
+      384,
+      "eated"
+     ],
+     [
+      448,
+      "at"
+     ],
+     [
+      512,
+      "eated"
+     ],
+     [
+      576,
+      "at"
+     ],
+     [
+      768,
+      "eatd"
+     ],
+     [
+      896,
+      "at"
+     ],
+     [
+      960,
+      "eated"
+     ],
+     [
+      1024,
+      "at"
+     ],
+     [
+      1088,
+      "eated"
+     ],
+     [
+      1152,
+      "at"
+     ],
+     [
+      1920,
+      "eated"
+     ],
+     [
+      1984,
+      "at"
+     ],
+     [
+      2176,
+      "eated"
+     ],
+     [
+      2368,
+      "at"
+     ],
+     [
+      2432,
+      "eated"
+     ],
+     [
+      2688,
+      "at"
+     ],
+     [
+      2880,
+      "eated"
+     ],
+     [
+      3136,
+      "at"
+     ],
+     [
+      3200,
+      "eated"
+     ],
+     [
+      4672,
+      "eat"
+     ],
+     [
+      5120,
+      "eated"
+     ],
+     [
+      6080,
+      "ate"
+     ]
+    ],
+    "come": [
+     [
+      64,
+      "came"
+     ]
+    ],
+    "bring": [],
+    "fall": [
+     [
+      64,
+      "falled"
+     ],
+     [
+      192,
+      "fell"
+     ]
+    ]
+   },
+   "kinds_met": 2079,
+   "brain": {
+    "held_out/many": 0.9906976744186047,
+    "held_out/now": 1.0,
+    "held_out/before": 0.9506172839506173,
+    "held_out/going on": 0.9827586206896551,
+    "held_out/who does": 0.75,
+    "held_out/more": 0.9333333333333333,
+    "held_out/most": 0.7,
+    "held_out": 0.9682242990654205,
+    "held_out_exceptions": 0.0,
+    "made_up/many": 0.95,
+    "made_up/now": 0.95,
+    "made_up/before": 0.95,
+    "made_up/going on": 0.9666666666666667,
+    "made_up/who does": 0.8166666666666667,
+    "made_up/more": 0.8166666666666667,
+    "made_up/most": 0.65,
+    "made_up": 0.8714285714285714,
     "berko": 0.8421052631578947
    },
    "berko_said": {
@@ -4916,8 +5828,8 @@
     "rick (before)": "ricked",
     "mot (before)": "motted",
     "bod (before)": "bodded",
-    "gling (before)": "glung",
-    "bing (before)": "bung",
+    "gling (before)": "glang",
+    "bing (before)": "bang",
     "zib (going on)": "zibbing",
     "zib (who does)": "zibber",
     "naz (now)": "nazs",
@@ -4925,149 +5837,164 @@
    },
    "made_up_wrong": [
     [
-     "pimy",
+     "shezzy",
      "who does",
-     "pimyr"
+     "shezzyr"
     ],
     [
-     "stud",
-     "going on",
-     "studing"
-    ],
-    [
-     "stud",
-     "more",
-     "studer"
-    ],
-    [
-     "stud",
+     "shezzy",
      "most",
-     "studest"
+     "shezzied"
     ],
     [
-     "fut",
-     "before",
-     "fut"
-    ],
-    [
-     "fut",
-     "more",
-     "futer"
-    ],
-    [
-     "fut",
-     "most",
-     "futest"
-    ],
-    [
-     "slad",
-     "before",
-     "slad"
-    ],
-    [
-     "slad",
-     "going on",
-     "slading"
-    ],
-    [
-     "slad",
-     "more",
-     "slader"
-    ],
-    [
-     "slad",
-     "most",
-     "sladest"
-    ],
-    [
-     "trurmy",
-     "who does",
-     "trurmyr"
-    ],
-    [
-     "blegy",
-     "who does",
-     "blegyr"
-    ],
-    [
-     "drermy",
-     "who does",
-     "drermyr"
-    ],
-    [
-     "juny",
-     "who does",
-     "junyr"
-    ],
-    [
-     "drib",
-     "more",
-     "driber"
-    ],
-    [
-     "drib",
-     "most",
-     "dribest"
-    ],
-    [
-     "pludy",
-     "who does",
-     "pludyr"
-    ],
-    [
-     "zave",
-     "now",
-     "zas"
-    ],
-    [
-     "thex",
+     "nox",
      "many",
-     "thexs"
+     "noxs"
     ],
     [
-     "thex",
+     "nox",
      "now",
-     "thexs"
+     "noxs"
     ],
     [
-     "thex",
+     "nox",
      "before",
-     "thexxed"
+     "noxxed"
     ],
     [
-     "thex",
+     "nox",
+     "going on",
+     "noxxing"
+    ],
+    [
+     "nox",
      "who does",
-     "thexxer"
+     "noxxer"
     ],
     [
-     "clin",
+     "glog",
      "more",
-     "cliner"
+     "gloger"
     ],
     [
-     "clin",
+     "glog",
      "most",
-     "clinest"
+     "glogest"
     ],
     [
-     "proby",
+     "mud",
+     "more",
+     "muder"
+    ],
+    [
+     "mud",
+     "most",
+     "mudest"
+    ],
+    [
+     "chety",
      "who does",
-     "probyr"
+     "chetyr"
     ],
     [
-     "flave",
+     "chety",
+     "most",
+     "chetyst"
+    ],
+    [
+     "splon",
+     "more",
+     "sploner"
+    ],
+    [
+     "splon",
+     "most",
+     "splonning"
+    ],
+    [
+     "blum",
+     "more",
+     "blumer"
+    ],
+    [
+     "blum",
+     "most",
+     "blumming"
+    ],
+    [
+     "frad",
+     "more",
+     "frader"
+    ],
+    [
+     "frad",
+     "most",
+     "fradest"
+    ],
+    [
+     "brady",
+     "who does",
+     "bradyr"
+    ],
+    [
+     "brady",
+     "most",
+     "bradyst"
+    ],
+    [
+     "sob",
+     "most",
+     "sobest"
+    ],
+    [
+     "plad",
+     "more",
+     "plader"
+    ],
+    [
+     "plad",
+     "most",
+     "pladest"
+    ],
+    [
+     "preby",
+     "who does",
+     "prebyr"
+    ],
+    [
+     "preby",
+     "most",
+     "prebyst"
+    ],
+    [
+     "griffy",
+     "who does",
+     "griffyr"
+    ],
+    [
+     "griffy",
+     "most",
+     "griffied"
+    ],
+    [
+     "snozz",
+     "many",
+     "snozzs"
+    ],
+    [
+     "snozz",
      "now",
-     "flas"
+     "snozzs"
     ],
     [
-     "clip",
+     "glep",
      "more",
-     "cliper"
+     "gleper"
     ],
     [
-     "clip",
+     "glep",
      "most",
-     "clipest"
+     "glepest"
     ],
     [
      "grup",
@@ -5080,1056 +6007,138 @@
      "grupest"
     ],
     [
-     "gling",
-     "before",
-     "glung"
-    ],
-    [
-     "drody",
+     "flampy",
      "who does",
-     "drodyr"
+     "flampyr"
     ],
     [
-     "fab",
-     "more",
-     "faber"
-    ],
-    [
-     "fab",
+     "flampy",
      "most",
-     "fabest"
+     "flampied"
     ],
     [
-     "jit",
+     "wim",
+     "before",
+     "wimed"
+    ],
+    [
+     "wim",
      "more",
-     "jiter"
+     "wimer"
     ],
     [
-     "jit",
+     "wim",
      "most",
-     "jitest"
+     "wimming"
     ],
     [
-     "gand",
-     "before",
-     "good"
-    ],
-    [
-     "thox",
-     "now",
-     "thoxs"
-    ],
-    [
-     "thox",
-     "before",
-     "thoxxed"
+     "shiby",
+     "who does",
+     "shibyr"
     ]
    ],
    "held_out_wrong": [
     [
-     "bonus",
+     "box",
+     "before",
+     "boxed",
+     "boxxed"
+    ],
+    [
+     "box",
      "many",
-     "bonuses",
-     "bonuss"
+     "boxes",
+     "boxs"
     ],
     [
-     "call",
-     "before",
-     "called",
-     "cell"
-    ],
-    [
-     "chat",
+     "chew",
      "going on",
-     "chatting",
-     "chating"
+     "chewing",
+     "chewwing"
     ],
     [
-     "echo",
-     "before",
-     "echoed",
-     "echid"
-    ],
-    [
-     "echo",
-     "now",
-     "echoes",
-     "echos"
-    ],
-    [
-     "edit",
-     "before",
-     "edited",
-     "editted"
-    ],
-    [
-     "edit",
+     "execute",
      "who does",
-     "editor",
-     "editter"
+     "executor",
+     "executer"
     ],
     [
-     "elevate",
-     "who does",
-     "elevator",
-     "elevater"
-    ],
-    [
-     "limit",
-     "going on",
-     "limiting",
-     "limitting"
-    ],
-    [
-     "mad",
-     "more",
-     "madder",
-     "mader"
-    ],
-    [
-     "pacify",
-     "who does",
-     "pacifier",
-     "pacifyr"
-    ],
-    [
-     "peel",
+     "expel",
      "before",
-     "peeled",
-     "pelt"
+     "expelled",
+     "expeled"
     ],
     [
-     "pour",
-     "before",
-     "poured",
-     "pourd"
-    ],
-    [
-     "prefer",
-     "before",
-     "preferred",
-     "prefered"
-    ],
-    [
-     "sin",
-     "before",
-     "sinned",
-     "sun"
-    ],
-    [
-     "stall",
-     "before",
-     "stalled",
-     "stell"
-    ],
-    [
-     "stay",
-     "before",
-     "stayed",
-     "staid"
-    ],
-    [
-     "target",
-     "before",
-     "targeted",
-     "targetted"
-    ],
-    [
-     "target",
-     "going on",
-     "targeting",
-     "targetting"
-    ],
-    [
-     "toy",
-     "before",
-     "toyed",
-     "toid"
-    ],
-    [
-     "trot",
-     "going on",
-     "trotting",
-     "troting"
-    ],
-    [
-     "up",
-     "before",
-     "upped",
-     "uped"
-    ],
-    [
-     "veto",
-     "before",
-     "vetoed",
-     "vetid"
-    ],
-    [
-     "wet",
-     "more",
-     "wetter",
-     "weter"
-    ]
-   ],
-   "exceptions_wrong": [
-    [
-     "abide",
-     "before",
-     "abode",
-     "abided",
-     3
-    ],
-    [
-     "arise",
-     "before",
-     "arose",
-     "arised",
-     2
-    ],
-    [
-     "cost",
-     "before",
-     "cost",
-     "costed",
-     1
-    ],
-    [
-     "hide",
-     "before",
-     "hid",
-     "hided",
-     1
-    ],
-    [
-     "lie",
-     "before",
-     "lay",
-     "lied",
-     2
-    ],
-    [
-     "mouse",
+     "finish",
      "many",
-     "mice",
-     "mouses",
-     1
+     "finishes",
+     "finishs"
     ],
     [
-     "ride",
-     "before",
-     "rode",
-     "rided",
-     2
-    ],
-    [
-     "shrink",
-     "before",
-     "shrank",
-     "shrought",
-     1
-    ],
-    [
-     "spring",
-     "before",
-     "sprang",
-     "sprung",
-     1
-    ],
-    [
-     "stink",
-     "before",
-     "stank",
-     "stought",
-     1
-    ],
-    [
-     "strike",
-     "before",
-     "struck",
-     "striked",
-     1
-    ],
-    [
-     "swim",
-     "before",
-     "swam",
-     "swimmed",
-     1
-    ]
-   ],
-   "copying": {
-    "held_out/many": 0.9948453608247423,
-    "held_out/now": 1.0,
-    "held_out/before": 0.8115942028985508,
-    "held_out/going on": 0.9285714285714286,
-    "held_out/who does": 0.8095238095238095,
-    "held_out/more": 0.8461538461538461,
-    "held_out/most": 1.0,
-    "held_out": 0.9427402862985685,
-    "held_out_exceptions": 0.25,
-    "made_up/many": 0.9666666666666667,
-    "made_up/now": 0.9666666666666667,
-    "made_up/before": 0.8,
-    "made_up/going on": 0.9333333333333333,
-    "made_up/who does": 0.7166666666666667,
-    "made_up/more": 0.85,
-    "made_up/most": 0.85,
-    "made_up": 0.8690476190476191,
-    "berko": 0.7894736842105263
-   },
-   "commonest": {
-    "held_out/many": 0.9381443298969072,
-    "held_out/now": 0.927536231884058,
-    "held_out/before": 0.34782608695652173,
-    "held_out/going on": 0.5178571428571429,
-    "held_out/who does": 0.2857142857142857,
-    "held_out/more": 0.46153846153846156,
-    "held_out/most": 0.45454545454545453,
-    "held_out": 0.7055214723926381,
-    "held_out_exceptions": 0.0,
-    "made_up/many": 0.7666666666666667,
-    "made_up/now": 0.7666666666666667,
-    "made_up/before": 0.15,
-    "made_up/going on": 0.6833333333333333,
-    "made_up/who does": 0.55,
-    "made_up/more": 0.55,
-    "made_up/most": 0.55,
-    "made_up": 0.5738095238095238,
-    "berko": 0.3157894736842105
-   },
-   "before_heard": {
-    "right": 0.17370892018779344,
-    "rule": 0.5305164319248826,
-    "other": 0.29577464788732394
-   },
-   "exceptions_learned": 72,
-   "rule_then_right": 0.1388888888888889,
-   "right_rule_right": 0.06944444444444445
-  },
-  {
-   "seed": 1007,
-   "path": [
-    {
-     "heard": 256,
-     "exceptions_met": 25,
-     "right": 0.88,
-     "rule": 0.0,
-     "other": 0.12,
-     "rule_by_use": 0.0,
-     "held_out": 0.754601226993865,
-     "changes": 40
-    },
-    {
-     "heard": 512,
-     "exceptions_met": 31,
-     "right": 0.9032258064516129,
-     "rule": 0.0,
-     "other": 0.0967741935483871,
-     "rule_by_use": 0.0,
-     "held_out": 0.787321063394683,
-     "changes": 45
-    },
-    {
-     "heard": 1024,
-     "exceptions_met": 38,
-     "right": 0.8157894736842105,
-     "rule": 0.07894736842105263,
-     "other": 0.10526315789473684,
-     "rule_by_use": 0.01171875,
-     "held_out": 0.8343558282208589,
-     "changes": 50
-    },
-    {
-     "heard": 2048,
-     "exceptions_met": 46,
-     "right": 0.8913043478260869,
-     "rule": 0.043478260869565216,
-     "other": 0.06521739130434782,
-     "rule_by_use": 0.005940594059405941,
-     "held_out": 0.8507157464212679,
-     "changes": 53
-    },
-    {
-     "heard": 4032,
-     "exceptions_met": 53,
-     "right": 0.9056603773584906,
-     "rule": 0.03773584905660377,
-     "other": 0.05660377358490566,
-     "rule_by_use": 0.0020100502512562816,
-     "held_out": 0.9161554192229039,
-     "changes": 57
-    },
-    {
-     "heard": 7040,
-     "exceptions_met": 63,
-     "right": 0.746031746031746,
-     "rule": 0.19047619047619047,
-     "other": 0.06349206349206349,
-     "rule_by_use": 0.011040092969203951,
-     "held_out": 0.934560327198364,
-     "changes": 64
-    },
-    {
-     "heard": 10048,
-     "exceptions_met": 71,
-     "right": 0.7887323943661971,
-     "rule": 0.15492957746478872,
-     "other": 0.056338028169014086,
-     "rule_by_use": 0.00646987464617873,
-     "held_out": 0.9447852760736196,
-     "changes": 64
-    },
-    {
-     "heard": 15040,
-     "exceptions_met": 74,
-     "right": 0.7972972972972973,
-     "rule": 0.16216216216216217,
-     "other": 0.04054054054054054,
-     "rule_by_use": 0.006310013717421125,
-     "held_out": 0.9427402862985685,
-     "changes": 64
-    },
-    {
-     "heard": 20000,
-     "exceptions_met": 78,
-     "right": 0.8333333333333334,
-     "rule": 0.14102564102564102,
-     "other": 0.02564102564102564,
-     "rule_by_use": 0.003728251864125932,
-     "held_out": 0.9468302658486708,
-     "changes": 66
-    }
-   ],
-   "said_first": {
-    "go": [
-     [
-      64,
-      "gid"
-     ],
-     [
-      128,
-      "went"
-     ]
-    ],
-    "teach": [
-     [
-      64,
-      "teached"
-     ],
-     [
-      128,
-      "teacher"
-     ],
-     [
-      192,
-      "teached"
-     ],
-     [
-      448,
-      "teacher"
-     ],
-     [
-      512,
-      "teached"
-     ],
-     [
-      768,
-      "teuch"
-     ],
-     [
-      896,
-      "teached"
-     ],
-     [
-      4288,
-      "taught"
-     ],
-     [
-      4608,
-      "teached"
-     ],
-     [
-      4736,
-      "taught"
-     ],
-     [
-      4928,
-      "teached"
-     ],
-     [
-      5056,
-      "taught"
-     ],
-     [
-      5568,
-      "teached"
-     ],
-     [
-      5696,
-      "taught"
-     ],
-     [
-      6912,
-      "teached"
-     ],
-     [
-      7936,
-      "taught"
-     ],
-     [
-      12096,
-      "teached"
-     ],
-     [
-      12160,
-      "taught"
-     ],
-     [
-      12224,
-      "teached"
-     ],
-     [
-      12352,
-      "taught"
-     ],
-     [
-      12864,
-      "teached"
-     ],
-     [
-      12928,
-      "taught"
-     ],
-     [
-      13184,
-      "teached"
-     ],
-     [
-      13440,
-      "taught"
-     ],
-     [
-      14208,
-      "teached"
-     ],
-     [
-      16448,
-      "taught"
-     ],
-     [
-      16576,
-      "teached"
-     ],
-     [
-      16896,
-      "taught"
-     ],
-     [
-      17280,
-      "teached"
-     ],
-     [
-      18176,
-      "taught"
-     ]
-    ],
-    "mouse": [
-     [
-      64,
-      "mouses"
-     ]
-    ],
-    "child": [],
-    "foot": [],
-    "run": [],
-    "eat": [
-     [
-      64,
-      "eated"
-     ],
-     [
-      128,
-      "at"
-     ],
-     [
-      192,
-      "eatd"
-     ],
-     [
-      384,
-      "at"
-     ],
-     [
-      704,
-      "eatd"
-     ],
-     [
-      768,
-      "at"
-     ],
-     [
-      960,
-      "ate"
-     ]
-    ],
-    "come": [
-     [
-      64,
-      "came"
-     ]
-    ],
-    "bring": [],
-    "fall": [
-     [
-      64,
-      "falled"
-     ],
-     [
-      128,
-      "faller"
-     ],
-     [
-      320,
-      "falled"
-     ],
-     [
-      384,
-      "falls"
-     ],
-     [
-      512,
-      "falled"
-     ],
-     [
-      576,
-      "fell"
-     ],
-     [
-      704,
-      "falled"
-     ],
-     [
-      768,
-      "fell"
-     ],
-     [
-      896,
-      "falled"
-     ],
-     [
-      1152,
-      "fell"
-     ],
-     [
-      1216,
-      "falled"
-     ],
-     [
-      1728,
-      "fell"
-     ]
-    ]
-   },
-   "kinds_met": 2068,
-   "brain": {
-    "held_out/many": 1.0,
-    "held_out/now": 0.9420289855072463,
-    "held_out/before": 0.8115942028985508,
-    "held_out/going on": 0.9642857142857143,
-    "held_out/who does": 0.8571428571428571,
-    "held_out/more": 0.8461538461538461,
-    "held_out/most": 1.0,
-    "held_out": 0.9468302658486708,
-    "held_out_exceptions": 0.16666666666666666,
-    "made_up/many": 0.9666666666666667,
-    "made_up/now": 0.95,
-    "made_up/before": 0.9166666666666666,
-    "made_up/going on": 0.9833333333333333,
-    "made_up/who does": 0.7833333333333333,
-    "made_up/more": 0.85,
-    "made_up/most": 0.85,
-    "made_up": 0.9,
-    "berko": 0.7368421052631579
-   },
-   "berko_said": {
-    "wug (many)": "wugs",
-    "lun (many)": "luns",
-    "tor (many)": "tors",
-    "heaf (many)": "heafs",
-    "cra (many)": "cras",
-    "tass (many)": "tasses",
-    "gutch (many)": "gutches",
-    "kazh (many)": "kazhs",
-    "niz (many)": "nizs",
-    "spow (before)": "spew",
-    "rick (before)": "ricked",
-    "mot (before)": "motted",
-    "bod (before)": "bod",
-    "gling (before)": "glinged",
-    "bing (before)": "binged",
-    "zib (going on)": "zibbing",
-    "zib (who does)": "zibber",
-    "naz (now)": "nazs",
-    "loodge (now)": "loodges"
-   },
-   "made_up_wrong": [
-    [
-     "nomy",
-     "who does",
-     "nomyer"
-    ],
-    [
-     "spam",
+     "flat",
      "more",
-     "spamer"
+     "flatter",
+     "flater"
     ],
     [
-     "spam",
+     "holy",
      "most",
-     "spamest"
+     "holiest",
+     "holyst"
     ],
     [
-     "verny",
+     "indicate",
      "who does",
-     "vernyr"
+     "indicator",
+     "indicater"
     ],
     [
-     "slungy",
-     "who does",
-     "slungyr"
-    ],
-    [
-     "vate",
-     "who does",
-     "vator"
-    ],
-    [
-     "mem",
-     "more",
-     "memer"
-    ],
-    [
-     "mem",
+     "lovely",
      "most",
-     "memest"
+     "loveliest",
+     "lovelyst"
     ],
     [
-     "crufty",
-     "who does",
-     "cruftyr"
-    ],
-    [
-     "skake",
+     "occur",
      "before",
-     "skook"
+     "occurred",
+     "occured"
     ],
     [
-     "pumy",
-     "who does",
-     "pumyer"
-    ],
-    [
-     "skink",
-     "before",
-     "skought"
-    ],
-    [
-     "chog",
-     "more",
-     "choger"
-    ],
-    [
-     "chog",
-     "most",
-     "chogest"
-    ],
-    [
-     "slib",
-     "more",
-     "sliber"
-    ],
-    [
-     "slib",
-     "most",
-     "slibest"
-    ],
-    [
-     "spig",
-     "before",
-     "spug"
-    ],
-    [
-     "spig",
-     "more",
-     "spiger"
-    ],
-    [
-     "spig",
-     "most",
-     "spigest"
-    ],
-    [
-     "jim",
-     "more",
-     "jimer"
-    ],
-    [
-     "jim",
-     "most",
-     "jimest"
-    ],
-    [
-     "drolly",
-     "who does",
-     "drollyr"
-    ],
-    [
-     "crub",
-     "more",
-     "cruber"
-    ],
-    [
-     "crub",
-     "most",
-     "crubest"
-    ],
-    [
-     "stezz",
-     "many",
-     "stezzs"
-    ],
-    [
-     "stezz",
-     "now",
-     "stezzs"
-    ],
-    [
-     "zaty",
-     "who does",
-     "zaties"
-    ],
-    [
-     "chompy",
-     "who does",
-     "chompyr"
-    ],
-    [
-     "blux",
-     "many",
-     "bluxs"
-    ],
-    [
-     "blux",
-     "now",
-     "bluxs"
-    ],
-    [
-     "blux",
-     "before",
-     "bluxxed"
-    ],
-    [
-     "blux",
-     "who does",
-     "bluxxer"
-    ],
-    [
-     "plogy",
-     "who does",
-     "plogies"
-    ],
-    [
-     "snish",
-     "now",
-     "snishs"
-    ],
-    [
-     "fop",
-     "more",
-     "foper"
-    ],
-    [
-     "fop",
-     "most",
-     "fopest"
-    ],
-    [
-     "snate",
-     "who does",
-     "snator"
-    ],
-    [
-     "drote",
-     "who does",
-     "drotor"
-    ],
-    [
-     "smed",
-     "before",
-     "smed"
-    ],
-    [
-     "smed",
+     "occur",
      "going on",
-     "smeding"
-    ]
-   ],
-   "held_out_wrong": [
-    [
-     "call",
-     "before",
-     "called",
-     "cell"
+     "occurring",
+     "occuring"
     ],
     [
-     "chat",
-     "going on",
-     "chatting",
-     "chating"
-    ],
-    [
-     "confess",
+     "sail",
      "who does",
-     "confessor",
-     "confesser"
+     "sailor",
+     "sailer"
     ],
     [
-     "diminish",
-     "now",
-     "diminishes",
-     "diminishs"
-    ],
-    [
-     "echo",
-     "before",
-     "echoed",
-     "echod"
-    ],
-    [
-     "echo",
-     "now",
-     "echoes",
-     "echos"
-    ],
-    [
-     "edit",
-     "before",
-     "edited",
-     "editted"
-    ],
-    [
-     "edit",
+     "solicit",
      "who does",
-     "editor",
-     "editter"
+     "solicitor",
+     "solicitter"
     ],
     [
-     "flow",
+     "thaw",
      "before",
-     "flowed",
-     "flew"
+     "thawed",
+     "thawwed"
     ],
     [
-     "kidnap",
-     "going on",
-     "kidnapping",
-     "kidnaping"
-    ],
-    [
-     "mad",
-     "more",
-     "madder",
-     "mader"
-    ],
-    [
-     "pacify",
+     "transmit",
      "who does",
-     "pacifier",
-     "pacified"
+     "transmitter",
+     "transmiter"
     ],
     [
-     "peel",
-     "before",
-     "peeled",
-     "pelt"
-    ],
-    [
-     "permit",
-     "going on",
-     "permitting",
-     "permiting"
-    ],
-    [
-     "pour",
-     "before",
-     "poured",
-     "pourd"
-    ],
-    [
-     "prefer",
-     "before",
-     "preferred",
-     "prefered"
-    ],
-    [
-     "push",
-     "now",
-     "pushes",
-     "pushs"
-    ],
-    [
-     "see",
-     "going on",
-     "seeing",
-     "seing"
-    ],
-    [
-     "stall",
-     "before",
-     "stalled",
-     "stell"
-    ],
-    [
-     "stay",
-     "before",
-     "stayed",
-     "staid"
-    ],
-    [
-     "thank",
-     "before",
-     "thanked",
-     "thook"
-    ],
-    [
-     "touch",
-     "now",
-     "touches",
-     "touchs"
-    ],
-    [
-     "toy",
-     "before",
-     "toyed",
-     "toid"
-    ],
-    [
-     "up",
-     "before",
-     "upped",
-     "uped"
-    ],
-    [
-     "veto",
-     "before",
-     "vetoed",
-     "vetod"
-    ],
-    [
-     "wet",
-     "more",
-     "wetter",
-     "weter"
+     "ugly",
+     "most",
+     "ugliest",
+     "uglies"
     ]
    ],
    "exceptions_wrong": [
@@ -6145,1031 +6154,85 @@
      "before",
      "burst",
      "bursted",
-     2
-    ],
-    [
-     "fight",
-     "before",
-     "fought",
-     "fighted",
-     2
-    ],
-    [
-     "flee",
-     "before",
-     "fled",
-     "fleed",
-     3
-    ],
-    [
-     "hide",
-     "before",
-     "hid",
-     "hided",
-     3
-    ],
-    [
-     "mouse",
-     "many",
-     "mice",
-     "mouses",
      1
     ],
     [
-     "overthrow",
+     "cling",
      "before",
-     "overthrew",
-     "overthrowed",
+     "clung",
+     "clang",
      1
     ],
     [
-     "sink",
+     "lie",
      "before",
-     "sank",
-     "sought",
-     2
-    ],
-    [
-     "slay",
-     "before",
-     "slew",
-     "slaid",
+     "lay",
+     "lied",
      1
     ],
     [
-     "slide",
+     "overcome",
      "before",
-     "slid",
-     "slided",
+     "overcame",
+     "overcomed",
      1
-    ],
-    [
-     "strike",
-     "before",
-     "struck",
-     "striked",
-     2
-    ],
-    [
-     "string",
-     "before",
-     "strung",
-     "stringed",
-     1
-    ],
-    [
-     "swim",
-     "before",
-     "swam",
-     "swimmed",
-     1
-    ]
-   ],
-   "copying": {
-    "held_out/many": 1.0,
-    "held_out/now": 1.0,
-    "held_out/before": 0.782608695652174,
-    "held_out/going on": 0.9196428571428571,
-    "held_out/who does": 0.7619047619047619,
-    "held_out/more": 0.8461538461538461,
-    "held_out/most": 1.0,
-    "held_out": 0.9366053169734151,
-    "held_out_exceptions": 0.25,
-    "made_up/many": 0.9833333333333333,
-    "made_up/now": 0.9833333333333333,
-    "made_up/before": 0.8333333333333334,
-    "made_up/going on": 0.9333333333333333,
-    "made_up/who does": 0.6833333333333333,
-    "made_up/more": 0.85,
-    "made_up/most": 0.85,
-    "made_up": 0.8738095238095238,
-    "berko": 0.7368421052631579
-   },
-   "commonest": {
-    "held_out/many": 0.9381443298969072,
-    "held_out/now": 0.927536231884058,
-    "held_out/before": 0.34782608695652173,
-    "held_out/going on": 0.5178571428571429,
-    "held_out/who does": 0.2857142857142857,
-    "held_out/more": 0.46153846153846156,
-    "held_out/most": 0.45454545454545453,
-    "held_out": 0.7055214723926381,
-    "held_out_exceptions": 0.0,
-    "made_up/many": 0.7333333333333333,
-    "made_up/now": 0.7333333333333333,
-    "made_up/before": 0.25,
-    "made_up/going on": 0.6,
-    "made_up/who does": 0.45,
-    "made_up/more": 0.45,
-    "made_up/most": 0.45,
-    "made_up": 0.5238095238095238,
-    "berko": 0.3157894736842105
-   },
-   "before_heard": {
-    "right": 0.20388349514563106,
-    "rule": 0.4684466019417476,
-    "other": 0.3276699029126214
-   },
-   "exceptions_learned": 65,
-   "rule_then_right": 0.24615384615384617,
-   "right_rule_right": 0.1076923076923077
-  },
-  {
-   "seed": 1008,
-   "path": [
-    {
-     "heard": 256,
-     "exceptions_met": 21,
-     "right": 0.9047619047619048,
-     "rule": 0.0,
-     "other": 0.09523809523809523,
-     "rule_by_use": 0.0,
-     "held_out": 0.7852760736196319,
-     "changes": 33
-    },
-    {
-     "heard": 512,
-     "exceptions_met": 32,
-     "right": 0.875,
-     "rule": 0.0,
-     "other": 0.125,
-     "rule_by_use": 0.0,
-     "held_out": 0.754601226993865,
-     "changes": 44
-    },
-    {
-     "heard": 1024,
-     "exceptions_met": 38,
-     "right": 0.868421052631579,
-     "rule": 0.07894736842105263,
-     "other": 0.05263157894736842,
-     "rule_by_use": 0.01293103448275862,
-     "held_out": 0.83640081799591,
-     "changes": 49
-    },
-    {
-     "heard": 2048,
-     "exceptions_met": 50,
-     "right": 0.76,
-     "rule": 0.14,
-     "other": 0.1,
-     "rule_by_use": 0.016632016632016633,
-     "held_out": 0.8650306748466258,
-     "changes": 55
-    },
-    {
-     "heard": 4032,
-     "exceptions_met": 56,
-     "right": 0.8392857142857143,
-     "rule": 0.08928571428571429,
-     "other": 0.07142857142857142,
-     "rule_by_use": 0.009375,
-     "held_out": 0.9038854805725971,
-     "changes": 58
-    },
-    {
-     "heard": 7040,
-     "exceptions_met": 65,
-     "right": 0.9076923076923077,
-     "rule": 0.046153846153846156,
-     "other": 0.046153846153846156,
-     "rule_by_use": 0.0017761989342806395,
-     "held_out": 0.934560327198364,
-     "changes": 62
-    },
-    {
-     "heard": 10048,
-     "exceptions_met": 66,
-     "right": 0.9242424242424242,
-     "rule": 0.045454545454545456,
-     "other": 0.030303030303030304,
-     "rule_by_use": 0.001658374792703151,
-     "held_out": 0.9202453987730062,
-     "changes": 64
-    },
-    {
-     "heard": 15040,
-     "exceptions_met": 72,
-     "right": 0.9305555555555556,
-     "rule": 0.05555555555555555,
-     "other": 0.013888888888888888,
-     "rule_by_use": 0.0019251925192519251,
-     "held_out": 0.934560327198364,
-     "changes": 66
-    },
-    {
-     "heard": 20000,
-     "exceptions_met": 77,
-     "right": 0.948051948051948,
-     "rule": 0.025974025974025976,
-     "other": 0.025974025974025976,
-     "rule_by_use": 0.0010336985734959686,
-     "held_out": 0.9386503067484663,
-     "changes": 67
-    }
-   ],
-   "said_first": {
-    "go": [
-     [
-      64,
-      "gid"
-     ],
-     [
-      256,
-      "went"
-     ]
-    ],
-    "teach": [
-     [
-      64,
-      "teachs"
-     ],
-     [
-      128,
-      "teached"
-     ],
-     [
-      512,
-      "teech"
-     ],
-     [
-      576,
-      "teached"
-     ],
-     [
-      896,
-      "teech"
-     ],
-     [
-      960,
-      "teached"
-     ],
-     [
-      1152,
-      "taught"
-     ],
-     [
-      1344,
-      "teached"
-     ],
-     [
-      1408,
-      "taught"
-     ]
-    ],
-    "mouse": [
-     [
-      64,
-      "mouses"
-     ],
-     [
-      9088,
-      "mice"
-     ],
-     [
-      9216,
-      "mouses"
-     ],
-     [
-      15360,
-      "mice"
-     ],
-     [
-      15552,
-      "mouses"
-     ],
-     [
-      15744,
-      "mice"
-     ],
-     [
-      16000,
-      "mouses"
-     ],
-     [
-      16192,
-      "mice"
-     ],
-     [
-      16512,
-      "mouses"
-     ],
-     [
-      16576,
-      "mice"
-     ],
-     [
-      16704,
-      "mouses"
-     ],
-     [
-      17536,
-      "mice"
-     ]
-    ],
-    "child": [],
-    "foot": [],
-    "run": [],
-    "eat": [
-     [
-      64,
-      "eats"
-     ],
-     [
-      128,
-      "eated"
-     ],
-     [
-      192,
-      "eating"
-     ],
-     [
-      256,
-      "eatd"
-     ],
-     [
-      320,
-      "eating"
-     ],
-     [
-      384,
-      "eatted"
-     ],
-     [
-      448,
-      "eat"
-     ],
-     [
-      768,
-      "eated"
-     ],
-     [
-      1088,
-      "eat"
-     ],
-     [
-      1216,
-      "at"
-     ],
-     [
-      1280,
-      "eated"
-     ],
-     [
-      1728,
-      "eat"
-     ],
-     [
-      1984,
-      "eated"
-     ],
-     [
-      2048,
-      "eat"
-     ],
-     [
-      2112,
-      "eated"
-     ],
-     [
-      2304,
-      "eat"
-     ],
-     [
-      2368,
-      "at"
-     ],
-     [
-      2496,
-      "eated"
-     ],
-     [
-      2560,
-      "at"
-     ],
-     [
-      2752,
-      "eated"
-     ],
-     [
-      2880,
-      "at"
-     ],
-     [
-      3456,
-      "eat"
-     ],
-     [
-      3968,
-      "ate"
-     ],
-     [
-      6016,
-      "eat"
-     ],
-     [
-      6464,
-      "ate"
-     ],
-     [
-      11008,
-      "eated"
-     ],
-     [
-      11200,
-      "ate"
-     ],
-     [
-      11648,
-      "eated"
-     ],
-     [
-      11904,
-      "ate"
-     ],
-     [
-      12544,
-      "eated"
-     ],
-     [
-      12800,
-      "ate"
-     ],
-     [
-      12864,
-      "eated"
-     ],
-     [
-      13184,
-      "ate"
-     ],
-     [
-      13312,
-      "eated"
-     ],
-     [
-      13504,
-      "eat"
-     ],
-     [
-      13760,
-      "eated"
-     ],
-     [
-      13824,
-      "eat"
-     ],
-     [
-      14912,
-      "ate"
-     ],
-     [
-      16384,
-      "eated"
-     ],
-     [
-      16448,
-      "ate"
-     ],
-     [
-      16832,
-      "eated"
-     ],
-     [
-      16896,
-      "ate"
-     ]
-    ],
-    "come": [
-     [
-      64,
-      "comed"
-     ],
-     [
-      128,
-      "came"
-     ]
-    ],
-    "bring": [],
-    "fall": [
-     [
-      64,
-      "falls"
-     ],
-     [
-      128,
-      "falled"
-     ],
-     [
-      512,
-      "fell"
-     ]
-    ]
-   },
-   "kinds_met": 2105,
-   "brain": {
-    "held_out/many": 1.0,
-    "held_out/now": 0.9855072463768116,
-    "held_out/before": 0.7681159420289855,
-    "held_out/going on": 0.9642857142857143,
-    "held_out/who does": 0.7142857142857143,
-    "held_out/more": 0.9230769230769231,
-    "held_out/most": 0.8181818181818182,
-    "held_out": 0.9386503067484663,
-    "held_out_exceptions": 0.16666666666666666,
-    "made_up/many": 0.9666666666666667,
-    "made_up/now": 0.95,
-    "made_up/before": 0.8833333333333333,
-    "made_up/going on": 0.95,
-    "made_up/who does": 0.75,
-    "made_up/more": 0.9333333333333333,
-    "made_up/most": 0.85,
-    "made_up": 0.8976190476190476,
-    "berko": 0.7368421052631579
-   },
-   "berko_said": {
-    "wug (many)": "wugs",
-    "lun (many)": "luns",
-    "tor (many)": "tors",
-    "heaf (many)": "heafs",
-    "cra (many)": "cras",
-    "tass (many)": "tasses",
-    "gutch (many)": "gutches",
-    "kazh (many)": "kazhes",
-    "niz (many)": "nizs",
-    "spow (before)": "spew",
-    "rick (before)": "ricked",
-    "mot (before)": "mot",
-    "bod (before)": "bed",
-    "gling (before)": "glinged",
-    "bing (before)": "binged",
-    "zib (going on)": "zibbing",
-    "zib (who does)": "zibber",
-    "naz (now)": "nazs",
-    "loodge (now)": "loodges"
-   },
-   "made_up_wrong": [
-    [
-     "hell",
-     "before",
-     "hold"
-    ],
-    [
-     "tram",
-     "going on",
-     "traming"
-    ],
-    [
-     "tram",
-     "more",
-     "tramer"
-    ],
-    [
-     "tram",
-     "most",
-     "trammed"
-    ],
-    [
-     "clarmy",
-     "who does",
-     "clarmyr"
-    ],
-    [
-     "suze",
-     "who does",
-     "suzor"
-    ],
-    [
-     "sland",
-     "before",
-     "slood"
-    ],
-    [
-     "cleb",
-     "most",
-     "clebs"
-    ],
-    [
-     "feze",
-     "who does",
-     "fezor"
-    ],
-    [
-     "nogy",
-     "who does",
-     "nogyer"
-    ],
-    [
-     "nogy",
-     "most",
-     "nogyst"
-    ],
-    [
-     "pun",
-     "going on",
-     "puning"
-    ],
-    [
-     "pun",
-     "most",
-     "puns"
-    ],
-    [
-     "vox",
-     "now",
-     "voxs"
-    ],
-    [
-     "vox",
-     "before",
-     "vox"
-    ],
-    [
-     "vox",
-     "who does",
-     "voxxer"
-    ],
-    [
-     "vox",
-     "most",
-     "voxes"
-    ],
-    [
-     "flarny",
-     "who does",
-     "flarnyr"
-    ],
-    [
-     "peze",
-     "who does",
-     "pezor"
-    ],
-    [
-     "rend",
-     "before",
-     "rent"
-    ],
-    [
-     "lall",
-     "before",
-     "lell"
-    ],
-    [
-     "smix",
-     "many",
-     "smixs"
-    ],
-    [
-     "smix",
-     "now",
-     "smixs"
-    ],
-    [
-     "smix",
-     "before",
-     "smix"
-    ],
-    [
-     "smix",
-     "who does",
-     "smixxer"
-    ],
-    [
-     "smix",
-     "most",
-     "smixes"
-    ],
-    [
-     "zarmy",
-     "who does",
-     "zarmyr"
-    ],
-    [
-     "smesty",
-     "who does",
-     "smestyr"
-    ],
-    [
-     "shep",
-     "more",
-     "sheper"
-    ],
-    [
-     "shep",
-     "most",
-     "shepping"
-    ],
-    [
-     "cleve",
-     "who does",
-     "clevor"
-    ],
-    [
-     "valpy",
-     "who does",
-     "valpyr"
-    ],
-    [
-     "milpy",
-     "who does",
-     "milpyr"
-    ],
-    [
-     "drike",
-     "who does",
-     "drikor"
-    ],
-    [
-     "seg",
-     "more",
-     "seger"
-    ],
-    [
-     "seg",
-     "most",
-     "segest"
-    ],
-    [
-     "chen",
-     "going on",
-     "chening"
-    ],
-    [
-     "chen",
-     "most",
-     "chenner"
-    ],
-    [
-     "smux",
-     "many",
-     "smuxs"
-    ],
-    [
-     "smux",
-     "now",
-     "smuxs"
-    ]
-   ],
-   "held_out_wrong": [
-    [
-     "busy",
-     "most",
-     "busiest",
-     "busyst"
-    ],
-    [
-     "call",
-     "before",
-     "called",
-     "cell"
-    ],
-    [
-     "chat",
-     "before",
-     "chatted",
-     "chat"
-    ],
-    [
-     "chat",
-     "going on",
-     "chatting",
-     "chating"
-    ],
-    [
-     "confess",
-     "who does",
-     "confessor",
-     "confesser"
-    ],
-    [
-     "echo",
-     "before",
-     "echoed",
-     "echid"
-    ],
-    [
-     "echo",
-     "now",
-     "echoes",
-     "echos"
-    ],
-    [
-     "edit",
-     "before",
-     "edited",
-     "editted"
-    ],
-    [
-     "edit",
-     "who does",
-     "editor",
-     "editter"
-    ],
-    [
-     "explore",
-     "who does",
-     "explorer",
-     "exploror"
-    ],
-    [
-     "flow",
-     "before",
-     "flowed",
-     "flew"
-    ],
-    [
-     "freeze",
-     "who does",
-     "freezer",
-     "freezor"
-    ],
-    [
-     "limit",
-     "going on",
-     "limiting",
-     "limitting"
-    ],
-    [
-     "mad",
-     "more",
-     "madder",
-     "mader"
-    ],
-    [
-     "pacify",
-     "who does",
-     "pacifier",
-     "pacifyer"
-    ],
-    [
-     "peel",
-     "before",
-     "peeled",
-     "pelt"
-    ],
-    [
-     "pour",
-     "before",
-     "poured",
-     "pourd"
-    ],
-    [
-     "prefer",
-     "before",
-     "preferred",
-     "prefered"
-    ],
-    [
-     "reek",
-     "before",
-     "reeked",
-     "rought"
-    ],
-    [
-     "scary",
-     "most",
-     "scariest",
-     "scaryst"
-    ],
-    [
-     "screw",
-     "before",
-     "screwed",
-     "screw"
-    ],
-    [
-     "stall",
-     "before",
-     "stalled",
-     "stell"
-    ],
-    [
-     "stay",
-     "before",
-     "stayed",
-     "staid"
-    ],
-    [
-     "sympathize",
-     "who does",
-     "sympathizer",
-     "sympathizor"
-    ],
-    [
-     "target",
-     "before",
-     "targeted",
-     "target"
-    ],
-    [
-     "toy",
-     "before",
-     "toyed",
-     "toid"
-    ],
-    [
-     "up",
-     "going on",
-     "upping",
-     "uping"
-    ],
-    [
-     "veto",
-     "before",
-     "vetoed",
-     "vetid"
-    ],
-    [
-     "waive",
-     "before",
-     "waived",
-     "waave"
-    ],
-    [
-     "win",
-     "going on",
-     "winning",
-     "wining"
-    ]
-   ],
-   "exceptions_wrong": [
-    [
-     "fight",
-     "before",
-     "fought",
-     "fight",
-     1
-    ],
-    [
-     "hide",
-     "before",
-     "hid",
-     "hided",
-     3
     ],
     [
      "ride",
      "before",
      "rode",
      "rided",
-     2
-    ],
-    [
-     "sink",
-     "before",
-     "sank",
-     "sought",
      1
     ]
    ],
    "copying": {
-    "held_out/many": 1.0,
-    "held_out/now": 0.9855072463768116,
-    "held_out/before": 0.7971014492753623,
-    "held_out/going on": 0.9285714285714286,
-    "held_out/who does": 0.7619047619047619,
-    "held_out/more": 0.8461538461538461,
-    "held_out/most": 0.9090909090909091,
-    "held_out": 0.9366053169734151,
-    "held_out_exceptions": 0.25,
-    "made_up/many": 1.0,
+    "held_out/many": 0.9906976744186047,
+    "held_out/now": 0.9743589743589743,
+    "held_out/before": 0.8395061728395061,
+    "held_out/going on": 0.9224137931034483,
+    "held_out/who does": 0.9,
+    "held_out/more": 0.9333333333333333,
+    "held_out/most": 1.0,
+    "held_out": 0.9457943925233645,
+    "held_out_exceptions": 0.35714285714285715,
+    "made_up/many": 0.9833333333333333,
     "made_up/now": 0.95,
     "made_up/before": 0.8,
-    "made_up/going on": 0.9666666666666667,
-    "made_up/who does": 0.8166666666666667,
-    "made_up/more": 0.9,
-    "made_up/most": 0.9,
-    "made_up": 0.9047619047619048,
-    "berko": 0.7368421052631579
+    "made_up/going on": 0.9,
+    "made_up/who does": 0.6,
+    "made_up/more": 0.7833333333333333,
+    "made_up/most": 0.8,
+    "made_up": 0.830952380952381,
+    "berko": 0.8421052631578947
    },
    "commonest": {
-    "held_out/many": 0.9381443298969072,
-    "held_out/now": 0.927536231884058,
-    "held_out/before": 0.34782608695652173,
-    "held_out/going on": 0.5178571428571429,
-    "held_out/who does": 0.2857142857142857,
-    "held_out/more": 0.46153846153846156,
-    "held_out/most": 0.45454545454545453,
-    "held_out": 0.7055214723926381,
+    "held_out/many": 0.9116279069767442,
+    "held_out/now": 0.8846153846153846,
+    "held_out/before": 0.4567901234567901,
+    "held_out/going on": 0.5,
+    "held_out/who does": 0.35,
+    "held_out/more": 0.4666666666666667,
+    "held_out/most": 0.4,
+    "held_out": 0.7065420560747664,
     "held_out_exceptions": 0.0,
-    "made_up/many": 0.6833333333333333,
-    "made_up/now": 0.6833333333333333,
-    "made_up/before": 0.21666666666666667,
-    "made_up/going on": 0.6833333333333333,
-    "made_up/who does": 0.5666666666666667,
-    "made_up/more": 0.5666666666666667,
-    "made_up/most": 0.5666666666666667,
-    "made_up": 0.5666666666666667,
-    "berko": 0.3157894736842105
+    "made_up/many": 0.7,
+    "made_up/now": 0.7,
+    "made_up/before": 0.45,
+    "made_up/going on": 0.6,
+    "made_up/who does": 0.45,
+    "made_up/more": 0.45,
+    "made_up/most": 0.45,
+    "made_up": 0.5428571428571428,
+    "berko": 0.5263157894736842
    },
    "before_heard": {
-    "right": 0.20772946859903382,
-    "rule": 0.4613526570048309,
-    "other": 0.3309178743961353
+    "right": 0.09285714285714286,
+    "rule": 0.7,
+    "other": 0.20714285714285716
    },
    "exceptions_learned": 73,
-   "rule_then_right": 0.2054794520547945,
-   "right_rule_right": 0.136986301369863
+   "rule_then_right": 0.1643835616438356,
+   "right_rule_right": 0.1232876712328767
   }
  ]
 }

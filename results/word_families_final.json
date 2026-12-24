@@ -1,0 +1,118 @@
+{
+ "seeds": [
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008
+ ],
+ "new_words": 661,
+ "regular_pairs": 124,
+ "regular_in_the_list": 84,
+ "exceptions_there": 60,
+ "exceptions_claimed": 44,
+ "exceptions_right": 38,
+ "right": [
+  "do did",
+  "wake woke",
+  "feel felt",
+  "have had",
+  "tell told",
+  "teach taught",
+  "fall fell",
+  "run ran",
+  "think thought",
+  "give gave",
+  "come came",
+  "sit sat",
+  "stand stood",
+  "take took",
+  "say said",
+  "hang hung",
+  "grow grew",
+  "pay paid",
+  "get got",
+  "sleep slept",
+  "hear heard",
+  "throw threw",
+  "win won",
+  "bring brought",
+  "buy bought",
+  "ride rode",
+  "find found",
+  "make made",
+  "drive drove",
+  "keep kept",
+  "fly flew",
+  "break broke",
+  "go went",
+  "build built",
+  "write wrote",
+  "catch caught",
+  "wear wore",
+  "meet met"
+ ],
+ "wrong": [
+  "even ever",
+  "feed fed",
+  "speak spy",
+  "show sent",
+  "remember knew",
+  "listen ought"
+ ],
+ "missed": [
+  "begin began",
+  "blow blew",
+  "choose chose",
+  "draw drew",
+  "drink drank",
+  "eat ate",
+  "forget forgot",
+  "hide hid",
+  "hold held",
+  "know knew",
+  "leave left",
+  "lie lay",
+  "lose lost",
+  "mean meant",
+  "rise rose",
+  "see saw",
+  "sell sold",
+  "send sent",
+  "sing sang",
+  "spend spent",
+  "steal stole",
+  "swim swam"
+ ],
+ "worked out by itself": {
+  "exceptions_right": [
+   0.6458,
+   0.0217
+  ],
+  "exceptions_by_rule": [
+   0.3292,
+   0.0331
+  ],
+  "new_words_right": [
+   0.8916,
+   0.0338
+  ]
+ },
+ "told": {
+  "exceptions_right": [
+   0.9854,
+   0.0155
+  ],
+  "exceptions_by_rule": [
+   0.0146,
+   0.0155
+  ],
+  "new_words_right": [
+   0.8903,
+   0.0174
+  ]
+ }
+}

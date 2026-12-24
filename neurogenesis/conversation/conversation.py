@@ -69,6 +69,7 @@ class Listener:
         self.little: Set[str] = set()     # words that so far were only ever little ones
         self._meanings: Dict[str, Optional[str]] = {}
         self.forms: Optional[WordForms] = None     # how words change ("apples", "touched"), if it learned that
+        self._known_forms: Optional[Tuple[Tuple[int, ...], FrozenSet[Tuple[str, str]]]] = None
 
     def meaning(self, word: str) -> Optional[str]:
         """
@@ -84,6 +85,7 @@ class Listener:
     def told(self, word: str, meaning: str) -> None:
         self.model.learn_meaning(word, meaning)
         self._meanings.clear()
+        self._known_forms = None
         self.little.discard(word)
 
     def sort_of(self, word: str) -> Optional[str]:
@@ -103,25 +105,42 @@ class Listener:
             return "relation"
         return None if meaning is not None or word in self.model.heard_words or not word.isalnum() else NEW
 
+    def _other_forms(self, words: Sequence[str]) -> List[Optional[Tuple[str, str]]]:
+        """For each unheard word that is another form of a word it knows: which word, and what the form means."""
+        if self.forms is None or not any(self.sort_of(w) == NEW for w in words):
+            return [None] * len(words)
+        model = self.model
+        size = (len(model.sensory_brain.noun_word_to_slot), len(model.heard_words), len(self.little))
+        if self._known_forms is None or self._known_forms[0] != size:
+            known = {(w, "many") for w in [*model.sensory_brain.noun_word_to_slot, *_ONE]}
+            for w in {*model.heard_words, *_ATTR_TO_IDX}:
+                sort = self.sort_of(w) if len(w) > 1 else None
+                if sort == "act":
+                    known |= {(w, m) for m in ("now", "before", "going on")}
+                elif sort == "quality":
+                    known.add((w, "most"))     # not "hotter": that compares, which it cannot do
+            self._known_forms = (size, frozenset(known))
+        found = [self.forms.recognise(w, self._known_forms[1]) for w in words]
+        return [x if x is not None and (x[0] in _ONE or self.sort_of(w) == NEW) else None for w, x in zip(words, found)]
+
     def plain(self, words: Sequence[str]) -> List[str]:
         """
         The words, with unheard ones that are only another form of a word it knows ("apples", "touched",
         "softest") put back into that word. Where there are many of something, so are "are" and "were".
         """
-        if self.forms is None or not any(self.sort_of(w) == NEW for w in words):
-            return list(words)
-        model = self.model
-        known = {(w, "many") for w in [*model.sensory_brain.noun_word_to_slot, *_ONE]}
-        for w in {*model.heard_words, *_ATTR_TO_IDX}:
-            sort = self.sort_of(w)
-            if sort == "act":
-                known |= {(w, m) for m in ("now", "before", "going on")}
-            elif sort == "quality":
-                known.add((w, "most"))     # not "hotter": that compares, which it cannot do
-        found = [self.forms.recognise(w, known) for w in words]
-        found = [x if x is not None and (x[0] in _ONE or self.sort_of(w) == NEW) else None for w, x in zip(words, found)]
+        found = self._other_forms(words)
         several = any(x is not None and x[1] == "many" and x[0] not in _ONE for x in found)
         return [w if x is None or (x[0] in _ONE and not several) else x[0] for w, x in zip(words, found)]
+
+    def _plain_lesson(self, lesson: Lesson) -> Lesson:
+        """
+        The same for a lesson, except for "looks", which lessons have often enough to be learned as it
+        is, and little words that only happen to sound like a form ("a bit hot").
+        """
+        found = self._other_forms(lesson.words)
+        return replace(lesson, words=tuple(
+            x[0] if x is not None and (x[1] == "going on" or x[1] == "before" and p == ACT) else w for w, p, x in zip(lesson.words, lesson.parts, found)
+        ))
 
     _MAY_BE: Dict[Optional[str], FrozenSet[str]] = {
         THING: frozenset({THING}), "quality": frozenset({PICKS, SAID, MEANS, DEFINED}), "act": frozenset({ACT, MEANS, DEFINED, LITTLE}),
@@ -184,6 +203,7 @@ class Listener:
     def learn(self, lessons: Sequence[Lesson]) -> None:
         """Grow better at both from sentences, with what the grown-up shows about them (see `lessons`)."""
         small = (LITTLE, PHRASE)
+        lessons = [self._plain_lesson(lesson) for lesson in lessons]
         heard = [(w, p, lesson) for lesson in lessons for w, p in zip(lesson.words, lesson.parts)]
         self.little = {w for w, p, _ in heard if p in small} - {w for w, p, _ in heard if p not in small}
         # Words for what is seen being done, where pointing left them without a meaning or with a wrong one
@@ -196,7 +216,7 @@ class Listener:
             chance = {LITTLE: self.MISSED, PHRASE: self.MISSED, DEFINED: self.EXPLAINED}
             new_thing = lesson.kind == TELL and lesson.words.count("and") == 1
             sorts = [
-                NEW if w.isalnum() and self.rng.random() < (self.EXPLAINED if new_thing and p == THING else chance.get(p, self.UNKNOWN)) else s
+                NEW if not lesson.known and w.isalnum() and self.rng.random() < (self.EXPLAINED if new_thing and p == THING else chance.get(p, self.UNKNOWN)) else s
                 for w, s, p in zip(lesson.words, sorts, lesson.parts)
             ]
             shape = self._shape(lesson.words, sorts)
@@ -562,12 +582,12 @@ def revisit_relations(model: SpikingCorticalTransformer, seed: int, n: int = 160
     return again
 
 
-def learn_to_converse(model: SpikingCorticalTransformer, seed: int = 0, n_lessons: int = 6000) -> Conversation:
+def learn_to_converse(model: SpikingCorticalTransformer, seed: int = 0, n_lessons: int = 6200) -> Conversation:
     """Teach a brain that already knows words and objects to hold a conversation."""
     revisit_relations(model, seed)
     listener = Listener(model, seed)
-    listener.learn(build_lessons(n_lessons, seed))
     listener.forms = learn_word_forms(seed, use_cpp=model.backend == "cpp")
+    listener.learn(build_lessons(n_lessons, seed))
     for name, sentence in REPLIES.items():
         model.learn_reply(sentence, PLAN[name])
     return Conversation(model, listener)

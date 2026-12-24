@@ -118,9 +118,12 @@ class Sorter:
 
     def practise(
         self, items: Sequence[Cues], right: Sequence[str], lr: float,
-        allowed: Optional[Sequence[Optional[FrozenSet[str]]]] = None,
+        allowed: Optional[Sequence[Optional[FrozenSet[str]]]] = None, learning: Optional[Sequence[Cues]] = None,
     ) -> int:
-        """Answer, be told the right kinds, and learn from what was wrong or uncertain. Returns the mistakes."""
+        """
+        Answer, be told the right kinds, and learn from what was wrong or uncertain. Returns the mistakes.
+        Only the `learning` cues of each item change, if given, though all of them count for the answer.
+        """
         for cues in items:
             self._neurons(cues, learning=True)
         items = [[c for c, lost in zip(cues, self.rng.random(len(cues)) < self.LAPSES) if not lost] for cues in items]
@@ -131,7 +134,7 @@ class Sorter:
             events = []
             for j, i in enumerate(wrong):
                 t0 = j * self.GAP_MS
-                ids = self._neurons(items[i], learning=False)
+                ids = self._neurons(items[i] if learning is None else [c for c in items[i] if c in learning[i]], learning=False)
                 events.append((t0 + 3.0 + 0.003 * np.arange(len(ids)), ids, np.full(len(ids), 1.85)))
                 forced = [(6.0, right[i])] + ([(1.0, said[i])] if said[i] is not None else [])
                 for t, kind in forced:

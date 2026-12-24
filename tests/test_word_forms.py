@@ -2,18 +2,20 @@
 
 import copy
 
+import numpy as np
 import pytest
 
 from neurogenesis.conversation.conversation import Conversation, learn_to_converse
 from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
 from neurogenesis.word_forms.benchmark import by_rule, is_exception, split
+from neurogenesis.word_forms.families import Company, find_past
 from neurogenesis.word_forms.lessons import learn_word_forms, load_forms
 from neurogenesis.word_forms.word_forms import Change, Example, WordForms, apply, difference
 
 
 @pytest.fixture(scope="module")
 def forms():
-    return learn_word_forms(1, n=8000)
+    return learn_word_forms(1)
 
 
 @pytest.fixture(scope="module")
@@ -91,3 +93,36 @@ def test_word_forms_survive_saving(talk, tmp_path):
     loaded = Conversation.load(tmp_path / "talk.npz")
     asked = [("wug", "many"), ("go", "before"), ("zib", "who does")]
     assert loaded.listener.forms.say(asked) == talk.listener.forms.say(asked)
+    assert loaded.listener.forms.heard == talk.listener.forms.heard
+
+
+def test_it_finds_out_from_use_that_went_belongs_to_go():
+    """In made-up speech where only what stands around the words links them."""
+    rng = np.random.default_rng(0)
+    past = {"go": "went", "eat": "ate", "see": "saw", "take": "took", "sing": "sang", "fall": "fell", "teach": "taught", "ride": "rode",
+            "break": "broke", "come": "came", "draw": "drew", "fly": "flew"}
+    regular_ones = "walk jump play wash open pull kick clean".split()
+    sentences = []
+    for i, verb in enumerate([*past, *regular_ones]):
+        for _ in range(150):
+            what = f"thing{'abc'[rng.integers(3)]}{chr(97 + i)}"      # what one does it with
+            sentences += [f"i want to {verb} {what} now .".split(), f"yesterday she {past.get(verb, verb + 'ed')} {what} again .".split(),
+                          f"he is {verb.removesuffix('e')}ing {what} now .".split()]
+        sentences += [f"look at the {verb}s there .".split()] * 12
+    regular, found = find_past(Company(sentences))
+    pairs = {(m.base, m.form) for m in found}
+    assert set(regular) == {(w, w + "ed") for w in regular_ones}
+    assert ("go", "went") in pairs and pairs <= set(past.items()) and len(pairs) >= 6
+
+
+def test_doing_and_having_done_are_not_leaving(talk):
+    for text in ("i was holding the apple .", "she held the apple .", "he is touching the apple ."):
+        talk.start_over()
+        talk.say("i see a apple and a bell .")
+        assert "feels" in talk.say(text).text and "apple" in talk.scene, text
+    assert talk.say("he took the apple .").text == "okay , the apple is gone ."
+
+
+def test_a_bit_is_not_a_bite(talk):
+    talk.say("i see a apple .")
+    assert talk.say("the apple is a bit hot .").text == "okay , the apple is hot ."

@@ -27,6 +27,7 @@ TAGS = {"NNS": "many", "VBZ": "now", "VBD": "before", "VBG": "going on", "JJR": 
 CELLS = {"N;PL": "many", "V;PRS;3;SG": "now", "V;PST": "before", "V;V.PTCP;PRS": "going on", "ADJ;CMPR": "more", "ADJ;SPRL": "most"}
 BASE = {"many": "NOUN", "now": "VERB", "before": "VERB", "going on": "VERB", "more": "ADJ", "most": "ADJ", "who does": "VERB"}
 NOT_WORDS = {"be"}      # was, were, am, is: more forms than any other word, so it is left out
+SLIPS = {("go", "gon"), ("know", "new"), ("minute", "min"), ("minute", "mins"), ("lb", "lbs"), ("year", "yrs")}   # typing, not grammar
 MIN_HEARD = 40
 
 
@@ -71,6 +72,12 @@ def collect() -> List[Tuple[str, str, str, int]]:
                 pairs[(base, cell, form)] = round(n * seen / total)
             elif not total and len({b for b, _ in likely}) == 1 and len({c for _, c in likely}) == 1:
                 pairs[(base, cell, form)] = n
+    # Wiktionary's list lacks some of the commonest words, such as "find" and "child"
+    for form, uses in tagged.items():
+        n, total = heard.get(form, 0), sum(uses.values())
+        for (base, cell), seen in uses.items():
+            if cell in BASE and seen > 1 and n >= MIN_HEARD and form != base and good(form) and good(base) and base in heard and base not in NOT_WORDS and (base, form) not in SLIPS:
+                pairs.setdefault((base, cell, form), round(n * seen / total))
     for line in _get(DERIVED).splitlines():
         base, form, kind, ending = line.split("\t")[:4]
         if kind == "V:N" and ending in ("-er", "-or") and good(base) and base not in NOT_WORDS and good(form) and base in bases["VERB"] and base in heard:

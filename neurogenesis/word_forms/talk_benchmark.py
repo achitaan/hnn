@@ -2,7 +2,8 @@
 Does a conversation still work when words come in other forms ("are the apples cold ?")?
 
 The same brains hold the same short conversations with and without having learned word forms. FINAL
-wordings were written before any result was seen and are only for reporting; tune on DEV.
+wordings were written before the brain was changed to do better and are only for reporting; tune on
+DEV and SECOND, which was the final set of the first version.
 
     python3 -m neurogenesis.word_forms.talk_benchmark            # brains come from conversation.benchmark
     python3 -m neurogenesis.word_forms.talk_benchmark --final --out results/word_forms_talk_final.json
@@ -37,12 +38,22 @@ DEV: Dict[str, Tuple[str, ...]] = {
     "taste_bite": ("i tasted the {n} .", "she licked the {n} .", "what if i am biting the {ns} ?"),
     "most": ("which one is the {most} ?", "what is the {most} one here ?"),
 }
-FINAL: Dict[str, Tuple[str, ...]] = {
+SECOND: Dict[str, Tuple[str, ...]] = {
     "scene": ("we have {ns} and {ms} .", "here are {ms} and {ns} .", "i can see {ns} next to {ms} ."),
     "plural": ("so are the {ns} {q} ?", "are those {ns} {q} ?", "tell me , are the {ns} {q} ?", "can the {ns} be {q} ?"),
     "touch_feel": ("then i touched the {ns} .", "he is touching the {n} .", "she squeezed the {n} .", "i was holding the {n} ."),
     "taste_bite": ("then i licked the {ns} .", "he is tasting the {n} .", "i was licking the {n} .", "we tasted the {ns} ."),
     "most": ("name the {most} one .", "which of them is the {most} ?", "i want the {most} one ."),
+}
+FINAL: Dict[str, Tuple[str, ...]] = {
+    "scene": ("i found {ns} and {ms} .", "you can see {ns} and {ms} here .", "in the box there are {ns} and {ms} .", "now there are {ms} and {ns} ."),
+    "plural": ("do you know if the {ns} are {q} ?", "were the {ns} {q} ?", "i wonder if these {ns} are {q} .", "tell me if the {ns} are {q} .",
+               "the {ns} are {q} , are they not ?"),
+    "touch_feel": ("yesterday i touched the {n} .", "my friend is holding the {n} .", "the boy squeezed the {ns} .", "we were touching the {n} .",
+                   "i was just holding the {ns} .", "she held the {n} for a while ."),
+    "taste_bite": ("yesterday i tasted the {n} .", "my friend is licking the {n} .", "the boy tasted the {ns} .", "we were tasting the {n} .",
+                   "i was just biting the {ns} ."),
+    "most": ("tell me which one is the {most} .", "what would be the {most} thing here ?", "find the {most} one .", "is there one that is the {most} ?"),
 }
 MOST = {"hot": "hottest", "cold": "coldest", "soft": "softest", "hard": "hardest", "smooth": "smoothest", "rough": "roughest",
         "wet": "wettest", "dry": "driest", "loud": "loudest", "sweet": "sweetest"}
@@ -87,7 +98,7 @@ def ask(talk: Any, seed: int, wordings: Dict[str, Tuple[str, ...]], n: int, log:
 def run_job(job: Tuple[int, bool, int, str]) -> Dict[str, Any]:
     seed, final, n, folder = job
     talk = learn_to_converse(raised_brain(seed, Path(folder)), seed)
-    wordings, log = FINAL if final else DEV, []
+    wordings, log = FINAL if final else {k: DEV[k] + SECOND[k] for k in DEV}, []
     forms, talk.listener.forms = talk.listener.forms, None
     without = ask(talk, seed, wordings, n)
     talk.listener.forms = forms

@@ -16,6 +16,8 @@ from __future__ import annotations
 
 from typing import Any, Dict, FrozenSet, Iterable, List, NamedTuple, Optional, Sequence, Tuple
 
+import numpy as np
+
 from neurogenesis.conversation.sorting import Sorter
 
 MEANINGS = ("many", "now", "before", "going on", "who does", "more", "most")
@@ -98,11 +100,14 @@ def cues_for(word: str, meaning: str, itself: int) -> List[Tuple[str, ...]]:
 
 class WordForms:
     LR = 0.2
-    ITSELF = 4          # cells for each word it knows
+    STALE = 1.0         # how fast a word stops teaching about words like it: "got" is heard a thousand times but is one word
+    ITSELF = 8          # cells for each word it knows
 
     def __init__(self, seed: int = 0, use_cpp: bool = True, n_cues: int = 4096, n_changes: int = 128):
         self.sorter = Sorter([str(i) for i in range(n_changes)], seed, n_cues=n_cues, use_cpp=use_cpp)
         self.changes: Dict[Change, int] = {}
+        self.heard: Dict[Tuple[str, str], int] = {}
+        self.rng = np.random.default_rng(seed + 5)
         self._tried: Dict[str, Tuple[int, FrozenSet[str]]] = {}
         self._expected: Tuple[FrozenSet[Tuple[str, str]], Dict[str, Tuple[str, str]]] = (frozenset(), {})
 
@@ -115,18 +120,22 @@ class WordForms:
 
     def hear(self, examples: Sequence[Example], lr: Optional[float] = None) -> int:
         """Learn from words heard with their forms. Returns how many it would have got wrong or was unsure of."""
-        right = []
-        for base, _, form in examples:
+        right, learning = [], []
+        for base, meaning, form in examples:
             change = difference(base, form)
             if change not in self.changes:
                 if len(self.changes) >= len(self.sorter.kinds):
                     raise RuntimeError("no room for another kind of change")
                 self.changes[change] = len(self.changes)
             right.append(str(self.changes[change]))
+            times = self.heard[(base, meaning)] = self.heard.get((base, meaning), 0) + 1
+            fresh = self.rng.random() < (1 / times) ** self.STALE
+            learning.append([c for c in cues_for(base, meaning, self.ITSELF) if fresh or c[0] == "word"])
         self._expected = (frozenset(), {})
         return self.sorter.practise(
             [cues_for(e.base, e.meaning, self.ITSELF) for e in examples], right, self.LR if lr is None else lr,
             [self._could(e.base) | {r} for e, r in zip(examples, right)],
+            learning,
         )
 
     def say(self, words: Sequence[Tuple[str, str]]) -> List[Optional[str]]:
@@ -150,11 +159,13 @@ class WordForms:
 
     # -- Saving ---------------------------------------------------------------
     def state(self) -> Dict[str, Any]:
-        return {**self.sorter.state(), "seed": self.sorter.seed, "changes": [list(c) for c in self.changes]}
+        return {**self.sorter.state(), "seed": self.sorter.seed, "changes": [list(c) for c in self.changes],
+                "heard": [[*k, n] for k, n in self.heard.items()]}
 
     @classmethod
     def restore(cls, state: Dict[str, Any], weights: Any, use_cpp: bool = True) -> "WordForms":
         me = cls(state["seed"], use_cpp=use_cpp)
         me.sorter.restore(state, weights)
         me.changes = {Change(*c): i for i, c in enumerate(state["changes"])}
+        me.heard = {(base, meaning): n for base, meaning, n in state["heard"]}
         return me

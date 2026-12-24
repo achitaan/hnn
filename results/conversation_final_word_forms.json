@@ -74,32 +74,32 @@
     },
     "after": {
       "every turn": [
-        0.9098,
-        0.0109
+        0.9076,
+        0.0185
       ],
       "flawless conversations": [
-        0.4229,
-        0.0606
+        0.3833,
+        0.075
       ],
       "ask about new thing": [
-        0.9718,
-        0.0747
+        0.9527,
+        0.0764
       ],
       "describe": [
-        0.9439,
-        0.0244
+        0.9389,
+        0.0384
       ],
       "new thing described": [
         1.0,
         0.0
       ],
       "new word used": [
-        0.4769,
-        0.1643
+        0.5358,
+        0.211
       ],
       "same question, other thing": [
-        0.7542,
-        0.0603
+        0.677,
+        0.0868
       ],
       "scene": [
         1.0,
@@ -110,58 +110,58 @@
         0.0
       ],
       "thing changes": [
-        0.8315,
-        0.0565
+        0.8306,
+        0.0675
       ],
       "thing leaves": [
-        0.8529,
-        0.0589
+        0.7961,
+        0.0435
       ],
       "unknown word": [
-        0.9355,
-        0.0707
+        0.9209,
+        0.0599
       ],
       "which one": [
-        0.9233,
-        0.0332
+        0.9443,
+        0.0218
       ],
       "word explained": [
-        0.7554,
-        0.1607
+        0.7057,
+        0.0873
       ],
       "yes or no": [
-        0.9399,
-        0.0223
+        0.9459,
+        0.0267
       ]
     },
     "lesson": {
       "every turn": [
-        0.9714,
-        0.0053
+        0.9733,
+        0.0045
       ],
       "flawless conversations": [
-        0.7646,
-        0.0395
+        0.7833,
+        0.0289
       ],
       "ask about new thing": [
-        1.0,
-        0.0
+        0.9922,
+        0.0207
       ],
       "describe": [
-        0.9612,
-        0.0202
+        0.9669,
+        0.019
       ],
       "new thing described": [
         1.0,
         0.0
       ],
       "new word used": [
-        0.9611,
-        0.0709
+        0.9729,
+        0.0485
       ],
       "same question, other thing": [
-        0.8043,
-        0.0366
+        0.8301,
+        0.051
       ],
       "scene": [
         1.0,
@@ -176,24 +176,24 @@
         0.0
       ],
       "thing leaves": [
-        0.9938,
-        0.0165
+        1.0,
+        0.0
       ],
       "unknown word": [
-        0.9483,
-        0.0232
+        0.9418,
+        0.0272
       ],
       "which one": [
-        0.9699,
-        0.0161
+        0.9707,
+        0.0135
       ],
       "word explained": [
-        0.9906,
-        0.0248
+        1.0,
+        0.0
       ],
       "yes or no": [
-        0.9524,
-        0.0212
+        0.9525,
+        0.0241
       ]
     }
   },
@@ -261,35 +261,35 @@
         "yes or no": 0.0
       },
       "after": {
-        "every turn": 0.9106060606060606,
-        "flawless conversations": 0.36666666666666664,
+        "every turn": 0.9257575757575758,
+        "flawless conversations": 0.43333333333333335,
         "ask about new thing": 1.0,
         "describe": 0.9873417721518988,
         "new thing described": 1.0,
-        "new word used": 0.45454545454545453,
-        "same question, other thing": 0.7391304347826086,
+        "new word used": 0.6363636363636364,
+        "same question, other thing": 0.6521739130434783,
         "scene": 1.0,
         "thing arrives": 1.0,
         "thing changes": 0.8208955223880597,
-        "thing leaves": 0.8823529411764706,
-        "unknown word": 0.9411764705882353,
-        "which one": 0.900709219858156,
-        "word explained": 0.65625,
-        "yes or no": 0.9456521739130435
+        "thing leaves": 0.8235294117647058,
+        "unknown word": 0.9117647058823529,
+        "which one": 0.9574468085106383,
+        "word explained": 0.8125,
+        "yes or no": 0.9347826086956522
       },
       "lesson": {
-        "every turn": 0.9803030303030303,
+        "every turn": 0.9727272727272728,
         "flawless conversations": 0.8166666666666667,
-        "ask about new thing": 1.0,
-        "describe": 0.9873417721518988,
+        "ask about new thing": 0.9375,
+        "describe": 0.9746835443037974,
         "new thing described": 1.0,
         "new word used": 1.0,
-        "same question, other thing": 0.8260869565217391,
+        "same question, other thing": 0.8695652173913043,
         "scene": 1.0,
         "thing arrives": 1.0,
         "thing changes": 1.0,
         "thing leaves": 1.0,
-        "unknown word": 0.9705882352941176,
+        "unknown word": 0.8823529411764706,
         "which one": 0.9645390070921985,
         "word explained": 1.0,
         "yes or no": 0.9782608695652174
@@ -358,25 +358,25 @@
         "yes or no": 0.0
       },
       "after": {
-        "every turn": 0.9181818181818182,
-        "flawless conversations": 0.4166666666666667,
-        "ask about new thing": 1.0,
-        "describe": 0.9294117647058824,
+        "every turn": 0.9136363636363637,
+        "flawless conversations": 0.38333333333333336,
+        "ask about new thing": 0.9545454545454546,
+        "describe": 0.9529411764705882,
         "new thing described": 1.0,
-        "new word used": 0.16666666666666666,
+        "new word used": 0.3333333333333333,
         "same question, other thing": 0.7857142857142857,
         "scene": 1.0,
         "thing arrives": 1.0,
         "thing changes": 0.8024691358024691,
         "thing leaves": 0.8,
-        "unknown word": 1.0,
+        "unknown word": 0.9375,
         "which one": 0.96875,
-        "word explained": 0.75,
+        "word explained": 0.65625,
         "yes or no": 0.9528301886792453
       },
       "lesson": {
-        "every turn": 0.9712121212121212,
-        "flawless conversations": 0.7333333333333333,
+        "every turn": 0.9696969696969697,
+        "flawless conversations": 0.75,
         "ask about new thing": 1.0,
         "describe": 0.9764705882352941,
         "new thing described": 1.0,
@@ -385,11 +385,11 @@
         "scene": 1.0,
         "thing arrives": 1.0,
         "thing changes": 1.0,
-        "thing leaves": 0.95,
+        "thing leaves": 1.0,
         "unknown word": 0.9375,
-        "which one": 1.0,
+        "which one": 0.9921875,
         "word explained": 1.0,
-        "yes or no": 0.9245283018867925
+        "yes or no": 0.9150943396226415
       },
       "skills": {
         "before": {
@@ -455,27 +455,27 @@
         "yes or no": 0.0
       },
       "after": {
-        "every turn": 0.8909090909090909,
-        "flawless conversations": 0.3333333333333333,
+        "every turn": 0.8803030303030303,
+        "flawless conversations": 0.3,
         "ask about new thing": 0.7741935483870968,
-        "describe": 0.9333333333333333,
+        "describe": 0.92,
         "new thing described": 1.0,
-        "new word used": 0.35714285714285715,
-        "same question, other thing": 0.7391304347826086,
+        "new word used": 0.2857142857142857,
+        "same question, other thing": 0.6956521739130435,
         "scene": 1.0,
         "thing arrives": 1.0,
         "thing changes": 0.7272727272727273,
-        "thing leaves": 0.95,
+        "thing leaves": 0.7,
         "unknown word": 0.9761904761904762,
-        "which one": 0.9124087591240876,
-        "word explained": 0.8571428571428571,
-        "yes or no": 0.9090909090909091
+        "which one": 0.948905109489051,
+        "word explained": 0.7142857142857143,
+        "yes or no": 0.9204545454545454
       },
       "lesson": {
-        "every turn": 0.9696969696969697,
-        "flawless conversations": 0.7833333333333333,
+        "every turn": 0.9712121212121212,
+        "flawless conversations": 0.8,
         "ask about new thing": 1.0,
-        "describe": 0.9333333333333333,
+        "describe": 0.9466666666666667,
         "new thing described": 1.0,
         "new word used": 1.0,
         "same question, other thing": 0.8260869565217391,
@@ -552,30 +552,30 @@
         "yes or no": 0.0
       },
       "after": {
-        "every turn": 0.9272727272727272,
-        "flawless conversations": 0.5333333333333333,
+        "every turn": 0.9196969696969697,
+        "flawless conversations": 0.4666666666666667,
         "ask about new thing": 1.0,
-        "describe": 0.9523809523809523,
+        "describe": 0.8928571428571429,
         "new thing described": 1.0,
-        "new word used": 0.6666666666666666,
-        "same question, other thing": 0.7619047619047619,
+        "new word used": 0.5,
+        "same question, other thing": 0.6666666666666666,
         "scene": 1.0,
         "thing arrives": 1.0,
-        "thing changes": 0.8732394366197183,
-        "thing leaves": 0.8571428571428571,
-        "unknown word": 0.8666666666666667,
+        "thing changes": 0.971830985915493,
+        "thing leaves": 0.7857142857142857,
+        "unknown word": 0.9555555555555556,
         "which one": 0.9015151515151515,
-        "word explained": 0.9090909090909091,
+        "word explained": 0.7272727272727273,
         "yes or no": 0.978021978021978
       },
       "lesson": {
-        "every turn": 0.9772727272727273,
-        "flawless conversations": 0.8333333333333334,
+        "every turn": 0.9727272727272728,
+        "flawless conversations": 0.8,
         "ask about new thing": 1.0,
-        "describe": 0.9761904761904762,
+        "describe": 0.9642857142857143,
         "new thing described": 1.0,
-        "new word used": 1.0,
-        "same question, other thing": 0.8571428571428571,
+        "new word used": 0.9166666666666666,
+        "same question, other thing": 0.8095238095238095,
         "scene": 1.0,
         "thing arrives": 1.0,
         "thing changes": 1.0,
@@ -649,25 +649,25 @@
         "yes or no": 0.0
       },
       "after": {
-        "every turn": 0.9015151515151515,
-        "flawless conversations": 0.38333333333333336,
-        "ask about new thing": 1.0,
-        "describe": 0.8985507246376812,
+        "every turn": 0.8848484848484849,
+        "flawless conversations": 0.26666666666666666,
+        "ask about new thing": 0.8928571428571429,
+        "describe": 0.8695652173913043,
         "new thing described": 1.0,
         "new word used": 0.7142857142857143,
-        "same question, other thing": 0.7368421052631579,
+        "same question, other thing": 0.47368421052631576,
         "scene": 1.0,
         "thing arrives": 1.0,
         "thing changes": 0.7849462365591398,
         "thing leaves": 0.7692307692307693,
-        "unknown word": 0.9069767441860465,
-        "which one": 0.8682170542635659,
-        "word explained": 1.0,
-        "yes or no": 0.9473684210526315
+        "unknown word": 0.8837209302325582,
+        "which one": 0.9224806201550387,
+        "word explained": 0.7714285714285715,
+        "yes or no": 0.9578947368421052
       },
       "lesson": {
-        "every turn": 0.9636363636363636,
-        "flawless conversations": 0.7166666666666667,
+        "every turn": 0.9651515151515152,
+        "flawless conversations": 0.7333333333333333,
         "ask about new thing": 1.0,
         "describe": 0.927536231884058,
         "new thing described": 1.0,
@@ -677,7 +677,7 @@
         "thing arrives": 1.0,
         "thing changes": 1.0,
         "thing leaves": 1.0,
-        "unknown word": 0.9069767441860465,
+        "unknown word": 0.9302325581395349,
         "which one": 0.9534883720930233,
         "word explained": 1.0,
         "yes or no": 0.9578947368421052
@@ -746,38 +746,38 @@
         "yes or no": 0.0
       },
       "after": {
-        "every turn": 0.9196969696969697,
-        "flawless conversations": 0.48333333333333334,
+        "every turn": 0.9348484848484848,
+        "flawless conversations": 0.5,
         "ask about new thing": 1.0,
-        "describe": 0.9367088607594937,
+        "describe": 0.9746835443037974,
         "new thing described": 1.0,
-        "new word used": 0.4,
-        "same question, other thing": 0.625,
+        "new word used": 0.7333333333333333,
+        "same question, other thing": 0.75,
         "scene": 1.0,
         "thing arrives": 1.0,
         "thing changes": 0.8493150684931506,
         "thing leaves": 0.8125,
         "unknown word": 1.0,
-        "which one": 0.9635036496350365,
-        "word explained": 0.8064516129032258,
-        "yes or no": 0.9484536082474226
+        "which one": 0.9343065693430657,
+        "word explained": 0.7741935483870968,
+        "yes or no": 0.9896907216494846
       },
       "lesson": {
-        "every turn": 0.9696969696969697,
-        "flawless conversations": 0.75,
+        "every turn": 0.9787878787878788,
+        "flawless conversations": 0.7833333333333333,
         "ask about new thing": 1.0,
-        "describe": 0.9620253164556962,
+        "describe": 0.9746835443037974,
         "new thing described": 1.0,
-        "new word used": 0.8,
-        "same question, other thing": 0.8333333333333334,
+        "new word used": 0.8666666666666667,
+        "same question, other thing": 0.9166666666666666,
         "scene": 1.0,
         "thing arrives": 1.0,
         "thing changes": 1.0,
         "thing leaves": 1.0,
-        "unknown word": 0.9824561403508771,
-        "which one": 0.9562043795620438,
+        "unknown word": 0.9649122807017544,
+        "which one": 0.9708029197080292,
         "word explained": 1.0,
-        "yes or no": 0.9690721649484536
+        "yes or no": 0.979381443298969
       },
       "skills": {
         "before": {
@@ -843,30 +843,30 @@
         "yes or no": 0.0
       },
       "after": {
-        "every turn": 0.9075757575757576,
-        "flawless conversations": 0.4166666666666667,
+        "every turn": 0.8924242424242425,
+        "flawless conversations": 0.35,
         "ask about new thing": 1.0,
         "describe": 0.9605263157894737,
         "new thing described": 1.0,
-        "new word used": 0.5,
-        "same question, other thing": 0.8461538461538461,
+        "new word used": 0.25,
+        "same question, other thing": 0.6923076923076923,
         "scene": 1.0,
         "thing arrives": 1.0,
         "thing changes": 0.8765432098765432,
-        "thing leaves": 0.9259259259259259,
+        "thing leaves": 0.8518518518518519,
         "unknown word": 0.7931034482758621,
         "which one": 0.954248366013072,
         "word explained": 0.5142857142857142,
-        "yes or no": 0.9318181818181818
+        "yes or no": 0.9090909090909091
       },
       "lesson": {
-        "every turn": 0.9742424242424242,
-        "flawless conversations": 0.7333333333333333,
+        "every turn": 0.9772727272727273,
+        "flawless conversations": 0.7666666666666667,
         "ask about new thing": 1.0,
-        "describe": 0.9736842105263158,
+        "describe": 0.9868421052631579,
         "new thing described": 1.0,
         "new word used": 1.0,
-        "same question, other thing": 0.7692307692307693,
+        "same question, other thing": 0.8461538461538461,
         "scene": 1.0,
         "thing arrives": 1.0,
         "thing changes": 1.0,
@@ -940,37 +940,37 @@
         "yes or no": 0.0
       },
       "after": {
-        "every turn": 0.9030303030303031,
-        "flawless conversations": 0.45,
+        "every turn": 0.9090909090909091,
+        "flawless conversations": 0.36666666666666664,
         "ask about new thing": 1.0,
         "describe": 0.953125,
         "new thing described": 1.0,
-        "new word used": 0.5555555555555556,
-        "same question, other thing": 0.8,
+        "new word used": 0.8333333333333334,
+        "same question, other thing": 0.7,
         "scene": 1.0,
         "thing arrives": 1.0,
-        "thing changes": 0.9176470588235294,
+        "thing changes": 0.8117647058823529,
         "thing leaves": 0.8260869565217391,
-        "unknown word": 1.0,
-        "which one": 0.9173553719008265,
-        "word explained": 0.55,
-        "yes or no": 0.9056603773584906
+        "unknown word": 0.9090909090909091,
+        "which one": 0.9669421487603306,
+        "word explained": 0.675,
+        "yes or no": 0.9245283018867925
       },
       "lesson": {
-        "every turn": 0.9651515151515152,
-        "flawless conversations": 0.75,
+        "every turn": 0.9787878787878788,
+        "flawless conversations": 0.8166666666666667,
         "ask about new thing": 1.0,
-        "describe": 0.953125,
+        "describe": 0.984375,
         "new thing described": 1.0,
-        "new word used": 0.8888888888888888,
-        "same question, other thing": 0.8,
+        "new word used": 1.0,
+        "same question, other thing": 0.85,
         "scene": 1.0,
         "thing arrives": 1.0,
         "thing changes": 1.0,
         "thing leaves": 1.0,
-        "unknown word": 0.9393939393939394,
+        "unknown word": 0.9696969696969697,
         "which one": 0.9917355371900827,
-        "word explained": 0.925,
+        "word explained": 1.0,
         "yes or no": 0.9245283018867925
       },
       "skills": {
