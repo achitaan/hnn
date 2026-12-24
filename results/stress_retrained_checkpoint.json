@@ -1,14 +1,14 @@
 {
-  "checkpoint": "checkpoints/gpt_latest.npz",
+  "checkpoint": "/home/user/hnn/checkpoints/gpt_latest.npz",
   "seed": 42,
-  "timestamp_utc": "2026-12-24T02:23:55Z",
-  "elapsed_s": 2.98,
+  "timestamp_utc": "2026-12-24T02:54:00Z",
+  "elapsed_s": 1.91,
   "total_neurons": 3079,
   "total_synapses": 351510,
   "dales_law_valid": true,
   "strictly_sequential": true,
   "total_simultaneous_spikes": 0,
-  "hard_stress_composite": 97.929,
+  "hard_stress_composite": 98.512,
   "suites": {
     "wm_3_4_entity": {
       "n_episodes": 24,
@@ -21,10 +21,10 @@
       "hallucination_rate": 0.0,
       "strictly_sequential": true,
       "total_simultaneous_spikes": 0,
-      "mean_spikes_per_episode": 1297.2,
+      "mean_spikes_per_episode": 1294.4,
       "mean_ops_per_episode": 83832,
-      "mean_active_neuron_fraction": 0.1325,
-      "latency_ms_per_ep": 5.39,
+      "mean_active_neuron_fraction": 0.1316,
+      "latency_ms_per_ep": 3.67,
       "failure_samples": []
     },
     "multi_cue_conjunction": {
@@ -38,62 +38,44 @@
       "hallucination_rate": 0.0,
       "strictly_sequential": true,
       "total_simultaneous_spikes": 0,
-      "mean_spikes_per_episode": 1179.2,
-      "mean_ops_per_episode": 75666,
-      "mean_active_neuron_fraction": 0.1318,
-      "latency_ms_per_ep": 2.83,
+      "mean_spikes_per_episode": 1177.0,
+      "mean_ops_per_episode": 75701,
+      "mean_active_neuron_fraction": 0.1313,
+      "latency_ms_per_ep": 1.93,
       "failure_samples": []
     },
     "noisy_raw_sensory": {
       "n_episodes": 20,
       "entity_coref_acc": 1.0,
       "attr_hit_rate": 1.0,
-      "attr_recall": 0.925,
-      "grounded_sentence_acc": 0.95,
-      "spoken_grounded_acc": 0.95,
-      "exact_match_acc": 0.85,
-      "hallucination_rate": 0.05,
+      "attr_recall": 1.0,
+      "grounded_sentence_acc": 1.0,
+      "spoken_grounded_acc": 1.0,
+      "exact_match_acc": 1.0,
+      "hallucination_rate": 0.0,
       "strictly_sequential": true,
       "total_simultaneous_spikes": 0,
-      "mean_spikes_per_episode": 1610.8,
-      "mean_ops_per_episode": 137650,
-      "mean_active_neuron_fraction": 0.1225,
-      "latency_ms_per_ep": 21.56,
-      "failure_samples": [
-        {
-          "episode_id": "stress_raw_007",
-          "category": "noisy_raw_4sense",
-          "prompt": "i see an object next to another object . i listen to the loud one .",
-          "expected": "it is the bell, it sounds loud and hard.",
-          "generated": "it is the bell, it sounds crunchy and loud.",
-          "attended_entity": "bell",
-          "target_noun": "bell",
-          "thought_attributes": [
-            "crunchy",
-            "loud"
-          ],
-          "slot_attention": [
-            1.0,
-            0.0
-          ]
-        }
-      ]
+      "mean_spikes_per_episode": 1607.4,
+      "mean_ops_per_episode": 137653,
+      "mean_active_neuron_fraction": 0.1214,
+      "latency_ms_per_ep": 13.3,
+      "failure_samples": []
     },
     "adversarial_order_swaps": {
       "n_episodes": 28,
       "entity_coref_acc": 0.9286,
       "attr_hit_rate": 1.0,
-      "attr_recall": 1.0,
+      "attr_recall": 0.9643,
       "grounded_sentence_acc": 0.9286,
       "spoken_grounded_acc": 0.9286,
-      "exact_match_acc": 0.9286,
+      "exact_match_acc": 0.8571,
       "hallucination_rate": 0.0,
       "strictly_sequential": true,
       "total_simultaneous_spikes": 0,
-      "mean_spikes_per_episode": 881.4,
-      "mean_ops_per_episode": 56837,
-      "mean_active_neuron_fraction": 0.1206,
-      "latency_ms_per_ep": 3.09,
+      "mean_spikes_per_episode": 878.6,
+      "mean_ops_per_episode": 56841,
+      "mean_active_neuron_fraction": 0.1197,
+      "latency_ms_per_ep": 1.85,
       "failure_samples": [
         {
           "episode_id": "stress_swap_pair_13_fwd",
@@ -146,10 +128,10 @@
       "hallucination_rate": 0.0,
       "strictly_sequential": true,
       "total_simultaneous_spikes": 0,
-      "mean_spikes_per_episode": 939.7,
-      "mean_ops_per_episode": 60833,
-      "mean_active_neuron_fraction": 0.1244,
-      "latency_ms_per_ep": 2.91,
+      "mean_spikes_per_episode": 935.6,
+      "mean_ops_per_episode": 60849,
+      "mean_active_neuron_fraction": 0.123,
+      "latency_ms_per_ep": 1.85,
       "failure_samples": []
     },
     "continual_6_novel": {
@@ -163,7 +145,7 @@
       ],
       "exposures_per_concept": 6,
       "transformer_retraining_steps": 0,
-      "elapsed_s": 0.66,
+      "elapsed_s": 0.4,
       "dales_law_valid": true,
       "novel_6_reasoning": {
         "n_episodes": 24,
@@ -176,28 +158,46 @@
         "hallucination_rate": 0.0,
         "strictly_sequential": true,
         "total_simultaneous_spikes": 0,
-        "mean_spikes_per_episode": 873.2,
-        "mean_ops_per_episode": 57534,
-        "mean_active_neuron_fraction": 0.1199,
-        "latency_ms_per_ep": 5.52,
+        "mean_spikes_per_episode": 872.2,
+        "mean_ops_per_episode": 57533,
+        "mean_active_neuron_fraction": 0.1196,
+        "latency_ms_per_ep": 2.97,
         "failure_samples": []
       },
       "old_24_retention": {
         "n_episodes": 24,
         "entity_coref_acc": 1.0,
         "attr_hit_rate": 1.0,
-        "attr_recall": 1.0,
-        "grounded_sentence_acc": 1.0,
-        "spoken_grounded_acc": 1.0,
+        "attr_recall": 0.9792,
+        "grounded_sentence_acc": 0.9583,
+        "spoken_grounded_acc": 0.9583,
         "exact_match_acc": 0.9583,
-        "hallucination_rate": 0.0,
+        "hallucination_rate": 0.0417,
         "strictly_sequential": true,
         "total_simultaneous_spikes": 0,
-        "mean_spikes_per_episode": 797.3,
-        "mean_ops_per_episode": 49591,
-        "mean_active_neuron_fraction": 0.1219,
-        "latency_ms_per_ep": 4.53,
-        "failure_samples": []
+        "mean_spikes_per_episode": 797.0,
+        "mean_ops_per_episode": 49643,
+        "mean_active_neuron_fraction": 0.1218,
+        "latency_ms_per_ep": 2.66,
+        "failure_samples": [
+          {
+            "episode_id": "stress_old24_008",
+            "category": "old_24_retention",
+            "prompt": "i see a apple next to a bread . i bite the brown one .",
+            "expected": "it is the bread, it tastes savory and edible.",
+            "generated": "it is the bread, it tastes salty and savory.",
+            "attended_entity": "bread",
+            "target_noun": "bread",
+            "thought_attributes": [
+              "salty",
+              "savory"
+            ],
+            "slot_attention": [
+              0.0,
+              1.0
+            ]
+          }
+        ]
       },
       "per_novel_concept": {
         "orange": {
@@ -275,10 +275,10 @@
       "hallucination_rate": 0.0,
       "strictly_sequential": true,
       "total_simultaneous_spikes": 0,
-      "mean_spikes_per_episode": 985.2,
-      "mean_ops_per_episode": 61857,
-      "mean_active_neuron_fraction": 0.1302,
-      "latency_ms_per_ep": 2.94,
+      "mean_spikes_per_episode": 981.5,
+      "mean_ops_per_episode": 61854,
+      "mean_active_neuron_fraction": 0.129,
+      "latency_ms_per_ep": 1.93,
       "failure_samples": []
     },
     "multi_turn_working_memory": {
@@ -291,12 +291,12 @@
       "spoken_grounded_acc": 1.0,
       "hallucination_rate": 0.0,
       "wm_reuse_rate": 1.0,
-      "mean_turn1_spikes": 1124.5,
-      "mean_followup_spikes": 451.6,
-      "spike_reduction_pct": 59.8,
+      "mean_turn1_spikes": 1121.7,
+      "mean_followup_spikes": 447.4,
+      "spike_reduction_pct": 60.1,
       "strictly_sequential": true,
       "total_simultaneous_spikes": 0,
-      "latency_ms_per_turn": 4.04,
+      "latency_ms_per_turn": 2.38,
       "failure_samples": []
     }
   },
@@ -311,37 +311,37 @@
     "total_simultaneous_spikes": 0,
     "entity_coref_mean": 1.0,
     "entity_coref_std": 0.0,
-    "grounded_sentence_mean": 0.9333,
-    "grounded_sentence_std": 0.0236,
-    "grounded_sentence_min": 0.9,
-    "grounded_sentence_max": 0.95,
-    "raw_sensory_grounded_mean": 0.9333,
-    "raw_sensory_grounded_std": 0.0236,
+    "grounded_sentence_mean": 1.0,
+    "grounded_sentence_std": 0.0,
+    "grounded_sentence_min": 1.0,
+    "grounded_sentence_max": 1.0,
+    "raw_sensory_grounded_mean": 1.0,
+    "raw_sensory_grounded_std": 0.0,
     "per_seed": {
       "42": {
         "entity_coref_acc": 1.0,
-        "grounded_sentence_acc": 0.95,
-        "spoken_grounded_acc": 0.95,
+        "grounded_sentence_acc": 1.0,
+        "spoken_grounded_acc": 1.0,
         "raw_sensory_entity_acc": 1.0,
-        "raw_sensory_grounded_acc": 0.95,
+        "raw_sensory_grounded_acc": 1.0,
         "strictly_sequential": true,
         "total_simultaneous_spikes": 0
       },
       "101": {
         "entity_coref_acc": 1.0,
-        "grounded_sentence_acc": 0.95,
-        "spoken_grounded_acc": 0.95,
+        "grounded_sentence_acc": 1.0,
+        "spoken_grounded_acc": 1.0,
         "raw_sensory_entity_acc": 1.0,
-        "raw_sensory_grounded_acc": 0.95,
+        "raw_sensory_grounded_acc": 1.0,
         "strictly_sequential": true,
         "total_simultaneous_spikes": 0
       },
       "202": {
         "entity_coref_acc": 1.0,
-        "grounded_sentence_acc": 0.9,
-        "spoken_grounded_acc": 0.9,
+        "grounded_sentence_acc": 1.0,
+        "spoken_grounded_acc": 1.0,
         "raw_sensory_entity_acc": 1.0,
-        "raw_sensory_grounded_acc": 0.9,
+        "raw_sensory_grounded_acc": 1.0,
         "strictly_sequential": true,
         "total_simultaneous_spikes": 0
       }

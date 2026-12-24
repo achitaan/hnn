@@ -1,6 +1,6 @@
 {
   "seed": 42,
-  "elapsed_s": 83.52,
+  "elapsed_s": 51.85,
   "architecture": {
     "total_neurons": 3079,
     "sensory_foundation_neurons": 932,
@@ -17,15 +17,15 @@
       "n_episodes": 80,
       "entity_coref_acc": 1.0,
       "attr_hit_rate": 1.0,
-      "attr_recall": 0.9875,
-      "grounded_sentence_acc": 0.975,
-      "exact_match_acc": 0.975,
-      "hallucination_rate": 0.025,
+      "attr_recall": 0.9938,
+      "grounded_sentence_acc": 1.0,
+      "exact_match_acc": 0.9875,
+      "hallucination_rate": 0.0,
       "strictly_sequential": true,
       "total_simultaneous_spikes": 0,
-      "mean_spikes_per_episode": 887.6,
+      "mean_spikes_per_episode": 885.4,
       "mean_ops_per_episode": 57373,
-      "mean_active_neuron_fraction": 0.1207,
+      "mean_active_neuron_fraction": 0.12,
       "total_neurons": 3079,
       "by_category": {
         "relative_contrast": {
@@ -36,7 +36,7 @@
         "implicit_sensory": {
           "count": 62,
           "entity_acc": 1.0,
-          "grounded_sentence_acc": 0.9677
+          "grounded_sentence_acc": 1.0
         },
         "positional": {
           "count": 16,
@@ -89,7 +89,7 @@
             "sweet",
             "crunchy"
           ],
-          "spikes": 870,
+          "spikes": 864,
           "simultaneous_count": 0,
           "grounded_ok": true
         },
@@ -137,7 +137,7 @@
             "sweet",
             "crunchy"
           ],
-          "spikes": 870,
+          "spikes": 864,
           "simultaneous_count": 0,
           "grounded_ok": true
         },
@@ -185,7 +185,7 @@
             "dry",
             "hard"
           ],
-          "spikes": 919,
+          "spikes": 918,
           "simultaneous_count": 0,
           "grounded_ok": true
         },
@@ -233,7 +233,7 @@
             "crunchy",
             "loud"
           ],
-          "spikes": 851,
+          "spikes": 852,
           "simultaneous_count": 0,
           "grounded_ok": true
         },
@@ -254,8 +254,8 @@
               0.0
             ],
             "tactile": [
-              0.509,
-              0.491
+              1.0,
+              0.0
             ],
             "taste": [
               0.0,
@@ -329,7 +329,7 @@
             "dry",
             "hard"
           ],
-          "spikes": 908,
+          "spikes": 903,
           "simultaneous_count": 0,
           "grounded_ok": true
         },
@@ -377,7 +377,7 @@
             "quiet",
             "soft"
           ],
-          "spikes": 863,
+          "spikes": 857,
           "simultaneous_count": 0,
           "grounded_ok": true
         },
@@ -425,7 +425,7 @@
             "red",
             "round"
           ],
-          "spikes": 911,
+          "spikes": 910,
           "simultaneous_count": 0,
           "grounded_ok": true
         }
@@ -1062,9 +1062,9 @@
       "crunchy"
     ],
     "generated": "it is the apple, it tastes sweet and crunchy.",
-    "total_spikes": 870,
+    "total_spikes": 864,
     "simultaneous_count": 0,
-    "active_neuron_fraction": 0.1234
+    "active_neuron_fraction": 0.1215
   },
   "continual_learning": {
     "novel_concepts": [
@@ -1074,7 +1074,7 @@
     ],
     "neurogenesis_gpt": {
       "old_unseen_pair_entity_acc": 1.0,
-      "old_unseen_pair_grounded_acc": 0.9625,
+      "old_unseen_pair_grounded_acc": 1.0,
       "novel_reasoning_entity_acc": 1.0,
       "novel_reasoning_grounded_acc": 1.0,
       "novel_samples": [
@@ -1122,7 +1122,7 @@
             "salty",
             "savory"
           ],
-          "spikes": 897,
+          "spikes": 896,
           "simultaneous_count": 0,
           "grounded_ok": true
         },
@@ -1170,7 +1170,7 @@
             "salty",
             "savory"
           ],
-          "spikes": 897,
+          "spikes": 896,
           "simultaneous_count": 0,
           "grounded_ok": true
         },
@@ -1218,7 +1218,7 @@
             "salty",
             "savory"
           ],
-          "spikes": 922,
+          "spikes": 923,
           "simultaneous_count": 0,
           "grounded_ok": true
         },
@@ -1266,7 +1266,7 @@
             "salty",
             "savory"
           ],
-          "spikes": 811,
+          "spikes": 812,
           "simultaneous_count": 0,
           "grounded_ok": true
         }

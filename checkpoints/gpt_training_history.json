@@ -6,9 +6,9 @@
   "transformer_cortex_neurons": 2147,
   "train_episodes": 326,
   "seq_epochs": 2,
-  "stage6_time_s": 1.088,
-  "stage7_sleep_time_s": 0.512,
-  "total_time_s": 13.415,
+  "stage6_time_s": 0.939,
+  "stage7_sleep_time_s": 0.454,
+  "total_time_s": 10.967,
   "pretrain_total_spikes": 208452,
   "pretrain_simultaneous_ties": 0,
   "sleep_stats": {

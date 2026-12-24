@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-24T02:20:46Z",
-  "elapsed_sec": 41.6,
+  "generated_at": "2026-12-24T02:50:55Z",
+  "elapsed_sec": 28.95,
   "brain_summary": {
     "n_neurons": 932,
     "n_excitatory": 872,
@@ -880,12 +880,12 @@
       "core_retention_acc": 1.0,
       "novel_four_sense_acc": 1.0,
       "novel_vision_acc": 1.0,
-      "novel_word_to_vis_cos": 0.9313,
+      "novel_word_to_vis_cos": 0.9301,
       "per_novel": {
         "orange": {
           "four_sense_top1": true,
           "vision_top1": true,
-          "word_to_vis_cos": 0.915,
+          "word_to_vis_cos": 0.911,
           "predicted": [
             [
               "orange",
@@ -896,7 +896,7 @@
         "soup": {
           "four_sense_top1": true,
           "vision_top1": true,
-          "word_to_vis_cos": 0.925,
+          "word_to_vis_cos": 0.911,
           "predicted": [
             [
               "soup",
@@ -907,7 +907,7 @@
         "glass": {
           "four_sense_top1": true,
           "vision_top1": true,
-          "word_to_vis_cos": 0.953,
+          "word_to_vis_cos": 0.968,
           "predicted": [
             [
               "glass",
@@ -990,9 +990,9 @@
     }
   ],
   "engine_parity": {
-    "cpp_latency_ms": 6.644,
-    "python_latency_ms": 266.025,
-    "speedup_factor": 40.04,
+    "cpp_latency_ms": 5.148,
+    "python_latency_ms": 184.399,
+    "speedup_factor": 35.82,
     "spike_count_cpp": 633,
     "spike_count_python": 633,
     "exact_parity": true

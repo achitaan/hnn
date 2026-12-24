@@ -1,6 +1,7 @@
 """Tests for saying "I do not know this", asking, and learning from the answer."""
 
 import copy
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -95,6 +96,13 @@ def test_a_saved_brain_keeps_its_memories_and_still_asks(model, tmp_path):
         for s in ("image", "touch", "taste", "sound"):
             assert (a[s] is None and b[s] is None) or np.array_equal(a[s], b[s])
     assert loaded.think_and_generate("what is it ?", raw_stimuli={0: twice(NOVEL_CONCEPTS[0])}).asked
+
+
+def test_the_committed_brain_asks_about_new_objects_only():
+    brain = SpikingCorticalTransformer.load_checkpoint(Path(__file__).resolve().parents[1] / "checkpoints" / "gpt_latest.npz")
+    asked = {n: brain.think_and_generate("what is it ?", raw_stimuli={0: twice(n)}).asked for n in (*CORE_CONCEPTS, *NOVEL_CONCEPTS)}
+    assert all(asked[n] for n in NOVEL_CONCEPTS)
+    assert sum(asked[n] for n in CORE_CONCEPTS) <= 1
 
 
 def test_partial_memories_survive_saving(tmp_path):
