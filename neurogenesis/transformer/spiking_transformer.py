@@ -539,6 +539,7 @@ class SpikingCorticalTransformer:
         self.n_vocab = N_VOCAB
         self.n_heard = N_HEARD_WORDS
         self.n_plans = N_PLANS
+        self.sprouts_speech = True   # False only for brains saved when every new word was linked to every other
         self.growths: List[Dict[str, int]] = [self._sizes()]
 
         # Build the multi-column Spiking Transformer cortex
@@ -573,7 +574,7 @@ class SpikingCorticalTransformer:
         """The neuron that says `word`; a free one if the word is new to speech."""
         if word not in self.tok2id:
             if not any(t.startswith(_FREE_WORDS) for t in self.vocab):
-                self.grow(n_vocab=self.n_vocab + 24)
+                self.grow(n_vocab=self.n_vocab + max(24, self.n_vocab // 4))
             tid = next(i for i, t in enumerate(self.vocab) if t.startswith(_FREE_WORDS))
             del self.tok2id[self.vocab[tid]]
             self.vocab[tid], self.tok2id[word], self.id2tok[tid] = word, tid, word
@@ -583,7 +584,7 @@ class SpikingCorticalTransformer:
         """The neuron that hears `word`; a free one if it was never heard before."""
         if word not in self.heard_words:
             if len(self.heard_words) >= self.n_heard:
-                self.grow(n_heard=self.n_heard + 96)
+                self.grow(n_heard=self.n_heard + max(96, self.n_heard // 4))
             self.heard_words[word] = len(self.heard_words)
         return self.heard_words[word]
 
@@ -1215,12 +1216,23 @@ class SpikingCorticalTransformer:
 
         # SYNTAX_MODE (neuron 0) dendritic facilitation onto LM_OUT (LM_HID + GEN_PREV <= 1.20 < 1.38 alone; +0.78 >= 1.38!)
         w_rsyn = np.zeros((4, n_vocab), dtype=np.float32)
-        w_rsyn[0, :] = 0.78
+        w_rsyn[0, :N_VOCAB if self.sprouts_speech else n_vocab] = 0.78
         net.add_projection("ROUTE_SYN->LM_OUT", "LM_ROUTE_CTRL", "LM_OUT", weights_matrix=w_rsyn, w_min=0.0, w_max=1.0, delay_range=(0.85, 1.00))
 
         # Plastic STDP syntax tracts onto LM_OUT (strictly subthreshold without ROUTE_SYN!)
-        net.add_projection("LM_HID->LM_OUT", "LM_PLAN_HID", "LM_OUT", connectivity=1.0, w_init_range=(0.005, 0.015), w_min=0.0, w_max=0.72, delay_range=(1.80, 2.00))
-        net.add_projection("GEN_PREV->LM_OUT", "GEN_PREV_TOK", "LM_OUT", connectivity=1.0, w_init_range=(0.005, 0.015), w_min=0.0, w_max=0.48, delay_range=(2.75, 2.95))
+        # The words it was born with are linked to each other from the start. Words learned later sprout
+        # a synapse only when it is needed (`_sprout_speech`): with all pairs, synapses would grow with
+        # the square of the vocabulary.
+        def syntax_weights(n_pre: int) -> Dict[str, Any]:
+            if n_vocab == N_VOCAB or not self.sprouts_speech:
+                return {"connectivity": 1.0, "w_init_range": (0.005, 0.015)}
+            w = np.zeros((n_pre, n_vocab), dtype=np.float32)
+            old = min(n_pre, N_VOCAB) if n_pre == n_vocab else n_pre
+            w[:old, :N_VOCAB] = net.rng.uniform(0.005, 0.015, size=(old, N_VOCAB))
+            return {"weights_matrix": w}
+
+        net.add_projection("LM_HID->LM_OUT", "LM_PLAN_HID", "LM_OUT", **syntax_weights(n_plans * N_GEN_STEPS), w_min=0.0, w_max=0.72, delay_range=(1.80, 2.00))
+        net.add_projection("GEN_PREV->LM_OUT", "GEN_PREV_TOK", "LM_OUT", **syntax_weights(n_vocab), w_min=0.0, w_max=0.48, delay_range=(2.75, 2.95))
 
         # NMDA Dendritic Content Gates: Bridge (0.85) + LM_ROUTE_CTRL[slot] (0.85) >= 1.38
         net.add_projection("GEN_ENT->ENT_GATE", "GEN_ENTITY_BRIDGE", "ENT_GATE", one_to_one=True, w_init_range=(0.85, 0.85), w_min=0.0, w_max=1.2, delay_range=(0.90, 1.05))
@@ -1255,7 +1267,14 @@ class SpikingCorticalTransformer:
 
         # LM_OUT fast lateral k-WTA
         net.add_projection("LM_OUT->INH", "LM_OUT", "LM_INH", connectivity=1.0, w_init_range=(0.75, 0.75), w_min=0.0, w_max=1.0, delay_range=(0.06, 0.10))
-        net.add_projection("LM_INH->LM_OUT", "LM_INH", "LM_OUT", connectivity=1.0, w_init_range=(-1.60, -1.60), w_min=-2.5, w_max=0.0, delay_range=(0.06, 0.10))
+        # A new word only needs holding back once it takes part in syntax, so that is when it gets these synapses.
+        # (Weights are drawn at random even though they are all equal, so that all later delays stay the same.)
+        calm: Dict[str, Any] = {"connectivity": 1.0, "w_init_range": (-1.60, -1.60)}
+        if n_vocab > N_VOCAB and self.sprouts_speech:
+            w_calm = np.zeros((net.populations["LM_INH"].size, n_vocab), dtype=np.float32)
+            w_calm[:, :N_VOCAB] = -1.60
+            calm = {"weights_matrix": w_calm}
+        net.add_projection("LM_INH->LM_OUT", "LM_INH", "LM_OUT", **calm, w_min=-2.5, w_max=0.0, delay_range=(0.06, 0.10))
 
         # 6. Biophysical GABAergic Negation Attention Microcircuit ("not hot" -> Q_NEG -> NEG_COINC_s -> NEG_GABA_s -| SLOT_GATE_s)
         # Appended strictly at the end so all existing neuron/synapse indices remain backward-compatible with prior checkpoints!
@@ -2047,6 +2066,20 @@ class SpikingCorticalTransformer:
             "parsed_entities": parsed.scene_entities,
         }
 
+    def _sprout_speech(self, tract: str, pre: int, post: int) -> None:
+        """Link two neurons of the speech circuit that are active together, unless they already are."""
+        net = self.cortex
+        link = net.groups[tract].slice
+        if np.any((net.syn_pre[link] == pre) & (net.syn_post[link] == post)):
+            return
+        earliest, latest = {"LM_HID->LM_OUT": (1.80, 2.00), "GEN_PREV->LM_OUT": (2.75, 2.95)}[tract]
+        net.sprout(tract, np.array([pre]), np.array([post]), 0.01, self.rng.uniform(earliest, latest, 1))
+        syntax = net.groups["ROUTE_SYN->LM_OUT"].slice
+        if not np.any(net.syn_post[syntax] == post):   # its first use in a sentence
+            net.sprout("ROUTE_SYN->LM_OUT", np.array([net.populations["LM_ROUTE_CTRL"].start_idx]), np.array([post]), 0.78, self.rng.uniform(0.85, 1.00, 1))
+            calming = np.arange(*net.populations["LM_INH"].slice.indices(net.n_neurons))
+            net.sprout("LM_INH->LM_OUT", calming, np.full(len(calming), post), -1.60, self.rng.uniform(0.15, 0.25, len(calming)))
+
     def _learn_sentence(
         self, target_toks: Sequence[str], plan_idx: int, noun: str, noun_slot: int, qualities: Tuple[int, int],
         routes: Dict[str, int], lr: float, skip_after: Optional[str] = None, own_plan_only: bool = False,
@@ -2109,6 +2142,12 @@ class SpikingCorticalTransformer:
 
             if own_plan_only:
                 g_lr_step = {k: v for k, v in g_lr_step.items() if k.startswith("LM_HID")}
+
+            if route_idx == 0 and max(tok_id, prev_id) >= N_VOCAB:
+                hidden = net.populations["LM_PLAN_HID"].start_idx + plan_idx * N_GEN_STEPS + eff_step
+                self._sprout_speech("LM_HID->LM_OUT", hidden, p_lm + tok_id)
+                if not own_plan_only:
+                    self._sprout_speech("GEN_PREV->LM_OUT", p_prev + prev_id, p_lm + tok_id)
 
             # Feed ALL context + bridge inputs continuously (identical to inference!) + teacher spikes
             st: List[float] = [1.00, 1.08, 1.05, 2.40, 2.43, 2.46, 3.00, 5.20]
@@ -3261,8 +3300,12 @@ class SpikingCorticalTransformer:
         path.parent.mkdir(parents=True, exist_ok=True)
         sens_path = path.with_suffix(".sensory.npz")
         self.sensory_brain.save(sens_path)
+        # Sprouted synapses can't be built again from the seed, so a grown brain saves them all
+        grown = len(self.growths) > 1 and self.sprouts_speech
+        synapses = {f"cortex_all_{k}": v for k, v in self.cortex.synapse_state().items()} if grown else {}
         np.savez_compressed(
             path,
+            **synapses,
             cortex_syn_weight=self.cortex.syn_weight,
             cortex_syn_post=self.cortex.syn_post,
             cortex_theta_base=self.cortex.theta_base,
@@ -3277,6 +3320,7 @@ class SpikingCorticalTransformer:
                     "heard_words": self.heard_words,
                     "vocab": self.vocab,
                     "growths": self.growths,
+                    "sprouts_speech": self.sprouts_speech,
                     "sensory_path": sens_path.name,
                 }
             ),
@@ -3298,6 +3342,7 @@ class SpikingCorticalTransformer:
         )
         # Grow in the same steps as the saved brain did, so that it gets the same synapses
         first, *later = meta.get("growths") or [model._sizes()]
+        model.sprouts_speech = bool(meta.get("sprouts_speech", False))
         if first != model._sizes():
             for k, v in first.items():
                 setattr(model, k, v)
@@ -3306,6 +3351,8 @@ class SpikingCorticalTransformer:
             model.growths = [first]
         for sizes in later:
             model.grow(**sizes)
+        if "cortex_all_syn_pre" in data:
+            model.cortex.restore_synapses({k: data[f"cortex_all_{k}"] for k in model.cortex.synapse_state()})
         saved_w = data["cortex_syn_weight"].astype(np.float32)
         saved_post = data["cortex_syn_post"].astype(np.int32)
         saved_th = data["cortex_theta_base"].astype(np.float32)
@@ -3337,4 +3384,6 @@ class SpikingCorticalTransformer:
         model.vocab = list(meta["vocab"])
         model.tok2id = {t: i for i, t in enumerate(model.vocab)}
         model.id2tok = {i: t for i, t in enumerate(model.vocab)}
+        if len(model.growths) == 1:
+            model.sprouts_speech = True   # nothing has grown yet, so new words can sprout
         return model

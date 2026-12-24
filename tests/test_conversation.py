@@ -1,13 +1,15 @@
 """Tests for a vocabulary that grows and for holding conversations."""
 
 import copy
+import hashlib
+from itertools import combinations
 
 import numpy as np
 import pytest
 
 from neurogenesis.conversation import held_out_wordings as held_out
 from neurogenesis.conversation.benchmark import make_up
-from neurogenesis.conversation.conversation import Conversation, learn_to_converse
+from neurogenesis.conversation.conversation import Conversation, Listener, learn_to_converse
 from neurogenesis.conversation.lessons import LESSONS, REFERENCES
 from neurogenesis.conversation.sorting import Sorter
 from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
@@ -115,12 +117,66 @@ def test_sentences_it_cannot_make_sense_of_do_not_break_it(talk):
 
 
 def test_test_wordings_are_not_lessons():
-    taught = {t for table in (LESSONS, REFERENCES) for forms in table.values() for t in forms}
-    for table in (held_out.DEV, held_out.FINAL):
-        assert not taught & {t for forms in table.values() for t in forms}
-    assert not {t for v in held_out.DEV.values() for t in v} & {t for v in held_out.FINAL.values() for t in v}
+    def forms(*tables):
+        return {t.strip(" .?!") for table in tables for v in table.values() for t in v} - {"it"}
+
+    sets = {
+        "lessons": forms(LESSONS, REFERENCES), "dev": forms(held_out.DEV, held_out.DEV_REFERENCES),
+        "second": forms(held_out.SECOND, held_out.SECOND_REFERENCES), "final": forms(held_out.FINAL, held_out.FINAL_REFERENCES),
+    }
+    for (a, first), (b, second) in combinations(sets.items(), 2):
+        assert not first & second, (a, b)
 
 
 def test_made_up_conversations_are_repeatable():
     a, b = (make_up(7, held_out.DEV, held_out.DEV_REFERENCES) for _ in range(2))
     assert [(t.kind, t.text) for t in a] == [(t.kind, t.text) for t in b] and len(a) >= 11
+
+
+def test_a_word_can_be_asked_about_and_explained_in_one_breath(talk):
+    talk.say("i see a apple and a snow .")
+    assert talk.say("what is blicky ? it means cold .").text == "okay , blicky means cold ."
+    assert talk.say("which one is blicky ?").text == "it is the snow ."
+
+
+def test_whoever_takes_a_thing_is_not_what_leaves(talk):
+    talk.say("i see a apple and a bell .")
+    assert talk.say("the cat ran away with the bell .").text == "okay , the bell is gone ."
+    assert talk.scene == ["apple"]
+
+
+def test_words_rule_out_some_readings():
+    may = Listener._may_want
+    assert not {"tell", "remove", "add", "define"} & may([None, None, "quality"], False)
+    assert "define" in may([None, None, "quality"], True) and "define" in may(["<new>", None, "quality"], False)
+
+
+def test_thousands_of_words_to_say_stay_small_and_can_be_used_and_saved(trained, tmp_path):
+    model = copy.deepcopy(trained)
+    before, small = answers(model), model.cortex.n_synapses
+    for i in range(3000):
+        model.add_spoken_word(f"word{i}")
+    assert model.cortex.n_synapses < 3 * small    # 9 million if every new word were linked to every other
+    model.learn_reply("word7 {n} word2999 {q}", 6)
+    model.save_checkpoint(tmp_path / "brain.npz")
+    loaded = SpikingCorticalTransformer.load_checkpoint(tmp_path / "brain.npz")
+    for brain in (model, loaded):
+        assert answers(brain) == before and brain.cortex.verify_dales_law()
+        words, _, (_, _, ties), _ = brain._speak(6, brain.sensory_brain.noun_word_to_slot["apple"], 0, 0)
+        assert words == ["word7", "apple", "word2999", "red"] and ties == 0
+
+
+def test_brains_saved_with_all_words_linked_still_load(trained, tmp_path):
+    model = copy.deepcopy(trained)
+    model.sprouts_speech = False
+    model.grow(n_vocab=200)
+    model.learn_reply("okay the {n} is gone", 6)
+    model.save_checkpoint(tmp_path / "brain.npz")
+    loaded = SpikingCorticalTransformer.load_checkpoint(tmp_path / "brain.npz")
+    assert not loaded.sprouts_speech and np.array_equal(loaded.cortex.syn_weight, model.cortex.syn_weight)
+    assert answers(loaded) == answers(model)
+
+
+def test_brains_that_have_not_grown_are_built_as_before(trained):
+    # Delays come from the seed, not from the checkpoint, so one random draw more or less changes every saved brain
+    assert hashlib.md5(trained.cortex.syn_delay.tobytes()).hexdigest() == "6f616b935c804341a4d8cfe4ef847ad6"

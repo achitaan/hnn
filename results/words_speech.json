@@ -1,0 +1,69 @@
+{
+ "sprouting": [
+  {
+   "words": 132,
+   "neurons": 2685,
+   "synapses": 101180,
+   "new_sentences_right": 1.0,
+   "ms_per_sentence": 0.9154199999557022,
+   "learn_s_per_kind": 0.037530521849998874,
+   "old_sentences_unchanged": 1.0
+  },
+  {
+   "words": 1000,
+   "neurons": 4469,
+   "synapses": 116466,
+   "new_sentences_right": 1.0,
+   "ms_per_sentence": 1.4366994998908922,
+   "learn_s_per_kind": 0.08538969205001194,
+   "old_sentences_unchanged": 1.0
+  },
+  {
+   "words": 3000,
+   "neurons": 8469,
+   "synapses": 148572,
+   "new_sentences_right": 1.0,
+   "ms_per_sentence": 1.740346999895337,
+   "learn_s_per_kind": 0.1190699034500085,
+   "old_sentences_unchanged": 1.0
+  },
+  {
+   "words": 10000,
+   "neurons": 22469,
+   "synapses": 260572,
+   "new_sentences_right": 1.0,
+   "ms_per_sentence": 2.4357674999464507,
+   "learn_s_per_kind": 0.30765544589999083,
+   "old_sentences_unchanged": 1.0
+  }
+ ],
+ "all_linked": [
+  {
+   "words": 132,
+   "neurons": 2685,
+   "synapses": 101180,
+   "new_sentences_right": 1.0,
+   "ms_per_sentence": 0.980516500021622,
+   "learn_s_per_kind": 0.03237183344999721,
+   "old_sentences_unchanged": 1.0
+  },
+  {
+   "words": 1000,
+   "neurons": 4469,
+   "synapses": 1482888,
+   "new_sentences_right": 1.0,
+   "ms_per_sentence": 5.8918264999192616,
+   "learn_s_per_kind": 0.2963245845000074,
+   "old_sentences_unchanged": 1.0
+  },
+  {
+   "words": 3000,
+   "neurons": 8469,
+   "synapses": 10364888,
+   "new_sentences_right": 1.0,
+   "ms_per_sentence": 17.638531999864426,
+   "learn_s_per_kind": 2.0571813198499966,
+   "old_sentences_unchanged": 1.0
+  }
+ ]
+}
