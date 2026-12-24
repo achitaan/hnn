@@ -233,6 +233,22 @@ class Listener:
             self._stand_ins[word] = alike if alike in self.little else word
         return self._stand_ins[word]
 
+    def _familiar(self, word: str) -> bool:
+        """Whether it often heard the word, or one it is a form of, though it may not know what it means."""
+        return self.word_kinds is not None and any(len(self.word_kinds.uses.get(w, ())) >= self.HEARD for w in (word, re.sub(r"(s|es|d|ed|ing)$", "", word)))
+
+    def sorts_of(self, words: Sequence[str]) -> List[Optional[str]]:
+        sorts = [self.sort_of(w) for w in words]
+        for i, after in enumerate(sorts[1:]):
+            if sorts[i] == "side" and after == "relation":     # "right next to"
+                sorts[i] = None
+        if NEW in sorts:
+            known = [s == NEW and self._familiar(w) for w, s in zip(words, sorts)]
+            if any(s == NEW and not k for s, k in zip(sorts, known)):
+                # Next to a word it never came across, familiar ones are not what has to be explained
+                sorts = [None if k else s for s, k in zip(sorts, known)]
+        return sorts
+
     _MAY_BE: Dict[Optional[str], FrozenSet[str]] = {
         THING: frozenset({THING}), "quality": frozenset({PICKS, SAID, MEANS, DEFINED}), "act": frozenset({ACT, MEANS, DEFINED, LITTLE}),
         "place": frozenset({PICKS, LITTLE, PHRASE}), "relation": frozenset({PICKS, LITTLE, PHRASE}),
@@ -244,22 +260,26 @@ class Listener:
     _NEEDS = {DESCRIBE: (ACT, LITTLE), CONFIRM: (SAID, PICKS), DEFINE: (DEFINED, LITTLE), TELL: (THING, THING), COUNT: (SAID, LITTLE), ALL: (SAID, LITTLE)}
 
     @staticmethod
-    def _may_want(sorts: Sequence[Optional[str]], puzzled: bool, asks: bool = False, it: bool = False) -> FrozenSet[str]:
+    def _may_want(sorts: Sequence[Optional[str]], puzzled: bool, asks: bool = False, it: bool = False, does: bool = False) -> FrozenSet[str]:
         """
         The kinds of sentences these words could make. Without a thing in it nothing is said to have
         left, nothing is explained unless there is a word to explain, or it was just asked about, and a
-        question does not say where things are.
+        question does not say where things are. `does`: something is done to feel, taste or hear it.
         """
         new = NEW in sorts
         thing, quality = new or THING in sorts, new or "quality" in sorts
         qualities = sum(s in ("quality", NEW) for s in sorts)
         meanings = sum(s in ("quality", "act") for s in sorts)
         possible = {
-            ADD: thing, REMOVE: thing, TELL: quality and (thing or it and not asks), EITHER: qualities > 1,
+            ADD: thing and not does and not (asks and new and THING in sorts), REMOVE: (thing or it and not asks) and not does, TELL: quality and (thing or it and not asks), EITHER: qualities > 1,
             REALLY: not {THING, "quality", "act"} & {*sorts}, CONFIRM: quality, COUNT: quality, ALL: quality,
             PUT: thing and "side" in sorts and not asks, DEFINE: meanings > 1 or meanings == 1 and (new or puzzled),
         }
         return frozenset(k for k in KINDS if possible.get(k, True))
+
+    @staticmethod
+    def _does(words: Sequence[str], sorts: Sequence[Optional[str]]) -> bool:
+        return any(s == "act" and w not in ("look", "safe") for w, s in zip(words, sorts))
 
     def _shape(self, words: Sequence[str], sorts: Sequence[Optional[str]]) -> List[str]:
         return [_CLASS.get(s, NEW if s == NEW else w) for w, s in zip(words, sorts)]
@@ -384,7 +404,7 @@ class Listener:
     def practise(self, lesson: Lesson, lr: float) -> int:
         """Work out one sentence, and learn from what was wrong or uncertain. Returns the mistakes."""
         lesson = self._interrupted(lesson)
-        sorts = [self.sort_of(w) for w in lesson.words]
+        sorts = self.sorts_of(lesson.words)
         chance = {LITTLE: self.MISSED, PHRASE: self.MISSED_NAMING, DEFINED: self.EXPLAINED}
         new_thing = lesson.kind == TELL and lesson.words.count("and") == 1
         sorts = [
@@ -426,10 +446,10 @@ class Listener:
         the meaning of some word was just asked for, so that the answer may leave the word out.
         """
         words = [self.heard_as(w) for w in words]
-        sorts = [self.sort_of(w) for w in words]
+        sorts = self.sorts_of(words)
         shape = self._shape(words, sorts)
         short = self._in_short(shape, self._parts(shape, sorts, "?"))
-        kind = self.wants.sort([self._sentence_cues(shape, short)], [self._may_want(sorts, puzzled, words[-1] == "?", "it" in words)])[0][0] or DESCRIBE
+        kind = self.wants.sort([self._sentence_cues(shape, short)], [self._may_want(sorts, puzzled, words[-1] == "?", "it" in words, self._does(words, sorts))])[0][0] or DESCRIBE
         parts = [LITTLE if p == PHRASE else p for p in self._parts(shape, sorts, kind)]
 
         # Some sentences make no sense without a certain part. Where none or several were found, the
@@ -644,6 +664,8 @@ class Conversation:
                 return " ".join(self._add(t) for t in known), kind
             self.newcomer = things[0]
             return self._ask(things[0], words), kind
+        if kind == REMOVE and not things and "it" in words and self.last in self.scene:
+            things = [self.last]
         if kind == REMOVE and things:
             # Others may be named too ("the cat took the apple"); what leaves was here, or at least is known
             answer = self._remove(min(things, key=lambda t: (t not in self.scene, t not in self._nouns)))
@@ -672,6 +694,8 @@ class Conversation:
                 return self._speak("name", thing), kind
         if kind == IDENTIFY and things and not sides and PICKS not in parts and self.question is not None:
             kind = SAME     # nobody asks which one the apple is: it is about the last question again
+        if kind == IDENTIFY and things and not sides and PICKS not in parts:
+            kind = DESCRIBE     # and with no question before it, it is about what the apple is like
         if kind == SAME and self.question is not None:
             question = self.question
         elif kind in (CONFIRM, EITHER) and quality is not None:

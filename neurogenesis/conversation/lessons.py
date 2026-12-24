@@ -80,6 +80,12 @@ LESSONS: Dict[str, Tuple[str, ...]] = {
         "why do people {v} {r} ?", "how did {r} {s} when you had it ?", "show me how to {v} {r} .",
         "what can you say about how {r} {s}s ?",
         "why do we not {v} {r} ?", "why do you not {v} {r} ?", "you could {v} {r} , could you not ?",
+        "help her {v} {r} .", "it is nice to {v} {r} .",
+        "just {v} {r} .", "{v} {r} for me .",
+        "{v} {r} once more .", "oh , to {v} {r} .", "did you ever {v} {r} ?",
+        "have they told you how {r} {s}s ?", "nobody knows how {r} {s}s .", "explain to him how {r} {s}s .",
+        "each time i {v} {r} , what is it like ?", "the girl wants to {v} {r} .", "my friend tries to {v} {r} .",
+        "it is my turn to {v} {r} .",
     ),
     "doing": (
         "i am {ving} {r} .", "i was {ving} {r} .", "she is {ving} {r} .", "he was {ving} {r} .", "now i am {ving} {r} .",
@@ -96,6 +102,14 @@ LESSONS: Dict[str, Tuple[str, ...]] = {
         "my sister asks what {r} is like .", "what do you know about {r} ?", "talk about {r} .", "let us talk about {r} .",
         "i want to talk about {r} .",
         "tell me all you know about {r} .", "what is there to say about {r} ?",
+        "talk to me about {r} .", "i ask you about {r} .", "what about telling me of {r} ?", "tell us of {r} .",
+        "tell me a little about {r} .", "tell me everything about {r} .", "tell him about {r} .", "say what {r} is like .",
+        "what is it that you know of {r} ?", "do you know anything about {r} ?", "what can you tell about {r} ?",
+        "can you tell us about {r} ?", "i want to learn about {r} .", "i want to know what {r} is like .", "how is {r} ?",
+        "how would you tell about {r} ?", "how do you find {r} ?", "what do you think of {r} ?", "what do you say of {r} ?",
+        "speak about {r} .", "give me a word or two about {r} .", "what sort of thing is {r} ?", "what does one know about {r} ?",
+        "so , tell me of {r} .", "tell a story about {r} .", "what is {r} like today ?", "of what kind is {r} ?",
+        "and what is {r} like then ?", "what can one say of {r} ?", "what makes {r} special to you ?",
     ),
     "safe": (
         "is {r} safe ?", "and is {r} safe ?", "do you think {r} is safe ?", "tell me if {r} is safe .", "i want to know if {r} is safe .",
@@ -105,6 +119,9 @@ LESSONS: Dict[str, Tuple[str, ...]] = {
         "is {r} safe to play with ?", "how can i tell if {r} is safe ?", "will {r} be safe for my little sister ?",
         "safe or not , what about {r} ?", "he thinks {r} is safe , is he right ?", "does {r} look safe to you ?",
         "so {r} is safe , right ?", "how safe do you think {r} is ?", "tell me how safe {r} is .",
+        "i hope {r} is safe to have .", "say that {r} is safe .", "is {r} safe for him ?",
+        "can you say that {r} is safe ?", "you say {r} is safe ?", "safe , is {r} that ?",
+        "is it safe to have {r} ?",
     ),
     "confirm": (
         "is {r} {q} ?", "and is {r} {q} ?", "do you think {r} is {q} ?", "tell me if {r} is {q} .", "is {r} very {q} ?",
@@ -120,6 +137,12 @@ LESSONS: Dict[str, Tuple[str, ...]] = {
         "do people find {r} {q} ?", "may i ask if {r} is {q} ?", "and would {r} be {q} too ?", "is {r} always {q} ?",
         "did {r} get {q} ?", "is {r} {q} or not ?", "how sure are you that {r} is {q} ?",
         "i think that {r} is {q} , or is it not ?", "is {r} supposed to be {q} ?", "were you told that {r} is {q} ?",
+        "was {r} {q} before ?", "was {r} always {q} ?", "has {r} been {q} all the time ?",
+        "is {r} {q} all day ?", "shall {r} be {q} ?", "ought {r} to be {q} ?",
+        "did you know {r} is {q} ?", "did you see if {r} is {q} ?", "do you call {r} {q} ?",
+        "is {r} something you call {q} ?", "i say {r} is {q} , is that right ?", "is {r} at all {q} ?",
+        "would you find {r} {q} ?",
+        "is it right or wrong that {r} is {q} ?", "or is {r} {q} ?", "tell me , or is {r} {q} ?",
     ),
     "identify": (
         "which one is {q} ?", "what is {q} ?", "which is the {q} one ?", "what is the {q} one ?", "what is {r} ?", "which one is {r} ?",
@@ -140,6 +163,13 @@ LESSONS: Dict[str, Tuple[str, ...]] = {
         "i see something that is {q} , what could it be ?", "are any of them {q} ?", "does any of them feel {q} ?",
         "what are you calling the {q} one ?", "tell us the name of {r} .", "so which one of them is {q} ?",
         "you know what is {q} , right ?",
+        "of all these things , which one is {q} ?", "which one of them all is {q} ?", "out of them all , find the {q} one .",
+        "if one is {q} , name it .", "whatever is {q} , say what it is .", "tell me the name of whatever is {q} .",
+        "do we have anything here that is {q} ?", "is something here {q} ?", "is there one that is {q} ?",
+        "see if you can find something {q} .", "i need something {q} .", "let me see something {q} .",
+        "show me where the {q} one is .", "how is the {q} one called ?",
+        "is there anything near us that is {q} ?", "is anything we have {q} ?", "does anything here feel {q} ?",
+        "does anything look {q} ?", "which of all of them is {q} ?",
     ),
     "same": (
         "and {r} ?", "what about {r} ?", "and what about {r} ?", "now {r} .", "how about {r} ?", "no , {r} .", "no , i mean {r} .",
@@ -164,6 +194,15 @@ LESSONS: Dict[str, Tuple[str, ...]] = {
         "what about {r} , what do you say ?", "then on to {r} .", "well , {r} then .",
         "good , but {r} ?", "no wait , {r} .", "and next comes {r} .",
         "oh , and what about {r} ?", "so and {r} ?", "now i mean {r} .",
+        "is it so for {r} as well ?", "is that so with {r} too ?", "does {r} do that too ?",
+        "and if i take {r} ?", "and if we take {r} , what then ?", "i ask the same about {r} .",
+        "say the same of {r} .", "the same for {r} please .", "go back to {r} .",
+        "now think of {r} instead .", "let us go to {r} .", "i asked about {r} .",
+        "not this one , {r} .", "and what do you say of {r} ?", "is {r} like that too ?",
+        "now turn to {r} .", "turn to {r} please .", "and is {r} that too ?",
+        "say , {r} ?", "and what if it is {r} ?",
+        "is that also so of {r} ?", "is it also like that with {r} ?", "no , no , my other one , {r} .",
+        "no , {r} , please .", "and also {r} ?",
     ),
     "add": (
         "now there is a {n} too .", "there is also a {n} .", "here is a {n} .", "i put a {n} next to it .", "now i have a {n} .",
@@ -213,6 +252,17 @@ LESSONS: Dict[str, Tuple[str, ...]] = {
         "i will remove the {n} .", "i shall give the {n} away .", "now i hide the {n} .",
         "she will take the {n} home .", "he is going to eat the {n} .", "i will clear the {n} away .",
         "i drop the {n} out of sight .",
+        "it is gone .", "now it is gone .", "it went away .",
+        "it has left .", "it is not here any more .", "i took it away .",
+        "there is no more {n} .", "no more {n} here .", "we have no more {n} .",
+        "the {n} is all gone .", "the {n} is off and away .", "the {n} was here , but not any more .",
+        "the {n} was taken .", "the {n} was given away .", "the {n} is missing .",
+        "the {n} ended up in the river .", "a dog took the {n} away .", "a man came and carried the {n} away .",
+        "she has eaten up the {n} .", "we left the {n} at home .",
+        "the {n} floats away .", "he hid the {n} from us .", "the {n} is hidden now .",
+        "we had to give the {n} back .", "the {n} fell into the water and is gone .", "somebody bought the {n} and took it .",
+        "the dog has eaten the {n} .", "somebody has stolen the {n} .", "someone has taken the {n} .",
+        "someone took the {n} from us .", "the birds have eaten the {n} .", "he has thrown the {n} out .",
     ),
     "tell": (
         "now the {n} is {q} .", "the {n} is {q} now .", "the {n} is {q} .", "look , the {n} is {q} .", "the {n} gets {q} .",
@@ -254,6 +304,15 @@ LESSONS: Dict[str, Tuple[str, ...]] = {
         "if a thing is {m} , its name is {w} .", "if you find something {m} , say {w} .", "whoever says {w} thinks of {m} .",
         "the word {w} is used for {m} .", "the word {w} tells you that it is {m} .", "you hear the word {w} when it is {m} .",
         "with the word {w} they mean {m} .",
+        "you use {w} for things that are {m} .", "{w} is said of things that are {m} .", "{w} stands for something {m} .",
+        "{w} , or {m} if you like .", "{w} , so {m} .",
+        "listen , a word for you , {w} , it means {m} .", "i tell you a new word , {w} , that is {m} .", "now learn a word , {w} , it is {m} .",
+        "with {w} i mean {m} .", "by saying {w} they mean {m} .", "saying {w} is saying {m} .",
+        "{w} tells you a thing is {m} .", "in our house {w} is {m} .", "we all say {w} for {m} .",
+        "{w} is how you say {m} .", "what we call {m} is {w} for them .", "{m} , that is what {w} means .",
+        "things that are {m} are {w} .", "{w} is about things that are {m} .", "{w} names things that are {m} .",
+        "{w} , the other word for {m} .", "{w} is the other way to say {m} .", "{w} , another way to say {m} .",
+        "there are other words for it , {w} is {m} .",
     ),
     "new_thing": (
         "a {w} is {q} and {q2} .", "the {w} is {q} and {q2} .", "this is a {w} , it is {q} and {q2} .", "a {w} is a thing that is {q} and {q2} .",
@@ -555,7 +614,7 @@ def build_lessons(n: int, seed: int, wordings: Mapping[str, Sequence[str]] = LES
 
     out: List[Lesson] = []
     groups = [k for k in wordings if k != "doing"]
-    groups += [g for g in ("same", "remove", "remove", "confirm") if g in wordings]     # these take the most practice
+    groups += [g for g in ("same", "same", "remove", "remove", "confirm") if g in wordings]     # these take the most practice
     # Few of these are enough, and many would make every unknown word pass for something one does
     groups = [*groups * 3, "doing", "doing"] if "doing" in wordings else groups
     for i in range(n):

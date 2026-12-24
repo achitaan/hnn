@@ -222,6 +222,8 @@ def test_being_told_that_something_is_not_so(talk):
     assert talk.say("is the coffee hot ?").text == "yes , the coffee is hot ."
     assert talk.say("the apple is not red .").text == "okay , the apple is not red ."
     assert talk.say("is the apple red ?").text == "no , the apple is not red ."
+
+
 def test_nights_keep_what_earlier_days_taught(trained):
     model = copy.deepcopy(trained)
     days = [build_lessons(120, i, {g: LESSONS[g]}, {"name": REFERENCES["name"]}) for i, g in enumerate(("describe", "remove", "tell", "add"))]
@@ -235,7 +237,8 @@ def test_nights_keep_what_earlier_days_taught(trained):
         kept[nights] = understood(ear, days[0])
         assert len(ear.memories) == ear.ROOM and ear.heard == 480   # dreams are not new memories
         assert ear.wants.net.verify_dales_law() and ear.plays.net.verify_dales_law()
-    assert kept[True] > 0.8 and kept[True] > kept[False] + 0.3
+    # The sleepless one loses less than it used to: touching a thing can no longer pass for its arrival
+    assert kept[True] > 0.8 and kept[True] > kept[False] + 0.2
 
 
 def test_memories_for_the_night_survive_saving(talk, tmp_path):
@@ -341,3 +344,17 @@ def test_it_is_what_was_just_mentioned(talk):
     assert talk.say("is it hot ?").text == "no , the apple is cold ."
     talk.say("the coffee is gone .")
     assert talk.say("was it hot ?").text == "yes , the coffee is hot ."
+
+
+def test_mentioning_describing_and_leaving_are_told_apart(talk):
+    talk.say("i see a apple and a bell .")
+    assert talk.say("let us talk about the apple .").text.startswith("it is the apple , it looks")
+    assert talk.say("i carry the bell .").text == "i see the bell ."
+    assert talk.scene == ["apple", "bell"]
+    assert talk.say("where is the bell ? it is gone .").text.endswith("okay , the bell is gone .")
+    assert talk.scene == ["apple"]
+
+
+def test_familiar_words_are_not_what_gets_explained(talk):
+    talk.say("i see a apple and a snow .")
+    assert talk.say("let me teach you a word , blicky , it means cold .").text == "okay , blicky means cold ."
