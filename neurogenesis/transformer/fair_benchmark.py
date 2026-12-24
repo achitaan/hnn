@@ -208,7 +208,12 @@ def describe_untold(model: SpikingCorticalTransformer, seed: int, folds: int = 4
     for fold in range(folds):
         withheld = {combos[int(i)] for i in order[fold::folds]}
         told = [ep for ep in episodes if (ep.target_noun, ep.action_mode) not in withheld]
-        learner = SpikingCorticalTransformer(sensory_brain=copy.deepcopy(model.sensory_brain), seed=seed)
+        learner = SpikingCorticalTransformer(
+            sensory_brain=copy.deepcopy(model.sensory_brain), seed=seed,
+            learned_attention=model.learned_attention,
+        )
+        for name in model._word_groups:  # keep what the brain learned from pointing
+            learner.cortex.syn_weight[learner.cortex.groups[name].slice] = model.cortex.syn_weight[model.cortex.groups[name].slice]
         hear_episodes(learner, told)
         learner.consolidate_sleep(told, n_replay=36)
         parts.append(ask(learner, [q for q in questions if (q.target_noun, q.action_mode) in withheld]))
@@ -216,10 +221,11 @@ def describe_untold(model: SpikingCorticalTransformer, seed: int, folds: int = 4
     return {"n": n, **{k: sum(p[k] * p["n"] for p in parts) / n for k in parts[0] if k != "n"}}
 
 
-def run_seed(seed: int, size: int = 1) -> Dict[str, Any]:
+def run_seed(seed: int, size: int = 1, learned_attention: bool = False) -> Dict[str, Any]:
     with tempfile.TemporaryDirectory() as tmp:
         model = pretrain_neurogenesis_gpt(
-            checkpoint_dir=tmp, seed=seed, size=size, reuse_sensory_checkpoint=False, verbose=False
+            checkpoint_dir=tmp, seed=seed, size=size, learned_attention=learned_attention,
+            reuse_sensory_checkpoint=False, verbose=False
         )["model"]
     return {"seed": seed, **evaluate_forgetting(model, seed), "old_untold": describe_untold(model, seed)}
 
@@ -244,15 +250,16 @@ def summarize(rows: Sequence[Dict[str, Any]]) -> Dict[str, Dict[str, Dict[str, f
 
 
 def run_fair_benchmark(
-    seeds: Sequence[int] = DEV_SEEDS, size: int = 1, workers: Optional[int] = None
+    seeds: Sequence[int] = DEV_SEEDS, size: int = 1, workers: Optional[int] = None,
+    learned_attention: bool = False,
 ) -> Dict[str, Any]:
     n_workers = workers or min(len(seeds), os.cpu_count() or 1)
     if n_workers > 1:
         with ProcessPoolExecutor(n_workers) as pool:
-            rows = list(pool.map(run_seed, seeds, [size] * len(seeds)))
+            rows = list(pool.map(run_seed, seeds, [size] * len(seeds), [learned_attention] * len(seeds)))
     else:
-        rows = [run_seed(s, size) for s in seeds]
-    return {"seeds": list(seeds), "size": size, "summary": summarize(rows), "per_seed": rows}
+        rows = [run_seed(s, size, learned_attention) for s in seeds]
+    return {"seeds": list(seeds), "size": size, "learned_attention": learned_attention, "summary": summarize(rows), "per_seed": rows}
 
 
 def main(argv: Optional[List[str]] = None) -> int:
@@ -260,11 +267,12 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--final", action="store_true", help="report on the reserved final seeds")
     ap.add_argument("--seeds", type=int, nargs="+")
     ap.add_argument("--size", type=int, default=1, help="how many times larger the sensory brain is")
+    ap.add_argument("--learned-attention", action="store_true")
     ap.add_argument("--workers", type=int)
     ap.add_argument("--out", type=Path)
     args = ap.parse_args(argv)
     seeds = args.seeds or (FINAL_SEEDS if args.final else DEV_SEEDS)
-    report = run_fair_benchmark(seeds, args.size, args.workers)
+    report = run_fair_benchmark(seeds, args.size, args.workers, args.learned_attention)
     print(f"Brains trained from scratch: {len(seeds)} (seeds {list(seeds)}, size {args.size})")
     for section, metrics in report["summary"].items():
         line = "  ".join(f"{m} {100*s['mean']:.1f}±{100*s['std']:.1f}" for m, s in metrics.items())
