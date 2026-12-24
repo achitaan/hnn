@@ -105,7 +105,7 @@ class Consequences:
     def _build(self, room: int) -> None:
         """A network with room for so many kinds of event."""
         self.room, seed = room, self.seed
-        self.sensed = np.zeros((room, N_FELT), bool)      # which sensations it ever felt before and after an event
+        self.sensed = np.ones((room, N_FELT), bool)       # which sensations it ever felt before and after an event
         n_feel = N_FELT * self.TUNED
         net = EventDrivenSpikingNetwork(seed=seed + 7100)
         quick = dict(tau_m=2.0, theta_adapt_inc=0.0, tau_ref=1.0, heterogeneity=0.0, v_reset=0.0)
@@ -147,6 +147,7 @@ class Consequences:
             if free >= self.room:
                 self._make_room()
             self.events[event] = free
+            self.sensed[free] = False
         return self.events[event]
 
     # -- spikes ----------------------------------------------------------------------------

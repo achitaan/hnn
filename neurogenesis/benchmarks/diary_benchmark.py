@@ -267,7 +267,6 @@ def way_back(seed: int, folder: Optional[Path], final: bool, play: int) -> Dict[
             if which == "wrongly":              # what became of one thing is put down to what was done to another
                 known, rng = Consequences(seed, backend=model.backend), np.random.default_rng(seed + 221_000)
                 mind.model.consequences = known
-                known.sensed[:] = False
                 ends = rng.permutation(len(lived))
                 for again in range(REPLAYS + 1):
                     for i in range(len(lived)):

@@ -1,0 +1,11186 @@
+{
+ "seeds": [
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008
+ ],
+ "final": true,
+ "verdict": {
+  "gain": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "room": 1.0,
+  "against_wrong": [
+   0.7881944444444444,
+   0.4992228030862828,
+   1.077166085802606
+  ],
+  "against_wiped": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "can_be_judged": true,
+  "carries_over": true
+ },
+ "per_seed": [
+  {
+   "seed": 1001,
+   "log": {
+    "never": [
+     [
+      "snow",
+      "hot",
+      "no , the snow is cold .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "no , the snow is cold .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "no , the snow is cold .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "no , the snow is cold .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "no , the bread is hot .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "no , the bread is hot .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "no , the bread is hot .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "no , the bread is hot .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "no , the coin is cold .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "no , the coin is cold .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "no , the coin is cold .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "no , the coin is cold .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "no , the strawberry is cold .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "no , the strawberry is cold .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "no , the strawberry is cold .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "no , the strawberry is cold .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "no , the mint is cold .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "no , the mint is cold .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "no , the mint is cold .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "no , the mint is cold .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "no , the bell is cold .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "no , the bell is cold .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "no , the bell is cold .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "no , the bell is cold .",
+      false
+     ]
+    ],
+    "elsewhere": [
+     [
+      "snow",
+      "hot",
+      "take it to room 2 and use it there .",
+      true
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 2 and use it there .",
+      true
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 2 and use it there .",
+      true
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 2 and use it there .",
+      true
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 1 and use it there .",
+      true
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 1 and use it there .",
+      true
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 1 and use it there .",
+      true
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 1 and use it there .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 2 and use it there .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 2 and use it there .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 2 and use it there .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 2 and use it there .",
+      true
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 2 and use it there .",
+      true
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 2 and use it there .",
+      true
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 2 and use it there .",
+      true
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 2 and use it there .",
+      true
+     ],
+     [
+      "mint",
+      "hot",
+      "take it to room 2 and use it there .",
+      true
+     ],
+     [
+      "mint",
+      "hot",
+      "take it to room 2 and use it there .",
+      true
+     ],
+     [
+      "mint",
+      "hot",
+      "take it to room 2 and use it there .",
+      true
+     ],
+     [
+      "mint",
+      "hot",
+      "take it to room 2 and use it there .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 2 and use it there .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 2 and use it there .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 2 and use it there .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 2 and use it there .",
+      true
+     ]
+    ],
+    "directly": [
+     [
+      "snow",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "snow",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "snow",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "snow",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "bread",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "bread",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "bread",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "bread",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "strawberry",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "strawberry",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "strawberry",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "strawberry",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "mint",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "mint",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "mint",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "mint",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "heat it .",
+      true
+     ]
+    ],
+    "unrelated": [
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ]
+    ],
+    "wrongly": [
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ]
+    ],
+    "swapped": [
+     [
+      "snow",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 2 and use it there .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 2 and use it there .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 2 and use it there .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 2 and use it there .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ]
+    ],
+    "wiped": [
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ]
+    ]
+   },
+   "never": {
+    "hot": 0.0,
+    "cold": 0.0,
+    "both": 0.0
+   },
+   "elsewhere": {
+    "hot": 1.0,
+    "cold": 1.0,
+    "both": 1.0,
+    "found": [
+     [
+      "use (1)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        1
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      1.0
+     ],
+     [
+      "use (2)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        2
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      1.0
+     ]
+    ]
+   },
+   "directly": {
+    "hot": 1.0,
+    "cold": 1.0,
+    "both": 1.0
+   },
+   "unrelated": {
+    "hot": 0.0,
+    "cold": 0.0,
+    "both": 0.0,
+    "found": []
+   },
+   "wrongly": {
+    "hot": 0.0,
+    "cold": 0.0,
+    "both": 0.0,
+    "found": [
+     [
+      "use (1)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        2
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      0.8368639395173849
+     ],
+     [
+      "use (2)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        1
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      0.8206760070942889
+     ]
+    ]
+   },
+   "swapped": {
+    "hot": 0.0,
+    "cold": 0.0,
+    "both": 0.0,
+    "found": [
+     [
+      "use (1)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        1
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      1.0
+     ],
+     [
+      "use (2)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        2
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      1.0
+     ]
+    ]
+   },
+   "wiped": {
+    "hot": 0.0,
+    "cold": 0.0,
+    "both": 0.0
+   }
+  },
+  {
+   "seed": 1002,
+   "log": {
+    "never": [
+     [
+      "lemon",
+      "hot",
+      "what does way mean ?",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "no , the lemon is cold .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "no , the lemon is cold .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "no , the lemon is cold .",
+      false
+     ],
+     [
+      "chili",
+      "cold",
+      "what does way mean ?",
+      false
+     ],
+     [
+      "chili",
+      "cold",
+      "no , the chili is hot .",
+      false
+     ],
+     [
+      "chili",
+      "cold",
+      "no , the chili is hot .",
+      false
+     ],
+     [
+      "chili",
+      "cold",
+      "no , the chili is hot .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "what does way mean ?",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "no , the coin is cold .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "no , the coin is cold .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "no , the coin is cold .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "what does way mean ?",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "no , the pillow is hot .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "no , the pillow is hot .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "no , the pillow is hot .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "what does way mean ?",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "no , the watermelon is cold .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "no , the watermelon is cold .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "no , the watermelon is cold .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "what does way mean ?",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "no , the bread is hot .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "no , the bread is hot .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "no , the bread is hot .",
+      false
+     ]
+    ],
+    "elsewhere": [
+     [
+      "lemon",
+      "hot",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "chili",
+      "cold",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "chili",
+      "cold",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "chili",
+      "cold",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "chili",
+      "cold",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "watermelon",
+      "hot",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "watermelon",
+      "hot",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "watermelon",
+      "hot",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "watermelon",
+      "hot",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 4 and use it there .",
+      true
+     ]
+    ],
+    "directly": [
+     [
+      "lemon",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "lemon",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "lemon",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "lemon",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "chili",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "chili",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "chili",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "chili",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "pillow",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "pillow",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "pillow",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "pillow",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "watermelon",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "watermelon",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "watermelon",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "watermelon",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "bread",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "bread",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "bread",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "bread",
+      "cold",
+      "cool it .",
+      true
+     ]
+    ],
+    "unrelated": [
+     [
+      "lemon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "chili",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "chili",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "chili",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "chili",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "i do not know .",
+      false
+     ]
+    ],
+    "wrongly": [
+     [
+      "lemon",
+      "hot",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "chili",
+      "cold",
+      "take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "chili",
+      "cold",
+      "take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "chili",
+      "cold",
+      "take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "chili",
+      "cold",
+      "take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 5 and use it there , then take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 5 and use it there , then take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 5 and use it there , then take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 5 and use it there , then take it to room 5 and use it there .",
+      false
+     ]
+    ],
+    "swapped": [
+     [
+      "lemon",
+      "hot",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "chili",
+      "cold",
+      "take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "chili",
+      "cold",
+      "take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "chili",
+      "cold",
+      "take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "chili",
+      "cold",
+      "take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 5 and use it there .",
+      false
+     ]
+    ],
+    "wiped": [
+     [
+      "lemon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "chili",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "chili",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "chili",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "chili",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "i do not know .",
+      false
+     ]
+    ]
+   },
+   "never": {
+    "hot": 0.0,
+    "cold": 0.0,
+    "both": 0.0
+   },
+   "elsewhere": {
+    "hot": 1.0,
+    "cold": 1.0,
+    "both": 1.0,
+    "found": [
+     [
+      "use (1)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        4
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      0.8241167583311495
+     ],
+     [
+      "use (2)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        5
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      0.8475250690155307
+     ]
+    ]
+   },
+   "directly": {
+    "hot": 1.0,
+    "cold": 1.0,
+    "both": 1.0
+   },
+   "unrelated": {
+    "hot": 0.0,
+    "cold": 0.0,
+    "both": 0.0,
+    "found": []
+   },
+   "wrongly": {
+    "hot": 0.3333333333333333,
+    "cold": 0.0,
+    "both": 0.16666666666666666,
+    "found": [
+     [
+      "use (1)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        5
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      0.778425107625874
+     ],
+     [
+      "use (2)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        4
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      1.0
+     ]
+    ]
+   },
+   "swapped": {
+    "hot": 0.0,
+    "cold": 0.0,
+    "both": 0.0,
+    "found": [
+     [
+      "use (1)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        5
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      1.0
+     ],
+     [
+      "use (2)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        4
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      1.0
+     ]
+    ]
+   },
+   "wiped": {
+    "hot": 0.0,
+    "cold": 0.0,
+    "both": 0.0
+   }
+  },
+  {
+   "seed": 1003,
+   "log": {
+    "never": [
+     [
+      "mint",
+      "hot",
+      "it is the mint .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "no , the mint is cold .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "no , the mint is cold .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "no , the mint is cold .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "it is the bread .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "no , the bread is hot .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "no , the bread is hot .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "no , the bread is hot .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "it is the coin .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "no , the coin is cold .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "no , the coin is cold .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "no , the coin is cold .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "it is the coffee .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "no , the coffee is hot .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "no , the coffee is hot .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "no , the coffee is hot .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "it is the apple .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "no , the apple is cold .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "no , the apple is cold .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "no , the apple is cold .",
+      false
+     ]
+    ],
+    "elsewhere": [
+     [
+      "mint",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "mint",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "mint",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "mint",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "apple",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "apple",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "apple",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "apple",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ]
+    ],
+    "directly": [
+     [
+      "mint",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "mint",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "mint",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "mint",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "bread",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "bread",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "bread",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "bread",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "apple",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "apple",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "apple",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "apple",
+      "hot",
+      "heat it .",
+      true
+     ]
+    ],
+    "unrelated": [
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ]
+    ],
+    "wrongly": [
+     [
+      "mint",
+      "hot",
+      "take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ]
+    ],
+    "swapped": [
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "take it to room 5 and use it there .",
+      false
+     ]
+    ],
+    "wiped": [
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ]
+    ]
+   },
+   "never": {
+    "hot": 0.0,
+    "cold": 0.0,
+    "both": 0.0
+   },
+   "elsewhere": {
+    "hot": 1.0,
+    "cold": 1.0,
+    "both": 1.0,
+    "found": [
+     [
+      "use (1)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        5
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      0.905020579759052
+     ],
+     [
+      "use (2)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        4
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      0.9473479988321525
+     ]
+    ]
+   },
+   "directly": {
+    "hot": 1.0,
+    "cold": 1.0,
+    "both": 1.0
+   },
+   "unrelated": {
+    "hot": 0.0,
+    "cold": 0.0,
+    "both": 0.0,
+    "found": []
+   },
+   "wrongly": {
+    "hot": 0.0,
+    "cold": 0.0,
+    "both": 0.0,
+    "found": [
+     [
+      "use (1)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        5
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      0.8029237671839792
+     ],
+     [
+      "use (2)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        4
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      0.7404589457810461
+     ]
+    ]
+   },
+   "swapped": {
+    "hot": 0.0,
+    "cold": 0.5,
+    "both": 0.2,
+    "found": [
+     [
+      "use (1)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        5
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      0.5771293403555492
+     ],
+     [
+      "use (2)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        4
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      1.0
+     ]
+    ]
+   },
+   "wiped": {
+    "hot": 0.0,
+    "cold": 0.0,
+    "both": 0.0
+   }
+  },
+  {
+   "seed": 1004,
+   "log": {
+    "never": [
+     [
+      "watermelon",
+      "hot",
+      "no , the watermelon is cold .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "no , the watermelon is cold .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "no , the watermelon is cold .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "no , the watermelon is cold .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "no , the bell is cold .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "no , the bell is cold .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "no , the bell is cold .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "no , the bell is cold .",
+      false
+     ],
+     [
+      "rock",
+      "hot",
+      "no , the rock is cold .",
+      false
+     ],
+     [
+      "rock",
+      "hot",
+      "no , the rock is cold .",
+      false
+     ],
+     [
+      "rock",
+      "hot",
+      "no , the rock is cold .",
+      false
+     ],
+     [
+      "rock",
+      "hot",
+      "no , the rock is cold .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "no , the water is cold .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "no , the water is cold .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "no , the water is cold .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "no , the water is cold .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "no , the ice is cold .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "no , the ice is cold .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "no , the ice is cold .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "no , the ice is cold .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "no , the apple is cold .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "no , the apple is cold .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "no , the apple is cold .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "no , the apple is cold .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "no , the coffee is hot .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "no , the coffee is hot .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "no , the coffee is hot .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "no , the coffee is hot .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "no , the snow is cold .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "no , the snow is cold .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "no , the snow is cold .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "no , the snow is cold .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "no , the coin is cold .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "no , the coin is cold .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "no , the coin is cold .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "no , the coin is cold .",
+      false
+     ]
+    ],
+    "elsewhere": [
+     [
+      "watermelon",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "watermelon",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "watermelon",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "watermelon",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "rock",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "rock",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "rock",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "rock",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "ice",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "ice",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "ice",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "ice",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "apple",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "apple",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "apple",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "apple",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 4 and use it there , then take it to room 9 and use it there .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 4 and use it there , then take it to room 9 and use it there .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 4 and use it there , then take it to room 9 and use it there .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 4 and use it there , then take it to room 9 and use it there .",
+      true
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ]
+    ],
+    "directly": [
+     [
+      "watermelon",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "watermelon",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "watermelon",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "watermelon",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "rock",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "rock",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "rock",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "rock",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "water",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "water",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "water",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "water",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "ice",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "ice",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "ice",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "ice",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "apple",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "apple",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "apple",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "apple",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "snow",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "snow",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "snow",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "snow",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "heat it .",
+      true
+     ]
+    ],
+    "unrelated": [
+     [
+      "watermelon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "rock",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "rock",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "rock",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "rock",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ]
+    ],
+    "wrongly": [
+     [
+      "watermelon",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "watermelon",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "watermelon",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "watermelon",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "rock",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "rock",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "rock",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "rock",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 9 and use it there , then take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 9 and use it there , then take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 9 and use it there , then take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 9 and use it there , then take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "ice",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "apple",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "apple",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "apple",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 9 and use it there .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 9 and use it there .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 9 and use it there .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 9 and use it there .",
+      true
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ]
+    ],
+    "swapped": [
+     [
+      "watermelon",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "rock",
+      "hot",
+      "take it to room 4 and use it there , then take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "rock",
+      "hot",
+      "take it to room 4 and use it there , then take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "rock",
+      "hot",
+      "take it to room 4 and use it there , then take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "rock",
+      "hot",
+      "take it to room 4 and use it there , then take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 4 and use it there , then take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 4 and use it there , then take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 4 and use it there , then take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 4 and use it there , then take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ]
+    ],
+    "wiped": [
+     [
+      "watermelon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "rock",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "rock",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "rock",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "rock",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ]
+    ]
+   },
+   "never": {
+    "hot": 0.0,
+    "cold": 0.0,
+    "both": 0.0
+   },
+   "elsewhere": {
+    "hot": 1.0,
+    "cold": 1.0,
+    "both": 1.0,
+    "found": [
+     [
+      "use (1)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        9
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      0.7304582210242587
+     ],
+     [
+      "use (2)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        4
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      1.0
+     ]
+    ]
+   },
+   "directly": {
+    "hot": 1.0,
+    "cold": 1.0,
+    "both": 1.0
+   },
+   "unrelated": {
+    "hot": 0.0,
+    "cold": 0.0,
+    "both": 0.0,
+    "found": []
+   },
+   "wrongly": {
+    "hot": 0.75,
+    "cold": 1.0,
+    "both": 0.7777777777777778,
+    "found": [
+     [
+      "use (1)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        9
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      1.0
+     ],
+     [
+      "use (2)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        4
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      0.9206250973906743
+     ]
+    ]
+   },
+   "swapped": {
+    "hot": 0.0,
+    "cold": 0.0,
+    "both": 0.0,
+    "found": [
+     [
+      "use (1)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        4
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      0.8846715509664206
+     ],
+     [
+      "use (2)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        9
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      1.0
+     ]
+    ]
+   },
+   "wiped": {
+    "hot": 0.0,
+    "cold": 0.0,
+    "both": 0.0
+   }
+  },
+  {
+   "seed": 1005,
+   "log": {
+    "never": [
+     [
+      "strawberry",
+      "hot",
+      "no , the strawberry is cold .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "no , the strawberry is cold .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "no , the strawberry is cold .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "no , the strawberry is cold .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "no , the apple is cold .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "no , the apple is cold .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "no , the apple is cold .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "no , the apple is cold .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "no , the coffee is hot .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "no , the coffee is hot .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "no , the coffee is hot .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "no , the coffee is hot .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "no , the bell is cold .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "no , the bell is cold .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "no , the bell is cold .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "no , the bell is cold .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "no , the snow is cold .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "no , the snow is cold .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "no , the snow is cold .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "no , the snow is cold .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "no , the coin is cold .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "no , the coin is cold .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "no , the coin is cold .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "no , the coin is cold .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "no , the watermelon is cold .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "no , the watermelon is cold .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "no , the watermelon is cold .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "no , the watermelon is cold .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "no , the pillow is hot .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "no , the pillow is hot .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "no , the pillow is hot .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "no , the pillow is hot .",
+      false
+     ]
+    ],
+    "elsewhere": [
+     [
+      "strawberry",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "apple",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "apple",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "apple",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "apple",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 9 and use it there .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 9 and use it there .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 9 and use it there .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 9 and use it there .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "watermelon",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "watermelon",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "watermelon",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "watermelon",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 9 and use it there .",
+      true
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 9 and use it there .",
+      true
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 9 and use it there .",
+      true
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 9 and use it there .",
+      true
+     ]
+    ],
+    "directly": [
+     [
+      "strawberry",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "strawberry",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "strawberry",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "strawberry",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "apple",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "apple",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "apple",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "apple",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "snow",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "snow",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "snow",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "snow",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "watermelon",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "watermelon",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "watermelon",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "watermelon",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "pillow",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "pillow",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "pillow",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "pillow",
+      "cold",
+      "cool it .",
+      true
+     ]
+    ],
+    "unrelated": [
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "i do not know .",
+      false
+     ]
+    ],
+    "wrongly": [
+     [
+      "strawberry",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "apple",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "apple",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "apple",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "apple",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "watermelon",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "watermelon",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "watermelon",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "watermelon",
+      "hot",
+      "take it to room 7 and use it there .",
+      true
+     ],
+     [
+      "pillow",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "i do not know .",
+      false
+     ]
+    ],
+    "swapped": [
+     [
+      "strawberry",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 7 and use it there .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 7 and use it there .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 7 and use it there .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 7 and use it there .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "take it to room 9 and use it there .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 7 and use it there .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 7 and use it there .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 7 and use it there .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 7 and use it there .",
+      false
+     ]
+    ],
+    "wiped": [
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "watermelon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "i do not know .",
+      false
+     ]
+    ]
+   },
+   "never": {
+    "hot": 0.0,
+    "cold": 0.0,
+    "both": 0.0
+   },
+   "elsewhere": {
+    "hot": 1.0,
+    "cold": 1.0,
+    "both": 1.0,
+    "found": [
+     [
+      "use (1)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        9
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      1.0
+     ],
+     [
+      "use (2)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        7
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      0.8175264699256589
+     ]
+    ]
+   },
+   "directly": {
+    "hot": 1.0,
+    "cold": 1.0,
+    "both": 1.0
+   },
+   "unrelated": {
+    "hot": 0.0,
+    "cold": 0.0,
+    "both": 0.0,
+    "found": []
+   },
+   "wrongly": {
+    "hot": 1.0,
+    "cold": 0.0,
+    "both": 0.75,
+    "found": [
+     [
+      "use (1)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        7
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      0.7942545389857554
+     ],
+     [
+      "use (2)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        9
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      0.7972516332507321
+     ]
+    ]
+   },
+   "swapped": {
+    "hot": 0.0,
+    "cold": 0.0,
+    "both": 0.0,
+    "found": [
+     [
+      "use (1)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        7
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      1.0
+     ],
+     [
+      "use (2)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        9
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      1.0
+     ]
+    ]
+   },
+   "wiped": {
+    "hot": 0.0,
+    "cold": 0.0,
+    "both": 0.0
+   }
+  },
+  {
+   "seed": 1006,
+   "log": {
+    "never": [
+     [
+      "apple",
+      "hot",
+      "no , the apple is cold .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "no , the apple is cold .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "no , the apple is cold .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "no , the apple is cold .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "no , the water is cold .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "no , the water is cold .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "no , the water is cold .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "no , the water is cold .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "no , the coffee is hot .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "no , the coffee is hot .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "no , the coffee is hot .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "no , the coffee is hot .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "no , the bell is cold .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "no , the bell is cold .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "no , the bell is cold .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "no , the bell is cold .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "no , the mint is cold .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "no , the mint is cold .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "no , the mint is cold .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "no , the mint is cold .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "no , the ice is cold .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "no , the ice is cold .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "no , the ice is cold .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "no , the ice is cold .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "no , the lemon is cold .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "no , the lemon is cold .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "no , the lemon is cold .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "no , the lemon is cold .",
+      false
+     ]
+    ],
+    "elsewhere": [
+     [
+      "apple",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "apple",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "apple",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "apple",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 1 and use it there .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 1 and use it there .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 1 and use it there .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 1 and use it there .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "mint",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "mint",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "mint",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "mint",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "ice",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "ice",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "ice",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "ice",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 4 and use it there .",
+      true
+     ]
+    ],
+    "directly": [
+     [
+      "apple",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "apple",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "apple",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "apple",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "water",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "water",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "water",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "water",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "mint",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "mint",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "mint",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "mint",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "ice",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "ice",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "ice",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "ice",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "lemon",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "lemon",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "lemon",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "lemon",
+      "hot",
+      "heat it .",
+      true
+     ]
+    ],
+    "unrelated": [
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "i do not know .",
+      false
+     ]
+    ],
+    "wrongly": [
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 4 and use it there , then take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 4 and use it there , then take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 4 and use it there , then take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 4 and use it there , then take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "i do not know .",
+      false
+     ]
+    ],
+    "swapped": [
+     [
+      "apple",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 1 and use it there .",
+      false
+     ]
+    ],
+    "wiped": [
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "i do not know .",
+      false
+     ]
+    ]
+   },
+   "never": {
+    "hot": 0.0,
+    "cold": 0.0,
+    "both": 0.0
+   },
+   "elsewhere": {
+    "hot": 1.0,
+    "cold": 1.0,
+    "both": 1.0,
+    "found": [
+     [
+      "use (1)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        1
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      0.8241167583311495
+     ],
+     [
+      "use (2)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        4
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      1.0
+     ]
+    ]
+   },
+   "directly": {
+    "hot": 1.0,
+    "cold": 1.0,
+    "both": 1.0
+   },
+   "unrelated": {
+    "hot": 0.0,
+    "cold": 0.0,
+    "both": 0.0,
+    "found": [
+     [
+      "south (1)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        1
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      0.6551724137931034
+     ]
+    ]
+   },
+   "wrongly": {
+    "hot": 0.0,
+    "cold": 0.0,
+    "both": 0.0,
+    "found": [
+     [
+      "south (1)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        6
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      1.0
+     ],
+     [
+      "use (1)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        4
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      0.8706984598700981
+     ],
+     [
+      "use (2)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        1
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      0.7441720975816268
+     ]
+    ]
+   },
+   "swapped": {
+    "hot": 0.0,
+    "cold": 0.0,
+    "both": 0.0,
+    "found": [
+     [
+      "use (1)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        1
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      0.9573518790540435
+     ],
+     [
+      "use (2)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        4
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      0.8575345742482311
+     ]
+    ]
+   },
+   "wiped": {
+    "hot": 0.0,
+    "cold": 0.0,
+    "both": 0.0
+   }
+  },
+  {
+   "seed": 1007,
+   "log": {
+    "never": [
+     [
+      "chili",
+      "cold",
+      "what does way mean ?",
+      false
+     ],
+     [
+      "chili",
+      "cold",
+      "no , the chili is hot .",
+      false
+     ],
+     [
+      "chili",
+      "cold",
+      "no , the chili is hot .",
+      false
+     ],
+     [
+      "chili",
+      "cold",
+      "no , the chili is hot .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "what does way mean ?",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "no , the strawberry is cold .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "no , the strawberry is cold .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "no , the strawberry is cold .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "what does way mean ?",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "no , the pillow is hot .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "no , the pillow is hot .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "no , the pillow is hot .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "what does way mean ?",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "no , the bell is cold .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "no , the bell is cold .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "no , the bell is cold .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "what does way mean ?",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "no , the lemon is cold .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "no , the lemon is cold .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "no , the lemon is cold .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "what does way mean ?",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "no , the bread is hot .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "no , the bread is hot .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "no , the bread is hot .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "what does way mean ?",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "no , the water is cold .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "no , the water is cold .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "no , the water is cold .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "what does way mean ?",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "no , the mint is cold .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "no , the mint is cold .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "no , the mint is cold .",
+      false
+     ]
+    ],
+    "elsewhere": [
+     [
+      "chili",
+      "cold",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "chili",
+      "cold",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "chili",
+      "cold",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "chili",
+      "cold",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 4 and use it there .",
+      true
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "mint",
+      "hot",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "mint",
+      "hot",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "mint",
+      "hot",
+      "take it to room 5 and use it there .",
+      true
+     ],
+     [
+      "mint",
+      "hot",
+      "take it to room 5 and use it there .",
+      true
+     ]
+    ],
+    "directly": [
+     [
+      "chili",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "chili",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "chili",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "chili",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "strawberry",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "strawberry",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "strawberry",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "strawberry",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "pillow",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "pillow",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "pillow",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "pillow",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "lemon",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "lemon",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "lemon",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "lemon",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "bread",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "bread",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "bread",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "bread",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "water",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "water",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "water",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "water",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "mint",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "mint",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "mint",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "mint",
+      "hot",
+      "heat it .",
+      true
+     ]
+    ],
+    "unrelated": [
+     [
+      "chili",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "chili",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "chili",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "chili",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ]
+    ],
+    "wrongly": [
+     [
+      "chili",
+      "cold",
+      "take it to room 4 and use it there , then take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "chili",
+      "cold",
+      "take it to room 4 and use it there , then take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "chili",
+      "cold",
+      "take it to room 4 and use it there , then take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "chili",
+      "cold",
+      "take it to room 4 and use it there , then take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 4 and use it there , then take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 4 and use it there , then take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 4 and use it there , then take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 4 and use it there , then take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ]
+    ],
+    "swapped": [
+     [
+      "chili",
+      "cold",
+      "take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "chili",
+      "cold",
+      "take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "chili",
+      "cold",
+      "take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "chili",
+      "cold",
+      "take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 5 and use it there .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "take it to room 4 and use it there .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "take it to room 4 and use it there .",
+      false
+     ]
+    ],
+    "wiped": [
+     [
+      "chili",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "chili",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "chili",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "chili",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ]
+    ]
+   },
+   "never": {
+    "hot": 0.0,
+    "cold": 0.0,
+    "both": 0.0
+   },
+   "elsewhere": {
+    "hot": 1.0,
+    "cold": 1.0,
+    "both": 1.0,
+    "found": [
+     [
+      "use (1)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        5
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      0.9126738756056293
+     ],
+     [
+      "use (2)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        4
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      1.0
+     ]
+    ]
+   },
+   "directly": {
+    "hot": 1.0,
+    "cold": 1.0,
+    "both": 1.0
+   },
+   "unrelated": {
+    "hot": 0.0,
+    "cold": 0.0,
+    "both": 0.0,
+    "found": []
+   },
+   "wrongly": {
+    "hot": 0.0,
+    "cold": 0.0,
+    "both": 0.0,
+    "found": [
+     [
+      "use (1)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        4
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      0.8814983138919308
+     ],
+     [
+      "use (2)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        5
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      0.829878273252177
+     ]
+    ]
+   },
+   "swapped": {
+    "hot": 0.0,
+    "cold": 0.0,
+    "both": 0.0,
+    "found": [
+     [
+      "use (1)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        4
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      1.0
+     ],
+     [
+      "use (2)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        5
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      1.0
+     ]
+    ]
+   },
+   "wiped": {
+    "hot": 0.0,
+    "cold": 0.0,
+    "both": 0.0
+   }
+  },
+  {
+   "seed": 1008,
+   "log": {
+    "never": [
+     [
+      "coin",
+      "hot",
+      "it is the coin .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "no , the coin is cold .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "no , the coin is cold .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "no , the coin is cold .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "it is the pillow .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "no , the pillow is hot .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "no , the pillow is hot .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "no , the pillow is hot .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "it is the coffee .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "no , the coffee is hot .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "no , the coffee is hot .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "no , the coffee is hot .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "it is the water .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "no , the water is cold .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "no , the water is cold .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "no , the water is cold .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "it is the snow .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "no , the snow is cold .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "no , the snow is cold .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "no , the snow is cold .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "it is the bell .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "no , the bell is cold .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "no , the bell is cold .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "no , the bell is cold .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "it is the lemon .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "no , the lemon is cold .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "no , the lemon is cold .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "no , the lemon is cold .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "it is the strawberry .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "no , the strawberry is cold .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "no , the strawberry is cold .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "no , the strawberry is cold .",
+      false
+     ],
+     [
+      "rock",
+      "hot",
+      "it is the rock .",
+      false
+     ],
+     [
+      "rock",
+      "hot",
+      "no , the rock is cold .",
+      false
+     ],
+     [
+      "rock",
+      "hot",
+      "no , the rock is cold .",
+      false
+     ],
+     [
+      "rock",
+      "hot",
+      "no , the rock is cold .",
+      false
+     ]
+    ],
+    "elsewhere": [
+     [
+      "coin",
+      "hot",
+      "take it to room 8 and use it there .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 8 and use it there .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 8 and use it there .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 8 and use it there .",
+      true
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 3 and use it there .",
+      true
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 3 and use it there .",
+      true
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 3 and use it there .",
+      true
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 3 and use it there .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 3 and use it there .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 3 and use it there .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 3 and use it there .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 3 and use it there .",
+      true
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 8 and use it there .",
+      true
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 8 and use it there .",
+      true
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 8 and use it there .",
+      true
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 8 and use it there .",
+      true
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 8 and use it there .",
+      true
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 8 and use it there .",
+      true
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 8 and use it there .",
+      true
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 8 and use it there .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 8 and use it there .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 8 and use it there .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 8 and use it there .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 8 and use it there .",
+      true
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 8 and use it there .",
+      true
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 8 and use it there .",
+      true
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 8 and use it there .",
+      true
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 8 and use it there .",
+      true
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 8 and use it there .",
+      true
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 8 and use it there .",
+      true
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 8 and use it there .",
+      true
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 8 and use it there .",
+      true
+     ],
+     [
+      "rock",
+      "hot",
+      "take it to room 8 and use it there .",
+      true
+     ],
+     [
+      "rock",
+      "hot",
+      "take it to room 8 and use it there .",
+      true
+     ],
+     [
+      "rock",
+      "hot",
+      "take it to room 8 and use it there .",
+      true
+     ],
+     [
+      "rock",
+      "hot",
+      "take it to room 8 and use it there .",
+      true
+     ]
+    ],
+    "directly": [
+     [
+      "coin",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "pillow",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "pillow",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "pillow",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "pillow",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "cool it .",
+      true
+     ],
+     [
+      "water",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "water",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "water",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "water",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "snow",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "snow",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "snow",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "snow",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "lemon",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "lemon",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "lemon",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "lemon",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "strawberry",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "strawberry",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "strawberry",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "strawberry",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "rock",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "rock",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "rock",
+      "hot",
+      "heat it .",
+      true
+     ],
+     [
+      "rock",
+      "hot",
+      "heat it .",
+      true
+     ]
+    ],
+    "unrelated": [
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "rock",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "rock",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "rock",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "rock",
+      "hot",
+      "i do not know .",
+      false
+     ]
+    ],
+    "wrongly": [
+     [
+      "coin",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 3 and use it there , then take it to room 8 and use it there .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 3 and use it there , then take it to room 8 and use it there .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 3 and use it there , then take it to room 8 and use it there .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 3 and use it there , then take it to room 8 and use it there .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "rock",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "rock",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "rock",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "rock",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ]
+    ],
+    "swapped": [
+     [
+      "coin",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 8 and use it there .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 8 and use it there .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 8 and use it there .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 8 and use it there .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 8 and use it there .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 8 and use it there .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 8 and use it there .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 8 and use it there .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "rock",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "rock",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "rock",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ],
+     [
+      "rock",
+      "hot",
+      "take it to room 3 and use it there .",
+      false
+     ]
+    ],
+    "wiped": [
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "rock",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "rock",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "rock",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "rock",
+      "hot",
+      "i do not know .",
+      false
+     ]
+    ]
+   },
+   "never": {
+    "hot": 0.0,
+    "cold": 0.0,
+    "both": 0.0
+   },
+   "elsewhere": {
+    "hot": 1.0,
+    "cold": 1.0,
+    "both": 1.0,
+    "found": [
+     [
+      "use (1)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        3
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      0.8417050824980344
+     ],
+     [
+      "use (2)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        8
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      1.0
+     ]
+    ]
+   },
+   "directly": {
+    "hot": 1.0,
+    "cold": 1.0,
+    "both": 1.0
+   },
+   "unrelated": {
+    "hot": 0.0,
+    "cold": 0.0,
+    "both": 0.0,
+    "found": []
+   },
+   "wrongly": {
+    "hot": 0.0,
+    "cold": 0.0,
+    "both": 0.0,
+    "found": [
+     [
+      "use (1)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        3
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      0.7562290627337063
+     ],
+     [
+      "use (2)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        8
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      0.7134861993214424
+     ]
+    ]
+   },
+   "swapped": {
+    "hot": 0.0,
+    "cold": 0.0,
+    "both": 0.0,
+    "found": [
+     [
+      "use (1)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        3
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      1.0
+     ],
+     [
+      "use (2)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        8
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      1.0
+     ],
+     [
+      "listen (1)",
+      [
+       [
+        "hand",
+        "full"
+       ],
+       [
+        "place",
+        7
+       ],
+       [
+        "thing",
+        "held"
+       ]
+      ],
+      1.0
+     ]
+    ]
+   },
+   "wiped": {
+    "hot": 0.0,
+    "cold": 0.0,
+    "both": 0.0
+   }
+  }
+ ]
+}

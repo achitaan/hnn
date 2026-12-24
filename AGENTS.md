@@ -39,6 +39,9 @@ Every change **must** preserve these invariants:
 - `neurogenesis/transformer/notebook_benchmark.py` — What a notebook adds: up to 100 new objects, facts never told, and notebooks with false notes. Same seeds as `fair_benchmark`.
 - `neurogenesis/brain/gaze.py` — Finds the object in a large picture or film (patches of like colour, movement) and cuts out what the centre of gaze sees. Used by `NeuroGenesisBrain.look` when `seeks_objects=True`.
 - `neurogenesis/brain/consequences.py` — `Consequences`: a small spiking network that learns what an event does to a thing from how the thing feels, and foresees it for others.
+- `neurogenesis/brain/outcomes.py` — `LearnedOutcomes`: one forecast from both learners of cause and effect, with how sure it is. Fulfils `Outcomes`.
+- `neurogenesis/brain/tinkering.py` — `Tinkerer`: plays with things in a `LivingHome` and writes into the diary what became of them.
+- `neurogenesis/benchmarks/diary_benchmark.py` — Does what was only done at home help in talk, does the workbench help at home, and does living on make it forget? With controls. Same seeds as `fair_benchmark`; its FINAL wordings have been used once.
 - `neurogenesis/benchmarks/sight_benchmark.py` — Naming from hard pictures (`SceneWorld`): moved, resized, turned, half covered, busy background. Same seeds as `fair_benchmark`.
 - `neurogenesis/benchmarks/scaling_benchmark.py` — Naming, imagining, noticing, size and speed while one brain learns 300 objects one after the other. Same seeds as `fair_benchmark`.
 - `neurogenesis/transformer/whole_brain_benchmark.py` — One brain with every improvement, tested on every skill, in plain pictures and busy rooms. Same seeds as `fair_benchmark`.
@@ -49,6 +52,7 @@ Every change **must** preserve these invariants:
 - `neurogenesis/transformer/reasoning_benchmark.py` — Questions whose answers were never told but follow from the senses and events. Same seeds as `fair_benchmark`.
 - `neurogenesis/shared/` — What all skills share, so that what one learns can help the others:
   - `experience.py` — `Diary` of `Episode`s: what was sensed before and after something was done, in one form for every skill. Never put in it what only the world knows.
+    Every act at home and at the workbench goes in (`Mind.diary`); `Mind.learn_from_diary` lets `Consequences` learn from it. The living benchmarks need `--home living --play 6000`.
   - `interfaces.py` — what the parts can ask of each other (`Outcomes`, `WordMeanings`, `Home`).
   - `scoring.py` — `paired` differences between brains and `carried_over`, the test of whether a lesson in one skill helps another, with its controls. Use these instead of comparing averages.
 - `neurogenesis/world/room_world.py` — `RoomWorld`: the everyday objects in the hard pictures of `SceneWorld`.
@@ -126,6 +130,7 @@ python3 -m neurogenesis.transformer.asking_benchmark
 python3 -m neurogenesis.world.living_home                    # upper and lower limits for tasks in the living home; 10 s
 python3 -m neurogenesis.benchmarks.acting_benchmark --brains-dir /tmp/brains   # raising brains takes about 3 min each, the rest 1 min
 python3 -m neurogenesis.benchmarks.wishes_benchmark --brains-dir /tmp/brains   # raising brains as above, the rest about 2 min (final seeds 5 min)
+python3 -m neurogenesis.benchmarks.diary_benchmark --brains-dir /tmp/brains   # 2 min; also --home living --play 6000, --part back, --part on
 python3 -m neurogenesis.benchmarks.sight_benchmark           # about 15 min on 4 cores
 python3 -m neurogenesis.transformer.notebook_benchmark       # about 45 min on 4 cores; --brains DIR keeps the raised brains, --parts picks tests
 python3 -m neurogenesis.conversation.benchmark               # raises brains first (3 min each, kept in /tmp), then about 1 min
