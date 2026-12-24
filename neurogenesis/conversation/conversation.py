@@ -71,6 +71,9 @@ def spelled_out(text: str) -> str:
     return re.sub(r"\b(it|that|what|there|here|he|she|who|where|which)'s\b", r"\1 is", text)
 
 
+COMMON_WORDS = Path(__file__).parents[1] / "language_test" / "data" / "child_words.txt"
+
+
 class Listener:
     """What a sentence wants, and which part each word plays in it."""
 
@@ -88,6 +91,8 @@ class Listener:
         self.plays = Sorter(PARTS, seed + 2, n_cues=2048, use_cpp=backend)
         self.little: Set[str] = set()     # words that so far were only ever little ones
         self._meanings: Dict[str, Optional[str]] = {}
+        # Words that are common in talk to children: familiar by sound, though it may not know what they mean
+        self.familiar: FrozenSet[str] = frozenset(COMMON_WORDS.read_text().split())
 
     def meaning(self, word: str) -> Optional[str]:
         """
@@ -126,6 +131,17 @@ class Listener:
             return "not"
         return None if meaning is not None or word in self.model.heard_words or not word.isalnum() else NEW
 
+    def sorts_of(self, words: Sequence[str]) -> List[Optional[str]]:
+        sorts = [self.sort_of(w) for w in words]
+        for i, after in enumerate(sorts[1:]):
+            if sorts[i] == "side" and after == "relation":     # "right next to"
+                sorts[i] = None
+        known = [w in self.familiar or re.sub(r"(s|es|d|ed|ing)$", "", w) in self.familiar for w in words]
+        if any(s == NEW and not k for s, k in zip(sorts, known)):
+            # Next to a word it never came across, familiar ones are not what has to be explained
+            sorts = [None if s == NEW and k else s for s, k in zip(sorts, known)]
+        return sorts
+
     _MAY_BE: Dict[Optional[str], FrozenSet[str]] = {
         THING: frozenset({THING}), "quality": frozenset({PICKS, SAID, MEANS, DEFINED}), "act": frozenset({ACT, MEANS, DEFINED, LITTLE}),
         "place": frozenset({PICKS, LITTLE, PHRASE}), "relation": frozenset({PICKS, LITTLE, PHRASE}),
@@ -137,22 +153,26 @@ class Listener:
     _NEEDS = {DESCRIBE: (ACT, LITTLE), CONFIRM: (SAID, PICKS), DEFINE: (DEFINED, LITTLE), TELL: (THING, THING), COUNT: (SAID, LITTLE), ALL: (SAID, LITTLE)}
 
     @staticmethod
-    def _may_want(sorts: Sequence[Optional[str]], puzzled: bool, asks: bool = False, it: bool = False) -> FrozenSet[str]:
+    def _may_want(sorts: Sequence[Optional[str]], puzzled: bool, asks: bool = False, it: bool = False, does: bool = False) -> FrozenSet[str]:
         """
         The kinds of sentences these words could make. Without a thing in it nothing is said to have
         left, nothing is explained unless there is a word to explain, or it was just asked about, and a
-        question does not say where things are.
+        question does not say where things are. `does`: something is done to feel, taste or hear it.
         """
         new = NEW in sorts
         thing, quality = new or THING in sorts, new or "quality" in sorts
         qualities = sum(s in ("quality", NEW) for s in sorts)
         meanings = sum(s in ("quality", "act") for s in sorts)
         possible = {
-            ADD: thing, REMOVE: thing, TELL: quality and (thing or it and not asks), EITHER: qualities > 1,
+            ADD: thing and not does and not (asks and new and THING in sorts), REMOVE: (thing or it and not asks) and not does, TELL: quality and (thing or it and not asks), EITHER: qualities > 1,
             REALLY: not {THING, "quality", "act"} & {*sorts}, CONFIRM: quality, COUNT: quality, ALL: quality,
             PUT: thing and "side" in sorts and not asks, DEFINE: meanings > 1 or meanings == 1 and (new or puzzled),
         }
         return frozenset(k for k in KINDS if possible.get(k, True))
+
+    @staticmethod
+    def _does(words: Sequence[str], sorts: Sequence[Optional[str]]) -> bool:
+        return any(s == "act" and w not in ("look", "safe") for w, s in zip(words, sorts))
 
     def _shape(self, words: Sequence[str], sorts: Sequence[Optional[str]]) -> List[str]:
         return [_CLASS.get(s, NEW if s == NEW else w) for w, s in zip(words, sorts)]
@@ -203,7 +223,7 @@ class Listener:
             self.told(w, NOT)
         for lesson, lr in zip(lessons, np.geomspace(*self.LR, len(lessons))):
             lesson = self._interrupted(lesson)
-            sorts = [self.sort_of(w) for w in lesson.words]
+            sorts = self.sorts_of(lesson.words)
             chance = {LITTLE: self.MISSED, PHRASE: self.MISSED, DEFINED: self.EXPLAINED}
             new_thing = lesson.kind == TELL and lesson.words.count("and") == 1
             sorts = [
@@ -242,10 +262,10 @@ class Listener:
         (what the sentence wants, the part of each word, the sort of each word). `puzzled`: whether
         the meaning of some word was just asked for, so that the answer may leave the word out.
         """
-        sorts = [self.sort_of(w) for w in words]
+        sorts = self.sorts_of(words)
         shape = self._shape(words, sorts)
         short = self._in_short(shape, self._parts(shape, sorts, "?"))
-        kind = self.wants.sort([self._sentence_cues(shape, short)], [self._may_want(sorts, puzzled, words[-1] == "?", "it" in words)])[0][0] or DESCRIBE
+        kind = self.wants.sort([self._sentence_cues(shape, short)], [self._may_want(sorts, puzzled, words[-1] == "?", "it" in words, self._does(words, sorts))])[0][0] or DESCRIBE
         parts = [LITTLE if p == PHRASE else p for p in self._parts(shape, sorts, kind)]
 
         # Some sentences make no sense without a certain part. Where none or several were found, the
@@ -382,6 +402,8 @@ class Conversation:
                 return " ".join(self._add(t) for t in known), kind
             self.newcomer = things[0]
             return self._ask(things[0], words), kind
+        if kind == REMOVE and not things and "it" in words and self.last in self.scene:
+            things = [self.last]
         if kind == REMOVE and things:
             # Others may be named too ("the cat took the apple"); what leaves was here, or at least is known
             answer = self._remove(min(things, key=lambda t: (t not in self.scene, t not in self._nouns)))
@@ -410,6 +432,8 @@ class Conversation:
                 return self._speak("name", thing), kind
         if kind == IDENTIFY and things and not sides and PICKS not in parts and self.question is not None:
             kind = SAME     # nobody asks which one the apple is: it is about the last question again
+        if kind == IDENTIFY and things and not sides and PICKS not in parts:
+            kind, act = DESCRIBE, "look_see"     # and with no question before it, it is about what the apple is like
         if kind == SAME and self.question is not None:
             question = self.question
         elif kind in (CONFIRM, EITHER) and quality is not None:
@@ -720,7 +744,7 @@ def revisit_relations(model: SpikingCorticalTransformer, seed: int, n: int = 160
     return again
 
 
-def learn_to_converse(model: SpikingCorticalTransformer, seed: int = 0, n_lessons: int = 16000) -> Conversation:
+def learn_to_converse(model: SpikingCorticalTransformer, seed: int = 0, n_lessons: int = 18000) -> Conversation:
     """Teach a brain that already knows words and objects to hold a conversation."""
     revisit_relations(model, seed)
     listener = Listener(model, seed)

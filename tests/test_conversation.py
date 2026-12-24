@@ -226,3 +226,17 @@ def test_it_is_what_was_just_mentioned(talk):
     assert talk.say("is it hot ?").text == "no , the apple is cold ."
     talk.say("the coffee is gone .")
     assert talk.say("was it hot ?").text == "yes , the coffee is hot ."
+
+
+def test_mentioning_describing_and_leaving_are_told_apart(talk):
+    talk.say("i see a apple and a bell .")
+    assert talk.say("let us talk about the apple .").text.startswith("it is the apple , it looks")
+    assert talk.say("i carry the bell .").text == "i see the bell ."
+    assert talk.scene == ["apple", "bell"]
+    assert talk.say("where is the bell ? it is gone .").text.endswith("okay , the bell is gone .")
+    assert talk.scene == ["apple"]
+
+
+def test_familiar_words_are_not_what_gets_explained(talk):
+    talk.say("i see a apple and a snow .")
+    assert talk.say("let me teach you a word , blicky , it means cold .").text == "okay , blicky means cold ."
