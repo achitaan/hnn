@@ -294,7 +294,8 @@ class ToolUser:
         else:
             moved = bench[tool](1) - bench[tool](0)
             leans = moved * self.tells(tool)[quality]
-            self._link(tool, felt, (wobble_a ** 2 + wobble_b ** 2) / 2, moved)       # every use also shows whether the tool still works
+            # Every use also shows whether the tool still works
+            self._link(tool, felt, (wobble_a ** 2 + wobble_b ** 2) / 2, moved)
         return Choice(tool, int(direction * leans > 0), hopes, word, clearness, cells[tool],
                       sum(n for _, n in considered.values()))
 

@@ -180,7 +180,9 @@ def run_seed(seed: int, brains: Optional[Path] = None, n: int = 48, scenes: int 
     user = raise_tool_user(model.sensory_brain, bench, seed)
     learned = ToolTalk(model, user, seed)
     practise_talking(learned, bench, world, seed, scenes)
-    ways = {"senses": (learned, set()), "rule": (ByRule(model, user, seed), set(TOOLS)), "learned": (learned, set(TOOLS))}
+    ways = {
+        "senses": (learned, set()), "rule": (ByRule(model, user, seed), set(TOOLS)), "learned": (learned, set(TOOLS)),
+    }
     out: Dict[str, Any] = {"seed": seed}
     for way, (talk, tools) in ways.items():
         cells = {}
@@ -198,7 +200,9 @@ def run_seed(seed: int, brains: Optional[Path] = None, n: int = 48, scenes: int 
             "very_noisy_odd": {k: v for k, v in cells.items() if k[0] == "very_noisy" and k[1] == k[2]},
         }
         for name, group in groups.items():
-            out[f"{name}_{way}"] = {m: float(np.mean([v[m] for v in group.values()])) for m in ("right", "used_tool", "score")}
+            out[f"{name}_{way}"] = {
+                m: float(np.mean([v[m] for v in group.values()])) for m in ("right", "used_tool", "score")
+            }
         out[f"talk_{way}"] = whole_talks(talk, bench, world, seed, tools)
     for condition in ("clear", "noisy"):
         out[f"asks_what_it_is_{condition}"] = asks_about(learned, world, seed, condition)
@@ -210,7 +214,7 @@ def run_seed(seed: int, brains: Optional[Path] = None, n: int = 48, scenes: int 
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--final", action="store_true", help="report on the reserved final seeds")
-    ap.add_argument("--brains", type=Path, help="directory with <seed>.npz, as `raise_brain(\"together\", seed)` makes them")
+    ap.add_argument("--brains", type=Path, help="directory with <seed>.npz, saved from `raise_brain`")
     ap.add_argument("--workers", type=int)
     ap.add_argument("--out", type=Path)
     args = ap.parse_args(argv)
