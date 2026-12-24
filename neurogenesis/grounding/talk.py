@@ -235,7 +235,7 @@ class Ear(Listener):
             WHO: way and named < 2, SO: way and thing, EVENT: way and thing, WHERE_IS: thing and named < 2, DOING: thing and named < 2,
         }
         content = [s for s in sorts if s is not None]
-        possible[REALLY] = self.claimed and {*content} <= {NOT, WHERE}          # "is she right ?"
+        possible[REALLY] = self.claimed and {*content} <= {NOT, WHERE, NEW}     # "is she right ?"
         if possible[REALLY] and content:
             possible.update({IDENTIFY: False, WHO: False})
         if named > 1 or named and not new and not way and ORDER not in sorts:   # who asks for a thing does not name it
@@ -625,7 +625,7 @@ class Talk:
                 continue
             answer = b if "whom" in group or "{A}" in form else a if "{B}" in form else b if "{done}" in form else a
             part = part_of(answer)
-            if part and not named:       # otherwise it is not the one that is named
+            if part:
                 asks.append((self._asking_cues(marks), part))
         for sorter, lessons in ((self.asks_for, asks), (self.takes, takes)):
             for k in range(3):
@@ -695,7 +695,8 @@ class Talk:
         if b1 == "the":
             before = [m for m in framed[:at + 1] if m != "the"]
             return [("with it", before[-1]), ("with it", before[-2], before[-1])]
-        return [("end", me), ("before", b1), (b1, me), (b2, b1, me), (me, "after", after)]
+        alone = after != "the"          # "the one pushed" against "the one that pushed the box"
+        return [("end", me, alone), ("before", b1, alone), (b1, me, alone), (b2, b1, me, alone), (me, "after", after)]
 
     # -- What is in view -----------------------------------------------------------------
 
