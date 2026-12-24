@@ -79,6 +79,9 @@ python -m neurogenesis gpt-talk
 # Teach a fresh word store 5,000 real words, then look some up
 python -m neurogenesis words lemon elefant "yellow citrus fruit"
 
+# Hear it tell, in sentences it builds itself, what it senses and does
+python -m neurogenesis gpt-speak apple*2 coffee bell
+
 # 4. Stage 8 Online Continual Teaching + Zero-Shot Reasoning (no Transformer retraining!)
 python -m neurogenesis gpt-teach --word soup --exposures 6 --prompt "I see soup next to ice. I taste the hot one."
 

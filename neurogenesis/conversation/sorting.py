@@ -29,6 +29,8 @@ class Sorter:
     PUSH = 0.25          # evidence, in synapses of full strength, by which all kinds are pushed at a time
     PUSH_MS = 0.1
     MARGIN = 1.5         # lead below which the right kind still learns
+    START, STRONGEST = 0.5, 1.0   # synapses from cues
+    SILENCE = -80.0      # how hard the first kind to fire holds back the rest
     LAPSES = 0.3         # share of cues that fail to get through in practice, so that none is relied on alone
 
     def __init__(self, kinds: Sequence[str], seed: int, n_cues: int = 512, use_cpp: bool = True):
@@ -46,9 +48,9 @@ class Sorter:
         net.add_population("CUE", "SORTING", n_cues, is_input=True, tau_m=12.0, tau_ref=2.0, theta_base=1.0, theta_adapt_inc=0.0, heterogeneity=0.0)
         net.add_population("KIND", "SORTING", n, tau_m=400.0, tau_theta=20.0, tau_ref=3.0, theta_base=self.THETA, theta_adapt_inc=0.0, heterogeneity=0.0)
         net.add_population("KIND_INH", "SORTING", 1, is_inhibitory=True, tau_m=10.0, tau_theta=10.0, tau_ref=1.0, theta_base=0.7, theta_adapt_inc=0.0, heterogeneity=0.0)
-        net.add_projection("CUE->KIND", "CUE", "KIND", connectivity=1.0, w_init_range=(0.5, 0.5), w_min=0.0, w_max=1.0, delay_range=(1.0, 1.25))
+        net.add_projection("CUE->KIND", "CUE", "KIND", connectivity=1.0, w_init_range=(self.START, self.START), w_min=0.0, w_max=self.STRONGEST, delay_range=(1.0, 1.25))
         net.add_projection("KIND->INH", "KIND", "KIND_INH", connectivity=1.0, w_init_range=(0.9, 0.9), w_min=0.0, w_max=1.0, delay_range=(0.02, 0.03))
-        net.add_projection("INH->KIND", "KIND_INH", "KIND", connectivity=1.0, w_init_range=(-80.0, -80.0), w_min=-80.0, w_max=0.0, delay_range=(0.02, 0.03))
+        net.add_projection("INH->KIND", "KIND_INH", "KIND", connectivity=1.0, w_init_range=(self.SILENCE, self.SILENCE), w_min=self.SILENCE, w_max=0.0, delay_range=(0.02, 0.03))
         net.compile()
         self._silent = net.build_group_array({}, default=0.0).copy()
         self._learns = net.build_group_array({"CUE->KIND": 1.0}, default=0.0).copy()
@@ -74,12 +76,16 @@ class Sorter:
         order = np.argsort(t, kind="stable")
         sim = self.net.run(
             ext_times=t[order].astype(np.float64), ext_neurons=neurons[order].astype(np.int32),
-            ext_currents=currents[order].astype(np.float32), t_max=n * self.GAP_MS, max_spikes=20000,
+            ext_currents=currents[order].astype(np.float32), t_max=n * self.GAP_MS, max_spikes=20000 + 200 * n,
             backend=self.backend, **kw,
         )
         if sim.simultaneous_count:
             raise AssertionError("simultaneous spikes while sorting")
         return sim
+
+    def _evidence(self, items: Sequence[Cues], present: Sequence[np.ndarray]) -> Tuple[float, float]:
+        """The least evidence worth pushing for, and more than there can be."""
+        return 0.0, max(len(cues) for cues in items) + 1
 
     def sort(
         self, items: Sequence[Cues], allowed: Optional[Sequence[Optional[FrozenSet[str]]]] = None,
@@ -92,21 +98,21 @@ class Sorter:
         if not items:
             return []
         kind0 = self.net.populations["KIND"].start_idx
-        most = max(len(cues) for cues in items) + 1   # more evidence than this there cannot be
-        steps = np.arange(int(np.ceil((1.1 * most + self.MARGIN) / self.PUSH)))
+        present = [self._neurons(cues, learning=False) for cues in items]
+        least, most = self._evidence(items, present)
+        steps = np.arange(int(np.ceil((1.1 * most - least + self.MARGIN) / self.PUSH)))
         events = []
-        for i, cues in enumerate(items):
+        for i, ids in enumerate(present):
             t0 = i * self.GAP_MS
-            ids = self._neurons(cues, learning=False)
             events.append((t0 + 1.0 + 0.003 * np.arange(len(ids)), ids, np.full(len(ids), 1.85)))
-            for k, kind in enumerate(self.kinds):
-                if allowed is not None and allowed[i] is not None and kind not in allowed[i]:
-                    continue
-                push = np.full(len(steps), self.PUSH)
-                push[0] += self.THETA - most   # that far they can all be pushed at once
-                if right is not None and kind == right[i]:
-                    push[0] -= self.MARGIN
-                events.append((t0 + 5.0 + steps * self.PUSH_MS + 0.001 * k, np.full(len(steps), kind0 + k), push))
+            may = None if allowed is None else allowed[i]
+            ks = np.array([k for k, kind in enumerate(self.kinds) if may is None or kind in may], dtype=np.int64)
+            push = np.full((len(steps), len(ks)), self.PUSH)
+            push[0] += self.THETA - most   # that far they can all be pushed at once
+            if right is not None:
+                push[0, ks == self.kinds.index(right[i])] -= self.MARGIN
+            times = (t0 + 5.0 + steps * self.PUSH_MS)[:, None] + 0.001 * ks
+            events.append((times.ravel(), np.broadcast_to(kind0 + ks, times.shape).ravel(), push.ravel()))
         sim = self._run(events, len(items))
         out: List[Tuple[Optional[str], float]] = [(None, 0.0)] * len(items)
         for t, nid in zip(sim.spike_times, sim.spike_neurons):
@@ -141,7 +147,7 @@ class Sorter:
                     events.append((np.array([t0 + t]), np.array([kind0 + self.kinds.index(kind)]), np.array([3 * self.THETA])))
             self._run(
                 events, len(wrong), enable_learning=True, group_lr=self._learns * np.float32(lr),
-                group_tx_gain=self._silent, a_plus=1.0, a_minus=1.0, ltd_inactive=0.0,
+                group_tx_gain=self._silent, a_plus=0.5 / (self.STRONGEST - self.START), a_minus=0.5 / self.START, ltd_inactive=0.0,   # as fast up as down at first
             )
         return len(wrong)
 

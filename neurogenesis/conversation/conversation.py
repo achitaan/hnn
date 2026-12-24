@@ -22,15 +22,20 @@ import numpy as np
 
 from neurogenesis.conversation.events import EVENT, OTHER, EventListener, Told, learn_events
 from neurogenesis.conversation.lessons import (
-    ACT, ADD, ALL, CONFIRM, COUNT, DEFINE, DEFINED, DESCRIBE, IDENTIFY, KINDS, LITTLE, MEANS, PARTS, PHRASE, PICKS, PUT,
-    REMOVE, SAID, SAME, SIDE, TELL, THING, TURNS, WHERE, LESSONS, Lesson, build_lessons,
+    ACT, ADD, ALL, CONFIRM, COUNT, DEFINE, DEFINED, DESCRIBE, IDENTIFY, KINDS, LESSONS, LITTLE, MEANS, PARTS, PHRASE, PICKS, PUT,
+    REMOVE, SAID, SAME, SENSE_VERBS, SIDE, TELL, THING, TURNS, WHERE, Lesson, build_lessons,
 )
 from neurogenesis.conversation.sorting import Sorter
 from neurogenesis.language.word_kinds import WordKinds
 from neurogenesis.language.word_store import WordStore
+from neurogenesis.speaking.lessons import SENSES
+from neurogenesis.speaking.meaning import BE, DO, GONE, KNOWN, NAME, Fact, Message, Thing
+from neurogenesis.speaking.meaning import NEW as NEW_THING
+from neurogenesis.speaking.narrator import learn_to_speak
+from neurogenesis.speaking.speaker import Speaker
 from neurogenesis.transformer.episodes import ACTION_MODES, ParsedPrompt, build_reasoning_datasets, tokenize_text
 from neurogenesis.transformer.spiking_transformer import (
-    _ATTR_TO_IDX, _HEAD_OF, _OPP_MAP, MAX_WM_SLOTS, N_PLANS, POS_KEYS, REL_KEYS, SpikingCorticalTransformer,
+    _ATTR_TO_IDX, _HEAD_OF, _OPP_MAP, MAX_WM_SLOTS, N_PLANS, POS_KEYS, REL_KEYS, SpikingCorticalTransformer, ThoughtGenerationResult,
 )
 from neurogenesis.transformer.word_learning import NOT, build_word_lessons
 from neurogenesis.word_forms.lessons import AGREEMENT, learn_word_forms
@@ -56,6 +61,7 @@ REPLIES: Dict[str, str] = {
     "not_all": "no , not all of them are {q} .",
     "on_left": "the {n} is on the left .",
     "on_right": "the {n} is on the right .",
+    "here": "here is the {n} .",
 }
 PLAN: Dict[str, int] = {name: N_PLANS + i for i, name in enumerate(REPLIES)}
 _ACROSS = {"rel_left": "rel_right", "rel_right": "rel_left"}
@@ -405,13 +411,15 @@ class Conversation:
     """Talk to a trained brain, one utterance at a time: `Conversation(model).say("is it hot ?")`."""
 
     def __init__(
-        self, model: SpikingCorticalTransformer, listener: Listener, events: Optional[EventListener] = None, words: Optional[WordStore] = None,
+        self, model: SpikingCorticalTransformer, listener: Listener, events: Optional[EventListener] = None,
+        words: Optional[WordStore] = None, speaker: Optional[Speaker] = None,
     ):
         """
         `events`: understands who did what to whom. `words`: real words it knows from their
-        descriptions; with them it can work out some words by itself.
+        descriptions; with them it can work out some words by itself. With a `speaker` it builds its
+        own sentences; without one it answers in set phrases (`REPLIES`).
         """
-        self.model, self.listener, self.events, self.words = model, listener, events, words
+        self.model, self.listener, self.events, self.words, self.speaker = model, listener, events, words, speaker
         self.worked_out: Dict[str, str] = {}     # what it took such words to mean, until told otherwise
         self.start_over()
 
@@ -695,7 +703,8 @@ class Conversation:
             self._slots[key] = self.model.encode_scene_to_working_memory(things, {i: list(q) for i, (_, q) in enumerate(key)})
         return self._slots[key]
 
-    def _answer(self, question: _Question, words: Sequence[str], parts: Sequence[str]) -> str:
+    def _point(self, words: Sequence[str], parts: Sequence[str], act: str) -> Optional[Tuple[List[str], ParsedPrompt]]:
+        """The things to choose from, and what the sentence says about which one is meant; None if there is nothing."""
         cues: List[Tuple[str, str]] = []
         negated: List[Tuple[str, str]] = []
         place = relation = named = None
@@ -722,23 +731,35 @@ class Conversation:
         elif not scene or (self.last not in scene and self.last is not None and not (named or cues or negated or place or relation)):
             scene = [self.last] if self.last is not None else []
         if not scene:
-            return LOST
+            return None
         if not cues and not negated and place is None:
             anchor = named or self.last
             place = POS_KEYS[min(scene.index(anchor), 3)] if anchor in scene else "pos_last"
-        sense = _SENSED_BY[_HEAD_OF[question.quality]] if question.kind == CONFIRM else None
-        parsed = ParsedPrompt(
+        return scene, ParsedPrompt(
             raw_text=" ".join(words), tokens=list(words), scene_entities=list(scene), entity_explicit_attrs={},
-            query_cues=cues, position_cue=place, action_mode=question.act or sense or "look_see", action_word="",
+            query_cues=cues, position_cue=place, action_mode=act, action_word="",
             negated_cues=negated, relation_cue=relation, query_tokens=list(words),
         )
-        res = self.model._think_and_generate_with_slots(
-            parsed.raw_text, parsed, self._in_mind(scene), max_gen_tokens=13 if question.kind == DESCRIBE else 0,
-        )
+
+    def _think(self, scene: Sequence[str], parsed: ParsedPrompt, max_words: int) -> ThoughtGenerationResult:
+        res = self.model._think_and_generate_with_slots(parsed.raw_text, parsed, self._in_mind(scene), max_gen_tokens=max_words)
         self._ties += res.simultaneous_count
+        return res
+
+    def _answer(self, question: _Question, words: Sequence[str], parts: Sequence[str]) -> str:
+        sense = _SENSED_BY[_HEAD_OF[question.quality]] if question.kind == CONFIRM else None
+        pointed = self._point(words, parts, question.act or sense or "look_see")
+        if pointed is None:
+            return LOST
+        scene, parsed = pointed
+        res = self._think(scene, parsed, 13 if question.kind == DESCRIBE and self.speaker is None else 0)
         thing = self.last = scene[res.attended_slot]
         self.question = question
         if question.kind == DESCRIBE:
+            if self.speaker is not None and res.thought_attributes:
+                # The qualities belong to the thing whose name came to mind, now and then not the one in that place
+                about = res.attended_entity if res.attended_entity in scene else thing
+                return self._describe(about, question.act, res.thought_attributes[:2])
             return " ".join(res.generated_tokens)
         if question.kind == IDENTIFY:
             return self._speak("name", thing)
@@ -780,15 +801,32 @@ class Conversation:
                 position_cue="pos_0", action_mode=_SENSED_BY[_HEAD_OF[quality]], action_word="", negated_cues=[],
                 relation_cue=None, query_tokens=[thing],
             )
-            res = self.model._think_and_generate_with_slots(thing, parsed, self._in_mind([thing]), max_gen_tokens=0)
-            self._ties += res.simultaneous_count
+            res = self._think([thing], parsed, 0)
             if self._has(thing, quality, res, res.wm_slots[0]):
                 having.append(thing)
         if kind == ALL:
             return self._speak("all" if len(having) == len(self.scene) else "not_all", self.scene[0], quality)
         return self._speak(f"count_{len(having)}", self.scene[0], quality)
 
+    def _describe(self, thing: str, act: Optional[str], qualities: Sequence[str]) -> str:
+        """In its own words, what a thing is like."""
+        assert self.speaker is not None
+        if act == "safety_check":
+            return self.speaker.say(Message((Thing(thing),), (Fact(BE, 0, tuple(qualities)),), "no" if "hazard" in qualities else "yes"))
+        way = SENSE_VERBS.get(str(act))
+        return self.speaker.say(Message((Thing(thing),), (Fact(BE, 0, tuple(qualities), way if qualities[0] in SENSES[str(way)] else None),)))
+
     def _speak(self, reply: str, thing: str, quality: Optional[str] = None) -> str:
+        if self.speaker is not None:
+            is_so = Fact(BE, 0, (quality,) if quality else (), no=reply in ("no", "yes_not", "noted_not"))
+            message = {
+                "see": (NEW_THING, Fact(DO, 0, (), "see"), None), "name": (KNOWN, Fact(NAME), None), "gone": (KNOWN, Fact(GONE), "okay"),
+                "yes": (KNOWN, is_so, "yes"), "no_but": (KNOWN, is_so, "no"), "no": (KNOWN, is_so, "no"), "noted": (KNOWN, is_so, "okay"),
+                "yes_not": (KNOWN, is_so, "yes"), "noted_not": (KNOWN, is_so, "okay"),
+            }.get(reply)
+            if message is not None:      # it has no sentences of its own yet for how many there are and on which side
+                how, fact, first = message
+                return self.speaker.say(Message((Thing(thing, 1, how),), (fact,), first))
         q = _ATTR_TO_IDX[quality] if quality else 0
         words, _, (_, _, ties), _ = self.model._speak(PLAN[reply], self._nouns[thing], q, q)
         self._ties += ties
@@ -818,6 +856,8 @@ class Conversation:
         )
         if self.words is not None:
             self.words.save(path.with_suffix(".words.npz"))
+        if self.speaker is not None:
+            self.speaker.save(path.with_suffix(".speech.npz"))
 
     @classmethod
     def load(cls, path: str | Path, use_cpp: bool = True) -> "Conversation":
@@ -842,7 +882,11 @@ class Conversation:
             events = EventListener(model.sensory_brain.noun_word_to_slot, meta["events"]["seed"], use_cpp)
             events.restore(meta["events"], data["event_wants"], data["event_plays"], data["event_voice"])
         words = path.with_suffix(".words.npz")
-        talk = cls(model, ear, events, WordStore.load(words, use_cpp=use_cpp) if words.exists() else None)
+        speech = path.with_suffix(".speech.npz")
+        talk = cls(
+            model, ear, events, WordStore.load(words, use_cpp=use_cpp) if words.exists() else None,
+            Speaker.load(speech, ear.meaning, use_cpp) if speech.exists() else None,
+        )
         talk.worked_out = meta.get("worked_out", {})
         return talk
 
@@ -875,12 +919,12 @@ def revisit_relations(model: SpikingCorticalTransformer, seed: int, n: int = 160
 
 def learn_to_converse(
     model: SpikingCorticalTransformer, seed: int = 0, n_lessons: int = 12000, word_kinds: Optional[WordKinds] = None, words: Optional[WordStore] = None,
-    without: Sequence[str] = (),
+    own_sentences: bool = False, without: Sequence[str] = (),
 ) -> Conversation:
     """
     Teach a brain that already knows words and objects to hold a conversation. `word_kinds` and `words` are
-    what it knows from listening to real speech and from a dictionary. `without` leaves skills out, to
-    see what each is worth: "word forms", "events".
+    what it knows from listening to real speech and from a dictionary. With `own_sentences` it learns to
+    build its replies itself. `without` leaves skills out, to see what each is worth: "word forms", "events".
     """
     revisit_relations(model, seed)
     listener = Listener(model, seed, word_kinds)
@@ -890,4 +934,4 @@ def learn_to_converse(
     for name, sentence in REPLIES.items():
         model.learn_reply(sentence, PLAN[name])
     events = None if "events" in without else learn_events(tuple(model.sensory_brain.noun_word_to_slot), seed, use_cpp=model.backend == "cpp")
-    return Conversation(model, listener, events, words)
+    return Conversation(model, listener, events, words, learn_to_speak(model, seed) if own_sentences else None)
