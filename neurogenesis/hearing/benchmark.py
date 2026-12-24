@@ -12,19 +12,19 @@ Every seed learns to hear from scratch, from other recordings in another order. 
 
 Seeds follow `fair_benchmark`: DEV_SEEDS hear the `tuning` people, FINAL_SEEDS the `final` ones.
 
-    python3 -m neurogenesis.hearing.benchmark                 # about 15 min on 4 cores
+One thread per brain, or they get in each other's way:
+
+    export OPENBLAS_NUM_THREADS=1
+    python3 -m neurogenesis.hearing.benchmark                 # about half an hour on 4 cores
     python3 -m neurogenesis.hearing.benchmark --final --out results/hearing_final.json
 """
 
 from __future__ import annotations
 
-import os
-
-os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")   # one brain per core
-
 import argparse
 import copy
 import json
+import os
 import time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path

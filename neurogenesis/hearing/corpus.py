@@ -6,7 +6,7 @@ CC-BY 4.0), which was cut from Mozilla Common Voice. Preparing downloads 36 GB, 
 takes about 25 minutes:
 
     pip install soundfile
-    python -m neurogenesis.hearing.corpus --folder /tmp/neurogenesis_speech
+    OPENBLAS_NUM_THREADS=1 python -m neurogenesis.hearing.corpus --folder /tmp/neurogenesis_speech
 
 Kept are what the inner ear reports for each recording (`loudness.npy`) and who said which word
 (`clips.json`). The corpus has no words of one or two letters.
@@ -143,10 +143,11 @@ def _choose(words: Sequence[str]) -> List[Tuple[str, str, str, str]]:
                     rows[word].append((link, word, hashlib.sha1(person.encode()).hexdigest()[:12], voice))
     chosen = []
     for word, options in rows.items():
+        options.sort()
         order = np.random.default_rng(int(hashlib.sha1(word.encode()).hexdigest()[:8], 16)).permutation(len(options))
         takes: Counter = Counter()
         kept = []
-        for clip in (sorted(options)[i] for i in order):
+        for clip in (options[i] for i in order):
             takes[clip[2]] += 1
             if takes[clip[2]] <= 2 and len(kept) < MOST:
                 kept.append(clip)

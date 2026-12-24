@@ -101,6 +101,7 @@ python3 -m neurogenesis.benchmarks.exploration_benchmark --world big   # or orig
 python3 -m neurogenesis.transformer.asking_benchmark
 python3 -m neurogenesis.benchmarks.sight_benchmark           # about 15 min on 4 cores
 python3 -m neurogenesis.conversation.benchmark               # raises brains first (3 min each, kept in /tmp), then about 1 min
+export OPENBLAS_NUM_THREADS=1                               # for the next two: one thread per process, or it takes twice as long
 python3 -m neurogenesis.hearing.corpus                       # once: downloads 36 GB of speech, keeps 2 GB (needs `pip install soundfile`)
 python3 -m neurogenesis.hearing.benchmark                    # raises ears first (10 min each, kept with the recordings)
 python3 -m neurogenesis.transformer.whole_brain_benchmark    # one brain, every skill; about 25 min on 4 cores
