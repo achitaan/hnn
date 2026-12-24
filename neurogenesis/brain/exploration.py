@@ -37,6 +37,7 @@ class Explorer:
         self.brain = brain
         self.rng = rng if rng is not None else brain.rng
         self._codes: Dict[int, Tuple[Dict[str, Any], Dict[str, np.ndarray]]] = {}
+        self._averages: Dict[str, Tuple[List[Any], np.ndarray]] = {}   # of sketches in a notebook, by name
         # Several memories per word must fit without pushing out the objects learned first
         brain.max_episodic_buffer = max(
             brain.max_episodic_buffer, self.MEMORIES_PER_WORD * brain.N_NOUN_SLOTS
@@ -114,7 +115,7 @@ class Explorer:
         also compared with the average picture that goes with each word, if the brain keeps those.
 
         `among` replaces the brain's own memories by others to choose from, such as the sketches
-        in a notebook; those have no average pictures. The word is "" when nothing can be compared.
+        in a notebook, whose average look then stands in for a word's picture. The word is "" when nothing can be compared.
         """
         codes = {s: [self._encode(s, t[s]) for t in takes] for s in SENSES if all(s in t for t in takes)}
         if not codes:
@@ -125,7 +126,9 @@ class Explorer:
             wobble = np.mean(pairs) if pairs else 0.0
             usual = self.usual_mismatch[sense]
             expected[sense] = max(usual, (usual + wobble) / 2)
-        pictured = self._picture_mismatch([t["image"] for t in takes]) if "image" in codes and among is None else {}
+        # With other senses to go by, two sketches tell more than an average look does
+        by_picture = "image" in codes and (among is None or len(codes) == 1)
+        pictured = self._picture_mismatch([t["image"] for t in takes], among) if by_picture else {}
         if among is None:
             remembered = self._memories()
         else:
@@ -147,11 +150,37 @@ class Explorer:
                 best_word, best = word, float(np.mean(strangeness))
         return best_word, best
 
-    def _picture_mismatch(self, views: Sequence[np.ndarray]) -> Dict[str, float]:
-        """How unlike each word's average picture these views are; empty without such pictures."""
+    def average_looks(self, among: Mapping[str, Sequence[Dict[str, Any]]]) -> Dict[str, np.ndarray]:
+        """The average look of each thing in `among` that was seen; empty for a brain that keeps no such pictures."""
+        if not self.brain.eye_to_words:
+            return {}
+        out = {}
+        for name, memories in among.items():
+            looks = [m["image"] for m in memories if m.get("image") is not None]
+            if not looks:
+                continue
+            known = self._averages.get(name)
+            if known is None or len(known[0]) != len(looks) or any(a is not b for a, b in zip(known[0], looks)):
+                known = self._averages[name] = (looks, self.brain.average_look([self.brain.look(x) for x in looks]))
+            out[name] = known[1]
+        return out
+
+    def _picture_mismatch(
+        self, views: Sequence[np.ndarray], among: Optional[Mapping[str, Sequence[Dict[str, Any]]]] = None
+    ) -> Dict[str, float]:
+        """
+        How unlike each word's average picture, or the average look of each thing in `among`,
+        these views are; empty without such pictures.
+        """
         brain = self.brain
         if not brain.eye_to_words or not brain.times_pictured.any():
             return {}
+        if among is not None:
+            averages = self.average_looks(among)
+            if not averages:
+                return {}
+            match = brain.match_pictures([brain.look(v) for v in views], np.stack(list(averages.values()), axis=1))
+            return dict(zip(averages, (1.0 - match.mean(axis=0)).tolist()))
         match = brain.match_pictures([brain.look(v) for v in views]).mean(axis=0)
         return {w: 1.0 - float(match[s]) for w, s in brain.noun_word_to_slot.items() if brain.times_pictured[s]}
 

@@ -182,10 +182,10 @@ def looking_once(model: SpikingCorticalTransformer) -> Iterator[None]:
     """Remember where the eyes turned to for each picture. Only while the brain does not learn."""
     look, seen = model.sensory_brain.look, {}
 
-    def remembered(view: np.ndarray) -> np.ndarray:
+    def remembered(view: np.ndarray, **how: Any) -> np.ndarray:
         key = (view.shape, view.tobytes())
         if key not in seen:
-            seen[key] = look(view)
+            seen[key] = look(view, **how)
         return seen[key]
 
     with mock.patch.object(model.sensory_brain, "look", remembered):
@@ -246,6 +246,11 @@ def many_objects(model: SpikingCorticalTransformer, seed: int, holds: str, busy:
             "million_synapses": model.total_synapses / 1e6,
             "old_right_name": ask_twice(model, old, "clear", seed)["right_name"],
         }
+        everyday = RoomWorld(seed, films=True) if busy else None
+        with looking_once(model):
+            out[f"{place}_{k}_sight_{holds}"]["old_right_name"] = ask_twice(
+                model, old, "sight_only", seed, world=everyday
+            )["right_name"]
     if not (model.cortex.verify_dales_law() and model.sensory_brain.net.verify_dales_law()):
         raise AssertionError("Dale's law is broken")
     return out
