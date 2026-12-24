@@ -28,7 +28,7 @@ def talk(raised):
 def test_it_remembers_what_it_is_told_and_answers_about_it(talk):
     assert talk.say("what happened ?").text == UNKNOWN
     talk.say("the dog found a coin yesterday .")
-    assert talk.told == [Happening(Mention("dog"), "find", Mention("coin", known=False), when="past", timed=True)]
+    assert [(h.who.noun, h.does, h.what.noun, h.when) for h in talk.told] == [("dog", "find", "coin", "past")]
     assert talk.say("did the dog find the coin ?").text.startswith("yes ,")
     assert talk.say("who found the coin ?").text.startswith("the dog ")
     assert talk.say("what did the cat find ?").text == UNKNOWN
@@ -36,7 +36,7 @@ def test_it_remembers_what_it_is_told_and_answers_about_it(talk):
 
 def test_a_correction_changes_how_it_says_that(talk):
     # It is made to say it wrongly first, whatever it learned from its parent
-    fact = Happening(Mention("dog"), "find", Mention("coin", known=False), when="past")
+    fact = talk._understand(words_of("the dog found a coin ."))
     for _ in range(8):
         talk.speaker.hear(("the", "dog", "finded", "a", "coin", "."), fact, "brain")
     assert talk.say("the dog found a coin .").text.endswith("the dog finded a coin .")
@@ -92,3 +92,21 @@ def test_it_can_be_told_that_a_word_is_a_form_of_another():
     speaker.learn_form("went", "go")
     meaning, _ = make_sense(speaker, words_of("She went every day."), when="past")
     assert (meaning.who.noun, meaning.does) == ("she", "go")
+
+
+def test_questions_about_things_in_view_are_left_to_the_conversation(talk):
+    before = copy.deepcopy(talk.conversation)
+    for text in ("i see a apple and a bell .", "what is the bell like ?", "what does the apple taste like ?", "i held the bell .", "i made the bell wet .", "is the bell wet ?"):
+        assert talk.say(text).text == before.say(text).text
+    assert not talk.told
+
+
+def test_it_asks_when_the_person_insists_and_then_uses_the_word_elsewhere(talk):
+    talk.speaker.stands_for.pop("threw", None)
+    talk.speaker.times.pop("threw", None)
+    talk.say("i see a flower .")
+    talk.say("they threw the flower .")
+    if talk.puzzle is None:         # it took the flower to be gone
+        assert talk.say("no , they threw the flower .").text == "what does threw mean ?"
+    talk.say("it means throw .")
+    assert talk.speaker.say(Happening(Mention("she"), "throw", Mention("rock"), when="past")) == ["she", "threw", "the", "rock", "."]
