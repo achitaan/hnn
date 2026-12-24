@@ -140,6 +140,7 @@ python3 -m neurogenesis.conversation.nights_benchmark        # sentences over 33
 python3 -m neurogenesis.conversation.benchmark --usage       # conversations with and without kinds of words
 python3 -m neurogenesis.language.benchmark                   # kinds of words, about 4 min on 4 cores
 python3 -m neurogenesis.language.grammar_benchmark           # word order, practice pairs; about 25 min per column on 4 cores
+python3 -m neurogenesis grammar                              # type a sentence and see how wrong each word sounds (6 min of listening first)
 python3 -m neurogenesis.language.words_benchmark             # real words; about 9 min on 4 cores
 python3 -m neurogenesis.language.meaning_benchmark           # new words in conversation; teaches 34,952 words first (10 min, kept in /tmp)
 python3 -m neurogenesis.language.speech_benchmark            # about 2 min
