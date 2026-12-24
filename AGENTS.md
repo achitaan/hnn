@@ -31,6 +31,8 @@ Every change **must** preserve these invariants:
   - `network.py` — `EventDrivenSpikingNetwork` wrapper, ctypes bridge, and exact Python reference simulator.
   - `encoders.py` — `VisualRetinaEncoder` (96-receptor), asynchronous spike encoders, external spike builders.
 - `neurogenesis/brain/` — `connectome.py` (`NeuroGenesisBrain`, sensory modalities, developmental stages, sleep consolidation, `teach_concept`).
+- `neurogenesis/brain/exploration.py` — `Explorer`: notices unfamiliar objects by comparing two takes of a thing with remembered episodes, chooses what to sense next, and learns from that one experience.
+- `neurogenesis/benchmarks/exploration_benchmark.py` — Curious choice against random experiences and fixed lesson plans, with equal numbers of experiences. Same seeds as `fair_benchmark`.
 - `neurogenesis/transformer/` —
   - `spiking_transformer.py` — `SpikingCorticalTransformer` (working memory, 6-head attention, GABAergic negation, Layer-2 relational routing, Thought FFN, LM generation, multi-turn API).
   - `episodes.py` — `ParsedPrompt`, `parse_prompt`, `ReasoningEpisode`, `build_reasoning_datasets`.
@@ -80,6 +82,7 @@ python3 -m neurogenesis.transformer.fair_benchmark           # tuning seeds
 python3 -m neurogenesis.transformer.fair_benchmark --several-views  # new objects shown from 6 angles
 python3 -m neurogenesis.transformer.fair_benchmark --size 2  # sensory brain grown to double size
 python3 -m neurogenesis.transformer.noisy_senses_benchmark
+python3 -m neurogenesis.benchmarks.exploration_benchmark --world big   # or original
 ```
 
 ---
@@ -112,6 +115,8 @@ As of Wave 2 (`main` commit `591e962`):
 - **Sight in a rich world**: `SIGHT_PLASTICITY` spreads a fixed amount of change in `vis_in->V_IT` over all known objects, so more objects means a slower map. With 60 invented objects (seeds 1001-1004), naming from sight alone rises from `54.2%` to `62.0%` at size 1 and `64.2%` to `75.0%` at size 2. After 6 new objects (`results/fair_final_slow_sight_size{1,2}.json`), size 2 names the new ones from sight `87.0%` of the time, up from `65.1%`. Descriptions are unchanged within noise.
 - **Naming from active senses (`results/fair_final_active_senses_size{1,2}.json`)**: imagined senses no longer vote on an object's name, and word neurons add up a fixed amount of evidence over a longer time (`_naming_gains`). After 6 new objects are taught at size 1, naming the original 24 rises from `87.4%` to `93.6%` from sight and from `87.0%` to `93.4%` from touch and taste. At size 2, contradictions when describing the *new* objects rose from `13.9%` to `16.5%`. That was single answers flipping, not the naming change: on dev seeds 1-8 they are `15.8%` before and `16.0%` after, and the naming change alone leaves every description identical. Tried without gain: rehearsing old memories between or after lessons, correcting only misnamed memories, raising the new word's threshold, gentler or shorter lessons.
 - **Several views (`--several-views`, `results/fair_final_several_views_size{1,2}.json`)**: teaching each new object with 6 different looks instead of one repeated look raises naming of new objects from sight from `65.1%` to `76.0%` at size 2 (`67.7%` to `72.4%` at size 1, within noise), with no clear change for the original 24. With 12 or 24 looks, new names gain more but old ones slip from touch and taste.
+- **Exploring (8 final seeds, `results/exploration_final_{big,original}.json`)**: in a room with every known object and 11 new ones (invented world), 66 self-chosen experiences teach the brain to name `83.5%` of the new objects from all senses, against `20.5%` for random experiences, `38.3%` for the best fixed plan and `56.2%` for random ones among new objects only. In the original world (6 new, 36 experiences): `62.2%`, `3.5%`, `18.4%`, `49.7%`. Old objects stay at about `100%` from all senses, but naming them from sight alone slips as new ones are learned (`87.8%` to `75.7%` in the invented world), about as much as with the other plans.
+- **Noticing new objects**: two takes are needed. With one, any fixed threshold calls every known object new once the senses are noisy. With all senses, `99.9-100%` of new objects are noticed and `0-4%` of known ones mistaken for new, up to the `noisy` level; with very noisy senses that rises to `12-16%`. From sight alone a new look-alike is missed about `8%` of the time. `Explorer` needs the brain's stored episodes, which checkpoints do not contain. The cortex does not use it yet: asked about an unnamed new object, it still says the closest name it knows.
 - **High-priority next targets** (see `HANDOFF.md` for full details):
   1. **Sensory recovery & metaplasticity**: Raise `touch_taste_naming_top1` back to `>=97%` (from `92.5%`), `word_to_vision_cos >= 0.90`, and add synaptic-tagging consolidation in `NeuroGenesisBrain.teach_concept` so old-24 retention on `stress_benchmark` reaches `>=92%`.
   2. **Exact-match & multi-seed stability**: Push `exact_match_acc` toward `>=85%` and verify 5-seed stability (`[42, 7, 101, 202, 999]`).

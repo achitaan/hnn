@@ -1,0 +1,181 @@
+"""
+Exploring like a baby: notice what is unfamiliar, choose what to sense next, learn from it.
+
+`Explorer` compares what is sensed now with remembered episodes (hippocampal recognition
+memory). Something is new when it differs from every memory by more than two takes of the
+thing itself differ from each other, so noisy senses are not mistaken for novelty.
+"""
+
+from __future__ import annotations
+
+from collections import Counter
+from typing import Any, Dict, Hashable, List, Mapping, Optional, Sequence, Tuple
+
+import numpy as np
+from scipy.ndimage import gaussian_filter
+
+from neurogenesis.brain.connectome import NeuroGenesisBrain
+from neurogenesis.engine.network import SimulationResult
+from neurogenesis.world.sensory_world import SensorySample
+
+SENSES: Tuple[str, ...] = ("image", "touch", "taste", "sound")
+_CORTEX = {"image": "V_IT", "touch": "S1_TOUCH", "taste": "GC_TASTE", "sound": "A1_SOUND"}
+_MODALITY = {"image": "vision", "touch": "touch", "taste": "taste", "sound": "sound"}
+
+Take = Mapping[str, np.ndarray]
+
+
+class Explorer:
+    NEW_ABOVE = 1.5         # times the expected mismatch at which a thing counts as new
+    BLUR = 1.0              # pixels; graininess would otherwise swamp the edge detectors
+    MEMORIES_PER_WORD = 4   # room for one memory of each sense
+
+    def __init__(self, brain: NeuroGenesisBrain, rng: Optional[np.random.Generator] = None):
+        self.brain = brain
+        self.rng = rng if rng is not None else brain.rng
+        self._codes: Dict[int, Tuple[Dict[str, Any], Dict[str, np.ndarray]]] = {}
+        # Several memories per word must fit without pushing out the objects learned first
+        brain.max_episodic_buffer = max(
+            brain.max_episodic_buffer, self.MEMORIES_PER_WORD * brain.N_NOUN_SLOTS
+        )
+        self.times_sensed: Counter = Counter(
+            (e["concept"], sense) for e in brain.episodic_buffer for sense in SENSES if e[sense] is not None
+        )
+        self.usual_mismatch = self._usual_mismatch()
+
+    # -- Recognition memory -------------------------------------------------
+
+    def _encode(self, sense: str, value: np.ndarray) -> np.ndarray:
+        if sense == "image":
+            code = self.brain.vis_encoder.encode(
+                gaussian_filter(np.asarray(value, dtype=np.float32), (self.BLUR, self.BLUR, 0))
+            )
+        else:
+            code = getattr(self.brain, f"{sense}_encoder").encode(value)
+        return code / (np.linalg.norm(code) + 1e-9)
+
+    def _code(self, episode: Dict[str, Any]) -> Dict[str, np.ndarray]:
+        cached = self._codes.get(id(episode))
+        if cached is None:
+            # Keeping the episode alongside its code stops its id from being reused
+            cached = (episode, {s: self._encode(s, episode[s]) for s in SENSES if episode[s] is not None})
+            self._codes[id(episode)] = cached
+        return cached[1]
+
+    def _memories(self) -> Dict[str, List[Dict[str, np.ndarray]]]:
+        out: Dict[str, List[Dict[str, np.ndarray]]] = {}
+        for episode in self.brain.episodic_buffer:
+            out.setdefault(episode["concept"], []).append(self._code(episode))
+        return out
+
+    def _usual_mismatch(self) -> Dict[str, float]:
+        """How much two memories of the same object typically differ, for each sense."""
+        found: Dict[str, List[float]] = {s: [] for s in SENSES}
+        for memories in self._memories().values():
+            for sense in SENSES:
+                codes = [m[sense] for m in memories if sense in m]
+                for i, code in enumerate(codes):
+                    others = [float(code @ c) for j, c in enumerate(codes) if j != i]
+                    if others:
+                        found[sense].append(1.0 - max(others))
+        missing = [s for s, v in found.items() if not v]
+        if missing:
+            raise ValueError(
+                f"recognising needs several memories of the same objects, none for {missing}; "
+                "saved checkpoints do not contain memories"
+            )
+        return {s: max(float(np.mean(v)), 1e-3) for s, v in found.items()}
+
+    def recognise(self, takes: Sequence[Take]) -> Tuple[str, float]:
+        """
+        The remembered object most like what is sensed, and how strange it is for that object
+        (about 1 when familiar, above `NEW_ABOVE` when new). `takes` are two or more
+        sensations of the same thing, through any senses.
+        """
+        if len(takes) < 2:
+            raise ValueError("sense the thing at least twice, to tell noise from novelty")
+        codes = {s: [self._encode(s, t[s]) for t in takes] for s in SENSES if all(s in t for t in takes)}
+        if not codes:
+            raise ValueError("the takes have no sense in common")
+        expected = {}
+        for sense, seen in codes.items():
+            wobble = np.mean([1.0 - float(a @ b) for i, a in enumerate(seen) for b in seen[:i]])
+            usual = self.usual_mismatch[sense]
+            expected[sense] = max(usual, (usual + wobble) / 2)
+        best_word, best = "", float("inf")
+        for word, memories in self._memories().items():
+            strangeness = []
+            for sense, seen in codes.items():
+                known = [m[sense] for m in memories if sense in m]
+                if known:
+                    mismatch = np.mean([1.0 - max(float(code @ k) for k in known) for code in seen])
+                    strangeness.append(mismatch / expected[sense])
+            if strangeness and np.mean(strangeness) < best:
+                best_word, best = word, float(np.mean(strangeness))
+        return best_word, best
+
+    def is_new(self, takes: Sequence[Take]) -> bool:
+        return self.recognise(takes)[1] > self.NEW_ABOVE
+
+    # -- Curiosity ----------------------------------------------------------
+
+    def choose(self, in_view: Mapping[Hashable, Sequence[Take]]) -> Tuple[Hashable, str]:
+        """
+        Pick a thing and a sense to explore it with. Unfamiliar things come first; after
+        that, whatever the brain has sensed least often about the things it recognises.
+        `in_view` holds two or more glances at each thing.
+        """
+        interest = {}
+        for thing, glances in in_view.items():
+            word, strangeness = self.recognise(glances)
+            for sense in SENSES:
+                if strangeness > self.NEW_ABOVE:
+                    interest[thing, sense] = 2.0 + min(strangeness, 20.0) / 20.0
+                else:
+                    interest[thing, sense] = 1.0 / (1 + self.times_sensed[word, sense])
+        most = max(interest.values())
+        best = [option for option, value in interest.items() if value == most]
+        return best[int(self.rng.integers(len(best)))]
+
+    def explore(self, sample: SensorySample, sense: str) -> SimulationResult:
+        """
+        One experience: see the thing, sense it with `sense`, hear its name, and learn.
+        The other senses in `sample` are not used. A new name gets its own word neuron.
+        """
+        if sense not in SENSES:
+            raise ValueError(f"unknown sense {sense!r}")
+        brain, word = self.brain, sample.concept
+        if word not in brain.noun_word_to_slot:
+            brain.allocate_word_slot(word)
+            brain.recruit_hub_neurons()
+        used = ("image",) if sense == "image" else ("image", sense)
+        tracts = {"MAC_HUB->LANG_NOUN": 0.24, "LANG_NOUN->MAC_HUB": 0.28}
+        for s in used:
+            area = _CORTEX[s]
+            tracts.update({
+                f"{area}->MAC_HUB": 0.14, f"MAC_HUB->{area}": 0.16,
+                f"{area}->LANG_NOUN": 0.14, f"LANG_NOUN->{area}": 0.18,
+            })
+        result = brain.experience(
+            sample, stage_id=5, plastic_tracts=tracts,
+            active_modalities=["language"] + [_MODALITY[s] for s in used], record_episode=False,
+        )
+        brain.balance_noun_inputs()
+        self.times_sensed.update((word, s) for s in used)
+        self._store(sample, used)
+        return result
+
+    def _store(self, sample: SensorySample, used: Sequence[str]) -> None:
+        """Keep the experience, forgetting the oldest one whose senses other memories also cover."""
+        buffer = self.brain.episodic_buffer
+        buffer.append({
+            "concept": sample.concept, "words": tuple(sample.words),
+            **{s: getattr(sample, s).copy() if s in used else None for s in SENSES},
+        })
+        mine = [e for e in buffer if e["concept"] == sample.concept]
+        if len(mine) > self.MEMORIES_PER_WORD:
+            held = Counter(s for e in mine for s in SENSES if e[s] is not None)
+            spare = [e for e in mine if all(held[s] > 1 for s in SENSES if e[s] is not None)]
+            gone = (spare or mine)[0]
+            buffer[:] = [e for e in buffer if e is not gone]
+            self._codes.pop(id(gone), None)

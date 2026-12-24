@@ -1037,6 +1037,15 @@ class NeuroGenesisBrain:
                 return slot
         raise RuntimeError("All 12 neurogenesis noun slots are full")
 
+    def recruit_hub_neurons(self) -> np.ndarray:
+        """Make the 3 least-committed (silent/reserve) MAC_HUB neurons easier to fire (norepinephrine novelty boost)."""
+        mac_pop = self.net.populations["MAC_HUB"]
+        mac_load = self.net.get_group_weights_matrix("LANG_NOUN->MAC_HUB").max(axis=0)
+        reserve_local = np.argsort(mac_load)[:3]
+        for loc in reserve_local:
+            self.net.theta_base[mac_pop.start_idx + int(loc)] = 0.84
+        return reserve_local
+
     def teach_concept(
         self,
         word: str,
@@ -1061,14 +1070,7 @@ class NeuroGenesisBrain:
         key = word.strip().lower()
         slot = self.allocate_word_slot(key)
 
-        # Recruit 3 least-committed (silent/reserve) MAC_HUB neurons via norepinephrine novelty boost
-        mac_pop = self.net.populations["MAC_HUB"]
-        w_lm = self.net.get_group_weights_matrix("LANG_NOUN->MAC_HUB")  # [36, 96]
-        mac_load = w_lm.max(axis=0)
-        reserve_local = np.argsort(mac_load)[:3]
-        for loc in reserve_local:
-            g_idx = mac_pop.start_idx + int(loc)
-            self.net.theta_base[g_idx] = 0.84
+        reserve_local = self.recruit_hub_neurons()
 
         if views:
             image, touch, taste, sound = views[0].image, views[0].touch, views[0].taste, views[0].sound
