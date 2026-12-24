@@ -32,8 +32,10 @@ class Explorer:
     CURIOUS_ABOVE_PICTURED = 0.8    # that for brains with pictures of words, to which known things look less strange
     BLUR = 1.0              # pixels; graininess would otherwise swamp the edge detectors
     PICTURE_SHARE = 2 / 3   # say of a word's average picture, against single memories, in what is seen
-    TUNED_PICTURE_SHARE = 0.85      # the same once the brain knows how looks vary (`NeuroGenesisBrain.likeness`)
-    PICTURE_ERROR = 0.018   # until then, mismatch always allowed for, so that a grainy look at a well-known thing is not strange
+    PICTURE_ERROR = 0.018   # mismatch always allowed for, so that a grainy look at a well-known thing is not strange
+    # The same two once the brain knows how looks vary (then mismatch is in units of `NeuroGenesisBrain.likeness`)
+    TUNED_PICTURE_SHARE = 0.75
+    TUNED_PICTURE_ERROR = 10.0
     UNKNOWN_SENSE = 3.0     # strangeness of a sense never met with a word, when choosing between words
     MEMORIES_PER_WORD = 8   # at least: room for two of each sense, enough to know how much it varies
 
@@ -131,7 +133,9 @@ class Explorer:
             usual = self.usual_mismatch[sense]
             expected[sense] = max(usual, (usual + wobble) / 2)
         pictured = self._picture_mismatch([t["image"] for t in takes]) if "image" in codes else {}
-        share, error = (self.TUNED_PICTURE_SHARE, 0.0) if self.brain.eye_is_tuned else (self.PICTURE_SHARE, self.PICTURE_ERROR)
+        share, error = (self.PICTURE_SHARE, self.PICTURE_ERROR)
+        if self.brain.eye_is_tuned:
+            share, error = self.TUNED_PICTURE_SHARE, self.TUNED_PICTURE_ERROR
         best_word, best, least = "", float("inf"), float("inf")
         for word, memories in self._memories().items():
             strangeness = []
@@ -160,7 +164,12 @@ class Explorer:
         if not brain.eye_to_words or not brain.times_pictured.any():
             return {}
         looks = [brain.look(v) for v in views]
-        mismatch = -brain.likeness(looks) if brain.eye_is_tuned else 1.0 - brain.match_pictures(looks)
+        if brain.eye_is_tuned:
+            # An average of few looks is itself uncertain, so being unlike it says less
+            times = np.maximum(brain.times_pictured, 1)
+            mismatch = -brain.likeness(looks) * times / (times + 1.0)
+        else:
+            mismatch = 1.0 - brain.match_pictures(looks)
         mismatch = mismatch.mean(axis=0)
         return {w: float(mismatch[s]) for w, s in brain.noun_word_to_slot.items() if brain.times_pictured[s]}
 
