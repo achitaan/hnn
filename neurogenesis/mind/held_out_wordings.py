@@ -1,7 +1,7 @@
 """
 Ways of asking a brain with every skill to use one of them, which no lesson uses.
 
-Written before the code that understands them. DEV and SECOND may be used while tuning. FINAL is only for
+Written before the code that understands them. DEV, SECOND and THIRD may be used while tuning. FINAL is only for
 reporting a finished change: never tune on it, and never copy from it into the lessons.
 Wordings for talking about things and for wishes are in `conversation.held_out_wordings` and
 `conversation.held_out_goals`.
@@ -47,7 +47,8 @@ SECOND: Wordings = {
     ),
 }
 
-FINAL: Wordings = {
+# Were FINAL for `results/joined_final_varied.json` and `joined_final_tuned_eye.json`, and may be used while tuning since
+THIRD: Wordings = {
     "happen": (
         "quickly i {e} {r} .", "here , i {e} {r} for a while .", "my friend asks me to {e} {r} .", "what a day , i {e} {r} .",
         "it is time to {e} {r} .",
@@ -67,5 +68,29 @@ FINAL: Wordings = {
     "compare": (
         "between these , which one is {c} ?", "one last question , which one is {c} ?", "do tell , which is the {c} one ?",
         "if you had to say , which one is {c} ?", "one of the two is {c} , which one ?",
+    ),
+}
+
+# Written before the brain learned real language as well and before the lessons in `Switchboard.learn` changed for it
+FINAL: Wordings = {
+    "happen": (
+        "slowly i {e} {r} .", "before we go on , i {e} {r} .", "nobody minds if i {e} {r} .", "there , now i {e} {r} too .",
+        "as you can see i {e} {r} .",
+    ),
+    "how": (
+        "how does one go about making {r} {q} ?", "what could turn {r} {q} ?", "suppose i want {r} {q} , how do i do that ?",
+        "is it possible to make {r} {q} , and how ?", "by what means can {r} get {q} ?",
+    ),
+    "why": (
+        "i am curious why {r} is {q} .", "why oh why is {r} {q} ?", "how can it be that {r} is {q} ?",
+        "what happened here , why is {r} {q} ?", "and what made {r} so very {q} ?",
+    ),
+    "make": (
+        "kindly make {r} {q} .", "how about you make {r} {q} ?", "if you can , make {r} {q} .",
+        "{r} is not {q} , so make it {q} .", "show me that you can make {r} {q} .",
+    ),
+    "compare": (
+        "take both , which one is {c} ?", "i have to know which one is {c} .", "which one here is {c} , do you think ?",
+        "one is {c} than the other , which ?", "only one of them is {c} , which one ?",
     ),
 }
