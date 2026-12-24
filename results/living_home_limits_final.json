@@ -1,0 +1,65 @@
+{
+ "seeds": [
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008
+ ],
+ "tasks_per_kind": 25,
+ "limits": {
+  "fetch": {
+   "plan": 1.0,
+   "plan_steps": 7.495,
+   "plan_steps_most": 17,
+   "plan_without_help": 1.0,
+   "anything": 0.05,
+   "random": 0.0
+  },
+  "change": {
+   "plan": 1.0,
+   "plan_steps": 9.98,
+   "plan_steps_most": 21,
+   "plan_without_help": 1.0,
+   "anything": 0.0,
+   "random": 0.0
+  },
+  "two_changes": {
+   "plan": 1.0,
+   "plan_steps": 14.69,
+   "plan_steps_most": 31,
+   "plan_without_help": 1.0,
+   "anything": 0.0,
+   "random": 0.0
+  },
+  "measure": {
+   "plan": 1.0,
+   "plan_steps": 27.115,
+   "plan_steps_most": 40,
+   "plan_without_help": 0.55,
+   "plan_broken_tools": 0.505,
+   "anything": 0.05,
+   "random": 0.005
+  },
+  "ask": {
+   "plan": 1.0,
+   "plan_steps": 11.32,
+   "plan_steps_most": 22,
+   "plan_without_help": 0.225,
+   "plan_person_wrong_quarter": 0.77,
+   "anything": 0.065,
+   "random": 0.0
+  },
+  "look_up": {
+   "plan": 1.0,
+   "plan_steps": 11.35,
+   "plan_steps_most": 23,
+   "plan_without_help": 0.19,
+   "anything": 0.075,
+   "random": 0.0
+  }
+ }
+}
