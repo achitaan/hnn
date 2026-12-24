@@ -17,7 +17,7 @@ NOUN_TRACTS = {
 
 @pytest.mark.parametrize("active", [("vision",), ("touch", "taste"), tuple(NOUN_TRACTS)])
 def test_only_active_senses_vote_and_total_evidence_is_fixed(active):
-    brain = NeuroGenesisBrain(seed=3)
+    brain = NeuroGenesisBrain(seed=3, eye_to_words=False)
     gains = brain._retrieval_tx_gains(active)
     total = 0.0
     for sense, tract in NOUN_TRACTS.items():
@@ -26,6 +26,16 @@ def test_only_active_senses_vote_and_total_evidence_is_fixed(active):
         else:
             assert gains[tract] == 0.0
     assert total == pytest.approx(brain.NAMING_DRIVE)
+
+
+def test_sight_votes_through_the_eye_and_the_other_senses_keep_their_share():
+    old = NeuroGenesisBrain(seed=3, eye_to_words=False)._retrieval_tx_gains(tuple(NOUN_TRACTS))
+    new = NeuroGenesisBrain(seed=3)._retrieval_tx_gains(tuple(NOUN_TRACTS))
+    for tract in NOUN_TRACTS.values():
+        assert new[tract] == pytest.approx(0.75 * old[tract])
+    assert new["vis_in->LANG_NOUN"] > 0.0
+    only_sight = NeuroGenesisBrain(seed=3)._retrieval_tx_gains(("vision",))
+    assert all(only_sight[tract] == 0.0 for tract in NOUN_TRACTS.values())
 
 
 def test_hearing_a_word_is_not_affected_by_naming_gains():

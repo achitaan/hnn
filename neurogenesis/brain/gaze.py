@@ -9,7 +9,9 @@ object whose name was learned. The chosen one is then seen centred, upright and 
 size on a plain ground, in the 24x24 pixels at the centre of gaze.
 
 These steps are computed directly on the picture, not by spiking neurons, and nothing in this
-file is learned. What the brain has learned enters only as familiarity.
+file is learned. What the brain has learned enters as familiarity, and as what objects are
+like in general: `describe` lists the cues, and the brain counts in films which of them go
+with things that move (`NeuroGenesisBrain.look`).
 """
 
 from __future__ import annotations
@@ -25,6 +27,7 @@ FOVEA = 24
 EDGE = 0.13             # colour step between neighbouring pixels that counts as an edge
 SAME_COLOR = 0.16       # patches closer than this in colour may belong to one object
 SMALLEST, LARGEST = 20, 750   # pixels an object may cover
+UNSURE = 0.01           # mismatch that a shift of one pixel must save to be believed
 GROUND = 0.08           # brightness of the plain ground around what is looked at
 
 
@@ -96,7 +99,11 @@ def candidates(picture: np.ndarray) -> np.ndarray:
 
 
 def _steady(film: np.ndarray) -> np.ndarray:
-    """Undo the trembling of the eye: shift each frame to match the middle one."""
+    """
+    Undo the trembling of the eye: shift each frame to match the middle one. Only what most of
+    the picture agrees on counts. On a bare ground nothing but the object itself could tell,
+    and following it would make it seem to stand still.
+    """
     reach, edge, n = 2, 3, film.shape[1]
     middle = film[len(film) // 2][edge:-edge:2, edge:-edge:2]
     out = []
@@ -104,7 +111,7 @@ def _steady(film: np.ndarray) -> np.ndarray:
         def mismatch(shift: Tuple[int, int]) -> float:
             dy, dx = shift
             moved = frame[edge - dy:n - edge - dy:2, edge - dx:n - edge - dx:2]
-            return float(np.minimum(np.abs(moved - middle).sum(axis=-1), 0.3).mean())
+            return float(np.minimum(np.abs(moved - middle).sum(axis=-1), 0.3).mean()) + UNSURE * (abs(dy) + abs(dx))
         shifts = [(dy, dx) for dy in range(-reach, reach + 1) for dx in range(-reach, reach + 1)]
         out.append(np.roll(frame, min(shifts, key=mismatch), axis=(0, 1)))
     return np.array(out)
@@ -176,6 +183,54 @@ def moving_together(evidence: np.ndarray, masks: np.ndarray) -> np.ndarray:
     """How well each candidate covers what moves and leaves out what stands still."""
     votes = np.clip(np.sign(evidence) * np.maximum(np.abs(evidence) - 0.002, 0.0), -0.01, 0.01)
     return np.tensordot(masks.astype(np.float32), votes.astype(np.float32), axes=2)
+
+
+# -- What a candidate is like, whatever object it is ------------------------------
+
+# Each cue falls into one of ten ranges, bounded by these values. They split what is commonly
+# seen in `SceneWorld` about evenly and say nothing about which ranges objects fall into.
+CUES = {
+    "size": (3.58, 4.0, 4.29, 4.53, 4.76, 4.98, 5.2, 5.46, 5.85),                     # log pixels
+    "outline": (4.1, 4.81, 5.25, 5.59, 5.94, 6.33, 6.75, 7.26, 7.95),                 # length for its size
+    "cut_off": (1e-6, 0.02, 0.04, 0.08, 0.13, 0.2, 0.26, 0.36, 0.46),                 # share at the picture's rim
+    "fullness": (0.29, 0.37, 0.42, 0.46, 0.49, 0.53, 0.58, 0.63, 0.71),               # of its bounding box
+    "elongation": (0.05, 0.1, 0.16, 0.23, 0.3, 0.39, 0.49, 0.64, 0.89),
+    "edge_contrast": (0.43, 0.48, 0.52, 0.55, 0.58, 0.61, 0.64, 0.68, 0.73),
+    "lit_from_left": (-0.03, -0.01, 0.0, 0.01, 0.02, 0.04, 0.07, 0.1, 0.14),          # shading across it
+    "lit_from_above": (-0.02, -0.01, 0.0, 0.01, 0.02, 0.05, 0.08, 0.12, 0.17),
+    "color_contrast": (0.06, 0.1, 0.13, 0.17, 0.2, 0.23, 0.27, 0.31, 0.37),           # between its own colours
+}
+
+
+def describe(picture: np.ndarray, masks: np.ndarray) -> np.ndarray:
+    """For each candidate, the range (0-9) that each of the `CUES` falls into."""
+    across = np.linalg.norm(np.diff(picture, axis=1), axis=-1)
+    down = np.linalg.norm(np.diff(picture, axis=0), axis=-1)
+    out = np.empty((len(masks), len(CUES)), dtype=np.int64)
+    for i, mask in enumerate(masks):
+        ys, xs = np.nonzero(mask)
+        n, scale = len(ys), np.sqrt(len(ys))
+        side, top = mask[:, 1:] != mask[:, :-1], mask[1:] != mask[:-1]
+        outline = max(int(side.sum() + top.sum()), 1)
+        at_rim = mask[0].sum() + mask[-1].sum() + mask[:, 0].sum() + mask[:, -1].sum()
+        height, width = np.ptp(ys) + 1, np.ptp(xs) + 1
+        # Shading: how brightness changes across the candidate, apart from its two colours
+        color = picture[ys, xs]
+        around = color - color.mean(axis=0)
+        main = np.linalg.eigh(around.T @ around)[1][:, -1]
+        along = around @ main
+        brightness = color.mean(axis=1)
+        for part in ((along > 0, along <= 0) if along.std() > 0.06 else (slice(None),)):
+            brightness[part] /= max(float(brightness[part].mean()), 0.05)
+        place = np.stack([(xs - xs.mean()) / scale, (ys - ys.mean()) / scale])
+        slope = np.linalg.solve(place @ place.T + 1e-6 * np.eye(2), place @ (brightness - 1.0))
+        values = (
+            np.log(n), outline / scale, at_rim / outline, n / (height * width),
+            abs(np.log(height / width)), (across[side].sum() + down[top].sum()) / outline,
+            -slope[0], -slope[1], along.std(),
+        )
+        out[i] = [np.searchsorted(edges, v) for edges, v in zip(CUES.values(), values)]
+    return out
 
 
 # -- Looking at one candidate ---------------------------------------------------

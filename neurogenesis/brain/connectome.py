@@ -243,10 +243,14 @@ class NeuroGenesisBrain:
     URGE_MS = (74.0, 90.0)
     URGE_STEPS = 80
     EYE_INHIBITION = 0.8      # share of what all words' pictures have in common that is cancelled
-    MOVEMENT_TRUST = 0.1      # how much the best-moving candidate gains over one that only looks familiar
+
+    # Choosing where to look, in units of familiarity (0-1)
+    MOVEMENT_TRUST = 0.1      # how much the best-moving candidate gains
+    OBJECT_TRUST = 0.01       # what one unit of log-odds of being an object is worth
+    OBJECT_TRUST_LEARNING = 0.006  # the same while learning, when familiarity is left out
 
     def __init__(self, seed: int = 42, size: int = 1, nouns: Sequence[str] = CORE_CONCEPTS,
-                 *, eye_to_words: bool = False, seeks_objects: bool = False):
+                 *, eye_to_words: bool = True, seeks_objects: bool = True):
         """
         `size` multiplies every sensory cortex and the hub. Each memory is then carried by
         `size` times more neurons with proportionally weaker synapses, so the total drive
@@ -311,6 +315,10 @@ class NeuroGenesisBrain:
 
         # How many looks each word's picture (vis_in->LANG_NOUN) is the average of
         self.times_pictured = np.zeros(self.N_NOUN_SLOTS, dtype=np.int32)
+
+        # How often each range of each cue (see `gaze.CUES`) was seen on things that stood still
+        # and on the thing that moved, in films
+        self.object_cues = np.zeros((2, len(gaze.CUES), 10))
 
         # Hippocampal episodic replay buffer
         self.episodic_buffer: List[Dict[str, Any]] = []
@@ -527,14 +535,15 @@ class NeuroGenesisBrain:
     # Turning the Eyes to an Object
     # ------------------------------------------------------------------
 
-    def look(self, view: np.ndarray, *, by_familiarity: bool = True) -> np.ndarray:
+    def look(self, view: np.ndarray, *, learning: bool = False) -> np.ndarray:
         """
         What the centre of gaze (24x24) sees of `view`, which is a picture or a film (frames
         first). A 24x24 picture is taken as already looked at.
 
-        A brain that `seeks_objects` turns to what moves in a film, and to what looks most like
-        an object it has a word for (see `_familiarity`). `by_familiarity=False` leaves the
-        second out, so that while learning it does not see what it expects.
+        A brain that `seeks_objects` turns to what moves in a film, to what looks like an object
+        of any kind, and to what looks like one it has a word for (see `_familiarity`). While
+        `learning` it leaves the last out, so that it does not see what it expects, and films
+        teach it what objects are like: which cues go with moving and which with standing still.
         """
         view = np.asarray(view, dtype=np.float32)
         film = view if view.ndim == 4 else None
@@ -542,20 +551,38 @@ class NeuroGenesisBrain:
         if picture.shape == (gaze.FOVEA, gaze.FOVEA, 3):
             return picture
         whole = gaze.shrink(picture)
-        by_familiarity = by_familiarity and self.eye_to_words and bool(self.times_pictured.any())
-        if not self.seeks_objects or (film is None and not by_familiarity):
+        by_familiarity = not learning and self.eye_to_words and bool(self.times_pictured.any())
+        knows_objects = bool(self.object_cues.any())
+        if not self.seeks_objects or (film is None and not by_familiarity and not knows_objects):
             return whole
         masks = gaze.candidates(picture)
         if len(masks) == 0:
             return whole
-        worth = np.zeros(len(masks))
+        cues = gaze.describe(picture, masks)
+        worth = (self.OBJECT_TRUST_LEARNING if learning else self.OBJECT_TRUST) * self._objectness(cues)
         if film is not None:
             together = gaze.moving_together(gaze.movement(film), masks)
             worth += self.MOVEMENT_TRUST * together / max(float(together.max()), 0.1)
+        if learning and film is not None:
+            self._learn_object_cues(masks, cues, int(worth.argmax()))
         if not by_familiarity:
             return gaze.look_at(picture, masks[int(worth.argmax())])
         looks = [gaze.look_at(picture, mask) for mask in masks]
         return looks[int((worth + self._familiarity(looks)).argmax())]
+
+    def _objectness(self, cues: np.ndarray) -> np.ndarray:
+        """Log-odds that each candidate is an object, adding up what its cues say one by one."""
+        seen = self.object_cues + 1.0
+        odds = np.log(seen / seen.sum(axis=2, keepdims=True))
+        return (odds[1] - odds[0])[np.arange(cues.shape[1]), cues].sum(axis=1)
+
+    def _learn_object_cues(self, masks: np.ndarray, cues: np.ndarray, moved: int) -> None:
+        """Hebbian counting: strengthen the cues of what moved, and, against them, of what stood still."""
+        which = np.arange(cues.shape[1])
+        self.object_cues[1, which, cues[moved]] += 1.0
+        apart = (masks & masks[moved]).sum(axis=(1, 2)) < 0.2 * masks.sum(axis=(1, 2))
+        for still in cues[apart]:
+            self.object_cues[0, which, still] += 1.0 / apart.sum()
 
     def _familiarity(self, looks: Sequence[np.ndarray]) -> np.ndarray:
         """How closely each look matches the best-matching word's picture (cosine)."""
@@ -883,7 +910,7 @@ class NeuroGenesisBrain:
         if plastic_tracts is None and "vis_in->V_IT" in tracts:
             tracts["vis_in->V_IT"] *= min(1.0, self.SIGHT_PLASTICITY / self.NOVEL_NOUN_OFFSET)
 
-        img = self.look(sample.image, by_familiarity=False) if "vision" in mods else None
+        img = self.look(sample.image, learning=True) if "vision" in mods else None
         tch = sample.touch if "touch" in mods else None
         tst = sample.taste if "taste" in mods else None
         snd = sample.sound if "sound" in mods else None
@@ -1458,6 +1485,7 @@ class NeuroGenesisBrain:
             gen_sound=self.gen_sound,
             gen_sound_count=self.gen_sound_count,
             times_pictured=self.times_pictured,
+            object_cues=self.object_cues,
             **memories,
             meta_json=np.array(json.dumps(meta)),
         )
@@ -1487,6 +1515,8 @@ class NeuroGenesisBrain:
         brain.gen_sound_count[:] = data["gen_sound_count"]
         if "times_pictured" in data:
             brain.times_pictured[:] = data["times_pictured"]
+        if "object_cues" in data:
+            brain.object_cues[:] = data["object_cues"]
         brain.current_stage = int(meta["current_stage"])
         brain.total_experiences = int(meta["total_experiences"])
         brain.sleep_cycles_completed = int(meta["sleep_cycles_completed"])
