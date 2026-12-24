@@ -37,11 +37,11 @@ CLOSE_UPS = 1 / 3   # share of what a brain with everything on sees up close and
 def everything_on(seed: int) -> Dict[str, Any]:
     """
     Options for `pretrain_neurogenesis_gpt` that raise a brain with every improvement: it grows
-    up on close-ups and on films of a busy room, and learns what question words mean.
+    up on close-ups and on films of a busy room, and learns what question words mean and do.
     """
     return {
-        "world": RoomWorld(seed, films=True, close_ups=CLOSE_UPS), "learned_attention": True,
-        "reuse_sensory_checkpoint": False,
+        "world": RoomWorld(seed, films=True, close_ups=CLOSE_UPS),
+        "learned_attention": True, "learned_operations": True, "reuse_sensory_checkpoint": False,
     }
 
 

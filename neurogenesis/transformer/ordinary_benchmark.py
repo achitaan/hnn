@@ -4,7 +4,7 @@ The brain against an ordinary small transformer: same lessons, same fresh questi
 The transformer (`ordinary_transformer.py`) has about as many parameters as the brain has
 synapses, and is raised once per seed on what a brain with everything on gets. It answers the
 questions of `whole_brain_benchmark` through the same functions, so its rows sit next to the
-"together" brain in `results/whole_brain_final.json`. The brain has no use for a second pass
+"operations" brain in `results/whole_brain_operations_final.json`. The brain has no use for a second pass
 over its lessons; the transformer goes over them thousands of times.
 
 After growing up, it is told about 6 new objects, one after another, in two ways:
@@ -39,11 +39,12 @@ from neurogenesis.transformer.fair_benchmark import (
     DEV_SEEDS, FINAL_SEEDS, _actions_for, ask, build_fair_questions, choose_objects, summarize, withheld_folds,
 )
 from neurogenesis.transformer.noisy_senses_benchmark import CONDITIONS, evaluate_noisy_senses, sense_object
+from neurogenesis.transformer.operations_benchmark import combined
 from neurogenesis.transformer.whole_brain_benchmark import in_busy_rooms
 from neurogenesis.world.room_world import RoomWorld
 from neurogenesis.world.sensory_world import CORE_CONCEPTS, NOVEL_CONCEPTS, EmbodiedWorld
 
-BRAIN_RESULTS = Path(__file__).resolve().parents[2] / "results" / "whole_brain_final.json"
+BRAIN_RESULTS = Path(__file__).resolve().parents[2] / "results" / "whole_brain_operations_final.json"
 
 
 PRACTICE = {
@@ -131,7 +132,7 @@ def run_job(seed: int) -> Dict[str, Any]:
         **{f"plain_{k}": v for k, v in evaluate_noisy_senses(model, seed).items()},
         **in_busy_rooms(model, build_fair_questions(seed, CORE_CONCEPTS, CORE_CONCEPTS, per_action=1), seed),
         "notices_new": notices_new(model, seed), **after_answers(model, seed),
-        "object_choice": choose_objects(model, seed), **untold(model, seed),
+        "object_choice": choose_objects(model, seed), "combined": combined(model, seed), **untold(model, seed),
     }
 
 
@@ -155,7 +156,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             if args.out:   # after every one, since a whole run takes long
                 args.out.parent.mkdir(parents=True, exist_ok=True)
                 args.out.write_text(json.dumps({"seeds": list(seeds), "summary": summarize(rows), "per_seed": rows}, indent=2))
-    brain = json.loads(BRAIN_RESULTS.read_text())["summary"]["together"] if args.final else {}
+    brain = json.loads(BRAIN_RESULTS.read_text())["summary"]["operations"] if args.final else {}
     print(f"{'':50s}{'transformer':>16s}{'brain':>16s}")
     for section, metrics in summarize(rows).items():
         same = brain.get(section.removesuffix("_rehearsing").removesuffix("_only_new").removesuffix("_hinted"), {})

@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 
 from neurogenesis.brain.connectome import NeuroGenesisBrain
-from neurogenesis.transformer.curriculum import teach_words
+from neurogenesis.transformer.curriculum import everything_on, teach_words
 from neurogenesis.transformer.episodes import build_reasoning_datasets
 from neurogenesis.transformer.fair_benchmark import choose_objects
 from neurogenesis.transformer.operations import Operations, described_things
@@ -30,6 +30,8 @@ def test_words_split_at_each_described_thing():
     words = "i touch the one next to the hot one".split()
     out = described_things(words, {"touch": None, "hot": hot, "first": first}, None, 3)
     assert len(out) == 1 and out[0][0] == ["i", "the", "one", "next", "to", "the"]
+    (heard, _), = described_things(["the", "hot", "one"], {"hot": hot}, None, 3, lesson=True)
+    assert heard == ["the", "one"]
     (waiting, place), = described_things(["the", "other", "one"], {}, 1, 3)
     assert waiting == ["the", "other", "one"] and place.tolist() == [0, 1, 0]
 
@@ -49,6 +51,15 @@ def test_effects_apply_in_turn():
     assert int(np.argmax(ops.evidence([(["the", "not"], hot)]))) == 0
     assert int(np.argmax(ops.evidence([(["after", "the", "not"], hot)]))) == 1
     assert int(np.argmax(ops.evidence([(["after", "the", "after", "the"], np.eye(3)[0])]))) == 2
+
+
+def test_one_is_not_learned_as_not(taught):
+    weights = taught.operations.weights
+    assert np.abs(weights["one"]).max() < 0.3 * np.abs(weights["not"]).max()
+
+
+def test_new_brains_learn_them_by_default():
+    assert everything_on(0)["learned_operations"]
 
 
 def test_combinations_that_no_lesson_has(taught):

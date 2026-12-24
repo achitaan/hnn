@@ -615,7 +615,7 @@ class SpikingCorticalTransformer:
         )
 
     def _described(
-        self, words: Sequence[str], slots: Sequence[WorkingMemorySlotState], previous: Optional[int]
+        self, words: Sequence[str], slots: Sequence[WorkingMemorySlotState], previous: Optional[int], lesson: bool = False
     ) -> Described:
         """What the words of a question describe, as maps over the objects in mind."""
         n = len(slots)
@@ -625,7 +625,7 @@ class SpikingCorticalTransformer:
         maps.update({POS_KEYS[k]: places[min(k, n - 1)] for k in range(3)}, pos_last=places[-1])
         lit_by = {w: maps.get(meaning) for w, meaning in self.hear(list(dict.fromkeys(words)))}
         lit_by.update({sl.entity_name: places[i] for i, sl in enumerate(slots)})
-        return described_things(words, lit_by, previous, n)
+        return described_things(words, lit_by, previous, n, lesson)
 
     def _find(self, parsed: ParsedPrompt, slots: Sequence[WorkingMemorySlotState], previous: Optional[int]) -> int:
         """The object a question is about, by what its words were learned to do."""
@@ -637,7 +637,7 @@ class SpikingCorticalTransformer:
         """Someone says a sentence and points at an object; words that describe nothing learn what they do."""
         slots = self.encode_scene_to_working_memory(lesson.scene)
         words = tokenize_text(lesson.question)
-        self.operations.learn(self._described(words, slots, lesson.previous_slot), lesson.target_slot, lr)
+        self.operations.learn(self._described(words, slots, lesson.previous_slot, lesson=True), lesson.target_slot, lr)
 
     @staticmethod
     def _imagine(meanings: Sequence[str], keys: np.ndarray, previous_slot: Optional[int]) -> List[int]:

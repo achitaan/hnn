@@ -99,9 +99,8 @@ def combined(model: Any, seed: int) -> Dict[str, float]:
 def run_job(job: Tuple[str, int]) -> Dict[str, Any]:
     which, seed = job
     with tempfile.TemporaryDirectory() as tmp:
-        model = pretrain_neurogenesis_gpt(
-            checkpoint_dir=tmp, seed=seed, learned_operations=which == "learned", verbose=False, **everything_on(seed)
-        )["model"]
+        options = {**everything_on(seed), "learned_operations": which == "learned"}
+        model = pretrain_neurogenesis_gpt(checkpoint_dir=tmp, seed=seed, verbose=False, **options)["model"]
     out: Dict[str, Any] = {
         "brain": which, "seed": seed, "object_choice": choose_objects(model, seed),
         "invented": {"right_object": invented_words(model, seed)},

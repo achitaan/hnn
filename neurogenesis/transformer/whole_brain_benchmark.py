@@ -11,8 +11,9 @@ answer and from exploring, and still know the old objects afterwards.
   sight      grew up on close-ups and on films of a busy room, learned from them what objects
              look like, turns its eyes to them, and has a direct path from eye to words
   words      learned from pointing what question words mean
-  together   both; `gpt-train --everything` raises this one
-  operations as together, but it also learns what words such as "not" and "next to" do
+  together   both
+  operations as together, but it also learns what words such as "not" and "next to" do;
+             `gpt-train --everything` raises this one
 
 All brains get the same questions and pictures: plain ones, and busy rooms with the everyday
 objects that they can speak about (`RoomWorld`).

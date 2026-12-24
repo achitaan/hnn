@@ -50,7 +50,7 @@ def _changes(seen: np.ndarray) -> np.ndarray:
 
 class Operations:
     LR, LR_END = 0.30, 0.03
-    SHARPNESS = 8.0   # how strongly the brain expects the object that stands out most
+    SHARPNESS = 4.0   # how strongly the brain expects the object that stands out most
 
     FADING = 0.01     # how much synapses shrink towards zero per lesson, in units of the learning rate
     DOES_NOTHING = 0.15   # a word whose synapses are all weaker than this only separates others
@@ -103,12 +103,17 @@ class Operations:
 
 
 def described_things(
-    words: Sequence[str], lit_by: Dict[str, Optional[np.ndarray]], previous: Optional[int], n: int
+    words: Sequence[str], lit_by: Dict[str, Optional[np.ndarray]], previous: Optional[int], n: int,
+    lesson: bool = False,
 ) -> Described:
     """
     Split a question into described things and the words before each. `lit_by` has the map that a
     word lights up, or None for words about what is done; other words may change a map. With
     nothing described, they act on the object talked about just before, or else on the last named.
+
+    In a `lesson`, words after the last described thing count too. Otherwise "one" would be learned
+    as another "not": it stands before a described thing only in "the one that is not hot" and "the
+    one next to the hot one". "The hot one" shows that it does nothing.
     """
     out: Described = []
     waiting: List[str] = []
@@ -124,4 +129,6 @@ def described_things(
         place = np.zeros(n)
         place[n - 1 if previous is None else previous] = 1.0
         out.append((waiting, place))
+    elif lesson:
+        out[-1] = (out[-1][0] + waiting, out[-1][1])
     return out
