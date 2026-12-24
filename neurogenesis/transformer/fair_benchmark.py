@@ -42,6 +42,7 @@ from neurogenesis.transformer.episodes import (
     format_grounded_response,
 )
 from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
+from neurogenesis.transformer.word_learning import ALL_KINDS, build_word_lessons
 from neurogenesis.world.sensory_world import (
     CONCEPT_SPECS,
     CORE_CONCEPTS,
@@ -150,6 +151,24 @@ def ask(model: SpikingCorticalTransformer, questions: Sequence[ReasoningEpisode]
     }
 
 
+def choose_objects(model: SpikingCorticalTransformer, seed: int, per_kind: int = 100) -> Dict[str, float]:
+    """How often the brain attends the object that is meant, by kind of question."""
+    train = build_reasoning_datasets(seed=seed)["train"]
+    hits: Dict[str, List[bool]] = {k: [] for k in ALL_KINDS}
+    for q in build_word_lessons(train, per_kind * len(ALL_KINDS), seed, held_out=True):
+        if q.previous_slot is None:
+            res = model.think_and_generate(q.prompt, max_gen_tokens=1)
+        else:
+            scene = f"i see a {' , a '.join(q.scene)} . i look at the {q.scene[q.previous_slot]} ."
+            model.think_turn(scene, max_gen_tokens=1, reset=True)
+            res = model.think_turn(f"{q.question} .", max_gen_tokens=1)
+        if res.simultaneous_count:
+            raise AssertionError(f"simultaneous spikes on {q.prompt!r}")
+        hits[q.kind].append(res.attended_slot == q.target_slot)
+    model.reset_working_memory()
+    return {k: float(np.mean(v)) for k, v in hits.items()}
+
+
 def name_from_senses(
     brain: NeuroGenesisBrain, concepts: Sequence[str], seed: int, views: int = 4
 ) -> Dict[str, float]:
@@ -197,7 +216,7 @@ def run_seed(seed: int, size: int = 1, learned_attention: bool = False) -> Dict[
             checkpoint_dir=tmp, seed=seed, size=size, learned_attention=learned_attention,
             reuse_sensory_checkpoint=False, verbose=False
         )["model"]
-    return {"seed": seed, **evaluate_forgetting(model, seed)}
+    return {"seed": seed, "object_choice": choose_objects(model, seed), **evaluate_forgetting(model, seed)}
 
 
 def summarize(rows: Sequence[Dict[str, Any]]) -> Dict[str, Dict[str, Dict[str, float]]]:

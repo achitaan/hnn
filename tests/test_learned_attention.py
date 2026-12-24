@@ -1,45 +1,76 @@
-"""The brain can learn what describing words refer to, from pointing alone."""
+"""The brain can learn what the words of a question do, from pointing alone."""
 
 import numpy as np
 import pytest
 
 from neurogenesis.brain.connectome import NeuroGenesisBrain
-from neurogenesis.transformer.curriculum import build_pointing_lessons
+from neurogenesis.transformer.curriculum import teach_words
 from neurogenesis.transformer.episodes import build_reasoning_datasets
+from neurogenesis.transformer.fair_benchmark import choose_objects
 from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
+from neurogenesis.transformer.word_learning import FIRST_KINDS_MIX, build_word_lessons
 
 CKPT = "checkpoints/stage_6.npz"
 
 
-def _choice_accuracy(model, episodes):
-    return np.mean([model.think_and_generate(e.prompt).attended_slot == e.target_slot for e in episodes])
+def _new_brain():
+    return SpikingCorticalTransformer(NeuroGenesisBrain.load(CKPT), seed=42, learned_attention=True)
 
 
-def test_choice_is_at_chance_before_pointing_lessons_and_learned_after(tmp_path):
-    data = build_reasoning_datasets(seed=42)
-    test = data["test_unseen_pairs"]
-    model = SpikingCorticalTransformer(NeuroGenesisBrain.load(CKPT), seed=42, learned_attention=True)
-    before = _choice_accuracy(model, test)
-    ties = sum(model.learn_word(*lesson) for lesson in build_pointing_lessons(data["train"], 6000, seed=42))
-    after = _choice_accuracy(model, test)
+@pytest.fixture(scope="module")
+def taught():
+    train = build_reasoning_datasets(seed=42)["train"]
+    model = _new_brain()
+    lessons = build_word_lessons(train, 6000, 42, FIRST_KINDS_MIX) + build_word_lessons(train, 3000, 43)
+    assert teach_words(model, lessons, first_words=6000) == 0  # simultaneous spikes
+    return model
 
-    assert before < 0.7 and after > 0.9
-    assert ties == 0
-    assert model.cortex.verify_dales_law()
 
-    model.save_checkpoint(tmp_path / "m.npz")
+def test_choice_is_at_chance_before_lessons_and_learned_after(taught):
+    before, after = choose_objects(_new_brain(), 42, per_kind=40), choose_objects(taught, 42, per_kind=40)
+    assert np.mean(list(before.values())) < 0.55
+    assert np.mean(list(after.values())) > 0.85
+    assert taught.cortex.verify_dales_law()
+
+
+def test_erasing_the_learned_synapses_erases_the_ability(taught):
+    group = taught.cortex.groups["HEARD_WORD->MEANING"].slice
+    saved = taught.cortex.syn_weight[group].copy()
+    taught.cortex.syn_weight[group] = 0.15
+    erased = choose_objects(taught, 42, per_kind=20)
+    taught.cortex.syn_weight[group] = saved
+    assert np.mean(list(erased.values())) < 0.55
+
+
+def test_words_survive_saving(taught, tmp_path):
+    taught.save_checkpoint(tmp_path / "m.npz")
     loaded = SpikingCorticalTransformer.load_checkpoint(tmp_path / "m.npz")
-    assert _choice_accuracy(loaded, test) == after
+    words = list(taught.heard_words)
+    assert loaded.hear(words) == taught.hear(words)
+    assert ("hot", "hot") in loaded.hear(words)
 
 
-def test_lessons_never_use_held_out_pairs():
-    data = build_reasoning_datasets(seed=42)
-    held_out = {frozenset(e.scene_entities) for e in data["test_unseen_pairs"]}
-    for _, scene, _ in build_pointing_lessons(data["train"], 300, seed=42):
-        assert not any(pair <= set(scene) for pair in held_out)
+def test_unknown_words_mean_nothing(taught):
+    assert taught.hear(["zorp"]) == []
+
+
+def test_lessons_and_test_questions_never_share_the_tested_pairs():
+    train = build_reasoning_datasets(seed=42)["train"]
+    seen = {frozenset(p) for ls in build_word_lessons(train, 700, 42) for p in zip(ls.scene, ls.scene[1:])}
+    for q in build_word_lessons(train, 140, 42, held_out=True):
+        target = q.scene[q.target_slot]
+        assert all(frozenset((target, c)) not in seen for c in q.scene if c != target)
+
+
+def test_quality_with_negation_picks_the_right_one_in_the_wired_brain():
+    # Two query volleys used to add up and silence every object.
+    model = SpikingCorticalTransformer.load_checkpoint("checkpoints/gpt_latest.npz")
+    res = model.think_and_generate("i see a chili , a water , a flower . i touch the drier not round one .")
+    assert res.attended_entity == "chili"
 
 
 def test_wired_brain_refuses_word_lessons():
     model = SpikingCorticalTransformer(NeuroGenesisBrain.load(CKPT), seed=42)
+    lesson = build_word_lessons(build_reasoning_datasets(seed=42)["train"], 1, 42)[0]
     with pytest.raises(ValueError):
-        model.learn_word("cold", ("apple", "coffee"), 0)
+        model.learn_words(lesson, 0.05)

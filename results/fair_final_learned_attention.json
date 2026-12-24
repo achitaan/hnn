@@ -12,30 +12,74 @@
   "size": 1,
   "learned_attention": true,
   "summary": {
+    "object_choice": {
+      "quality": {
+        "mean": 0.9762,
+        "std": 0.0169,
+        "min": 0.95,
+        "max": 0.99
+      },
+      "position": {
+        "mean": 0.9738,
+        "std": 0.032,
+        "min": 0.92,
+        "max": 1.0
+      },
+      "two_qualities": {
+        "mean": 0.9412,
+        "std": 0.0356,
+        "min": 0.9,
+        "max": 0.99
+      },
+      "not": {
+        "mean": 0.95,
+        "std": 0.0227,
+        "min": 0.92,
+        "max": 0.98
+      },
+      "quality_not": {
+        "mean": 0.8975,
+        "std": 0.0399,
+        "min": 0.82,
+        "max": 0.95
+      },
+      "relation": {
+        "mean": 0.96,
+        "std": 0.02,
+        "min": 0.93,
+        "max": 0.99
+      },
+      "other": {
+        "mean": 0.965,
+        "std": 0.0302,
+        "min": 0.9,
+        "max": 0.99
+      }
+    },
     "old_before": {
       "right_object": {
-        "mean": 0.9957,
-        "std": 0.004,
-        "min": 0.9896,
+        "mean": 0.9818,
+        "std": 0.0433,
+        "min": 0.875,
         "max": 1.0
       },
       "correct_description": {
-        "mean": 0.865,
-        "std": 0.0218,
-        "min": 0.8368,
-        "max": 0.8993
+        "mean": 0.8546,
+        "std": 0.0478,
+        "min": 0.7465,
+        "max": 0.9028
       },
       "exact_wording": {
-        "mean": 0.523,
-        "std": 0.0501,
-        "min": 0.4653,
-        "max": 0.6042
+        "mean": 0.5122,
+        "std": 0.0543,
+        "min": 0.4444,
+        "max": 0.5972
       },
       "contradiction": {
-        "mean": 0.1189,
-        "std": 0.0233,
-        "min": 0.0799,
-        "max": 0.1528
+        "mean": 0.1298,
+        "std": 0.0458,
+        "min": 0.0764,
+        "max": 0.2292
       }
     },
     "old_naming_before": {
@@ -60,28 +104,28 @@
     },
     "old_after": {
       "right_object": {
-        "mean": 0.9926,
-        "std": 0.0034,
-        "min": 0.9896,
+        "mean": 0.9757,
+        "std": 0.0414,
+        "min": 0.875,
         "max": 0.9965
       },
       "correct_description": {
-        "mean": 0.8672,
-        "std": 0.0197,
-        "min": 0.8333,
-        "max": 0.8854
+        "mean": 0.8524,
+        "std": 0.0374,
+        "min": 0.7674,
+        "max": 0.8819
       },
       "exact_wording": {
-        "mean": 0.4987,
-        "std": 0.056,
-        "min": 0.3889,
-        "max": 0.5521
+        "mean": 0.487,
+        "std": 0.0507,
+        "min": 0.4028,
+        "max": 0.5486
       },
       "contradiction": {
-        "mean": 0.1124,
-        "std": 0.0181,
-        "min": 0.0938,
-        "max": 0.1424
+        "mean": 0.1276,
+        "std": 0.0345,
+        "min": 0.1007,
+        "max": 0.2049
       }
     },
     "old_naming_after": {
@@ -106,28 +150,28 @@
     },
     "new_after": {
       "right_object": {
-        "mean": 0.9722,
-        "std": 0.0182,
-        "min": 0.9444,
+        "mean": 0.9549,
+        "std": 0.0502,
+        "min": 0.8472,
         "max": 1.0
       },
       "correct_description": {
-        "mean": 0.8299,
-        "std": 0.0468,
-        "min": 0.7639,
-        "max": 0.9028
+        "mean": 0.8142,
+        "std": 0.0672,
+        "min": 0.6806,
+        "max": 0.9167
       },
       "exact_wording": {
-        "mean": 0.3958,
-        "std": 0.0364,
-        "min": 0.3333,
-        "max": 0.4583
+        "mean": 0.3889,
+        "std": 0.0223,
+        "min": 0.3611,
+        "max": 0.4306
       },
       "contradiction": {
-        "mean": 0.1528,
-        "std": 0.058,
+        "mean": 0.1701,
+        "std": 0.0741,
         "min": 0.0833,
-        "max": 0.2361
+        "max": 0.3194
       }
     },
     "new_naming_after": {
@@ -154,11 +198,20 @@
   "per_seed": [
     {
       "seed": 1001,
+      "object_choice": {
+        "quality": 0.98,
+        "position": 0.99,
+        "two_qualities": 0.9,
+        "not": 0.95,
+        "quality_not": 0.91,
+        "relation": 0.93,
+        "other": 0.97
+      },
       "old_before": {
         "n": 288,
-        "right_object": 1.0,
-        "correct_description": 0.8645833333333334,
-        "exact_wording": 0.4791666666666667,
+        "right_object": 0.9965277777777778,
+        "correct_description": 0.8611111111111112,
+        "exact_wording": 0.4756944444444444,
         "contradiction": 0.11458333333333333
       },
       "old_naming_before": {
@@ -168,10 +221,10 @@
       },
       "old_after": {
         "n": 288,
-        "right_object": 0.9895833333333334,
-        "correct_description": 0.8854166666666666,
-        "exact_wording": 0.4513888888888889,
-        "contradiction": 0.09722222222222222
+        "right_object": 0.9826388888888888,
+        "correct_description": 0.8784722222222222,
+        "exact_wording": 0.4444444444444444,
+        "contradiction": 0.10069444444444445
       },
       "old_naming_after": {
         "all_senses": 0.9270833333333334,
@@ -194,12 +247,21 @@
     },
     {
       "seed": 1002,
+      "object_choice": {
+        "quality": 0.99,
+        "position": 1.0,
+        "two_qualities": 0.91,
+        "not": 0.96,
+        "quality_not": 0.88,
+        "relation": 0.97,
+        "other": 0.97
+      },
       "old_before": {
         "n": 288,
-        "right_object": 0.9930555555555556,
-        "correct_description": 0.8576388888888888,
-        "exact_wording": 0.4652777777777778,
-        "contradiction": 0.125
+        "right_object": 0.9965277777777778,
+        "correct_description": 0.8715277777777778,
+        "exact_wording": 0.4826388888888889,
+        "contradiction": 0.11805555555555555
       },
       "old_naming_before": {
         "all_senses": 0.9791666666666666,
@@ -208,10 +270,10 @@
       },
       "old_after": {
         "n": 288,
-        "right_object": 0.9895833333333334,
-        "correct_description": 0.8333333333333334,
-        "exact_wording": 0.3888888888888889,
-        "contradiction": 0.1423611111111111
+        "right_object": 0.9965277777777778,
+        "correct_description": 0.8506944444444444,
+        "exact_wording": 0.4027777777777778,
+        "contradiction": 0.1284722222222222
       },
       "old_naming_after": {
         "all_senses": 0.9375,
@@ -220,9 +282,9 @@
       },
       "new_after": {
         "n": 72,
-        "right_object": 0.9861111111111112,
-        "correct_description": 0.9027777777777778,
-        "exact_wording": 0.3333333333333333,
+        "right_object": 1.0,
+        "correct_description": 0.9166666666666666,
+        "exact_wording": 0.3611111111111111,
         "contradiction": 0.08333333333333333
       },
       "new_naming_after": {
@@ -234,12 +296,21 @@
     },
     {
       "seed": 1003,
+      "object_choice": {
+        "quality": 0.99,
+        "position": 1.0,
+        "two_qualities": 0.97,
+        "not": 0.93,
+        "quality_not": 0.91,
+        "relation": 0.99,
+        "other": 0.99
+      },
       "old_before": {
         "n": 288,
-        "right_object": 0.9965277777777778,
-        "correct_description": 0.8993055555555556,
-        "exact_wording": 0.5868055555555556,
-        "contradiction": 0.0798611111111111
+        "right_object": 1.0,
+        "correct_description": 0.9027777777777778,
+        "exact_wording": 0.5902777777777778,
+        "contradiction": 0.0763888888888889
       },
       "old_naming_before": {
         "all_senses": 0.9791666666666666,
@@ -250,7 +321,7 @@
         "n": 288,
         "right_object": 0.9965277777777778,
         "correct_description": 0.8680555555555556,
-        "exact_wording": 0.5243055555555556,
+        "exact_wording": 0.5277777777777778,
         "contradiction": 0.10069444444444445
       },
       "old_naming_after": {
@@ -260,10 +331,10 @@
       },
       "new_after": {
         "n": 72,
-        "right_object": 0.9583333333333334,
-        "correct_description": 0.875,
+        "right_object": 0.9444444444444444,
+        "correct_description": 0.8472222222222222,
         "exact_wording": 0.4027777777777778,
-        "contradiction": 0.09722222222222222
+        "contradiction": 0.1111111111111111
       },
       "new_naming_after": {
         "all_senses": 0.8333333333333334,
@@ -274,11 +345,20 @@
     },
     {
       "seed": 1004,
+      "object_choice": {
+        "quality": 0.96,
+        "position": 0.93,
+        "two_qualities": 0.99,
+        "not": 0.95,
+        "quality_not": 0.92,
+        "relation": 0.96,
+        "other": 0.96
+      },
       "old_before": {
         "n": 288,
-        "right_object": 1.0,
-        "correct_description": 0.8958333333333334,
-        "exact_wording": 0.6041666666666666,
+        "right_object": 0.9965277777777778,
+        "correct_description": 0.8923611111111112,
+        "exact_wording": 0.5972222222222222,
         "contradiction": 0.09375
       },
       "old_naming_before": {
@@ -288,10 +368,10 @@
       },
       "old_after": {
         "n": 288,
-        "right_object": 0.9930555555555556,
-        "correct_description": 0.8819444444444444,
-        "exact_wording": 0.5520833333333334,
-        "contradiction": 0.10416666666666667
+        "right_object": 0.9895833333333334,
+        "correct_description": 0.8784722222222222,
+        "exact_wording": 0.5486111111111112,
+        "contradiction": 0.1076388888888889
       },
       "old_naming_after": {
         "all_senses": 0.9479166666666666,
@@ -300,7 +380,7 @@
       },
       "new_after": {
         "n": 72,
-        "right_object": 0.9722222222222222,
+        "right_object": 0.9861111111111112,
         "correct_description": 0.8055555555555556,
         "exact_wording": 0.375,
         "contradiction": 0.18055555555555555
@@ -314,12 +394,21 @@
     },
     {
       "seed": 1005,
+      "object_choice": {
+        "quality": 0.96,
+        "position": 1.0,
+        "two_qualities": 0.95,
+        "not": 0.93,
+        "quality_not": 0.92,
+        "relation": 0.96,
+        "other": 0.99
+      },
       "old_before": {
         "n": 288,
         "right_object": 0.9895833333333334,
-        "correct_description": 0.8611111111111112,
+        "correct_description": 0.8645833333333334,
         "exact_wording": 0.4965277777777778,
-        "contradiction": 0.1388888888888889
+        "contradiction": 0.13541666666666666
       },
       "old_naming_before": {
         "all_senses": 0.9895833333333334,
@@ -328,10 +417,10 @@
       },
       "old_after": {
         "n": 288,
-        "right_object": 0.9895833333333334,
-        "correct_description": 0.8611111111111112,
-        "exact_wording": 0.5347222222222222,
-        "contradiction": 0.125
+        "right_object": 0.9756944444444444,
+        "correct_description": 0.8506944444444444,
+        "exact_wording": 0.53125,
+        "contradiction": 0.13541666666666666
       },
       "old_naming_after": {
         "all_senses": 0.8854166666666666,
@@ -340,10 +429,10 @@
       },
       "new_after": {
         "n": 72,
-        "right_object": 0.9444444444444444,
-        "correct_description": 0.8333333333333334,
-        "exact_wording": 0.4027777777777778,
-        "contradiction": 0.1527777777777778
+        "right_object": 0.9305555555555556,
+        "correct_description": 0.8194444444444444,
+        "exact_wording": 0.3888888888888889,
+        "contradiction": 0.16666666666666666
       },
       "new_naming_after": {
         "all_senses": 0.5416666666666666,
@@ -354,11 +443,20 @@
     },
     {
       "seed": 1006,
+      "object_choice": {
+        "quality": 0.99,
+        "position": 0.98,
+        "two_qualities": 0.98,
+        "not": 0.98,
+        "quality_not": 0.95,
+        "relation": 0.94,
+        "other": 0.95
+      },
       "old_before": {
         "n": 288,
         "right_object": 1.0,
         "correct_description": 0.8541666666666666,
-        "exact_wording": 0.5173611111111112,
+        "exact_wording": 0.5138888888888888,
         "contradiction": 0.125
       },
       "old_naming_before": {
@@ -368,10 +466,10 @@
       },
       "old_after": {
         "n": 288,
-        "right_object": 0.9895833333333334,
+        "right_object": 0.9930555555555556,
         "correct_description": 0.84375,
         "exact_wording": 0.4826388888888889,
-        "contradiction": 0.13194444444444445
+        "contradiction": 0.13541666666666666
       },
       "old_naming_after": {
         "all_senses": 0.9895833333333334,
@@ -380,10 +478,10 @@
       },
       "new_after": {
         "n": 72,
-        "right_object": 0.9861111111111112,
-        "correct_description": 0.8472222222222222,
-        "exact_wording": 0.4166666666666667,
-        "contradiction": 0.09722222222222222
+        "right_object": 0.9722222222222222,
+        "correct_description": 0.8333333333333334,
+        "exact_wording": 0.4305555555555556,
+        "contradiction": 0.125
       },
       "new_naming_after": {
         "all_senses": 0.75,
@@ -394,12 +492,21 @@
     },
     {
       "seed": 1007,
+      "object_choice": {
+        "quality": 0.99,
+        "position": 0.97,
+        "two_qualities": 0.92,
+        "not": 0.92,
+        "quality_not": 0.87,
+        "relation": 0.95,
+        "other": 0.9
+      },
       "old_before": {
         "n": 288,
-        "right_object": 0.9930555555555556,
-        "correct_description": 0.8368055555555556,
+        "right_object": 1.0,
+        "correct_description": 0.84375,
         "exact_wording": 0.4965277777777778,
-        "contradiction": 0.1527777777777778
+        "contradiction": 0.14583333333333334
       },
       "old_naming_before": {
         "all_senses": 0.9895833333333334,
@@ -411,7 +518,7 @@
         "right_object": 0.9965277777777778,
         "correct_description": 0.8819444444444444,
         "exact_wording": 0.5069444444444444,
-        "contradiction": 0.10416666666666667
+        "contradiction": 0.1076388888888889
       },
       "old_naming_after": {
         "all_senses": 0.9583333333333334,
@@ -434,12 +541,21 @@
     },
     {
       "seed": 1008,
+      "object_choice": {
+        "quality": 0.95,
+        "position": 0.92,
+        "two_qualities": 0.91,
+        "not": 0.98,
+        "quality_not": 0.82,
+        "relation": 0.98,
+        "other": 0.99
+      },
       "old_before": {
         "n": 288,
-        "right_object": 0.9930555555555556,
-        "correct_description": 0.8506944444444444,
-        "exact_wording": 0.5381944444444444,
-        "contradiction": 0.12152777777777778
+        "right_object": 0.875,
+        "correct_description": 0.7465277777777778,
+        "exact_wording": 0.4444444444444444,
+        "contradiction": 0.22916666666666666
       },
       "old_naming_before": {
         "all_senses": 0.9895833333333334,
@@ -448,10 +564,10 @@
       },
       "old_after": {
         "n": 288,
-        "right_object": 0.9965277777777778,
-        "correct_description": 0.8819444444444444,
-        "exact_wording": 0.5486111111111112,
-        "contradiction": 0.09375
+        "right_object": 0.875,
+        "correct_description": 0.7673611111111112,
+        "exact_wording": 0.4513888888888889,
+        "contradiction": 0.2048611111111111
       },
       "old_naming_after": {
         "all_senses": 0.9895833333333334,
@@ -460,10 +576,10 @@
       },
       "new_after": {
         "n": 72,
-        "right_object": 0.9722222222222222,
-        "correct_description": 0.7638888888888888,
-        "exact_wording": 0.4583333333333333,
-        "contradiction": 0.2361111111111111
+        "right_object": 0.8472222222222222,
+        "correct_description": 0.6805555555555556,
+        "exact_wording": 0.375,
+        "contradiction": 0.3194444444444444
       },
       "new_naming_after": {
         "all_senses": 0.625,
