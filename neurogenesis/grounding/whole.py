@@ -73,7 +73,7 @@ class Whole:
         if not self.everyday:
             self.heard.append(text)
             other = self.told_everyday or self._only_grounded(text)
-            told = self._told(text)
+            told = self._told(text, other)
             if told is not None:
                 self.told_everyday = other
                 return told
@@ -88,15 +88,15 @@ class Whole:
     def judge(self, sentences: Sequence[str]) -> Optional[List[float]]:
         return self.conversation.judge(sentences)
 
-    def _told(self, text: str) -> Optional[str]:
-        """What the teller says, if all of this is about what somebody did, and it knows what to say."""
+    def _told(self, text: str, other: bool) -> Optional[str]:
+        """What the teller says, if all of this is about what somebody did, and it knows what to say. `other`: the grounded half could take it."""
         if self.teller is None:
             return None
         _, answers = self.teller.consider(text)
         puzzle, self.teller.puzzle = self.teller.puzzle, None
         if not answers or any(a is None or a in (LOST, UNKNOWN) for a in answers):
             return None
-        if puzzle is not None and self.talk.ear.sort_of(puzzle[0]) not in (None, NEW):
+        if other and puzzle is not None and self.talk.ear.sort_of(puzzle[0]) not in (None, NEW):
             return None       # the grounded half knows that word
         self.teller.puzzle = puzzle
         return " ".join(answers)
