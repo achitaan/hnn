@@ -1,7 +1,7 @@
 """
 Ways of asking a brain with every skill to use one of them, which no lesson uses.
 
-Written before the code that understands them. DEV, SECOND and THIRD may be used while tuning. FINAL is only for
+Written before the code that understands them. DEV, SECOND, THIRD and FOURTH may be used while tuning. FINAL is only for
 reporting a finished change: never tune on it, and never copy from it into the lessons.
 Wordings for talking about things and for wishes are in `conversation.held_out_wordings` and
 `conversation.held_out_goals`.
@@ -71,8 +71,8 @@ THIRD: Wordings = {
     ),
 }
 
-# Written before the brain learned real language as well and before the lessons in `Switchboard.learn` changed for it
-FINAL: Wordings = {
+# Were FINAL for `results/together_final.json` and `joined_final_new_wordings.json`, and may be used while tuning since
+FOURTH: Wordings = {
     "happen": (
         "slowly i {e} {r} .", "before we go on , i {e} {r} .", "nobody minds if i {e} {r} .", "there , now i {e} {r} too .",
         "as you can see i {e} {r} .",
@@ -92,5 +92,29 @@ FINAL: Wordings = {
     "compare": (
         "take both , which one is {c} ?", "i have to know which one is {c} .", "which one here is {c} , do you think ?",
         "one is {c} than the other , which ?", "only one of them is {c} , which one ?",
+    ),
+}
+
+# Written before "make" and "why" were taught to rule out plain talk, and before the lessons changed for that
+FINAL: Wordings = {
+    "happen": (
+        "without a word i {e} {r} .", "at last i {e} {r} .", "all by myself i {e} {r} .", "oh dear , i {e} {r} again .",
+        "to pass the time i {e} {r} .",
+    ),
+    "how": (
+        "which steps make {r} {q} ?", "what is a good way of making {r} {q} ?", "how on earth would i make {r} {q} ?",
+        "if {r} must be {q} , how can i do it ?", "what is the trick to get {r} {q} ?",
+    ),
+    "why": (
+        "may i ask why {r} is {q} ?", "why has {r} turned so {q} ?", "{r} feels {q} , but why ?",
+        "what is behind {r} being {q} ?", "why would {r} be {q} all of a sudden ?",
+    ),
+    "make": (
+        "hurry up and make {r} {q} .", "you are the one who can make {r} {q} , do it .", "why not make {r} {q} for a change ?",
+        "it is your task to get {r} {q} .", "next , make {r} {q} if you please .",
+    ),
+    "compare": (
+        "look at the two , which one is {c} ?", "one more thing , which one is {c} ?", "help me , which one of them is {c} ?",
+        "is there one that is {c} , and which ?", "between you and me , which one is {c} ?",
     ),
 }

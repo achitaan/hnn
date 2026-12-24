@@ -42,7 +42,7 @@ def come_upon(mind, kinds, condition="clear", odd=(None, None), seed=0):
 
 def test_no_held_out_wording_is_in_the_lessons():
     taught = {t for ways in LESSONS.values() for t in ways}
-    assert not taught & {t for words in (held_out_wordings.DEV, held_out_wordings.SECOND, held_out_wordings.THIRD, held_out_wordings.FINAL) for ways in words.values() for t in ways}
+    assert not taught & {t for words in (held_out_wordings.DEV, held_out_wordings.SECOND, held_out_wordings.THIRD, held_out_wordings.FOURTH, held_out_wordings.FINAL) for ways in words.values() for t in ways}
 
 
 def test_small_talk_is_answered_as_without_the_other_skills(mind):
@@ -161,3 +161,11 @@ def test_only_what_became_so_has_a_reason(mind):
     assert mind.say("why is the pillow wet ?").text.startswith("no")
     mind.say("i soak it .")
     assert "soak" in mind.say("why is the pillow wet ?").text
+
+
+def test_a_word_hardly_heard_in_talk_rules_talk_out(mind):
+    assert {"make", "why"} <= set(mind.switch.decisive) and not {"made", "is", "how"} & set(mind.switch.decisive)
+    mind.say("i see a pillow .")
+    mind.say("the pillow is not wet , so please make it wet .")
+    assert mind.calls == [MAKE]
+    assert mind.say("why , is the pillow big ?").text and mind.calls == [TALK]      # nothing it could give a reason for

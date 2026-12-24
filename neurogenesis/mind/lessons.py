@@ -94,6 +94,17 @@ LESSONS[MAKE] += (
     *_frames(("i want", "i would like", "i need", "she wants"), ("{r} to be made {q} .", "{r} to become {q} .", "{r} made {q} .", "{r} to get {q} .")),
     "{r} has to be made {q} .", "{r} must become {q} , go on .", "{r} is to be made {q} now .",
 )
+LESSONS[HOW] += (
+    *_frames(("how do you go about", "how would i go about", "what about ways of"), ("making {r} {q} ?", "getting {r} {q} ?")),
+    *_frames(("is it possible to", "would it be possible to"), [f"{c} , and in what way ?" for c in _CAUSE]),
+    *_frames(("by which means could", "by what way does"), _BECOME),
+)
+LESSONS[MAKE] += (
+    *_frames(("how about making", "what about making", "how about getting"), ("{r} {q} ?", "{r} {q} for me ?")),
+    *_frames(("can you", "could you", "are you able to"), ("get {r} {q} for me ?", "turn {r} {q} ?", "go and make {r} {q} ?")),
+    *_frames(("{r} is not {q} yet ,", "{r} is not {q} enough ,", "{r} is too little {q} ,"), ("make it {q} .", "get it {q} .", "go and make it {q} .")),
+    *_frames(("i would be glad if you", "it would help if you", "how nice if you"), ("made {r} {q} .", "got {r} {q} .", "turned {r} {q} .")),
+)
 
 # Plain talk with the same words in it: somebody tells what became of a thing, or asks whether it is so
 LESSONS[TALK] = (
