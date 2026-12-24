@@ -92,9 +92,9 @@ def test_choosing_for_itself_teaches_more_than_random_experiences(grown):
     brain, world, known, new = grown
     learned = {"curious": [], "random": []}
     for policy, scores in learned.items():
-        for seed in (5, 6, 7):
+        for seed in range(5, 13):  # the luck of a single life weighs heavily
             pupil = copy.deepcopy(brain)
-            play(pupil, world, known, new, policy, steps=6 * len(new), seed=seed)
+            play(pupil, world, known, new, policy, steps=3 * len(new), seed=seed)
             scores.append(naming(pupil, world, new, seed=seed, tries=4)["all_senses"])
     assert np.mean(learned["curious"]) > np.mean(learned["random"]) + 0.2
 
