@@ -2,7 +2,7 @@
 What reaches the brain from things and films, as receptors that fire or stay silent.
 
 Things go through the eye, skin, tongue and ear of the sensory brain (`engine/encoders.py`),
-plus receptors for size. Films go through two senses of their own: where the first thing is as
+plus receptors for size and, since that eye is blind to them, for fine specks and grain. Films go through two senses of their own: where the first thing is as
 seen from the second one at the start, in the middle and at the end (`WHERE`), and how the two
 move and change (`MOVE`). These two are computed from the film, not learned.
 
@@ -17,6 +17,7 @@ from __future__ import annotations
 from typing import Dict, List, Optional
 
 import numpy as np
+from scipy.ndimage import median_filter
 
 from neurogenesis.engine.encoders import SOUND_DIMS, TASTE_DIMS, TOUCH_DIMS, PopulationEncoder, VisualRetinaEncoder
 from neurogenesis.world.everyday_world import _STATE, MOMENTS
@@ -24,6 +25,7 @@ from neurogenesis.world.everyday_world import _STATE, MOMENTS
 THING, WHERE, MOVE = SENSES = ("thing", "where", "move")
 _I = {name: i for i, name in enumerate(_STATE)}
 _SIZES = np.arange(0.0, 9.0, 0.75)          # what the receptors for size like best
+_GRAIN = np.linspace(0.0, 0.5, 9)           # how much of a thing is specks
 _ODD_SIZES = np.arange(-2.5, 2.6, 0.5)      # larger or smaller than usual
 
 
@@ -36,8 +38,17 @@ class ThingSenses:
         size = np.exp(-(((felt["size"] - _SIZES) / 0.75) ** 2))
         return np.concatenate([
             self.eye.encode(felt["image"]), self.skin.encode(felt["touch"]), self.tongue.encode(felt["taste"]),
-            self.ear.encode(felt["sound"]), size,
+            self.ear.encode(felt["sound"]), self._grain(felt["image"]), size,
         ]).astype(np.float32)
+
+    @staticmethod
+    def _grain(image: np.ndarray) -> np.ndarray:
+        """Single dark and single light points against what is around them, on the thing itself."""
+        around = median_filter(image, size=(3, 3, 1))
+        shown = np.linalg.norm(around - np.median(image[[0, -1]].reshape(-1, 3), axis=0), axis=-1) > 0.12
+        apart = (image - around).sum(axis=-1)[shown]
+        shares = [float((apart < -0.3).mean()), float((apart > 0.3).mean())] if len(apart) else [0.0, 0.0]
+        return np.concatenate([np.exp(-(((s - _GRAIN) / 0.05) ** 2)) for s in shares])
 
     @staticmethod
     def odd_size(size: float, usual: Optional[float]) -> np.ndarray:

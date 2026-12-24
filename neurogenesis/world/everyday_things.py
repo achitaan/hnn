@@ -2,7 +2,8 @@
 Everyday things with their pictures and how they usually feel, taste and sound.
 
 The pictures come from the Noto Color Emoji font (SIL Open Font License 1.1), shrunk to 32x32
-pixels by `python -m neurogenesis.world.everyday_things`, which needs Pillow and the font.
+pixels by `python -m neurogenesis.world.everyday_things`, which needs Pillow and the font. Six
+things of the older `EmbodiedWorld` that the font lacks are drawn as they are there (marked "=").
 """
 
 from __future__ import annotations
@@ -196,7 +197,28 @@ bowl 🥣 2 hard smooth warm
 pan 🍳 3 hard hot heavy
 bottle 🍼 2 smooth warm wet
 present 🎁 3 smooth light dry
+mint =mint 1 soft cold light bitter minty quiet
+water =water 2 cold wet smooth splashing
+snow =snow 2 cold wet soft light quiet
+coin =coin 1 hard cold smooth loud ringing
+pillow =pillow 3 soft smooth dry light quiet springy
+chili =chili 1 smooth hot spicy crunchy
 magnet 🧲 1 hard heavy cold sticky
+"""
+
+# What anybody would call the colour of these when they are as usual
+_COLORS = """
+red apple strawberry cherry tomato pepper chili car rose scarf bag balloon crayon octopus crab magnet
+yellow lemon banana cheese bell key trumpet star moon sun sponge honey corn
+green frog turtle snake pear tree cactus mint puzzle
+blue fish whale bus umbrella ice cap shirt dress pants shoe glove couch bucket bowl water
+orange orange carrot tiger
+brown goat monkey teddy bear wood door box potato pretzel kangaroo boot chocolate bread cookie basket chair coffee
+white sheep rabbit tooth paper snow snowman cloud pillow rice milk
+pink pig soap mouth flower
+purple grapes
+grey elephant mouse rock
+black hat ant spider
 """
 
 
@@ -219,6 +241,9 @@ def _read() -> Dict[str, Kind]:
 
 
 KINDS: Dict[str, Kind] = _read()
+USUAL_COLOR: Dict[str, str] = {
+    word: line.split()[0] for line in _COLORS.strip().split("\n") for word in line.split()[1:]
+}
 
 
 def load_pictures() -> Dict[str, np.ndarray]:
@@ -229,11 +254,19 @@ def load_pictures() -> Dict[str, np.ndarray]:
 
 def draw(font: str = "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf") -> None:
     from PIL import Image, ImageDraw, ImageFont
+    from scipy.ndimage import binary_fill_holes
+
+    from neurogenesis.world.sensory_world import _render_retinal_image
 
     face, pictures = ImageFont.truetype(font, 109), []
     for kind in KINDS.values():
-        canvas = Image.new("RGBA", (180, 180), (0, 0, 0, 0))
-        ImageDraw.Draw(canvas).text((20, 20), kind.character, font=face, embedded_color=True)
+        if kind.character[0] == "=":
+            image = _render_retinal_image(kind.character[1:], variation=0.0)
+            shown = binary_fill_holes(np.abs(image - image[0, 0]).max(axis=-1) > 0.02)
+            canvas = Image.fromarray((np.dstack([image, shown]) * 255).round().astype(np.uint8), "RGBA")
+        else:
+            canvas = Image.new("RGBA", (180, 180), (0, 0, 0, 0))
+            ImageDraw.Draw(canvas).text((20, 20), kind.character, font=face, embedded_color=True)
         thing = canvas.crop(canvas.getbbox())
         side = max(thing.size)
         square = Image.new("RGBA", (side, side), (0, 0, 0, 0))

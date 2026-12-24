@@ -35,9 +35,10 @@ class Meanings:
         self.common = np.full(n_cells, 0.5)           # how often each cell fires anyway
         # How strongly a word answers when it is said of what is sensed, and otherwise: count, mean, squares
         self.fits, self.other = np.zeros((room, 3)), np.zeros((room, 3))
+        self.wary = np.zeros(room)                    # how much more evidence than usual the word needs, after it was used wrongly
 
     def grow(self, room: int) -> None:
-        for name in ("heard", "together", "fits", "other"):
+        for name in ("heard", "together", "fits", "other", "wary"):
             old = getattr(self, name)
             new = np.zeros((room, *old.shape[1:]))
             new[: len(old)] = old
@@ -71,10 +72,17 @@ class Meanings:
         stats[ids, 1] += delta / stats[ids, 0]
         stats[ids, 2] += delta * (value - stats[ids, 1])
 
-    def compare(self, ids: np.ndarray, said_of: np.ndarray, something_else: np.ndarray) -> None:
-        """Notice how the words answer to what they are said of, and to something else."""
+    def compare(self, ids: np.ndarray, said_of: np.ndarray, others: np.ndarray) -> None:
+        """
+        Notice how the words answer to what they are said of, and to what fits them least of a few
+        other things: many things are hard, so any single one could well be hard too.
+        """
         self._count(self.fits, ids, self.evidence(ids, said_of)[:, 0])
-        self._count(self.other, ids, self.evidence(ids, something_else)[:, 0])
+        self._count(self.other, ids, self.evidence(ids, others).min(axis=1))
+
+    def correct(self, word: int, too_eager: bool, step: float) -> None:
+        """Somebody disagreed: the word was used of something that it does not fit, or was not used where it does."""
+        self.wary[word] += step if too_eager else -step
 
     def clarity(self, ids: np.ndarray) -> np.ndarray:
         """How clearly the words tell what they are said of from everything else, in spreads."""
@@ -102,7 +110,7 @@ class Meanings:
 
 class Lexicon:
     """All words heard so far, with what each of them means to each sense."""
-    CLEAR = 1.7            # clarity below which a word means nothing to a sense
+    CLEAR = 1.9            # clarity below which a word means nothing to a sense
 
     def __init__(self, cells: Dict[str, Cells]):
         self.cells = cells

@@ -75,20 +75,29 @@ PLACES_SAID = tuple(f for f in PLACED if "put" not in f)
 # What a sentence may begin with, whatever it is about
 OPENERS = ("", "", "", "", "look ,", "see ,", "now", "oh ,", "and", "i see", "here", "well ,", "please look ,", "then")
 
-# Wordings that no lesson uses. Tune on DEV; FINAL is only for reporting.
+# Wordings that no lesson uses. Tune on DEV; FINAL is only for reporting. SECOND was the final set of the first version.
 DEV_FORMS = {
     "place": ("can you see {A} {p} {B} ?", "what about {aA} {p} {B} ?"),
     "going": ("can you see {A} {doing} {p} {B} ?", "now {A} {does} {p} {B}"),
     "staying": ("can you see {A} {doing} ?", "now {A} {does}"),
     "acting": ("can you see {A} {doing} {B} ?", "now {B} is {done} by {A}"),
 }
-FINAL_FORMS = {
+SECOND_FORMS = {
     "place": ("show me {A} that is {p} {B} .", "where is {A} {p} {B} ?", "{A} was {p} {B} today ."),
     "going": ("show me {A} that is {doing} {p} {B} .", "today {A} was {doing} {p} {B} .", "why is {A} {doing} {p} {B} ?"),
     "staying": ("show me {A} that is {doing} .", "today {A} was {doing} .", "why is {A} {doing} ?"),
     "acting": (
         "show me {A} that is {doing} {B} .", "it is {A} that {does} {B} .", "today {B} was {done} by {A} .",
         "why is {A} {doing} {B} ?", "{B} which is {done} by {A} .",
+    ),
+}
+FINAL_FORMS = {
+    "place": ("i found {A} {p} {B} .", "do you remember {A} that was {p} {B} ?", "who left {A} {p} {B} ?"),
+    "going": ("i like how {A} {does} {p} {B} .", "did you notice {A} {doing} {p} {B} ?", "there goes {A} , {doing} {p} {B} ."),
+    "staying": ("i like how {A} {does} .", "did you notice {A} {doing} ?", "listen , {A} is {doing} again ."),
+    "acting": (
+        "i like how {A} {does} {B} .", "did you notice {A} {doing} {B} ?", "who saw that {B} was {done} by {A} ?",
+        "poor {B} , {done} by {A} again .", "somebody said that {A} is {doing} {B} .",
     ),
 }
 

@@ -19,7 +19,7 @@ from typing import Callable, Dict, List, Optional, Sequence, Tuple
 import numpy as np
 from scipy.ndimage import map_coordinates
 
-from neurogenesis.world.everyday_things import KINDS, SIDE, load_pictures
+from neurogenesis.world.everyday_things import KINDS, SIDE, USUAL_COLOR, load_pictures
 
 GROUND = np.array([0.86, 0.80, 0.68], np.float32)
 PAINTS: Dict[str, Tuple[float, float, float]] = {
@@ -36,7 +36,7 @@ _SPECIAL = {
     "dry": ("moisture", 0.02), "heavy": ("weight", 0.92), "light": ("weight", 0.06), "sharp": ("sharpness", 0.92),
     "sticky": ("stickiness", 0.92), "springy": ("elasticity", 0.88), "sweet": ("sweet", 0.9), "sour": ("sour", 0.9),
     "salty": ("salty", 0.9), "bitter": ("bitter", 0.9), "spicy": ("spicy", 0.92), "savory": ("umami", 0.85),
-    "fruity": ("fruity", 0.85), "roasted": ("roasted", 0.85), "loud": ("loudness", 0.92), "quiet": ("loudness", 0.04),
+    "fruity": ("fruity", 0.85), "roasted": ("roasted", 0.85), "minty": ("minty", 0.9), "loud": ("loudness", 0.92), "quiet": ("loudness", 0.04),
     "high": ("pitch", 0.9), "low": ("pitch", 0.1), "crunchy": ("crunch", 0.9), "ringing": ("ringing", 0.92),
     "splashing": ("crackle", 0.9), "crackling": ("crackle", 0.75),
 }
@@ -57,6 +57,10 @@ class Thing:
     pattern: str = "plain"
     broken: bool = False
     seen_as: int = 0            # seed of the glance
+
+    @property
+    def color(self) -> Optional[str]:
+        return self.paint or USUAL_COLOR.get(self.word)
 
     @property
     def size(self) -> float:
@@ -90,7 +94,7 @@ def _adjectives() -> Dict[str, Adjective]:
         return make
 
     for color in PAINTS:
-        out[color] = Adjective("paint", lambda t, c=color: t.paint == c, setter("paint", lambda r, c=color: c))
+        out[color] = Adjective("paint", lambda t, c=color: t.color == c, setter("paint", lambda r, c=color: c))
     for word, low, high, holds in (
         ("big", 1.6, 2.1, lambda s: s > 1.5), ("large", 1.6, 2.1, lambda s: s > 1.5), ("huge", 3.0, 4.0, lambda s: s > 2.7),
         ("small", 0.48, 0.62, lambda s: s < 0.67), ("little", 0.48, 0.62, lambda s: s < 0.67), ("tiny", 0.25, 0.33, lambda s: s < 0.37),
@@ -107,7 +111,7 @@ def _adjectives() -> Dict[str, Adjective]:
         ("sweet", "sweet", 0.82, 1.0, lambda v: v > 0.75), ("sour", "sour", 0.82, 1.0, lambda v: v > 0.75),
         ("salty", "salty", 0.82, 1.0, lambda v: v > 0.75), ("bitter", "bitter", 0.82, 1.0, lambda v: v > 0.75),
         ("spicy", "spicy", 0.82, 1.0, lambda v: v > 0.75),
-        ("loud", "loudness", 0.86, 1.0, lambda v: v > 0.82), ("quiet", "loudness", 0.0, 0.08, lambda v: v < 0.12),
+        ("crunchy", "crunch", 0.82, 1.0, lambda v: v > 0.75), ("loud", "loudness", 0.86, 1.0, lambda v: v > 0.82), ("quiet", "loudness", 0.0, 0.08, lambda v: v < 0.12),
     ):
         out[word] = Adjective(name, _value(name, holds), dial(name, low, high))
     out["dirty"] = Adjective("dirt", lambda t: t.dirt > 0.5, setter("dirt", lambda r: float(r.uniform(0.7, 1.0))))
@@ -418,6 +422,8 @@ class EverydayWorld:
                 about = ADJECTIVES[q].about
                 if ADJECTIVES[q].holds(thing) and about in thing.values:
                     thing.values[about] = float(r.uniform(0.35, 0.5))     # nothing special
+                elif ADJECTIVES[q].holds(thing) and about == "paint" and about not in given:
+                    thing.paint = str(r.choice([c for c in PAINTS if c not in but]))
             if all(ADJECTIVES[q].holds(thing) for q in qualities) and not any(ADJECTIVES[q].holds(thing) for q in but):
                 return thing
         raise ValueError(f"cannot make a {word} that is {qualities} but not {but}")

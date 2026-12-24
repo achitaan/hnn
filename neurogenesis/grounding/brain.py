@@ -28,6 +28,7 @@ class GroundedBrain:
     LOOKS = 1000                # looked at before any lesson, to adjust the senses
     NAMES, POINTED, WATCHED = 3000, 5000, 12000
     PRACTICE = 0.35             # last share of the lessons in which it also checks what words answer to
+    OTHERS = 3                  # things or films before this one that it compares with
     SURE = 0.35                 # how much better a word must fit one of two things to teach word order
 
     def __init__(self, world: EverydayWorld, seed: int = 0):
@@ -36,7 +37,7 @@ class GroundedBrain:
         self.cells = {s: Cells() for s in SENSES}
         self.sorter = Sorter(ROLES, seed + 1)
         self.usual_size: Dict[int, Tuple[int, float]] = {}
-        self._before: Dict[str, np.ndarray] = {}
+        self._before: Dict[str, List[np.ndarray]] = {s: [] for s in SENSES}
 
     # -- Sensing ----------------------------------------------------------------
 
@@ -111,10 +112,10 @@ class GroundedBrain:
         sensed = {THING: self.sense(lesson.thing)} if lesson.thing else self.watch(lesson.scene)
         for sense, fired in sensed.items():
             meanings = self.lexicon.senses[sense]
-            if check and sense in self._before:
-                meanings.compare(ids, fired, self._before[sense])
+            if check and self._before[sense]:
+                meanings.compare(ids, fired, np.array(self._before[sense]))
             meanings.learn(ids, fired)
-            self._before[sense] = fired
+            self._before[sense] = [fired, *self._before[sense]][: self.OTHERS]
         if lesson.name:
             word = self.lexicon.ids[lesson.words[-1]]
             n, mean = self.usual_size.get(word, (0, 0.0))
