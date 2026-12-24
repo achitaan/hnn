@@ -325,6 +325,13 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
     else:
         print(f"Spiking GPT checkpoint not found at {ckpt}. Run `python -m neurogenesis gpt-train --everything` first.", file=sys.stderr)
         return 1
+    if talk.words is None and args.words:
+        from neurogenesis.language.word_store import taught_store
+
+        kept = saved.with_name(f"words_{args.words}.npz")
+        if not kept.exists():
+            print(f"Learning {args.words} real words, only this once (about a minute for 10000) ...")
+        talk.words = taught_store(kept, args.words)
     print('Say something, such as "there is a bell and a pillow .", then "which one is loud ?". Empty line to stop.')
     while True:
         try:
@@ -421,6 +428,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_talk = sub.add_parser("gpt-talk", help="Hold a conversation with a brain raised by gpt-train --everything")
     p_talk.add_argument("--save", action="store_true", help="Keep the words and things it learned for next time")
     p_talk.add_argument("--memory", default="talks/latest.npz", help="Where they are kept")
+    p_talk.add_argument("--words", type=int, default=10000, help="How many real words it knows from descriptions (0 for none)")
     p_talk.set_defaults(func=cmd_gpt_talk)
 
     return p

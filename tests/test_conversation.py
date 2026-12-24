@@ -12,6 +12,7 @@ from neurogenesis.conversation.benchmark import make_up
 from neurogenesis.conversation.conversation import Conversation, Listener, learn_to_converse
 from neurogenesis.conversation.lessons import LESSONS, REFERENCES
 from neurogenesis.conversation.sorting import Sorter
+from neurogenesis.language.word_store import WordStore
 from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
 from neurogenesis.world.big_world import BigWorld
 
@@ -180,3 +181,18 @@ def test_brains_saved_with_all_words_linked_still_load(trained, tmp_path):
 def test_brains_that_have_not_grown_are_built_as_before(trained):
     # Delays come from the seed, not from the checkpoint, so one random draw more or less changes every saved brain
     assert hashlib.md5(trained.cortex.syn_delay.tobytes()).hexdigest() == "6f616b935c804341a4d8cfe4ef847ad6"
+
+
+def test_it_works_out_what_a_new_word_means_and_can_be_corrected(talk, tmp_path):
+    talk.words = WordStore(n_words=64)
+    talk.words.learn([("scarlet", ["red", "color", "vivid"]), ("golden", ["yellow", "red"]), ("political", ["state"])])
+    talk.say("i see a apple and a banana .")
+    assert talk.say("is the apple scarlet ?").text == "i think scarlet means red . yes , the apple is red ."
+    assert talk.say("is the banana scarlet ?").text.startswith("no ,")        # by now it knows the word
+    assert talk.say("is the banana golden ?").text == "what does golden mean ?"      # two qualities come to mind
+    assert talk.say("is the banana political ?").text == "what does political mean ?"
+    talk.save(tmp_path / "talk.npz")
+    again = Conversation.load(tmp_path / "talk.npz")
+    assert again.say("scarlet means yellow .").text == "okay , scarlet means yellow ."
+    again.say("i see a apple and a banana .")
+    assert again.say("is the banana scarlet ?").text == "yes , the banana is yellow ."

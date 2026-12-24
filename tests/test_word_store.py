@@ -49,9 +49,11 @@ def test_hears_describes_and_names_real_words(store, lexicon):
     assert np.mean([meaning.get(n) == meaning[w] for n, w in zip(named, words)]) > 0.97
 
 
-def test_notices_new_words_and_guesses_misspelled_ones(store):
+def test_notices_new_words_and_guesses_misspelled_ones(store, lexicon):
     assert store.hear(["wug", "watter"]) == [None, None]
-    assert store.hear(["watter", "peopel"], certain_only=False) == ["water", "people"]
+    long = [w for w, _ in lexicon[:600] if len(w) >= 6][:100]
+    missing = [w[:3] + w[4:] for w in long]    # the fourth letter left out
+    assert np.mean([g == w for g, w in zip(store.hear(missing, certain_only=False), long)]) > 0.85
     assert store.describe(["wug"]) == [set()]
 
 
