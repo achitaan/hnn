@@ -101,6 +101,8 @@ class Switchboard:
                 for words in build(call, n, slots, rng):
                     heard.append((call, Lesson(call, tuple(words), (LITTLE,) * len(words)), bool(rng.random() < 0.7)))
         self._notice_telling_words(heard)
+        # Telling words alone do not decide: "you made it wet ." only says what became of it
+        heard += [(TALK, Lesson(TALK, tuple(words), (LITTLE,) * len(words)), bool(rng.random() < 0.7)) for words in build(TALK, n // 3, slots, rng)]
         order = rng.permutation(len(heard))
         for i, lr in zip(order, np.geomspace(*self.LR, len(order))):
             call, lesson, in_view = heard[int(i)]
@@ -340,7 +342,7 @@ class Mind(Conversation):
         if self.puzzle is None:
             call = self._calls_for(words)
             act = {HAPPEN: self._happen, HOW: self._how, WHY: self._why, MAKE: self._make, COMPARE: self._compare}.get(call)
-            reply = act(words) if act is not None else None
+            reply = act(words) if act is not None and not self._puzzled_by(words) else None
             if reply is not None:
                 self.calls.append(call)
                 return reply, call
@@ -527,6 +529,12 @@ class Mind(Conversation):
         thing = next((w for w in words if w in self._nouns), None) or self.last
         return thing, next(iter(self._qualities(words)), None)
 
+    def _puzzled_by(self, words: Sequence[str]) -> bool:
+        """Whether it is about a word that has to be explained first: "how come the rizudi is loud ?"."""
+        sorts = self.listener.sorts_of(words)
+        known = self.switch.events | self.switch.comparing
+        return THING not in sorts and any(s == NEW and w not in known and not self.listener.familiar(w) for w, s in zip(words, sorts))
+
     def _how(self, words: List[str]) -> Optional[str]:
         thing, quality = self._about(words)
         if quality is None:
@@ -554,6 +562,8 @@ class Mind(Conversation):
             return self._plan(self.story[thing][-1:])
         if quality is None or thing is None or self.name(thing) not in self._nouns:
             return None
+        if thing not in self.story and not self.changed.get(thing):
+            return None         # nothing happened that could be a reason, so say whether it is so at all
         self.last, known = thing, self.model.consequences
         state, fit = _state_of(self.model.encode_scene_to_working_memory([self.name(thing)])[0]), self._fit(thing, quality)
         if state is None:

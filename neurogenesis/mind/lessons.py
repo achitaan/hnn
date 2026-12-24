@@ -95,6 +95,16 @@ LESSONS[MAKE] += (
     "{r} has to be made {q} .", "{r} must become {q} , go on .", "{r} is to be made {q} now .",
 )
 
+# Plain talk with the same words in it: somebody tells what became of a thing, or asks whether it is so
+LESSONS[TALK] = (
+    *(f"{who} {did} {{r}} {{q}} ." for who in ("i", "you", "my brother", "the rain", "someone", "the sun", "our teacher")
+      for did in ("made", "has made", "just made", "had made", "got", "turned") if (who, did) != ("i", "made")),
+    *_frames(("{r}",), [f"{v} {{q}} ." for v in ("got", "has become", "became", "turned", "has turned", "is getting", "has got", "gets", "turns", "had become")]),
+    *_frames(("should", "must", "could", "would", "might"), ("{r} really be {q} ?", "{r} still be {q} ?", "{r} always be {q} ?")),
+    *_frames(("does {r}",), ("have to be {q} ?", "need to be {q} ?", "get {q} ?", "turn {q} ?")),
+    "will {r} be {q} ?", "did {r} get {q} ?", "did {r} become {q} ?", "has {r} become {q} ?", "can {r} be {q} ?",
+)
+
 
 def build(call: str, n: int, words: Dict[str, Sequence[str]], rng: np.random.Generator) -> List[List[str]]:
     """`words` holds the options for each slot: `n` things, `q` qualities, `e` events, `c` comparing words."""

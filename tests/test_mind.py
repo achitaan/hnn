@@ -141,3 +141,23 @@ def test_learning_every_skill_leaves_the_brain_it_grew_up_with_alone(raised):
         assert raised.model.think_and_generate(prompt).generated_text == before.think_and_generate(prompt).generated_text
     for net in (raised.model.cortex, raised.model.sensory_brain.net, raised.switch.calls.net):
         assert net.verify_dales_law()
+
+
+def test_what_somebody_did_is_talk_and_no_wish(mind):
+    mind.say("i see a bell and a pillow .")
+    assert mind.say("the bell kicked the pillow .").text and mind.calls == [TALK]
+    assert "bell" in mind.say("who kicked the pillow ?").text and mind.calls == [TALK]
+    assert mind.say("you made the pillow wet .").text.startswith("okay") and mind.calls == [TALK]
+
+
+def test_nothing_is_explained_before_the_words_are(mind):
+    mind.say("i see a pillow .")
+    assert mind.say("why is the rizudi hot ?").text == "what does rizudi mean ?"
+    assert mind.say("it means bell .").text
+
+
+def test_only_what_became_so_has_a_reason(mind):
+    mind.say("i see a pillow .")
+    assert mind.say("why is the pillow wet ?").text.startswith("no")
+    mind.say("i soak it .")
+    assert "soak" in mind.say("why is the pillow wet ?").text
