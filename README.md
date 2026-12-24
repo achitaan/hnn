@@ -72,9 +72,14 @@ python -m neurogenesis gpt-benchmark --seed 42
 python -m neurogenesis gpt-think --prompt "I see a red apple next to hot coffee. I bite the cold one."
 python -m neurogenesis gpt-think --prompt "I see a cactus next to a pillow. I touch the sharp one."
 
-# Hold a conversation: it follows what is around, answers yes and no, and asks about words it does not know
+# Hold a conversation: it follows what is around, counts, knows who did what to whom, understands "are the
+# apples cold ?", works out words from a dictionary, answers in its own sentences, and learns from
+# "in other words , ..." and overnight ("good night")
 python -m neurogenesis gpt-talk
 # The first time it also listens to real speech to children in the background, to find out how words are used (29 MB, 2.5 minutes; --no-listen skips it)
+
+# Type a sentence and hear how wrong each word sounds to a brain that listened to real speech (6 minutes of listening first)
+python -m neurogenesis grammar
 
 # Teach a fresh word store 5,000 real words, then look some up
 python -m neurogenesis words lemon elefant "yellow citrus fruit"
