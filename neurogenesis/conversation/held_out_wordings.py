@@ -188,3 +188,67 @@ FINAL_REFERENCES: Wordings = {
     "it": ("it",),
     "other": ("the other object", "the other one there", "the other of these"),
 }
+
+# Written after FINAL had been seen and used, and before the brain could tell kinds of words from how
+# they are used in real speech. For reporting that change; like FINAL it is not for tuning. It was
+# looked at on the tuning brains 1 to 4 to see whether the change was worth keeping, which stayed as it was.
+FRESH: Wordings = {
+    "scene": (
+        "grandpa carries a {a}", "daddy hides a {a}", "under the bed lies a {a}", "yesterday mommy bought a {a}",
+        "inside this bag you find a {a}", "we borrowed a {a}",
+    ),
+    "describe": (
+        "daddy forgot how {r} {s}s .", "maybe we can {v} {r} later .", "hurry , {v} {r} !", "grandpa always wanted to {v} {r} .",
+        "explain to your brother how {r} {s}s .", "careful when you {v} {r} .", "why does {r} {s} like that ?",
+        "who wants to {v} {r} first ?", "guess how {r} {s}s .", "sweetie , {v} {r} again .", "did you already {v} {r} ?",
+        "before lunch we {v} {r} .", "she remembers how {r} {s}s .", "i bet you love to {v} {r} .",
+    ),
+    "safe": (
+        "mommy worries , is {r} safe ?", "can babies have {r} , is it safe ?", "swear that {r} is safe .", "is {r} safe enough for kids ?",
+        "grandpa says {r} is safe , really ?",
+    ),
+    "confirm": (
+        "hey , is {r} {q} ?", "daddy claims {r} is {q} , correct ?", "is {r} getting {q} ?", "did {r} ever feel {q} ?",
+        "sweetie , is {r} {q} today ?", "why , is {r} {q} ?", "suppose {r} is {q} , true ?", "does {r} usually feel {q} ?",
+        "is {r} probably {q} ?", "would grandpa call {r} {q} ?", "is {r} too {q} for you ?", "{r} is pretty {q} , huh ?",
+    ),
+    "identify": (
+        "grab the {q} one .", "pass me the {q} one .", "where did the {q} one go ?", "daddy wants something {q} .",
+        "try finding the {q} one .", "which toy is {q} ?", "whose is the {q} one ?", "who took the {q} one , what is it ?",
+        "i dropped the {q} one , which is it ?", "bring grandpa whatever is {q} .", "touch only what is {q} .", "hey , what is so {q} ?",
+    ),
+    "same": (
+        "hey , and {r} ?", "alright , {r} now .", "hm , {r} ?", "daddy means {r} .", "forget that , {r} .",
+        "same thing with {r} .", "again , but with {r} .", "oops , i wanted {r} .", "how come not {r} ?", "maybe {r} instead ?",
+    ),
+    "add": (
+        "yay , a {n} !", "daddy made us a {n} .", "grandpa carried in a {n} .", "wow , a {n} popped up .", "mommy hands you a {n} .",
+        "i pulled a {n} out of the closet .", "your brother built a {n} .", "today we picked up a {n} .", "whoops , there sits a {n} .",
+    ),
+    "remove": (
+        "daddy dropped the {n} and it broke .", "grandpa grabbed the {n} and left .", "the {n} fell behind the couch .",
+        "mommy washed the {n} away .", "your brother swallowed the {n} .", "we returned the {n} .", "the {n} drove off .",
+        "a monkey snatched the {n} .", "all the {n} is finished .", "they threw the {n} into the garbage .",
+    ),
+    "tell": (
+        "yikes , the {n} is {q} .", "daddy painted the {n} and now it is {q} .", "the {n} suddenly turned {q} .", "wow , the {n} feels so {q} .",
+        "mommy keeps the {n} {q} .", "the {n} went all {q} .", "remember , the {n} is {q} .", "grandpa left the {n} {q} .",
+        "the {n} is extremely {q} tonight .",
+    ),
+    "define": (
+        "grandpa says {w} for {m} .", "{w} , sweetie , means {m} .", "kids say {w} when something is {m} .", "yes , {w} is really {m} .",
+        "when daddy says {w} he means {m} .", "{w} basically means {m} .", "a {w} thing feels {m} .", "guess what , {w} means {m} .",
+    ),
+    "new_thing": (
+        "daddy built a {w} , it is {q} and {q2} .", "wow , a {w} , it is so {q} and {q2} .", "grandpa owns a {w} that is {q} and {q2} .",
+        "my {w} feels {q} and {q2} .", "careful , a {w} is {q} and {q2} .",
+    ),
+}
+FRESH_REFERENCES: Wordings = {
+    "quality": ("the {q} toy", "the one that feels {q}", "daddy 's {q} one"),
+    "name": ("our {n}", "grandpa 's {n}", "that silly {n}"),
+    "place": ("the {p} toy", "the {p} one we saw"),
+    "beside": ("the one close beside the {n}", "the toy next to the {n}"),
+    "it": ("it",),
+    "other": ("the other toy", "that other one there"),
+}

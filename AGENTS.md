@@ -56,10 +56,14 @@ Every change **must** preserve these invariants:
   - `speaker.py` — `Speaker`: a `Sorter` that chooses the next word, ending, thing or quality; learned by listening. `narrator.py` — `Narrator` (fixed rules: what is worth saying about what is sensed) and `learn_to_speak`.
   - `judge.py` — strict English grammar that reads sentences back, for scoring only. **Never use it in lessons or while speaking.**
   - `benchmark.py` — grammar, meaning and truth, in fresh scenes and in conversation. Same seeds as `fair_benchmark`.
+- `neurogenesis/language/` — Learning from real speech:
+  - `childes.py` — downloads speech to children (AO-CHILDES, to listen to) and speech with linguists' tags (UD English-CHILDES, only for scoring) to `~/.cache/neurogenesis`. Neither may be committed.
+  - `word_kinds.py` — `WordKinds`, a separate spiking circuit that finds kinds of words from the common words around them, and places new words. `Listener` uses it to hear a word no lesson had as the known word used most alike.
+  - `benchmark.py` — agreement with the tags, new words, and k-means for comparison. Same seeds as `fair_benchmark`.
 - `neurogenesis/world/` — Synthetic multi-sensory concept stimuli.
 - `neurogenesis/training/` — Developmental & GPT training pipelines.
 - `neurogenesis/server/` & `web/` — FastAPI server and interactive Brain / Spiking GPT Studio UI.
-- `tests/` — Pytest suite (`test_engine.py`, `test_brain.py`, `test_transformer.py`, `test_api.py`, `test_stress_benchmark.py`, `test_relational_and_multiturn.py`, `test_told_descriptions.py`, `test_combined_brain.py`, `test_conversation.py`).
+- `tests/` — Pytest suite (`test_engine.py`, `test_brain.py`, `test_transformer.py`, `test_api.py`, `test_stress_benchmark.py`, `test_relational_and_multiturn.py`, `test_told_descriptions.py`, `test_combined_brain.py`, `test_conversation.py`, `test_word_kinds.py`).
 - `checkpoints/` — Trained `.npz` weights and training history JSONs (committed on `main` only).
 - `results/` — Benchmark JSONs and PNG plots (committed on `main` only).
 - `OPTIMIZATION_LOG.md` & `HANDOFF.md` — Campaign progression ledger and resume notes.
@@ -103,6 +107,8 @@ python3 -m neurogenesis.transformer.asking_benchmark
 python3 -m neurogenesis.benchmarks.sight_benchmark           # about 15 min on 4 cores
 python3 -m neurogenesis.conversation.benchmark               # raises brains first (3 min each, kept in /tmp), then about 1 min
 python3 -m neurogenesis.speaking.benchmark                   # same brains, then about 3 min per brain; install link-grammar for a second opinion
+python3 -m neurogenesis.conversation.benchmark --usage       # conversations with and without kinds of words
+python3 -m neurogenesis.language.benchmark                   # kinds of words, about 4 min on 4 cores
 python3 -m neurogenesis.transformer.whole_brain_benchmark    # one brain, every skill; about 25 min on 4 cores
 ```
 
@@ -160,6 +166,7 @@ As of Wave 2 (`main` commit `591e962`):
 - **What is learned and what is fixed in speaking**: learned are word order, articles, agreement, tense, negation, endings and which words need which. Fixed are what is worth saying (`Narrator`), spelling (`spell`), how many of a thing there are (given, not counted from the picture), and that meaning comes ready-made in features such as "not" and "before", in lessons too. The lessons come from a hand-written grammar (`GrownUp`), not from real speech, so no sentence type outside it can come out.
 - **What is learned and what is fixed there**: what a sentence wants, which word does what, word meanings and the reply sentences are learned by local plasticity, from lessons that state the kind of sentence and the part of each word. Fixed are what to do for each kind, how yes and no are decided, that a yes-or-no question has exactly one quality in question, and the phrases `what does X mean ?`, `okay , X means Y .` and `i do not understand .`.
 - **Vocabulary without a limit**: `NeuroGenesisBrain.grow_vocabulary` and `SpikingCorticalTransformer.grow` add word neurons when all are taken. `EventDrivenSpikingNetwork.inherit` keeps every older neuron, synapse and delay, so old answers are identical. Networks are rebuilt in the same steps on loading (`growths`), since new random synapses depend on the sizes. After 40 new names the brain says all 40 (invented objects, all senses) and still picks the right old object `97.1%` of the time (before: `97.8%`).
+- **Kinds of words from real speech (8 final seeds, `results/word_kinds_final.json`, `results/word_kinds_conversation_final.json`)**: after 4.3 million words said to children, without labels, `87.0%` of the words in speech from four other families are in a kind that agrees with the linguists' tags on thing, action, quality or other (`76.4%` averaged over the four). k-means on the same remembered uses gets `85.7%`, one answer for everything `64.4%`, one tag per word at best `90.9%`. Words left out of what was heard are placed right `57.6%` of the time after 1 use, `68.5%` after 3, `78.1%` after 10; always saying "thing" gets `63.4%`, so one use is not enough. In conversations in wordings full of words no lesson had (FRESH), hearing such a word as the known one used most alike raises turns right from `90.2%` to `92.7%` (better in 8 of 8 brains) and flawless conversations from `39.2%` to `52.1%`. In wordings with few such words it changes nothing (practice, 4 seeds). **It costs** understanding on the shared language test (`57.8%` to `55.2%`, overall `70.1%` to `69.4%`, worse in 8 of 8 brains): "all of them" falls from `61%` to `31%`, because a little word that does matter is taken for one that does not. So it is off unless asked for (`gpt-talk --listen`). Giving the lessons themselves the kinds of the words as extra cues did not help (3 tuning seeds, tried with an earlier version of the kinds). FRESH has been used: tune further only with a new set.
 - **What limits hard pictures**: splitting a picture into patches, pairing them, and the list of cues are fixed rules (`gaze.py`), computed on the picture rather than by spiking neurons, and assume objects of one or two flat colours.
 - **High-priority next targets** (see `HANDOFF.md` for full details):
   1. **Sensory recovery & metaplasticity**: Raise `touch_taste_naming_top1` back to `>=97%` (from `92.5%`), `word_to_vision_cos >= 0.90`, and add synaptic-tagging consolidation in `NeuroGenesisBrain.teach_concept` so old-24 retention on `stress_benchmark` reaches `>=92%`.
