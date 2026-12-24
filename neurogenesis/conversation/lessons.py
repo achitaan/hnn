@@ -17,8 +17,9 @@ import numpy as np
 from neurogenesis.world.sensory_world import ATTRIBUTE_WORDS, CORE_CONCEPTS
 
 # What a sentence wants
-DESCRIBE, CONFIRM, IDENTIFY, SAME, ADD, REMOVE, TELL, DEFINE, COUNT, ALL, PUT, WHERE = KINDS = (
+DESCRIBE, CONFIRM, IDENTIFY, SAME, ADD, REMOVE, TELL, DEFINE, COUNT, ALL, PUT, WHERE, EITHER, REALLY = KINDS = (
     "describe", "confirm", "identify", "same", "add", "remove", "tell", "define", "count", "all", "put", "where",
+    "either", "really",
 )
 # What a word does in it: names a thing, helps to pick one out, is asked or said of it, says what
 # is done, is a word being explained, is the explanation, is the side where something is, turns what
@@ -86,7 +87,8 @@ LESSONS: Dict[str, Tuple[str, ...]] = {
         "tell me what {r} is like .", "i wonder what {r} is like .", "what do you think {r} is like ?", "describe {r} .",
         "please describe {r} for me .", "say something about {r} .", "do you remember what {r} is like ?", "i forgot what {r} is like .",
         "what was {r} like ?", "what would {r} be like ?", "can you describe {r} ?", "describe {r} to my friend .", "now describe {r} .",
-        "my sister asks what {r} is like .",
+        "my sister asks what {r} is like .", "what do you know about {r} ?", "talk about {r} .",
+        "tell me all you know about {r} .", "what is there to say about {r} ?",
     ),
     "safe": (
         "is {r} safe ?", "and is {r} safe ?", "do you think {r} is safe ?", "tell me if {r} is safe .", "i want to know if {r} is safe .",
@@ -200,6 +202,10 @@ LESSONS: Dict[str, Tuple[str, ...]] = {
         "she left with the {n} .", "oh , the {n} left .", "the {n} has already left , it is gone .",
         "the {n} fled .", "the {n} sank .", "the {n} went missing .",
         "the {n} dissolved .", "the {n} drove off .", "the {n} hopped away .",
+        "i will take the {n} away .", "i am going to put the {n} away .", "we will throw the {n} away .",
+        "i will remove the {n} .", "i shall give the {n} away .", "now i hide the {n} .",
+        "she will take the {n} home .", "he is going to eat the {n} .", "i will clear the {n} away .",
+        "i drop the {n} out of sight .",
     ),
     "tell": (
         "now the {n} is {q} .", "the {n} is {q} now .", "the {n} is {q} .", "look , the {n} is {q} .", "the {n} gets {q} .",
@@ -216,6 +222,10 @@ LESSONS: Dict[str, Tuple[str, ...]] = {
         "the {n} over here is {q} now .", "the {n} will be {q} .", "the {n} grows {q} .", "oh no , the {n} is {q} .",
         "the {n} has been {q} for a while .", "be careful , the {n} is {q} .", "they say that the {n} is {q} today .",
         "when i came back the {n} was {q} .",
+        "people say the {n} is {q} .", "my brother says that the {n} is {q} .", "my mother told me the {n} is {q} .",
+        "i read that the {n} is {q} .", "he believes the {n} is {q} .", "it is {q} now .", "now it is {q} .",
+        "it is {q} and {q2} .", "it got {q} .", "it is both {q} and {q2} .", "it feels {q} and {q2} .",
+        "it is a {q} thing and {q2} too .",
     ),
     "define": (
         "{w} means {m} .", "{w} is {m} .", "{w} is the same as {m} .", "it means {m} .", "that means {m} .", "{m} .",
@@ -247,6 +257,13 @@ LESSONS: Dict[str, Tuple[str, ...]] = {
         "most of the time a {w} is {q} and {q2} .", "a {w} is something {q} and {q2} .", "a {w} is both {q} and {q2} .",
         "a {w} is {q} and it is {q2} too .", "a {w} looks {q} and is {q2} .", "they say a {w} is {q} and {q2} .",
         "she has a {w} that is {q} and {q2} .", "if you see a {w} , it is {q} and {q2} .",
+        "there is a {q} and {q2} {w} .", "i know a {q} and {q2} {w} .", "she has a {q} , {q2} {w} .",
+        "we saw a {q} and {q2} {w} .", "my aunt keeps a {q} and {q2} {w} .",
+        "he found a {q} and {q2} {w} in the garden .", "in the shop they sell a {q} and {q2} {w} .",
+        "my {w} was {q} and {q2} when i saw it .", "{w} are {q} and {q2} .",
+        "a {w} has to be {q} and {q2} .", "a {w} is {q} and it is also {q2} .", "the {w} is {q} , and the {w} is {q2} .",
+        "my sister has a {q} and {q2} {w} .", "my father owns a {q} and {q2} {w} .", "my friend made a {q} and {q2} {w} .",
+        "the baker sells a {q} and {q2} {w} .", "the boy holds a {q} and {q2} {w} .",
     ),
     "tag_not": (
         "{r} is not {q} , is it ?", "so {r} is not {q} , is it ?", "well , {r} is not {q} , is it ?",
@@ -265,6 +282,14 @@ LESSONS: Dict[str, Tuple[str, ...]] = {
         "i say {r} is {not} {q} . am i right ?", "is it right to say that {r} is {not} {q} ?",
         "you agree {r} is {not} {q} , yes ?", "does {r} {not} feel {q} ?", "are you sure that {r} is {not} {q} ?",
         "they say {r} is {not} {q} , do you think so too ?", "{r} does {not} look {q} , right ?",
+        "she told me that {r} is {not} {q} , is she right ?", "would it be true that {r} is {not} {q} ?",
+        "is it known that {r} is {not} {q} ?", "it is true that {r} is {not} {q} , yes ?",
+        "can we say that {r} is {not} {q} ?", "do you find that {r} is {not} {q} ?", "may i say that {r} is {not} {q} ?",
+        "is it a lie that {r} is {not} {q} , or is it true ?", "please check if {r} is {not} {q} .",
+        "do we both think {r} is {not} {q} ?", "{r} is {not} {q} , no doubt , yes ?",
+        "{r} is {not} {q} , do you see that too ?", "{r} is {not} really {q} , true ?",
+        "would you think that {r} is {not} {q} ?", "{r} is {not} {q} , is that how it is ?",
+        "have you seen that {r} is {not} {q} ?", "and {r} is {not} {q} , yes ?",
     ),
     "which_not": (
         "which of them is {not} {q} ?", "which one here is {not} {q} ?", "what is {not} {q} ?",
@@ -285,6 +310,10 @@ LESSONS: Dict[str, Tuple[str, ...]] = {
         "look , the {n} is {not} {q} .", "the {n} is {not} {q} any more .", "the {n} does {not} feel {q} .",
         "today my {n} is {not} {q} .", "you know the {n} is {not} {q} .", "the {n} is {not} {q} but {q2} .",
         "this {n} is {not} {q} , it is {q2} .", "the {n} has become {q2} , it is {not} {q} now .",
+        "people say the {n} is {not} {q} .", "my brother says that the {n} is {not} {q} .",
+        "my mother told me the {n} is {not} {q} .", "i read that the {n} is {not} {q} .",
+        "i think the {n} is {not} {q} .", "he believes the {n} is {not} {q} .",
+        "somebody said that the {n} is {not} {q} .", "it is {not} {q} .", "now it is {not} {q} any more .",
     ),
     "count": (
         "tell me the number of {q} ones .", "i want the number of things that are {q} .", "what is the number of {q} ones ?",
@@ -349,6 +378,56 @@ LESSONS: Dict[str, Tuple[str, ...]] = {
         "which one is the {p} ?", "what is the {p} thing called ?", "what stands {p} here ?", "{p} comes which one ?",
         "which thing is {p} in the row ?",
     ),
+    "mention": (
+        "i hold the {n} .", "i have the {n} here .", "i like my {n} .", "i love the {n} .",
+        "you like the {n} .", "she wants the {n} .", "he plays with the {n} .", "i play with the {n} .",
+        "look at my {n} .", "see the {n} ?", "do you see the {n} ?", "can you see the {n} ?",
+        "you see the {n} .", "now i look at the {n} .", "i show you the {n} .", "i point to the {n} .",
+        "let us talk about the {n} .", "i want to talk about the {n} .", "we talk about the {n} .", "think of the {n} .",
+        "remember the {n} ?", "there is the {n} .", "there you see the {n} .", "that is the {n} .", "that is my {n} .",
+        "i lift up the {n} .", "i turn the {n} around .", "i dream of the {n} .", "i am holding the {n} .",
+        "i am looking at the {n} .", "the {n} is in front of you .", "the {n} lies on the floor .", "the {n} is here .",
+        "the {n} belongs to me .", "i bring you the {n} .", "i give you the {n} .", "i ask you about the {n} .",
+        "my sister likes the {n} .", "she looks at the {n} .", "he is holding the {n} .",
+        "we have the {n} here with us .", "next , the {n} is in my hand .",
+        "i grab the {n} .", "i reach for the {n} .", "i carry the {n} .",
+        "i move the {n} a bit .", "i show my friend the {n} .", "i lift the {n} up .",
+        "he picks out the {n} .", "i shake the {n} .",
+    ),
+    "not_so": (
+        "is not {r} {q} ?", "is not {r} very {q} ?", "does not {r} feel {q} ?", "does not {r} look {q} ?",
+        "can not {r} be {q} ?", "is not it true that {r} is {q} ?", "is not it so that {r} is {q} ?",
+        "and is not {r} {q} ?", "but is not {r} {q} ?", "would not {r} be {q} ?", "do not you think {r} is {q} ?",
+        "so is not {r} {q} ?",
+        "is it not true that {r} is {q} ?", "is it not so that {r} is {q} ?",
+    ),
+    "false": (
+        "is it {false} that {r} is {q} ?", "is it {false} to say {r} is {q} ?",
+        "would it be {false} to say that {r} is {q} ?", "it is {false} that {r} is {q} , right ?",
+        "it is {false} that {r} is {q} , yes ?", "do you think it is {false} that {r} is {q} ?",
+        "it is {not} true that {r} is {q} , right ?",
+        "it is {not} so that {r} is {q} , yes ?", "{r} is {q} , is that {false} ?",
+        "it would be {false} that {r} is {q} , would you agree ?",
+    ),
+    "either": (
+        "and is {r} {q} or {q2} ?", "is {r} {q} or is {r} {q2} ?", "is {r} {q} or is it {q2} ?",
+        "{r} , is it {q} or {q2} ?", "is {r} rather {q} or {q2} ?", "do you know if {r} is {q} or {q2} ?",
+        "i want to know if {r} is {q} or {q2} .", "can you say whether {r} is {q} or {q2} ?",
+        "how is {r} , {q} or {q2} ?", "how does {r} feel , {q} or {q2} ?", "are we to call {r} {q} or {q2} ?",
+        "{q} or {q2} , how is {r} ?", "{q} or {q2} , which of the two is {r} ?",
+        "either {r} is {q} or it is {q2} , which is it ?", "does {r} seem {q} to you , or {q2} ?",
+        "{r} could be {q} or {q2} , what do you say ?", "is it {q} or {q2} that {r} is ?", "will {r} be {q} or {q2} ?",
+        "so {r} is {q} , or is it {q2} ?",
+    ),
+    "really": (
+        "is that so ?", "is it so ?", "is that right ?", "is she right ?", "is he right ?", "are they right ?",
+        "am i right ?", "is this true ?", "is it true ?", "is this right ?", "right ?", "true ?", "really ?",
+        "is that really so ?", "is that really true ?", "do you think so too ?", "do you agree ?",
+        "do you agree with that ?", "would you say so too ?", "do you say the same ?", "do you believe it ?",
+        "do you believe that ?", "can that be ?", "can that be true ?", "could it be true ?",
+        "what do you think , is it true ?", "yes or no ?", "tell me if that is true .", "tell me if it is so .",
+        "i want to know if that is true .", "is it as they say ?", "was that right ?",
+    ),
 }
 
 REFERENCES: Dict[str, Tuple[str, ...]] = {
@@ -392,10 +471,10 @@ def tag_reference(form: str, **slots: str) -> Tagged:
 
 def tag(template: str, reference: Tagged = (), **slots: str) -> Tagged:
     """Fill in a sentence. Slots: n, q, q2, w, m, s (sense verb), v (what is done), ving, ved, a (a list
-    of things), ns (the same without "a"), p (which in the row), d and d2 (sides), not."""
+    of things), ns (the same without "a"), p (which in the row), d and d2 (sides), not, false."""
     parts = {
         "n": THING, "q": SAID, "q2": SAID, "s": ACT, "v": ACT, "ving": ACT, "ved": ACT, "w": DEFINED, "m": MEANS, "n2": THING, "p": PICKS,
-        "d": SIDE, "d2": SIDE, "not": TURNS,
+        "d": SIDE, "d2": SIDE, "not": TURNS, "false": TURNS,
     }
     out: Tagged = []
     for word in template.split():
@@ -429,8 +508,9 @@ class Lesson:
 
 
 _KIND_OF: Dict[str, str] = {
-    "scene": ADD, "several": ADD, "what_like": DESCRIBE, "safe": DESCRIBE, "new_thing": TELL, "denied": CONFIRM, "tag_not": CONFIRM, "which_not": IDENTIFY, "tell_not": TELL,
-    "which_side": IDENTIFY, "order": IDENTIFY, "doing": DESCRIBE,
+    "scene": ADD, "several": ADD, "what_like": DESCRIBE, "safe": DESCRIBE, "new_thing": TELL, "denied": CONFIRM, "tag_not": CONFIRM,
+    "which_not": IDENTIFY, "tell_not": TELL, "which_side": IDENTIFY, "order": IDENTIFY, "doing": DESCRIBE, "mention": ADD,
+    "not_so": CONFIRM, "false": CONFIRM,
 }
 
 
@@ -447,7 +527,7 @@ def build_lessons(n: int, seed: int, wordings: Mapping[str, Sequence[str]] = LES
 
     out: List[Lesson] = []
     groups = [k for k in wordings if k != "doing"]
-    groups += [g for g in ("same", "remove", "confirm") if g in wordings]     # these take the most practice
+    groups += [g for g in ("same", "remove", "remove", "confirm") if g in wordings]     # these take the most practice
     # Few of these are enough, and many would make every unknown word pass for something one does
     groups = [*groups * 3, "doing"] if "doing" in wordings else groups
     for i in range(n):
@@ -462,8 +542,8 @@ def build_lessons(n: int, seed: int, wordings: Mapping[str, Sequence[str]] = LES
             w = pick(things)
         template = pick(wordings[group])
         words = tag(
-            template, reference({"identify": "quality", "denied": "unlike", "tag_not": "unlike", "confirm": "unlike"}.get(group)), n=n1, n2=n2, d=d, d2=d2,
-            p=pick(PLACES), q=q, **{"not": "not"}, q2=q2, w=w, m=m, s=SENSE_VERBS[act],
+            template, reference({"identify": "quality", "denied": "unlike", "tag_not": "unlike", "not_so": "unlike", "false": "unlike", "either": "unlike", "confirm": "unlike"}.get(group)), n=n1, n2=n2, d=d, d2=d2,
+            p=pick(PLACES), q=q, **{"not": "not", "false": pick(("false", "untrue"))}, q2=q2, w=w, m=m, s=SENSE_VERBS[act],
             v=pick(ACT_VERBS[act]), a=" ".join(str(x) for x in rng.choice(things, int(rng.integers(1, 5)), replace=False)),
         )
         if group in ("identify", "which_not"):   # there the quality is what picks the object out

@@ -8,7 +8,7 @@ import numpy as np
 import pytest
 
 from neurogenesis.conversation import held_out_wordings as held_out
-from neurogenesis.conversation.benchmark import make_up
+from neurogenesis.conversation.benchmark import WORDINGS, make_up
 from neurogenesis.conversation.conversation import Conversation, Listener, learn_to_converse
 from neurogenesis.conversation.lessons import LESSONS, REFERENCES, build_lessons
 from neurogenesis.conversation.nights_benchmark import understood
@@ -146,6 +146,12 @@ def test_test_wordings_are_not_lessons():
         assert not first & second, (a, b)
 
 
+@pytest.mark.parametrize("which", sorted(WORDINGS))
+def test_conversations_can_be_made_up_from_all_wordings(which):
+    for seed in range(300):
+        make_up(seed, *WORDINGS[which])
+
+
 def test_made_up_conversations_are_repeatable():
     a, b = (make_up(7, held_out.DEV, held_out.DEV_REFERENCES) for _ in range(2))
     assert [(t.kind, t.text) for t in a] == [(t.kind, t.text) for t in b] and len(a) >= 11
@@ -174,6 +180,10 @@ def test_words_rule_out_some_readings():
     ("is it true that the coffee is not hot ?", "no , the coffee is hot ."),
     ("is it true that the apple is not hot ?", "yes , the apple is not hot ."),
     ("the apple is not hot , is it ?", "no , the apple is cold ."),
+    ("isn't the coffee hot ?", "yes , the coffee is hot ."),
+    ("the apple isn't hot , right ?", "yes , the apple is not hot ."),
+    ("is it false that the apple is hot ?", "yes , the apple is not hot ."),
+    ("is the apple hot or cold ?", "the apple is cold ."),
 ])
 def test_not(talk, said, answer):
     talk.say("i see a apple and a coffee .")
@@ -305,3 +315,27 @@ def test_an_answer_that_was_wrong_for_other_reasons_teaches_no_wording(talk):
     talk.say("in other words , is the apple hot ?")
     assert not talk.listener.mistaken
     assert talk.say("in other words").text is not None and talk.say("in other words , .").text is not None
+
+
+def test_whether_what_was_said_is_so(talk):
+    talk.say("i see a apple and a coffee .")
+    assert talk.say("she says the apple is hot . is that true ?").text.endswith("no , the apple is cold .")
+    assert talk.say("is the apple hot ?").text == "no , the apple is cold ."     # it did not take their word for it
+    talk.say("the apple is hot now .")
+    assert talk.say("is the apple hot ?").text == "yes , the apple is hot ."
+
+
+def test_a_thing_can_be_named_first_and_described_after(talk):
+    talk.say("i see a bell .")
+    assert talk.say("there is a dax .").text == "what does dax mean ?"
+    assert talk.say("it is cold and soft .").text == "okay , the dax is cold ."
+    assert talk.say("is the dax hard ?").text == "no , the dax is soft ."
+
+
+def test_it_is_what_was_just_mentioned(talk):
+    talk.say("i see a apple and a coffee .")
+    talk.say("i like the apple .")
+    assert talk.scene == ["apple", "coffee"]
+    assert talk.say("is it hot ?").text == "no , the apple is cold ."
+    talk.say("the coffee is gone .")
+    assert talk.say("was it hot ?").text == "yes , the coffee is hot ."
