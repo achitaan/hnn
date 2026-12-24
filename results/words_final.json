@@ -16,32 +16,32 @@
     "sd": 0.0
    },
    "words_held": {
-    "mean": 3298.75,
-    "sd": 27.3667224928379
+    "mean": 4279.125,
+    "sd": 66.35404565661389
    },
    "neurons": {
-    "mean": 8055.5,
-    "sd": 54.7334449856758
+    "mean": 10016.25,
+    "sd": 132.70809131322778
    },
    "synapses": {
-    "mean": 58655.0,
-    "sd": 484.802279285071
+    "mean": 77052.25,
+    "sd": 1329.2879437879515
    },
    "synapses_if_all_linked": {
-    "mean": 26574578.5,
-    "sd": 399022.72301681014
+    "mean": 42869591.5,
+    "sd": 1237460.3107339444
    },
    "learn_ms_per_word": {
-    "mean": 1.54482581675002,
-    "sd": 0.20948195609883685
+    "mean": 2.6798133390000203,
+    "sd": 0.34119781676432265
    },
    "understand_ms": {
-    "mean": 0.45975118000058046,
-    "sd": 0.1107670633149325
+    "mean": 0.7388946024980214,
+    "sd": 0.296397171099076
    },
    "name_ms": {
-    "mean": 1.438753664998842,
-    "sd": 0.300459591245277
+    "mean": 2.870026867501565,
+    "sd": 1.0246217870131147
    },
    "all": {
     "recognised": {
@@ -49,16 +49,16 @@
      "sd": 0.0
     },
     "misspelled_recognised": {
-     "mean": 0.8998264158490239,
-     "sd": 0.010242077537766259
+     "mean": 0.8884506921225077,
+     "sd": 0.013986945479941042
     },
     "misspelled_by_computation": {
-     "mean": 0.9172332453655964,
-     "sd": 0.010409872792135247
+     "mean": 0.9012736716549401,
+     "sd": 0.015809870576588787
     },
     "misspelled_noticed": {
-     "mean": 0.997655717740269,
-     "sd": 0.002379332738534136
+     "mean": 0.9988764044943821,
+     "sd": 0.00297275428209506
     },
     "described_exactly": {
      "mean": 1.0,
@@ -69,12 +69,12 @@
      "sd": 0.0
     },
     "named_from_half_of_it": {
-     "mean": 0.968,
-     "sd": 0.009695359714832668
+     "mean": 0.9744999999999999,
+     "sd": 0.011346805717910228
     },
     "half_by_computation": {
-     "mean": 0.96825,
-     "sd": 0.009243240773668083
+     "mean": 0.97525,
+     "sd": 0.009483538369195337
     }
    },
    "first": {
@@ -83,16 +83,16 @@
      "sd": 0.0
     },
     "misspelled_recognised": {
-     "mean": 0.9067544867360937,
-     "sd": 0.01554909126968972
+     "mean": 0.8870375403757216,
+     "sd": 0.012270117750628485
     },
     "misspelled_by_computation": {
-     "mean": 0.924427645637083,
-     "sd": 0.012099152270819294
+     "mean": 0.9025612114489796,
+     "sd": 0.01274607989314749
     },
     "misspelled_noticed": {
-     "mean": 0.9982930103685366,
-     "sd": 0.0014874447237334008
+     "mean": 0.9994219274609183,
+     "sd": 0.0010012947206948814
     },
     "described_exactly": {
      "mean": 1.0,
@@ -103,12 +103,12 @@
      "sd": 0.0
     },
     "named_from_half_of_it": {
-     "mean": 0.9664999999999999,
-     "sd": 0.007193747284969086
+     "mean": 0.97725,
+     "sd": 0.0045757513044307856
     },
     "half_by_computation": {
-     "mean": 0.9755,
-     "sd": 0.007533259586659688
+     "mean": 0.9824999999999999,
+     "sd": 0.002958039891549811
     }
    }
   },
@@ -118,32 +118,32 @@
     "sd": 0.0
    },
    "words_held": {
-    "mean": 7245.875,
-    "sd": 42.507168513087294
+    "mean": 9316.5,
+    "sd": 60.79679267856159
    },
    "neurons": {
-    "mean": 15949.75,
-    "sd": 85.01433702617459
+    "mean": 20091.0,
+    "sd": 121.59358535712317
    },
    "synapses": {
-    "mean": 137961.75,
-    "sd": 675.201590267677
+    "mean": 180702.875,
+    "sd": 1366.6458427021246
    },
    "synapses_if_all_linked": {
-    "mean": 115573508.5,
-    "sd": 1292301.954433928
+    "mean": 187185194.0,
+    "sd": 2352725.310738166
    },
    "learn_ms_per_word": {
-    "mean": 3.9041960636875217,
-    "sd": 0.5413986989412893
+    "mean": 8.28614934899997,
+    "sd": 1.5752141399627815
    },
    "understand_ms": {
-    "mean": 0.9514793099998542,
-    "sd": 0.19667849315004013
+    "mean": 1.1528519899979983,
+    "sd": 0.1744097588648028
    },
    "name_ms": {
-    "mean": 3.1126533325004857,
-    "sd": 0.5049078032442562
+    "mean": 5.952709129999221,
+    "sd": 2.074128809831469
    },
    "all": {
     "recognised": {
@@ -151,16 +151,16 @@
      "sd": 0.0
     },
     "misspelled_recognised": {
-     "mean": 0.8816648393038289,
-     "sd": 0.011654644423825583
+     "mean": 0.8739493330158679,
+     "sd": 0.016839267734325196
     },
     "misspelled_by_computation": {
-     "mean": 0.8885729106636162,
-     "sd": 0.01172580576995201
+     "mean": 0.8793814839539744,
+     "sd": 0.017397460287117125
     },
     "misspelled_noticed": {
-     "mean": 0.9994276748669377,
-     "sd": 0.0009915764765430412
+     "mean": 0.9991374627145595,
+     "sd": 0.0011140086272540756
     },
     "described_exactly": {
      "mean": 1.0,
@@ -171,12 +171,12 @@
      "sd": 0.0
     },
     "named_from_half_of_it": {
-     "mean": 0.93,
-     "sd": 0.005567764362830007
+     "mean": 0.9452499999999999,
+     "sd": 0.008828221791504772
     },
     "half_by_computation": {
-     "mean": 0.9265,
-     "sd": 0.00772981241687014
+     "mean": 0.9484999999999999,
+     "sd": 0.0113907857498945
     }
    },
    "first": {
@@ -185,16 +185,16 @@
      "sd": 0.0
     },
     "misspelled_recognised": {
-     "mean": 0.8806826969588663,
-     "sd": 0.016066939297961377
+     "mean": 0.8714869928418072,
+     "sd": 0.015679141275279175
     },
     "misspelled_by_computation": {
-     "mean": 0.8941472846099128,
-     "sd": 0.015521660247035027
+     "mean": 0.887507834856237,
+     "sd": 0.012271181066177046
     },
     "misspelled_noticed": {
-     "mean": 0.9991508005296171,
-     "sd": 0.0010964590373110366
+     "mean": 0.9991412023358867,
+     "sd": 0.0011087227018389892
     },
     "described_exactly": {
      "mean": 1.0,
@@ -205,12 +205,12 @@
      "sd": 0.0
     },
     "named_from_half_of_it": {
-     "mean": 0.92475,
-     "sd": 0.008771402396424426
+     "mean": 0.9490000000000001,
+     "sd": 0.006403124237432822
     },
     "half_by_computation": {
-     "mean": 0.96425,
-     "sd": 0.008332916656249486
+     "mean": 0.9652499999999999,
+     "sd": 0.006628536791781432
     }
    }
   },
@@ -220,32 +220,32 @@
     "sd": 0.0
    },
    "words_held": {
-    "mean": 15761.0,
-    "sd": 58.51922760939348
+    "mean": 19052.25,
+    "sd": 53.73720778008474
    },
    "neurons": {
-    "mean": 32980.0,
-    "sd": 117.03845521878696
+    "mean": 39562.5,
+    "sd": 107.47441556016948
    },
    "synapses": {
-    "mean": 333901.125,
-    "sd": 845.1348172776933
+    "mean": 417964.75,
+    "sd": 1122.381591750328
    },
    "synapses_if_all_linked": {
-    "mean": 519804629.0,
-    "sd": 3783706.0170165175
+    "mean": 753760416.0,
+    "sd": 4177261.7941982043
    },
    "learn_ms_per_word": {
-    "mean": 8.256739237125,
-    "sd": 1.4085673549128777
+    "mean": 16.496367129982154,
+    "sd": 4.839262004742582
    },
    "understand_ms": {
-    "mean": 2.036754239999823,
-    "sd": 0.29599927270702714
+    "mean": 2.131948989999728,
+    "sd": 0.3795056091584649
    },
    "name_ms": {
-    "mean": 6.767708037500597,
-    "sd": 1.1751806249307302
+    "mean": 9.377742784997736,
+    "sd": 1.792889447194153
    },
    "all": {
     "recognised": {
@@ -253,16 +253,16 @@
      "sd": 0.0
     },
     "misspelled_recognised": {
-     "mean": 0.843767005085641,
-     "sd": 0.018045055959374508
+     "mean": 0.821832558174826,
+     "sd": 0.02127555389518854
     },
     "misspelled_by_computation": {
-     "mean": 0.846627905466775,
-     "sd": 0.020713866268455686
+     "mean": 0.8290241300634189,
+     "sd": 0.020769537311161868
     },
     "misspelled_noticed": {
-     "mean": 0.9979943777971001,
-     "sd": 0.001351837844792164
+     "mean": 0.9985570993809135,
+     "sd": 0.0011185157506743584
     },
     "described_exactly": {
      "mean": 1.0,
@@ -273,12 +273,12 @@
      "sd": 0.0
     },
     "named_from_half_of_it": {
-     "mean": 0.8705,
-     "sd": 0.007729812416870161
+     "mean": 0.9005000000000001,
+     "sd": 0.008470537173048716
     },
     "half_by_computation": {
-     "mean": 0.873,
-     "sd": 0.006000000000000005
+     "mean": 0.906,
+     "sd": 0.013304134695650083
     }
    },
    "first": {
@@ -287,16 +287,16 @@
      "sd": 0.0
     },
     "misspelled_recognised": {
-     "mean": 0.8484317452853514,
-     "sd": 0.024943855806837424
+     "mean": 0.8313765210547848,
+     "sd": 0.01681893557895013
     },
     "misspelled_by_computation": {
-     "mean": 0.8642464979565252,
-     "sd": 0.022472184238165233
+     "mean": 0.8459986430933921,
+     "sd": 0.016174414530150033
     },
     "misspelled_noticed": {
-     "mean": 0.9991319444444444,
-     "sd": 0.0016110429290596138
+     "mean": 0.9988475798399874,
+     "sd": 0.001643171696552765
     },
     "described_exactly": {
      "mean": 1.0,
@@ -307,12 +307,12 @@
      "sd": 0.0
     },
     "named_from_half_of_it": {
-     "mean": 0.8685,
-     "sd": 0.013555441711725971
+     "mean": 0.89475,
+     "sd": 0.005562148865321752
     },
     "half_by_computation": {
-     "mean": 0.9432499999999999,
-     "sd": 0.012997595931555929
+     "mean": 0.9375,
+     "sd": 0.007331439149307553
     }
    }
   },
@@ -322,32 +322,32 @@
     "sd": 0.0
    },
    "words_held": {
-    "mean": 30506.5,
-    "sd": 24.443813123160634
+    "mean": 32648.875,
+    "sd": 18.45560551702382
    },
    "neurons": {
-    "mean": 62471.0,
-    "sd": 48.88762624632127
+    "mean": 66755.75,
+    "sd": 36.91121103404764
    },
    "synapses": {
-    "mean": 738627.25,
-    "sd": 551.7299497942812
+    "mean": 860418.25,
+    "sd": 695.8293163556707
    },
    "synapses_if_all_linked": {
-    "mean": 1905772756.5,
-    "sd": 3018399.982392948
+    "mean": 2179500818.5,
+    "sd": 2437052.1042365404
    },
    "learn_ms_per_word": {
-    "mean": 14.940408010300002,
-    "sd": 1.7397057645966953
+    "mean": 20.50616691615625,
+    "sd": 1.565647387540162
    },
    "understand_ms": {
-    "mean": 3.857039185000417,
-    "sd": 0.6196413644512395
+    "mean": 3.6952636000000894,
+    "sd": 0.6677889164188077
    },
    "name_ms": {
-    "mean": 13.496907292499145,
-    "sd": 1.8777759880596803
+    "mean": 16.999439597502715,
+    "sd": 1.8571809324617805
    },
    "all": {
     "recognised": {
@@ -355,16 +355,16 @@
      "sd": 0.0
     },
     "misspelled_recognised": {
-     "mean": 0.8020159695600726,
-     "sd": 0.013818232044475206
+     "mean": 0.8042199696410072,
+     "sd": 0.02467989300424715
     },
     "misspelled_by_computation": {
-     "mean": 0.8028471831918594,
-     "sd": 0.01577491787901497
+     "mean": 0.803629905661653,
+     "sd": 0.02339933666813143
     },
     "misspelled_noticed": {
-     "mean": 0.9988443593233514,
-     "sd": 0.0016376408353358204
+     "mean": 0.9991438148503441,
+     "sd": 0.0011053516595989296
     },
     "described_exactly": {
      "mean": 1.0,
@@ -375,12 +375,12 @@
      "sd": 0.0
     },
     "named_from_half_of_it": {
-     "mean": 0.783,
-     "sd": 0.02280350850198274
+     "mean": 0.8234999999999999,
+     "sd": 0.013407087677791894
     },
     "half_by_computation": {
-     "mean": 0.7902500000000001,
-     "sd": 0.017732385626305327
+     "mean": 0.826,
+     "sd": 0.016309506430300064
     }
    },
    "first": {
@@ -389,16 +389,16 @@
      "sd": 0.0
     },
     "misspelled_recognised": {
-     "mean": 0.8042060451896551,
-     "sd": 0.027717469846416633
+     "mean": 0.7895991589062367,
+     "sd": 0.017990811858530808
     },
     "misspelled_by_computation": {
-     "mean": 0.8232227668936072,
-     "sd": 0.026324952674505735
+     "mean": 0.8103203409349521,
+     "sd": 0.016121439655786343
     },
     "misspelled_noticed": {
-     "mean": 0.9997159090909091,
-     "sd": 0.0007516338951888181
+     "mean": 0.9988498300197373,
+     "sd": 0.0011502541367124624
     },
     "described_exactly": {
      "mean": 1.0,
@@ -409,12 +409,12 @@
      "sd": 0.0
     },
     "named_from_half_of_it": {
-     "mean": 0.78225,
-     "sd": 0.017217360424873485
+     "mean": 0.819,
+     "sd": 0.012369316876852963
     },
     "half_by_computation": {
-     "mean": 0.887,
-     "sd": 0.013527749258468695
+     "mean": 0.8907499999999999,
+     "sd": 0.006475916923494315
     }
    }
   }
@@ -423,976 +423,976 @@
   [
    {
     "words_taught": 1000,
-    "words_held": 3305,
-    "neurons": 8068,
-    "synapses": 58648,
-    "synapses_if_all_linked": 26664740,
-    "learn_ms_per_word": 1.4268543890000274,
-    "understand_ms": 0.5781185000000733,
-    "name_ms": 1.6916315399998894,
+    "words_held": 4234,
+    "neurons": 9926,
+    "synapses": 76270,
+    "synapses_if_all_linked": 42026684,
+    "learn_ms_per_word": 3.3952911530004712,
+    "understand_ms": 1.4703457599898684,
+    "name_ms": 5.338663100010308,
     "all": {
      "recognised": 1.0,
-     "misspelled_recognised": 0.8872901678657075,
-     "misspelled_by_computation": 0.9016786570743405,
-     "misspelled_noticed": 0.9928057553956835,
-     "described_exactly": 1.0,
-     "named_from_description": 1.0,
-     "named_from_half_of_it": 0.98,
-     "half_by_computation": 0.98
-    },
-    "first": {
-     "recognised": 1.0,
-     "misspelled_recognised": 0.9055299539170507,
-     "misspelled_by_computation": 0.923963133640553,
-     "misspelled_noticed": 0.9976958525345622,
-     "described_exactly": 1.0,
-     "named_from_description": 1.0,
-     "named_from_half_of_it": 0.976,
-     "half_by_computation": 0.988
-    }
-   },
-   {
-    "words_taught": 3000,
-    "words_held": 7281,
-    "neurons": 16020,
-    "synapses": 138487,
-    "synapses_if_all_linked": 116641620,
-    "learn_ms_per_word": 4.506582358000004,
-    "understand_ms": 0.7509621400004107,
-    "name_ms": 2.5409852800021326,
-    "all": {
-     "recognised": 1.0,
-     "misspelled_recognised": 0.8974358974358975,
-     "misspelled_by_computation": 0.8951048951048951,
+     "misspelled_recognised": 0.8876146788990825,
+     "misspelled_by_computation": 0.9128440366972477,
      "misspelled_noticed": 1.0,
      "described_exactly": 1.0,
      "named_from_description": 1.0,
-     "named_from_half_of_it": 0.928,
-     "half_by_computation": 0.916
+     "named_from_half_of_it": 0.97,
+     "half_by_computation": 0.976
     },
     "first": {
      "recognised": 1.0,
-     "misspelled_recognised": 0.8873563218390804,
-     "misspelled_by_computation": 0.9080459770114943,
+     "misspelled_recognised": 0.8726415094339622,
+     "misspelled_by_computation": 0.9056603773584906,
      "misspelled_noticed": 1.0,
      "described_exactly": 1.0,
      "named_from_description": 1.0,
-     "named_from_half_of_it": 0.936,
-     "half_by_computation": 0.964
-    }
-   },
-   {
-    "words_taught": 10000,
-    "words_held": 15726,
-    "neurons": 32910,
-    "synapses": 334168,
-    "synapses_if_all_linked": 517542660,
-    "learn_ms_per_word": 9.86515605528572,
-    "understand_ms": 1.8077766799979145,
-    "name_ms": 6.268739080001069,
-    "all": {
-     "recognised": 1.0,
-     "misspelled_recognised": 0.843400447427293,
-     "misspelled_by_computation": 0.8568232662192393,
-     "misspelled_noticed": 0.9955257270693513,
-     "described_exactly": 1.0,
-     "named_from_description": 1.0,
-     "named_from_half_of_it": 0.868,
-     "half_by_computation": 0.866
-    },
-    "first": {
-     "recognised": 1.0,
-     "misspelled_recognised": 0.8518518518518519,
-     "misspelled_by_computation": 0.8634259259259259,
-     "misspelled_noticed": 0.9953703703703703,
-     "described_exactly": 1.0,
-     "named_from_description": 1.0,
-     "named_from_half_of_it": 0.872,
-     "half_by_computation": 0.948
-    }
-   },
-   {
-    "words_taught": 30000,
-    "words_held": 30533,
-    "neurons": 62524,
-    "synapses": 739063,
-    "synapses_if_all_linked": 1909045292,
-    "learn_ms_per_word": 13.141423679350009,
-    "understand_ms": 3.090239799998926,
-    "name_ms": 10.738162719999309,
-    "all": {
-     "recognised": 1.0,
-     "misspelled_recognised": 0.7909738717339667,
-     "misspelled_by_computation": 0.7909738717339667,
-     "misspelled_noticed": 1.0,
-     "described_exactly": 1.0,
-     "named_from_description": 1.0,
-     "named_from_half_of_it": 0.816,
-     "half_by_computation": 0.82
-    },
-    "first": {
-     "recognised": 1.0,
-     "misspelled_recognised": 0.8087557603686636,
-     "misspelled_by_computation": 0.8248847926267281,
-     "misspelled_noticed": 1.0,
-     "described_exactly": 1.0,
-     "named_from_description": 1.0,
-     "named_from_half_of_it": 0.78,
-     "half_by_computation": 0.878
-    }
-   }
-  ],
-  [
-   {
-    "words_taught": 1000,
-    "words_held": 3292,
-    "neurons": 8042,
-    "synapses": 58238,
-    "synapses_if_all_linked": 26474264,
-    "learn_ms_per_word": 1.3388153529999727,
-    "understand_ms": 0.5172086799984754,
-    "name_ms": 1.6951385799984564,
-    "all": {
-     "recognised": 1.0,
-     "misspelled_recognised": 0.8985849056603774,
-     "misspelled_by_computation": 0.9245283018867925,
-     "misspelled_noticed": 0.9976415094339622,
-     "described_exactly": 1.0,
-     "named_from_description": 1.0,
-     "named_from_half_of_it": 0.974,
-     "half_by_computation": 0.964
-    },
-    "first": {
-     "recognised": 1.0,
-     "misspelled_recognised": 0.8951048951048951,
-     "misspelled_by_computation": 0.9090909090909091,
-     "misspelled_noticed": 0.9976689976689976,
-     "described_exactly": 1.0,
-     "named_from_description": 1.0,
-     "named_from_half_of_it": 0.968,
+     "named_from_half_of_it": 0.97,
      "half_by_computation": 0.976
     }
    },
    {
     "words_taught": 3000,
-    "words_held": 7187,
-    "neurons": 15832,
-    "synapses": 137062,
-    "synapses_if_all_linked": 113784584,
-    "learn_ms_per_word": 3.944153254000014,
-    "understand_ms": 1.057799159998467,
-    "name_ms": 3.538466680001875,
+    "words_held": 9243,
+    "neurons": 19944,
+    "synapses": 178953,
+    "synapses_if_all_linked": 184342392,
+    "learn_ms_per_word": 9.929806144500162,
+    "understand_ms": 1.1873844000001554,
+    "name_ms": 5.434464680001838,
     "all": {
      "recognised": 1.0,
-     "misspelled_recognised": 0.8878718535469108,
-     "misspelled_by_computation": 0.8947368421052632,
+     "misspelled_recognised": 0.8786516853932584,
+     "misspelled_by_computation": 0.8966292134831461,
      "misspelled_noticed": 1.0,
      "described_exactly": 1.0,
      "named_from_description": 1.0,
-     "named_from_half_of_it": 0.928,
-     "half_by_computation": 0.934
-    },
-    "first": {
-     "recognised": 1.0,
-     "misspelled_recognised": 0.8875878220140515,
-     "misspelled_by_computation": 0.8969555035128806,
-     "misspelled_noticed": 1.0,
-     "described_exactly": 1.0,
-     "named_from_description": 1.0,
-     "named_from_half_of_it": 0.93,
-     "half_by_computation": 0.964
-    }
-   },
-   {
-    "words_taught": 10000,
-    "words_held": 15753,
-    "neurons": 32964,
-    "synapses": 333447,
-    "synapses_if_all_linked": 519281892,
-    "learn_ms_per_word": 9.31832540214285,
-    "understand_ms": 2.2966073399993547,
-    "name_ms": 7.376524299997982,
-    "all": {
-     "recognised": 1.0,
-     "misspelled_recognised": 0.8177570093457944,
-     "misspelled_by_computation": 0.8177570093457944,
-     "misspelled_noticed": 0.9976635514018691,
-     "described_exactly": 1.0,
-     "named_from_description": 1.0,
-     "named_from_half_of_it": 0.88,
-     "half_by_computation": 0.868
-    },
-    "first": {
-     "recognised": 1.0,
-     "misspelled_recognised": 0.8387850467289719,
-     "misspelled_by_computation": 0.8551401869158879,
-     "misspelled_noticed": 1.0,
-     "described_exactly": 1.0,
-     "named_from_description": 1.0,
-     "named_from_half_of_it": 0.858,
-     "half_by_computation": 0.948
-    }
-   },
-   {
-    "words_taught": 30000,
-    "words_held": 30497,
-    "neurons": 62452,
-    "synapses": 738474,
-    "synapses_if_all_linked": 1904598644,
-    "learn_ms_per_word": 13.309619498999997,
-    "understand_ms": 3.7925684399988313,
-    "name_ms": 14.75180779999846,
-    "all": {
-     "recognised": 1.0,
-     "misspelled_recognised": 0.8107476635514018,
-     "misspelled_by_computation": 0.8037383177570093,
-     "misspelled_noticed": 1.0,
-     "described_exactly": 1.0,
-     "named_from_description": 1.0,
-     "named_from_half_of_it": 0.782,
-     "half_by_computation": 0.792
-    },
-    "first": {
-     "recognised": 1.0,
-     "misspelled_recognised": 0.7920560747663551,
-     "misspelled_by_computation": 0.8130841121495327,
-     "misspelled_noticed": 1.0,
-     "described_exactly": 1.0,
-     "named_from_description": 1.0,
-     "named_from_half_of_it": 0.778,
-     "half_by_computation": 0.886
-    }
-   }
-  ],
-  [
-   {
-    "words_taught": 1000,
-    "words_held": 3315,
-    "neurons": 8088,
-    "synapses": 59468,
-    "synapses_if_all_linked": 26811720,
-    "learn_ms_per_word": 1.5805298259999745,
-    "understand_ms": 0.454834980000669,
-    "name_ms": 1.414270759998999,
-    "all": {
-     "recognised": 1.0,
-     "misspelled_recognised": 0.9002320185614849,
-     "misspelled_by_computation": 0.9187935034802784,
-     "misspelled_noticed": 0.9953596287703016,
-     "described_exactly": 1.0,
-     "named_from_description": 1.0,
-     "named_from_half_of_it": 0.96,
-     "half_by_computation": 0.964
-    },
-    "first": {
-     "recognised": 1.0,
-     "misspelled_recognised": 0.9011494252873563,
-     "misspelled_by_computation": 0.9126436781609195,
-     "misspelled_noticed": 0.9977011494252873,
-     "described_exactly": 1.0,
-     "named_from_description": 1.0,
-     "named_from_half_of_it": 0.966,
-     "half_by_computation": 0.98
-    }
-   },
-   {
-    "words_taught": 3000,
-    "words_held": 7275,
-    "neurons": 16008,
-    "synapses": 138804,
-    "synapses_if_all_linked": 116458200,
-    "learn_ms_per_word": 4.062580182500028,
-    "understand_ms": 1.121075680002832,
-    "name_ms": 3.5551032200010013,
-    "all": {
-     "recognised": 1.0,
-     "misspelled_recognised": 0.8858447488584474,
-     "misspelled_by_computation": 0.8949771689497716,
-     "misspelled_noticed": 1.0,
-     "described_exactly": 1.0,
-     "named_from_description": 1.0,
-     "named_from_half_of_it": 0.928,
-     "half_by_computation": 0.922
-    },
-    "first": {
-     "recognised": 1.0,
-     "misspelled_recognised": 0.9018264840182648,
-     "misspelled_by_computation": 0.906392694063927,
-     "misspelled_noticed": 1.0,
-     "described_exactly": 1.0,
-     "named_from_description": 1.0,
-     "named_from_half_of_it": 0.92,
+     "named_from_half_of_it": 0.956,
      "half_by_computation": 0.962
+    },
+    "first": {
+     "recognised": 1.0,
+     "misspelled_recognised": 0.8520286396181385,
+     "misspelled_by_computation": 0.8735083532219571,
+     "misspelled_noticed": 1.0,
+     "described_exactly": 1.0,
+     "named_from_description": 1.0,
+     "named_from_half_of_it": 0.948,
+     "half_by_computation": 0.964
     }
    },
    {
     "words_taught": 10000,
-    "words_held": 15897,
-    "neurons": 33252,
-    "synapses": 335879,
-    "synapses_if_all_linked": 528607044,
-    "learn_ms_per_word": 9.83281163299999,
-    "understand_ms": 1.8691954199994143,
-    "name_ms": 6.621717880002507,
+    "words_held": 18984,
+    "neurons": 39426,
+    "synapses": 417150,
+    "synapses_if_all_linked": 748463184,
+    "learn_ms_per_word": 21.18027818628577,
+    "understand_ms": 2.885418240002764,
+    "name_ms": 12.123843539993686,
     "all": {
      "recognised": 1.0,
-     "misspelled_recognised": 0.8368298368298368,
-     "misspelled_by_computation": 0.8298368298368298,
-     "misspelled_noticed": 0.9976689976689976,
-     "described_exactly": 1.0,
-     "named_from_description": 1.0,
-     "named_from_half_of_it": 0.862,
-     "half_by_computation": 0.868
-    },
-    "first": {
-     "recognised": 1.0,
-     "misspelled_recognised": 0.8459770114942529,
-     "misspelled_by_computation": 0.8597701149425288,
+     "misspelled_recognised": 0.7905405405405406,
+     "misspelled_by_computation": 0.7972972972972973,
      "misspelled_noticed": 1.0,
      "described_exactly": 1.0,
      "named_from_description": 1.0,
-     "named_from_half_of_it": 0.878,
-     "half_by_computation": 0.946
+     "named_from_half_of_it": 0.91,
+     "half_by_computation": 0.918
+    },
+    "first": {
+     "recognised": 1.0,
+     "misspelled_recognised": 0.810304449648712,
+     "misspelled_by_computation": 0.8220140515222483,
+     "misspelled_noticed": 0.9953161592505855,
+     "described_exactly": 1.0,
+     "named_from_description": 1.0,
+     "named_from_half_of_it": 0.904,
+     "half_by_computation": 0.938
     }
    },
    {
     "words_taught": 30000,
-    "words_held": 30482,
-    "neurons": 62422,
-    "synapses": 737804,
-    "synapses_if_all_linked": 1902747404,
-    "learn_ms_per_word": 13.594216392250006,
-    "understand_ms": 4.2361966999988,
-    "name_ms": 15.207730560000527,
+    "words_held": 32674,
+    "neurons": 66806,
+    "synapses": 861435,
+    "synapses_if_all_linked": 2182819244,
+    "learn_ms_per_word": 19.770380732600007,
+    "understand_ms": 4.65502323999317,
+    "name_ms": 18.54490593999799,
     "all": {
      "recognised": 1.0,
-     "misspelled_recognised": 0.7903225806451613,
-     "misspelled_by_computation": 0.7903225806451613,
-     "misspelled_noticed": 1.0,
-     "described_exactly": 1.0,
-     "named_from_description": 1.0,
-     "named_from_half_of_it": 0.786,
-     "half_by_computation": 0.804
-    },
-    "first": {
-     "recognised": 1.0,
-     "misspelled_recognised": 0.7630979498861048,
-     "misspelled_by_computation": 0.7835990888382688,
-     "misspelled_noticed": 1.0,
-     "described_exactly": 1.0,
-     "named_from_description": 1.0,
-     "named_from_half_of_it": 0.8,
-     "half_by_computation": 0.908
-    }
-   }
-  ],
-  [
-   {
-    "words_taught": 1000,
-    "words_held": 3235,
-    "neurons": 7928,
-    "synapses": 57720,
-    "synapses_if_all_linked": 25647080,
-    "learn_ms_per_word": 1.6689434900000606,
-    "understand_ms": 0.6071195600020474,
-    "name_ms": 1.6715000799990776,
-    "all": {
-     "recognised": 1.0,
-     "misspelled_recognised": 0.9088785046728972,
-     "misspelled_by_computation": 0.9182242990654206,
-     "misspelled_noticed": 1.0,
-     "described_exactly": 1.0,
-     "named_from_description": 1.0,
-     "named_from_half_of_it": 0.952,
-     "half_by_computation": 0.954
-    },
-    "first": {
-     "recognised": 1.0,
-     "misspelled_recognised": 0.9002267573696145,
-     "misspelled_by_computation": 0.9251700680272109,
+     "misspelled_recognised": 0.7868480725623582,
+     "misspelled_by_computation": 0.7777777777777778,
      "misspelled_noticed": 0.9977324263038548,
      "described_exactly": 1.0,
      "named_from_description": 1.0,
-     "named_from_half_of_it": 0.95,
-     "half_by_computation": 0.96
+     "named_from_half_of_it": 0.83,
+     "half_by_computation": 0.838
+    },
+    "first": {
+     "recognised": 1.0,
+     "misspelled_recognised": 0.7808857808857809,
+     "misspelled_by_computation": 0.8135198135198135,
+     "misspelled_noticed": 0.9976689976689976,
+     "described_exactly": 1.0,
+     "named_from_description": 1.0,
+     "named_from_half_of_it": 0.81,
+     "half_by_computation": 0.89
+    }
+   }
+  ],
+  [
+   {
+    "words_taught": 1000,
+    "words_held": 4198,
+    "neurons": 9854,
+    "synapses": 75433,
+    "synapses_if_all_linked": 41367092,
+    "learn_ms_per_word": 2.636979784999312,
+    "understand_ms": 0.7286483000098087,
+    "name_ms": 3.01518551999834,
+    "all": {
+     "recognised": 1.0,
+     "misspelled_recognised": 0.8724373576309795,
+     "misspelled_by_computation": 0.8747152619589977,
+     "misspelled_noticed": 1.0,
+     "described_exactly": 1.0,
+     "named_from_description": 1.0,
+     "named_from_half_of_it": 0.972,
+     "half_by_computation": 0.976
+    },
+    "first": {
+     "recognised": 1.0,
+     "misspelled_recognised": 0.8808988764044944,
+     "misspelled_by_computation": 0.8876404494382022,
+     "misspelled_noticed": 1.0,
+     "described_exactly": 1.0,
+     "named_from_description": 1.0,
+     "named_from_half_of_it": 0.974,
+     "half_by_computation": 0.986
     }
    },
    {
     "words_taught": 3000,
-    "words_held": 7187,
-    "neurons": 15832,
-    "synapses": 137175,
-    "synapses_if_all_linked": 113784584,
-    "learn_ms_per_word": 4.899410050000029,
-    "understand_ms": 1.2428542999987258,
-    "name_ms": 3.532457460000842,
+    "words_held": 9378,
+    "neurons": 20214,
+    "synapses": 181806,
+    "synapses_if_all_linked": 189566892,
+    "learn_ms_per_word": 9.114372408000236,
+    "understand_ms": 1.4354626599924813,
+    "name_ms": 8.773027579991322,
     "all": {
      "recognised": 1.0,
-     "misspelled_recognised": 0.880184331797235,
-     "misspelled_by_computation": 0.8917050691244239,
+     "misspelled_recognised": 0.8538283062645011,
+     "misspelled_by_computation": 0.8607888631090487,
      "misspelled_noticed": 1.0,
      "described_exactly": 1.0,
      "named_from_description": 1.0,
-     "named_from_half_of_it": 0.936,
-     "half_by_computation": 0.938
+     "named_from_half_of_it": 0.938,
+     "half_by_computation": 0.944
     },
     "first": {
      "recognised": 1.0,
-     "misspelled_recognised": 0.8789954337899544,
-     "misspelled_by_computation": 0.8972602739726028,
-     "misspelled_noticed": 1.0,
+     "misspelled_recognised": 0.8678815489749431,
+     "misspelled_by_computation": 0.8815489749430524,
+     "misspelled_noticed": 0.9977220956719818,
      "described_exactly": 1.0,
      "named_from_description": 1.0,
-     "named_from_half_of_it": 0.908,
-     "half_by_computation": 0.948
+     "named_from_half_of_it": 0.934,
+     "half_by_computation": 0.952
     }
    },
    {
     "words_taught": 10000,
-    "words_held": 15699,
-    "neurons": 32856,
-    "synapses": 333579,
-    "synapses_if_all_linked": 515806344,
-    "learn_ms_per_word": 9.534704718857126,
-    "understand_ms": 1.805497440000181,
-    "name_ms": 5.20421535999958,
+    "words_held": 19050,
+    "neurons": 39558,
+    "synapses": 417582,
+    "synapses_if_all_linked": 753579900,
+    "learn_ms_per_word": 21.73799603957143,
+    "understand_ms": 2.4736558999939007,
+    "name_ms": 12.110278139989532,
     "all": {
      "recognised": 1.0,
-     "misspelled_recognised": 0.8504672897196262,
-     "misspelled_by_computation": 0.8504672897196262,
-     "misspelled_noticed": 0.9976635514018691,
+     "misspelled_recognised": 0.8110599078341014,
+     "misspelled_by_computation": 0.815668202764977,
+     "misspelled_noticed": 0.9976958525345622,
      "described_exactly": 1.0,
      "named_from_description": 1.0,
-     "named_from_half_of_it": 0.864,
-     "half_by_computation": 0.878
+     "named_from_half_of_it": 0.89,
+     "half_by_computation": 0.902
     },
     "first": {
      "recognised": 1.0,
-     "misspelled_recognised": 0.8803611738148984,
-     "misspelled_by_computation": 0.8961625282167043,
-     "misspelled_noticed": 1.0,
+     "misspelled_recognised": 0.8215102974828375,
+     "misspelled_by_computation": 0.8443935926773455,
+     "misspelled_noticed": 0.9977116704805492,
      "described_exactly": 1.0,
      "named_from_description": 1.0,
-     "named_from_half_of_it": 0.868,
+     "named_from_half_of_it": 0.896,
      "half_by_computation": 0.944
     }
    },
    {
     "words_taught": 30000,
-    "words_held": 30527,
-    "neurons": 62512,
-    "synapses": 739082,
-    "synapses_if_all_linked": 1908303824,
-    "learn_ms_per_word": 13.228159975050005,
-    "understand_ms": 4.384313999998994,
-    "name_ms": 12.87654018000012,
+    "words_held": 32622,
+    "neurons": 66702,
+    "synapses": 859482,
+    "synapses_if_all_linked": 2175952644,
+    "learn_ms_per_word": 19.002689951599994,
+    "understand_ms": 3.4728499599987117,
+    "name_ms": 15.605056439999316,
     "all": {
      "recognised": 1.0,
-     "misspelled_recognised": 0.8169014084507042,
-     "misspelled_by_computation": 0.8192488262910798,
-     "misspelled_noticed": 0.9976525821596244,
+     "misspelled_recognised": 0.8215102974828375,
+     "misspelled_by_computation": 0.816933638443936,
+     "misspelled_noticed": 0.9977116704805492,
      "described_exactly": 1.0,
      "named_from_description": 1.0,
-     "named_from_half_of_it": 0.786,
-     "half_by_computation": 0.79
+     "named_from_half_of_it": 0.84,
+     "half_by_computation": 0.84
     },
     "first": {
      "recognised": 1.0,
-     "misspelled_recognised": 0.8310185185185185,
-     "misspelled_by_computation": 0.8518518518518519,
-     "misspelled_noticed": 1.0,
+     "misspelled_recognised": 0.7968036529680366,
+     "misspelled_by_computation": 0.8036529680365296,
+     "misspelled_noticed": 0.997716894977169,
      "described_exactly": 1.0,
      "named_from_description": 1.0,
-     "named_from_half_of_it": 0.754,
-     "half_by_computation": 0.866
+     "named_from_half_of_it": 0.816,
+     "half_by_computation": 0.876
     }
    }
   ],
   [
    {
     "words_taught": 1000,
-    "words_held": 3327,
-    "neurons": 8112,
-    "synapses": 58537,
-    "synapses_if_all_linked": 26988624,
-    "learn_ms_per_word": 2.0245190489999914,
-    "understand_ms": 0.5386618800002907,
-    "name_ms": 1.7963532800013127,
+    "words_held": 4266,
+    "neurons": 9990,
+    "synapses": 76309,
+    "synapses_if_all_linked": 42617340,
+    "learn_ms_per_word": 2.572372405000351,
+    "understand_ms": 0.5780026199863642,
+    "name_ms": 2.0865858599972853,
     "all": {
      "recognised": 1.0,
-     "misspelled_recognised": 0.8912037037037037,
-     "misspelled_by_computation": 0.9097222222222222,
+     "misspelled_recognised": 0.8732718894009217,
+     "misspelled_by_computation": 0.8847926267281107,
      "misspelled_noticed": 1.0,
      "described_exactly": 1.0,
      "named_from_description": 1.0,
      "named_from_half_of_it": 0.962,
-     "half_by_computation": 0.962
+     "half_by_computation": 0.966
     },
     "first": {
      "recognised": 1.0,
-     "misspelled_recognised": 0.8898876404494382,
-     "misspelled_by_computation": 0.9146067415730337,
-     "misspelled_noticed": 1.0,
+     "misspelled_recognised": 0.9114219114219114,
+     "misspelled_by_computation": 0.9277389277389277,
+     "misspelled_noticed": 0.9976689976689976,
      "described_exactly": 1.0,
      "named_from_description": 1.0,
-     "named_from_half_of_it": 0.966,
-     "half_by_computation": 0.972
+     "named_from_half_of_it": 0.978,
+     "half_by_computation": 0.986
     }
    },
    {
     "words_taught": 3000,
-    "words_held": 7267,
-    "neurons": 15992,
-    "synapses": 137957,
-    "synapses_if_all_linked": 116213864,
-    "learn_ms_per_word": 3.6497732655000164,
-    "understand_ms": 1.13286342000265,
-    "name_ms": 3.7602373600020655,
+    "words_held": 9278,
+    "neurons": 20014,
+    "synapses": 179577,
+    "synapses_if_all_linked": 185689892,
+    "learn_ms_per_word": 9.375953867499902,
+    "understand_ms": 1.0085546799928125,
+    "name_ms": 9.879253180006344,
     "all": {
      "recognised": 1.0,
-     "misspelled_recognised": 0.8632286995515696,
-     "misspelled_by_computation": 0.8632286995515696,
-     "misspelled_noticed": 0.9977578475336323,
+     "misspelled_recognised": 0.8491879350348028,
+     "misspelled_by_computation": 0.8538283062645011,
+     "misspelled_noticed": 0.9976798143851509,
      "described_exactly": 1.0,
      "named_from_description": 1.0,
      "named_from_half_of_it": 0.938,
-     "half_by_computation": 0.93
+     "half_by_computation": 0.938
     },
     "first": {
      "recognised": 1.0,
-     "misspelled_recognised": 0.8458049886621315,
-     "misspelled_by_computation": 0.8571428571428571,
-     "misspelled_noticed": 0.9977324263038548,
+     "misspelled_recognised": 0.8875878220140515,
+     "misspelled_by_computation": 0.9039812646370023,
+     "misspelled_noticed": 1.0,
      "described_exactly": 1.0,
      "named_from_description": 1.0,
-     "named_from_half_of_it": 0.92,
-     "half_by_computation": 0.97
+     "named_from_half_of_it": 0.956,
+     "half_by_computation": 0.968
     }
    },
    {
     "words_taught": 10000,
-    "words_held": 15792,
-    "neurons": 33042,
-    "synapses": 333978,
-    "synapses_if_all_linked": 521799264,
-    "learn_ms_per_word": 6.706582104428565,
-    "understand_ms": 2.3642126999993707,
-    "name_ms": 8.78712808000273,
+    "words_held": 19022,
+    "neurons": 39502,
+    "synapses": 416929,
+    "synapses_if_all_linked": 751407044,
+    "learn_ms_per_word": 21.25953527814285,
+    "understand_ms": 2.3862886000097205,
+    "name_ms": 9.32706319999852,
     "all": {
      "recognised": 1.0,
-     "misspelled_recognised": 0.8171557562076749,
-     "misspelled_by_computation": 0.8216704288939052,
-     "misspelled_noticed": 0.9977426636568849,
+     "misspelled_recognised": 0.8157303370786517,
+     "misspelled_by_computation": 0.8292134831460675,
+     "misspelled_noticed": 0.9977528089887641,
      "described_exactly": 1.0,
      "named_from_description": 1.0,
-     "named_from_half_of_it": 0.868,
-     "half_by_computation": 0.876
+     "named_from_half_of_it": 0.9,
+     "half_by_computation": 0.89
     },
     "first": {
      "recognised": 1.0,
-     "misspelled_recognised": 0.825287356321839,
-     "misspelled_by_computation": 0.8413793103448276,
+     "misspelled_recognised": 0.8258823529411765,
+     "misspelled_by_computation": 0.8376470588235294,
      "misspelled_noticed": 1.0,
      "described_exactly": 1.0,
      "named_from_description": 1.0,
-     "named_from_half_of_it": 0.856,
-     "half_by_computation": 0.952
-    }
-   },
-   {
-    "words_taught": 30000,
-    "words_held": 30498,
-    "neurons": 62454,
-    "synapses": 738293,
-    "synapses_if_all_linked": 1904722092,
-    "learn_ms_per_word": 15.658166394950001,
-    "understand_ms": 3.2130678600015017,
-    "name_ms": 12.456098319999,
-    "all": {
-     "recognised": 1.0,
-     "misspelled_recognised": 0.8235294117647058,
-     "misspelled_by_computation": 0.830316742081448,
-     "misspelled_noticed": 1.0,
-     "described_exactly": 1.0,
-     "named_from_description": 1.0,
-     "named_from_half_of_it": 0.772,
-     "half_by_computation": 0.79
-    },
-    "first": {
-     "recognised": 1.0,
-     "misspelled_recognised": 0.8,
-     "misspelled_by_computation": 0.8159090909090909,
-     "misspelled_noticed": 0.9977272727272727,
-     "described_exactly": 1.0,
-     "named_from_description": 1.0,
-     "named_from_half_of_it": 0.776,
-     "half_by_computation": 0.884
-    }
-   }
-  ],
-  [
-   {
-    "words_taught": 1000,
-    "words_held": 3304,
-    "neurons": 8066,
-    "synapses": 58946,
-    "synapses_if_all_linked": 26650064,
-    "learn_ms_per_word": 1.413040895999984,
-    "understand_ms": 0.3142943400007425,
-    "name_ms": 0.9939796599974215,
-    "all": {
-     "recognised": 1.0,
-     "misspelled_recognised": 0.9013761467889908,
-     "misspelled_by_computation": 0.9220183486238532,
-     "misspelled_noticed": 0.9977064220183486,
-     "described_exactly": 1.0,
-     "named_from_description": 1.0,
-     "named_from_half_of_it": 0.982,
-     "half_by_computation": 0.982
-    },
-    "first": {
-     "recognised": 1.0,
-     "misspelled_recognised": 0.9445727482678984,
-     "misspelled_by_computation": 0.9491916859122402,
-     "misspelled_noticed": 1.0,
-     "described_exactly": 1.0,
-     "named_from_description": 1.0,
-     "named_from_half_of_it": 0.972,
-     "half_by_computation": 0.98
-    }
-   },
-   {
-    "words_taught": 3000,
-    "words_held": 7275,
-    "neurons": 16008,
-    "synapses": 138659,
-    "synapses_if_all_linked": 116458200,
-    "learn_ms_per_word": 3.227547421000054,
-    "understand_ms": 0.6898264199980986,
-    "name_ms": 2.381427899999835,
-    "all": {
-     "recognised": 1.0,
-     "misspelled_recognised": 0.8824884792626728,
-     "misspelled_by_computation": 0.8940092165898618,
-     "misspelled_noticed": 1.0,
-     "described_exactly": 1.0,
-     "named_from_description": 1.0,
-     "named_from_half_of_it": 0.936,
-     "half_by_computation": 0.932
-    },
-    "first": {
-     "recognised": 1.0,
-     "misspelled_recognised": 0.8919540229885058,
-     "misspelled_by_computation": 0.9057471264367816,
-     "misspelled_noticed": 0.9977011494252873,
-     "described_exactly": 1.0,
-     "named_from_description": 1.0,
-     "named_from_half_of_it": 0.936,
-     "half_by_computation": 0.98
-    }
-   },
-   {
-    "words_taught": 10000,
-    "words_held": 15710,
-    "neurons": 32878,
-    "synapses": 332767,
-    "synapses_if_all_linked": 516513380,
-    "learn_ms_per_word": 6.528574889714297,
-    "understand_ms": 1.5432712400024684,
-    "name_ms": 5.046220340000218,
-    "all": {
-     "recognised": 1.0,
-     "misspelled_recognised": 0.8533653846153846,
-     "misspelled_by_computation": 0.8557692307692307,
-     "misspelled_noticed": 1.0,
-     "described_exactly": 1.0,
-     "named_from_description": 1.0,
-     "named_from_half_of_it": 0.886,
-     "half_by_computation": 0.884
-    },
-    "first": {
-     "recognised": 1.0,
-     "misspelled_recognised": 0.8125,
-     "misspelled_by_computation": 0.8333333333333334,
-     "misspelled_noticed": 0.9976851851851852,
-     "described_exactly": 1.0,
-     "named_from_description": 1.0,
-     "named_from_half_of_it": 0.894,
-     "half_by_computation": 0.96
-    }
-   },
-   {
-    "words_taught": 30000,
-    "words_held": 30505,
-    "neurons": 62468,
-    "synapses": 738743,
-    "synapses_if_all_linked": 1905586340,
-    "learn_ms_per_word": 17.229476110500002,
-    "understand_ms": 3.0447703400022874,
-    "name_ms": 11.029670779998924,
-    "all": {
-     "recognised": 1.0,
-     "misspelled_recognised": 0.8036117381489842,
-     "misspelled_by_computation": 0.8058690744920993,
-     "misspelled_noticed": 0.9977426636568849,
-     "described_exactly": 1.0,
-     "named_from_description": 1.0,
-     "named_from_half_of_it": 0.742,
-     "half_by_computation": 0.764
-    },
-    "first": {
-     "recognised": 1.0,
-     "misspelled_recognised": 0.7668997668997669,
-     "misspelled_by_computation": 0.7902097902097902,
-     "misspelled_noticed": 1.0,
-     "described_exactly": 1.0,
-     "named_from_description": 1.0,
-     "named_from_half_of_it": 0.816,
-     "half_by_computation": 0.908
-    }
-   }
-  ],
-  [
-   {
-    "words_taught": 1000,
-    "words_held": 3288,
-    "neurons": 8034,
-    "synapses": 58880,
-    "synapses_if_all_linked": 26415792,
-    "learn_ms_per_word": 1.5356241080000927,
-    "understand_ms": 0.32987704000333906,
-    "name_ms": 1.0417736399995192,
-    "all": {
-     "recognised": 1.0,
-     "misspelled_recognised": 0.9206349206349206,
-     "misspelled_by_computation": 0.9365079365079365,
-     "misspelled_noticed": 0.9977324263038548,
-     "described_exactly": 1.0,
-     "named_from_description": 1.0,
-     "named_from_half_of_it": 0.97,
-     "half_by_computation": 0.976
-    },
-    "first": {
-     "recognised": 1.0,
-     "misspelled_recognised": 0.9086859688195991,
-     "misspelled_by_computation": 0.933184855233853,
-     "misspelled_noticed": 0.9955456570155902,
-     "described_exactly": 1.0,
-     "named_from_description": 1.0,
-     "named_from_half_of_it": 0.964,
-     "half_by_computation": 0.974
-    }
-   },
-   {
-    "words_taught": 3000,
-    "words_held": 7202,
-    "neurons": 15862,
-    "synapses": 137193,
-    "synapses_if_all_linked": 114238124,
-    "learn_ms_per_word": 3.286945345500044,
-    "understand_ms": 0.7775589799985028,
-    "name_ms": 2.745829599998615,
-    "all": {
-     "recognised": 1.0,
-     "misspelled_recognised": 0.8637413394919169,
-     "misspelled_by_computation": 0.8752886836027713,
-     "misspelled_noticed": 1.0,
-     "described_exactly": 1.0,
-     "named_from_description": 1.0,
-     "named_from_half_of_it": 0.924,
-     "half_by_computation": 0.924
-    },
-    "first": {
-     "recognised": 1.0,
-     "misspelled_recognised": 0.8841870824053452,
-     "misspelled_by_computation": 0.8953229398663697,
-     "misspelled_noticed": 0.9977728285077951,
-     "described_exactly": 1.0,
-     "named_from_description": 1.0,
-     "named_from_half_of_it": 0.922,
-     "half_by_computation": 0.962
-    }
-   },
-   {
-    "words_taught": 10000,
-    "words_held": 15764,
-    "neurons": 32986,
-    "synapses": 333547,
-    "synapses_if_all_linked": 519991304,
-    "learn_ms_per_word": 6.878772496428578,
-    "understand_ms": 2.358967479999592,
-    "name_ms": 7.2260064200008856,
-    "all": {
-     "recognised": 1.0,
-     "misspelled_recognised": 0.8720379146919431,
-     "misspelled_by_computation": 0.8838862559241706,
-     "misspelled_noticed": 1.0,
-     "described_exactly": 1.0,
-     "named_from_description": 1.0,
-     "named_from_half_of_it": 0.87,
-     "half_by_computation": 0.876
-    },
-    "first": {
-     "recognised": 1.0,
-     "misspelled_recognised": 0.8400900900900901,
-     "misspelled_by_computation": 0.8626126126126126,
-     "misspelled_noticed": 1.0,
-     "described_exactly": 1.0,
-     "named_from_description": 1.0,
-     "named_from_half_of_it": 0.848,
-     "half_by_computation": 0.914
-    }
-   },
-   {
-    "words_taught": 30000,
-    "words_held": 30543,
-    "neurons": 62544,
-    "synapses": 739543,
-    "synapses_if_all_linked": 1910281392,
-    "learn_ms_per_word": 15.743621939399999,
-    "understand_ms": 4.426008200002798,
-    "name_ms": 14.805027819998031,
-    "all": {
-     "recognised": 1.0,
-     "misspelled_recognised": 0.8004587155963303,
-     "misspelled_by_computation": 0.805045871559633,
-     "misspelled_noticed": 1.0,
-     "described_exactly": 1.0,
-     "named_from_description": 1.0,
-     "named_from_half_of_it": 0.766,
-     "half_by_computation": 0.764
-    },
-    "first": {
-     "recognised": 1.0,
-     "misspelled_recognised": 0.8272727272727273,
-     "misspelled_by_computation": 0.8454545454545455,
-     "misspelled_noticed": 1.0,
-     "described_exactly": 1.0,
-     "named_from_description": 1.0,
-     "named_from_half_of_it": 0.776,
-     "half_by_computation": 0.88
-    }
-   }
-  ],
-  [
-   {
-    "words_taught": 1000,
-    "words_held": 3324,
-    "neurons": 8106,
-    "synapses": 58803,
-    "synapses_if_all_linked": 26944344,
-    "learn_ms_per_word": 1.3702794230000563,
-    "understand_ms": 0.33789445999900636,
-    "name_ms": 1.2053817799960598,
-    "all": {
-     "recognised": 1.0,
-     "misspelled_recognised": 0.8904109589041096,
-     "misspelled_by_computation": 0.906392694063927,
-     "misspelled_noticed": 1.0,
-     "described_exactly": 1.0,
-     "named_from_description": 1.0,
-     "named_from_half_of_it": 0.964,
-     "half_by_computation": 0.964
-    },
-    "first": {
-     "recognised": 1.0,
-     "misspelled_recognised": 0.9088785046728972,
-     "misspelled_by_computation": 0.927570093457944,
-     "misspelled_noticed": 1.0,
-     "described_exactly": 1.0,
-     "named_from_description": 1.0,
-     "named_from_half_of_it": 0.97,
-     "half_by_computation": 0.974
-    }
-   },
-   {
-    "words_taught": 3000,
-    "words_held": 7293,
-    "neurons": 16044,
-    "synapses": 138357,
-    "synapses_if_all_linked": 117008892,
-    "learn_ms_per_word": 3.656576632999986,
-    "understand_ms": 0.8388943799991466,
-    "name_ms": 2.8467191599975195,
-    "all": {
-     "recognised": 1.0,
-     "misspelled_recognised": 0.8925233644859814,
-     "misspelled_by_computation": 0.8995327102803738,
-     "misspelled_noticed": 0.9976635514018691,
-     "described_exactly": 1.0,
-     "named_from_description": 1.0,
-     "named_from_half_of_it": 0.922,
-     "half_by_computation": 0.916
-    },
-    "first": {
-     "recognised": 1.0,
-     "misspelled_recognised": 0.8677494199535963,
-     "misspelled_by_computation": 0.8863109048723898,
-     "misspelled_noticed": 1.0,
-     "described_exactly": 1.0,
-     "named_from_description": 1.0,
-     "named_from_half_of_it": 0.926,
-     "half_by_computation": 0.964
-    }
-   },
-   {
-    "words_taught": 10000,
-    "words_held": 15747,
-    "neurons": 32952,
-    "synapses": 333844,
-    "synapses_if_all_linked": 518895144,
-    "learn_ms_per_word": 7.388986597142872,
-    "understand_ms": 2.2485056200002873,
-    "name_ms": 7.611112839999805,
-    "all": {
-     "recognised": 1.0,
-     "misspelled_recognised": 0.859122401847575,
-     "misspelled_by_computation": 0.8568129330254042,
-     "misspelled_noticed": 0.9976905311778291,
-     "described_exactly": 1.0,
-     "named_from_description": 1.0,
-     "named_from_half_of_it": 0.866,
-     "half_by_computation": 0.868
-    },
-    "first": {
-     "recognised": 1.0,
-     "misspelled_recognised": 0.8926014319809069,
-     "misspelled_by_computation": 0.9021479713603818,
-     "misspelled_noticed": 1.0,
-     "described_exactly": 1.0,
-     "named_from_description": 1.0,
-     "named_from_half_of_it": 0.874,
+     "named_from_half_of_it": 0.896,
      "half_by_computation": 0.934
     }
    },
    {
     "words_taught": 30000,
-    "words_held": 30467,
-    "neurons": 62392,
-    "synapses": 738016,
-    "synapses_if_all_linked": 1900897064,
-    "learn_ms_per_word": 17.618580091900004,
-    "understand_ms": 4.669148140001198,
-    "name_ms": 16.11022015999879,
+    "words_held": 32659,
+    "neurons": 66776,
+    "synapses": 860675,
+    "synapses_if_all_linked": 2180837384,
+    "learn_ms_per_word": 18.704702280699987,
+    "understand_ms": 3.58081360000142,
+    "name_ms": 17.428162960004556,
     "all": {
      "recognised": 1.0,
-     "misspelled_recognised": 0.7795823665893271,
-     "misspelled_by_computation": 0.777262180974478,
-     "misspelled_noticed": 0.9953596287703016,
-     "described_exactly": 1.0,
-     "named_from_description": 1.0,
-     "named_from_half_of_it": 0.814,
-     "half_by_computation": 0.798
-    },
-    "first": {
-     "recognised": 1.0,
-     "misspelled_recognised": 0.8445475638051044,
-     "misspelled_by_computation": 0.8607888631090487,
+     "misspelled_recognised": 0.7931818181818182,
+     "misspelled_by_computation": 0.8045454545454546,
      "misspelled_noticed": 1.0,
      "described_exactly": 1.0,
      "named_from_description": 1.0,
-     "named_from_half_of_it": 0.778,
+     "named_from_half_of_it": 0.804,
+     "half_by_computation": 0.8
+    },
+    "first": {
+     "recognised": 1.0,
+     "misspelled_recognised": 0.7649769585253456,
+     "misspelled_by_computation": 0.7903225806451613,
+     "misspelled_noticed": 0.9976958525345622,
+     "described_exactly": 1.0,
+     "named_from_description": 1.0,
+     "named_from_half_of_it": 0.814,
+     "half_by_computation": 0.892
+    }
+   }
+  ],
+  [
+   {
+    "words_taught": 1000,
+    "words_held": 4288,
+    "neurons": 10034,
+    "synapses": 77181,
+    "synapses_if_all_linked": 43025792,
+    "learn_ms_per_word": 2.779821673000697,
+    "understand_ms": 0.48805454000103055,
+    "name_ms": 2.0531916199979605,
+    "all": {
+     "recognised": 1.0,
+     "misspelled_recognised": 0.8934240362811792,
+     "misspelled_by_computation": 0.9070294784580499,
+     "misspelled_noticed": 1.0,
+     "described_exactly": 1.0,
+     "named_from_description": 1.0,
+     "named_from_half_of_it": 0.988,
+     "half_by_computation": 0.988
+    },
+    "first": {
+     "recognised": 1.0,
+     "misspelled_recognised": 0.8990825688073395,
+     "misspelled_by_computation": 0.9105504587155964,
+     "misspelled_noticed": 0.9977064220183486,
+     "described_exactly": 1.0,
+     "named_from_description": 1.0,
+     "named_from_half_of_it": 0.984,
+     "half_by_computation": 0.982
+    }
+   },
+   {
+    "words_taught": 3000,
+    "words_held": 9224,
+    "neurons": 19906,
+    "synapses": 178834,
+    "synapses_if_all_linked": 183612944,
+    "learn_ms_per_word": 10.07330315650006,
+    "understand_ms": 1.2544943800094188,
+    "name_ms": 6.050544280005852,
+    "all": {
+     "recognised": 1.0,
+     "misspelled_recognised": 0.8656036446469249,
+     "misspelled_by_computation": 0.8701594533029613,
+     "misspelled_noticed": 1.0,
+     "described_exactly": 1.0,
+     "named_from_description": 1.0,
+     "named_from_half_of_it": 0.93,
+     "half_by_computation": 0.926
+    },
+    "first": {
+     "recognised": 1.0,
+     "misspelled_recognised": 0.8561946902654868,
+     "misspelled_by_computation": 0.8783185840707964,
+     "misspelled_noticed": 1.0,
+     "described_exactly": 1.0,
+     "named_from_description": 1.0,
+     "named_from_half_of_it": 0.948,
+     "half_by_computation": 0.968
+    }
+   },
+   {
+    "words_taught": 10000,
+    "words_held": 19001,
+    "neurons": 39460,
+    "synapses": 416289,
+    "synapses_if_all_linked": 749779460,
+    "learn_ms_per_word": 21.050983621714163,
+    "understand_ms": 1.9430476399975305,
+    "name_ms": 10.027973579999525,
+    "all": {
+     "recognised": 1.0,
+     "misspelled_recognised": 0.8058690744920993,
+     "misspelled_by_computation": 0.8126410835214447,
+     "misspelled_noticed": 0.9977426636568849,
+     "described_exactly": 1.0,
+     "named_from_description": 1.0,
+     "named_from_half_of_it": 0.902,
+     "half_by_computation": 0.922
+    },
+    "first": {
+     "recognised": 1.0,
+     "misspelled_recognised": 0.8449438202247191,
+     "misspelled_by_computation": 0.8629213483146068,
+     "misspelled_noticed": 0.9977528089887641,
+     "described_exactly": 1.0,
+     "named_from_description": 1.0,
+     "named_from_half_of_it": 0.892,
+     "half_by_computation": 0.932
+    }
+   },
+   {
+    "words_taught": 30000,
+    "words_held": 32643,
+    "neurons": 66744,
+    "synapses": 860740,
+    "synapses_if_all_linked": 2178724392,
+    "learn_ms_per_word": 18.848573755200004,
+    "understand_ms": 3.1577137600106653,
+    "name_ms": 17.350550040009693,
+    "all": {
+     "recognised": 1.0,
+     "misspelled_recognised": 0.8231292517006803,
+     "misspelled_by_computation": 0.8049886621315193,
+     "misspelled_noticed": 1.0,
+     "described_exactly": 1.0,
+     "named_from_description": 1.0,
+     "named_from_half_of_it": 0.804,
+     "half_by_computation": 0.806
+    },
+    "first": {
+     "recognised": 1.0,
+     "misspelled_recognised": 0.771689497716895,
+     "misspelled_by_computation": 0.7922374429223744,
+     "misspelled_noticed": 0.997716894977169,
+     "described_exactly": 1.0,
+     "named_from_description": 1.0,
+     "named_from_half_of_it": 0.816,
+     "half_by_computation": 0.9
+    }
+   }
+  ],
+  [
+   {
+    "words_taught": 1000,
+    "words_held": 4270,
+    "neurons": 9998,
+    "synapses": 76632,
+    "synapses_if_all_linked": 42691460,
+    "learn_ms_per_word": 2.5082537959997353,
+    "understand_ms": 0.6457839799986687,
+    "name_ms": 3.098369780000212,
+    "all": {
+     "recognised": 1.0,
+     "misspelled_recognised": 0.875,
+     "misspelled_by_computation": 0.8863636363636364,
+     "misspelled_noticed": 1.0,
+     "described_exactly": 1.0,
+     "named_from_description": 1.0,
+     "named_from_half_of_it": 0.986,
+     "half_by_computation": 0.988
+    },
+    "first": {
+     "recognised": 1.0,
+     "misspelled_recognised": 0.8783783783783784,
+     "misspelled_by_computation": 0.8918918918918919,
+     "misspelled_noticed": 1.0,
+     "described_exactly": 1.0,
+     "named_from_description": 1.0,
+     "named_from_half_of_it": 0.982,
+     "half_by_computation": 0.982
+    }
+   },
+   {
+    "words_taught": 3000,
+    "words_held": 9345,
+    "neurons": 20148,
+    "synapses": 181621,
+    "synapses_if_all_linked": 188283060,
+    "learn_ms_per_word": 8.251164267499917,
+    "understand_ms": 1.006372720003128,
+    "name_ms": 4.430632139992667,
+    "all": {
+     "recognised": 1.0,
+     "misspelled_recognised": 0.8775055679287305,
+     "misspelled_by_computation": 0.8730512249443207,
+     "misspelled_noticed": 0.9977728285077951,
+     "described_exactly": 1.0,
+     "named_from_description": 1.0,
+     "named_from_half_of_it": 0.952,
+     "half_by_computation": 0.956
+    },
+    "first": {
+     "recognised": 1.0,
+     "misspelled_recognised": 0.8848758465011287,
+     "misspelled_by_computation": 0.9029345372460497,
+     "misspelled_noticed": 1.0,
+     "described_exactly": 1.0,
+     "named_from_description": 1.0,
+     "named_from_half_of_it": 0.948,
+     "half_by_computation": 0.962
+    }
+   },
+   {
+    "words_taught": 10000,
+    "words_held": 19110,
+    "neurons": 39678,
+    "synapses": 419481,
+    "synapses_if_all_linked": 758246580,
+    "learn_ms_per_word": 12.255776375857229,
+    "understand_ms": 1.8782521799948881,
+    "name_ms": 8.460401419997652,
+    "all": {
+     "recognised": 1.0,
+     "misspelled_recognised": 0.8481308411214953,
+     "misspelled_by_computation": 0.852803738317757,
+     "misspelled_noticed": 1.0,
+     "described_exactly": 1.0,
+     "named_from_description": 1.0,
+     "named_from_half_of_it": 0.912,
+     "half_by_computation": 0.918
+    },
+    "first": {
+     "recognised": 1.0,
+     "misspelled_recognised": 0.8140589569160998,
+     "misspelled_by_computation": 0.8299319727891157,
+     "misspelled_noticed": 1.0,
+     "described_exactly": 1.0,
+     "named_from_description": 1.0,
+     "named_from_half_of_it": 0.884,
+     "half_by_computation": 0.934
+    }
+   },
+   {
+    "words_taught": 30000,
+    "words_held": 32660,
+    "neurons": 66778,
+    "synapses": 860397,
+    "synapses_if_all_linked": 2180969480,
+    "learn_ms_per_word": 21.89864902170002,
+    "understand_ms": 3.1510843399883015,
+    "name_ms": 15.723208380004507,
+    "all": {
+     "recognised": 1.0,
+     "misspelled_recognised": 0.8027522935779816,
+     "misspelled_by_computation": 0.7958715596330275,
+     "misspelled_noticed": 0.9977064220183486,
+     "described_exactly": 1.0,
+     "named_from_description": 1.0,
+     "named_from_half_of_it": 0.836,
+     "half_by_computation": 0.826
+    },
+    "first": {
+     "recognised": 1.0,
+     "misspelled_recognised": 0.8101851851851852,
+     "misspelled_by_computation": 0.8263888888888888,
+     "misspelled_noticed": 1.0,
+     "described_exactly": 1.0,
+     "named_from_description": 1.0,
+     "named_from_half_of_it": 0.838,
+     "half_by_computation": 0.89
+    }
+   }
+  ],
+  [
+   {
+    "words_taught": 1000,
+    "words_held": 4378,
+    "neurons": 10214,
+    "synapses": 79539,
+    "synapses_if_all_linked": 44716892,
+    "learn_ms_per_word": 2.838420318000317,
+    "understand_ms": 0.7425929999953951,
+    "name_ms": 2.887238260009326,
+    "all": {
+     "recognised": 1.0,
+     "misspelled_recognised": 0.8896396396396397,
+     "misspelled_by_computation": 0.9121621621621622,
+     "misspelled_noticed": 1.0,
+     "described_exactly": 1.0,
+     "named_from_description": 1.0,
+     "named_from_half_of_it": 0.99,
+     "half_by_computation": 0.98
+    },
+    "first": {
+     "recognised": 1.0,
+     "misspelled_recognised": 0.8876404494382022,
+     "misspelled_by_computation": 0.9101123595505618,
+     "misspelled_noticed": 1.0,
+     "described_exactly": 1.0,
+     "named_from_description": 1.0,
+     "named_from_half_of_it": 0.98,
+     "half_by_computation": 0.984
+    }
+   },
+   {
+    "words_taught": 3000,
+    "words_held": 9385,
+    "neurons": 20228,
+    "synapses": 182625,
+    "synapses_if_all_linked": 189839780,
+    "learn_ms_per_word": 6.361609527499695,
+    "understand_ms": 0.9789271999943594,
+    "name_ms": 3.8109688400072628,
+    "all": {
+     "recognised": 1.0,
+     "misspelled_recognised": 0.8990825688073395,
+     "misspelled_by_computation": 0.9059633027522935,
+     "misspelled_noticed": 1.0,
+     "described_exactly": 1.0,
+     "named_from_description": 1.0,
+     "named_from_half_of_it": 0.944,
+     "half_by_computation": 0.948
+    },
+    "first": {
+     "recognised": 1.0,
+     "misspelled_recognised": 0.8506787330316742,
+     "misspelled_by_computation": 0.8710407239819005,
+     "misspelled_noticed": 1.0,
+     "described_exactly": 1.0,
+     "named_from_description": 1.0,
+     "named_from_half_of_it": 0.954,
+     "half_by_computation": 0.962
+    }
+   },
+   {
+    "words_taught": 10000,
+    "words_held": 19026,
+    "neurons": 39510,
+    "synapses": 418557,
+    "synapses_if_all_linked": 751717260,
+    "learn_ms_per_word": 10.580749956142816,
+    "understand_ms": 1.877698779990169,
+    "name_ms": 7.087138739989314,
+    "all": {
+     "recognised": 1.0,
+     "misspelled_recognised": 0.8574766355140186,
+     "misspelled_by_computation": 0.8644859813084113,
+     "misspelled_noticed": 0.9976635514018691,
+     "described_exactly": 1.0,
+     "named_from_description": 1.0,
+     "named_from_half_of_it": 0.89,
+     "half_by_computation": 0.896
+    },
+    "first": {
+     "recognised": 1.0,
+     "misspelled_recognised": 0.8276643990929705,
+     "misspelled_by_computation": 0.8390022675736961,
+     "misspelled_noticed": 1.0,
+     "described_exactly": 1.0,
+     "named_from_description": 1.0,
+     "named_from_half_of_it": 0.894,
+     "half_by_computation": 0.932
+    }
+   },
+   {
+    "words_taught": 30000,
+    "words_held": 32626,
+    "neurons": 66710,
+    "synapses": 859340,
+    "synapses_if_all_linked": 2176480460,
+    "learn_ms_per_word": 21.65124670535001,
+    "understand_ms": 4.89760300000853,
+    "name_ms": 18.94911380000849,
+    "all": {
+     "recognised": 1.0,
+     "misspelled_recognised": 0.8522727272727273,
+     "misspelled_by_computation": 0.8568181818181818,
+     "misspelled_noticed": 1.0,
+     "described_exactly": 1.0,
+     "named_from_description": 1.0,
+     "named_from_half_of_it": 0.834,
+     "half_by_computation": 0.85
+    },
+    "first": {
+     "recognised": 1.0,
+     "misspelled_recognised": 0.7757437070938215,
+     "misspelled_by_computation": 0.8032036613272311,
+     "misspelled_noticed": 1.0,
+     "described_exactly": 1.0,
+     "named_from_description": 1.0,
+     "named_from_half_of_it": 0.816,
+     "half_by_computation": 0.896
+    }
+   }
+  ],
+  [
+   {
+    "words_taught": 1000,
+    "words_held": 4388,
+    "neurons": 10234,
+    "synapses": 78854,
+    "synapses_if_all_linked": 44906792,
+    "learn_ms_per_word": 2.607385731999784,
+    "understand_ms": 0.7804903600117541,
+    "name_ms": 2.5211092599965923,
+    "all": {
+     "recognised": 1.0,
+     "misspelled_recognised": 0.9150943396226415,
+     "misspelled_by_computation": 0.9221698113207547,
+     "misspelled_noticed": 1.0,
+     "described_exactly": 1.0,
+     "named_from_description": 1.0,
+     "named_from_half_of_it": 0.958,
+     "half_by_computation": 0.96
+    },
+    "first": {
+     "recognised": 1.0,
+     "misspelled_recognised": 0.8755760368663594,
+     "misspelled_by_computation": 0.8894009216589862,
+     "misspelled_noticed": 1.0,
+     "described_exactly": 1.0,
+     "named_from_description": 1.0,
+     "named_from_half_of_it": 0.978,
+     "half_by_computation": 0.982
+    }
+   },
+   {
+    "words_taught": 3000,
+    "words_held": 9383,
+    "neurons": 20224,
+    "synapses": 181826,
+    "synapses_if_all_linked": 189761792,
+    "learn_ms_per_word": 7.738759734500036,
+    "understand_ms": 1.373769279998669,
+    "name_ms": 5.019765580000239,
+    "all": {
+     "recognised": 1.0,
+     "misspelled_recognised": 0.871264367816092,
+     "misspelled_by_computation": 0.8781609195402299,
+     "misspelled_noticed": 1.0,
+     "described_exactly": 1.0,
+     "named_from_description": 1.0,
+     "named_from_half_of_it": 0.948,
+     "half_by_computation": 0.954
+    },
+    "first": {
+     "recognised": 1.0,
+     "misspelled_recognised": 0.8901601830663616,
+     "misspelled_by_computation": 0.897025171624714,
+     "misspelled_noticed": 0.9977116704805492,
+     "described_exactly": 1.0,
+     "named_from_description": 1.0,
+     "named_from_half_of_it": 0.95,
+     "half_by_computation": 0.97
+    }
+   },
+   {
+    "words_taught": 10000,
+    "words_held": 19070,
+    "neurons": 39598,
+    "synapses": 418118,
+    "synapses_if_all_linked": 755133860,
+    "learn_ms_per_word": 11.608807227714351,
+    "understand_ms": 1.9182020800144528,
+    "name_ms": 7.749092960002599,
+    "all": {
+     "recognised": 1.0,
+     "misspelled_recognised": 0.8113207547169812,
+     "misspelled_by_computation": 0.8207547169811321,
+     "misspelled_noticed": 1.0,
+     "described_exactly": 1.0,
+     "named_from_description": 1.0,
+     "named_from_half_of_it": 0.908,
+     "half_by_computation": 0.916
+    },
+    "first": {
+     "recognised": 1.0,
+     "misspelled_recognised": 0.8425925925925926,
+     "misspelled_by_computation": 0.8611111111111112,
+     "misspelled_noticed": 1.0,
+     "described_exactly": 1.0,
+     "named_from_description": 1.0,
+     "named_from_half_of_it": 0.9,
+     "half_by_computation": 0.954
+    }
+   },
+   {
+    "words_taught": 30000,
+    "words_held": 32670,
+    "neurons": 66798,
+    "synapses": 861155,
+    "synapses_if_all_linked": 2182290660,
+    "learn_ms_per_word": 23.22009985899999,
+    "understand_ms": 2.951543139988644,
+    "name_ms": 13.348037420000765,
+    "all": {
+     "recognised": 1.0,
+     "misspelled_recognised": 0.7782805429864253,
+     "misspelled_by_computation": 0.7895927601809954,
+     "misspelled_noticed": 1.0,
+     "described_exactly": 1.0,
+     "named_from_description": 1.0,
+     "named_from_half_of_it": 0.814,
+     "half_by_computation": 0.816
+    },
+    "first": {
+     "recognised": 1.0,
+     "misspelled_recognised": 0.8188073394495413,
+     "misspelled_by_computation": 0.841743119266055,
+     "misspelled_noticed": 1.0,
+     "described_exactly": 1.0,
+     "named_from_description": 1.0,
+     "named_from_half_of_it": 0.802,
+     "half_by_computation": 0.892
+    }
+   }
+  ],
+  [
+   {
+    "words_taught": 1000,
+    "words_held": 4211,
+    "neurons": 9880,
+    "synapses": 76200,
+    "synapses_if_all_linked": 41604680,
+    "learn_ms_per_word": 2.0999818499994944,
+    "understand_ms": 0.47723825999128167,
+    "name_ms": 1.9598715400024957,
+    "all": {
+     "recognised": 1.0,
+     "misspelled_recognised": 0.9011235955056179,
+     "misspelled_by_computation": 0.9101123595505618,
+     "misspelled_noticed": 0.9910112359550561,
+     "described_exactly": 1.0,
+     "named_from_description": 1.0,
+     "named_from_half_of_it": 0.97,
+     "half_by_computation": 0.968
+    },
+    "first": {
+     "recognised": 1.0,
+     "misspelled_recognised": 0.8906605922551253,
+     "misspelled_by_computation": 0.89749430523918,
+     "misspelled_noticed": 1.0,
+     "described_exactly": 1.0,
+     "named_from_description": 1.0,
+     "named_from_half_of_it": 0.972,
+     "half_by_computation": 0.982
+    }
+   },
+   {
+    "words_taught": 3000,
+    "words_held": 9296,
+    "neurons": 20050,
+    "synapses": 180381,
+    "synapses_if_all_linked": 186384800,
+    "learn_ms_per_word": 5.444225685999754,
+    "understand_ms": 0.9778505999929621,
+    "name_ms": 4.223016759988241,
+    "all": {
+     "recognised": 1.0,
+     "misspelled_recognised": 0.8964705882352941,
+     "misspelled_by_computation": 0.8964705882352941,
+     "misspelled_noticed": 0.9976470588235294,
+     "described_exactly": 1.0,
+     "named_from_description": 1.0,
+     "named_from_half_of_it": 0.956,
+     "half_by_computation": 0.96
+    },
+    "first": {
+     "recognised": 1.0,
+     "misspelled_recognised": 0.8824884792626728,
+     "misspelled_by_computation": 0.8917050691244239,
+     "misspelled_noticed": 0.9976958525345622,
+     "described_exactly": 1.0,
+     "named_from_description": 1.0,
+     "named_from_half_of_it": 0.954,
+     "half_by_computation": 0.976
+    }
+   },
+   {
+    "words_taught": 10000,
+    "words_held": 19155,
+    "neurons": 39768,
+    "synapses": 419612,
+    "synapses_if_all_linked": 761756040,
+    "learn_ms_per_word": 12.29681035442861,
+    "understand_ms": 1.6930284999943979,
+    "name_ms": 8.136150700011058,
+    "all": {
+     "recognised": 1.0,
+     "misspelled_recognised": 0.8345323741007195,
+     "misspelled_by_computation": 0.8393285371702638,
+     "misspelled_noticed": 0.9976019184652278,
+     "described_exactly": 1.0,
+     "named_from_description": 1.0,
+     "named_from_half_of_it": 0.892,
      "half_by_computation": 0.886
+    },
+    "first": {
+     "recognised": 1.0,
+     "misspelled_recognised": 0.8640552995391705,
+     "misspelled_by_computation": 0.8709677419354839,
+     "misspelled_noticed": 1.0,
+     "described_exactly": 1.0,
+     "named_from_description": 1.0,
+     "named_from_half_of_it": 0.892,
+     "half_by_computation": 0.932
+    }
+   },
+   {
+    "words_taught": 30000,
+    "words_held": 32637,
+    "neurons": 66732,
+    "synapses": 860122,
+    "synapses_if_all_linked": 2177932284,
+    "learn_ms_per_word": 20.952993023099996,
+    "understand_ms": 3.695477760011272,
+    "name_ms": 19.0464817999964,
+    "all": {
+     "recognised": 1.0,
+     "misspelled_recognised": 0.7757847533632287,
+     "misspelled_by_computation": 0.7825112107623319,
+     "misspelled_noticed": 1.0,
+     "described_exactly": 1.0,
+     "named_from_description": 1.0,
+     "named_from_half_of_it": 0.826,
+     "half_by_computation": 0.832
+    },
+    "first": {
+     "recognised": 1.0,
+     "misspelled_recognised": 0.7977011494252874,
+     "misspelled_by_computation": 0.8114942528735632,
+     "misspelled_noticed": 1.0,
+     "described_exactly": 1.0,
+     "named_from_description": 1.0,
+     "named_from_half_of_it": 0.84,
+     "half_by_computation": 0.89
     }
    }
   ]
