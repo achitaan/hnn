@@ -127,6 +127,25 @@ def test_looks_are_remembered_for_old_and_new_objects(model):
     assert np.mean([explorer.name(glances(n)) == n for n in everything]) >= 0.9
 
 
+def test_names_learned_by_exploring_are_said_also_after_saving(model, tmp_path):
+    world, rng = EmbodiedWorld(seed=5), np.random.default_rng(5)
+    explorer = Explorer(model.sensory_brain, rng)
+    for name in NOVEL_CONCEPTS:
+        for sense in ("touch", "taste", "sound"):
+            explorer.explore(world.sample(name, rng=rng), sense)
+    model.save_checkpoint(tmp_path / "explored.npz")  # before it has said any of them
+    loaded = SpikingCorticalTransformer.load_checkpoint(tmp_path / "explored.npz")
+    for brain in (model, loaded):
+        for name in (*CORE_CONCEPTS, *NOVEL_CONCEPTS):
+            look = {"image": world.sample(name, rng=rng).image}
+            assert name in brain.think_and_generate("what is it ?", raw_stimuli={0: look}).generated_tokens
+    loaded.save_checkpoint(tmp_path / "spoken.npz")
+    again = SpikingCorticalTransformer.load_checkpoint(tmp_path / "spoken.npz")
+    for name in NOVEL_CONCEPTS:
+        look = {"image": world.sample(name, rng=rng).image}
+        assert name in again.think_and_generate("what is it ?", raw_stimuli={0: look}).generated_tokens
+
+
 def test_hearing_a_name_does_not_weaken_the_links_of_other_names(model, monkeypatch):
     brain, world = model.sensory_brain, EmbodiedWorld(seed=5)
     explorer = Explorer(brain)
