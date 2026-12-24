@@ -37,6 +37,7 @@ Every change **must** preserve these invariants:
   - `benchmarks.py` — 80-episode unseen-pair evaluator and Stage-8 continual-learning benchmark.
   - `stress_benchmark.py` — Hard stress suite (3/4-entity WM, multi-cue conjunction, noisy raw sensory, adversarial swaps, 6-novel continual + old-24 retention, GABAergic negation, relational cross-slot, multi-turn WM, multi-seed stability).
   - `fair_benchmark.py` — Fresh held-out questions on several brains trained from scratch, with the same questions asked before and after learning 6 new objects. Tune on `DEV_SEEDS`; use `FINAL_SEEDS` (`--final`) only to report a finished change.
+  - `noisy_senses_benchmark.py` — Noun-free questions answered from degraded raw senses (noise, missing senses, half-hidden objects), plus objects never taught and familiar objects at an odd temperature. Same seeds as `fair_benchmark`.
 - `neurogenesis/world/` — Synthetic multi-sensory concept stimuli.
 - `neurogenesis/training/` — Developmental & GPT training pipelines.
 - `neurogenesis/server/` & `web/` — FastAPI server and interactive Brain / Spiking GPT Studio UI.
@@ -76,6 +77,7 @@ python3 -m neurogenesis gpt-benchmark
 python3 -m neurogenesis.transformer.stress_benchmark
 python3 -m neurogenesis.transformer.fair_benchmark           # tuning seeds
 python3 -m neurogenesis.transformer.fair_benchmark --size 2  # sensory brain grown to double size
+python3 -m neurogenesis.transformer.noisy_senses_benchmark
 ```
 
 ---
@@ -98,6 +100,7 @@ When running parallel optimization tracks in `git worktree`s (e.g., `/home/antig
 As of Wave 2 (`main` commit `591e962`):
 - **80-episode unseen pairs**: `100.0%` entity coreference, `100.0%` grounded sentence accuracy, `0.0%` hallucination, `61.25%` exact match, `8.18 ms/ep` (down from `366.3 ms/ep` baseline), `0` simultaneous spikes, Dale's Law `True`, `20/20` tests passing. Individual failures of this set were used as tuning targets, so it no longer measures generalisation; use `fair_benchmark` for that.
 - **Fair benchmark (8 final seeds, `results/fair_final_size{1,2}.json`)**: `86.1%` correct descriptions at size 1, `87.0%` at size 2 (within noise). Growing the sensory brain to size 2 raises vision-only naming from `91.5%` to `95.2%`, and after 6 new objects are taught from `82.4%` to `87.4%`.
+- **Noisy senses (8 final seeds, `results/noisy_senses_final{_before,}.json`)**: unnamed objects are recognised by imagining each known object and comparing (`_recognise`), and memory cleans up the percept except where a sensation is surprising (`_perceive_with_memory`). Correct descriptions rose from `66.9%` to `85.4%` with noisy senses. The comparison is computed on learned receptor patterns, not by extra spiking neurons.
 - **"Forgetting" is mostly crowding**: at size 1, brains taught all 30 objects from the start name the original 24 about as well as brains taught 6 of them later.
 - **High-priority next targets** (see `HANDOFF.md` for full details):
   1. **Sensory recovery & metaplasticity**: Raise `touch_taste_naming_top1` back to `>=97%` (from `92.5%`), `word_to_vision_cos >= 0.90`, and add synaptic-tagging consolidation in `NeuroGenesisBrain.teach_concept` so old-24 retention on `stress_benchmark` reaches `>=92%`.
