@@ -110,6 +110,13 @@ def test_what_it_learned_in_conversation_survives_saving(talk, tmp_path):
         assert loaded.say(text) == talk.say(text)
 
 
+def test_the_gist_leaves_out_little_words_and_changes_nothing(talk):
+    talk.say("there is a bell and a pillow .")
+    before = talk.gist("is the bell loud ?".split())
+    assert before == talk.gist("is a bell loud ?".split()) != talk.gist("is the pillow loud ?".split())
+    assert talk.last == "pillow" and talk.scene == ["bell", "pillow"] and talk.question is None and talk.puzzle is None
+
+
 def test_sentences_it_cannot_make_sense_of_do_not_break_it(talk):
     for text in ("", "?", "is it hot ?", "the other one", "mumble mumble mumble .", "the dax is gone .", "i see a dax ."):
         assert isinstance(talk.say(text).text, str)

@@ -18,7 +18,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from typing import List, Optional
+from typing import Any, List, Optional
 
 from neurogenesis.benchmarks.evaluate import run_full_benchmark_suite
 from neurogenesis.brain.connectome import DEVELOPMENTAL_STAGES, NeuroGenesisBrain
@@ -287,6 +287,10 @@ def cmd_gpt_teach(args: argparse.Namespace) -> int:
     return 0
 
 
+DEFAULT_EAR = "/tmp/neurogenesis_speech/ears/ear_1.npz"
+NO_EAR = "No ear found at {}. `python -m neurogenesis.hearing.benchmark` raises some in /tmp/neurogenesis_speech/ears."
+
+
 def cmd_gpt_talk(args: argparse.Namespace) -> int:
     from neurogenesis.conversation.conversation import Conversation, learn_to_converse
     from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
@@ -301,6 +305,21 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
     else:
         print(f"Spiking GPT checkpoint not found at {ckpt}. Run `python -m neurogenesis gpt-train --everything` first.", file=sys.stderr)
         return 1
+    mouth = None
+    if args.ear or args.voices:
+        from neurogenesis.hearing.corpus import SpokenWords
+        from neurogenesis.hearing.ear import Ear
+        from neurogenesis.hearing.talk import Mouth, SpokenTalk
+
+        path = Path(args.ear or DEFAULT_EAR)
+        if not path.exists():
+            print(NO_EAR.format(path), file=sys.stderr)
+            return 1
+        ear = Ear.load(path)
+        mouth, spoken = Mouth(ear, SpokenWords(args.voices) if args.voices else None), SpokenTalk(ear, talk)
+        print("Type _ for a word you say into the microphone, or name a recording (bell.wav).")
+        if args.voices:
+            print("The other words are said by strangers. When it asks for a word, press Enter to have it said again.")
     print('Say something, such as "there is a bell and a pillow .", then "which one is loud ?". Empty line to stop.')
     while True:
         try:
@@ -309,7 +328,22 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
             break
         if not line:
             break
-        print(talk.say(line).text)
+        if mouth is None:
+            print(talk.say(line).text)
+            continue
+        said, typed = mouth.say(line)
+
+        def repeat(i: int, question: str) -> Any:
+            print(question)
+            try:
+                answer = input("> ").strip()
+            except EOFError:
+                return None
+            answer = answer or (typed[i] if args.voices or typed[i] == "_" else "")
+            again, _ = mouth.say(answer)
+            return again[0] if again else None
+        reply = spoken.say(said, repeat)
+        print(f"  (heard: {' '.join(spoken.heard)})\n{reply.text}")
     if args.save:
         talk.save(saved)
         print(f"What it learned is kept in {saved}")
@@ -318,21 +352,15 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
 
 def cmd_hear(args: argparse.Namespace) -> int:
     import numpy as np
-    from scipy.io import wavfile
 
     from neurogenesis.hearing import Ear, cochlea
+    from neurogenesis.hearing.talk import read_wav
 
     if not Path(args.ear).exists():
-        print(f"No ear found at {args.ear}. `python -m neurogenesis.hearing.benchmark` raises some in /tmp/neurogenesis_speech/ears.", file=sys.stderr)
+        print(NO_EAR.format(args.ear), file=sys.stderr)
         return 1
     ear = Ear.load(args.ear)
-    sounds = []
-    for path in args.recordings:
-        rate, wave = wavfile.read(path)
-        if np.issubdtype(wave.dtype, np.integer):
-            top = np.iinfo(wave.dtype).max
-            wave = (wave - (128.0 if wave.dtype == np.uint8 else 0.0)) / (127.0 if wave.dtype == np.uint8 else top)
-        sounds.append(cochlea(wave, rate))
+    sounds = [cochlea(*read_wav(path)) for path in args.recordings]
     spikes = ear.fire(np.stack(sounds))
     for i, path in enumerate(args.recordings):
         print(f"{path}: {', '.join(ear.hear(spikes[i]).likely)}")
@@ -417,11 +445,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_talk = sub.add_parser("gpt-talk", help="Hold a conversation with a brain raised by gpt-train --everything")
     p_talk.add_argument("--save", action="store_true", help="Keep the words and things it learned for next time")
     p_talk.add_argument("--memory", default="talks/latest.npz", help="Where they are kept")
+    p_talk.add_argument("--ear", help="Listen with this ear, kept by the hearing benchmark: words may be spoken, and it asks for those it did not catch")
+    p_talk.add_argument("--voices", nargs="?", const="/tmp/neurogenesis_speech", help="Have strangers from the prepared recordings in this folder say what you type")
     p_talk.set_defaults(func=cmd_gpt_talk)
 
     p_hear = sub.add_parser("hear", help="Which words are said in recordings (.wav, about a second with one word in the middle)")
     p_hear.add_argument("recordings", nargs="+")
-    p_hear.add_argument("--ear", default="/tmp/neurogenesis_speech/ears/ear_1.npz", help="An ear kept by the hearing benchmark")
+    p_hear.add_argument("--ear", default=DEFAULT_EAR, help="An ear kept by the hearing benchmark")
     p_hear.set_defaults(func=cmd_hear)
 
     return p

@@ -43,7 +43,7 @@ REPLIES: Dict[str, str] = {
 PLAN: Dict[str, int] = {name: N_PLANS + i for i, name in enumerate(REPLIES)}
 LOST = "i do not understand ."
 _SENSED_BY = {"visual": "look_see", "tactile": "touch_feel", "taste": "taste_bite", "acoustic": "listen_hear"}
-_STOPS = frozenset(".?!;")
+STOPS = frozenset(".?!;")
 _CLASS = {THING: "<thing>", "quality": "<quality>", "act": "<act>", "place": "<place>", "relation": "<relation>"}
 NEW = "<new>"
 
@@ -188,7 +188,7 @@ class Listener:
     def _interrupted(self, lesson: Lesson) -> Lesson:
         """People also say things that do not matter."""
         words, parts = list(lesson.words), list(lesson.parts)
-        stop = [words.pop()] if words[-1] in _STOPS else []
+        stop = [words.pop()] if words[-1] in STOPS else []
         for chance, at in ((self.INTERRUPTED, 0), (self.INTERRUPTED / 2, len(words))):
             if self.rng.random() < chance:
                 extra = ["mumble"] * int(self.rng.integers(1, 4))
@@ -260,15 +260,27 @@ class Conversation:
         self._ties = 0
 
     # -- One utterance -------------------------------------------------------
+    @staticmethod
+    def _sentences(words: Sequence[str]) -> List[List[str]]:
+        sentences: List[List[str]] = [[]]
+        for word in words:
+            sentences[-1].append(word)
+            if word in STOPS:
+                sentences.append([])
+        return [words for words in sentences if any(w not in STOPS for w in words)]
+
+    def gist(self, words: Sequence[str]) -> List[Tuple[str, List[Tuple[str, str]]]]:
+        """What it would take these words to want, and the meanings that matter in them. Changes nothing."""
+        out = []
+        for sentence in self._sentences(words):
+            kind, parts, _ = self.listener.understand(sentence, self.puzzle is not None)
+            out.append((kind, [(p, w if p == THING else self.listener.meaning(w) or w) for w, p in zip(sentence, parts) if p != LITTLE]))
+        return out
+
     def say(self, text: str) -> Reply:
         self._ties = 0
-        sentences: List[List[str]] = [[]]
-        for token in tokenize_text(text.replace("!", ".")):
-            sentences[-1].append(token)
-            if token in _STOPS:
-                sentences.append([])
         said, kind = [], DESCRIBE
-        sentences = [words for words in sentences if any(w not in _STOPS for w in words)]
+        sentences = self._sentences(tokenize_text(text.replace("!", ".")))
         for i, words in enumerate(sentences):
             word = self._word_explained_next(*sentences[i:i + 2]) if i + 1 < len(sentences) else None
             if word is not None:

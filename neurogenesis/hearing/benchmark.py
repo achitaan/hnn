@@ -6,9 +6,10 @@ Every seed learns to hear from scratch, from other recordings in another order. 
   words        one recorded word at a time, out of the whole vocabulary
   sentences    the wordings no lesson uses, every word of three letters or more said by a different
                stranger (shorter words are not in the corpus and stay typed): each word alone, with
-               what the lessons or also everyday sentences lead it to expect, asking again for the
-               words it is unsure of, or with every word said twice (summed, a few also in spikes)
-  talk         the conversations of `conversation.benchmark`, typed and heard (in spikes)
+               what the lessons or also everyday sentences lead it to expect, asking for every word
+               it is unsure of, or with every word said twice (summed, a few also in spikes)
+  talk         the conversations of `conversation.benchmark`, typed and heard (in spikes): never
+               asking, asking for every unclear word, or only where it matters (`talk.SpokenTalk`)
   new words    20 words it was never taught, from 1, 5 or 20 recordings each
 
 Seeds follow `fair_benchmark`: DEV_SEEDS hear the `tuning` people, FINAL_SEEDS the `final` ones.
@@ -132,38 +133,49 @@ class Room:
 
     def start_over(self) -> None:
         self.rng, self.repeats = np.random.default_rng(self.seed + 5), np.random.default_rng(self.seed + 6)
-        self.asked = self.spoken = 0
+        self.asked = self.spoken = self.sentences = 0
 
     def say(self, words: List[str], times: int = 1) -> List[object]:
         return [self.spikes[self.rng.choice(self.of[w], times)] if w in self.of else w for w in words]
 
 
-def listeners(ear: Ear, plain: Ear, room: Room, spiking: bool) -> Dict[str, Callable[[List[str]], List[str]]]:
-    """Ways of making out a typed sentence that strangers say; `asked` counts the words that were said again."""
-    def alone(words: List[str]) -> List[str]:
+    def repeat(self, word: str) -> csr_matrix:
+        self.asked += 1
+        return self.spikes[int(self.repeats.choice(self.of[word]))]
+
+    def questions(self) -> Dict[str, float]:
+        return {"per_spoken_word": self.asked / self.spoken, "per_utterance": self.asked / self.sentences} if self.spoken else {}
+
+
+Way = Callable[..., List[str]]       # (words, gist=None) -> the words made out
+
+
+def listeners(ear: Ear, plain: Ear, room: Room, spiking: bool) -> Dict[str, Way]:
+    """Ways of making out a typed sentence that strangers say."""
+    def alone(words: List[str], gist: Any = None) -> List[str]:
         return ear.hear_sentence(room.say(words), 1, spiking)
 
-    def lessons_only(words: List[str]) -> List[str]:
+    def lessons_only(words: List[str], gist: Any = None) -> List[str]:
         return plain.hear_sentence(room.say(words), spiking=spiking)
 
-    def in_sentence(words: List[str]) -> List[str]:
+    def in_sentence(words: List[str], gist: Any = None) -> List[str]:
         return ear.hear_sentence(room.say(words), spiking=spiking)
 
-    def asks_again(words: List[str]) -> List[str]:
+    def asks_where_it_matters(words: List[str], gist: Any = None) -> List[str]:
         said = room.say(words)
         room.spoken += sum(not isinstance(w, str) for w in said)
+        room.sentences += 1
+        return ear.hear_sentence(said, spiking=spiking, again=lambda i, _: room.repeat(words[i]), gist=gist)
 
-        def again(i: int) -> csr_matrix:
-            room.asked += 1
-            return room.spikes[int(room.repeats.choice(room.of[words[i]]))]
-        return ear.hear_sentence(said, spiking=spiking, again=again)
+    def asks_for_all(words: List[str], gist: Any = None) -> List[str]:
+        return asks_where_it_matters(words)
 
-    def said_twice(words: List[str]) -> List[str]:
+    def said_twice(words: List[str], gist: Any = None) -> List[str]:
         return ear.hear_sentence(room.say(words, 2), spiking=spiking)
-    return {f.__name__: f for f in (alone, lessons_only, in_sentence, asks_again, said_twice)}
+    return {f.__name__: f for f in (alone, lessons_only, in_sentence, asks_for_all, asks_where_it_matters, said_twice)}
 
 
-def hear_sentences(room: Room, ways: Dict[str, Callable[[List[str]], List[str]]], texts: List[List[str]]) -> Dict[str, Dict[str, float]]:
+def hear_sentences(room: Room, ways: Dict[str, Way], texts: List[List[str]]) -> Dict[str, Dict[str, float]]:
     out = {}
     for name, way in ways.items():
         room.start_over()       # the same recordings for every way
@@ -172,9 +184,7 @@ def hear_sentences(room: Room, ways: Dict[str, Callable[[List[str]], List[str]]]
             heard = way(words)
             right += [h == w for h, w in zip(heard, words) if w in room.of]
             whole.append(heard == words)
-        out[name] = {"words_right": _share(right), "whole_sentences_right": _share(whole)}
-        if room.spoken:
-            out[name]["share_of_words_asked"] = room.asked / room.spoken
+        out[name] = {"words_right": _share(right), "whole_sentences_right": _share(whole), **room.questions()}
     return out
 
 
@@ -194,21 +204,19 @@ def new_words(ear: Ear, speech: SpokenWords, group: str, rng: np.random.Generato
     return out
 
 
-def talk(room: Room, ways: Dict[str, Callable[[List[str]], List[str]]], seed: int, which: str, n: int, brains: Path) -> Dict[str, Dict[str, float]]:
+def talk(room: Room, ways: Dict[str, Way], seed: int, which: str, n: int, brains: Path) -> Dict[str, Dict[str, float]]:
     taught = learn_to_converse(raised_brain(seed, brains), seed)
 
-    def talker(way: Callable[[List[str]], List[str]]) -> Callable[[], Callable[[str], str]]:
+    def talker(way: Way) -> Callable[[], Callable[[str], str]]:
         def start() -> Callable[[str], str]:
             fresh = copy.deepcopy(taught)
-            return lambda text: fresh.say(" ".join(way(tokenize_text(text)))).text
+            return lambda text: fresh.say(" ".join(way(tokenize_text(text), gist=fresh.gist))).text
         return start
 
     out = {}
-    for name, way in {"typed": list, **ways}.items():
+    for name, way in {"typed": lambda words, gist: words, **ways}.items():
         room.start_over()
-        out[name] = evaluate(talker(way), seed, which, n)
-        if room.spoken:
-            out[name]["share_of_words_asked"] = room.asked / room.spoken
+        out[name] = {**evaluate(talker(way), seed, which, n), **room.questions()}
     return out
 
 
@@ -223,14 +231,14 @@ def run_job(job: Tuple[int, bool, int, str, str]) -> Dict[str, Any]:
     print(seed, round(time.time() - t0), out["words"], flush=True)
     room = Room(ear, speech, rows, seed)
     texts = [tokenize_text(t.text) for k in range(60) for t in make_up(1000 * seed + k + 700_000, *WORDINGS[which])]
-    out["sentences"] = hear_sentences(room, listeners(ear, plain, room, spiking=False), texts)
-    out["sentences_in_spikes"] = hear_sentences(room, {"asks_again": listeners(ear, plain, room, spiking=True)["asks_again"]}, texts[:30])
-    out["same_in_sums"] = hear_sentences(room, {"asks_again": listeners(ear, plain, room, spiking=False)["asks_again"]}, texts[:30])
-    ways = listeners(ear, plain, room, spiking=True)
+    ways, summed = (listeners(ear, plain, room, spiking) for spiking in (True, False))
+    summed.pop("asks_where_it_matters")     # nothing matters outside a conversation
+    out["sentences"] = hear_sentences(room, summed, texts)
+    out["sentences_in_spikes"], out["same_in_sums"] = (hear_sentences(room, {"asks_for_all": w["asks_for_all"]}, texts[:30]) for w in (ways, summed))
     out["new_words"] = new_words(ear, speech, group, rng)
     print(seed, round(time.time() - t0), out["sentences"], out["new_words"], flush=True)
     if n:
-        out["talk"] = talk(room, {k: ways[k] for k in ("lessons_only", "in_sentence", "asks_again")}, seed, which, n, Path(brains))
+        out["talk"] = talk(room, {k: ways[k] for k in ("in_sentence", "asks_for_all", "asks_where_it_matters")}, seed, which, n, Path(brains))
         print(seed, round(time.time() - t0), {k: v["every turn"] for k, v in out["talk"].items()}, flush=True)
     return out
 

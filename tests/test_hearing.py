@@ -2,11 +2,14 @@
 
 import numpy as np
 import pytest
+from scipy.io import wavfile
 
+from neurogenesis.conversation.conversation import Reply
 from neurogenesis.hearing.cochlea import BANDS, MOMENTS, RATE, cochlea
 from neurogenesis.hearing.corpus import NEW_WORDS, SpokenWords, vocabulary
 from neurogenesis.hearing.ear import Ear
 from neurogenesis.hearing.everyday import read_everyday, retell
+from neurogenesis.hearing.talk import Mouth, SpokenTalk, middle, question
 from neurogenesis.world.sensory_world import ATTRIBUTE_WORDS, CORE_CONCEPTS
 
 WORDS = ("apple", "bell", "coin", "hot", "cold", "bite", "ring")
@@ -101,17 +104,61 @@ def test_asks_again_for_the_words_it_is_unsure_of(ear):
     assert abs(lead - ear._sum(unclear, ()).lead) < 0.5
     asked = []
 
-    def again(i):
-        asked.append(i)
+    def again(i, words):
+        asked.append((i, words[0]))
         return spikes[0]
 
     learner = Ear.__new__(Ear)
-    learner.__dict__.update(ear.__dict__, UNSURE=lead + 1.0)
+    learner.__dict__.update(ear.__dict__, UNSURE=lead + 1.0, PATIENCE=1)
     learner.hear_sentence(["the", unclear, "."], again=again)
-    assert asked == [1]
+    assert asked == [(1, "the")]
+    # Not where the answer would change nothing, and not when it is sure
+    learner.hear_sentence(["the", unclear, "."], again=again, gist=len)
     learner.UNSURE = 0.0
     learner.hear_sentence(["the", unclear, "."], again=again)
-    assert asked == [1]
+    assert len(asked) == 1
+    # Up to PATIENCE times, unless told never mind or given the word in writing
+    learner.UNSURE, learner.PATIENCE = float("inf"), 3
+    learner.hear_sentence(["the", unclear, "."], again=again, spiking=False)
+    assert len(asked) == 4
+    replies = iter([None])
+    learner.hear_sentence(["the", unclear, "."], again=lambda i, words: next(replies))
+    assert learner.hear_sentence(["the", unclear, "."], again=lambda i, words: "ring") == ["the", "ring", "."]
+
+
+class Parrot:
+    """Stands in for a conversation: says what it heard, and only things matter to it."""
+
+    def gist(self, words):
+        return [w for w in words if w in ("apple", "bell", "coin")]
+
+    def say(self, text):
+        return Reply(text, "parrot")
+
+
+def test_talks_out_loud_and_asks_what(ear, tmp_path):
+    rng = np.random.default_rng(8)
+    wavfile.write(tmp_path / "bell.wav", RATE, (say("bell", rng) * 32767).astype(np.int16))
+    long = np.concatenate([np.zeros(RATE), say("coin", rng), np.zeros(RATE // 3)])
+    mouth = Mouth(ear, record=lambda: (long, RATE))
+    said, typed = mouth.say(f"There is a {tmp_path / 'bell.wav'} and a _ .")
+    assert [w if isinstance(w, str) else None for w in said] == ["there", "is", "a", None, "and", "a", None, "."]
+    talk = SpokenTalk(ear, Parrot())
+    assert talk.say(said, lambda i, question: None).text == "there is a bell and a coin ."
+    questions = []
+    eager = Ear.__new__(Ear)
+    eager.__dict__.update(ear.__dict__, UNSURE=float("inf"), PATIENCE=1)
+    SpokenTalk(eager, Parrot()).say(said, lambda i, question: questions.append((i, question)), spiking=False)
+    assert sorted(questions) == [(3, "there is a what ?"), (6, "a bell and a what ?")]
+    assert question(["bell", "."], 0) == "what was the first word ?" and question(["hi", ".", "the", "x"], 3) == "the what ?"
+
+
+def test_puts_the_word_in_the_middle():
+    wave = np.zeros(3 * RATE)
+    wave[2 * RATE:2 * RATE + 4800] = 0.5
+    cut = middle(wave, RATE)
+    assert len(cut) == RATE and abs(np.flatnonzero(cut).mean() - RATE / 2) < RATE / 50
+    assert len(middle(wave[-RATE // 2:], RATE)) == RATE
 
 
 def test_reads_and_retells_everyday_sentences(tmp_path):

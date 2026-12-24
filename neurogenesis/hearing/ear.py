@@ -22,7 +22,7 @@ The cochlea, the competition among sound cells and the toning down are computed 
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
@@ -143,7 +143,11 @@ class Heard:
     word: Optional[str]
     likely: List[str]          # in the order in which their neurons fired
     simultaneous_count: int = 0
-    lead: float = float("inf")    # evidence that the first is ahead of the second by, from how much later that one fired
+    behind: List[float] = field(default_factory=list)   # by how much evidence each is behind the first, from how much later it fired
+
+    @property
+    def lead(self) -> float:
+        return self.behind[1] if len(self.behind) > 1 else float("inf")
 
 
 class Ear:
@@ -255,6 +259,7 @@ class Ear:
     RUSH, PUSH = 10.0, 0.1 # evidence by which all words are pushed at a time, first and then
     PACE_MS, TAU_MS = 0.25, 20_000.0
     UNSURE = 20.0          # lead below which it asks to hear a word again
+    PATIENCE = 3           # how often it asks for the same word
     LIKELY = 5             # how many words come to mind before the rest are silenced
 
     def hear(self, sound: Optional[csr_matrix], context: Sequence[Tuple[str, ...]] = ()) -> Heard:
@@ -294,8 +299,8 @@ class Ear:
         gain = self.PUSH - self.THETA * self.PACE_MS / self.TAU_MS     # some of every push leaks away before the next
         order, when, _, more = race(most - max(0, pushes - 2) * self.RUSH, self.PUSH, int(5 * self.RUSH / gain))
         likely = [self.words[i] for i in order[:self.LIKELY]]
-        lead = (when[1] - when[0]) / self.PACE_MS * gain if len(when) > 1 else float("inf")
-        return Heard(likely[0] if likely else None, likely, ties + more, lead)
+        behind = [(t - when[0]) / self.PACE_MS * gain for t in when[:self.LIKELY]]
+        return Heard(likely[0] if likely else None, likely, ties + more, behind)
 
     def hear_running(self, wave: np.ndarray, rate: int) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
         """
@@ -350,12 +355,17 @@ class Ear:
         self._net = None
 
     def hear_sentence(
-        self, said: Sequence[object], passes: int = 3, spiking: bool = True, again: Optional[Callable[[int], csr_matrix]] = None,
+        self, said: Sequence[object], passes: int = 3, spiking: bool = True,
+        again: Optional[Callable[[int, List[str]], object]] = None, gist: Optional[Callable[[List[str]], object]] = None,
     ) -> List[str]:
         """
         The words of a sentence, each either typed (a string) or heard (from `fire`, see `hear`). First every
-        word by itself, then again with what was made out around it. With `again`, it asks once for each
-        word that it is unsure of: `again(i)` is how word i sounded the second time.
+        word by itself, then again with what was made out around it.
+
+        With `again`, it asks for words that it is unsure of, the least clear one first, and listens anew
+        after each answer. `again(i, words)` gets what it made out so far and returns how word i sounded
+        this time, or typed, or None for never mind. With `gist` (what a sentence comes down to) it only
+        asks if another word that it may have heard would change that.
         """
         said = list(said)
         known: Dict[Tuple[int, Tuple[Tuple[str, ...], ...]], Heard] = {}
@@ -377,22 +387,35 @@ class Ear:
                 words = better
             return words
 
-        words = make_out()
-        if again is not None:
-            spoken = [i for i, w in enumerate(said) if not isinstance(w, str)]
-            unsure = [i for i in spoken if listen(i, self.around(words, i)).lead < self.UNSURE]
-            for i in unsure:
-                said[i] = vstack([said[i], again(i)], format="csr")
-            known = {key: heard for key, heard in known.items() if key[0] not in unsure}
-            words = make_out() if unsure else words
-        return [w or "" for w in words]
+        def matters(i: int, words: List[str], heard: Heard) -> bool:
+            if gist is None:
+                return True
+            others = [w for w, behind in zip(heard.likely[1:], heard.behind[1:]) if behind < self.UNSURE]
+            return any(gist([*words[:i], w, *words[i + 1:]]) != gist(words) for w in others)
+
+        words = [w or "" for w in make_out()]
+        asked = [0] * len(said)
+        while again is not None:
+            heard = {i: listen(i, self.around(words, i)) for i, w in enumerate(said) if not isinstance(w, str) and asked[i] < self.PATIENCE}
+            unsure = sorted((h.lead, i) for i, h in heard.items() if h.lead < self.UNSURE)
+            i = next((i for _, i in unsure if matters(i, words, heard[i])), None)
+            if i is None:
+                break
+            answer = again(i, list(words))
+            asked[i] = asked[i] + 1 if answer is not None else self.PATIENCE
+            if answer is not None:
+                said[i] = answer if isinstance(answer, str) else vstack([said[i], answer], format="csr")
+                known = {key: h for key, h in known.items() if key[0] != i}
+                words = [w or "" for w in make_out()]
+        return words
 
     def _sum(self, sound: csr_matrix, context: Sequence[Tuple[str, ...]]) -> Heard:
         """What `hear` finds out, computed directly."""
         ids = [self.contexts[c] for c in context if c in self.contexts]
         total = self.evidence(sound).sum(axis=0) + self.expect[ids].sum(axis=0)
-        first, second = np.argsort(-total)[:2]
-        return Heard(self.words[int(first)], [self.words[int(first)]], lead=float(total[first] - total[second]))
+        order = np.argsort(-total)[:self.LIKELY]
+        likely = [self.words[int(i)] for i in order]
+        return Heard(likely[0], likely, behind=[float(total[order[0]] - total[i]) for i in order])
 
     # -- New words ---------------------------------------------------------------
     def remember(self, loudness: np.ndarray, words: Sequence[str]) -> None:
