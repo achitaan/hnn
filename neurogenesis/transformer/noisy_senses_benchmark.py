@@ -70,8 +70,9 @@ def sense_object(
     s = world.sample(concept, variation=1.0, sensory_noise=cond.noise, rng=rng)
     image = s.image.copy()
     if cond.covered > 0.0:
-        side = int(round(24 * cond.covered))
-        y, x = (int(v) for v in rng.integers(0, 24 - side + 1, size=2))
+        whole = image.shape[0]
+        side = int(round(whole * cond.covered))
+        y, x = (int(v) for v in rng.integers(0, whole - side + 1, size=2))
         background = np.median(np.concatenate([image[0], image[-1]]), axis=0)
         image[y:y + side, x:x + side] = background
     if cond.pixel_noise > 0.0:
@@ -91,9 +92,10 @@ def ask_from_senses(
     questions: Sequence[ReasoningEpisode],
     cond: Condition,
     seed: int,
+    world: Optional[EmbodiedWorld] = None,
 ) -> Dict[str, Any]:
     """Ask noun-free versions of `questions` and score only the words spoken."""
-    world = EmbodiedWorld(seed=seed)
+    world = world or EmbodiedWorld(seed=seed)
     rng = np.random.default_rng(seed + 80_000)
     rows = []
     for ep in questions:
@@ -113,9 +115,11 @@ def ask_from_senses(
     }
 
 
-def notice_odd_temperature(model: SpikingCorticalTransformer, seed: int, tries: int = 3) -> Dict[str, Any]:
+def notice_odd_temperature(
+    model: SpikingCorticalTransformer, seed: int, tries: int = 3, world: Optional[EmbodiedWorld] = None
+) -> Dict[str, Any]:
     """Heat (or chill) a familiar object: is it still recognised, and is the odd temperature mentioned?"""
-    world = EmbodiedWorld(seed=seed)
+    world = world or EmbodiedWorld(seed=seed)
     rng = np.random.default_rng(seed + 85_000)
     named = noticed = 0
     for concept in CORE_CONCEPTS:
@@ -135,16 +139,17 @@ def notice_odd_temperature(model: SpikingCorticalTransformer, seed: int, tries: 
 
 
 def evaluate_noisy_senses(
-    model: SpikingCorticalTransformer, seed: int, per_action: int = 2
+    model: SpikingCorticalTransformer, seed: int, per_action: int = 2, world: Optional[EmbodiedWorld] = None
 ) -> Dict[str, Any]:
+    """`world` is where the sensations come from, by default the plain `EmbodiedWorld`."""
     questions = build_fair_questions(seed, CORE_CONCEPTS, CORE_CONCEPTS, per_action=per_action)
-    out = {name: ask_from_senses(model, questions, c, seed) for name, c in CONDITIONS.items()}
+    out = {name: ask_from_senses(model, questions, c, seed, world) for name, c in CONDITIONS.items()}
     # Objects it was never taught: it cannot know the name, so only `true_attributes` is meaningful
     unknown = build_fair_questions(seed, NOVEL_CONCEPTS, CORE_CONCEPTS, per_action=4 * per_action)
     for name in ("clear", "noisy"):
-        res = ask_from_senses(model, unknown, CONDITIONS[name], seed)
+        res = ask_from_senses(model, unknown, CONDITIONS[name], seed, world)
         out[f"never_met_{name}"] = {k: res[k] for k in ("n", "true_attributes")}
-    out["odd_temperature"] = notice_odd_temperature(model, seed)
+    out["odd_temperature"] = notice_odd_temperature(model, seed, world=world)
     return out
 
 

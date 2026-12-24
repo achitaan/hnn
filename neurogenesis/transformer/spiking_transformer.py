@@ -1494,6 +1494,17 @@ class SpikingCorticalTransformer:
         )
         return percept, True, tuple(telling)
 
+    def _look_at(self, stim: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+        """Turn the eyes to the object once, so that everything after works on the same look."""
+        if stim is None:
+            return None
+        out = dict(stim)
+        if out.get("image") is not None:
+            out["image"] = self.sensory_brain.look(out["image"])
+        if out.get("again"):
+            out["again"] = self._look_at(out["again"])
+        return out
+
     def encode_scene_to_working_memory(
         self,
         entities: Sequence[str],
@@ -1511,7 +1522,7 @@ class SpikingCorticalTransformer:
 
         for s_idx, ent in enumerate(entities[:MAX_WM_SLOTS]):
             ent_key = ent.strip().lower()
-            stim = raw_stimuli.get(s_idx)
+            stim = self._look_at(raw_stimuli.get(s_idx))
             ea_list = explicit_attrs.get(s_idx, ())
             noun_slot = noun_map.get(ent_key, -1)
             felt_now = stim is not None

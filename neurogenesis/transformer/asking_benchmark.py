@@ -35,10 +35,10 @@ SENSES_USED = ("clear", "noisy", "very_noisy", "sight_only")
 
 def ask(
     model: SpikingCorticalTransformer, questions: Sequence[ReasoningEpisode], condition: str, seed: int,
-    twice: bool = True,
+    twice: bool = True, world: Optional[EmbodiedWorld] = None,
 ) -> Dict[str, float]:
     """Noun-free questions about sensed objects. Without `twice` it cannot tell that something is new."""
-    world, rng = EmbodiedWorld(seed=seed), np.random.default_rng(seed + 81_000)
+    world, rng = world or EmbodiedWorld(seed=seed), np.random.default_rng(seed + 81_000)
     asked, named, correct = [], [], []
     for ep in questions:
         stimuli = {}
@@ -59,9 +59,11 @@ def ask(
     return {"asks": float(np.mean(asked)), "right_name": float(np.mean(named)), "correct_description": float(np.mean(correct))}
 
 
-def answer_about(model: SpikingCorticalTransformer, word: str, actions: Set[str], seed: int) -> bool:
+def answer_about(
+    model: SpikingCorticalTransformer, word: str, actions: Set[str], seed: int, world: Optional[EmbodiedWorld] = None
+) -> bool:
     """Show a new object; if the brain asks, tell it. Returns whether it asked."""
-    world, rng = EmbodiedWorld(seed=seed), np.random.default_rng(seed + 82_000 + NOVEL_CONCEPTS.index(word))
+    world, rng = world or EmbodiedWorld(seed=seed), np.random.default_rng(seed + 82_000 + NOVEL_CONCEPTS.index(word))
     stimulus = sense_object(world, word, CONDITIONS["clear"], rng)
     stimulus["again"] = sense_object(world, word, CONDITIONS["clear"], rng)
     if not model.think_turn("what is it ?", raw_stimuli={0: stimulus}, reset=True).asked:

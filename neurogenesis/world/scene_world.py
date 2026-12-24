@@ -38,10 +38,19 @@ class SceneWorld(BigWorld):
         film = self.film(concept, r)[0]
         return film if self.films else film[FRAMES // 2]
 
+    def _size(self, concept: str) -> float:
+        """Radius in pixels at the usual distance."""
+        return self._looks[concept]["size"]
+
+    def _paint(self, concept: str, x: np.ndarray, y: np.ndarray, shift: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
+        """Which points, in units of the object's radius, it covers, and its colour there."""
+        look = self._looks[concept]
+        return paint_object(look, x, y / look["aspect"], shift)
+
     def film(self, concept: str, r: np.random.Generator) -> Tuple[np.ndarray, np.ndarray]:
         """A film, and for each frame which pixels show the object (for scoring only, the brain never gets it)."""
-        look, hard = self._looks[concept], self.hard
-        radius = look["size"] * (r.uniform(0.9, 1.7) if "resized" in hard else 1.3)
+        hard = self.hard
+        radius = self._size(concept) * (r.uniform(0.9, 1.7) if "resized" in hard else 1.3)
         angle = r.uniform(-np.pi, np.pi) if "turned" in hard else r.uniform(-0.18, 0.18)
         room = max(PICTURE / 2 - 1.15 * radius - 1.0, 0.0) if "moved" in hard else 1.5
         centre = (PICTURE - 1) / 2 + r.uniform(-room, room, size=2)
@@ -60,8 +69,7 @@ class SceneWorld(BigWorld):
             c = centre + step * t
             size, a = radius * (1.0 + growth * t), angle + turn * t
             dx, dy = (xx - c[0]) / size, (yy - c[1]) / size
-            x, y = dx * np.cos(a) - dy * np.sin(a), (dx * np.sin(a) + dy * np.cos(a)) / look["aspect"]
-            mask, color = paint_object(look, x, y, shift)
+            mask, color = self._paint(concept, dx * np.cos(a) - dy * np.sin(a), dx * np.sin(a) + dy * np.cos(a), shift)
             light = 0.7 + 0.3 * np.clip(0.6 - 0.4 * dx - 0.5 * dy, 0.0, 1.0)
             return mask, color * light[..., None]
 

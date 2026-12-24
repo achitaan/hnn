@@ -69,6 +69,8 @@ def pretrain_neurogenesis_gpt(
     size: int = 1,
     learned_attention: bool = False,
     n_word_lessons: Tuple[int, int] = (6000, 3000),
+    world: Optional[EmbodiedWorld] = None,
+    brain_options: Optional[Dict[str, Any]] = None,
     verbose: bool = True,
 ) -> Dict[str, Any]:
     """
@@ -79,7 +81,13 @@ def pretrain_neurogenesis_gpt(
     checkpoint must have been trained at the same size. With `learned_attention`, the
     brain first learns what the words of a question mean from sentences said while the meant
     object is pointed at (simple ones, then all kinds), instead of having that wired in.
+
+    `world` is where the senses grow up and new objects are met later (by default a plain
+    `EmbodiedWorld`), and `brain_options` go to `NeuroGenesisBrain`, such as `seeks_objects`.
+    Neither fits a reused sensory checkpoint.
     """
+    if reuse_sensory_checkpoint and (world is not None or brain_options):
+        raise ValueError("world and brain_options need reuse_sensory_checkpoint=False")
     ckpt_dir = Path(checkpoint_dir)
     ckpt_dir.mkdir(parents=True, exist_ok=True)
     t0 = time.perf_counter()
@@ -99,7 +107,8 @@ def pretrain_neurogenesis_gpt(
         if verbose:
             print("[NeuroGenesis-GPT] Running full Stages 1-6 Sensory-First Developmental Curriculum...")
         sensory_brain, _ = train_developmental_curriculum(
-            brain=NeuroGenesisBrain(seed=seed, size=size), checkpoint_dir=ckpt_dir, seed=seed, verbose=verbose
+            brain=NeuroGenesisBrain(seed=seed, size=size, **(brain_options or {})), world=world,
+            checkpoint_dir=ckpt_dir, seed=seed, verbose=verbose
         )
 
     datasets = build_reasoning_datasets(seed=seed)
@@ -112,6 +121,8 @@ def pretrain_neurogenesis_gpt(
         sensory_first_grounded=True,
         learned_attention=learned_attention,
     )
+    if world is not None:
+        model.world = world
 
     # Stage 6: Multi-Step Sequence, Coreference & Autoregressive Local STDP Pretraining
     t_s6 = time.perf_counter()
