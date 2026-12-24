@@ -5,6 +5,7 @@ DEV and SECOND may be used while tuning, but never copied into the lessons. SECO
 set for the first version of the conversation code. FINAL was written after that version and before
 the lessons were widened. It is only for reporting a finished change: never tune on it. NIGHTS was
 written before anything about sleep (`nights`) was tried, for reporting that; the same holds for it.
+TALK is for tuning, like DEV and SECOND, but as hard as FINAL and NIGHTS.
 
   {r}  what is talked about ("the hot one", "it", "the bell")      {n}  an object's name
   {s}  taste, feel, look or sound     {v}  bite, touch, look at, listen to     {q}  a quality
@@ -248,4 +249,52 @@ NIGHTS_REFERENCES: Wordings = {
     "beside": ("the piece next to the {n}", "the one close beside the {n}"),
     "it": ("it",),
     "other": ("the other piece", "that other one there"),
+}
+
+TALK: Wordings = {
+    "scene": (
+        "my pocket holds a {a}", "look at all this , a {a}", "the shelf carries a {a}", "a gift for you , a {a}",
+        "inside the bag hides a {a}", "what have we got , a {a}",
+    ),
+    "describe": (
+        "go ahead and {v} {r} .", "nobody dares to {v} {r} .", "what was it like to {v} {r} ?", "i can never remember how {r} {s}s .",
+        "tell the class how {r} {s}s .", "is it nice to {v} {r} ?", "quickly , {v} {r} !", "how badly does {r} {s} ?",
+        "grandpa used to {v} {r} .", "were i to {v} {r} , then what ?", "enough talk , {v} {r} .", "it is said that you should {v} {r} .",
+    ),
+    "safe": (
+        "nothing wrong with {r} , it is safe ?", "is {r} safe at all ?", "can a baby have {r} , is it safe ?", "i hope {r} is safe .",
+    ),
+    "confirm": (
+        "are you telling me {r} is {q} ?", "say , is {r} {q} ?", "or is {r} {q} after all ?", "everyone thinks {r} is {q} , true or false ?",
+        "since when is {r} {q} ?", "how come {r} is {q} ?", "no way , {r} is {q} ?", "in your opinion is {r} {q} ?",
+        "{r} , {q} or not ?", "{r} cannot be {q} , or can it ?",
+    ),
+    "identify": (
+        "fetch the {q} one .", "somewhere here is something {q} .", "bring the one you think is {q} .", "who is the {q} one ?",
+        "which among them feels {q} ?", "the {q} one , please .", "any {q} ones ?", "one must be {q} , tell me which .",
+        "i lost something {q} , have you seen it ?", "guess what is {q} .",
+    ),
+    "same": (
+        "moving on , {r} ?", "ask yourself the same of {r} .", "likewise {r} ?", "and as for {r} ?", "again , for {r} .",
+        "that was the wrong one , take {r} .", "it applies to {r} too ?", "once more with {r} .",
+    ),
+    "add": (
+        "hooray , a {n} !", "a {n} joins the party .", "dad hands over a {n} .", "out of nowhere came a {n} .", "please welcome a {n} .",
+        "i drew a {n} from the bag .", "there goes a {n} onto the table .", "they delivered a {n} .",
+    ),
+    "remove": (
+        "the {n} slipped away .", "dad packed up the {n} .", "a fox grabbed the {n} .", "i mailed the {n} to a friend .", "so long , {n} .",
+        "nobody can find the {n} .", "the {n} drowned .", "we traded the {n} .",
+    ),
+    "tell": (
+        "since breakfast the {n} is {q} .", "touch it , the {n} went {q} .", "dad left the {n} {q} .", "alas , the {n} is {q} .",
+        "the {n} appears {q} today .", "the {n} came back {q} .", "from here the {n} is {q} .", "with time the {n} grew {q} .",
+    ),
+    "define": (
+        "{w} translates to {m} .", "grandma says {w} for {m} .", "{w} equals {m} .", "whatever is {m} is {w} .", "{w} is how we say {m} .",
+        "note this , {w} means {m} .", "to me {w} sounds like {m} .", "{w} is our word for {m} .",
+    ),
+    "new_thing": (
+        "a real {w} is {q} and {q2} .", "i dreamed of a {w} , {q} and {q2} .", "you will like a {w} , it is {q} and {q2} .", "a {w} was {q} and {q2} .",
+    ),
 }

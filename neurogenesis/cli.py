@@ -301,7 +301,8 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
     else:
         print(f"Spiking GPT checkpoint not found at {ckpt}. Run `python -m neurogenesis gpt-train --everything` first.", file=sys.stderr)
         return 1
-    print('Say something, such as "there is a bell and a pillow .", then "which one is loud ?". Empty line to stop.')
+    print('Say something, such as "there is a bell and a pillow .", then "which one is loud ?".')
+    print('If it gets you wrong, say it again: "in other words , ...". "good night" lets it sleep and starts a new day; an empty line stops.')
     while True:
         try:
             line = input("> ").strip()
@@ -309,8 +310,13 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
             break
         if not line:
             break
-        print(talk.say(line).text)
+        if line.lower().strip(" .!") == "good night":
+            talk.sleep()
+            print("good morning .")
+        else:
+            print(talk.say(line).text)
     if args.save:
+        talk.sleep()
         talk.save(saved)
         print(f"What it learned is kept in {saved}")
     return 0

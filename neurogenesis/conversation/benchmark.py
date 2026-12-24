@@ -24,7 +24,7 @@ import copy
 import json
 import os
 from concurrent.futures import ProcessPoolExecutor
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Set, Tuple
 
@@ -59,6 +59,7 @@ class Turn:
     text: str
     right: Callable[[str], bool]     # whether these words are a right reply
     answer: Optional[str] = None     # what to say if the brain asks what a word means
+    again: Optional[str] = None      # the same in the wording of a lesson, to help if it was not understood
 
 
 def _says(*words: str, never: Sequence[str] = ()) -> Callable[[str], bool]:
@@ -77,6 +78,8 @@ class _Bookkeeper:
         self.last: Optional[str] = None
         self.words: Dict[str, str] = {}   # invented words by the quality they mean
         self.asked: Optional[Tuple[str, Any]] = None
+        self.simpler: Optional[Wordings] = None    # wordings to say things again in
+        self.again: Optional[str] = None
 
     def pick(self, options: Sequence[Any]) -> Any:
         return options[int(self.rng.integers(len(options)))]
@@ -85,7 +88,10 @@ class _Bookkeeper:
         return "".join(self.rng.choice(_SYLLABLES, size=3))
 
     def fill(self, group: str, reference: Sequence[Tuple[str, str]] = (), **slots: str) -> str:
-        return " ".join(w for w, _ in tag(self.pick(self.wordings[group]), reference, **slots))
+        text = " ".join(w for w, _ in tag(self.pick(self.wordings[group]), reference, **slots))
+        if self.simpler is not None:
+            self.again = " ".join(w for w, _ in tag(self.pick(self.simpler[group]), reference, **slots))
+        return text
 
     def singles_out(self, thing: str) -> List[str]:
         """Qualities that clearly set it apart from everything else in the scene."""
@@ -234,16 +240,17 @@ class _Bookkeeper:
 _MIX = ("ask",) * 7 + ("same",) * 5 + ("identify",) * 4 + ("add", "remove", "tell", "tell", "define", "puzzle", "new_thing")
 
 
-def make_up(seed: int, wordings: Wordings, references: Wordings, n_turns: int = 10) -> List[Turn]:
+def make_up(seed: int, wordings: Wordings, references: Wordings, n_turns: int = 10, simpler: Optional[Wordings] = None) -> List[Turn]:
     book = _Bookkeeper(seed, wordings, references)
-    turns = [book.begin()]
+    book.simpler = simpler
+    turns = [replace(book.begin(), again=book.again)]
     due: Optional[str] = None
     while len(turns) <= n_turns:
         if due == "told":     # ask about what was only described, not seen
             w, q, q2 = book.asked[1]
             quality = book.pick((q, q2, OPPOSITE[q], OPPOSITE[q2]))
             book.asked = ("confirm", quality)
-            turns.append(Turn("ask about new thing", book.fill("confirm", [("the", ""), (w, "")], q=quality), book.check(w)))
+            turns.append(Turn("ask about new thing", book.fill("confirm", [("the", ""), (w, "")], q=quality), book.check(w), again=book.again))
             due = book.asked = None
             book.last = w
             continue
@@ -251,7 +258,7 @@ def make_up(seed: int, wordings: Wordings, references: Wordings, n_turns: int = 
         due = None
         turn = book.next(kind)
         if turn is not None:
-            turns.append(turn)
+            turns.append(replace(turn, again=book.again))
             due = {"define": "use", "new_thing": "told"}.get(kind)
     return turns
 
@@ -263,6 +270,10 @@ WORDINGS: Dict[str, Tuple[Wordings, Wordings]] = {
     "second": (held_out.SECOND, held_out.SECOND_REFERENCES),
     "final": (held_out.FINAL, held_out.FINAL_REFERENCES),
     "nights": (held_out.NIGHTS, held_out.NIGHTS_REFERENCES),
+    # For `talk_days_benchmark`: what people say on those days, with the lessons' ways of pointing things out
+    "talk_said": ({k: v[::2] for k, v in held_out.TALK.items()}, REFERENCES),
+    "talk_rest": ({k: v[1::2] for k, v in held_out.TALK.items()}, REFERENCES),
+    "nights_said": (held_out.NIGHTS, REFERENCES),
 }
 
 
