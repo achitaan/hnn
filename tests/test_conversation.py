@@ -143,11 +143,12 @@ def test_test_wordings_are_not_lessons():
         "nights": forms(held_out.NIGHTS, held_out.NIGHTS_REFERENCES), "nights_said": forms(WORDINGS["nights_said"][0]),
         "talk": forms(held_out.TALK), "final_3": forms(held_out.FINAL_3, held_out.FINAL_3_REFERENCES),
         "final_4": forms(held_out.FINAL_4, held_out.FINAL_4_REFERENCES),
+        "final_5": forms(held_out.FINAL_5, held_out.FINAL_5_REFERENCES),
     }
     for (a, first), (b, second) in combinations(sets.items(), 2):
-        # NIGHTS, FINAL, FINAL_3 and FINAL_4 are all only for reporting, and share a few by chance. TALK and FINAL_3 share a way to show a scene
+        # NIGHTS, FINAL, FINAL_3, FINAL_4 and FINAL_5 are all only for reporting, and share a few by chance. TALK and FINAL_3 share a way to show a scene
         shared = first & second - {"my pocket holds a {a}"}
-        assert not shared or {a, b} <= {"final", "nights", "nights_said", "final_3", "final_4"}, (a, b)
+        assert not shared or {a, b} <= {"final", "nights", "nights_said", "final_3", "final_4", "final_5"}, (a, b)
 
 
 @pytest.mark.parametrize("which", sorted(WORDINGS))

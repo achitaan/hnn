@@ -8,7 +8,9 @@ change: never tune on them. NIGHTS was written before anything about sleep (`nig
 reporting that; the same holds for it. TALK is for tuning, like DEV and SECOND, but as hard as THIRD and NIGHTS.
 FINAL_3 was written before the brain learned what verbs do to things (`outcomes`), and has been used once, for
 reporting that. FINAL_2 was looked at while tuning that, so with `outcomes` it is no longer unseen.
-FINAL_4 was written before the brain could ask whether a thing is gone, and has been used once, for reporting that.
+FINAL_4 was written before the brain could ask whether a thing is gone, and used twice for reporting that. Since then it
+is for tuning. FINAL_5 was written before looking for the turns that the knowledge of verbs had cost, and has been used
+once, for reporting that.
 
 GONE and STILL_THERE are sentences in which something happens to a thing. After the first it is out of
 reach, after the others it is not. GONE_FINAL and STILL_THERE_FINAL are only for reporting, and have been used
@@ -713,6 +715,64 @@ FINAL_4_REFERENCES: Wordings = {
     "beside": ("the piece next to the {n}", "the one that waits beside the {n}"),
     "it": ("it",),
     "other": ("the other piece", "the other one you see"),
+}
+FINAL_5: Wordings = {
+    "scene": (
+        "peep under the blanket , a {a}", "at the bottom of the box sits a {a}", "guess what came in the mail , a {a}", "my desk has room for a {a}",
+        "tada , a {a}", "we are sitting in front of a {a}",
+    ),
+    "describe": (
+        "i would give anything to {v} {r} .", "it puzzles me how {r} {s}s .", "make a note of how {r} {s}s .", "my turn to {v} {r} .",
+        "what goes on when you {v} {r} ?", "babies love to {v} {r} .", "grandma forgot how {r} {s}s .", "be brave and {v} {r} .",
+        "if you {v} {r} , what then ?", "describe to a stranger how {r} {s}s .", "why not {v} {r} for a while ?", "hm , how might {r} {s} ?",
+    ),
+    "safe": (
+        "could {r} hurt a baby , or is it safe ?", "my dad has to know , is {r} safe ?", "the nurse asks if {r} is safe .", "is {r} safe for everyone here ?",
+    ),
+    "confirm": (
+        "quick question , is {r} {q} ?", "i bet {r} is {q} , am i right ?", "any truth in it that {r} is {q} ?", "everyone says {r} is {q} , is it ?",
+        "would it be fair to call {r} {q} ?", "is {r} by any means {q} ?", "so {r} is {q} , yes ?", "can one tell whether {r} is {q} ?",
+        "and is {r} {q} in your eyes ?", "my brother says {r} is {q} , do you agree ?",
+    ),
+    "identify": (
+        "hand over the {q} one .", "one of them must be {q} , which ?", "where might the {q} one hide ?", "i am after something {q} .",
+        "which would you call {q} ?", "help me choose the {q} one .", "what here counts as {q} ?", "say which one is the {q} one .",
+        "quick , something {q} .", "do we own anything {q} ?", "whichever is {q} , name it .",
+    ),
+    "same": (
+        "right , now {r} .", "would that hold for {r} ?", "yes , and with regard to {r} ?", "let us give {r} a turn .", "okay but {r} ?",
+        "silly me , i had {r} in mind .", "what would you say for {r} ?", "then what of {r} ?", "now do that for {r} , will you .",
+    ),
+    "add": (
+        "a {n} fell from the sky .", "the postman hands me a {n} .", "abracadabra , a {n} .", "i pull a {n} from my hat .", "somebody left us a {n} .",
+        "a {n} would like to join us .", "from the attic comes a {n} .", "my cousin lends me a {n} .", "whoops , here is a {n} as well .",
+    ),
+    "remove": (
+        "the baker sold the {n} .", "a pelican gulped down the {n} .", "the {n} has left the building .", "my niece swiped the {n} .",
+        "the flood carried off the {n} .", "we had to get rid of the {n} .", "a customer bought the {n} .", "the {n} burned to ashes .",
+        "the {n} slipped away in the dark .", "grandpa ate up the {n} .", "the {n} is nowhere now .", "a crook pinched the {n} and fled .",
+        "the garbage truck took the {n} .", "the {n} sailed off .", "i returned the {n} to the library .", "the hippo gobbled the {n} .",
+    ),
+    "tell": (
+        "ouch , the {n} is {q} .", "since this morning the {n} is {q} .", "the {n} came out {q} .", "as it happens the {n} is {q} .",
+        "would you believe it , the {n} is {q} .", "the {n} is {q} by now .", "i just learned that the {n} is {q} .", "the {n} went all {q} on us .",
+    ),
+    "define": (
+        "if it is {m} , then it is {w} .", "my granny says {w} when she means {m} .", "folks here mix up {w} and {m} , it is one thing .", "in other places they say {w} for {m} .",
+        "read {w} as {m} .", "write {w} , think {m} .", "by {w} people mean {m} .",
+    ),
+    "new_thing": (
+        "ever met a {w} ? it is {q} and {q2} .", "a {w} , you should know , is {q} and {q2} .", "my book says a {w} is {q} and {q2} .",
+        "a typical {w} is {q} and {q2} .", "they sell a {w} here , it is {q} and {q2} .",
+    ),
+}
+FINAL_5_REFERENCES: Wordings = {
+    "quality": ("the one that looks {q} to you", "the {q} fellow", "that {q} piece of ours"),
+    "name": ("dad's {n}", "the {n} over yonder", "the famous {n}"),
+    "place": ("the {p} lump", "the {p} one on the table"),
+    "beside": ("the thing beside the {n}", "the one right beside the {n}"),
+    "it": ("it",),
+    "other": ("the other lump", "the other fellow"),
 }
 # Two sentences with the same verb, which the brain has not watched. It may ask about the first
 GONE_TWICE: Tuple[Tuple[str, str], ...] = (
