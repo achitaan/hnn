@@ -29,6 +29,7 @@ from neurogenesis.conversation.lessons import (
 )
 from neurogenesis.conversation.sorting import Sorter
 from neurogenesis.language.childes import split_word
+from neurogenesis.language.grammar import SentenceCircuit
 from neurogenesis.language.togetherness import Togetherness, described_alike
 from neurogenesis.language.word_kinds import WordKinds
 from neurogenesis.language.word_store import WordStore
@@ -462,22 +463,23 @@ class Conversation:
     def __init__(
         self, model: SpikingCorticalTransformer, listener: Listener, events: Optional[EventListener] = None,
         words: Optional[WordStore] = None, speaker: Optional[Speaker] = None, together: Optional[Togetherness] = None,
+        order: Optional[SentenceCircuit] = None,
     ):
         """
         `events`: understands who did what to whom. `words`: real words it knows from their
         descriptions; with them it can work out some words by itself. With a `speaker` it builds its
         own sentences; without one it answers in set phrases (`REPLIES`). `together`: which words are
-        usually said together, for judging sentences.
+        usually said together, and `order`: what usually comes next in a sentence, both for judging sentences.
         """
         self.model, self.listener, self.events, self.words, self.speaker = model, listener, events, words, speaker
-        self.together = together
+        self.together, self.order = together, order
         self.worked_out: Dict[str, str] = {}     # what it took such words to mean, until told otherwise
         self.start_over()
 
     def __deepcopy__(self, memo: Dict[int, Any]) -> "Conversation":
         """A brain that can go its own way from here. What talking does not change is shared, since some of it is large."""
         ear = self.listener
-        memo.update({id(x): x for x in (ear.word_kinds, ear.forms, self.words, self.together, self.events and self.events.wants, self.events and self.events.plays,
+        memo.update({id(x): x for x in (ear.word_kinds, ear.forms, self.words, self.together, self.order, self.events and self.events.wants, self.events and self.events.plays,
                                         self.events and self.events.voice) if x is not None})
         new = object.__new__(type(self))
         memo[id(self)] = new
@@ -937,13 +939,16 @@ class Conversation:
     def judge(self, sentences: Sequence[str]) -> Optional[List[float]]:
         """
         How much each sentence sounds like something people say: whether its words stand in their usual
-        places, are usually said together, and are described alike. None if it knows about none of that.
+        places and come when expected, are usually said together, and are described alike. None if it
+        knows about none of that.
         """
         heard = [[part for w in re.findall(r"[a-z0-9]+(?:'[a-z]+)?", s.lower()) for part in split_word(w)] for s in sentences]
         ear = self.listener
         scores: List[np.ndarray] = []
         if ear.word_kinds is not None:
             scores.append(np.array(ear.word_kinds.at_home(heard)) / self._APART["places"])
+        if self.order is not None:
+            scores.append(-self.order.wrongness([re.findall(r"[a-z0-9']+|[.,?!;:]", s.lower()) for s in sentences]) / self._APART["order"])
         if self.together is not None:
             scores.append(np.array([self.together.together(u) for u in heard]) / self._APART["together"])
         if self.words is not None:
@@ -976,6 +981,8 @@ class Conversation:
             self.words.save(path.with_suffix(".words.npz"))
         if self.together is not None:
             self.together.save(path.with_suffix(".together.npz"))
+        if self.order is not None:
+            self.order.save(path.with_suffix(".order.npz"))
         if self.speaker is not None:
             self.speaker.save(path.with_suffix(".speech.npz"))
 
@@ -1005,11 +1012,12 @@ class Conversation:
             events = EventListener(model.sensory_brain.noun_word_to_slot, meta["events"]["seed"], use_cpp)
             events.restore(meta["events"], data["event_wants"], data["event_plays"], data["event_voice"])
         words = path.with_suffix(".words.npz")
-        speech, together = path.with_suffix(".speech.npz"), path.with_suffix(".together.npz")
+        speech, together, order = (path.with_suffix(f".{x}.npz") for x in ("speech", "together", "order"))
         talk = cls(
             model, ear, events, WordStore.load(words, use_cpp=use_cpp) if words.exists() else None,
             Speaker.load(speech, ear.meaning, use_cpp) if speech.exists() else None,
             Togetherness.load(together) if together.exists() else None,
+            SentenceCircuit.load(order) if order.exists() else None,
         )
         talk.worked_out = meta.get("worked_out", {})
         return talk
@@ -1043,11 +1051,12 @@ def revisit_relations(model: SpikingCorticalTransformer, seed: int, n: int = 160
 
 def learn_to_converse(
     model: SpikingCorticalTransformer, seed: int = 0, n_lessons: int = 12000, word_kinds: Optional[WordKinds] = None, words: Optional[WordStore] = None,
-    own_sentences: bool = False, together: Optional[Togetherness] = None, without: Sequence[str] = (),
+    own_sentences: bool = False, together: Optional[Togetherness] = None,
+    order: Optional[SentenceCircuit] = None, without: Sequence[str] = (),
 ) -> Conversation:
     """
-    Teach a brain that already knows words and objects to hold a conversation. `word_kinds`, `together`
-    and `words` are what it knows from listening to real speech and from a dictionary. With `own_sentences` it learns to
+    Teach a brain that already knows words and objects to hold a conversation. `word_kinds`, `together`,
+    `order` and `words` are what it knows from listening to real speech and from a dictionary. With `own_sentences` it learns to
     build its replies itself. `without` leaves skills out, to see what each is worth: "word forms", "events".
     """
     revisit_relations(model, seed)
@@ -1058,4 +1067,4 @@ def learn_to_converse(
     for name, sentence in REPLIES.items():
         model.learn_reply(sentence, PLAN[name])
     events = None if "events" in without else learn_events(tuple(model.sensory_brain.noun_word_to_slot), seed, use_cpp=model.backend == "cpp")
-    return Conversation(model, listener, events, words, learn_to_speak(model, seed) if own_sentences else None, together)
+    return Conversation(model, listener, events, words, learn_to_speak(model, seed) if own_sentences else None, together, order)

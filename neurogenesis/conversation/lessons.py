@@ -50,6 +50,11 @@ LESSONS: Dict[str, Tuple[str, ...]] = {
         "look around , there is a {a}", "we have a {a}", "in front of you is a {a}", "on the floor there is a {a}",
         "you can see a {a}", "let us start with a {a}", "these are a {a}", "in my hand is a {a}",
     ),
+    # Many of something, the way `Listener.plain` leaves "bells and coins"
+    "several": (
+        "look around , there is {ns}", "in front of you is {ns}", "you get {ns}", "these is {ns}", "in my hand is {ns}",
+        "she brings {ns}", "i give you {ns}", "on the floor there is {ns}", "let us start with {ns}", "this is {ns}",
+    ),
     "describe": (
         "what does {r} {s} like ?", "how does {r} {s} ?", "tell me how {r} {s}s .", "i {v} {r} .", "now i {v} {r} .",
         "i want to {v} {r} .", "please {v} {r} .", "you {v} {r} .", "let me {v} {r} .", "can you {v} {r} ?",
@@ -67,6 +72,8 @@ LESSONS: Dict[str, Tuple[str, ...]] = {
         "talk about how {r} {s}s .", "somebody is about to {v} {r} .", "how about we {v} {r} ?", "you never {v} {r} .",
         "why do people {v} {r} ?", "how did {r} {s} when you had it ?", "show me how to {v} {r} .",
         "what can you say about how {r} {s}s ?",
+        "tell me what {r} is like .", "i wonder what {r} is like .", "what do you think {r} is like ?", "describe {r} .",
+        "please describe {r} for me .", "say something about {r} .", "do you remember what {r} is like ?", "i forgot what {r} is like .",
         "why do we not {v} {r} ?", "why do you not {v} {r} ?", "you could {v} {r} , could you not ?",
     ),
     "doing": (
@@ -380,7 +387,7 @@ def tag_reference(form: str, **slots: str) -> Tagged:
 
 def tag(template: str, reference: Tagged = (), **slots: str) -> Tagged:
     """Fill in a sentence. Slots: n, q, q2, w, m, s (sense verb), v (what is done), ving, ved, a (a list
-    of things), p (which in the row), d and d2 (sides), not."""
+    of things), ns (the same without "a"), p (which in the row), d and d2 (sides), not."""
     parts = {
         "n": THING, "q": SAID, "q2": SAID, "s": ACT, "v": ACT, "ving": ACT, "ved": ACT, "w": DEFINED, "m": MEANS, "n2": THING, "p": PICKS,
         "d": SIDE, "d2": SIDE, "not": TURNS,
@@ -392,11 +399,11 @@ def tag(template: str, reference: Tagged = (), **slots: str) -> Tagged:
             out.append((word, ACT if word == "safe" else LITTLE))
         elif slot[1] == "r":
             out += reference
-        elif slot[1] == "a":
+        elif slot[1] in ("a", "ns"):
             things = slots["a"].split()
             for i, thing in enumerate(things):
                 if i:
-                    out += [("and", LITTLE), ("a", LITTLE)] if i == len(things) - 1 else [(",", LITTLE), ("a", LITTLE)]
+                    out += [("and" if i == len(things) - 1 else ",", LITTLE)] + [("a", LITTLE)] * (slot[1] == "a")
                 out.append((thing, THING))
             out.append((".", LITTLE))
         else:
@@ -417,7 +424,7 @@ class Lesson:
 
 
 _KIND_OF: Dict[str, str] = {
-    "scene": ADD, "safe": DESCRIBE, "new_thing": TELL, "denied": CONFIRM, "tag_not": CONFIRM, "which_not": IDENTIFY, "tell_not": TELL,
+    "scene": ADD, "several": ADD, "safe": DESCRIBE, "new_thing": TELL, "denied": CONFIRM, "tag_not": CONFIRM, "which_not": IDENTIFY, "tell_not": TELL,
     "which_side": IDENTIFY, "order": IDENTIFY, "doing": DESCRIBE,
 }
 

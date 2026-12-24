@@ -402,6 +402,26 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_grammar(args: argparse.Namespace) -> int:
+    from neurogenesis.language.listener import raise_listener
+    from neurogenesis.language_test.models import words_of
+
+    print(f"Listening to {args.heard} real sentences said to children (about {max(1, args.heard // 3500)} min, after a download of 21 MB) ...")
+    circuit = raise_listener(args.seed, args.heard)
+    print('Type a sentence, such as "the dogs that i like is big ." Higher numbers sound more wrong. Empty line to stop.')
+    while True:
+        try:
+            line = input("> ").strip()
+        except EOFError:
+            break
+        if not line:
+            break
+        heard = circuit.word_by_word(tuple(words_of(line)))
+        print("  ".join(f"{w} {'?' if s is None else format(s, '.1f')}" for w, s in heard))
+        print(f"sounds wrong by {sum(s for _, s in heard if s is not None):.1f}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="neurogenesis",
@@ -492,6 +512,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_talk.add_argument("--words", type=int, default=10000, help="How many real words it knows from descriptions (0 for none)")
     p_talk.add_argument("--set-phrases", action="store_true", help="Answer in the few sentences it learned whole, instead of building its own")
     p_talk.set_defaults(func=cmd_gpt_talk)
+
+    p_grammar = sub.add_parser("grammar", help="Raise a brain on real sentences and hear how wrong a sentence sounds to it")
+    p_grammar.add_argument("--heard", type=int, default=20000, help="Sentences it hears first")
+    p_grammar.add_argument("--seed", type=int, default=0)
+    p_grammar.set_defaults(func=cmd_grammar)
 
     return p
 

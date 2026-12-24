@@ -36,6 +36,8 @@ from neurogenesis.conversation import held_out_wordings as held_out
 from neurogenesis.conversation.conversation import Conversation, learn_to_converse
 from neurogenesis.conversation.lessons import ACT_VERBS, LESSONS, REFERENCES, SENSE_VERBS, tag, tag_reference
 from neurogenesis.language.childes import heard_speech
+from neurogenesis.language.grammar import SentenceCircuit
+from neurogenesis.language.listener import raise_listener
 from neurogenesis.language.togetherness import Togetherness
 from neurogenesis.language.word_kinds import WordKinds
 from neurogenesis.language.word_store import WordStore, real_words, taught_store
@@ -363,7 +365,7 @@ def _made_once(path: Path, make: Callable[[Path], None]) -> Path:
 def joined_brain(seed: int, folder: Path) -> Conversation:
     """
     One brain with every language skill. What it takes from real speech and from the dictionary is kept
-    in `folder`; the first time that takes a quarter of an hour, most of it for the dictionary.
+    in `folder`; the first time that takes half an hour, most of it for word order and the dictionary.
     """
     def listen(path: Path) -> None:
         heard = Togetherness()
@@ -372,9 +374,10 @@ def joined_brain(seed: int, folder: Path) -> Conversation:
 
     words = _made_once(folder / "all_words.npz", lambda path: taught_store(path, len(real_words())) and None)
     together = _made_once(folder / "together.npz", listen)
+    order = _made_once(folder / str(seed) / "order.npz", lambda path: raise_listener(seed).save(path))
     return learn_to_converse(
         raised_brain(seed, folder), seed, word_kinds=kinds_heard(seed, folder), words=WordStore.load(words),
-        together=Togetherness.load(together), own_sentences=True,
+        together=Togetherness.load(together), order=SentenceCircuit.load(order), own_sentences=True,
     )
 
 
