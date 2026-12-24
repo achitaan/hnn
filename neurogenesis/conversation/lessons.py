@@ -14,6 +14,7 @@ from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 
 import numpy as np
 
+from neurogenesis.word_forms.lessons import load_forms
 from neurogenesis.world.sensory_world import ATTRIBUTE_WORDS, CORE_CONCEPTS
 
 # What a sentence wants
@@ -40,6 +41,11 @@ ACT_VERBS: Dict[str, Tuple[str, ...]] = {
 ACT_FORMS: Dict[str, Tuple[str, str]] = {
     "bite": ("biting", "bit"), "taste": ("tasting", "tasted"), "touch": ("touching", "touched"), "hold": ("holding", "held"),
     "look": ("looking", "looked"), "listen": ("listening", "listened"),
+}
+
+# Several of each: those it has heard of, except that nobody counts waters
+MANY: Dict[str, str] = {
+    e.base: e.form for e, _ in load_forms() if e.meaning == "many" and e.base in CORE_CONCEPTS and e.base != "water"
 }
 
 Tagged = List[Tuple[str, str]]   # words with the part each one plays
@@ -87,7 +93,8 @@ LESSONS: Dict[str, Tuple[str, ...]] = {
         "tell me what {r} is like .", "i wonder what {r} is like .", "what do you think {r} is like ?", "describe {r} .",
         "please describe {r} for me .", "say something about {r} .", "do you remember what {r} is like ?", "i forgot what {r} is like .",
         "what was {r} like ?", "what would {r} be like ?", "can you describe {r} ?", "describe {r} to my friend .", "now describe {r} .",
-        "my sister asks what {r} is like .", "what do you know about {r} ?", "talk about {r} .",
+        "my sister asks what {r} is like .", "what do you know about {r} ?", "talk about {r} .", "let us talk about {r} .",
+        "i want to talk about {r} .",
         "tell me all you know about {r} .", "what is there to say about {r} ?",
     ),
     "safe": (
@@ -378,20 +385,21 @@ LESSONS: Dict[str, Tuple[str, ...]] = {
         "which one is the {p} ?", "what is the {p} thing called ?", "what stands {p} here ?", "{p} comes which one ?",
         "which thing is {p} in the row ?",
     ),
+    # Not touching, tasting, looking at or talking about it, which is said to hear what it is like
     "mention": (
-        "i hold the {n} .", "i have the {n} here .", "i like my {n} .", "i love the {n} .",
+        "i have the {n} here .", "i like my {n} .", "i love the {n} .",
         "you like the {n} .", "she wants the {n} .", "he plays with the {n} .", "i play with the {n} .",
-        "look at my {n} .", "see the {n} ?", "do you see the {n} ?", "can you see the {n} ?",
-        "you see the {n} .", "now i look at the {n} .", "i show you the {n} .", "i point to the {n} .",
-        "let us talk about the {n} .", "i want to talk about the {n} .", "we talk about the {n} .", "think of the {n} .",
+        "see the {n} ?", "do you see the {n} ?", "can you see the {n} ?",
+        "you see the {n} .", "i show you the {n} .", "i point to the {n} .",
+        "think of the {n} .",
         "remember the {n} ?", "there is the {n} .", "there you see the {n} .", "that is the {n} .", "that is my {n} .",
-        "i lift up the {n} .", "i turn the {n} around .", "i dream of the {n} .", "i am holding the {n} .",
-        "i am looking at the {n} .", "the {n} is in front of you .", "the {n} lies on the floor .", "the {n} is here .",
-        "the {n} belongs to me .", "i bring you the {n} .", "i give you the {n} .", "i ask you about the {n} .",
-        "my sister likes the {n} .", "she looks at the {n} .", "he is holding the {n} .",
+        "i lift up the {n} .", "i turn the {n} around .", "i dream of the {n} .",
+        "the {n} is in front of you .", "the {n} lies on the floor .", "the {n} is here .",
+        "the {n} belongs to me .", "i bring you the {n} .", "i give you the {n} .",
+        "my sister likes the {n} .",
         "we have the {n} here with us .", "next , the {n} is in my hand .",
         "i grab the {n} .", "i reach for the {n} .", "i carry the {n} .",
-        "i move the {n} a bit .", "i show my friend the {n} .", "i lift the {n} up .",
+        "i show my friend the {n} .", "i lift the {n} up .",
         "he picks out the {n} .", "i shake the {n} .",
     ),
     "not_so": (
@@ -513,6 +521,26 @@ _KIND_OF: Dict[str, str] = {
     "not_so": CONFIRM, "false": CONFIRM,
 }
 
+_MANY_ARE = {"is": "are", "was": "were", "this": "these", "has": "have", "comes": "come", "rolls": "roll"}
+
+
+def about_many(template: str, things: Sequence[str]) -> Tagged:
+    """A sentence that names a thing, or a list of them, about several of each: "there are apples and bells"."""
+    out: Tagged = []
+    for word in template.split():
+        if word in ("{a}", "{n}"):
+            if out and out[-1][0] == "a":
+                out.pop()
+            for i, thing in enumerate(things):
+                if i:
+                    out.append(("and" if i == len(things) - 1 else ",", LITTLE))
+                out.append((MANY[thing], THING))
+            if word == "{a}":
+                out.append((".", LITTLE))
+        else:
+            out.append((_MANY_ARE.get(word, word) if not out or out[-1][0] not in ("sister", "somebody") else word, LITTLE))
+    return out
+
 
 def build_lessons(n: int, seed: int, wordings: Mapping[str, Sequence[str]] = LESSONS,
                   references: Mapping[str, Sequence[str]] = REFERENCES, things: Sequence[str] = CORE_CONCEPTS) -> List[Lesson]:
@@ -529,7 +557,7 @@ def build_lessons(n: int, seed: int, wordings: Mapping[str, Sequence[str]] = LES
     groups = [k for k in wordings if k != "doing"]
     groups += [g for g in ("same", "remove", "remove", "confirm") if g in wordings]     # these take the most practice
     # Few of these are enough, and many would make every unknown word pass for something one does
-    groups = [*groups * 3, "doing"] if "doing" in wordings else groups
+    groups = [*groups * 3, "doing", "doing"] if "doing" in wordings else groups
     for i in range(n):
         group = groups[i % len(groups)]
         act = pick(list(SENSE_VERBS))
@@ -553,3 +581,22 @@ def build_lessons(n: int, seed: int, wordings: Mapping[str, Sequence[str]] = LES
         kind = _KIND_OF.get(group, group)
         out.append(Lesson(kind, tuple(x for x, _ in words), tuple(p for _, p in words), {"safe": "safety_check", "what_like": "look_see"}.get(group, act), group == "doing"))
     return out
+
+
+def lessons_on_many(n: int, seed: int) -> List[Lesson]:
+    """Naming several of each thing: "there are apples and bells"."""
+    rng = np.random.default_rng(seed + 62_000)
+    templates = [t for group in ("scene", "add") for t in LESSONS[group] if "another" not in t]
+    out = []
+    for _ in range(n):
+        template = templates[int(rng.integers(len(templates)))]
+        size = int(rng.integers(1, 4)) if "{a}" in template else 1
+        words = about_many(template, [str(x) for x in rng.choice(list(MANY), size, replace=False)])
+        out.append(Lesson(ADD, tuple(w for w, _ in words), tuple(p for _, p in words)))
+    return out
+
+
+def mix(lessons: Sequence[Lesson], more: Sequence[Lesson]) -> List[Lesson]:
+    """Spread `more` evenly over the lessons."""
+    at = [*((i / len(lessons), 0, i) for i in range(len(lessons))), *(((i + 0.5) / len(more), 1, i) for i in range(len(more)))]
+    return [(lessons, more)[which][i] for _, which, i in sorted(at)]

@@ -102,11 +102,13 @@ class WordForms:
     LR = 0.2
     STALE = 1.0         # how fast a word stops teaching about words like it: "got" is heard a thousand times but is one word
     ITSELF = 8          # cells for each word it knows
+    USUAL = 3           # how many different words must change in some way before it is expected of others
 
     def __init__(self, seed: int = 0, use_cpp: bool = True, n_cues: int = 4096, n_changes: int = 128):
         self.sorter = Sorter([str(i) for i in range(n_changes)], seed, n_cues=n_cues, use_cpp=use_cpp)
         self.changes: Dict[Change, int] = {}
         self.heard: Dict[Tuple[str, str], int] = {}
+        self.uses: Dict[Tuple[str, str], int] = {}      # how many different words were heard to change so, by (meaning, change)
         self.rng = np.random.default_rng(seed + 5)
         self._tried: Dict[str, Tuple[int, FrozenSet[str]]] = {}
         self._expected: Tuple[FrozenSet[Tuple[str, str]], Dict[str, Tuple[str, str]]] = (frozenset(), {})
@@ -128,6 +130,8 @@ class WordForms:
                     raise RuntimeError("no room for another kind of change")
                 self.changes[change] = len(self.changes)
             right.append(str(self.changes[change]))
+            if (base, meaning) not in self.heard:
+                self.uses[meaning, right[-1]] = self.uses.get((meaning, right[-1]), 0) + 1
             times = self.heard[(base, meaning)] = self.heard.get((base, meaning), 0) + 1
             fresh = self.rng.random() < (1 / times) ** self.STALE
             learning.append([c for c in cues_for(base, meaning, self.ITSELF) if fresh or c[0] == "word"])
@@ -147,7 +151,10 @@ class WordForms:
         return [apply(names[k], w) if k is not None else None for (w, _), (k, _) in zip(words, won)]
 
     def recognise(self, form: str, words: Iterable[Tuple[str, str]]) -> Optional[Tuple[str, str]]:
-        """Which of these (word, meaning) would sound like `form`? Found by thinking of how each would be said."""
+        """
+        Which of these (word, meaning) would sound like `form`? Found by thinking of how each would be said, or
+        else could be: one understands "cactuses" even if one would not say it so oneself.
+        """
         asked = frozenset(words)
         if asked != self._expected[0]:
             self._expected = (asked, {})
@@ -155,12 +162,17 @@ class WordForms:
             for x, said in zip(order, self.say(order)):
                 if said is not None:
                     self._expected[1].setdefault(said, x)
+            usual = [(m, c) for c, i in self.changes.items() for m in {m for _, m in order} if self.uses.get((m, str(i)), 0) >= self.USUAL]
+            for x in order:
+                for meaning, change in usual:
+                    if meaning == x[1] and (could := apply(change, x[0])) is not None:
+                        self._expected[1].setdefault(could, x)
         return self._expected[1].get(form)
 
     # -- Saving ---------------------------------------------------------------
     def state(self) -> Dict[str, Any]:
         return {**self.sorter.state(), "seed": self.sorter.seed, "changes": [list(c) for c in self.changes],
-                "heard": [[*k, n] for k, n in self.heard.items()]}
+                "heard": [[*k, n] for k, n in self.heard.items()], "uses": [[*k, n] for k, n in self.uses.items()]}
 
     @classmethod
     def restore(cls, state: Dict[str, Any], weights: Any, use_cpp: bool = True) -> "WordForms":
@@ -168,4 +180,5 @@ class WordForms:
         me.sorter.restore(state, weights)
         me.changes = {Change(*c): i for i, c in enumerate(state["changes"])}
         me.heard = {(base, meaning): n for base, meaning, n in state["heard"]}
+        me.uses = {(meaning, change): n for meaning, change, n in state["uses"]}
         return me
