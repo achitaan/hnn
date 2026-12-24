@@ -425,8 +425,10 @@ class Dweller(Housekeeper):
         known, new = self.mind.model.consequences, diary.episodes[yesterday:]
         for episode in new:
             known.live(episode)
+        kept = list(known.lived)
         if self.dreams:
             known.go_over([*new, *Diary(diary.episodes[:yesterday]).sample(self.REMINDERS, self.rng)], self.rng, self.ROUNDS)
+        known.lived = kept      # the diary has these days; here they would crowd out what it remembers of the workbench
         self.nights.append(len(diary))
         self._foreseen.clear()
 

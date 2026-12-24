@@ -58,7 +58,7 @@ from neurogenesis.shared.words import Meanings
 from neurogenesis.transformer.fair_benchmark import DEV_SEEDS, FINAL_SEEDS
 from neurogenesis.world.living_home import ACTIONS, KINDS, QUALITIES, KnowsAll, LivingHome
 
-DAYS = (0, 2, 5, 10, 20, 40)
+DAYS = (0, 2, 5, 10, 20)
 ACTS = 200                  # a day
 LIVES = ("alone", "random", "list", "acts", "no_sleep", "no_person", "lied_to", "taught")
 OWN_LIVES = ("alone", "lied", "wiped")
@@ -133,7 +133,7 @@ def newcomer(seed: int, folder: Path, life: str, barred: Sequence[FrozenSet[str]
 
 def exam(who: Any, tasks: Sequence[Tuple[str, int]], **help_: Any) -> Dict[str, Any]:
     who = copy.deepcopy(who)
-    who.home = LivingHome(who.home.seed).with_help(**help_)
+    who.home = who.home.with_help(**{**dict(tools=True, person=True, notebook=True, wrong=0.0), **help_})
     who.learning = False
     marks: Dict[str, List[float]] = {kind: [] for kind in KINDS}
     acts = []
@@ -343,6 +343,17 @@ PARTS = {
 }
 
 
+def _kept(job: Tuple[int, str], run: Any, keep: Optional[Path], part: str) -> Dict[str, Any]:
+    path = keep / f"{part}-{job[1]}-{job[0]}.json" if keep is not None else None
+    if path is not None and path.exists():
+        return json.loads(path.read_text())
+    row = run(job)
+    if path is not None:
+        keep.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(row))
+    return row
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--final", action="store_true", help="report on the reserved final seeds")
@@ -353,6 +364,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--tasks", type=int, default=TASKS, help="of each kind")
     ap.add_argument("--dir", type=Path, default=Path("/tmp/brains"), help="where raised brains are kept")
     ap.add_argument("--workers", type=int)
+    ap.add_argument("--keep", type=Path, help="folder for what each life gave, so that a run that was stopped can go on")
     ap.add_argument("--out", type=Path)
     args = ap.parse_args(argv)
     run, weigh, tell, lives = PARTS[args.part]
@@ -360,7 +372,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     with ProcessPoolExecutor(args.workers or os.cpu_count() or 1) as pool:
         list(pool.map(partial(raise_mind, folder=args.dir), seeds))
         jobs = [(s, life) for life in args.lives or lives for s in seeds]
-        rows = list(pool.map(partial(run, folder=args.dir, days=args.days, tasks=args.tasks), jobs))
+        rows = list(pool.map(partial(_kept, run=partial(run, folder=args.dir, days=args.days, tasks=args.tasks), keep=args.keep, part=args.part), jobs))
     found = weigh(rows, seeds, args.days)
     tell(found, args.days)
     if args.out:

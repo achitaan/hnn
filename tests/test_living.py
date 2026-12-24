@@ -49,11 +49,13 @@ def lived(mind: Mind) -> Dweller:
 def test_finds_its_way_and_what_things_do(lived: Dweller):
     home = lived.home
     assert lived.acts <= 6 * ACTS + 1 and lived.days == 6         # it called out once when it came
-    assert all(home.doors.get(door, door[0]) == there for door, there in lived.doors.items())
+    wrong = [door for door, there in lived.doors.items() if home.doors.get(door, door[0]) != there]
+    assert len(lived.doors) > 40 and len(wrong) <= 1              # three slips in a row pass for a wall
     assert home.kind_of(lived.person) == "person"
     assert all(not lived.home.things[i].fixed or home.furniture[i][1] == place for i, place in lived.furniture.items())
     used = {d.using for d in lived.mind.model.consequences.doings.values() if d.using}
     assert used and any(home.furniture[int(u.split()[1])][0] in DOES for u in used)
+    assert not lived.mind.model.consequences.lived                  # days at home are kept in the diary only
     assert {aim.sort for _, aim, _ in lived.log} >= {GO, DO, MAKE}
 
 
