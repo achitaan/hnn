@@ -52,7 +52,8 @@ the options. A model without `judge` gets 50% on sentence pairs, and the result 
   wordings, words and a seed that are in no file, and their Zorro and BLiMP pairs share no good
   sentence with the practice ones. `run --final` reports scores per topic, never an item or a reply,
   and writes each use to `results/language_test_final_uses.jsonl`.
-- Take the final test **once, to report a finished change**, on the final seeds. Never choose
+- Take the final test **once, to report a finished change**, on the final seeds, and commit the line
+  it adds to the list of uses together with your result. Never choose
   between versions with it, and never open the lock to look. If it has been used for tuning after
   all, write new wordings, seal them with `lock.seal`, and do not commit the wordings.
 
