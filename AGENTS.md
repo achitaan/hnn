@@ -47,6 +47,10 @@ Every change **must** preserve these invariants:
 - `neurogenesis/transformer/trying.py` — Carries out a plan on a real thing, feels what happens, learns from surprises and plans again.
 - `neurogenesis/transformer/trying_benchmark.py` — Two-step goals reached by trying, against blind plans, looking without learning, and random events. Same seeds as `fair_benchmark`.
 - `neurogenesis/transformer/reasoning_benchmark.py` — Questions whose answers were never told but follow from the senses and events. Same seeds as `fair_benchmark`.
+- `neurogenesis/shared/` — What all skills share, so that what one learns can help the others:
+  - `experience.py` — `Diary` of `Episode`s: what was sensed before and after something was done, in one form for every skill. Never put in it what only the world knows.
+  - `interfaces.py` — what the parts can ask of each other (`Outcomes`, `WordMeanings`, `Home`).
+  - `scoring.py` — `paired` differences between brains and `carried_over`, the test of whether a lesson in one skill helps another, with its controls. Use these instead of comparing averages.
 - `neurogenesis/world/room_world.py` — `RoomWorld`: the everyday objects in the hard pictures of `SceneWorld`.
 - `neurogenesis/brain/acting.py` — `Actor`: learns by trying what actions do (`ConsequenceNet`), imagines chains of them (`SituationMap`) and reaches goals. Uses the senses and memories of a `SpikingCorticalTransformer` unchanged.
 - `neurogenesis/world/home_world.py` — `HomeWorld`: six rooms with a stove, a freezer and two cupboards, everyday objects that move every day, and goals such as "taste something cold and wet". `HomeWorld.large`: twelve rooms and four cupboards, two of which open only with a coin in the hand; `rearranged` moves all furniture.
