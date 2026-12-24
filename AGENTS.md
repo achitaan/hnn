@@ -51,10 +51,14 @@ Every change **must** preserve these invariants:
   - `lessons.py` — sentences with what they want and the part each word plays. `held_out_wordings.py` — test wordings: DEV for tuning, FINAL only for reporting. Never copy either into the lessons.
   - `conversation.py` — `Listener` (learned: what is wanted, which word does what) and `Conversation` (fixed rules: what to do about it).
   - `benchmark.py` — ten-turn conversations in unheard wordings. Same seeds as `fair_benchmark`.
+- `neurogenesis/hearing/` — Words as sounds instead of typed words:
+  - `cochlea.py` — what the inner ear reports. `ear.py` — `Ear`: cells that prefer short shapes of sound, word neurons that race, and what to expect next to which words. Answers in spikes (`hear`); practice computes the same sums and the same local rule in batches (`learn`).
+  - `corpus.py` — downloads and prepares recordings of real people (`SpokenWords`), split by person: `learn`, `sentences`, `tuning`, `final`. The recordings are not in the repository.
+  - `benchmark.py` — words, sentences, conversations and new words from people never heard. Same seeds as `fair_benchmark`.
 - `neurogenesis/world/` — Synthetic multi-sensory concept stimuli.
 - `neurogenesis/training/` — Developmental & GPT training pipelines.
 - `neurogenesis/server/` & `web/` — FastAPI server and interactive Brain / Spiking GPT Studio UI.
-- `tests/` — Pytest suite (`test_engine.py`, `test_brain.py`, `test_transformer.py`, `test_api.py`, `test_stress_benchmark.py`, `test_relational_and_multiturn.py`, `test_told_descriptions.py`, `test_combined_brain.py`, `test_conversation.py`).
+- `tests/` — Pytest suite (`test_engine.py`, `test_brain.py`, `test_transformer.py`, `test_api.py`, `test_stress_benchmark.py`, `test_relational_and_multiturn.py`, `test_told_descriptions.py`, `test_combined_brain.py`, `test_conversation.py`, `test_hearing.py`).
 - `checkpoints/` — Trained `.npz` weights and training history JSONs (committed on `main` only).
 - `results/` — Benchmark JSONs and PNG plots (committed on `main` only).
 - `OPTIMIZATION_LOG.md` & `HANDOFF.md` — Campaign progression ledger and resume notes.
@@ -97,6 +101,8 @@ python3 -m neurogenesis.benchmarks.exploration_benchmark --world big   # or orig
 python3 -m neurogenesis.transformer.asking_benchmark
 python3 -m neurogenesis.benchmarks.sight_benchmark           # about 15 min on 4 cores
 python3 -m neurogenesis.conversation.benchmark               # raises brains first (3 min each, kept in /tmp), then about 1 min
+python3 -m neurogenesis.hearing.corpus                       # once: downloads 36 GB of speech, keeps 2 GB (needs `pip install soundfile`)
+python3 -m neurogenesis.hearing.benchmark                    # raises ears first (10 min each, kept with the recordings)
 python3 -m neurogenesis.transformer.whole_brain_benchmark    # one brain, every skill; about 25 min on 4 cores
 ```
 

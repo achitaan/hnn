@@ -316,6 +316,31 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_hear(args: argparse.Namespace) -> int:
+    import numpy as np
+    from scipy.io import wavfile
+
+    from neurogenesis.hearing import Ear, cochlea
+
+    if not Path(args.ear).exists():
+        print(f"No ear found at {args.ear}. `python -m neurogenesis.hearing.benchmark` raises some in /tmp/neurogenesis_speech/ears.", file=sys.stderr)
+        return 1
+    ear = Ear.load(args.ear)
+    sounds = []
+    for path in args.recordings:
+        rate, wave = wavfile.read(path)
+        if np.issubdtype(wave.dtype, np.integer):
+            top = np.iinfo(wave.dtype).max
+            wave = (wave - (128.0 if wave.dtype == np.uint8 else 0.0)) / (127.0 if wave.dtype == np.uint8 else top)
+        sounds.append(cochlea(wave, rate))
+    spikes = ear.fire(np.stack(sounds))
+    for i, path in enumerate(args.recordings):
+        print(f"{path}: {', '.join(ear.hear(spikes[i]).likely)}")
+    if len(sounds) > 1:
+        print("as a sentence:", " ".join(ear.hear_sentence([spikes[i] for i in range(len(sounds))])))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="neurogenesis",
@@ -393,6 +418,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_talk.add_argument("--save", action="store_true", help="Keep the words and things it learned for next time")
     p_talk.add_argument("--memory", default="talks/latest.npz", help="Where they are kept")
     p_talk.set_defaults(func=cmd_gpt_talk)
+
+    p_hear = sub.add_parser("hear", help="Which words are said in recordings (.wav, about a second with one word in the middle)")
+    p_hear.add_argument("recordings", nargs="+")
+    p_hear.add_argument("--ear", default="/tmp/neurogenesis_speech/ears/ear_1.npz", help="An ear kept by the hearing benchmark")
+    p_hear.set_defaults(func=cmd_hear)
 
     return p
 
