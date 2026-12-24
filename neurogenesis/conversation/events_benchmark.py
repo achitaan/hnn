@@ -46,13 +46,21 @@ DEV: Wordings = {
     DOER: ("so what {past} the {b} ?", "which thing is {ing} ?"),
     DONE_TO: ("so what was {done} ?", "which thing did the {a} {plain} ?"),
 }
-FINAL: Wordings = {
+# Reported once with fewer lesson wordings (results/events_final_fewer_wordings.json), then looked at and used for tuning
+SECOND: Wordings = {
     ACTIVE: ("yesterday the {a} {past} the {b} .", "this {a} always {s} that {b} .", "suddenly the {a} was {ing} the {b} .", "can you see the {a} {ing} the {b} ?"),
     PASSIVE: ("yesterday the {b} was {done} by the {a} .", "this {b} is always {done} by that {a} .", "suddenly the {b} got {done} by the {a} .", "the poor {b} is being {done} by the {a} ."),
     DOER: ("do you know what {past} the {b} ?", "which of these was {ing} ?", "and who did all the {ing} ?", "the {b} was {done} by what ?"),
     DONE_TO: ("do you know what was {done} ?", "which of these did the {a} {plain} ?", "and who was {done} there ?", "the {a} {past} what ?"),
 }
+FINAL: Wordings = {
+    ACTIVE: ("last night the {a} {past} the {b} twice .", "my friend says the {a} is {ing} the {b} .", "listen , a {a} has just {done} the {b} .", "the {a} will soon {plain} your {b} ."),
+    PASSIVE: ("last night the {b} was {done} twice by the {a} .", "my friend says the {b} is {done} by the {a} .", "listen , a {b} has just been {done} by the {a} .", "your {b} will soon be {done} by the {a} ."),
+    DOER: ("what do you think {past} the {b} ?", "name the one that was {ing} .", "and what thing keeps {ing} the {b} ?", "whatever {past} the {b} ?", "is there something that {past} the {b} ?"),
+    DONE_TO: ("what do you think the {a} {past} ?", "name the one that was {done} .", "and what thing does the {a} keep {ing} ?", "whatever did the {a} {plain} ?", "is there something that was {done} ?"),
+}
 ORDINARY = ("is the {n} loud ?", "is the {n} sweet ?", "what does the {n} feel like ?", "which one is red ?", "what is next to the {n} ?")
+WORDINGS: Dict[str, Wordings] = {"dev": DEV, "second": SECOND, "final": FINAL}
 N = 160
 
 
@@ -83,7 +91,7 @@ def conversations(seed: int, wordings: Wordings) -> List[Dict[str, Any]]:
     return out
 
 
-def run_seed(seed: int, folder: str, final: bool) -> Dict[str, Any]:
+def run_seed(seed: int, folder: str, wordings: str) -> Dict[str, Any]:
     talk = learn_to_converse(raised_brain(seed, Path(folder)), seed)
     learned = talk.events
     out: Dict[str, List[float]] = defaultdict(list)
@@ -93,7 +101,7 @@ def run_seed(seed: int, folder: str, final: bool) -> Dict[str, Any]:
         talk.start_over()
         return [talk.say(s) for s in sentences][-1].text
 
-    for c in conversations(seed, FINAL if final else DEV):
+    for c in conversations(seed, WORDINGS[wordings]):
         if c["kind"] == "ordinary":
             out["brain: ordinary unchanged"].append(reply([*c["told"], c["event"], c["asked"]], True) == reply([*c["told"], c["asked"]], False))
             continue
@@ -115,13 +123,14 @@ def run_seed(seed: int, folder: str, final: bool) -> Dict[str, Any]:
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--final", action="store_true", help="report on the reserved final seeds and wordings")
+    ap.add_argument("--wordings", choices=tuple(WORDINGS), help="use these instead of the usual ones")
     ap.add_argument("--brains", default="/tmp/neurogenesis_brains", help="where raised brains are kept")
     ap.add_argument("--workers", type=int)
     ap.add_argument("--out", type=Path)
     args = ap.parse_args(argv)
     seeds = FINAL_SEEDS if args.final else DEV_SEEDS
     with ProcessPoolExecutor(args.workers or min(len(seeds), os.cpu_count() or 1)) as pool:
-        rows = list(pool.map(partial(run_seed, folder=args.brains, final=args.final), seeds))
+        rows = list(pool.map(partial(run_seed, folder=args.brains, wordings=args.wordings or ("final" if args.final else "dev")), seeds))
     summary = {k: {"mean": float(np.mean(v)), "std": float(np.std(v))} for k in sorted(rows[0]) if k != "seed" for v in [[r[k] for r in rows]]}
     for k, s in summary.items():
         print(f"{k:32s} {100 * s['mean']:.1f}±{100 * s['std']:.1f}")

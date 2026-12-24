@@ -116,18 +116,22 @@ class VerbWorld:
         ]
         return Happening(who, h.manner, "")
 
-    def glimpse(self, h: Happening) -> Happening:
-        """What is noticed of it. Things get a picture, people are told apart as they are."""
+    def glimpse(self, h: Happening, sights: Sequence[str] = ()) -> Happening:
+        """
+        What is noticed of it. Things get a picture; people, and places such as the stove, are told apart
+        as they are. `sights`: what there could be to see, if not the usual.
+        """
         rng = self.rng
+        sights = sights or SIGHTS
         who = [
             replace(
                 p, seen={s for s in sorted(p.seen) if rng.random() >= self.OVERLOOKED},
-                taken_for=None,
-                picture=None if p.person else self.senses.sample(p.word, rng=rng).image,
+                taken_for=None if p.word in CORE_CONCEPTS else p.word,
+                picture=None if p.word not in CORE_CONCEPTS else self.senses.sample(p.word, rng=rng).image,
             ) for p in h.who
         ]
         for _ in range(rng.poisson(self.IMAGINED)):
-            self._pick(who).seen.add(self._pick(SIGHTS))
+            self._pick(who).seen.add(self._pick(sights))
         manner = {m for m in sorted(h.manner) if rng.random() >= self.OVERLOOKED}
         if rng.random() < self.IMAGINED:
             manner.add(int(rng.integers(N_MANNERS)))

@@ -143,13 +143,12 @@ class VerbLearner:
 
     # -- Hearing and seeing ----------------------------------------------------------
     def _call(self, p: Participant) -> str:
-        """People are told apart as they are; a thing is recognised with the brain's own eyes."""
-        if p.person:
-            return p.word
+        """People and places are told apart as they are; a thing is recognised with the brain's own eyes."""
+        if p.person or p.taken_for is not None:
+            return p.taken_for or p.word
         if p.picture is None:
             raise ValueError("a thing can only be recognised from a picture")
-        if p.taken_for is None:
-            p.taken_for = self.explorer.closest([{"image": p.picture}])[0]
+        p.taken_for = self.explorer.closest([{"image": p.picture}])[0]
         return p.taken_for
 
     def _class(self, word: str) -> str:
@@ -316,6 +315,12 @@ class VerbLearner:
             ask = [scene.words.index(verb), others[int(self.rng.integers(len(others)))]]
             self.which_is_verb.practise([self._place_cues(shape, i) for i in ask], ["verb", "other"], rate)
             self.hear(scene, verb=verb)
+
+    def brings_to_mind(self, verb: str) -> Dict[Sight, int]:
+        """The sights whose neurons fire on hearing the verb, and how often."""
+        nothing = np.zeros((2, len(self.usual)), bool)
+        spikes = self._run([("verb", verb)], nothing, 0)[0].spike_counts[self.net.populations["THERE"].slice]
+        return {s: int(spikes[i]) for s, i in self.sights.items() if spikes[i]}
 
     # -- Using a verb ------------------------------------------------------------------
     def which(self, verb: str, happenings: Sequence[Happening]) -> int:

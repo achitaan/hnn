@@ -42,12 +42,22 @@ TOLD: Dict[str, Tuple[str, ...]] = {
         "the {a} will {plain} the {b} .", "look , the {a} {s} the {b} .", "now the {a} {s} the {b} .", "a {a} {past} a {b} .",
         "the {a} has {done} the {b} .", "oh , the {a} just {past} the {b} .", "today the {a} {past} the {b} .",
         "it is the {a} that {s} the {b} .", "i saw the {a} {plain} the {b} .", "i think the {a} {s} the {b} .",
+        "did you see the {a} {plain} the {b} ?", "did you see how the {a} {past} the {b} ?", "watch the {a} {plain} the {b} .",
+        "you know , the {a} {past} my {b} .", "do you see that the {a} {s} the {b} ?", "there , the {a} is {ing} a {b} .",
+        "we saw the {a} {ing} the {b} .", "guess what , the {a} {past} the {b} .", "the {a} wants to {plain} the {b} .",
+        "that {a} had {done} our {b} .", "the {a} can {plain} the {b} .", "here the {a} {s} the {b} for a while .",
+        "the {a} came and {past} the {b} .", "first the {a} {past} the {b} .", "the little {a} {past} the big {b} .",
     ),
     "passive": (
         "the {b} is {done} by the {a} .", "the {b} was {done} by the {a} .", "the {b} is being {done} by the {a} .",
         "the {b} will be {done} by the {a} .", "look , the {b} is {done} by the {a} .", "now the {b} is {done} by the {a} .",
         "a {b} was {done} by a {a} .", "the {b} has been {done} by the {a} .", "today the {b} was {done} by the {a} .",
         "the {b} got {done} by the {a} .", "i think the {b} is {done} by the {a} .",
+        "did you see the {b} being {done} by the {a} ?", "did you see how the {b} was {done} by the {a} ?",
+        "you know , my {b} was {done} by the {a} .", "do you see that the {b} is {done} by the {a} ?", "there , a {b} is being {done} by the {a} .",
+        "we saw the {b} get {done} by the {a} .", "guess what , the {b} got {done} by the {a} .", "the {b} wants to be {done} by the {a} .",
+        "our {b} had been {done} by that {a} .", "the {b} can be {done} by the {a} .", "first the {b} was {done} by the {a} .",
+        "the big {b} was {done} by the little {a} .", "it was the {b} that was {done} by the {a} .",
     ),
 }
 ASKED: Dict[str, Tuple[str, ...]] = {
@@ -57,6 +67,11 @@ ASKED: Dict[str, Tuple[str, ...]] = {
         "which one is {ing} the {b} ?", "which one {past} the other ?", "what was the {b} {done} by ?", "what is it that {s} the {b} ?",
         "who was {ing} ?", "and which one was {ing} ?", "tell me what {s} the {b} .", "tell me which one is {ing} .",
         "which of the two did the {ing} ?", "what is the {b} {done} by ?",
+        "i wonder what {past} the {b} .", "can you tell me what {s} the {b} ?", "do you remember what {past} the {b} ?",
+        "say what {past} the {b} .", "can you tell me who was {ing} ?", "i want to know which one {s} the {b} .", "do you remember who did the {ing} ?",
+        "what has {done} the {b} ?", "who has been {ing} ?", "what {past} it ?", "so who {s} the {b} ?", "by what was the {b} {done} ?",
+        "who was the {b} {done} by ?", "and the {b} , what {past} it ?", "what could be {ing} the {b} ?", "which thing {past} the {b} ?",
+        "what was {ing} here ?", "what is doing the {ing} ?", "do you see what is {ing} the {b} ?", "the {b} is {done} by which one ?",
     ),
     ASKS_DONE_TO: (
         "what is {done} ?", "what was {done} ?", "what is being {done} ?", "what does the {a} {plain} ?", "what did the {a} {plain} ?",
@@ -64,6 +79,11 @@ ASKED: Dict[str, Tuple[str, ...]] = {
         "which one is {done} by the {a} ?", "which one was {done} ?", "what is {done} by the {a} ?", "what is it that the {a} {s} ?",
         "who is being {done} ?", "and which one is {done} ?", "tell me what the {a} {s} .", "tell me which one was {done} .",
         "which of the two got {done} ?", "what got {done} ?",
+        "i wonder what was {done} .", "can you tell me what the {a} {past} ?", "do you remember what the {a} {past} ?",
+        "say what was {done} .", "can you tell me who is {done} ?", "i want to know which one the {a} {s} .", "do you remember who was {done} ?",
+        "what has the {a} {done} ?", "what has been {done} ?", "so what does the {a} {plain} ?", "who did the {a} {plain} ?",
+        "which one does the {a} {plain} ?", "and the {a} , what did it {plain} ?", "what could the {a} be {ing} ?", "which thing was {done} ?",
+        "what was {done} here ?", "what was the {a} {ing} ?", "do you see what the {a} is {ing} ?", "what was it that got {done} ?", "the {a} is {ing} which one ?",
     ),
 }
 
@@ -202,7 +222,9 @@ class EventListener:
 
     # -- Understanding ------------------------------------------------------------------
     def wants_what(self, words: Sequence[str]) -> str:
-        return self.wants.sort([self._sentence_cues(self._shape(words))])[0][0] or OTHER
+        """A sentence that does not name two cannot tell who did what to whom."""
+        could = frozenset(WANTS if len({w for w in words if w in self.nouns}) > 1 else (ASKS_DOER, ASKS_DONE_TO, OTHER))
+        return self.wants.sort([self._sentence_cues(self._shape(words))], [could])[0][0] or OTHER
 
     def understand(self, words: Sequence[str]) -> Optional[Told]:
         """Who does it to whom; None unless two are named."""
