@@ -16,7 +16,7 @@ Then the joined brain is talked to. Nobody says which skill a sentence needs (`M
 lesson uses these wordings. "one_talk" gives how often the right skill was used and how often the
 answer was right; "mixed" are questions that need two skills at once.
 
-Seeds follow `fair_benchmark`: tune on DEV_SEEDS with the DEV wordings, report on FINAL_SEEDS with FINAL.
+Seeds follow `fair_benchmark`: tune on DEV_SEEDS with the SECOND wordings, report on FINAL_SEEDS with FINAL.
 
     python3 -m neurogenesis.mind.benchmark --dir /tmp/brains            # raised brains and minds are kept there
     python3 -m neurogenesis.mind.benchmark --dir /tmp/brains --final --out results/joined_final.json
@@ -240,7 +240,7 @@ class Examiner:
 
     def __init__(self, mind: Mind, seed: int, final: bool):
         self.mind, self.seed = mind, seed
-        self.words = held_out_wordings.FINAL if final else held_out_wordings.DEV
+        self.words = held_out_wordings.FINAL if final else held_out_wordings.SECOND
         self.rng = np.random.default_rng((seed, 210_000))
         self.marks: Dict[str, List[Tuple[bool, bool]]] = {}
         self.log: List[Tuple[str, bool, str, str]] = []
@@ -440,13 +440,14 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--final", action="store_true", help="report on the reserved final seeds and wordings")
     ap.add_argument("--dir", type=Path, default=Path("/tmp/brains"), help="where raised brains are kept")
     ap.add_argument("--parts", nargs="+", default=["first skills", *OWN_TEST, "new things", "one talk"])
+    ap.add_argument("--conditions", nargs="+", default=CONDITIONS, choices=CONDITIONS)
     ap.add_argument("--workers", type=int)
     ap.add_argument("--out", type=Path)
     args = ap.parse_args(argv)
     seeds = FINAL_SEEDS if args.final else DEV_SEEDS
     with ProcessPoolExecutor(args.workers or os.cpu_count() or 1) as pool:
         list(pool.map(partial(raise_minds, folder=args.dir), seeds))
-        jobs = [(s, part, w) for part in args.parts for w in conditions_for(part) for s in seeds]
+        jobs = [(s, part, w) for part in args.parts for w in conditions_for(part) if w in args.conditions for s in seeds]
         rows = list(pool.map(partial(run_job, folder=args.dir, final=args.final), jobs))
     per_seed = {
         which: [{"seed": s, **{k: v for r in rows if r["seed"] == s and r["which"] == which for k, v in r["sections"].items()}} for s in seeds]
