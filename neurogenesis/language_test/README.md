@@ -86,6 +86,10 @@ count as guessed. Files: `results/language_test_final_*.json`.
 | Speaking | 1.1 | 8.3 | 58.5 | 98.7 |
 | Different sentence shapes when speaking | 139 | 3 | 7 | 9 |
 
+PR 14's brain with further lessons on "not", counting, sides and order
+(`results/language_test_final_not_count_where.json`, one run): overall 75.9, vocabulary 73.7, grammar (50),
+understanding 81.5, speaking 98.7. Questions with "not" in them reach only 48%.
+
 Practice items, 4 tuning seeds (`results/language_test_practice_*.json`):
 
 | | Chance | Trigram | PR 12 brain | PR 14 brain |
