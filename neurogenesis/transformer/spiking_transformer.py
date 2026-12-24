@@ -1588,6 +1588,11 @@ class SpikingCorticalTransformer:
                 noun_slot = noun_map.get(trace.predicted_nouns[0][0], 0)
             if noun_slot < 0:
                 noun_slot = 0
+            if noun_slot >= N_NOUN_SLOTS:
+                raise ValueError(
+                    f"{self.sensory_brain.noun_slot_to_word[noun_slot]!r} is known to the senses, "
+                    f"but speech has room for {N_NOUN_SLOTS} objects only"
+                )
 
             raw_profiles.append(prof)
             slots.append(
@@ -2057,7 +2062,10 @@ class SpikingCorticalTransformer:
             image, touch, taste, sound = sample.image, sample.touch, sample.taste, sample.sound
             attributes = attributes or CONCEPT_SPECS[key].attributes
 
-        res = self.sensory_brain.teach_concept(
+        br = self.sensory_brain
+        if key not in br.noun_word_to_slot and len(br.noun_word_to_slot) >= N_NOUN_SLOTS:
+            raise RuntimeError(f"speech has room for {N_NOUN_SLOTS} objects; only the sensory brain can learn more")
+        res = br.teach_concept(
             word=key,
             image=image,
             touch=touch,
@@ -2090,6 +2098,8 @@ class SpikingCorticalTransformer:
     def _learn_to_say(self, key: str) -> None:
         """Link a named object to a spoken word, taking a spare one if the name is new to speech."""
         slot = int(self.sensory_brain.noun_word_to_slot[key])
+        if slot >= N_NOUN_SLOTS:
+            return  # the senses can name more objects than speech has room for
 
         if key not in self.tok2id:
             for k in range(6):
