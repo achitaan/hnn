@@ -22,7 +22,9 @@ ROOT = Path(os.environ.get("HNN_SPEECH", Path.home() / ".cache" / "hnn-speech"))
 SOURCES = {   # repository, commit, folder
     "babies": ("https://github.com/alecristia/cdswordseg", "5d61dfccbb7331a8408a9ec40b2437fb4659b0e4", "algoComp/algos/phillips-pearl2014/syllable-conversion/original"),
     "books": ("https://github.com/MontrealCorpusTools/aligned-librispeech", "5143690d1a6ebcd37b7f4d1b0f9fa8c83944aba5", "librispeech_aligned"),
+    "recordings": ("https://github.com/MontrealCorpusTools/aligned-librispeech", "5143690d1a6ebcd37b7f4d1b0f9fa8c83944aba5", "librispeech_test_clean"),
 }
+SILENT = ("sil", "sp", "")
 TUNING_FROM, FINAL_FROM = 20000, 24000   # utterances to babies: learn from those before, test on those after
 
 
@@ -68,19 +70,40 @@ def said_to_babies(unit: str) -> List[Heard]:
     return out
 
 
+def _tiers(path: Path) -> List[List[Tuple[float, float, str]]]:
+    """Words and sounds of one recording, each with its start and end in seconds."""
+    pattern = re.compile(r'xmin = ([\d.]+) *\n\s*xmax = ([\d.]+) *\n\s*text = "(.*?)"')
+    return [[(float(a), float(b), x) for a, b, x in pattern.findall(tier)] for tier in path.read_text(encoding="utf8").split("item [")[2:4]]
+
+
+class Recording(NamedTuple):
+    path: Path                                # 16 kHz
+    word_ends: List[float]                    # seconds; for scoring only
+    sounds: List[Tuple[float, float, str]]    # start, end, sound; for a taught ear only
+
+
+def recordings(names: List[str]) -> Dict[str, List[Recording]]:
+    """What these readers read, as recorded."""
+    audio, times = fetch("recordings"), fetch("books")
+    out: Dict[str, List[Recording]] = {}
+    for name in names:
+        for path in sorted((times / name).glob("*.TextGrid")):
+            words, sounds = _tiers(path)
+            ends = [b for (_, b, x), (_, _, y) in zip(words, words[1:]) if x != "<eps>" or y != "<eps>"]
+            sounds = [(a, b, "silence" if x in SILENT else re.sub(r"\d", "", x)) for a, b, x in sounds]
+            out.setdefault(name, []).append(Recording(audio / name / f"{path.stem}.wav", ends, sounds))
+    return out
+
+
 def read_aloud() -> Dict[str, List[Heard]]:
     """For each reader, everything read, as sounds."""
-    pattern = re.compile(r'xmin = ([\d.]+) *\n\s*xmax = ([\d.]+) *\n\s*text = "(.*?)"')
     out: Dict[str, List[Heard]] = {}
     for path in sorted(fetch("books").glob("*/*.TextGrid")):
-        words, sounds = (
-            [(float(a), float(b), x) for a, b, x in pattern.findall(tier)]
-            for tier in path.read_text(encoding="utf8").split("item [")[2:4]
-        )
+        words, sounds = _tiers(path)
         word_ends = {round(b, 3) for _, b, x in words if x != "<eps>"}
         run: List[Tuple[str, bool]] = []
         for a, b, x in sounds + [(0.0, 9.0, "sil")]:
-            if x not in ("sil", "sp", ""):
+            if x not in SILENT:
                 run.append((re.sub(r"\d", "", x), round(b, 3) in word_ends))
             elif b - a >= 0.1 and run:
                 out.setdefault(path.parent.name, []).append(Heard(tuple(s for s, _ in run), tuple(e for _, e in run[:-1])))
@@ -93,6 +116,17 @@ def readers(names: List[str]) -> Tuple[List[str], List[str], List[str]]:
     names = sorted(names)
     random.Random(0).shuffle(names)
     return names[16:], names[10:16], names[:10]
+
+
+# The dictionary of the speech to babies writes sounds in one letter; the readers' sounds are named as here.
+_NAMES = dict(zip("iIEe@acoUuRx^YWOptkbdgCJsSzZfTvDhnmGlrwyj", (
+    "IY IH EH EY AE AA AO OW UH UW ER AH AH AY AW OY P T K B D G CH JH S SH Z ZH F TH V DH HH N M NG L R W Y Y"
+).split()))
+
+
+def named_like_readers(heard: List[Heard]) -> List[Heard]:
+    """Speech to babies in the readers' names for sounds."""
+    return [Heard(tuple(_NAMES[x] for x in h.sounds), h.ends) for h in heard]
 
 
 def misheard(heard: List[Heard], share: float, seed: int) -> List[Heard]:

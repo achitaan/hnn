@@ -18,6 +18,10 @@ All synapses follow one local rule (`_strengthen`): each use adds a fixed amount
 and strength is its logarithm, so a synapse gains less the stronger it is. Adding up strengths then
 weighs the evidence properly (compare Nessler et al. 2013). No synapse is ever told an answer.
 
+An unsure ear need not decide: a sound can be given as {sound: weight}. The listener then hears the
+utterance `hearings` times, each time with sounds drawn by their weights, and all hearings drive the race
+together, each with its share of the strength. Runs that only a mistake produced are heard less often.
+
 Not done by neurons: finding which run of sounds has a neuron already is a table lookup (as in
 `conversation.sorting`), and the head start of BREAK, which matters a lot. It can be set by hand, or by
 `settle`, which raises brains with different ones and keeps the brain whose words describe what it
@@ -28,13 +32,14 @@ where any word ends. It works for speech to babies, not for long sentences read 
 from __future__ import annotations
 
 from collections import Counter
-from typing import Dict, Hashable, List, Sequence, Tuple
+from typing import Dict, Hashable, List, Mapping, Sequence, Tuple, Union
 
 import numpy as np
 
 from neurogenesis.engine.network import EventDrivenSpikingNetwork
 
-Utterance = Sequence[Hashable]
+Utterance = Sequence[Union[Hashable, Mapping[Hashable, float]]]
+Place = Tuple[List[List[int]], List[List[int]]]   # neurons that fire before the race, and after it, one list per hearing
 
 
 class WordFinder:
@@ -52,10 +57,15 @@ class WordFinder:
     def __init__(
         self, seed: int = 0, head_start: float = 2.0, use_cpp: bool = True, n_cues: int = 4096,
         runs: bool = True, expectation: bool = True, own_breaks: bool = True,
+        hearings: int = 1, trust_in_expectation: int = 1,
     ):
-        """`runs`, `expectation` and `own_breaks` switch off one source of evidence, to measure what it adds."""
+        """`runs`, `expectation` and `own_breaks` switch off one source of evidence, to measure what it adds.
+        `trust_in_expectation` is how often its neurons fire at each place.
+        `hearings` and `head_start` can be changed later: clear speech needs only one hearing."""
         self.seed, self.head_start = seed, head_start
         self.runs, self.expectation, self.own_breaks = runs, expectation, own_breaks
+        self.hearings, self.trust_in_expectation = hearings, trust_in_expectation
+        self.rng = np.random.default_rng(seed)
         self.backend = "cpp" if use_cpp else "python"
         self.cues: Dict[Hashable, int] = {}
         self.use: List[float] = []
@@ -97,6 +107,20 @@ class WordFinder:
         return len(self.cues) - 1
 
     # -- Hearing ---------------------------------------------------------------
+    def _hear(self, u: Utterance, rng: np.random.Generator) -> List[Utterance]:
+        """The utterance as heard each time."""
+        if not any(isinstance(x, Mapping) for x in u):
+            return [u] * self.hearings
+        columns = []
+        for x in u:
+            if isinstance(x, Mapping):
+                each, upto = list(x), np.cumsum(list(x.values()))
+                draws = (rng.permutation(self.hearings) + rng.random(self.hearings)) / self.hearings   # evenly spread
+                columns.append([each[min(int(k), len(each) - 1)] for k in np.searchsorted(upto, draws * upto[-1], side="right")])
+            else:
+                columns.append([x] * self.hearings)
+        return list(zip(*columns))
+
     def _runs_at(self, s: Utterance, i: int, learning: bool) -> Tuple[List[int], List[int]]:
         """Neurons of the runs before and after place i: the longest known on each side, and the shorter ones."""
         longest, shorter = [], []
@@ -124,7 +148,7 @@ class WordFinder:
         wanted = [(("sound", s[i - 1]), "sound"), (("sound again", s[i]), "sound"), (("pair", s[i - 1], s[i]), "pair"), ("any", "any")]
         return [self._new_neuron(c, k) if c not in self.cues else self.cues[c] for c, k in wanted if learning or c in self.cues]
 
-    def _race(self, places: List[Tuple[List[int], List[int]]]) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+    def _race(self, places: List[Place]) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
         """
         Let BREAK and FLOW race at every place. Returns whether BREAK won at each, and which cue neurons
         fired where. The second list of a place fires after the race, only to learn from its outcome.
@@ -133,26 +157,31 @@ class WordFinder:
             return np.zeros(0, bool), np.zeros(0, int), np.zeros(0, int)
         w = self._strengths()
         times, neurons, currents = [], [], []
-        steps = np.arange(60)
-        head_start = self.head_start + (self.PAIR_OFFSET if self.expectation else 0.0)
-        for p, (now, after) in enumerate(places):
+        head_start = self.head_start + (self.PAIR_OFFSET * self.trust_in_expectation if self.expectation else 0.0)
+        for p, (volleys, after) in enumerate(places):
             t0 = p * self.GAP_MS
-            times += [t0 + 1.0 + 0.003 * np.arange(len(now)), t0 + 100.0 + 0.003 * np.arange(len(after))]
-            neurons += [self._cue0 + np.array(now, dtype=np.int64), self._cue0 + np.array(after, dtype=np.int64)]
-            currents += [np.full(len(now) + len(after), 1.85)]
+            # a neuron can fire again for the next hearing 0.6 ms later
+            later = 0.6 * (len(volleys) - 1)
+            first = [t0 + 1.0 + 0.6 * h + 0.003 * np.arange(len(heard)) for h, heard in enumerate(volleys)]
+            steps = np.arange(60 + 4 * (len(volleys) - 1))   # a little evidence leaks away while hearing more
+            times += first + [t0 + 100.0 + 0.6 * h + 0.003 * np.arange(len(heard)) for h, heard in enumerate(after)]
+            now, then = [n for heard in volleys for n in heard], [n for heard in after for n in heard]
+            neurons += [self._cue0 + np.array(now, dtype=np.int64), self._cue0 + np.array(then, dtype=np.int64)]
+            currents += [np.full(len(now) + len(then), 1.85)]
             # Pushes too weak to make either neuron fire are given at once: it saves time and changes nothing.
-            evidence = w[now].sum(axis=0) + (head_start, 0.0)
+            evidence = w[now].sum(axis=0) / self.hearings + (head_start, 0.0)
             push = np.full(len(steps), self.PUSH)
-            push[0] = self.THETA - float(evidence.max()) - 1.0
+            push[0] = self.THETA - float(evidence.max()) - 1.0 - 0.1 * (len(volleys) - 1)
             for k, extra in enumerate((head_start, 0.0)):
-                times.append(t0 + 5.0 + self.PUSH_MS * steps + 0.004 * k)
+                times.append(t0 + 5.0 + later + self.PUSH_MS * steps + 0.004 * k)
                 neurons.append(np.full(len(steps), self._kind0 + k))
                 currents.append(push + np.where(steps == 0, extra, 0.0))
         t, n, c = np.concatenate(times), np.concatenate(neurons), np.concatenate(currents)
         order = np.argsort(t, kind="stable")
         sim = self.net.run(
             ext_times=t[order], ext_neurons=n[order].astype(np.int32), ext_currents=c[order].astype(np.float32),
-            t_max=len(places) * self.GAP_MS, max_spikes=16 * len(places) + 100, backend=self.backend,
+            t_max=len(places) * self.GAP_MS, max_spikes=sum(sum(map(len, now + after)) + 4 for now, after in places) + 100,
+            group_tx_gain={"CUE->KIND": 1.0 / self.hearings}, backend=self.backend,
         )
         if sim.simultaneous_count:
             raise AssertionError("simultaneous spikes while listening")
@@ -170,25 +199,29 @@ class WordFinder:
         w = self._strengths()
         at = neurons * 2 + kinds
         used, times = np.unique(at, return_counts=True)
-        gain = np.asarray(self.use)[used // 2] * times
+        gain = np.asarray(self.use)[used // 2] * times / self.hearings
         flat = w.reshape(-1)
         flat[used] = np.minimum(np.log(np.exp(flat[used].astype(np.float64)) + gain), 25.0)
+
+    def _place(self, runs: List[List[int]], expected: List[List[int]], after: List[List[int]]) -> Place:
+        volleys = [run + each for run, each in zip(runs, expected)]
+        return volleys + [each for each in expected for _ in range(self.trust_in_expectation - 1)], after
 
     def listen(self, utterances: Sequence[Utterance]) -> None:
         """Hear utterances, each followed by a pause, and learn from them."""
         for b in range(0, len(utterances), self.BATCH):
             batch = [u for u in utterances[b:b + self.BATCH] if len(u)]
             places, at_pause, counted = [], [], []
-            for s in batch:
-                for i in range(len(s) + 1):
-                    now, after = self._runs_at(s, i, learning=True) if self.runs else ([], [])
-                    if 0 < i < len(s):
-                        if self.expectation:
-                            expected = self._expectation_at(s, i, learning=True)
-                            now, counted = now + expected, counted + expected
-                        places.append((now, after))
+            for u in batch:
+                heard = self._hear(u, self.rng)
+                for i in range(len(u) + 1):
+                    runs_at = [self._runs_at(s, i, learning=True) for s in heard] if self.runs else [([], [])] * len(heard)
+                    if 0 < i < len(u):
+                        expected = [self._expectation_at(s, i, learning=True) for s in heard] if self.expectation else [[]] * len(heard)
+                        counted += [n for each in expected for n in each]
+                        places.append(self._place([now for now, _ in runs_at], expected, [after for _, after in runs_at]))
                     else:
-                        at_pause += now + after
+                        at_pause += [n for now, after in runs_at for n in now + after]
             won, where, cue = self._race(places)
             if self.runs:
                 runs = np.asarray(self.use)[cue] == self.USE["run"]
@@ -206,13 +239,16 @@ class WordFinder:
     def breaks(self, utterances: Sequence[Utterance]) -> List[List[bool]]:
         """For each utterance, whether a word ends after each sound but the last. Learns nothing."""
         out: List[List[bool]] = []
+        rng = np.random.default_rng(self.seed)
         for b in range(0, len(utterances), 50):
             batch = utterances[b:b + 50]
             places = []
-            for s in batch:
-                for i in range(1, len(s)):
-                    longest = self._runs_at(s, i, learning=False)[0] if self.runs else []
-                    places.append((longest + (self._expectation_at(s, i, learning=False) if self.expectation else []), []))
+            for u in batch:
+                heard = self._hear(u, rng)
+                for i in range(1, len(u)):
+                    longest = [self._runs_at(s, i, learning=False)[0] if self.runs else [] for s in heard]
+                    expected = [self._expectation_at(s, i, learning=False) if self.expectation else [] for s in heard]
+                    places.append(self._place(longest, expected, []))
             won = iter(self._race(places)[0])
             out += [[bool(next(won)) for _ in range(1, len(s))] for s in batch]
         return out
