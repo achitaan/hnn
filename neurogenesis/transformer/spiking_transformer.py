@@ -57,7 +57,7 @@ from neurogenesis.transformer.episodes import (
     ReasoningEpisode,
     TOKEN_TO_ID,
     VOCAB,
-    decode_tokens,
+    join_tokens,
     parse_prompt,
     tokenize_text,
 )
@@ -75,10 +75,10 @@ def _clip01(x: float) -> float:
 
 
 MAX_WM_SLOTS = 4
-N_NOUN_SLOTS = 36
 N_ATTRS = len(ATTRIBUTE_WORDS)  # 28
 N_VOCAB = len(VOCAB)            # 132
 N_GEN_STEPS = 14
+N_PLANS = 6           # kinds of sentence it learns to say first: one per act, and a warning
 N_HEARD_WORDS = 192  # different words a brain with learned attention can tell apart
 
 HEAD_NAMES: Tuple[str, ...] = ("visual", "tactile", "taste", "acoustic", "position", "action")
@@ -162,6 +162,7 @@ _OPPONENT_PAIRS: Tuple[Tuple[int, int], ...] = (
 
 _ATTR_TO_IDX: Dict[str, int] = {w: i for i, w in enumerate(ATTRIBUTE_WORDS)}
 _ATTR_SET = frozenset(ATTRIBUTE_WORDS)
+_FREE_WORDS = ("<NEW_", "<FREE_")
 QUESTION = "i do not know this . what is it ?"
 _NAMING_WORDS = frozenset({"is", "called", "a", "an", "the"})
 _DESCRIBING_WORDS: Dict[str, str] = {
@@ -502,11 +503,58 @@ class SpikingCorticalTransformer:
         self._novelty: Optional[Explorer] = None
         self._asked_about: Optional[WorkingMemorySlotState] = None
 
+        # Sizes that grow with what the brain learns to say and hear (see `grow`)
+        self.n_nouns = self.sensory_brain.N_NOUN_SLOTS
+        self.n_vocab = N_VOCAB
+        self.n_heard = N_HEARD_WORDS
+        self.n_plans = N_PLANS
+        self.growths: List[Dict[str, int]] = [self._sizes()]
+
         # Build the multi-column Spiking Transformer cortex
         self.cortex = EventDrivenSpikingNetwork(seed=seed + 500)
         self._build_transformer_cortex()
         if self.sensory_first_grounded and len(self.sensory_brain.noun_word_to_slot) >= 4:
             self._calibrate_sensory_gain()
+
+    def _sizes(self) -> Dict[str, int]:
+        return {"n_nouns": self.n_nouns, "n_vocab": self.n_vocab, "n_heard": self.n_heard, "n_plans": self.n_plans}
+
+    def grow(self, **sizes: int) -> None:
+        """
+        Grow the cortex to at least these sizes (`n_nouns`, `n_vocab`, `n_heard`, `n_plans`).
+        Everything already learned stays exactly as it was.
+        """
+        wanted = {k: max(v, sizes.get(k, 0)) for k, v in self._sizes().items()}
+        if wanted == self._sizes():
+            return
+        for k in range(self.n_vocab, wanted["n_vocab"]):
+            word = f"<FREE_{k}>"   # takes a word when one is learned (see `add_spoken_word`)
+            self.vocab.append(word)
+            self.tok2id[word], self.id2tok[k] = k, word
+        for name, value in wanted.items():
+            setattr(self, name, value)
+        old, self.cortex = self.cortex, EventDrivenSpikingNetwork(seed=self.seed + 500)
+        self._build_transformer_cortex()
+        self.cortex.inherit(old)
+        self.growths.append(wanted)
+
+    def add_spoken_word(self, word: str) -> int:
+        """The neuron that says `word`; a free one if the word is new to speech."""
+        if word not in self.tok2id:
+            if not any(t.startswith(_FREE_WORDS) for t in self.vocab):
+                self.grow(n_vocab=self.n_vocab + 24)
+            tid = next(i for i, t in enumerate(self.vocab) if t.startswith(_FREE_WORDS))
+            del self.tok2id[self.vocab[tid]]
+            self.vocab[tid], self.tok2id[word], self.id2tok[tid] = word, tid, word
+        return self.tok2id[word]
+
+    def _notice_word(self, word: str) -> int:
+        """The neuron that hears `word`; a free one if it was never heard before."""
+        if word not in self.heard_words:
+            if len(self.heard_words) >= self.n_heard:
+                self.grow(n_heard=self.n_heard + 96)
+            self.heard_words[word] = len(self.heard_words)
+        return self.heard_words[word]
 
     # Learning what words mean. Synapses onto a meaning settle where strengthening balances
     # weakening, so a word only gets a meaning that fits nearly every time it is used.
@@ -618,9 +666,7 @@ class SpikingCorticalTransformer:
         words = tokenize_text(lesson.question)
         learning = [i for i, w in enumerate(words) if w.isalnum() and w not in settled]
         for i in learning:
-            if words[i] not in self.heard_words and len(self.heard_words) < N_HEARD_WORDS:
-                self.heard_words[words[i]] = len(self.heard_words)
-        learning = [i for i in learning if words[i] in self.heard_words]
+            self._notice_word(words[i])
 
         # What the sentence means to the brain so far. Where that already leads to the right
         # object there is little left to learn from it.
@@ -887,12 +933,13 @@ class SpikingCorticalTransformer:
 
     def _build_transformer_cortex(self) -> None:
         net = self.cortex
+        n_nouns, n_vocab, n_plans = self.n_nouns, self.n_vocab, self.n_plans
 
         # ---- 1. Working-Memory Context Hypercolumns (4 slots) ----
         for s in range(MAX_WM_SLOTS):
             net.add_population(f"WM_KEY_{s}", f"WM_SLOT_{s}", N_ATTRS, is_input=True, tau_m=12.0, tau_ref=2.0, theta_base=1.0, theta_adapt_inc=0.05, heterogeneity=0.0)
             net.add_population(f"TIME_CELL_{s}", f"WM_SLOT_{s}", 4, is_input=True, tau_m=12.0, tau_ref=2.0, theta_base=1.0, theta_adapt_inc=0.05, heterogeneity=0.0)
-            net.add_population(f"WM_VAL_NOUN_{s}", f"WM_SLOT_{s}", N_NOUN_SLOTS, is_input=True, tau_m=12.0, tau_ref=2.0, theta_base=1.0, theta_adapt_inc=0.05, heterogeneity=0.0)
+            net.add_population(f"WM_VAL_NOUN_{s}", f"WM_SLOT_{s}", n_nouns, is_input=True, tau_m=12.0, tau_ref=2.0, theta_base=1.0, theta_adapt_inc=0.05, heterogeneity=0.0)
             net.add_population(f"WM_VAL_ATTR_{s}", f"WM_SLOT_{s}", N_ATTRS, is_input=True, tau_m=12.0, tau_ref=2.0, theta_base=1.0, theta_adapt_inc=0.05, heterogeneity=0.0)
 
         # ---- 2. 6 Multi-Head Query Input Columns ----
@@ -929,7 +976,7 @@ class SpikingCorticalTransformer:
         # ---- 4. Layer 1->2: Attention-Gated Value Readout -> Residual Stream ----
         for s in range(MAX_WM_SLOTS):
             net.add_population(
-                f"VAL_GATE_NOUN_{s}", "VALUE_ROUTER", N_NOUN_SLOTS,
+                f"VAL_GATE_NOUN_{s}", "VALUE_ROUTER", n_nouns,
                 tau_m=9.5, tau_theta=18.0, tau_ref=2.5, theta_base=1.42, theta_adapt_inc=0.15, heterogeneity=0.01,
             )
             net.add_population(
@@ -938,7 +985,7 @@ class SpikingCorticalTransformer:
             )
 
         net.add_population(
-            "RESIDUAL_NOUN", "RESIDUAL", N_NOUN_SLOTS,
+            "RESIDUAL_NOUN", "RESIDUAL", n_nouns,
             tau_m=14.0, tau_theta=20.0, tau_ref=2.5, theta_base=0.95, theta_adapt_inc=0.16, heterogeneity=0.01,
         )
         net.add_population(
@@ -969,16 +1016,16 @@ class SpikingCorticalTransformer:
         )
 
         # ---- 6. Layer 3: Autoregressive Causal Language Generator (LM_HEAD + 84-Neuron Hidden Plan FFN) ----
-        net.add_population("GEN_PREV_TOK", "LM_GEN", N_VOCAB, is_input=True, tau_m=12.0, tau_ref=2.0, theta_base=1.0, heterogeneity=0.0)
+        net.add_population("GEN_PREV_TOK", "LM_GEN", n_vocab, is_input=True, tau_m=12.0, tau_ref=2.0, theta_base=1.0, heterogeneity=0.0)
         net.add_population("GEN_STEP_TIME", "LM_GEN", N_GEN_STEPS, is_input=True, tau_m=12.0, tau_ref=2.0, theta_base=1.0, heterogeneity=0.0)
-        net.add_population("GEN_PLAN_CTX", "LM_GEN", 6, is_input=True, tau_m=12.0, tau_ref=2.0, theta_base=1.0, heterogeneity=0.0)
-        net.add_population("GEN_ENTITY_BRIDGE", "LM_GEN", N_NOUN_SLOTS, is_input=True, tau_m=12.0, tau_ref=2.0, theta_base=1.0, heterogeneity=0.0)
+        net.add_population("GEN_PLAN_CTX", "LM_GEN", n_plans, is_input=True, tau_m=12.0, tau_ref=2.0, theta_base=1.0, heterogeneity=0.0)
+        net.add_population("GEN_ENTITY_BRIDGE", "LM_GEN", n_nouns, is_input=True, tau_m=12.0, tau_ref=2.0, theta_base=1.0, heterogeneity=0.0)
         net.add_population("GEN_ATTR1_BRIDGE", "LM_GEN", N_ATTRS, is_input=True, tau_m=12.0, tau_ref=2.0, theta_base=1.0, heterogeneity=0.0)
         net.add_population("GEN_ATTR2_BRIDGE", "LM_GEN", N_ATTRS, is_input=True, tau_m=12.0, tau_ref=2.0, theta_base=1.0, heterogeneity=0.0)
 
         # Hidden Layer-3 Syntactic Plan Column: 6 plans x 14 steps = 84 NMDA coincidence pyramidal neurons
         net.add_population(
-            "LM_PLAN_HID", "LM_GEN", 6 * N_GEN_STEPS,
+            "LM_PLAN_HID", "LM_GEN", n_plans * N_GEN_STEPS,
             tau_m=10.0, tau_theta=18.0, tau_ref=2.0, theta_base=1.42, theta_adapt_inc=0.18, heterogeneity=0.005,
         )
         # Biophysical Cortical Slot-Routing Control: [0: SYNTAX_MODE, 1: ENTITY_SLOT, 2: ATTR1_SLOT, 3: ATTR2_SLOT]
@@ -992,7 +1039,7 @@ class SpikingCorticalTransformer:
         )
         # Dendritic NMDA Content Gate Columns (strictly subthreshold without LM_ROUTE_CTRL coincidence!)
         net.add_population(
-            "ENT_GATE", "LM_GEN", N_NOUN_SLOTS,
+            "ENT_GATE", "LM_GEN", n_nouns,
             tau_m=10.0, tau_theta=18.0, tau_ref=3.0, theta_base=1.38, theta_adapt_inc=0.35, heterogeneity=0.003,
         )
         net.add_population(
@@ -1004,7 +1051,7 @@ class SpikingCorticalTransformer:
             tau_m=10.0, tau_theta=18.0, tau_ref=3.0, theta_base=1.38, theta_adapt_inc=0.35, heterogeneity=0.003,
         )
         net.add_population(
-            "LM_OUT", "LM_GEN", N_VOCAB,
+            "LM_OUT", "LM_GEN", n_vocab,
             tau_m=14.0, tau_theta=18.0, tau_ref=2.5, theta_base=1.38, theta_adapt_inc=0.25, heterogeneity=0.003,
         )
         net.add_population(
@@ -1097,9 +1144,9 @@ class SpikingCorticalTransformer:
         net.add_projection("OPP_INH->THOUGHT", "THOUGHT_OPP_INH", "THOUGHT_FFN", weights_matrix=w_opp2ffn, w_min=-4.0, w_max=0.0, delay_range=(0.06, 0.12))
 
         # 5. Layer 3: Hidden Syntactic Plan FFN + Biophysical Spiking Slot-Routing Circuit
-        w_pl = np.zeros((6, 6 * N_GEN_STEPS), dtype=np.float32)
-        w_st = np.zeros((N_GEN_STEPS, 6 * N_GEN_STEPS), dtype=np.float32)
-        for p_i in range(6):
+        w_pl = np.zeros((n_plans, n_plans * N_GEN_STEPS), dtype=np.float32)
+        w_st = np.zeros((N_GEN_STEPS, n_plans * N_GEN_STEPS), dtype=np.float32)
+        for p_i in range(n_plans):
             for s_k in range(N_GEN_STEPS):
                 hid = p_i * N_GEN_STEPS + s_k
                 w_pl[p_i, hid] = 0.86
@@ -1114,7 +1161,7 @@ class SpikingCorticalTransformer:
         net.add_projection("ROUTE_INH->ROUTE", "LM_ROUTE_INH", "LM_ROUTE_CTRL", connectivity=1.0, w_init_range=(-1.80, -1.80), w_min=-2.5, w_max=0.0, delay_range=(0.06, 0.10))
 
         # SYNTAX_MODE (neuron 0) dendritic facilitation onto LM_OUT (LM_HID + GEN_PREV <= 1.20 < 1.38 alone; +0.78 >= 1.38!)
-        w_rsyn = np.zeros((4, N_VOCAB), dtype=np.float32)
+        w_rsyn = np.zeros((4, n_vocab), dtype=np.float32)
         w_rsyn[0, :] = 0.78
         net.add_projection("ROUTE_SYN->LM_OUT", "LM_ROUTE_CTRL", "LM_OUT", weights_matrix=w_rsyn, w_min=0.0, w_max=1.0, delay_range=(0.85, 1.00))
 
@@ -1124,7 +1171,7 @@ class SpikingCorticalTransformer:
 
         # NMDA Dendritic Content Gates: Bridge (0.85) + LM_ROUTE_CTRL[slot] (0.85) >= 1.38
         net.add_projection("GEN_ENT->ENT_GATE", "GEN_ENTITY_BRIDGE", "ENT_GATE", one_to_one=True, w_init_range=(0.85, 0.85), w_min=0.0, w_max=1.2, delay_range=(0.90, 1.05))
-        w_rent = np.zeros((4, N_NOUN_SLOTS), dtype=np.float32)
+        w_rent = np.zeros((4, n_nouns), dtype=np.float32)
         w_rent[1, :] = 0.85
         net.add_projection("ROUTE->ENT_GATE", "LM_ROUTE_CTRL", "ENT_GATE", weights_matrix=w_rent, w_min=0.0, w_max=1.2, delay_range=(0.50, 0.65))
 
@@ -1139,15 +1186,15 @@ class SpikingCorticalTransformer:
         net.add_projection("ROUTE->A2_GATE", "LM_ROUTE_CTRL", "A2_GATE", weights_matrix=w_ra2, w_min=0.0, w_max=1.2, delay_range=(0.50, 0.65))
 
         # Gated Entity & Attribute Arcuate-Fasciculus Bridges -> LM_OUT
-        w_ent = np.zeros((N_NOUN_SLOTS, N_VOCAB), dtype=np.float32)
-        for slot in range(N_NOUN_SLOTS):
+        w_ent = np.zeros((n_nouns, n_vocab), dtype=np.float32)
+        for slot in range(n_nouns):
             w_name = self.sensory_brain.noun_slot_to_word[slot] if slot < len(self.sensory_brain.noun_slot_to_word) else None
             tok_name = w_name if (w_name and w_name in self.tok2id) else f"<NEW_{max(0, min(5, slot - 30))}>"
-            if tok_name in self.tok2id:
-                w_ent[slot, self.tok2id[tok_name]] = 0.15
+            # A placeholder may have become a word since; the synapse moves when the slot gets its name
+            w_ent[slot, self.tok2id.get(tok_name, TOKEN_TO_ID.get(tok_name, 0))] = 0.15
         net.add_projection("ENT_GATE->LM_OUT", "ENT_GATE", "LM_OUT", weights_matrix=w_ent, w_min=0.0, w_max=1.78, delay_range=(0.85, 1.05))
 
-        w_a = np.zeros((N_ATTRS, N_VOCAB), dtype=np.float32)
+        w_a = np.zeros((N_ATTRS, n_vocab), dtype=np.float32)
         for i, a_word in enumerate(ATTRIBUTE_WORDS):
             w_a[i, self.tok2id[a_word]] = 0.15
         net.add_projection("A1_GATE->LM_OUT", "A1_GATE", "LM_OUT", weights_matrix=w_a, w_min=0.0, w_max=1.78, delay_range=(0.85, 1.05))
@@ -1263,7 +1310,7 @@ class SpikingCorticalTransformer:
 
         # ---- 8. Learned word meanings: any heard word can come to evoke any meaning ----
         if self.learned_attention:
-            net.add_population("HEARD_WORD", "WORD_MEANING", N_HEARD_WORDS, is_input=True, tau_m=12.0, tau_ref=2.0, theta_base=1.0, theta_adapt_inc=0.05, heterogeneity=0.0)
+            net.add_population("HEARD_WORD", "WORD_MEANING", self.n_heard, is_input=True, tau_m=12.0, tau_ref=2.0, theta_base=1.0, theta_adapt_inc=0.05, heterogeneity=0.0)
             net.add_population("MEANING", "WORD_MEANING", len(MEANINGS), tau_m=20.0, tau_theta=20.0, tau_ref=3.0, theta_base=self.WORD_THETA, theta_adapt_inc=0.2, heterogeneity=0.005)
             net.add_population("MEANING_INH", "WORD_MEANING", 4, is_inhibitory=True, tau_m=10.0, tau_theta=10.0, tau_ref=1.0, theta_base=0.72, theta_adapt_inc=0.02, heterogeneity=0.005)
             net.add_projection("HEARD_WORD->MEANING", "HEARD_WORD", "MEANING", connectivity=1.0, w_init_range=(0.10, 0.20), w_min=0.0, w_max=1.0, delay_range=(1.0, 1.25))
@@ -1275,7 +1322,7 @@ class SpikingCorticalTransformer:
         # repeated action volleys alone stay below 1.30. Its outgoing synapses start near zero, so an
         # object/action pair that was never described stays silent and speech falls back to the senses.
         net.add_population(
-            "TOLD_CONJ", "TOLD_MEM", N_NOUN_SLOTS * len(ACTION_MODES),
+            "TOLD_CONJ", "TOLD_MEM", n_nouns * len(ACTION_MODES),
             tau_m=6.0, tau_theta=18.0, tau_ref=3.0, theta_base=1.30, theta_adapt_inc=0.30, heterogeneity=0.005,
         )
         for role in (1, 2):
@@ -1283,9 +1330,9 @@ class SpikingCorticalTransformer:
                 f"TOLD_ATTR{role}", "TOLD_MEM", N_ATTRS,
                 tau_m=10.0, tau_theta=18.0, tau_ref=3.0, theta_base=0.80, theta_adapt_inc=0.30, heterogeneity=0.005,
             )
-        w_noun = np.zeros((N_NOUN_SLOTS, N_NOUN_SLOTS * len(ACTION_MODES)), dtype=np.float32)
-        w_act = np.zeros((len(ACTION_MODES), N_NOUN_SLOTS * len(ACTION_MODES)), dtype=np.float32)
-        for slot in range(N_NOUN_SLOTS):
+        w_noun = np.zeros((n_nouns, n_nouns * len(ACTION_MODES)), dtype=np.float32)
+        w_act = np.zeros((len(ACTION_MODES), n_nouns * len(ACTION_MODES)), dtype=np.float32)
+        for slot in range(n_nouns):
             for a_i in range(len(ACTION_MODES)):
                 cell = slot * len(ACTION_MODES) + a_i
                 w_noun[slot, cell] = 0.95
@@ -1733,6 +1780,35 @@ class SpikingCorticalTransformer:
         val_idx = 1 if ("hazard" in episode.expected_attrs) else 0
         plan_idx = 5 if (episode.action_mode == "safety_check" and val_idx == 1) else act_idx
 
+        single_attr_train = (len(episode.expected_attrs) == 1) and not (
+            episode.action_mode == "safety_check" and val_idx == 1
+        )
+        spoken = [w for w in episode.expected_attrs[:2] if not (w == "hazard" and episode.action_mode == "safety_check")]
+        lm_spikes, lm_ties = self._learn_sentence(
+            target_toks, plan_idx, episode.target_noun, target_noun_slot, (a1_idx, a2_idx),
+            routes={w: 2 + episode.expected_attrs.index(w) for w in spoken}, lr=lr,
+            skip_after=episode.expected_attrs[0] if single_attr_train else None,
+        )
+        total_lm_spikes = sim_act.total_spikes + told.total_spikes + lm_spikes
+        total_sim_ties = sim_act.simultaneous_count + told.simultaneous_count + lm_ties
+
+        self.pretrain_episodes_seen += 1
+        return {
+            "total_spikes": total_lm_spikes,
+            "simultaneous_count": total_sim_ties,
+            "parsed_entities": parsed.scene_entities,
+        }
+
+    def _learn_sentence(
+        self, target_toks: Sequence[str], plan_idx: int, noun: str, noun_slot: int, qualities: Tuple[int, int],
+        routes: Dict[str, int], lr: float, skip_after: Optional[str] = None, own_plan_only: bool = False,
+    ) -> Tuple[int, int]:
+        """
+        Hear a sentence while meaning the same thing, word by word (local causal STDP). `routes` says
+        which spoken words come from the first (2) or second (3) quality in mind. With `own_plan_only`,
+        only the synapses of this kind of sentence change, so no other kind can be disturbed.
+        """
+        net = self.cortex
         p_prev = net.populations["GEN_PREV_TOK"].start_idx
         p_step = net.populations["GEN_STEP_TIME"].start_idx
         p_plan = net.populations["GEN_PLAN_CTX"].start_idx
@@ -1756,37 +1832,18 @@ class SpikingCorticalTransformer:
             return self.tok2id.get(tok_str, noun_cls_id)
 
         prev_tok_str = "<BOS>"
-        total_lm_spikes = sim_act.total_spikes + told.total_spikes
-        total_sim_ties = sim_act.simultaneous_count + told.simultaneous_count
-        single_attr_train = (len(episode.expected_attrs) == 1) and not (
-            episode.action_mode == "safety_check" and val_idx == 1
-        )
+        spikes = ties = 0
         train_step_offset = 0
 
         for step_k, tok in enumerate(target_toks[:N_GEN_STEPS]):
             if tok not in self.tok2id:
                 continue
-            if single_attr_train and train_step_offset == 0 and prev_tok_str == episode.expected_attrs[0]:
+            if skip_after is not None and train_step_offset == 0 and prev_tok_str == skip_after:
                 train_step_offset = 2
             eff_step = min(N_GEN_STEPS - 1, step_k + train_step_offset)
             tok_id = self.tok2id[tok]
             prev_id = _prev_ctx_id(prev_tok_str)
-            is_noun_tok = tok == episode.target_noun
-            is_a1_tok = (
-                len(episode.expected_attrs) >= 1
-                and tok == episode.expected_attrs[0]
-                and not (episode.action_mode == "safety_check" and tok == "hazard")
-            )
-            is_a2_tok = len(episode.expected_attrs) >= 2 and tok == episode.expected_attrs[1] and not is_a1_tok
-
-            if is_noun_tok:
-                route_idx = 1
-            elif is_a1_tok:
-                route_idx = 2
-            elif is_a2_tok:
-                route_idx = 3
-            else:
-                route_idx = 0
+            route_idx = 1 if tok == noun else routes.get(tok, 0)
 
             g_lr_step: Dict[str, float] = {
                 "LM_HID->ROUTE": lr * 1.25,
@@ -1802,15 +1859,18 @@ class SpikingCorticalTransformer:
                 g_lr_step["LM_HID->LM_OUT"] = lr * 1.15
                 g_lr_step["GEN_PREV->LM_OUT"] = lr * 0.65
 
+            if own_plan_only:
+                g_lr_step = {k: v for k, v in g_lr_step.items() if k.startswith("LM_HID")}
+
             # Feed ALL context + bridge inputs continuously (identical to inference!) + teacher spikes
             st: List[float] = [1.00, 1.08, 1.05, 2.40, 2.43, 2.46, 3.00, 5.20]
             sn: List[int] = [
                 p_plan + plan_idx,
                 p_step + eff_step,
                 p_prev + prev_id,
-                p_ent + target_noun_slot,
-                p_a1 + a1_idx,
-                p_a2 + a2_idx,
+                p_ent + noun_slot,
+                p_a1 + qualities[0],
+                p_a2 + qualities[1],
                 p_route + route_idx,
                 p_lm + tok_id,
             ]
@@ -1836,17 +1896,13 @@ class SpikingCorticalTransformer:
             if route_idx == 0:
                 cov_ltd["LM_HID->LM_OUT"] = lr * 0.025
                 cov_ltd["GEN_PREV->LM_OUT"] = lr * 0.008
-            net.apply_calcium_covariance_ltd(cov_ltd)
-            total_lm_spikes += sim_step.total_spikes
-            total_sim_ties += sim_step.simultaneous_count
+            if not own_plan_only:
+                net.apply_calcium_covariance_ltd(cov_ltd)
+            spikes += sim_step.total_spikes
+            ties += sim_step.simultaneous_count
             prev_tok_str = tok
 
-        self.pretrain_episodes_seen += 1
-        return {
-            "total_spikes": total_lm_spikes,
-            "simultaneous_count": total_sim_ties,
-            "parsed_entities": parsed.scene_entities,
-        }
+        return spikes, ties
 
     def hear_description(self, word: str, sentence: str, lr: float = 0.18) -> Dict[str, Any]:
         """
@@ -2080,6 +2136,20 @@ class SpikingCorticalTransformer:
             "ready_for_zero_shot_reasoning": True,
         }
 
+    def learn_from_description(self, word: str, qualities: Sequence[str]) -> Dict[str, Any]:
+        """
+        Learn about a thing that was only talked about, such as "a blick is cold and hard". The
+        described qualities bring sensations to mind, and the word is linked to those.
+        """
+        known = [q for q in qualities if q in _ATTR_SET]
+        if not known:
+            raise ValueError(f"no known quality in {list(qualities)}")
+        imagined = self.sensory_brain.perceive(words=known)
+        return self.teach_concept_online(
+            word, attributes=known, n_exposures=6,
+            image=imagined.imagined_image, touch=imagined.imagined_touch, taste=imagined.imagined_taste, sound=imagined.imagined_sound,
+        )
+
     def _can_say(self, key: str, slot: int) -> bool:
         """Whether the neuron that names this object leads to its word, and not to a placeholder."""
         link = self.cortex.groups["ENT_GATE->LM_OUT"].slice
@@ -2090,34 +2160,23 @@ class SpikingCorticalTransformer:
     def _learn_to_say(self, key: str) -> None:
         """Link a named object to a spoken word, taking a spare one if the name is new to speech."""
         slot = int(self.sensory_brain.noun_word_to_slot[key])
-
-        if key not in self.tok2id:
-            for k in range(6):
-                placeholder = f"<NEW_{k}>"
-                if placeholder in self.tok2id:
-                    tid = self.tok2id.pop(placeholder)
-                    self.tok2id[key] = tid
-                    self.id2tok[tid] = key
-                    self.vocab[tid] = key
-                    break
-
-        if key in self.tok2id:
-            tid = self.tok2id[key]
-            ent_grp = self.cortex.groups["ENT_GATE->LM_OUT"]
-            sl = ent_grp.slice
-            pre_pop = self.cortex.populations["ENT_GATE"]
-            post_pop = self.cortex.populations["LM_OUT"]
-            target_pre = pre_pop.start_idx + slot
-            target_post = post_pop.start_idx + tid
-            syn_pre = self.cortex.syn_pre[sl]
-            ent_w = self.cortex.syn_weight[sl]
-            mean_w = float(np.mean(ent_w[ent_w > 0.4])) if np.any(ent_w > 0.4) else 1.55
-            idx_match = np.where(syn_pre == target_pre)[0]
-            if len(idx_match) > 0:
-                global_syn = ent_grp.start_syn + int(idx_match[0])
-                self.cortex.syn_post[global_syn] = target_post
-                self.cortex.syn_weight[global_syn] = min(ent_grp.w_max, max(1.55, mean_w))
-                self._rebuild_cortex_csr()
+        self.grow(n_nouns=self.sensory_brain.N_NOUN_SLOTS)
+        tid = self.add_spoken_word(key)
+        ent_grp = self.cortex.groups["ENT_GATE->LM_OUT"]
+        sl = ent_grp.slice
+        pre_pop = self.cortex.populations["ENT_GATE"]
+        post_pop = self.cortex.populations["LM_OUT"]
+        target_pre = pre_pop.start_idx + slot
+        target_post = post_pop.start_idx + tid
+        syn_pre = self.cortex.syn_pre[sl]
+        ent_w = self.cortex.syn_weight[sl]
+        mean_w = float(np.mean(ent_w[ent_w > 0.4])) if np.any(ent_w > 0.4) else 1.55
+        idx_match = np.where(syn_pre == target_pre)[0]
+        if len(idx_match) > 0:
+            global_syn = ent_grp.start_syn + int(idx_match[0])
+            self.cortex.syn_post[global_syn] = target_post
+            self.cortex.syn_weight[global_syn] = min(ent_grp.w_max, max(1.55, mean_w))
+            self._rebuild_cortex_csr()
 
     def hear_answer(self, answer: str, n_exposures: int = 6) -> Dict[str, Any]:
         """
@@ -2134,8 +2193,6 @@ class SpikingCorticalTransformer:
         name = next((w for w in first[start:] if w not in _NAMING_WORDS), None)
         if name is None or name in _ATTR_SET or name == "not":
             raise ValueError(f"no name in {answer!r}; say for example 'it is a soup .'")
-        if name not in self.tok2id and not any(t.startswith("<NEW_") for t in self.tok2id):
-            raise ValueError(f"no room left to learn to say {name!r}")
         described = [" ".join(s) for s in sentences if any(w in _DESCRIBING_WORDS for w in s)]
         views = [
             SensorySample(concept=name, words=(name,), **{s: t.get(s) for s in _SENSES}) for t in slot.takes
@@ -2298,6 +2355,167 @@ class SpikingCorticalTransformer:
             turn_index=1,
             max_gen_tokens=max_gen_tokens,
         )
+
+    def _speak(
+        self, plan_idx: int, noun_slot: int, a1_i: int, a2_i: int, max_gen_tokens: int = 13, skip_after: Optional[str] = None,
+    ) -> Tuple[List[str], List[Dict[str, Any]], Tuple[int, int, int], np.ndarray]:
+        """
+        Say a kind of sentence about an object and up to two qualities, one word at a time. Returns the
+        words, a log of each step, (spikes, synaptic operations, ties) and which neurons fired.
+        """
+        net = self.cortex
+        p_prev = net.populations["GEN_PREV_TOK"].start_idx
+        p_step = net.populations["GEN_STEP_TIME"].start_idx
+        p_plan = net.populations["GEN_PLAN_CTX"].start_idx
+        p_ent = net.populations["GEN_ENTITY_BRIDGE"].start_idx
+        p_a1 = net.populations["GEN_ATTR1_BRIDGE"].start_idx
+        p_a2 = net.populations["GEN_ATTR2_BRIDGE"].start_idx
+        lm_pop = net.populations["LM_OUT"]
+
+        g_tx_gen_arr = self._g_tx_gen_arr
+        route_pop = net.populations["LM_ROUTE_CTRL"]
+        route_names = ("SYNTAX_MODE", "ENTITY_SLOT", "ATTR1_SLOT", "ATTR2_SLOT")
+
+        known_nouns_set = set(self.sensory_brain.noun_word_to_slot.keys()) | set(CONCEPT_SPECS.keys())
+        attr_set = _ATTR_SET
+        noun_cls_id = self.tok2id["<UNK>"]
+        attr_cls_id = self.tok2id["<PAD>"]
+        eos_id = self.tok2id["<EOS>"]
+
+        def _prev_ctx_id(tok_str: str) -> int:
+            if tok_str in known_nouns_set:
+                return noun_cls_id
+            if tok_str in attr_set:
+                return attr_cls_id
+            return self.tok2id.get(tok_str, noun_cls_id)
+
+        gt_arr = self._gen_ext_t
+        gc_arr = self._gen_ext_c
+        gn_arr = self._gen_ext_n
+        gn_arr[0] = p_plan + plan_idx
+        gn_arr[3] = p_ent + noun_slot
+        gn_arr[4] = p_a1 + a1_i
+        gn_arr[5] = p_a2 + a2_i
+
+        prev_tok_str = "<BOS>"
+        gen_toks: List[str] = []
+        gen_step_logs: List[Dict[str, Any]] = []
+        spikes = sops = ties = 0
+        active = np.zeros(net.n_neurons, dtype=bool)
+        step_offset = 0
+
+        for step_k in range(min(max_gen_tokens, N_GEN_STEPS)):
+            if skip_after is not None and step_offset == 0 and prev_tok_str == skip_after:
+                step_offset = 2
+            eff_step = min(N_GEN_STEPS - 1, step_k + step_offset)
+            prev_id = _prev_ctx_id(prev_tok_str)
+
+            # Feed ALL context & content-bridge signals continuously every step;
+            # the learned spiking LM_ROUTE_CTRL + ENT/A1/A2_GATE NMDA circuit decides!
+            gn_arr[1] = p_step + eff_step
+            gn_arr[2] = p_prev + prev_id
+
+            sim_g = net.run(
+                ext_times=gt_arr,
+                ext_neurons=gn_arr,
+                ext_currents=gc_arr,
+                t_max=10.0,
+                enable_learning=False,
+                group_tx_gain=g_tx_gen_arr,
+                backend=self.backend,
+                reuse_edge_cache=(step_k > 0),
+            )
+            spikes += sim_g.total_spikes
+            sops += sim_g.synaptic_ops
+            ties += sim_g.simultaneous_count
+            active |= (sim_g.spike_counts > 0)
+
+            r_cnt = sim_g.spike_counts[route_pop.slice]
+            route_mode = route_names[int(np.argmax(r_cnt))] if int(r_cnt.sum()) > 0 else "NONE"
+
+            lm_cnt = sim_g.spike_counts[lm_pop.slice]
+            lm_fst = sim_g.first_spike_times[lm_pop.slice]
+            nz_lm = np.nonzero(lm_cnt > 0)[0]
+            if nz_lm.size > 0:
+                if nz_lm.size == 1:
+                    next_id = int(nz_lm[0])
+                else:
+                    c_nz = lm_cnt[nz_lm]
+                    f_nz = lm_fst[nz_lm]
+                    sc_nz = c_nz * (1.0 + 0.8 * np.exp(-np.maximum(0.0, f_nz) / 8.0))
+                    next_id = int(nz_lm[int(np.argmax(sc_nz))])
+                win_t = float(lm_fst[next_id])
+            else:
+                next_id = eos_id
+                win_t = -1.0
+
+            next_tok = self.id2tok.get(next_id, "<EOS>")
+            gen_step_logs.append(
+                {
+                    "step": step_k,
+                    "token": next_tok,
+                    "route_mode": route_mode,
+                    "spike_time_ms": round(win_t, 3),
+                    "step_spikes": int(sim_g.total_spikes),
+                    "simultaneous": int(sim_g.simultaneous_count),
+                }
+            )
+            if next_tok == "<EOS>":
+                break
+            gen_toks.append(next_tok)
+            prev_tok_str = next_tok
+
+        return gen_toks, gen_step_logs, (spikes, sops, ties), active
+
+    # -----------------------------------------------------------------------
+    # Learning further kinds of sentence and the meaning of single words
+    # -----------------------------------------------------------------------
+    def learn_reply(self, sentence: str, plan_idx: int, exposures: int = 16, lr: float = 0.18) -> None:
+        """
+        Learn to say another kind of sentence, such as "yes , the {n} is {q} .", from hearing it
+        about different objects. Only synapses of this kind of sentence change.
+        """
+        words = sentence.split()
+        self.grow(n_plans=plan_idx + 1)
+        for w in words:
+            if w not in ("{n}", "{q}"):
+                self.add_spoken_word(w)
+        nouns = list(self.sensory_brain.noun_word_to_slot.items())
+        for i in range(exposures):
+            noun, slot = nouns[i % len(nouns)]
+            a = i % N_ATTRS
+            tokens = [{"{n}": noun, "{q}": ATTRIBUTE_WORDS[a]}.get(w, w) for w in words] + ["<EOS>"]
+            _, ties = self._learn_sentence(
+                tokens, plan_idx, noun, slot, (a, a), {ATTRIBUTE_WORDS[a]: 2}, lr, own_plan_only=True
+            )
+            if ties:
+                raise AssertionError("simultaneous spikes while learning to reply")
+
+    def learn_meaning(self, word: str, meaning: str) -> None:
+        """
+        Being told what a word means. The meaning fires just after the word and all others just
+        before it, until the word alone evokes it. It replaces what the word meant before.
+        """
+        if not self.learned_attention:
+            raise ValueError("this brain's attention is wired by hand; build it with learned_attention=True")
+        cell = self._notice_word(word)
+        net = self.cortex
+        word0, meaning0 = net.populations["HEARD_WORD"].start_idx, net.populations["MEANING"].start_idx
+        target = _MEANING_IDX[meaning]
+        others = [m for m in range(len(MEANINGS)) if m != target]
+        for _ in range(12):
+            if self.hear([word]) == [(word, meaning)]:
+                return
+            sim = net.run(
+                ext_times=np.array([1.0 + 0.01 * m for m in others] + [3.0, 6.0]),
+                ext_neurons=np.array([meaning0 + m for m in others] + [word0 + cell, meaning0 + target], dtype=np.int32),
+                ext_currents=np.array([12.0] * len(others) + [1.85, 12.0], dtype=np.float32),
+                t_max=self.WORD_GAP_MS, enable_learning=True, group_lr=self._word_lr_arr * np.float32(0.4),
+                group_tx_gain=self._g_tx_silent_arr, a_plus=1.0, a_minus=1.0, ltd_inactive=0.0, backend=self.backend,
+            )
+            if sim.simultaneous_count:
+                raise AssertionError("simultaneous spikes while learning a word")
+        raise RuntimeError(f"{word!r} could not be linked to {meaning!r}")
 
     def _think_and_generate_with_slots(
         self,
@@ -2626,14 +2844,6 @@ class SpikingCorticalTransformer:
         thought_attrs = [ATTRIBUTE_WORDS[i] for i in top_a_idxs[:2]]
 
         # ---- STEP 3: Autoregressive Causal Token-by-Token Spiking Generation! ----
-        p_prev = net.populations["GEN_PREV_TOK"].start_idx
-        p_step = net.populations["GEN_STEP_TIME"].start_idx
-        p_plan = net.populations["GEN_PLAN_CTX"].start_idx
-        p_ent = net.populations["GEN_ENTITY_BRIDGE"].start_idx
-        p_a1 = net.populations["GEN_ATTR1_BRIDGE"].start_idx
-        p_a2 = net.populations["GEN_ATTR2_BRIDGE"].start_idx
-        lm_pop = net.populations["LM_OUT"]
-
         val_idx = 1 if ("hazard" in thought_attrs) else 0
         plan_idx = 5 if (parsed.action_mode == "safety_check" and val_idx == 1) else act_idx
         a1_i = top_a_idxs[0]
@@ -2651,103 +2861,15 @@ class SpikingCorticalTransformer:
                     prof_att[opp_map[haz_i]] = -1.0
                 a2_i = int(np.argmax(prof_att))
 
-        g_tx_gen_arr = self._g_tx_gen_arr
-        route_pop = net.populations["LM_ROUTE_CTRL"]
-        route_names = ("SYNTAX_MODE", "ENTITY_SLOT", "ATTR1_SLOT", "ATTR2_SLOT")
-
-        known_nouns_set = set(self.sensory_brain.noun_word_to_slot.keys()) | set(CONCEPT_SPECS.keys())
-        attr_set = _ATTR_SET
-        noun_cls_id = self.tok2id["<UNK>"]
-        attr_cls_id = self.tok2id["<PAD>"]
-        eos_id = self.tok2id["<EOS>"]
-
-        def _prev_ctx_id(tok_str: str) -> int:
-            if tok_str in known_nouns_set:
-                return noun_cls_id
-            if tok_str in attr_set:
-                return attr_cls_id
-            return self.tok2id.get(tok_str, noun_cls_id)
-
-        gt_arr = self._gen_ext_t
-        gc_arr = self._gen_ext_c
-        gn_arr = self._gen_ext_n
-        gn_arr[0] = p_plan + plan_idx
-        gn_arr[3] = p_ent + attended_noun_slot
-        gn_arr[4] = p_a1 + a1_i
-        gn_arr[5] = p_a2 + a2_i
-
-        prev_tok_str = "<BOS>"
-        gen_toks: List[str] = []
-        gen_step_logs: List[Dict[str, Any]] = []
-        total_gen_spikes = 0
-        total_gen_sops = 0
-        total_gen_ties = 0
-        active_cortex_mask = sim_attn.spike_counts > 0
-        step_offset = 0
         single_attr_mode = (len(top_a_idxs) == 1) and not (parsed.action_mode == "safety_check" and val_idx == 1)
+        gen_toks, gen_step_logs, totals, spoke = self._speak(
+            plan_idx, attended_noun_slot, a1_i, a2_i, max_gen_tokens,
+            skip_after=thought_attrs[0] if single_attr_mode else None,
+        )
+        total_gen_spikes, total_gen_sops, total_gen_ties = totals
+        active_cortex_mask = (sim_attn.spike_counts > 0) | spoke
 
-        for step_k in range(min(max_gen_tokens, N_GEN_STEPS)):
-            if single_attr_mode and step_offset == 0 and prev_tok_str == thought_attrs[0]:
-                step_offset = 2
-            eff_step = min(N_GEN_STEPS - 1, step_k + step_offset)
-            prev_id = _prev_ctx_id(prev_tok_str)
-
-            # Feed ALL context & content-bridge signals continuously every step;
-            # the learned spiking LM_ROUTE_CTRL + ENT/A1/A2_GATE NMDA circuit decides!
-            gn_arr[1] = p_step + eff_step
-            gn_arr[2] = p_prev + prev_id
-
-            sim_g = net.run(
-                ext_times=gt_arr,
-                ext_neurons=gn_arr,
-                ext_currents=gc_arr,
-                t_max=10.0,
-                enable_learning=False,
-                group_tx_gain=g_tx_gen_arr,
-                backend=self.backend,
-                reuse_edge_cache=(step_k > 0),
-            )
-            total_gen_spikes += sim_g.total_spikes
-            total_gen_sops += sim_g.synaptic_ops
-            total_gen_ties += sim_g.simultaneous_count
-            active_cortex_mask |= (sim_g.spike_counts > 0)
-
-            r_cnt = sim_g.spike_counts[route_pop.slice]
-            route_mode = route_names[int(np.argmax(r_cnt))] if int(r_cnt.sum()) > 0 else "NONE"
-
-            lm_cnt = sim_g.spike_counts[lm_pop.slice]
-            lm_fst = sim_g.first_spike_times[lm_pop.slice]
-            nz_lm = np.nonzero(lm_cnt > 0)[0]
-            if nz_lm.size > 0:
-                if nz_lm.size == 1:
-                    next_id = int(nz_lm[0])
-                else:
-                    c_nz = lm_cnt[nz_lm]
-                    f_nz = lm_fst[nz_lm]
-                    sc_nz = c_nz * (1.0 + 0.8 * np.exp(-np.maximum(0.0, f_nz) / 8.0))
-                    next_id = int(nz_lm[int(np.argmax(sc_nz))])
-                win_t = float(lm_fst[next_id])
-            else:
-                next_id = eos_id
-                win_t = -1.0
-
-            next_tok = self.id2tok.get(next_id, "<EOS>")
-            gen_step_logs.append(
-                {
-                    "step": step_k,
-                    "token": next_tok,
-                    "route_mode": route_mode,
-                    "spike_time_ms": round(win_t, 3),
-                    "step_spikes": int(sim_g.total_spikes),
-                    "simultaneous": int(sim_g.simultaneous_count),
-                }
-            )
-            if next_tok == "<EOS>":
-                break
-            gen_toks.append(next_tok)
-            prev_tok_str = next_tok
-
-        gen_text = decode_tokens([self.tok2id.get(t, 0) for t in gen_toks])
+        gen_text = join_tokens(gen_toks)
         asked = wm_slots[attended_slot].unfamiliar
         self._asked_about = wm_slots[attended_slot] if asked else None
         if asked:
@@ -2870,6 +2992,7 @@ class SpikingCorticalTransformer:
                     "learned_attention": self.learned_attention,
                     "heard_words": self.heard_words,
                     "vocab": self.vocab,
+                    "growths": self.growths,
                     "sensory_path": sens_path.name,
                 }
             ),
@@ -2889,6 +3012,16 @@ class SpikingCorticalTransformer:
             sensory_first_grounded=bool(meta["sensory_first_grounded"]),
             learned_attention=bool(meta.get("learned_attention", False)),
         )
+        # Grow in the same steps as the saved brain did, so that it gets the same synapses
+        first, *later = meta.get("growths") or [model._sizes()]
+        if first != model._sizes():
+            for k, v in first.items():
+                setattr(model, k, v)
+            model.cortex = EventDrivenSpikingNetwork(seed=model.seed + 500)
+            model._build_transformer_cortex()
+            model.growths = [first]
+        for sizes in later:
+            model.grow(**sizes)
         saved_w = data["cortex_syn_weight"].astype(np.float32)
         saved_post = data["cortex_syn_post"].astype(np.int32)
         saved_th = data["cortex_theta_base"].astype(np.float32)
