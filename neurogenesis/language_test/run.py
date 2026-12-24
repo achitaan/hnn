@@ -61,15 +61,16 @@ def _trigram(seed: int) -> Model:
 
 
 def _transformer(seed: int) -> Model:
-    """Trained once per seed and reading matter (a quarter of an hour), then kept next to the downloaded speech."""
+    """Trained once per seed and reading matter (about two hours on two cores), then kept next to the downloaded speech."""
     from neurogenesis.language_test.baselines import SmallTransformer, cache_folder, reading_matter
 
-    lines = reading_matter(seed, speech_words=600_000, world_lines=20_000)
-    mark = hashlib.sha256("\n".join(lines).encode()).hexdigest()[:12]
+    lines = reading_matter(seed, speech_words=600_000, world_lines=40_000)
+    settings = dict(epochs=16, answer_weight=5.0)
+    mark = hashlib.sha256(("\n".join(lines) + repr(settings)).encode()).hexdigest()[:12]
     path = cache_folder() / f"language_test_transformer_{seed}_{mark}.pkl"
     if path.exists():
         return pickle.loads(path.read_bytes())
-    model = SmallTransformer(lines, seed=seed)
+    model = SmallTransformer(lines, seed=seed, verbose=bool(os.environ.get("NEUROGENESIS_VERBOSE")), **settings)
     path.write_bytes(pickle.dumps(model))
     return model
 
