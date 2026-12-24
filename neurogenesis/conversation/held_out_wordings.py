@@ -1,9 +1,9 @@
 """
 Wordings that no lesson uses, for testing whether the brain understands what is meant.
 
-DEV and SECOND may be used while tuning, but never copied into the lessons. SECOND was the final
-set for the first version of the conversation code. FINAL was written after that version and before
-the lessons were widened. It is only for reporting a finished change: never tune on it.
+DEV, SECOND and THIRD may be used while tuning, but never copied into the lessons. SECOND and THIRD
+were the final sets for earlier versions. FINAL was written after the lessons on "not" and before the
+work on things leaving. It is only for reporting a finished change: never tune on it.
 
   {r}  what is talked about ("the hot one", "it", "the bell")      {n}  an object's name
   {s}  taste, feel, look or sound     {v}  bite, touch, look at, listen to     {q}  a quality
@@ -122,7 +122,7 @@ SECOND_REFERENCES: Wordings = {
     "other": ("the other thing", "the other of the two"),
 }
 
-FINAL: Wordings = {
+THIRD: Wordings = {
     "scene": (
         "my basket holds a {a}", "grandma left us a {a}", "can you see it , a {a}", "beside the window stands a {a}",
         "all i own is a {a}", "picture this , a {a}",
@@ -180,11 +180,72 @@ FINAL: Wordings = {
         "a {w} is always {q} , and it is {q2} .", "there exists a {w} which is {q} and {q2} .",
     ),
 }
-FINAL_REFERENCES: Wordings = {
+THIRD_REFERENCES: Wordings = {
     "quality": ("the {q} object", "the one i find {q}", "our {q} friend", "the one that feels {q}"),
     "name": ("our {n}", "the {n} there", "that old {n}", "her {n}"),
     "place": ("the {p} object", "the {p} one of all"),
     "beside": ("the object beside the {n}", "the one right next to the {n}", "its friend beside the {n}"),
     "it": ("it",),
     "other": ("the other object", "the other one there", "the other of these"),
+}
+
+FINAL: Wordings = {
+    "scene": (
+        "what i have with me is a {a}", "say hello to a {a}", "my room is full , it has a {a}", "we begin with a {a}",
+        "on the shelf stands a {a}",
+    ),
+    "describe": (
+        "would it be fun to {v} {r} ?", "tell the others how {r} {s}s .", "dad is going to {v} {r} .",
+        "how come {r} {s}s that way ?", "today you get to {v} {r} .", "how {s}s {r} , would you say ?",
+        "after you {v} {r} , tell me about it .", "i forgot how {r} {s}s .", "guess how {r} {s}s .",
+        "everybody should {v} {r} once .", "close your eyes and {v} {r} .", "what comes to mind when you {v} {r} ?",
+    ),
+    "safe": (
+        "can a small child have {r} , is it safe ?", "i hope {r} is safe , is it ?", "who says {r} is safe ?",
+        "before we play , is {r} safe ?",
+    ),
+    "confirm": (
+        "is it known whether {r} is {q} ?", "tell the truth , is {r} {q} ?", "{r} must be {q} , or not ?",
+        "would people call {r} {q} ?", "is {r} by any chance {q} ?", "to you , is {r} {q} ?", "had you thought {r} was {q} ?",
+        "is {r} {q} , do you reckon ?", "i cannot tell , is {r} {q} ?", "is {r} in fact {q} ?",
+    ),
+    "identify": (
+        "somebody wants the {q} one , which is it ?", "of all the things here , what is {q} ?", "i lost sight of the {q} one , what was it ?",
+        "help me find the {q} one .", "touch the {q} one and say its name .", "what have we got that is {q} ?",
+        "which one did they call {q} ?", "bring the {q} one over here .", "is one of them {q} ?", "what would be {q} among these ?",
+    ),
+    "same": (
+        "how does that go for {r} ?", "good , and what of {r} then ?", "let me ask that about {r} .", "and in the case of {r} ?",
+        "once more , but for {r} .", "oops , i wanted {r} .", "same thing with {r} ?", "and for {r} ?",
+    ),
+    "add": (
+        "a {n} joins us .", "from my pocket i pull a {n} .", "dad comes in with a {n} .", "there , now we own a {n} .",
+        "one more thing , a {n} .", "look what the cat dragged in , a {n} .", "a {n} lands on the table .", "let a {n} be here too .",
+    ),
+    "remove": (
+        "the {n} is out of the game .", "dad has carried off the {n} .", "we wave goodbye to the {n} .", "the {n} slipped out of the door .",
+        "nobody can find the {n} , it is gone .", "the {n} has been thrown away .", "my cousin walked away with the {n} .",
+        "i no longer have the {n} .", "the {n} is off to another house .", "a fox grabbed the {n} and ran .",
+        "that was the last of the {n} , all gone .", "i mailed the {n} to grandma .",
+    ),
+    "tell": (
+        "the {n} has turned out {q} .", "since noon the {n} is {q} .", "guess what , the {n} is {q} now .", "after lunch the {n} was {q} .",
+        "dad says the {n} is {q} from today .", "for some reason the {n} is {q} .", "bit by bit the {n} became {q} .",
+    ),
+    "define": (
+        "the meaning of {w} is {m} .", "grandma says {w} for {m} .", "{w} , you know , {m} .", "to me {w} and {m} mean one thing .",
+        "in plain words , {w} is {m} .", "{m} things are what we call {w} .", "think of {w} as {m} .",
+    ),
+    "new_thing": (
+        "one finds that a {w} is {q} and {q2} .", "a real {w} is {q} and {q2} .", "you will like a {w} , it is {q} and {q2} .",
+        "here , a {w} , rather {q} and {q2} .",
+    ),
+}
+FINAL_REFERENCES: Wordings = {
+    "quality": ("the {q} guy", "the one that is so {q}", "the {q} item", "the one known to be {q}"),
+    "name": ("the good old {n}", "our little {n}", "the {n} we have"),
+    "place": ("the {p} item", "the {p} one we saw"),
+    "beside": ("the item next to the {n}", "the one that lies beside the {n}"),
+    "it": ("it",),
+    "other": ("the other item", "the other one we have"),
 }
