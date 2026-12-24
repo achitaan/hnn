@@ -57,6 +57,45 @@ LESSONS: Dict[str, Tuple[str, ...]] = {
 }
 
 
+def _frames(starts: Sequence[str], ends: Sequence[str]) -> Tuple[str, ...]:
+    return tuple(f"{a} {b}" for a in starts for b in ends)
+
+
+# The same thing is asked for in many ways, so most of these are put together from two halves
+_BECOME = ("{r} become {q} ?", "{r} get {q} ?", "{r} turn {q} ?", "{r} be made {q} ?", "{r} grow {q} ?")
+_CAUSE = ("make {r} {q}", "get {r} {q}", "turn {r} {q}")
+LESSONS[HOW] += (
+    *_frames(("how would", "how could", "how can", "how should"), _BECOME),
+    *_frames(("how might i", "how would one", "how can we", "how should i", "how are you going to"), [f"{c} ?" for c in _CAUSE]),
+    *_frames(("i need a way to", "find a way to", "give me a way to", "think of a way to", "say how to"), [f"{c} ." for c in _CAUSE]),
+    *_frames(("is there any way to", "do you know a way to", "what is the best way to", "what must i do to", "what has to be done to"),
+             [f"{c} ?" for c in _CAUSE]),
+    *_frames(("what must happen for", "what has to happen for", "what would have to be done for", "what is needed for"),
+             ("{r} to become {q} ?", "{r} to get {q} ?", "{r} to be {q} ?")),
+    *_frames(("what would help", "what can"), [f"{c} ?" for c in _CAUSE]),
+)
+LESSONS[WHY] += (
+    *_frames(("how come", "how is it that", "how come that", "why is it that", "what is the cause that", "what happened , that"),
+             ("{r} is {q} ?", "{r} is so {q} ?", "{r} is {q} today ?", "{r} got {q} ?", "{r} has become {q} ?")),
+    *_frames(("explain to me why", "please explain why", "say why", "i do not understand why", "let me know why", "remind me why"),
+             ("{r} is {q} .", "{r} got {q} .", "{r} became {q} .")),
+    *_frames(("what has made", "what just made", "who made", "what could have made", "what was it , that made"),
+             ("{r} {q} ?", "{r} so {q} ?", "{r} become {q} ?", "{r} get {q} ?")),
+    *_frames(("what caused", "what happened to", "what did i do to", "what was done to"),
+             ("{r} , it is {q} ?", "{r} , that it is {q} ?", "{r} , why is it {q} ?")),
+    "{r} is {q} , why ?", "{r} is {q} , how come ?", "{r} is {q} , what happened ?", "it is {q} , but why ?", "what happened ?",
+)
+LESSONS[MAKE] += (
+    *_frames(("now please", "try and", "you must", "i would like you to", "could you please", "go and", "come on ,",
+              "well then ,", "i want you to try to", "help me to", "it is your job to", "start to", "let us"),
+             [f"{c} ." for c in _CAUSE]),
+    *_frames(("see that", "take care that", "make sure that", "make it so that", "arrange that"),
+             ("{r} is {q} .", "{r} gets {q} .", "{r} becomes {q} .", "{r} turns {q} .")),
+    *_frames(("i want", "i would like", "i need", "she wants"), ("{r} to be made {q} .", "{r} to become {q} .", "{r} made {q} .", "{r} to get {q} .")),
+    "{r} has to be made {q} .", "{r} must become {q} , go on .", "{r} is to be made {q} now .",
+)
+
+
 def build(call: str, n: int, words: Dict[str, Sequence[str]], rng: np.random.Generator) -> List[List[str]]:
     """`words` holds the options for each slot: `n` things, `q` qualities, `e` events, `c` comparing words."""
     templates = LESSONS[call]

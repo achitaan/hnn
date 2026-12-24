@@ -42,7 +42,7 @@ def come_upon(mind, kinds, condition="clear", odd=(None, None), seed=0):
 
 def test_no_held_out_wording_is_in_the_lessons():
     taught = {t for ways in LESSONS.values() for t in ways}
-    assert not taught & {t for words in (held_out_wordings.DEV, held_out_wordings.FINAL) for ways in words.values() for t in ways}
+    assert not taught & {t for words in (held_out_wordings.DEV, held_out_wordings.SECOND, held_out_wordings.FINAL) for ways in words.values() for t in ways}
 
 
 def test_small_talk_is_answered_as_without_the_other_skills(mind):
