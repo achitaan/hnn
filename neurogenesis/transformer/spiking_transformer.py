@@ -41,15 +41,17 @@ from __future__ import annotations
 import json
 import math
 import re
+from collections import deque
 from dataclasses import dataclass, replace
 from pathlib import Path
-from typing import Any, Dict, FrozenSet, List, Optional, Sequence, Tuple
+from typing import Any, Deque, Dict, FrozenSet, List, Optional, Sequence, Tuple
 
 import numpy as np
 
 from neurogenesis.brain.consequences import Consequences
 from neurogenesis.brain.connectome import BrainPerception, NeuroGenesisBrain
 from neurogenesis.brain.exploration import Explorer
+from neurogenesis.brain.notebook import Notebook, Page
 from neurogenesis.engine.network import EventDrivenSpikingNetwork, SimulationResult
 from neurogenesis.transformer.episodes import (
     ACTION_MODES,
@@ -114,6 +116,8 @@ class WorkingMemorySlotState:
     surprises: Tuple[int, ...] = ()    # qualities far stronger than remembered, most telling first
     unfamiliar: bool = False           # unlike anything met before (needs a second take, see `ask`)
     takes: Tuple[Dict[str, np.ndarray], ...] = ()  # what an unfamiliar object felt like
+    only_on_paper: bool = False        # known from the notebook alone, without a word neuron of its own
+    doubted_page: Optional[str] = None # name on a page that fits the object but cannot be right
 
 
 @dataclass
@@ -153,6 +157,10 @@ class ThoughtGenerationResult:
     asked: bool = False
     # Events the brain thought through to get to its answer, in order (see `reasoning`)
     imagined_events: Tuple[str, ...] = ()
+    # True when the name or the describing words were read in the notebook
+    looked_up: bool = False
+    # True when a note was found but not believed, because it goes against the senses
+    doubted_note: bool = False
 
 
 _OPPONENT_PAIRS: Tuple[Tuple[int, int], ...] = (
@@ -189,6 +197,17 @@ _JUDGEMENTS = frozenset(_ATTR_TO_IDX[w] for w in ("edible", "hazard"))
 # How much more of a quality than remembered makes it the thing to mention, at least and against the typical error
 _TELLING_MIN = 0.25
 _TELLING_RATIO = 3.0
+# Checking notes: a new teller counts as right this often, on the strength of this many notes; later
+# ones are judged by this many of their latest notes. A note is used from this probability on.
+_FIRST_TRUST, _FIRST_NOTES = 0.9, 5
+_NOTES_REMEMBERED = 20
+_BELIEVED_FROM = 0.5
+_FIT_STEPS = 8         # strengths of a quality told apart when judging whether a word fits
+_FIT_WEIGHT = 0.35     # the parts of the evidence say much the same, so they count for less
+_OTHER_SAYINGS = 10    # about how many different things a mistaken teller could have said
+# A word goes against the senses when its opposite is felt this much more, or when it is this faint
+_OPPOSED = 0.20
+_UNFELT = 0.15
 _BORDER_BUF_28D = np.empty((96, 3), dtype=np.float32)
 
 
@@ -436,6 +455,10 @@ def _extract_grounded_28d_from_brain_trace(
     return vec
 
 
+def _fit_step(strength: float) -> int:
+    return min(int(max(strength, 0.0) * _FIT_STEPS), _FIT_STEPS - 1)
+
+
 def _unit(v: np.ndarray) -> np.ndarray:
     return v / (float(np.linalg.norm(v)) + 1e-9)
 
@@ -461,13 +484,19 @@ class SpikingCorticalTransformer:
         use_cpp: bool = True,
         sensory_first_grounded: bool = True,
         learned_attention: bool = False,
+        notebook: Optional[Notebook] = None,
     ) -> None:
         """
+        `notebook`: where the brain writes down what it is told, and looks things up when it is
+        unsure. It is not part of the brain and not saved with it.
+
         `learned_attention`: start without knowing what any word of a question means, and learn
         it from sentences said while the meant object is pointed at (see `learn_words`).
         When False, a hand-written word list and parser decide it (the original design).
         """
         self.learned_attention = learned_attention
+        self.notebook = notebook
+        self.max_names: Optional[int] = None   # names it gives neurons to; further ones go on paper only
         self.heard_words: Dict[str, int] = {}
         self.seed = seed
         self.rng = np.random.default_rng(seed)
@@ -506,6 +535,8 @@ class SpikingCorticalTransformer:
         self._wm_last_attended_entity: Optional[str] = None
         self._novelty: Optional[Explorer] = None
         self._asked_about: Optional[WorkingMemorySlotState] = None
+        self._trust: Dict[str, Deque[float]] = {}  # how likely the latest notes of each teller were true
+        self._fit: Optional[Tuple[np.ndarray, np.ndarray]] = None   # see `_learn_what_fits`
 
         # Sizes that grow with what the brain learns to say and hear (see `grow`)
         self.n_nouns = self.sensory_brain.N_NOUN_SLOTS
@@ -621,7 +652,7 @@ class SpikingCorticalTransformer:
 
     def _understand(self, parsed: ParsedPrompt) -> ParsedPrompt:
         """Replace what the hand-written parser says about which object is meant and what is done to it."""
-        nouns = self.sensory_brain.noun_word_to_slot
+        nouns = set(self._known_names())
         qualities: List[Tuple[str, str]] = []
         negated: List[Tuple[str, str]] = []
         position = relation = act = None
@@ -1599,6 +1630,145 @@ class SpikingCorticalTransformer:
         )
         return percept, True, tuple(telling)
 
+    # -----------------------------------------------------------------------
+    # The notebook: looked in when unsure, and not believed blindly
+    # -----------------------------------------------------------------------
+    LOOKS_UP_WHEN_SURE = False  # True: the notebook always goes before its own memory
+    CHECKS_NOTES = True         # False: believes whatever it reads
+
+    def _known_names(self) -> List[str]:
+        """Names it has a word neuron for, then names it can look up."""
+        names = list(self.sensory_brain.noun_word_to_slot)
+        if self.notebook is not None:
+            names += [p.name for p in self.notebook.pages.values() if p.name not in names and p.sketches]
+        return names
+
+    def _find_page(
+        self, explorer: Explorer, takes: Sequence[Dict[str, np.ndarray]], strangeness: float
+    ) -> Tuple[Optional[Page], Optional[str]]:
+        """
+        The page about the thing that is sensed, if there is one that fits it better than any
+        memory does, and else the name on a page that fits but cannot be right: the brain knows
+        what that word stands for, and this is not it.
+        """
+        if self.notebook is None or (strangeness <= explorer.CURIOUS_ABOVE and not self.LOOKS_UP_WHEN_SURE):
+            return None, None
+        name, unlike = explorer.closest(takes, among={p.name: p.sketches for p in self.notebook.pages.values()})
+        if not name or unlike > explorer.NEW_ABOVE or (unlike >= strangeness and not self.LOOKS_UP_WHEN_SURE):
+            return None, None
+        if self.CHECKS_NOTES and name in self.sensory_brain.noun_word_to_slot:
+            own = [e for e in self.sensory_brain.episodic_buffer if e["concept"] == name]
+            if own and explorer.closest(takes, among={name: own})[1] > explorer.NEW_ABOVE:
+                return None, name
+        return self.notebook.page(name), None
+
+    def _read_note(self, slot: WorkingMemorySlotState, name: str, action: str) -> Tuple[List[int], bool]:
+        """
+        Attribute indices that the page of this name gives for an action, and whether there were
+        only notes that are not believed. When tellers disagree, it weighs how well each saying
+        fits what is sensed and how reliable each teller has been; tellers who agree count more.
+        What goes against the senses is only considered when at least two tellers say it.
+        What feels surprising right now is not in any book.
+        """
+        page = self.notebook.page(name) if self.notebook is not None and not slot.unfamiliar else None
+        if page is None or action not in page.said or slot.surprises:
+            return [], False
+        stated = {_ATTR_TO_IDX[a] for a in slot.stated_attrs if a in _ATTR_TO_IDX}
+        tellers: Dict[Tuple[int, ...], List[str]] = {}
+        for by, said in page.said[action].items():
+            words = tuple(_ATTR_TO_IDX[w] for w in said if w in _ATTR_TO_IDX)
+            if words and not any(_OPP_MAP.get(w) in stated for w in words):
+                tellers.setdefault(words, []).append(by)
+        if not tellers:
+            return [], False
+        if not self.CHECKS_NOTES:
+            return list(next(iter(tellers))), False
+        # For each saying, how much likelier it is to be the true one than that none of them is
+        odds = {}
+        for words, those in tellers.items():
+            trust = [self._trust_in(by) for by in those]
+            if len(those) == 1 and self._goes_against(slot.sensory_profile, words):
+                odds[words] = 0.0
+                continue
+            odds[words] = self._fits(slot.sensory_profile, words) / _OTHER_SAYINGS * math.prod(
+                _OTHER_SAYINGS * t / (1.0 - t) for t in trust
+            )
+        total = 1.0 + sum(odds.values())
+        for words, those in tellers.items():
+            for by in those:
+                self._trust.setdefault(by, deque(maxlen=_NOTES_REMEMBERED)).append(odds[words] / total)
+        best = max(odds, key=odds.get)
+        return (list(best), False) if odds[best] / total >= _BELIEVED_FROM else ([], True)
+
+    def _trust_in(self, teller: str) -> float:
+        """How often what this teller says is true, judged by their latest notes."""
+        latest = self._trust.get(teller, ())
+        trust = (_FIRST_TRUST * _FIRST_NOTES + sum(latest)) / (_FIRST_NOTES + len(latest))
+        return min(max(trust, 0.02), 0.98)
+
+    def _fits(self, profile: np.ndarray, words: Sequence[int]) -> float:
+        """How much likelier these strengths are for words that are true of a thing than for words that are not."""
+        if self._fit is None:
+            self._fit = self._learn_what_fits()
+        strengths, clashes = self._fit
+        steps, clash = [_fit_step(profile[w]) for w in words], int(self._goes_against(profile, words))
+        evidence = np.log(strengths[0, steps] / strengths[1, steps]).sum() + np.log(clashes[0, clash] / clashes[1, clash])
+        return float(np.exp(_FIT_WEIGHT * evidence))
+
+    @staticmethod
+    def _goes_against(profile: np.ndarray, words: Sequence[int]) -> bool:
+        """Whether the senses say the opposite of a word, or nothing at all of a quality that has no opposite."""
+        return any(
+            profile[_OPP_MAP[w]] - profile[w] > _OPPOSED if w in _OPP_MAP else profile[w] < _UNFELT for w in words
+        )
+
+    def _learn_what_fits(self) -> Tuple[np.ndarray, np.ndarray]:
+        """
+        How strongly a quality is sensed when it is used to describe a thing, and how often a description
+        goes against the senses, learned by counting over what the brain was told itself. What it was told of other things serves as false descriptions.
+        """
+        strengths, clashes, rng = np.ones((2, _FIT_STEPS)), np.ones((2, 2)), np.random.default_rng(self.seed)
+        names = self.sensory_brain.noun_word_to_slot
+        for action in range(len(ACTION_MODES)):
+            told = {name: words for name in names if (words := self._told_about(name, action))}
+            for episode in self.sensory_brain.episodic_buffer:
+                true = told.get(episode["concept"])
+                if not true or any(episode[s] is None for s in _SENSES):
+                    continue
+                trace = self.sensory_brain.perceive(**{s: episode[s] for s in _SENSES})
+                profile = self._profile(replace(trace, **{f"imagined_{s}": episode[s] for s in _SENSES}))
+                false = [words for words in told.values() if not set(words) & set(true)]
+                for i, words in enumerate((true, false[int(rng.integers(len(false)))] if false else ())):
+                    for w in words:
+                        strengths[i, _fit_step(profile[w])] += 1
+                    if words:
+                        clashes[i, int(self._goes_against(profile, words))] += 1
+        return strengths / strengths.sum(axis=1, keepdims=True), clashes / clashes.sum(axis=1, keepdims=True)
+
+    def _told_about(self, name: str, action: int) -> List[int]:
+        """The words it was told itself about a known object and action, or [] if none."""
+        net = self.cortex
+        sim = net.run(
+            ext_times=np.array([2.0, 2.05]),
+            ext_neurons=np.array([
+                net.populations["Q_ACTION"].start_idx + action,
+                net.populations["RESIDUAL_NOUN"].start_idx + self.sensory_brain.noun_word_to_slot[name],
+            ], dtype=np.int32),
+            ext_currents=np.full(2, 1.85, dtype=np.float32), t_max=12.0, enable_learning=False, backend=self.backend,
+        )
+        return self._told_words(sim)
+
+    def _told_words(self, sim: SimulationResult) -> List[int]:
+        words: List[int] = []
+        for role in (1, 2):
+            pop = self.cortex.populations[f"TOLD_ATTR{role}"]
+            fired = np.nonzero(sim.spike_counts[pop.slice] > 0)[0]
+            if fired.size:
+                words.append(int(fired[np.argmin(sim.first_spike_times[pop.slice][fired])]))
+            elif role == 1:
+                return []
+        return words
+
     def _look_at(self, stim: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
         """Turn the eyes to the object once, so that everything after works on the same look."""
         if stim is None:
@@ -1632,6 +1802,13 @@ class SpikingCorticalTransformer:
             felt_now = stim is not None
             surprises: Tuple[int, ...] = ()
             takes: Tuple[Dict[str, np.ndarray], ...] = ()
+            page: Optional[Page] = None
+            doubted_page: Optional[str] = None
+            if stim is None and ent_key not in noun_map and self.notebook is not None:
+                # Only named, and the name is only in the notebook: go by the sketches there
+                page = self.notebook.page(ent_key)
+                if page is not None and page.sketches:
+                    stim = {**page.sketches[-1], "again": page.sketches[0]}
 
             if stim is not None:
                 trace = self.sensory_brain.perceive(
@@ -1648,15 +1825,26 @@ class SpikingCorticalTransformer:
                 again = {
                     k: np.asarray(v, dtype=np.float32) for k, v in (stim.get("again") or {}).items() if k in felt
                 }
-                if again and explorer is not None and explorer.is_new([felt, again]):
+                new = False
+                if page is None and again and explorer is not None:
+                    strangeness = explorer.recognise([felt, again])[1]
+                    page, doubted_page = self._find_page(explorer, [felt, again], strangeness)
+                    new = page is None and strangeness > explorer.NEW_ABOVE
+                only_on_paper = page is not None and page.name not in noun_map
+                if only_on_paper:
+                    ent_key = page.name
+                if new:
                     takes = (felt, again)
+                if new or only_on_paper:
                     # Nothing remembered fits, so perceive it as it is
                     trace = replace(trace, **{
-                        f"imagined_{k}": np.mean([t[k] for t in takes], axis=0) for k in takes[1]
+                        f"imagined_{k}": np.mean([v, again[k]], axis=0) if k in again else v for k, v in felt.items()
                     })
                 elif felt and self.sensory_first_grounded and ent_key not in noun_map:
                     remembered = {e["concept"] for e in self.sensory_brain.episodic_buffer}
-                    if explorer is not None and remembered == set(noun_map):
+                    if page is not None:
+                        recognised = page.name
+                    elif explorer is not None and remembered == set(noun_map):
                         recognised = explorer.closest([felt, again] if again else [felt])[0]
                     else:
                         recognised = self._recognise(felt, trace)
@@ -1712,6 +1900,8 @@ class SpikingCorticalTransformer:
                     surprises=surprises,
                     unfamiliar=bool(takes),
                     takes=takes,
+                    only_on_paper=page is not None and page.name not in noun_map,
+                    doubted_page=doubted_page,
                 )
             )
 
@@ -1964,21 +2154,30 @@ class SpikingCorticalTransformer:
 
         return spikes, ties
 
-    def hear_description(self, word: str, sentence: str, lr: float = 0.18) -> Dict[str, Any]:
+    def hear_description(self, word: str, sentence: str, lr: float = 0.18, by: str = "") -> Dict[str, Any]:
         """
         Hear one sentence about a known object, such as "it feels cold and hard", and remember
         it for the matching action. One hearing is enough; a later sentence replaces it.
         """
         key = word.strip().lower()
-        if key not in self.sensory_brain.noun_word_to_slot:
+        if key not in self._known_names():
             raise ValueError(f"{key!r} has not been met yet; teach it first")
+        action, attrs = self._parse_description(sentence)
+        ties = 0
+        if key in self.sensory_brain.noun_word_to_slot:
+            ties = self._remember_told_words(key, ACTION_MODES.index(action), attrs, lr).simultaneous_count
+        if self.notebook is not None:
+            self.notebook.write(key, said={action: attrs}, by=by)
+        return {"action_mode": action, "attributes": attrs, "simultaneous_count": ties}
+
+    @staticmethod
+    def _parse_description(sentence: str) -> Tuple[str, List[str]]:
         tokens = tokenize_text(sentence)
         action = next((_DESCRIBING_WORDS[t] for t in tokens if t in _DESCRIBING_WORDS), None)
         attrs = list(dict.fromkeys(t for t in tokens if t in _ATTR_SET))[:2]
         if action is None or not attrs:
             raise ValueError(f"no describing verb or no known describing word in {sentence!r}")
-        sim = self._remember_told_words(key, ACTION_MODES.index(action), attrs, lr)
-        return {"action_mode": action, "attributes": attrs, "simultaneous_count": sim.simultaneous_count}
+        return action, attrs
 
     def _remember_told_words(
         self, noun: str, act_idx: int, words: Sequence[str], lr: float
@@ -2039,18 +2238,11 @@ class SpikingCorticalTransformer:
         Attribute indices recalled from memory, in spoken order, or [] if nothing was ever told.
         An object recognised by sensing it recalls them too, unless something about it feels
         surprising. Surprises, a named object that is also sensed, and words stated in the
-        prompt overrule memory.
+        prompt overrule memory. What is only on paper has no memory of its own.
         """
-        if slot.felt_now:
+        if slot.felt_now or slot.only_on_paper:
             return []
-        words: List[int] = []
-        for role in (1, 2):
-            pop = self.cortex.populations[f"TOLD_ATTR{role}"]
-            fired = np.nonzero(sim.spike_counts[pop.slice] > 0)[0]
-            if fired.size:
-                words.append(int(fired[np.argmin(sim.first_spike_times[pop.slice][fired])]))
-            elif role == 1:
-                return []
+        words = self._told_words(sim)
         stated = {_ATTR_TO_IDX[a] for a in slot.stated_attrs if a in _ATTR_TO_IDX}
         if any(_OPP_MAP.get(w) in stated for w in words):
             return []
@@ -2238,11 +2430,13 @@ class SpikingCorticalTransformer:
             self.cortex.syn_weight[global_syn] = min(ent_grp.w_max, max(1.55, mean_w))
             self._rebuild_cortex_csr()
 
-    def hear_answer(self, answer: str, n_exposures: int = 6) -> Dict[str, Any]:
+    def hear_answer(self, answer: str, n_exposures: int = 6, by: str = "") -> Dict[str, Any]:
         """
         Learn what the object it just asked about is, from an answer such as
         "it is a soup . it feels hot and wet ." and from what it sensed. The name is the first
         word after "is" or "called". It can be a known word: then this is another example of it.
+        With a notebook it also writes this down, and once it has no neurons left to learn
+        another name with, it only does that.
         """
         slot = self._asked_about
         if slot is None:
@@ -2253,14 +2447,33 @@ class SpikingCorticalTransformer:
         name = next((w for w in first[start:] if w not in _NAMING_WORDS), None)
         if name is None or name in _ATTR_SET or name == "not":
             raise ValueError(f"no name in {answer!r}; say for example 'it is a soup .'")
+        # Without a limit new neurons grow for every name (see `grow`)
+        brain = self.sensory_brain
+        room = (
+            self.max_names is None or name in brain.noun_word_to_slot or len(brain.noun_word_to_slot) < self.max_names
+        )
+        if not room and self.notebook is None:
+            raise ValueError(f"no room left to learn to say {name!r}")
         described = [" ".join(s) for s in sentences if any(w in _DESCRIBING_WORDS for w in s)]
+        if self.notebook is not None:
+            said = dict(self._parse_description(s) for s in described)
+            if slot.doubted_page is not None:
+                self.notebook.tear_out(slot.doubted_page)
+            self.notebook.write(name, slot.takes, said, by=by)
+        if not room:
+            slot.entity_name, slot.only_on_paper = name, True
+            slot.unfamiliar, slot.takes, slot.doubted_page = False, (), None
+            self._asked_about = None
+            return {"word": name, "only_on_paper": True}
         views = [
             SensorySample(concept=name, words=(name,), **{s: t.get(s) for s in _SENSES}) for t in slot.takes
         ]
-        out = self.teach_concept_online(name, views=views, n_exposures=n_exposures, descriptions=described)
+        out = self.teach_concept_online(name, views=views, n_exposures=n_exposures)
+        for sentence in described:
+            self.hear_description(name, sentence, by=by)
         # The object still in mind now has a name, so "is it safe ?" can follow
         slot.entity_name, slot.noun_slot = name, self.sensory_brain.noun_word_to_slot[name]
-        slot.unfamiliar, slot.felt_now, slot.takes = False, False, ()
+        slot.unfamiliar, slot.felt_now, slot.takes, slot.doubted_page = False, False, (), None
         self._asked_about = None
         return out
 
@@ -2299,7 +2512,7 @@ class SpikingCorticalTransformer:
         if reset:
             self.reset_working_memory()
 
-        known = list(self.sensory_brain.noun_word_to_slot.keys())
+        known = self._known_names()
         parsed = parse_prompt(prompt, known_nouns=known)
         if self.learned_attention:
             parsed = self._understand(parsed)
@@ -2397,7 +2610,7 @@ class SpikingCorticalTransformer:
             reasoned = reasoning.think_through(self, prompt, raw_stimuli, max_gen_tokens)
             if reasoned is not None:
                 return reasoned
-        known = list(self.sensory_brain.noun_word_to_slot.keys())
+        known = self._known_names()
         parsed = parse_prompt(prompt, known_nouns=known)
         if self.learned_attention:
             parsed = self._understand(parsed)
@@ -2905,8 +3118,15 @@ class SpikingCorticalTransformer:
                 if len(top_a_idxs) < 2 and i not in top_a_idxs and opp_map.get(i) not in top_a_idxs:
                     top_a_idxs.append(i)
 
-        told_words = self._recall_told_words(sim_attn, wm_slots[attended_slot])
-        top_a_idxs = told_words or self._habitual_order(sim_attn, top_a_idxs)
+        spoken_slot = wm_slots[attended_slot]
+        name_spoken = spoken_slot.entity_name if spoken_slot.only_on_paper else attended_entity
+        told_words = self._recall_told_words(sim_attn, spoken_slot)
+        note, doubted_note = [], False
+        if not told_words or self.LOOKS_UP_WHEN_SURE:
+            note, doubted_note = self._read_note(spoken_slot, name_spoken, parsed.action_mode)
+        if note:
+            told_words = []
+        top_a_idxs = note or told_words or self._habitual_order(sim_attn, top_a_idxs)
 
         thought_attrs = [ATTRIBUTE_WORDS[i] for i in top_a_idxs[:2]]
 
@@ -2936,6 +3156,10 @@ class SpikingCorticalTransformer:
         total_gen_spikes, total_gen_sops, total_gen_ties = totals
         active_cortex_mask = (sim_attn.spike_counts > 0) | spoke
 
+        if spoken_slot.only_on_paper:
+            # There is no neuron for this name: read it aloud where a name belongs
+            gen_toks = [name_spoken if t == attended_entity else t for t in gen_toks]
+            attended_entity = name_spoken
         gen_text = join_tokens(gen_toks)
         asked = wm_slots[attended_slot].unfamiliar
         self._asked_about = wm_slots[attended_slot] if asked else None
@@ -3031,6 +3255,8 @@ class SpikingCorticalTransformer:
             generation_steps=gen_step_logs,
             description_recalled=bool(told_words) and not asked,
             asked=asked,
+            looked_up=(bool(note) or spoken_slot.only_on_paper) and not asked,
+            doubted_note=(doubted_note or spoken_slot.doubted_page is not None),
         )
 
     def _rebuild_cortex_csr(self) -> None:
