@@ -1380,11 +1380,11 @@ class NeuroGenesisBrain:
         needed = (tuned * (0.5 * apart + usual)).sum(axis=0)
         tuned -= needed / usual.sum()
         tuned *= self.TUNED_NORM / np.sqrt((tuned ** 2).sum(axis=0).mean())
-        excitation = np.zeros((self.N_VIS_IN, self.N_NOUN_SLOTS), dtype=np.float32)
-        excitation[:, known] = tuned
-        self._synapses("vision")[:] = np.clip(excitation, 0.0, 1.0)
+        weights = np.zeros((self.N_VIS_IN, self.N_NOUN_SLOTS), dtype=np.float32)
+        weights[:, known] = tuned
+        self._synapses("vision")[:] = np.clip(weights, 0.0, 1.0)
         sl = self.net.groups[f"{self._direct['vision'][1]}->LANG_NOUN"].slice
-        self.net.syn_weight[sl] = np.clip(excitation, -1.0, 0.0).ravel()
+        self.net.syn_weight[sl] = np.clip(weights, -1.0, 0.0).ravel()
 
     # ------------------------------------------------------------------
     # Online Few-Shot Adult Neurogenesis (Learn a Brand-New Concept Live!)

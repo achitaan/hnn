@@ -1,0 +1,1872 @@
+{
+  "seeds": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008
+  ],
+  "summary": {
+    "together": {
+      "object_choice": {
+        "quality": {
+          "mean": 0.9775,
+          "std": 0.0116,
+          "min": 0.96,
+          "max": 1.0
+        },
+        "position": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "two_qualities": {
+          "mean": 0.9512,
+          "std": 0.0259,
+          "min": 0.91,
+          "max": 1.0
+        },
+        "not": {
+          "mean": 0.9375,
+          "std": 0.0315,
+          "min": 0.9,
+          "max": 0.99
+        },
+        "quality_not": {
+          "mean": 0.8875,
+          "std": 0.0483,
+          "min": 0.81,
+          "max": 0.94
+        },
+        "relation": {
+          "mean": 0.9475,
+          "std": 0.0266,
+          "min": 0.9,
+          "max": 0.99
+        },
+        "other": {
+          "mean": 0.9875,
+          "std": 0.0175,
+          "min": 0.96,
+          "max": 1.0
+        },
+        "act": {
+          "mean": 0.9938,
+          "std": 0.0023,
+          "min": 0.99,
+          "max": 0.9971
+        },
+        "new_phrasing_object": {
+          "mean": 0.9538,
+          "std": 0.013,
+          "min": 0.9343,
+          "max": 0.9686
+        },
+        "new_phrasing_act": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0
+        }
+      },
+      "told": {
+        "right_object": {
+          "mean": 0.9889,
+          "std": 0.0123,
+          "min": 0.9688,
+          "max": 1.0
+        },
+        "correct_description": {
+          "mean": 0.9837,
+          "std": 0.0156,
+          "min": 0.9531,
+          "max": 1.0
+        },
+        "exact_wording": {
+          "mean": 0.9564,
+          "std": 0.0201,
+          "min": 0.9271,
+          "max": 0.9844
+        },
+        "contradiction": {
+          "mean": 0.0098,
+          "std": 0.0071,
+          "min": 0.0,
+          "max": 0.0208
+        }
+      },
+      "untold": {
+        "right_object": {
+          "mean": 0.9865,
+          "std": 0.0155,
+          "min": 0.9583,
+          "max": 1.0
+        },
+        "correct_description": {
+          "mean": 0.8472,
+          "std": 0.0401,
+          "min": 0.7847,
+          "max": 0.8958
+        },
+        "exact_wording": {
+          "mean": 0.4857,
+          "std": 0.0391,
+          "min": 0.4375,
+          "max": 0.5521
+        },
+        "contradiction": {
+          "mean": 0.0938,
+          "std": 0.0293,
+          "min": 0.0521,
+          "max": 0.1319
+        }
+      },
+      "plain_clear": {
+        "right_object": {
+          "mean": 0.9889,
+          "std": 0.0123,
+          "min": 0.9688,
+          "max": 1.0
+        },
+        "correct_description": {
+          "mean": 0.9837,
+          "std": 0.0156,
+          "min": 0.9531,
+          "max": 1.0
+        },
+        "true_attributes": {
+          "mean": 0.9883,
+          "std": 0.0103,
+          "min": 0.9688,
+          "max": 1.0
+        },
+        "contradiction": {
+          "mean": 0.0098,
+          "std": 0.0071,
+          "min": 0.0,
+          "max": 0.0208
+        }
+      },
+      "plain_noisy": {
+        "right_object": {
+          "mean": 0.987,
+          "std": 0.0118,
+          "min": 0.9688,
+          "max": 1.0
+        },
+        "correct_description": {
+          "mean": 0.9766,
+          "std": 0.015,
+          "min": 0.9427,
+          "max": 0.9896
+        },
+        "true_attributes": {
+          "mean": 0.9824,
+          "std": 0.0111,
+          "min": 0.9583,
+          "max": 0.9948
+        },
+        "contradiction": {
+          "mean": 0.0156,
+          "std": 0.0079,
+          "min": 0.0052,
+          "max": 0.0312
+        }
+      },
+      "plain_very_noisy": {
+        "right_object": {
+          "mean": 0.959,
+          "std": 0.0132,
+          "min": 0.9427,
+          "max": 0.974
+        },
+        "correct_description": {
+          "mean": 0.8724,
+          "std": 0.0152,
+          "min": 0.8438,
+          "max": 0.8906
+        },
+        "true_attributes": {
+          "mean": 0.8971,
+          "std": 0.0087,
+          "min": 0.8854,
+          "max": 0.9115
+        },
+        "contradiction": {
+          "mean": 0.099,
+          "std": 0.0084,
+          "min": 0.0885,
+          "max": 0.1094
+        }
+      },
+      "plain_sight_and_touch": {
+        "right_object": {
+          "mean": 0.9889,
+          "std": 0.0123,
+          "min": 0.9688,
+          "max": 1.0
+        },
+        "correct_description": {
+          "mean": 0.9837,
+          "std": 0.0156,
+          "min": 0.9531,
+          "max": 1.0
+        },
+        "true_attributes": {
+          "mean": 0.9883,
+          "std": 0.0103,
+          "min": 0.9688,
+          "max": 1.0
+        },
+        "contradiction": {
+          "mean": 0.0098,
+          "std": 0.0071,
+          "min": 0.0,
+          "max": 0.0208
+        }
+      },
+      "plain_sight_only": {
+        "right_object": {
+          "mean": 0.9792,
+          "std": 0.018,
+          "min": 0.9531,
+          "max": 1.0
+        },
+        "correct_description": {
+          "mean": 0.974,
+          "std": 0.0212,
+          "min": 0.9427,
+          "max": 0.9948
+        },
+        "true_attributes": {
+          "mean": 0.9811,
+          "std": 0.0142,
+          "min": 0.9635,
+          "max": 0.9948
+        },
+        "contradiction": {
+          "mean": 0.0169,
+          "std": 0.0117,
+          "min": 0.0052,
+          "max": 0.0312
+        }
+      },
+      "plain_noisy_sight_only": {
+        "right_object": {
+          "mean": 0.974,
+          "std": 0.018,
+          "min": 0.9479,
+          "max": 0.9896
+        },
+        "correct_description": {
+          "mean": 0.9688,
+          "std": 0.0197,
+          "min": 0.9427,
+          "max": 0.9896
+        },
+        "true_attributes": {
+          "mean": 0.9753,
+          "std": 0.0154,
+          "min": 0.9531,
+          "max": 0.9948
+        },
+        "contradiction": {
+          "mean": 0.0221,
+          "std": 0.0127,
+          "min": 0.0052,
+          "max": 0.0417
+        }
+      },
+      "plain_in_the_dark": {
+        "right_object": {
+          "mean": 0.9889,
+          "std": 0.0123,
+          "min": 0.9688,
+          "max": 1.0
+        },
+        "correct_description": {
+          "mean": 0.9837,
+          "std": 0.0156,
+          "min": 0.9531,
+          "max": 1.0
+        },
+        "true_attributes": {
+          "mean": 0.9883,
+          "std": 0.0103,
+          "min": 0.9688,
+          "max": 1.0
+        },
+        "contradiction": {
+          "mean": 0.0098,
+          "std": 0.0071,
+          "min": 0.0,
+          "max": 0.0208
+        }
+      },
+      "plain_half_hidden": {
+        "right_object": {
+          "mean": 0.9889,
+          "std": 0.0123,
+          "min": 0.9688,
+          "max": 1.0
+        },
+        "correct_description": {
+          "mean": 0.9837,
+          "std": 0.0156,
+          "min": 0.9531,
+          "max": 1.0
+        },
+        "true_attributes": {
+          "mean": 0.9883,
+          "std": 0.0103,
+          "min": 0.9688,
+          "max": 1.0
+        },
+        "contradiction": {
+          "mean": 0.0098,
+          "std": 0.0071,
+          "min": 0.0,
+          "max": 0.0208
+        }
+      },
+      "plain_noisy_one_lost": {
+        "right_object": {
+          "mean": 0.9818,
+          "std": 0.0157,
+          "min": 0.9531,
+          "max": 1.0
+        },
+        "correct_description": {
+          "mean": 0.9727,
+          "std": 0.0192,
+          "min": 0.9479,
+          "max": 1.0
+        },
+        "true_attributes": {
+          "mean": 0.9811,
+          "std": 0.0144,
+          "min": 0.9583,
+          "max": 1.0
+        },
+        "contradiction": {
+          "mean": 0.0169,
+          "std": 0.0117,
+          "min": 0.0,
+          "max": 0.0312
+        }
+      },
+      "plain_never_met_clear": {
+        "true_attributes": {
+          "mean": 0.7826,
+          "std": 0.0471,
+          "min": 0.724,
+          "max": 0.8438
+        }
+      },
+      "plain_never_met_noisy": {
+        "true_attributes": {
+          "mean": 0.7448,
+          "std": 0.0438,
+          "min": 0.6823,
+          "max": 0.8073
+        }
+      },
+      "plain_odd_temperature": {
+        "right_object": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "noticed": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0
+        }
+      },
+      "busy_still_sight": {
+        "right_object": {
+          "mean": 0.5573,
+          "std": 0.0329,
+          "min": 0.5104,
+          "max": 0.6042
+        },
+        "correct_description": {
+          "mean": 0.5573,
+          "std": 0.0329,
+          "min": 0.5104,
+          "max": 0.6042
+        },
+        "contradiction": {
+          "mean": 0.3438,
+          "std": 0.0445,
+          "min": 0.2812,
+          "max": 0.4167
+        }
+      },
+      "busy_still_all_senses": {
+        "right_object": {
+          "mean": 0.9922,
+          "std": 0.0145,
+          "min": 0.9583,
+          "max": 1.0
+        },
+        "correct_description": {
+          "mean": 0.987,
+          "std": 0.0206,
+          "min": 0.9375,
+          "max": 1.0
+        },
+        "contradiction": {
+          "mean": 0.0117,
+          "std": 0.0171,
+          "min": 0.0,
+          "max": 0.0521
+        }
+      },
+      "busy_film_sight": {
+        "right_object": {
+          "mean": 0.6836,
+          "std": 0.0424,
+          "min": 0.6146,
+          "max": 0.7292
+        },
+        "correct_description": {
+          "mean": 0.6823,
+          "std": 0.0417,
+          "min": 0.6146,
+          "max": 0.7292
+        },
+        "contradiction": {
+          "mean": 0.2409,
+          "std": 0.0292,
+          "min": 0.2083,
+          "max": 0.2812
+        }
+      },
+      "busy_film_all_senses": {
+        "right_object": {
+          "mean": 0.9922,
+          "std": 0.0145,
+          "min": 0.9583,
+          "max": 1.0
+        },
+        "correct_description": {
+          "mean": 0.987,
+          "std": 0.0206,
+          "min": 0.9375,
+          "max": 1.0
+        },
+        "contradiction": {
+          "mean": 0.0117,
+          "std": 0.0171,
+          "min": 0.0,
+          "max": 0.0521
+        }
+      },
+      "asks_plain": {
+        "about_new": {
+          "mean": 0.9674,
+          "std": 0.0252,
+          "min": 0.9167,
+          "max": 0.9896
+        },
+        "about_known": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "asks_busy_film": {
+        "about_new": {
+          "mean": 0.9505,
+          "std": 0.0333,
+          "min": 0.9167,
+          "max": 1.0
+        },
+        "about_known": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "answered_plain": {
+        "asked_first": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "new_right_name": {
+          "mean": 0.918,
+          "std": 0.0226,
+          "min": 0.8854,
+          "max": 0.9479
+        },
+        "new_correct_description": {
+          "mean": 0.8607,
+          "std": 0.0485,
+          "min": 0.7812,
+          "max": 0.9167
+        },
+        "old_right_name": {
+          "mean": 0.9857,
+          "std": 0.0147,
+          "min": 0.9635,
+          "max": 1.0
+        },
+        "old_correct_description": {
+          "mean": 0.9811,
+          "std": 0.0167,
+          "min": 0.9479,
+          "max": 0.9948
+        }
+      },
+      "explored_plain": {
+        "time_on_new": {
+          "mean": 0.5208,
+          "std": 0.0692,
+          "min": 0.4167,
+          "max": 0.6111
+        },
+        "new_right_object": {
+          "mean": 0.9076,
+          "std": 0.1038,
+          "min": 0.7396,
+          "max": 0.9896
+        },
+        "old_right_object": {
+          "mean": 0.9909,
+          "std": 0.0099,
+          "min": 0.9688,
+          "max": 1.0
+        }
+      },
+      "answered_busy_film": {
+        "asked_first": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "new_right_name": {
+          "mean": 0.8828,
+          "std": 0.0522,
+          "min": 0.8125,
+          "max": 0.9583
+        },
+        "new_correct_description": {
+          "mean": 0.8177,
+          "std": 0.0846,
+          "min": 0.7083,
+          "max": 0.9583
+        },
+        "old_right_name": {
+          "mean": 0.987,
+          "std": 0.0214,
+          "min": 0.9375,
+          "max": 1.0
+        },
+        "old_correct_description": {
+          "mean": 0.9805,
+          "std": 0.0281,
+          "min": 0.9167,
+          "max": 1.0
+        }
+      },
+      "explored_busy_film": {
+        "time_on_new": {
+          "mean": 0.441,
+          "std": 0.0944,
+          "min": 0.3056,
+          "max": 0.5278
+        },
+        "new_right_object": {
+          "mean": 0.8385,
+          "std": 0.0839,
+          "min": 0.7083,
+          "max": 0.9375
+        },
+        "old_right_object": {
+          "mean": 0.9883,
+          "std": 0.013,
+          "min": 0.9583,
+          "max": 1.0
+        }
+      }
+    }
+  },
+  "per_seed": [
+    {
+      "brain": "together",
+      "seed": 1001,
+      "object_choice": {
+        "quality": 0.98,
+        "position": 1.0,
+        "two_qualities": 1.0,
+        "not": 0.99,
+        "quality_not": 0.93,
+        "relation": 0.94,
+        "other": 0.99,
+        "act": 0.9914285714285714,
+        "new_phrasing_object": 0.9614285714285714,
+        "new_phrasing_act": 1.0
+      },
+      "told": {
+        "n": 192,
+        "right_object": 0.9947916666666666,
+        "correct_description": 0.9947916666666666,
+        "exact_wording": 0.984375,
+        "contradiction": 0.005208333333333333
+      },
+      "untold": {
+        "n": 288,
+        "right_object": 1.0,
+        "correct_description": 0.84375,
+        "exact_wording": 0.4895833333333333,
+        "contradiction": 0.10416666666666667
+      },
+      "plain_clear": {
+        "n": 192,
+        "right_object": 0.9947916666666666,
+        "correct_description": 0.9947916666666666,
+        "true_attributes": 0.9947916666666666,
+        "contradiction": 0.005208333333333333
+      },
+      "plain_noisy": {
+        "n": 192,
+        "right_object": 0.9947916666666666,
+        "correct_description": 0.984375,
+        "true_attributes": 0.984375,
+        "contradiction": 0.015625
+      },
+      "plain_very_noisy": {
+        "n": 192,
+        "right_object": 0.9739583333333334,
+        "correct_description": 0.890625,
+        "true_attributes": 0.90625,
+        "contradiction": 0.08854166666666667
+      },
+      "plain_sight_and_touch": {
+        "n": 192,
+        "right_object": 0.9947916666666666,
+        "correct_description": 0.9947916666666666,
+        "true_attributes": 0.9947916666666666,
+        "contradiction": 0.005208333333333333
+      },
+      "plain_sight_only": {
+        "n": 192,
+        "right_object": 0.9895833333333334,
+        "correct_description": 0.9895833333333334,
+        "true_attributes": 0.9895833333333334,
+        "contradiction": 0.010416666666666666
+      },
+      "plain_noisy_sight_only": {
+        "n": 192,
+        "right_object": 0.984375,
+        "correct_description": 0.984375,
+        "true_attributes": 0.984375,
+        "contradiction": 0.015625
+      },
+      "plain_in_the_dark": {
+        "n": 192,
+        "right_object": 0.9947916666666666,
+        "correct_description": 0.9947916666666666,
+        "true_attributes": 0.9947916666666666,
+        "contradiction": 0.005208333333333333
+      },
+      "plain_half_hidden": {
+        "n": 192,
+        "right_object": 0.9947916666666666,
+        "correct_description": 0.9947916666666666,
+        "true_attributes": 0.9947916666666666,
+        "contradiction": 0.005208333333333333
+      },
+      "plain_noisy_one_lost": {
+        "n": 192,
+        "right_object": 0.9947916666666666,
+        "correct_description": 0.9895833333333334,
+        "true_attributes": 0.9895833333333334,
+        "contradiction": 0.010416666666666666
+      },
+      "plain_never_met_clear": {
+        "n": 192,
+        "true_attributes": 0.84375
+      },
+      "plain_never_met_noisy": {
+        "n": 192,
+        "true_attributes": 0.796875
+      },
+      "plain_odd_temperature": {
+        "n": 72,
+        "right_object": 1.0,
+        "noticed": 1.0
+      },
+      "busy_still_sight": {
+        "right_object": 0.53125,
+        "correct_description": 0.53125,
+        "contradiction": 0.4166666666666667
+      },
+      "busy_still_all_senses": {
+        "right_object": 1.0,
+        "correct_description": 1.0,
+        "contradiction": 0.0
+      },
+      "busy_film_sight": {
+        "right_object": 0.7083333333333334,
+        "correct_description": 0.7083333333333334,
+        "contradiction": 0.21875
+      },
+      "busy_film_all_senses": {
+        "right_object": 1.0,
+        "correct_description": 1.0,
+        "contradiction": 0.0
+      },
+      "asks_plain": {
+        "about_new": 0.9791666666666666,
+        "about_known": 0.0
+      },
+      "asks_busy_film": {
+        "about_new": 0.9791666666666666,
+        "about_known": 0.0
+      },
+      "answered_plain": {
+        "asked_first": 1.0,
+        "new_right_name": 0.9270833333333334,
+        "new_correct_description": 0.8854166666666666,
+        "old_right_name": 0.9947916666666666,
+        "old_correct_description": 0.9947916666666666
+      },
+      "explored_plain": {
+        "time_on_new": 0.5,
+        "new_right_object": 0.9583333333333334,
+        "old_right_object": 0.9947916666666666
+      },
+      "answered_busy_film": {
+        "asked_first": 1.0,
+        "new_right_name": 0.8958333333333334,
+        "new_correct_description": 0.8541666666666666,
+        "old_right_name": 1.0,
+        "old_correct_description": 1.0
+      },
+      "explored_busy_film": {
+        "time_on_new": 0.3611111111111111,
+        "new_right_object": 0.7916666666666666,
+        "old_right_object": 0.9895833333333334
+      }
+    },
+    {
+      "brain": "together",
+      "seed": 1002,
+      "object_choice": {
+        "quality": 0.98,
+        "position": 1.0,
+        "two_qualities": 0.94,
+        "not": 0.9,
+        "quality_not": 0.81,
+        "relation": 0.93,
+        "other": 0.96,
+        "act": 0.9942857142857143,
+        "new_phrasing_object": 0.9342857142857143,
+        "new_phrasing_act": 1.0
+      },
+      "told": {
+        "n": 192,
+        "right_object": 0.96875,
+        "correct_description": 0.953125,
+        "exact_wording": 0.9270833333333334,
+        "contradiction": 0.020833333333333332
+      },
+      "untold": {
+        "n": 288,
+        "right_object": 0.9583333333333334,
+        "correct_description": 0.7847222222222222,
+        "exact_wording": 0.4375,
+        "contradiction": 0.13194444444444445
+      },
+      "plain_clear": {
+        "n": 192,
+        "right_object": 0.96875,
+        "correct_description": 0.953125,
+        "true_attributes": 0.96875,
+        "contradiction": 0.020833333333333332
+      },
+      "plain_noisy": {
+        "n": 192,
+        "right_object": 0.96875,
+        "correct_description": 0.9427083333333334,
+        "true_attributes": 0.9583333333333334,
+        "contradiction": 0.03125
+      },
+      "plain_very_noisy": {
+        "n": 192,
+        "right_object": 0.9427083333333334,
+        "correct_description": 0.84375,
+        "true_attributes": 0.8854166666666666,
+        "contradiction": 0.09895833333333333
+      },
+      "plain_sight_and_touch": {
+        "n": 192,
+        "right_object": 0.96875,
+        "correct_description": 0.953125,
+        "true_attributes": 0.96875,
+        "contradiction": 0.020833333333333332
+      },
+      "plain_sight_only": {
+        "n": 192,
+        "right_object": 0.9583333333333334,
+        "correct_description": 0.9427083333333334,
+        "true_attributes": 0.9635416666666666,
+        "contradiction": 0.026041666666666668
+      },
+      "plain_noisy_sight_only": {
+        "n": 192,
+        "right_object": 0.9635416666666666,
+        "correct_description": 0.9479166666666666,
+        "true_attributes": 0.9635416666666666,
+        "contradiction": 0.026041666666666668
+      },
+      "plain_in_the_dark": {
+        "n": 192,
+        "right_object": 0.96875,
+        "correct_description": 0.953125,
+        "true_attributes": 0.96875,
+        "contradiction": 0.020833333333333332
+      },
+      "plain_half_hidden": {
+        "n": 192,
+        "right_object": 0.96875,
+        "correct_description": 0.953125,
+        "true_attributes": 0.96875,
+        "contradiction": 0.020833333333333332
+      },
+      "plain_noisy_one_lost": {
+        "n": 192,
+        "right_object": 0.9739583333333334,
+        "correct_description": 0.9479166666666666,
+        "true_attributes": 0.9583333333333334,
+        "contradiction": 0.03125
+      },
+      "plain_never_met_clear": {
+        "n": 192,
+        "true_attributes": 0.7239583333333334
+      },
+      "plain_never_met_noisy": {
+        "n": 192,
+        "true_attributes": 0.6822916666666666
+      },
+      "plain_odd_temperature": {
+        "n": 72,
+        "right_object": 1.0,
+        "noticed": 1.0
+      },
+      "busy_still_sight": {
+        "right_object": 0.6041666666666666,
+        "correct_description": 0.6041666666666666,
+        "contradiction": 0.3229166666666667
+      },
+      "busy_still_all_senses": {
+        "right_object": 0.9583333333333334,
+        "correct_description": 0.9375,
+        "contradiction": 0.052083333333333336
+      },
+      "busy_film_sight": {
+        "right_object": 0.7083333333333334,
+        "correct_description": 0.6979166666666666,
+        "contradiction": 0.21875
+      },
+      "busy_film_all_senses": {
+        "right_object": 0.9583333333333334,
+        "correct_description": 0.9375,
+        "contradiction": 0.052083333333333336
+      },
+      "asks_plain": {
+        "about_new": 0.9166666666666666,
+        "about_known": 0.0
+      },
+      "asks_busy_film": {
+        "about_new": 0.9166666666666666,
+        "about_known": 0.0
+      },
+      "answered_plain": {
+        "asked_first": 1.0,
+        "new_right_name": 0.8958333333333334,
+        "new_correct_description": 0.84375,
+        "old_right_name": 0.9635416666666666,
+        "old_correct_description": 0.9479166666666666
+      },
+      "explored_plain": {
+        "time_on_new": 0.5833333333333334,
+        "new_right_object": 0.75,
+        "old_right_object": 0.9895833333333334
+      },
+      "answered_busy_film": {
+        "asked_first": 1.0,
+        "new_right_name": 0.8541666666666666,
+        "new_correct_description": 0.7083333333333334,
+        "old_right_name": 0.9375,
+        "old_correct_description": 0.9166666666666666
+      },
+      "explored_busy_film": {
+        "time_on_new": 0.3055555555555556,
+        "new_right_object": 0.7083333333333334,
+        "old_right_object": 0.9583333333333334
+      }
+    },
+    {
+      "brain": "together",
+      "seed": 1003,
+      "object_choice": {
+        "quality": 0.96,
+        "position": 1.0,
+        "two_qualities": 0.97,
+        "not": 0.9,
+        "quality_not": 0.87,
+        "relation": 0.96,
+        "other": 0.96,
+        "act": 0.9971428571428571,
+        "new_phrasing_object": 0.9685714285714285,
+        "new_phrasing_act": 1.0
+      },
+      "told": {
+        "n": 192,
+        "right_object": 0.9739583333333334,
+        "correct_description": 0.96875,
+        "exact_wording": 0.9270833333333334,
+        "contradiction": 0.015625
+      },
+      "untold": {
+        "n": 288,
+        "right_object": 0.9895833333333334,
+        "correct_description": 0.8715277777777778,
+        "exact_wording": 0.5034722222222222,
+        "contradiction": 0.06944444444444445
+      },
+      "plain_clear": {
+        "n": 192,
+        "right_object": 0.9739583333333334,
+        "correct_description": 0.96875,
+        "true_attributes": 0.9791666666666666,
+        "contradiction": 0.015625
+      },
+      "plain_noisy": {
+        "n": 192,
+        "right_object": 0.9739583333333334,
+        "correct_description": 0.96875,
+        "true_attributes": 0.9791666666666666,
+        "contradiction": 0.015625
+      },
+      "plain_very_noisy": {
+        "n": 192,
+        "right_object": 0.9427083333333334,
+        "correct_description": 0.8645833333333334,
+        "true_attributes": 0.8958333333333334,
+        "contradiction": 0.09375
+      },
+      "plain_sight_and_touch": {
+        "n": 192,
+        "right_object": 0.9739583333333334,
+        "correct_description": 0.96875,
+        "true_attributes": 0.9791666666666666,
+        "contradiction": 0.015625
+      },
+      "plain_sight_only": {
+        "n": 192,
+        "right_object": 0.953125,
+        "correct_description": 0.9479166666666666,
+        "true_attributes": 0.9635416666666666,
+        "contradiction": 0.03125
+      },
+      "plain_noisy_sight_only": {
+        "n": 192,
+        "right_object": 0.9479166666666666,
+        "correct_description": 0.9427083333333334,
+        "true_attributes": 0.9583333333333334,
+        "contradiction": 0.036458333333333336
+      },
+      "plain_in_the_dark": {
+        "n": 192,
+        "right_object": 0.9739583333333334,
+        "correct_description": 0.96875,
+        "true_attributes": 0.9791666666666666,
+        "contradiction": 0.015625
+      },
+      "plain_half_hidden": {
+        "n": 192,
+        "right_object": 0.9739583333333334,
+        "correct_description": 0.96875,
+        "true_attributes": 0.9791666666666666,
+        "contradiction": 0.015625
+      },
+      "plain_noisy_one_lost": {
+        "n": 192,
+        "right_object": 0.953125,
+        "correct_description": 0.9479166666666666,
+        "true_attributes": 0.96875,
+        "contradiction": 0.026041666666666668
+      },
+      "plain_never_met_clear": {
+        "n": 192,
+        "true_attributes": 0.7604166666666666
+      },
+      "plain_never_met_noisy": {
+        "n": 192,
+        "true_attributes": 0.7291666666666666
+      },
+      "plain_odd_temperature": {
+        "n": 72,
+        "right_object": 1.0,
+        "noticed": 1.0
+      },
+      "busy_still_sight": {
+        "right_object": 0.59375,
+        "correct_description": 0.59375,
+        "contradiction": 0.28125
+      },
+      "busy_still_all_senses": {
+        "right_object": 0.9895833333333334,
+        "correct_description": 0.9895833333333334,
+        "contradiction": 0.010416666666666666
+      },
+      "busy_film_sight": {
+        "right_object": 0.6145833333333334,
+        "correct_description": 0.6145833333333334,
+        "contradiction": 0.28125
+      },
+      "busy_film_all_senses": {
+        "right_object": 0.9895833333333334,
+        "correct_description": 0.9895833333333334,
+        "contradiction": 0.010416666666666666
+      },
+      "asks_plain": {
+        "about_new": 0.9479166666666666,
+        "about_known": 0.0
+      },
+      "asks_busy_film": {
+        "about_new": 0.9166666666666666,
+        "about_known": 0.0
+      },
+      "answered_plain": {
+        "asked_first": 1.0,
+        "new_right_name": 0.8958333333333334,
+        "new_correct_description": 0.8020833333333334,
+        "old_right_name": 0.96875,
+        "old_correct_description": 0.96875
+      },
+      "explored_plain": {
+        "time_on_new": 0.4444444444444444,
+        "new_right_object": 0.7395833333333334,
+        "old_right_object": 0.96875
+      },
+      "answered_busy_film": {
+        "asked_first": 1.0,
+        "new_right_name": 0.8333333333333334,
+        "new_correct_description": 0.7916666666666666,
+        "old_right_name": 0.9895833333333334,
+        "old_correct_description": 0.9895833333333334
+      },
+      "explored_busy_film": {
+        "time_on_new": 0.5277777777777778,
+        "new_right_object": 0.9375,
+        "old_right_object": 0.9895833333333334
+      }
+    },
+    {
+      "brain": "together",
+      "seed": 1004,
+      "object_choice": {
+        "quality": 0.98,
+        "position": 1.0,
+        "two_qualities": 0.94,
+        "not": 0.92,
+        "quality_not": 0.94,
+        "relation": 0.94,
+        "other": 1.0,
+        "act": 0.9942857142857143,
+        "new_phrasing_object": 0.9657142857142857,
+        "new_phrasing_act": 1.0
+      },
+      "told": {
+        "n": 192,
+        "right_object": 0.984375,
+        "correct_description": 0.984375,
+        "exact_wording": 0.9583333333333334,
+        "contradiction": 0.010416666666666666
+      },
+      "untold": {
+        "n": 288,
+        "right_object": 0.96875,
+        "correct_description": 0.8125,
+        "exact_wording": 0.4652777777777778,
+        "contradiction": 0.13194444444444445
+      },
+      "plain_clear": {
+        "n": 192,
+        "right_object": 0.984375,
+        "correct_description": 0.984375,
+        "true_attributes": 0.9895833333333334,
+        "contradiction": 0.010416666666666666
+      },
+      "plain_noisy": {
+        "n": 192,
+        "right_object": 0.9791666666666666,
+        "correct_description": 0.9791666666666666,
+        "true_attributes": 0.9895833333333334,
+        "contradiction": 0.010416666666666666
+      },
+      "plain_very_noisy": {
+        "n": 192,
+        "right_object": 0.9479166666666666,
+        "correct_description": 0.8802083333333334,
+        "true_attributes": 0.9010416666666666,
+        "contradiction": 0.09895833333333333
+      },
+      "plain_sight_and_touch": {
+        "n": 192,
+        "right_object": 0.984375,
+        "correct_description": 0.984375,
+        "true_attributes": 0.9895833333333334,
+        "contradiction": 0.010416666666666666
+      },
+      "plain_sight_only": {
+        "n": 192,
+        "right_object": 0.9635416666666666,
+        "correct_description": 0.9635416666666666,
+        "true_attributes": 0.96875,
+        "contradiction": 0.03125
+      },
+      "plain_noisy_sight_only": {
+        "n": 192,
+        "right_object": 0.9479166666666666,
+        "correct_description": 0.9479166666666666,
+        "true_attributes": 0.953125,
+        "contradiction": 0.041666666666666664
+      },
+      "plain_in_the_dark": {
+        "n": 192,
+        "right_object": 0.984375,
+        "correct_description": 0.984375,
+        "true_attributes": 0.9895833333333334,
+        "contradiction": 0.010416666666666666
+      },
+      "plain_half_hidden": {
+        "n": 192,
+        "right_object": 0.984375,
+        "correct_description": 0.984375,
+        "true_attributes": 0.9895833333333334,
+        "contradiction": 0.010416666666666666
+      },
+      "plain_noisy_one_lost": {
+        "n": 192,
+        "right_object": 0.9739583333333334,
+        "correct_description": 0.96875,
+        "true_attributes": 0.9739583333333334,
+        "contradiction": 0.026041666666666668
+      },
+      "plain_never_met_clear": {
+        "n": 192,
+        "true_attributes": 0.765625
+      },
+      "plain_never_met_noisy": {
+        "n": 192,
+        "true_attributes": 0.7083333333333334
+      },
+      "plain_odd_temperature": {
+        "n": 72,
+        "right_object": 1.0,
+        "noticed": 1.0
+      },
+      "busy_still_sight": {
+        "right_object": 0.5416666666666666,
+        "correct_description": 0.5416666666666666,
+        "contradiction": 0.3854166666666667
+      },
+      "busy_still_all_senses": {
+        "right_object": 0.9895833333333334,
+        "correct_description": 0.9895833333333334,
+        "contradiction": 0.010416666666666666
+      },
+      "busy_film_sight": {
+        "right_object": 0.6979166666666666,
+        "correct_description": 0.6979166666666666,
+        "contradiction": 0.21875
+      },
+      "busy_film_all_senses": {
+        "right_object": 0.9895833333333334,
+        "correct_description": 0.9895833333333334,
+        "contradiction": 0.010416666666666666
+      },
+      "asks_plain": {
+        "about_new": 0.9583333333333334,
+        "about_known": 0.0
+      },
+      "asks_busy_film": {
+        "about_new": 0.9375,
+        "about_known": 0.0
+      },
+      "answered_plain": {
+        "asked_first": 1.0,
+        "new_right_name": 0.9270833333333334,
+        "new_correct_description": 0.9166666666666666,
+        "old_right_name": 0.9739583333333334,
+        "old_correct_description": 0.9739583333333334
+      },
+      "explored_plain": {
+        "time_on_new": 0.4166666666666667,
+        "new_right_object": 0.90625,
+        "old_right_object": 0.9895833333333334
+      },
+      "answered_busy_film": {
+        "asked_first": 1.0,
+        "new_right_name": 0.9375,
+        "new_correct_description": 0.8333333333333334,
+        "old_right_name": 0.9895833333333334,
+        "old_correct_description": 0.9895833333333334
+      },
+      "explored_busy_film": {
+        "time_on_new": 0.5277777777777778,
+        "new_right_object": 0.9166666666666666,
+        "old_right_object": 0.9895833333333334
+      }
+    },
+    {
+      "brain": "together",
+      "seed": 1005,
+      "object_choice": {
+        "quality": 1.0,
+        "position": 1.0,
+        "two_qualities": 0.95,
+        "not": 0.96,
+        "quality_not": 0.94,
+        "relation": 0.9,
+        "other": 1.0,
+        "act": 0.9957142857142857,
+        "new_phrasing_object": 0.9571428571428572,
+        "new_phrasing_act": 1.0
+      },
+      "told": {
+        "n": 192,
+        "right_object": 0.9895833333333334,
+        "correct_description": 0.9895833333333334,
+        "exact_wording": 0.9583333333333334,
+        "contradiction": 0.005208333333333333
+      },
+      "untold": {
+        "n": 288,
+        "right_object": 0.9895833333333334,
+        "correct_description": 0.8958333333333334,
+        "exact_wording": 0.5243055555555556,
+        "contradiction": 0.052083333333333336
+      },
+      "plain_clear": {
+        "n": 192,
+        "right_object": 0.9895833333333334,
+        "correct_description": 0.9895833333333334,
+        "true_attributes": 0.9947916666666666,
+        "contradiction": 0.005208333333333333
+      },
+      "plain_noisy": {
+        "n": 192,
+        "right_object": 0.9895833333333334,
+        "correct_description": 0.984375,
+        "true_attributes": 0.9895833333333334,
+        "contradiction": 0.010416666666666666
+      },
+      "plain_very_noisy": {
+        "n": 192,
+        "right_object": 0.96875,
+        "correct_description": 0.8802083333333334,
+        "true_attributes": 0.8958333333333334,
+        "contradiction": 0.10416666666666667
+      },
+      "plain_sight_and_touch": {
+        "n": 192,
+        "right_object": 0.9895833333333334,
+        "correct_description": 0.9895833333333334,
+        "true_attributes": 0.9947916666666666,
+        "contradiction": 0.005208333333333333
+      },
+      "plain_sight_only": {
+        "n": 192,
+        "right_object": 0.9895833333333334,
+        "correct_description": 0.9895833333333334,
+        "true_attributes": 0.9947916666666666,
+        "contradiction": 0.005208333333333333
+      },
+      "plain_noisy_sight_only": {
+        "n": 192,
+        "right_object": 0.984375,
+        "correct_description": 0.984375,
+        "true_attributes": 0.9895833333333334,
+        "contradiction": 0.010416666666666666
+      },
+      "plain_in_the_dark": {
+        "n": 192,
+        "right_object": 0.9895833333333334,
+        "correct_description": 0.9895833333333334,
+        "true_attributes": 0.9947916666666666,
+        "contradiction": 0.005208333333333333
+      },
+      "plain_half_hidden": {
+        "n": 192,
+        "right_object": 0.9895833333333334,
+        "correct_description": 0.9895833333333334,
+        "true_attributes": 0.9947916666666666,
+        "contradiction": 0.005208333333333333
+      },
+      "plain_noisy_one_lost": {
+        "n": 192,
+        "right_object": 0.9739583333333334,
+        "correct_description": 0.96875,
+        "true_attributes": 0.9895833333333334,
+        "contradiction": 0.010416666666666666
+      },
+      "plain_never_met_clear": {
+        "n": 192,
+        "true_attributes": 0.828125
+      },
+      "plain_never_met_noisy": {
+        "n": 192,
+        "true_attributes": 0.7708333333333334
+      },
+      "plain_odd_temperature": {
+        "n": 72,
+        "right_object": 1.0,
+        "noticed": 1.0
+      },
+      "busy_still_sight": {
+        "right_object": 0.5833333333333334,
+        "correct_description": 0.5833333333333334,
+        "contradiction": 0.3541666666666667
+      },
+      "busy_still_all_senses": {
+        "right_object": 1.0,
+        "correct_description": 1.0,
+        "contradiction": 0.0
+      },
+      "busy_film_sight": {
+        "right_object": 0.71875,
+        "correct_description": 0.71875,
+        "contradiction": 0.23958333333333334
+      },
+      "busy_film_all_senses": {
+        "right_object": 1.0,
+        "correct_description": 1.0,
+        "contradiction": 0.0
+      },
+      "asks_plain": {
+        "about_new": 0.9791666666666666,
+        "about_known": 0.0
+      },
+      "asks_busy_film": {
+        "about_new": 0.9791666666666666,
+        "about_known": 0.0
+      },
+      "answered_plain": {
+        "asked_first": 1.0,
+        "new_right_name": 0.9479166666666666,
+        "new_correct_description": 0.90625,
+        "old_right_name": 0.9895833333333334,
+        "old_correct_description": 0.9895833333333334
+      },
+      "explored_plain": {
+        "time_on_new": 0.6111111111111112,
+        "new_right_object": 0.9895833333333334,
+        "old_right_object": 0.9895833333333334
+      },
+      "answered_busy_film": {
+        "asked_first": 1.0,
+        "new_right_name": 0.9166666666666666,
+        "new_correct_description": 0.8958333333333334,
+        "old_right_name": 1.0,
+        "old_correct_description": 1.0
+      },
+      "explored_busy_film": {
+        "time_on_new": 0.5277777777777778,
+        "new_right_object": 0.8333333333333334,
+        "old_right_object": 1.0
+      }
+    },
+    {
+      "brain": "together",
+      "seed": 1006,
+      "object_choice": {
+        "quality": 0.97,
+        "position": 1.0,
+        "two_qualities": 0.95,
+        "not": 0.93,
+        "quality_not": 0.9,
+        "relation": 0.99,
+        "other": 1.0,
+        "act": 0.9928571428571429,
+        "new_phrasing_object": 0.96,
+        "new_phrasing_act": 1.0
+      },
+      "told": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 1.0,
+        "exact_wording": 0.96875,
+        "contradiction": 0.0
+      },
+      "untold": {
+        "n": 288,
+        "right_object": 1.0,
+        "correct_description": 0.875,
+        "exact_wording": 0.5520833333333334,
+        "contradiction": 0.07291666666666667
+      },
+      "plain_clear": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 1.0,
+        "true_attributes": 1.0,
+        "contradiction": 0.0
+      },
+      "plain_noisy": {
+        "n": 192,
+        "right_object": 0.9895833333333334,
+        "correct_description": 0.9895833333333334,
+        "true_attributes": 0.9947916666666666,
+        "contradiction": 0.005208333333333333
+      },
+      "plain_very_noisy": {
+        "n": 192,
+        "right_object": 0.9583333333333334,
+        "correct_description": 0.8802083333333334,
+        "true_attributes": 0.9114583333333334,
+        "contradiction": 0.08854166666666667
+      },
+      "plain_sight_and_touch": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 1.0,
+        "true_attributes": 1.0,
+        "contradiction": 0.0
+      },
+      "plain_sight_only": {
+        "n": 192,
+        "right_object": 0.9947916666666666,
+        "correct_description": 0.9947916666666666,
+        "true_attributes": 0.9947916666666666,
+        "contradiction": 0.005208333333333333
+      },
+      "plain_noisy_sight_only": {
+        "n": 192,
+        "right_object": 0.9895833333333334,
+        "correct_description": 0.9895833333333334,
+        "true_attributes": 0.9947916666666666,
+        "contradiction": 0.005208333333333333
+      },
+      "plain_in_the_dark": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 1.0,
+        "true_attributes": 1.0,
+        "contradiction": 0.0
+      },
+      "plain_half_hidden": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 1.0,
+        "true_attributes": 1.0,
+        "contradiction": 0.0
+      },
+      "plain_noisy_one_lost": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 1.0,
+        "true_attributes": 1.0,
+        "contradiction": 0.0
+      },
+      "plain_never_met_clear": {
+        "n": 192,
+        "true_attributes": 0.8385416666666666
+      },
+      "plain_never_met_noisy": {
+        "n": 192,
+        "true_attributes": 0.8072916666666666
+      },
+      "plain_odd_temperature": {
+        "n": 72,
+        "right_object": 1.0,
+        "noticed": 1.0
+      },
+      "busy_still_sight": {
+        "right_object": 0.5520833333333334,
+        "correct_description": 0.5520833333333334,
+        "contradiction": 0.3125
+      },
+      "busy_still_all_senses": {
+        "right_object": 1.0,
+        "correct_description": 1.0,
+        "contradiction": 0.0
+      },
+      "busy_film_sight": {
+        "right_object": 0.65625,
+        "correct_description": 0.65625,
+        "contradiction": 0.2708333333333333
+      },
+      "busy_film_all_senses": {
+        "right_object": 1.0,
+        "correct_description": 1.0,
+        "contradiction": 0.0
+      },
+      "asks_plain": {
+        "about_new": 0.9791666666666666,
+        "about_known": 0.0
+      },
+      "asks_busy_film": {
+        "about_new": 0.9166666666666666,
+        "about_known": 0.0
+      },
+      "answered_plain": {
+        "asked_first": 1.0,
+        "new_right_name": 0.9270833333333334,
+        "new_correct_description": 0.8854166666666666,
+        "old_right_name": 0.9947916666666666,
+        "old_correct_description": 0.9947916666666666
+      },
+      "explored_plain": {
+        "time_on_new": 0.5833333333333334,
+        "new_right_object": 0.96875,
+        "old_right_object": 1.0
+      },
+      "answered_busy_film": {
+        "asked_first": 1.0,
+        "new_right_name": 0.8541666666666666,
+        "new_correct_description": 0.7291666666666666,
+        "old_right_name": 1.0,
+        "old_correct_description": 1.0
+      },
+      "explored_busy_film": {
+        "time_on_new": 0.5,
+        "new_right_object": 0.8541666666666666,
+        "old_right_object": 0.9895833333333334
+      }
+    },
+    {
+      "brain": "together",
+      "seed": 1007,
+      "object_choice": {
+        "quality": 0.98,
+        "position": 1.0,
+        "two_qualities": 0.91,
+        "not": 0.96,
+        "quality_not": 0.87,
+        "relation": 0.96,
+        "other": 1.0,
+        "act": 0.9942857142857143,
+        "new_phrasing_object": 0.9371428571428572,
+        "new_phrasing_act": 1.0
+      },
+      "told": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.9947916666666666,
+        "exact_wording": 0.96875,
+        "contradiction": 0.005208333333333333
+      },
+      "untold": {
+        "n": 288,
+        "right_object": 0.9861111111111112,
+        "correct_description": 0.8819444444444444,
+        "exact_wording": 0.4618055555555556,
+        "contradiction": 0.08333333333333333
+      },
+      "plain_clear": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.9947916666666666,
+        "true_attributes": 0.9947916666666666,
+        "contradiction": 0.005208333333333333
+      },
+      "plain_noisy": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.984375,
+        "true_attributes": 0.984375,
+        "contradiction": 0.015625
+      },
+      "plain_very_noisy": {
+        "n": 192,
+        "right_object": 0.9739583333333334,
+        "correct_description": 0.8802083333333334,
+        "true_attributes": 0.890625,
+        "contradiction": 0.109375
+      },
+      "plain_sight_and_touch": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.9947916666666666,
+        "true_attributes": 0.9947916666666666,
+        "contradiction": 0.005208333333333333
+      },
+      "plain_sight_only": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.9947916666666666,
+        "true_attributes": 0.9947916666666666,
+        "contradiction": 0.005208333333333333
+      },
+      "plain_noisy_sight_only": {
+        "n": 192,
+        "right_object": 0.9895833333333334,
+        "correct_description": 0.984375,
+        "true_attributes": 0.984375,
+        "contradiction": 0.015625
+      },
+      "plain_in_the_dark": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.9947916666666666,
+        "true_attributes": 0.9947916666666666,
+        "contradiction": 0.005208333333333333
+      },
+      "plain_half_hidden": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.9947916666666666,
+        "true_attributes": 0.9947916666666666,
+        "contradiction": 0.005208333333333333
+      },
+      "plain_noisy_one_lost": {
+        "n": 192,
+        "right_object": 0.9947916666666666,
+        "correct_description": 0.9895833333333334,
+        "true_attributes": 0.9947916666666666,
+        "contradiction": 0.005208333333333333
+      },
+      "plain_never_met_clear": {
+        "n": 192,
+        "true_attributes": 0.7604166666666666
+      },
+      "plain_never_met_noisy": {
+        "n": 192,
+        "true_attributes": 0.7447916666666666
+      },
+      "plain_odd_temperature": {
+        "n": 72,
+        "right_object": 1.0,
+        "noticed": 1.0
+      },
+      "busy_still_sight": {
+        "right_object": 0.5416666666666666,
+        "correct_description": 0.5416666666666666,
+        "contradiction": 0.3125
+      },
+      "busy_still_all_senses": {
+        "right_object": 1.0,
+        "correct_description": 0.9895833333333334,
+        "contradiction": 0.010416666666666666
+      },
+      "busy_film_sight": {
+        "right_object": 0.7291666666666666,
+        "correct_description": 0.7291666666666666,
+        "contradiction": 0.20833333333333334
+      },
+      "busy_film_all_senses": {
+        "right_object": 1.0,
+        "correct_description": 0.9895833333333334,
+        "contradiction": 0.010416666666666666
+      },
+      "asks_plain": {
+        "about_new": 0.9895833333333334,
+        "about_known": 0.0
+      },
+      "asks_busy_film": {
+        "about_new": 1.0,
+        "about_known": 0.0
+      },
+      "answered_plain": {
+        "asked_first": 1.0,
+        "new_right_name": 0.8854166666666666,
+        "new_correct_description": 0.8645833333333334,
+        "old_right_name": 1.0,
+        "old_correct_description": 0.9947916666666666
+      },
+      "explored_plain": {
+        "time_on_new": 0.5,
+        "new_right_object": 0.9583333333333334,
+        "old_right_object": 0.9947916666666666
+      },
+      "answered_busy_film": {
+        "asked_first": 1.0,
+        "new_right_name": 0.8125,
+        "new_correct_description": 0.7708333333333334,
+        "old_right_name": 1.0,
+        "old_correct_description": 0.9791666666666666
+      },
+      "explored_busy_film": {
+        "time_on_new": 0.3333333333333333,
+        "new_right_object": 0.9166666666666666,
+        "old_right_object": 0.9895833333333334
+      }
+    },
+    {
+      "brain": "together",
+      "seed": 1008,
+      "object_choice": {
+        "quality": 0.97,
+        "position": 1.0,
+        "two_qualities": 0.95,
+        "not": 0.94,
+        "quality_not": 0.84,
+        "relation": 0.96,
+        "other": 0.99,
+        "act": 0.99,
+        "new_phrasing_object": 0.9457142857142857,
+        "new_phrasing_act": 1.0
+      },
+      "told": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.984375,
+        "exact_wording": 0.9583333333333334,
+        "contradiction": 0.015625
+      },
+      "untold": {
+        "n": 288,
+        "right_object": 1.0,
+        "correct_description": 0.8125,
+        "exact_wording": 0.4513888888888889,
+        "contradiction": 0.10416666666666667
+      },
+      "plain_clear": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.984375,
+        "true_attributes": 0.984375,
+        "contradiction": 0.015625
+      },
+      "plain_noisy": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.9791666666666666,
+        "true_attributes": 0.9791666666666666,
+        "contradiction": 0.020833333333333332
+      },
+      "plain_very_noisy": {
+        "n": 192,
+        "right_object": 0.9635416666666666,
+        "correct_description": 0.859375,
+        "true_attributes": 0.890625,
+        "contradiction": 0.109375
+      },
+      "plain_sight_and_touch": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.984375,
+        "true_attributes": 0.984375,
+        "contradiction": 0.015625
+      },
+      "plain_sight_only": {
+        "n": 192,
+        "right_object": 0.984375,
+        "correct_description": 0.96875,
+        "true_attributes": 0.9791666666666666,
+        "contradiction": 0.020833333333333332
+      },
+      "plain_noisy_sight_only": {
+        "n": 192,
+        "right_object": 0.984375,
+        "correct_description": 0.96875,
+        "true_attributes": 0.9739583333333334,
+        "contradiction": 0.026041666666666668
+      },
+      "plain_in_the_dark": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.984375,
+        "true_attributes": 0.984375,
+        "contradiction": 0.015625
+      },
+      "plain_half_hidden": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.984375,
+        "true_attributes": 0.984375,
+        "contradiction": 0.015625
+      },
+      "plain_noisy_one_lost": {
+        "n": 192,
+        "right_object": 0.9895833333333334,
+        "correct_description": 0.96875,
+        "true_attributes": 0.9739583333333334,
+        "contradiction": 0.026041666666666668
+      },
+      "plain_never_met_clear": {
+        "n": 192,
+        "true_attributes": 0.7395833333333334
+      },
+      "plain_never_met_noisy": {
+        "n": 192,
+        "true_attributes": 0.71875
+      },
+      "plain_odd_temperature": {
+        "n": 72,
+        "right_object": 1.0,
+        "noticed": 1.0
+      },
+      "busy_still_sight": {
+        "right_object": 0.5104166666666666,
+        "correct_description": 0.5104166666666666,
+        "contradiction": 0.3645833333333333
+      },
+      "busy_still_all_senses": {
+        "right_object": 1.0,
+        "correct_description": 0.9895833333333334,
+        "contradiction": 0.010416666666666666
+      },
+      "busy_film_sight": {
+        "right_object": 0.6354166666666666,
+        "correct_description": 0.6354166666666666,
+        "contradiction": 0.2708333333333333
+      },
+      "busy_film_all_senses": {
+        "right_object": 1.0,
+        "correct_description": 0.9895833333333334,
+        "contradiction": 0.010416666666666666
+      },
+      "asks_plain": {
+        "about_new": 0.9895833333333334,
+        "about_known": 0.0
+      },
+      "asks_busy_film": {
+        "about_new": 0.9583333333333334,
+        "about_known": 0.0
+      },
+      "answered_plain": {
+        "asked_first": 1.0,
+        "new_right_name": 0.9375,
+        "new_correct_description": 0.78125,
+        "old_right_name": 1.0,
+        "old_correct_description": 0.984375
+      },
+      "explored_plain": {
+        "time_on_new": 0.5277777777777778,
+        "new_right_object": 0.9895833333333334,
+        "old_right_object": 1.0
+      },
+      "answered_busy_film": {
+        "asked_first": 1.0,
+        "new_right_name": 0.9583333333333334,
+        "new_correct_description": 0.9583333333333334,
+        "old_right_name": 0.9791666666666666,
+        "old_correct_description": 0.96875
+      },
+      "explored_busy_film": {
+        "time_on_new": 0.4444444444444444,
+        "new_right_object": 0.75,
+        "old_right_object": 1.0
+      }
+    }
+  ]
+}

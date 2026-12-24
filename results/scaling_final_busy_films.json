@@ -1,0 +1,2397 @@
+{
+  "seeds": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008
+  ],
+  "hard": true,
+  "summary": {
+    "before": {
+      "24": {
+        "sight": {
+          "first": {
+            "mean": 0.6966145833333333,
+            "std": 0.0845351970735908
+          },
+          "recent": {
+            "mean": 0.6966145833333333,
+            "std": 0.0845351970735908
+          },
+          "all": {
+            "mean": 0.6966145833333333,
+            "std": 0.0845351970735908
+          },
+          "ms": {
+            "mean": 205.75746501692532,
+            "std": 48.50048215097779
+          },
+          "lookup": {
+            "mean": 0.6979166666666666,
+            "std": 0.08365822085525526
+          }
+        },
+        "touch_taste": {
+          "first": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "recent": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "all": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "ms": {
+            "mean": 4.318160212235966,
+            "std": 0.8932446136267458
+          }
+        },
+        "all_senses": {
+          "first": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "recent": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "all": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "ms": {
+            "mean": 188.47993360800785,
+            "std": 53.25197388179275
+          }
+        },
+        "imagined_feel": {
+          "first": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "recent": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "all": {
+            "mean": 1.0,
+            "std": 0.0
+          }
+        },
+        "noticing": {
+          "new_noticed": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "known_mistaken_for_new": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "size": {
+          "neurons": {
+            "mean": 1172.0,
+            "std": 0.0
+          },
+          "synapses": {
+            "mean": 314840.375,
+            "std": 74.79294335029208
+          },
+          "memories": {
+            "mean": 288.0,
+            "std": 0.0
+          },
+          "lesson_ms": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        }
+      },
+      "60": {
+        "sight": {
+          "first": {
+            "mean": 0.5950520833333333,
+            "std": 0.08109585739072928
+          },
+          "recent": {
+            "mean": 0.47786458333333337,
+            "std": 0.04180883947396439
+          },
+          "all": {
+            "mean": 0.5416666666666666,
+            "std": 0.03980202744696418
+          },
+          "ms": {
+            "mean": 200.36848067011687,
+            "std": 46.794140989458874
+          },
+          "lookup": {
+            "mean": 0.5463541666666667,
+            "std": 0.03243834295629172
+          }
+        },
+        "touch_taste": {
+          "first": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "recent": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "all": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "ms": {
+            "mean": 5.337524134256876,
+            "std": 1.0329173310995836
+          }
+        },
+        "all_senses": {
+          "first": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "recent": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "all": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "ms": {
+            "mean": 210.43533066207837,
+            "std": 44.75865506495686
+          }
+        },
+        "imagined_feel": {
+          "first": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "recent": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "all": {
+            "mean": 1.0,
+            "std": 0.0
+          }
+        },
+        "noticing": {
+          "new_noticed": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "known_mistaken_for_new": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "size": {
+          "neurons": {
+            "mean": 1220.0,
+            "std": 0.0
+          },
+          "synapses": {
+            "mean": 326672.375,
+            "std": 74.79294335029208
+          },
+          "memories": {
+            "mean": 504.0,
+            "std": 0.0
+          },
+          "lesson_ms": {
+            "mean": 525.2392517188771,
+            "std": 137.38932780585534
+          }
+        }
+      },
+      "100": {
+        "sight": {
+          "first": {
+            "mean": 0.5338541666666666,
+            "std": 0.08098079065346987
+          },
+          "recent": {
+            "mean": 0.38411458333333337,
+            "std": 0.07187452822912804
+          },
+          "all": {
+            "mean": 0.4321875,
+            "std": 0.03569483287185976
+          },
+          "ms": {
+            "mean": 236.44809764987014,
+            "std": 50.26501838870133
+          },
+          "lookup": {
+            "mean": 0.44343750000000004,
+            "std": 0.038789042831062465
+          }
+        },
+        "touch_taste": {
+          "first": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "recent": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "all": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "ms": {
+            "mean": 6.768551345817901,
+            "std": 1.2333743150511962
+          }
+        },
+        "all_senses": {
+          "first": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "recent": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "all": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "ms": {
+            "mean": 205.24428749791156,
+            "std": 47.32040079487384
+          }
+        },
+        "imagined_feel": {
+          "first": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "recent": {
+            "mean": 0.9947916666666667,
+            "std": 0.013779954745128064
+          },
+          "all": {
+            "mean": 0.99875,
+            "std": 0.0033071891388307415
+          }
+        },
+        "noticing": {
+          "new_noticed": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "known_mistaken_for_new": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "size": {
+          "neurons": {
+            "mean": 1316.0,
+            "std": 0.0
+          },
+          "synapses": {
+            "mean": 350336.375,
+            "std": 74.79294335029208
+          },
+          "memories": {
+            "mean": 744.0,
+            "std": 0.0
+          },
+          "lesson_ms": {
+            "mean": 634.3757710727687,
+            "std": 156.33994237993403
+          }
+        }
+      }
+    },
+    "after": {
+      "24": {
+        "sight": {
+          "first": {
+            "mean": 0.8125,
+            "std": 0.06484322707285797
+          },
+          "recent": {
+            "mean": 0.8125,
+            "std": 0.06484322707285797
+          },
+          "all": {
+            "mean": 0.8125,
+            "std": 0.06484322707285797
+          },
+          "ms": {
+            "mean": 128.55244290098966,
+            "std": 27.45005227513838
+          },
+          "lookup": {
+            "mean": 0.7630208333333333,
+            "std": 0.0692434156266059
+          }
+        },
+        "touch_taste": {
+          "first": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "recent": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "all": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "ms": {
+            "mean": 5.199224505233246,
+            "std": 0.9991062490350977
+          }
+        },
+        "all_senses": {
+          "first": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "recent": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "all": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "ms": {
+            "mean": 137.7964620142791,
+            "std": 29.042678360376726
+          }
+        },
+        "imagined_feel": {
+          "first": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "recent": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "all": {
+            "mean": 1.0,
+            "std": 0.0
+          }
+        },
+        "noticing": {
+          "new_noticed": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "known_mistaken_for_new": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "size": {
+          "neurons": {
+            "mean": 1172.0,
+            "std": 0.0
+          },
+          "synapses": {
+            "mean": 314840.375,
+            "std": 74.79294335029208
+          },
+          "memories": {
+            "mean": 288.0,
+            "std": 0.0
+          },
+          "lesson_ms": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        }
+      },
+      "60": {
+        "sight": {
+          "first": {
+            "mean": 0.7486979166666667,
+            "std": 0.06839346868056718
+          },
+          "recent": {
+            "mean": 0.6575520833333334,
+            "std": 0.03842800667545236
+          },
+          "all": {
+            "mean": 0.7020833333333334,
+            "std": 0.033006207328655945
+          },
+          "ms": {
+            "mean": 125.14406764180168,
+            "std": 27.00211320875184
+          },
+          "lookup": {
+            "mean": 0.6182291666666666,
+            "std": 0.03460701372995877
+          }
+        },
+        "touch_taste": {
+          "first": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "recent": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "all": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "ms": {
+            "mean": 5.7734529357718305,
+            "std": 1.5608048021210525
+          }
+        },
+        "all_senses": {
+          "first": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "recent": {
+            "mean": 0.9921875,
+            "std": 0.010085894130748478
+          },
+          "all": {
+            "mean": 0.9958333333333333,
+            "std": 0.006588078458684136
+          },
+          "ms": {
+            "mean": 132.80287824312188,
+            "std": 33.56181204525891
+          }
+        },
+        "imagined_feel": {
+          "first": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "recent": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "all": {
+            "mean": 1.0,
+            "std": 0.0
+          }
+        },
+        "noticing": {
+          "new_noticed": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "known_mistaken_for_new": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "size": {
+          "neurons": {
+            "mean": 1220.0,
+            "std": 0.0
+          },
+          "synapses": {
+            "mean": 326672.375,
+            "std": 74.79294335029208
+          },
+          "memories": {
+            "mean": 504.0,
+            "std": 0.0
+          },
+          "lesson_ms": {
+            "mean": 576.8467599582058,
+            "std": 111.89856089160769
+          }
+        }
+      },
+      "100": {
+        "sight": {
+          "first": {
+            "mean": 0.7265625,
+            "std": 0.07305604239117468
+          },
+          "recent": {
+            "mean": 0.54296875,
+            "std": 0.08469549149973654
+          },
+          "all": {
+            "mean": 0.6053124999999999,
+            "std": 0.034965105373071584
+          },
+          "ms": {
+            "mean": 121.1254547571205,
+            "std": 23.48416631847821
+          },
+          "lookup": {
+            "mean": 0.509375,
+            "std": 0.040364549731168806
+          }
+        },
+        "touch_taste": {
+          "first": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "recent": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "all": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "ms": {
+            "mean": 7.085802822222979,
+            "std": 1.191014339982716
+          }
+        },
+        "all_senses": {
+          "first": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "recent": {
+            "mean": 0.99609375,
+            "std": 0.005042947065374222
+          },
+          "all": {
+            "mean": 0.9946875,
+            "std": 0.006304450313072497
+          },
+          "ms": {
+            "mean": 128.09828916639054,
+            "std": 27.523121209188876
+          }
+        },
+        "imagined_feel": {
+          "first": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "recent": {
+            "mean": 0.9947916666666667,
+            "std": 0.013779954745128064
+          },
+          "all": {
+            "mean": 0.99875,
+            "std": 0.0033071891388307415
+          }
+        },
+        "noticing": {
+          "new_noticed": {
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "known_mistaken_for_new": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "size": {
+          "neurons": {
+            "mean": 1316.0,
+            "std": 0.0
+          },
+          "synapses": {
+            "mean": 350336.375,
+            "std": 74.79294335029208
+          },
+          "memories": {
+            "mean": 744.0,
+            "std": 0.0
+          },
+          "lesson_ms": {
+            "mean": 579.1066128437024,
+            "std": 144.59913212377197
+          }
+        }
+      }
+    }
+  },
+  "per_seed": {
+    "before": {
+      "1001": {
+        "24": {
+          "sight": {
+            "first": 0.78125,
+            "recent": 0.78125,
+            "all": 0.78125,
+            "ms": 211.05006180217364,
+            "lookup": 0.7708333333333334
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 3.89566518765605
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 159.15538270814977
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1172,
+            "synapses": 314967,
+            "memories": 288,
+            "lesson_ms": 0.0
+          }
+        },
+        "60": {
+          "sight": {
+            "first": 0.6354166666666666,
+            "recent": 0.4479166666666667,
+            "all": 0.5166666666666667,
+            "ms": 163.7445831806535,
+            "lookup": 0.5333333333333333
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 4.0959643657616756
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 179.6635569721898
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1220,
+            "synapses": 326799,
+            "memories": 504,
+            "lesson_ms": 448.9486620829363
+          }
+        },
+        "100": {
+          "sight": {
+            "first": 0.5729166666666666,
+            "recent": 0.4791666666666667,
+            "all": 0.4925,
+            "ms": 271.68266906414215,
+            "lookup": 0.5175
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 8.243098807331597
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 279.3703110674574
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1316,
+            "synapses": 350463,
+            "memories": 744,
+            "lesson_ms": 758.553349875001
+          }
+        }
+      },
+      "1002": {
+        "24": {
+          "sight": {
+            "first": 0.75,
+            "recent": 0.75,
+            "all": 0.75,
+            "ms": 224.6037406562588,
+            "lookup": 0.75
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 3.6361324271562503
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 157.72789181240418
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1172,
+            "synapses": 314789,
+            "memories": 288,
+            "lesson_ms": 0.0
+          }
+        },
+        "60": {
+          "sight": {
+            "first": 0.6770833333333334,
+            "recent": 0.4895833333333333,
+            "all": 0.5916666666666667,
+            "ms": 202.61845764360731,
+            "lookup": 0.5875
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 5.756848166769218
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 231.05891853704938
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1220,
+            "synapses": 326621,
+            "memories": 504,
+            "lesson_ms": 460.5966795417468
+          }
+        },
+        "100": {
+          "sight": {
+            "first": 0.6145833333333334,
+            "recent": 0.4375,
+            "all": 0.4325,
+            "ms": 268.00516339178125,
+            "lookup": 0.4425
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 8.173435824315872
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 276.3142820270676
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1316,
+            "synapses": 350285,
+            "memories": 744,
+            "lesson_ms": 740.338470041479
+          }
+        }
+      },
+      "1003": {
+        "24": {
+          "sight": {
+            "first": 0.7916666666666666,
+            "recent": 0.7916666666666666,
+            "all": 0.7916666666666666,
+            "ms": 192.51433652080627,
+            "lookup": 0.7708333333333334
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 3.8424789063734957
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 155.1161788435138
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1172,
+            "synapses": 314850,
+            "memories": 288,
+            "lesson_ms": 0.0
+          }
+        },
+        "60": {
+          "sight": {
+            "first": 0.6979166666666666,
+            "recent": 0.5208333333333334,
+            "all": 0.5625,
+            "ms": 151.126985509176,
+            "lookup": 0.575
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 4.393094893573477
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 156.9939010371989
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1220,
+            "synapses": 326682,
+            "memories": 504,
+            "lesson_ms": 416.2068370004211
+          }
+        },
+        "100": {
+          "sight": {
+            "first": 0.6458333333333334,
+            "recent": 0.28125,
+            "all": 0.3875,
+            "ms": 153.35238211476994,
+            "lookup": 0.395
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 5.4080001485680125
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 156.80599415889054
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1316,
+            "synapses": 350346,
+            "memories": 744,
+            "lesson_ms": 450.5850436247177
+          }
+        }
+      },
+      "1004": {
+        "24": {
+          "sight": {
+            "first": 0.5729166666666666,
+            "recent": 0.5729166666666666,
+            "all": 0.5729166666666666,
+            "ms": 168.71832059367384,
+            "lookup": 0.5520833333333334
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 3.749049718483851
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 161.60518678134395
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1172,
+            "synapses": 314797,
+            "memories": 288,
+            "lesson_ms": 0.0
+          }
+        },
+        "60": {
+          "sight": {
+            "first": 0.46875,
+            "recent": 0.46875,
+            "all": 0.5,
+            "ms": 203.44125017140027,
+            "lookup": 0.5166666666666667
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 6.566724953666347
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 182.69307946300412
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1220,
+            "synapses": 326629,
+            "memories": 504,
+            "lesson_ms": 452.82907941661205
+          }
+        },
+        "100": {
+          "sight": {
+            "first": 0.3854166666666667,
+            "recent": 0.40625,
+            "all": 0.375,
+            "ms": 148.8862835304718,
+            "lookup": 0.39
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 5.328428192508393
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 155.29287065891293
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1316,
+            "synapses": 350293,
+            "memories": 744,
+            "lesson_ms": 415.625290583345
+          }
+        }
+      },
+      "1005": {
+        "24": {
+          "sight": {
+            "first": 0.7395833333333334,
+            "recent": 0.7395833333333334,
+            "all": 0.7395833333333334,
+            "ms": 145.1172861768176,
+            "lookup": 0.7604166666666666
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 3.8206375313241856
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 148.80989016656562
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1172,
+            "synapses": 314774,
+            "memories": 288,
+            "lesson_ms": 0.0
+          }
+        },
+        "60": {
+          "sight": {
+            "first": 0.65625,
+            "recent": 0.53125,
+            "all": 0.5833333333333334,
+            "ms": 182.67934080550833,
+            "lookup": 0.5833333333333334
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 4.427201513846268
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 246.55387418528738
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1220,
+            "synapses": 326606,
+            "memories": 504,
+            "lesson_ms": 459.5869470422258
+          }
+        },
+        "100": {
+          "sight": {
+            "first": 0.5833333333333334,
+            "recent": 0.34375,
+            "all": 0.4525,
+            "ms": 240.27388537504865,
+            "lookup": 0.475
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 5.321088969594712
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 169.36249135154424
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1316,
+            "synapses": 350270,
+            "memories": 744,
+            "lesson_ms": 770.4188891663458
+          }
+        }
+      },
+      "1006": {
+        "24": {
+          "sight": {
+            "first": 0.7395833333333334,
+            "recent": 0.7395833333333334,
+            "all": 0.7395833333333334,
+            "ms": 150.22654608329353,
+            "lookup": 0.75
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 3.8850579791187556
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 164.6102228748608
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1172,
+            "synapses": 314951,
+            "memories": 288,
+            "lesson_ms": 0.0
+          }
+        },
+        "60": {
+          "sight": {
+            "first": 0.59375,
+            "recent": 0.4166666666666667,
+            "all": 0.5041666666666667,
+            "ms": 150.64818008783766,
+            "lookup": 0.5041666666666667
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 4.4379086804366565
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 152.70051575926456
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1220,
+            "synapses": 326783,
+            "memories": 504,
+            "lesson_ms": 439.62903958360283
+          }
+        },
+        "100": {
+          "sight": {
+            "first": 0.5104166666666666,
+            "recent": 0.3333333333333333,
+            "all": 0.4225,
+            "ms": 264.76274306073594,
+            "lookup": 0.4375
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 6.544586956142912
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 213.22914147629342
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 0.9583333333333334,
+            "all": 0.99
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1316,
+            "synapses": 350447,
+            "memories": 744,
+            "lesson_ms": 433.2815032084909
+          }
+        }
+      },
+      "1007": {
+        "24": {
+          "sight": {
+            "first": 0.6041666666666666,
+            "recent": 0.6041666666666666,
+            "all": 0.6041666666666666,
+            "ms": 277.2884364793147,
+            "lookup": 0.59375
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 5.78348408328111
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 280.85130655214624
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1172,
+            "synapses": 314754,
+            "memories": 288,
+            "lesson_ms": 0.0
+          }
+        },
+        "60": {
+          "sight": {
+            "first": 0.4895833333333333,
+            "recent": 0.4270833333333333,
+            "all": 0.49166666666666664,
+            "ms": 276.224696661942,
+            "lookup": 0.5083333333333333
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 6.406303138832031
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 264.42491662971776
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1220,
+            "synapses": 326586,
+            "memories": 504,
+            "lesson_ms": 767.9941056250451
+          }
+        },
+        "100": {
+          "sight": {
+            "first": 0.4583333333333333,
+            "recent": 0.3125,
+            "all": 0.435,
+            "ms": 275.0179825675209,
+            "lookup": 0.4325
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 8.149286398526561
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 218.11330960463238
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1316,
+            "synapses": 350250,
+            "memories": 744,
+            "lesson_ms": 745.3535168748809
+          }
+        }
+      },
+      "1008": {
+        "24": {
+          "sight": {
+            "first": 0.59375,
+            "recent": 0.59375,
+            "all": 0.59375,
+            "ms": 276.5409918230641,
+            "lookup": 0.6354166666666666
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 5.932775864494033
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 279.9634091250785
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1172,
+            "synapses": 314841,
+            "memories": 288,
+            "lesson_ms": 0.0
+          }
+        },
+        "60": {
+          "sight": {
+            "first": 0.5416666666666666,
+            "recent": 0.5208333333333334,
+            "all": 0.5833333333333334,
+            "ms": 272.4643513008097,
+            "lookup": 0.5625
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 6.616147361169338
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 269.39388271291506
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1220,
+            "synapses": 326673,
+            "memories": 504,
+            "lesson_ms": 756.1226634584273
+          }
+        },
+        "100": {
+          "sight": {
+            "first": 0.5,
+            "recent": 0.4791666666666667,
+            "all": 0.46,
+            "ms": 269.6036720944903,
+            "lookup": 0.4575
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 6.980485469555148
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 173.46589963849388
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1316,
+            "synapses": 350337,
+            "memories": 744,
+            "lesson_ms": 760.8501052078888
+          }
+        }
+      }
+    },
+    "after": {
+      "1001": {
+        "24": {
+          "sight": {
+            "first": 0.8541666666666666,
+            "recent": 0.8541666666666666,
+            "all": 0.8541666666666666,
+            "ms": 141.9488802395108,
+            "lookup": 0.8333333333333334
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 5.541193885467995
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 137.108465104158
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1172,
+            "synapses": 314967,
+            "memories": 288,
+            "lesson_ms": 0.0
+          }
+        },
+        "60": {
+          "sight": {
+            "first": 0.8020833333333334,
+            "recent": 0.65625,
+            "all": 0.7166666666666667,
+            "ms": 152.8973853426376,
+            "lookup": 0.6458333333333334
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 6.854388939734269
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 0.9895833333333334,
+            "all": 0.9958333333333333,
+            "ms": 165.13354237031308
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1220,
+            "synapses": 326799,
+            "memories": 504,
+            "lesson_ms": 531.1964995416929
+          }
+        },
+        "100": {
+          "sight": {
+            "first": 0.8020833333333334,
+            "recent": 0.6041666666666666,
+            "all": 0.6575,
+            "ms": 158.03403931753613,
+            "lookup": 0.5475
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 8.272775932599306
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 168.90422659466944
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1316,
+            "synapses": 350463,
+            "memories": 744,
+            "lesson_ms": 770.844506624447
+          }
+        }
+      },
+      "1002": {
+        "24": {
+          "sight": {
+            "first": 0.90625,
+            "recent": 0.90625,
+            "all": 0.90625,
+            "ms": 110.58653827084679,
+            "lookup": 0.8229166666666666
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 3.9039855106087393
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 92.86529364586234
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1172,
+            "synapses": 314789,
+            "memories": 288,
+            "lesson_ms": 0.0
+          }
+        },
+        "60": {
+          "sight": {
+            "first": 0.78125,
+            "recent": 0.625,
+            "all": 0.7208333333333333,
+            "ms": 157.9873670185508,
+            "lookup": 0.6625
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 8.258864842766208
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 165.47850269462626
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1220,
+            "synapses": 326621,
+            "memories": 504,
+            "lesson_ms": 772.3599518747809
+          }
+        },
+        "100": {
+          "sight": {
+            "first": 0.75,
+            "recent": 0.6145833333333334,
+            "all": 0.6475,
+            "ms": 94.77084977372117,
+            "lookup": 0.5575
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 7.509016216133475
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 142.314460131729
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1316,
+            "synapses": 350285,
+            "memories": 744,
+            "lesson_ms": 440.31061729174326
+          }
+        }
+      },
+      "1003": {
+        "24": {
+          "sight": {
+            "first": 0.8020833333333334,
+            "recent": 0.8020833333333334,
+            "all": 0.8020833333333334,
+            "ms": 101.91279750000604,
+            "lookup": 0.7916666666666666
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 5.9090471876288575
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 159.19415823937774
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1172,
+            "synapses": 314850,
+            "memories": 288,
+            "lesson_ms": 0.0
+          }
+        },
+        "60": {
+          "sight": {
+            "first": 0.8020833333333334,
+            "recent": 0.75,
+            "all": 0.7208333333333333,
+            "ms": 155.46550911568812,
+            "lookup": 0.6083333333333333
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 7.341147217647193
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 0.96875,
+            "all": 0.9791666666666666,
+            "ms": 165.6254432221734
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1220,
+            "synapses": 326682,
+            "memories": 504,
+            "lesson_ms": 536.7647488333205
+          }
+        },
+        "100": {
+          "sight": {
+            "first": 0.75,
+            "recent": 0.3854166666666667,
+            "all": 0.5825,
+            "ms": 101.8004130708849,
+            "lookup": 0.455
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 6.503152412217271
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 137.39807627720242
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1316,
+            "synapses": 350346,
+            "memories": 744,
+            "lesson_ms": 457.78123024971745
+          }
+        }
+      },
+      "1004": {
+        "24": {
+          "sight": {
+            "first": 0.71875,
+            "recent": 0.71875,
+            "all": 0.71875,
+            "ms": 88.22109139570482,
+            "lookup": 0.6354166666666666
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 3.834842624769408
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 90.06350631284477
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1172,
+            "synapses": 314797,
+            "memories": 288,
+            "lesson_ms": 0.0
+          }
+        },
+        "60": {
+          "sight": {
+            "first": 0.6354166666666666,
+            "recent": 0.6458333333333334,
+            "all": 0.6708333333333333,
+            "ms": 127.53728754624818,
+            "lookup": 0.5541666666666667
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 6.6213746850667965
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 167.01221801873476
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1220,
+            "synapses": 326629,
+            "memories": 504,
+            "lesson_ms": 624.2753094582744
+          }
+        },
+        "100": {
+          "sight": {
+            "first": 0.5833333333333334,
+            "recent": 0.5625,
+            "all": 0.57,
+            "ms": 154.9245144458075,
+            "lookup": 0.4575
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 8.443264959291932
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 0.985,
+            "ms": 163.76322870266105
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1316,
+            "synapses": 350293,
+            "memories": 744,
+            "lesson_ms": 760.6284342083806
+          }
+        }
+      },
+      "1005": {
+        "24": {
+          "sight": {
+            "first": 0.8854166666666666,
+            "recent": 0.8854166666666666,
+            "all": 0.8854166666666666,
+            "ms": 158.69578927064745,
+            "lookup": 0.84375
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 6.286035968779895
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 162.8439442290528
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1172,
+            "synapses": 314774,
+            "memories": 288,
+            "lesson_ms": 0.0
+          }
+        },
+        "60": {
+          "sight": {
+            "first": 0.8333333333333334,
+            "recent": 0.6770833333333334,
+            "all": 0.7458333333333333,
+            "ms": 97.41698545825851,
+            "lookup": 0.6583333333333333
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 4.364387305620902
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 0.9895833333333334,
+            "all": 0.9958333333333333,
+            "ms": 94.63075054640689
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1220,
+            "synapses": 326606,
+            "memories": 504,
+            "lesson_ms": 503.2392064163105
+          }
+        },
+        "100": {
+          "sight": {
+            "first": 0.8333333333333334,
+            "recent": 0.5625,
+            "all": 0.615,
+            "ms": 116.84123836475673,
+            "lookup": 0.555
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 5.719232297402365
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 98.07849718925206
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1316,
+            "synapses": 350270,
+            "memories": 744,
+            "lesson_ms": 465.025925958192
+          }
+        }
+      },
+      "1006": {
+        "24": {
+          "sight": {
+            "first": 0.8020833333333334,
+            "recent": 0.8020833333333334,
+            "all": 0.8020833333333334,
+            "ms": 159.31233287490917,
+            "lookup": 0.7604166666666666
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 6.089887218611996
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 163.01864123935653
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1172,
+            "synapses": 314951,
+            "memories": 288,
+            "lesson_ms": 0.0
+          }
+        },
+        "60": {
+          "sight": {
+            "first": 0.7395833333333334,
+            "recent": 0.6354166666666666,
+            "all": 0.675,
+            "ms": 89.33746330558279,
+            "lookup": 0.6083333333333333
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 4.332323175899715
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 0.9895833333333334,
+            "all": 0.9958333333333333,
+            "ms": 98.74248493522626
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1220,
+            "synapses": 326783,
+            "memories": 504,
+            "lesson_ms": 457.62941916624794
+          }
+        },
+        "100": {
+          "sight": {
+            "first": 0.7083333333333334,
+            "recent": 0.5104166666666666,
+            "all": 0.5825,
+            "ms": 107.41060943224215,
+            "lookup": 0.4725
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 4.882309347841648
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 0.9895833333333334,
+            "all": 0.9875,
+            "ms": 97.27515784446017
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 0.9583333333333334,
+            "all": 0.99
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1316,
+            "synapses": 350447,
+            "memories": 744,
+            "lesson_ms": 539.5728371669671
+          }
+        }
+      },
+      "1007": {
+        "24": {
+          "sight": {
+            "first": 0.71875,
+            "recent": 0.71875,
+            "all": 0.71875,
+            "ms": 108.59113786462633,
+            "lookup": 0.6979166666666666
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 4.07021565638388
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 132.92915770830405
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1172,
+            "synapses": 314754,
+            "memories": 288,
+            "lesson_ms": 0.0
+          }
+        },
+        "60": {
+          "sight": {
+            "first": 0.6458333333333334,
+            "recent": 0.625,
+            "all": 0.6416666666666667,
+            "ms": 127.05720874545376,
+            "lookup": 0.5875
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 4.2188231991025935
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 91.83177889809923
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1220,
+            "synapses": 326586,
+            "memories": 504,
+            "lesson_ms": 728.3328894999007
+          }
+        },
+        "100": {
+          "sight": {
+            "first": 0.6666666666666666,
+            "recent": 0.4479166666666667,
+            "all": 0.5575,
+            "ms": 100.17178401691322,
+            "lookup": 0.5075
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 7.954770726489703
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 0.9895833333333334,
+            "all": 0.9875,
+            "ms": 118.9451470946379
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1316,
+            "synapses": 350250,
+            "memories": 744,
+            "lesson_ms": 444.1399353754605
+          }
+        }
+      },
+      "1008": {
+        "24": {
+          "sight": {
+            "first": 0.8125,
+            "recent": 0.8125,
+            "all": 0.8125,
+            "ms": 159.1509757916659,
+            "lookup": 0.71875
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 5.958587989615201
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 164.34852963527646
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1172,
+            "synapses": 314841,
+            "memories": 288,
+            "lesson_ms": 0.0
+          }
+        },
+        "60": {
+          "sight": {
+            "first": 0.75,
+            "recent": 0.6458333333333334,
+            "all": 0.725,
+            "ms": 93.45333460199375,
+            "lookup": 0.6208333333333333
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 4.196314120336966
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 113.96830525939515
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1220,
+            "synapses": 326673,
+            "memories": 504,
+            "lesson_ms": 460.9760548751183
+          }
+        },
+        "100": {
+          "sight": {
+            "first": 0.71875,
+            "recent": 0.65625,
+            "all": 0.63,
+            "ms": 135.05018963510216,
+            "lookup": 0.5225
+          },
+          "touch_taste": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0,
+            "ms": 7.4019006858081315
+          },
+          "all_senses": {
+            "first": 1.0,
+            "recent": 0.9895833333333334,
+            "all": 0.9975,
+            "ms": 98.1075194965121
+          },
+          "imagined_feel": {
+            "first": 1.0,
+            "recent": 1.0,
+            "all": 1.0
+          },
+          "noticing": {
+            "new_noticed": 1.0,
+            "known_mistaken_for_new": 0.0
+          },
+          "size": {
+            "neurons": 1316,
+            "synapses": 350337,
+            "memories": 744,
+            "lesson_ms": 754.5494158747109
+          }
+        }
+      }
+    }
+  }
+}
