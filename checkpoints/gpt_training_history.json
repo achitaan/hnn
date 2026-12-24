@@ -6,9 +6,9 @@
   "transformer_cortex_neurons": 2385,
   "train_episodes": 326,
   "seq_epochs": 2,
-  "stage6_time_s": 17.147,
-  "stage7_sleep_time_s": 0.498,
-  "total_time_s": 160.94,
+  "stage6_time_s": 44.149,
+  "stage7_sleep_time_s": 0.445,
+  "total_time_s": 201.41,
   "pretrain_total_spikes": 208469,
   "pretrain_simultaneous_ties": 0,
   "sleep_stats": {
@@ -19,5 +19,5 @@
     "downscaled_weak_synapses": 39444
   },
   "dales_law_valid": true,
-  "checkpoint": "/tmp/ck/gpt_latest.npz"
+  "checkpoint": "checkpoints/gpt_latest.npz"
 }

@@ -525,18 +525,41 @@ class SpikingCorticalTransformer:
     WORD_EXPECTED = 0.5
     WORD_GAP_MS = 130.0  # pause between words, long enough for spike traces to fade
     WORD_BURST = tuple(1.0 + 2.3 * k for k in range(16))
+    WORD_EVIDENCE = 0.42  # share of a word's synapses that acts while listening; too little to fire a meaning
+    WORD_URGE = 3.1       # then this push to all meanings alike, so that the strongest one fires first
+    WORD_URGE_MS = (38.0, 46.0)
+    WORD_URGE_STEPS = 100
 
     def hear(self, words: Sequence[str]) -> List[Tuple[str, str]]:
-        """Listen to words one after another; returns (word, meaning) for those that evoke one."""
+        """
+        Listen to words one after another; returns (word, meaning) for those that evoke one.
+        Meanings first only gather evidence. If they could fire at once, a slightly shorter
+        axon would beat a stronger synapse.
+        """
         net = self.cortex
         known = [w for w in words if w in self.heard_words]
         if not known:
             return []
-        start = net.populations["HEARD_WORD"].start_idx
+        start, sl = net.populations["HEARD_WORD"].start_idx, net.populations["MEANING"].slice
+        n_meanings = sl.stop - sl.start
+        steps = np.linspace(*self.WORD_URGE_MS, self.WORD_URGE_STEPS)
+        within = np.arange(n_meanings) * (steps[1] - steps[0]) / (n_meanings + 1)
+        push = (steps[:, None] + within).ravel()
+        begins = np.arange(len(known))[:, None] * self.WORD_GAP_MS
+        n_push = len(known) * len(push)
+        times = np.concatenate([(begins + np.array(self.WORD_BURST)).ravel(), (begins + push).ravel()])
+        neurons = np.concatenate([
+            np.repeat([start + self.heard_words[w] for w in known], len(self.WORD_BURST)),
+            np.tile(np.arange(sl.start, sl.stop), len(known) * len(steps)),
+        ])
+        currents = np.concatenate([
+            np.full(len(known) * len(self.WORD_BURST), 1.85), np.full(n_push, self.WORD_URGE / len(steps)),
+        ])
+        order = np.argsort(times, kind="stable")
         sim = net.run(
-            ext_times=np.array([i * self.WORD_GAP_MS + b for i in range(len(known)) for b in self.WORD_BURST]),
-            ext_neurons=np.array([start + self.heard_words[w] for w in known for _ in self.WORD_BURST], dtype=np.int32),
-            ext_currents=np.full(len(known) * len(self.WORD_BURST), 1.85, dtype=np.float32),
+            ext_times=times[order],
+            ext_neurons=neurons[order].astype(np.int32),
+            ext_currents=currents[order].astype(np.float32),
             t_max=len(known) * self.WORD_GAP_MS,
             max_spikes=20000,
             group_tx_gain=self._g_tx_hear_arr,
@@ -544,7 +567,6 @@ class SpikingCorticalTransformer:
         )
         if sim.simultaneous_count:
             raise AssertionError("simultaneous spikes while listening")
-        sl = net.populations["MEANING"].slice
         first: Dict[int, int] = {}
         for t, nid in zip(sim.spike_times, sim.spike_neurons):
             if sl.start <= nid < sl.stop:
@@ -1375,7 +1397,9 @@ class SpikingCorticalTransformer:
         self._g_tx_attn_rel: Dict[str, float] = {gn: 0.0 for gn in (lm_keep | l1_val_gates)}
         if self.learned_attention:
             hearing = {"HEARD_WORD->MEANING", "MEANING->INH", "MEANING_INH->MEANING"}
-            self._g_tx_hear_arr = net.build_group_array({gn: float(gn in hearing) for gn in net.groups}, default=0.0).copy()
+            heard = {gn: float(gn in hearing) for gn in net.groups}
+            heard["HEARD_WORD->MEANING"] = self.WORD_EVIDENCE
+            self._g_tx_hear_arr = net.build_group_array(heard, default=0.0).copy()
             self._g_tx_silent_arr = np.zeros_like(self._g_tx_hear_arr)
             self._word_lr_arr = net.build_group_array({"HEARD_WORD->MEANING": 1.0}, default=0.0).copy()
         self._g_tx_gen: Dict[str, float] = {gn: (1.0 if gn in lm_keep else 0.0) for gn in net.groups}
@@ -1412,20 +1436,35 @@ class SpikingCorticalTransformer:
         # Complementary Learning Systems (CLS): if this concept has a fresh hippocampal
         # episodic trace in sensory_brain.episodic_buffer (e.g. from Stage-8 online teaching),
         # hippocampal pattern completion sharpens neocortical top-down sensory recall!
-        ep_match = None
-        for ep_mem in reversed(self.sensory_brain.episodic_buffer):
-            if ep_mem.get("concept") == word or (ep_mem.get("words") and ep_mem["words"][0] == word):
-                ep_match = ep_mem
-                break
-        if ep_match is not None and self.sensory_first_grounded:
+        lived = [
+            m for m in self.sensory_brain.episodic_buffer
+            if m.get("concept") == word or (m.get("words") and m["words"][0] == word)
+        ]
+        if lived and self.sensory_first_grounded:
+            memories = self._most_typical_first(word, lived)
             for sense in _SENSES:
                 imagined = getattr(trace, f"imagined_{sense}")
-                if ep_match.get(sense) is not None and imagined is not None:
-                    lived = np.asarray(ep_match[sense], dtype=np.float32)
-                    setattr(trace, f"imagined_{sense}", (0.35 * imagined + 0.65 * lived).astype(np.float32))
+                memory = next((m for m in memories if m.get(sense) is not None), None)
+                if memory is not None and imagined is not None:
+                    felt = np.asarray(memory[sense], dtype=np.float32)
+                    setattr(trace, f"imagined_{sense}", (0.35 * imagined + 0.65 * felt).astype(np.float32))
         prof = self._profile(trace)
         self._recall_cache[word] = (trace, prof)
         return trace, prof
+
+    def _most_typical_first(self, word: str, lived: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:
+        """
+        Only the latest memory of `word`, or, in a brain that keeps an average picture with each
+        word, all of them, starting with the one that looks most like that picture: things met in
+        busy rooms were often half hidden.
+        """
+        br = self.sensory_brain
+        slot = br.noun_word_to_slot.get(word)
+        seen = [m for m in lived if m.get("image") is not None]
+        if not br.eye_to_words or slot is None or not br.times_pictured[slot] or not seen:
+            return [lived[-1]]
+        alike = br.match_pictures([m["image"] for m in seen])[:, slot]
+        return [seen[i] for i in np.argsort(-alike, kind="stable")]
 
     def _profile(self, trace: BrainPerception, explicit_attrs: Sequence[str] = ()) -> np.ndarray:
         return _extract_grounded_28d_from_brain_trace(
