@@ -39,12 +39,9 @@ class Explorer:
         self.brain = brain
         self.rng = rng if rng is not None else brain.rng
         self._codes: Dict[int, Tuple[Dict[str, Any], Dict[str, np.ndarray]]] = {}
-        # Several memories per word must fit without pushing out the objects learned first
         self.memories_per_word = max(self.MEMORIES_PER_WORD, brain.memories_per_word)
-        brain.max_episodic_buffer = max(
-            brain.max_episodic_buffer, self.memories_per_word * brain.N_NOUN_SLOTS
-        )
         self.curious_above = self.CURIOUS_ABOVE_PICTURED if brain.eye_to_words else self.CURIOUS_ABOVE
+        self._make_room()
         self.times_sensed: Counter = Counter(
             (e["concept"], sense) for e in brain.episodic_buffer for sense in SENSES if e[sense] is not None
         )
@@ -54,6 +51,13 @@ class Explorer:
             for e in brain.episodic_buffer if e["image"] is not None
         ]
         self.usual_picture_mismatch = max(float(np.mean([m for m in own if m is not None] or [1.0])), 1e-3)
+
+    def _make_room(self) -> None:
+        """Several memories per word must fit without pushing out the objects learned first."""
+        brain = self.brain
+        brain.max_episodic_buffer = max(
+            brain.max_episodic_buffer, self.memories_per_word * brain.N_NOUN_SLOTS
+        )
 
     # -- Recognition memory -------------------------------------------------
 
@@ -204,7 +208,9 @@ class Explorer:
         brain, word = self.brain, sample.concept
         if word not in brain.noun_word_to_slot:
             brain.allocate_word_slot(word)
-            brain.recruit_hub_neurons()
+            self._make_room()
+            if brain.in_cortex(word):
+                brain.recruit_hub_neurons()
         sample = replace(sample, image=brain.look(sample.image, learning=True))
         used = ("image",) if sense == "image" else ("image", sense)
         tracts = {"MAC_HUB->LANG_NOUN": 0.24, "LANG_NOUN->MAC_HUB": 0.28}

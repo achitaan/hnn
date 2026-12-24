@@ -44,9 +44,9 @@ KNOWN, NEW, LOOKS, TRIES = 30, 6, 60, 5
 KINDS: Dict[str, Tuple[str, ...]] = {"plain": (), **{h: (h,) for h in HARD}, "everything": HARD}
 CENTRED = "centred"
 BRAINS: Dict[str, Dict[str, bool]] = {
-    "before": {"seeks_objects": False, "eye_to_words": False},
-    "only_seeking": {"seeks_objects": True, "eye_to_words": False},
-    "only_eye_path": {"seeks_objects": False, "eye_to_words": True},
+    "before": {"seeks_objects": False, "eye_to_words": False, "senses_to_words": False},
+    "only_seeking": {"seeks_objects": True, "eye_to_words": False, "senses_to_words": False},
+    "only_eye_path": {"seeks_objects": False, "eye_to_words": True, "senses_to_words": False},
     "after": {"seeks_objects": True, "eye_to_words": True},
 }
 

@@ -1881,6 +1881,8 @@ class SpikingCorticalTransformer:
                 noun_slot = noun_map.get(trace.predicted_nouns[0][0], 0)
             if noun_slot < 0:
                 noun_slot = 0
+            if noun_slot >= self.n_nouns:       # the senses have learned more words than speech has met
+                self.grow(n_nouns=self.sensory_brain.N_NOUN_SLOTS)
 
             slots.append(
                 WorkingMemorySlotState(
