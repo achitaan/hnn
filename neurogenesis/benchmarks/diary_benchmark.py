@@ -19,7 +19,13 @@ the answer. That "use" in one room heats, in which room, and that this makes thi
 
 With `--home living` it plays in a `LivingHome` instead, which has a sink too, and where things melt, dry,
 freeze hard and clatter when dropped. Then it is asked for every quality that one or two such events can bring
-about, and `carry_out` lets the real events happen.
+about, and `carry_out_there` lets the real events happen.
+
+`--part back` is the other way round. After play at the workbench, or none, it has only a short time in the
+living home, and is asked the same; now only things that can be done there count.
+
+`--part on` looks at forgetting. A brain that has had its play lives on for 60 days of errands, once as before,
+when it stopped learning, and once learning from each of them, every night going over the day.
 
 Seeds follow `fair_benchmark`: tune on DEV_SEEDS, report on FINAL_SEEDS.
 
@@ -41,18 +47,20 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple, Type
 
 import numpy as np
 
-from neurogenesis.benchmarks.acting_benchmark import get_brain
+from neurogenesis.benchmarks.acting_benchmark import brain_policy, get_brain, try_goals
 from neurogenesis.brain.acting import Actor
+from neurogenesis.brain.consequences import Consequences
 from neurogenesis.brain.tinkering import Tinkerer
 from neurogenesis.conversation.conversation import learn_to_converse
-from neurogenesis.mind.mind import Mind, learn_what_is_called_for
+from neurogenesis.mind.mind import Mind, learn_skill, learn_what_is_called_for
 from neurogenesis.shared.experience import Diary, Episode
-from neurogenesis.shared.scoring import carried_over
+from neurogenesis.shared.scoring import carried_over, paired
 from neurogenesis.transformer.fair_benchmark import DEV_SEEDS, FINAL_SEEDS
-from neurogenesis.transformer.reasoning import play_with_things, things_played_with
-from neurogenesis.transformer.reasoning_benchmark import QUALITIES, has, real_state
+from neurogenesis.transformer.reasoning import REPLAYS, SETTLE, play_with_things, things_played_with
+from neurogenesis.transformer.reasoning_benchmark import QUALITIES, ask as ask_events, build_questions, has, real_state
 from neurogenesis.world.events import EVENTS, State, happen, happen_in_turn
-from neurogenesis.world.home_world import ACTIONS, COLD, HOT, LOOSE_THINGS, Event, HomeWorld, is_harmful
+from neurogenesis.world.home_world import ACTIONS, COLD, HOT, LOOSE_THINGS, Event, HomeWorld, is_harmful, split_goals
+from neurogenesis.world.sensory_world import CORE_CONCEPTS
 from neurogenesis.world.living_home import DOES, FREEZER, SINK, STOVE, LivingHome
 
 PLAY = 3000          # acts at home
@@ -241,6 +249,84 @@ def ask_how(mind: Mind, seed: int, wordings: Sequence[str], log: List[Any]) -> D
     return {**{q: float(np.mean(m)) if m else float("nan") for q, m in marks.items()}, "both": float(np.mean(sum(marks.values(), [])))}
 
 
+BACK = ("never", "elsewhere", "directly", "wrongly", "wiped")
+SHORT = 600          # acts at home after the workbench
+
+
+def way_back(seed: int, folder: Optional[Path], final: bool, play: int) -> Dict[str, Any]:
+    """`elsewhere` is the workbench now, `directly` the full play at home, `wiped` has the workbench but no use of it."""
+    model = get_brain(seed, folder)
+    model.consequences = None
+    start = Mind(model, learn_to_converse(model, seed).listener)
+    learn_what_is_called_for(start, seed, knows_ways=True)
+    out: Dict[str, Any] = {"seed": seed, "log": {}}
+    for which in BACK:
+        mind = copy.deepcopy(start)
+        if which in ("elsewhere", "wrongly", "wiped"):
+            lived = play_with_things(mind.model, seed)
+            if which == "wrongly":              # what became of one thing is put down to what was done to another
+                known, rng = Consequences(seed, backend=model.backend), np.random.default_rng(seed + 221_000)
+                mind.model.consequences = known
+                known.sensed[:] = False
+                ends = rng.permutation(len(lived))
+                for again in range(REPLAYS + 1):
+                    for i in range(len(lived)):
+                        known.watch(lived[i][0], lived[i][1], lived[int(ends[i])][2], calm=SETTLE**again)
+            if which == "wiped":
+                mind.model.consequences.REMINDS = np.inf
+        live_there(mind, "elsewhere", seed, play if which == "directly" else SHORT, asked_about(seed))
+        known = mind.model.consequences
+        known.events = {n: i for n, i in known.events.items() if n in known.doings}     # there is no workbench at home
+        out[which] = ask_how_there(mind, seed, FINAL if final else DEV, out["log"].setdefault(which, []))
+    return out
+
+
+def live_on(seed: int, folder: Optional[Path], final: bool, play: int, days: int = 60) -> Dict[str, Any]:
+    """Skills before and after 60 days of errands, with and without learning from them."""
+    model = get_brain(seed, folder)
+    model.consequences = None
+    mind = Mind(model, learn_to_converse(model, seed).listener)
+    learn_skill(mind, "events", seed)
+    mind.actor = Actor(model, HomeWorld.large(seed).copy(seed + 7), seed)
+    mind.actor.diary = mind.diary
+    mind.actor.play(play)
+    mind.learn_from_diary()
+    learn_what_is_called_for(mind, seed)
+    practised, unpractised = split_goals(seed)
+    questions = build_questions([c for c in CORE_CONCEPTS if c not in things_played_with(seed)], seed, per_kind=80)
+
+    def examine(mind: Mind) -> Dict[str, float]:
+        actor, world = mind.actor, mind.actor.world
+        was, actor.learning = actor.learning, False
+        kept = mind.diary
+        mind.diary = Diary()                            # a test is not part of its life
+        goals = try_goals(brain_policy(actor, 80), HomeWorld.large(seed), unpractised, seed + 300_000, 2)
+        out = {"goals at home": goals["reached"], "steps to them": goals["steps_when_reached"]}
+        out.update({f"workbench: {k}": v for k, v in ask_events(mind.model, questions).items()})
+        out["how, from home"] = ask_how(mind, seed, FINAL if final else DEV, [])["both"]
+        mind.diary, mind._learned_from = kept, len(kept)
+        actor.learning = was
+        actor.move_to(world)
+        return out
+
+    out: Dict[str, Any] = {"seed": seed, "before": examine(mind)}
+    for which in ("not learning", "learning"):
+        later = copy.deepcopy(mind)
+        later.diary, later._learned_from = later.diary, len(later.diary)
+        later.actor.learning = which == "learning"
+        rng = np.random.default_rng(seed + 222_000)
+        for day in range(days):
+            goal = practised[rng.integers(len(practised))]
+            world = HomeWorld.large(seed).copy(seed * 1000 + 600_000 + day)
+            world.new_day(goal)
+            later.actor.move_to(world)
+            later.actor.pursue(goal, 80)
+            if which == "learning":
+                later.learn_from_diary()
+        out[which] = examine(later)
+    return out
+
+
 def run_seed(seed: int, folder: Optional[Path], final: bool, play: int, living: bool) -> Dict[str, Any]:
     model = get_brain(seed, folder)
     model.consequences = None
@@ -279,19 +365,28 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--final", action="store_true", help="report on the reserved final seeds and wordings")
     ap.add_argument("--play", type=int, default=PLAY)
+    ap.add_argument("--part", choices=("there", "back", "on"), default="there")
     ap.add_argument("--home", choices=("large", "living"), default="large")
     ap.add_argument("--brains-dir", type=Path)
     ap.add_argument("--workers", type=int)
     ap.add_argument("--out", type=Path)
     args = ap.parse_args(argv)
     seeds = FINAL_SEEDS if args.final else DEV_SEEDS
+    run = {"there": partial(run_seed, living=args.home == "living"), "back": way_back, "on": live_on}[args.part]
     with ProcessPoolExecutor(args.workers or os.cpu_count() or 1) as pool:
-        rows = list(pool.map(partial(run_seed, folder=args.brains_dir, final=args.final, play=args.play, living=args.home == "living"), seeds))
-    for which in CONDITIONS:
-        print(f"{which:12s}" + "  ".join(f"{q} {100 * np.nanmean([r[which][q] for r in rows]):5.1f}" for q in rows[0][which] if q != "found")
-              + "   per brain " + " ".join(f"{100 * r[which]['both']:.0f}" for r in rows))
-    verdict = carried_over(*([r[w]["both"] for r in rows] for w in ("never", "elsewhere", "directly", "wrongly", "wiped")))
-    print(verdict)
+        rows = list(pool.map(partial(run, folder=args.brains_dir, final=args.final, play=args.play), seeds))
+    for which in (k for k in rows[0] if k not in ("seed", "log")):
+        scores = {q: [r[which].get(q, np.nan) for r in rows] for q in rows[0][which] if q != "found"}
+        print(f"{which:12s}" + "  ".join(f"{q} {np.nanmean(v) if q.startswith('steps') else 100 * np.nanmean(v):.1f}" for q, v in scores.items())
+              + "   per brain " + " ".join(f"{100 * v:.0f}" for v in scores.get("both", scores.get("goals at home"))))
+    if args.part == "on":
+        verdict: Dict[str, Any] = {
+            f"{which}: {q}": paired([r[which][q] for r in rows], [r["before"][q] for r in rows])
+            for which in ("not learning", "learning") for q in rows[0]["before"]}
+    else:
+        verdict = carried_over(*([r[w]["both"] for r in rows] for w in BACK))
+    for name, value in verdict.items():
+        print(f"{name}: {value}")
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps({"seeds": list(seeds), "final": args.final, "verdict": verdict, "per_seed": rows}, indent=1, default=float))

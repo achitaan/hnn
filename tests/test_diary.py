@@ -1,0 +1,108 @@
+import numpy as np
+import pytest
+
+from neurogenesis.brain.acting import ConsequenceNet
+from neurogenesis.brain.consequences import Consequences
+from neurogenesis.brain.outcomes import LearnedOutcomes
+from neurogenesis.brain.tinkering import Tinkerer
+from neurogenesis.shared.experience import Diary, Episode, Moment, join
+from neurogenesis.world.living_home import DOES, LivingHome
+
+STOVE, FREEZER = 4, 7
+
+
+def facts(place):
+    return frozenset({("place", place), ("thing", "held"), ("hand", "full")})
+
+
+def a_life(n=240, seed=0):
+    """Something is used in every room; in two of them it becomes hot or cold. Only touch is felt."""
+    rng, diary = np.random.default_rng(seed), Diary()
+    for _ in range(n):
+        place, felt = int(rng.integers(10)), rng.uniform(0.1, 0.9, 8)
+        after = felt.copy()
+        after[0] = {STOVE: 0.92, FREEZER: 0.06}.get(place, felt[0])
+        diary.add(Episode(Moment(join({"touch": felt}), facts(place)), "use", Moment(join({"touch": after}), facts(place)), "home"))
+    return diary
+
+
+def learned(diary, seed=0, backend="cpp"):
+    known = Consequences(seed, backend)
+    for episode in diary:
+        known.live(episode)
+    known.go_over(diary.episodes, np.random.default_rng(seed))
+    return known
+
+
+@pytest.fixture(scope="module")
+def known():
+    return learned(a_life())
+
+
+def places(known):
+    return {dict(d.needs).get("place") for d in known.doings.values()}
+
+
+def test_finds_out_where_an_act_does_something(known):
+    assert places(known) == {STOVE, FREEZER}
+    thing = {"touch": np.full(8, 0.4), "taste": np.full(10, 0.3), "sound": np.full(6, 0.3)}
+    way = known.ways_to(thing, lambda s: s["touch"][0] - 0.6, anywhere=True)
+    assert len(way) == 1 and dict(known.step(way[0]).needs)["place"] == STOVE
+    assert known.ways_to(thing, lambda s: s["touch"][0] - 0.6) is None        # not here
+    assert known.net.verify_dales_law()
+    np.testing.assert_allclose(known.foresee(thing, way[0])["taste"], 0.3)    # never tasted, so nothing is claimed
+
+
+def test_learns_nothing_true_from_a_shuffled_diary():
+    diary = a_life().shuffled(np.random.default_rng(1))
+    assert places(learned(diary)) != {STOVE, FREEZER}
+
+
+def test_both_engines_learn_the_same_from_a_diary():
+    diary = a_life(40)
+    a, b = (learned(diary, backend=e) for e in ("cpp", "python"))
+    np.testing.assert_allclose(a.net.syn_weight, b.net.syn_weight, atol=1e-5)
+    assert {n: d.needs for n, d in a.doings.items()} == {n: d.needs for n, d in b.doings.items()}
+
+
+def test_what_came_from_a_diary_is_saved_and_can_be_forgotten(known, tmp_path):
+    known.save(tmp_path / "c.npz")
+    again = Consequences.load(tmp_path / "c.npz")
+    assert again.doings == known.doings and again.events == known.events
+    np.testing.assert_array_equal(again.net.syn_weight, known.net.syn_weight)
+    again.forget_doings()
+    assert not again.events and np.allclose(again._case_weights(), 0.3)
+
+
+def test_there_is_always_room_for_more(known):
+    grown = learned(a_life())
+    state = {"touch": np.full(8, 0.4), "taste": np.full(10, 0.3), "sound": np.full(6, 0.3)}
+    for i in range(10):
+        grown.watch(state, f"event{i}", state)
+    assert grown.room > grown.MAX_EVENTS
+    for name in known.events:
+        np.testing.assert_allclose(grown._case_weights()[grown._cases(name)], known._case_weights()[known._cases(name)])
+
+
+def test_one_forecast_of_feelings_and_facts(known):
+    net = ConsequenceNet(0)
+    outcomes = LearnedOutcomes(known, net)
+    for _ in range(4):
+        for p in range(9):
+            net.live(Episode(Moment(join({}), facts(p)), "east", Moment(join({}), facts(p + 1)), "home"))
+    now = Moment(join({"touch": np.full(8, 0.4)}), facts(STOVE - 1))
+    after, sure = outcomes.foresee(now, "east")
+    assert ("place", STOVE) in after.facts and 0 < sure <= 1
+    assert outcomes.foresee(now, "use")[1] == 0.0
+    way = outcomes.way_to(now, lambda m: m.felt[0] - 0.6, 3)
+    assert [step.action for step in way] == ["east", "use"]
+
+
+def test_tinkering_finds_what_heats_without_being_told():
+    home, diary = LivingHome(3), Diary()
+    Tinkerer(home, diary, 3).play(1500)
+    known = learned(diary, 3)
+    found = {d.using: dict(d.needs)["place"] for d in known.doings.values() if d.using}
+    furniture = {f"thing {i}": place for i, (kind, place) in enumerate(home.furniture) if kind in DOES}
+    assert furniture.items() <= found.items()
+    assert all(e.where == "home" and not {"stove", "heat"} & {e.action, e.using} for e in diary)

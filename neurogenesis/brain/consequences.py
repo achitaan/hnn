@@ -82,9 +82,13 @@ class Consequences:
     NEAR = 0.15          # a level this close to what was felt describes it
     LR = 0.05
     LEAD_MS = 3.0        # an outcome is foreseen clearly when it comes this far ahead of the others
+    SURE_MS = 4.0        # and this far ahead, it is sure of it
     GAIN = 0.10          # one spike through a full-strength synapse
     FELT_ANYWAY = ("warmth", "harm")   # facts that say no more than FEELING does
     ALIKE = 0.5          # share of the changes that must be as foreseen for a doing to be the same as an earlier one
+    EXPLAINED = 0.7      # share that one doing must foresee to stand for two
+    JOINS, JOINING = 2, 4   # with how many others it is tried, and how often it goes over everything then
+    REMINDS = 0.8        # share of its changes that something else must explain to be reminded of that
     MEMORY = 0.9         # how much of its record a doing keeps from one time to the next
     TRUST = 0.5          # share of times that it must have worked
     PUSH_FROM, PUSH_MS, PUSH = 26.0, 95.0, 0.12   # long enough to make even a cell without evidence fire
@@ -224,7 +228,23 @@ class Consequences:
         won = np.where(self.sensed[self.events[event]], np.argmin(self._expect(v, event), axis=1), 0)
         return _split(np.where(won == 0, v, self.LEVELS[won - 1]))
 
+    def foresee_surely(self, state: State, event: str) -> Tuple[State, float]:
+        """
+        The same, and how sure it is that this is right for every sensation, 0 to 1. It goes by the one that it is
+        least clear about: with nothing at all to choose between two outcomes, it has an even chance.
+        """
+        when = np.sort(self._expect(_join(state), event), axis=1)[self.sensed[self.events[event]] & ~np.isnan(_join(state))]
+        with np.errstate(invalid="ignore"):
+            ahead = np.nan_to_num(when[:, 1] - when[:, 0], posinf=self.SURE_MS)
+        clear = 0.5 + 0.5 * min(1.0, float(ahead.min()) / self.SURE_MS) if len(ahead) else 0.0
+        return self.foresee(state, event), clear * (self.doings[event].reliable if event in self.doings else 1.0)
+
     # -- learning from a diary ---------------------------------------------------------------
+    def known_as(self, action: str, using: Optional[str], facts: FrozenSet[Fact]) -> Optional[str]:
+        """The event that this act is, going by where it is done and with what; None if nothing is known to come of it."""
+        plain = action if using is None else f"{action} {using}"
+        return self._doing(action, using, facts) or (plain if plain in self.events and plain not in self.doings else None)
+
     def _doing(self, action: str, using: Optional[str], facts: FrozenSet[Fact]) -> Optional[str]:
         """What it knows such an act to be under these facts; of several, the one that asks for most."""
         able = [n for n, d in self.doings.items() if (d.action, d.using) == (action, using) and d.needs <= facts]
@@ -268,6 +288,9 @@ class Consequences:
         Go over what was lived through, each time with less change, so that what fits everything
         settles. The feelings are recalled a little differently each time.
         """
+        with np.errstate(invalid="ignore"):
+            self._join_alike(episodes, rng)
+            self._be_reminded(episodes)
         told = [(e, name) for e in episodes
                 for name in [self._doing(e.action, e.using, e.before.facts)] if name is not None and not np.isnan(e.before.felt - e.after.felt).all()]
         for again in range(1, rounds + 1):
@@ -277,12 +300,70 @@ class Consequences:
                 self.watch(split(felt), name, split(episode.after.felt), calm=settle**again)
         self.lived += [(split(e.before.felt), name, split(e.after.felt)) for e, name in told]
 
+    def _join_alike(self, episodes: Sequence[Episode], rng: np.random.Generator) -> None:
+        """
+        What was taken for two doings at first may be one: dropping something in another room, or something
+        that breaks. It tries whether one cell can learn both, with only the facts that they share. That
+        fails if these facts are not enough to tell when nothing will happen.
+        """
+        def lived(action: str, using: Optional[str], needs: FrozenSet[Fact]) -> List[Episode]:
+            return [e for e in episodes if (e.action, e.using) == (action, using) and needs <= e.before.facts
+                    and not np.isnan(e.after.felt - e.before.felt).all()]
+
+        size = {n: len(lived(d.action, d.using, d.needs)) for n, d in self.doings.items()}
+        for name in sorted(self.doings, key=size.get):          # the rarer one is given up
+            doing = self.doings[name]
+            others = [n for n, d in self.doings.items() if n != name and (d.action, d.using) == (doing.action, doing.using)]
+            for other in sorted(others, key=size.get, reverse=True)[:self.JOINS]:
+                into = self.doings[other]
+                shared = lived(doing.action, doing.using, into.needs & doing.needs)
+                cell = self._case_weights()[self._cases(other)]
+                before, sensed = cell.copy(), self.sensed[self.events[other]].copy()
+                for again in range(self.JOINING):
+                    for i in rng.permutation(len(shared)):
+                        self.watch(split(shared[int(i)].before.felt), other, split(shared[int(i)].after.felt), calm=0.7**again)
+                if self._explains(other, shared) >= self.EXPLAINED:
+                    into.needs &= doing.needs
+                    self._forget(name)
+                    break
+                cell[:], self.sensed[self.events[other]] = before, sensed
+
+    def _explains(self, name: str, episodes: Sequence[Episode]) -> float:
+        """The share of changes that it foresees, or of the times that nothing changes, whichever is less."""
+        right: Dict[bool, List[float]] = {True: [], False: []}
+        for e in episodes:
+            b, a = e.before.felt, e.after.felt
+            changed = np.abs(a - b) >= self.SAME
+            if changed.any():
+                right[True].append(self._foreseen(name, b, a, changed))
+            else:
+                right[False].append(float(not (np.abs(_join(self.foresee(_split(b), name)) - b) >= self.SAME).any()))
+        return min((float(np.mean(r)) for r in right.values() if r), default=0.0)
+
+    def _cases(self, name: str) -> slice:
+        n = self.TUNED * N_FELT
+        return slice(n * self.events[name], n * (self.events[name] + 1))
+
     def _new_doing(self, episode: Episode, facts: FrozenSet[Fact]) -> str:
         name = episode.action if episode.using is None else f"{episode.action} {episode.using}"
         if facts:                          # the same act may do something else elsewhere
-            name += f" ({1 + sum(n.startswith(name + ' (') for n in self.doings)})"
+            name = next(n for i in range(1, len(self.doings) + 2) if (n := f"{name} ({i})") not in self.doings)
         self.doings[name] = Doing(episode.action, episode.using, facts)
         return name
+
+    def _be_reminded(self, episodes: Sequence[Episode]) -> None:
+        """
+        Using the stove may do just what heating does. Whatever a doing did so far, if something else that
+        is known would have done the same each time, the doing takes over all that is known about that.
+        """
+        for name, d in self.doings.items():
+            lived = [e for e in episodes if (e.action, e.using) == (d.action, d.using) and d.needs <= e.before.facts
+                     and (np.abs(e.after.felt - e.before.felt) >= self.SAME).any()]
+            alike = {n: self._explains(n, lived) for n in self.words if n not in self.doings} if lived else {}
+            best = max(alike, key=alike.get, default=None)
+            if best is not None and alike[best] >= self.REMINDS:
+                self._case_weights()[self._cases(name)] = self._case_weights()[self._cases(best)]
+                self.sensed[self.events[name]] = self.sensed[self.events[best]]
 
     @property
     def words(self) -> List[str]:
@@ -291,13 +372,14 @@ class Consequences:
 
     def forget_doings(self) -> None:
         """Forget what came from diaries. The cells stay, as unknowing as they were at first."""
-        for name in self.doings:
-            cell = self.events[name]
-            self._case_weights()[self.TUNED * N_FELT * cell:self.TUNED * N_FELT * (cell + 1)] = 0.3
-            self.sensed[cell] = False
-        self.lived = [case for case in self.lived if case[1] not in self.doings]
-        self.events = {n: i for n, i in self.events.items() if n not in self.doings}
-        self.doings = {}
+        for name in list(self.doings):
+            self._forget(name)
+
+    def _forget(self, name: str) -> None:
+        self._case_weights()[self._cases(name)] = 0.3
+        self.sensed[self.events.pop(name)] = False
+        del self.doings[name]
+        self.lived = [case for case in self.lived if case[1] != name]
 
     def _case_weights(self) -> np.ndarray:
         return self.net.syn_weight[self.net.groups["CASE->OUTCOME"].slice].reshape(-1, N_FELT * self.ENDS)

@@ -168,6 +168,15 @@ class ConsequenceNet:
                 out.setdefault(group, value)
         return tuple(out.items())
 
+    def expect(self, facts: FrozenSet[Fact], action: str) -> List[Tuple[Fact, float]]:
+        """What `predict` says, with the share of times lately that it came true."""
+        fired = self._run(facts, action).spike_counts[self.net.populations["change"].slice]
+        out = []
+        for fact in self.predict(facts, action):
+            own = [j for j in np.flatnonzero(fired) if FACTS[self.effect_of[j]] == fact and self._trusted(j)]
+            out.append((fact, max((float((self.right[j] + 1) / (self.fired[j] + 2)) for j in own), default=0.0)))
+        return out
+
     def learn(self, facts: FrozenSet[Fact], action: str, effects: Sequence[Fact]) -> None:
         change = self.net.populations["change"]
         fired = np.flatnonzero(self._run(facts, action).spike_counts[change.slice])

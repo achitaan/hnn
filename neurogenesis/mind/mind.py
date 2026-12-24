@@ -53,6 +53,8 @@ NOT_FOUND = "i can not find it ."
 ANY = {"something", "anything"}
 ERRAND = 80         # actions it may take to fetch something
 
+HOME = "home"
+REMINDERS = 200     # things done at home that it goes over in a night, while it is still learning there
 BENCH = "bench"     # where things are tried out one at a time, with nothing around them that matters
 
 # For each tool within reach, a function that uses it on the thing met in this place
@@ -181,7 +183,11 @@ class Mind(Conversation):
         known = self.model.consequences
         for episode in new:
             known.live(episode)
-        known.go_over(new, np.random.default_rng(self.model.seed + 97_000 + len(self.diary)))
+        rng = np.random.default_rng(self.model.seed + 97_000 + len(self.diary))
+        known.go_over(new, rng)
+        if self.actor is not None and self.actor.learning:
+            for episode in self.diary.only(lambda e: e.where == HOME).sample(REMINDERS, rng):
+                self.actor.consequences.live(episode)       # so that one bad day does not undo many good ones
 
     def forget_shared(self) -> None:
         """Lose the diary, and what was learned from it about the doings of other skills."""
@@ -706,10 +712,11 @@ SKILLS = ("wishes", "events", "tools", "acting")
 
 
 def learn_skill(mind: Mind, skill: str, seed: int, home: Optional[HomeWorld] = None, play: int = 3000,
-                talks: int = 800) -> None:
+                talks: int = 800, go_on: bool = False) -> None:
     """
     One more thing to learn, whatever the brain knows already (`acting` is of use only with
     `wishes`). `play` are steps about the home, `talks` the talks in which to try out tools.
+    With `go_on` it still learns from what it does at home later; `Mind.learn_from_diary` then belongs to every night.
     """
     from neurogenesis.training.tool_practice import raise_tool_user
     from neurogenesis.transformer.tool_talk_benchmark import practise_talking
@@ -730,7 +737,7 @@ def learn_skill(mind: Mind, skill: str, seed: int, home: Optional[HomeWorld] = N
         mind.actor = Actor(model, (home if home is not None else HomeWorld.large(seed)).copy(seed + 7), seed)
         mind.actor.diary = mind.diary
         mind.actor.play(play)
-        mind.actor.learning = False
+        mind.actor.learning = go_on
     else:
         raise ValueError(f"unknown skill {skill!r}; known: {', '.join(SKILLS)}")
 
