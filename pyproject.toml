@@ -17,6 +17,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0", "httpx>=0.27", "matplotlib>=3.8"]
+speech = ["cmudict>=1.0"]   # clear stories for listening/recordings_benchmark.py
 
 [project.scripts]
 neurogenesis = "neurogenesis.cli:main"
