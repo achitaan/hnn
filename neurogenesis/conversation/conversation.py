@@ -20,6 +20,7 @@ from typing import Any, Dict, FrozenSet, List, Optional, Sequence, Set, Tuple
 
 import numpy as np
 
+from neurogenesis.conversation.events import EVENT, OTHER, EventListener, Told, learn_events
 from neurogenesis.conversation.lessons import (
     ACT, ADD, ALL, CONFIRM, COUNT, DEFINE, DEFINED, DESCRIBE, IDENTIFY, KINDS, LITTLE, MEANS, PARTS, PHRASE, PICKS, PUT,
     REMOVE, SAID, SAME, SIDE, TELL, THING, TURNS, WHERE, Lesson, build_lessons,
@@ -62,6 +63,7 @@ _STOPS = frozenset(".?!;")
 _CLASS = {THING: "<thing>", "quality": "<quality>", "act": "<act>", "place": "<place>", "relation": "<relation>", "side": "<side>", "not": "not"}
 NEW = "<new>"
 _ONE = tuple(e.base for e, _ in AGREEMENT)
+MAX_EVENTS = 7          # told events that it keeps in mind
 
 
 class Listener:
@@ -319,8 +321,8 @@ class _Question:
 class Conversation:
     """Talk to a trained brain, one utterance at a time: `Conversation(model).say("is it hot ?")`."""
 
-    def __init__(self, model: SpikingCorticalTransformer, listener: Listener):
-        self.model, self.listener = model, listener
+    def __init__(self, model: SpikingCorticalTransformer, listener: Listener, events: Optional[EventListener] = None):
+        self.model, self.listener, self.events = model, listener, events
         self.start_over()
 
     def start_over(self) -> None:
@@ -331,6 +333,7 @@ class Conversation:
         self.last: Optional[str] = None                  # what "it" is
         self.question: Optional[_Question] = None        # what was asked last ("and the other one ?")
         self.puzzle: Optional[Tuple[str, List[str]]] = None   # a word it asked about, and the sentence it was in
+        self.happened: List[Told] = []                   # who did what to whom, as far as it was told
         self._slots: Dict[Tuple[Any, ...], Any] = {}
         self._ties = 0
 
@@ -365,6 +368,10 @@ class Conversation:
             if answer is not None:
                 return answer, DEFINE
         self.puzzle = None
+        if self.events is not None:
+            answer = self._about_events(words, leaves=kind == REMOVE and bool(things))
+            if answer is not None:
+                return answer
 
         if kind == TELL and things and said:
             if all(self.listener.meaning(w) is None for w in said):
@@ -425,6 +432,35 @@ class Conversation:
         if kind == WHERE and side is not None:
             answer = self._speak("on_left" if side == "rel_left" else "on_right", self.where[side])
         return answer, kind
+
+    def _about_events(self, words: List[str], leaves: bool) -> Optional[Tuple[str, str]]:
+        """Remember what is said to happen and answer who did it, or whom it was done to; None if it is about something else."""
+        self.events.nouns.update(self._nouns)
+        wants = self.events.wants_what(words, self.happened)
+        if wants == OTHER:
+            return None
+        if wants == EVENT:
+            told = self.events.understand(words)
+            if told is None:
+                return None
+            self.happened = [*self.happened, told][-MAX_EVENTS:]
+            if leaves and told.doer not in self._nouns:     # "the boy ate the apple": then the apple is gone as well
+                return None
+            for thing in (told.done_to, told.doer):
+                if thing in self._nouns:
+                    self._add(thing)
+            return self._say_name("see", told.doer), EVENT
+        if not self.events.content(words) and any(self.listener.sort_of(w) in ("quality", "act", "place", "relation") for w in words):
+            return None                # "what does the bell feel like ?" is built like "what does the bell kick ?"
+        one = self.events.answer(words, wants, self.happened)
+        if one is None:
+            return None
+        self.last = one if one in self._nouns else self.last
+        return self._say_name("name", one), wants
+
+    def _say_name(self, reply: str, name: str) -> str:
+        """Speak about somebody. People are not among the things it learned to name, so there the reply is filled in."""
+        return self._speak(reply, name) if name in self._nouns else REPLIES[reply].format(n=name)
 
     def _points(self, words: Sequence[str], parts: Sequence[str]) -> bool:
         """Whether something in the sentence picks out what it is about."""
@@ -659,7 +695,10 @@ class Conversation:
             meta_json=json.dumps({
                 "seed": ear.wants.seed - 1, "wants": ear.wants.state(), "plays": ear.plays.state(), "little": sorted(ear.little),
                 "forms": ear.forms.state() if ear.forms is not None else None,
+                "events": self.events and self.events.state(),
             }),
+            **({"event_wants": self.events.wants.net.syn_weight, "event_plays": self.events.plays.net.syn_weight,
+                "event_voice": self.events.voice.net.syn_weight} if self.events else {}),
         )
 
     @classmethod
@@ -674,7 +713,11 @@ class Conversation:
         ear.little = set(meta["little"])
         if meta.get("forms"):
             ear.forms = WordForms.restore(meta["forms"], data["forms"], use_cpp=use_cpp)
-        return cls(model, ear)
+        events = None
+        if meta.get("events"):         # not in brains saved before they learned about events
+            events = EventListener(model.sensory_brain.noun_word_to_slot, meta["events"]["seed"], use_cpp)
+            events.restore(meta["events"], data["event_wants"], data["event_plays"], data["event_voice"])
+        return cls(model, ear, events)
 
 
 def revisit_relations(model: SpikingCorticalTransformer, seed: int, n: int = 160) -> List[str]:
@@ -711,4 +754,5 @@ def learn_to_converse(model: SpikingCorticalTransformer, seed: int = 0, n_lesson
     listener.learn(build_lessons(n_lessons, seed))
     for name, sentence in REPLIES.items():
         model.learn_reply(sentence, PLAN[name])
-    return Conversation(model, listener)
+    events = learn_events(tuple(model.sensory_brain.noun_word_to_slot), seed, use_cpp=model.backend == "cpp")
+    return Conversation(model, listener, events)
