@@ -27,3 +27,6 @@ This file records every wave of our continuous 5-hour multi-worktree parallel op
 
 ## Wave 1 (merged)
 Kernel+sensory+attention+arch merged. Latency 366.3 -> 17.95 ms/ep, ops 1.21M -> 57k, grounded 71.25% -> 92.5%, entity coref 90% -> 100%, vision top-1 56.7% -> 96.7%, hard-stress composite 41.8 -> 78.6. Branches: exp/wave1-{kernel,sensory,attention,arch}.
+
+## Checkpoint retrained on the combined brain (2026-12-24)
+All checkpoints retrained with `gpt-train --from-scratch`, seed 42, on the combined brain plus told words for sensed objects and descriptions of new objects. Old checkpoint against new, on the same code: hard-stress composite 87.7 -> 97.9, noisy raw senses 75% -> 95%, vision naming 93.3% -> 97.5%, touch-and-taste naming 94.2% -> 95.8%, grounded 98.8% -> 97.5%, hallucination 0% -> 2.5% (2 of 80), exact match 32.5% -> 97.5%.
