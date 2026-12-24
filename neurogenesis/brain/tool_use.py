@@ -68,36 +68,25 @@ class NotUnderstood(ValueError):
     """The question holds no word that compares anything the brain knows."""
 
 
-class ToolUser:
-    MIN_RATE = 0.02         # synapses never settle completely, so a tool that breaks is noticed
-    DIAL_RATE = 0.3         # how fast dial positions take on a feeling
-    UNDERSTOOD = 0.4        # link strength from which a word means something
+class ValueCircuit:
+    """
+    Spiking neurons that say how good an option seems, by how soon they fire. Dopamine, the
+    difference between what was hoped for and what came, changes the synapses that were active.
+    """
 
-    def __init__(self, brain: NeuroGenesisBrain, seed: int = 0):
-        self.brain, self.seed = brain, seed
-        self.rng = np.random.default_rng(seed)
-        self.words: Dict[str, np.ndarray] = {}
-        self.times_heard: Dict[str, int] = {}
-        # Per tool: how dial and qualities vary, alone and together
-        self.tools: Dict[str, Dict[str, Any]] = {}
-        self.usual_change = np.full(N_QUALITIES, 0.25)
-        self.net = self._build(seed)
-        self.times_used = np.zeros(self.n_cells)
+    MIN_RATE = 0.02     # synapses never settle completely
 
-    # -- The circuit that says how good an option seems ----------------------
-
-    def _build(self, seed: int) -> EventDrivenSpikingNetwork:
-        net = EventDrivenSpikingNetwork(seed=seed)
-        # Clearness of each quality, clearness whatever the quality, and help from a tool
-        self.n_cells = (N_QUALITIES + 1) * len(CLEAR_AT) + len(HELP_AT)
-        net.add_population("OPTION", "PFC", self.n_cells, is_input=True, tau_ref=0.2, theta_adapt_inc=0.0)
+    def __init__(self, n_cells: int, seed: int = 0):
+        self.n_cells, self.seed = n_cells, seed
+        self.times_used = np.zeros(n_cells)
+        self.net = net = EventDrivenSpikingNetwork(seed=seed)
+        net.add_population("OPTION", "PFC", n_cells, is_input=True, tau_ref=0.2, theta_adapt_inc=0.0)
         # Neurons with different thresholds, so together they tell time finely
         net.add_population("VALUE", "Striatum", 24, tau_m=4000.0, theta_base=24.0, heterogeneity=0.6)
         net.add_projection("OPTION->VALUE", "OPTION", "VALUE", w_init_range=(0.7, 0.7), w_max=1.25)
         net.compile()
-        return net
 
-    def _hope(self, cells: np.ndarray) -> Tuple[float, int]:
+    def hope(self, cells: np.ndarray) -> Tuple[float, int]:
         """Let the option's cells fire in turn, as often as they are active, and time the VALUE neurons."""
         due = np.floor(np.cumsum(cells / cells.sum()) * _SPIKES + 1e-6).astype(int)
         order = np.searchsorted(due, np.arange(_SPIKES), side="right")
@@ -112,14 +101,38 @@ class ToolUser:
         spikes_needed = np.where(fired, (first - 1.75) / _GAP_MS + 0.5, 4.0 * _SPIKES)
         return float(np.mean(self.net.theta_base[value] / np.maximum(spikes_needed, 1.0))), sim.simultaneous_count
 
-    def learn(self, choice: Choice, reward: float) -> None:
-        """Dopamine: more or less than hoped for changes the synapses that were just active."""
-        surprise = reward - choice.hopes[choice.tool]
-        self.times_used += choice.active
+    def learn(self, active: np.ndarray, surprise: float) -> None:
+        self.times_used += active
         rate = np.maximum(1.0 / (2.0 + self.times_used), self.MIN_RATE)
-        change = rate * choice.active / (choice.active ** 2).sum() * surprise
+        change = rate * active / (active ** 2).sum() * surprise
         net, group = self.net, self.net.groups["OPTION->VALUE"].slice
-        net.syn_weight[group] = np.clip(net.syn_weight[group] + change[net.syn_pre[group]], 0.0, net.syn_w_max[group])
+        net.syn_weight[group] = np.clip(
+            net.syn_weight[group] + change[net.syn_pre[group]], 0.0, net.syn_w_max[group])
+
+
+class ToolUser:
+    MIN_RATE = 0.02         # synapses never settle completely, so a tool that breaks is noticed
+    DIAL_RATE = 0.3         # how fast dial positions take on a feeling
+    UNDERSTOOD = 0.4        # link strength from which a word means something
+
+    def __init__(self, brain: NeuroGenesisBrain, seed: int = 0):
+        self.brain, self.seed = brain, seed
+        self.rng = np.random.default_rng(seed)
+        self.words: Dict[str, np.ndarray] = {}
+        self.times_heard: Dict[str, int] = {}
+        # Per tool: how dial and qualities vary, alone and together
+        self.tools: Dict[str, Dict[str, Any]] = {}
+        self.usual_change = np.full(N_QUALITIES, 0.25)
+        # Clearness of each quality, clearness whatever the quality, and help from a tool
+        self.values = ValueCircuit((N_QUALITIES + 1) * len(CLEAR_AT) + len(HELP_AT), seed)
+
+    @property
+    def net(self) -> EventDrivenSpikingNetwork:
+        return self.values.net
+
+    def learn(self, choice: Choice, reward: float) -> None:
+        """Hear how it went, from 0 (wrong) to 1 (right), less what fetching a tool cost."""
+        self.values.learn(choice.active, reward - choice.hopes[choice.tool])
 
     # -- Sensing ------------------------------------------------------------
 
@@ -159,8 +172,8 @@ class ToolUser:
 
     def play(self, tool: str, before: Sequence[Take], after: Sequence[Take], dial: Tuple[float, float]) -> None:
         """The same thing before and after something about it changed, and what the dial showed."""
-        felt = [self.feel(takes)[0] for takes in (before, after)]
-        self._link(tool, felt[1] - felt[0], dial[1] - dial[0])
+        (was, wobble_was), (now, wobble_now) = self.feel(before), self.feel(after)
+        self._link(tool, now - was, (wobble_was ** 2 + wobble_now ** 2) / 2, dial[1] - dial[0])
         link = self.tools[tool]
         for takes, shown in zip((before, after), dial):
             feeling, cells = self._receive(takes).mean(axis=0), _tuned(shown, DIAL_AT)
@@ -179,7 +192,11 @@ class ToolUser:
             cells = np.eye(len(DIAL_AT))[met[np.argmin(np.abs(DIAL_AT[met] - shown))]]
         return quality, float(cells @ link["feels"][:, quality] / cells.sum())
 
-    def _link(self, tool: str, change: np.ndarray, moved: float) -> None:
+    def _link(self, tool: str, change: np.ndarray, noise: np.ndarray, moved: float) -> None:
+        """
+        `noise` is how much of the squared change is only the wobble of two averaged takes. It is
+        taken off, or a good tool would seem to fail whenever the hand that checks it is unsure.
+        """
         link = self.tools.setdefault(tool, {
             "times": 0, "dial": 0.0, "felt": np.zeros(N_QUALITIES), "both": np.zeros(N_QUALITIES),
             "seen": np.zeros(len(DIAL_AT)), "feels": np.full((len(DIAL_AT), N_QUALITIES), 0.5),
@@ -187,13 +204,13 @@ class ToolUser:
         link["times"] += 1
         rate = max(1.0 / link["times"], self.MIN_RATE)
         link["dial"] += rate * (moved ** 2 - link["dial"])
-        link["felt"] = link["felt"] + rate * (change ** 2 - link["felt"])
+        link["felt"] = link["felt"] + rate * (change ** 2 - noise - link["felt"])
         link["both"] = link["both"] + rate * (change * moved - link["both"])
 
     def tells(self, tool: str) -> np.ndarray:
         """How closely the dial goes with each quality, from -1 (runs backwards) to 1."""
         link = self.tools[tool]
-        return link["both"] / np.sqrt(link["dial"] * link["felt"] + 1e-9)
+        return np.clip(link["both"] / np.sqrt(link["dial"] * np.maximum(link["felt"], 1e-3) + 1e-9), -1.0, 1.0)
 
     def with_reading(self, stimulus: Mapping[str, Any], tool: str, shown: float) -> Dict[str, Any]:
         """
@@ -238,7 +255,7 @@ class ToolUser:
         return max((t for t in bench if t in self.tools), key=lambda t: abs(self.tells(t)[quality]))
 
     def _cells(self, quality: int, clearness: float, helps: Optional[float]) -> np.ndarray:
-        cells = np.zeros(self.n_cells)
+        cells = np.zeros(self.values.n_cells)
         if helps is None:
             for at in (quality * len(CLEAR_AT), N_QUALITIES * len(CLEAR_AT)):
                 cells[at:at + len(CLEAR_AT)] = _tuned(clearness, CLEAR_AT) / 2
@@ -266,7 +283,7 @@ class ToolUser:
         cells = {
             o: self._cells(quality, clearness, None if o is None else abs(self.tells(o)[quality])) for o in options
         }
-        considered = {o: self._hope(c) for o, c in cells.items()}
+        considered = {o: self.values.hope(c) for o, c in cells.items()}
         hopes = {o: hope for o, (hope, _) in considered.items()}
         if self.rng.random() < curiosity:
             tool = options[int(self.rng.integers(len(options)))]
@@ -277,7 +294,7 @@ class ToolUser:
         else:
             moved = bench[tool](1) - bench[tool](0)
             leans = moved * self.tells(tool)[quality]
-            self._link(tool, felt, moved)       # every use also shows whether the tool still works
+            self._link(tool, felt, (wobble_a ** 2 + wobble_b ** 2) / 2, moved)       # every use also shows whether the tool still works
         return Choice(tool, int(direction * leans > 0), hopes, word, clearness, cells[tool],
                       sum(n for _, n in considered.values()))
 
@@ -288,7 +305,7 @@ class ToolUser:
             f"tool{i}_{k}": np.asarray(v) for i, link in enumerate(self.tools.values()) for k, v in link.items()
         }
         np.savez_compressed(
-            path, weights=self.net.syn_weight, theta_base=self.net.theta_base, times_used=self.times_used,
+            path, weights=self.net.syn_weight, theta_base=self.net.theta_base, times_used=self.values.times_used,
             usual_change=self.usual_change, words=np.array(list(self.words.values())).reshape(-1, N_QUALITIES),
             meta_json=json.dumps({
                 "seed": self.seed, "tools": list(self.tools), "words": list(self.words),
@@ -303,7 +320,7 @@ class ToolUser:
         meta = json.loads(str(data["meta_json"]))
         user = cls(brain, int(meta["seed"]))
         user.net.syn_weight[:], user.net.theta_base[:] = data["weights"], data["theta_base"]
-        user.times_used, user.usual_change = data["times_used"], data["usual_change"]
+        user.values.times_used, user.usual_change = data["times_used"], data["usual_change"]
         user.words = dict(zip(meta["words"], data["words"]))
         user.times_heard = meta["times_heard"]
         for i, tool in enumerate(meta["tools"]):
