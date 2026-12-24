@@ -1,5 +1,6 @@
 """What verbs do to things: after "ate" the apple is gone, after "washed" it is still there."""
 
+import copy
 import re
 
 import numpy as np
@@ -13,6 +14,11 @@ from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransfor
 from neurogenesis.world.more_verbs import MORE_VERBS, all_forms
 from neurogenesis.world.sensory_world import CORE_CONCEPTS
 from neurogenesis.world.verbs import VERBS
+
+
+@pytest.fixture(scope="module")
+def asker():
+    return learn_to_converse(SpikingCorticalTransformer.load_checkpoint("checkpoints/gpt_latest.npz"), 0)
 
 
 @pytest.fixture(scope="module")
@@ -41,7 +47,7 @@ def test_both_engines_learn_the_same_outcomes():
 
 def test_outcomes_survive_saving(outcomes):
     again = Outcomes(3)
-    again.restore(outcomes.state(), outcomes.circuit.net.syn_weight)
+    again.restore(outcomes.state(), outcomes.circuit.net.syn_weight, outcomes.which_is_verb.net.syn_weight)
     assert all(again.after(w) == outcomes.after(w) for w in ("took", "washed", "gorped"))
 
 
@@ -59,9 +65,8 @@ def test_sentences_for_testing_are_not_lessons():
     assert not lessons & tested
 
 
-def test_it_hears_whether_a_thing_is_gone(tmp_path):
-    model = SpikingCorticalTransformer.load_checkpoint("checkpoints/gpt_latest.npz")
-    talk = learn_to_converse(model, 0)
+def test_it_hears_whether_a_thing_is_gone(asker, tmp_path):
+    talk = copy.deepcopy(asker)
     talk.save(tmp_path / "talk.npz")
     for conversation in (talk, Conversation.load(tmp_path / "talk.npz")):
         for text, gone in (("my uncle ate the apple .", True), ("somebody took the apple .", True), ("the apple was eaten .", True),
@@ -74,3 +79,41 @@ def test_it_hears_whether_a_thing_is_gone(tmp_path):
         for text in ("i see a coin and a apple .", "the coin ate the apple ."):
             conversation.say(text)
         assert "apple" in conversation.say("so what was eaten ?").text.split()
+
+
+def test_it_finds_the_verb_even_if_it_never_heard_it(asker):
+    outcomes, things = asker.listener.outcomes, {"apple"}
+    for text, verb in (("a goblin gorped the apple .", "gorped"), ("the apple was gorped by the queen .", "gorped"), ("the apple gorped .", "gorped")):
+        assert outcomes.find_verb(text.split(), things) == verb
+
+
+def test_it_asks_once_whether_a_thing_is_gone(asker, tmp_path):
+    for answer, gone in (("yes .", True), ("no .", False)):
+        talk = copy.deepcopy(asker)
+        talk.say("i see a apple , a coin and a bell .")
+        assert talk.say("the boy gorped the apple .").text == "is the apple gone ?"
+        assert ("apple" in talk.scene) and ("gone" in talk.say(answer).text.split()) == gone
+        assert ("apple" in talk.scene) != gone
+        talk.save(tmp_path / "talk.npz")
+        again = Conversation.load(tmp_path / "talk.npz")
+        again.say("i see a coin and a bell .")
+        reply = again.say("the boy gorped the coin .").text       # now it knows the verb
+        assert not reply.endswith("?") and ("gone" in reply.split()) == gone
+    assert asker.listener.outcomes.after("gorped") is None         # the copies learned it, not the brain they came from
+
+
+def test_it_goes_on_if_its_question_is_not_answered(asker):
+    talk = copy.deepcopy(asker)
+    talk.say("i see a apple and a coin .")
+    talk.say("a goblin gorped the apple .")
+    assert talk.say("is the coin hard ?").text.startswith("yes")
+    assert talk.wondering is None and "apple" in talk.scene
+
+
+def test_it_always_remembers_what_it_was_told(outcomes):
+    for i in range(20):
+        word, other = f"blick{'abcdefghijklmnopqrst'[i]}", GONE if i % 2 else STILL_THERE
+        outcomes.be_told(word, other)
+        assert outcomes.after(word) == other
+    outcomes.be_told(word, STILL_THERE if other == GONE else GONE)      # and can be told otherwise
+    assert outcomes.after(word) not in (other, None)

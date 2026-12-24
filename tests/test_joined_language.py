@@ -90,3 +90,10 @@ def test_it_judges_what_makes_sense(talk):
     assert all(g > b for g, b in zip(scores[:3], scores[3:]))
     talk.words = talk.together = None
     assert talk.judge(good) is None
+
+
+def test_it_asks_about_the_thing_something_was_done_to(talk):
+    talk.say("i see a apple and a bell .")
+    assert talk.say("the bell gorped the apple .").text == "is the apple gone ?"
+    assert "gone" in talk.say("yes .").text.split()
+    assert talk.scene == ["bell"] and "bell" in talk.say("who gorped the apple ?").text

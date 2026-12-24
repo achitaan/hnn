@@ -548,9 +548,12 @@ TAILS: Tuple[str, ...] = (
 # One can do them to a thing, and they are not already ways to feel, taste, see or hear it, or words for what it is like
 DONE_TO_THINGS: Tuple[str, ...] = tuple(
     v for v, d in EVERYDAY.items()
-    if any(f["sentence"] == [[None, "A"], "VERB", [None, "T"]] for f in d["frames"]) and v not in ("hold", "touch", "bite", "taste", "bring", *ATTRIBUTE_WORDS)
+    if any(f["sentence"] == [[None, "A"], "VERB", [None, "T"]] for f in d["frames"]) and v not in (
+        "hold", "touch", "bite", "taste", "lick", "chew", "squeeze", "press", "hit", "knock", "bring", *ATTRIBUTE_WORDS,
+    )
 )
 MOVED: Tuple[str, ...] = tuple(v for v in DONE_TO_THINGS if v in ("carry", "push", "pull", "roll", "drive", "kick", "move", "drop", "throw", "take", "blow", "slide", "send"))
+DONE_ALONE: Tuple[str, ...] = tuple(v for v, d in EVERYDAY.items() if any(len(f["sentence"]) == 2 for f in d["frames"]))
 TO_WHOM: Tuple[str, ...] = ("give", "hand", "send", "mail", "throw", "show")
 _NOT_BY_ME = ("get", "buy", "catch", "take", "grab")     # when I do them, the thing may well be with me
 
@@ -630,6 +633,7 @@ class Lesson:
     parts: Tuple[str, ...]
     act: str = ""     # what the grown-up is seen doing, if anything
     known: bool = False     # whether no word in it is there to practise guessing what an unknown word could be
+    doing: str = ""   # the verb, where somebody does something to a thing
 
 
 _KIND_OF: Dict[str, str] = {
@@ -686,9 +690,9 @@ def build_lessons(n: int, seed: int, wordings: Mapping[str, Sequence[str]] = LES
         if group == "new_thing":
             w = pick(things)
         template = pick(wordings[group])
-        verb = None
-        if group in ("done", "not_done", "moved_away", "to_whom"):
-            could = {"moved_away": MOVED, "to_whom": TO_WHOM}.get(group, tuple(DONE_TO_THINGS))
+        verb, said_as = None, ""
+        if group in ("done", "not_done", "moved_away", "to_whom", "by_itself"):
+            could = {"moved_away": MOVED, "to_whom": TO_WHOM, "by_itself": DONE_ALONE}.get(group, tuple(DONE_TO_THINGS))
             if re.search(r"\b(i|we|me)\b", template):
                 could = [v for v in could if v not in _NOT_BY_ME]
             if group != "moved_away":      # as often one that takes the thing away as one that does not
@@ -696,6 +700,7 @@ def build_lessons(n: int, seed: int, wordings: Mapping[str, Sequence[str]] = LES
                 could = [v for v in could if outcome(v) == lost]
             verb = pick(could)
             words_for = {**all_forms(verb), "who": pick(DOERS), "whom": pick(WHOM), "tail": pick(TAILS), "away": pick(AWAY)}
+            said_as = next((words_for[slot] for slot in re.findall(r"\{(\w+)\}", template) if slot in all_forms(verb)), "")
             template = re.sub(r"\{(\w+)\}", lambda m: words_for.get(m[1], m[0]), template)
         words = tag(
             template, reference({"identify": "quality", "denied": "unlike", "tag_not": "unlike", "not_so": "unlike", "false": "unlike", "either": "unlike", "confirm": "unlike"}.get(group)), n=n1, n2=n2, d=d, d2=d2,
@@ -707,7 +712,7 @@ def build_lessons(n: int, seed: int, wordings: Mapping[str, Sequence[str]] = LES
         if group == "new_thing":
             words = [(x, THING if p == DEFINED else p) for x, p in words]
         kind = _KIND_OF.get(group, group) if verb is None or group in _KIND_OF else REMOVE if outcome(verb) == GONE else ADD
-        out.append(Lesson(kind, tuple(x for x, _ in words), tuple(p for _, p in words), {"safe": "safety_check", "what_like": "look_see"}.get(group, act), group == "doing"))
+        out.append(Lesson(kind, tuple(x for x, _ in words), tuple(p for _, p in words), {"safe": "safety_check", "what_like": "look_see"}.get(group, act), group == "doing", said_as))
     return out
 
 
@@ -728,3 +733,17 @@ def mix(lessons: Sequence[Lesson], more: Sequence[Lesson]) -> List[Lesson]:
     """Spread `more` evenly over the lessons."""
     at = [*((i / len(lessons), 0, i) for i in range(len(lessons))), *(((i + 0.5) / len(more), 1, i) for i in range(len(more)))]
     return [(lessons, more)[which][i] for _, which, i in sorted(at)]
+
+
+# What something does by itself, only for learning to find the verb
+BY_ITSELF: Tuple[str, ...] = (
+    "the {n} {past} .", "the {n} {past} {tail} .", "my {n} {past} .", "the {n} just {past} .", "the {n} has {done} .", "the {n} is {ing} .",
+    "the {n} will {plain} .", "yesterday the {n} {past} .", "{tail} the {n} {past} .", "look , the {n} {past} .", "then the {n} {past} {tail} .",
+    "{who} {past} .", "{who} {past} {tail} .", "the {n} {past} with {whom} .", "the {n} {s} .", "i think the {n} {past} .",
+)
+
+
+def lessons_on_doing(n: int, seed: int) -> List[Lesson]:
+    """Somebody does something, mostly to a thing, and the grown-up stresses the word for it."""
+    groups = {k: LESSONS[k] for k in ("done", "not_done", "moved_away", "to_whom")}
+    return [x for x in build_lessons(n, seed + 500, {**groups, "by_itself": BY_ITSELF}) if x.doing in x.words]
