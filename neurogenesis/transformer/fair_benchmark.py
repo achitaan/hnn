@@ -258,12 +258,13 @@ def describe_untold(model: SpikingCorticalTransformer, seed: int, folds: int = 4
         told = [ep for ep in episodes if (ep.target_noun, ep.action_mode) not in withheld]
         learner = SpikingCorticalTransformer(
             sensory_brain=copy.deepcopy(model.sensory_brain), seed=seed,
-            learned_attention=model.learned_attention,
+            learned_attention=model.learned_attention, learned_operations=model.operations is not None,
         )
         if model.learned_attention:  # keep what the brain learned from pointing
             words = "HEARD_WORD->MEANING"
             learner.cortex.syn_weight[learner.cortex.groups[words].slice] = model.cortex.syn_weight[model.cortex.groups[words].slice]
             learner.heard_words = dict(model.heard_words)
+            learner.operations = copy.deepcopy(model.operations)
         hear_episodes(learner, told)
         learner.consolidate_sleep(told, n_replay=36)
         parts.append(ask(learner, [q for q in questions if (q.target_noun, q.action_mode) in withheld]))
