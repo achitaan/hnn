@@ -51,7 +51,8 @@ class Meanings:
     UNDERSTOOD = 0.4      # link strength from which a word means something
     MIN_RATE = 0.02       # links never settle completely
     TRUST_RATE = 0.1      # nor does trust
-    SETTLED = 10          # times it must be heard before its trust is judged; one that means nothing by then is a little one
+    SURE = 3.0            # link strength times the root of how often it was heard, beyond what chance would bring
+    SETTLED = 10          # heard so often without meaning anything, a word is taken for a little one
     SHARP = 5.0           # how much the strongest links count when words are compared
     ALIKE = 0.45          # from here on two words mean the same
     ALIKE_DEEDS = 0.8
@@ -97,12 +98,11 @@ class Meanings:
             self.usual_change[sensed] += 0.02 * (np.abs(differs) - self.usual_change)[sensed]
             seen = np.tanh(2.0 * differs / self.usual_change)
         words = list(dict.fromkeys(w for w in words if w.isalnum()))
-        understood = [w for w in words if self.strength(w) >= self.UNDERSTOOD]
+        understood = [w for w in words if self.sure(w)]
         unsettled = [w for w in words if w not in understood and self.times_heard.get(w, 0) < self.SETTLED]
         trusted = {w: self._trusted(w, {*understood, *unsettled}) for w in words}
-        settled = [w for w in understood if self.times_heard[w] >= self.SETTLED]
         if len(understood) > 1:
-            for w in settled:
+            for w in understood:
                 k = self.about(w)[0]
                 if np.isfinite(seen[k]):
                     mean, n = self.trust.get(w, (0.0, 0))
@@ -112,8 +112,8 @@ class Meanings:
             self.times_heard[w] = self.times_heard.get(w, 0) + 1
             old = self.links.get(w, np.zeros(N_QUALITIES))
             rate = max(1.0 / self.times_heard[w], self.MIN_RATE)
-            if w in self.compares:      # a word such as "more" does not change where another one explains what is sensed
-                rate *= 0.0 if set(settled) - {w} else trusted[w]
+            if w in understood and w in self.compares:      # "more" does not change where another word explains what is sensed
+                rate *= 0.0 if set(understood) - {w} else trusted[w]
             self.links[w] = np.where(np.isfinite(seen), old + rate * (seen - old), old)
             if other is not None and not set(understood) - {w}:
                 self.compares[w] = self.compares.get(w, 0) + 1
@@ -160,7 +160,7 @@ class Meanings:
         """Take over all that `means` is linked to. It can still change with what is heard later."""
         if means in self.links and word != means:
             self.links[word] = self.links[means].copy()
-            self.times_heard[word] = 1
+            self.times_heard[word] = min(self.times_heard[means], 20)
             self.trust.pop(word, None)
             self.compares.pop(word, None)
             if means in self.compares:
@@ -181,6 +181,11 @@ class Meanings:
     def strength(self, word: str) -> float:
         return float(np.abs(self.links[word]).max()) if word in self.links else 0.0
 
+    def sure(self, word: str) -> bool:
+        """Whether it has a meaning that is not just what it happened to be heard with so far."""
+        strength = self.strength(word)
+        return strength >= self.UNDERSTOOD and strength * np.sqrt(min(self.times_heard[word], 1 / self.MIN_RATE)) >= self.SURE
+
     def about(self, word: str) -> Tuple[int, int]:
         """The sensation a word is most about, and which way."""
         quality = int(np.argmax(np.abs(self.links[word])))
@@ -188,7 +193,7 @@ class Meanings:
 
     def comparing(self) -> List[str]:
         """Words that by themselves tell two things apart, such as "hotter"."""
-        return [w for w in self.links if self.compares.get(w) and self.strength(w) >= self.UNDERSTOOD]
+        return [w for w in self.links if self.compares.get(w) and self.sure(w)]
 
     def _trusted(self, word: str, company: Collection[str]) -> float:
         if word not in self.trust or not set(company) - {word}:
@@ -204,7 +209,7 @@ class Meanings:
 
     def like(self, word: str, among: Collection[str]) -> Optional[str]:
         """The word `among` those it knows that means the same, if there is one."""
-        if self.strength(word) < self.UNDERSTOOD:
+        if not self.sure(word):
             return None
         own = _sharp(self.links[word], self.SHARP)
         alike = {w: float(own @ _sharp(self.links[w], self.SHARP)) for w in among if self.strength(w) >= self.UNDERSTOOD}
@@ -213,7 +218,7 @@ class Meanings:
 
     def has_own(self, word: str) -> bool:
         """Whether it stands for a sensation, and not only for telling two things apart."""
-        return self.strength(word) >= self.UNDERSTOOD and self.about(word)[0] < N_FELT and not self.compares.get(word)
+        return self.sure(word) and self.about(word)[0] < N_FELT and not self.compares.get(word)
 
     def deed_like(self, word: str, among: Collection[str]) -> Optional[str]:
         """The same for words for what is done to things."""
