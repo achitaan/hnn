@@ -1,0 +1,391 @@
+{
+ "seeds": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "summary": {
+  "names: n found": [
+   16.5,
+   0.8660254037844386
+  ],
+  "names: right": [
+   0.9558823529411764,
+   0.02547133540542467
+  ],
+  "names: of those there are": [
+   0.9549632352941176,
+   0.026045270800192564
+  ],
+  "names, named or not: n found": [
+   32.75,
+   2.165063509461097
+  ],
+  "names, named or not: right": [
+   0.4906565656565657,
+   0.03192921943245658
+  ],
+  "names, named or not: of those there are": [
+   0.9705882352941176,
+   0.02941176470588236
+  ],
+  "before: asked with overheard names": [
+   0.010416666666666666,
+   0.013661330258962504
+  ],
+  "before: whole conversations": [
+   0.9920454545454546,
+   0.004685347301838251
+  ],
+  "after: asked with overheard names": [
+   0.9375,
+   0.03254270698294441
+  ],
+  "after: whole conversations": [
+   0.9920454545454546,
+   0.004685347301838251
+  ],
+  "asked with its own names": [
+   0.99375,
+   0.0036084391824351483
+  ],
+  "recognises what is around": [
+   0.9488888888888889,
+   0.009128709291752777
+  ]
+ },
+ "per_brain": [
+  {
+   "seed": 1,
+   "names": {
+    "found": {
+     "toast": "bread",
+     "strawberries": "strawberry",
+     "apples": "apple",
+     "bells": "bell",
+     "flowers": "flower",
+     "stone": "rock",
+     "bananas": "banana",
+     "penny": "coin",
+     "pennies": "coin",
+     "pretzels": "pretzel",
+     "log": "wood",
+     "rocks": "rock",
+     "stones": "rock",
+     "pillows": "pillow",
+     "coins": "coin"
+    },
+    "n found": 15,
+    "right": 1.0,
+    "of those there are": 0.9375
+   },
+   "names, named or not": {
+    "found": {
+     "toast": "bread",
+     "strawberries": "strawberry",
+     "apples": "apple",
+     "engine": "fire",
+     "bells": "bell",
+     "flowers": "flower",
+     "stone": "rock",
+     "bananas": "banana",
+     "ring": "bell",
+     "cream": "ice",
+     "smell": "flower",
+     "penny": "coin",
+     "pennies": "coin",
+     "pretzels": "pretzel",
+     "ninight": "pillow",
+     "fighters": "fire",
+     "cone": "ice",
+     "chip": "chocolate",
+     "logs": "wood",
+     "log": "wood",
+     "rocks": "rock",
+     "jingle": "bell",
+     "french": "bread",
+     "pride": "rock",
+     "simba": "rock",
+     "station": "fire",
+     "amount": "water",
+     "bank": "coin",
+     "skating": "ice",
+     "stones": "rock",
+     "pillows": "pillow",
+     "sour": "lemon",
+     "coins": "coin",
+     "fighter": "fire",
+     "nala": "rock",
+     "scar": "rock"
+    },
+    "n found": 36,
+    "right": 0.4444444444444444,
+    "of those there are": 1.0
+   },
+   "recognises": 0.9577777777777777,
+   "before": {
+    "asked with overheard names": 0.0,
+    "whole conversations": 0.9863636363636363
+   },
+   "after": {
+    "asked with overheard names": 0.9083333333333333,
+    "whole conversations": 0.9863636363636363
+   },
+   "asked with its own names": 0.9916666666666667
+  },
+  {
+   "seed": 2,
+   "names": {
+    "found": {
+     "pillows": "pillow",
+     "toast": "bread",
+     "stones": "rock",
+     "flowers": "flower",
+     "logs": "wood",
+     "rocks": "rock",
+     "penny": "coin",
+     "strawberries": "strawberry",
+     "sour": "lemon",
+     "bells": "bell",
+     "bananas": "banana",
+     "apples": "apple",
+     "coins": "coin",
+     "stone": "rock",
+     "pennies": "coin",
+     "pretzels": "pretzel",
+     "log": "wood"
+    },
+    "n found": 17,
+    "right": 0.9411764705882353,
+    "of those there are": 0.9411764705882353
+   },
+   "names, named or not": {
+    "found": {
+     "logs": "wood",
+     "chip": "chocolate",
+     "pillows": "pillow",
+     "toast": "bread",
+     "stones": "rock",
+     "flowers": "flower",
+     "rocks": "rock",
+     "simba": "rock",
+     "scar": "rock",
+     "pride": "rock",
+     "penny": "coin",
+     "engine": "fire",
+     "strawberries": "strawberry",
+     "sour": "lemon",
+     "ninight": "pillow",
+     "ring": "bell",
+     "jingle": "bell",
+     "bells": "bell",
+     "cream": "ice",
+     "bananas": "banana",
+     "bank": "coin",
+     "apples": "apple",
+     "smell": "flower",
+     "coins": "coin",
+     "cone": "ice",
+     "stone": "rock",
+     "pennies": "coin",
+     "ding": "bell",
+     "pretzels": "pretzel",
+     "log": "wood",
+     "spout": "water",
+     "station": "fire",
+     "skating": "ice"
+    },
+    "n found": 33,
+    "right": 0.48484848484848486,
+    "of those there are": 0.9411764705882353
+   },
+   "recognises": 0.9555555555555556,
+   "before": {
+    "asked with overheard names": 0.0,
+    "whole conversations": 0.9886363636363636
+   },
+   "after": {
+    "asked with overheard names": 0.9166666666666666,
+    "whole conversations": 0.9886363636363636
+   },
+   "asked with its own names": 0.9916666666666667
+  },
+  {
+   "seed": 3,
+   "names": {
+    "found": {
+     "rocks": "rock",
+     "stones": "rock",
+     "penny": "coin",
+     "strawberries": "strawberry",
+     "apples": "apple",
+     "stone": "rock",
+     "pennies": "coin",
+     "toast": "bread",
+     "flowers": "flower",
+     "bananas": "banana",
+     "coins": "coin",
+     "sour": "lemon",
+     "log": "wood",
+     "pillows": "pillow",
+     "pretzels": "pretzel",
+     "logs": "wood",
+     "bells": "bell"
+    },
+    "n found": 17,
+    "right": 0.9411764705882353,
+    "of those there are": 0.9411764705882353
+   },
+   "names, named or not": {
+    "found": {
+     "rocks": "rock",
+     "stones": "rock",
+     "penny": "coin",
+     "bank": "coin",
+     "ring": "bell",
+     "cream": "ice",
+     "strawberries": "strawberry",
+     "apples": "apple",
+     "stone": "rock",
+     "chip": "chocolate",
+     "pennies": "coin",
+     "engine": "fire",
+     "station": "fire",
+     "chips": "chocolate",
+     "toast": "bread",
+     "skating": "ice",
+     "swimming": "water",
+     "flowers": "flower",
+     "french": "bread",
+     "bananas": "banana",
+     "coins": "coin",
+     "smell": "flower",
+     "pool": "water",
+     "sour": "lemon",
+     "ninight": "pillow",
+     "log": "wood",
+     "pillows": "pillow",
+     "jingle": "bell",
+     "bells": "bell",
+     "pretzels": "pretzel",
+     "logs": "wood",
+     "loaf": "bread"
+    },
+    "n found": 32,
+    "right": 0.5,
+    "of those there are": 0.9411764705882353
+   },
+   "recognises": 0.9344444444444444,
+   "before": {
+    "asked with overheard names": 0.008333333333333333,
+    "whole conversations": 0.9977272727272727
+   },
+   "after": {
+    "asked with overheard names": 0.9333333333333333,
+    "whole conversations": 0.9977272727272727
+   },
+   "asked with its own names": 1.0
+  },
+  {
+   "seed": 4,
+   "names": {
+    "found": {
+     "toast": "bread",
+     "bells": "bell",
+     "flowers": "flower",
+     "apples": "apple",
+     "bananas": "banana",
+     "penny": "coin",
+     "pillows": "pillow",
+     "pennies": "coin",
+     "stone": "rock",
+     "strawberries": "strawberry",
+     "pretzels": "pretzel",
+     "logs": "wood",
+     "rocks": "rock",
+     "sour": "lemon",
+     "coins": "coin",
+     "stones": "rock",
+     "log": "wood"
+    },
+    "n found": 17,
+    "right": 0.9411764705882353,
+    "of those there are": 1.0
+   },
+   "names, named or not": {
+    "found": {
+     "engine": "fire",
+     "toast": "bread",
+     "bells": "bell",
+     "flowers": "flower",
+     "cream": "ice",
+     "apples": "apple",
+     "bananas": "banana",
+     "penny": "coin",
+     "pillows": "pillow",
+     "chip": "chocolate",
+     "chips": "chocolate",
+     "ding": "bell",
+     "pennies": "coin",
+     "cone": "ice",
+     "stone": "rock",
+     "strawberries": "strawberry",
+     "pretzels": "pretzel",
+     "logs": "wood",
+     "rocks": "rock",
+     "smell": "flower",
+     "sour": "lemon",
+     "pride": "rock",
+     "spout": "water",
+     "coins": "coin",
+     "station": "fire",
+     "bank": "coin",
+     "stones": "rock",
+     "ninight": "pillow",
+     "log": "wood",
+     "skating": "ice"
+    },
+    "n found": 30,
+    "right": 0.5333333333333333,
+    "of those there are": 1.0
+   },
+   "recognises": 0.9477777777777778,
+   "before": {
+    "asked with overheard names": 0.03333333333333333,
+    "whole conversations": 0.9954545454545455
+   },
+   "after": {
+    "asked with overheard names": 0.9916666666666667,
+    "whole conversations": 0.9954545454545455
+   },
+   "asked with its own names": 0.9916666666666667
+  }
+ ],
+ "written down": {
+  "names": {
+   "right": 0.8333333333333334,
+   "of those there are": 0.14705882352941177,
+   "found": {
+    "book": 3,
+    "baby": 3,
+    "bigbird": 2,
+    "hat": 12,
+    "pig": 17,
+    "moocow": 6
+   }
+  },
+  "names, named or not": {
+   "right": 0.8333333333333334,
+   "of those there are": 0.14705882352941177,
+   "found": {
+    "book": 3,
+    "baby": 3,
+    "bigbird": 2,
+    "hat": 12,
+    "pig": 17,
+    "moocow": 6
+   }
+  }
+ }
+}

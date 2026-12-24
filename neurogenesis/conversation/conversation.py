@@ -82,9 +82,14 @@ class Listener:
         self.wants = Sorter(KINDS, seed + 1, n_cues=1024, use_cpp=backend)
         self.plays = Sorter(PARTS, seed + 2, n_cues=2048, use_cpp=backend)
         self.little: Set[str] = set()     # words that so far were only ever little ones
+        self.other_names: Dict[str, str] = {}   # other people's names for things it knows (see `NameFinder`)
         self._meanings: Dict[str, Optional[str]] = {}
         self.forms: Optional[WordForms] = None     # how words change ("apples", "touched"), if it learned that
         self._known_forms: Optional[Tuple[Tuple[int, ...], FrozenSet[Tuple[str, str]]]] = None
+
+    def own_name(self, word: str) -> str:
+        """The brain's own name for the thing, for a word that it knows only from overhearing others use it."""
+        return self.other_names[word] if word in self.other_names and self.sort_of(word) == NEW else word
 
     def meaning(self, word: str) -> Optional[str]:
         """
@@ -342,7 +347,7 @@ class Conversation:
         self._ties = 0
         sentences: List[List[str]] = [[]]
         for token in tokenize_text(text.replace("!", ".")):
-            sentences[-1].append(token)
+            sentences[-1].append(self.listener.own_name(token))
             if token in _STOPS:
                 sentences.append([])
         said, kind = [], DESCRIBE
@@ -696,6 +701,7 @@ class Conversation:
                 "seed": ear.wants.seed - 1, "wants": ear.wants.state(), "plays": ear.plays.state(), "little": sorted(ear.little),
                 "forms": ear.forms.state() if ear.forms is not None else None,
                 "events": self.events and self.events.state(),
+                "other_names": ear.other_names,
             }),
             **({"event_wants": self.events.wants.net.syn_weight, "event_plays": self.events.plays.net.syn_weight,
                 "event_voice": self.events.voice.net.syn_weight} if self.events else {}),
@@ -711,6 +717,7 @@ class Conversation:
         ear.wants.restore(meta["wants"], data["wants"])
         ear.plays.restore(meta["plays"], data["plays"])
         ear.little = set(meta["little"])
+        ear.other_names = dict(meta.get("other_names", {}))
         if meta.get("forms"):
             ear.forms = WordForms.restore(meta["forms"], data["forms"], use_cpp=use_cpp)
         events = None

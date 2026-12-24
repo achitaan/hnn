@@ -110,6 +110,20 @@ def test_what_it_learned_in_conversation_survives_saving(talk, tmp_path):
         assert loaded.say(text) == talk.say(text)
 
 
+def test_it_uses_other_peoples_names_for_things_it_knows(talk, tmp_path):
+    talk.start_over()
+    talk.say("i see a coin and a sponge .")
+    assert talk.say("is the penny hard ?").text != "yes , the coin is hard ."
+    talk.start_over()
+    talk.listener.other_names = {"penny": "coin", "hot": "coin"}
+    talk.save(tmp_path / "talk.npz")
+    for conversation in (talk, Conversation.load(tmp_path / "talk.npz")):
+        conversation.start_over()
+        conversation.say("i see a coin and a sponge .")
+        assert conversation.say("is the penny hard ?").text == "yes , the coin is hard ."
+        assert conversation.listener.own_name("hot") == "hot"      # words it understands keep their meaning
+
+
 def test_sentences_it_cannot_make_sense_of_do_not_break_it(talk):
     for text in ("", "?", "is it hot ?", "the other one", "mumble mumble mumble .", "the dax is gone .", "i see a dax ."):
         assert isinstance(talk.say(text).text, str)
