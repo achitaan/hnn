@@ -40,7 +40,7 @@ from __future__ import annotations
 
 import json
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
@@ -159,6 +159,11 @@ for _a_i, _b_i in _OPPONENT_PAIRS:
     _OPP_MAP[_a_i] = _b_i
     _OPP_MAP[_b_i] = _a_i
 _Q_POP_MAP: Dict[str, str] = {"visual": "Q_VIS", "tactile": "Q_TOUCH", "taste": "Q_TASTE", "acoustic": "Q_SOUND"}
+_SENSES = ("image", "touch", "taste", "sound")
+_SENSE_CORTEX = {"image": "V_IT", "touch": "S1_TOUCH", "taste": "GC_TASTE", "sound": "A1_SOUND"}
+# A sensation overrules memory when it is off by at least this much, and by this many times the typical error
+_SURPRISE_MIN = 0.35
+_SURPRISE_RATIO = 4.0
 _BORDER_BUF_28D = np.empty((96, 3), dtype=np.float32)
 
 
@@ -406,6 +411,10 @@ def _extract_grounded_28d_from_brain_trace(
     return vec
 
 
+def _unit(v: np.ndarray) -> np.ndarray:
+    return v / (float(np.linalg.norm(v)) + 1e-9)
+
+
 class SpikingCorticalTransformer:
     """
     NeuroGenesis-GPT: Multi-Column, 6-Head Event-Driven Spiking Cortical Transformer.
@@ -462,6 +471,7 @@ class SpikingCorticalTransformer:
         self._recall_tx_groups: int = -1
         self._recall_cache: Dict[str, Tuple[BrainPerception, np.ndarray]] = {}
         self._recall_cache_version: Tuple[Any, ...] = ()
+        self._candidate_cache: Dict[str, Dict[str, Tuple[np.ndarray, np.ndarray]]] = {}
 
         # Persistent multi-turn prefrontal working-memory buffer
         self._wm_slots: List[WorkingMemorySlotState] = []
@@ -1195,6 +1205,120 @@ class SpikingCorticalTransformer:
     # -----------------------------------------------------------------------
     # Working-Memory Grounded Sensory Simulation + Contrast Normalization
     # -----------------------------------------------------------------------
+    def _remember(self, word: str) -> Tuple[BrainPerception, np.ndarray]:
+        """What the brain imagines when it thinks of a known word, and the 28D profile of that image."""
+        ver = self._sensory_state_version()
+        if ver != self._recall_cache_version:
+            self._recall_cache.clear()
+            self._candidate_cache.clear()
+            self._recall_cache_version = ver
+        cached = self._recall_cache.get(word)
+        if cached is not None:
+            return cached
+        trace = self._recall_concept_imagery(word)
+        # Complementary Learning Systems (CLS): if this concept has a fresh hippocampal
+        # episodic trace in sensory_brain.episodic_buffer (e.g. from Stage-8 online teaching),
+        # hippocampal pattern completion sharpens neocortical top-down sensory recall!
+        ep_match = None
+        for ep_mem in reversed(self.sensory_brain.episodic_buffer):
+            if ep_mem.get("concept") == word or (ep_mem.get("words") and ep_mem["words"][0] == word):
+                ep_match = ep_mem
+                break
+        if ep_match is not None and self.sensory_first_grounded:
+            for sense in _SENSES:
+                imagined = getattr(trace, f"imagined_{sense}")
+                if ep_match.get(sense) is not None and imagined is not None:
+                    lived = np.asarray(ep_match[sense], dtype=np.float32)
+                    setattr(trace, f"imagined_{sense}", (0.35 * imagined + 0.65 * lived).astype(np.float32))
+        prof = self._profile(trace)
+        self._recall_cache[word] = (trace, prof)
+        return trace, prof
+
+    def _profile(self, trace: BrainPerception, explicit_attrs: Sequence[str] = ()) -> np.ndarray:
+        return _extract_grounded_28d_from_brain_trace(
+            trace,
+            explicit_attrs=explicit_attrs,
+            sensory_grounded=self.sensory_first_grounded,
+            baseline_mean=self.sensory_baseline_mean,
+            baseline_std=self.sensory_baseline_std,
+        )
+
+    def _imagined_candidate(self, word: str) -> Dict[str, Tuple[np.ndarray, np.ndarray]]:
+        """Unit-length receptor and cortical patterns that imagining `word` would produce, per sense."""
+        trace, _ = self._remember(word)
+        cached = self._candidate_cache.get(word)
+        if cached is None:
+            cached = {}
+            for sense, pop in _SENSE_CORTEX.items():
+                imagined = getattr(trace, f"imagined_{sense}")
+                if imagined is not None:
+                    cached[sense] = (
+                        _unit(self._sense_encoder(sense).encode(imagined)),
+                        _unit(trace.activities[pop]),
+                    )
+            self._candidate_cache[word] = cached
+        return cached
+
+    def _sense_encoder(self, sense: str) -> Any:
+        br = self.sensory_brain
+        return {
+            "image": br.vis_encoder, "touch": br.touch_encoder,
+            "taste": br.taste_encoder, "sound": br.sound_encoder,
+        }[sense]
+
+    def _recognise(self, felt: Dict[str, np.ndarray], trace: BrainPerception) -> str:
+        """
+        Recognition by imagination: picture every known object in turn and keep the one
+        whose imagined sensations best match what is being sensed. Uses only what the
+        brain has learned; senses that are missing are left out of the comparison.
+        """
+        sensed = {
+            sense: (_unit(self._sense_encoder(sense).encode(v)), _unit(trace.activities[_SENSE_CORTEX[sense]]))
+            for sense, v in felt.items()
+        }
+        best_word, best_score = "", -1.0
+        for word in self.sensory_brain.noun_word_to_slot:
+            imagined = self._imagined_candidate(word)
+            score = 0.0
+            for sense, (receptors, cortex) in sensed.items():
+                if sense not in imagined:
+                    continue
+                match = float(receptors @ imagined[sense][0])
+                if sense == "image":
+                    # An imagined picture is blurry, so the cortical pattern has a say as well
+                    match = 0.5 * match + 0.175 * float(cortex @ imagined[sense][1])
+                score += match
+            if score > best_score:
+                best_word, best_score = word, score
+        return best_word
+
+    def _perceive_with_memory(
+        self, felt: Dict[str, np.ndarray], trace: BrainPerception
+    ) -> Tuple[str, BrainPerception]:
+        """
+        Predictive perception of an unnamed object. Memory of the recognised object
+        cleans up noise and fills in missing senses, except where a sensation differs
+        from memory by far more than the others do (a hot apple): there the sensation wins.
+        """
+        word = self._recognise(felt, trace)
+        memory, _ = self._remember(word)
+        errors = {
+            sense: np.abs(felt[sense] - getattr(memory, f"imagined_{sense}"))
+            for sense in ("touch", "taste", "sound")
+            if sense in felt and getattr(memory, f"imagined_{sense}") is not None
+        }
+        if not errors:
+            return word, memory
+        typical = float(np.median(np.concatenate(list(errors.values()))))
+        surprise = max(_SURPRISE_MIN, _SURPRISE_RATIO * typical)
+        updates = {
+            f"imagined_{sense}": np.where(
+                err > surprise, felt[sense], getattr(memory, f"imagined_{sense}")
+            ).astype(np.float32)
+            for sense, err in errors.items()
+        }
+        return word, replace(memory, **updates)
+
     def encode_scene_to_working_memory(
         self,
         entities: Sequence[str],
@@ -1203,11 +1327,6 @@ class SpikingCorticalTransformer:
     ) -> List[WorkingMemorySlotState]:
         explicit_attrs = explicit_attrs or {}
         raw_stimuli = raw_stimuli or {}
-
-        ver = self._sensory_state_version()
-        if ver != self._recall_cache_version:
-            self._recall_cache.clear()
-            self._recall_cache_version = ver
 
         slots: List[WorkingMemorySlotState] = []
         raw_profiles: List[np.ndarray] = []
@@ -1219,6 +1338,7 @@ class SpikingCorticalTransformer:
             ent_key = ent.strip().lower()
             stim = raw_stimuli.get(s_idx)
             ea_list = explicit_attrs.get(s_idx, ())
+            noun_slot = noun_map.get(ent_key, -1)
 
             if stim is not None:
                 trace = self.sensory_brain.perceive(
@@ -1228,45 +1348,16 @@ class SpikingCorticalTransformer:
                     sound=stim.get("sound"),
                     words=[ent_key] if ent_key in noun_map else None,
                 )
-                prof = _extract_grounded_28d_from_brain_trace(
-                    trace,
-                    explicit_attrs=ea_list,
-                    sensory_grounded=self.sensory_first_grounded,
-                    baseline_mean=self.sensory_baseline_mean,
-                    baseline_std=self.sensory_baseline_std,
-                )
+                felt = {
+                    k: np.asarray(stim[k], dtype=np.float32) for k in _SENSES if stim.get(k) is not None
+                }
+                if felt and self.sensory_first_grounded and ent_key not in noun_map:
+                    recognised, percept = self._perceive_with_memory(felt, trace)
+                    noun_slot = noun_map[recognised]
+                    trace = replace(percept, sim=trace.sim)
+                prof = self._profile(trace, ea_list)
             elif ent_key in noun_map:
-                cached = self._recall_cache.get(ent_key)
-                if cached is None:
-                    trace = self._recall_concept_imagery(ent_key)
-                    # Complementary Learning Systems (CLS): if this concept has a fresh hippocampal
-                    # episodic trace in sensory_brain.episodic_buffer (e.g. from Stage-8 online teaching),
-                    # hippocampal pattern completion sharpens neocortical top-down sensory recall!
-                    ep_match = None
-                    for ep_mem in reversed(self.sensory_brain.episodic_buffer):
-                        if ep_mem.get("concept") == ent_key or (ep_mem.get("words") and ep_mem["words"][0] == ent_key):
-                            ep_match = ep_mem
-                            break
-                    if ep_match is not None and self.sensory_first_grounded:
-                        if ep_match.get("touch") is not None and trace.imagined_touch is not None:
-                            trace.imagined_touch = (0.35 * trace.imagined_touch + 0.65 * np.asarray(ep_match["touch"], dtype=np.float32)).astype(np.float32)
-                        if ep_match.get("taste") is not None and trace.imagined_taste is not None:
-                            trace.imagined_taste = (0.35 * trace.imagined_taste + 0.65 * np.asarray(ep_match["taste"], dtype=np.float32)).astype(np.float32)
-                        if ep_match.get("sound") is not None and trace.imagined_sound is not None:
-                            trace.imagined_sound = (0.35 * trace.imagined_sound + 0.65 * np.asarray(ep_match["sound"], dtype=np.float32)).astype(np.float32)
-                        if ep_match.get("image") is not None and trace.imagined_image is not None:
-                            trace.imagined_image = (0.35 * trace.imagined_image + 0.65 * np.asarray(ep_match["image"], dtype=np.float32)).astype(np.float32)
-                    base_prof = _extract_grounded_28d_from_brain_trace(
-                        trace,
-                        explicit_attrs=(),
-                        sensory_grounded=self.sensory_first_grounded,
-                        baseline_mean=self.sensory_baseline_mean,
-                        baseline_std=self.sensory_baseline_std,
-                    )
-                    self._recall_cache[ent_key] = (trace, base_prof)
-                else:
-                    trace, base_prof = cached
-
+                trace, base_prof = self._remember(ent_key)
                 prof = base_prof.copy()
                 if ea_list:
                     for ea in ea_list:
@@ -1288,7 +1379,6 @@ class SpikingCorticalTransformer:
                     baseline_std=self.sensory_baseline_std,
                 )
 
-            noun_slot = noun_map.get(ent_key, -1)
             if noun_slot < 0 and trace.predicted_nouns:
                 noun_slot = noun_map.get(trace.predicted_nouns[0][0], 0)
             if noun_slot < 0:
