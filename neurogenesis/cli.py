@@ -200,6 +200,21 @@ def cmd_export_web(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_gpt_play(args: argparse.Namespace) -> int:
+    from neurogenesis.transformer.reasoning import play_with_things, things_played_with
+    from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
+
+    ckpt = Path(args.checkpoint_dir) / "gpt_latest.npz"
+    if not ckpt.exists():
+        print(f"Spiking GPT checkpoint not found at {ckpt}. Run `python -m neurogenesis gpt-train` first.", file=sys.stderr)
+        return 1
+    gpt = SpikingCorticalTransformer.load_checkpoint(ckpt)
+    lived = play_with_things(gpt, gpt.seed)
+    gpt.save_checkpoint(ckpt)
+    print(f"Watched {len(lived)} events happen to: {', '.join(things_played_with(gpt.seed))}")
+    return 0
+
+
 def cmd_gpt_train(args: argparse.Namespace) -> int:
     from neurogenesis.transformer.curriculum import everything_on, pretrain_neurogenesis_gpt
 
@@ -380,6 +395,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_gk = sub.add_parser("gpt-think", help="Run multi-step sensory thinking & autoregressive generation on a prompt")
     p_gk.add_argument("--prompt", type=str, required=True, help="Natural-language scene & query prompt")
     p_gk.set_defaults(func=cmd_gpt_think)
+
+    p_gplay = sub.add_parser("gpt-play", help="Let the saved brain find out what heating, cooling, soaking and dropping do (10 s)")
+    p_gplay.set_defaults(func=cmd_gpt_play)
 
     p_gteach = sub.add_parser("gpt-teach", help="Teach a novel unseen concept to NeuroGenesis-GPT online (zero retraining)")
     p_gteach.add_argument("--word", type=str, required=True, help="Novel concept word (e.g. orange, soup, glass)")

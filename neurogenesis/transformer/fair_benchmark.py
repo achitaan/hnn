@@ -30,7 +30,7 @@ import os
 import tempfile
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
+from typing import Any, Callable, Dict, List, Optional, Sequence, Set, Tuple
 
 import numpy as np
 
@@ -239,10 +239,14 @@ def evaluate_forgetting(
     return out
 
 
-def describe_untold(model: SpikingCorticalTransformer, seed: int, folds: int = 4) -> Dict[str, Any]:
+def describe_untold(
+    model: SpikingCorticalTransformer, seed: int, folds: int = 4,
+    score: Optional[Callable[[SpikingCorticalTransformer, Sequence[ReasoningEpisode]], Dict[str, Any]]] = None,
+) -> Dict[str, Any]:
     """
     Descriptions of object/action combinations the brain was never told about. The speaking
     cortex is retrained on the same senses once per fold, so each combination is withheld once.
+    `score` asks the questions and marks the answers (by default `ask`).
     """
     episodes = build_reasoning_datasets(seed=seed)["train"]
     questions = build_fair_questions(seed, CORE_CONCEPTS, CORE_CONCEPTS)
@@ -262,7 +266,7 @@ def describe_untold(model: SpikingCorticalTransformer, seed: int, folds: int = 4
             learner.heard_words = dict(model.heard_words)
         hear_episodes(learner, told)
         learner.consolidate_sleep(told, n_replay=36)
-        parts.append(ask(learner, [q for q in questions if (q.target_noun, q.action_mode) in withheld]))
+        parts.append((score or ask)(learner, [q for q in questions if (q.target_noun, q.action_mode) in withheld]))
     n = sum(p["n"] for p in parts)
     return {"n": n, **{k: sum(p[k] * p["n"] for p in parts) / n for k in parts[0] if k != "n"}}
 
