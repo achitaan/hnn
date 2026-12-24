@@ -6,6 +6,8 @@ import pytest
 from neurogenesis.hearing.cochlea import BANDS, MOMENTS, RATE, cochlea
 from neurogenesis.hearing.corpus import NEW_WORDS, SpokenWords, vocabulary
 from neurogenesis.hearing.ear import Ear
+from neurogenesis.hearing.everyday import read_everyday, retell
+from neurogenesis.world.sensory_world import ATTRIBUTE_WORDS, CORE_CONCEPTS
 
 WORDS = ("apple", "bell", "coin", "hot", "cold", "bite", "ring")
 _TUNES = {w: np.random.default_rng(i).uniform(300, 3500, 4) for i, w in enumerate((*WORDS, "wug"))}
@@ -85,6 +87,47 @@ def test_sentences_help_where_the_sound_does_not(ear):
     # What is typed is taken as it is
     assert learner.hear_sentence(["bite", "the", "coin"]) == ["bite", "the", "coin"]
     assert len(learner.hear_sentence(["bite", "the", silence, "."])) == 4
+
+
+def test_asks_again_for_the_words_it_is_unsure_of(ear):
+    sounds, said = recordings(WORDS, 2, 21)
+    spikes = ear.fire(sounds)
+    leads = [ear.hear(spikes[i]).lead for i in range(len(said))]
+    for i, lead in enumerate(leads):      # how long the second word takes to fire tells how far ahead the first is
+        exact = ear._sum(spikes[i], ()).lead
+        assert abs(lead - exact) < 0.5 or lead > ear.UNSURE and exact > ear.UNSURE
+    unclear = spikes[[0, 2]]      # two words at once
+    lead = ear.hear(unclear).lead
+    assert abs(lead - ear._sum(unclear, ()).lead) < 0.5
+    asked = []
+
+    def again(i):
+        asked.append(i)
+        return spikes[0]
+
+    learner = Ear.__new__(Ear)
+    learner.__dict__.update(ear.__dict__, UNSURE=lead + 1.0)
+    learner.hear_sentence(["the", unclear, "."], again=again)
+    assert asked == [1]
+    learner.UNSURE = 0.0
+    learner.hear_sentence(["the", unclear, "."], again=again)
+    assert asked == [1]
+
+
+def test_reads_and_retells_everyday_sentences(tmp_path):
+    folder = tmp_path / "original_transcripts"
+    folder.mkdir()
+    (folder / "Made.csv").write_text(
+        '"gloss","type","speaker_role","part_of_speech"\n'
+        '"the truck\'s hot","declarative","Mother","det:art n adj"\n'
+        '"don\'t you see the big truck","question","Mother","mod pro:per v det:art adj n"\n'
+        '"see the truck","declarative","Target_Child","v det:art n"\n'
+    )
+    said, gaps = read_everyday(tmp_path, {"the", "you", "see", "not", "hot"})
+    assert said == [("do", "not", "you", "see", "the", None, None, "?")][:len(said)]
+    assert ("do", "not", "you", "see", "the", "{q}", "{n}", "?") in gaps
+    told = retell(gaps, np.random.default_rng(0))[-1]
+    assert None not in told and told[5] in ATTRIBUTE_WORDS and told[6] in CORE_CONCEPTS
 
 
 def test_learns_a_new_word_without_touching_the_old_ones(ear, tmp_path):

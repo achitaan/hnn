@@ -24,7 +24,7 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, List, Optional, Sequence, Tuple
+from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 from scipy.sparse import csr_matrix, vstack
@@ -143,6 +143,7 @@ class Heard:
     word: Optional[str]
     likely: List[str]          # in the order in which their neurons fired
     simultaneous_count: int = 0
+    lead: float = float("inf")    # evidence that the first is ahead of the second by, from how much later that one fired
 
 
 class Ear:
@@ -230,7 +231,7 @@ class Ear:
         net.add_population("SOUND", "HEARING", len(self.sound), **quick)
         net.add_population("EXPECT", "HEARING", max(1, len(self.expect)), **quick)
         net.add_population("PUSH", "HEARING", 1, **quick)
-        net.add_population("WORD", "HEARING", n, tau_m=20_000.0, tau_theta=20.0, tau_ref=1000.0, theta_base=self.THETA, theta_adapt_inc=0.0, heterogeneity=0.0)
+        net.add_population("WORD", "HEARING", n, tau_m=self.TAU_MS, tau_theta=20.0, tau_ref=1000.0, theta_base=self.THETA, theta_adapt_inc=0.0, heterogeneity=0.0)
         net.add_population("WORD_INH", "HEARING", 1, is_inhibitory=True, tau_m=1000.0, tau_theta=10.0, tau_ref=1.0, theta_base=(self.LIKELY - 0.5) / self.LIKELY, theta_adapt_inc=0.0, heterogeneity=0.0)
         fixed = dict(connectivity=1.0, w_min=0.0, delay_range=(0.02, 0.03))
         for name, source, weights in (("SOUND->WORD", "SOUND", self.sound), ("EXPECT->WORD", "EXPECT", self.expect)):
@@ -252,6 +253,8 @@ class Ear:
 
     THETA = 4000.0
     RUSH, PUSH = 10.0, 0.1 # evidence by which all words are pushed at a time, first and then
+    PACE_MS, TAU_MS = 0.25, 20_000.0
+    UNSURE = 20.0          # lead below which it asks to hear a word again
     LIKELY = 5             # how many words come to mind before the rest are silenced
 
     def hear(self, sound: Optional[csr_matrix], context: Sequence[Tuple[str, ...]] = ()) -> Heard:
@@ -266,11 +269,11 @@ class Ear:
         ids = np.concatenate([cells + first["SOUND"], around + first["EXPECT"]]).astype(np.int32)
         n = len(self.words)
 
-        def race(start: float, push: float, steps: int) -> Tuple[List[int], int, int]:
+        def race(start: float, push: float, steps: int) -> Tuple[List[int], List[float], int, int]:
             """All words but `start` short of their threshold when the sound arrives, then `steps` pushes.
-            Returns the words in the order in which they fired, and the pushes the first one took."""
+            Returns the words in the order in which they fired, when, and the pushes the first one took."""
             all_in = 3.0 + 0.002 * len(ids)
-            t = np.concatenate([1.0 + 0.002 * np.arange(len(ids)), all_in + 0.0005 * np.arange(n), all_in + 1.0 + 0.25 * np.arange(steps)])   # each push arrives before the next
+            t = np.concatenate([1.0 + 0.002 * np.arange(len(ids)), all_in + 0.0005 * np.arange(n), all_in + 1.0 + self.PACE_MS * np.arange(steps)])   # each push arrives before the next
             neurons = np.concatenate([ids, first["WORD"] + np.arange(n), np.full(steps, first["PUSH"])])
             currents = np.concatenate([np.full(len(ids), 1.85), np.full(n, self.THETA - start), np.full(steps, 1.85)])
             net.syn_weight[net.groups["PUSH->WORD"].slice] = push
@@ -281,16 +284,18 @@ class Ear:
             fired = (sim.spike_neurons >= first["WORD"]) & (sim.spike_neurons < first["WORD"] + n)
             order = list(sim.spike_neurons[fired] - first["WORD"])
             pushes = int((sim.spike_neurons[:int(np.argmax(fired))] == first["PUSH"]).sum()) if order else 0
-            return order, pushes, int(sim.simultaneous_count)
+            return order, list(sim.spike_times[fired]), pushes, int(sim.simultaneous_count)
 
         # Fast at first, to find out how strong the evidence is, then slowly from just below that
         most = float(np.ptp(self.sound[cells], axis=1).sum() + np.ptp(self.expect[around], axis=1).sum()) + 1.0
-        order, pushes, ties = race(most, self.RUSH, int(np.ceil(most / self.RUSH)) + 1)
+        order, _, pushes, ties = race(most, self.RUSH, int(np.ceil(most / self.RUSH)) + 1)
         if not order:
             return Heard(None, [], ties)
-        order, _, more = race(most - max(0, pushes - 2) * self.RUSH, self.PUSH, int(6 * self.RUSH / self.PUSH))
+        gain = self.PUSH - self.THETA * self.PACE_MS / self.TAU_MS     # some of every push leaks away before the next
+        order, when, _, more = race(most - max(0, pushes - 2) * self.RUSH, self.PUSH, int(5 * self.RUSH / gain))
         likely = [self.words[i] for i in order[:self.LIKELY]]
-        return Heard(likely[0] if likely else None, likely, ties + more)
+        lead = (when[1] - when[0]) / self.PACE_MS * gain if len(when) > 1 else float("inf")
+        return Heard(likely[0] if likely else None, likely, ties + more, lead)
 
     def hear_running(self, wave: np.ndarray, rate: int) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
         """
@@ -309,7 +314,7 @@ class Ear:
         return [("after", b1), ("before", a1), ("two after", b2), ("two before", a2)]
 
     def learn_sentences(
-        self, sentences: Sequence[Sequence[str]], recordings: Dict[str, np.ndarray], evidence: np.ndarray,
+        self, sentences: Sequence[Sequence[Optional[str]]], recordings: Dict[str, np.ndarray], evidence: np.ndarray,
         rounds: int = 4, lr: Tuple[float, float] = (1.0, 0.1),
     ) -> None:
         """
@@ -344,35 +349,50 @@ class Ear:
         self.expect = self.expect[:len(self.contexts)]
         self._net = None
 
-    def hear_sentence(self, said: Sequence[object], passes: int = 3, spiking: bool = True) -> List[str]:
+    def hear_sentence(
+        self, said: Sequence[object], passes: int = 3, spiking: bool = True, again: Optional[Callable[[int], csr_matrix]] = None,
+    ) -> List[str]:
         """
         The words of a sentence, each either typed (a string) or heard (from `fire`, see `hear`). First every
-        word by itself, then again with what was made out around it.
+        word by itself, then again with what was made out around it. With `again`, it asks once for each
+        word that it is unsure of: `again(i)` is how word i sounded the second time.
         """
-        known: Dict[Tuple[int, Tuple[Tuple[str, ...], ...]], Optional[str]] = {}
+        said = list(said)
+        known: Dict[Tuple[int, Tuple[Tuple[str, ...], ...]], Heard] = {}
 
-        def name(i: int, context: Sequence[Tuple[str, ...]]) -> Optional[str]:
+        def listen(i: int, context: Sequence[Tuple[str, ...]]) -> Heard:
             key = (i, tuple(context))
             if key not in known:       # nothing new around it, nothing new to hear
-                known[key] = listen(said[i], context)
+                known[key] = self.hear(said[i], context) if spiking else self._sum(said[i], context)
+                if known[key].simultaneous_count:
+                    raise AssertionError("simultaneous spikes while hearing")
             return known[key]
 
-        def listen(sound: csr_matrix, context: Sequence[Tuple[str, ...]]) -> Optional[str]:
-            if spiking:
-                heard = self.hear(sound, context)
-                if heard.simultaneous_count:
-                    raise AssertionError("simultaneous spikes while hearing")
-                return heard.word
-            ids = [self.contexts[c] for c in context if c in self.contexts]
-            return self.words[int((self.evidence(sound).sum(axis=0) + self.expect[ids].sum(axis=0)).argmax())]
+        def make_out() -> List[Optional[str]]:
+            words = [w if isinstance(w, str) else listen(i, ()).word for i, w in enumerate(said)]
+            for _ in range(passes - 1 if len(self.contexts) else 0):
+                better = [w if isinstance(w, str) else listen(i, self.around(words, i)).word for i, w in enumerate(said)]
+                if better == words:
+                    break
+                words = better
+            return words
 
-        words: List[Optional[str]] = [w if isinstance(w, str) else name(i, ()) for i, w in enumerate(said)]
-        for _ in range(passes - 1 if len(self.contexts) else 0):
-            again = [w if isinstance(w, str) else name(i, self.around(words, i)) for i, w in enumerate(said)]
-            if again == words:
-                break
-            words = again
+        words = make_out()
+        if again is not None:
+            spoken = [i for i, w in enumerate(said) if not isinstance(w, str)]
+            unsure = [i for i in spoken if listen(i, self.around(words, i)).lead < self.UNSURE]
+            for i in unsure:
+                said[i] = vstack([said[i], again(i)], format="csr")
+            known = {key: heard for key, heard in known.items() if key[0] not in unsure}
+            words = make_out() if unsure else words
         return [w or "" for w in words]
+
+    def _sum(self, sound: csr_matrix, context: Sequence[Tuple[str, ...]]) -> Heard:
+        """What `hear` finds out, computed directly."""
+        ids = [self.contexts[c] for c in context if c in self.contexts]
+        total = self.evidence(sound).sum(axis=0) + self.expect[ids].sum(axis=0)
+        first, second = np.argsort(-total)[:2]
+        return Heard(self.words[int(first)], [self.words[int(first)]], lead=float(total[first] - total[second]))
 
     # -- New words ---------------------------------------------------------------
     def remember(self, loudness: np.ndarray, words: Sequence[str]) -> None:
