@@ -948,7 +948,7 @@ class Conversation:
         if ear.word_kinds is not None:
             scores.append(np.array(ear.word_kinds.at_home(heard)) / self._APART["places"])
         if self.order is not None:
-            scores.append(-self.order.wrongness([re.findall(r"[a-z0-9']+|[.,?!;:]", s.lower()) for s in sentences]) / self._APART["order"])
+            scores.append(-self.order.wrongness([re.findall(r"[a-z0-9_]+(?:'[a-z]+)?|[.,?;!]", s.lower()) for s in sentences]) / self._APART["order"])
         if self.together is not None:
             scores.append(np.array([self.together.together(u) for u in heard]) / self._APART["together"])
         if self.words is not None:
