@@ -72,8 +72,6 @@ LESSONS: Dict[str, Tuple[str, ...]] = {
         "talk about how {r} {s}s .", "somebody is about to {v} {r} .", "how about we {v} {r} ?", "you never {v} {r} .",
         "why do people {v} {r} ?", "how did {r} {s} when you had it ?", "show me how to {v} {r} .",
         "what can you say about how {r} {s}s ?",
-        "tell me what {r} is like .", "i wonder what {r} is like .", "what do you think {r} is like ?", "describe {r} .",
-        "please describe {r} for me .", "say something about {r} .", "do you remember what {r} is like ?", "i forgot what {r} is like .",
         "why do we not {v} {r} ?", "why do you not {v} {r} ?", "you could {v} {r} , could you not ?",
     ),
     "doing": (
@@ -82,6 +80,13 @@ LESSONS: Dict[str, Tuple[str, ...]] = {
         "what do you feel when you are {ving} {r} ?", "what if you were {ving} {r} ?", "somebody is {ving} {r} .",
         "i {ved} {r} .", "she {ved} {r} .", "now he {ved} {r} .", "you {ved} {r} .", "we {ved} {r} together .", "they {ved} {r} .",
         "my mother {ved} {r} .", "somebody {ved} {r} .", "today i {ved} {r} .", "i have {ved} {r} .",
+    ),
+    # Not in which way it is meant: then it is what one sees
+    "what_like": (
+        "tell me what {r} is like .", "i wonder what {r} is like .", "what do you think {r} is like ?", "describe {r} .",
+        "please describe {r} for me .", "say something about {r} .", "do you remember what {r} is like ?", "i forgot what {r} is like .",
+        "what was {r} like ?", "what would {r} be like ?", "can you describe {r} ?", "describe {r} to my friend .", "now describe {r} .",
+        "my sister asks what {r} is like .",
     ),
     "safe": (
         "is {r} safe ?", "and is {r} safe ?", "do you think {r} is safe ?", "tell me if {r} is safe .", "i want to know if {r} is safe .",
@@ -424,7 +429,7 @@ class Lesson:
 
 
 _KIND_OF: Dict[str, str] = {
-    "scene": ADD, "several": ADD, "safe": DESCRIBE, "new_thing": TELL, "denied": CONFIRM, "tag_not": CONFIRM, "which_not": IDENTIFY, "tell_not": TELL,
+    "scene": ADD, "several": ADD, "what_like": DESCRIBE, "safe": DESCRIBE, "new_thing": TELL, "denied": CONFIRM, "tag_not": CONFIRM, "which_not": IDENTIFY, "tell_not": TELL,
     "which_side": IDENTIFY, "order": IDENTIFY, "doing": DESCRIBE,
 }
 
@@ -466,5 +471,5 @@ def build_lessons(n: int, seed: int, wordings: Mapping[str, Sequence[str]] = LES
         if group == "new_thing":
             words = [(x, THING if p == DEFINED else p) for x, p in words]
         kind = _KIND_OF.get(group, group)
-        out.append(Lesson(kind, tuple(x for x, _ in words), tuple(p for _, p in words), "safety_check" if group == "safe" else act, group == "doing"))
+        out.append(Lesson(kind, tuple(x for x, _ in words), tuple(p for _, p in words), {"safe": "safety_check", "what_like": "look_see"}.get(group, act), group == "doing"))
     return out

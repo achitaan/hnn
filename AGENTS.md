@@ -33,6 +33,7 @@ Every change **must** preserve these invariants:
 - `neurogenesis/brain/` — `connectome.py` (`NeuroGenesisBrain`, sensory modalities, developmental stages, sleep consolidation, `teach_concept`).
 - `neurogenesis/brain/exploration.py` — `Explorer`: notices unfamiliar objects by comparing two takes of a thing with remembered episodes, chooses what to sense next, and learns from that one experience.
 - `neurogenesis/brain/overhearing.py` — `Overhearer`: learns what words mean from talk that nobody explains, by averaging what is sensed around each word (see `benchmarks/overhearing_benchmark.py`). `NameFinder`: finds other people's names for things it knows (see `benchmarks/overheard_names_benchmark.py`).
+- `neurogenesis/world/verbs.py` — 76 everyday verbs with their sentences, what is seen of whom, and their forms, written by hand. `verb_world.py` — `VerbWorld`: several things happening at once and a sentence about one of them.
 - `neurogenesis/world/overheard_talk.py` — Real talk to children (AO-CHILDES, not in the repository) with made-up scenes around it.
 - `neurogenesis/brain/tool_use.py` — `ToolUser`: finds out by playing what each tool's dial tells, learns comparing words ("hotter"), and learns from being right or wrong when fetching a tool is worth it.
 - `neurogenesis/world/workbench.py`, `neurogenesis/training/tool_practice.py`, `neurogenesis/transformer/tool_benchmark.py` — Things to compare and tools to measure them with, growing up with them, and the benchmark. Same seeds as `fair_benchmark`.
@@ -70,6 +71,11 @@ Every change **must** preserve these invariants:
   - `conversation.py` — `Listener` (learned: what is wanted, which word does what) and `Conversation` (fixed rules: what to do about it).
   - `goals.py` — `GoalListener`: learns which part each word plays in a wish, and turns the sentence into a `Goal` for the `Actor`. `held_out_goals.py` — test wordings: DEV for tuning, FINAL only for reporting (used once so far; unchanged code measured again after a merge). Never copy either into the lessons.
   - `benchmark.py` — ten-turn conversations in unheard wordings. Same seeds as `fair_benchmark`.
+  - `benchmark.py` — ten-turn conversations in unheard wordings. Same seeds as `fair_benchmark`. `joined_brain` raises one brain with every language skill.
+  - `verb_learning.py` — `VerbLearner`: guesses what a new verb means from the sentence it sits in and what is seen meanwhile. `verb_benchmark.py` tests it on verbs of kinds it never heard.
+  - `events.py` — `EventListener`, part of `Conversation`: who did what to whom, in active and passive sentences and with unknown verbs. `events_benchmark.py` tests it in conversations; all wordings but FINAL are for tuning, and FINAL has been used once.
+  - `talk_days_benchmark.py` — eleven days of talk, with corrections ("in other words , ...") and nights (`Conversation.sleep`). TALK wordings are for tuning; `--final` says things in NIGHTS wordings and tests on FINAL ones too.
+  - `nights_benchmark.py` — sentences learned over many days (`Listener.spend_day`), with and without nights (`Listener.sleep`). The NIGHTS wordings are only for its `--final`.
 - `neurogenesis/language_test/` — The shared test of real language that every line of work on language takes (see its `README.md`): vocabulary, grammar (own pairs plus Zorro and BLiMP), understanding and speaking.
   - `items.py` — the practice items and how they are made. `data/final.lock` — the final items, scrambled; only `run --final` opens it, and each use is written to `results/language_test_final_uses.jsonl`. **Never print, save or tune on final items**, and never train on the wordings of `items.py`, on `data/`, or on Zorro or BLiMP.
   - `models.py` — what a model must be able to do, and the adapters for the brains (`pr12`, `pr14`). `baselines.py` — chance, a trigram model and a small transformer, which read child-directed speech (AO-CHILDES, fetched on first use) and `lessons.world_text`.
@@ -79,26 +85,22 @@ Every change **must** preserve these invariants:
   - `data/english_forms.tsv` — made by `collect.py` from UD English EWT and FrequencyWords (both CC BY-SA 4.0) and UniMorph (CC BY-SA 3.0).
   - `benchmark.py` — held-out and made-up words, and exceptions as the brain grows up. `talk_benchmark.py` — the same forms inside conversations.
   - `families.py` — finds out from plain speech which past belongs to which word. `families_benchmark.py` tunes on speech to younger children and reports on speech to older ones.
-  - `talk_days_benchmark.py` — eleven days of talk, with corrections ("in other words , ...") and nights (`Conversation.sleep`). TALK wordings are for tuning; `--final` says things in NIGHTS wordings and tests on FINAL ones too.
-  - `nights_benchmark.py` — sentences learned over many days (`Listener.spend_day`), with and without nights (`Listener.sleep`). The NIGHTS wordings are only for its `--final`.
-- `neurogenesis/language/` — Real words:
-  - `word_store.py` — `WordStore`, a separate spiking store of spellings and descriptions; `real_words()` lists 34,952 common words from `words.json.gz` (made by `build_words.py`).
-  - `meaning_benchmark.py` — does the brain understand words it was never taught, in conversation? Words are in `held_out_words.py`: DEV for tuning, FINAL only for reporting.
-  - `words_benchmark.py` — the store at 1,000 to 30,000 words. `speech_benchmark.py` — what a growing vocabulary costs the speech cortex.
 - `neurogenesis/speaking/` — Building sentences word by word (`gpt-speak`, and the replies of `gpt-talk`):
   - `meaning.py` — `Message`: what is meant, without words. `lessons.py` — what a grown-up says about it; `withheld` kinds of message are kept out to test for composition.
   - `speaker.py` — `Speaker`: a `Sorter` that chooses the next word, ending, thing or quality; learned by listening. `narrator.py` — `Narrator` (fixed rules: what is worth saying about what is sensed) and `learn_to_speak`.
   - `judge.py` — strict English grammar that reads sentences back, for scoring only. **Never use it in lessons or while speaking.**
   - `benchmark.py` — grammar, meaning and truth, in fresh scenes and in conversation. Same seeds as `fair_benchmark`.
-- `neurogenesis/world/` — Synthetic multi-sensory concept stimuli.
-- `neurogenesis/training/` — Developmental & GPT training pipelines.
-- `neurogenesis/server/` & `web/` — FastAPI server and interactive Brain / Spiking GPT Studio UI.
-- `tests/` — Pytest suite (`test_engine.py`, `test_brain.py`, `test_transformer.py`, `test_api.py`, `test_stress_benchmark.py`, `test_relational_and_multiturn.py`, `test_told_descriptions.py`, `test_combined_brain.py`, `test_conversation.py`, `test_language_test.py`).
-- `neurogenesis/language/` — Learning from real speech:
+- `neurogenesis/language/` — Real words and real speech:
+  - `word_store.py` — `WordStore`, a separate spiking store of spellings and descriptions; `real_words()` lists 34,952 common words from `words.json.gz` (made by `build_words.py`).
+  - `meaning_benchmark.py` — does the brain understand words it was never taught, in conversation? Words are in `held_out_words.py`: DEV for tuning, FINAL only for reporting.
+  - `words_benchmark.py` — the store at 1,000 to 30,000 words. `speech_benchmark.py` — what a growing vocabulary costs the speech cortex.
   - `childes.py` — downloads speech to children (AO-CHILDES, to listen to) and speech with linguists' tags (UD English-CHILDES, only for scoring) to `~/.cache/neurogenesis`. Neither may be committed.
   - `listening.py` — `gpt-talk` lets another process listen to the speech while the brain already talks. The process goes on when the conversation ends, and its result appears all at once.
   - `word_kinds.py` — `WordKinds`, a separate spiking circuit that finds kinds of words from the common words around them, and places new words. `Listener` uses it to hear a word no lesson had as the known word used most alike; `at_home` judges sentences.
-  - `benchmark.py` — agreement with the tags, new words, and k-means for comparison. Same seeds as `fair_benchmark`.
+  - `benchmark.py` — kinds of words: agreement with the tags, new words, and k-means for comparison. Same seeds as `fair_benchmark`.
+  - `expecting.py` — `Expecting`, a spiking circuit that expects what comes next and learns from how wrong it was, by a replay with spike-timing plasticity. `grammar.py` — `SentenceCircuit`: what has been said so far as cues, the next word or kind of word as what is expected; `wrongness` is how wrong a sentence sounds. `listener.py` raises one (`raise_listener`).
+  - `kinds.py` — sorts words into 48 kinds by their neighbours and endings, for `grammar.py`, which does worse with the kinds of `word_kinds.py`. `corpus.py` — the sentences heard for word order, without any that Zorro contains. `grammar_benchmark.py` — sentence pairs.
+  - `togetherness.py` — `Togetherness`: which words are said together more often than by chance (counted, not spiking), and `described_alike`, which asks the word store the same. `Conversation.judge` weighs these with word order and the usual places of kinds.
 - `neurogenesis/world/` — Synthetic multi-sensory concept stimuli.
 - `neurogenesis/training/` — Developmental & GPT training pipelines.
 - `neurogenesis/server/` & `web/` — FastAPI server and interactive Brain / Spiking GPT Studio UI.
@@ -111,6 +113,7 @@ Every change **must** preserve these invariants:
 - `neurogenesis/training/` — Developmental & GPT training pipelines.
 - `neurogenesis/server/` & `web/` — FastAPI server and interactive Brain / Spiking GPT Studio UI.
 - `tests/` — Pytest suite (`test_engine.py`, `test_brain.py`, `test_transformer.py`, `test_api.py`, `test_stress_benchmark.py`, `test_relational_and_multiturn.py`, `test_told_descriptions.py`, `test_combined_brain.py`, `test_conversation.py`, `test_acting.py`, `test_wishes.py`, `test_mind.py`).
+- `tests/` — Pytest suite (`test_engine.py`, `test_brain.py`, `test_transformer.py`, `test_api.py`, `test_stress_benchmark.py`, `test_relational_and_multiturn.py`, `test_told_descriptions.py`, `test_combined_brain.py`, `test_conversation.py`, `test_joined_language.py`, `test_language_test.py`, and one for each skill).
 - `checkpoints/` — Trained `.npz` weights and training history JSONs (committed on `main` only).
 - `results/` — Benchmark JSONs and PNG plots (committed on `main` only).
 - `OPTIMIZATION_LOG.md` & `HANDOFF.md` — Campaign progression ledger and resume notes.
@@ -162,9 +165,12 @@ python3 -m neurogenesis.conversation.benchmark               # raises brains fir
 python3 -m neurogenesis.word_forms.benchmark                 # about 1 min
 python3 -m neurogenesis.word_forms.families_benchmark        # downloads 21 MB of speech, about 1 min
 python3 -m neurogenesis.word_forms.talk_benchmark            # uses the brains of conversation.benchmark, about 2 min
+python3 -m neurogenesis.conversation.verb_benchmark          # new verbs; about 1 min on 4 cores
+python3 -m neurogenesis.conversation.events_benchmark        # who did what to whom; about 1 min
 python3 -m neurogenesis.conversation.nights_benchmark        # sentences over 33 days, with and without sleep; about 20 min on 4 cores
 python3 -m neurogenesis.conversation.benchmark --usage       # conversations with and without kinds of words
 python3 -m neurogenesis.language.benchmark                   # kinds of words, about 4 min on 4 cores
+python3 -m neurogenesis.language.grammar_benchmark           # word order, practice pairs; about 25 min per column on 4 cores
 python3 -m neurogenesis.language.words_benchmark             # real words; about 9 min on 4 cores
 python3 -m neurogenesis.language.meaning_benchmark           # new words in conversation; teaches 34,952 words first (10 min, kept in /tmp)
 python3 -m neurogenesis.language.speech_benchmark            # about 2 min
@@ -179,6 +185,7 @@ python3 -m neurogenesis.transformer.tool_talk_benchmark      # about 20 min on 4
 python3 -m neurogenesis.benchmarks.scaling_benchmark          # 24 to 300 objects; about 6 min on 4 cores
 python3 -m neurogenesis.mind.benchmark --dir /tmp/brains     # one brain with all skills; the first time it raises brains and teaches them, about 12 min per 4 seeds
 python3 -m neurogenesis.transformer.whole_brain_benchmark    # one brain, every skill; about 25 min on 4 cores
+python3 -m neurogenesis.language_test.run joined             # every language skill in one brain; raises it first (25 min per brain, kept in /tmp)
 python3 -m neurogenesis.language_test.run pr14               # the shared language test, practice items; --final only to report a finished change
 ```
 
@@ -249,6 +256,10 @@ As of Wave 2 (`main` commit `591e962`):
 - **Shared language test (`results/language_test_final_word_forms.json`, test in PR 23)**: `69.9` overall against `69.6` for PR 14's brain, no real difference.
 - **The word list** (`collect.py`) takes treebank pairs too, since UniMorph lacks common words such as "found", "ran" and "children". CHILDES may not be republished here, so its text is downloaded when needed.
 - **Vocabulary without a limit**: `NeuroGenesisBrain.grow_vocabulary` and `SpikingCorticalTransformer.grow` add word neurons when all are taken. `EventDrivenSpikingNetwork.inherit` keeps every older neuron, synapse and delay, so old answers are identical. Networks are rebuilt in the same steps on loading (`growths`), since new random synapses depend on the sizes. After 40 new names the brain says all 40 (invented objects, all senses) and still picks the right old object `97.1%` of the time (before: `97.8%`).
+- **New verbs from their sentences (8 final seeds, one run with this verb table, `results/verbs_final.json`)**: verbs of 12 kinds unknown to the brain, said while three or four things go on. After one hearing it finds the verb again among four new happenings `71.6%` of the time (chance 25%), against `60.1%` when only the names in the sentence are used, `43.9%` with only the verb and `96.4%` when shown the right happening alone. After 10 hearings `98.9%`, `96.3%`, `92.8%`: the sentence makes learning faster more than better. Which side of a gift is meant, giving or getting: `86.9%`, slipping to `75.9%` after 10 hearings. The sentence without seeing anything is worth almost nothing (`28.6%`). An earlier run with a table made from VerbNet gave the same picture (`76.3%`, `63.5%`, `50.8%`). The link between sentence and meaning is now written by hand, so this shows that the brain can use such a link, not how strong it is in English. In the lessons the verb is pointed out; how nouns are found by their place around it is fixed by hand.
+- **Who did what to whom (8 final seeds, `results/events_final.json`)**: "the coin is gorped by the bell . what did the gorping ?" in conversation. In wordings that no lesson uses `96.9±4.1%` right, PR 14's brain `28.4%`, a rule that the first one named did it `50%`. Two events in a row `96.6%`. Ordinary questions get the same answers as before, and so do whole practice conversations of `conversation.benchmark`.
+- **How it got there**: earlier versions got `54.6%`, `67.7%` and `96.3%`, each on another FINAL set that was then used for tuning (SECOND to FOURTH; the first version of this circuit gets `83.4%` on the present set, so sets differ in difficulty). What helped: more lesson wordings (175 forms); a verb that was just told keeps a question from passing for small talk (`51.7%` to `96.3%` on FOURTH); and telling doer from done-to by the words right around the verb, which is also practised on sentences that are no questions (`EventListener.voice`). Before that, brains differed because all cues of a question voted together, so one unfamiliar word turned every answer to a wording around. More example questions alone only moved the mistakes. FINAL has been used: tune further only with a new set.
+- **"Usual" needs the right comparison**: in clear lessons the one named first nearly always acts, so compared with other sentences that says nothing. Compared with anybody who takes part it does; that raised choosing the side from `56%` to `81%` and the first choice from `57%` to `75%` (dev seeds).
 - **Kinds of words from real speech (8 final seeds, `results/word_kinds_final.json`, `results/word_kinds_conversation_final.json`)**: after 4.3 million words said to children, without labels, `87.0%` of the words in speech from four other families are in a kind that agrees with the linguists' tags on thing, action, quality or other (`76.4%` averaged over the four). k-means on the same remembered uses gets `85.7%`, one answer for everything `64.4%`, one tag per word at best `90.9%`. Words left out of what was heard are placed right `57.6%` of the time after 1 use, `68.5%` after 3, `78.1%` after 10; always saying "thing" gets `63.4%`, so one use is not enough. In conversations in wordings full of words no lesson had (FRESH), hearing such a word as the known one used most alike raises turns right from `90.2%` to `91.8%` and flawless conversations from `39.2%` to `47.1%`. A first version, without the limits `ALIKE` and `HEARD`, reached `92.7%` and `52.1%` there but heard "all" as "mine" and new names as little words, which lowered the shared language test (`70.1%` to `69.4%`); now nothing there falls. In wordings with few unknown words it changes nothing (practice, 4 seeds). Giving the lessons themselves the kinds of the words as extra cues did not help (3 tuning seeds, tried with an earlier version of the kinds). FRESH has been used three times: tune further only with a new set.
 - **Stand-ins that lead nowhere**: one of those 8 brains got worse (`-2.3` points), mostly because it heard "only" as "just", took "touch only what is red" for an explanation and answered `i do not understand .`. Now such a sentence is taken once more with the unfamiliar words as unknown (`Conversation._respond`). In EVERYDAY, written after that change (one run, 8 final seeds, `results/word_kinds_conversation_everyday.json`): turns right `82.0%` to `84.9%`, better in all 8 brains, flawless conversations `15.8%` to `21.0%`; "which one" `71.9%` to `81.9%`, the same question about another thing no better (`46.1%`, `45.5%`). EVERYDAY has been used once.
 - **Telling sentences from scrambled ones (shared language test, 8 final seeds)**: `WordKinds.at_home` asks how much sooner each word's own kind fires in its place than the usual kind does. Grammar `50%` to `66.0%`, overall `70.1%` to `74.5%`. It sees only direct neighbours: agreement across a phrase, reflexives and islands stay near or below chance.
