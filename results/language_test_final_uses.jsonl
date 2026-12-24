@@ -1,0 +1,1 @@
+{"when": "2026-12-24T12:20:02Z", "model": "book_reader", "commit": "0efa7df", "uncommitted_changes": true, "lock": "d9a4f790384e", "overall": 0.2069, "sections": {"vocabulary": 0.2425, "grammar": 0.5851, "understanding": 0.0, "speaking": 0.0}, "note": "finished: spiking reader of three children's books, sentence pairs only"}
