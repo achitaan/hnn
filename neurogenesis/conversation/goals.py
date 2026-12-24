@@ -75,9 +75,9 @@ LESSONS: Dict[str, Tuple[str, ...]] = {
         "is there something {q} to {v} that has nothing {x} about it ?", "{v} something {q} but avoid the {x} ones .",
         "{v} something that is {q} and that nobody would call {x} .", "let me {v} something {q} , {x} is the last thing i want .",
         "{v} something {q} , anything but {x} .", "anything can be {x} , but not what i {v} , that must be {q} .",
-        "{v} something {q} and stay away from {x} things .", "i asked to {v} something {q} , why do you give me something {x} ?",
+        "{v} something {q} and stay away from {x} things .", "i asked to {v} something {q} , and you give me something {x} .",
         "nobody wants a {x} one , {v} a {q} one .", "{v} something {q} that does not feel {x} at all .",
-        "how about we {v} something {q} , and nothing {x} this time ?", "{x} ones are not for me , i {v} {q} ones .",
+        "shall we {v} something {q} , and nothing {x} this time ?", "{x} ones are not for me , i {v} {q} ones .",
         "i had enough {x} things , now {v} something {q} .", "{v} a {q} one . if you only find {x} ones , do not bring any .",
         "take away the {x} things , i want to {v} a {q} one .", "the {x} one is no good , {v} the {q} one .",
         "{v} something {q} , but watch out that it is not {x} .", "there are {x} things and {q} things , i only {v} the {q} ones .",
@@ -88,7 +88,7 @@ LESSONS: Dict[str, Tuple[str, ...]] = {
         "i want to {v} something {q} , and i want it {r} .", "{v} a {q} one , the {r} one .", "i like {q} things , and {v} them when they are {r} .",
         "can you {v} something {q} that is really {r} ?", "something {q} , yes , and it must be {r} , that is what i want to {v} .",
         "if it is {q} and if it is {r} , {v} it .", "{v} a {r} thing , one that feels {q} .", "please {v} something {q} , and of course {r} .",
-        "make it {q} , make it {r} , and let me {v} it .", "out of all {q} things i want to {v} a {r} one .", "{v} something {q} with something {r} about it .",
+        "let it be {q} , let it be {r} , and let me {v} it .", "out of all {q} things i want to {v} a {r} one .", "{v} something {q} with something {r} about it .",
         "{v} something {q} and at the same time {r} .", "i need something {q} to {v} , and please let it be {r} .",
         "she wants to {v} something {q} , he wants it {r} , so find one for both .", "{v} a {q} thing if you can , best of all a {r} one .",
         "something {q} is good , something {r} is good , {v} one that is both .", "the {q} ones are nice to {v} when they feel {r} .",
@@ -99,10 +99,10 @@ LESSONS: Dict[str, Tuple[str, ...]] = {
     ),
     # Little words that often go with something unwanted, where nothing is
     "harmless": (
-        "why do we not {v} something {q} ?", "i never {v} something {q} , let us do it now .", "nothing is better than to {v} something {q} .",
+        "should we not {v} something {q} ?", "i never {v} something {q} , let us do it now .", "nothing is better than to {v} something {q} .",
         "can we not {v} something {q} ?", "i can not find something {q} to {v} .", "no , i want to {v} something {q} .",
         "do not stop , {v} something {q} .", "you did not {v} something {q} yet .", "i do not have a {q} thing to {v} .",
-        "is it not nice to {v} something {q} ?", "without you i can not {v} something {q} .", "i do not know why , but i want to {v} something {q} .",
+        "is it not nice to {v} something {q} ?", "without you i can not {v} something {q} .", "i do not know about you , but i want to {v} something {q} .",
     ),
     "named": (
         "{v} the {n} .", "i want to {v} the {n} .", "find the {n} and {v} it .", "can you {v} a {n} ?", "now {v} the {n} .",

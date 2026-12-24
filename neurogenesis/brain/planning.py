@@ -61,7 +61,7 @@ class Plan:
 class Planner:
     TIMES = 16           # how often each plan is lived through
     WOBBLE = 0.10        # how much a feeling differs from one time to the next
-    HOPELESS = 0.05      # plans trusted no more than this are not worth following
+    HOPELESS = 0.15      # with no plan trusted more than this, it is better to say that there is no way
 
     def __init__(self, outcomes: Foresees, steps: Sequence[Step], seed: int = 0, times: int = TIMES) -> None:
         self.outcomes, self.steps, self.seed, self.times = outcomes, tuple(steps), seed, times

@@ -2,17 +2,18 @@
 Planning benchmark: does the first plan work, and does the brain say so when there is none?
 
 The brain has played with 12 of the 24 everyday things and makes plans for the others (see
-`reasoning_benchmark`), in four lives with other things played with each time. Three ways to plan, with
+`reasoning_benchmark`), in four lives with other things played with each time. Two ways to plan, with
 the same knowledge of what events do:
 
   one forecast   the shortest plan that a single forecast says will work (the way until now)
-  ranked once    every plan is ranked, also by a single forecast
   many times     `brain.planning`: every plan is lived through 16 times, a little differently each time
 
   asked   "how do i make the pillow hard ?" about a thing it imagines; how_2 needs two events; "why"
   felt    the plan for a real thing that it feels, carried out without feeling in between: goals that need
           one event or two, and "no way", the share of unreachable goals for which it says it knows none
+  trust   how many of the plans of `felt` work, by how much the brain trusts them
   trying  two-step goals reached when it feels the thing after each event, learns and plans again
+  later   what it then foresees for things, "i heat the bread . is it dry ?", having learned while trying
 
 Seeds follow `fair_benchmark`. Raised brains are kept in --brains-dir and used again.
 
@@ -62,12 +63,8 @@ class OneForecast(Planner):
         return []
 
 
-class RankedOnce(Planner):
-    def __init__(self, outcomes: Any, steps: Any, seed: int = 0) -> None:
-        super().__init__(outcomes, steps, seed, times=1)
-
-
-WAYS = {"one forecast": OneForecast, "ranked once": RankedOnce, "many times": Planner}
+WAYS = {"one forecast": OneForecast, "many times": Planner}
+TRUST = (0.0, 0.5, 0.9, 1.01)
 
 
 def goals_for(concepts: List[str]) -> Dict[str, List[Tuple[str, str]]]:
@@ -89,6 +86,7 @@ def live(model: Any, seed: int) -> Dict[str, Any]:
     play_with_things(model, seed)
     others = [c for c in CORE_CONCEPTS if c not in things_played_with(seed)]
     questions = [q for q in build_questions(others, seed) if q.kind in ("how_1", "how_2", "why")]
+    foresight = [q for q in build_questions(others, seed, per_kind=80) if q.kind in ("if_1", "if_2")]
     goals, learned = goals_for(others), model.consequences
     seen: Dict[Tuple[bytes, str], State] = {}
     calm = copy.deepcopy(learned)      # the same forecasts, remembered, since nothing is learned while asking
@@ -106,6 +104,7 @@ def live(model: Any, seed: int) -> Dict[str, Any]:
             model.consequences = calm
             out[f"{name}, asked"] = ask(model, questions)
             felt = out[f"{name}, felt"] = {}
+            trusted: List[Tuple[float, bool]] = []
             for kind, wanted in goals.items():
                 marks = []
                 for concept, quality in wanted:
@@ -113,17 +112,23 @@ def live(model: Any, seed: int) -> Dict[str, Any]:
                     plans = plans_for(calm, thing.fresh(), lambda s: certainty(profile_of(model, s), quality))
                     for event in plans[0].names if plans else ():
                         thing.do(event)
-                    marks.append(not plans if kind == "no way" else has(thing.state, quality) is True)
+                    works = has(thing.state, quality) is True
+                    marks.append(not plans if kind == "no way" else works)
+                    if plans:
+                        trusted.append((plans[0].trust, works))
                 if marks:
                     felt[kind] = float(np.mean(marks))
-            if name == "ranked once":
-                continue
+            if way is Planner:
+                out[f"{name}, trust"] = {
+                    f"{a:.1f} to {min(b, 1.0):.1f}": float(np.mean(some)) for a, b in zip(TRUST, TRUST[1:])
+                    if (some := [works for trust, works in trusted if a <= trust < b])}
             model.consequences, took = copy.deepcopy(learned), []
             for i, (concept, quality) in enumerate(goals["two events"]):
                 thing = RealThing(concept, seed * 1000 + i)
                 res = try_until(model, thing, quality, BUDGET, seed=seed * 1000 + i)
                 took.append(res.tried if res.reached and has(thing.state, quality) else BUDGET + 1)
             out[f"{name}, trying"] = {f"within_{n}": float(np.mean([t <= n for t in took])) for n in WITHIN}
+            out[f"{name}, later"] = ask(model, foresight)
     finally:
         reasoning.Planner, model.consequences = Planner, learned
     return out
@@ -153,7 +158,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                                              for m in {m: 0 for x in own for m in x[part]}} for part in own[0]}})
     summary = summarize(rows)
     gains = {}
-    for part in ("asked", "felt", "trying"):
+    for part in ("asked", "felt", "trying", "later"):
         for m in summary[f"many times, {part}"]:
             new, old = ([r[f"{way}, {part}"][m] for r in rows] for way in ("many times", "one forecast"))
             gains[f"{part} {m}"] = paired(new, old)._asdict()

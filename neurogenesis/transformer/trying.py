@@ -80,8 +80,8 @@ def try_until(
         if len(out.events) == GIVE_UP:
             state, out.events = thing.fresh(), []
         here = [e for s, e in done if _apart(s, state) < SAME_THING]
-        # The most trusted plan whose first event has not failed here twice already
-        plan = next((p for p in plans_for(mind, state, fit) if here.count(p.names[0]) < 2), None)
+        # The most trusted plan whose first event has not failed here twice already. Trying costs little, so faint hope is enough
+        plan = next((p for p in plans_for(mind, state, fit, hopeless=0.0) if here.count(p.names[0]) < 2), None)
         if plan is not None:
             event = plan.names[0]
         else:

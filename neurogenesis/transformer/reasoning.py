@@ -125,11 +125,12 @@ def certainty(profile: np.ndarray, quality: str) -> float:
     return float(profile[_IDX[quality]] - (profile[_IDX[other]] if other else 0.5))
 
 
-def plans_for(known: Consequences, state: State, fit: Callable[[State], float], max_steps: int = MAX_PLAN) -> List[Plan]:
-    """Ways to make a thing that feels like `state` fit, the most trusted first."""
+def plans_for(known: Consequences, state: State, fit: Callable[[State], float], max_steps: int = MAX_PLAN,
+              hopeless: float = Planner.HOPELESS) -> List[Plan]:
+    """Ways to make a thing that feels like `state` fit, the most trusted first, without those trusted no more than `hopeless`."""
     events = Events(known)
     planner = Planner(events, events.steps, known.seed)
-    return [p for p in planner.rank(Moment(join(state)), lambda m: fit(split(m.felt)), max_steps) if p.trust > Planner.HOPELESS]
+    return [p for p in planner.rank(Moment(join(state)), lambda m: fit(split(m.felt)), max_steps) if p.trust > hopeless]
 
 
 def _clauses(prompt: str) -> List[List[str]]:
