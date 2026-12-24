@@ -27,7 +27,7 @@ from neurogenesis.language_test.items import DATA, Item, from_json, to_json
 
 LOCK = DATA / "final.lock"
 LEDGER = Path("results") / "language_test_final_uses.jsonl"
-SHA256 = "d9a4f790384e51689d7bc97acca782f915d0d8f069d53fe0b58c49ddb40c1368"
+SHA256 = "9a7cdd9551539bc524fab4c463a8a40e383b7b2ef69be69900501482951f06be"
 _MAGIC = b"hnn-language-test-final-1\n"
 
 

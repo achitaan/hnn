@@ -314,6 +314,16 @@ def _choice(rng, section, topic, frame, scene, answer, options, **slots) -> Choi
 
 
 _VOCABULARY_TOPICS = ("word_meaning", "new_word")
+# Qualities that some things clearly have and others clearly lack, so that yes and no can be right equally often
+_ASKABLE = tuple(q for q in w.QUALITIES if any(w.is_clearly(t, q) for t in w.THINGS) and any(w.is_clearly_not(t, q) for t in w.THINGS))
+
+
+def _both(thing: str, others: Sequence[str]) -> List[Tuple[str, str]]:
+    """Pairs of qualities that the thing has, of which each of the two others has just one, a different one each."""
+    mine = w.true_qualities(thing)
+    return [(a, b) for a in mine for b in mine if a != b and any(
+        w.is_clearly(x, a) and w.is_clearly_not(x, b) and w.is_clearly(y, b) and w.is_clearly_not(y, a)
+        for x, y in (others, others[::-1]))]
 
 
 def scene_questions(n: int, seed: int, frames: Mapping[str, Sequence[str]] = DEV_CHOICE_FRAMES, distinct: bool = True) -> List[Choice]:
@@ -337,16 +347,15 @@ def scene_questions(n: int, seed: int, frames: Mapping[str, Sequence[str]] = DEV
             t = _pick(rng, scene)
             fits = w.singles_out(scene[1 - scene.index(t)], scene)
             return ask(scene, t, scene, q=_pick(rng, fits)) if fits else None
-        if topic == "two_qualities":    # each of the others has one of the two, so both words matter
+        if topic == "two_qualities":
+            # Each of the others has one of the two, so both words matter; and each thing in the
+            # scene could have been the one, so that no thing is the answer more often than another
             scene = _scene(rng, 3)
-            t, others = scene[0], scene[1:]
-            fits = [(a, b) for a in w.true_qualities(t) for b in w.true_qualities(t) if a != b
-                    and w.is_clearly(others[0], a) and w.is_clearly_not(others[0], b)
-                    and w.is_clearly(others[1], b) and w.is_clearly_not(others[1], a)]
-            if not fits:
+            fits = {t: _both(t, [o for o in scene if o != t]) for t in scene}
+            if not all(fits.values()):
                 return None
-            a, b = _pick(rng, fits)
-            scene = tuple(str(x) for x in rng.permutation(scene))
+            t = _pick(rng, scene)
+            a, b = _pick(rng, fits[t])
             return ask(scene, t, scene, q=a, q2=b)
         if topic == "either_or":        # the word asked about is right as often as wrong, whichever word it is
             right, wrong = _pick(rng, sorted(w.OPPOSITE.items()))
@@ -357,11 +366,8 @@ def scene_questions(n: int, seed: int, frames: Mapping[str, Sequence[str]] = DEV
             t = _pick(rng, fits)
             return ask((t,), right, (a, b), n=t, q=a, q2=b)
         if topic in ("yes_no", "pronoun", "negated_question"):
-            q, truth = _pick(rng, w.QUALITIES), bool(rng.random() < 0.5)
-            fits = [t for t in w.THINGS if (w.is_clearly if truth else w.is_clearly_not)(t, q)]
-            if not fits:
-                return None
-            t = _pick(rng, fits)
+            q, truth = _pick(rng, _ASKABLE), bool(rng.random() < 0.5)
+            t = _pick(rng, [t for t in w.THINGS if (w.is_clearly if truth else w.is_clearly_not)(t, q)])
             scene = [t, _pick(rng, [o for o in w.THINGS if o != t])]
             rng.shuffle(scene)
             says_yes = truth != (topic == "negated_question")
@@ -433,11 +439,8 @@ def speaking_prompts(n: int, seed: int, frames: Mapping[str, Sequence[str]] = DE
                     continue
                 slots["s"] = q
             elif topic == "confirm":      # yes as often as no, whichever quality is asked about
-                q, truth = _pick(rng, w.QUALITIES), bool(rng.random() < 0.5)
-                fits = [x for x in w.THINGS if (w.is_clearly if truth else w.is_clearly_not)(x, q)]
-                if not fits:
-                    continue
-                t = _pick(rng, fits)
+                q, truth = _pick(rng, _ASKABLE), bool(rng.random() < 0.5)
+                t = _pick(rng, [x for x in w.THINGS if (w.is_clearly if truth else w.is_clearly_not)(x, q)])
                 scene = tuple(str(x) for x in rng.permutation([t, _pick(rng, [o for o in w.THINGS if o != t])]))
                 slots.update(n=t, q=q)
             elif topic == "name":
