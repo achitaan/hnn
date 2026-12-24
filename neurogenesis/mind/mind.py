@@ -60,12 +60,15 @@ class Switchboard:
     LR = (0.10, 0.01)
     VIEW = 4              # cells that only tell whether what is spoken of is there
     TELLING = 5.0         # a word is telling if it is heard so many times more often than in talk
+    DECISIVE = 100.0      # and so many times more often, that it can hardly be talk ("make", "why") ...
+    OFTEN = 0.15          # ... if it is also in this share of the lessons on some skill, so not by chance
     ELSEWHERE = 0.2       # share of questions that is about things not in view
 
     def __init__(self, ear: Listener, seed: int = 0, events: Sequence[str] = (), comparing: Sequence[str] = ()):
         self.ear, self.seed = ear, seed
         self.events, self.comparing = set(events), set(comparing)
         self.telling: Dict[str, List[str]] = {}
+        self.decisive: List[str] = []
         self.calls = Sorter(CALLS, seed + 9, n_cues=2048, use_cpp=ear.model.backend == "cpp")
 
     def _cues(self, words: Sequence[str], in_view: bool, sorts: Optional[Sequence[Optional[str]]] = None) -> List[Tuple[str, ...]]:
@@ -79,7 +82,7 @@ class Switchboard:
         view = "in view" if in_view else "not in view"
         return [*self.ear._sentence_cues(shape, shape), *((view, w) for w in shape), *((view, str(i)) for i in range(self.VIEW))]
 
-    def learn(self, goals: Sequence[Goal], n: int = 600, told: Sequence[Sequence[str]] = ()) -> None:
+    def learn(self, goals: Sequence[Goal], n: int = 1000, told: Sequence[Sequence[str]] = ()) -> None:
         """`told`: sentences about who did what to whom, which are talk as well."""
         ear, rng = self.ear, np.random.default_rng(self.seed + 200_000)
         slots = {"n": CORE_CONCEPTS, "q": ATTRIBUTE_WORDS, "e": sorted(self.events), "c": sorted(self.comparing)}
@@ -118,10 +121,17 @@ class Switchboard:
         self.telling = {
             call: sorted(w for w, k in often[call].items() if k * total[TALK] > self.TELLING * often[TALK][w] * total[call])
             for call in (HOW, WHY, MAKE)}
+        self.decisive = sorted({
+            w for call, telling in self.telling.items() for w in telling
+            if often[call][w] >= self.OFTEN * total[call] and often[call][w] * total[TALK] > self.DECISIVE * often[TALK][w] * total[call]})
 
     def may_call_for(self, words: Sequence[str]) -> Set[str]:
         """The skills for which it hears a telling word."""
         return {call for call, telling in self.telling.items() if set(words) & set(telling)}
+
+    def is_no_talk(self, words: Sequence[str]) -> bool:
+        """Whether a word in it is hardly ever heard in plain talk."""
+        return bool(set(words) & set(self.decisive))
 
     @staticmethod
     def _new_thing(lesson: Lesson) -> bool:
@@ -332,6 +342,8 @@ class Mind(Conversation):
             possible.add(WISH)
         if self.model.consequences is not None:
             possible |= self.switch.may_call_for(words)
+            if self.switch.is_no_talk(words):
+                possible.discard(TALK)      # if the skill can not do anything with it, it is talk after all
             if any(w in self.model.consequences.events for w in words):
                 possible.add(HAPPEN)
         if self._comparable() is not None and any(w in self.switch.comparing for w in words):
@@ -620,7 +632,8 @@ class Mind(Conversation):
         arrays: Dict[str, np.ndarray] = {}
         if self.switch is not None:
             meta["switch"] = {"seed": self.switch.seed, "events": sorted(self.switch.events),
-                              "comparing": sorted(self.switch.comparing), "telling": self.switch.telling, "calls": self.switch.calls.state()}
+                              "comparing": sorted(self.switch.comparing), "telling": self.switch.telling, "decisive": self.switch.decisive,
+                              "calls": self.switch.calls.state()}
             arrays["switch"] = self.switch.calls.net.syn_weight
         if self.wishes is not None:
             meta["wishes"] = {"verbs": sorted(self.wishes.verbs), "little": sorted(self.wishes.little), "plays": self.wishes.plays.state(),
@@ -647,7 +660,7 @@ class Mind(Conversation):
         if "switch" in meta:
             m = meta["switch"]
             switch = Switchboard(ear, m["seed"], m["events"], m["comparing"])
-            switch.telling = m["telling"]
+            switch.telling, switch.decisive = m["telling"], m.get("decisive", [])
             switch.calls.restore(m["calls"], data["switch"])
         if "wishes" in meta:
             m = meta["wishes"]
