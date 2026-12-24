@@ -24,8 +24,9 @@ import copy
 import json
 import os
 from concurrent.futures import ProcessPoolExecutor
+from dataclasses import replace
 from pathlib import Path
-from typing import Any, Callable, Dict, List, Optional, Sequence
+from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 
@@ -34,7 +35,7 @@ from neurogenesis.conversation.conversation import learn_to_converse
 from neurogenesis.family.benchmark import examine
 from neurogenesis.family.english import Happening, Home, Mention, past, plural, say_it, spell
 from neurogenesis.family.parent import _variation
-from neurogenesis.family.talk import Talk, raise_speaker
+from neurogenesis.family.talk import _SENSING, Talk, raise_speaker
 from neurogenesis.transformer.fair_benchmark import DEV_SEEDS, FINAL_SEEDS
 
 PEOPLE = ("uncorrected", "told again", "corrected")
@@ -46,19 +47,25 @@ def happenings(seed: int, n: int) -> List[Happening]:
     home, out = Home(seed + 70_000), []
     while len(out) < n:
         h = home.happens(often=False)
-        if h.does and h.form in ("say", "deny"):
+        if h.does and h.does not in _SENSING and h.form in ("say", "deny"):      # sensing is for the conversation: "i taste the apple ."
             out.append(h)
     return out
 
 
-def special_forms(h: Happening) -> List[Happening]:
-    """Another sentence for each special form in this one."""
-    out = []
+def special_forms(h: Happening, rng: np.random.Generator, n: int = 4) -> List[Tuple[str, Happening]]:
+    """Each special form in this one, with other sentences it belongs in, half of them with a noun before the verb and half after it."""
+    home, out = Home(int(rng.integers(1 << 30)) + 80_000), []
     if h.when == "past" and h.form == "say" and past(h.does) != spell(h.does, "-ed"):
-        out.append(Happening(Mention("they"), h.does, h.what, when="past"))
+        out += [(past(h.does), Happening(who, h.does, h.what, when="past")) for who in rng.permutation([Mention(p) for p in ("she", "they", "we", "it")] + [
+            Mention("woman"), Mention("child", known=False)])[:n]]
     for m in (h.who, h.what):
         if m is not None and m.many and plural(m.noun) != spell(m.noun, "-s"):
-            out.append(Happening(Mention("we"), "see" if m.noun != "tooth" else "wash", Mention(m.noun, many=True), when="later"))
+            several = Mention(m.noun, many=True)
+            for i in range(n):
+                other = home.happens(often=False)
+                while other.does is None or other.what is None or m.noun in (other.who.noun, other.what.noun):
+                    other = home.happens(often=False)
+                out.append((plural(m.noun), replace(other, form="say", **{"who" if i % 2 else "what": several})))
     return out
 
 
@@ -85,10 +92,14 @@ def tell(talk: Talk, things: Sequence[Happening], person: str) -> Dict[str, Any]
         if person == "told again":
             talk.speaker.hear(say_it(h, "parent"), h, "parent")
         elif person == "corrected":
-            after.append(talk.say("no , " + " ".join(say_it(h, "parent"))).text.endswith(right))
+            said = talk.say("no , " + " ".join(say_it(h, "parent"))).text
+            if talk.puzzle is not None:
+                said = talk.say(_meaning(talk.puzzle[0], h)).text
+            after.append(said.endswith(right))
     half = len(things) // 2
     again = {id(h): tuple(talk.speaker.say(h)) == say_it(h, "brain") for h in things}
-    forms = [f for h in wrong for f in special_forms(h)]
+    rng = np.random.default_rng(len(things))
+    forms = [(w, f) for h in wrong for w, f in special_forms(h, rng)]
     out = {
         "understood what it was told": float(np.mean(understood)),
         "right at once, first half": float(np.mean(first[:half])), "right at once, second half": float(np.mean(first[half:])),
@@ -99,7 +110,8 @@ def tell(talk: Talk, things: Sequence[Happening], person: str) -> Dict[str, Any]
         out["right straight after a correction"] = float(np.mean(after))
     if forms:
         out["their special forms in new sentences"] = float(np.mean(
-            [(past(f.does) if f.when == "past" else plural(f.what.noun)) in talk.speaker.say(f) for f in forms]))
+            [w in talk.speaker.say(f) for w, f in forms]))
+        out["those new sentences without any mistake"] = float(np.mean([tuple(talk.speaker.say(f)) == say_it(f, "brain") for _, f in forms]))
     return out
 
 

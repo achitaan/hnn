@@ -119,3 +119,15 @@ def test_in_other_words_corrects_what_it_said_last(talk):
         talk.speaker.hear(("the", "dog", "finded", "a", "coin", "."), fact, "brain")
     assert talk.say("the dog found a coin .").text.endswith("finded a coin .")
     assert talk.say("in other words , the dog found a coin .").text == "the dog found a coin ."
+
+
+def test_it_asks_when_the_person_insists_and_then_uses_the_word_elsewhere(talk):
+    talk.speaker.stands_for.pop("threw", None)
+    talk.speaker.times.pop("threw", None)
+    talk.say("i see a flower .")
+    talk.say("they threw the flower .")
+    if talk.puzzle is None:         # it took the flower to be gone
+        assert talk.say("no , they threw the flower .").text == "what does threw mean ?"
+    talk.say("it means throw .")
+    others = [talk.speaker.say(Happening(Mention(who), "throw", Mention("rock"), when="past")) for who in ("she", "it", "we", "brain", "dog")]
+    assert sum("threw" in words for words in others) >= 3

@@ -22,6 +22,8 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import List, Optional, Sequence, Tuple
 
+import numpy as np
+
 from neurogenesis.conversation.conversation import AGAIN, LOST, Conversation, Reply
 from neurogenesis.conversation.events import EVENT as DONE_BY_THINGS
 from neurogenesis.conversation.events import OTHER
@@ -29,7 +31,7 @@ from neurogenesis.conversation.lessons import ADD, REMOVE, TELL
 from neurogenesis.family.english import ENDINGS, NOUNS, PLACES, QUALITIES, VERBS, WHEN, Happening, Mention, spell
 from neurogenesis.family.judge import _known, make_sense, words_of
 from neurogenesis.family.parent import Child
-from neurogenesis.family.speaker import CONTENT, STOPS, Speaker, waiting
+from neurogenesis.family.speaker import CONTENT, DOES, STOPS, WHAT, WHO, Speaker, waiting
 
 EVENT, UNKNOWN = "event", "i do not know ."
 _OPENERS = (("no",), ("yes",), ("okay",), ("oh",), ("well",), ("you", "mean"), ("i", "mean"), ("you", "say"), ("we", "say"), ("say",), AGAIN, (",",), (":",))
@@ -47,11 +49,13 @@ class _Said:
 
 class Talk:
     PRACTICE = 8        # times it goes over a correction at most, until it says it right
+    IMAGINED = 6        # sentences of its own in which it then tries the word that was corrected
 
     def __init__(self, conversation: Conversation, speaker: Speaker):
         self.conversation, self.speaker = conversation, speaker
         self.told: List[Happening] = []
         self.last: Optional[_Said] = None
+        self.rng = np.random.default_rng(speaker.seed)      # for what it imagines
         self.puzzle: Optional[Tuple[str, Tuple[str, ...]]] = None    # a form of a word it asked about, and where it was
 
     # -- One utterance -----------------------------------------------------------------
@@ -92,7 +96,7 @@ class Talk:
             words = ("he", *words[1:-1], ".")
         h = self._understand(words)
         if h is None:
-            return self._ask(words) if not asks_who else None
+            return self._ask(words, insists=denied) if not asks_who else None
         if asks_who or h.form in ("ask", "ask_what"):
             answer = self._answer(h, who=asks_who)
             # Nothing remembered about something in view: "what is the pillow like ?"
@@ -215,7 +219,7 @@ class Talk:
     def _learn(self, words: Tuple[str, ...]) -> str:
         """Go over a correction until it comes out like that. Said about "i" or "you", it is turned around first."""
         assert self.last is not None
-        about = self.last.about
+        about, wrong = self.last.about, self.last.words
         mine = {"brain": "i", "parent": "you"}.get(about.who.noun)
         if mine is not None and mine not in words:
             words = tuple(_TURNED.get(w, w) for w in words)
@@ -223,16 +227,58 @@ class Talk:
             self.speaker.hear(words, about, "brain")
             if tuple(self.speaker.say(about)) == words:
                 break
+        for slot, form in self._forms_in(words, about):
+            if form not in wrong:
+                self._mull_over(slot, form, about)
         return self._tell(about)
 
+    def _forms_in(self, words: Sequence[str], about: Happening) -> List[Tuple[str, str]]:
+        """How a sentence says the past of its verb and several of its nouns."""
+        mind, pieces = waiting(about), [p for p, _ in self.speaker.split(words, about)]
+        new = [p for p in pieces if p not in CONTENT and p not in ENDINGS and self.speaker.times.get(p, 0) <= self.PRACTICE and self._word_for(p) in (None, *mind.values())]
+        out = []
+        for slot, changes in ((DOES, about.when == "past" and about.form == "say"), (WHO, about.who.many), (WHAT, about.what is not None and about.what.many)):
+            if slot in mind and changes:
+                forms = self._said_as(words, mind[slot]) or (new if slot not in pieces and len(new) == 1 else [])
+                out += [(slot, forms[0])] if len(forms) == 1 else []
+        return out
+
+    def _said_as(self, words: Sequence[str], word: str) -> List[str]:
+        return [w for w in words if w == word or self.speaker.stands_for.get(w) == word or any(w == spell(word, e) for e in ENDINGS)]
+
+    def _mull_over(self, slot: str, form: str, about: Happening) -> None:
+        """Say the same word in sentences it makes up, and where it comes out differently there, learn from the difference."""
+        def pick(options: Sequence[str]) -> str:
+            return options[int(self.rng.integers(len(options)))]
+
+        word = waiting(about)[slot]
+        for _ in range(self.IMAGINED):
+            does = about.does if slot == DOES else pick([v for v, (_, done_to) in VERBS.items() if done_to])
+            thing = Mention(pick([n for n, (several, _) in NOUNS.items() if several]), known=bool(self.rng.integers(2)))
+            somebody = Mention(pick(("he", "she", "we", "they", "brain", "parent")))
+            it = Mention(word, many=True, known=bool(self.rng.integers(2)))
+            h = Happening(
+                it if slot != DOES and self.rng.integers(2) else somebody, does, (thing if slot == DOES else it) if VERBS[does][1] else None,
+                when="past" if slot == DOES else pick(("past", "now", "always", "later")),
+            )
+            if h.who == h.what:
+                h = replace(h, what=thing)
+            for _ in range(self.PRACTICE):
+                said = self.speaker.say(h)
+                as_before = self._said_as(said, word)
+                if len(as_before) != 1 or as_before[0] == form:
+                    break
+                self.speaker.hear([form if w == as_before[0] else w for w in said], h, "brain")
+
     # -- Forms of words it does not know -------------------------------------------------
-    def _ask(self, words: Tuple[str, ...]) -> Optional[str]:
-        """Ask about the only word it does not know in a sentence that is otherwise about somebody doing something."""
+    def _ask(self, words: Tuple[str, ...], insists: bool = False) -> Optional[str]:
+        """Ask about the only word it does not know in a sentence that is otherwise about somebody doing something.
+        "They threw the flower" can pass for the flower leaving, until the person says it again with "no ,"."""
         listener, nouns = self.conversation.listener, self.conversation._nouns
         strange = [w for w in words if w.isalpha() and self._word_for(w) is None and self.speaker.times.get(w, 0) < 3 and w not in (*QUALITIES, *PLACES, *WHEN.values())]
         does = [v for w in words if (v := _known(self.speaker, w, "verbs")) and v not in _SENSING]
         people = [w for w in words if w in _PEOPLE or (n := _known(self.speaker, w, "nouns")) and n not in nouns]
-        if "means" in words or not (people or does) or listener.understand(words, False)[0] in (ADD, REMOVE, TELL) and any(w in nouns for w in words):
+        if "means" in words or not (people or does) or not insists and listener.understand(words, False)[0] in (ADD, REMOVE, TELL) and any(w in nouns for w in words):
             return None
         if not strange:
             return LOST if does and words[-1] != "?" else None

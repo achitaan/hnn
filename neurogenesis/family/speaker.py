@@ -133,9 +133,13 @@ class Speaker:
         left = tuple(s for s in waiting(h) if s not in said and s + " special" not in said)
         cues: List[Cue] = [*about, ("left", left)]
         # A word still to be said bears on what comes next wherever the sentence has got to
-        words = waiting(h)
-        waits = ([("still", *c) for c in about if c[0] == "verb"] if DOES in left else []) + [
-            ("still", s, words[s], m.many) for s, m in ((WHO, h.who), (WHAT, h.what)) if s in left and m is not None]
+        words, nouns = waiting(h), {s: m for s, m in ((WHO, h.who), (WHAT, h.what)) if m is not None}
+        waits = [("still", *c) for c in about if c[0] == "verb"] if DOES in left else []
+        waits += [("still", s, words[s], nouns[s].many) for s in (WHO, WHAT) if s in left]
+        # and the next noun in the same way before and after the verb, so that "mice" has to be learned only once
+        waits += [("still", words[s], nouns[s].many) for s in (WHO, WHAT) if s in left][:1]
+        if b1 in words and b1 in nouns and nouns[b1].many:
+            waits.append(("just", words[b1]))         # whether several take an ending: "bells", but "sheep"
         waits = [(*c, i) for c in waits for i in range(self.STRANDS)]
         return [*waits, ("after", b1), ("after2", b2, b1), *[(b1, *c) for c in cues], *[(b2, b1, *c) for c in cues if c[0] in TWO_BACK]]
 
@@ -186,7 +190,7 @@ class Speaker:
         """Listen to a sentence, taking it to be about `h`. Returns how many of its words came unexpected."""
         pieces = [p for p, _ in self.split(words, h)]
         missing = [w for s, w in waiting(h).items() if s not in pieces]
-        for p in {p for p in pieces if p not in CONTENT}:
+        for p in dict.fromkeys(p for p in pieces if p not in CONTENT):      # in the order heard, so that brains are repeatable
             if p not in self.pieces and len(self.pieces) < self.SPARE:
                 self.pieces[p] = f"spare {len(self.pieces)}"
             self.times[p] = self.times.get(p, 0) + 1
