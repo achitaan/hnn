@@ -19,6 +19,7 @@ as in PR 14.
 
 from __future__ import annotations
 
+import re
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field, replace
 from typing import Dict, FrozenSet, List, Optional, Sequence, Set, Tuple
@@ -36,7 +37,7 @@ from neurogenesis.grounding.meaning import Meanings
 from neurogenesis.grounding.senses import MOVE, THING, WHERE, Cells
 from neurogenesis.grounding.sentences import Teacher, withheld
 from neurogenesis.grounding.talking_lessons import (
-    ALL_KINDS, ALL_PARTS, ASKED, COUNT, DENIES, DOING, EITHER, EVENT, EVERY, HAPPENS, ORDER_WORDS, SO, WAY, WHERE_IS, WHO, _GOES, _PART, asked,
+    ALL_KINDS, ALL_PARTS, ASKED, COUNT, DENIES, DOING, EITHER, EVENT, EVERY, HAPPENS, ORDER_WORDS, REALLY, SO, WAY, WHERE_IS, WHO, _GOES, _PART, asked,
     did, talking_lessons, verb_slots,
 )
 from neurogenesis.grounding.voice import END, Message, Voice
@@ -65,6 +66,14 @@ def group_cells(n: int, at: Optional[int] = None, known: Optional[int] = None) -
         out[2 * MOST] = at == n - 1
         out[2 * MOST + 1] = known is not None and known != at
     return out
+
+
+def spelled_out(text: str) -> str:
+    """ "Isn't it" is "is not it", "it's" is "it is"."""
+    text = text.lower().replace("\u2019", "'")
+    for short, long in ((r"\bwon't\b", "will not"), (r"\bcan't\b", "can not"), (r"n't\b", " not"), (r"\b(it|that|what|there|here|he|she|who|where|which)'s\b", r"\1 is")):
+        text = re.sub(short, long, text)
+    return text
 
 
 class Council:
@@ -97,15 +106,20 @@ class Ear(Listener):
         self.brain, self.lexicon = brain, brain.lexicon
         self.rng = np.random.default_rng(seed + 3)
         self.wants = Council(ALL_KINDS, seed + 1, n_cues=2048)
-        self.plays = Sorter(ALL_PARTS, seed + 2, n_cues=4096)
+        self.plays = Council(ALL_PARTS, seed + 2, n_cues=4096)
         self.little: Set[str] = set()
         self.acts: Dict[str, str] = {}               # words for looking, feeling, tasting and listening
         self.denying: Dict[str, List[float]] = {}    # how often a little word came with others that did not fit
         self.places: Set[str] = set()                # words in phrases for places
         self.ends: Set[str] = set()                  # the last words of such phrases
         self.before_names: Set[str] = set()          # words that names mostly come after ("the", "my")
+        self.double: Set[str] = set()                # names that often are not names ("the cup is orange")
         self.doing: Set[str] = set()                 # forms of words for doing something that it only heard of what was over
         self.said_twice = False                      # whether two qualities seem to be said of a thing in this sentence
+        self.names_it = True                         # whether this sentence has a phrase for a thing, or "it"
+        self.asks = False                            # whether it ends as a question
+        self.watching = False                        # whether it is looking at something that happens
+        self.claimed = True                          # whether something was just said to be so
         self.told_of: List[str] = []                 # words for what somebody just told of, also unfamiliar ones
         self._sorts: Dict[str, Optional[str]] = {}
 
@@ -114,11 +128,17 @@ class Ear(Listener):
     def notice(self, sentences: Sequence[Sequence[str]]) -> None:
         """Which words do names mostly come after?"""
         times: Dict[str, List[int]] = defaultdict(lambda: [0, 0])
+        lone: Counter = Counter()
         for words in sentences:
             for w, then in zip(words, words[1:]):
                 times[w][0] += 1
                 times[w][1] += self._names(then) or self.sort_of(then) == "quality"
         self.before_names = {w for w, (n, named) in times.items() if n >= 10 and named > 0.5 * n and self.sort_of(w) is None}
+        for words in sentences:
+            for a, w, b in zip(words, words[1:], words[2:]):
+                if self._names(w) and not self._names(a) and a not in self.before_names and self.sort_of(a) != "quality" and not b.isalnum():
+                    lone[w] += 1
+        self.double = {w for w, n in lone.items() if n >= 10}
 
     def _names(self, word: str) -> bool:
         return self.lexicon.ids.get(word, -1) in self.brain.usual_size
@@ -133,7 +153,9 @@ class Ear(Listener):
             if self._names(w) and i + 1 < len(words):
                 before, after = out[i - 1] if i else "", words[i + 1]
                 fits = before in self.before_names or before.endswith(APART) or before and not self._names(before) and self.sort_of(before) == "quality"
-                if before and not fits or self._names(after) or after in ("one", "ones", "thing", "things"):
+                other = self._names(after) and after in self.double and w not in self.double     # "the dog orange ?"
+                asks_to = not before and len(words) > 3 and after.isalnum()       # "hand me the red one"
+                if asks_to or before and not fits or self._names(after) and not other or after in ("one", "ones", "thing", "things"):
                     out[i] = w + APART
             # "Left" is a place in "on the left", but not in "somebody left the box"
             elif w in self.places and w not in self.ends and 0 < i < len(words) - 1 and words[i + 1] in self.before_names:
@@ -175,8 +197,8 @@ class Ear(Listener):
         i = self.lexicon.ids.get(word)
         if i is not None and i in self.brain.usual_size:
             return NOUN
-        if word in self.acts:
-            return "act"
+        if word in self.acts:      # "what does it touch ?" is about what happens, if something does
+            return MOVE if (self.watching or self.told_of) and i is not None and self.lexicon.kind(word) == MOVE else "act"
         n, misfits = self.denying.get(word, (0, 0.0))
         if n >= 5 and misfits > 0.6 * n:
             return NOT
@@ -212,9 +234,25 @@ class Ear(Listener):
             EITHER: sorts.count("quality") + sorts.count(NEW) > 1, EVERY: quality and not named, COUNT: quality and not named,
             WHO: way and named < 2, SO: way and thing, EVENT: way and thing, WHERE_IS: thing and named < 2, DOING: thing and named < 2,
         }
+        content = [s for s in sorts if s is not None]
+        possible[REALLY] = self.claimed and {*content} <= {NOT, WHERE}          # "is she right ?"
+        if possible[REALLY] and content:
+            possible.update({IDENTIFY: False, WHO: False})
+        if named > 1 or named and not new and not way and ORDER not in sorts:   # who asks for a thing does not name it
+            possible[IDENTIFY] = False
+        if self.watching and not content and not self.told_of:     # nothing says which thing is meant, so it is about all of it
+            possible.update({IDENTIFY: False, SAME: False, CONFIRM: False, DESCRIBE: False})
         if self.told_of and named < 2:       # after somebody told of something, "who did it ?" makes sense
             possible[WHO] = True
-        wants = Listener._may_want(sorts, puzzled) | frozenset(k for k in ALL_KINDS[8:] if possible.get(k, True))
+        wants = frozenset(k for k in (*Listener._may_want(sorts, puzzled), *ALL_KINDS[8:]) if possible.get(k, True))
+        if NOUN in sorts and "quality" in sorts[len(sorts) - sorts[::-1].index(NOUN):]:     # something is said or asked of it
+            wants -= {DESCRIBE, ADD, REMOVE, SAME}
+            if sorts[len(sorts) - sorts[::-1].index(NOUN):].count("quality") > 1:
+                wants -= {CONFIRM}
+        if self.asks:                        # nobody tells of something with a question
+            wants -= {EVENT}
+        if not self.names_it:
+            wants -= {TELL}
         if self.said_twice:                  # whoever asks if a thing is so names one quality
             wants -= {CONFIRM}
         if self.told_of and way and named < 2 and "quality" not in sorts:   # such a question is about what was told
@@ -237,6 +275,17 @@ class Ear(Listener):
             ("holds", *(short.count(m) for m in ("<one>", "<quality>", "<how>", "<where>")), shape[-1]),
         ]
 
+    def _word_cues(self, shape: Sequence[str], i: int, kind: str) -> List[Tuple[str, ...]]:
+        """PR 14's, and for "not" whether it comes after the thing and how the sentence ends: "it is not hot , right ?" is the opposite of "it is not hot , is it ?"."""
+        cues = Listener._word_cues(shape, i, kind)
+        if self.sort_of(shape[i]) == NOT:
+            late = str("<thing>" in shape[:i])
+            cues += [("late", shape[i], late), ("tag", shape[i], late, *shape[-3:]), ("tag", late, *shape[-3:])]
+        return cues
+
+    def _speaks_of_one(self, words: Sequence[str], sorts: Sequence[Optional[str]]) -> bool:
+        return NOUN in sorts or not {"it", "this"}.isdisjoint(words) or NEW in sorts and "one" not in words
+
     BATCH = 8              # lessons between two nights, so to speak: what they teach is put in together
 
     def learn(self, lessons: Sequence[Lesson], rounds: int = 1) -> None:
@@ -246,6 +295,9 @@ class Ear(Listener):
             for w, p in zip(lesson.words, lesson.parts):
                 if p == ACT and lesson.act and self.acts.get(w) != lesson.act:
                     self.told(w, lesson.act)
+        for w in {w for lesson in lessons for w, p in zip(lesson.words, lesson.parts) if p == DENIES} - {*self.denying}:
+            self.denying[w] = [5, 5.0]      # "false" does what "not" does
+        self._sorts.clear()
         chance = {LITTLE: self.MISSED, PHRASE: self.MISSED, DEFINED: self.EXPLAINED}
         steps = rounds * (len(lessons) // self.BATCH + 1)
         rates = iter(np.geomspace(*self.LR, steps))
@@ -269,11 +321,15 @@ class Ear(Listener):
                 if words:
                     self.plays.practise([c for c, _, _ in words], [p for _, p, _ in words], lr, [may for _, _, may in words])
                 cues = [self._sentence_cues(shape, self._in_short(shape, self._parts(shape, sorts, "?"))) for _, sorts, shape in batch]
-                may = [self._may_want(sorts, True) | {lesson.kind} for lesson, sorts, _ in batch]
+                may = []
+                for lesson, sorts, _ in batch:
+                    self.names_it, self.asks = self._speaks_of_one(lesson.words, sorts), lesson.words[-1] == "?"
+                    may.append(self._may_want(sorts, True) | {lesson.kind})
                 self.wants.practise(cues, [lesson.kind for lesson, _, _ in batch], lr, may)
 
     def understand(self, words: Sequence[str], puzzled: bool = True) -> Tuple[str, List[str], List[Optional[str]]]:
         sorts = [self.sort_of(w) for w in words]
+        self.names_it, self.asks = self._speaks_of_one(words, sorts), words[-1] == "?"
         self.said_twice = self._parts(self._shape(words, sorts), sorts, "?").count(SAID) > 1
         out = super().understand(words, puzzled)
         self.said_twice = False
@@ -320,7 +376,7 @@ class Talk:
 
     # -- Learning to talk -------------------------------------------------------------
 
-    def learn(self, n_lessons: int = 4000, films: int = 4000, guesses: int = 3000) -> "Talk":
+    def learn(self, n_lessons: int = 8000, films: int = 4000, guesses: int = 3000) -> "Talk":
         room = len(self.lexicon.senses[THING].heard)
         cells = Cells()
         cells.thresholds, cells.share = np.full(2 * MOST + 2, 0.5, np.float32), np.ones(2 * MOST + 2)
@@ -569,7 +625,7 @@ class Talk:
                 continue
             answer = b if "whom" in group or "{A}" in form else a if "{B}" in form else b if "{done}" in form else a
             part = part_of(answer)
-            if part:
+            if part and not named:       # otherwise it is not the one that is named
                 asks.append((self._asking_cues(marks), part))
         for sorter, lessons in ((self.asks_for, asks), (self.takes, takes)):
             for k in range(3):
@@ -644,8 +700,9 @@ class Talk:
     # -- What is in view -----------------------------------------------------------------
 
     def start_over(self) -> None:
-        self.ear.told_of = []
-        self.ear._sorts = {w: s for w, s in self.ear._sorts.items() if s is not None and s != NEW and w in self.lexicon.ids}
+        self.ear.told_of, self.ear.watching, self.ear.claimed = [], False, False
+        self.claim: Optional[Tuple[Entity, str, bool, np.ndarray, List[str]]] = None     # what was just said of a thing, and how that was before
+        self.ear._sorts = {w: s for w, s in self.ear._sorts.items() if s not in (None, NEW, MOVE) and w in self.lexicon.ids}
         self.scene: List[Entity] = []
         self.events: List[Event] = []
         self.last: Optional[Entity] = None
@@ -662,7 +719,8 @@ class Talk:
         self.look([film.a, film.b])
         a, b = self.scene
         self.events = [Event(a, b, self.brain.watch(film)), Event(b, a, self.brain.watch(film, turned=True))]
-        self.last = None
+        self.last, self.ear.watching = None, True
+        self.ear._sorts.clear()
 
     def imagine(self, words: Sequence[str], sense: str, fired: Optional[np.ndarray] = None) -> np.ndarray:
         """What would fire for something of which these words are true, all else being as in `fired` or as usual."""
@@ -725,7 +783,10 @@ class Talk:
                 said = np.array([np.exp(LEVELS[k - 1]) if k else 0.0 for k in answer.sum(axis=1)])
                 answer = LEVELS[None] <= np.log(np.maximum(1 - said, 1e-3))[:, None]
             votes.append(answer)
-        return scene[self.brain.choice.choose(votes, len(scene))]
+        chosen = scene[self.brain.choice.choose(votes, len(scene))]
+        if noun is not None and not any(denied for _, _, denied in wanted):
+            chosen.name = noun               # whoever speaks of it knows what it is called
+        return chosen
 
     def _typical(self, noun: str) -> np.ndarray:
         m, i = self.lexicon.senses[THING], self.lexicon.ids[noun]
@@ -760,7 +821,7 @@ class Talk:
 
     def say(self, text: str) -> str:
         sentences: List[List[str]] = [[]]
-        for token in tokenize_text(text.lower().replace("!", ".")):
+        for token in tokenize_text(spelled_out(text).replace("!", ".")):
             sentences[-1].append(token)
             if token in _STOPS:
                 sentences.append([])
@@ -768,8 +829,9 @@ class Talk:
 
     def _respond(self, words: List[str]) -> str:
         """Its answer. If the sentence named just one thing, that is what "it" is from now on, unless the answer named another."""
-        before = self.last
-        out = self._answer(words)
+        before, claim = self.last, self.claim
+        self.claim, self.ear.claimed = None, claim is not None or self.question is not None and self.question[0] == CONFIRM
+        out = self._answer(words, claim)
         kind, _, sorts = self.understood
         if kind not in (WHO, IDENTIFY, REMOVE, HAPPENS) and sorts.count(NOUN) == 1 and (self.last is before or kind in (ADD, DESCRIBE)):
             words = self.ear.apart(words)
@@ -777,7 +839,7 @@ class Talk:
                 NOUN if s == NOUN else LITTLE for s in sorts], sorts) or self.last
         return out
 
-    def _answer(self, words: List[str]) -> str:
+    def _answer(self, words: List[str], claim: Optional[tuple] = None) -> str:
         speak = self.voice.say
         words = self.ear.apart(words)
         kind, parts, sorts = self.ear.understand(words, self.puzzle is not None)
@@ -789,7 +851,12 @@ class Talk:
             parts = [PICKS if p == DENIES else p for p in parts]
         said = [w for w, p, s in zip(words, parts, sorts) if p == SAID and s == "quality"]
         unknown = [w for w, s, p in zip(words, sorts, parts) if s == NEW and p != LITTLE]
-        denied = DENIES in parts
+        denied = parts.count(DENIES) % 2 == 1
+        if kind == REALLY:                 # it is asked for its own view, so what was claimed is put aside
+            if claim is None:
+                return self._about(self.last, *self.question) if self.last and self.question else speak("lost", {})
+            thing, quality, turned, thing.seen, thing.told = claim
+            return self._about(thing, CONFIRM, [quality], ["not"] if turned else [])
 
         explained = [w for w, s in zip(words, sorts) if s in ("quality", "act")]
         if self.met and "quality" in sorts and NOUN not in sorts and words[-1] != "?":      # now it hears what that is
@@ -951,7 +1018,10 @@ class Talk:
             thing = self._meet(new, qualities)
         else:
             thing = self._pick(words, parts, sorts)
+            if thing is not None and qualities:
+                self.claim = thing, qualities[0], denied, thing.seen, list(thing.told)
             if thing is None or denied:
+                self.last = thing or self.last
                 return self.voice.say("okay", {})
             if all(e is not thing for e in self.scene):
                 self.scene.append(thing)
@@ -977,7 +1047,7 @@ class Talk:
             return NOUN in part and any(s in part for s in (WHERE, MOVE, NEW))
 
         for k, w in enumerate(words):
-            if w in ("and", ",") and tells(sorts[:k]) and tells(sorts[k + 1:]):
+            if w in ("and", ",") and words[k + 1] != "it" and tells(sorts[:k]) and tells(sorts[k + 1:]):
                 self._happened(words[:k], sorts[:k])
                 return self._happened(words[k + 1:], sorts[k + 1:])
         parts = self._parts_of(words)
@@ -989,7 +1059,7 @@ class Talk:
         fired = {sense: self.imagine([w for w in known if self.lexicon.clarity(w)[sense] >= self.lexicon.CLEAR], sense) for sense in (WHERE, MOVE)}
         self.events.append(Event(named[FIRST], named.get(SECOND), fired, told=True, words=tuple(said)))
         self.ear.told_of += said
-        self.ear._sorts = {w: s for w, s in self.ear._sorts.items() if s != NEW}
+        self.ear._sorts = {w: s for w, s in self.ear._sorts.items() if s not in (NEW, "act")}
         return self.voice.say("okay", {})
 
     def _parts_of(self, words: Sequence[str], alone: bool = True) -> Dict[str, str]:

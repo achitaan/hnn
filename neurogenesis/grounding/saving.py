@@ -25,14 +25,14 @@ from neurogenesis.grounding.senses import SENSES
 from neurogenesis.grounding.talk import GROUP, Talk
 from neurogenesis.world.everyday_world import EverydayWorld
 
-VERSION = 1
+VERSION = 2
 _STATS = ("heard", "together", "common", "fits", "other", "wary", "share")
-_EAR_SETS = ("little", "places", "ends", "before_names", "doing")
+_EAR_SETS = ("little", "places", "ends", "before_names", "doing", "double")
 
 
 def _sorters(talk: Talk) -> Dict[str, Sorter]:
     return {
-        "order": talk.brain.sorter, **{f"wants{k}": m for k, m in enumerate(talk.ear.wants.members)}, "plays": talk.ear.plays, "voice": talk.voice.next,
+        "order": talk.brain.sorter, **{f"wants{k}": m for k, m in enumerate(talk.ear.wants.members)}, **{f"plays{k}": m for k, m in enumerate(talk.ear.plays.members)}, "voice": talk.voice.next,
         "asks_for": talk.asks_for, "takes": talk.takes,
     }
 

@@ -25,8 +25,8 @@ from neurogenesis.world.everyday_world import ACTING, ADJECTIVES, GOING, PATHS, 
 
 # Further things a sentence can want, and further parts a word can play: saying how something
 # happens or where it is, and turning what is said into its opposite
-EITHER, EVERY, COUNT, WHO, WHERE_IS, DOING, SO, HAPPENS, EVENT = MORE_KINDS = (
-    "either", "every", "count", "who", "where is", "doing", "so", "happens", "event",
+EITHER, EVERY, COUNT, WHO, WHERE_IS, DOING, SO, HAPPENS, EVENT, REALLY = MORE_KINDS = (
+    "either", "every", "count", "who", "where is", "doing", "so", "happens", "event", "really",
 )
 WAY, DENIES = MORE_PARTS = ("way", "denies")
 ALL_KINDS, ALL_PARTS = KINDS + MORE_KINDS, PARTS + MORE_PARTS
@@ -47,13 +47,15 @@ ASKED: Dict[str, Tuple[str, ...]] = {
     EITHER: (
         "would you say {r} is {q} or {q2} ?", "{q} or {q2} , what do you think {r} is ?", "tell me if {r} is {q} or {q2} .",
         "does {r} feel {q} or {q2} ?", "i can not tell if {r} is {q} or {q2} .", "what is {r} , {q} or {q2} ?",
-        "do you call {r} {q} or {q2} ?", "well , is {r} more {q} or more {q2} ?", "{r} , is that {q} or {q2} ?",
+        "do you call {r} {q} or {q2} ?", "well , is {r} more {q} or more {q2} ?", "{r} , is that {q} or {q2} ?", "which of these is {r} , {q} or {q2} ?", "{q} and {q2} , which of them is {r} ?", "out of {q} and {q2} , what is {r} ?",
         "is {r} {q} , or maybe {q2} ?", "is {r} {q} or {q2} ?", "is it {q} or {q2} , {r} ?", "{r} is {q} or {q2} , say which .", "does {r} seem {q} , or does it seem {q2} ?", "is it {q} that {r} is , or {q2} ?", "you say {r} is {q} , or did you say {q2} ?",
     ),
     EVERY: (
         "are they all {q} ?", "is each of them {q} ?", "is every one here {q} ?", "does every one look {q} ?", "is each one you see {q} ?", "everything i see is {q} , right ?", "is everything here {q} ?", "all of these are {q} , right ?",
         "is every one of them {q} ?", "would you say they are all {q} ?", "are all these things {q} ?", "tell me if everything is {q} .",
         "do all of them look {q} ?", "all of them are {q} , is that true ?", "they are all {q} , are they not ?", "everything is {q} , yes ?", "all {q} , are they ?", "is it true that all these are {q} ?", "are both of them {q} ?",
+        "is each and every one {q} ?", "is every last one {q} ?", "there is nothing that is not {q} , right ?", "can you see nothing that is not {q} ?", "are they {q} , each of them ?",
+        "every one you see is {q} , yes ?", "is every little one {q} ?", "is there not one here that is not {q} ?", "nothing here is not {q} , right ?",
     ),
     COUNT: (
         "how many {q} ones are there ?", "count the {q} ones .", "how many things here are {q} ?", "tell me how many are {q} .",
@@ -65,11 +67,51 @@ ASKED: Dict[str, Tuple[str, ...]] = {
         "is it so that {r} is not {q} ?", "they say {r} is not {q} , are they right ?", "tell me if {r} is not {q} .",
         "am i right that {r} is not {q} ?", "could it be true that {r} is not {q} ?", "{r} is not {q} , true ?",
         "i think {r} is not {q} , am i right ?", "is it right to say that {r} is not {q} ?",
+        "he says {r} is not {q} , is he right ?", "she thinks {r} is not {q} , is that so ?", "are we sure that {r} is not {q} ?",
+        "{r} is not {q} at all , yes ?", "they told us {r} is not {q} , is it so ?", "are you sure that {r} is not {q} ?",
+        "{r} does not look {q} , right ?", "does {r} look not {q} at all ?", "{r} is not {q} , do you see that too ?", "may i say that {r} is not {q} ?",
+        "you agree that {r} is not {q} , yes ?", "she believes {r} is not {q} , do you believe it too ?", "is it known that {r} is not {q} ?",
+        "people say {r} is not {q} , what do you say ?", "{r} is not {q} , yes or no ?", "do we both think {r} is not {q} ?",
+    ),
+    # Here "not" turns nothing around: "isn't it hot ?" asks whether it is hot, and so does "it is not hot , is it ?"
+    "is not": (
+        "is not {r} {q} ?", "is not {r} very {q} ?", "does not {r} look {q} ?", "does not {r} feel {q} ?", "and is not {r} {q} ?", "is not it so that {r} is {q} ?",
+        "is not it true that {r} is {q} ?", "do not you think {r} is {q} ?", "would not you say that {r} is {q} ?", "can not {r} be {q} ?",
+        "do not you see that {r} is {q} ?", "is it not so that {r} is {q} ?", "is it not right that {r} is {q} ?", "would not {r} be {q} ?", "why , is not {r} {q} ?",
+        "do you not think that {r} is {q} ?", "do you not find {r} {q} ?", "is it not true to say that {r} is {q} ?", "is it not also true that {r} is {q} ?",
+    ),
+    "is it": (
+        "so {r} is not {q} , is it ?", "{r} is not very {q} , is it ?", "surely {r} is not {q} , is it ?", "{r} does not look {q} , does it ?",
+        "{r} is not at all {q} , is it ?", "you do not think {r} is {q} , do you ?", "{r} was not {q} , was it ?", "{r} does not seem {q} , or does it ?",
+        "you would not call {r} {q} , would you ?", "{r} can not be {q} , can it ?", "{r} is not {q} now , or is it ?", "you know {r} is not {q} , is it ?",
+        "oh , {r} is not {q} either , is it ?", "{r} is not {q} at all , is it ?", "{r} is not so {q} , is it ?", "i think {r} is not {q} , is it ?", "{r} is not that {q} , or is it ?",
+    ),
+    "false": (
+        "is it {false} that {r} is {q} ?", "is it {false} to say {r} is {q} ?", "it is {false} that {r} is {q} , right ?", "{r} is {q} , is that {false} ?",
+        "do you think it is {false} that {r} is {q} ?", "they say {r} is {q} , are they {false} ?", "it is {false} that {r} is {q} , yes ?", "tell me if it is {false} that {r} is {q} .",
+        "it would be {false} to say that {r} is {q} , would you agree ?", "am i {false} to think that {r} is {q} ?", "he says {r} is {q} , but is that {false} ?",
+        "is he {false} if he says {r} is {q} ?", "could it be {false} that {r} is {q} ?",
+        "am i {false} when i say that {r} is {q} ?", "it would be {false} if i find {r} {q} , yes ?", "is it {false} if she calls {r} {q} ?", "would it be {false} if i say {r} is {q} ?",
+        "{r} is {q} , or is that {false} ?", "i say {r} is {q} , am i {false} ?",
+    ),
+    REALLY: (
+        "is that so ?", "is that right ?", "is she right ?", "are they right ?", "is this true ?", "is it true ?", "is this right ?", "right ?", "true ?", "really ?",
+        "is that really so ?", "is that really true ?", "do you agree with that ?", "would you say so too ?", "do you say the same ?", "do you believe it ?",
+        "do you believe that ?", "can that be ?", "could it be true ?", "what do you think , is it true ?", "yes or no ?", "tell me if that is true .", "tell me if it is so .",
+        "i want to know if that is true .", "is it as they say ?", "was that right ?", "do you find that too ?", "what do you think of that ?", "are you sure ?", "does that seem right to you ?",
+        "do you see that too ?", "was she right about it ?", "can you believe it ?",
+    ),
+    "they say": (
+        "people say {r} is {q} .", "my mother says that {r} is {q} .", "i read that {r} is {q} .", "he believes {r} is {q} .", "somebody said {r} was {q} .", "i think {r} is {q} .",
+        "we all find {r} {q} .", "he calls {r} {q} .", "she told me that {r} is {q} .", "you said {r} is {q} .", "i find {r} {q} .", "my friend is sure that {r} is {q} .", "everyone thinks {r} is {q} .",
+        "people say {r} is not {q} .", "my mother says that {r} is not {q} .", "i read that {r} is not {q} .", "he believes {r} is not {q} .", "i think {r} is not {q} .", "{r} is not {q} .",
+        "she told me that {r} is not {q} .", "you said {r} is not {q} .", "now {r} is not {q} any more .", "somebody said {r} was not {q} .", "{r} does not look {q} .",
     ),
     "not that": (
         "which of them is not {q} ?", "show me something not {q} .", "what here is not {q} ?", "give me the one which is not {q} .",
         "point at whatever is not {q} .", "i want something that is not {q} .", "which thing is not {q} ?", "tell me what is not {q} .",
-        "choose one that is not {q} .", "do you see anything not {q} ?",
+        "choose one that is not {q} .", "do you see anything not {q} ?", "pass me the one that is not {q} .", "bring me something which is not {q} .",
+        "i would like the one that is not {q} .", "look for a thing that is not {q} .", "give her one that is not {q} .", "i need one that is not {q} .",
     ),
     "all but one": (
         "they are {q} but for one , which one ?", "only one is not {q} , which is it ?", "the others are {q} , but which one is not ?",
@@ -105,6 +147,9 @@ ASKED: Dict[str, Tuple[str, ...]] = {
         "what is being {done} ?", "who was being {done} by {A} ?", "which thing did {A} {do} ?", "who was {doing} ?", "which one is {doing} ?",
         "which one was {done} by {A} ?", "which one {did} {B} ?", "who wants to {do} {B} ?", "who does all the {doing} ?", "what did the {doing} ?",
         "which of these {did} {B} ?", "who is the one that {does} {B} ?", "what is the one that {A} {does} ?", "who gets {done} ?", "what gets {done} ?",
+        "who is the one that gets {done} ?", "what will be {done} ?", "who will get {done} ?", "which thing was the one {done} ?", "who ends up being {done} ?", "what is it that {A} is {doing} ?",
+        "which one is it that {A} {does} ?", "who is the one that was {done} ?", "which one is to be {done} ?", "who is the one {done} there ?", "which is the one {done} ?", "who is the one {doing} there ?", "who will {do} the other one ?", "who wants to {do} the other ?", "who {does} the other ?", "who was the one that {did} it ?", "what {did} it ?", "who is it that {does} it ?", "who is {done} by the other ?",
+        "who is going to be {done} ?", "which of them will be {done} ?", "what did {A} {do} ?", "who was {done} there ?",
     ),
     "who did it": ("who did that ?", "what did it ?", "who has done it ?", "who is doing that ?", "who began ?", "which of them did that ?", "who does it ?"),
     "done to whom": ("whom did it happen to ?", "who was it done to ?", "to whom was that done ?", "who got it ?", "which of them had it done ?", "what was it done to ?"),
@@ -123,7 +168,7 @@ ASKED: Dict[str, Tuple[str, ...]] = {
     WHERE_IS: (
         "where is {A} ?", "what place is {A} in ?", "at which place is {A} ?", "tell me where {A} is .", "where do you see {A} ?", "do you know where {A} is ?", "and where is {A} now ?",
         "where can i find {A} ?", "i am looking for {A} , where is it ?", "where does {A} stand ?", "say where {A} is .",
-        "here is {A} , but where is it ?", "look for {A} , where is it now ?",
+        "here is {A} , but where is it ?", "at what place do you see {A} ?", "in which place is {A} now ?", "what is the place where {A} is ?", "in what place do i find {A} ?", "in which place did you find {A} ?", "where has {A} gone ?", "where was {A} put ?", "where did you see {A} ?", "look for {A} , where is it now ?",
     ),
     DOING: (
         "what is {A} doing ?", "tell me what {A} is doing .", "what does {A} do ?", "do you see what {A} is doing ?", "what is {A} up to ?",
@@ -134,7 +179,9 @@ ASKED: Dict[str, Tuple[str, ...]] = {
         "is {A} {p} {B} ?", "do you see {A} {p} {B} ?", "is it so that {A} is {p} {B} ?", "do you think {A} is {p} {B} ?", "{A} is {p} {B} , right ?",
         "is {A} {doing} {B} ?", "is {B} {done} by {A} ?", "does {A} {do} {B} ?", "do you think {A} is {doing} {B} ?", "did {A} {do} {B} ?",
         "is it possible that {A} is {p} {B} ?", "they say {A} is {p} {B} , is that right ?", "you think that {A} is {p} {B} , yes ?",
-        "they say that {A} is {doing} {B} , is it true ?", "so {A} is {doing} {B} , yes ?", "is it right that {A} is {doing} {B} ?", "do you agree that {A} is {p} {B} ?",
+        "they say that {A} is {doing} {B} , is it true ?", "he says that {A} is {doing} {B} , is he right ?", "she told me {A} is {doing} {B} , is that so ?",
+        "somebody said that {A} is {p} {B} , is it true ?", "i think that {A} is {doing} {B} , is that right ?", "is it {A} who is {doing} {B} ?", "is it {A} that is {p} {B} ?", "so {A} is {doing} {B} , yes ?", "is it right that {A} is {doing} {B} ?", "do you agree that {A} is {p} {B} ?",
+        "is not {A} {doing} {B} ?", "is not {A} {p} {B} ?", "did not {A} {do} {B} ?",
         "tell me if {A} is {doing} {B} .", "{A} {does} {B} , right ?", "was {B} {done} by {A} ?", "is it so that {B} is {done} by {A} ?",
     ),
     "goes so": (
@@ -143,7 +190,7 @@ ASKED: Dict[str, Tuple[str, ...]] = {
     ),
     HAPPENS: (
         "what happens ?", "what do you see ?", "tell me what you see .", "what is going on ?", "say what happens .", "what is happening here ?",
-        "what can you see now ?", "tell me what is going on .", "describe what you see .", "and what happens now ?", "what are you watching ?", "what is this about ?", "what is all this ?", "what have we here ?",
+        "what can you see now ?", "tell me what is going on .", "describe what you see .", "and what happens now ?", "what are you watching ?", "what is this about ?", "what is all this ?", "what have we here ?", "what is to be seen here ?", "what is there for us to see ?", "can you say what this is about ?",
     ),
     EVENT: (
         "{A} {does} {B} .", "{B} is {done} by {A} .", "{A} is {doing} {B} .", "{A} is {p} {B} .", "{A} {did} {B} .", "{B} was {done} by {A} .",
@@ -151,7 +198,7 @@ ASKED: Dict[str, Tuple[str, ...]] = {
         "{A} stands {p} {B} .", "oh , {B} gets {done} by {A} .", "{A} was {doing} {B} .", "{B} got {done} by {A} .", "{B} is being {done} by {A} .",
         "{A} can {do} {B} .", "{A} has {done} {B} .", "{A} had {done} {B} before .", "i think {A} {did} {B} .", "we saw {A} {doing} {B} .",
         "i watched {A} {do} {B} .", "{A} wants to {do} {B} .", "{A} must {do} {B} .", "{B} had been {done} by {A} .", "{B} can be {done} by {A} .",
-        "we saw how {B} was {done} by {A} .", "do you remember how {A} {did} {B} ?", "first {A} {did} {B} .", "{A} came and {did} {B} .",
+        "we saw how {B} was {done} by {A} .", "you remember how {A} {did} {B} .", "first {A} {did} {B} .", "{A} came and {did} {B} .",
         "{A} lies {p} {B} .", "{A} was {p} {B} .", "she put {A} {p} {B} .", "he has put {A} {p} {B} .", "we found {A} {p} {B} .",
         "{p} {B} there is {A} .", "{p} {B} you see {A} .", "she keeps {A} {p} {B} .", "they left {A} {p} {B} .", "{A} is standing {p} {B} .",
         "{A} will be {p} {B} .", "my mother puts {A} {p} {B} .", "i know that {A} is {p} {B} .",
@@ -176,16 +223,17 @@ ASKED: Dict[str, Tuple[str, ...]] = {
     "define": (
         "{q} is what {w} means .", "{q} things we call {w} .", "all {q} things are {w} .", "her word for {q} is {w} .", "she has a word for {q} , it is {w} .",
         "{w} and {q} mean the same .", "say {w} for {q} .", "when she says {w} she means {q} .", "you say {w} if something is {q} .",
-        "a {q} thing is a {w} thing .", "there is a word for {q} , and that is {w} .", "whatever is {q} is {w} .",
+        "a {q} thing is a {w} thing .", "there is a word for {q} , and that is {w} .", "whatever is {q} is {w} .", "the word {w} stands for {q} .", "something {w} is always something {q} .", "a {w} thing , that is a {q} thing .", "learn this , {w} means {q} .",
     ),
     "event of one": ("{A} {does} .", "{A} is {doing} .", "{A} {does} {p} {B} .", "{A} is {doing} {p} {B} .", "now {A} {does} .", "{A} was {doing} ."),
 }
 # Which kind each of these is, what they are about, and whether qualities pick the thing out
 _AS = {
-    "not so": CONFIRM, "not that": IDENTIFY, "all but one": IDENTIFY, "both": IDENTIFY, "what is it": IDENTIFY, "in the row": IDENTIFY,
+    "not so": CONFIRM, "is not": CONFIRM, "is it": CONFIRM, "false": CONFIRM, "they say": TELL, "not that": IDENTIFY, "all but one": IDENTIFY, "both": IDENTIFY, "what is it": IDENTIFY, "in the row": IDENTIFY,
     "who goes": WHO, "who is there": WHO, "who did it": WHO, "done to whom": WHO, "who is where": WHO, "named": ADD, "told more": TELL, "define": DEFINE, "goes so": SO, "event of one": EVENT, "events": EVENT,
 }
 _PICKED = frozenset({"not that", "both", "what is it"})
+_TURNED_AROUND = ("false", "wrong", "untrue", "mistaken", "a lie", "not true", "not so", "not right")
 _GOES = frozenset({"who goes", "goes so", "event of one"})
 ORDER_WORDS = ("first", "second", "third", "last")
 SIDES = ("on the left", "on the right", "to the left", "to the right", "left", "right", "on the left side", "on the right side", "at the top", "below", "above", "in front", "behind")
@@ -194,7 +242,7 @@ SIDES = ("on the left", "on the right", "to the left", "to the right", "left", "
 ASKING = (
     "tell me", "please tell me", "can you tell me", "do you know", "i want to know", "say", "i would like to know", "we want to know", "can you see",
     "find out", "please find out", "she asks", "he asks you", "they ask", "i do not know", "i am not sure", "have a look", "look and tell me",
-    "my friend asks", "try to say", "it is not clear", "nobody knows", "i wonder", "i ask", "i asked", "he wonders", "we ask you", "answer me", "may i know", "it would be good to know", "think", "will you tell us", "i have to know", "you can surely say", "guess",
+    "my friend asks", "try to say", "it is not clear", "nobody knows", "i wonder", "i ask", "i asked", "he wonders", "we ask you", "let me hear", "let us find out", "let her know", "answer me", "may i know", "it would be good to know", "think", "will you tell us", "i have to know", "you can surely say", "guess",
 )
 INSIDE: Dict[str, Tuple[str, ...]] = {
     CONFIRM: ("if {r} is {q}", "whether {r} is {q}", "if {r} looks {q}", "if {r} feels {q} or not", "whether {r} is {q} or not", "if you find {r} {q}"),
@@ -210,7 +258,7 @@ INSIDE: Dict[str, Tuple[str, ...]] = {
         "what {A} {did}", "who was {done}", "which one is {done}", "which one is {doing}", "who was {doing}", "who has {done} {B}", "who is being {done}",
     ),
     "who is there": ("what is {p} {B}", "who is {p} {B}", "which one is {p} {B}", "what you see {p} {B}", "what stands {p} {B}"),
-    WHERE_IS: ("where {A} is", "where {A} stands", "where i can see {A}", "where to look for {A}", "at what place {A} is"),
+    WHERE_IS: ("where {A} is", "where {A} stands", "where i can see {A}", "where to look for {A}", "at what place {A} is", "what place {A} is in", "where {A} went", "where {A} was put"),
     DOING: ("what {A} is doing", "what {A} does", "what it is that {A} is doing", "what {A} is doing now"),
     SO: ("if {A} is {p} {B}", "whether {A} is {p} {B}", "if {A} is {doing} {B}", "if {A} {does} {B}", "whether {B} is {done} by {A}", "if {B} was {done} by {A}"),
     HAPPENS: ("what happens", "what is happening", "what you see", "what is going on", "what there is to see"),
@@ -290,8 +338,8 @@ DEV_ASKED: Dict[str, Tuple[str, ...]] = {
         "please say what you see .", "so what is this all about ?",
     ),
 }
-# Used once, for reporting (the second version of the brain)
-FINAL_ASKED: Dict[str, Tuple[str, ...]] = {
+# Kept aside until the second version of the brain was finished and tested. Since then for tuning, too.
+WAS_FINAL_ASKED: Dict[str, Tuple[str, ...]] = {
     CONFIRM: (
         "do you happen to know if {A} is {q} ?", "answer me this , is {A} {q} ?", "i heard that {A} is {q} , is that true ?", "let me know if {A} is {q} .",
         "is {A} what you would call {q} ?",
@@ -363,7 +411,7 @@ DEV_TALKS: Dict[str, Tuple[Tuple[Tuple[str, ...], str], ...]] = {
         (("{A} will {do} {B} .",), "which one will be {done} ?"), (("i saw {A} {do} {B} .",), "what was {done} there ?"),
     ),
 }
-FINAL_TALKS: Dict[str, Tuple[Tuple[Tuple[str, ...], str], ...]] = {
+WAS_FINAL_TALKS: Dict[str, Tuple[Tuple[Tuple[str, ...], str], ...]] = {
     "it": (
         (("somebody gave me {A} .",), "and is it {q} ?"), (("let us talk about {A} .",), "do you find it {q} ?"), (("do you see {A} ?",), "is it a {q} one ?"),
         (("my friend has {A} .",), "can you tell if it is {q} ?"), (("over here is {A} .",), "it is {q} , right ?"),
@@ -392,6 +440,96 @@ FINAL_TALKS: Dict[str, Tuple[Tuple[Tuple[str, ...], str], ...]] = {
         (("poor {B} , it was {done} by {A} .",), "who was the one {done} ?"), (("{A} just {did} {B} .",), "who did it {do} ?"),
     ),
 }
+# "It is not hot , right ?" asks whether it is so that it is not hot, "it is not hot , is it ?" and "isn't it hot ?"
+# whether it is hot. These were counted as the former before
+_TAGS = frozenset({"{A} is not {q} , is it ?", "you do not find {A} {q} , do you ?"})
+DEV_ASKED = {k: tuple(f for f in (*forms, *WAS_FINAL_ASKED[k]) if f not in _TAGS) for k, forms in DEV_ASKED.items()}
+DEV_ASKED.update({
+    "is not": (
+        *sorted(_TAGS), "isn't {A} {q} ?", "doesn't {A} seem {q} ?", "and isn't {A} just {q} ?", "don't you find {A} {q} ?", "isn't it so that {A} is {q} ?",
+        "is it not true that {A} is {q} ?", "so {A} isn't {q} , is it ?", "wouldn't you say {A} is {q} ?", "surely {A} is not {q} at all , is it ?", "{A} is not what you call {q} , is it ?",
+    ),
+    "false": (
+        "is it false that {A} is {q} ?", "is it wrong to call {A} {q} ?", "somebody says {A} is {q} , is that wrong ?", "it is not true that {A} is {q} , right ?",
+        "am i wrong if i say {A} is {q} ?", "would it be a lie that {A} is {q} ?",
+    ),
+})
+DEV_TALKS = {k: (*some, *WAS_FINAL_TALKS[k]) for k, some in DEV_TALKS.items()}
+DEV_TALKS.update({
+    "claimed": (
+        (("they say {A} is {q} .",), "is that true ?"), (("my brother thinks {A} is {q} .",), "is he right ?"), (("i heard that {A} is {q} .",), "is it so ?"),
+        (("{A} is {q} .",), "do you agree ?"), (("somebody told me {A} is {q} .",), "can that be true ?"), (("i would say {A} is {q} .",), "am i right ?"),
+        (("she calls {A} {q} .",), "what do you say , is that right ?"),
+    ),
+    "claimed not": (
+        (("they say {A} is not {q} .",), "is that true ?"), (("my brother thinks {A} is not {q} .",), "is he right ?"), (("i heard that {A} isn't {q} .",), "is it so ?"),
+        (("{A} is not {q} .",), "do you agree ?"), (("somebody told me {A} is not {q} .",), "can that be true ?"),
+    ),
+})
+# Written before the third version was worked on, for reporting it once
+FINAL_ASKED: Dict[str, Tuple[str, ...]] = {
+    CONFIRM: ("would it be fair to call {A} {q} ?", "say , is {A} {q} or not ?", "i can not see if {A} is {q} , is it ?", "you there , do you find {A} is {q} ?", "in your view , is {A} {q} ?"),
+    "not so": (
+        "am i to believe that {A} is not {q} ?", "my sister claims {A} is not {q} , is she right ?", "{A} isn't {q} , correct ?", "so you tell me that {A} is not {q} ?",
+        "would you agree if i say {A} is not {q} ?",
+    ),
+    "is not": (
+        "isn't {A} rather {q} ?", "but {A} isn't {q} , or is it ?", "wouldn't you call {A} {q} ?", "isn't it the case that {A} is {q} ?", "now {A} is not really {q} , is it ?",
+        "doesn't {A} strike you as {q} ?",
+    ),
+    "false": ("would you say it is false that {A} is {q} ?", "is it untrue that {A} is {q} ?", "he calls {A} {q} , is he wrong ?", "it isn't true that {A} is {q} , is that right ?"),
+    EITHER: ("which one fits {A} , {q} or {q2} ?", "i can not decide , is {A} {q} or {q2} ?", "between {q} and {q2} , what is {A} ?", "do you see {A} as {q} or as {q2} ?"),
+    IDENTIFY: ("which one looks {q} to you ?", "i lost the {q} one , which was it ?", "tell me which of them you find {q} .", "if i want something {q} , which one is it ?", "where is the {q} one hiding ?"),
+    "not that": ("which one do you find not {q} ?", "tell me the one that isn't {q} .", "which one isn't {q} at all ?", "name the thing that is not {q} .", "there is one here that is not {q} , who is it ?"),
+    COUNT: ("how many of the things here do you find {q} ?", "go through them , how many are {q} ?", "tell me , how many {q} ones do you see ?", "what would you say , how many are {q} ?"),
+    EVERY: ("would you say that each one is {q} ?", "are they {q} , every one of them ?", "do they all seem {q} to you ?", "is it true for all of them that they are {q} ?"),
+    "in the row": ("can you say what is {p} ?", "whom do you see {p} ?", "which one did i put {p} ?"),
+    WHO: (
+        "could you say who is {doing} {B} ?", "do you see who {does} {B} ?", "who seems to be {doing} {B} ?", "who was it that {A} {did} ?", "which one does {A} seem to {do} ?",
+        "is there someone {doing} {B} , who is it ?", "what do you see being {done} ?",
+    ),
+    "who is there": ("could you say what is {p} {B} ?", "which one do i find {p} {B} ?", "so what is it that you see {p} {B} ?", "who seems to be {p} {B} ?"),
+    "sensed": ("could you say how {A} {sense}s ?", "and {A} , how does it {sense} ?", "i want to know how {A} {sense}s .", "to you , how does {A} {sense} ?"),
+    WHERE_IS: ("could you say where {A} is ?", "do you see where {A} is ?", "so where would {A} be now ?", "i want {A} , where do i find it ?", "where did they put {A} ?"),
+    DOING: ("could you say what {A} is doing ?", "so what does {A} do there ?", "i want to know what {A} is doing .", "what is it {A} is doing now ?"),
+    SO: ("could you say if {A} is {doing} {B} ?", "do i see it right that {A} is {p} {B} ?", "isn't {A} {doing} {B} ?", "it looks as if {A} is {p} {B} , is that so ?", "was it {A} that {did} {B} ?"),
+    HAPPENS: ("could you say what is going on ?", "i can not see it , what is happening ?", "so what are they up to ?", "what is it that you see there ?"),
+}
+FINAL_TALKS: Dict[str, Tuple[Tuple[Tuple[str, ...], str], ...]] = {
+    "it": (
+        (("this here is {A} .",), "would you say it is {q} ?"), (("she gave {A} to me .",), "isn't it {q} ?"), (("you know {A} ?",), "so is it {q} or not ?"),
+        (("i was thinking about {A} .",), "it isn't {q} , is it ?"), (("i dropped {A} .",), "do you believe it is {q} ?"),
+    ),
+    "new thing": (
+        (("she showed me a {x} . it was {q} and {q2} .",), "is a {x} {q} or not ?"), (("to touch , a {x} feels {q} and {q2} .",), "do you believe that the {x} is {q} ?"),
+        (("have you heard of the {x} ? it is {q} and {q2} .",), "do you know if the {x} is {q} ?"),
+    ),
+    "new word": (
+        (("some people say {x} , but i say {q} .",), "which one do they call {x} ?"), (("to be {x} , you have to be {q} .",), "which of them do you find {x} ?"), (("{x} , that is just {q} .",), "now show me the {x} one ."),
+        (("he says {x} for things that are {q} .",), "do you know which one is {x} ?"),
+    ),
+    "told sides": (
+        (("{A} went to the left , {B} went to the right .",), "what went to the {side} ?"), (("{A} is the one on the left , {B} the one on the right .",), "tell me which one is on the {side} ."),
+        (("see , on the left {A} , on the right {B} .",), "so what do you have on the {side} ?"),
+    ),
+    "told place": (
+        (("he hid {A} {p} {B} .",), "what did he hide {p} {B} ?"), (("last night {A} was {p} {B} .",), "do you remember what was {p} {B} ?"), (("they want {A} {p} {B} .",), "so what do they want {p} {B} ?"),
+    ),
+    "told doer": (
+        (("once {A} {did} {B} .",), "can you say who was {doing} ?"), (("it was {A} that {did} {B} .",), "who {did} the other one ?"), (("{B} never got {done} until {A} {did} it .",), "so who did the {doing} ?"),
+        (("he said {A} is {doing} {B} .",), "which one is it that {does} ?"),
+    ),
+    "told done to": (
+        (("once {A} {did} {B} .",), "can you say who was {done} ?"), (("it was {A} that {did} {B} .",), "which one had to be {done} ?"), (("{A} likes to {do} {B} .",), "whom does {A} {do} ?"),
+        (("he said {A} is {doing} {B} .",), "which one is it that gets {done} ?"),
+    ),
+    "claimed": (
+        (("he told us {A} is {q} .",), "is he right about that ?"), (("everybody says {A} is {q} .",), "do you think so too ?"), (("i believe {A} is {q} .",), "is that correct ?"), (("they told me {A} was {q} .",), "is it really ?"),
+    ),
+    "claimed not": (
+        (("he told us {A} is not {q} .",), "is he right about that ?"), (("everybody says {A} isn't {q} .",), "do you think so too ?"), (("i believe {A} is not {q} .",), "is that correct ?"),
+    ),
+}
 # Things to do to something that no lesson has, for talks about who did what: {do} {does} {doing} {did} {done}
 NEW_VERBS: Tuple[Tuple[str, str, str, str, str], ...] = tuple(tuple(x.split()) for x in (
     "tickle tickles tickling tickled tickled", "help helps helping helped helped", "greet greets greeting greeted greeted",
@@ -411,7 +549,7 @@ def verb_slots(verb: str) -> Dict[str, str]:
     return {"does": does(verb), "doing": doing(verb), "done": done(verb), "do": verb, "did": did(verb)}
 
 
-_PART = {"q": SAID, "q2": SAID, "p": WAY, "does": WAY, "doing": WAY, "done": WAY, "do": WAY, "did": WAY}
+_PART = {"false": DENIES, "q": SAID, "q2": SAID, "p": WAY, "does": WAY, "doing": WAY, "done": WAY, "do": WAY, "did": WAY}
 _PART.update({"side": WAY, "side2": WAY, "w": DEFINED})
 
 
@@ -428,7 +566,7 @@ def asked(template: str, slots: Mapping[str, str], reference: Sequence[Tuple[str
             found = [("the", PHRASE), *((q, PICKS) for q in qualities), (noun, THING)]
         elif name:
             said = slots[name].split()
-            found = [(w, LITTLE if len(said) > 1 and w in ("the", "of", "to", "from", "at", "side") else part[name]) for w in said]
+            found = [(w, LITTLE if len(said) > 1 and (w in ("the", "of", "to", "from", "at", "side") or name == "false" and w in ("a", "true", "so", "right")) else part[name]) for w in said]
         else:
             found = [(token, DENIES if token == "not" else LITTLE)]
         words += [w for w, _ in found]
@@ -453,7 +591,7 @@ def _alike(form: str) -> str:
 
 _TEST_FORMS = [
     f for asked_ in (DEV_ASKED, FINAL_ASKED) for forms in asked_.values() for f in forms
-] + [f for some in FINAL_TALKS.values() for before, question in some for f in (*before, question)] + list(SHARED_FORMS)
+] + [f for some in (*WAS_FINAL_TALKS.values(), *FINAL_TALKS.values()) for before, question in some for f in (*before, question)] + list(SHARED_FORMS)
 _TESTED = frozenset(_alike(f) for f in _TEST_FORMS)
 
 
@@ -475,9 +613,9 @@ def talking_lessons(n: int, seed: int, things: Sequence[str]) -> List[Lesson]:
         swap = {a: pick(adjectives) for a in strange}
         words = tuple(swap.get(w, w) for w in lesson.words)
         # What is denied of a thing is not said of it
-        parts = tuple(DENIES if w == "not" and p == LITTLE and SAID in lesson.parts[i:i + 3] else p for i, (w, p) in enumerate(zip(words, lesson.parts)))
+        parts = tuple(DENIES if w == "not" and p == LITTLE and SAID in lesson.parts[i:i + 3] and words[-3:] != ("is", "it", "?") else p for i, (w, p) in enumerate(zip(words, lesson.parts)))
         out.append(Lesson(lesson.kind, words, parts, lesson.act))
-    groups = list(ASKED)
+    groups = [*ASKED, "not so", "not so", "is it", "false", EVERY]          # these take the most practice
     for i in range(n):
         group = groups[i % len(groups)]
         kind = _AS.get(group, group)
@@ -500,7 +638,9 @@ def talking_lessons(n: int, seed: int, things: Sequence[str]) -> List[Lesson]:
             if group in INSIDE and rng.random() < 0.15:
                 form = f"{form[:-1]}{pick(AFTER)} {form[-1]}"
         slots = {"A": dressed[0], "B": dressed[1], "q": q, "q2": q2, "p": place, "side": side, "side2": side2, "w": pick([x for x in adjectives if x != q])}
-        words, parts = asked(form, {**slots, **verb_slots(verb)}, reference, part)
+        words, parts = asked(form, {**slots, **verb_slots(verb), "false": pick(_TURNED_AROUND)}, reference, part)
+        if group in ("is not", "is it", SO):
+            parts = [LITTLE if p == DENIES else p for p in parts]
         if group in _PICKED or group == IDENTIFY:
             parts = [PICKS if p in (DENIES, SAID) else p for p in parts]
         out.append(Lesson(kind, tuple(words), tuple(parts)))

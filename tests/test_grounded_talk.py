@@ -7,7 +7,7 @@ from neurogenesis.conversation.lessons import LESSONS
 from neurogenesis.grounding.brain import GroundedBrain
 from neurogenesis.grounding.saving import load, save
 from neurogenesis.grounding.senses import MOVE, WHERE
-from neurogenesis.grounding.talk import NOT, NUMBER, ORDER, Talk, group_cells
+from neurogenesis.grounding.talk import NOT, NUMBER, ORDER, Talk, group_cells, spelled_out
 from neurogenesis.grounding.talk_benchmark import KINDS_ASKED, Interviewer, true_of
 from neurogenesis.grounding.talking_lessons import (
     ALL_KINDS, ALL_PARTS, ANSWERS, ASKED, ASKING, DEV_ASKED, DEV_TALKS, FINAL_ASKED, FINAL_TALKS, INSIDE, SHARED_FORMS, _TESTED,
@@ -20,7 +20,7 @@ from neurogenesis.world.everyday_world import ADJECTIVES, EverydayWorld
 @pytest.fixture(scope="module")
 def talk():
     brain = GroundedBrain(EverydayWorld(3), 3).grow_up(share=0.3)
-    return Talk(brain, 3).learn(1200, 1500, 1500)
+    return Talk(brain, 3).learn(3000, 1500, 1500)
 
 
 def test_test_wordings_are_not_in_the_lessons():
@@ -110,7 +110,7 @@ def test_every_kind_of_question_can_be_asked_and_wrong_answers_are_wrong():
 
 
 def test_nothing_breaks_dales_law(talk):
-    assert all(m.net.verify_dales_law() for m in talk.ear.wants.members) and talk.ear.plays.net.verify_dales_law()
+    assert all(m.net.verify_dales_law() for m in talk.ear.wants.members) and all(m.net.verify_dales_law() for m in talk.ear.plays.members)
     assert all(x.net.verify_dales_law() for x in (talk.voice.next, talk.asks_for, talk.takes))
     assert set(ADJECTIVES) >= {q.rstrip("~") for q in talk.doubtful}
 
@@ -148,3 +148,27 @@ def test_a_saved_brain_answers_the_same(talk, tmp_path):
             assert talk.say(question) == again.say(question)
             assert talk.understood == again.understood
     talk.start_over()
+
+
+def test_not_turns_a_question_around_or_does_not(talk):
+    thing = EverydayWorld(6).thing("dog", ["hot"])
+
+    def says(*sentences):
+        talk.look([thing])
+        return [talk.say(x) for x in sentences][-1]
+
+    assert says("is the dog hot ?") == "yes , the dog is hot ."
+    assert says("isn't the dog hot ?") == "yes , the dog is hot ."
+    assert says("so the dog is not hot ?") == "no , the dog is hot ."
+    assert says("is it false that the dog is hot ?") == "no , the dog is hot ."
+
+
+def test_it_gives_its_own_view_of_what_somebody_claims(talk):
+    talk.look([EverydayWorld(6).thing("dog", ["hot"])])
+    talk.say("they say the dog is cold .")
+    assert talk.say("is that true ?") == "no , the dog is not cold ."
+    assert talk.say("is the dog hot ?") == "yes , the dog is hot ."
+
+
+def test_short_forms_are_spelled_out():
+    assert spelled_out("Isn't it hot? It's hot, it can't be cold.") == "is not it hot? it is hot, it can not be cold."

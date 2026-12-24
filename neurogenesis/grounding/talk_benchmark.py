@@ -43,7 +43,7 @@ from neurogenesis.world.everyday_world import _SOUND, _TASTE, _TOUCH, ACTING, AD
 
 OPPOSITES = (("hot", "cold"), ("soft", "hard"), ("smooth", "rough"), ("wet", "dry"), ("heavy", "light"), ("loud", "quiet"), ("big", "small"))
 KINDS_ASKED = (
-    "name", CONFIRM, "not so", EITHER, IDENTIFY, "not that", "in the row", COUNT, EVERY, "describe", "sensed", "told quality", "told event",
+    "name", CONFIRM, "not so", "is not", "false", EITHER, IDENTIFY, "not that", "in the row", COUNT, EVERY, "describe", "sensed", "told quality", "told event",
     WHO, "who is there", WHERE_IS, DOING, SO, HAPPENS, *DEV_TALKS,
 )
 NEW_WORDS = ("wug", "dax", "blicket", "toma", "fep", "zib", "modi", "tulver", "kiv", "spro")
@@ -112,7 +112,7 @@ class Interviewer:
         if kind == "name":
             t = world.thing(self._who())
             return [t], ["what is it ?"], is_name(t.word)
-        if kind in (CONFIRM, "not so", IDENTIFY, "not that", "describe"):
+        if kind in (CONFIRM, "not so", "is not", "false", IDENTIFY, "not that", "describe"):
             q = self._pick(list(ADJECTIVES))
             at = int(r.integers(3))
             if kind in (IDENTIFY, "not that"):
@@ -129,7 +129,7 @@ class Interviewer:
                 return things, [f"tell me something about the {t.word} ."], lambda x: self._describes(x, t)
             yes, no = f"the {t.word} is {q} .", f"the {t.word} is not {q} ."
             answer = f"yes , {yes}" if has else f"no , {no}"
-            if kind == "not so":
+            if kind in ("not so", "false"):
                 answer = f"no , {yes}" if has else f"yes , {no}"
             return things, [fill(said, A=t.word, q=q)], lambda x: x == answer
         if kind == "sensed":
@@ -221,7 +221,7 @@ class Interviewer:
             q2 = self._pick(OPPOSITES)[int(r.integers(2))]
         so = bool(r.random() < 0.5)
         right = a
-        if kind == "it":
+        if kind == "it" or kind.startswith("claimed"):       # whoever claims something does not change it: its own view is asked for
             a = self._who([q])
             slots.update(A="the " + a, q=q)
             things = [world.thing(a, [q] if so else [no]), world.thing(self._who((), [a]))]
@@ -249,8 +249,10 @@ class Interviewer:
         things = [things[i] for i in r.permutation(len(things))]
         asked = fill(question, q=q if so or kind != "new thing" else no)
         answer = f"it is the {right} ."
-        if kind in ("it", "new thing"):
-            answer = f"yes , the {a} is {q} ." if so else f"no , the {a} is not {q if kind == 'it' else no} ."
+        if kind == "claimed not":
+            answer = f"no , the {a} is {q} ." if so else f"yes , the {a} is not {q} ."
+        elif kind in ("it", "new thing", "claimed"):
+            answer = f"yes , the {a} is {q} ." if so else f"no , the {a} is not {no if kind == 'new thing' else q} ."
         return things, [*(fill(x) for x in before), asked], lambda x: x == answer
 
     @staticmethod
