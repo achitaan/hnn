@@ -33,6 +33,7 @@ Every change **must** preserve these invariants:
 - `neurogenesis/brain/` — `connectome.py` (`NeuroGenesisBrain`, sensory modalities, developmental stages, sleep consolidation, `teach_concept`).
 - `neurogenesis/brain/exploration.py` — `Explorer`: notices unfamiliar objects by comparing two takes of a thing with remembered episodes, chooses what to sense next, and learns from that one experience.
 - `neurogenesis/brain/tool_use.py` — `ToolUser`: finds out by playing what each tool's dial tells, learns comparing words ("hotter"), and learns from being right or wrong when fetching a tool is worth it.
+- `neurogenesis/brain/choosing.py` — `Chooser`: one learned circuit that chooses between answering, feeling again, a tool, the notebook, the person and trying something, for every skill, with effort counted. `Comparison`: which of several things has the most, step by step as the chooser sees fit. Which options there are is up to the caller.
 - `neurogenesis/world/workbench.py`, `neurogenesis/training/tool_practice.py`, `neurogenesis/transformer/tool_benchmark.py` — Things to compare and tools to measure them with, growing up with them, and the benchmark. Same seeds as `fair_benchmark`.
 - `neurogenesis/transformer/tool_talk.py`, `tool_talk_benchmark.py` — `ToolTalk`: decides by itself, in the middle of a conversation, whether to fetch a tool before answering; and its benchmark.
 - `neurogenesis/brain/notebook.py` — `Notebook`: pages outside the brain (a name, sketches of what was sensed, what was said), kept in one JSON file. Looking things up, checking notes against the senses and losing trust are in `SpikingCorticalTransformer` (`_find_page`, `_read_note`).
@@ -59,6 +60,8 @@ Every change **must** preserve these invariants:
 - `neurogenesis/benchmarks/acting_benchmark.py` — Goals never practised, against random actions and a hand-written plan. Same seeds as `fair_benchmark`.
 - `neurogenesis/benchmarks/help_benchmark.py` — The help score: tasks done in `LivingHome` with tools, notebook and person, minus the same brain without them; also with broken tools and a person who is sometimes wrong. Same seeds as `fair_benchmark`.
 - `neurogenesis/benchmarks/home_player.py` — `Housekeeper`: lets a `Mind` do tasks in `LivingHome`. Where to go and in which order is written by hand; what it knows comes from the brain. A stand-in until a brain chooses for itself; `--player` tests another.
+- `neurogenesis/benchmarks/choosing_player.py` — `ChoosingHousekeeper`: a `Housekeeper` that chooses its help with a `Chooser`, practises on errands of its own, and finds out by playing what unknown tools are for. For `help_benchmark --player`.
+- `neurogenesis/benchmarks/choosing_benchmark.py` — Chosen help against the brain before, against always taking it, and against no or misled practice; tools never seen; the same circuit in conversation (`--talk`). Same seeds as `fair_benchmark`.
 - `neurogenesis/benchmarks/carry_over_benchmark.py` — What is taught in one skill, tested in another, with controls. Each direction is labelled "works today", "wiring" (joined by hand) or "learned". Same seeds as `fair_benchmark`.
 - `neurogenesis/benchmarks/wishes_benchmark.py` — Wishes in plain sentences, fetched in the large home, and homes whose furniture is moved. Same seeds as `fair_benchmark`.
 - `neurogenesis/transformer/asking_benchmark.py` — Does the brain ask about objects it was never taught, and learn the answer? Same seeds as `fair_benchmark`.
@@ -84,7 +87,7 @@ Every change **must** preserve these invariants:
 - `neurogenesis/world/` — Synthetic multi-sensory concept stimuli.
 - `neurogenesis/training/` — Developmental & GPT training pipelines.
 - `neurogenesis/server/` & `web/` — FastAPI server and interactive Brain / Spiking GPT Studio UI.
-- `tests/` — Pytest suite (`test_engine.py`, `test_brain.py`, `test_transformer.py`, `test_api.py`, `test_stress_benchmark.py`, `test_relational_and_multiturn.py`, `test_told_descriptions.py`, `test_combined_brain.py`, `test_conversation.py`, `test_acting.py`, `test_wishes.py`, `test_mind.py`, `test_living_home.py`, `test_what_helps.py`).
+- `tests/` — Pytest suite (`test_engine.py`, `test_brain.py`, `test_transformer.py`, `test_api.py`, `test_stress_benchmark.py`, `test_relational_and_multiturn.py`, `test_told_descriptions.py`, `test_combined_brain.py`, `test_conversation.py`, `test_acting.py`, `test_wishes.py`, `test_mind.py`, `test_living_home.py`, `test_what_helps.py`, `test_choosing.py`).
 - `checkpoints/` — Trained `.npz` weights and training history JSONs (committed on `main` only).
 - `results/` — Benchmark JSONs and PNG plots (committed on `main` only).
 - `OPTIMIZATION_LOG.md` & `HANDOFF.md` — Campaign progression ledger and resume notes.
