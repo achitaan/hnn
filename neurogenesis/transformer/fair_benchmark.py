@@ -239,6 +239,13 @@ def evaluate_forgetting(
     return out
 
 
+def withheld_folds(seed: int, folds: int = 4) -> List[Set[Tuple[str, str]]]:
+    """Splits every sensible object/action combination into parts, each to be left untold once."""
+    combos = [(c, a) for c in CORE_CONCEPTS for a in _actions_for(c)]
+    order = np.random.default_rng(seed + 80_000).permutation(len(combos))
+    return [{combos[int(i)] for i in order[fold::folds]} for fold in range(folds)]
+
+
 def describe_untold(model: SpikingCorticalTransformer, seed: int, folds: int = 4) -> Dict[str, Any]:
     """
     Descriptions of object/action combinations the brain was never told about. The speaking
@@ -246,11 +253,8 @@ def describe_untold(model: SpikingCorticalTransformer, seed: int, folds: int = 4
     """
     episodes = build_reasoning_datasets(seed=seed)["train"]
     questions = build_fair_questions(seed, CORE_CONCEPTS, CORE_CONCEPTS)
-    combos = [(c, a) for c in CORE_CONCEPTS for a in _actions_for(c)]
-    order = np.random.default_rng(seed + 80_000).permutation(len(combos))
     parts = []
-    for fold in range(folds):
-        withheld = {combos[int(i)] for i in order[fold::folds]}
+    for withheld in withheld_folds(seed, folds):
         told = [ep for ep in episodes if (ep.target_noun, ep.action_mode) not in withheld]
         learner = SpikingCorticalTransformer(
             sensory_brain=copy.deepcopy(model.sensory_brain), seed=seed,
