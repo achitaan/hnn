@@ -56,6 +56,7 @@ CONDITIONS: Dict[str, Condition] = {
     "very_noisy": Condition(noise=0.20, pixel_noise=0.12),
     "sight_and_touch": Condition(noise=0.055, senses=("image", "touch")),
     "sight_only": Condition(senses=("image",)),
+    "noisy_sight_only": Condition(pixel_noise=0.06, senses=("image",)),
     "in_the_dark": Condition(noise=0.055, senses=("touch", "taste", "sound")),
     "half_hidden": Condition(noise=0.055, covered=0.5),
     "noisy_one_lost": Condition(noise=0.12, pixel_noise=0.06, drop_one=True),

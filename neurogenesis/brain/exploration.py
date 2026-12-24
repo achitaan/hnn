@@ -93,12 +93,20 @@ class Explorer:
         """
         if len(takes) < 2:
             raise ValueError("sense the thing at least twice, to tell noise from novelty")
+        return self.closest(takes)
+
+    def closest(self, takes: Sequence[Take]) -> Tuple[str, float]:
+        """
+        Like `recognise`, but one take is enough. The word is then still a good guess, while the
+        strangeness says little: a single noisy take of a known thing looks as strange as a new one.
+        """
         codes = {s: [self._encode(s, t[s]) for t in takes] for s in SENSES if all(s in t for t in takes)}
         if not codes:
             raise ValueError("the takes have no sense in common")
         expected = {}
         for sense, seen in codes.items():
-            wobble = np.mean([1.0 - float(a @ b) for i, a in enumerate(seen) for b in seen[:i]])
+            pairs = [1.0 - float(a @ b) for i, a in enumerate(seen) for b in seen[:i]]
+            wobble = np.mean(pairs) if pairs else 0.0
             usual = self.usual_mismatch[sense]
             expected[sense] = max(usual, (usual + wobble) / 2)
         best_word, best = "", float("inf")

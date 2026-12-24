@@ -109,6 +109,7 @@ class WorkingMemorySlotState:
     encoding_sops: int
     felt_now: bool = False             # what is felt live overrules what was told (see `_recall_told_words`)
     stated_attrs: Tuple[str, ...] = () # adjectives the prompt gave this object
+    surprises: Tuple[int, ...] = ()    # qualities far stronger than remembered, most telling first
     unfamiliar: bool = False           # unlike anything met before (needs a second take, see `ask`)
     takes: Tuple[Dict[str, np.ndarray], ...] = ()  # what an unfamiliar object felt like
 
@@ -179,6 +180,10 @@ _SENSE_CORTEX = {"image": "V_IT", "touch": "S1_TOUCH", "taste": "GC_TASTE", "sou
 # A sensation overrules memory when it is off by at least this much, and by this many times the typical error
 _SURPRISE_MIN = 0.35
 _SURPRISE_RATIO = 4.0
+_JUDGEMENTS = frozenset(_ATTR_TO_IDX[w] for w in ("edible", "hazard"))
+# How much more of a quality than remembered makes it the thing to mention, at least and against the typical error
+_TELLING_MIN = 0.25
+_TELLING_RATIO = 3.0
 _BORDER_BUF_28D = np.empty((96, 3), dtype=np.float32)
 
 
@@ -1414,6 +1419,8 @@ class SpikingCorticalTransformer:
 
     def _explorer(self) -> Optional[Explorer]:
         """The brain's sense of what is new, or None if it has no memories to compare with."""
+        if not self.sensory_brain.episodic_buffer:
+            return None
         if self._novelty is None or self._novelty.brain is not self.sensory_brain:
             try:
                 self._novelty = Explorer(self.sensory_brain)
@@ -1425,7 +1432,9 @@ class SpikingCorticalTransformer:
         """
         Recognition by imagination: picture every known object in turn and keep the one
         whose imagined sensations best match what is being sensed. Uses only what the
-        brain has learned; senses that are missing are left out of the comparison.
+        brain has learned; senses that are missing are left out of the comparison. Only for
+        brains without memories of every object they can name: looking through those (`Explorer.closest`) copes far better
+        with a grainy view, as imagined pictures are blurry.
         """
         sensed = {
             sense: (_unit(self._sense_encoder(sense).encode(v)), _unit(trace.activities[_SENSE_CORTEX[sense]]))
@@ -1448,23 +1457,23 @@ class SpikingCorticalTransformer:
         return best_word
 
     def _perceive_with_memory(
-        self, felt: Dict[str, np.ndarray], trace: BrainPerception
-    ) -> Tuple[str, BrainPerception, bool]:
+        self, felt: Dict[str, np.ndarray], word: str
+    ) -> Tuple[BrainPerception, bool, Tuple[int, ...]]:
         """
         Predictive perception of an unnamed object. Memory of the recognised object
         cleans up noise and fills in missing senses, except where a sensation differs
         from memory by far more than the others do (a hot apple): there the sensation wins.
-        Returns the word, the percept, and whether anything felt surprising.
+        Returns the percept, whether anything felt surprising, and the qualities that are
+        far stronger than remembered, most telling first.
         """
-        word = self._recognise(felt, trace)
-        memory, _ = self._remember(word)
+        memory, usual = self._remember(word)
         errors = {
             sense: np.abs(felt[sense] - getattr(memory, f"imagined_{sense}"))
             for sense in ("touch", "taste", "sound")
             if sense in felt and getattr(memory, f"imagined_{sense}") is not None
         }
         if not errors:
-            return word, memory, False
+            return memory, False, ()
         typical = float(np.median(np.concatenate(list(errors.values()))))
         surprise = max(_SURPRISE_MIN, _SURPRISE_RATIO * typical)
         surprised = any(bool((err > surprise).any()) for err in errors.values())
@@ -1474,7 +1483,16 @@ class SpikingCorticalTransformer:
             ).astype(np.float32)
             for sense, err in errors.items()
         }
-        return word, replace(memory, **updates), surprised
+        percept = replace(memory, **updates)
+        if not surprised:
+            return percept, False, ()
+        rise = self._profile(percept) - usual
+        # What is felt comes before what is concluded from it
+        telling = sorted(
+            (int(i) for i in np.flatnonzero(rise >= max(_TELLING_MIN, _TELLING_RATIO * typical))),
+            key=lambda i: (i in _JUDGEMENTS, -rise[i]),
+        )
+        return percept, True, tuple(telling)
 
     def encode_scene_to_working_memory(
         self,
@@ -1497,6 +1515,7 @@ class SpikingCorticalTransformer:
             ea_list = explicit_attrs.get(s_idx, ())
             noun_slot = noun_map.get(ent_key, -1)
             felt_now = stim is not None
+            surprises: Tuple[int, ...] = ()
             takes: Tuple[Dict[str, np.ndarray], ...] = ()
 
             if stim is not None:
@@ -1510,18 +1529,24 @@ class SpikingCorticalTransformer:
                 felt = {
                     k: np.asarray(stim[k], dtype=np.float32) for k in _SENSES if stim.get(k) is not None
                 }
-                if felt and ent_key not in noun_map and stim.get("again"):
-                    again = {k: np.asarray(v, dtype=np.float32) for k, v in stim["again"].items() if k in felt}
-                    explorer = self._explorer()
-                    if again and explorer is not None and explorer.is_new([felt, again]):
-                        takes = (felt, again)
-                if takes:
+                explorer = self._explorer() if felt and ent_key not in noun_map else None
+                again = {
+                    k: np.asarray(v, dtype=np.float32) for k, v in (stim.get("again") or {}).items() if k in felt
+                }
+                if again and explorer is not None and explorer.is_new([felt, again]):
+                    takes = (felt, again)
                     # Nothing remembered fits, so perceive it as it is
                     trace = replace(trace, **{
                         f"imagined_{k}": np.mean([t[k] for t in takes], axis=0) for k in takes[1]
                     })
                 elif felt and self.sensory_first_grounded and ent_key not in noun_map:
-                    recognised, percept, felt_now = self._perceive_with_memory(felt, trace)
+                    remembered = {e["concept"] for e in self.sensory_brain.episodic_buffer}
+                    if explorer is not None and remembered == set(noun_map):
+                        recognised = explorer.closest([felt, again] if again else [felt])[0]
+                    else:
+                        recognised = self._recognise(felt, trace)
+                    felt = {k: np.mean([v, again[k]], axis=0) if k in again else v for k, v in felt.items()}
+                    percept, felt_now, surprises = self._perceive_with_memory(felt, recognised)
                     noun_slot = noun_map[recognised]
                     trace = replace(percept, sim=trace.sim)
                 prof = self._profile(trace, ea_list)
@@ -1569,6 +1594,7 @@ class SpikingCorticalTransformer:
                     encoding_sops=trace.sim.synaptic_ops,
                     felt_now=felt_now,
                     stated_attrs=tuple(ea_list),
+                    surprises=surprises,
                     unfamiliar=bool(takes),
                     takes=takes,
                 )
@@ -2557,6 +2583,15 @@ class SpikingCorticalTransformer:
                     top_a_idxs.append(ii)
                 if len(top_a_idxs) >= 2:
                     break
+
+        # What is unlike the memory of the object is worth saying before what is usual for it
+        gate_cnt = sim_attn.spike_counts[net.populations["ACTION_MOD_GATE"].slice]
+        surprises = [i for i in wm_slots[attended_slot].surprises if gate_cnt[i] > 0]
+        if surprises:
+            usual, top_a_idxs = top_a_idxs, []
+            for i in (*surprises, *usual):
+                if len(top_a_idxs) < 2 and i not in top_a_idxs and opp_map.get(i) not in top_a_idxs:
+                    top_a_idxs.append(i)
 
         told_words = self._recall_told_words(sim_attn, wm_slots[attended_slot])
         top_a_idxs = told_words or self._habitual_order(sim_attn, top_a_idxs)
