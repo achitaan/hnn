@@ -53,6 +53,7 @@ Every change **must** preserve these invariants:
   - `benchmark.py` — ten-turn conversations in unheard wordings. Same seeds as `fair_benchmark`.
 - `neurogenesis/photos/` — Learning words from real photos and their captions, a separate circuit (nothing else in the brain uses it yet):
   - `eye.py` — `Eye`: small features learned by competition from the photos alone; computed directly. `FirstEye`: the old 96 receptors, for comparison.
+  - `deep_eye.py` — `DeepEye`, the one in use: small features, combinations of them, and kinds of parts that matter for words; the last sheet learns from captions too. Computed directly, nothing is passed back between sheets.
   - `words.py` — `PhotoWords`: a spiking neuron per word heard, learning locally from words missed and words wrongly expected.
   - `talking.py` — `Talker`: word neurons that choose the next word from what was said and what is seen. `talking_benchmark.py`: scores its sentences on held-out photos (needs `link-parser` for grammar: `apt install link-grammar`).
   - `benchmark.py` — naming and caption matching on held-out photos. Same seeds as `fair_benchmark`. `tell.py` — raise one brain and ask it about your own photo.
@@ -102,7 +103,7 @@ python3 -m neurogenesis.benchmarks.exploration_benchmark --world big   # or orig
 python3 -m neurogenesis.transformer.asking_benchmark
 python3 -m neurogenesis.benchmarks.sight_benchmark           # about 15 min on 4 cores
 python3 -m neurogenesis.conversation.benchmark               # raises brains first (3 min each, kept in /tmp), then about 1 min
-python3 -m neurogenesis.world.photo_world                    # fetch 45,000 photos (7 GB of traffic, 1.5 GB kept), about 8 min
+python3 -m neurogenesis.world.photo_world                    # fetch 85,000 photos (13 GB of traffic, 2.7 GB kept), about 12 min
 python3 -m neurogenesis.photos.benchmark                     # words from photos; about 60 min on 4 cores
 python3 -m neurogenesis.photos.talking_benchmark             # sentences about photos; about 50 min on 4 cores
 python3 -m neurogenesis.transformer.whole_brain_benchmark    # one brain, every skill; about 25 min on 4 cores
