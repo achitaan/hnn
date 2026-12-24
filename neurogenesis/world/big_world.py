@@ -8,7 +8,7 @@ takes real perception. Every brain seed can live in a different world.
 
 from __future__ import annotations
 
-from typing import Dict, List, Optional, Sequence
+from typing import Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 
@@ -93,26 +93,31 @@ class BigWorld(EmbodiedWorld):
         radius = look["size"] * (1.0 + 0.1 * u[3])
         x = (dx * np.cos(angle) - dy * np.sin(angle)) / radius
         y = (dx * np.sin(angle) + dy * np.cos(angle)) / (radius * look["aspect"])
-        rho = np.hypot(x, y)
-        mask = {
-            "ball": rho <= 1,
-            "box": np.maximum(abs(x), abs(y)) <= 0.85,
-            "wedge": (abs(y) <= 0.95) & (abs(x) <= (y + 1.0) / 2),
-            "ring": (rho <= 1) & (rho >= 0.5),
-            "cross": (np.minimum(abs(x), abs(y)) <= 0.32) & (np.maximum(abs(x), abs(y)) <= 1),
-            "rod": (abs(x) <= 0.32) & (abs(y) <= 1.15),
-            "crescent": (rho <= 1) & (np.hypot(x - 0.5, y) >= 0.75),
-            "star": rho <= 0.62 + 0.38 * np.cos(5 * np.arctan2(x, -y)),
-        }[look["shape"]]
-        accent = {
-            "plain": np.zeros_like(mask),
-            "stripes": np.sin(y * 7.0) > 0.2,
-            "spots": (np.sin(x * 7.0) > 0.45) & (np.sin(y * 7.0) > 0.45),
-            "cap": y < -0.35,
-        }[look["pattern"]]
-        shift = 0.05 * u[4:7]
+        mask, color = paint_object(look, x, y, 0.05 * u[4:7])
         light = 0.7 + 0.3 * np.clip(0.6 - 0.4 * x - 0.5 * y, 0.0, 1.0)
         img = np.full((24, 24, 3), 0.08 + 0.03 * u[7], dtype=np.float32)
-        for where, color in ((mask, look["color"]), (mask & accent, look["accent"])):
-            img[where] = np.clip(color + shift, 0.0, 1.0) * light[where][:, None]
+        img[mask] = color[mask] * light[mask][:, None]
         return np.clip(img, 0.0, 1.0).astype(np.float32)
+
+
+def paint_object(look: dict, x: np.ndarray, y: np.ndarray, shift: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
+    """Which points (x, y), in units of the object's own radius, it covers, and its colour there."""
+    rho = np.hypot(x, y)
+    mask = {
+        "ball": rho <= 1,
+        "box": np.maximum(abs(x), abs(y)) <= 0.85,
+        "wedge": (abs(y) <= 0.95) & (abs(x) <= (y + 1.0) / 2),
+        "ring": (rho <= 1) & (rho >= 0.5),
+        "cross": (np.minimum(abs(x), abs(y)) <= 0.32) & (np.maximum(abs(x), abs(y)) <= 1),
+        "rod": (abs(x) <= 0.32) & (abs(y) <= 1.15),
+        "crescent": (rho <= 1) & (np.hypot(x - 0.5, y) >= 0.75),
+        "star": rho <= 0.62 + 0.38 * np.cos(5 * np.arctan2(x, -y)),
+    }[look["shape"]]
+    accent = {
+        "plain": np.zeros_like(mask),
+        "stripes": np.sin(y * 7.0) > 0.2,
+        "spots": (np.sin(x * 7.0) > 0.45) & (np.sin(y * 7.0) > 0.45),
+        "cap": y < -0.35,
+    }[look["pattern"]]
+    color = np.where(accent[..., None], look["accent"], look["color"])
+    return mask, np.clip(color + shift, 0.0, 1.0)

@@ -84,7 +84,7 @@ def probe_stage_snapshot(brain: NeuroGenesisBrain, world: EmbodiedWorld) -> Dict
                 tt_top1 += 1
             p_w = brain.perceive(words=[c])
             if p_w.imagined_image is not None:
-                w2v.append(_cosine(p_w.imagined_image, s.image))
+                w2v.append(_cosine(p_w.imagined_image, brain.look(s.image)))
             if p_w.imagined_touch is not None:
                 w2t.append(_cosine(p_w.imagined_touch, s.touch))
             if p_w.imagined_taste is not None:

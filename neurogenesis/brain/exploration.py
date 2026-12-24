@@ -9,6 +9,7 @@ thing itself differ from each other, so noisy senses are not mistaken for novelt
 from __future__ import annotations
 
 from collections import Counter
+from dataclasses import replace
 from typing import Any, Dict, Hashable, List, Mapping, Optional, Sequence, Tuple
 
 import numpy as np
@@ -48,7 +49,7 @@ class Explorer:
     def _encode(self, sense: str, value: np.ndarray) -> np.ndarray:
         if sense == "image":
             code = self.brain.vis_encoder.encode(
-                gaussian_filter(np.asarray(value, dtype=np.float32), (self.BLUR, self.BLUR, 0))
+                gaussian_filter(self.brain.look(value), (self.BLUR, self.BLUR, 0))
             )
         else:
             code = getattr(self.brain, f"{sense}_encoder").encode(value)
@@ -163,6 +164,7 @@ class Explorer:
         if word not in brain.noun_word_to_slot:
             brain.allocate_word_slot(word)
             brain.recruit_hub_neurons()
+        sample = replace(sample, image=brain.look(sample.image, by_familiarity=False))
         used = ("image",) if sense == "image" else ("image", sense)
         tracts = {"MAC_HUB->LANG_NOUN": 0.24, "LANG_NOUN->MAC_HUB": 0.28}
         for s in used:
