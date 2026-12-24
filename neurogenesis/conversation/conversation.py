@@ -233,7 +233,7 @@ class Listener:
             self._stand_ins[word] = alike if alike in self.little else word
         return self._stand_ins[word]
 
-    def _familiar(self, word: str) -> bool:
+    def familiar(self, word: str) -> bool:
         """Whether it often heard the word, or one it is a form of, though it may not know what it means."""
         return self.word_kinds is not None and any(len(self.word_kinds.uses.get(w, ())) >= self.HEARD for w in (word, re.sub(r"(s|es|d|ed|ing)$", "", word)))
 
@@ -243,7 +243,7 @@ class Listener:
             if sorts[i] == "side" and after == "relation":     # "right next to"
                 sorts[i] = None
         if NEW in sorts:
-            known = [s == NEW and self._familiar(w) for w, s in zip(words, sorts)]
+            known = [s == NEW and self.familiar(w) for w, s in zip(words, sorts)]
             if any(s == NEW and not k for s, k in zip(sorts, known)):
                 # Next to a word it never came across, familiar ones are not what has to be explained
                 sorts = [None if k else s for s, k in zip(sorts, known)]
@@ -616,7 +616,7 @@ class Conversation:
         if newcomer is not None and qualities and words[-1] != "?" and not {THING, NEW} & {*sorts}:
             self.puzzle = None
             return self._note(newcomer, qualities), TELL     # "there is a dax . it is cold and hard ."
-        if kind == REALLY:
+        if kind == REALLY and not (self.events is not None and self.events.reminds(words, self.happened)):     # "so what was eaten ?"
             return self._is_it_so(claim), kind
 
         if kind == DEFINE or (self.puzzle is not None and self._explains(words, sorts)):
@@ -625,13 +625,15 @@ class Conversation:
                 return answer, DEFINE
         self.puzzle = None
         if self.events is not None:
-            answer = self._about_events(words, leaves=kind == REMOVE and bool(things))
+            answer = self._about_events(words, more=bool(things) and (kind == REMOVE or kind == DESCRIBE and "act" in sorts))
             if answer is not None:
                 return answer
         for w, s, p in zip(words, sorts, parts):
             # A new word can be a name instead, unless that leaves the sentence without anything said or asked
             name = p == THING and (kind in (ADD, REMOVE) or "quality" in sorts or "act" in sorts)
-            if s == NEW and kind != DEFINE and not name and self._work_out(w):
+            # Nor does it look up a word it often hears if there is another quality: "all of a sudden the ice is hot"
+            idle = "quality" in sorts and self.listener.familiar(w)
+            if s == NEW and kind != DEFINE and not name and not idle and self._work_out(w):
                 reply, kind = self._respond(words)
                 return f"i think {w} means {self.worked_out[w]} . {reply}", kind
 
@@ -714,8 +716,11 @@ class Conversation:
             answer = self._speak("on_left" if side == "rel_left" else "on_right", self.where[side])
         return answer, kind
 
-    def _about_events(self, words: List[str], leaves: bool) -> Optional[Tuple[str, str]]:
-        """Remember what is said to happen and answer who did it, or whom it was done to; None if it is about something else."""
+    def _about_events(self, words: List[str], more: bool) -> Optional[Tuple[str, str]]:
+        """
+        Remember what is said to happen and answer who did it, or whom it was done to; None if it is about
+        something else. `more`: something leaves or is sensed, so there is more to say about it if a person does it.
+        """
         # "bit" and "bitten" tell who did it, which "bite" does not
         words = [w if w in self._nouns else said for w, said in zip(words, self._as_said.get(tuple(words), words))]
         self.events.nouns.update(self._nouns)
@@ -727,7 +732,7 @@ class Conversation:
             if told is None:
                 return None
             self.happened = [*self.happened, told][-MAX_EVENTS:]
-            if leaves and told.doer not in self._nouns:     # "the boy ate the apple": then the apple is gone as well
+            if more and told.doer not in self._nouns:     # "the boy ate the apple": then the apple is gone as well
                 return None
             for thing in (told.done_to, told.doer):
                 if thing in self._nouns:
@@ -1050,7 +1055,8 @@ class Conversation:
         ear = self.listener
         scores: List[np.ndarray] = []
         if ear.word_kinds is not None:
-            scores.append(np.array(ear.word_kinds.at_home(heard)) / self._APART["places"])
+            # Half as much next to word order, which tells much the same with more care
+            scores.append(np.array(ear.word_kinds.at_home(heard)) / self._APART["places"] / (1 if self.order is None else 2))
         if self.order is not None:
             scores.append(-self.order.wrongness([re.findall(r"[a-z0-9_]+(?:'[a-z]+)?|[.,?;!]", s.lower()) for s in sentences]) / self._APART["order"])
         if self.together is not None:

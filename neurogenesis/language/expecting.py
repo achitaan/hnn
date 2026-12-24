@@ -202,19 +202,19 @@ class Expecting:
 
     # -- Saving ----------------------------------------------------------------------
     def state(self) -> Dict[str, object]:
-        return {"seed": self.seed, "sizes": self.sizes, "cues": list(self.cues), "things": list(self.things)}
+        """Everything but the synapses, as plain lists (see `restore`)."""
+        return {"seed": self.seed, "sizes": [list(s) for s in self.sizes], "cues": [list(c) for c in self.cues],
+                "things": [list(t) if isinstance(t, tuple) else t for t in self.things]}
 
     @classmethod
-    def restore(cls, state: Dict[str, object], weights: np.ndarray) -> "Expecting":
-        """As it was, except that cues met only once or twice so far are forgotten."""
-        def as_heard(x):          # tuples come back from a file as lists
-            return tuple(x) if isinstance(x, list) else x
-
-        first, *later = state["sizes"]
-        new = cls(state["seed"], *first)
+    def restore(cls, state: Dict[str, object], weights: np.ndarray, use_cpp: bool = True) -> "Expecting":
+        """The circuit as it was: grown again in the same steps, then given its synapses."""
+        (n_cues, n_next), *later = [tuple(s) for s in state["sizes"]]
+        out = cls(seed=int(state["seed"]), n_cues=n_cues, n_next=n_next, use_cpp=use_cpp)
         for size in later:
-            new._grow(*size)
-        new.net.syn_weight[:] = weights
-        new.cues = {as_heard(c): i for i, c in enumerate(state["cues"])}
-        new.things = {as_heard(t): i for i, t in enumerate(state["things"])}
-        return new
+            out._grow(*size)
+        assert len(weights) == len(out.net.syn_weight), "not the circuit these synapses belong to"
+        out.net.syn_weight[:] = weights
+        out.cues = {tuple(c): i for i, c in enumerate(state["cues"])}
+        out.things = {tuple(t) if isinstance(t, list) else t: i for i, t in enumerate(state["things"])}
+        return out

@@ -54,6 +54,18 @@ def test_it_tells_what_it_was_told(talk):
     assert {"cold", "soft"} <= set(talk.say("what do you think the dax is like ?").text.split())
 
 
+def test_who_did_it_does_not_hide_what_it_is_like(talk):
+    talk.say("i see a apple and a bell .")
+    assert "feels" in talk.say("the boy squeezed the apple .").text
+    assert "boy" in talk.say("who squeezed the apple ?").text
+
+
+def test_a_question_about_what_happened_is_not_whether_it_is_true(talk):
+    talk.say("i see a apple and a bell .")
+    talk.say("the bell gorped the apple .")
+    assert "bell" in talk.say("any idea who was gorping just now ?").text
+
+
 def test_everything_survives_saving(talk, tmp_path):
     talk.listener.other_names["doorbell"] = "bell"
     talk.save(tmp_path / "brain.npz")
