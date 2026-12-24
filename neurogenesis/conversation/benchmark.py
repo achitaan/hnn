@@ -9,6 +9,8 @@ scored. Wordings are in `held_out_wordings`; brains come from `gpt-train --every
   before      the same brain without conversation lessons (`think_turn`)
   after       with them, in unheard wordings
   lesson      with them, in the wordings of the lessons, for comparison
+  usage       (with --usage) as after, by a brain that first listened to real speech and tells
+              kinds of words by how they are used (`language.word_kinds`)
 
 Seeds follow `fair_benchmark`: tune on DEV_SEEDS and the DEV wordings, report on FINAL_SEEDS with
 the FINAL wordings.
@@ -31,8 +33,10 @@ from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Set, 
 import numpy as np
 
 from neurogenesis.conversation import held_out_wordings as held_out
-from neurogenesis.conversation.conversation import learn_to_converse
+from neurogenesis.conversation.conversation import Conversation, learn_to_converse
 from neurogenesis.conversation.lessons import ACT_VERBS, LESSONS, REFERENCES, SENSE_VERBS, tag, tag_reference
+from neurogenesis.language.childes import heard_speech
+from neurogenesis.language.word_kinds import WordKinds
 from neurogenesis.transformer.benchmarks import _score_generation
 from neurogenesis.transformer.curriculum import everything_on, pretrain_neurogenesis_gpt
 from neurogenesis.transformer.episodes import (
@@ -264,6 +268,7 @@ WORDINGS: Dict[str, Tuple[Wordings, Wordings]] = {
     "second": (held_out.SECOND, held_out.SECOND_REFERENCES),
     "final": (held_out.FINAL, held_out.FINAL_REFERENCES),
     "nights": (held_out.NIGHTS, held_out.NIGHTS_REFERENCES),
+    "fresh": (held_out.FRESH, held_out.FRESH_REFERENCES),
 }
 
 
@@ -321,6 +326,44 @@ def learn_many_names(model: SpikingCorticalTransformer, seed: int, n: int = 40) 
     }
 
 
+def kinds_heard(seed: int, folder: Path) -> WordKinds:
+    path = folder / str(seed) / "word_kinds.npz"
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        kinds = WordKinds(seed)
+        kinds.listen(heard_speech())
+        kinds.save(path)
+    return WordKinds.load(path)
+
+
+def talker(talk: Conversation) -> Callable[[], Callable[[str], str]]:
+    def start() -> Callable[[str], str]:
+        # What one conversation teaches does not leak into the next; kinds of words do not change in one
+        kinds = talk.listener.word_kinds
+        fresh = copy.deepcopy(talk, {id(kinds): kinds})
+
+        def say(text: str) -> str:
+            reply = fresh.say(text)
+            if reply.simultaneous_count:
+                raise AssertionError(f"simultaneous spikes on {text!r}")
+            return reply.text
+        return say
+    return start
+
+
+def run_usage_job(job: Tuple[int, str, int, str]) -> Dict[str, Any]:
+    """Only what `--usage` compares: the same brain and lessons, with and without kinds of words."""
+    seed, unheard, n, folder = job
+    out: Dict[str, Any] = {"seed": seed}
+    for column, kinds in (("after", None), ("usage", kinds_heard(seed, Path(folder)))):
+        talk = learn_to_converse(raised_brain(seed, Path(folder)), seed, word_kinds=kinds)
+        out[column] = evaluate(talker(talk), seed, unheard, n)
+        out[f"{column}, lesson"] = evaluate(talker(talk), seed, "lesson", n)
+        if not all(net.verify_dales_law() for net in (talk.listener.wants.net, talk.listener.plays.net)):
+            raise AssertionError("Dale's law is broken")
+    return out
+
+
 def run_job(job: Tuple[int, str, int, str]) -> Dict[str, Any]:
     seed, unheard, n, folder = job
     model = raised_brain(seed, Path(folder))
@@ -336,22 +379,13 @@ def run_job(job: Tuple[int, str, int, str]) -> Dict[str, Any]:
                 return ""
         return say
 
-    def talker() -> Callable[[str], str]:
-        fresh = copy.deepcopy(talk)    # what one conversation teaches does not leak into the next
-        def say(text: str) -> str:
-            reply = fresh.say(text)
-            if reply.simultaneous_count:
-                raise AssertionError(f"simultaneous spikes on {text!r}")
-            return reply.text
-        return say
-
     old = build_fair_questions(seed, CORE_CONCEPTS, CORE_CONCEPTS, per_action=1)
     out: Dict[str, Any] = {"seed": seed, "before": evaluate(plain, seed, unheard, n)}
     skills = {"before": {**ask(model, old), **choose_objects(model, seed, 40)}}
     talk = learn_to_converse(model, seed)
     skills["after"] = {**ask(model, old), **choose_objects(model, seed, 40)}
-    out["after"] = evaluate(talker, seed, unheard, n)
-    out["lesson"] = evaluate(talker, seed, "lesson", n)
+    out["after"] = evaluate(talker(talk), seed, unheard, n)
+    out["lesson"] = evaluate(talker(talk), seed, "lesson", n)
     out["skills"], out["many_names"] = skills, learn_many_names(model, seed)
     nets = (model.cortex, model.sensory_brain.net, talk.listener.wants.net, talk.listener.plays.net)
     if not all(net.verify_dales_law() for net in nets):
@@ -364,19 +398,24 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--final", action="store_true", help="report on the reserved final seeds and wordings")
     ap.add_argument("--conversations", type=int, default=60, help="per brain and column")
     ap.add_argument("--brains", default="/tmp/neurogenesis_brains", help="where raised brains are kept")
-    ap.add_argument("--wordings", choices=("dev", "second", "final"), help="use these instead of the usual ones")
+    ap.add_argument("--wordings", choices=("dev", "second", "final", "fresh"), help="use these instead of the usual ones")
+    ap.add_argument("--usage", action="store_true", help="only compare with and without kinds of words found in real speech")
     ap.add_argument("--workers", type=int)
     ap.add_argument("--out", type=Path)
     args = ap.parse_args(argv)
     seeds = FINAL_SEEDS if args.final else DEV_SEEDS
     jobs = [(s, args.wordings or ("final" if args.final else "dev"), args.conversations, args.brains) for s in seeds]
     with ProcessPoolExecutor(args.workers or os.cpu_count() or 1) as pool:
-        rows = list(pool.map(run_job, jobs))
-    columns = ("before", "after", "lesson")
+        rows = list(pool.map(run_usage_job if args.usage else run_job, jobs))
+    columns = ("after", "usage", "after, lesson", "usage, lesson") if args.usage else ("before", "after", "lesson")
     summary = {c: {k: [round(float(f([r[c][k] for r in rows if k in r[c]])), 4) for f in (np.mean, np.std)] for k in rows[0]["after"]} for c in columns}
-    print(f"{'':30s}" + "".join(f"{c:>14s}" for c in columns))
+    print(f"{'':30s}" + "".join(f"{c:>15s}" for c in columns))
     for k in summary["after"]:
         print(f"{k:30s}" + "".join(f"{100 * summary[c][k][0]:8.1f}±{100 * summary[c][k][1]:4.1f} " for c in columns))
+    if args.usage:
+        if args.out:
+            args.out.write_text(json.dumps({"seeds": list(seeds), "wordings": jobs[0][1], "summary": summary, "per_seed": rows}, indent=2) + "\n")
+        return 0
     skills = {when: {k: round(float(np.mean([r["skills"][when][k] for r in rows])), 4) for k in rows[0]["skills"]["before"]} for when in ("before", "after")}
     print("earlier skills:", *(f"{k} {100 * skills['before'][k]:.1f}->{100 * v:.1f}" for k, v in skills["after"].items() if k != "n"))
     names = {k: round(float(np.mean([r["many_names"][k] for r in rows])), 4) for k in rows[0]["many_names"]}

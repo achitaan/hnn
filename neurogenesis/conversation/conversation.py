@@ -26,6 +26,7 @@ from neurogenesis.conversation.lessons import (
     REMOVE, SAID, SAME, SIDE, TELL, THING, TURNS, WHERE, Lesson, build_lessons,
 )
 from neurogenesis.conversation.sorting import Sorter
+from neurogenesis.language.word_kinds import WordKinds
 from neurogenesis.transformer.episodes import ACTION_MODES, ParsedPrompt, build_reasoning_datasets, tokenize_text
 from neurogenesis.transformer.spiking_transformer import (
     _ATTR_TO_IDX, _HEAD_OF, _OPP_MAP, MAX_WM_SLOTS, N_PLANS, POS_KEYS, REL_KEYS, SpikingCorticalTransformer,
@@ -67,7 +68,12 @@ MAX_EVENTS = 7          # told events that it keeps in mind
 
 
 class Listener:
-    """What a sentence wants, and which part each word plays in it."""
+    """
+    What a sentence wants, and which part each word plays in it.
+
+    With `word_kinds`, found by listening to real speech, a word that no lesson had is heard as the
+    word it does know that is used most alike: "she sold the apple" as "she took the apple".
+    """
 
     LR = (0.10, 0.01)      # from the first lesson to the last
     UNKNOWN = 0.2          # how often a content word is treated as unknown, to practise on what is around it
@@ -75,10 +81,14 @@ class Listener:
     EXPLAINED = 0.8        # and for words being explained, which usually are unknown
     DAY_LR = 0.05          # for lessons spread over days, when nobody knows how many are still to come
     ROOM = 300             # sentences it can keep in mind for the nights
+    ALIKE = 0.5            # how alike an unfamiliar word must be used to a familiar one to be heard as that
+    HEARD = 10             # and in how many uses, since a few say little about a word
     INTERRUPTED = 0.3      # how often unknown little words come before a sentence, and half as often after it
 
-    def __init__(self, model: SpikingCorticalTransformer, seed: int = 0):
+    def __init__(self, model: SpikingCorticalTransformer, seed: int = 0, word_kinds: Optional[WordKinds] = None):
         self.model = model
+        self.word_kinds = word_kinds
+        self._stand_ins: Dict[str, str] = {}
         self.rng = np.random.default_rng(seed + 3)
         backend = model.backend == "cpp"
         self.wants = Sorter(KINDS, seed + 1, n_cues=1024, use_cpp=backend)
@@ -95,7 +105,7 @@ class Listener:
 
     def own_name(self, word: str) -> str:
         """The brain's own name for the thing, for a word that it knows only from overhearing others use it."""
-        return self.other_names[word] if word in self.other_names and self.sort_of(word) == NEW else word
+        return self.other_names[word] if word in self.other_names and self._sort(word) == NEW else word
 
     def meaning(self, word: str) -> Optional[str]:
         """
@@ -112,10 +122,15 @@ class Listener:
         self.model.learn_meaning(word, meaning)
         self._meanings.clear()
         self._known_forms = None
+        self._stand_ins.clear()
         self.little.discard(word)
 
     def sort_of(self, word: str) -> Optional[str]:
         """Thing, quality, act, place, side, relation or "not"; None for little words, `NEW` for unheard ones."""
+        return self._sort(self.heard_as(word))
+
+    def _sort(self, word: str) -> Optional[str]:
+        """The same for the word as it is, whatever other word it may be used like."""
         if word in self.model.sensory_brain.noun_word_to_slot:
             return THING
         if word in self.little:
@@ -137,21 +152,21 @@ class Listener:
 
     def _other_forms(self, words: Sequence[str]) -> List[Optional[Tuple[str, str]]]:
         """For each unheard word that is another form of a word it knows: which word, and what the form means."""
-        if self.forms is None or not any(self.sort_of(w) == NEW for w in words):
+        if self.forms is None or not any(self._sort(w) == NEW for w in words):
             return [None] * len(words)
         model = self.model
         size = (len(model.sensory_brain.noun_word_to_slot), len(model.heard_words), len(self.little))
         if self._known_forms is None or self._known_forms[0] != size:
             known = {(w, "many") for w in [*model.sensory_brain.noun_word_to_slot, *_ONE]}
             for w in {*model.heard_words, *_ATTR_TO_IDX}:
-                sort = self.sort_of(w) if len(w) > 1 else None
+                sort = self._sort(w) if len(w) > 1 else None
                 if sort == "act":
                     known |= {(w, m) for m in ("now", "before", "going on")}
                 elif sort == "quality":
                     known.add((w, "most"))     # not "hotter": that compares, which it cannot do
             self._known_forms = (size, frozenset(known))
         found = [self.forms.recognise(w, self._known_forms[1]) for w in words]
-        return [x if x is not None and (x[0] in _ONE or self.sort_of(w) == NEW) else None for w, x in zip(words, found)]
+        return [x if x is not None and (x[0] in _ONE or self._sort(w) == NEW) else None for w, x in zip(words, found)]
 
     def plain(self, words: Sequence[str]) -> List[str]:
         """
@@ -171,6 +186,22 @@ class Listener:
         return replace(lesson, words=tuple(
             x[0] if x is not None and (x[1] == "going on" or x[1] == "before" and p == ACT) else w for w, p, x in zip(lesson.words, lesson.parts, found)
         ))
+    def heard_as(self, word: str) -> str:
+        """
+        The word itself if it was in a lesson or has a meaning, or if nothing is known about how it
+        is used. Otherwise the little word that is used most like it, unless a word with a meaning is
+        used even more like it: then it probably has a meaning too, which is worth asking about. So does
+        a word that is used unlike any it knows: "all" is no "mine" and no "called".
+        """
+        if self.word_kinds is None or not word.isalnum() or word in self.little or word in self.model.sensory_brain.noun_word_to_slot:
+            return word
+        if word not in self._stand_ins:
+            alike = None
+            if self.meaning(word) is None and word not in self.model.heard_words and len(self.word_kinds.uses.get(word, ())) >= self.HEARD:
+                known = {*self.little, *self.model.sensory_brain.noun_word_to_slot, *_ATTR_TO_IDX, *self.model.heard_words}
+                alike = self.word_kinds.most_alike(word, known, self.ALIKE)
+            self._stand_ins[word] = alike if alike in self.little else word
+        return self._stand_ins[word]
 
     _MAY_BE: Dict[Optional[str], FrozenSet[str]] = {
         THING: frozenset({THING}), "quality": frozenset({PICKS, SAID, MEANS, DEFINED}), "act": frozenset({ACT, MEANS, DEFINED, LITTLE}),
@@ -324,6 +355,7 @@ class Listener:
         (what the sentence wants, the part of each word, the sort of each word). `puzzled`: whether
         the meaning of some word was just asked for, so that the answer may leave the word out.
         """
+        words = [self.heard_as(w) for w in words]
         sorts = [self.sort_of(w) for w in words]
         shape = self._shape(words, sorts)
         short = self._in_short(shape, self._parts(shape, sorts, "?"))
@@ -740,6 +772,8 @@ class Conversation:
         self.model.save_checkpoint(path)
         ear = self.listener
         forms = {"forms": ear.forms.sorter.net.syn_weight} if ear.forms is not None else {}
+        if ear.word_kinds is not None:
+            ear.word_kinds.save(path.with_suffix(".kinds.npz"))
         np.savez_compressed(
             path.with_suffix(".talk.npz"), wants=ear.wants.net.syn_weight, plays=ear.plays.net.syn_weight, **forms,
             meta_json=json.dumps({
@@ -766,6 +800,17 @@ class Conversation:
         ear.little, ear.content = set(meta["little"]), set(meta.get("content", ()))
         ear.heard = meta.get("heard", 0)
         ear.memories = [Lesson(k, tuple(w), tuple(p), *rest) for k, w, p, *rest in meta.get("memories", ())]
+        kinds = path.with_suffix(".kinds.npz")
+        if kinds.exists():
+            ear.word_kinds = WordKinds.load(kinds, use_cpp)
+        ear.other_names = dict(meta.get("other_names", {}))
+        if meta.get("forms"):
+            ear.forms = WordForms.restore(meta["forms"], data["forms"], use_cpp=use_cpp)
+        events = None
+        if meta.get("events"):         # not in brains saved before they learned about events
+            events = EventListener(model.sensory_brain.noun_word_to_slot, meta["events"]["seed"], use_cpp)
+            events.restore(meta["events"], data["event_wants"], data["event_plays"], data["event_voice"])
+        return cls(model, ear, events)
 
 
 def revisit_relations(model: SpikingCorticalTransformer, seed: int, n: int = 160) -> List[str]:
@@ -794,10 +839,10 @@ def revisit_relations(model: SpikingCorticalTransformer, seed: int, n: int = 160
     return again
 
 
-def learn_to_converse(model: SpikingCorticalTransformer, seed: int = 0, n_lessons: int = 12000) -> Conversation:
+def learn_to_converse(model: SpikingCorticalTransformer, seed: int = 0, n_lessons: int = 12000, word_kinds: Optional[WordKinds] = None) -> Conversation:
     """Teach a brain that already knows words and objects to hold a conversation."""
     revisit_relations(model, seed)
-    listener = Listener(model, seed)
+    listener = Listener(model, seed, word_kinds)
     listener.forms = learn_word_forms(seed, use_cpp=model.backend == "cpp")
     listener.learn(build_lessons(n_lessons, seed))
     for name, sentence in REPLIES.items():

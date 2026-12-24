@@ -67,6 +67,14 @@ Every change **must** preserve these invariants:
 - `neurogenesis/training/` — Developmental & GPT training pipelines.
 - `neurogenesis/server/` & `web/` — FastAPI server and interactive Brain / Spiking GPT Studio UI.
 - `tests/` — Pytest suite (`test_engine.py`, `test_brain.py`, `test_transformer.py`, `test_api.py`, `test_stress_benchmark.py`, `test_relational_and_multiturn.py`, `test_told_descriptions.py`, `test_combined_brain.py`, `test_conversation.py`, `test_language_test.py`).
+- `neurogenesis/language/` — Learning from real speech:
+  - `childes.py` — downloads speech to children (AO-CHILDES, to listen to) and speech with linguists' tags (UD English-CHILDES, only for scoring) to `~/.cache/neurogenesis`. Neither may be committed.
+  - `word_kinds.py` — `WordKinds`, a separate spiking circuit that finds kinds of words from the common words around them, and places new words. `Listener` uses it to hear a word no lesson had as the known word used most alike; `at_home` judges sentences.
+  - `benchmark.py` — agreement with the tags, new words, and k-means for comparison. Same seeds as `fair_benchmark`.
+- `neurogenesis/world/` — Synthetic multi-sensory concept stimuli.
+- `neurogenesis/training/` — Developmental & GPT training pipelines.
+- `neurogenesis/server/` & `web/` — FastAPI server and interactive Brain / Spiking GPT Studio UI.
+- `tests/` — Pytest suite (`test_engine.py`, `test_brain.py`, `test_transformer.py`, `test_api.py`, `test_stress_benchmark.py`, `test_relational_and_multiturn.py`, `test_told_descriptions.py`, `test_combined_brain.py`, `test_conversation.py`, `test_word_kinds.py`).
 - `checkpoints/` — Trained `.npz` weights and training history JSONs (committed on `main` only).
 - `results/` — Benchmark JSONs and PNG plots (committed on `main` only).
 - `OPTIMIZATION_LOG.md` & `HANDOFF.md` — Campaign progression ledger and resume notes.
@@ -115,6 +123,8 @@ python3 -m neurogenesis.word_forms.benchmark                 # about 1 min
 python3 -m neurogenesis.word_forms.families_benchmark        # downloads 21 MB of speech, about 1 min
 python3 -m neurogenesis.word_forms.talk_benchmark            # uses the brains of conversation.benchmark, about 2 min
 python3 -m neurogenesis.conversation.nights_benchmark        # sentences over 33 days, with and without sleep; about 20 min on 4 cores
+python3 -m neurogenesis.conversation.benchmark --usage       # conversations with and without kinds of words
+python3 -m neurogenesis.language.benchmark                   # kinds of words, about 4 min on 4 cores
 python3 -m neurogenesis.transformer.whole_brain_benchmark    # one brain, every skill; about 25 min on 4 cores
 python3 -m neurogenesis.language_test.run pr14               # the shared language test, practice items; --final only to report a finished change
 ```
@@ -182,6 +192,8 @@ As of Wave 2 (`main` commit `591e962`):
 - **Shared language test (`results/language_test_final_word_forms.json`, test in PR 23)**: `69.9` overall against `69.6` for PR 14's brain, no real difference.
 - **The word list** (`collect.py`) takes treebank pairs too, since UniMorph lacks common words such as "found", "ran" and "children". CHILDES may not be republished here, so its text is downloaded when needed.
 - **Vocabulary without a limit**: `NeuroGenesisBrain.grow_vocabulary` and `SpikingCorticalTransformer.grow` add word neurons when all are taken. `EventDrivenSpikingNetwork.inherit` keeps every older neuron, synapse and delay, so old answers are identical. Networks are rebuilt in the same steps on loading (`growths`), since new random synapses depend on the sizes. After 40 new names the brain says all 40 (invented objects, all senses) and still picks the right old object `97.1%` of the time (before: `97.8%`).
+- **Kinds of words from real speech (8 final seeds, `results/word_kinds_final.json`, `results/word_kinds_conversation_final.json`)**: after 4.3 million words said to children, without labels, `87.0%` of the words in speech from four other families are in a kind that agrees with the linguists' tags on thing, action, quality or other (`76.4%` averaged over the four). k-means on the same remembered uses gets `85.7%`, one answer for everything `64.4%`, one tag per word at best `90.9%`. Words left out of what was heard are placed right `57.6%` of the time after 1 use, `68.5%` after 3, `78.1%` after 10; always saying "thing" gets `63.4%`, so one use is not enough. In conversations in wordings full of words no lesson had (FRESH), hearing such a word as the known one used most alike raises turns right from `90.2%` to `91.8%` and flawless conversations from `39.2%` to `47.1%`. A first version, without the limits `ALIKE` and `HEARD`, reached `92.7%` and `52.1%` there but heard "all" as "mine" and new names as little words, which lowered the shared language test (`70.1%` to `69.4%`); now nothing there falls. In wordings with few unknown words it changes nothing (practice, 4 seeds). Giving the lessons themselves the kinds of the words as extra cues did not help (3 tuning seeds, tried with an earlier version of the kinds). FRESH has been used three times: tune further only with a new set.
+- **Telling sentences from scrambled ones (shared language test, 8 final seeds)**: `WordKinds.at_home` asks how much sooner each word's own kind fires in its place than the usual kind does. Grammar `50%` to `66.0%`, overall `70.1%` to `74.5%`. It sees only direct neighbours: agreement across a phrase, reflexives and islands stay near or below chance.
 - **What limits hard pictures**: splitting a picture into patches, pairing them, and the list of cues are fixed rules (`gaze.py`), computed on the picture rather than by spiking neurons, and assume objects of one or two flat colours.
 - **High-priority next targets** (see `HANDOFF.md` for full details):
   1. **Sensory recovery & metaplasticity**: Raise `touch_taste_naming_top1` back to `>=97%` (from `92.5%`), `word_to_vision_cos >= 0.90`, and add synaptic-tagging consolidation in `NeuroGenesisBrain.teach_concept` so old-24 retention on `stress_benchmark` reaches `>=92%`.
