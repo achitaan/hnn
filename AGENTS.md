@@ -56,6 +56,7 @@ Every change **must** preserve these invariants:
   - `speaker.py` — `Speaker`: a `Sorter` that chooses the next word, ending, thing or quality; learned by listening. `narrator.py` — `Narrator` (fixed rules: what is worth saying about what is sensed) and `learn_to_speak`.
   - `judge.py` — strict English grammar that reads sentences back, for scoring only. **Never use it in lessons or while speaking.**
   - `benchmark.py` — grammar, meaning and truth, in fresh scenes and in conversation. Same seeds as `fair_benchmark`.
+  - `real_speech.py` — learning to build sentences from real speech to children instead of the lessons' grammar: `Reader` (fixed rules: what an utterance means, from the kinds of words of `WordKinds`) and `RealSpeaker` (learned: order, little words, endings). `real_benchmark.py` — says unheard real utterances again and describes made-up scenes, against a trigram model with search. Same seeds as `fair_benchmark`.
 - `neurogenesis/language/` — Learning from real speech:
   - `childes.py` — downloads speech to children (AO-CHILDES, to listen to) and speech with linguists' tags (UD English-CHILDES, only for scoring) to `~/.cache/neurogenesis`. Neither may be committed.
   - `word_kinds.py` — `WordKinds`, a separate spiking circuit that finds kinds of words from the common words around them, and places new words. `Listener` uses it to hear a word no lesson had as the known word used most alike.
@@ -63,7 +64,7 @@ Every change **must** preserve these invariants:
 - `neurogenesis/world/` — Synthetic multi-sensory concept stimuli.
 - `neurogenesis/training/` — Developmental & GPT training pipelines.
 - `neurogenesis/server/` & `web/` — FastAPI server and interactive Brain / Spiking GPT Studio UI.
-- `tests/` — Pytest suite (`test_engine.py`, `test_brain.py`, `test_transformer.py`, `test_api.py`, `test_stress_benchmark.py`, `test_relational_and_multiturn.py`, `test_told_descriptions.py`, `test_combined_brain.py`, `test_conversation.py`, `test_word_kinds.py`).
+- `tests/` — Pytest suite (`test_engine.py`, `test_brain.py`, `test_transformer.py`, `test_api.py`, `test_stress_benchmark.py`, `test_relational_and_multiturn.py`, `test_told_descriptions.py`, `test_combined_brain.py`, `test_conversation.py`, `test_word_kinds.py`, `test_speaking.py`, `test_real_speech.py`).
 - `checkpoints/` — Trained `.npz` weights and training history JSONs (committed on `main` only).
 - `results/` — Benchmark JSONs and PNG plots (committed on `main` only).
 - `OPTIMIZATION_LOG.md` & `HANDOFF.md` — Campaign progression ledger and resume notes.
@@ -107,6 +108,7 @@ python3 -m neurogenesis.transformer.asking_benchmark
 python3 -m neurogenesis.benchmarks.sight_benchmark           # about 15 min on 4 cores
 python3 -m neurogenesis.conversation.benchmark               # raises brains first (3 min each, kept in /tmp), then about 1 min
 python3 -m neurogenesis.speaking.benchmark                   # same brains, then about 3 min per brain; install link-grammar for a second opinion
+python3 -m neurogenesis.speaking.real_benchmark              # learned from real speech; about 30 min per brain and speaker, 1.6 GB each (--workers)
 python3 -m neurogenesis.conversation.benchmark --usage       # conversations with and without kinds of words
 python3 -m neurogenesis.language.benchmark                   # kinds of words, about 4 min on 4 cores
 python3 -m neurogenesis.transformer.whole_brain_benchmark    # one brain, every skill; about 25 min on 4 cores
