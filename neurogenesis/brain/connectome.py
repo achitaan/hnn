@@ -39,7 +39,7 @@ strictly asynchronous, one-neuron-at-a-time continuous-time event-driven engine:
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 
@@ -1040,12 +1040,17 @@ class NeuroGenesisBrain:
         taste: Optional[np.ndarray] = None,
         sound: Optional[np.ndarray] = None,
         attributes: Optional[Sequence[str]] = None,
+        views: Optional[Sequence[SensorySample]] = None,
         n_exposures: int = 6,
         sleep_after: bool = True,
     ) -> Dict[str, Any]:
         """
         Teach the trained brain a brand-new concept in just a few live exposures via
         novelty-gated online STDP + adult hippocampal neurogenesis — without retraining!
+
+        `views` are different looks at the object (other angles, light, grip). They are shown
+        in turn instead of repeating one look, so pass at least `n_exposures` of them to never
+        repeat. The object is then learned at everyday strength rather than with a novelty boost.
         """
         key = word.strip().lower()
         slot = self.allocate_word_slot(key)
@@ -1059,6 +1064,8 @@ class NeuroGenesisBrain:
             g_idx = mac_pop.start_idx + int(loc)
             self.net.theta_base[g_idx] = 0.84
 
+        if views:
+            image, touch, taste, sound = views[0].image, views[0].touch, views[0].taste, views[0].sound
         valid_attrs = [a.strip().lower() for a in (attributes or []) if a.strip().lower() in self.attr_word_to_slot]
         sample = SensorySample(
             concept=key,
@@ -1102,12 +1109,13 @@ class NeuroGenesisBrain:
             active_mods.append("sound")
 
         total_spikes = 0
-        for _ in range(n_exposures):
+        looks = [replace(v, concept=key, words=sample.words) for v in views] if views else [sample]
+        for i in range(n_exposures):
             res = self.experience(
-                sample,
+                looks[i % len(looks)],
                 stage_id=5,
                 plastic_tracts=novel_tracts,
-                neuromod_gain=1.35,
+                neuromod_gain=1.0 if views else 1.35,
                 active_modalities=active_mods,
                 record_episode=True,
                 apply_homeo=True,
