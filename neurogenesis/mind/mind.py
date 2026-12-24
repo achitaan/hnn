@@ -18,6 +18,7 @@ heated is hot for every later question, whichever skill answers it.
 from __future__ import annotations
 
 import json
+from collections import Counter
 from pathlib import Path
 from typing import Any, Callable, Dict, FrozenSet, List, Mapping, Optional, Sequence, Set, Tuple
 
@@ -44,6 +45,7 @@ from neurogenesis.world.sensory_world import ATTRIBUTE_WORDS, CORE_CONCEPTS
 WHAT_IS_IT = "i do not know this . what is it ?"
 NO_IDEA = "i do not know ."
 NOT_FOUND = "i can not find it ."
+ANY = {"something", "anything"}
 ERRAND = 80         # actions it may take to fetch something
 
 # For each tool within reach, a function that uses it on the thing met in this place
@@ -55,11 +57,13 @@ class Switchboard:
 
     LR = (0.10, 0.01)
     VIEW = 4              # cells that only tell whether what is spoken of is there
-    ELSEWHERE = 0.2       # share of questions about named things that is about ones not in view
+    TELLING = 5.0         # a word is telling if it is heard so many times more often than in talk
+    ELSEWHERE = 0.2       # share of questions that is about things not in view
 
     def __init__(self, ear: Listener, seed: int = 0, events: Sequence[str] = (), comparing: Sequence[str] = ()):
         self.ear, self.seed = ear, seed
         self.events, self.comparing = set(events), set(comparing)
+        self.telling: Dict[str, List[str]] = {}
         self.calls = Sorter(CALLS, seed + 9, n_cues=2048, use_cpp=ear.model.backend == "cpp")
 
     def _cues(self, words: Sequence[str], in_view: bool, sorts: Optional[Sequence[Optional[str]]] = None) -> List[Tuple[str, ...]]:
@@ -77,10 +81,12 @@ class Switchboard:
         ear, rng = self.ear, np.random.default_rng(self.seed + 200_000)
         slots = {"n": CORE_CONCEPTS, "q": ATTRIBUTE_WORDS, "e": sorted(self.events), "c": sorted(self.comparing)}
         heard: List[Tuple[str, Lesson, bool]] = []
-        for lesson in build_lessons(10 * n, self.seed + 1):
+        for lesson in build_lessons(16 * n, self.seed + 1):
             absent = lesson.kind in (ADD, DEFINE) or self._new_thing(lesson) or (
-                THING in lesson.parts and lesson.words[-1] == "?" and rng.random() < self.ELSEWHERE)
+                lesson.words[-1] == "?" and not ANY & set(lesson.words) and rng.random() < self.ELSEWHERE)
             heard.append((TALK, lesson, not absent))
+            if ANY & set(lesson.words) and lesson.kind not in (ADD, DEFINE, TELL):
+                heard.append((WISH, lesson, False))     # nothing like that is here, so somebody goes and gets it
         for _ in range(3 * n):
             goal = goals[rng.integers(len(goals))]
             ways = ways_to_say(goal)
@@ -90,6 +96,7 @@ class Switchboard:
             if slots[needs]:
                 for words in build(call, n, slots, rng):
                     heard.append((call, Lesson(call, tuple(words), (LITTLE,) * len(words)), bool(rng.random() < 0.7)))
+        self._notice_telling_words(heard)
         order = rng.permutation(len(heard))
         for i, lr in zip(order, np.geomspace(*self.LR, len(order))):
             call, lesson, in_view = heard[int(i)]
@@ -97,6 +104,18 @@ class Switchboard:
             # In the short lists for the other skills every word counts: without "why" it is another question
             sorts = [self._perhaps_unheard(w, p, lesson) for w, p in zip(lesson.words, lesson.parts)] if call in (TALK, WISH) else None
             self.calls.practise([self._cues(lesson.words, in_view, sorts)], [call], lr)
+
+    def _notice_telling_words(self, heard: Sequence[Tuple[str, Lesson, bool]]) -> None:
+        """Words that go with one skill much more than with talk, as "why" and "make" do."""
+        often = {call: Counter(w for c, lesson, _ in heard if c == call for w in set(lesson.words)) for call in CALLS}
+        total = Counter(c for c, _, _ in heard)
+        self.telling = {
+            call: sorted(w for w, k in often[call].items() if k * total[TALK] > self.TELLING * often[TALK][w] * total[call])
+            for call in (HOW, WHY, MAKE)}
+
+    def may_call_for(self, words: Sequence[str]) -> Set[str]:
+        """The skills for which it hears a telling word."""
+        return {call for call, telling in self.telling.items() if set(words) & set(telling)}
 
     @staticmethod
     def _new_thing(lesson: Lesson) -> bool:
@@ -275,7 +294,7 @@ class Mind(Conversation):
         if wish and not self._at_hand(words):
             possible.add(WISH)
         if self.model.consequences is not None:
-            possible |= {HOW, WHY, MAKE}
+            possible |= self.switch.may_call_for(words)
             if any(w in self.model.consequences.events for w in words):
                 possible.add(HAPPEN)
         if self._comparable() is not None and any(w in self.switch.comparing for w in words):
@@ -555,7 +574,7 @@ class Mind(Conversation):
         arrays: Dict[str, np.ndarray] = {}
         if self.switch is not None:
             meta["switch"] = {"seed": self.switch.seed, "events": sorted(self.switch.events),
-                              "comparing": sorted(self.switch.comparing), "calls": self.switch.calls.state()}
+                              "comparing": sorted(self.switch.comparing), "telling": self.switch.telling, "calls": self.switch.calls.state()}
             arrays["switch"] = self.switch.calls.net.syn_weight
         if self.wishes is not None:
             meta["wishes"] = {"verbs": sorted(self.wishes.verbs), "little": sorted(self.wishes.little), "plays": self.wishes.plays.state(),
@@ -582,6 +601,7 @@ class Mind(Conversation):
         if "switch" in meta:
             m = meta["switch"]
             switch = Switchboard(ear, m["seed"], m["events"], m["comparing"])
+            switch.telling = m["telling"]
             switch.calls.restore(m["calls"], data["switch"])
         if "wishes" in meta:
             m = meta["wishes"]
