@@ -62,6 +62,7 @@ Every change **must** preserve these invariants:
   - `data/english_forms.tsv` — made by `collect.py` from UD English EWT and FrequencyWords (both CC BY-SA 4.0) and UniMorph (CC BY-SA 3.0).
   - `benchmark.py` — held-out and made-up words, and exceptions as the brain grows up. `talk_benchmark.py` — the same forms inside conversations.
   - `families.py` — finds out from plain speech which past belongs to which word. `families_benchmark.py` tunes on speech to younger children and reports on speech to older ones.
+  - `nights_benchmark.py` — sentences learned over many days (`Listener.spend_day`), with and without nights (`Listener.sleep`). The NIGHTS wordings are only for its `--final`.
 - `neurogenesis/world/` — Synthetic multi-sensory concept stimuli.
 - `neurogenesis/training/` — Developmental & GPT training pipelines.
 - `neurogenesis/server/` & `web/` — FastAPI server and interactive Brain / Spiking GPT Studio UI.
@@ -113,6 +114,7 @@ python3 -m neurogenesis.conversation.benchmark               # raises brains fir
 python3 -m neurogenesis.word_forms.benchmark                 # about 1 min
 python3 -m neurogenesis.word_forms.families_benchmark        # downloads 21 MB of speech, about 1 min
 python3 -m neurogenesis.word_forms.talk_benchmark            # uses the brains of conversation.benchmark, about 2 min
+python3 -m neurogenesis.conversation.nights_benchmark        # sentences over 33 days, with and without sleep; about 20 min on 4 cores
 python3 -m neurogenesis.transformer.whole_brain_benchmark    # one brain, every skill; about 25 min on 4 cores
 python3 -m neurogenesis.language_test.run pr14               # the shared language test, practice items; --final only to report a finished change
 ```
@@ -185,3 +187,6 @@ As of Wave 2 (`main` commit `591e962`):
   1. **Sensory recovery & metaplasticity**: Raise `touch_taste_naming_top1` back to `>=97%` (from `92.5%`), `word_to_vision_cos >= 0.90`, and add synaptic-tagging consolidation in `NeuroGenesisBrain.teach_concept` so old-24 retention on `stress_benchmark` reaches `>=92%`.
   2. **Exact-match & multi-seed stability**: Push `exact_match_acc` toward `>=85%` and verify 5-seed stability (`[42, 7, 101, 202, 999]`).
   3. **Sparsity / SynOps Pareto**: Reduce active neuron fraction (`<10%`), spikes/episode (`<650`), and SynOps (`<35k`) via sleep-SHY pruning and kernel refinements.
+- **Sleep keeps sentences (8 final seeds, `results/nights_final.json`)**: `Listener` keeps 300 of the sentences it heard, an even sample of all days, and `sleep()` works 200 of them out again. When each of 33 days brings one kind of sentence, `63.1%` of all days' sentences are still understood completely at the end without nights, `59.6%` when the evening repeats that day's own sentences as often, `95.2%` with nights, and `96.6%` when everything comes in one random order. On days that mix all kinds there is little to save (`93.1%` against `95.2%`). A brain that had all its lessons and then hears 11 topic days of new wordings falls from `89.4%` to `67.1%` of conversation turns right without nights, and stays at `90.9%` with them. **Call `sleep` after every `spend_day`.** Dev seeds: 50 dreams a night keep `94.6%`, 20 keep `91.6%`; room for only 50 sentences keeps `90.9%`; swapping phrases between remembered sentences while dreaming made no clear difference; weakening all synapses at night instead was no better than nothing.
+- **What makes replay help or harm**: it needs the true experience. Dreaming of sentences with what the brain itself now takes them to mean keeps `86.9%` instead of `95.2%`. In the senses (8 nights after 6 new objects, 8 final seeds), replaying imagined objects lowers naming the new ones from all senses from `98.4%` to `91.1%`, real memories to `95.3%`, while old ones from touch and taste go from `89.6%` to `94.5%` with real memories. And it only helps where memories share synapses: every word has its own synapses onto its meaning, so 30 new real words learned from 8 pointed-at scenes each are kept without any sleep (`74.2%` right that evening and `74.2%` after 10 days), replay adds nothing clear (`75.4%`), and weakening synapses at night costs old words (`100%` to `93.0%`).
+- **Shared language test (final items, 8 final seeds, `results/language_test_final_uses.jsonl`; the test itself is in another branch)**: after 33 topic days `55.5` overall without nights and `67.9` with them; the same lessons mixed at school (PR 14) give `69.6`. Nights only keep what was taught: nobody has taught this brain to judge grammar or real words outside its world.
