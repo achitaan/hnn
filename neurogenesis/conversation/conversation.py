@@ -444,6 +444,7 @@ class Conversation:
         self.question: Optional[_Question] = None        # what was asked last ("and the other one ?")
         self.puzzle: Optional[Tuple[str, List[str]]] = None   # a word it asked about, and the sentence it was in
         self.happened: List[Told] = []                   # who did what to whom, as far as it was told
+        self._as_said: Dict[Tuple[str, ...], List[str]] = {}    # sentences of this utterance before `Listener.plain`
         self._slots: Dict[Tuple[Any, ...], Any] = {}
         self._ties = 0
 
@@ -457,7 +458,9 @@ class Conversation:
                 sentences.append([])
         said, kind = [], DESCRIBE
         sentences = [words for words in sentences if any(w not in _STOPS for w in words)]
-        sentences = [self.listener.plain(words) for words in sentences]
+        plain = [self.listener.plain(words) for words in sentences]
+        self._as_said = {tuple(p): words for p, words in zip(plain, sentences)}
+        sentences = plain
         for i, words in enumerate(sentences):
             word = self._word_explained_next(*sentences[i:i + 2]) if i + 1 < len(sentences) else None
             if word is not None:
@@ -551,6 +554,8 @@ class Conversation:
 
     def _about_events(self, words: List[str], leaves: bool) -> Optional[Tuple[str, str]]:
         """Remember what is said to happen and answer who did it, or whom it was done to; None if it is about something else."""
+        # "bit" and "bitten" tell who did it, which "bite" does not
+        words = [w if w in self._nouns else said for w, said in zip(words, self._as_said.get(tuple(words), words))]
         self.events.nouns.update(self._nouns)
         wants = self.events.wants_what(words, self.happened)
         if wants == OTHER:
