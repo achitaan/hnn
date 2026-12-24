@@ -284,13 +284,15 @@ class Consequences:
             doing.worked = self.MEMORY * doing.worked + bool(changed.any())
         return self.watch(split(b), name, split(a), calm)
 
-    def go_over(self, episodes: Sequence[Episode], rng: np.random.Generator, rounds: int = 8, settle: float = 0.7) -> None:
+    def go_over(self, episodes: Sequence[Episode], rng: np.random.Generator, rounds: int = 8, settle: float = 0.7,
+                remembered: Optional[Sequence[Episode]] = None) -> None:
         """
         Go over what was lived through, each time with less change, so that what fits everything
-        settles. The feelings are recalled a little differently each time.
+        settles. The feelings are recalled a little differently each time. `remembered`: also what was
+        lived through before, since one quiet day says too little about whether two doings are the same.
         """
         with np.errstate(invalid="ignore"):
-            self._join_alike(episodes, rng)
+            self._join_alike(episodes if remembered is None else remembered, rng)
             self._be_reminded(episodes)
         told = [(e, name) for e in episodes
                 for name in [self._doing(e.action, e.using, e.before.facts)] if name is not None and not np.isnan(e.before.felt - e.after.felt).all()]

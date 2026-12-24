@@ -213,7 +213,8 @@ class Mind(Conversation):
 
     def learn_from_diary(self) -> None:
         """Learn what comes of doing things from everything that is new in the diary, and go over it."""
-        new = [e for e in self.diary.episodes[self._learned_from:] if e.where != BENCH]    # learned from as it happened
+        lived = lambda since: [e for e in self.diary.episodes[since:] if e.where != BENCH]    # learned from as it happened
+        new = lived(self._learned_from)
         self._learned_from = len(self.diary)
         if self.model.consequences is None:
             self.model.consequences = Consequences(self.model.seed, backend=self.model.backend)
@@ -221,7 +222,7 @@ class Mind(Conversation):
         for episode in new:
             known.live(episode)
         rng = np.random.default_rng(self.model.seed + 97_000 + len(self.diary))
-        known.go_over(new, rng)
+        known.go_over(new, rng, remembered=lived(0))
         if self.actor is not None and self.actor.learning:
             for episode in self.diary.only(lambda e: e.where == HOME).sample(REMINDERS, rng):
                 self.actor.consequences.live(episode)       # so that one bad day does not undo many good ones

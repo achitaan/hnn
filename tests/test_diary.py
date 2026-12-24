@@ -53,6 +53,24 @@ def test_finds_out_where_an_act_does_something(known):
     np.testing.assert_allclose(known.foresee(thing, way[0])["taste"], 0.3)    # never tasted, so nothing is claimed
 
 
+def test_a_quiet_day_does_not_make_two_places_one():
+    """Only cold things are heated and only hot ones cooled, so that day alone the feeling before would tell enough."""
+    diary = a_life()
+    known = learned(diary)
+    for day in range(3):
+        rng, today = np.random.default_rng(day), []
+        for place, felt, then in ((STOVE, 0.2, 0.92), (STOVE, 0.25, 0.92), (FREEZER, 0.8, 0.06)):
+            before = rng.uniform(0.1, 0.9, 8)
+            before[0] = felt
+            after = before.copy()
+            after[0] = then
+            today.append(Episode(Moment(join({"touch": before}), facts(place)), "use", Moment(join({"touch": after}), facts(place)), "home"))
+            known.live(today[-1])
+        diary = Diary([*diary, *today])
+        known.go_over(today, rng, remembered=diary.episodes)
+    assert places(known) == {STOVE, FREEZER}
+
+
 def test_learns_nothing_true_from_a_shuffled_diary():
     diary = a_life().shuffled(np.random.default_rng(1))
     assert places(learned(diary)) != {STOVE, FREEZER}
