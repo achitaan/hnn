@@ -53,6 +53,7 @@ Every change **must** preserve these invariants:
   - `benchmark.py` — ten-turn conversations in unheard wordings. Same seeds as `fair_benchmark`.
 - `neurogenesis/listening/` — Finding words in speech without spaces:
   - `word_finder.py` — `WordFinder`, a separate spiking circuit: BREAK and FLOW race after every sound. `settle` sets its head start without being told where words end.
+  - `running_ear.py` — `RunningEar`: from recordings to sounds with weights, taught or told nothing. Computed, not spiking, no gradients. `recordings_benchmark.py` tests both together.
   - `speech.py` — fetches real speech (never committed). `benchmark.py` — against known ways to find words, on held-out speech. Same seeds as `fair_benchmark`.
 - `neurogenesis/world/` — Synthetic multi-sensory concept stimuli.
 - `neurogenesis/training/` — Developmental & GPT training pipelines.
@@ -101,6 +102,7 @@ python3 -m neurogenesis.transformer.asking_benchmark
 python3 -m neurogenesis.benchmarks.sight_benchmark           # about 15 min on 4 cores
 python3 -m neurogenesis.conversation.benchmark               # raises brains first (3 min each, kept in /tmp), then about 1 min
 python3 -m neurogenesis.listening.benchmark                  # words in speech without spaces; about 15 min on 4 cores, fetches speech first
+python3 -m neurogenesis.listening.recordings_benchmark       # words in recordings; about 35 min on 4 cores, fetches 600 MB first
 python3 -m neurogenesis.transformer.whole_brain_benchmark    # one brain, every skill; about 25 min on 4 cores
 ```
 
@@ -157,7 +159,9 @@ As of Wave 2 (`main` commit `591e962`):
 - **Vocabulary without a limit**: `NeuroGenesisBrain.grow_vocabulary` and `SpikingCorticalTransformer.grow` add word neurons when all are taken. `EventDrivenSpikingNetwork.inherit` keeps every older neuron, synapse and delay, so old answers are identical. Networks are rebuilt in the same steps on loading (`growths`), since new random synapses depend on the sizes. After 40 new names the brain says all 40 (invented objects, all senses) and still picks the right old object `97.1%` of the time (before: `97.8%`).
 - **Words in speech without spaces (8 final seeds, one run on held-out speech, `results/word_finding_final.json`)**: share of words found with both ends right (F-score). Real speech to babies as syllables: brain `89.8%`, best known way (mutual information, level tuned) `84.8%`, PUDDLE `78.5%`, a break after every syllable `72.4%`. As single sounds: `70.6%`, Goldwater's Bayesian segmenter `67.3%` (4 seeds, only 100+100 sweeps where 20,000 are usual), PUDDLE `52.1%`. Books read aloud, sounds as a forced aligner heard them: `47.0%`, PUDDLE `33.7%`. Learning from its own breaks gives most of it (without: `83.5`, `58.8`, `37.1`); expectation matters for syllables (without: `77.3`) and little for sounds to babies (`68.4`).
 - **The head start of BREAK decides a lot**: 0.6 off costs 10 to 14 points on sounds to babies (tuning speech). `settle` picks it by the briefest description, without labels: `89.4%` and `69.2%` on speech to babies, but only `9.5%` on books, where it breaks nearly everywhere. Use the hand-set value there.
-- **It needs sounds heard right**: 10% of sounds misheard lowers books from `47.0%` to `30.2%`, 30% to `14.6%`. From the recordings themselves (units clustered from the spectrum, a tuning experiment outside the repository) it was barely above chance: 28.7% of breaks against 24.1%. The transcripts pronounce each word the same way every time, which makes the speech to babies easier than real sound.
+- **Words in recordings (8 final seeds, 10 readers heard by neither ear nor word finder, one run, `results/word_finding_recordings_final.json`)**: with an ear taught which sound is which, `23.2%` of words and `49.6%` of breaks are right (within 30 ms), best known way `16.4%` and `44.8%` (PUDDLE), guessing `5.6%` and `24.1%`. Hearing clear speech to babies first gives most of the gain (without: `17.6%`), hearing several possible sounds at once a little (best guesses only: `21.6%`). With an ear that is told nothing it is `9.1%`, against `7.5%` for PUDDLE and `5.0%` for guessing.
+- **What limits it is the ear** (tuning readers): it gets about 40% of sounds wrong. With all sounds right, words in books reach `47.0%`; with 10% replaced at random `30.2%`, with 30% `14.6%`. The transcripts of speech to babies pronounce each word the same way every time, which makes them easier than recordings.
+- **Tried without gain** (one tuning seed, computed): how long sounds last (learning from its own breaks then ran away), trusting new runs less, tenfold more clear speech (+1 point), sound cells made for whole words (52% of sounds wrong against 40%).
 - **Without any pauses** (four made-up words for two minutes, as in Saffran et al. 1996) expectation alone finds every word on all 8 seeds; with everything on it finds none, because learning from its own breaks then runs away.
 - **What limits hard pictures**: splitting a picture into patches, pairing them, and the list of cues are fixed rules (`gaze.py`), computed on the picture rather than by spiking neurons, and assume objects of one or two flat colours.
 - **High-priority next targets** (see `HANDOFF.md` for full details):
