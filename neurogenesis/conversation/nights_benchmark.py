@@ -10,6 +10,7 @@ already had all its lessons, and then hears 11 days of new wordings (DEV and SEC
   again       every evening the day's own sentences are practised again, as often as a night dreams
   sleep       `Listener.sleep`: remembered sentences from any day come back
   own answer  the same, but the brain has to rely on what it takes the sentences to mean by then
+  no days     only for `later`: the brain as it was before those days
   shuffled    all days' sentences in one random order: no days at all, and no nights
 
 Scored: how many sentences are understood completely (what is wanted, and the part of every word),
@@ -46,7 +47,7 @@ PER_DAY = PER_NIGHT = 200
 CONDITIONS = {
     "topic": ("awake", "again", "sleep", "own answer", "shuffled"),
     "mixed": ("awake", "again", "sleep", "shuffled"),
-    "later": ("awake", "again", "sleep"),
+    "later": ("no days", "awake", "again", "sleep"),
 }
 
 
@@ -112,7 +113,7 @@ def live(listener: Listener, days: Sequence[Sequence[Lesson]], condition: str, s
             for i in rng.integers(len(listener.memories), size=PER_NIGHT):
                 listener.practise(on_its_own(listener, listener.memories[i]), listener.DAY_LR)
         mornings.append(understood(listener, day[:20]))
-    return float(np.mean(mornings))
+    return float(np.mean(mornings)) if mornings else float("nan")
 
 
 def run_job(job: Tuple[int, str, str, str, int, str]) -> Dict[str, Any]:
@@ -126,7 +127,7 @@ def run_job(job: Tuple[int, str, str, str, int, str]) -> Dict[str, Any]:
         listener.learn(build_lessons(6000, seed))
         out["school lessons, before"] = understood(listener, school)
     days = plan_days(seed, how)
-    out["that day's, next morning"] = live(listener, days, condition, seed)
+    out["that day's, next morning"] = live(listener, days if condition != "no days" else [], condition, seed)
     out["all days', at the end"] = understood(listener, [x for day in days for x in day[:20]])
     if how == "later":
         out["school lessons, at the end"] = understood(listener, school)
