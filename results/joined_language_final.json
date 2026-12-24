@@ -163,28 +163,28 @@
    },
    "events": {
     "every question": [
-     0.86,
-     0.075
+     0.9763,
+     0.007
     ],
     "active, doer": [
-     0.8594,
-     0.0883
+     0.9812,
+     0.0325
     ],
     "two": [
-     0.8531,
-     0.0922
+     0.9656,
+     0.0214
     ],
     "passive, doer": [
-     0.8656,
-     0.1125
+     0.9938,
+     0.0108
     ],
     "active, done to": [
-     0.8781,
-     0.0592
+     0.9656,
+     0.0278
     ],
     "passive, done to": [
-     0.8438,
-     0.0817
+     0.975,
+     0.0217
     ]
    }
   }
@@ -236,12 +236,12 @@
      "most": 0.896551724137931
     },
     "events": {
-     "every question": 0.95,
+     "every question": 0.97,
      "active, doer": 1.0,
-     "two": 0.925,
+     "two": 0.95,
      "passive, doer": 0.975,
      "active, done to": 0.975,
-     "passive, done to": 0.875
+     "passive, done to": 0.95
     }
    }
   },
@@ -291,12 +291,12 @@
      "most": 0.8928571428571429
     },
     "events": {
-     "every question": 0.84,
-     "active, doer": 0.85,
-     "two": 0.85,
-     "passive, doer": 0.825,
-     "active, done to": 0.825,
-     "passive, done to": 0.85
+     "every question": 0.99,
+     "active, doer": 1.0,
+     "two": 0.975,
+     "passive, doer": 0.975,
+     "active, done to": 1.0,
+     "passive, done to": 1.0
     }
    }
   },
@@ -346,12 +346,12 @@
      "most": 1.0
     },
     "events": {
-     "every question": 0.78,
-     "active, doer": 0.725,
-     "two": 0.75,
-     "passive, doer": 0.875,
-     "active, done to": 0.875,
-     "passive, done to": 0.675
+     "every question": 0.975,
+     "active, doer": 0.975,
+     "two": 0.95,
+     "passive, doer": 1.0,
+     "active, done to": 1.0,
+     "passive, done to": 0.95
     }
    }
   },
@@ -401,12 +401,12 @@
      "most": 0.9259259259259259
     },
     "events": {
-     "every question": 0.775,
-     "active, doer": 0.775,
-     "two": 0.725,
-     "passive, doer": 0.675,
-     "active, done to": 0.875,
-     "passive, done to": 0.825
+     "every question": 0.98,
+     "active, doer": 1.0,
+     "two": 0.95,
+     "passive, doer": 1.0,
+     "active, done to": 0.975,
+     "passive, done to": 0.975
     }
    }
   },
@@ -456,12 +456,12 @@
      "taste_bite": 1.0
     },
     "events": {
-     "every question": 0.95,
+     "every question": 0.965,
      "active, doer": 0.9,
-     "two": 0.975,
+     "two": 1.0,
      "passive, doer": 1.0,
-     "active, done to": 0.925,
-     "passive, done to": 0.95
+     "active, done to": 0.95,
+     "passive, done to": 0.975
     }
    }
   },
@@ -511,12 +511,12 @@
      "most": 0.8846153846153846
     },
     "events": {
-     "every question": 0.825,
-     "active, doer": 0.825,
-     "two": 0.85,
-     "passive, doer": 0.825,
-     "active, done to": 0.85,
-     "passive, done to": 0.775
+     "every question": 0.975,
+     "active, doer": 1.0,
+     "two": 0.95,
+     "passive, doer": 1.0,
+     "active, done to": 0.925,
+     "passive, done to": 1.0
     }
    }
   },
@@ -566,12 +566,12 @@
      "most": 1.0
     },
     "events": {
-     "every question": 0.8,
-     "active, doer": 0.825,
-     "two": 0.775,
-     "passive, doer": 0.75,
-     "active, done to": 0.775,
-     "passive, done to": 0.875
+     "every question": 0.975,
+     "active, doer": 1.0,
+     "two": 0.95,
+     "passive, doer": 1.0,
+     "active, done to": 0.925,
+     "passive, done to": 1.0
     }
    }
   },
@@ -621,12 +621,12 @@
      "most": 0.8928571428571429
     },
     "events": {
-     "every question": 0.96,
+     "every question": 0.98,
      "active, doer": 0.975,
-     "two": 0.975,
+     "two": 1.0,
      "passive, doer": 1.0,
-     "active, done to": 0.925,
-     "passive, done to": 0.925
+     "active, done to": 0.975,
+     "passive, done to": 0.95
     }
    }
   }
