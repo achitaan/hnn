@@ -28,10 +28,12 @@ from neurogenesis.mind.mind import Mind
 from neurogenesis.shared.interfaces import Act
 from neurogenesis.transformer.reasoning import certainty, profile_of
 from neurogenesis.world.home_world import Goal
-from neurogenesis.world.living_home import KINDS, LivingHome
+from neurogenesis.world.living_home import HOME_TOOLS, KINDS, LivingHome
 
 PRACTICE = 240             # errands
+BAD_DAYS = dict(broken=HOME_TOOLS), dict(wrong=0.5)     # each a fifth of the errands
 PRACTICE_FROM = 5000       # tests begin at task 0
+CHECKED = 2                # on so many things it reads a tool twice, to see whether it works
 MORE = 0.1                 # how much more clearly as wished a change must make it
 
 
@@ -94,16 +96,20 @@ class ChoosingHousekeeper(Housekeeper):
 
     def practise(self, errands: int = PRACTICE, misled: bool = False) -> None:
         """
-        Errands of all kinds, trying things out less and less. `misled` is for comparison: whether an
+        Errands of all kinds, trying things out less and less. Now and then (`BAD_DAYS`) no tool works, or the
+        person is often wrong, as a brain that never met that cannot know what to do then. `misled` is for comparison: whether an
         errand is said to have gone well has then nothing to do with what was brought.
         """
         rng = np.random.default_rng(self.home.seed + 250_000)
         self._hears = (lambda done: bool(rng.random() < 0.7)) if misled else bool
+        home = self.home
+        ways = [home, *(home.with_help(**bad) for bad in BAD_DAYS)]
         for n in range(errands):
             self.chooser.curiosity = max(0.03, 0.5 * (1 - 1.5 * n / errands))
+            self.home = ways[max(0, n // len(KINDS) % 5 - 2)]
             self.home.begin(KINDS[n % len(KINDS)], PRACTICE_FROM + n)
             self.do_task()
-        self.chooser.curiosity, self._hears = 0.0, bool
+        self.chooser.curiosity, self._hears, self.home = 0.0, bool, home
 
     def play_with_new_tools(self, days: int = 8, things: int = 6) -> List[str]:
         """
@@ -220,13 +226,13 @@ class ChoosingHousekeeper(Housekeeper):
         return float(level[quality]), float(wobble[quality])
 
     def _carry_round(self, tool: int, alike: Sequence[int]) -> Optional[Dict[int, float]]:
-        """What the tool shows on each of them; None if it contradicts itself on the first."""
+        """What the tool shows on each of them; None if it contradicts itself on one of the first."""
         shown: Dict[int, float] = {}
         if not self._get(tool):
             return None
         for i in self._round(alike):
             self._go(self.things[i].place)
-            dial = self._dial(tool, i) if shown else self._read_twice(tool, i)
+            dial = self._dial(tool, i) if len(shown) >= CHECKED else self._read_twice(tool, i)
             if dial is None:
                 return None
             shown[i] = dial

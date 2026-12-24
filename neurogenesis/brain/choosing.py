@@ -41,6 +41,7 @@ SAID_AT = np.array([-1.0, -0.5, 0.0, 0.5, 1.0])                          # the s
 FITTING = 0.5          # a tool that goes less closely with what is asked is not to blame if it misleads
 SAME_DIAL = 0.05       # two readings of the same thing further apart than this contradict each other
 DIAL_WOBBLE = 0.012
+FITS_WEIGH = 2.0       # how much more active the cells for fitting and trust are than the others
 UNSURE_AT = np.linspace(0.0, 1.0, 4)
 PRICE = 0.002          # one act; a whole day of 150 acts weighs as much as three failures in ten
 
@@ -109,7 +110,7 @@ class Chooser:
             parts += [(f"{topic}/{option.means}/unsure/{i}", w) for i, w in enumerate(_tuned(option.unsure, UNSURE_AT)) if w > 0]
         if option.means != ANSWER:
             good = option.fits * (self.trust.get(str(option.what), 1.0) if option.means in HELPERS else 1.0)
-            parts += [(f"{topic}/{option.means}/fits/{i}", w) for i, w in enumerate(_tuned(good, HELP_AT)) if w > 0]
+            parts += [(f"{topic}/{option.means}/fits/{i}", FITS_WEIGH * w) for i, w in enumerate(_tuned(good, HELP_AT)) if w > 0]
         for name, weight in parts:
             at = self._cell(name)
             if at is not None:
