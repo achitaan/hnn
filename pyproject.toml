@@ -26,3 +26,4 @@ include = ["neurogenesis*"]
 
 [tool.setuptools.package-data]
 "neurogenesis.language" = ["words.json.gz"]
+neurogenesis = ["world/data/*.npz"]
