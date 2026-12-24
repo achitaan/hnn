@@ -93,7 +93,7 @@ class Standards:
     def likely(self, word: str, clearly: float) -> float:
         """How likely people are to agree, from 0 to 1."""
         cells = self._cells(word, clearly)
-        hoped = sum(share * self._hope(int(i)) for i, share in enumerate(cells) if share)
+        hoped = sum(cells[i] * self._hope(int(i)) for i in np.flatnonzero(cells))
         return float(np.clip((hoped - self.NO) / (self.YES - self.NO), 0.0, 1.0))
 
     def learn(self, word: str, clearly: float, yes: bool) -> None:
@@ -149,6 +149,7 @@ class Dweller(Housekeeper):
         self.days = self.acts = self.errands = 0
         self.bedtime: Optional[int] = None
         self._foreseen: Dict[Tuple[bytes, str], State] = {}
+        self._profile: Tuple[Optional[State], np.ndarray] = None, np.empty(0)      # of what it thought of last
         self.log: List[Tuple[int, Aim, float]] = []
         super().__init__(mind, home)
         if meanings is not None:
@@ -333,7 +334,15 @@ class Dweller(Housekeeper):
             return float(self.answers[thing, word])
         if word in self.wondering:
             return 0.5
-        return self.standards.likely(word, certainty(profile_of(self.mind.model, state), word))
+        return self.standards.likely(word, self._clearly(word, state))
+
+    def _clearly(self, word: str, state: State) -> float:
+        """How clearly something that feels so has this quality, before asking what people think of it."""
+        last, profile = self._profile
+        if last is not state:
+            profile = profile_of(self.mind.model, state)
+            self._profile = state, profile
+        return certainty(profile, word)
 
     def _ask_whether(self, thing: int, word: str) -> Optional[bool]:
         """Ask the person, who is here, about what is in the hand. Returns the answer."""
@@ -352,7 +361,7 @@ class Dweller(Housekeeper):
             return
         state = self.things[thing].felt
         if word not in self.wondering:
-            self.standards.learn(word, certainty(profile_of(self.mind.model, state), word), yes)
+            self.standards.learn(word, self._clearly(word, state), yes)
             return
         heard = self.wondering[word]
         heard.append((join(state), yes))
@@ -612,8 +621,7 @@ class Dweller(Housekeeper):
         wanted = [*goal.qualities, *([goal.temperature] if goal.temperature else [])]
 
         def near(state: State) -> float:
-            profile = profile_of(self.mind.model, state)
-            return min([certainty(profile, q) for q in wanted] + [-certainty(profile, q) for q in (goal.avoid,) if q], default=0.0)
+            return min([self._clearly(q, state) for q in wanted] + [-self._clearly(q, state) for q in (goal.avoid,) if q], default=0.0)
         ways = [((e,), self._foresee(state, e)) for e in self._events() if not self._has_tried(i, state, e)]
         ways += [((*done, e), self._foresee(s, e)) for done, s in ways for e in self._events()]
         return max(((near(s), done) for done, s in ways), key=lambda w: (w[0], -len(w[1])), default=None)
