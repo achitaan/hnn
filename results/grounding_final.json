@@ -13,20 +13,20 @@
  "summary": {
   "words tied to their sense": {
    "nouns": [
-    99.9,
-    0.3
+    100.0,
+    0.0
    ],
    "adjectives": [
-    89.6,
-    2.9
+    98.5,
+    1.1
    ],
    "places and directions": [
     100.0,
     0.0
    ],
    "verb forms": [
-    98.1,
-    0.9
+    99.1,
+    0.0
    ],
    "little words": [
     100.0,
@@ -35,316 +35,713 @@
   },
   "heard": {
    "quality": [
-    94.9,
-    1.6
+    98.5,
+    1.2
    ],
    "place": [
-    97.8,
-    1.6
+    96.0,
+    1.3
    ],
    "whose quality": [
-    88.0,
-    4.1
+    95.8,
+    1.4
    ],
    "going": [
-    83.4,
-    2.5
+    82.2,
+    3.8
    ],
    "staying": [
-    96.1,
-    2.1
+    95.4,
+    2.2
    ],
    "acting": [
-    96.9,
-    2.3
+    96.8,
+    2.2
    ],
    "acted on": [
-    94.9,
-    3.4
+    91.5,
+    3.5
    ],
    "long": [
-    86.9,
-    2.7
+    89.1,
+    2.6
    ],
    "all": [
-    92.3,
-    1.1
+    93.2,
+    0.8
    ]
   },
   "new": {
    "quality": [
-    94.0,
-    3.0
+    98.9,
+    0.9
    ],
    "place": [
-    97.0,
-    1.5
-   ],
-   "whose quality": [
-    86.9,
-    3.3
-   ],
-   "going": [
-    89.5,
-    4.7
-   ],
-   "staying": [
-    96.8,
+    96.0,
     1.6
    ],
-   "acting": [
-    97.4,
-    1.3
-   ],
-   "acted on": [
-    93.2,
-    3.5
-   ],
-   "long": [
-    88.2,
+   "whose quality": [
+    94.9,
     1.9
    ],
+   "going": [
+    88.8,
+    2.0
+   ],
+   "staying": [
+    97.2,
+    1.5
+   ],
+   "acting": [
+    95.6,
+    3.4
+   ],
+   "acted on": [
+    91.8,
+    2.3
+   ],
+   "long": [
+    89.0,
+    3.7
+   ],
    "all": [
-    92.9,
-    1.1
+    94.0,
+    1.2
    ]
   },
   "no order": {
    "quality": [
-    93.9,
-    2.9
+    98.5,
+    1.1
    ],
    "place": [
-    62.2,
-    3.5
+    64.2,
+    4.0
    ],
    "whose quality": [
-    43.2,
-    3.5
-   ],
-   "going": [
-    46.6,
-    5.2
-   ],
-   "staying": [
-    48.6,
-    5.0
-   ],
-   "acting": [
-    51.6,
+    45.5,
     4.6
    ],
+   "going": [
+    46.2,
+    6.8
+   ],
+   "staying": [
+    47.8,
+    4.7
+   ],
+   "acting": [
+    51.5,
+    5.8
+   ],
    "acted on": [
-    51.1,
-    3.6
+    47.5,
+    5.7
    ],
    "long": [
-    46.8,
-    3.5
+    44.8,
+    3.2
    ],
    "all": [
-    55.5,
-    0.8
+    55.8,
+    0.7
    ]
   },
   "reworded": {
    "place": [
-    93.2,
-    5.0
-   ],
-   "whose quality": [
-    84.2,
+    86.8,
     4.0
    ],
+   "whose quality": [
+    87.6,
+    6.8
+   ],
    "going": [
-    91.9,
-    2.0
+    91.2,
+    4.1
    ],
    "staying": [
-    97.5,
-    1.7
+    94.6,
+    2.7
    ],
    "acting": [
-    94.0,
-    2.9
+    95.8,
+    1.8
    ],
    "acted on": [
-    93.4,
-    3.7
+    88.1,
+    4.2
    ],
    "long": [
-    87.2,
-    5.2
+    88.2,
+    3.3
    ],
    "all": [
-    91.6,
-    1.8
+    90.3,
+    1.3
    ]
   },
   "commands": {
    "put it there": [
-    90.6,
-    5.4
+    95.6,
+    4.2
    ],
    "do it": [
-    89.5,
-    2.9
+    94.8,
+    2.3
    ]
   },
   "naming": {
    "known nouns": [
-    98.4,
-    0.7
+    98.8,
+    0.6
    ],
    "new nouns after one look": [
-    15.6,
-    5.8
+    12.6,
+    5.4
    ],
    "new nouns in sentences after one look": [
-    90.9,
-    2.9
+    87.0,
+    3.1
    ],
    "new nouns after five looks": [
-    91.6,
-    5.2
+    86.2,
+    4.6
    ],
    "new nouns in sentences after five looks": [
-    95.9,
-    2.2
+    94.8,
+    2.4
    ],
    "known nouns afterwards": [
-    98.9,
-    0.7
+    98.8,
+    0.6
    ]
   }
  },
  "runs": [
   {
    "seed": 1001,
-   "words": 401,
-   "seconds_to_raise": 57.4,
-   "adjectives_not_learned": [
-    "warm",
-    "hard",
-    "smooth",
-    "clean",
-    "spotted"
-   ],
+   "words": 408,
+   "seconds_to_raise": 62.2,
+   "adjectives_not_learned": [],
    "scores": {
     "words tied to their sense": {
      "nouns": 100.0,
-     "adjectives": 88.09523809523809,
+     "adjectives": 100.0,
      "places and directions": 100.0,
      "verb forms": 99.11504424778761,
      "little words": 100.0
     },
     "heard": {
-     "quality": 95.0,
-     "place": 98.0,
-     "whose quality": 91.0,
-     "going": 84.0,
-     "staying": 96.0,
-     "acting": 100.0,
-     "acted on": 92.0,
-     "long": 87.0
+     "quality": 100.0,
+     "place": 97.0,
+     "whose quality": 97.0,
+     "going": 85.0,
+     "staying": 98.0,
+     "acting": 99.0,
+     "acted on": 96.0,
+     "long": 86.0
     },
     "new": {
-     "quality": 96.0,
-     "place": 95.0,
-     "whose quality": 83.0,
-     "going": 98.0,
-     "staying": 97.0,
-     "acting": 99.0,
-     "acted on": 94.0,
-     "long": 89.0
+     "quality": 99.0,
+     "place": 97.0,
+     "whose quality": 97.0,
+     "going": 89.0,
+     "staying": 99.0,
+     "acting": 97.0,
+     "acted on": 92.0,
+     "long": 91.0
     },
     "no order": {
-     "quality": 95.0,
-     "place": 66.0,
-     "whose quality": 43.0,
-     "going": 46.0,
-     "staying": 42.0,
-     "acting": 55.00000000000001,
-     "acted on": 45.0,
+     "quality": 99.0,
+     "place": 70.0,
+     "whose quality": 47.0,
+     "going": 53.0,
+     "staying": 43.0,
+     "acting": 48.0,
+     "acted on": 42.0,
      "long": 46.0
     },
     "reworded": {
-     "place": 92.0,
-     "whose quality": 88.0,
-     "going": 95.0,
+     "place": 93.0,
+     "whose quality": 94.0,
+     "going": 94.0,
      "staying": 97.0,
-     "acting": 99.0,
-     "acted on": 94.0,
-     "long": 91.0
+     "acting": 95.0,
+     "acted on": 88.0,
+     "long": 84.0
     },
     "commands": {
-     "put it there": 87.0,
-     "do it": 84.0
+     "put it there": 99.0,
+     "do it": 90.0
     },
     "naming": {
      "known nouns": 99.0,
-     "new nouns after one look": 8.0,
-     "new nouns in sentences after one look": 87.0,
-     "new nouns after five looks": 79.0,
-     "new nouns in sentences after five looks": 98.0,
-     "known nouns afterwards": 98.33333333333333
+     "new nouns after one look": 12.0,
+     "new nouns in sentences after one look": 90.0,
+     "new nouns after five looks": 81.5,
+     "new nouns in sentences after five looks": 96.0,
+     "known nouns afterwards": 97.66666666666667
     }
    }
   },
   {
    "seed": 1002,
-   "words": 401,
-   "seconds_to_raise": 55.4,
+   "words": 408,
+   "seconds_to_raise": 65.2,
    "adjectives_not_learned": [
-    "hard",
     "clean"
    ],
    "scores": {
     "words tied to their sense": {
      "nouns": 100.0,
-     "adjectives": 95.23809523809523,
+     "adjectives": 97.67441860465115,
      "places and directions": 100.0,
-     "verb forms": 98.23008849557522,
+     "verb forms": 99.11504424778761,
      "little words": 100.0
     },
     "heard": {
-     "quality": 96.0,
-     "place": 99.0,
-     "whose quality": 92.0,
+     "quality": 97.0,
+     "place": 96.0,
+     "whose quality": 93.0,
      "going": 80.0,
-     "staying": 98.0,
+     "staying": 96.0,
      "acting": 99.0,
-     "acted on": 98.0,
-     "long": 90.0
+     "acted on": 89.0,
+     "long": 87.0
     },
     "new": {
      "quality": 98.0,
-     "place": 96.0,
-     "whose quality": 91.0,
-     "going": 87.0,
-     "staying": 97.0,
-     "acting": 98.0,
-     "acted on": 96.0,
-     "long": 92.0
+     "place": 98.0,
+     "whose quality": 95.0,
+     "going": 89.0,
+     "staying": 95.0,
+     "acting": 99.0,
+     "acted on": 97.0,
+     "long": 88.0
     },
     "no order": {
      "quality": 97.0,
+     "place": 65.0,
+     "whose quality": 45.0,
+     "going": 45.0,
+     "staying": 56.00000000000001,
+     "acting": 51.0,
+     "acted on": 44.0,
+     "long": 37.0
+    },
+    "reworded": {
+     "place": 85.0,
+     "whose quality": 76.0,
+     "going": 95.0,
+     "staying": 92.0,
+     "acting": 97.0,
+     "acted on": 91.0,
+     "long": 90.0
+    },
+    "commands": {
+     "put it there": 94.0,
+     "do it": 98.0
+    },
+    "naming": {
+     "known nouns": 98.0,
+     "new nouns after one look": 22.5,
+     "new nouns in sentences after one look": 88.0,
+     "new nouns after five looks": 88.5,
+     "new nouns in sentences after five looks": 95.0,
+     "known nouns afterwards": 99.66666666666667
+    }
+   }
+  },
+  {
+   "seed": 1003,
+   "words": 408,
+   "seconds_to_raise": 68.1,
+   "adjectives_not_learned": [],
+   "scores": {
+    "words tied to their sense": {
+     "nouns": 100.0,
+     "adjectives": 100.0,
+     "places and directions": 100.0,
+     "verb forms": 99.11504424778761,
+     "little words": 100.0
+    },
+    "heard": {
+     "quality": 100.0,
+     "place": 95.0,
+     "whose quality": 98.0,
+     "going": 84.0,
+     "staying": 94.0,
+     "acting": 95.0,
+     "acted on": 88.0,
+     "long": 87.0
+    },
+    "new": {
+     "quality": 100.0,
+     "place": 95.0,
+     "whose quality": 96.0,
+     "going": 88.0,
+     "staying": 97.0,
+     "acting": 93.0,
+     "acted on": 90.0,
+     "long": 83.0
+    },
+    "no order": {
+     "quality": 100.0,
      "place": 64.0,
-     "whose quality": 44.0,
-     "going": 35.0,
-     "staying": 55.00000000000001,
-     "acting": 60.0,
-     "acted on": 51.0,
+     "whose quality": 38.0,
+     "going": 55.00000000000001,
+     "staying": 44.0,
+     "acting": 57.99999999999999,
+     "acted on": 43.0,
+     "long": 47.0
+    },
+    "reworded": {
+     "place": 84.0,
+     "whose quality": 89.0,
+     "going": 87.0,
+     "staying": 92.0,
+     "acting": 95.0,
+     "acted on": 88.0,
+     "long": 93.0
+    },
+    "commands": {
+     "put it there": 98.0,
+     "do it": 96.0
+    },
+    "naming": {
+     "known nouns": 99.0,
+     "new nouns after one look": 5.5,
+     "new nouns in sentences after one look": 84.0,
+     "new nouns after five looks": 91.5,
+     "new nouns in sentences after five looks": 98.0,
+     "known nouns afterwards": 98.66666666666667
+    }
+   }
+  },
+  {
+   "seed": 1004,
+   "words": 408,
+   "seconds_to_raise": 62.0,
+   "adjectives_not_learned": [
+    "clean"
+   ],
+   "scores": {
+    "words tied to their sense": {
+     "nouns": 100.0,
+     "adjectives": 97.67441860465115,
+     "places and directions": 100.0,
+     "verb forms": 99.11504424778761,
+     "little words": 100.0
+    },
+    "heard": {
+     "quality": 98.0,
+     "place": 97.0,
+     "whose quality": 95.0,
+     "going": 83.0,
+     "staying": 94.0,
+     "acting": 97.0,
+     "acted on": 93.0,
+     "long": 92.0
+    },
+    "new": {
+     "quality": 100.0,
+     "place": 94.0,
+     "whose quality": 94.0,
+     "going": 92.0,
+     "staying": 98.0,
+     "acting": 98.0,
+     "acted on": 92.0,
+     "long": 95.0
+    },
+    "no order": {
+     "quality": 99.0,
+     "place": 70.0,
+     "whose quality": 40.0,
+     "going": 50.0,
+     "staying": 47.0,
+     "acting": 49.0,
+     "acted on": 56.00000000000001,
      "long": 45.0
     },
     "reworded": {
-     "place": 95.0,
-     "whose quality": 90.0,
-     "going": 90.0,
+     "place": 89.0,
+     "whose quality": 95.0,
+     "going": 87.0,
      "staying": 98.0,
+     "acting": 99.0,
+     "acted on": 87.0,
+     "long": 87.0
+    },
+    "commands": {
+     "put it there": 99.0,
+     "do it": 97.0
+    },
+    "naming": {
+     "known nouns": 99.33333333333333,
+     "new nouns after one look": 19.0,
+     "new nouns in sentences after one look": 83.0,
+     "new nouns after five looks": 90.5,
+     "new nouns in sentences after five looks": 93.0,
+     "known nouns afterwards": 99.33333333333333
+    }
+   }
+  },
+  {
+   "seed": 1005,
+   "words": 408,
+   "seconds_to_raise": 60.8,
+   "adjectives_not_learned": [
+    "clean"
+   ],
+   "scores": {
+    "words tied to their sense": {
+     "nouns": 100.0,
+     "adjectives": 97.67441860465115,
+     "places and directions": 100.0,
+     "verb forms": 99.11504424778761,
+     "little words": 100.0
+    },
+    "heard": {
+     "quality": 97.0,
+     "place": 97.0,
+     "whose quality": 96.0,
+     "going": 77.0,
+     "staying": 99.0,
+     "acting": 98.0,
+     "acted on": 85.0,
+     "long": 92.0
+    },
+    "new": {
+     "quality": 98.0,
+     "place": 95.0,
+     "whose quality": 94.0,
+     "going": 86.0,
+     "staying": 95.0,
+     "acting": 89.0,
+     "acted on": 89.0,
+     "long": 88.0
+    },
+    "no order": {
+     "quality": 97.0,
+     "place": 61.0,
+     "whose quality": 50.0,
+     "going": 45.0,
+     "staying": 46.0,
+     "acting": 45.0,
+     "acted on": 56.00000000000001,
+     "long": 47.0
+    },
+    "reworded": {
+     "place": 92.0,
+     "whose quality": 89.0,
+     "going": 91.0,
+     "staying": 91.0,
+     "acting": 94.0,
+     "acted on": 78.0,
+     "long": 83.0
+    },
+    "commands": {
+     "put it there": 99.0,
+     "do it": 95.0
+    },
+    "naming": {
+     "known nouns": 99.33333333333333,
+     "new nouns after one look": 9.5,
+     "new nouns in sentences after one look": 87.0,
+     "new nouns after five looks": 81.5,
+     "new nouns in sentences after five looks": 91.0,
+     "known nouns afterwards": 99.33333333333333
+    }
+   }
+  },
+  {
+   "seed": 1006,
+   "words": 408,
+   "seconds_to_raise": 75.4,
+   "adjectives_not_learned": [
+    "clean"
+   ],
+   "scores": {
+    "words tied to their sense": {
+     "nouns": 100.0,
+     "adjectives": 97.67441860465115,
+     "places and directions": 100.0,
+     "verb forms": 99.11504424778761,
+     "little words": 100.0
+    },
+    "heard": {
+     "quality": 98.0,
+     "place": 96.0,
+     "whose quality": 96.0,
+     "going": 77.0,
+     "staying": 92.0,
      "acting": 96.0,
-     "acted on": 95.0,
-     "long": 94.0
+     "acted on": 94.0,
+     "long": 93.0
+    },
+    "new": {
+     "quality": 98.0,
+     "place": 94.0,
+     "whose quality": 93.0,
+     "going": 91.0,
+     "staying": 99.0,
+     "acting": 93.0,
+     "acted on": 91.0,
+     "long": 93.0
+    },
+    "no order": {
+     "quality": 98.0,
+     "place": 61.0,
+     "whose quality": 43.0,
+     "going": 38.0,
+     "staying": 52.0,
+     "acting": 56.00000000000001,
+     "acted on": 48.0,
+     "long": 43.0
+    },
+    "reworded": {
+     "place": 87.0,
+     "whose quality": 92.0,
+     "going": 86.0,
+     "staying": 96.0,
+     "acting": 93.0,
+     "acted on": 91.0,
+     "long": 89.0
+    },
+    "commands": {
+     "put it there": 94.0,
+     "do it": 93.0
+    },
+    "naming": {
+     "known nouns": 98.33333333333333,
+     "new nouns after one look": 10.5,
+     "new nouns in sentences after one look": 85.0,
+     "new nouns after five looks": 91.0,
+     "new nouns in sentences after five looks": 95.0,
+     "known nouns afterwards": 99.0
+    }
+   }
+  },
+  {
+   "seed": 1007,
+   "words": 408,
+   "seconds_to_raise": 59.2,
+   "adjectives_not_learned": [],
+   "scores": {
+    "words tied to their sense": {
+     "nouns": 100.0,
+     "adjectives": 100.0,
+     "places and directions": 100.0,
+     "verb forms": 99.11504424778761,
+     "little words": 100.0
+    },
+    "heard": {
+     "quality": 100.0,
+     "place": 93.0,
+     "whose quality": 96.0,
+     "going": 83.0,
+     "staying": 96.0,
+     "acting": 92.0,
+     "acted on": 93.0,
+     "long": 89.0
+    },
+    "new": {
+     "quality": 100.0,
+     "place": 97.0,
+     "whose quality": 92.0,
+     "going": 86.0,
+     "staying": 97.0,
+     "acting": 97.0,
+     "acted on": 90.0,
+     "long": 89.0
+    },
+    "no order": {
+     "quality": 100.0,
+     "place": 65.0,
+     "whose quality": 49.0,
+     "going": 34.0,
+     "staying": 52.0,
+     "acting": 61.0,
+     "acted on": 41.0,
+     "long": 46.0
+    },
+    "reworded": {
+     "place": 82.0,
+     "whose quality": 89.0,
+     "going": 98.0,
+     "staying": 98.0,
+     "acting": 97.0,
+     "acted on": 90.0,
+     "long": 88.0
+    },
+    "commands": {
+     "put it there": 86.0,
+     "do it": 95.0
+    },
+    "naming": {
+     "known nouns": 99.66666666666667,
+     "new nouns after one look": 14.499999999999998,
+     "new nouns in sentences after one look": 86.0,
+     "new nouns after five looks": 86.5,
+     "new nouns in sentences after five looks": 92.0,
+     "known nouns afterwards": 98.66666666666667
+    }
+   }
+  },
+  {
+   "seed": 1008,
+   "words": 408,
+   "seconds_to_raise": 53.9,
+   "adjectives_not_learned": [
+    "clean"
+   ],
+   "scores": {
+    "words tied to their sense": {
+     "nouns": 100.0,
+     "adjectives": 97.67441860465115,
+     "places and directions": 100.0,
+     "verb forms": 99.11504424778761,
+     "little words": 100.0
+    },
+    "heard": {
+     "quality": 98.0,
+     "place": 97.0,
+     "whose quality": 95.0,
+     "going": 89.0,
+     "staying": 94.0,
+     "acting": 98.0,
+     "acted on": 94.0,
+     "long": 87.0
+    },
+    "new": {
+     "quality": 98.0,
+     "place": 98.0,
+     "whose quality": 98.0,
+     "going": 89.0,
+     "staying": 98.0,
+     "acting": 99.0,
+     "acted on": 93.0,
+     "long": 85.0
+    },
+    "no order": {
+     "quality": 98.0,
+     "place": 57.99999999999999,
+     "whose quality": 52.0,
+     "going": 50.0,
+     "staying": 42.0,
+     "acting": 44.0,
+     "acted on": 50.0,
+     "long": 47.0
+    },
+    "reworded": {
+     "place": 82.0,
+     "whose quality": 77.0,
+     "going": 92.0,
+     "staying": 93.0,
+     "acting": 96.0,
+     "acted on": 92.0,
+     "long": 92.0
     },
     "commands": {
      "put it there": 96.0,
@@ -352,441 +749,11 @@
     },
     "naming": {
      "known nouns": 98.0,
-     "new nouns after one look": 14.000000000000002,
-     "new nouns in sentences after one look": 91.0,
-     "new nouns after five looks": 90.5,
-     "new nouns in sentences after five looks": 93.0,
+     "new nouns after one look": 7.5,
+     "new nouns in sentences after one look": 93.0,
+     "new nouns after five looks": 79.0,
+     "new nouns in sentences after five looks": 98.0,
      "known nouns afterwards": 98.33333333333333
-    }
-   }
-  },
-  {
-   "seed": 1003,
-   "words": 401,
-   "seconds_to_raise": 54.1,
-   "adjectives_not_learned": [
-    "hard",
-    "dirty",
-    "clean",
-    "spotted"
-   ],
-   "scores": {
-    "words tied to their sense": {
-     "nouns": 99.40476190476191,
-     "adjectives": 90.47619047619048,
-     "places and directions": 100.0,
-     "verb forms": 99.11504424778761,
-     "little words": 100.0
-    },
-    "heard": {
-     "quality": 98.0,
-     "place": 95.0,
-     "whose quality": 94.0,
-     "going": 85.0,
-     "staying": 95.0,
-     "acting": 95.0,
-     "acted on": 95.0,
-     "long": 90.0
-    },
-    "new": {
-     "quality": 92.0,
-     "place": 95.0,
-     "whose quality": 92.0,
-     "going": 87.0,
-     "staying": 99.0,
-     "acting": 98.0,
-     "acted on": 92.0,
-     "long": 88.0
-    },
-    "no order": {
-     "quality": 94.0,
-     "place": 61.0,
-     "whose quality": 44.0,
-     "going": 45.0,
-     "staying": 51.0,
-     "acting": 53.0,
-     "acted on": 54.0,
-     "long": 53.0
-    },
-    "reworded": {
-     "place": 82.0,
-     "whose quality": 77.0,
-     "going": 93.0,
-     "staying": 98.0,
-     "acting": 90.0,
-     "acted on": 95.0,
-     "long": 84.0
-    },
-    "commands": {
-     "put it there": 78.0,
-     "do it": 88.0
-    },
-    "naming": {
-     "known nouns": 98.33333333333333,
-     "new nouns after one look": 14.499999999999998,
-     "new nouns in sentences after one look": 90.0,
-     "new nouns after five looks": 94.5,
-     "new nouns in sentences after five looks": 92.0,
-     "known nouns afterwards": 97.66666666666667
-    }
-   }
-  },
-  {
-   "seed": 1004,
-   "words": 401,
-   "seconds_to_raise": 54.2,
-   "adjectives_not_learned": [
-    "warm",
-    "soft",
-    "hard",
-    "wet",
-    "clean",
-    "spotted"
-   ],
-   "scores": {
-    "words tied to their sense": {
-     "nouns": 100.0,
-     "adjectives": 85.71428571428571,
-     "places and directions": 100.0,
-     "verb forms": 97.34513274336283,
-     "little words": 100.0
-    },
-    "heard": {
-     "quality": 96.0,
-     "place": 99.0,
-     "whose quality": 83.0,
-     "going": 88.0,
-     "staying": 96.0,
-     "acting": 99.0,
-     "acted on": 88.0,
-     "long": 88.0
-    },
-    "new": {
-     "quality": 92.0,
-     "place": 98.0,
-     "whose quality": 83.0,
-     "going": 93.0,
-     "staying": 98.0,
-     "acting": 99.0,
-     "acted on": 85.0,
-     "long": 87.0
-    },
-    "no order": {
-     "quality": 88.0,
-     "place": 66.0,
-     "whose quality": 40.0,
-     "going": 53.0,
-     "staying": 44.0,
-     "acting": 52.0,
-     "acted on": 57.99999999999999,
-     "long": 46.0
-    },
-    "reworded": {
-     "place": 100.0,
-     "whose quality": 80.0,
-     "going": 91.0,
-     "staying": 99.0,
-     "acting": 95.0,
-     "acted on": 87.0,
-     "long": 78.0
-    },
-    "commands": {
-     "put it there": 95.0,
-     "do it": 90.0
-    },
-    "naming": {
-     "known nouns": 98.33333333333333,
-     "new nouns after one look": 20.5,
-     "new nouns in sentences after one look": 98.0,
-     "new nouns after five looks": 95.5,
-     "new nouns in sentences after five looks": 95.0,
-     "known nouns afterwards": 98.66666666666667
-    }
-   }
-  },
-  {
-   "seed": 1005,
-   "words": 401,
-   "seconds_to_raise": 54.9,
-   "adjectives_not_learned": [
-    "hard",
-    "smooth",
-    "wet",
-    "clean"
-   ],
-   "scores": {
-    "words tied to their sense": {
-     "nouns": 100.0,
-     "adjectives": 90.47619047619048,
-     "places and directions": 100.0,
-     "verb forms": 99.11504424778761,
-     "little words": 100.0
-    },
-    "heard": {
-     "quality": 93.0,
-     "place": 99.0,
-     "whose quality": 87.0,
-     "going": 85.0,
-     "staying": 98.0,
-     "acting": 96.0,
-     "acted on": 97.0,
-     "long": 85.0
-    },
-    "new": {
-     "quality": 98.0,
-     "place": 99.0,
-     "whose quality": 89.0,
-     "going": 94.0,
-     "staying": 96.0,
-     "acting": 97.0,
-     "acted on": 92.0,
-     "long": 89.0
-    },
-    "no order": {
-     "quality": 97.0,
-     "place": 59.0,
-     "whose quality": 48.0,
-     "going": 52.0,
-     "staying": 49.0,
-     "acting": 44.0,
-     "acted on": 49.0,
-     "long": 45.0
-    },
-    "reworded": {
-     "place": 97.0,
-     "whose quality": 87.0,
-     "going": 90.0,
-     "staying": 96.0,
-     "acting": 91.0,
-     "acted on": 99.0,
-     "long": 85.0
-    },
-    "commands": {
-     "put it there": 92.0,
-     "do it": 89.0
-    },
-    "naming": {
-     "known nouns": 98.66666666666667,
-     "new nouns after one look": 13.5,
-     "new nouns in sentences after one look": 90.0,
-     "new nouns after five looks": 91.0,
-     "new nouns in sentences after five looks": 96.0,
-     "known nouns afterwards": 99.66666666666667
-    }
-   }
-  },
-  {
-   "seed": 1006,
-   "words": 401,
-   "seconds_to_raise": 48.4,
-   "adjectives_not_learned": [
-    "hard",
-    "smooth",
-    "clean",
-    "spotted"
-   ],
-   "scores": {
-    "words tied to their sense": {
-     "nouns": 100.0,
-     "adjectives": 90.47619047619048,
-     "places and directions": 100.0,
-     "verb forms": 96.46017699115043,
-     "little words": 100.0
-    },
-    "heard": {
-     "quality": 94.0,
-     "place": 98.0,
-     "whose quality": 83.0,
-     "going": 83.0,
-     "staying": 95.0,
-     "acting": 98.0,
-     "acted on": 99.0,
-     "long": 87.0
-    },
-    "new": {
-     "quality": 89.0,
-     "place": 99.0,
-     "whose quality": 86.0,
-     "going": 86.0,
-     "staying": 97.0,
-     "acting": 95.0,
-     "acted on": 95.0,
-     "long": 85.0
-    },
-    "no order": {
-     "quality": 92.0,
-     "place": 64.0,
-     "whose quality": 45.0,
-     "going": 49.0,
-     "staying": 56.99999999999999,
-     "acting": 49.0,
-     "acted on": 49.0,
-     "long": 41.0
-    },
-    "reworded": {
-     "place": 94.0,
-     "whose quality": 85.0,
-     "going": 90.0,
-     "staying": 99.0,
-     "acting": 91.0,
-     "acted on": 95.0,
-     "long": 83.0
-    },
-    "commands": {
-     "put it there": 92.0,
-     "do it": 93.0
-    },
-    "naming": {
-     "known nouns": 98.33333333333333,
-     "new nouns after one look": 28.000000000000004,
-     "new nouns in sentences after one look": 90.0,
-     "new nouns after five looks": 96.0,
-     "new nouns in sentences after five looks": 97.0,
-     "known nouns afterwards": 99.33333333333333
-    }
-   }
-  },
-  {
-   "seed": 1007,
-   "words": 401,
-   "seconds_to_raise": 64.2,
-   "adjectives_not_learned": [
-    "hard",
-    "dirty",
-    "clean",
-    "spotted"
-   ],
-   "scores": {
-    "words tied to their sense": {
-     "nouns": 99.40476190476191,
-     "adjectives": 90.47619047619048,
-     "places and directions": 100.0,
-     "verb forms": 97.34513274336283,
-     "little words": 100.0
-    },
-    "heard": {
-     "quality": 94.0,
-     "place": 95.0,
-     "whose quality": 90.0,
-     "going": 81.0,
-     "staying": 92.0,
-     "acting": 95.0,
-     "acted on": 93.0,
-     "long": 81.0
-    },
-    "new": {
-     "quality": 94.0,
-     "place": 97.0,
-     "whose quality": 84.0,
-     "going": 88.0,
-     "staying": 93.0,
-     "acting": 97.0,
-     "acted on": 97.0,
-     "long": 89.0
-    },
-    "no order": {
-     "quality": 96.0,
-     "place": 55.00000000000001,
-     "whose quality": 46.0,
-     "going": 46.0,
-     "staying": 46.0,
-     "acting": 53.0,
-     "acted on": 51.0,
-     "long": 47.0
-    },
-    "reworded": {
-     "place": 91.0,
-     "whose quality": 83.0,
-     "going": 95.0,
-     "staying": 94.0,
-     "acting": 95.0,
-     "acted on": 88.0,
-     "long": 90.0
-    },
-    "commands": {
-     "put it there": 93.0,
-     "do it": 89.0
-    },
-    "naming": {
-     "known nouns": 97.0,
-     "new nouns after one look": 15.5,
-     "new nouns in sentences after one look": 91.0,
-     "new nouns after five looks": 95.5,
-     "new nouns in sentences after five looks": 98.0,
-     "known nouns afterwards": 99.33333333333333
-    }
-   }
-  },
-  {
-   "seed": 1008,
-   "words": 401,
-   "seconds_to_raise": 62.5,
-   "adjectives_not_learned": [
-    "warm",
-    "hard",
-    "smooth",
-    "dirty",
-    "clean",
-    "spotted"
-   ],
-   "scores": {
-    "words tied to their sense": {
-     "nouns": 100.0,
-     "adjectives": 85.71428571428571,
-     "places and directions": 100.0,
-     "verb forms": 98.23008849557522,
-     "little words": 100.0
-    },
-    "heard": {
-     "quality": 93.0,
-     "place": 99.0,
-     "whose quality": 84.0,
-     "going": 81.0,
-     "staying": 99.0,
-     "acting": 93.0,
-     "acted on": 97.0,
-     "long": 87.0
-    },
-    "new": {
-     "quality": 93.0,
-     "place": 97.0,
-     "whose quality": 87.0,
-     "going": 83.0,
-     "staying": 97.0,
-     "acting": 96.0,
-     "acted on": 95.0,
-     "long": 87.0
-    },
-    "no order": {
-     "quality": 92.0,
-     "place": 63.0,
-     "whose quality": 36.0,
-     "going": 47.0,
-     "staying": 45.0,
-     "acting": 47.0,
-     "acted on": 52.0,
-     "long": 51.0
-    },
-    "reworded": {
-     "place": 95.0,
-     "whose quality": 84.0,
-     "going": 91.0,
-     "staying": 99.0,
-     "acting": 95.0,
-     "acted on": 94.0,
-     "long": 93.0
-    },
-    "commands": {
-     "put it there": 92.0,
-     "do it": 89.0
-    },
-    "naming": {
-     "known nouns": 99.33333333333333,
-     "new nouns after one look": 11.0,
-     "new nouns in sentences after one look": 90.0,
-     "new nouns after five looks": 91.0,
-     "new nouns in sentences after five looks": 98.0,
-     "known nouns afterwards": 99.66666666666667
     }
    }
   }
