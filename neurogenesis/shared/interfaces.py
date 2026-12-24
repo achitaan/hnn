@@ -5,12 +5,15 @@ be built side by side and tried with stand-ins (`tests/test_shared.py`).
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-from typing import Callable, Dict, Mapping, Optional, Protocol, Sequence, Tuple
+from dataclasses import dataclass, field
+from typing import TYPE_CHECKING, Callable, Dict, Mapping, Optional, Protocol, Sequence, Tuple
 
 import numpy as np
 
 from neurogenesis.shared.experience import Episode, Moment
+
+if TYPE_CHECKING:
+    from neurogenesis.brain.notebook import Notebook
 
 
 @dataclass(frozen=True)
@@ -56,6 +59,8 @@ class Sensed:
     dial: Optional[float] = None                   # what a tool just showed
     heard: Tuple[str, ...] = ()                    # what somebody just said
     hurt: bool = False
+    lids: Mapping[int, str] = field(default_factory=dict)    # of cupboards in view: "shut", "locked" or "open"
+    notes: Optional["Notebook"] = None             # the open notebook, right after reading in it
 
 
 class Home(Protocol):
@@ -67,5 +72,8 @@ class Home(Protocol):
 
     def act(self, act: Act) -> Sensed: ...
 
-    def ask(self, words: Sequence[str]) -> Sensed:
-        """Say something to whoever is there; the answer is in `heard`, and may be wrong."""
+    def ask(self, words: Sequence[str], about: Optional[int] = None) -> Sensed:
+        """
+        Say something to whoever is there, pointing at `about` (else at what is held); the answer is
+        in `heard`, and may be wrong.
+        """
