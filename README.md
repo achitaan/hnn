@@ -78,6 +78,10 @@ python -m neurogenesis gpt-talk
 # Hear words said by real people (first `python -m neurogenesis.hearing.corpus` and `python -m neurogenesis.hearing.benchmark`)
 python -m neurogenesis hear one.wav two.wav
 
+# Talk out loud: strangers say what you type, and it asks "there is a what ?" for words it did not catch
+# (or use --ear and type _ for each word you say into the microphone, after `pip install -e ".[speech]"`)
+python -m neurogenesis gpt-talk --voices
+
 # 4. Stage 8 Online Continual Teaching + Zero-Shot Reasoning (no Transformer retraining!)
 python -m neurogenesis gpt-teach --word soup --exposures 6 --prompt "I see soup next to ice. I taste the hot one."
 

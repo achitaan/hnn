@@ -17,7 +17,7 @@ Seeds follow `fair_benchmark`: DEV_SEEDS hear the `tuning` people, FINAL_SEEDS t
 One thread per brain, or they get in each other's way:
 
     export OPENBLAS_NUM_THREADS=1
-    python3 -m neurogenesis.hearing.benchmark                 # about half an hour on 4 cores
+    python3 -m neurogenesis.hearing.benchmark                 # 4 brains at a time, about 40 minutes each
     python3 -m neurogenesis.hearing.benchmark --final --out results/hearing_final.json
 """
 
