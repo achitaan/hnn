@@ -5,21 +5,17 @@ import pytest
 
 from neurogenesis.conversation.lessons import LESSONS
 from neurogenesis.grounding.brain import GroundedBrain
+from neurogenesis.grounding.saving import load, save
 from neurogenesis.grounding.senses import MOVE, WHERE
 from neurogenesis.grounding.talk import NOT, NUMBER, ORDER, Talk, group_cells
 from neurogenesis.grounding.talk_benchmark import KINDS_ASKED, Interviewer, true_of
-from neurogenesis.grounding.talking_lessons import ALL_KINDS, ALL_PARTS, ANSWERS, ASKED, DEV_ASKED, FINAL_ASKED, talking_lessons
+from neurogenesis.grounding.talking_lessons import (
+    ALL_KINDS, ALL_PARTS, ANSWERS, ASKED, ASKING, DEV_ASKED, DEV_TALKS, FINAL_ASKED, FINAL_TALKS, INSIDE, SHARED_FORMS, _TESTED,
+    _alike, talking_lessons,
+)
 from neurogenesis.grounding.voice import Voice
 from neurogenesis.world.everyday_things import KINDS
 from neurogenesis.world.everyday_world import ADJECTIVES, EverydayWorld
-
-# The practice frames of the shared language test (neurogenesis/language_test, on the branch of its own pull request)
-SHARED = (
-    "which one is {q} ?", "show me the one that is {q} .", "which one is not {q} ?", "find the one that is not {q} .", "which one is {q} and also {q2} ?",
-    "the one that is {q} , what is it called ?", "i want the thing that is {q} .", "is it true that {A} is not {q} ?", "which one comes {p} ?",
-    "which one does the {doing} ?", "which one gets {done} ?", "are all of them {q} ?", "how many of them are {q} ?", "tell me about {A} .", "what is {A} like ?",
-)
-
 
 @pytest.fixture(scope="module")
 def talk():
@@ -28,13 +24,21 @@ def talk():
 
 
 def test_test_wordings_are_not_in_the_lessons():
-    lessons = {f for group in ASKED.values() for f in group}
-    old = {f for group in LESSONS.values() for f in group}
-    for forms in (DEV_ASKED, FINAL_ASKED):
-        for form in (f for group in forms.values() for f in group):
-            assert form not in lessons and form.replace("{A}", "{r}") not in lessons | old
-    assert not {f for g in DEV_ASKED.values() for f in g} & {f for g in FINAL_ASKED.values() for f in g}
-    assert not lessons & {form.replace("{A}", r) for form in SHARED for r in ("{A}", "{r}")}
+    alone = {_alike(f) for group in ASKED.values() for f in group}
+    old = {_alike(f).replace("the {n}", "{A}").replace("{w}", "{x}").replace("{m}", "{q}") for group in LESSONS.values() for f in group}
+    put_together = {_alike(f"{a} {f}") for a in ASKING for group in INSIDE.values() for f in group}
+
+    def asked(asked):
+        return {_alike(f) for group in asked.values() for f in group}
+
+    final = asked(FINAL_ASKED) | {_alike(f) for group in FINAL_TALKS.values() for before, question in group for f in (*before, question)}
+    # What is told in the talks for tuning is often as plain as can be ("{A} {does} {B} ."), so only their questions count
+    dev = asked(DEV_ASKED)
+    assert not (dev | final) & alone
+    assert not final & old
+    assert not (dev | {_alike(q) for group in DEV_TALKS.values() for _, q in group}) & final
+    assert not alone & {_alike(form) for form in SHARED_FORMS}
+    assert (dev | final) & put_together <= _TESTED          # those are left out when lessons are put together
 
 
 def test_lessons_are_well_formed():
@@ -98,7 +102,7 @@ def test_checks_of_answers_about_films():
 
 
 def test_every_kind_of_question_can_be_asked_and_wrong_answers_are_wrong():
-    asks = Interviewer(EverydayWorld(2), DEV_ASKED)
+    asks = Interviewer(EverydayWorld(2), DEV_ASKED, DEV_TALKS)
     for kind in KINDS_ASKED:
         _, sentences, check = asks.ask(kind)
         assert sentences and "{" not in " ".join(sentences)
@@ -106,6 +110,41 @@ def test_every_kind_of_question_can_be_asked_and_wrong_answers_are_wrong():
 
 
 def test_nothing_breaks_dales_law(talk):
-    assert talk.ear.wants.net.verify_dales_law() and talk.ear.plays.net.verify_dales_law()
-    assert talk.voice.next.net.verify_dales_law() and talk.asks_for.net.verify_dales_law()
-    assert set(ADJECTIVES) >= talk.doubtful
+    assert all(m.net.verify_dales_law() for m in talk.ear.wants.members) and talk.ear.plays.net.verify_dales_law()
+    assert all(x.net.verify_dales_law() for x in (talk.voice.next, talk.asks_for, talk.takes))
+    assert set(ADJECTIVES) >= {q.rstrip("~") for q in talk.doubtful}
+
+
+def test_who_did_what_that_it_was_told(talk):
+    right = []
+    for told, asked, name in (
+        ("the dog kicks the ball .", "who does the kicking ?", "dog"), ("the ball was kicked by the dog .", "who kicked it ?", "dog"),
+        ("the cat gorps the hat .", "who does the gorping ?", "cat"), ("the hat is gorped by the cat .", "which of them is being gorped ?", "hat"),
+        ("the dog is on the left , the ball is on the right .", "what is on the right ?", "ball"), ("the cat will push the bus .", "who will be pushed ?", "bus"),
+    ):
+        talk.start_over()
+        talk.say(told)
+        right.append(talk.say(asked) == f"it is the {name} .")
+    assert np.mean(right) >= 0.8
+    talk.start_over()
+
+
+def test_a_name_used_as_another_word_is_told_apart(talk):
+    assert talk.ear.apart("i saw the saw".split()) == ["i", "saw~", "the", "saw"]
+    assert talk.ear.apart("the orange dog is orange .".split())[1:] == ["orange~", "dog", "is", "orange~", "."]
+    assert talk.ear.apart("the big orange is hot .".split())[2] == "orange"
+
+
+def test_a_saved_brain_answers_the_same(talk, tmp_path):
+    save(talk, tmp_path / "brain.npz")
+    again = load(tmp_path / "brain.npz")
+    world = EverydayWorld(8)
+    films = [world.scene(world.thing("dog"), world.thing("ball"), verb="push"), world.scene(world.thing("cat"), world.thing("box"), place="on")]
+    for film in films:
+        for t in (talk, again):
+            t.watch(film)
+        for question in ("what happens ?", "who is pushing the ball ?", "where is the cat ?", "is the dog hot ?", "how does the box feel ?", "which one is red ?",
+                         "wug means soft .", "is the cat wug ?", "a dax is hot and big .", "is the dax hot ?", "the cat gorps the dax .", "who is gorped ?"):
+            assert talk.say(question) == again.say(question)
+            assert talk.understood == again.understood
+    talk.start_over()

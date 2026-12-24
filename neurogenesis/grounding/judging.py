@@ -59,7 +59,7 @@ class WordCells:
         weights[: self.n, : len(ids)] = (on - shift).T[..., None]
         weights[self.n:, : len(ids)] = (off - shift).T[..., None]
         self.net.syn_weight[self._group] = weights.ravel()
-        clear = np.minimum(meanings.clarity(ids), CLEAREST)[:, None]
+        clear = np.clip(meanings.clarity(ids), 1e-3, CLEAREST)[:, None]
         # The likelihood that a word fits rises with the evidence, the more steeply the clearer the word
         halfway = 0.5 + meanings.wary[ids, None] + (LEVELS - np.log1p(-np.exp(LEVELS))) / clear ** 2
         needed = np.full((self.WORDS, len(LEVELS)), 1e6, np.float32)

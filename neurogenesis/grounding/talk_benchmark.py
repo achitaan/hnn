@@ -36,16 +36,17 @@ from neurogenesis.grounding.brain import GroundedBrain
 from neurogenesis.grounding.sentences import doing, withheld
 from neurogenesis.grounding.talk import Talk
 from neurogenesis.grounding.talking_lessons import (
-    COUNT, DEV_ASKED, DOING, EITHER, EVERY, FINAL_ASKED, HAPPENS, SO, WHERE_IS, WHO, verb_slots,
+    COUNT, DEV_ASKED, DEV_TALKS, DOING, EITHER, EVERY, FINAL_ASKED, FINAL_TALKS, HAPPENS, NEW_VERBS, SO, WHERE_IS, WHO, verb_slots,
 )
 from neurogenesis.transformer.fair_benchmark import DEV_SEEDS, FINAL_SEEDS
-from neurogenesis.world.everyday_world import ACTING, ADJECTIVES, GOING, PATHS, PLACES, STAYING, EverydayWorld, Scene, Thing, places_alike
+from neurogenesis.world.everyday_world import _SOUND, _TASTE, _TOUCH, ACTING, ADJECTIVES, GOING, PATHS, PLACES, STAYING, EverydayWorld, Scene, Thing, places_alike
 
 OPPOSITES = (("hot", "cold"), ("soft", "hard"), ("smooth", "rough"), ("wet", "dry"), ("heavy", "light"), ("loud", "quiet"), ("big", "small"))
 KINDS_ASKED = (
-    "name", CONFIRM, "not so", EITHER, IDENTIFY, "not that", "in the row", COUNT, EVERY, "describe", "told quality", "told event",
-    WHO, "who is there", WHERE_IS, DOING, SO, HAPPENS,
+    "name", CONFIRM, "not so", EITHER, IDENTIFY, "not that", "in the row", COUNT, EVERY, "describe", "sensed", "told quality", "told event",
+    WHO, "who is there", WHERE_IS, DOING, SO, HAPPENS, *DEV_TALKS,
 )
+NEW_WORDS = ("wug", "dax", "blicket", "toma", "fep", "zib", "modi", "tulver", "kiv", "spro")
 _TURNED = {
     "on": "under", "under": "on", "below": "above", "above": "below", "over": "below", "in front of": "behind", "behind": "in front of",
     "to the left of": "to the right of", "to the right of": "to the left of", "next to": "next to", "beside": "beside", "near": "near",
@@ -78,8 +79,8 @@ def true_of(scene: Scene, words: Sequence[str]) -> bool:
 class Interviewer:
     """Makes something to see, a question about it and a check of the answer."""
 
-    def __init__(self, world: EverydayWorld, wordings: Dict[str, Tuple[str, ...]]):
-        self.world, self.rng, self.wordings = world, world.rng, wordings
+    def __init__(self, world: EverydayWorld, wordings: Dict[str, Tuple[str, ...]], talks: Dict[str, Tuple[Tuple[Tuple[str, ...], str], ...]]):
+        self.world, self.rng, self.wordings, self.talks = world, world.rng, wordings, talks
 
     def _pick(self, options):
         return options[int(self.rng.integers(len(options)))]
@@ -96,6 +97,8 @@ class Interviewer:
     def ask(self, kind: str):
         """(things or film, sentences to say, a function that tells whether the last answer is right)."""
         r, world = self.rng, self.world
+        if kind in self.talks:
+            return self._talk(kind, *self._pick(self.talks[kind]))
         said = self._pick(self.wordings[kind]) if kind in self.wordings else ""
 
         def fill(form: str, **slots: str) -> str:
@@ -129,6 +132,13 @@ class Interviewer:
             if kind == "not so":
                 answer = f"no , {yes}" if has else f"yes , {no}"
             return things, [fill(said, A=t.word, q=q)], lambda x: x == answer
+        if kind == "sensed":
+            sense = self._pick(("feel", "taste", "sound", "look"))
+            felt = {"feel": _TOUCH, "taste": _TASTE, "sound": _SOUND, "look": ("paint", "scale", "pattern")}[sense]
+            things = [world.thing(self._who()) for _ in range(2)]
+            while not any(a.holds(things[0]) for a in ADJECTIVES.values() if a.about in felt):
+                things[0] = world.thing(self._who())       # something that is there to be sensed
+            return things, [fill(said, A=things[0].word, sense=sense)], lambda x: self._describes(x, things[0], sense)
         if kind in (EITHER, "told quality"):
             q, o = self._pick(OPPOSITES)[:: 1 if r.random() < 0.5 else -1]
             t = world.thing(self._who([q]), [q] if kind == EITHER else [o])
@@ -165,7 +175,7 @@ class Interviewer:
         if kind in (WHO, "told event"):
             form = self._pick(self.wordings[WHO])
             scene = world.scene(one, two, verb=verb)
-            answer = is_name(a if "{B}" in form else b)
+            answer = is_name(b if "{A}" in form or "{done}" in form and "{B}" not in form else a)
             if kind == WHO:
                 return scene, [fill(form, **slots)], answer
             told = "the {} {} the {} .".format(a, slots["does"], b) if r.random() < 0.5 else "the {} is {} by the {} .".format(b, slots["done"], a)
@@ -199,12 +209,60 @@ class Interviewer:
         text = fill(said, **asked, p=about, **(verb_slots(about) if about not in PLACES else {}))
         return scene, [text], lambda x: x.startswith("yes ," if so else "no ,") and x[-2:] == " ." and true_of(scene, x[:-2].split(" , ", 1)[1].split())
 
+    def _talk(self, kind: str, before: Sequence[str], question: str):
+        """A question about what was said just before."""
+        r, world = self.rng, self.world
+        a = self._who()
+        b = self._who((), [a])
+        slots = {"A": "the " + a, "B": "the " + b, "x": self._pick(NEW_WORDS)}
+        things = [world.thing(a), world.thing(b)]
+        (q, no), (q2, _) = (self._pick(OPPOSITES)[:: 1 if r.random() < 0.5 else -1] for _ in range(2))
+        while q2 in (q, no):
+            q2 = self._pick(OPPOSITES)[int(r.integers(2))]
+        so = bool(r.random() < 0.5)
+        right = a
+        if kind == "it":
+            a = self._who([q])
+            slots.update(A="the " + a, q=q)
+            things = [world.thing(a, [q] if so else [no]), world.thing(self._who((), [a]))]
+        elif kind == "new thing":
+            things = things[:1]
+            a = slots["x"]
+            slots.update(q=q, q2=q2)
+        elif kind == "new word":
+            q = self._pick(list(ADJECTIVES))
+            slots["q"], things = q, self._things(q, [True, False])
+            right = things[0].word
+        elif kind in ("told sides", "told place"):
+            slots.update(p=self._pick(PLACES), side="left" if so else "right")
+            right = a if so or kind == "told place" else b
+        else:
+            known = dict(zip(("do", "does", "doing", "did", "done"), self._pick(NEW_VERBS)))
+            slots.update(known if r.random() < 0.5 else verb_slots(self._pick(ACTING)))
+            right = a if kind == "told doer" else b
+
+        def fill(form: str, **other: str) -> str:
+            for k, v in {**slots, **other}.items():
+                form = form.replace("{" + k + "}", v)
+            return form
+
+        things = [things[i] for i in r.permutation(len(things))]
+        asked = fill(question, q=q if so or kind != "new thing" else no)
+        answer = f"it is the {right} ."
+        if kind in ("it", "new thing"):
+            answer = f"yes , the {a} is {q} ." if so else f"no , the {a} is not {q if kind == 'it' else no} ."
+        return things, [*(fill(x) for x in before), asked], lambda x: x == answer
+
     @staticmethod
-    def _describes(x: str, t: Thing) -> bool:
+    def _describes(x: str, t: Thing, sense: str = "") -> bool:
         words = x.split()
-        if words[:3] != ["the", t.word, "is"] or words[-1] != ".":
+        if words[:3] != ["the", t.word, f"{sense}s" if sense else "is"] or words[-1] != ".":
             return False
         said = [w for w in words[3:-1] if w != "and"]
+        if sense:
+            felt = {"feel": _TOUCH, "taste": _TASTE, "sound": _SOUND}
+            if any(q in ADJECTIVES and (ADJECTIVES[q].about not in felt[sense] if sense in felt else any(ADJECTIVES[q].about in x for x in felt.values())) for q in said):
+                return False
         return len(said) in (1, 2) and all(q in ADJECTIVES and nearly(t, q) for q in said)
 
 
@@ -228,7 +286,7 @@ def answer(talk: Talk, seen, sentences: Sequence[str]) -> str:
 
 
 def interview(talk: Talk, world: EverydayWorld, final: bool, n: int, keep: Optional[list] = None) -> Dict[str, Dict[str, float]]:
-    asks = Interviewer(world, FINAL_ASKED if final else DEV_ASKED)
+    asks = Interviewer(world, *((FINAL_ASKED, FINAL_TALKS) if final else (DEV_ASKED, DEV_TALKS)))
     before = talk.remember()
     out: Dict[str, Dict[str, float]] = {"right": {}, "deaf": {}}
     for kind in KINDS_ASKED:
