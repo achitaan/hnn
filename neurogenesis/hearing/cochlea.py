@@ -2,8 +2,12 @@
 
 from __future__ import annotations
 
+from math import gcd
+from typing import Optional
+
 import numpy as np
 from scipy.fft import rfft
+from scipy.signal import resample_poly
 
 RATE = 48_000            # samples per second of the recordings
 BANDS = 40               # places along the cochlea, from low to high pitch
@@ -25,24 +29,23 @@ _PLACES = _places()
 _HANN = np.hanning(_WINDOW).astype(np.float32)
 
 
-def cochlea(wave: np.ndarray, rate: int = RATE) -> np.ndarray:
-    """Log loudness, (MOMENTS, BANDS), of the first second of a recording with values in -1..1."""
+def cochlea(wave: np.ndarray, rate: int = RATE, moments: Optional[int] = MOMENTS) -> np.ndarray:
+    """
+    Log loudness, (moments, BANDS), of the first second of a recording with values in -1..1, or of
+    all of it with `moments=None`.
+    """
     wave = np.asarray(wave, dtype=np.float32)
     if wave.ndim > 1:
         wave = wave.mean(axis=1)
     if rate != RATE:
-        from math import gcd
-
-        from scipy.signal import resample_poly
-
         g = gcd(RATE, rate)
         wave = resample_poly(wave, RATE // g, rate // g).astype(np.float32)
+    if moments is None:
+        moments = max(1, len(wave) // _STEP)
     half = _WINDOW // 2
-    need = RATE + half + _STEP // 4
+    need = moments * _STEP + half + _STEP // 4
     wave = np.pad(wave[:need - half], (half, 0))
-    wave = np.pad(wave, (0, max(0, need - len(wave))))
-    frames = np.lib.stride_tricks.sliding_window_view(wave, _WINDOW)[::_STEP][:MOMENTS]
-    if len(frames) < MOMENTS:
-        frames = np.concatenate([frames, np.zeros((MOMENTS - len(frames), _WINDOW), np.float32)])
+    wave = np.pad(wave, (0, max(0, need - len(wave), _WINDOW + (moments - 1) * _STEP - len(wave))))
+    frames = np.lib.stride_tricks.sliding_window_view(wave, _WINDOW)[::_STEP][:moments]
     power = np.abs(rfft(frames * _HANN, _N_FFT)) ** 2 / 9
     return np.log(power @ _PLACES + 1e-7).astype(np.float32)

@@ -30,7 +30,7 @@ import numpy as np
 from scipy.sparse import csr_matrix, vstack
 
 from neurogenesis.engine.network import EventDrivenSpikingNetwork
-from neurogenesis.hearing.cochlea import BANDS, MOMENTS
+from neurogenesis.hearing.cochlea import BANDS, MOMENTS, cochlea
 
 SHAPE = 10          # moments (100 ms) that one sound cell listens to
 HOP = 2             # moments between two looks
@@ -111,14 +111,20 @@ class SoundCells:
             cells = moved / np.linalg.norm(moved, axis=1, keepdims=True)
         return cells.astype(np.float32)
 
+    def winners(self, x: np.ndarray, hop: int) -> Tuple[np.ndarray, np.ndarray]:
+        """The cells that fire at each look, (n, looks, WINNERS) in no order, and how strongly each was driven."""
+        shapes = _shapes(x, hop)
+        n, looks, _ = shapes.shape
+        drive = (shapes.reshape(n * looks, -1) - self.mean) @ self.view @ self.prefers
+        best = np.argpartition(-drive, WINNERS, axis=1)[:, :WINNERS]
+        return tuple(a.reshape(n, looks, WINNERS) for a in (best, np.take_along_axis(drive, best, axis=1)))
+
     def fire(self, x: np.ndarray) -> csr_matrix:
         """Which cells fire in which part of each word: (n, cells * PARTS) of ones."""
         rows = []
         for part in np.array_split(x, max(1, len(x) // 500)):
-            shapes = _shapes(part, HOP)
-            n, looks, _ = shapes.shape
-            drive = (shapes.reshape(n * looks, -1) - self.mean) @ self.view @ self.prefers
-            best = np.argpartition(-drive, WINNERS, axis=1)[:, :WINNERS].reshape(n, looks, WINNERS)
+            best = self.winners(part, HOP)[0]
+            n, looks, _ = best.shape
             when = (np.arange(looks) * HOP + SHAPE / 2) / MOMENTS * PARTS
             here = when.astype(int)
             near = np.clip(np.where(when - here < 0.5, here - 1, here + 1), 0, PARTS - 1)   # parts overlap
@@ -285,6 +291,14 @@ class Ear:
         order, _, more = race(most - max(0, pushes - 2) * self.RUSH, self.PUSH, int(6 * self.RUSH / self.PUSH))
         likely = [self.words[i] for i in order[:self.LIKELY]]
         return Heard(likely[0] if likely else None, likely, ties + more)
+
+    def hear_running(self, wave: np.ndarray, rate: int) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+        """
+        Speech of any length, without words found in it: (when in ms, cells, drive), one row every
+        10 ms with the cells that fire for the 100 ms of sound around that time.
+        """
+        cells, drive = self.cells.winners(adapt(cochlea(wave, rate, moments=None)[None]), 1)
+        return 10.0 * (np.arange(cells.shape[1]) + SHAPE / 2), cells[0], drive[0]
 
     # -- Sentences ---------------------------------------------------------------
     @staticmethod

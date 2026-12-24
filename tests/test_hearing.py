@@ -57,6 +57,12 @@ def test_hears_words_in_new_voices_and_spikes_agree_with_the_sums(ear):
     assert said[0] == said[1] and ear.hear(twice).word == ear.words[int(evidence[:2].sum(axis=0).argmax())]
 
 
+def test_running_speech_of_any_length(ear):
+    rng = np.random.default_rng(3)
+    when, cells, drive = ear.hear_running(np.concatenate([say(w, rng) for w in ("bell", "coin", "hot")]), RATE)
+    assert len(when) == len(cells) == len(drive) == 291 and when[0] == 50.0
+
+
 def test_both_engines_hear_the_same(ear, tmp_path):
     ear.save(tmp_path / "ear.npz")
     python, cpp = (Ear.load(tmp_path / "ear.npz", use_cpp=c) for c in (False, True))
