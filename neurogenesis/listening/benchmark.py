@@ -130,6 +130,28 @@ def known_ways(learn: List[Heard], test: List[Heard], tune: List[Heard], seed: i
     return out
 
 
+# -- The infants' experiment --------------------------------------------------
+def made_up_stream(words: int, seed: int) -> Heard:
+    """Two minutes of four made-up words without a single pause, as in Saffran, Aslin and Newport (1996)."""
+    rng = random.Random(seed)
+    kinds = [("tu", "pi", "ro"), ("go", "la", "bu"), ("bi", "da", "ku"), ("pa", "do", "ti")]
+    said: List[Tuple[str, ...]] = []
+    for _ in range(words):
+        said.append(rng.choice([w for w in kinds if not said or w != said[-1]]))
+    return Heard(tuple(x for w in said for x in w), tuple(i % 3 == 2 for i in range(3 * words - 1)))
+
+
+def infants(seeds: Sequence[int]) -> Dict[str, List[float]]:
+    """Words right in a second stream after hearing one, for a new brain per seed, by expectation alone and with everything."""
+    out: Dict[str, List[float]] = {}
+    for name, parts in (("expectation alone", dict(runs=False)), ("everything", {})):
+        for seed in seeds:
+            heard, test = made_up_stream(180, 2 * seed), made_up_stream(180, 2 * seed + 1)
+            brain = settle([heard.sounds], seed=seed, **parts)
+            out.setdefault(name, []).append(score([test], brain.breaks([test.sounds]))["words"])
+    return out
+
+
 # -- Runs --------------------------------------------------------------------
 def speech_for(setting: str, seed: int, final: bool) -> Tuple[List[Heard], List[Heard], List[Heard]]:
     """What this brain hears, what it is tested on, and tuning speech."""
@@ -211,6 +233,8 @@ if __name__ == "__main__":
     args = ap.parse_args()
     result = run(FINAL_SEEDS if args.final else DEV_SEEDS, args.final, args.settings, args.processes)
     show(result)
+    result["two minutes without pauses"] = infants(FINAL_SEEDS if args.final else DEV_SEEDS)
+    print("\nwords right after two minutes of four made-up words without pauses:", result["two minutes without pauses"])
     if args.out:
         with open(args.out, "w") as f:
             json.dump(result, f, indent=1)

@@ -5,7 +5,7 @@ import random
 import numpy as np
 import pytest
 
-from neurogenesis.listening.benchmark import known_ways, score
+from neurogenesis.listening.benchmark import infants, known_ways, score
 from neurogenesis.listening.speech import Heard
 from neurogenesis.listening.word_finder import WordFinder, description_length, settle
 
@@ -98,3 +98,7 @@ def test_true_words_make_the_briefest_description(speech):
     true = description_length(heard, [h.ends for h in speech[0]])
     assert true < description_length(heard, [[False] * len(h.ends) for h in speech[0]])
     assert true < description_length(heard, [[True] * len(h.ends) for h in speech[0]])
+
+
+def test_two_minutes_without_a_single_pause_are_enough():
+    assert infants([1])["expectation alone"] == [100.0]

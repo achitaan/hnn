@@ -243,13 +243,16 @@ def description_length(utterances: Sequence[Utterance], breaks: Sequence[Sequenc
     return float((listed - sum(c * np.log(c / m) for c in words.values())) / n)
 
 
-def settle(utterances: Sequence[Utterance], seed: int = 0, head_starts: Sequence[float] = (1.5, 2.1, 2.7, 3.3, 3.9, 4.5, 5.1), judge: int = 4000) -> WordFinder:
+def settle(
+    utterances: Sequence[Utterance], seed: int = 0, head_starts: Sequence[float] = (1.5, 2.1, 2.7, 3.3, 3.9, 4.5, 5.1),
+    judge: int = 4000, **parts,
+) -> WordFinder:
     """Raise a brain with each head start, then look closer around the best, and keep the one with the briefest description."""
     raised: Dict[float, Tuple[float, WordFinder]] = {}
 
     def best(tries: Sequence[float]) -> float:
         for h in tries:
-            finder = WordFinder(seed=seed, head_start=h)
+            finder = WordFinder(seed=seed, head_start=h, **parts)
             finder.listen(utterances)
             heard = utterances[-judge:]
             raised[h] = (description_length(heard, finder.breaks(heard)), finder)
