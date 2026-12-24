@@ -27,6 +27,20 @@ from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransfor
 from neurogenesis.world.sensory_world import EmbodiedWorld
 
 
+def hear_episodes(
+    model: SpikingCorticalTransformer, episodes: List[ReasoningEpisode], n_seq_epochs: int = 2
+) -> Dict[str, int]:
+    """Stage 6: listen to every episode, with faster plasticity on the first pass."""
+    spikes = ties = 0
+    for ep_i in range(n_seq_epochs):
+        lr = 0.18 if ep_i == 0 else 0.10
+        for episode in episodes:
+            r = model.pretrain_episode(episode, lr=lr)
+            spikes += int(r["total_spikes"])
+            ties += int(r["simultaneous_count"])
+    return {"total_spikes": spikes, "simultaneous_count": ties}
+
+
 def pretrain_neurogenesis_gpt(
     checkpoint_dir: str | Path = "checkpoints",
     seed: int = 42,
@@ -76,14 +90,9 @@ def pretrain_neurogenesis_gpt(
 
     # Stage 6: Multi-Step Sequence, Coreference & Autoregressive Local STDP Pretraining
     t_s6 = time.perf_counter()
-    total_pretrain_spikes = 0
-    total_pretrain_ties = 0
-    for ep_i in range(n_seq_epochs):
-        lr = 0.18 if ep_i == 0 else 0.10
-        for episode in train_eps:
-            r = model.pretrain_episode(episode, lr=lr)
-            total_pretrain_spikes += int(r["total_spikes"])
-            total_pretrain_ties += int(r["simultaneous_count"])
+    heard = hear_episodes(model, train_eps, n_seq_epochs)
+    total_pretrain_spikes = heard["total_spikes"]
+    total_pretrain_ties = heard["simultaneous_count"]
     model.stage = 6
     s6_time = time.perf_counter() - t_s6
     model.save_checkpoint(ckpt_dir / "gpt_stage_6.npz")
@@ -139,9 +148,6 @@ def train_word_first_spiking_gpt(
         use_cpp=True,
         sensory_first_grounded=False,  # Ablates Stages 1-4 continuous sensory simulation!
     )
-    for ep_i in range(2):
-        lr = 0.18 if ep_i == 0 else 0.10
-        for episode in train_eps:
-            model.pretrain_episode(episode, lr=lr)
+    hear_episodes(model, train_eps)
     model.consolidate_sleep(train_eps, n_replay=36)
     return model

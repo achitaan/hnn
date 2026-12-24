@@ -8,6 +8,10 @@ Why it exists next to the locked evaluators:
   - A single training seed hides large run-to-run differences.
   - "Retention" after learning new objects only means something next to the score of
     the same questions *before* learning them.
+  - A description depends only on the object and the action, and training describes almost
+    every such combination. Fresh object *pairs* therefore mostly test memory of what the
+    brain was told. The "untold" section withholds a quarter of the combinations from
+    training at a time and asks only about those, so the words must come from the senses.
 
 Seeds are split into DEV_SEEDS (use freely while tuning) and FINAL_SEEDS (only for
 reporting a finished change). Every brain is trained from scratch, senses included,
@@ -32,7 +36,7 @@ import numpy as np
 
 from neurogenesis.brain.connectome import NeuroGenesisBrain
 from neurogenesis.transformer.benchmarks import _score_generation
-from neurogenesis.transformer.curriculum import pretrain_neurogenesis_gpt
+from neurogenesis.transformer.curriculum import hear_episodes, pretrain_neurogenesis_gpt
 from neurogenesis.transformer.episodes import (
     _CONTRAST_SPECS,
     ReasoningEpisode,
@@ -191,12 +195,33 @@ def evaluate_forgetting(model: SpikingCorticalTransformer, seed: int) -> Dict[st
     return out
 
 
+def describe_untold(model: SpikingCorticalTransformer, seed: int, folds: int = 4) -> Dict[str, Any]:
+    """
+    Descriptions of object/action combinations the brain was never told about. The speaking
+    cortex is retrained on the same senses once per fold, so each combination is withheld once.
+    """
+    episodes = build_reasoning_datasets(seed=seed)["train"]
+    questions = build_fair_questions(seed, CORE_CONCEPTS, CORE_CONCEPTS)
+    combos = [(c, a) for c in CORE_CONCEPTS for a in _actions_for(c)]
+    order = np.random.default_rng(seed + 80_000).permutation(len(combos))
+    parts = []
+    for fold in range(folds):
+        withheld = {combos[int(i)] for i in order[fold::folds]}
+        told = [ep for ep in episodes if (ep.target_noun, ep.action_mode) not in withheld]
+        learner = SpikingCorticalTransformer(sensory_brain=copy.deepcopy(model.sensory_brain), seed=seed)
+        hear_episodes(learner, told)
+        learner.consolidate_sleep(told, n_replay=36)
+        parts.append(ask(learner, [q for q in questions if (q.target_noun, q.action_mode) in withheld]))
+    n = sum(p["n"] for p in parts)
+    return {"n": n, **{k: sum(p[k] * p["n"] for p in parts) / n for k in parts[0] if k != "n"}}
+
+
 def run_seed(seed: int, size: int = 1) -> Dict[str, Any]:
     with tempfile.TemporaryDirectory() as tmp:
         model = pretrain_neurogenesis_gpt(
             checkpoint_dir=tmp, seed=seed, size=size, reuse_sensory_checkpoint=False, verbose=False
         )["model"]
-    return {"seed": seed, **evaluate_forgetting(model, seed)}
+    return {"seed": seed, **evaluate_forgetting(model, seed), "old_untold": describe_untold(model, seed)}
 
 
 def summarize(rows: Sequence[Dict[str, Any]]) -> Dict[str, Dict[str, Dict[str, float]]]:

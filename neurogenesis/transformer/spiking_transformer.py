@@ -47,7 +47,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 import numpy as np
 
 from neurogenesis.brain.connectome import BrainPerception, NeuroGenesisBrain
-from neurogenesis.engine.network import EventDrivenSpikingNetwork
+from neurogenesis.engine.network import EventDrivenSpikingNetwork, SimulationResult
 from neurogenesis.transformer.episodes import (
     ACTION_MODES,
     ID_TO_TOKEN,
@@ -102,6 +102,8 @@ class WorkingMemorySlotState:
     imagined_sound: Optional[np.ndarray]
     encoding_spikes: int
     encoding_sops: int
+    felt_now: bool = False             # sensed live in this scene, not imagined from its name
+    stated_attrs: Tuple[str, ...] = () # adjectives the prompt gave this object
 
 
 @dataclass
@@ -135,6 +137,8 @@ class ThoughtGenerationResult:
     # Detailed chronological spike trace of the attention + thought cascade for live UI
     attention_trace: Dict[str, Any]
     generation_steps: List[Dict[str, Any]]
+    # True when the words came from memory of being told, False when read off the senses
+    description_recalled: bool = False
 
 
 _OPPONENT_PAIRS: Tuple[Tuple[int, int], ...] = (
@@ -1027,6 +1031,46 @@ class SpikingCorticalTransformer:
             net.add_projection(f"RSG_{s}->VG_N", f"REL_SLOT_GATE_{s}", f"VAL_GATE_NOUN_{s}", connectivity=1.0, w_init_range=(0.10, 0.10), w_min=0.0, w_max=0.5, delay_range=(1.0, 1.25))
             net.add_projection(f"RSG_{s}->VG_A", f"REL_SLOT_GATE_{s}", f"VAL_GATE_ATTR_{s}", connectivity=1.0, w_init_range=(0.10, 0.10), w_min=0.0, w_max=0.5, delay_range=(1.0, 1.25))
 
+        # ---- 8. Told-Description Memory (object x action -> the words heard for it) ----
+        # A conjunctive cell fires only when the attended object (0.95) and the action (0.55) coincide;
+        # repeated action volleys alone stay below 1.30. Its outgoing synapses start near zero, so an
+        # object/action pair that was never described stays silent and speech falls back to the senses.
+        net.add_population(
+            "TOLD_CONJ", "TOLD_MEM", N_NOUN_SLOTS * len(ACTION_MODES),
+            tau_m=6.0, tau_theta=18.0, tau_ref=3.0, theta_base=1.30, theta_adapt_inc=0.30, heterogeneity=0.005,
+        )
+        for role in (1, 2):
+            net.add_population(
+                f"TOLD_ATTR{role}", "TOLD_MEM", N_ATTRS,
+                tau_m=10.0, tau_theta=18.0, tau_ref=3.0, theta_base=0.80, theta_adapt_inc=0.30, heterogeneity=0.005,
+            )
+        w_noun = np.zeros((N_NOUN_SLOTS, N_NOUN_SLOTS * len(ACTION_MODES)), dtype=np.float32)
+        w_act = np.zeros((len(ACTION_MODES), N_NOUN_SLOTS * len(ACTION_MODES)), dtype=np.float32)
+        for slot in range(N_NOUN_SLOTS):
+            for a_i in range(len(ACTION_MODES)):
+                cell = slot * len(ACTION_MODES) + a_i
+                w_noun[slot, cell] = 0.95
+                w_act[a_i, cell] = 0.55
+        net.add_projection("RES_NOUN->TOLD_CONJ", "RESIDUAL_NOUN", "TOLD_CONJ", weights_matrix=w_noun, w_min=0.0, w_max=2.0, delay_range=(0.85, 1.05))
+        net.add_projection("Q_ACTION->TOLD_CONJ", "Q_ACTION", "TOLD_CONJ", weights_matrix=w_act, w_min=0.0, w_max=2.0, delay_range=(0.85, 1.05))
+        for role in (1, 2):
+            net.add_projection(
+                f"TOLD_CONJ->ATTR{role}", "TOLD_CONJ", f"TOLD_ATTR{role}",
+                connectivity=1.0, w_init_range=(0.005, 0.015), w_min=0.0, w_max=1.40, delay_range=(0.85, 1.05),
+            )
+
+        # Word-order habit: how often each word was heard first (or second) for an action. The three
+        # action volleys summate, so a stronger habit fires its neuron earlier and more often.
+        for role in (1, 2):
+            net.add_population(
+                f"ORDER_ATTR{role}", "TOLD_MEM", N_ATTRS,
+                tau_m=12.0, tau_theta=18.0, tau_ref=2.0, theta_base=0.40, theta_adapt_inc=0.10, heterogeneity=0.005,
+            )
+            net.add_projection(
+                f"Q_ACTION->ORDER{role}", "Q_ACTION", f"ORDER_ATTR{role}",
+                connectivity=1.0, w_init_range=(0.005, 0.015), w_min=0.0, w_max=1.00, delay_range=(0.85, 1.05),
+            )
+
         net.compile()
 
         pop_by_id: List[Tuple[str, str, bool]] = [("", "", False)] * net.n_neurons
@@ -1181,6 +1225,8 @@ class SpikingCorticalTransformer:
                     imagined_sound=trace.imagined_sound,
                     encoding_spikes=trace.sim.total_spikes,
                     encoding_sops=trace.sim.synaptic_ops,
+                    felt_now=stim is not None,
+                    stated_attrs=tuple(ea_list),
                 )
             )
 
@@ -1296,6 +1342,8 @@ class SpikingCorticalTransformer:
         )
         net.apply_calcium_covariance_ltd({"Q_ACTION->ACTION_MOD_GATE": lr * 0.014})
 
+        told = self._remember_told_words(episode, act_idx, lr)
+
         # ---- B. Local Causal STDP on Autoregressive LM_OUT Tracts (Token-by-Token!) ----
         target_toks = tokenize_text(episode.target_response) + ["<EOS>"]
         target_noun_slot = self.sensory_brain.noun_word_to_slot.get(episode.target_noun, 0)
@@ -1327,8 +1375,8 @@ class SpikingCorticalTransformer:
             return self.tok2id.get(tok_str, noun_cls_id)
 
         prev_tok_str = "<BOS>"
-        total_lm_spikes = sim_act.total_spikes
-        total_sim_ties = sim_act.simultaneous_count
+        total_lm_spikes = sim_act.total_spikes + told.total_spikes
+        total_sim_ties = sim_act.simultaneous_count + told.simultaneous_count
         single_attr_train = (len(episode.expected_attrs) == 1) and not (
             episode.action_mode == "safety_check" and val_idx == 1
         )
@@ -1419,6 +1467,78 @@ class SpikingCorticalTransformer:
             "parsed_entities": parsed.scene_entities,
         }
 
+    def _remember_told_words(self, episode: ReasoningEpisode, act_idx: int, lr: float) -> SimulationResult:
+        """
+        Fast Hebbian memory of the words heard for this object and action. The heard words fire
+        just after the object/action cell, so causal STDP binds them; synapses from that cell to
+        words that were not heard are depressed, so a later, different description replaces the old one.
+        """
+        net = self.cortex
+        noun_slot = self.sensory_brain.noun_word_to_slot.get(episode.target_noun)
+        ext_n = [net.populations["Q_ACTION"].start_idx + act_idx]
+        ext_t = [2.0]
+        if noun_slot is not None:
+            ext_n.append(net.populations["RESIDUAL_NOUN"].start_idx + noun_slot)
+            ext_t.append(2.05)
+            for role, word in enumerate(episode.expected_attrs[:2], start=1):
+                ext_n.append(net.populations[f"TOLD_ATTR{role}"].start_idx + _ATTR_TO_IDX[word])
+                ext_t.append(5.0 + 0.1 * role)
+                ext_n.append(net.populations[f"ORDER_ATTR{role}"].start_idx + _ATTR_TO_IDX[word])
+                ext_t.append(5.3 + 0.1 * role)
+        tracts = ("TOLD_CONJ->ATTR1", "TOLD_CONJ->ATTR2")
+        habits = ("Q_ACTION->ORDER1", "Q_ACTION->ORDER2")
+        sim = net.run(
+            ext_times=np.array(ext_t, dtype=np.float64),
+            ext_neurons=np.array(ext_n, dtype=np.int32),
+            ext_currents=np.full(len(ext_n), 1.85, dtype=np.float32),
+            t_max=12.0,
+            enable_learning=True,
+            group_lr={**{g: lr * 5.0 for g in tracts}, **{g: lr * 1.6 for g in habits}},
+            group_tx_gain={g: 0.0 for g in tracts + habits},
+            a_plus=1.0,
+            a_minus=0.20,
+            ltd_inactive=0.0,
+            backend=self.backend,
+        )
+        net.apply_calcium_covariance_ltd(
+            {**{g: lr * 2.0 for g in tracts}, **{g: lr * 0.4 for g in habits}}
+        )
+        return sim
+
+    def _habitual_order(self, sim: SimulationResult, words: List[int]) -> List[int]:
+        """Swap two chosen words when the second is more habitually said first for this action."""
+        if len(words) != 2:
+            return words
+        lead = []
+        for w in words:
+            drive = []
+            for role in (1, 2):
+                n = self.cortex.populations[f"ORDER_ATTR{role}"].start_idx + w
+                cnt = int(sim.spike_counts[n])
+                drive.append(cnt * (1.0 + math.exp(-float(sim.first_spike_times[n]) / 12.0)) if cnt else 0.0)
+            lead.append(drive[0] - drive[1])
+        return words[::-1] if lead[1] > lead[0] else words
+
+    def _recall_told_words(self, sim: SimulationResult, slot: WorkingMemorySlotState) -> List[int]:
+        """
+        Attribute indices recalled from memory, in spoken order, or [] if nothing was ever told.
+        What is felt right now, or stated in the prompt, overrules memory.
+        """
+        if slot.felt_now:
+            return []
+        words: List[int] = []
+        for role in (1, 2):
+            pop = self.cortex.populations[f"TOLD_ATTR{role}"]
+            fired = np.nonzero(sim.spike_counts[pop.slice] > 0)[0]
+            if fired.size:
+                words.append(int(fired[np.argmin(sim.first_spike_times[pop.slice][fired])]))
+            elif role == 1:
+                return []
+        stated = {_ATTR_TO_IDX[a] for a in slot.stated_attrs if a in _ATTR_TO_IDX}
+        if any(_OPP_MAP.get(w) in stated for w in words):
+            return []
+        return words
+
     def consolidate_sleep(self, replay_episodes: Sequence[ReasoningEpisode], n_replay: int = 36) -> Dict[str, Any]:
         """Stage 7 NREM Sleep Replay & Tononi-Cirelli Synaptic Homeostasis (SHY)."""
         net = self.cortex
@@ -1461,6 +1581,10 @@ class SpikingCorticalTransformer:
             "GEN_PREV->ROUTE",
             "LM_HID->LM_OUT",
             "GEN_PREV->LM_OUT",
+            "TOLD_CONJ->ATTR1",
+            "TOLD_CONJ->ATTR2",
+            "Q_ACTION->ORDER1",
+            "Q_ACTION->ORDER2",
         ]
         downscaled = 0
         for gname in plastic_names:
@@ -2013,6 +2137,9 @@ class SpikingCorticalTransformer:
                 if len(top_a_idxs) >= 2:
                     break
 
+        told_words = self._recall_told_words(sim_attn, wm_slots[attended_slot])
+        top_a_idxs = told_words or self._habitual_order(sim_attn, top_a_idxs)
+
         thought_attrs = [ATTRIBUTE_WORDS[i] for i in top_a_idxs[:2]]
 
         # ---- STEP 3: Autoregressive Causal Token-by-Token Spiking Generation! ----
@@ -2224,6 +2351,7 @@ class SpikingCorticalTransformer:
             synaptic_ops=int(total_sops),
             attention_trace=attn_trace,
             generation_steps=gen_step_logs,
+            description_recalled=bool(told_words),
         )
 
     def _rebuild_cortex_csr(self) -> None:

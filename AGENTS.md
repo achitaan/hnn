@@ -36,11 +36,11 @@ Every change **must** preserve these invariants:
   - `episodes.py` — `ParsedPrompt`, `parse_prompt`, `ReasoningEpisode`, `build_reasoning_datasets`.
   - `benchmarks.py` — 80-episode unseen-pair evaluator and Stage-8 continual-learning benchmark.
   - `stress_benchmark.py` — Hard stress suite (3/4-entity WM, multi-cue conjunction, noisy raw sensory, adversarial swaps, 6-novel continual + old-24 retention, GABAergic negation, relational cross-slot, multi-turn WM, multi-seed stability).
-  - `fair_benchmark.py` — Fresh held-out questions on several brains trained from scratch, with the same questions asked before and after learning 6 new objects. Tune on `DEV_SEEDS`; use `FINAL_SEEDS` (`--final`) only to report a finished change.
+  - `fair_benchmark.py` — Fresh held-out questions on several brains trained from scratch, with the same questions asked before and after learning 6 new objects, plus descriptions of object/action pairs withheld from training (`old_untold`). Tune on `DEV_SEEDS`; use `FINAL_SEEDS` (`--final`) only to report a finished change.
 - `neurogenesis/world/` — Synthetic multi-sensory concept stimuli.
 - `neurogenesis/training/` — Developmental & GPT training pipelines.
 - `neurogenesis/server/` & `web/` — FastAPI server and interactive Brain / Spiking GPT Studio UI.
-- `tests/` — Pytest suite (`test_engine.py`, `test_brain.py`, `test_transformer.py`, `test_api.py`, `test_stress_benchmark.py`, `test_relational_and_multiturn.py`).
+- `tests/` — Pytest suite (`test_engine.py`, `test_brain.py`, `test_transformer.py`, `test_api.py`, `test_stress_benchmark.py`, `test_relational_and_multiturn.py`, `test_told_descriptions.py`).
 - `checkpoints/` — Trained `.npz` weights and training history JSONs (committed on `main` only).
 - `results/` — Benchmark JSONs and PNG plots (committed on `main` only).
 - `OPTIMIZATION_LOG.md` & `HANDOFF.md` — Campaign progression ledger and resume notes.
@@ -98,6 +98,7 @@ When running parallel optimization tracks in `git worktree`s (e.g., `/home/antig
 As of Wave 2 (`main` commit `591e962`):
 - **80-episode unseen pairs**: `100.0%` entity coreference, `100.0%` grounded sentence accuracy, `0.0%` hallucination, `61.25%` exact match, `8.18 ms/ep` (down from `366.3 ms/ep` baseline), `0` simultaneous spikes, Dale's Law `True`, `20/20` tests passing. Individual failures of this set were used as tuning targets, so it no longer measures generalisation; use `fair_benchmark` for that.
 - **Fair benchmark (8 final seeds, `results/fair_final_size{1,2}.json`)**: `86.1%` correct descriptions at size 1, `87.0%` at size 2 (within noise). Growing the sensory brain to size 2 raises vision-only naming from `91.5%` to `95.2%`, and after 6 new objects are taught from `82.4%` to `87.4%`.
+- **Told-description memory** (`TOLD_CONJ`, `ORDER_ATTR*`): the cortex remembers the words it heard for an object and action, and otherwise speaks from the senses in the word order usual for that action. On the 8 final seeds (`results/fair_final_told_memory.json`, before: `fair_final_before_told_memory.json`) correct descriptions go from `86.1%` to `98.0%` and exact wording from `52.1%` to `96.1%`. **That gain is recall**: training describes nearly every object/action pair, so use the `old_untold` and `new_after` rows to judge describing from the senses. There, correct descriptions stay at about `81%` and exact wording rises from `44.4%` to `48.8%` (`old_untold`) and `39.1%` to `43.6%` (`new_after`). Checkpoints trained before this change load with an empty memory; retrain the cortex to fill it.
 - **"Forgetting" is mostly crowding**: at size 1, brains taught all 30 objects from the start name the original 24 about as well as brains taught 6 of them later.
 - **High-priority next targets** (see `HANDOFF.md` for full details):
   1. **Sensory recovery & metaplasticity**: Raise `touch_taste_naming_top1` back to `>=97%` (from `92.5%`), `word_to_vision_cos >= 0.90`, and add synaptic-tagging consolidation in `NeuroGenesisBrain.teach_concept` so old-24 retention on `stress_benchmark` reaches `>=92%`.
