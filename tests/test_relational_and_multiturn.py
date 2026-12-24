@@ -55,6 +55,10 @@ def test_relational_prompt_parser() -> None:
 def test_layer2_relational_circuit_biophysics_and_cpp_python_parity() -> None:
     gpt_cpp = SpikingCorticalTransformer.load_checkpoint(GPT_CKPT, use_cpp=True)
     gpt_py = SpikingCorticalTransformer.load_checkpoint(GPT_CKPT, use_cpp=False)
+    # The saved brain learned what question words mean, and may find the object by another route.
+    # This test is about the relational circuit, so the words go straight to it.
+    learned = SpikingCorticalTransformer.load_checkpoint(GPT_CKPT)
+    gpt_cpp.learned_attention = gpt_py.learned_attention = False
 
     assert gpt_cpp.cortex.verify_dales_law()
     assert gpt_cpp.sensory_brain.net.verify_dales_law()
@@ -96,6 +100,7 @@ def test_layer2_relational_circuit_biophysics_and_cpp_python_parity() -> None:
     for prompt, exp_ent, exp_slot, exp_anchor in cases:
         rc = gpt_cpp.think_and_generate(prompt)
         rp = gpt_py.think_and_generate(prompt)
+        assert learned.think_and_generate(prompt).attended_entity == exp_ent
 
         assert rc.strictly_sequential and rc.simultaneous_count == 0
         assert rp.strictly_sequential and rp.simultaneous_count == 0

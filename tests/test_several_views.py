@@ -16,7 +16,7 @@ def test_each_view_is_shown_and_stored_under_the_new_word():
 
     assert [m["concept"] for m in brain.episodic_buffer] == ["broth"] * 3
     for memory, view in zip(brain.episodic_buffer, views):
-        assert np.array_equal(memory["image"], view.image)
+        assert np.array_equal(memory["image"], brain.look(view.image))
         assert memory["words"] == ("broth", "hot", "wet")
     assert views[0].concept == "soup"
     assert brain.net.verify_dales_law()

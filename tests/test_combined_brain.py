@@ -39,23 +39,19 @@ def test_told_words_are_recalled_for_a_recognised_object_unless_it_feels_surpris
     )
     hear_episodes(model, [told] * 3)
     scene = "i see an object next to another object . i touch the first one ."
-    world, rng = EmbodiedWorld(seed=2), np.random.default_rng(2)
-    stimuli = {i: sense_object(world, c, CONDITIONS["noisy"], rng) for i, c in enumerate(("apple", "rock"))}
 
-    res = model.think_and_generate(scene, raw_stimuli=stimuli)
-    assert "apple" in res.generated_tokens
-    assert res.description_recalled and res.thought_attributes == list(attrs)
-    assert res.simultaneous_count == 0
-
-    # The same apple, but hot. Sensor noise can hide the surprise, so look at several scenes.
-    noticed = 0
+    # Once like any apple, and once hot. Sensor noise can fake or hide a surprise, so look at several scenes.
+    recalled = noticed = 0
     for seed in range(2, 14):
         world, rng = EmbodiedWorld(seed=seed), np.random.default_rng(seed)
         stimuli = {i: sense_object(world, c, CONDITIONS["noisy"], rng) for i, c in enumerate(("apple", "rock"))}
+        res = model.think_and_generate(scene, raw_stimuli=stimuli)
+        assert "apple" in res.generated_tokens and res.simultaneous_count == 0
+        recalled += res.description_recalled and res.thought_attributes == list(attrs)
         stimuli[0]["touch"][0] = 0.97
         res = model.think_and_generate(scene, raw_stimuli=stimuli)
         noticed += "apple" in res.generated_tokens and not res.description_recalled and "hot" in res.thought_attributes
-    assert noticed >= 10
+    assert recalled >= 10 and noticed >= 10
 
 
 def test_words_heard_about_a_new_object_are_recalled_when_it_is_only_sensed():

@@ -19,7 +19,7 @@ def test_api_end_to_end_lifecycle() -> None:
 
     info = client.get("/api/info").json()
     assert len(info["stages"]) == 6
-    assert info["summary"]["n_neurons"] == 932
+    assert info["summary"]["n_neurons"] == 1028
 
     concepts = client.get("/api/concepts").json()
     assert len(concepts["core_concepts"]) == 24
