@@ -249,6 +249,9 @@ class NeuroGenesisBrain:
     EYE_TO_WORD_RATE = 0.02   # least that a look moves a word's picture; the first looks move it more
     EYE_TO_WORD_NORM = 0.5    # total strength (root of summed squares) of a word's picture
     EYE_TO_WORD_DRIVE = 0.6
+    # Evidence a word gets from a sense never met with it, against what words usually get. A little
+    # more than usual, so that half-known things are not mistaken for well-known look-alikes.
+    UNMET_SHARE = 1.2
     URGE = 1.6                # total push given to every word neuron at the end of a look
     URGE_MS = (74.0, 90.0)
     URGE_STEPS = 80
@@ -634,7 +637,7 @@ class NeuroGenesisBrain:
         seen = np.array([self.vis_encoder.encode(x) for x in looks])
         # The number of spikes each receptor would send, as in `build_external_spikes`
         spikes = sum((seen >= threshold).astype(np.float32) for threshold in (0.14, 0.26, 0.38))
-        pictures = self.net.get_group_weights_matrix("vis_in->LANG_NOUN")
+        pictures = self._pictures("vision") * (self.times_pictured > 0)
         spikes /= np.linalg.norm(spikes, axis=1, keepdims=True) + 1e-9
         return spikes @ (pictures / np.maximum(np.linalg.norm(pictures, axis=0), 1e-9))
 
@@ -1100,7 +1103,8 @@ class NeuroGenesisBrain:
         """
         Instar learning (Grossberg 1976): the receptors' synapses onto a word neuron that was
         heard drift towards what they report now, so each word comes to hold the average look,
-        feel, taste and sound.
+        feel, taste and sound. Until a sense is met with a word, it is expected to be as usual
+        (near the mean of all words), so that not knowing does not speak against the word.
         """
         net = self.net
         words = net.populations["LANG_NOUN"].slice
@@ -1108,9 +1112,15 @@ class NeuroGenesisBrain:
         for sense, (receptors, _) in self._direct.items():
             seen = result.spike_counts[net.populations[receptors].slice].astype(np.float32)
             size = float(np.linalg.norm(seen))
-            if size == 0.0 or not len(heard):
-                continue
             times = self.times_averaged[sense]
+            if size == 0.0:
+                unmet, met = heard[times[heard] == 0], times > 0
+                if len(unmet) and met.any():
+                    pictures = self._pictures(sense)
+                    pictures[:, unmet] = self.UNMET_SHARE * pictures[:, met].mean(axis=1, keepdims=True)
+                continue
+            if not len(heard):
+                continue
             times[heard] += 1
             rate = np.maximum(1.0 / times[heard], self.EYE_TO_WORD_RATE).astype(np.float32)
             pictures = self._pictures(sense)
@@ -1225,11 +1235,15 @@ class NeuroGenesisBrain:
         """
         net = self.net
         senses = ("MAC_HUB", "V_IT", "S1_TOUCH", "GC_TASTE", "A1_SOUND")
+        words = net.populations["LANG_NOUN"].slice
+        averaged = {receptors: self.times_averaged[sense] for sense, (receptors, _) in self._direct.items()}
         for pre in senses + tuple(receptors for receptors, _ in self._direct.values()):
             sl = net.groups[f"{pre}->LANG_NOUN"].slice
             w, post = net.syn_weight[sl], net.syn_post[sl]
             strength = np.sqrt(np.bincount(post, w.astype(np.float64) ** 2, net.n_neurons))
             learned = strength > 0.05
+            if pre in averaged:
+                learned[words] &= averaged[pre] > 0
             if not learned.any():
                 continue
             scale = np.ones(net.n_neurons)
@@ -1245,7 +1259,7 @@ class NeuroGenesisBrain:
         """
         net = self.net
         pictures = self._pictures(sense)
-        learned = pictures.any(axis=0)
+        learned = self.times_averaged[sense] > 0
         if learned.any():
             shared = self.EYE_INHIBITION * pictures[:, learned].mean(axis=1)
             net.syn_weight[net.groups[f"{self._direct[sense][1]}->LANG_NOUN"].slice] = np.repeat(-shared, self.N_NOUN_SLOTS)

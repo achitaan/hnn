@@ -90,12 +90,13 @@ def test_a_much_explored_brain_can_still_judge_what_is_new(grown):
 
 def test_choosing_for_itself_teaches_more_than_random_experiences(grown):
     brain, world, known, new = grown
-    learned = {}
-    for policy in ("curious", "random"):
-        pupil = copy.deepcopy(brain)
-        play(pupil, world, known, new, policy, steps=6 * len(new), seed=5)
-        learned[policy] = naming(pupil, world, new, seed=5, tries=4)["all_senses"]
-    assert learned["curious"] > learned["random"] + 0.2
+    learned = {"curious": [], "random": []}
+    for policy, scores in learned.items():
+        for seed in (5, 6, 7):
+            pupil = copy.deepcopy(brain)
+            play(pupil, world, known, new, policy, steps=6 * len(new), seed=seed)
+            scores.append(naming(pupil, world, new, seed=seed, tries=4)["all_senses"])
+    assert np.mean(learned["curious"]) > np.mean(learned["random"]) + 0.2
 
 
 def test_a_screen_of_static_does_not_hold_its_attention(grown):

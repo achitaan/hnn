@@ -132,6 +132,20 @@ def test_exploring_can_grow_word_neurons_too(world, learned):
     assert np.mean([a == b for a, b in zip(said, more.all_concepts)]) > 0.9
 
 
+def test_a_sense_never_met_with_a_word_does_not_speak_against_it(world, young):
+    brain = copy.deepcopy(young)
+    explorer = Explorer(brain, np.random.default_rng(8))
+    new, rng = world.all_concepts[BORN:BORN + 10], np.random.default_rng(8)
+    for name in new:
+        for _ in range(3):
+            explorer.explore(world.sample(name, rng=rng), "touch")
+    said = [brain.perceive(**senses(world.sample(n, rng=rng))).predicted_nouns[0][0] for n in new]
+    assert np.mean([a == b for a, b in zip(said, new)]) > 0.8
+    assert "taste" not in brain.recall(new[0]) and "touch" in brain.recall(new[0])
+    known = [brain.perceive(**senses(world.sample(n, rng=rng))).predicted_nouns[0][0] for n in world.core_concepts]
+    assert known == world.core_concepts
+
+
 def test_grown_brain_survives_saving(world, learned, tmp_path):
     loaded = NeuroGenesisBrain.load(learned.save(tmp_path / "b.npz"))
     assert loaded.net.n_synapses == learned.net.n_synapses
