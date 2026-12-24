@@ -1,0 +1,78 @@
+"""Growing up with tools: playing with them, hearing comparing words, and answering questions."""
+
+from __future__ import annotations
+
+from typing import Any, Callable, Dict, Iterable, List, Mapping, Sequence, Tuple
+
+import numpy as np
+
+from neurogenesis.brain.connectome import NeuroGenesisBrain
+from neurogenesis.brain.tool_use import ToolUser
+from neurogenesis.world.sensory_world import CORE_CONCEPTS
+from neurogenesis.world.workbench import TOOLS, WORDS, Thing, Workbench
+
+CLEAR, NOISES = 0.035, (0.035, 0.12, 0.20)   # as in the noisy-senses benchmark
+EFFORT = 0.1                                 # what fetching a tool costs, where being right is worth 1
+
+
+def two_takes(world: Workbench, thing: Thing, rng: np.random.Generator, noise: float) -> List[Dict[str, np.ndarray]]:
+    return [world.sense(thing, rng, noise) for _ in range(2)]
+
+
+def bench_with(
+    world: Workbench, tools: Iterable[str], things: Sequence[Thing], rng: np.random.Generator
+) -> Mapping[str, Callable[[int], float]]:
+    return {tool: (lambda i, tool=tool: world.use(tool, things[i], rng)) for tool in tools}
+
+
+def play_with(
+    user: ToolUser, world: Workbench, tools: Iterable[str], rng: np.random.Generator, times: int = 40
+) -> None:
+    for tool in tools:
+        for _ in range(times):
+            kind = str(rng.choice(CORE_CONCEPTS))
+            a, b = world.thing(rng, kind), world.thing(rng, kind)
+            dial = world.use(tool, a, rng), world.use(tool, b, rng)
+            user.play(tool, two_takes(world, a, rng, CLEAR), two_takes(world, b, rng, CLEAR), dial)
+
+
+def hear_words(
+    user: ToolUser, world: Workbench, words: Sequence[str], rng: np.random.Generator, times: int = 25
+) -> None:
+    for _ in range(times):
+        for word in rng.permutation(list(words)):
+            pair = world.pair(rng, word)
+            meant = world.right_answer(word, *pair)
+            user.hear(f"this one is {word} .", two_takes(world, pair[meant], rng, CLEAR),
+                      two_takes(world, pair[1 - meant], rng, CLEAR))
+
+
+def ask(
+    user: ToolUser, world: Workbench, word: str, tools: Iterable[str], rng: np.random.Generator,
+    learning: bool = False, **how: Any,
+) -> Tuple[Any, bool]:
+    """One question about two new things. Returns the choice and whether the answer was right."""
+    pair = world.pair(rng, word)
+    noise = float(rng.choice(NOISES))
+    senses = [two_takes(world, thing, rng, noise) for thing in pair]
+    choice = user.answer(f"which one is {word} ?", *senses, bench_with(world, tools, pair, rng), **how)
+    right = choice.answer == world.right_answer(word, *pair)
+    if learning:
+        user.learn(choice, float(right) - EFFORT * (choice.tool is not None))
+    return choice, right
+
+
+def practise(user: ToolUser, world: Workbench, rng: np.random.Generator, questions: int = 1500) -> None:
+    """Answer questions and hear whether that was right, trying out less and less."""
+    for i in range(questions):
+        word = str(rng.choice(list(WORDS)))
+        ask(user, world, word, TOOLS, rng, learning=True, curiosity=max(0.05, 0.5 * (1 - i / questions)))
+
+
+def raise_tool_user(brain: NeuroGenesisBrain, world: Workbench, seed: int, questions: int = 1500) -> ToolUser:
+    rng = np.random.default_rng(seed + 91_000)
+    user = ToolUser(brain, seed)
+    play_with(user, world, TOOLS, rng)
+    hear_words(user, world, list(WORDS), rng)
+    practise(user, world, rng, questions)
+    return user
