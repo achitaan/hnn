@@ -2057,6 +2057,27 @@ class SpikingCorticalTransformer:
             n_exposures=n_exposures,
             sleep_after=run_sleep,
         )
+        self._learn_to_say(key)
+
+        for sentence in descriptions:
+            self.hear_description(key, sentence)
+
+        self.stage = max(self.stage, 8)
+        return {
+            **res,
+            "transformer_vocab_id": self.tok2id.get(key, -1),
+            "ready_for_zero_shot_reasoning": True,
+        }
+
+    def _can_say(self, key: str, slot: int) -> bool:
+        """Whether the neuron that names this object leads to its word, and not to a placeholder."""
+        link = self.cortex.groups["ENT_GATE->LM_OUT"].slice
+        from_slot = self.cortex.syn_pre[link] == self.cortex.populations["ENT_GATE"].start_idx + slot
+        said = self.cortex.syn_post[link][from_slot] - self.cortex.populations["LM_OUT"].start_idx
+        return key in self.tok2id and self.tok2id[key] in said
+
+    def _learn_to_say(self, key: str) -> None:
+        """Link a named object to a spoken word, taking a spare one if the name is new to speech."""
         slot = int(self.sensory_brain.noun_word_to_slot[key])
 
         if key not in self.tok2id:
@@ -2086,16 +2107,6 @@ class SpikingCorticalTransformer:
                 self.cortex.syn_post[global_syn] = target_post
                 self.cortex.syn_weight[global_syn] = min(ent_grp.w_max, max(1.55, mean_w))
                 self._rebuild_cortex_csr()
-
-        for sentence in descriptions:
-            self.hear_description(key, sentence)
-
-        self.stage = max(self.stage, 8)
-        return {
-            **res,
-            "transformer_vocab_id": self.tok2id.get(key, -1),
-            "ready_for_zero_shot_reasoning": True,
-        }
 
     def hear_answer(self, answer: str, n_exposures: int = 6) -> Dict[str, Any]:
         """
@@ -2286,6 +2297,11 @@ class SpikingCorticalTransformer:
         turn_index: int = 1,
         max_gen_tokens: int = 13,
     ) -> ThoughtGenerationResult:
+        # Names picked up by the senses alone, such as while exploring, have no spoken word yet
+        for word, noun_slot in self.sensory_brain.noun_word_to_slot.items():
+            if not self._can_say(word, noun_slot):
+                self._learn_to_say(word)
+
         n_slots = len(wm_slots)
         use_relational = (parsed.relation_cue in REL_KEYS) and (n_slots >= 2)
 
