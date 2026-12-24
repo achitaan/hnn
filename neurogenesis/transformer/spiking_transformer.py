@@ -1609,6 +1609,7 @@ class SpikingCorticalTransformer:
         Attribute indices that the page of this name gives for an action, and whether there were
         only notes that are not believed. When tellers disagree, it weighs how well each saying
         fits what is sensed and how reliable each teller has been; tellers who agree count more.
+        What goes against the senses is only considered when at least two tellers say it.
         What feels surprising right now is not in any book.
         """
         page = self.notebook.page(name) if self.notebook is not None and not slot.unfamiliar else None
@@ -1628,6 +1629,9 @@ class SpikingCorticalTransformer:
         odds = {}
         for words, those in tellers.items():
             trust = [self._trust_in(by) for by in those]
+            if len(those) == 1 and self._goes_against(slot.sensory_profile, words):
+                odds[words] = 0.0
+                continue
             odds[words] = self._fits(slot.sensory_profile, words) / _OTHER_SAYINGS * math.prod(
                 _OTHER_SAYINGS * t / (1.0 - t) for t in trust
             )
