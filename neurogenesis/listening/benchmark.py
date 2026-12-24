@@ -1,0 +1,216 @@
+"""
+Does the brain find the words in speech without spaces?
+
+    python3 -m neurogenesis.listening.benchmark            # tuning seeds and tuning speech
+    python3 -m neurogenesis.listening.benchmark --final    # only to report a finished change
+
+Every seed is a new brain that hears its own four fifths of the speech, in its own order, and is then
+tested on speech that nobody learned from. Known ways to find words learn from exactly what it heard.
+A word counts as found only when both its ends are right and no break is put inside it. Ends of
+utterances are given to everyone, so they are left out of the scores for breaks.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import random
+from collections import Counter
+from multiprocessing import Pool
+from typing import Callable, Dict, List, Sequence, Set, Tuple
+
+import numpy as np
+
+from neurogenesis.listening.speech import FINAL_FROM, TUNING_FROM, Heard, misheard, read_aloud, readers, said_to_babies
+from neurogenesis.listening.word_finder import WordFinder, settle
+from neurogenesis.transformer.fair_benchmark import DEV_SEEDS, FINAL_SEEDS
+
+HEAD_START = {"syllables to babies": 4.0, "sounds to babies": 2.3, "sounds read aloud": 3.6}   # set on tuning speech
+MISHEARD = (0.1, 0.2, 0.3, 0.5)
+WITHOUT = {   # the brain with one part taken away, each with the head starts that suit what is left (tuning speech)
+    "without expectation": (dict(expectation=False), {"syllables to babies": 2.2, "sounds to babies": 2.3, "sounds read aloud": 3.5}),
+    "without own breaks": (dict(own_breaks=False), {"syllables to babies": 12.0, "sounds to babies": 6.5, "sounds read aloud": 8.0}),
+}
+Breaks = List[List[bool]]
+
+
+# -- Scores ------------------------------------------------------------------
+def _words(ends: Sequence[bool]) -> List[Tuple[int, int]]:
+    at = [0] + [i for i, e in enumerate(ends, start=1) if e] + [len(ends) + 1]
+    return list(zip(at, at[1:]))
+
+
+def score(heard: List[Heard], found: Breaks) -> Dict[str, float]:
+    right = put = real = b_right = b_put = b_real = 0
+    said: Set[tuple] = set()
+    thought: Set[tuple] = set()
+    for h, f in zip(heard, found):
+        a, b = _words(h.ends), _words(f)
+        right += len(set(a) & set(b)); put += len(b); real += len(a)
+        b_right += sum(x and y for x, y in zip(h.ends, f)); b_put += sum(f); b_real += sum(h.ends)
+        said |= {h.sounds[i:j] for i, j in a}
+        thought |= {h.sounds[i:j] for i, j in b}
+    f1 = lambda r, p, q: 200.0 * r / max(p + q, 1)
+    return {
+        "words": f1(right, put, real), "breaks": f1(b_right, b_put, b_real),
+        "breaks_right": 100.0 * b_right / max(b_put, 1), "breaks_found": 100.0 * b_right / max(b_real, 1),
+        "vocabulary": f1(len(said & thought), len(said), len(thought)),
+    }
+
+
+# -- Known ways to find words --------------------------------------------------
+def _transitions(learn: List[Heard]) -> Dict[str, Callable[[str, str], float]]:
+    one, two = Counter(), Counter()
+    left, right = Counter(), Counter()
+    for h in learn:
+        one.update(h.sounds)
+        for a, b in zip(h.sounds, h.sounds[1:]):
+            two[a, b] += 1; left[a] += 1; right[b] += 1
+    n = sum(one.values())
+    return {
+        "forward": lambda a, b: two[a, b] / max(left[a], 1),
+        "backward": lambda a, b: two[a, b] / max(right[b], 1),
+        "information": lambda a, b: float(np.log((two[a, b] + 0.1) * n / ((one[a] + 1) * (one[b] + 1)))),
+    }
+
+
+def _dips(p: List[float]) -> List[bool]:
+    return [0 < i < len(p) - 1 and p[i] < p[i - 1] and p[i] < p[i + 1] for i in range(len(p))]
+
+
+def puddle(learn: List[Heard], test: List[Heard], edge: int) -> Breaks:
+    """PUDDLE (Monaghan and Christiansen 2010): keep whole utterances, and find known ones inside others."""
+    known: Counter = Counter()
+    begin, end = set(), set()
+
+    def cut(u: tuple, learning: bool) -> List[bool]:
+        n, start, i, ends = len(u), 0, 0, [False] * len(u)
+        while i < n:
+            inside = sorted(((known[u[i:j]], j) for j in range(i + 1, n + 1) if u[i:j] in known), reverse=True)
+            for _, j in inside:
+                if (i == 0 or u[max(0, i - edge):i] in end) and (j == n or u[j:j + edge] in begin):
+                    if i > start:
+                        ends[i - 1] = True
+                    ends[j - 1] = True
+                    start = i = j
+                    break
+            else:
+                i += 1
+        ends[-1] = True
+        if learning:
+            for a, b in _words(ends[:-1]):
+                known[u[a:b]] += 1
+                if b - a >= edge:
+                    begin.add(u[a:a + edge]); end.add(u[b - edge:b])
+        return ends[:-1]
+
+    for h in learn:
+        cut(h.sounds, True)
+    return [cut(h.sounds, False) for h in test]
+
+
+def known_ways(learn: List[Heard], test: List[Heard], tune: List[Heard], seed: int, edge: int) -> Dict[str, Breaks]:
+    rng = random.Random(seed)
+    share = sum(sum(h.ends) for h in test) / sum(len(h.ends) for h in test)
+    p = _transitions(learn)
+    pairs = lambda h: list(zip(h.sounds, h.sounds[1:]))
+    out = {
+        "a break after every one": [[True] * len(h.ends) for h in test],
+        "random, right number of breaks": [[rng.random() < share for _ in h.ends] for h in test],
+        "dips in transition probability": [_dips([p["forward"](a, b) for a, b in pairs(h)]) for h in test],
+        "PUDDLE": puddle(learn, test, edge),
+    }
+    # The brain's head start is set on tuning speech, so these get the same: the level that is best there.
+    for name in ("forward", "backward", "information"):
+        values = [[p[name](a, b) for a, b in pairs(h)] for h in tune]
+        levels = np.quantile(np.concatenate([v for v in values if v]), np.linspace(0.05, 1.0, 39))
+        best = max(levels, key=lambda x: score(tune, [[v <= x for v in vs] for vs in values])["words"])
+        label = {"forward": "low transition probability", "backward": "low backward probability", "information": "low mutual information"}[name]
+        out[label + ", tuned level"] = [[p[name](a, b) <= best for a, b in pairs(h)] for h in test]
+    return out
+
+
+# -- Runs --------------------------------------------------------------------
+def speech_for(setting: str, seed: int, final: bool) -> Tuple[List[Heard], List[Heard], List[Heard]]:
+    """What this brain hears, what it is tested on, and tuning speech."""
+    rng = random.Random(seed)
+    if setting == "sounds read aloud":
+        by = read_aloud()
+        learn, tune, last = readers(list(by))
+        if final:
+            learn = learn + tune
+        rng.shuffle(learn)
+        gather = lambda names: [h for n in names for h in by[n]]
+        return gather(learn[: round(0.8 * len(learn))]), gather(last if final else tune), gather(tune)
+    every = said_to_babies("syllable" if setting.startswith("syllables") else "sound")
+    until = FINAL_FROM if final else TUNING_FROM
+    talks = [every[i:i + 200] for i in range(0, until, 200)]
+    rng.shuffle(talks)
+    tune = every[TUNING_FROM:FINAL_FROM]
+    return [h for t in talks[: round(0.8 * len(talks))] for h in t], every[FINAL_FROM:] if final else tune, tune
+
+
+def _one(job) -> Tuple[str, str, int, Dict[str, float]]:
+    setting, what, seed, final, head_start, parts, share = job
+    learn, test, tune = speech_for(setting, seed, final)
+    if what == "known ways":
+        found = known_ways(learn, test, tune, seed, 1 if setting.startswith("syllables") else 2)
+        return setting, what, seed, {name: score(test, f) for name, f in found.items()}
+    if share:
+        learn, test = misheard(learn, share, seed), misheard(test, share, seed + 1)
+    if head_start is None:
+        brain = settle([h.sounds for h in learn], seed=seed)
+    else:
+        brain = WordFinder(seed=seed, head_start=head_start, **parts)
+        brain.listen([h.sounds for h in learn])
+    result = score(test, brain.breaks([h.sounds for h in test]))
+    assert brain.net.verify_dales_law()
+    result["neurons"], result["utterances"] = len(brain.cues) + 3, len(learn)
+    result["head_start"] = brain.head_start
+    return setting, what, seed, {what: result}
+
+
+def run(seeds: Sequence[int], final: bool, settings: Sequence[str], processes: int = 4) -> Dict[str, Dict]:
+    jobs = []
+    for setting in settings:
+        h = HEAD_START[setting]
+        for seed in seeds:
+            jobs.append((setting, "known ways", seed, final, h, {}, 0.0))
+            jobs.append((setting, "brain", seed, final, h, {}, 0.0))
+            jobs += [(setting, "brain " + k, seed, final, starts[setting], parts, 0.0) for k, (parts, starts) in WITHOUT.items()]
+            jobs.append((setting, "brain, settled by itself", seed, final, None, {}, 0.0))
+            if setting == "sounds read aloud":
+                jobs += [(setting, f"brain, {s:.0%} of sounds misheard", seed, final, h, {}, s) for s in MISHEARD]
+    out: Dict[str, Dict] = {s: {} for s in settings}
+    with Pool(processes) as pool:
+        for setting, _, seed, results in pool.imap_unordered(_one, jobs):
+            for name, r in results.items():
+                out[setting].setdefault(name, {})[str(seed)] = r
+    for table in out.values():
+        for name, by_seed in table.items():
+            rows = [by_seed[str(s)] for s in seeds]
+            by_seed["mean"] = {k: float(np.mean([r[k] for r in rows])) for k in rows[0]}
+            by_seed["sd"] = {k: float(np.std([r[k] for r in rows], ddof=1)) if len(rows) > 1 else 0.0 for k in rows[0]}
+    return out
+
+
+def show(out: Dict[str, Dict]) -> None:
+    for setting, table in out.items():
+        print(f"\n{setting:42s}  words  (sd)  breaks right/found  vocabulary")
+        for name, r in sorted(table.items(), key=lambda x: -x[1]["mean"]["words"]):
+            m = r["mean"]
+            print(f"  {name:40s} {m['words']:5.1f} ({r['sd']['words']:4.1f})   {m['breaks_right']:5.1f} / {m['breaks_found']:5.1f}      {m['vocabulary']:5.1f}")
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--final", action="store_true")
+    ap.add_argument("--settings", nargs="*", default=list(HEAD_START))
+    ap.add_argument("--processes", type=int, default=4)
+    ap.add_argument("--out")
+    args = ap.parse_args()
+    result = run(FINAL_SEEDS if args.final else DEV_SEEDS, args.final, args.settings, args.processes)
+    show(result)
+    if args.out:
+        with open(args.out, "w") as f:
+            json.dump(result, f, indent=1)
