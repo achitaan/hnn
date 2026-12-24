@@ -1,11 +1,12 @@
 """
 Text-only baselines: a trigram model and a small transformer trained by backpropagation.
 
-Both read the same text: child-directed speech (AO-CHILDES, about 5 million words, fetched on first
-use) and the world textbook of `lessons.world_text`. They judge a sentence by how probable they find
-it, pick the answer they find most probable after the question, and speak by going on from the
-prompt one most-probable word at a time. They are yardsticks, not part of the brain: the
-transformer breaks the repository's rule against backpropagation on purpose.
+Both read child-directed speech (AO-CHILDES, fetched on first use) and the world textbook of
+`lessons.world_text`: the trigram model all 5 million words of speech, the transformer the first
+600,000, since it is slow to train. They judge a sentence by how probable they find it, pick the
+answer they find most probable after the question, and speak by going on from the prompt one
+most-probable word at a time. They are yardsticks, not part of the brain: the transformer breaks
+the repository's rule against backpropagation on purpose.
 """
 
 from __future__ import annotations
@@ -144,7 +145,8 @@ class SmallTransformer(LanguageModel):
     name = "transformer"
 
     def __init__(self, lines: Sequence[str], seed: int = 0, vocabulary: int = 4000, width: int = 96, length: int = 64,
-                 epochs: int = 4, batch: int = 64, lr: float = 3e-3, verbose: bool = False):
+                 epochs: int = 4, batch: int = 64, lr: float = 3e-3, answer_weight: float = 1.0, verbose: bool = False):
+        """`answer_weight`: how much more the last sentence of a line of several counts, which in the textbook is the answer."""
         from neurogenesis.transformer.gpt_baseline import CausalMiniGPT
 
         split = [words_of(x) for x in lines]
@@ -152,21 +154,25 @@ class SmallTransformer(LanguageModel):
         self.length = length
         self.net = CausalMiniGPT(vocab_size=len(self.words), d_model=width, n_heads=4, n_layers=2, d_ff=2 * width, max_len=length, seed=seed)
         rng = np.random.default_rng(seed)
-        # Scenes with their questions stay whole; shorter utterances are packed together
-        rows: List[List[int]] = []
-        open_row: List[int] = []
+        # Lines are packed into rows of `length` words; a scene and its question are never torn apart
+        rows: List[List[int]] = [[]]
+        weights: List[List[float]] = [[]]
         for line in split:
             ids = [START, *(self.ids.get(x, UNK) for x in line)][:length + 1]
-            if len(open_row) + len(ids) > length + 1:
-                rows.append(open_row)
-                open_row = []
-            open_row = open_row + ids
-        rows.append(open_row)
+            stops = [i for i, x in enumerate(line[:length - 1]) if x in ".?!"]
+            weight = [1.0] * len(ids)
+            if len(stops) > 1:
+                weight[stops[-2] + 2:] = [answer_weight] * (len(ids) - stops[-2] - 2)
+            if len(rows[-1]) + len(ids) > length + 1:
+                rows.append([])
+                weights.append([])
+            rows[-1] += ids
+            weights[-1] += weight
         data = np.zeros((len(rows), length + 1), dtype=np.int32)
         mask = np.zeros((len(rows), length), dtype=np.float32)
-        for i, row in enumerate(rows):
+        for i, (row, weight) in enumerate(zip(rows, weights)):
             data[i, :len(row)] = row
-            mask[i, :len(row) - 1] = 1.0
+            mask[i, :len(row) - 1] = weight[1:]      # the weight of a word is that of predicting it
         steps = epochs * (len(rows) // batch)
         step = 0
         for _ in range(epochs):
@@ -189,8 +195,8 @@ class SmallTransformer(LanguageModel):
         return logits - np.log(np.exp(logits).sum(axis=-1, keepdims=True))
 
     def log_probability(self, ids: Sequence[int], start: int = 0) -> float:
-        ids = list(ids)[-(self.length - 1):]
-        start = max(0, start - (len([*ids]) - len(ids)))
+        dropped = max(0, len(ids) - (self.length - 1))      # only the end of a very long text fits
+        ids, start = list(ids)[dropped:], max(0, start - dropped)
         logp = self._log_distribution(ids[:-1])
         return float(sum(logp[i, ids[i]] for i in range(start, len(ids))))
 

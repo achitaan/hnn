@@ -197,3 +197,19 @@ def test_trigrams_learn_local_grammar_from_text():
     result = scoring.evaluate(model, it.world_grammar(20, 3))
     assert result["sections"]["grammar"] > 0.8
     assert model.reply(("apple", "bell"), (), "which of them is red ?").endswith(".")
+
+
+def test_the_small_transformer_trains_judges_chooses_and_speaks():
+    from neurogenesis.language_test.baselines import SmallTransformer
+
+    lines = lessons.world_text(400, 0)
+    model = SmallTransformer(lines, seed=0, width=32, length=48, epochs=1, batch=16, answer_weight=5.0)
+    assert "<unk>" in model.words and "apple" in model.ids
+    scores = model.judge(["the apple is red .", "red is apple the ."])
+    assert len(scores) == 2 and all(np.isfinite(scores))
+    question = it.scene_questions(1, 3, {"yes_no": it.DEV_CHOICE_FRAMES["yes_no"]})[0]
+    assert model.choose(question) in (0, 1)
+    assert len(model.reply(("apple", "bell"), (), "which one is red ?").split()) <= model.max_reply
+    # What comes after the question counts five times as much as the rest of the line
+    row = [1, *model.encode("i see a bell . is the bell loud ? yes .")]
+    assert model.log_probability(row[1:], start=len(row) - 3) < 0
