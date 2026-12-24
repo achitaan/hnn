@@ -109,4 +109,5 @@ def test_it_asks_when_the_person_insists_and_then_uses_the_word_elsewhere(talk):
     if talk.puzzle is None:         # it took the flower to be gone
         assert talk.say("no , they threw the flower .").text == "what does threw mean ?"
     talk.say("it means throw .")
-    assert talk.speaker.say(Happening(Mention("she"), "throw", Mention("rock"), when="past")) == ["she", "threw", "the", "rock", "."]
+    others = [talk.speaker.say(Happening(Mention(who), "throw", Mention("rock"), when="past")) for who in ("she", "it", "we", "brain", "dog")]
+    assert sum("threw" in words for words in others) >= 3

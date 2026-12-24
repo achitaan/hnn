@@ -111,6 +111,7 @@ def tell(talk: Talk, things: Sequence[Happening], person: str) -> Dict[str, Any]
     if forms:
         out["their special forms in new sentences"] = float(np.mean(
             [w in talk.speaker.say(f) for w, f in forms]))
+        out["those new sentences without any mistake"] = float(np.mean([tuple(talk.speaker.say(f)) == say_it(f, "brain") for _, f in forms]))
     return out
 
 
