@@ -19,13 +19,16 @@ from __future__ import annotations
 
 from collections import Counter
 from pathlib import Path
-from typing import Dict, List, Sequence, Tuple
+from typing import Dict, List, Sequence, Tuple, Union
 
 import numpy as np
 
 from neurogenesis.engine.network import EventDrivenSpikingNetwork
+from neurogenesis.photos.deep_eye import DeepEye
 from neurogenesis.photos.eye import Eye
 from neurogenesis.world.photo_world import words_of
+
+AnyEye = Union[Eye, DeepEye]
 
 
 class PhotoWords:
@@ -60,17 +63,15 @@ class PhotoWords:
         self.nothing = 0.5 * n_active
 
     # -- Saving -----------------------------------------------------------------
-    def save(self, path: Path, eye: Eye) -> None:
+    def save(self, path: Path, eye: AnyEye) -> None:
         with open(path, "wb") as f:
             np.savez_compressed(f, words=np.array(self.words), weights=self.net.syn_weight, common=self.common, usual=self.usual,
-                                spread=self.spread, n_features=eye.n_features, n_firing=eye.n_firing, n_close=eye.n_close, **{f"eye_{k}": getattr(eye, k) for k in Eye.GROWN if getattr(eye, k) is not None})
+                                spread=self.spread, **eye.state())
 
     @classmethod
-    def load(cls, path: Path) -> Tuple["PhotoWords", Eye]:
+    def load(cls, path: Path) -> Tuple["PhotoWords", AnyEye]:
         with np.load(path, allow_pickle=False) as d:
-            eye = Eye(0, int(d["n_features"]), int(d["n_firing"]) / int(d["n_features"]), int(d["n_close"]))
-            for k in (k for k in Eye.GROWN if f"eye_{k}" in d):
-                setattr(eye, k, d[f"eye_{k}"])
+            eye = (DeepEye if "eye_meaning" in d else Eye).from_state(d)
             words = cls([str(w) for w in d["words"]], eye.n_cells, eye.n_active, 0)
             words.net.syn_weight[:] = d["weights"]
             words.common, words.usual, words.spread = d["common"], d["usual"], d["spread"]
@@ -150,10 +151,11 @@ def common_words(captions: Sequence[Sequence[str]], share: float = 0.01) -> List
     return [w for w, c in sorted(heard.items(), key=lambda x: (-x[1], x[0])) if c >= share * len(captions)]
 
 
-def said_about(captions: Sequence[Sequence[str]], words: PhotoWords) -> np.ndarray:
-    out = np.zeros((len(captions), len(words.words)), dtype=bool)
+def said_about(captions: Sequence[Sequence[str]], words: Sequence[str]) -> np.ndarray:
+    index = {w: i for i, w in enumerate(words)}
+    out = np.zeros((len(captions), len(words)), dtype=bool)
     for i, photo in enumerate(captions):
         for w in {w for c in photo for w in words_of(c)}:
-            if w in words.index:
-                out[i, words.index[w]] = True
+            if w in index:
+                out[i, index[w]] = True
     return out

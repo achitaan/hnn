@@ -6,9 +6,10 @@ import numpy as np
 import pytest
 
 from neurogenesis.photos.benchmark import measure
+from neurogenesis.photos.deep_eye import DeepEye
 from neurogenesis.photos.eye import PLACES, Eye, FirstEye
 from neurogenesis.photos.words import PhotoWords, common_words, said_about
-from neurogenesis.world.photo_world import SIDE, Photos, shrink, words_of
+from neurogenesis.world.photo_world import SIDE, Photos, Shown, shrink, words_of
 
 COLOURS = {"red": (200, 40, 40), "green": (40, 180, 40), "blue": (40, 60, 210)}
 
@@ -34,7 +35,7 @@ def raised():
     eye.grow_up(lessons.pictures, n_patches=20_000)
     words = PhotoWords(common_words(lessons.captions), eye.n_cells, eye.n_active, 0)
     looks = eye.look(lessons.pictures)
-    words.learn(looks, said_about(lessons.captions, words))
+    words.learn(looks, said_about(lessons.captions, words.words))
     words.settle(looks[:100])
     return eye, words
 
@@ -140,3 +141,54 @@ def test_brain_without_a_closer_look_can_be_saved(tmp_path):
     PhotoWords(["red"], eye.n_cells, eye.n_active, 0).save(tmp_path / "brain.npz", eye)
     _, again = PhotoWords.load(tmp_path / "brain.npz")
     assert np.array_equal(eye.look(pictures), again.look(pictures))
+
+
+@pytest.fixture(scope="module")
+def deep():
+    lessons = coloured_photos(300, 0)
+    names = common_words(lessons.captions)
+    said = said_about(lessons.captions, names)
+    eye = DeepEye(0, n_features=40, n_combinations=60, n_kinds=40, firing=0.05)
+    eye.grow_up(lessons.pictures, said, n_patches=20_000, n_seen=6_000)
+    words = PhotoWords(names, eye.n_cells, eye.n_active, 0)
+    looks = eye.look(lessons.pictures)
+    words.learn(looks, said)
+    words.settle(looks[:100])
+    return eye, words
+
+
+def test_deep_eye_learns_which_word_goes_with_what_in_new_photos(deep):
+    eye, words = deep
+    test = coloured_photos(60, 2)
+    looks = eye.look(test.pictures)
+    assert looks.shape == (60, eye.n_active) and looks.max() < eye.n_cells
+    assert all(len(set(row)) == eye.n_active for row in looks)
+    colours = words.fits(looks)[:, [words.index[c] for c in COLOURS]]
+    assert (colours.argmax(1) == test.objects.argmax(1)).mean() >= 0.9
+
+
+def test_deep_eye_is_saved_with_the_brain(deep, tmp_path):
+    eye, words = deep
+    words.save(tmp_path / "brain.npz", eye)
+    again, eye_again = PhotoWords.load(tmp_path / "brain.npz")
+    pictures = coloured_photos(5, 3).pictures
+    assert np.array_equal(words.fits(eye.look(pictures)), again.fits(eye_again.look(pictures)))
+
+
+def test_the_last_sheet_is_tuned_to_what_changes_the_words(deep):
+    """One thing in another light looks more alike to it than two things in the same light."""
+    eye, _ = deep
+
+    def thing(colour, light):
+        picture = np.full((1, SIDE, SIDE, 3), 120.0)
+        picture[0, 20:76, 20:76] = np.array(COLOURS[colour]) * light
+        return set(eye.look(picture.astype(np.uint8))[0])
+
+    here, dim, other = thing("red", 1.0), thing("red", 0.7), thing("blue", 1.0)
+    assert len(here & dim) > len(here & other)
+
+
+def test_photos_are_shown_in_order_without_copying_them_all():
+    pictures = np.arange(10)[:, None]
+    shown = Shown(pictures, np.array([3, 1, 7]))
+    assert len(shown) == 3 and shown[1:9].ravel().tolist() == [1, 7]

@@ -22,6 +22,7 @@ import urllib.request
 import zipfile
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
 
@@ -54,8 +55,8 @@ class Photos:
 
 def load(split: str, home: Path = HOME) -> Photos:
     """
-    `lessons` and `talk` (both from COCO's training photos, `talk` for learning to speak about photos
-    whose words were not learned from them), `dev` or `final` (two halves of its validation photos).
+    `lessons`, `talk` and `more` (all from COCO's training photos, `talk` for learning to speak about photos
+    whose words were not learned from them, `more` for further lessons), `dev` or `final` (two halves of its validation photos).
     """
     file = home / f"{split}.npz"
     if not file.exists():
@@ -63,6 +64,26 @@ def load(split: str, home: Path = HOME) -> Photos:
     with np.load(file, allow_pickle=False) as d:
         captions = json.loads(str(d["captions"]))
         return Photos(d["pictures"], captions, d["objects"], tuple(str(k) for k in d["kinds"]))
+
+
+class Shown:
+    """Pictures in a certain order, copied only a slice at a time (all of them take gigabytes)."""
+
+    def __init__(self, pictures: np.ndarray, order: np.ndarray):
+        self.pictures, self.order = pictures, order
+
+    def __len__(self) -> int:
+        return len(self.order)
+
+    def __getitem__(self, part: slice) -> np.ndarray:
+        return self.pictures[self.order[part]]
+
+
+@lru_cache(maxsize=1)
+def load_lessons(home: Path = HOME) -> Photos:
+    """All photos words are learned from. Kept, so that processes started afterwards share them."""
+    a, b = load("lessons", home), load("more", home)
+    return Photos(np.concatenate([a.pictures, b.pictures]), a.captions + b.captions, np.concatenate([a.objects, b.objects]), a.kinds)
 
 
 def shrink(file: bytes) -> np.ndarray:
@@ -85,7 +106,7 @@ def _fetch(url: str) -> Optional[np.ndarray]:
     return shrink(raw)
 
 
-def prepare(n_lessons: int, n_talk: int, home: Path = HOME, seed: int = 0, workers: int = 32) -> None:
+def prepare(n_lessons: int, n_talk: int, n_more: int = 0, home: Path = HOME, seed: int = 0, workers: int = 32) -> None:
     home.mkdir(parents=True, exist_ok=True)
     if not (home / CAPTIONS).exists():
         partial = home / (CAPTIONS + ".part")
@@ -101,7 +122,11 @@ def prepare(n_lessons: int, n_talk: int, home: Path = HOME, seed: int = 0, worke
             column = {c["id"]: i for i, c in enumerate(marked["categories"])}
             kinds = [c["name"] for c in marked["categories"]]
             order = [int(i) for i in rng.permutation(sorted(said))]
-            splits = {"lessons": order[:n_lessons], "talk": order[n_lessons:n_lessons + n_talk]} if part == "train2017" else {"dev": order[:2500], "final": order[2500:]}
+            if part == "train2017":
+                talk, more = n_lessons + n_talk, n_lessons + n_talk + n_more
+                splits = {"lessons": order[:n_lessons], "talk": order[n_lessons:talk], "more": order[talk:more]}
+            else:
+                splits = {"dev": order[:2500], "final": order[2500:]}
             for split, ids in splits.items():
                 if not ids or (home / f"{split}.npz").exists():
                     continue
@@ -121,6 +146,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--photos", type=int, default=20000, help="photos for lessons")
     parser.add_argument("--talk", type=int, default=20000, help="more photos, for learning to speak about them")
+    parser.add_argument("--more", type=int, default=40000, help="and more photos for lessons")
     parser.add_argument("--home", type=Path, default=HOME)
     args = parser.parse_args()
-    prepare(args.photos, args.talk, args.home)
+    prepare(args.photos, args.talk, args.more, args.home)

@@ -40,8 +40,9 @@ import numpy as np
 
 from neurogenesis.photos.talking import most_alike
 from neurogenesis.photos.tell import raise_brain, teach_to_talk
+from neurogenesis.photos.words import PhotoWords
 from neurogenesis.transformer.fair_benchmark import DEV_SEEDS, FINAL_SEEDS
-from neurogenesis.world.photo_world import load, words_of
+from neurogenesis.world.photo_world import load, load_lessons, words_of
 
 LITTLE = frozenset(
     "a an the is are was were be been being of to in on at by with and or for from that this there it its his her their "
@@ -117,9 +118,9 @@ def score(said: Sequence[Sequence[str]], others: Sequence[Sequence[Sequence[str]
     return out
 
 
-def run_seed(seed: int, final: bool, n_photos: int, n_test: int) -> Dict[str, Any]:
+def run_seed(seed: int, final: bool, n_photos: int, n_test: int, brains: Optional[Path] = None) -> Dict[str, Any]:
     begun = time.time()
-    words, eye = raise_brain(seed, n_photos)
+    words, eye = PhotoWords.load(brains / f"after{seed}.npz") if brains else raise_brain(seed, n_photos)
     test = load("final" if final else "dev").pick(range(n_test))
     talker, heard, fits = teach_to_talk(words, eye, seed)
     test_fits = words.fits(eye.look(test.pictures))
@@ -151,14 +152,17 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--final", action="store_true")
     parser.add_argument("--seeds", type=int, nargs="*")
-    parser.add_argument("--photos", type=int, default=20000, help="photos to learn words from")
+    parser.add_argument("--photos", type=int, default=60000, help="photos to learn words from")
+    parser.add_argument("--brains", type=Path, help="brains that `photos.benchmark --keep` saved here, instead of raising them again")
     parser.add_argument("--test", type=int, default=1000, help="photos to talk about")
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
     runs: List[Dict[str, Any]] = []
+    if not args.brains:
+        load_lessons()       # before the workers start, so that they share it
     with ProcessPoolExecutor(args.workers) as pool:
-        jobs = [pool.submit(run_seed, s, args.final, args.photos, args.test) for s in args.seeds or (FINAL_SEEDS if args.final else DEV_SEEDS)]
+        jobs = [pool.submit(run_seed, s, args.final, args.photos, args.test, args.brains) for s in args.seeds or (FINAL_SEEDS if args.final else DEV_SEEDS)]
         for job in as_completed(jobs):
             runs.append(job.result())
             runs.sort(key=lambda r: r["seed"])

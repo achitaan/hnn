@@ -22,7 +22,7 @@ All of this is computed directly, not by spiking neurons; what it hands on are t
 
 from __future__ import annotations
 
-from typing import Tuple
+from typing import Dict, Mapping, Tuple
 
 import numpy as np
 
@@ -36,6 +36,24 @@ GRIDS = (1, 3)
 PLACES = sum(g * g for g in GRIDS)
 CLOSE_STEP = 3   # when looking closer, at the full 96x96
 PARTS = 6        # by 6
+
+
+def compete(seen: np.ndarray, cells: np.ndarray, rounds: int, rng: np.random.Generator) -> np.ndarray:
+    """For everything seen the cell that responds most moves towards it; cells that never win start anew."""
+    for _ in range(rounds):
+        moved = np.zeros_like(cells)
+        for i in range(0, len(seen), 20_000):
+            part = seen[i:i + 20_000]
+            response = part @ cells.T
+            winner = response.argmax(1)
+            order = np.argsort(winner, kind="stable")
+            won, first = np.unique(winner[order], return_index=True)
+            strength = response[order, winner[order]][:, None]
+            moved[won] += np.add.reduceat(part[order] * strength, first)
+        idle = np.linalg.norm(moved, axis=1) < 1e-6
+        moved[idle] = seen[rng.choice(len(seen), int(idle.sum()))]
+        cells = moved / np.linalg.norm(moved, axis=1, keepdims=True)
+    return cells
 
 
 class Eye:
@@ -58,6 +76,18 @@ class Eye:
     def n_active(self) -> int:
         return 2 * PLACES * self.n_firing + self.n_close
 
+    def state(self) -> Dict[str, np.ndarray]:
+        """Everything needed to build the same eye again."""
+        grown = {k: getattr(self, k) for k in self.GROWN if getattr(self, k) is not None}
+        return {"n_features": self.n_features, "n_firing": self.n_firing, "n_close": self.n_close, **{f"eye_{k}": v for k, v in grown.items()}}
+
+    @classmethod
+    def from_state(cls, d: Mapping[str, np.ndarray]) -> "Eye":
+        eye = cls(0, int(d["n_features"]), int(d["n_firing"]) / int(d["n_features"]), int(d["n_close"]))
+        for k in (k for k in cls.GROWN if f"eye_{k}" in d):
+            setattr(eye, k, d[f"eye_{k}"])
+        return eye
+
     @staticmethod
     def _patches(pictures: np.ndarray, step: int, side: int = SMALL) -> Tuple[np.ndarray, int]:
         f = SIDE // side
@@ -70,6 +100,14 @@ class Eye:
 
     def grow_up(self, pictures: np.ndarray, n_patches: int = 300_000, rounds: int = 10) -> None:
         """Learn the features from some photos, without any words."""
+        self.learn_features(pictures, n_patches, rounds)
+        found = self._found(pictures[:4000])
+        self.usual, self.spread = found.mean(0), found.std(0) + 1e-6
+        if self.n_close:
+            found = self._found_close(pictures[:1000])
+            self.close_usual, self.close_spread = found.mean((0, 1)), found.std((0, 1)) + 1e-6
+
+    def learn_features(self, pictures: np.ndarray, n_patches: int = 300_000, rounds: int = 10) -> None:
         seen = []
         each = n_patches * 100 // len(pictures) + 1
         for i in range(0, len(pictures), 100):
@@ -82,25 +120,8 @@ class Eye:
         q = (q - self.mean) @ self.whiten
         cells = self.rng.standard_normal((self.n_features, q.shape[1])).astype(np.float32)
         cells /= np.linalg.norm(cells, axis=1, keepdims=True)
-        for _ in range(rounds):
-            moved = np.zeros_like(cells)
-            for i in range(0, len(q), 20_000):
-                part = q[i:i + 20_000]
-                response = part @ cells.T
-                winner = response.argmax(1)
-                order = np.argsort(winner, kind="stable")
-                won, first = np.unique(winner[order], return_index=True)
-                strength = response[order, winner[order]][:, None]
-                moved[won] += np.add.reduceat(part[order] * strength, first)
-            idle = np.linalg.norm(moved, axis=1) < 1e-6
-            moved[idle] = q[self.rng.choice(len(q), int(idle.sum()))]
-            cells = moved / np.linalg.norm(moved, axis=1, keepdims=True)
+        cells = compete(q, cells, rounds, self.rng)
         self.features = cells
-        found = self._found(pictures[:4000])
-        self.usual, self.spread = found.mean(0), found.std(0) + 1e-6
-        if self.n_close:
-            found = self._found_close(pictures[:1000])
-            self.close_usual, self.close_spread = found.mean((0, 1)), found.std((0, 1)) + 1e-6
 
     def _found(self, pictures: np.ndarray) -> np.ndarray:
         reach = self.whiten @ self.features.T

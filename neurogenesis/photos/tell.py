@@ -14,26 +14,28 @@ from typing import List, Tuple
 
 import numpy as np
 
-from neurogenesis.photos.eye import Eye
+from neurogenesis.photos.deep_eye import DeepEye
 from neurogenesis.photos.talking import Heard, Talker, known_captions
-from neurogenesis.photos.words import PhotoWords, common_words, said_about
-from neurogenesis.world.photo_world import load, shrink
+from neurogenesis.photos.words import AnyEye, PhotoWords, common_words, said_about
+from neurogenesis.world.photo_world import Shown, load, load_lessons, shrink
 
 
-def raise_brain(seed: int, n_photos: int):
-    lessons = load("lessons")
+def raise_brain(seed: int, n_photos: int) -> Tuple[PhotoWords, DeepEye]:
+    lessons = load_lessons()
     order = np.random.default_rng([seed, 0]).permutation(len(lessons))[:n_photos]
-    eye = Eye(seed)
-    eye.grow_up(lessons.pictures[np.sort(order[:3000])])
-    looks = eye.look(lessons.pictures[order])
-    captions = [lessons.captions[i] for i in order]
-    words = PhotoWords(common_words(captions), eye.n_cells, eye.n_active, seed)
-    words.learn(looks, said_about(captions, words))
+    pictures, captions = Shown(lessons.pictures, order), [lessons.captions[i] for i in order]
+    vocabulary = common_words(captions)
+    said = said_about(captions, vocabulary)
+    eye = DeepEye(seed)
+    eye.grow_up(pictures, said)
+    looks = eye.look(pictures)
+    words = PhotoWords(vocabulary, eye.n_cells, eye.n_active, seed)
+    words.learn(looks, said)
     words.settle(looks[:500])
     return words, eye
 
 
-def tell(words: PhotoWords, eye: Eye, pictures: np.ndarray, n: int = 8) -> List[List[str]]:
+def tell(words: PhotoWords, eye: AnyEye, pictures: np.ndarray, n: int = 8) -> List[List[str]]:
     """The words that fit each photo most unusually well, best first."""
     return [best_words(words, fit, n) for fit in words.fits(eye.look(pictures))]
 
@@ -46,7 +48,7 @@ def talker_file(brain: Path) -> Path:
     return brain.with_name(brain.stem + ".talker.npz")
 
 
-def teach_to_talk(words: PhotoWords, eye: Eye, seed: int) -> Tuple[Talker, List[Heard], np.ndarray]:
+def teach_to_talk(words: PhotoWords, eye: AnyEye, seed: int) -> Tuple[Talker, List[Heard], np.ndarray]:
     """Also returns the captions it heard, and how well each word fitted each photo."""
     talk = load("talk")
     heard = known_captions(talk.captions, words.words)
@@ -63,7 +65,7 @@ def main() -> None:
     parser.add_argument("--talk", type=Path, help="teach this saved brain to talk about photos")
     parser.add_argument("--brain", type=Path)
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--lessons", type=int, default=20000)
+    parser.add_argument("--lessons", type=int, default=60000)
     args = parser.parse_args()
     if args.raise_to:
         words, eye = raise_brain(args.seed, args.lessons)
