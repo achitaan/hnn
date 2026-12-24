@@ -52,20 +52,39 @@ PRACTICE = {
 }
 
 
-def untold(model: Any, seed: int) -> Dict[str, float]:
-    """As `describe_untold`: every object/act combination is left out of the lessons once."""
+# Which qualities can go with which act. This is written into the brain (the tiers in
+# `SpikingCorticalTransformer.pretrain_episode`), while the transformer has to find it out.
+_TOUCH = "hot cold soft hard smooth rough sharp wet dry"
+ACT_QUALITIES = {act: frozenset(words.split()) for act, words in {
+    "taste_bite": "sweet sour salty bitter spicy savory hazard crunchy hot cold edible wet",
+    "touch_feel": f"{_TOUCH} hazard",
+    "look_see": "red yellow green blue brown white bright round hard smooth rough wet dry",
+    "listen_hear": "loud quiet crunchy soft hard hot wet smooth",
+    "safety_check": f"edible hazard {_TOUCH} sweet bitter",
+}.items()}
+
+
+def untold(model: Any, seed: int) -> Dict[str, Dict[str, float]]:
+    """
+    As `describe_untold`: every object/act combination is left out of the lessons once. `hinted`
+    is the same transformer when it is also given ACT_QUALITIES, as the brain is.
+    """
     questions = build_fair_questions(seed, CORE_CONCEPTS, CORE_CONCEPTS)
-    parts = []
+    parts: Dict[str, List[Dict[str, float]]] = {"untold": [], "untold_hinted": []}
     for withheld in withheld_folds(seed):
-        parts.append(ask(model.without(withheld), [q for q in questions if (q.target_noun, q.action_mode) in withheld]))
-    n = sum(p["n"] for p in parts)
-    return {k: sum(p[k] * p["n"] for p in parts) / n for k in parts[0] if k != "n"}
+        learner = model.without(withheld)
+        asked = [q for q in questions if (q.target_noun, q.action_mode) in withheld]
+        for which, hint in (("untold", {}), ("untold_hinted", ACT_QUALITIES)):
+            learner.may_say = hint
+            parts[which].append(ask(learner, asked))
+    return {which: {k: sum(p[k] * p["n"] for p in ps) / sum(p["n"] for p in ps) for k in ps[0] if k != "n"}
+            for which, ps in parts.items()}
 
 
-def after_answers(model: Any, seed: int) -> Dict[str, Dict[str, float]]:
+def after_answers(model: Any, seed: int) -> Dict[str, Any]:
     """As in `whole_brain_benchmark`: told what 6 new objects are, then asked about new and old ones."""
     few = {"plain": (2, 4), "busy_film": (1, 2)}
-    out = {}
+    out: Dict[str, Any] = {}
     for room, (n_old, n_new) in few.items():
         world = EmbodiedWorld(seed=seed) if room == "plain" else RoomWorld(seed, films=True)
         old_q = build_fair_questions(seed, CORE_CONCEPTS, CORE_CONCEPTS, per_action=n_old)
@@ -84,8 +103,8 @@ def after_answers(model: Any, seed: int) -> Dict[str, Dict[str, float]]:
             for w in NOVEL_CONCEPTS:
                 answer_about(learner, w, told[w], seed, world)
             learner.cfg = replace(learner.cfg, asks_below=0.0)
-            row = {"seconds_per_object": (time.perf_counter() - start) / len(NOVEL_CONCEPTS)}
-            row.update({f"old_before_{k}": v for k, v in before.items() if k != "asks"})
+            out[f"seconds_per_new_object_{room}_{way}"] = (time.perf_counter() - start) / len(NOVEL_CONCEPTS)
+            row = {f"old_before_{k}": v for k, v in before.items() if k != "asks"}
             for which, qs in (("new", new_q), ("old", old_q)):
                 res = ask_twice(learner, qs, "clear", seed, world=world)
                 row.update({f"{which}_{k}": v for k, v in res.items() if k != "asks"})
@@ -112,7 +131,7 @@ def run_job(seed: int) -> Dict[str, Any]:
         **{f"plain_{k}": v for k, v in evaluate_noisy_senses(model, seed).items()},
         **in_busy_rooms(model, build_fair_questions(seed, CORE_CONCEPTS, CORE_CONCEPTS, per_action=1), seed),
         "notices_new": notices_new(model, seed), **after_answers(model, seed),
-        "object_choice": choose_objects(model, seed), "untold": untold(model, seed),
+        "object_choice": choose_objects(model, seed), **untold(model, seed),
     }
 
 
@@ -139,7 +158,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     brain = json.loads(BRAIN_RESULTS.read_text())["summary"]["together"] if args.final else {}
     print(f"{'':50s}{'transformer':>16s}{'brain':>16s}")
     for section, metrics in summarize(rows).items():
-        same = brain.get(section.removesuffix("_rehearsing").removesuffix("_only_new"), {})
+        same = brain.get(section.removesuffix("_rehearsing").removesuffix("_only_new").removesuffix("_hinted"), {})
         for metric, v in metrics.items():
             both = "".join(f"{100*x['mean']:9.1f}±{100*x['std']:4.1f}  " if x else f"{'-':>16s}" for x in (v, same.get(metric)))
             print(f"{section + ' ' + metric:50s}{both}")

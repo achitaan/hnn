@@ -19,7 +19,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field, replace
 from functools import partial
-from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
+from typing import Any, Dict, FrozenSet, List, Optional, Sequence, Set, Tuple
 
 import jax
 import jax.numpy as jnp
@@ -30,12 +30,12 @@ from neurogenesis.training.curriculum import DEFAULT_STAGE_EPOCHS
 from neurogenesis.transformer.curriculum import everything_on
 from neurogenesis.transformer.episodes import (
     _ACTION_SURFACE, ACTION_MODES, VOCAB, ReasoningEpisode, _make_query_sentence, build_reasoning_datasets,
-    decode_tokens, tokenize_text,
+    decode_tokens, parse_prompt, tokenize_text,
 )
 from neurogenesis.transformer.spiking_transformer import _DESCRIBING_WORDS, QUESTION
 from neurogenesis.transformer.word_learning import FIRST_KINDS_MIX, WordLesson, build_word_lessons
 from neurogenesis.world.scene_world import FRAMES
-from neurogenesis.world.sensory_world import ALL_CONCEPTS
+from neurogenesis.world.sensory_world import ALL_CONCEPTS, ATTRIBUTE_WORDS
 
 FEELINGS = {"touch": slice(0, 8), "taste": slice(8, 18), "sound": slice(18, 24)}
 SENSES = ("image", *FEELINGS)
@@ -61,10 +61,11 @@ class Config:
     weight_decay: float = 0.05
     batch: int = 64
     first_steps: int = 4000     # senses and pointing
-    told_steps: int = 1500      # the same, together with descriptions
-    new_steps: int = 300        # practice after being told about a new object
+    told_learning_rate: float = 5e-4
+    told_steps: int = 1000      # the same, together with descriptions
+    new_steps: int = 400        # practice after being told about a new object
     new_learning_rate: float = 1e-3
-    new_share: float = 0.8      # of that practice about new objects, half of it about the latest
+    new_share: float = 0.5      # of that practice about new objects, half of it about the latest
     rehearse: bool = True       # go over old lessons while learning a new object
     asks_below: float = 0.0     # asks what a thing is when it is less sure of the name than this
 
@@ -275,6 +276,7 @@ class OrdinaryTransformer:
         self.rng = np.random.default_rng(seed + 1)
         self.steps_done = 0
         self._new: List[Tuple[str, List[Tuple[str, str]]]] = []  # objects learned later, with (act, sentence)
+        self.may_say: Dict[str, FrozenSet[str]] = {}   # act -> describing words it may use; by default any
         self._said: List[str] = []
         self._shown: Dict[int, Dict[str, Any]] = {}
 
@@ -431,7 +433,7 @@ class OrdinaryTransformer:
         return self
 
     def hear_told(self) -> float:
-        return self.practise(self.cfg.told_steps, self.cfg.learning_rate, self._old_rows)
+        return self.practise(self.cfg.told_steps, self.cfg.told_learning_rate, self._old_rows)
 
     def without(self, withheld: Set[Tuple[str, str]]) -> "OrdinaryTransformer":
         """The same upbringing, but never told about these (object, act) combinations."""
@@ -496,8 +498,13 @@ class OrdinaryTransformer:
     def _speak(self, text: str, stimuli, take: str = "first") -> Tuple[List[str], float]:
         ids, shown, objects = self._prompt(text, stimuli, take)
         ids, said, sure = [*ids, SEP], [], 1.0
+        allowed = self.may_say.get(parse_prompt(text).action_mode) if self.may_say else None
+        barred = [self.ids[w] for w in ATTRIBUTE_WORDS if allowed is not None and w not in allowed]
         while len(said) < 16 and len(ids) < MAX_LEN:
             p = self._chances(ids, shown, objects)
+            if barred:
+                p = p.copy()
+                p[barred] = 0.0
             ids.append(int(p.argmax()))
             if ids[-1] == EOS:
                 break
