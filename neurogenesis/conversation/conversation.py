@@ -945,7 +945,7 @@ class Conversation:
 
     # -- Judging sentences ------------------------------------------------------------
     # How far two sentences usually are apart in each respect, so that all count about the same
-    _APART = {"places": 0.4, "together": 0.14, "described": 7.0}
+    _APART = {"places": 0.4, "order": 2.0, "together": 0.14, "described": 7.0}
 
     def judge(self, sentences: Sequence[str]) -> Optional[List[float]]:
         """
