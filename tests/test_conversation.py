@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 
 from neurogenesis.conversation import held_out_wordings as held_out
-from neurogenesis.conversation.benchmark import make_up
+from neurogenesis.conversation.benchmark import WORDINGS, make_up
 from neurogenesis.conversation.conversation import Conversation, Listener, learn_to_converse
 from neurogenesis.conversation.lessons import LESSONS, REFERENCES
 from neurogenesis.conversation.sorting import Sorter
@@ -125,6 +125,12 @@ def test_test_wordings_are_not_lessons():
     }
     for (a, first), (b, second) in combinations(sets.items(), 2):
         assert not first & second, (a, b)
+
+
+@pytest.mark.parametrize("which", sorted(WORDINGS))
+def test_conversations_can_be_made_up_from_all_wordings(which):
+    for seed in range(300):
+        make_up(seed, *WORDINGS[which])
 
 
 def test_made_up_conversations_are_repeatable():
