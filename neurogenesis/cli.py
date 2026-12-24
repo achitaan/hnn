@@ -287,6 +287,36 @@ def cmd_gpt_teach(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_gpt_speak(args: argparse.Namespace) -> int:
+    import numpy as np
+
+    from neurogenesis.speaking.lessons import ACTS
+    from neurogenesis.speaking.narrator import Narrator, learn_to_speak
+    from neurogenesis.transformer.noisy_senses_benchmark import CONDITIONS, sense_object
+    from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
+    from neurogenesis.world.sensory_world import CORE_CONCEPTS, EmbodiedWorld
+
+    ckpt = Path(args.checkpoint_dir) / "gpt_latest.npz"
+    if not ckpt.exists():
+        print(f"Spiking GPT checkpoint not found at {ckpt}. Run `python -m neurogenesis gpt-train --everything` first.", file=sys.stderr)
+        return 1
+    rng = np.random.default_rng(args.seed or None)
+    things = [(w, int(n or 1)) for w, _, n in (t.partition("*") for t in args.things[:4])] or [
+        (str(w), 1) for w in rng.choice(CORE_CONCEPTS, 3, replace=False)]
+    unknown = [w for w, _ in things if w not in CORE_CONCEPTS]
+    if unknown:
+        print(f"It has never met {', '.join(unknown)}. It knows {', '.join(CORE_CONCEPTS)}.", file=sys.stderr)
+        return 1
+    model = SpikingCorticalTransformer.load_checkpoint(ckpt)
+    print("Learning to build sentences (about a minute) ...")
+    narrator = Narrator(model, learn_to_speak(model))
+    world = EmbodiedWorld(seed=int(rng.integers(1 << 30)))
+    narrator.look_around([{**sense_object(world, w, CONDITIONS["clear"], rng), "count": n} for w, n in things])
+    for sentence in narrator.tell([(str(rng.choice(ACTS)), i, bool(rng.random() < 0.5)) for i in range(len(things))]):
+        print(sentence)
+    return 0
+
+
 def cmd_gpt_talk(args: argparse.Namespace) -> int:
     from neurogenesis.conversation.conversation import Conversation, learn_to_converse
     from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
@@ -388,6 +418,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_gteach.add_argument("--save", action="store_true")
     p_gteach.add_argument("--prompt", type=str, default=None, help="Optional zero-shot reasoning prompt to test immediately")
     p_gteach.set_defaults(func=cmd_gpt_teach)
+
+    p_speak = sub.add_parser("gpt-speak", help="Let the brain tell in its own sentences what it senses and does")
+    p_speak.add_argument("things", nargs="*", help="What is there, such as: apple coffee*1 bell*3 (default: a random scene)")
+    p_speak.add_argument("--seed", type=int, default=0)
+    p_speak.set_defaults(func=cmd_gpt_speak)
 
     p_talk = sub.add_parser("gpt-talk", help="Hold a conversation with a brain raised by gpt-train --everything")
     p_talk.add_argument("--save", action="store_true", help="Keep the words and things it learned for next time")

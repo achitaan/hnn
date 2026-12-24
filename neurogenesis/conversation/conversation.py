@@ -21,9 +21,14 @@ import numpy as np
 
 from neurogenesis.conversation.lessons import (
     ACT, ADD, CONFIRM, DEFINE, DEFINED, DESCRIBE, IDENTIFY, KINDS, LITTLE, MEANS, PARTS, PHRASE, PICKS, REMOVE, SAID,
-    SAME, TELL, THING, Lesson, build_lessons,
+    SAME, SENSE_VERBS, TELL, THING, Lesson, build_lessons,
 )
 from neurogenesis.conversation.sorting import Sorter
+from neurogenesis.speaking.lessons import SENSES
+from neurogenesis.speaking.meaning import BE, DO, GONE, KNOWN, NAME, Fact, Message, Thing
+from neurogenesis.speaking.meaning import NEW as NEW_THING
+from neurogenesis.speaking.narrator import learn_to_speak
+from neurogenesis.speaking.speaker import Speaker
 from neurogenesis.transformer.episodes import ACTION_MODES, ParsedPrompt, build_reasoning_datasets, tokenize_text
 from neurogenesis.transformer.spiking_transformer import (
     _ATTR_TO_IDX, _HEAD_OF, _OPP_MAP, MAX_WM_SLOTS, N_PLANS, POS_KEYS, REL_KEYS, SpikingCorticalTransformer,
@@ -246,8 +251,9 @@ class _Question:
 class Conversation:
     """Talk to a trained brain, one utterance at a time: `Conversation(model).say("is it hot ?")`."""
 
-    def __init__(self, model: SpikingCorticalTransformer, listener: Listener):
-        self.model, self.listener = model, listener
+    def __init__(self, model: SpikingCorticalTransformer, listener: Listener, speaker: Optional[Speaker] = None):
+        """With a `speaker` it builds its own sentences; without one it answers in set phrases (`REPLIES`)."""
+        self.model, self.listener, self.speaker = model, listener, speaker
         self.start_over()
 
     def start_over(self) -> None:
@@ -450,12 +456,17 @@ class Conversation:
             negated_cues=negated, relation_cue=relation, query_tokens=list(words),
         )
         res = self.model._think_and_generate_with_slots(
-            parsed.raw_text, parsed, self._in_mind(scene), max_gen_tokens=13 if question.kind == DESCRIBE else 0,
+            parsed.raw_text, parsed, self._in_mind(scene),
+            max_gen_tokens=13 if question.kind == DESCRIBE and self.speaker is None else 0,
         )
         self._ties += res.simultaneous_count
         thing = self.last = scene[res.attended_slot]
         self.question = question
         if question.kind == DESCRIBE:
+            if self.speaker is not None and res.thought_attributes:
+                # The qualities belong to the thing whose name came to mind, now and then not the one in that place
+                about = res.attended_entity if res.attended_entity in scene else thing
+                return self._describe(about, question.act, res.thought_attributes[:2])
             return " ".join(res.generated_tokens)
         if question.kind == IDENTIFY:
             return self._speak("name", thing)
@@ -475,7 +486,22 @@ class Conversation:
             return self._speak("yes", thing, question.quality)
         return self._speak("no_but", thing, opposite) if opposite is not None else self._speak("no", thing, question.quality)
 
+    def _describe(self, thing: str, act: Optional[str], qualities: Sequence[str]) -> str:
+        """In its own words, what a thing is like."""
+        assert self.speaker is not None
+        if act == "safety_check":
+            return self.speaker.say(Message((Thing(thing),), (Fact(BE, 0, tuple(qualities)),), "no" if "hazard" in qualities else "yes"))
+        way = SENSE_VERBS.get(str(act))
+        return self.speaker.say(Message((Thing(thing),), (Fact(BE, 0, tuple(qualities), way if qualities[0] in SENSES[str(way)] else None),)))
+
     def _speak(self, reply: str, thing: str, quality: Optional[str] = None) -> str:
+        if self.speaker is not None:
+            is_so = Fact(BE, 0, (quality,) if quality else (), no=reply == "no")
+            how, fact, first = {
+                "see": (NEW_THING, Fact(DO, 0, (), "see"), None), "name": (KNOWN, Fact(NAME), None), "gone": (KNOWN, Fact(GONE), "okay"),
+                "yes": (KNOWN, is_so, "yes"), "no_but": (KNOWN, is_so, "no"), "no": (KNOWN, is_so, "no"), "noted": (KNOWN, is_so, "okay"),
+            }[reply]
+            return self.speaker.say(Message((Thing(thing, 1, how),), (fact,), first))
         q = _ATTR_TO_IDX[quality] if quality else 0
         words, _, (_, _, ties), _ = self.model._speak(PLAN[reply], self._nouns[thing], q, q)
         self._ties += ties
@@ -493,6 +519,8 @@ class Conversation:
                 "seed": ear.wants.seed - 1, "wants": ear.wants.state(), "plays": ear.plays.state(), "little": sorted(ear.little),
             }),
         )
+        if self.speaker is not None:
+            self.speaker.save(path.with_suffix(".speech.npz"))
 
     @classmethod
     def load(cls, path: str | Path, use_cpp: bool = True) -> "Conversation":
@@ -504,7 +532,8 @@ class Conversation:
         ear.wants.restore(meta["wants"], data["wants"])
         ear.plays.restore(meta["plays"], data["plays"])
         ear.little = set(meta["little"])
-        return cls(model, ear)
+        speech = path.with_suffix(".speech.npz")
+        return cls(model, ear, Speaker.load(speech, ear.meaning, use_cpp) if speech.exists() else None)
 
 
 def revisit_relations(model: SpikingCorticalTransformer, seed: int, n: int = 160) -> List[str]:
@@ -533,11 +562,13 @@ def revisit_relations(model: SpikingCorticalTransformer, seed: int, n: int = 160
     return again
 
 
-def learn_to_converse(model: SpikingCorticalTransformer, seed: int = 0, n_lessons: int = 6000) -> Conversation:
-    """Teach a brain that already knows words and objects to hold a conversation."""
+def learn_to_converse(
+    model: SpikingCorticalTransformer, seed: int = 0, n_lessons: int = 6000, own_sentences: bool = False,
+) -> Conversation:
+    """Teach a brain that already knows words and objects to hold a conversation, and with `own_sentences` to build its replies itself."""
     revisit_relations(model, seed)
     listener = Listener(model, seed)
     listener.learn(build_lessons(n_lessons, seed))
     for name, sentence in REPLIES.items():
         model.learn_reply(sentence, PLAN[name])
-    return Conversation(model, listener)
+    return Conversation(model, listener, learn_to_speak(model, seed) if own_sentences else None)
