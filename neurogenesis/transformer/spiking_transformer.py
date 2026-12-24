@@ -42,7 +42,7 @@ import json
 import math
 from dataclasses import dataclass, replace
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Dict, FrozenSet, List, Optional, Sequence, Tuple
 
 import numpy as np
 
@@ -50,9 +50,7 @@ from neurogenesis.brain.connectome import BrainPerception, NeuroGenesisBrain
 from neurogenesis.engine.network import EventDrivenSpikingNetwork, SimulationResult
 from neurogenesis.transformer.episodes import (
     ACTION_MODES,
-    COMPARATIVE_CUES,
     ID_TO_TOKEN,
-    POSITION_CUES,
     ParsedPrompt,
     ReasoningEpisode,
     TOKEN_TO_ID,
@@ -61,6 +59,7 @@ from neurogenesis.transformer.episodes import (
     parse_prompt,
     tokenize_text,
 )
+from neurogenesis.transformer.word_learning import MEANINGS, NOT, WordLesson, related_slots
 from neurogenesis.world.sensory_world import (
     ATTRIBUTE_WORDS,
     CONCEPT_SPECS,
@@ -77,6 +76,7 @@ N_NOUN_SLOTS = 36
 N_ATTRS = len(ATTRIBUTE_WORDS)  # 28
 N_VOCAB = len(VOCAB)            # 132
 N_GEN_STEPS = 14
+N_HEARD_WORDS = 192  # different words a brain with learned attention can tell apart
 
 HEAD_NAMES: Tuple[str, ...] = ("visual", "tactile", "taste", "acoustic", "position", "action")
 HEAD_ATTR_SLICES: Dict[str, Tuple[int, int]] = {
@@ -158,6 +158,8 @@ _OPP_MAP: Dict[int, int] = {}
 for _a_i, _b_i in _OPPONENT_PAIRS:
     _OPP_MAP[_a_i] = _b_i
     _OPP_MAP[_b_i] = _a_i
+_HEAD_OF: Dict[str, str] = {ATTRIBUTE_WORDS[i]: h for h, (a, b) in HEAD_ATTR_SLICES.items() for i in range(a, b)}
+_MEANING_IDX: Dict[str, int] = {m: i for i, m in enumerate(MEANINGS)}
 _Q_POP_MAP: Dict[str, str] = {"visual": "Q_VIS", "tactile": "Q_TOUCH", "taste": "Q_TASTE", "acoustic": "Q_SOUND"}
 _SENSES = ("image", "touch", "taste", "sound")
 _SENSE_CORTEX = {"image": "V_IT", "touch": "S1_TOUCH", "taste": "GC_TASTE", "sound": "A1_SOUND"}
@@ -438,11 +440,12 @@ class SpikingCorticalTransformer:
         learned_attention: bool = False,
     ) -> None:
         """
-        `learned_attention`: start with no link between describing words and the qualities
-        they refer to, and learn it from episodes in which the meant object is pointed at.
-        When False, that link is wired in by hand (the original design).
+        `learned_attention`: start without knowing what any word of a question means, and learn
+        it from sentences said while the meant object is pointed at (see `learn_words`).
+        When False, a hand-written word list and parser decide it (the original design).
         """
         self.learned_attention = learned_attention
+        self.heard_words: Dict[str, int] = {}
         self.seed = seed
         self.rng = np.random.default_rng(seed)
         self.use_cpp = use_cpp
@@ -485,59 +488,192 @@ class SpikingCorticalTransformer:
         if self.sensory_first_grounded and len(self.sensory_brain.noun_word_to_slot) >= 4:
             self._calibrate_sensory_gain()
 
-    # Learned attention: strongest word->quality synapse (one word alone, even repeated, stays
-    # below the attention neurons' threshold), and how fast links strengthen and weaken.
-    WORD_W_MAX = 0.80
-    WORD_LTP = 0.03
-    WORD_LTD = 0.12
+    # Learning what words mean. Synapses onto a meaning settle where strengthening balances
+    # weakening, so a word only gets a meaning that fits nearly every time it is used.
+    WORD_LR = 0.10
+    WORD_LR_END = 0.02
+    WORD_LTD = 3.0
+    WORD_THETA = 3.4
+    WORD_EXPECTED = 0.5
+    WORD_GAP_MS = 130.0  # pause between words, long enough for spike traces to fade
+    WORD_BURST = tuple(1.0 + 2.3 * k for k in range(16))
 
-    def learn_word(self, word: str, scene: Sequence[str], target_slot: int) -> int:
+    def hear(self, words: Sequence[str]) -> List[Tuple[str, str]]:
+        """Listen to words one after another; returns (word, meaning) for those that evoke one."""
+        net = self.cortex
+        known = [w for w in words if w in self.heard_words]
+        if not known:
+            return []
+        start = net.populations["HEARD_WORD"].start_idx
+        sim = net.run(
+            ext_times=np.array([i * self.WORD_GAP_MS + b for i in range(len(known)) for b in self.WORD_BURST]),
+            ext_neurons=np.array([start + self.heard_words[w] for w in known for _ in self.WORD_BURST], dtype=np.int32),
+            ext_currents=np.full(len(known) * len(self.WORD_BURST), 1.85, dtype=np.float32),
+            t_max=len(known) * self.WORD_GAP_MS,
+            max_spikes=20000,
+            group_tx_gain=self._g_tx_hear_arr,
+            backend=self.backend,
+        )
+        if sim.simultaneous_count:
+            raise AssertionError("simultaneous spikes while listening")
+        sl = net.populations["MEANING"].slice
+        first: Dict[int, int] = {}
+        for t, nid in zip(sim.spike_times, sim.spike_neurons):
+            if sl.start <= nid < sl.stop:
+                first.setdefault(int(t // self.WORD_GAP_MS), int(nid) - sl.start)
+        return [(known[i], MEANINGS[m]) for i, m in sorted(first.items())]
+
+    def _understand(self, parsed: ParsedPrompt) -> ParsedPrompt:
+        """Replace what the hand-written parser says about which object is meant and what is done to it."""
+        nouns = self.sensory_brain.noun_word_to_slot
+        qualities: List[Tuple[str, str]] = []
+        negated: List[Tuple[str, str]] = []
+        position = relation = act = None
+        negate_next = False
+        for _, meaning in self.hear([w for w in parsed.query_tokens if w not in nouns]):
+            if meaning == NOT:
+                negate_next = True
+            elif meaning in _ATTR_TO_IDX:
+                cues = negated if negate_next else qualities
+                if (meaning, _HEAD_OF[meaning]) not in cues:
+                    cues.append((meaning, _HEAD_OF[meaning]))
+                negate_next = False
+            elif meaning in POS_KEYS:
+                position = position or meaning
+            elif meaning in ACTION_MODES:
+                act = act or meaning
+            else:
+                relation = relation or meaning
+        if relation == "rel_other" and negated and not qualities:
+            # "not the hot one, the other one" rejects the hot one once, not twice.
+            qualities, negated = negated, []
+        if not qualities and not negated and position is None:
+            named = [w for w in parsed.query_tokens if w in parsed.scene_entities]
+            if named:
+                position = f"pos_{parsed.scene_entities.index(named[0])}"
+            elif parsed.scene_entities:
+                position = "pos_last"
+        return replace(
+            parsed, query_cues=qualities, negated_cues=negated, position_cue=position, relation_cue=relation,
+            action_mode=act or "look_see",
+        )
+
+    @staticmethod
+    def _imagine(meanings: Sequence[str], keys: np.ndarray, previous_slot: Optional[int]) -> List[int]:
+        """Objects that a series of meanings leads to; none if nothing was understood."""
+        score = np.zeros(len(keys))
+        sign, slot, relation = 1.0, previous_slot, None
+        for m in meanings:
+            if m == NOT:
+                sign = -1.0
+            elif m in _ATTR_TO_IDX:
+                score += sign * keys[:, _ATTR_TO_IDX[m]]
+                sign = 1.0
+            elif m in POS_KEYS:
+                slot = len(keys) - 1 if m == "pos_last" else POS_KEYS.index(m)
+            elif m in REL_KEYS:
+                relation = relation or m
+        if score.any():
+            slot = int(np.argmax(score))
+        if slot is None:
+            return []
+        return related_slots(relation, slot, len(keys)) if relation else [slot]
+
+    def learn_words(
+        self, lesson: WordLesson, lr: float, settled: FrozenSet[str] = frozenset(), pointing: bool = True
+    ) -> int:
         """
-        Joint attention: someone says "the <word> one" and points at `scene[target_slot]`. The qualities in which the
-        pointed-at object beats every other object in view fire together with the word and
-        strengthen their link to it; links from that word to its other qualities weaken.
-        Over many scenes only the quality the word really refers to stays linked.
+        Joint attention: someone says a sentence, points at an object and acts on it. For every word, each
+        candidate meaning is tried out on the scene. Meanings that lead to the object pointed
+        at fire just after the word (their synapse strengthens); meanings that lead elsewhere
+        fire just before it (their synapse weakens). `settled` words keep their meaning.
+
+        With `pointing=False` the brain guesses an object itself and is only told yes or no.
         """
         if not self.learned_attention:
             raise ValueError("this brain's attention is wired by hand; build it with learned_attention=True")
-        if word in COMPARATIVE_CUES:
-            attr, head, _ = COMPARATIVE_CUES[word]
-            q_pop, q_idx = _Q_POP_MAP[head], _ATTR_TO_IDX[attr] - HEAD_ATTR_SLICES[head][0]
-        else:
-            q_pop, q_idx = "Q_POS", POS_KEYS.index(POSITION_CUES[word])
-        slots = self.encode_scene_to_working_memory(scene)
-        target = target_slot
+        slots = self.encode_scene_to_working_memory(lesson.scene)
+        n = len(slots)
         keys = np.stack([sl.contrast_keys for sl in slots])
-        rivals = np.delete(keys, target, axis=0).max(axis=0)
-        stands_out = np.nonzero((keys[target] >= 0.36) & (keys[target] > rivals))[0]
-        times = ([target] if target < 3 else []) + ([3] if target == len(slots) - 1 else [])
+        words = tokenize_text(lesson.question)
+        learning = [i for i, w in enumerate(words) if w.isalnum() and w not in settled]
+        for i in learning:
+            if words[i] not in self.heard_words and len(self.heard_words) < N_HEARD_WORDS:
+                self.heard_words[words[i]] = len(self.heard_words)
+        learning = [i for i in learning if words[i] in self.heard_words]
+
+        # What the sentence means to the brain so far. Where that already leads to the right
+        # object there is little left to learn from it.
+        evoked = dict(self.hear(list(dict.fromkeys(words))))
+        meanings = [evoked[w] for w in words if w in evoked]
+        expected_act = next((m for m in meanings if m in ACTION_MODES), None) == lesson.action
+        if expected_act and lesson.target_slot in self._imagine(meanings, keys, lesson.previous_slot):
+            lr *= self.WORD_EXPECTED
+        qualities = {
+            i: _ATTR_TO_IDX[evoked[w]] for i, w in enumerate(words) if w in settled and evoked.get(w) in _ATTR_TO_IDX
+        }
+        anchor = lesson.previous_slot
+        if qualities:
+            anchor = int(np.argmax(keys[:, list(qualities.values())].sum(axis=1)))
+
+        target = lesson.target_slot
+        if not pointing:
+            guess = int(self.rng.integers(n))
+            if guess != target:
+                others = [s for s in range(n) if s != guess]
+                target = int(self.rng.choice(others))  # "no" leaves only the others to consider
+
+        # How often each meaning should be strengthened (good) or weakened (bad) by this scene.
+        rivals = [s for s in range(n) if s != target]
+        good = np.zeros(len(MEANINGS))
+        good[:N_ATTRS] = (keys[target] > keys[rivals]).mean(axis=0) * (keys[target] >= 0.36)
+        for k, pos in enumerate(POS_KEYS):
+            good[_MEANING_IDX[pos]] = (n - 1 if pos == "pos_last" else k) == target
+        good[_MEANING_IDX[lesson.action]] = 1.0  # the act is seen, whatever object is meant
+        bad = 1.0 - good
+        for rel in REL_KEYS:
+            i_rel = _MEANING_IDX[rel]
+            led_to = related_slots(rel, anchor, n) if anchor is not None else []
+            if target in led_to:
+                good[i_rel] = 1.0 / len(led_to)
+                bad[i_rel] = 0.5 * (1.0 - good[i_rel])  # vague, but not wrong
+            elif anchor is None and settled:
+                bad[i_rel] = 0.0  # the rest was not understood, so nothing can be concluded
 
         net = self.cortex
-        ev: List[Tuple[float, int, float]] = [(1.0, net.populations[q_pop].start_idx + q_idx, 1.80)]
-        # The lesson is rehearsed in every working-memory slot, so it does not depend on position.
-        for s in range(MAX_WM_SLOTS):
-            ev += [(2.0 + 0.007 * a, net.populations[f"WM_KEY_{s}"].start_idx + int(a), 1.80) for a in stands_out]
-            ev += [(2.0, net.populations[f"TIME_CELL_{s}"].start_idx + t, 1.80) for t in times]
-            for h_name in ("visual", "tactile", "taste", "acoustic", "position"):
-                pop = net.populations[f"ATTN_{h_name}_{s}"]
-                # Attentive depolarisation: subthreshold unless the quality itself is present.
-                ev += [(3.6, pop.start_idx + k, 0.85) for k in range(pop.size)]
+        word0, meaning0 = net.populations["HEARD_WORD"].start_idx, net.populations["MEANING"].start_idx
+        i_not = _MEANING_IDX[NOT]
+        ev: List[Tuple[float, int, float]] = []
+        for k, i in enumerate(learning):
+            t0 = k * self.WORD_GAP_MS
+            following = min((j for j in qualities if j > i), default=None)
+            if following is not None:
+                sign = {j: (-1.0 if j == following else 1.0) for j in qualities}
+                score = sum(sign[j] * keys[:, q] for j, q in qualities.items())
+                good[i_not] = float(score[target] > score[rivals].max())
+            else:
+                good[i_not] = 0.0
+            bad[i_not] = 0.0 if (settled and anchor is None) else 1.0 - good[i_not]
+            draw = self.rng.random(len(MEANINGS))
+            ev.append((t0 + 3.0, word0 + self.heard_words[words[i]], 1.85))
+            ev += [(t0 + 6.0 + 0.01 * m, meaning0 + int(m), 12.0) for m in np.nonzero(draw < good)[0]]
+            ev += [(t0 + 1.0 + 0.01 * m, meaning0 + int(m), 12.0) for m in np.nonzero(draw >= 1.0 - bad)[0]]
         ev.sort()
-        silent = {gn: 0.0 for gn, g in net.groups.items() if g.pre_pop.startswith(("ATTN_", "Q_"))}
+        if not ev:
+            return 0
         sim = net.run(
             ext_times=np.array([e[0] for e in ev]),
             ext_neurons=np.array([e[1] for e in ev], dtype=np.int32),
             ext_currents=np.array([e[2] for e in ev], dtype=np.float32),
-            t_max=9.0,
+            t_max=len(learning) * self.WORD_GAP_MS,
             enable_learning=True,
-            group_lr={gn: self.WORD_LTP for gn in self._word_groups},
-            group_tx_gain=silent,
+            group_lr=self._word_lr_arr * np.float32(lr),
+            group_tx_gain=self._g_tx_silent_arr,
             a_plus=1.0,
-            a_minus=0.0,
+            a_minus=self.WORD_LTD,
             ltd_inactive=0.0,
             backend=self.backend,
         )
-        net.apply_calcium_covariance_ltd({gn: self.WORD_LTD for gn in self._word_groups})
         return sim.simultaneous_count
 
     def _sensory_state_version(self) -> Tuple[Any, ...]:
@@ -1105,18 +1241,14 @@ class SpikingCorticalTransformer:
             net.add_projection(f"RSG_{s}->VG_N", f"REL_SLOT_GATE_{s}", f"VAL_GATE_NOUN_{s}", connectivity=1.0, w_init_range=(0.10, 0.10), w_min=0.0, w_max=0.5, delay_range=(1.0, 1.25))
             net.add_projection(f"RSG_{s}->VG_A", f"REL_SLOT_GATE_{s}", f"VAL_GATE_ATTR_{s}", connectivity=1.0, w_init_range=(0.10, 0.10), w_min=0.0, w_max=0.5, delay_range=(1.0, 1.25))
 
-        # ---- 8. Learned word -> quality attention: every cue word reaches every quality ----
-        self._word_groups: List[str] = []
+        # ---- 8. Learned word meanings: any heard word can come to evoke any meaning ----
         if self.learned_attention:
-            for q_pop in (*_Q_POP_MAP.values(), "Q_POS"):
-                for h_name in head_dims:
-                    for s in range(MAX_WM_SLOTS):
-                        name = f"WORD_{q_pop}->ATTN_{h_name}_{s}"
-                        net.add_projection(
-                            name, q_pop, f"ATTN_{h_name}_{s}", connectivity=1.0, w_init_range=(0.01, 0.03),
-                            w_min=0.0, w_max=self.WORD_W_MAX, delay_range=(1.0, 1.25),
-                        )
-                        self._word_groups.append(name)
+            net.add_population("HEARD_WORD", "WORD_MEANING", N_HEARD_WORDS, is_input=True, tau_m=12.0, tau_ref=2.0, theta_base=1.0, theta_adapt_inc=0.05, heterogeneity=0.0)
+            net.add_population("MEANING", "WORD_MEANING", len(MEANINGS), tau_m=20.0, tau_theta=20.0, tau_ref=3.0, theta_base=self.WORD_THETA, theta_adapt_inc=0.2, heterogeneity=0.005)
+            net.add_population("MEANING_INH", "WORD_MEANING", 4, is_inhibitory=True, tau_m=10.0, tau_theta=10.0, tau_ref=1.0, theta_base=0.72, theta_adapt_inc=0.02, heterogeneity=0.005)
+            net.add_projection("HEARD_WORD->MEANING", "HEARD_WORD", "MEANING", connectivity=1.0, w_init_range=(0.10, 0.20), w_min=0.0, w_max=1.0, delay_range=(1.0, 1.25))
+            net.add_projection("MEANING->INH", "MEANING", "MEANING_INH", connectivity=1.0, w_init_range=(0.90, 0.90), w_min=0.0, w_max=1.0, delay_range=(0.06, 0.10))
+            net.add_projection("MEANING_INH->MEANING", "MEANING_INH", "MEANING", connectivity=1.0, w_init_range=(-3.0, -3.0), w_min=-4.0, w_max=0.0, delay_range=(0.06, 0.10))
 
         # ---- 9. Told-Description Memory (object x action -> the words heard for it) ----
         # A conjunctive cell fires only when the attended object (0.95) and the action (0.55) coincide;
@@ -1180,11 +1312,10 @@ class SpikingCorticalTransformer:
         self._g_tx_attn: Dict[str, float] = {gn: 0.0 for gn in (lm_keep | rel_groups)}
         self._g_tx_attn_rel: Dict[str, float] = {gn: 0.0 for gn in (lm_keep | l1_val_gates)}
         if self.learned_attention:
-            wired = {
-                f"Q_{h}->ATTN_{h}_{s}" for h in HEAD_ATTR_SLICES for s in range(MAX_WM_SLOTS)
-            } | {f"Q_POS->ATTN_position_{s}" for s in range(MAX_WM_SLOTS)}
-            for gains in (self._g_tx_attn, self._g_tx_attn_rel):
-                gains.update({gn: 0.0 for gn in wired})
+            hearing = {"HEARD_WORD->MEANING", "MEANING->INH", "MEANING_INH->MEANING"}
+            self._g_tx_hear_arr = net.build_group_array({gn: float(gn in hearing) for gn in net.groups}, default=0.0).copy()
+            self._g_tx_silent_arr = np.zeros_like(self._g_tx_hear_arr)
+            self._word_lr_arr = net.build_group_array({"HEARD_WORD->MEANING": 1.0}, default=0.0).copy()
         self._g_tx_gen: Dict[str, float] = {gn: (1.0 if gn in lm_keep else 0.0) for gn in net.groups}
         self._g_tx_attn_arr: np.ndarray = net.build_group_array(self._g_tx_attn, default=1.0)
         self._g_tx_attn_rel_arr: np.ndarray = net.build_group_array(self._g_tx_attn_rel, default=1.0)
@@ -1896,6 +2027,8 @@ class SpikingCorticalTransformer:
 
         known = list(self.sensory_brain.noun_word_to_slot.keys())
         parsed = parse_prompt(prompt, known_nouns=known)
+        if self.learned_attention:
+            parsed = self._understand(parsed)
 
         existing_names = [s.entity_name for s in self._wm_slots]
         existing_set = set(existing_names)
@@ -1980,6 +2113,8 @@ class SpikingCorticalTransformer:
     ) -> ThoughtGenerationResult:
         known = list(self.sensory_brain.noun_word_to_slot.keys())
         parsed = parse_prompt(prompt, known_nouns=known)
+        if self.learned_attention:
+            parsed = self._understand(parsed)
         if parsed.scene_entities:
             entities = parsed.scene_entities
         elif raw_stimuli:
@@ -2031,8 +2166,11 @@ class SpikingCorticalTransformer:
         n_pos_cues = len(valid_pos_cues)
         has_neg = len(valid_neg_cues) > 0
 
-        # Synchronized Working-Memory Value volley timing
-        volley_t = 8.2 if use_relational else (5.5 if (n_pos_cues >= 2 or has_neg) else 4.6)
+        # Every query below is a single volley. Two volleys closer than about 4 ms add up in a
+        # coincidence neuron and fire it although memory holds nothing that matches.
+        # Synchronized Working-Memory Value volley timing (after the slowest possible choice)
+        pure_negation = has_neg and n_pos_cues == 0
+        volley_t = 8.2 if use_relational else 6.7 if pure_negation else 5.5 if (n_pos_cues >= 2 or has_neg) else 4.6
         for s_idx, slot in enumerate(wm_slots):
             k_start = net.populations[f"WM_KEY_{s_idx}"].start_idx
             vn_start = net.populations[f"WM_VAL_NOUN_{s_idx}"].start_idx
@@ -2075,29 +2213,28 @@ class SpikingCorticalTransformer:
             q_neg_start = net.populations["Q_NEG"].start_idx
             for attr_name, _ in valid_neg_cues:
                 a_i = attr_to_i[attr_name]
-                for qt in (1.1, 3.6):
-                    ext_t.append(qt + a_i * 0.013)
-                    ext_n.append(q_neg_start + a_i)
-                    ext_c.append(1.80)
+                ext_t.append(2.0 + a_i * 0.013)
+                ext_n.append(q_neg_start + a_i)
+                ext_c.append(1.80)
 
         active_entity_cues = False
-        q_pos_times = (2.8, 5.2) if has_neg else (1.6, 4.4)
+        q_time = 2.8 if has_neg else 2.0
         for attr_name, head_name in valid_pos_cues:
             a0, _ = HEAD_ATTR_SLICES[head_name]
             local_a = attr_to_i[attr_name] - a0
             q_start = net.populations[q_pop_map[head_name]].start_idx
-            for qt in q_pos_times:
-                ext_t.append(qt + local_a * 0.019)
-                ext_n.append(q_start + local_a)
-                ext_c.append(1.80)
+            ext_t.append(q_time + local_a * 0.019)
+            ext_n.append(q_start + local_a)
+            ext_c.append(1.80)
             active_entity_cues = True
 
-        # Pure negation (no positive cue): tonic selection drive to all present SLOT_GATEs after NEG_GABA clamps negated slots
-        if has_neg and not active_entity_cues:
+        # Pure negation (no positive cue): tonic selection drive to all present SLOT_GATEs, late enough
+        # for NEG_GABA to have clamped slots that hold the negated quality only weakly
+        if pure_negation:
             for s_idx in range(n_slots):
                 sg_pop = net.populations[f"SLOT_GATE_{s_idx}"]
                 for k_sg in range(sg_pop.size):
-                    ext_t.append(4.65 + s_idx * 0.037 + k_sg * 0.004)
+                    ext_t.append(5.8 + s_idx * 0.037 + k_sg * 0.004)
                     ext_n.append(sg_pop.start_idx + k_sg)
                     ext_c.append(1.18)
 
@@ -2106,24 +2243,21 @@ class SpikingCorticalTransformer:
             if pos_idx >= n_slots and pos_idx < 3:
                 pos_idx = 3
             q_pos_start = net.populations["Q_POS"].start_idx
-            for qt in (1.6, 4.4):
-                ext_t.append(qt)
-                ext_n.append(q_pos_start + pos_idx)
-                ext_c.append(1.80)
+            ext_t.append(2.0)
+            ext_n.append(q_pos_start + pos_idx)
+            ext_c.append(1.80)
 
         if use_relational:
             rel_idx = REL_KEYS.index(str(parsed.relation_cue))
             q_rel_start = net.populations["Q_REL"].start_idx
-            for qt in (4.13, 6.93):
-                ext_t.append(qt)
-                ext_n.append(q_rel_start + rel_idx)
-                ext_c.append(1.80)
+            ext_t.append(5.0)
+            ext_n.append(q_rel_start + rel_idx)
+            ext_c.append(1.80)
             occ_start = net.populations["WM_OCCUPANCY"].start_idx
             for s_idx in range(n_slots):
-                for qt in (5.31, 8.11):
-                    ext_t.append(qt + s_idx * 0.037)
-                    ext_n.append(occ_start + s_idx)
-                    ext_c.append(1.80)
+                ext_t.append(6.5 + s_idx * 0.037)
+                ext_n.append(occ_start + s_idx)
+                ext_c.append(1.80)
 
         act_idx = ACTION_MODES.index(parsed.action_mode)
         q_act_start = net.populations["Q_ACTION"].start_idx
@@ -2551,6 +2685,7 @@ class SpikingCorticalTransformer:
                     "pretrain_episodes_seen": self.pretrain_episodes_seen,
                     "sensory_first_grounded": self.sensory_first_grounded,
                     "learned_attention": self.learned_attention,
+                    "heard_words": self.heard_words,
                     "vocab": self.vocab,
                     "sensory_path": sens_path.name,
                 }
@@ -2594,6 +2729,7 @@ class SpikingCorticalTransformer:
             model.cortex.theta_base[:n_saved_neu] = saved_th
         else:
             raise ValueError(f"Checkpoint has more neurons ({n_saved_neu}) than cortex ({n_cur_neu})")
+        model.heard_words = dict(meta.get("heard_words", {}))
         model._rebuild_cortex_csr()
         model.stage = int(meta["stage"])
         model.sleep_cycles = int(meta["sleep_cycles"])

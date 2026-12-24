@@ -406,6 +406,7 @@ class ParsedPrompt:
     action_word: str                     # Original surface verb (e.g., "bite", "touch", "listen")
     negated_cues: List[Tuple[str, str]] = field(default_factory=list)  # Negated cues (e.g., "not hot")
     relation_cue: Optional[str] = None   # Layer-2 relational cross-slot cue: rel_other, rel_adjacent, rel_left, rel_right, or None
+    query_tokens: List[str] = field(default_factory=list)  # Every word of the question itself, in order
 
 
 def parse_prompt(
@@ -573,6 +574,7 @@ def parse_prompt(
         action_word=action_word,
         negated_cues=negated_cues,
         relation_cue=relation_cue,
+        query_tokens=list(query_clause),
     )
 
 

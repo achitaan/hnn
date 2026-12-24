@@ -46,6 +46,7 @@ from neurogenesis.transformer.episodes import (
     format_grounded_response,
 )
 from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
+from neurogenesis.transformer.word_learning import ALL_KINDS, build_word_lessons
 from neurogenesis.world.sensory_world import (
     CONCEPT_SPECS,
     CORE_CONCEPTS,
@@ -154,6 +155,32 @@ def ask(model: SpikingCorticalTransformer, questions: Sequence[ReasoningEpisode]
     }
 
 
+def choose_objects(model: SpikingCorticalTransformer, seed: int, per_kind: int = 100) -> Dict[str, float]:
+    """
+    How often the brain attends the object that is meant, by kind of question, and how often
+    it gets the act right; both again for sentences phrased in ways that lessons never use.
+    """
+    train = build_reasoning_datasets(seed=seed)["train"]
+    hits: Dict[str, List[bool]] = {k: [] for k in (*ALL_KINDS, "act", "new_phrasing_object", "new_phrasing_act")}
+    for new in (False, True):
+        questions = build_word_lessons(
+            train, per_kind * len(ALL_KINDS), seed, held_out=True, new_phrasing=new
+        )
+        for q in questions:
+            if q.previous_slot is None:
+                res = model.think_and_generate(q.prompt, max_gen_tokens=1)
+            else:
+                scene = f"i see a {' , a '.join(q.scene)} . i look at the {q.scene[q.previous_slot]} ."
+                model.think_turn(scene, max_gen_tokens=1, reset=True)
+                res = model.think_turn(f"{q.question} .", max_gen_tokens=1)
+            if res.simultaneous_count:
+                raise AssertionError(f"simultaneous spikes on {q.prompt!r}")
+            hits["new_phrasing_object" if new else q.kind].append(res.attended_slot == q.target_slot)
+            hits["new_phrasing_act" if new else "act"].append(res.action_mode == q.action)
+    model.reset_working_memory()
+    return {k: float(np.mean(v)) for k, v in hits.items()}
+
+
 def name_from_senses(
     brain: NeuroGenesisBrain, concepts: Sequence[str], seed: int, views: int = 4
 ) -> Dict[str, float]:
@@ -212,8 +239,10 @@ def describe_untold(model: SpikingCorticalTransformer, seed: int, folds: int = 4
             sensory_brain=copy.deepcopy(model.sensory_brain), seed=seed,
             learned_attention=model.learned_attention,
         )
-        for name in model._word_groups:  # keep what the brain learned from pointing
-            learner.cortex.syn_weight[learner.cortex.groups[name].slice] = model.cortex.syn_weight[model.cortex.groups[name].slice]
+        if model.learned_attention:  # keep what the brain learned from pointing
+            words = "HEARD_WORD->MEANING"
+            learner.cortex.syn_weight[learner.cortex.groups[words].slice] = model.cortex.syn_weight[model.cortex.groups[words].slice]
+            learner.heard_words = dict(model.heard_words)
         hear_episodes(learner, told)
         learner.consolidate_sleep(told, n_replay=36)
         parts.append(ask(learner, [q for q in questions if (q.target_noun, q.action_mode) in withheld]))
@@ -227,7 +256,10 @@ def run_seed(seed: int, size: int = 1, learned_attention: bool = False) -> Dict[
             checkpoint_dir=tmp, seed=seed, size=size, learned_attention=learned_attention,
             reuse_sensory_checkpoint=False, verbose=False
         )["model"]
-    return {"seed": seed, **evaluate_forgetting(model, seed), "old_untold": describe_untold(model, seed)}
+    return {
+        "seed": seed, "object_choice": choose_objects(model, seed),
+        **evaluate_forgetting(model, seed), "old_untold": describe_untold(model, seed),
+    }
 
 
 def summarize(rows: Sequence[Dict[str, Any]]) -> Dict[str, Dict[str, Dict[str, float]]]:
