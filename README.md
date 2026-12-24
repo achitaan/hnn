@@ -72,7 +72,8 @@ python -m neurogenesis gpt-benchmark --seed 42
 python -m neurogenesis gpt-think --prompt "I see a red apple next to hot coffee. I bite the cold one."
 python -m neurogenesis gpt-think --prompt "I see a cactus next to a pillow. I touch the sharp one."
 
-# Hold a conversation: it follows what is around, answers yes and no, and asks about words it does not know
+# Hold a conversation: it follows what is around, answers yes and no, and asks about words it does not know.
+# Tell it what happened ("i broke a cup ."), and correct it when it says that wrongly ("no , i broke a cup .")
 python -m neurogenesis gpt-talk
 
 # Watch a brain that knows words but no grammar learn to speak from a parent ("you goed ? yes , you went .")
