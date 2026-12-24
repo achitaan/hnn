@@ -104,7 +104,7 @@ class WorkingMemorySlotState:
     imagined_sound: Optional[np.ndarray]
     encoding_spikes: int
     encoding_sops: int
-    felt_now: bool = False             # sensed live in this scene, not imagined from its name
+    felt_now: bool = False             # what is felt live overrules what was told (see `_recall_told_words`)
     stated_attrs: Tuple[str, ...] = () # adjectives the prompt gave this object
 
 
@@ -1425,11 +1425,12 @@ class SpikingCorticalTransformer:
 
     def _perceive_with_memory(
         self, felt: Dict[str, np.ndarray], trace: BrainPerception
-    ) -> Tuple[str, BrainPerception]:
+    ) -> Tuple[str, BrainPerception, bool]:
         """
         Predictive perception of an unnamed object. Memory of the recognised object
         cleans up noise and fills in missing senses, except where a sensation differs
         from memory by far more than the others do (a hot apple): there the sensation wins.
+        Returns the word, the percept, and whether anything felt surprising.
         """
         word = self._recognise(felt, trace)
         memory, _ = self._remember(word)
@@ -1439,16 +1440,17 @@ class SpikingCorticalTransformer:
             if sense in felt and getattr(memory, f"imagined_{sense}") is not None
         }
         if not errors:
-            return word, memory
+            return word, memory, False
         typical = float(np.median(np.concatenate(list(errors.values()))))
         surprise = max(_SURPRISE_MIN, _SURPRISE_RATIO * typical)
+        surprised = any(bool((err > surprise).any()) for err in errors.values())
         updates = {
             f"imagined_{sense}": np.where(
                 err > surprise, felt[sense], getattr(memory, f"imagined_{sense}")
             ).astype(np.float32)
             for sense, err in errors.items()
         }
-        return word, replace(memory, **updates)
+        return word, replace(memory, **updates), surprised
 
     def encode_scene_to_working_memory(
         self,
@@ -1470,6 +1472,7 @@ class SpikingCorticalTransformer:
             stim = raw_stimuli.get(s_idx)
             ea_list = explicit_attrs.get(s_idx, ())
             noun_slot = noun_map.get(ent_key, -1)
+            felt_now = stim is not None
 
             if stim is not None:
                 trace = self.sensory_brain.perceive(
@@ -1483,7 +1486,7 @@ class SpikingCorticalTransformer:
                     k: np.asarray(stim[k], dtype=np.float32) for k in _SENSES if stim.get(k) is not None
                 }
                 if felt and self.sensory_first_grounded and ent_key not in noun_map:
-                    recognised, percept = self._perceive_with_memory(felt, trace)
+                    recognised, percept, felt_now = self._perceive_with_memory(felt, trace)
                     noun_slot = noun_map[recognised]
                     trace = replace(percept, sim=trace.sim)
                 prof = self._profile(trace, ea_list)
@@ -1529,7 +1532,7 @@ class SpikingCorticalTransformer:
                     imagined_sound=trace.imagined_sound,
                     encoding_spikes=trace.sim.total_spikes,
                     encoding_sops=trace.sim.synaptic_ops,
-                    felt_now=stim is not None,
+                    felt_now=felt_now,
                     stated_attrs=tuple(ea_list),
                 )
             )
@@ -1826,7 +1829,9 @@ class SpikingCorticalTransformer:
     def _recall_told_words(self, sim: SimulationResult, slot: WorkingMemorySlotState) -> List[int]:
         """
         Attribute indices recalled from memory, in spoken order, or [] if nothing was ever told.
-        What is felt right now, or stated in the prompt, overrules memory.
+        An object recognised by sensing it recalls them too, unless something about it feels
+        surprising. Surprises, a named object that is also sensed, and words stated in the
+        prompt overrule memory.
         """
         if slot.felt_now:
             return []

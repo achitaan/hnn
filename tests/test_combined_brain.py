@@ -29,8 +29,7 @@ def test_untold_benchmark_keeps_learned_word_meanings(monkeypatch):
         assert np.array_equal(learner.cortex.syn_weight[words], model.cortex.syn_weight[words])
 
 
-def test_unnamed_object_is_recognised_but_described_from_the_senses():
-    """Recognising an object from live senses must not replace what is felt with what was once told."""
+def test_told_words_are_recalled_for_a_recognised_object_unless_it_feels_surprising():
     model = SpikingCorticalTransformer.load_checkpoint("checkpoints/gpt_latest.npz")
     attrs = ("cold", "hard")
     told = ReasoningEpisode(
@@ -39,10 +38,16 @@ def test_unnamed_object_is_recognised_but_described_from_the_senses():
         target_slot=0, target_noun="apple", action_mode="touch_feel", expected_attrs=attrs, primary_head="position",
     )
     hear_episodes(model, [told] * 3)
-    assert model.think_and_generate("i see a apple . i touch it .").description_recalled
+    scene = "i see an object next to another object . i touch the first one ."
     world, rng = EmbodiedWorld(seed=2), np.random.default_rng(2)
     stimuli = {i: sense_object(world, c, CONDITIONS["noisy"], rng) for i, c in enumerate(("apple", "rock"))}
-    res = model.think_and_generate("i see an object next to another object . i touch the first one .", raw_stimuli=stimuli)
+
+    res = model.think_and_generate(scene, raw_stimuli=stimuli)
     assert "apple" in res.generated_tokens
-    assert not res.description_recalled
+    assert res.description_recalled and res.thought_attributes == list(attrs)
     assert res.simultaneous_count == 0
+
+    stimuli[0]["touch"][0] = 0.97  # the same apple, but hot
+    res = model.think_and_generate(scene, raw_stimuli=stimuli)
+    assert "apple" in res.generated_tokens
+    assert not res.description_recalled and "hot" in res.thought_attributes
