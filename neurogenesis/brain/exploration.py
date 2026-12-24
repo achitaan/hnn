@@ -40,8 +40,8 @@ class Explorer:
         self.rng = rng if rng is not None else brain.rng
         self._codes: Dict[int, Tuple[Dict[str, Any], Dict[str, np.ndarray]]] = {}
         self.memories_per_word = max(self.MEMORIES_PER_WORD, brain.memories_per_word)
-        self.curious_above = self.CURIOUS_ABOVE_PICTURED if brain.eye_to_words else self.CURIOUS_ABOVE
         self._make_room()
+        self.curious_above = self.CURIOUS_ABOVE_PICTURED if brain.eye_to_words else self.CURIOUS_ABOVE
         self.times_sensed: Counter = Counter(
             (e["concept"], sense) for e in brain.episodic_buffer for sense in SENSES if e[sense] is not None
         )

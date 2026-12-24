@@ -16,7 +16,7 @@ milestone it is asked to name what it senses:
 
 `lookup` compares what is seen with the average of the same looks for each object, as numbers.
 It shows how much of what the eye reports is used; some invented objects do look the same.
-`--hard` uses films of busy rooms (`SceneWorld`) instead of ready-centred pictures.
+`--hard` uses films of busy rooms (`SceneWorld`) instead of ready-centred pictures, without the noisy test.
 
 Seeds follow `fair_benchmark`: tune on DEV_SEEDS, report on FINAL_SEEDS.
 
@@ -120,6 +120,8 @@ def noticing(brain: NeuroGenesisBrain, world: BigWorld, known: Sequence[str], st
 def run_job(job: Tuple[int, str, bool, Tuple[int, ...]]) -> Dict[str, Any]:
     seed, which, hard, milestones = job
     total, unmet = max(milestones), 30
+    # Grain breaks a busy picture into very many patches, which takes far too long to look through
+    tests = [t for t, (_, _, grain) in TESTS.items() if not (hard and grain)]
     world = (SceneWorld(total + unmet, seed=seed, hard=HARD, films=True) if hard
              else BigWorld(total + unmet, seed=seed))
     names, strange = world.all_concepts[:total], world.all_concepts[total:]
@@ -136,7 +138,7 @@ def run_job(job: Tuple[int, str, bool, Tuple[int, ...]]) -> Dict[str, Any]:
         if n in milestones:
             known = names[:n]
             out[str(n)] = {
-                **{test: naming(brain, world, known, seed, test) for test in TESTS},
+                **{test: naming(brain, world, known, seed, test) for test in tests},
                 "imagined_feel": imagining(brain, world, known),
                 "noticing": noticing(brain, world, known, strange, seed),
                 "size": {
