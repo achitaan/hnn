@@ -1,0 +1,655 @@
+{
+ "summary": {
+  "own": {
+   "cider": {
+    "mean": 0.3196780250908866,
+    "std": 0.008564940546784337
+   },
+   "content": {
+    "mean": 0.2896846793777576,
+    "std": 0.0012151104309789157
+   },
+   "content_luck": {
+    "mean": 0.08278056930351073,
+    "std": 0.0009859581692403501
+   },
+   "own_words": {
+    "mean": 0.791,
+    "std": 0.03515679166249388
+   },
+   "different": {
+    "mean": 0.8013333333333333,
+    "std": 0.022188585654190116
+   },
+   "length": {
+    "mean": 9.161,
+    "std": 0.03117691453623892
+   },
+   "grammatical": {
+    "mean": 0.8703333333333333,
+    "std": 0.006027713773341713
+   },
+   "grammatical_own": {
+    "mean": 0.8705214436920857,
+    "std": 0.005895626120211481
+   }
+  },
+  "blind": {
+   "cider": {
+    "mean": 0.0855382855769008,
+    "std": 0.018624092552889382
+   },
+   "content": {
+    "mean": 0.1308611111111111,
+    "std": 0.004210051904316269
+   },
+   "content_luck": {
+    "mean": 0.1308611111111111,
+    "std": 0.004210051904316269
+   },
+   "own_words": {
+    "mean": 1.0,
+    "std": 0.0
+   },
+   "different": {
+    "mean": 0.001,
+    "std": 0.0
+   },
+   "length": {
+    "mean": 9.333333333333334,
+    "std": 0.5773502691896257
+   },
+   "grammatical": {
+    "mean": 1.0,
+    "std": 0.0
+   },
+   "grammatical_own": {
+    "mean": 1.0,
+    "std": 0.0
+   }
+  },
+  "most_alike": {
+   "cider": {
+    "mean": 0.20410208950582542,
+    "std": 0.0064454796311793
+   },
+   "content": {
+    "mean": 0.1826311795307521,
+    "std": 0.0033352962383170013
+   },
+   "content_luck": {
+    "mean": 0.05674709856849284,
+    "std": 0.0029748744801008794
+   },
+   "own_words": {
+    "mean": 0.0,
+    "std": 0.0
+   },
+   "different": {
+    "mean": 0.9173333333333332,
+    "std": 0.004041451884327384
+   },
+   "length": {
+    "mean": 9.907333333333334,
+    "std": 0.023713568549109547
+   },
+   "grammatical": {
+    "mean": 0.9296666666666668,
+    "std": 0.006110100926607792
+   },
+   "grammatical_own": {
+    "mean": 0.0,
+    "std": 0.0
+   }
+  },
+  "person": {
+   "cider": {
+    "mean": 0.9219978128310641,
+    "std": 0.0
+   },
+   "content": {
+    "mean": 0.5687854918483238,
+    "std": 0.0
+   },
+   "content_luck": {
+    "mean": 0.03755266532331929,
+    "std": 0.0
+   },
+   "own_words": {
+    "mean": 0.975,
+    "std": 0.0
+   },
+   "different": {
+    "mean": 0.996,
+    "std": 0.0
+   },
+   "length": {
+    "mean": 10.371,
+    "std": 0.0
+   },
+   "grammatical": {
+    "mean": 0.904,
+    "std": 0.0
+   },
+   "grammatical_own": {
+    "mean": 0.9035897435897436,
+    "std": 0.0
+   }
+  }
+ },
+ "runs": [
+  {
+   "seed": 1002,
+   "captions_heard": 20733,
+   "cells": 7582,
+   "dales_law": true,
+   "scores": {
+    "own": {
+     "cider": 0.3260812815036995,
+     "content": 0.28957987182530265,
+     "content_luck": 0.08165202943270829,
+     "own_words": 0.751,
+     "different": 0.783,
+     "length": 9.143,
+     "grammatical": 0.864,
+     "grammatical_own": 0.8655126498002663
+    },
+    "blind": {
+     "cider": 0.06408510456036211,
+     "content": 0.13325,
+     "content_luck": 0.13325,
+     "own_words": 1.0,
+     "different": 0.001,
+     "length": 9.0,
+     "grammatical": 1.0,
+     "grammatical_own": 1.0
+    },
+    "most_alike": {
+     "cider": 0.20906692497110171,
+     "content": 0.18608515057113187,
+     "content_luck": 0.05835929387331257,
+     "own_words": 0.0,
+     "different": 0.913,
+     "length": 9.927,
+     "grammatical": 0.923,
+     "grammatical_own": 0.0
+    },
+    "person": {
+     "cider": 0.9219978128310641,
+     "content": 0.5687854918483238,
+     "content_luck": 0.03755266532331929,
+     "own_words": 0.975,
+     "different": 0.996,
+     "length": 10.371,
+     "grammatical": 0.904,
+     "grammatical_own": 0.9035897435897436
+    }
+   },
+   "examples": [
+    {
+     "own": "a laptop computer sitting on top of a desk",
+     "blind": "a man sitting on a couch in a field",
+     "most_alike": "a cat standing on top of a laptop computer",
+     "person": "a laptop computer sitting on a truck table"
+    },
+    {
+     "own": "a white toilet and a sink in a bathroom",
+     "blind": "a man sitting on a couch in a field",
+     "most_alike": "a photo of a toilet inside the bathroom",
+     "person": "a white bath tub sitting next to a toilet"
+    },
+    {
+     "own": "a person riding a skate board on a river",
+     "blind": "a man sitting on a couch in a field",
+     "most_alike": "a wooden bench sitting next to a forest with lots of trees",
+     "person": "bird standing on car roof near covered pavilion"
+    },
+    {
+     "own": "a person on a snowboard in the snow",
+     "blind": "a man sitting on a couch in a field",
+     "most_alike": "a woman holding a black umbrella next to a street",
+     "person": "three people are playing with a red kick ball"
+    },
+    {
+     "own": "a tall giraffe standing in a field with trees",
+     "blind": "a man sitting on a couch in a field",
+     "most_alike": "two giraffes that are standing in the grass",
+     "person": "a mother looks after a baby elephant in the wild"
+    },
+    {
+     "own": "a baseball player holding a bat on the field",
+     "blind": "a man sitting on a couch in a field",
+     "most_alike": "a man holding a bat playing a baseball game on a field",
+     "person": "a baseball player with the cardinals getting ready to hit a baseball"
+    },
+    {
+     "own": "a person on a beach flying a kite",
+     "blind": "a man sitting on a couch in a field",
+     "most_alike": "a large blue and white airplane on the ground",
+     "person": "a man walking down a street next to a road filled with cars"
+    },
+    {
+     "own": "a group of people standing around a table with food",
+     "blind": "a man sitting on a couch in a field",
+     "most_alike": "there are many men sitting at a large table eating",
+     "person": "a man holding a silver flip phone open in front of his face"
+    },
+    {
+     "own": "a red fire hydrant sitting on a couch",
+     "blind": "a man sitting on a couch in a field",
+     "most_alike": "a small black and brown dog sitting near a wooden table",
+     "person": "a group of people sitting at a table with food"
+    },
+    {
+     "own": "a plate of food on a table",
+     "blind": "a man sitting on a couch in a field",
+     "most_alike": "a sandwich is sitting on a white plate",
+     "person": "the oranges are picked to make fresh jams"
+    },
+    {
+     "own": "a street sign on the corner of a city street",
+     "blind": "a man sitting on a couch in a field",
+     "most_alike": "a person walking down the sidewalk under an umbrella",
+     "person": "a train traveling down tracks near a train station"
+    },
+    {
+     "own": "a large clock tower on top of a building",
+     "blind": "a man sitting on a couch in a field",
+     "most_alike": "a man is standing outside near a tower",
+     "person": "street signs graffiti old buildings and a bridge"
+    },
+    {
+     "own": "a small bathroom with a toilet and a sink",
+     "blind": "a man sitting on a couch in a field",
+     "most_alike": "there is a bed sitting in a small room",
+     "person": "a brown glass on the table for display art"
+    },
+    {
+     "own": "a close up of a plate of food with a table",
+     "blind": "a man sitting on a couch in a field",
+     "most_alike": "a person is holding up a piece of food",
+     "person": "a group of carrots with an organically grown strip tag around them"
+    },
+    {
+     "own": "a woman holding a dog laying on a bed",
+     "blind": "a man sitting on a couch in a field",
+     "most_alike": "an older man is playing a video game",
+     "person": "a man standing next to another man wearing headphones"
+    },
+    {
+     "own": "a couple of men are playing a game of frisbee",
+     "blind": "a man sitting on a couch in a field",
+     "most_alike": "a couple of men playing frisbee against each other",
+     "person": "a man that is standing in the dirt with a bat"
+    },
+    {
+     "own": "a person is sitting on a bench in the water",
+     "blind": "a man sitting on a couch in a field",
+     "most_alike": "a person on a skateboard at the top of a bowl at a skateboard park",
+     "person": "a shirtless man doing skateboarding tricks near a stream"
+    },
+    {
+     "own": "a woman is parked on the side of the road",
+     "blind": "a man sitting on a couch in a field",
+     "most_alike": "a white bus driving through a city next to tall buildings",
+     "person": "a television screen is displayed in an empty bus"
+    },
+    {
+     "own": "a bathroom with a sink and mirror in it",
+     "blind": "a man sitting on a couch in a field",
+     "most_alike": "a sink sitting in the middle of a bathroom",
+     "person": "a very nice bathroom with toilet and mirror"
+    },
+    {
+     "own": "a close up of a person near a tree",
+     "blind": "a man sitting on a couch in a field",
+     "most_alike": "the ground is covered in a lot of snow",
+     "person": "a keyboard mouse and wires on a desk"
+    }
+   ],
+   "seconds": 1717.5110790729523
+  },
+  {
+   "seed": 1003,
+   "captions_heard": 20733,
+   "cells": 7582,
+   "dales_law": true,
+   "scores": {
+    "own": {
+     "cider": 0.3230037958345811,
+     "content": 0.29094879883523417,
+     "content_luck": 0.08347488473671438,
+     "own_words": 0.805,
+     "different": 0.795,
+     "length": 9.143,
+     "grammatical": 0.876,
+     "grammatical_own": 0.8770186335403727
+    },
+    "blind": {
+     "cider": 0.0949696573305546,
+     "content": 0.126,
+     "content_luck": 0.126,
+     "own_words": 1.0,
+     "different": 0.001,
+     "length": 10.0,
+     "grammatical": 1.0,
+     "grammatical_own": 1.0
+    },
+    "most_alike": {
+     "cider": 0.2064214437667328,
+     "content": 0.17942880794701987,
+     "content_luck": 0.05856788079470199,
+     "own_words": 0.0,
+     "different": 0.918,
+     "length": 9.881,
+     "grammatical": 0.935,
+     "grammatical_own": 0.0
+    },
+    "person": {
+     "cider": 0.9219978128310641,
+     "content": 0.5687854918483238,
+     "content_luck": 0.03755266532331929,
+     "own_words": 0.975,
+     "different": 0.996,
+     "length": 10.371,
+     "grammatical": 0.904,
+     "grammatical_own": 0.9035897435897436
+    }
+   },
+   "examples": [
+    {
+     "own": "a cat laying on top of a laptop computer",
+     "blind": "a man is sitting on a bench with a dog",
+     "most_alike": "a stuffed animal sits on top of a bed",
+     "person": "a laptop computer sitting on a truck table"
+    },
+    {
+     "own": "a bathroom with a toilet and sink it",
+     "blind": "a man is sitting on a bench with a dog",
+     "most_alike": "a bedroom with lots of wooden furniture and a bed",
+     "person": "a white bath tub sitting next to a toilet"
+    },
+    {
+     "own": "a man is on a skateboard in the air",
+     "blind": "a man is sitting on a bench with a dog",
+     "most_alike": "the people is playing in the blue water",
+     "person": "bird standing on car roof near covered pavilion"
+    },
+    {
+     "own": "a person on a beach holding a umbrella",
+     "blind": "a man is sitting on a bench with a dog",
+     "most_alike": "a woman holds a kite above a small child",
+     "person": "three people are playing with a red kick ball"
+    },
+    {
+     "own": "a tall giraffe standing in the grass",
+     "blind": "a man is sitting on a bench with a dog",
+     "most_alike": "two giraffes that are standing in the grass",
+     "person": "a mother looks after a baby elephant in the wild"
+    },
+    {
+     "own": "a baseball player swinging a bat at a ball",
+     "blind": "a man is sitting on a bench with a dog",
+     "most_alike": "a baseball player swinging a baseball bat during a baseball game",
+     "person": "a baseball player with the cardinals getting ready to hit a baseball"
+    },
+    {
+     "own": "a person on a beach flying a kite",
+     "blind": "a man is sitting on a bench with a dog",
+     "most_alike": "a woman posing for a picture with a surfboard",
+     "person": "a man walking down a street next to a road filled with cars"
+    },
+    {
+     "own": "a man standing next to a woman holding a tennis",
+     "blind": "a man is sitting on a bench with a dog",
+     "most_alike": "a man sitting on a big white horse",
+     "person": "a man holding a silver flip phone open in front of his face"
+    },
+    {
+     "own": "a red fire hydrant sitting in a black shirt",
+     "blind": "a man is sitting on a bench with a dog",
+     "most_alike": "a person doing a skateboard trick up a bowl",
+     "person": "a group of people sitting at a table with food"
+    },
+    {
+     "own": "a yellow and orange on top of a table",
+     "blind": "a man is sitting on a bench with a dog",
+     "most_alike": "a person in a car holding a hot dog",
+     "person": "the oranges are picked to make fresh jams"
+    },
+    {
+     "own": "several people are walking down the street",
+     "blind": "a man is sitting on a bench with a dog",
+     "most_alike": "people are watching a man on a skateboard",
+     "person": "a train traveling down tracks near a train station"
+    },
+    {
+     "own": "a big clock tower with a large building",
+     "blind": "a man is sitting on a bench with a dog",
+     "most_alike": "a couple of street signs that are sitting on a metal pole",
+     "person": "street signs graffiti old buildings and a bridge"
+    },
+    {
+     "own": "a cat is sitting on a wooden table",
+     "blind": "a man is sitting on a bench with a dog",
+     "most_alike": "a stove top oven sitting inside of a kitchen",
+     "person": "a brown glass on the table for display art"
+    },
+    {
+     "own": "a close up of a plate of food on a table",
+     "blind": "a man is sitting on a bench with a dog",
+     "most_alike": "a plate of fruit is seen in this picture",
+     "person": "a group of carrots with an organically grown strip tag around them"
+    },
+    {
+     "own": "a woman holding a dog laying on her hand",
+     "blind": "a man is sitting on a bench with a dog",
+     "most_alike": "an older man is playing a video game",
+     "person": "a man standing next to another man wearing headphones"
+    },
+    {
+     "own": "a man holding a tennis racquet on a tennis court",
+     "blind": "a man is sitting on a bench with a dog",
+     "most_alike": "a man sitting at a table in front of a cake",
+     "person": "a man that is standing in the dirt with a bat"
+    },
+    {
+     "own": "a man is on a surfboard in the water",
+     "blind": "a man is sitting on a bench with a dog",
+     "most_alike": "a person on skis walking in the snow",
+     "person": "a shirtless man doing skateboarding tricks near a stream"
+    },
+    {
+     "own": "a street sign on a pole with a city street",
+     "blind": "a man is sitting on a bench with a dog",
+     "most_alike": "a white bus driving through a city next to tall buildings",
+     "person": "a television screen is displayed in an empty bus"
+    },
+    {
+     "own": "a bathroom with a sink and mirror in it",
+     "blind": "a man is sitting on a bench with a dog",
+     "most_alike": "a his and her sink set in a bathroom",
+     "person": "a very nice bathroom with toilet and mirror"
+    },
+    {
+     "own": "a close up of a person on a train",
+     "blind": "a man is sitting on a bench with a dog",
+     "most_alike": "a large clock on a brick clock tower",
+     "person": "a keyboard mouse and wires on a desk"
+    }
+   ],
+   "seconds": 1733.495884180069
+  },
+  {
+   "seed": 1004,
+   "captions_heard": 20733,
+   "cells": 7582,
+   "dales_law": true,
+   "scores": {
+    "own": {
+     "cider": 0.3099489979343793,
+     "content": 0.2885253674727359,
+     "content_luck": 0.08321479374110953,
+     "own_words": 0.817,
+     "different": 0.826,
+     "length": 9.197,
+     "grammatical": 0.871,
+     "grammatical_own": 0.8690330477356181
+    },
+    "blind": {
+     "cider": 0.09756009483978567,
+     "content": 0.13333333333333333,
+     "content_luck": 0.13333333333333333,
+     "own_words": 1.0,
+     "different": 0.001,
+     "length": 9.0,
+     "grammatical": 1.0,
+     "grammatical_own": 1.0
+    },
+    "most_alike": {
+     "cider": 0.19681789977964173,
+     "content": 0.18237958007410457,
+     "content_luck": 0.053314121037463975,
+     "own_words": 0.0,
+     "different": 0.921,
+     "length": 9.914,
+     "grammatical": 0.931,
+     "grammatical_own": 0.0
+    },
+    "person": {
+     "cider": 0.9219978128310641,
+     "content": 0.5687854918483238,
+     "content_luck": 0.03755266532331929,
+     "own_words": 0.975,
+     "different": 0.996,
+     "length": 10.371,
+     "grammatical": 0.904,
+     "grammatical_own": 0.9035897435897436
+    }
+   },
+   "examples": [
+    {
+     "own": "a cat is sitting on top of a laptop computer",
+     "blind": "a man and a woman are on a table",
+     "most_alike": "a cat standing on top of a laptop computer",
+     "person": "a laptop computer sitting on a truck table"
+    },
+    {
+     "own": "a white and a sink sitting on a bathroom",
+     "blind": "a man and a woman are on a table",
+     "most_alike": "a large piece of pizza is on a white plate",
+     "person": "a white bath tub sitting next to a toilet"
+    },
+    {
+     "own": "a person is riding a skate board on a river",
+     "blind": "a man and a woman are on a table",
+     "most_alike": "a man riding a jet ski across a large river near a city",
+     "person": "bird standing on car roof near covered pavilion"
+    },
+    {
+     "own": "a person is riding a motorcycle on a beach",
+     "blind": "a man and a woman are on a table",
+     "most_alike": "a woman holds a kite above a small child",
+     "person": "three people are playing with a red kick ball"
+    },
+    {
+     "own": "a tall giraffe standing in a field of grass",
+     "blind": "a man and a woman are on a table",
+     "most_alike": "two giraffes are standing next to each other",
+     "person": "a mother looks after a baby elephant in the wild"
+    },
+    {
+     "own": "a baseball player swinging a bat at a ball",
+     "blind": "a man and a woman are on a table",
+     "most_alike": "a man holding a bat playing a baseball game on a field",
+     "person": "a baseball player with the cardinals getting ready to hit a baseball"
+    },
+    {
+     "own": "a person riding a kite on a beach",
+     "blind": "a man and a woman are on a table",
+     "most_alike": "a surfer walks down the beach with his surf board",
+     "person": "a man walking down a street next to a road filled with cars"
+    },
+    {
+     "own": "two people are playing tennis together at each other",
+     "blind": "a man and a woman are on a table",
+     "most_alike": "two women walking down a city street together",
+     "person": "a man holding a silver flip phone open in front of his face"
+    },
+    {
+     "own": "a red fire hydrant sitting on a sidewalk",
+     "blind": "a man and a woman are on a table",
+     "most_alike": "a person doing a skateboard trick up a bowl",
+     "person": "a group of people sitting at a table with food"
+    },
+    {
+     "own": "a white and yellow of a cup on a table",
+     "blind": "a man and a woman are on a table",
+     "most_alike": "a sandwich is sitting on a white plate",
+     "person": "the oranges are picked to make fresh jams"
+    },
+    {
+     "own": "a train traveling down train tracks near a train station",
+     "blind": "a man and a woman are on a table",
+     "most_alike": "a white toilet and a sink in a room",
+     "person": "a train traveling down tracks near a train station"
+    },
+    {
+     "own": "a large clock tower with a clock on the top of it",
+     "blind": "a man and a woman are on a table",
+     "most_alike": "a couple of street signs that are sitting on a metal pole",
+     "person": "street signs graffiti old buildings and a bridge"
+    },
+    {
+     "own": "a white toilet sitting next to a brown and orange",
+     "blind": "a man and a woman are on a table",
+     "most_alike": "a person holding a big stuffed bear up in front of them",
+     "person": "a brown glass on the table for display art"
+    },
+    {
+     "own": "a close up of a plate of food with a table",
+     "blind": "a man and a woman are on a table",
+     "most_alike": "a person is holding up a piece of food",
+     "person": "a group of carrots with an organically grown strip tag around them"
+    },
+    {
+     "own": "a woman holding a cell phone while her hand",
+     "blind": "a man and a woman are on a table",
+     "most_alike": "small child in a high chair eating off of a green plate",
+     "person": "a man standing next to another man wearing headphones"
+    },
+    {
+     "own": "a man holding a green and a woman",
+     "blind": "a man and a woman are on a table",
+     "most_alike": "the little girl is walking with her umbrella up",
+     "person": "a man that is standing in the dirt with a bat"
+    },
+    {
+     "own": "a person is shown a black and white photo of a man",
+     "blind": "a man and a woman are on a table",
+     "most_alike": "a small boat in a body of water",
+     "person": "a shirtless man doing skateboarding tricks near a stream"
+    },
+    {
+     "own": "a street sign on a city street with a building",
+     "blind": "a man and a woman are on a table",
+     "most_alike": "a large bus is driving down the street",
+     "person": "a television screen is displayed in an empty bus"
+    },
+    {
+     "own": "a bathroom with a sink and a mirror",
+     "blind": "a man and a woman are on a table",
+     "most_alike": "a living room filled with a couch and a chair",
+     "person": "a very nice bathroom with toilet and mirror"
+    },
+    {
+     "own": "a close up of a person laying on a bed",
+     "blind": "a man and a woman are on a table",
+     "most_alike": "close up of a clock tower on top of a large brick building",
+     "person": "a keyboard mouse and wires on a desk"
+    }
+   ],
+   "seconds": 1677.030993461609
+  }
+ ]
+}
