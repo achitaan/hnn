@@ -14,7 +14,9 @@ belongs to "go", or that verbs come before objects.
 
 from __future__ import annotations
 
+import json
 from collections import Counter
+from pathlib import Path
 from typing import Dict, FrozenSet, Hashable, List, Optional, Sequence, Tuple
 
 import numpy as np
@@ -89,10 +91,11 @@ class _NextPiece(Sorter):
 
 class Speaker:
     LONGEST = 16     # pieces in a sentence
+    STRANDS = 4      # cells for the very word that is still to be said, so that it can outweigh the many general cues
     SPARE = 100      # neurons for little words, endings and special forms, taken when one is first heard
 
     def __init__(self, seed: int = 0, lr: float = 0.3, use_cpp: bool = True):
-        self.lr = lr
+        self.seed, self.lr = seed, lr
         self.next = _NextPiece([*CONTENT, *(f"spare {i}" for i in range(self.SPARE))], seed + 11, n_cues=4096, use_cpp=use_cpp)
         self.pieces: Dict[str, str] = {}      # every little word, ending and special form heard, and its neuron
         self.times: Dict[str, int] = {}       # how often each was heard
@@ -129,7 +132,12 @@ class Speaker:
         b2, b1 = ["<start>", "<start>", *said][-2:]
         left = tuple(s for s in waiting(h) if s not in said and s + " special" not in said)
         cues: List[Cue] = [*about, ("left", left)]
-        return [("after", b1), ("after2", b2, b1), *[(b1, *c) for c in cues], *[(b2, b1, *c) for c in cues if c[0] in TWO_BACK]]
+        # A word still to be said bears on what comes next wherever the sentence has got to
+        words = waiting(h)
+        waits = ([("still", *c) for c in about if c[0] == "verb"] if DOES in left else []) + [
+            ("still", s, words[s], m.many) for s, m in ((WHO, h.who), (WHAT, h.what)) if s in left and m is not None]
+        waits = [(*c, i) for c in waits for i in range(self.STRANDS)]
+        return [*waits, ("after", b1), ("after2", b2, b1), *[(b1, *c) for c in cues], *[(b2, b1, *c) for c in cues if c[0] in TWO_BACK]]
 
     def _plays(self, piece: str, h: Happening, said: Sequence[str]) -> str:
         """The part a piece plays. "went" plays the part of the word that was waiting to be said, "go"."""
@@ -194,6 +202,13 @@ class Speaker:
         self.heard += 1
         return self.next.practise(items, right, self.lr, allowed)
 
+    def learn_form(self, form: str, word: str) -> None:
+        """Be told that a word is a form of another."""
+        self.times[form] = self.instead[form, word] = 2
+        self.stands_for[form] = word
+        if form not in self.pieces and len(self.pieces) < self.SPARE:
+            self.pieces[form] = f"spare {len(self.pieces)}"
+
     def _points(self, pieces: Sequence[str], h: Happening, speaker: str):
         """For every piece it knows in a sentence: what bears on it there, which it is, and which it could have been."""
         about, said = self._about(h, speaker), []
@@ -257,3 +272,26 @@ class Speaker:
             said.append(self._plays(piece, h, said))
         again = self.next.sort(items, allowed, chosen, held_back)
         return sum(a != b for (a, _), b in zip(again, chosen))
+
+    # -- Saving -------------------------------------------------------------------------
+    def save(self, path: Path) -> None:
+        np.savez_compressed(path, weights=self.next.net.syn_weight, meta_json=json.dumps({
+            "seed": self.seed, "lr": self.lr, "heard": self.heard, "sorter": self.next.state(), "uses": sorted(self.next.uses.items()),
+            "pieces": self.pieces, "times": self.times, "stands_for": self.stands_for, "instead": [[*k, n] for k, n in self.instead.items()],
+        }))
+
+    @classmethod
+    def load(cls, path: Path, use_cpp: bool = True) -> "Speaker":
+        data = np.load(path, allow_pickle=False)
+        meta = json.loads(str(data["meta_json"]))
+        out = cls(meta["seed"], meta["lr"], use_cpp)
+        out.next.restore({"growths": meta["sorter"]["growths"], "cues": [_cue(c) for c in meta["sorter"]["cues"]]}, data["weights"])
+        out.next.uses = Counter(dict(meta["uses"]))
+        out.heard, out.pieces, out.times, out.stands_for = meta["heard"], meta["pieces"], meta["times"], meta["stands_for"]
+        out.instead = {(p, w): n for p, w, n in meta["instead"]}
+        return out
+
+
+def _cue(c):
+    """Lists as saved back into the tuples they were."""
+    return tuple(_cue(x) for x in c) if isinstance(c, list) else c

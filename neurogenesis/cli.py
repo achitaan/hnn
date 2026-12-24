@@ -305,20 +305,22 @@ def cmd_gpt_parent(args: argparse.Namespace) -> int:
 
 
 def cmd_gpt_talk(args: argparse.Namespace) -> int:
-    from neurogenesis.conversation.conversation import Conversation, learn_to_converse
+    from neurogenesis.conversation.conversation import learn_to_converse
+    from neurogenesis.family.talk import Talk, raise_speaker
     from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
 
     ckpt = Path(args.checkpoint_dir) / "gpt_latest.npz"
     saved = Path(args.memory)
     if saved.exists():
-        talk = Conversation.load(saved)
+        talk = Talk.load(saved)
     elif ckpt.exists():
-        print("Learning to hold conversations (about half a minute) ...")
-        talk = learn_to_converse(SpikingCorticalTransformer.load_checkpoint(ckpt))
+        print("Learning to hold conversations and to form sentences (about a minute) ...")
+        talk = Talk(learn_to_converse(SpikingCorticalTransformer.load_checkpoint(ckpt)), raise_speaker())
     else:
         print(f"Spiking GPT checkpoint not found at {ckpt}. Run `python -m neurogenesis gpt-train --everything` first.", file=sys.stderr)
         return 1
-    print('Say something, such as "there is a bell and a pillow .", then "which one is loud ?". Empty line to stop.')
+    print('Say something, such as "there is a bell and a pillow .", then "which one is loud ?".')
+    print('Or tell it what happened, such as "the dog found a coin yesterday .". If it says that wrongly, say "no , the dog found a coin yesterday .". Empty line to stop.')
     while True:
         try:
             line = input("> ").strip()

@@ -12,7 +12,7 @@ from __future__ import annotations
 import re
 from dataclasses import replace
 from functools import lru_cache
-from typing import Any, Dict, Iterator, List, Optional, Sequence
+from typing import Any, Callable, Dict, Iterator, List, Optional, Sequence, Tuple
 
 from neurogenesis.family.english import ENDINGS, NOUNS, PLACES, QUALITIES, VERBS, WHEN, Happening, Mention, spell
 from neurogenesis.family.speaker import Speaker
@@ -27,7 +27,8 @@ def _known(speaker: Speaker, word: str, kind: str) -> Optional[str]:
 
 
 def _first_idea(speaker: Speaker, words: Sequence[str]) -> Happening:
-    nouns = [n for w in words if (n := _known(speaker, w, "nouns"))]
+    # "orange" is a thing, unless another thing follows
+    nouns = [n for w, then in zip(words, [*words[1:], ""]) if (n := _known(speaker, w, "nouns")) and not (w in QUALITIES and _known(speaker, then, "nouns"))]
     verbs = [v for w in words if (v := _known(speaker, w, "verbs")) and v not in nouns]
     qualities = [w for w in words if w in QUALITIES and w not in nouns]
     place = next((w for w in words if w in PLACES), None)
@@ -50,27 +51,49 @@ def _other_ideas(h: Happening, words: Sequence[str]) -> Iterator[List[Happening]
         if m is not None and not m.is_pronoun:
             yield [replace(h, **{name: replace(m, many=many, known=known)}) for many in ((False,) if m.mass else (False, True)) for known in (True, False)]
             if qualities:
-                yield [h, replace(h, **{name: replace(m, quality=qualities[0])}, like=None), replace(h, **{name: replace(m, quality=qualities[0])})]
+                quality = replace(m, quality=qualities[0 if name == "who" else -1])
+                yield [h, replace(h, **{name: quality}, like=None), replace(h, **{name: quality})]
 
 
-def surprise(speaker: Speaker, sentence: str) -> float:
-    """The share of words that are unexpected, whatever it takes the sentence to mean."""
-    words = tuple(re.findall(r"[a-z0-9]+(?:'[a-z]+)?|[.,?;!]", sentence.lower()))
-    idea = _first_idea(speaker, words)
-    least = speaker.surprise([(words, idea)])[0]
+def words_of(sentence: str) -> Tuple[str, ...]:
+    """The words and stops of a sentence, with "every day" as one."""
+    words = re.findall(r"[a-z0-9]+(?:'[a-z]+)?|[.,?;!]", sentence.lower())
+    joined = " ".join(words).replace("every day", "every_day").split()
+    return tuple(w.replace("_", " ") for w in joined)
+
+
+def make_sense(speaker: Speaker, words: Sequence[str], cost: Optional[Callable[[Happening], float]] = None, **sure: str) -> Tuple[Happening, float]:
+    """
+    The meaning under which a sentence is least surprising, and the share of its words that still are.
+    `sure` holds what is known about it already, such as form="ask"; `cost` is added to the surprise.
+    """
+    def surprises(ideas: Sequence[Happening]) -> List[float]:
+        return [x + (cost(i) if cost else 0.0) for x, i in zip(speaker.surprise([(words, i) for i in ideas]), ideas)]
+
+    def possible(ideas: Sequence[Happening]) -> List[Happening]:
+        return [i for i in ideas if all(getattr(i, k) == v for k, v in sure.items())]
+
+    idea = replace(_first_idea(speaker, words), **sure)
+    least = surprises([idea])[0]
     for _ in range(2):
         before = least
-        for step in range(8):
+        for step in range(6):
             options = next((o for i, o in enumerate(_other_ideas(idea, words)) if i == step), None)
             if options is None:
                 break
-            found = speaker.surprise([(words, o) for o in options])
+            options = possible(options) or [idea]
+            found = surprises(options)
             best = min(range(len(options)), key=found.__getitem__)
             if found[best] < least:
                 idea, least = options[best], found[best]
         if least == before:
             break
-    return least
+    return idea, least
+
+
+def surprise(speaker: Speaker, sentence: str) -> float:
+    """The share of words that are unexpected, whatever it takes the sentence to mean."""
+    return make_sense(speaker, words_of(sentence))[1]
 
 
 def take_shared_test(final: bool = False, sentences: int = 1600, note: str = "") -> Dict[str, Any]:
