@@ -23,3 +23,6 @@ neurogenesis = "neurogenesis.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["neurogenesis*"]
+
+[tool.setuptools.package-data]
+"neurogenesis.world" = ["*.json"]
