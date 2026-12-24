@@ -273,7 +273,8 @@ def make_up(seed: int, wordings: Wordings, references: Wordings, n_turns: int = 
 
 WORDINGS: Dict[str, Tuple[Wordings, Wordings]] = {
     # Without the lessons that only make sense as an answer ("it means wet .") or name the thing
-    "lesson": ({k: [t for t in v if (k != "define" or "{w}" in t) and (k != "identify" or "{r}" not in t)] for k, v in LESSONS.items()},
+    "lesson": ({k: [t for t in v if (k != "define" or "{w}" in t) and (k != "identify" or "{r}" not in t)
+                    and (k != "tell" or "{n}" in t and "{q2}" not in t)] for k, v in LESSONS.items()},
                {k: v for k, v in REFERENCES.items() if k != "unlike"}),     # "the one that is not hot" is tested in language_test
     "dev": (held_out.DEV, held_out.DEV_REFERENCES),
     "second": (held_out.SECOND, held_out.SECOND_REFERENCES),
