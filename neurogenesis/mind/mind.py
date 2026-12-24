@@ -37,7 +37,7 @@ from neurogenesis.conversation.goals import LESSONS as WISH_LESSONS, GoalListene
 from neurogenesis.conversation.lessons import ADD, DEFINE, DEFINED, LITTLE, TELL, THING, Lesson, build_lessons
 from neurogenesis.conversation.sorting import Sorter
 from neurogenesis.mind.lessons import CALLS, COMPARE, HAPPEN, HOW, MAKE, TALK, WHY, WISH, build
-from neurogenesis.shared.experience import Diary, Episode, Moment, join
+from neurogenesis.shared.experience import N_FELT, Diary, Episode, Moment, join
 from neurogenesis.shared.words import Meanings
 from neurogenesis.transformer.episodes import ParsedPrompt, tokenize_text
 from neurogenesis.transformer.reasoning import MAX_PLAN, NEWS, _picture, _state_of, certainty, plans_for, play_with_things
@@ -450,9 +450,9 @@ class Mind(Conversation):
         if words[-1] == "?" or self.puzzle is not None or self.switch is None or not self.sensed:
             return None
         new = [w for before, w in zip(["", *words], words) if before not in ("a", "an", "the") and self._is_unexplained(w)]
-        sorts = self.listener.sorts_of(words)
-        if len(new) != 1 or not (POINTS & {*words, *sorts} or any(w in self.scene for w in words)):
-            return None              # nothing in it says which thing is meant, or several words are new
+        points = [i for i, (w, sort) in enumerate(zip(words, self.listener.sorts_of(words))) if w in self.scene or POINTS & {w, sort}]
+        if len(new) != 1 or not points or words.index(new[0]) < points[0]:
+            return None              # nothing says which thing is meant, several words are new, or it is a deed ("i zup the first one")
         thing = self.last if "it" in words else self._which([w for w in words if w not in new])
         if thing not in self.sensed:
             return None
@@ -471,7 +471,7 @@ class Mind(Conversation):
     def _is_unexplained(self, word: str) -> bool:
         """Whether it has at most a meaning for the word that it found out by itself."""
         ear = self.listener
-        return (word.isalnum() and word not in _ATTR_TO_IDX and word not in self._nouns and word not in ear.little and word not in self.switch.comparing
+        return (word.isalnum() and word not in _ATTR_TO_IDX and word not in self._nouns and word not in ear.little and word not in self.switch.comparing | self.switch.events
                 and word not in self.model.heard_words and not ear.familiar(word))
 
     def _felt_of(self, thing: str) -> np.ndarray:
@@ -598,9 +598,15 @@ class Mind(Conversation):
             self._wondering = None
 
     def _felt_as(self, quality: str) -> Optional[int]:
-        """The sensation that sets a quality most apart from its opposite, by its place among all of them."""
+        """
+        The sensation that sets a quality most apart from its opposite, by its place among all of them. It goes by
+        what the two words have come to mean, and only without that by what they bring to mind, which is blurry.
+        """
         if quality not in _ATTR_TO_IDX and self.meanings.has_own(quality):
             return self.meanings.about(quality)[0]
+        known, opposite = self.meanings, self._opposite(quality)
+        if opposite is not None and known.sure(quality) and known.sure(opposite):
+            return int(np.argmax(np.abs(known.links[quality] - known.links[opposite])[:N_FELT]))
         pair = self._sides(quality)
         if pair is None:
             return None

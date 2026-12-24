@@ -205,11 +205,18 @@ def test_picks_up_a_word_that_somebody_says_in_passing(mind):
 
 
 def test_a_name_is_no_quality(mind):
-    come_upon(mind, ("bread", "cotton"))
+    come_upon(mind, ("bread", "ice"))
     mind.say("the first one is a dax .")
+    mind.say("i fep the first one .")           # that is something to do
     mind.start_over()
     mind.say("the zup one is blick .")          # nothing is there
-    assert not {"dax", "blick", "zup"} & set(mind.meanings.links)
+    assert not {"dax", "fep", "blick", "zup"} & set(mind.meanings.links)
+
+
+def test_a_quality_goes_by_the_right_sense(mind):
+    places = {quality: mind._felt_as(quality) for quality in ("hot", "cold", "wet", "dry", "loud", "quiet")}
+    assert places["hot"] == places["cold"] and places["wet"] == places["dry"] and places["loud"] == places["quiet"]
+    assert len(set(places.values())) == 3
 
 
 def test_can_be_corrected_and_still_has_every_skill(mind):
@@ -221,6 +228,7 @@ def test_can_be_corrected_and_still_has_every_skill(mind):
     assert mind.calls == [HAPPEN] and talk.say("is it wet ?").text.startswith("yes")
     talk.say("how do i make it hard ?")
     assert mind.calls == [HOW]
+    talk.start_over()
     talk.say("i want to drink something cold .")
     assert mind.calls == [WISH]
     for sentence, story in (("i soak the pillow .", False), ("the girl opened the door .", True)):

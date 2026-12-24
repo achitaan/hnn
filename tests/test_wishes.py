@@ -60,7 +60,7 @@ def test_a_word_told_to_mean_not_is_understood_in_wishes(listener):
 
 
 def test_wordings_for_testing_are_not_lessons():
-    tests = {w for wordings in (held_out_goals.DEV, held_out_goals.FINAL, held_out_not.DEV, held_out_not.FINAL)
+    tests = {w for wordings in (held_out_goals.DEV, held_out_goals.FINAL, held_out_not.DEV, held_out_not.SECOND, held_out_not.FINAL)
              for templates in wordings.values() for w in templates}
     assert not tests & {w for templates in LESSONS.values() for w in templates}
 
