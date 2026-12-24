@@ -24,6 +24,7 @@ from neurogenesis.conversation.lessons import (
     SAME, TELL, THING, Lesson, build_lessons,
 )
 from neurogenesis.conversation.sorting import Sorter
+from neurogenesis.language.dictionary import Dictionary
 from neurogenesis.language.word_store import WordStore
 from neurogenesis.transformer.episodes import ACTION_MODES, ParsedPrompt, build_reasoning_datasets, tokenize_text
 from neurogenesis.transformer.spiking_transformer import (
@@ -45,6 +46,7 @@ PLAN: Dict[str, int] = {name: N_PLANS + i for i, name in enumerate(REPLIES)}
 LOST = "i do not understand ."
 _SENSED_BY = {"visual": "look_see", "tactile": "touch_feel", "taste": "taste_bite", "acoustic": "listen_hear"}
 _STOPS = frozenset(".?!;")
+_OPPOSITE = {q: ATTRIBUTE_WORDS[_OPP_MAP[i]] if i in _OPP_MAP else None for q, i in _ATTR_TO_IDX.items()}
 _CLASS = {THING: "<thing>", "quality": "<quality>", "act": "<act>", "place": "<place>", "relation": "<relation>"}
 NEW = "<new>"
 
@@ -247,9 +249,15 @@ class _Question:
 class Conversation:
     """Talk to a trained brain, one utterance at a time: `Conversation(model).say("is it hot ?")`."""
 
-    def __init__(self, model: SpikingCorticalTransformer, listener: Listener, words: Optional[WordStore] = None):
-        """`words`: real words it knows from their descriptions. With them it can work out some words by itself."""
-        self.model, self.listener, self.words = model, listener, words
+    def __init__(
+        self, model: SpikingCorticalTransformer, listener: Listener, words: Optional[WordStore] = None,
+        dictionary: Optional[Dictionary] = None,
+    ):
+        """
+        `words`: real words it knows from their descriptions. With them it can work out some words by itself.
+        `dictionary`: a book it opens at words that it cannot work out, before it asks.
+        """
+        self.model, self.listener, self.words, self.dictionary = model, listener, words, dictionary
         self.worked_out: Dict[str, str] = {}     # what it took such words to mean, until told otherwise
         self.start_over()
 
@@ -380,16 +388,20 @@ class Conversation:
 
     def _work_out(self, word: str) -> bool:
         """
-        Take a new word to mean the quality that comes to mind with it, if there is exactly one. The
-        brain says so, since a description can mislead; "scarlet means hot" would put it right.
+        Take a new word to mean the quality that comes to mind with it, if there is exactly one, else
+        the one that the dictionary gives. The brain says so, since a description can mislead;
+        "scarlet means hot" would put it right. Once looked up, the word is its own.
         """
-        if self.words is None or not (word.isascii() and word.isalpha()):
+        if not (word.isascii() and word.isalpha()):
             return False
-        qualities = [w for w in self.words.describe([word])[0] if w in _ATTR_TO_IDX]
-        if len(qualities) != 1:
+        qualities = [w for w in self.words.describe([word])[0] if w in _ATTR_TO_IDX] if self.words is not None else []
+        meaning = qualities[0] if len(qualities) == 1 else None
+        if meaning is None and self.dictionary is not None:
+            meaning = self.dictionary.quality(word, _OPPOSITE)
+        if meaning is None:
             return False
-        self.listener.told(word, qualities[0])
-        self.worked_out[word] = qualities[0]
+        self.listener.told(word, meaning)
+        self.worked_out[word] = meaning
         return True
 
     def _explains(self, words: Sequence[str], sorts: Sequence[Optional[str]]) -> bool:
@@ -521,7 +533,7 @@ class Conversation:
             self.words.save(path.with_suffix(".words.npz"))
 
     @classmethod
-    def load(cls, path: str | Path, use_cpp: bool = True) -> "Conversation":
+    def load(cls, path: str | Path, use_cpp: bool = True, dictionary: Optional[Dictionary] = None) -> "Conversation":
         path = Path(path)
         model = SpikingCorticalTransformer.load_checkpoint(path, use_cpp=use_cpp)
         data = np.load(path.with_suffix(".talk.npz"), allow_pickle=False)
@@ -531,7 +543,7 @@ class Conversation:
         ear.plays.restore(meta["plays"], data["plays"])
         ear.little = set(meta["little"])
         words = path.with_suffix(".words.npz")
-        talk = cls(model, ear, WordStore.load(words, use_cpp=use_cpp) if words.exists() else None)
+        talk = cls(model, ear, WordStore.load(words, use_cpp=use_cpp) if words.exists() else None, dictionary)
         talk.worked_out = meta.get("worked_out", {})
         return talk
 

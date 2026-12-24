@@ -12,6 +12,7 @@ from neurogenesis.conversation.benchmark import make_up
 from neurogenesis.conversation.conversation import Conversation, Listener, learn_to_converse
 from neurogenesis.conversation.lessons import LESSONS, REFERENCES
 from neurogenesis.conversation.sorting import Sorter
+from neurogenesis.language.dictionary import Dictionary
 from neurogenesis.language.word_store import WordStore
 from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
 from neurogenesis.world.big_world import BigWorld
@@ -196,3 +197,15 @@ def test_it_works_out_what_a_new_word_means_and_can_be_corrected(talk, tmp_path)
     assert again.say("scarlet means yellow .").text == "okay , scarlet means yellow ."
     again.say("i see a apple and a banana .")
     assert again.say("is the banana scarlet ?").text == "yes , the banana is yellow ."
+
+
+def test_it_looks_words_up_before_it_asks_and_then_knows_them(talk):
+    talk.dictionary = Dictionary()
+    talk.say("i see a apple and a ice .")
+    assert not talk.dictionary.opened                    # nothing to look up yet
+    assert talk.say("is the apple scarlet ?").text == "i think scarlet means red . yes , the apple is red ."
+    assert "scarlet" in talk.dictionary.opened
+    assert talk.say("is the ice frigid ?").text.startswith("i think frigid means cold . yes ,")
+    assert talk.say("is the ice expensive ?").text == "what does expensive mean ?"
+    talk.dictionary = None
+    assert talk.say("is the apple scarlet ?").text.startswith("yes ,")

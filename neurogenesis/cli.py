@@ -328,6 +328,10 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
     else:
         print(f"Spiking GPT checkpoint not found at {ckpt}. Run `python -m neurogenesis gpt-train --everything` first.", file=sys.stderr)
         return 1
+    if args.dictionary:
+        from neurogenesis.language.dictionary import Dictionary
+
+        talk.dictionary = Dictionary()
     if talk.words is None and args.words:
         from neurogenesis.language.word_store import taught_store
 
@@ -430,6 +434,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_words.set_defaults(func=cmd_words)
 
     p_talk = sub.add_parser("gpt-talk", help="Hold a conversation with a brain raised by gpt-train --everything")
+    p_talk.add_argument("--dictionary", action="store_true", help="Let it look up words it does not know instead of asking")
     p_talk.add_argument("--save", action="store_true", help="Keep the words and things it learned for next time")
     p_talk.add_argument("--memory", default="talks/latest.npz", help="Where they are kept")
     p_talk.add_argument("--words", type=int, default=10000, help="How many real words it knows from descriptions (0 for none)")
