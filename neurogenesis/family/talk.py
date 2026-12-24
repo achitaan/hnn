@@ -7,9 +7,10 @@ understood as the meaning that makes the sentence least surprising (`make_sense`
 said back in the brain's own words. When the person then says the same thing in other words, the
 brain takes that as a correction and practises until it says it that way:
 
-    > i broke a cup .             you breaked a cup .
-    > no , i broke a cup .        you broke a cup .
-    > what did i break ?          you broke a cup .
+    > some mice open some doors .          the mouses open some doors .
+    > no , some mice open some doors .     some mice open some doors .
+    > i am painting some knives .          you are painting some knifes .
+    > no , i am painting some knives .     you are painting some knives .
 
 Which sentences are about events, that a rephrased sentence is a correction, and how a question is
 matched with what it remembers are fixed rules. How things are said is learned.
