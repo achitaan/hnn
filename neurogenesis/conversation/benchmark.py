@@ -271,20 +271,22 @@ def make_up(seed: int, wordings: Wordings, references: Wordings, n_turns: int = 
     return turns
 
 
+_POINTING = {k: v for k, v in REFERENCES.items() if k != "unlike"}      # "the one that is not hot" is tested in language_test
 WORDINGS: Dict[str, Tuple[Wordings, Wordings]] = {
     # Without the lessons that only make sense as an answer ("it means wet .") or name the thing
     "lesson": ({k: [t for t in v if (k != "define" or "{w}" in t) and (k != "identify" or "{r}" not in t)
                     and (k != "tell" or "{n}" in t and "{q2}" not in t)] for k, v in LESSONS.items()},
-               {k: v for k, v in REFERENCES.items() if k != "unlike"}),     # "the one that is not hot" is tested in language_test
+               _POINTING),
     "dev": (held_out.DEV, held_out.DEV_REFERENCES),
     "second": (held_out.SECOND, held_out.SECOND_REFERENCES),
     "final": (held_out.FINAL, held_out.FINAL_REFERENCES),
     "nights": (held_out.NIGHTS, held_out.NIGHTS_REFERENCES),
     "fresh": (held_out.FRESH, held_out.FRESH_REFERENCES),
+    "talk": (held_out.TALK, _POINTING),
     # For `talk_days_benchmark`: what people say on those days, with the lessons' ways of pointing things out
-    "talk_said": ({k: v[::2] for k, v in held_out.TALK.items()}, REFERENCES),
-    "talk_rest": ({k: v[1::2] for k, v in held_out.TALK.items()}, REFERENCES),
-    "nights_said": (held_out.NIGHTS, REFERENCES),
+    "talk_said": ({k: v[::2] for k, v in held_out.TALK.items()}, _POINTING),
+    "talk_rest": ({k: v[1::2] for k, v in held_out.TALK.items()}, _POINTING),
+    "nights_said": (held_out.NIGHTS, _POINTING),
     "everyday": (held_out.EVERYDAY, held_out.EVERYDAY_REFERENCES),
 }
 
