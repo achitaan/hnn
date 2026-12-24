@@ -51,7 +51,11 @@ Every change **must** preserve these invariants:
   - `lessons.py` — sentences with what they want and the part each word plays. `held_out_wordings.py` — test wordings: DEV for tuning, FINAL only for reporting. Never copy either into the lessons.
   - `conversation.py` — `Listener` (learned: what is wanted, which word does what) and `Conversation` (fixed rules: what to do about it).
   - `benchmark.py` — ten-turn conversations in unheard wordings. Same seeds as `fair_benchmark`.
-- `neurogenesis/world/` — Synthetic multi-sensory concept stimuli.
+- `neurogenesis/photos/` — Learning words from real photos and their captions, a separate circuit (nothing else in the brain uses it yet):
+  - `eye.py` — `Eye`: small features learned by competition from the photos alone; computed directly. `FirstEye`: the old 96 receptors, for comparison.
+  - `words.py` — `PhotoWords`: a spiking neuron per word heard, learning locally from words missed and words wrongly expected.
+  - `benchmark.py` — naming and caption matching on held-out photos. Same seeds as `fair_benchmark`. `tell.py` — raise one brain and ask it about your own photo.
+- `neurogenesis/world/` — Synthetic multi-sensory concept stimuli. `photo_world.py` fetches real ones (MS COCO); the photos must never be committed.
 - `neurogenesis/training/` — Developmental & GPT training pipelines.
 - `neurogenesis/server/` & `web/` — FastAPI server and interactive Brain / Spiking GPT Studio UI.
 - `tests/` — Pytest suite (`test_engine.py`, `test_brain.py`, `test_transformer.py`, `test_api.py`, `test_stress_benchmark.py`, `test_relational_and_multiturn.py`, `test_told_descriptions.py`, `test_combined_brain.py`, `test_conversation.py`).
@@ -97,6 +101,8 @@ python3 -m neurogenesis.benchmarks.exploration_benchmark --world big   # or orig
 python3 -m neurogenesis.transformer.asking_benchmark
 python3 -m neurogenesis.benchmarks.sight_benchmark           # about 15 min on 4 cores
 python3 -m neurogenesis.conversation.benchmark               # raises brains first (3 min each, kept in /tmp), then about 1 min
+python3 -m neurogenesis.world.photo_world                    # fetch 25,000 photos (4 GB of traffic, 700 MB kept), about 5 min
+python3 -m neurogenesis.photos.benchmark                     # words from photos; about 45 min on 4 cores
 python3 -m neurogenesis.transformer.whole_brain_benchmark    # one brain, every skill; about 25 min on 4 cores
 ```
 

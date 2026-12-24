@@ -1,0 +1,119 @@
+"""Learning words from photos and captions. None of this needs the real photos."""
+
+import io
+
+import numpy as np
+import pytest
+
+from neurogenesis.photos.benchmark import measure
+from neurogenesis.photos.eye import PLACES, Eye, FirstEye
+from neurogenesis.photos.words import PhotoWords, common_words, said_about
+from neurogenesis.world.photo_world import SIDE, Photos, shrink, words_of
+
+COLOURS = {"red": (200, 40, 40), "green": (40, 180, 40), "blue": (40, 60, 210)}
+
+
+def coloured_photos(n: int, seed: int) -> Photos:
+    """A coloured block on grey, with captions that also hold words that say nothing about it."""
+    rng = np.random.default_rng(seed)
+    names = list(COLOURS)
+    kind = rng.integers(3, size=n)
+    pictures = np.full((n, SIDE, SIDE, 3), 120.0)
+    for i, k in enumerate(kind):
+        y, x = rng.integers(0, SIDE - 56, 2)
+        pictures[i, y:y + 56, x:x + 56] = COLOURS[names[k]]
+    pictures += rng.normal(0, 8, pictures.shape)
+    captions = [["a photo of a " + names[k] + (" thing" if rng.random() < 0.5 else " block")] for k in kind]
+    return Photos(pictures.clip(0, 255).astype(np.uint8), captions, np.eye(3, dtype=bool)[kind], tuple(names))
+
+
+@pytest.fixture(scope="module")
+def raised():
+    lessons = coloured_photos(300, 0)
+    eye = Eye(0, n_features=40)
+    eye.grow_up(lessons.pictures, n_patches=20_000)
+    words = PhotoWords(common_words(lessons.captions), eye.n_cells, eye.n_active, 0)
+    looks = eye.look(lessons.pictures)
+    words.learn(looks, said_about(lessons.captions, words))
+    words.settle(looks[:100])
+    return eye, words
+
+
+def test_words_of_a_caption():
+    assert words_of("A dog's red ball, on the GRASS.") == ["a", "dog", "red", "ball", "on", "the", "grass"]
+
+
+def test_every_photo_makes_the_same_number_of_cells_fire(raised):
+    eye, _ = raised
+    looks = eye.look(coloured_photos(20, 1).pictures)
+    assert looks.shape == (20, eye.n_active)
+    assert all(len(set(row)) == eye.n_active for row in looks)
+    assert (np.bincount(looks[0] // eye.n_features, minlength=2 * PLACES) == eye.n_firing).all()
+
+
+def test_learns_which_word_goes_with_what_in_new_photos(raised):
+    eye, words = raised
+    test = coloured_photos(60, 2)
+    fit = words.fits(eye.look(test.pictures))
+    colours = fit[:, [words.index[c] for c in COLOURS]]
+    assert (colours.argmax(1) == test.objects.argmax(1)).mean() >= 0.9
+    assert words.net.verify_dales_law()
+
+
+def test_rarely_said_words_need_more_evidence(raised):
+    _, words = raised
+    assert words.common[words.index["a"]] > words.common[words.index["red"]]
+
+
+def test_both_engines_fire_the_same_and_one_at_a_time():
+    rng = np.random.default_rng(0)
+    looks = np.array([np.sort(rng.choice(30, 6, replace=False)) for _ in range(12)], dtype=np.int32)
+    said = rng.random((12, 5)) < 0.4
+    fits, weights = [], []
+    for use_cpp in (True, False):
+        words = PhotoWords(list("abcde"), 30, 6, 0, use_cpp=use_cpp)
+        words.learn(looks, said)          # raises if two neurons ever fire together
+        words.settle(looks)
+        fits.append(words.fits(looks))
+        weights.append(words.net.syn_weight.copy())
+    np.testing.assert_allclose(weights[0], weights[1], atol=1e-6)
+    one_push = 2 * PhotoWords.SPAN / PhotoWords.STEPS   # a rounding error can make a neuron fire one push later
+    assert np.abs(fits[0] - fits[1]).max() <= 1.01 * one_push
+    assert not np.allclose(weights[0], 0.5)
+
+
+def test_saved_and_loaded_brain_answers_the_same(raised, tmp_path):
+    eye, words = raised
+    words.save(tmp_path / "brain.npz", eye)
+    again, eye_again = PhotoWords.load(tmp_path / "brain.npz")
+    pictures = coloured_photos(5, 3).pictures
+    assert np.array_equal(words.fits(eye.look(pictures)), again.fits(eye_again.look(pictures)))
+
+
+def test_scores_are_at_chance_without_knowledge_and_full_with_it(raised):
+    _, words = raised
+    rng = np.random.default_rng(0)
+    n, kinds = 400, tuple("kind" + c for c in "abcdefghijkl")
+    objects = np.eye(12, dtype=bool)[rng.integers(12, size=n)]
+    test = Photos(np.zeros((n, 1)), [[kinds[k]] for k in objects.argmax(1)], objects, kinds)
+    words = PhotoWords(kinds, 30, 6, 0)
+    nothing, _ = measure(np.zeros((n, 12)), words, test, 0)
+    assert abs(nothing["name_1_of_10"] - 0.1) < 0.04 and nothing["photo_has_it"] == 0.5
+    assert abs(nothing["caption_1_of_10"] - 0.1) < 0.05
+    everything, _ = measure(objects.astype(float), words, test, 0)
+    assert everything["name_1_of_10"] == 1.0 and everything["first_word"] == 1.0
+
+
+def test_first_eye_gives_one_cell_per_receptor():
+    pictures = coloured_photos(20, 4).pictures
+    eye = FirstEye()
+    eye.grow_up(pictures)
+    assert (eye.look(pictures) // eye.LEVELS == np.arange(96)).all()
+
+
+def test_shrinks_any_photo_file():
+    from PIL import Image
+    file = io.BytesIO()
+    Image.new("RGB", (200, 130), (10, 200, 30)).save(file, "PNG")
+    small = shrink(file.getvalue())
+    assert small.shape == (SIDE, SIDE, 3) and tuple(small[5, 5]) == (10, 200, 30)
