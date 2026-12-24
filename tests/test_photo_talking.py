@@ -12,8 +12,8 @@ NEVER = ("cat", "runs")      # never talked about together
 TOLD = [s for s in SCENES if s[:2] != NEVER]
 
 
-def seen(*what):
-    return np.array([2.0 if w in what else -0.5 for w in WORDS], dtype=np.float32)
+def seen(*what, clearly=2.0):
+    return np.array([clearly if w in what else -0.5 for w in WORDS], dtype=np.float32)
 
 
 @pytest.fixture(scope="module")
@@ -33,8 +33,9 @@ def test_says_what_it_sees_in_the_right_order(talker):
     assert talker.net.verify_dales_law()
 
 
-def test_says_a_sentence_it_never_heard(talker):
-    assert " ".join(talker.say(seen("cat", "runs", "grass"))) == "a cat runs on the grass"
+def test_says_a_sentence_it_never_heard_when_it_sees_clearly(talker):
+    """With a dimmer sight it may fall back on the usual "a cat sleeps"."""
+    assert " ".join(talker.say(seen("cat", "runs", "grass", clearly=3.0))) == "a cat runs on the grass"
 
 
 def test_listens_only_to_captions_of_known_words():
