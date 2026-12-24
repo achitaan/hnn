@@ -74,7 +74,7 @@ python -m neurogenesis gpt-think --prompt "I see a cactus next to a pillow. I to
 
 # Hold a conversation: it follows what is around, answers yes and no, and asks about words it does not know
 python -m neurogenesis gpt-talk
-# The first time it also listens to real speech to children, to find out how words are used (2 more minutes; --no-listen skips it)
+# The first time it also listens to real speech to children in the background, to find out how words are used (29 MB, 2.5 minutes; --no-listen skips it)
 
 # Teach a fresh word store 5,000 real words, then look some up
 python -m neurogenesis words lemon elefant "yellow citrus fruit"

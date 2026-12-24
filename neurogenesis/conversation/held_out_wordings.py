@@ -361,3 +361,63 @@ TALK: Wordings = {
         "a real {w} is {q} and {q2} .", "i dreamed of a {w} , {q} and {q2} .", "you will like a {w} , it is {q} and {q2} .", "a {w} was {q} and {q2} .",
     ),
 }
+
+# Like FRESH full of everyday words that no lesson has. Written after the kinds of words were finished
+# and their stand-ins given up where they lead nowhere, which was found with FRESH. Only for reporting.
+EVERYDAY: Wordings = {
+    "scene": (
+        "auntie keeps a {a}", "behind the door stands a {a}", "somebody left a {a} outside", "the baby holds a {a}",
+        "this morning i bumped into a {a}", "on your chair sits a {a}",
+    ),
+    "describe": (
+        "honey , please {v} {r} once more .", "nobody told me how {r} {s}s .", "quick , {v} {r} !", "shall we {v} {r} ?",
+        "the baby tries to {v} {r} .", "how exactly does {r} {s} ?", "after your nap you can {v} {r} .", "auntie asked how {r} {s}s .",
+        "come here and {v} {r} .", "were you hoping to {v} {r} ?", "just {v} {r} for a minute .", "describe how {r} {s}s .",
+    ),
+    "safe": (
+        "should the baby have {r} , is it safe ?", "auntie thinks {r} is safe , does she have a point ?", "is {r} still safe ?",
+        "promise me {r} is safe .", "do you believe {r} is safe ?",
+    ),
+    "confirm": (
+        "honey , is {r} {q} ?", "is {r} still {q} ?", "auntie thinks {r} is {q} , does she have a point ?", "do you believe {r} is {q} ?",
+        "is {r} always {q} ?", "was {r} {q} before ?", "is {r} even {q} ?", "gosh , is {r} that {q} ?", "{r} is quite {q} , no ?",
+        "is {r} a bit {q} ?", "does the baby find {r} {q} ?",
+    ),
+    "identify": (
+        "fetch the {q} one .", "point to the {q} one .", "where is the {q} one hiding ?", "the baby wants the {q} one .",
+        "please find something {q} .", "which thing is {q} ?", "honey , where is the {q} one ?", "pick up whatever is {q} .",
+        "auntie lost the {q} one , which was it ?", "is there anything {q} here ?", "only one of these is {q} , find it .",
+    ),
+    "same": (
+        "honey , and {r} ?", "next , {r} .", "well , {r} ?", "not that , {r} .", "try {r} instead .", "the baby means {r} .",
+        "once more , with {r} .", "and now for {r} .", "actually , {r} please .",
+    ),
+    "add": (
+        "auntie sent us a {n} .", "gosh , a {n} !", "the baby found a {n} .", "uncle drops off a {n} .", "a {n} fell from the shelf .",
+        "surprise , a {n} !", "we got a {n} from the store .", "somebody parked a {n} here .",
+    ),
+    "remove": (
+        "auntie packed up the {n} .", "the baby ate the {n} .", "uncle sold the {n} .", "the {n} rolled under the couch .",
+        "we lost the {n} .", "the {n} went home .", "somebody stole the {n} .", "no more {n} now .", "we gave the {n} back .",
+    ),
+    "tell": (
+        "gosh , the {n} is {q} .", "auntie made the {n} {q} .", "the {n} is all {q} now .", "after lunch the {n} was {q} .",
+        "somehow the {n} became {q} .", "honey , the {n} is {q} again .", "the {n} is awfully {q} .", "since yesterday the {n} is {q} .",
+    ),
+    "define": (
+        "auntie says {w} instead of {m} .", "{w} , honey , is the same as {m} .", "babies say {w} , they mean {m} .",
+        "{w} just means {m} .", "if something is {w} it is {m} .", "remember , {w} means {m} .",
+    ),
+    "new_thing": (
+        "auntie bought a {w} , it is {q} and {q2} .", "gosh , a {w} is {q} and {q2} .", "uncle has a {w} that feels {q} and {q2} .",
+        "every {w} is both {q} and {q2} .", "the baby has a {w} , {q} and {q2} .",
+    ),
+}
+EVERYDAY_REFERENCES: Wordings = {
+    "quality": ("the {q} thing", "that {q} one", "auntie 's {q} one"),
+    "name": ("your {n}", "auntie 's {n}", "this little {n}"),
+    "place": ("the {p} thing", "the {p} one there"),
+    "beside": ("the one right by the {n}", "the thing next to the {n}"),
+    "it": ("it",),
+    "other": ("the other thing", "the other one over there"),
+}

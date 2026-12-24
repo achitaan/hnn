@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import os
 import re
+import shutil
 import urllib.request
 from pathlib import Path
 from typing import List, Tuple
@@ -27,6 +28,7 @@ _SOURCES = {
        for split in ("train", "dev", "test")},
 }
 _VERSIONS = {"AO": "050688b914afd998d44e5101dbecf9e2d0ff7acc", "UD": "e37d8fafcf99dbb58e49316977790c820b6b50e0"}
+PATIENCE = 30.0     # seconds without any answer after which a download is given up
 
 Tagged = List[Tuple[str, str]]     # words with their kinds
 _SHORT = re.compile(r"^(.+?)(n't|'s|'re|'ll|'ve|'d|'m)$")
@@ -39,8 +41,15 @@ def _file(name: str) -> Path:
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
         partial = path.with_name(f"{name}.{os.getpid()}")
-        urllib.request.urlretrieve(_SOURCES[name].format(**_VERSIONS), partial)
-        partial.replace(path)
+        try:
+            with urllib.request.urlopen(_SOURCES[name].format(**_VERSIONS), timeout=PATIENCE) as source, partial.open("wb") as target:
+                shutil.copyfileobj(source, target)
+                size = source.headers.get("Content-Length")
+            if size is not None and partial.stat().st_size != int(size):
+                raise OSError(f"{name} arrived only in part")
+            partial.replace(path)
+        finally:
+            partial.unlink(missing_ok=True)
     return path
 
 

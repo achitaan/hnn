@@ -1,9 +1,13 @@
 """Tests for finding kinds of words by listening to how they are used."""
 
+import os
+import subprocess
+import sys
+
 import numpy as np
 import pytest
 
-from neurogenesis.conversation.conversation import NEW, Listener
+from neurogenesis.conversation.conversation import LOST, NEW, Conversation, Listener
 from neurogenesis.language.childes import split_word
 from neurogenesis.language.word_kinds import WordKinds
 from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
@@ -89,3 +93,27 @@ def test_a_word_no_lesson_had_is_heard_as_the_one_used_most_alike(brain):
 def test_short_forms_are_heard_as_two_words():
     assert split_word("don't") == ("do", "n't") and split_word("it's") == ("it", "'s") and split_word("gonna") == ("gon", "na")
     assert split_word("'s") == ("'s",) and split_word("dog") == ("dog",)
+
+
+def test_a_stand_in_that_leads_nowhere_is_given_up(brain):
+    talk = Conversation(SpikingCorticalTransformer.load_checkpoint("checkpoints/gpt_latest.npz"), None)
+    talk.listener = Listener(talk.model, word_kinds=brain)
+    talk.listener.little = {"act1"}
+    tried = []
+
+    def react(words):
+        tried.append(talk.listener.heard_as("act2"))
+        return (LOST if tried[-1] == "act1" else "what does act2 mean ?"), "identify"
+
+    talk._react = react
+    assert talk._respond(["act2"]) == ("what does act2 mean ?", "identify") and tried == ["act1", "act2"]
+    assert talk.listener.heard_as("act2") == "act1"     # but next time it may be of use
+
+
+def test_talking_goes_on_when_real_speech_cannot_be_fetched(tmp_path):
+    texts, nowhere = tmp_path / "texts", "http://127.0.0.1:9"
+    env = {**os.environ, "NEUROGENESIS_TEXTS": str(texts), "HTTPS_PROXY": nowhere, "https_proxy": nowhere}
+    code = ("from neurogenesis.language.listening import Listening\nl = Listening()\nassert l.still() or not l.done\n"
+            "l._process.wait()\nassert l.heard() == (None, None) and l.done and l.failed\n")
+    subprocess.run([sys.executable, "-c", code], env=env, check=True, timeout=60)
+    assert not list(texts.iterdir())      # nothing half done is left behind
