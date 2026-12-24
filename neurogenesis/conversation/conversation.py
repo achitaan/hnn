@@ -281,6 +281,10 @@ class Conversation:
         lacking = {CONFIRM: quality is None, DESCRIBE: act is None}.get(kind, False)
         if kind in (SAME, IDENTIFY) and things:   # "is the apple blicky ?" can pass for either
             lacking = any(parts[words.index(w)] != THING for w in unknown)
+            if kind == IDENTIFY and not lacking and PICKS not in parts:
+                # Nobody asks which one the apple is, so the word it did not know must matter
+                unknown = [w for w, s in zip(words, sorts) if s == NEW][-1:]
+                lacking = bool(unknown)
         if unknown and (lacking or not self._points(words, parts)):
             wanted = {CONFIRM: SAID, DESCRIBE: ACT}.get(kind, PICKS) if lacking else PICKS
             return self._ask(next((w for w in unknown if parts[words.index(w)] == wanted), unknown[0]), words), kind
