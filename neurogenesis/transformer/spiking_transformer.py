@@ -1531,7 +1531,8 @@ class SpikingCorticalTransformer:
         seen = [m for m in lived if m.get("image") is not None]
         if not br.eye_to_words or slot is None or not br.times_pictured[slot] or not seen:
             return [lived[-1]]
-        alike = br.match_pictures([m["image"] for m in seen])[:, slot]
+        looks = [m["image"] for m in seen]
+        alike = (br.likeness(looks) if br.eye_is_tuned else br.match_pictures(looks))[:, slot]
         return [seen[i] for i in np.argsort(-alike, kind="stable")]
 
     def _profile(self, trace: BrainPerception, explicit_attrs: Sequence[str] = ()) -> np.ndarray:

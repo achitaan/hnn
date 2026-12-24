@@ -13,12 +13,12 @@
   "summary": {
     "noticing_clear_sight": {
       "new_noticed": {
-        "mean": 0.7826704545454546,
-        "std": 0.12544310667136568
+        "mean": 0.7997159090909091,
+        "std": 0.11998427443018185
       },
       "known_mistaken_for_new": {
-        "mean": 0.00390625,
-        "std": 0.005042947065374241
+        "mean": 0.005208333333333333,
+        "std": 0.005208333333333333
       }
     },
     "noticing_clear_touch_and_taste": {
@@ -43,12 +43,12 @@
     },
     "noticing_noisy_sight": {
       "new_noticed": {
-        "mean": 0.7982954545454546,
-        "std": 0.12625276160959645
+        "mean": 0.8053977272727273,
+        "std": 0.12152152597719652
       },
       "known_mistaken_for_new": {
-        "mean": 0.00390625,
-        "std": 0.005042947065374241
+        "mean": 0.018229166666666664,
+        "std": 0.006889977372564038
       }
     },
     "noticing_noisy_touch_and_taste": {
@@ -67,18 +67,18 @@
         "std": 0.009422229518055105
       },
       "known_mistaken_for_new": {
-        "mean": 0.013020833333333332,
-        "std": 0.008637043724883855
+        "mean": 0.015625,
+        "std": 0.009021097956087904
       }
     },
     "noticing_very_noisy_sight": {
       "new_noticed": {
-        "mean": 0.7215909090909092,
-        "std": 0.10675167175031781
+        "mean": 0.7713068181818181,
+        "std": 0.10831839104145667
       },
       "known_mistaken_for_new": {
-        "mean": 0.10807291666666666,
-        "std": 0.015570652009246613
+        "mean": 0.27994791666666663,
+        "std": 0.04925593833171285
       }
     },
     "noticing_very_noisy_touch_and_taste": {
@@ -93,12 +93,12 @@
     },
     "noticing_very_noisy_all_senses": {
       "new_noticed": {
-        "mean": 0.9488636363636364,
-        "std": 0.020486086792409063
+        "mean": 0.9588068181818181,
+        "std": 0.017911250302441045
       },
       "known_mistaken_for_new": {
-        "mean": 0.03645833333333333,
-        "std": 0.023292374765622806
+        "mean": 0.07552083333333334,
+        "std": 0.02888160548544119
       }
     },
     "before": {
@@ -115,26 +115,26 @@
         "std": 0.0
       },
       "old_sight_memory": {
-        "mean": 0.9913194444444444,
-        "std": 0.018291065543147123
+        "mean": 0.9947916666666667,
+        "std": 0.006723929420498964
       }
     },
     "curious_3x": {
       "new_sight": {
-        "mean": 0.928030303030303,
-        "std": 0.05855918497628904
+        "mean": 0.9375,
+        "std": 0.05691280000498757
       },
       "new_touch_and_taste": {
-        "mean": 0.6477272727272727,
-        "std": 0.18350699263317158
+        "mean": 0.5833333333333333,
+        "std": 0.1748999451608363
       },
       "new_all_senses": {
         "mean": 0.9280303030303031,
-        "std": 0.0713691048538514
+        "std": 0.06932956521864822
       },
       "old_sight": {
-        "mean": 0.9930555555555556,
-        "std": 0.012028130608117209
+        "mean": 0.9947916666666667,
+        "std": 0.009666257574357675
       },
       "old_touch_and_taste": {
         "mean": 1.0,
@@ -145,30 +145,30 @@
         "std": 0.0
       },
       "new_sight_memory": {
-        "mean": 0.8863636363636365,
-        "std": 0.06984503376737036
+        "mean": 0.9223484848484849,
+        "std": 0.06174939540492843
       },
       "old_sight_memory": {
-        "mean": 0.9913194444444444,
-        "std": 0.018291065543147123
+        "mean": 0.9930555555555556,
+        "std": 0.00982092751647982
       },
       "time_on_new": {
-        "mean": 0.803030303030303,
-        "std": 0.062471297357843326
+        "mean": 0.7651515151515151,
+        "std": 0.0840192159576471
       }
     },
     "curious_6x": {
       "new_sight": {
-        "mean": 0.9356060606060606,
-        "std": 0.0618944493877583
+        "mean": 0.9488636363636365,
+        "std": 0.04541507124349167
       },
       "new_touch_and_taste": {
-        "mean": 0.8219696969696969,
-        "std": 0.08891435298716291
+        "mean": 0.8390151515151515,
+        "std": 0.0812188698575438
       },
       "new_all_senses": {
-        "mean": 0.9848484848484849,
-        "std": 0.034716482537544245
+        "mean": 0.9886363636363636,
+        "std": 0.030065355807552176
       },
       "old_sight": {
         "mean": 0.9965277777777778,
@@ -183,30 +183,30 @@
         "std": 0.0
       },
       "new_sight_memory": {
-        "mean": 0.928030303030303,
-        "std": 0.07335195731453442
+        "mean": 0.9375,
+        "std": 0.0588951204752508
       },
       "old_sight_memory": {
-        "mean": 0.9947916666666667,
-        "std": 0.009666257574357675
+        "mean": 0.9930555555555556,
+        "std": 0.00982092751647982
       },
       "time_on_new": {
-        "mean": 0.6761363636363636,
-        "std": 0.06514160424969635
+        "mean": 0.6306818181818181,
+        "std": 0.08365554100514308
       }
     },
     "curious_12x": {
       "new_sight": {
-        "mean": 0.9526515151515151,
-        "std": 0.04445717649358146
+        "mean": 0.9583333333333333,
+        "std": 0.04200960797882357
       },
       "new_touch_and_taste": {
-        "mean": 0.956439393939394,
-        "std": 0.04314691571929743
+        "mean": 0.9715909090909092,
+        "std": 0.05986166905029964
       },
       "new_all_senses": {
-        "mean": 0.9867424242424243,
-        "std": 0.02976559402557143
+        "mean": 1.0,
+        "std": 0.0
       },
       "old_sight": {
         "mean": 0.9965277777777778,
@@ -221,16 +221,16 @@
         "std": 0.0
       },
       "new_sight_memory": {
-        "mean": 0.9545454545454546,
-        "std": 0.04731059089695757
+        "mean": 0.9715909090909092,
+        "std": 0.029765594025571426
       },
       "old_sight_memory": {
         "mean": 0.9930555555555556,
-        "std": 0.013888888888888874
+        "std": 0.00694444444444442
       },
       "time_on_new": {
-        "mean": 0.5757575757575757,
-        "std": 0.06201024827176097
+        "mean": 0.5558712121212122,
+        "std": 0.07678633873213474
       }
     },
     "random_3x": {
@@ -259,12 +259,12 @@
         "std": 0.0
       },
       "new_sight_memory": {
-        "mean": 0.509469696969697,
-        "std": 0.1329405155336016
+        "mean": 0.5643939393939394,
+        "std": 0.1346163306357338
       },
       "old_sight_memory": {
-        "mean": 0.9982638888888888,
-        "std": 0.004593318248376009
+        "mean": 0.9965277777777778,
+        "std": 0.006014065304058581
       },
       "time_on_new": {
         "mean": 0.33712121212121215,
@@ -297,12 +297,12 @@
         "std": 0.0
       },
       "new_sight_memory": {
-        "mean": 0.7973484848484849,
-        "std": 0.1089797150061803
+        "mean": 0.8295454545454546,
+        "std": 0.09332337117238576
       },
       "old_sight_memory": {
-        "mean": 0.9965277777777778,
-        "std": 0.009186636496752054
+        "mean": 0.9947916666666667,
+        "std": 0.009666257574357675
       },
       "time_on_new": {
         "mean": 0.34090909090909094,
@@ -335,12 +335,12 @@
         "std": 0.0
       },
       "new_sight_memory": {
-        "mean": 0.9128787878787878,
-        "std": 0.06932956521864822
+        "mean": 0.9356060606060606,
+        "std": 0.057570773308979806
       },
       "old_sight_memory": {
-        "mean": 0.9965277777777778,
-        "std": 0.009186636496752054
+        "mean": 0.9930555555555556,
+        "std": 0.012028130608117209
       },
       "time_on_new": {
         "mean": 0.31912878787878785,
@@ -373,12 +373,12 @@
         "std": 0.0
       },
       "new_sight_memory": {
-        "mean": 0.740530303030303,
-        "std": 0.07888888484719139
+        "mean": 0.8181818181818181,
+        "std": 0.06516913081092898
       },
       "old_sight_memory": {
-        "mean": 0.9913194444444444,
-        "std": 0.018291065543147123
+        "mean": 0.9930555555555556,
+        "std": 0.00982092751647982
       },
       "time_on_new": {
         "mean": 0.3143939393939394,
@@ -411,12 +411,12 @@
         "std": 0.0
       },
       "new_sight_memory": {
-        "mean": 0.884469696969697,
-        "std": 0.05865099457273495
+        "mean": 0.9090909090909092,
+        "std": 0.053568695544435406
       },
       "old_sight_memory": {
         "mean": 0.9913194444444444,
-        "std": 0.018291065543147123
+        "std": 0.00966625757435767
       },
       "time_on_new": {
         "mean": 0.3143939393939394,
@@ -449,12 +449,12 @@
         "std": 0.0
       },
       "new_sight_memory": {
-        "mean": 0.9393939393939394,
-        "std": 0.051381287750949
+        "mean": 0.9526515151515151,
+        "std": 0.04110328487539907
       },
       "old_sight_memory": {
-        "mean": 0.9913194444444444,
-        "std": 0.018291065543147123
+        "mean": 0.9930555555555556,
+        "std": 0.013888888888888874
       },
       "time_on_new": {
         "mean": 0.3172348484848485,
@@ -487,12 +487,12 @@
         "std": 0.0
       },
       "new_sight_memory": {
-        "mean": 0.25757575757575757,
-        "std": 0.0787295821622217
+        "mean": 0.26136363636363635,
+        "std": 0.08008475193888627
       },
       "old_sight_memory": {
-        "mean": 0.9947916666666667,
-        "std": 0.009666257574357675
+        "mean": 0.9930555555555556,
+        "std": 0.00982092751647982
       },
       "time_on_new": {
         "mean": 0.3295454545454546,
@@ -526,11 +526,11 @@
       },
       "new_sight_memory": {
         "mean": 0.5113636363636364,
-        "std": 0.13504199598466582
+        "std": 0.13525432629816003
       },
       "old_sight_memory": {
         "mean": 0.9930555555555556,
-        "std": 0.01837327299350411
+        "std": 0.012028130608117209
       },
       "time_on_new": {
         "mean": 0.3522727272727273,
@@ -563,12 +563,12 @@
         "std": 0.0
       },
       "new_sight_memory": {
-        "mean": 0.8920454545454546,
-        "std": 0.06878416589899575
+        "mean": 0.8958333333333334,
+        "std": 0.07362042320294247
       },
       "old_sight_memory": {
         "mean": 0.9930555555555556,
-        "std": 0.01837327299350411
+        "std": 0.012028130608117209
       },
       "time_on_new": {
         "mean": 0.3143939393939394,
@@ -601,12 +601,12 @@
         "std": 0.0
       },
       "new_sight_memory": {
-        "mean": 0.8162878787878788,
-        "std": 0.0666655905560532
+        "mean": 0.8484848484848484,
+        "std": 0.05248638810814782
       },
       "old_sight_memory": {
-        "mean": 0.9913194444444444,
-        "std": 0.018291065543147123
+        "mean": 0.9930555555555556,
+        "std": 0.00982092751647982
       },
       "time_on_new": {
         "mean": 1.0,
@@ -640,11 +640,11 @@
       },
       "new_sight_memory": {
         "mean": 0.9640151515151516,
-        "std": 0.03706512460375176
+        "std": 0.029279592488144532
       },
       "old_sight_memory": {
         "mean": 0.9913194444444444,
-        "std": 0.018291065543147123
+        "std": 0.011902178125696258
       },
       "time_on_new": {
         "mean": 1.0,
@@ -678,11 +678,11 @@
       },
       "new_sight_memory": {
         "mean": 0.9829545454545454,
-        "std": 0.022005587194360302
+        "std": 0.02066043961105247
       },
       "old_sight_memory": {
-        "mean": 0.9913194444444444,
-        "std": 0.018291065543147123
+        "mean": 0.9947916666666667,
+        "std": 0.006723929420498964
       },
       "time_on_new": {
         "mean": 1.0,
@@ -694,7 +694,7 @@
     {
       "seed": 1001,
       "noticing_clear_sight": {
-        "new_noticed": 0.75,
+        "new_noticed": 0.7727272727272727,
         "known_mistaken_for_new": 0.0
       },
       "noticing_clear_touch_and_taste": {
@@ -707,7 +707,7 @@
       },
       "noticing_noisy_sight": {
         "new_noticed": 0.7159090909090909,
-        "known_mistaken_for_new": 0.0
+        "known_mistaken_for_new": 0.020833333333333332
       },
       "noticing_noisy_touch_and_taste": {
         "new_noticed": 0.9318181818181818,
@@ -718,16 +718,16 @@
         "known_mistaken_for_new": 0.010416666666666666
       },
       "noticing_very_noisy_sight": {
-        "new_noticed": 0.7045454545454546,
-        "known_mistaken_for_new": 0.125
+        "new_noticed": 0.7272727272727273,
+        "known_mistaken_for_new": 0.3020833333333333
       },
       "noticing_very_noisy_touch_and_taste": {
         "new_noticed": 0.7045454545454546,
         "known_mistaken_for_new": 0.10416666666666667
       },
       "noticing_very_noisy_all_senses": {
-        "new_noticed": 0.9204545454545454,
-        "known_mistaken_for_new": 0.03125
+        "new_noticed": 0.9431818181818182,
+        "known_mistaken_for_new": 0.0625
       },
       "before": {
         "old_sight": 1.0,
@@ -736,26 +736,26 @@
         "old_sight_memory": 0.9861111111111112
       },
       "curious_3x": {
-        "new_sight": 0.8787878787878788,
+        "new_sight": 0.8939393939393939,
         "new_touch_and_taste": 0.6363636363636364,
-        "new_all_senses": 0.9242424242424242,
-        "old_sight": 0.9722222222222222,
+        "new_all_senses": 0.9090909090909091,
+        "old_sight": 0.9861111111111112,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.8787878787878788,
+        "new_sight_memory": 0.8636363636363636,
         "old_sight_memory": 0.9861111111111112,
         "time_on_new": 0.7878787878787878
       },
       "curious_6x": {
-        "new_sight": 0.8939393939393939,
-        "new_touch_and_taste": 0.8181818181818182,
+        "new_sight": 0.9242424242424242,
+        "new_touch_and_taste": 0.9090909090909091,
         "new_all_senses": 1.0,
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.8939393939393939,
+        "new_sight_memory": 0.8636363636363636,
         "old_sight_memory": 0.9861111111111112,
-        "time_on_new": 0.7424242424242424
+        "time_on_new": 0.7575757575757576
       },
       "curious_12x": {
         "new_sight": 0.9242424242424242,
@@ -766,7 +766,7 @@
         "old_all_senses": 1.0,
         "new_sight_memory": 0.9090909090909091,
         "old_sight_memory": 0.9861111111111112,
-        "time_on_new": 0.6363636363636364
+        "time_on_new": 0.6893939393939394
       },
       "random_3x": {
         "new_sight": 0.42424242424242425,
@@ -775,7 +775,7 @@
         "old_sight": 0.9722222222222222,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.4090909090909091,
+        "new_sight_memory": 0.4393939393939394,
         "old_sight_memory": 1.0,
         "time_on_new": 0.2727272727272727
       },
@@ -786,7 +786,7 @@
         "old_sight": 0.9583333333333334,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.7272727272727273,
+        "new_sight_memory": 0.7575757575757576,
         "old_sight_memory": 1.0,
         "time_on_new": 0.2878787878787879
       },
@@ -797,7 +797,7 @@
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.8484848484848485,
+        "new_sight_memory": 0.9090909090909091,
         "old_sight_memory": 1.0,
         "time_on_new": 0.2878787878787879
       },
@@ -808,7 +808,7 @@
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.6363636363636364,
+        "new_sight_memory": 0.7121212121212122,
         "old_sight_memory": 0.9861111111111112,
         "time_on_new": 0.30303030303030304
       },
@@ -819,7 +819,7 @@
         "old_sight": 0.9861111111111112,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.803030303030303,
+        "new_sight_memory": 0.8181818181818182,
         "old_sight_memory": 0.9861111111111112,
         "time_on_new": 0.3181818181818182
       },
@@ -830,7 +830,7 @@
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.8636363636363636,
+        "new_sight_memory": 0.8787878787878788,
         "old_sight_memory": 0.9861111111111112,
         "time_on_new": 0.3181818181818182
       },
@@ -841,7 +841,7 @@
         "old_sight": 0.9722222222222222,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.21212121212121213,
+        "new_sight_memory": 0.22727272727272727,
         "old_sight_memory": 0.9861111111111112,
         "time_on_new": 0.2727272727272727
       },
@@ -852,7 +852,7 @@
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.4090909090909091,
+        "new_sight_memory": 0.3939393939393939,
         "old_sight_memory": 1.0,
         "time_on_new": 0.30303030303030304
       },
@@ -863,7 +863,7 @@
         "old_sight": 0.9861111111111112,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.803030303030303,
+        "new_sight_memory": 0.7727272727272727,
         "old_sight_memory": 1.0,
         "time_on_new": 0.30303030303030304
       },
@@ -874,7 +874,7 @@
         "old_sight": 0.9722222222222222,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.8636363636363636,
+        "new_sight_memory": 0.8787878787878788,
         "old_sight_memory": 0.9861111111111112,
         "time_on_new": 1.0
       },
@@ -885,7 +885,7 @@
         "old_sight": 0.9861111111111112,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.9545454545454546,
+        "new_sight_memory": 0.9242424242424242,
         "old_sight_memory": 0.9861111111111112,
         "time_on_new": 1.0
       },
@@ -896,7 +896,7 @@
         "old_sight": 0.9861111111111112,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.9848484848484849,
+        "new_sight_memory": 0.9696969696969697,
         "old_sight_memory": 0.9861111111111112,
         "time_on_new": 1.0
       }
@@ -904,7 +904,7 @@
     {
       "seed": 1002,
       "noticing_clear_sight": {
-        "new_noticed": 0.5227272727272727,
+        "new_noticed": 0.5340909090909091,
         "known_mistaken_for_new": 0.0
       },
       "noticing_clear_touch_and_taste": {
@@ -916,8 +916,8 @@
         "known_mistaken_for_new": 0.0
       },
       "noticing_noisy_sight": {
-        "new_noticed": 0.5227272727272727,
-        "known_mistaken_for_new": 0.010416666666666666
+        "new_noticed": 0.5340909090909091,
+        "known_mistaken_for_new": 0.020833333333333332
       },
       "noticing_noisy_touch_and_taste": {
         "new_noticed": 0.9772727272727273,
@@ -928,16 +928,16 @@
         "known_mistaken_for_new": 0.010416666666666666
       },
       "noticing_very_noisy_sight": {
-        "new_noticed": 0.4772727272727273,
-        "known_mistaken_for_new": 0.08333333333333333
+        "new_noticed": 0.5227272727272727,
+        "known_mistaken_for_new": 0.3020833333333333
       },
       "noticing_very_noisy_touch_and_taste": {
         "new_noticed": 0.7272727272727273,
         "known_mistaken_for_new": 0.07291666666666667
       },
       "noticing_very_noisy_all_senses": {
-        "new_noticed": 0.9659090909090909,
-        "known_mistaken_for_new": 0.03125
+        "new_noticed": 0.9772727272727273,
+        "known_mistaken_for_new": 0.10416666666666667
       },
       "before": {
         "old_sight": 1.0,
@@ -947,36 +947,36 @@
       },
       "curious_3x": {
         "new_sight": 0.8636363636363636,
-        "new_touch_and_taste": 0.45454545454545453,
-        "new_all_senses": 0.8181818181818182,
+        "new_touch_and_taste": 0.5454545454545454,
+        "new_all_senses": 0.9393939393939394,
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.7575757575757576,
+        "new_sight_memory": 0.8333333333333334,
         "old_sight_memory": 1.0,
-        "time_on_new": 0.7575757575757576
+        "time_on_new": 0.7878787878787878
       },
       "curious_6x": {
-        "new_sight": 0.8484848484848485,
-        "new_touch_and_taste": 0.9090909090909091,
+        "new_sight": 0.8787878787878788,
+        "new_touch_and_taste": 0.7272727272727273,
         "new_all_senses": 1.0,
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.803030303030303,
+        "new_sight_memory": 0.8333333333333334,
         "old_sight_memory": 1.0,
-        "time_on_new": 0.6363636363636364
+        "time_on_new": 0.6060606060606061
       },
       "curious_12x": {
         "new_sight": 0.9090909090909091,
-        "new_touch_and_taste": 1.0,
+        "new_touch_and_taste": 0.8181818181818182,
         "new_all_senses": 1.0,
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.8939393939393939,
+        "new_sight_memory": 0.9545454545454546,
         "old_sight_memory": 1.0,
-        "time_on_new": 0.5454545454545454
+        "time_on_new": 0.5075757575757576
       },
       "random_3x": {
         "new_sight": 0.5454545454545454,
@@ -985,7 +985,7 @@
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.5,
+        "new_sight_memory": 0.5757575757575758,
         "old_sight_memory": 1.0,
         "time_on_new": 0.42424242424242425
       },
@@ -996,7 +996,7 @@
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.6060606060606061,
+        "new_sight_memory": 0.6666666666666666,
         "old_sight_memory": 1.0,
         "time_on_new": 0.3333333333333333
       },
@@ -1007,7 +1007,7 @@
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.7727272727272727,
+        "new_sight_memory": 0.803030303030303,
         "old_sight_memory": 1.0,
         "time_on_new": 0.26515151515151514
       },
@@ -1018,7 +1018,7 @@
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.6060606060606061,
+        "new_sight_memory": 0.7121212121212122,
         "old_sight_memory": 1.0,
         "time_on_new": 0.30303030303030304
       },
@@ -1029,7 +1029,7 @@
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.7727272727272727,
+        "new_sight_memory": 0.8333333333333334,
         "old_sight_memory": 1.0,
         "time_on_new": 0.3181818181818182
       },
@@ -1040,7 +1040,7 @@
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.8787878787878788,
+        "new_sight_memory": 0.8939393939393939,
         "old_sight_memory": 1.0,
         "time_on_new": 0.32575757575757575
       },
@@ -1062,7 +1062,7 @@
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.5606060606060606,
+        "new_sight_memory": 0.6060606060606061,
         "old_sight_memory": 1.0,
         "time_on_new": 0.3939393939393939
       },
@@ -1073,7 +1073,7 @@
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.8484848484848485,
+        "new_sight_memory": 0.8636363636363636,
         "old_sight_memory": 1.0,
         "time_on_new": 0.30303030303030304
       },
@@ -1084,7 +1084,7 @@
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.7727272727272727,
+        "new_sight_memory": 0.8636363636363636,
         "old_sight_memory": 1.0,
         "time_on_new": 1.0
       },
@@ -1095,7 +1095,7 @@
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.8939393939393939,
+        "new_sight_memory": 0.9242424242424242,
         "old_sight_memory": 1.0,
         "time_on_new": 1.0
       },
@@ -1114,7 +1114,7 @@
     {
       "seed": 1003,
       "noticing_clear_sight": {
-        "new_noticed": 0.8977272727272727,
+        "new_noticed": 0.8863636363636364,
         "known_mistaken_for_new": 0.010416666666666666
       },
       "noticing_clear_touch_and_taste": {
@@ -1126,8 +1126,8 @@
         "known_mistaken_for_new": 0.0
       },
       "noticing_noisy_sight": {
-        "new_noticed": 0.9545454545454546,
-        "known_mistaken_for_new": 0.0
+        "new_noticed": 0.9431818181818182,
+        "known_mistaken_for_new": 0.020833333333333332
       },
       "noticing_noisy_touch_and_taste": {
         "new_noticed": 0.9545454545454546,
@@ -1135,11 +1135,11 @@
       },
       "noticing_noisy_all_senses": {
         "new_noticed": 1.0,
-        "known_mistaken_for_new": 0.0
+        "known_mistaken_for_new": 0.010416666666666666
       },
       "noticing_very_noisy_sight": {
-        "new_noticed": 0.8295454545454546,
-        "known_mistaken_for_new": 0.10416666666666667
+        "new_noticed": 0.875,
+        "known_mistaken_for_new": 0.22916666666666666
       },
       "noticing_very_noisy_touch_and_taste": {
         "new_noticed": 0.7386363636363636,
@@ -1147,7 +1147,7 @@
       },
       "noticing_very_noisy_all_senses": {
         "new_noticed": 0.9659090909090909,
-        "known_mistaken_for_new": 0.03125
+        "known_mistaken_for_new": 0.0625
       },
       "before": {
         "old_sight": 1.0,
@@ -1156,30 +1156,19 @@
         "old_sight_memory": 1.0
       },
       "curious_3x": {
-        "new_sight": 0.9848484848484849,
-        "new_touch_and_taste": 0.36363636363636365,
-        "new_all_senses": 0.9545454545454546,
-        "old_sight": 1.0,
-        "old_touch_and_taste": 1.0,
-        "old_all_senses": 1.0,
-        "new_sight_memory": 0.9696969696969697,
-        "old_sight_memory": 1.0,
-        "time_on_new": 0.9090909090909091
-      },
-      "curious_6x": {
         "new_sight": 1.0,
-        "new_touch_and_taste": 0.6818181818181818,
-        "new_all_senses": 1.0,
+        "new_touch_and_taste": 0.22727272727272727,
+        "new_all_senses": 0.8787878787878788,
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
         "new_sight_memory": 1.0,
         "old_sight_memory": 1.0,
-        "time_on_new": 0.803030303030303
+        "time_on_new": 0.8181818181818182
       },
-      "curious_12x": {
-        "new_sight": 1.0,
-        "new_touch_and_taste": 0.9545454545454546,
+      "curious_6x": {
+        "new_sight": 0.9848484848484849,
+        "new_touch_and_taste": 0.9090909090909091,
         "new_all_senses": 1.0,
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
@@ -1188,6 +1177,17 @@
         "old_sight_memory": 1.0,
         "time_on_new": 0.6818181818181818
       },
+      "curious_12x": {
+        "new_sight": 1.0,
+        "new_touch_and_taste": 1.0,
+        "new_all_senses": 1.0,
+        "old_sight": 1.0,
+        "old_touch_and_taste": 1.0,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 1.0,
+        "old_sight_memory": 1.0,
+        "time_on_new": 0.5909090909090909
+      },
       "random_3x": {
         "new_sight": 0.6363636363636364,
         "new_touch_and_taste": 0.3333333333333333,
@@ -1195,7 +1195,7 @@
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.45454545454545453,
+        "new_sight_memory": 0.5151515151515151,
         "old_sight_memory": 1.0,
         "time_on_new": 0.30303030303030304
       },
@@ -1217,7 +1217,7 @@
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.9242424242424242,
+        "new_sight_memory": 0.9393939393939394,
         "old_sight_memory": 1.0,
         "time_on_new": 0.32575757575757575
       },
@@ -1228,7 +1228,7 @@
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.803030303030303,
+        "new_sight_memory": 0.8787878787878788,
         "old_sight_memory": 1.0,
         "time_on_new": 0.3333333333333333
       },
@@ -1250,7 +1250,7 @@
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.9848484848484849,
+        "new_sight_memory": 0.9545454545454546,
         "old_sight_memory": 1.0,
         "time_on_new": 0.32575757575757575
       },
@@ -1272,7 +1272,7 @@
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.8181818181818182,
+        "new_sight_memory": 0.803030303030303,
         "old_sight_memory": 1.0,
         "time_on_new": 0.5454545454545454
       },
@@ -1294,7 +1294,7 @@
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.8484848484848485,
+        "new_sight_memory": 0.8787878787878788,
         "old_sight_memory": 1.0,
         "time_on_new": 1.0
       },
@@ -1324,7 +1324,7 @@
     {
       "seed": 1004,
       "noticing_clear_sight": {
-        "new_noticed": 0.7613636363636364,
+        "new_noticed": 0.7727272727272727,
         "known_mistaken_for_new": 0.010416666666666666
       },
       "noticing_clear_touch_and_taste": {
@@ -1336,8 +1336,8 @@
         "known_mistaken_for_new": 0.0
       },
       "noticing_noisy_sight": {
-        "new_noticed": 0.8295454545454546,
-        "known_mistaken_for_new": 0.0
+        "new_noticed": 0.8409090909090909,
+        "known_mistaken_for_new": 0.010416666666666666
       },
       "noticing_noisy_touch_and_taste": {
         "new_noticed": 0.9545454545454546,
@@ -1348,55 +1348,55 @@
         "known_mistaken_for_new": 0.03125
       },
       "noticing_very_noisy_sight": {
-        "new_noticed": 0.7840909090909091,
-        "known_mistaken_for_new": 0.11458333333333333
+        "new_noticed": 0.8181818181818182,
+        "known_mistaken_for_new": 0.1875
       },
       "noticing_very_noisy_touch_and_taste": {
         "new_noticed": 0.7386363636363636,
         "known_mistaken_for_new": 0.07291666666666667
       },
       "noticing_very_noisy_all_senses": {
-        "new_noticed": 0.9204545454545454,
-        "known_mistaken_for_new": 0.08333333333333333
+        "new_noticed": 0.9431818181818182,
+        "known_mistaken_for_new": 0.13541666666666666
       },
       "before": {
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "old_sight_memory": 1.0
+        "old_sight_memory": 0.9861111111111112
       },
       "curious_3x": {
-        "new_sight": 0.8939393939393939,
-        "new_touch_and_taste": 0.9090909090909091,
-        "new_all_senses": 0.9090909090909091,
-        "old_sight": 1.0,
-        "old_touch_and_taste": 1.0,
-        "old_all_senses": 1.0,
-        "new_sight_memory": 0.8484848484848485,
-        "old_sight_memory": 1.0,
-        "time_on_new": 0.696969696969697
-      },
-      "curious_6x": {
-        "new_sight": 0.8787878787878788,
-        "new_touch_and_taste": 0.9545454545454546,
-        "new_all_senses": 0.8939393939393939,
-        "old_sight": 1.0,
-        "old_touch_and_taste": 1.0,
-        "old_all_senses": 1.0,
-        "new_sight_memory": 0.8484848484848485,
-        "old_sight_memory": 1.0,
-        "time_on_new": 0.6060606060606061
-      },
-      "curious_12x": {
         "new_sight": 0.9090909090909091,
-        "new_touch_and_taste": 1.0,
+        "new_touch_and_taste": 0.7272727272727273,
         "new_all_senses": 0.9090909090909091,
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
         "new_sight_memory": 0.8939393939393939,
-        "old_sight_memory": 1.0,
-        "time_on_new": 0.5075757575757576
+        "old_sight_memory": 0.9722222222222222,
+        "time_on_new": 0.5757575757575758
+      },
+      "curious_6x": {
+        "new_sight": 0.9090909090909091,
+        "new_touch_and_taste": 0.8181818181818182,
+        "new_all_senses": 0.9090909090909091,
+        "old_sight": 1.0,
+        "old_touch_and_taste": 1.0,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.9090909090909091,
+        "old_sight_memory": 0.9722222222222222,
+        "time_on_new": 0.4696969696969697
+      },
+      "curious_12x": {
+        "new_sight": 0.9090909090909091,
+        "new_touch_and_taste": 1.0,
+        "new_all_senses": 1.0,
+        "old_sight": 1.0,
+        "old_touch_and_taste": 1.0,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.9696969696969697,
+        "old_sight_memory": 0.9861111111111112,
+        "time_on_new": 0.4318181818181818
       },
       "random_3x": {
         "new_sight": 0.45454545454545453,
@@ -1405,8 +1405,8 @@
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.4393939393939394,
-        "old_sight_memory": 1.0,
+        "new_sight_memory": 0.4696969696969697,
+        "old_sight_memory": 0.9861111111111112,
         "time_on_new": 0.21212121212121213
       },
       "random_6x": {
@@ -1416,8 +1416,8 @@
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.803030303030303,
-        "old_sight_memory": 1.0,
+        "new_sight_memory": 0.8181818181818182,
+        "old_sight_memory": 0.9722222222222222,
         "time_on_new": 0.3181818181818182
       },
       "random_12x": {
@@ -1427,8 +1427,8 @@
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.9393939393939394,
-        "old_sight_memory": 1.0,
+        "new_sight_memory": 0.9242424242424242,
+        "old_sight_memory": 0.9722222222222222,
         "time_on_new": 0.3484848484848485
       },
       "rounds_3x": {
@@ -1438,7 +1438,7 @@
         "old_sight": 0.9861111111111112,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.7121212121212122,
+        "new_sight_memory": 0.8181818181818182,
         "old_sight_memory": 1.0,
         "time_on_new": 0.30303030303030304
       },
@@ -1449,8 +1449,8 @@
         "old_sight": 0.9861111111111112,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.8939393939393939,
-        "old_sight_memory": 1.0,
+        "new_sight_memory": 0.9242424242424242,
+        "old_sight_memory": 0.9861111111111112,
         "time_on_new": 0.3181818181818182
       },
       "rounds_12x": {
@@ -1460,7 +1460,7 @@
         "old_sight": 0.9861111111111112,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.8787878787878788,
+        "new_sight_memory": 0.9545454545454546,
         "old_sight_memory": 1.0,
         "time_on_new": 0.3181818181818182
       },
@@ -1472,7 +1472,7 @@
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
         "new_sight_memory": 0.18181818181818182,
-        "old_sight_memory": 1.0,
+        "old_sight_memory": 0.9722222222222222,
         "time_on_new": 0.24242424242424243
       },
       "object_by_object_6x": {
@@ -1483,7 +1483,7 @@
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
         "new_sight_memory": 0.5454545454545454,
-        "old_sight_memory": 1.0,
+        "old_sight_memory": 0.9722222222222222,
         "time_on_new": 0.3939393939393939
       },
       "object_by_object_12x": {
@@ -1493,8 +1493,8 @@
         "old_sight": 0.9861111111111112,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.8181818181818182,
-        "old_sight_memory": 1.0,
+        "new_sight_memory": 0.8333333333333334,
+        "old_sight_memory": 0.9722222222222222,
         "time_on_new": 0.30303030303030304
       },
       "random_new_only_3x": {
@@ -1504,8 +1504,8 @@
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.803030303030303,
-        "old_sight_memory": 1.0,
+        "new_sight_memory": 0.8636363636363636,
+        "old_sight_memory": 0.9722222222222222,
         "time_on_new": 1.0
       },
       "random_new_only_6x": {
@@ -1515,8 +1515,8 @@
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.9545454545454546,
-        "old_sight_memory": 1.0,
+        "new_sight_memory": 0.9696969696969697,
+        "old_sight_memory": 0.9722222222222222,
         "time_on_new": 1.0
       },
       "random_new_only_12x": {
@@ -1526,8 +1526,8 @@
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.9545454545454546,
-        "old_sight_memory": 1.0,
+        "new_sight_memory": 0.9696969696969697,
+        "old_sight_memory": 0.9861111111111112,
         "time_on_new": 1.0
       }
     },
@@ -1546,8 +1546,8 @@
         "known_mistaken_for_new": 0.0
       },
       "noticing_noisy_sight": {
-        "new_noticed": 0.8977272727272727,
-        "known_mistaken_for_new": 0.010416666666666666
+        "new_noticed": 0.9090909090909091,
+        "known_mistaken_for_new": 0.03125
       },
       "noticing_noisy_touch_and_taste": {
         "new_noticed": 0.9545454545454546,
@@ -1558,16 +1558,16 @@
         "known_mistaken_for_new": 0.010416666666666666
       },
       "noticing_very_noisy_sight": {
-        "new_noticed": 0.8409090909090909,
-        "known_mistaken_for_new": 0.125
+        "new_noticed": 0.8522727272727273,
+        "known_mistaken_for_new": 0.3645833333333333
       },
       "noticing_very_noisy_touch_and_taste": {
         "new_noticed": 0.75,
         "known_mistaken_for_new": 0.07291666666666667
       },
       "noticing_very_noisy_all_senses": {
-        "new_noticed": 0.9772727272727273,
-        "known_mistaken_for_new": 0.010416666666666666
+        "new_noticed": 0.9886363636363636,
+        "known_mistaken_for_new": 0.0625
       },
       "before": {
         "old_sight": 1.0,
@@ -1577,36 +1577,36 @@
       },
       "curious_3x": {
         "new_sight": 0.9848484848484849,
-        "new_touch_and_taste": 0.5454545454545454,
-        "new_all_senses": 0.8181818181818182,
+        "new_touch_and_taste": 0.45454545454545453,
+        "new_all_senses": 0.7878787878787878,
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
         "new_sight_memory": 0.9848484848484849,
         "old_sight_memory": 1.0,
-        "time_on_new": 0.7878787878787878
+        "time_on_new": 0.7272727272727273
       },
       "curious_6x": {
         "new_sight": 0.9848484848484849,
-        "new_touch_and_taste": 0.7272727272727273,
-        "new_all_senses": 0.9848484848484849,
+        "new_touch_and_taste": 0.8181818181818182,
+        "new_all_senses": 1.0,
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
         "new_sight_memory": 0.9848484848484849,
         "old_sight_memory": 1.0,
-        "time_on_new": 0.6060606060606061
+        "time_on_new": 0.5454545454545454
       },
       "curious_12x": {
-        "new_sight": 0.9848484848484849,
-        "new_touch_and_taste": 0.9090909090909091,
-        "new_all_senses": 0.9848484848484849,
+        "new_sight": 1.0,
+        "new_touch_and_taste": 0.9545454545454546,
+        "new_all_senses": 1.0,
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
         "new_sight_memory": 1.0,
         "old_sight_memory": 1.0,
-        "time_on_new": 0.4772727272727273
+        "time_on_new": 0.4696969696969697
       },
       "random_3x": {
         "new_sight": 0.6363636363636364,
@@ -1615,7 +1615,7 @@
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.6060606060606061,
+        "new_sight_memory": 0.6212121212121212,
         "old_sight_memory": 1.0,
         "time_on_new": 0.3939393939393939
       },
@@ -1626,7 +1626,7 @@
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.8939393939393939,
+        "new_sight_memory": 0.9090909090909091,
         "old_sight_memory": 1.0,
         "time_on_new": 0.4090909090909091
       },
@@ -1648,7 +1648,7 @@
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.8484848484848485,
+        "new_sight_memory": 0.8787878787878788,
         "old_sight_memory": 1.0,
         "time_on_new": 0.30303030303030304
       },
@@ -1659,7 +1659,7 @@
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.9393939393939394,
+        "new_sight_memory": 0.9696969696969697,
         "old_sight_memory": 1.0,
         "time_on_new": 0.30303030303030304
       },
@@ -1670,7 +1670,7 @@
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.9696969696969697,
+        "new_sight_memory": 0.9848484848484849,
         "old_sight_memory": 1.0,
         "time_on_new": 0.30303030303030304
       },
@@ -1703,7 +1703,7 @@
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.8787878787878788,
+        "new_sight_memory": 0.8939393939393939,
         "old_sight_memory": 1.0,
         "time_on_new": 0.30303030303030304
       },
@@ -1744,7 +1744,7 @@
     {
       "seed": 1006,
       "noticing_clear_sight": {
-        "new_noticed": 0.6931818181818182,
+        "new_noticed": 0.7386363636363636,
         "known_mistaken_for_new": 0.0
       },
       "noticing_clear_touch_and_taste": {
@@ -1756,8 +1756,8 @@
         "known_mistaken_for_new": 0.0
       },
       "noticing_noisy_sight": {
-        "new_noticed": 0.75,
-        "known_mistaken_for_new": 0.010416666666666666
+        "new_noticed": 0.7954545454545454,
+        "known_mistaken_for_new": 0.020833333333333332
       },
       "noticing_noisy_touch_and_taste": {
         "new_noticed": 0.9886363636363636,
@@ -1765,11 +1765,11 @@
       },
       "noticing_noisy_all_senses": {
         "new_noticed": 0.9772727272727273,
-        "known_mistaken_for_new": 0.020833333333333332
+        "known_mistaken_for_new": 0.03125
       },
       "noticing_very_noisy_sight": {
-        "new_noticed": 0.6931818181818182,
-        "known_mistaken_for_new": 0.125
+        "new_noticed": 0.7840909090909091,
+        "known_mistaken_for_new": 0.28125
       },
       "noticing_very_noisy_touch_and_taste": {
         "new_noticed": 0.7386363636363636,
@@ -1777,7 +1777,7 @@
       },
       "noticing_very_noisy_all_senses": {
         "new_noticed": 0.9545454545454546,
-        "known_mistaken_for_new": 0.0625
+        "known_mistaken_for_new": 0.08333333333333333
       },
       "before": {
         "old_sight": 1.0,
@@ -1786,36 +1786,36 @@
         "old_sight_memory": 1.0
       },
       "curious_3x": {
-        "new_sight": 0.8484848484848485,
-        "new_touch_and_taste": 0.6060606060606061,
+        "new_sight": 0.8636363636363636,
+        "new_touch_and_taste": 0.5303030303030303,
         "new_all_senses": 1.0,
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.8333333333333334,
+        "new_sight_memory": 0.9545454545454546,
         "old_sight_memory": 1.0,
-        "time_on_new": 0.7878787878787878
+        "time_on_new": 0.7272727272727273
       },
       "curious_6x": {
-        "new_sight": 0.8787878787878788,
-        "new_touch_and_taste": 0.8939393939393939,
+        "new_sight": 0.9090909090909091,
+        "new_touch_and_taste": 0.8333333333333334,
         "new_all_senses": 1.0,
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.8939393939393939,
+        "new_sight_memory": 0.9545454545454546,
         "old_sight_memory": 1.0,
-        "time_on_new": 0.696969696969697
+        "time_on_new": 0.6515151515151515
       },
       "curious_12x": {
-        "new_sight": 0.8939393939393939,
-        "new_touch_and_taste": 0.9090909090909091,
+        "new_sight": 0.9242424242424242,
+        "new_touch_and_taste": 1.0,
         "new_all_senses": 1.0,
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.9393939393939394,
-        "old_sight_memory": 1.0,
+        "new_sight_memory": 0.9545454545454546,
+        "old_sight_memory": 0.9861111111111112,
         "time_on_new": 0.5833333333333334
       },
       "random_3x": {
@@ -1825,7 +1825,7 @@
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.4696969696969697,
+        "new_sight_memory": 0.5757575757575758,
         "old_sight_memory": 1.0,
         "time_on_new": 0.30303030303030304
       },
@@ -1836,7 +1836,7 @@
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.8181818181818182,
+        "new_sight_memory": 0.8939393939393939,
         "old_sight_memory": 1.0,
         "time_on_new": 0.3181818181818182
       },
@@ -1847,7 +1847,7 @@
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.8939393939393939,
+        "new_sight_memory": 0.9696969696969697,
         "old_sight_memory": 1.0,
         "time_on_new": 0.30303030303030304
       },
@@ -1858,8 +1858,8 @@
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.803030303030303,
-        "old_sight_memory": 1.0,
+        "new_sight_memory": 0.8636363636363636,
+        "old_sight_memory": 0.9861111111111112,
         "time_on_new": 0.3333333333333333
       },
       "rounds_6x": {
@@ -1869,8 +1869,8 @@
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.9090909090909091,
-        "old_sight_memory": 1.0,
+        "new_sight_memory": 0.9393939393939394,
+        "old_sight_memory": 0.9861111111111112,
         "time_on_new": 0.3181818181818182
       },
       "rounds_12x": {
@@ -1902,7 +1902,7 @@
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.5303030303030303,
+        "new_sight_memory": 0.5151515151515151,
         "old_sight_memory": 1.0,
         "time_on_new": 0.36363636363636365
       },
@@ -1924,7 +1924,7 @@
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.696969696969697,
+        "new_sight_memory": 0.7727272727272727,
         "old_sight_memory": 1.0,
         "time_on_new": 1.0
       },
@@ -1935,7 +1935,7 @@
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.9242424242424242,
+        "new_sight_memory": 0.9393939393939394,
         "old_sight_memory": 1.0,
         "time_on_new": 1.0
       },
@@ -1954,8 +1954,8 @@
     {
       "seed": 1007,
       "noticing_clear_sight": {
-        "new_noticed": 0.9090909090909091,
-        "known_mistaken_for_new": 0.0
+        "new_noticed": 0.9204545454545454,
+        "known_mistaken_for_new": 0.010416666666666666
       },
       "noticing_clear_touch_and_taste": {
         "new_noticed": 1.0,
@@ -1966,8 +1966,8 @@
         "known_mistaken_for_new": 0.0
       },
       "noticing_noisy_sight": {
-        "new_noticed": 0.8636363636363636,
-        "known_mistaken_for_new": 0.0
+        "new_noticed": 0.8295454545454546,
+        "known_mistaken_for_new": 0.010416666666666666
       },
       "noticing_noisy_touch_and_taste": {
         "new_noticed": 1.0,
@@ -1978,8 +1978,8 @@
         "known_mistaken_for_new": 0.010416666666666666
       },
       "noticing_very_noisy_sight": {
-        "new_noticed": 0.7045454545454546,
-        "known_mistaken_for_new": 0.09375
+        "new_noticed": 0.7272727272727273,
+        "known_mistaken_for_new": 0.28125
       },
       "noticing_very_noisy_touch_and_taste": {
         "new_noticed": 0.7613636363636364,
@@ -1987,7 +1987,7 @@
       },
       "noticing_very_noisy_all_senses": {
         "new_noticed": 0.9318181818181818,
-        "known_mistaken_for_new": 0.03125
+        "known_mistaken_for_new": 0.041666666666666664
       },
       "before": {
         "old_sight": 1.0,
@@ -1997,18 +1997,18 @@
       },
       "curious_3x": {
         "new_sight": 1.0,
-        "new_touch_and_taste": 0.803030303030303,
+        "new_touch_and_taste": 0.7424242424242424,
         "new_all_senses": 1.0,
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.9242424242424242,
+        "new_sight_memory": 0.9848484848484849,
         "old_sight_memory": 1.0,
-        "time_on_new": 0.8787878787878788
+        "time_on_new": 0.8484848484848485
       },
       "curious_6x": {
         "new_sight": 1.0,
-        "new_touch_and_taste": 0.8333333333333334,
+        "new_touch_and_taste": 0.9696969696969697,
         "new_all_senses": 1.0,
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
@@ -2019,7 +2019,7 @@
       },
       "curious_12x": {
         "new_sight": 1.0,
-        "new_touch_and_taste": 0.8939393939393939,
+        "new_touch_and_taste": 1.0,
         "new_all_senses": 1.0,
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
@@ -2035,7 +2035,7 @@
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.8181818181818182,
+        "new_sight_memory": 0.8787878787878788,
         "old_sight_memory": 1.0,
         "time_on_new": 0.45454545454545453
       },
@@ -2068,7 +2068,7 @@
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.7575757575757576,
+        "new_sight_memory": 0.8181818181818182,
         "old_sight_memory": 1.0,
         "time_on_new": 0.30303030303030304
       },
@@ -2079,7 +2079,7 @@
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.9393939393939394,
+        "new_sight_memory": 0.9696969696969697,
         "old_sight_memory": 1.0,
         "time_on_new": 0.2878787878787879
       },
@@ -2090,7 +2090,7 @@
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.9848484848484849,
+        "new_sight_memory": 1.0,
         "old_sight_memory": 1.0,
         "time_on_new": 0.30303030303030304
       },
@@ -2164,7 +2164,7 @@
     {
       "seed": 1008,
       "noticing_clear_sight": {
-        "new_noticed": 0.8068181818181818,
+        "new_noticed": 0.8522727272727273,
         "known_mistaken_for_new": 0.010416666666666666
       },
       "noticing_clear_touch_and_taste": {
@@ -2176,8 +2176,8 @@
         "known_mistaken_for_new": 0.0
       },
       "noticing_noisy_sight": {
-        "new_noticed": 0.8522727272727273,
-        "known_mistaken_for_new": 0.0
+        "new_noticed": 0.875,
+        "known_mistaken_for_new": 0.010416666666666666
       },
       "noticing_noisy_touch_and_taste": {
         "new_noticed": 0.9772727272727273,
@@ -2188,54 +2188,54 @@
         "known_mistaken_for_new": 0.010416666666666666
       },
       "noticing_very_noisy_sight": {
-        "new_noticed": 0.7386363636363636,
-        "known_mistaken_for_new": 0.09375
+        "new_noticed": 0.8636363636363636,
+        "known_mistaken_for_new": 0.2916666666666667
       },
       "noticing_very_noisy_touch_and_taste": {
         "new_noticed": 0.7727272727272727,
         "known_mistaken_for_new": 0.13541666666666666
       },
       "noticing_very_noisy_all_senses": {
-        "new_noticed": 0.9545454545454546,
-        "known_mistaken_for_new": 0.010416666666666666
+        "new_noticed": 0.9659090909090909,
+        "known_mistaken_for_new": 0.052083333333333336
       },
       "before": {
         "old_sight": 0.9722222222222222,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "old_sight_memory": 0.9444444444444444
+        "old_sight_memory": 0.9861111111111112
       },
       "curious_3x": {
-        "new_sight": 0.9696969696969697,
-        "new_touch_and_taste": 0.8636363636363636,
+        "new_sight": 0.9848484848484849,
+        "new_touch_and_taste": 0.803030303030303,
         "new_all_senses": 1.0,
         "old_sight": 0.9722222222222222,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.8939393939393939,
-        "old_sight_memory": 0.9444444444444444,
-        "time_on_new": 0.8181818181818182
+        "new_sight_memory": 0.8636363636363636,
+        "old_sight_memory": 0.9861111111111112,
+        "time_on_new": 0.8484848484848485
       },
       "curious_6x": {
         "new_sight": 1.0,
-        "new_touch_and_taste": 0.7575757575757576,
+        "new_touch_and_taste": 0.7272727272727273,
         "new_all_senses": 1.0,
         "old_sight": 0.9722222222222222,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 1.0,
-        "old_sight_memory": 0.9722222222222222,
-        "time_on_new": 0.6363636363636364
+        "new_sight_memory": 0.9545454545454546,
+        "old_sight_memory": 0.9861111111111112,
+        "time_on_new": 0.6515151515151515
       },
       "curious_12x": {
         "new_sight": 1.0,
-        "new_touch_and_taste": 0.9848484848484849,
+        "new_touch_and_taste": 1.0,
         "new_all_senses": 1.0,
         "old_sight": 0.9722222222222222,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 1.0,
-        "old_sight_memory": 0.9583333333333334,
+        "new_sight_memory": 0.9848484848484849,
+        "old_sight_memory": 0.9861111111111112,
         "time_on_new": 0.5984848484848485
       },
       "random_3x": {
@@ -2245,7 +2245,7 @@
         "old_sight": 0.9722222222222222,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.3787878787878788,
+        "new_sight_memory": 0.4393939393939394,
         "old_sight_memory": 0.9861111111111112,
         "time_on_new": 0.3333333333333333
       },
@@ -2256,8 +2256,8 @@
         "old_sight": 0.9861111111111112,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.7121212121212122,
-        "old_sight_memory": 0.9722222222222222,
+        "new_sight_memory": 0.7727272727272727,
+        "old_sight_memory": 0.9861111111111112,
         "time_on_new": 0.30303030303030304
       },
       "random_12x": {
@@ -2267,7 +2267,7 @@
         "old_sight": 0.9722222222222222,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.9393939393939394,
+        "new_sight_memory": 0.9545454545454546,
         "old_sight_memory": 0.9722222222222222,
         "time_on_new": 0.2878787878787879
       },
@@ -2278,8 +2278,8 @@
         "old_sight": 0.9722222222222222,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.7575757575757576,
-        "old_sight_memory": 0.9444444444444444,
+        "new_sight_memory": 0.8636363636363636,
+        "old_sight_memory": 0.9722222222222222,
         "time_on_new": 0.3333333333333333
       },
       "rounds_6x": {
@@ -2290,7 +2290,7 @@
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
         "new_sight_memory": 0.9242424242424242,
-        "old_sight_memory": 0.9444444444444444,
+        "old_sight_memory": 0.9722222222222222,
         "time_on_new": 0.3333333333333333
       },
       "rounds_12x": {
@@ -2301,7 +2301,7 @@
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
         "new_sight_memory": 0.9848484848484849,
-        "old_sight_memory": 0.9444444444444444,
+        "old_sight_memory": 0.9583333333333334,
         "time_on_new": 0.32575757575757575
       },
       "object_by_object_3x": {
@@ -2311,8 +2311,8 @@
         "old_sight": 0.9722222222222222,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.3484848484848485,
-        "old_sight_memory": 0.9722222222222222,
+        "new_sight_memory": 0.36363636363636365,
+        "old_sight_memory": 0.9861111111111112,
         "time_on_new": 0.3939393939393939
       },
       "object_by_object_6x": {
@@ -2323,7 +2323,7 @@
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
         "new_sight_memory": 0.45454545454545453,
-        "old_sight_memory": 0.9444444444444444,
+        "old_sight_memory": 0.9722222222222222,
         "time_on_new": 0.30303030303030304
       },
       "object_by_object_12x": {
@@ -2333,8 +2333,8 @@
         "old_sight": 1.0,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.9696969696969697,
-        "old_sight_memory": 0.9444444444444444,
+        "new_sight_memory": 0.9848484848484849,
+        "old_sight_memory": 0.9722222222222222,
         "time_on_new": 0.3333333333333333
       },
       "random_new_only_3x": {
@@ -2344,8 +2344,8 @@
         "old_sight": 0.9722222222222222,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 0.8181818181818182,
-        "old_sight_memory": 0.9444444444444444,
+        "new_sight_memory": 0.803030303030303,
+        "old_sight_memory": 0.9861111111111112,
         "time_on_new": 1.0
       },
       "random_new_only_6x": {
@@ -2355,8 +2355,8 @@
         "old_sight": 0.9722222222222222,
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
-        "new_sight_memory": 1.0,
-        "old_sight_memory": 0.9444444444444444,
+        "new_sight_memory": 0.9696969696969697,
+        "old_sight_memory": 0.9722222222222222,
         "time_on_new": 1.0
       },
       "random_new_only_12x": {
@@ -2367,7 +2367,7 @@
         "old_touch_and_taste": 1.0,
         "old_all_senses": 1.0,
         "new_sight_memory": 1.0,
-        "old_sight_memory": 0.9444444444444444,
+        "old_sight_memory": 0.9861111111111112,
         "time_on_new": 1.0
       }
     }

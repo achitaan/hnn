@@ -33,6 +33,10 @@ class Explorer:
     BLUR = 1.0              # pixels; graininess would otherwise swamp the edge detectors
     PICTURE_SHARE = 2 / 3   # say of a word's average picture, against single memories, in what is seen
     PICTURE_ERROR = 0.018   # mismatch always allowed for, so that a grainy look at a well-known thing is not strange
+    # The same once the brain knows how looks vary (then mismatch is in units of `NeuroGenesisBrain.likeness`)
+    TUNED_PICTURE_SHARE = 0.75
+    TUNED_PICTURE_ERROR = 10.0
+    CURIOUS_ABOVE_TUNED = 0.9
     UNKNOWN_SENSE = 3.0     # strangeness of a sense never met with a word, when choosing between words
     MEMORIES_PER_WORD = 8   # at least: room for two of each sense, enough to know how much it varies
 
@@ -44,6 +48,8 @@ class Explorer:
         self._make_room()
         self.curious_above = self.CURIOUS_ABOVE_PICTURED if brain.eye_to_words else self.CURIOUS_ABOVE
         self._averages: Dict[str, Tuple[List[Any], np.ndarray]] = {}   # of sketches in a notebook, by name
+        if brain.eye_is_tuned:
+            self.curious_above = self.CURIOUS_ABOVE_TUNED
         self.times_sensed: Counter = Counter(
             (e["concept"], sense) for e in brain.episodic_buffer for sense in SENSES if e[sense] is not None
         )
@@ -142,6 +148,9 @@ class Explorer:
             remembered = self._memories()
         else:
             remembered = {word: [self._code(m) for m in memories] for word, memories in among.items()}
+        share, error = (self.PICTURE_SHARE, self.PICTURE_ERROR)
+        if self.brain.eye_is_tuned:
+            share, error = self.TUNED_PICTURE_SHARE, self.TUNED_PICTURE_ERROR
         best_word, best, least = "", float("inf"), float("inf")
         for word, memories in remembered.items():
             strangeness = []
@@ -152,9 +161,9 @@ class Explorer:
                     strange = mismatch / expected[sense]
                     if sense == "image" and word in pictured:
                         # Senses noisier than usual blur the comparison with pictures just as much
-                        unlike = (pictured[word] + self.PICTURE_ERROR) / (self.usual_picture_mismatch + self.PICTURE_ERROR)
+                        unlike = (pictured[word] + error) / (self.usual_picture_mismatch + error)
                         unlike *= self.usual_mismatch[sense] / expected[sense]
-                        strange = (1.0 - self.PICTURE_SHARE) * strange + self.PICTURE_SHARE * unlike
+                        strange = (1.0 - share) * strange + share * unlike
                     strangeness.append(strange)
             if not strangeness:
                 continue
@@ -189,14 +198,23 @@ class Explorer:
         brain = self.brain
         if not brain.eye_to_words or not brain.times_pictured.any():
             return {}
-        if among is not None:
+        looks = [brain.look(v) for v in views]
+        if among is None:
+            pictures, slots = None, {w: s for w, s in brain.noun_word_to_slot.items() if brain.times_pictured[s]}
+            times = np.maximum(brain.times_pictured, 1)
+        else:
             averages = self.average_looks(among)
             if not averages:
                 return {}
-            match = brain.match_pictures([brain.look(v) for v in views], np.stack(list(averages.values()), axis=1))
-            return dict(zip(averages, (1.0 - match.mean(axis=0)).tolist()))
-        match = brain.match_pictures([brain.look(v) for v in views]).mean(axis=0)
-        return {w: 1.0 - float(match[s]) for w, s in brain.noun_word_to_slot.items() if brain.times_pictured[s]}
+            pictures, slots = np.stack(list(averages.values()), axis=1), {w: i for i, w in enumerate(averages)}
+            times = np.array([len(self._averages[w][0]) for w in averages])
+        if brain.eye_is_tuned:
+            # An average of few looks is itself uncertain, so being unlike it says less
+            mismatch = -brain.likeness(looks, pictures) * times / (times + 1.0)
+        else:
+            mismatch = 1.0 - brain.match_pictures(looks, pictures)
+        mismatch = mismatch.mean(axis=0)
+        return {w: float(mismatch[i]) for w, i in slots.items()}
 
     def is_new(self, takes: Sequence[Take]) -> bool:
         return self.recognise(takes)[1] > self.NEW_ABOVE

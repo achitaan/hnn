@@ -668,10 +668,14 @@ class NeuroGenesisBrain:
 
     def _familiarity(self, looks: Sequence[np.ndarray], also: Optional[np.ndarray] = None) -> np.ndarray:
         """How much each look is like what it is most like, a word's picture or one in `also`."""
-        tuned = self.looks_compared >= self.LOOKS_TO_TUNE
-        compare, trust = (self.likeness, self.LIKENESS_TRUST) if tuned else (self.match_pictures, 1.0)
+        compare, trust = (self.likeness, self.LIKENESS_TRUST) if self.eye_is_tuned else (self.match_pictures, 1.0)
         best = compare(looks).max(axis=1)
         return trust * (best if also is None else np.maximum(best, compare(looks, also).max(axis=1)))
+
+    @property
+    def eye_is_tuned(self) -> bool:
+        """Whether it has seen enough to know how looks at the same thing vary."""
+        return self.looks_compared >= self.LOOKS_TO_TUNE
 
     def likeness(self, looks: Sequence[np.ndarray], pictures: Optional[np.ndarray] = None) -> np.ndarray:
         """
@@ -1053,8 +1057,9 @@ class NeuroGenesisBrain:
         snd = sample.sound if "sound" in mods else None
         wds = sample.words if "language" in mods else None
 
+        # The cortex learns to paint the first glimpse, so that is all it gets; the words average them all
         ext_t, ext_n, ext_c, active_list = self.build_external_spikes(
-            image=img, glimpses=more, touch=tch, taste=tst, sound=snd, words=wds, n_volleys=2, use_jitter=True
+            image=img, touch=tch, taste=tst, sound=snd, words=wds, n_volleys=2, use_jitter=True
         )
 
         # Gate inactive sensory cortices during early developmental stages (pre-myelination)
@@ -1369,7 +1374,7 @@ class NeuroGenesisBrain:
         pictures = self._pictures(sense)
         learned = self.times_averaged[sense] > 0
         if sense == "vision":
-            if self.looks_compared >= self.LOOKS_TO_TUNE:
+            if self.eye_is_tuned:
                 self._tune_eye()
                 return
             self._synapses(sense)[:] = pictures
