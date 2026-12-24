@@ -12,14 +12,19 @@ import numpy as np
 from scipy.ndimage import binary_fill_holes, map_coordinates
 
 from neurogenesis.world.scene_world import HARD, SceneWorld
-from neurogenesis.world.sensory_world import CONCEPT_SPECS, CORE_CONCEPTS, NOVEL_CONCEPTS, SensorySample, _render_retinal_image
+from neurogenesis.world.sensory_world import (
+    CONCEPT_SPECS, CORE_CONCEPTS, NOVEL_CONCEPTS, EmbodiedWorld, SensorySample, _render_retinal_image,
+)
 
 _SIZE = 8.0   # pixels, within the range of the invented objects
 
 
 class RoomWorld(SceneWorld):
-    def __init__(self, seed: int = 0, *, hard: Iterable[str] = HARD, films: bool = False):
+    """`close_ups` is the share of things that are held up close, as the 24x24 pictures of `EmbodiedWorld`."""
+
+    def __init__(self, seed: int = 0, *, hard: Iterable[str] = HARD, films: bool = False, close_ups: float = 0.0):
         super().__init__(0, seed=seed, hard=hard, films=films)
+        self.close_ups = close_ups
         self.specs = dict(CONCEPT_SPECS)
         self.core_concepts, self.novel_concepts = list(CORE_CONCEPTS), list(NOVEL_CONCEPTS)
         self.all_concepts = list(CONCEPT_SPECS)
@@ -43,6 +48,8 @@ class RoomWorld(SceneWorld):
 
     def sample(self, concept: str, *, variation: float = 1.0, sensory_noise: float = 0.035,
                rng: Optional[np.random.Generator] = None) -> SensorySample:
+        if self.close_ups and (rng if rng is not None else self.rng).random() < self.close_ups:
+            return EmbodiedWorld.sample(self, concept, variation=variation, sensory_noise=sensory_noise, rng=rng)
         s = super().sample(concept, variation=variation, sensory_noise=sensory_noise, rng=rng)
         s.words = (concept, *CONCEPT_SPECS[concept].attributes)
         return s

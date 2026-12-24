@@ -538,7 +538,9 @@ class NeuroGenesisBrain:
     def look(self, view: np.ndarray, *, learning: bool = False) -> np.ndarray:
         """
         What the centre of gaze (24x24) sees of `view`, which is a picture or a film (frames
-        first). A 24x24 picture is taken as already looked at.
+        first).
+
+        On a plain ground, everything that stands out is the object.
 
         A brain that `seeks_objects` turns to what moves in a film, to what looks like an object
         of any kind, and to what looks like one it has a word for (see `_familiarity`). While
@@ -548,7 +550,14 @@ class NeuroGenesisBrain:
         view = np.asarray(view, dtype=np.float32)
         film = view if view.ndim == 4 else None
         picture = view if film is None else film[len(film) // 2]
-        if picture.shape == (gaze.FOVEA, gaze.FOVEA, 3):
+        close_up = picture.shape == (gaze.FOVEA, gaze.FOVEA, 3)
+        if close_up and (not self.seeks_objects or gaze.looked_at(picture)):
+            return picture
+        if self.seeks_objects:
+            standing_out = gaze.on_bare_ground(picture)
+            if standing_out is not None:
+                return gaze.look_at(picture, standing_out)
+        if close_up:
             return picture
         whole = gaze.shrink(picture)
         by_familiarity = not learning and self.eye_to_words and bool(self.times_pictured.any())
@@ -586,13 +595,16 @@ class NeuroGenesisBrain:
 
     def _familiarity(self, looks: Sequence[np.ndarray]) -> np.ndarray:
         """How closely each look matches the best-matching word's picture (cosine)."""
+        return self.match_pictures(looks).max(axis=1)
+
+    def match_pictures(self, looks: Sequence[np.ndarray]) -> np.ndarray:
+        """Cosine between each look and each word's picture, by word slot; 0 for words never pictured."""
         seen = np.array([self.vis_encoder.encode(x) for x in looks])
         # The number of spikes each receptor would send, as in `build_external_spikes`
         spikes = sum((seen >= threshold).astype(np.float32) for threshold in (0.14, 0.26, 0.38))
         pictures = self.net.get_group_weights_matrix("vis_in->LANG_NOUN")
-        pictures = pictures[:, pictures.any(axis=0)]
         spikes /= np.linalg.norm(spikes, axis=1, keepdims=True) + 1e-9
-        return (spikes @ (pictures / np.linalg.norm(pictures, axis=0))).max(axis=1)
+        return spikes @ (pictures / np.maximum(np.linalg.norm(pictures, axis=0), 1e-9))
 
     # ------------------------------------------------------------------
     # Asynchronous Multimodal Spike Encoding

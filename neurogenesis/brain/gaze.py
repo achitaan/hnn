@@ -16,10 +16,10 @@ with things that move (`NeuroGenesisBrain.look`).
 
 from __future__ import annotations
 
-from typing import List, Tuple
+from typing import List, Optional, Tuple
 
 import numpy as np
-from scipy.ndimage import gaussian_filter, map_coordinates, uniform_filter
+from scipy.ndimage import gaussian_filter, label, map_coordinates, uniform_filter
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 
@@ -93,6 +93,30 @@ def candidates(picture: np.ndarray) -> np.ndarray:
                     masks.append(group[labels])
                 seen.add(key)
     return np.array(masks, dtype=bool).reshape(-1, *labels.shape)
+
+
+def on_bare_ground(picture: np.ndarray) -> Optional[np.ndarray]:
+    """
+    Mask of what stands on a plain ground, whatever its colours, or None if the ground is not
+    plain or nothing stands on it. Blurring first keeps grain from being taken for things.
+    """
+    smooth = gaussian_filter(picture, (0.8, 0.8, 0))
+    rim = np.concatenate([smooth[0], smooth[-1], smooth[:, 0], smooth[:, -1]])
+    ground = np.median(rim, axis=0)
+    if np.mean(np.linalg.norm(rim - ground, axis=1) < EDGE) < 0.7:
+        return None
+    mask = np.linalg.norm(smooth - ground, axis=-1) > EDGE
+    parts, n = label(mask, np.ones((3, 3)))
+    size = np.bincount(parts.ravel())
+    size[0] = 0
+    mask = (size >= 5)[parts]
+    return mask if mask.sum() >= SMALLEST else None
+
+
+def looked_at(picture: np.ndarray) -> bool:
+    """Whether this is already what the centre of gaze sees: only there are the corners all of the same exact ground."""
+    ends = np.r_[0:3, -3:0]
+    return bool((picture[np.ix_(ends, ends)] == np.float32(GROUND)).all())
 
 
 # -- Movement -------------------------------------------------------------------

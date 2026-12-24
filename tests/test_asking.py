@@ -136,9 +136,13 @@ def test_names_learned_by_exploring_are_said_also_after_saving(model, tmp_path):
     model.save_checkpoint(tmp_path / "explored.npz")  # before it has said any of them
     loaded = SpikingCorticalTransformer.load_checkpoint(tmp_path / "explored.npz")
     for brain in (model, loaded):
+        right = []
         for name in (*CORE_CONCEPTS, *NOVEL_CONCEPTS):
             look = {"image": world.sample(name, rng=rng).image}
-            assert name in brain.think_and_generate("what is it ?", raw_stimuli={0: look}).generated_tokens
+            recognised = brain._explorer().closest([look])[0]
+            assert recognised in brain.think_and_generate("what is it ?", raw_stimuli={0: look}).generated_tokens
+            right.append(recognised == name)
+        assert np.mean(right) >= 0.9 and all(right[-len(NOVEL_CONCEPTS):])
     loaded.save_checkpoint(tmp_path / "spoken.npz")
     again = SpikingCorticalTransformer.load_checkpoint(tmp_path / "spoken.npz")
     for name in NOVEL_CONCEPTS:

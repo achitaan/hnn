@@ -201,16 +201,18 @@ def cmd_export_web(args: argparse.Namespace) -> int:
 
 
 def cmd_gpt_train(args: argparse.Namespace) -> int:
-    from neurogenesis.transformer.curriculum import pretrain_neurogenesis_gpt
+    from neurogenesis.transformer.curriculum import everything_on, pretrain_neurogenesis_gpt
 
+    options = everything_on(args.seed) if args.everything else {
+        "reuse_sensory_checkpoint": not args.from_scratch, "learned_attention": args.learned_attention,
+    }
     out = pretrain_neurogenesis_gpt(
         checkpoint_dir=args.checkpoint_dir,
         seed=args.seed,
-        reuse_sensory_checkpoint=not args.from_scratch,
         n_seq_epochs=args.epochs,
         size=args.size,
-        learned_attention=args.learned_attention,
         verbose=True,
+        **options,
     )
     print(json.dumps(out["summary"], indent=2))
     return 0
@@ -339,6 +341,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_gt.add_argument("--from-scratch", action="store_true", help="Retrain Stages 1-6 sensory brain instead of reusing checkpoint")
     p_gt.add_argument("--size", type=int, default=1, help="How many times larger to grow the sensory brain")
     p_gt.add_argument("--learned-attention", action="store_true", help="Learn what describing words refer to instead of wiring it in")
+    p_gt.add_argument("--everything", action="store_true", help="Raise a new brain with every improvement: busy films, close-ups, learned word meanings")
     p_gt.set_defaults(func=cmd_gpt_train)
 
     p_gb = sub.add_parser("gpt-benchmark", help="Run 4-way NeuroGenesis-GPT vs CausalMiniGPT scientific benchmark")
