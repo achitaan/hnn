@@ -1,1 +1,0 @@
-{"when": "2026-12-24T11:49:12Z", "model": "events", "commit": "180d1f2", "uncommitted_changes": false, "lock": "d9a4f790384e", "overall": 0.7137, "sections": {"vocabulary": 0.7396, "grammar": 0.5, "understanding": 0.6287, "speaking": 0.9865}, "note": "finished: a told event reminds it of the question (PR 20)"}
