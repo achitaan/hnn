@@ -25,7 +25,8 @@ What it learns by living:
   new words for qualities                the shared store (`shared.words.Meanings`), from "yes" and "no"
 
 Written by hand: the four sorts of goals and how they are weighed, how each is carried out, asking when
-unsure, and the way errands are done (`home_player.Housekeeper`).
+unsure, trying what comes nearest when it foresees no way, that a coin opens locked cupboards, and the way
+errands are done (`home_player.Housekeeper`).
 """
 
 from __future__ import annotations

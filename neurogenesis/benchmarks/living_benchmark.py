@@ -8,7 +8,8 @@ learns nothing, is given errands of all six kinds, with help (tools, notebook, p
   alone     chooses its own goals (`brain.living.Dweller`)
   random    has the same goals to choose from, and takes any
   list      nobody lets it choose: it is sent on the same 12 errands over and over
-  acts      any act on anything in view: what is learned by chance alone
+  acts      any act on anything in view, and half of the time that it holds something, drops it or carries it
+            to any furniture and uses it there: no goals at all
   no_sleep  as `alone`, but it takes in each day once and does not go over anything at night
   no_person as `alone`, but nobody ever answers it
   lied_to   as `alone`, but a quarter of the answers are false
