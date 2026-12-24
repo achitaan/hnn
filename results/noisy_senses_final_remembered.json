@@ -1,0 +1,912 @@
+{
+  "seeds": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008
+  ],
+  "summary": {
+    "clear": {
+      "right_object": {
+        "mean": 0.9967,
+        "std": 0.0073,
+        "min": 0.9792,
+        "max": 1.0
+      },
+      "correct_description": {
+        "mean": 0.987,
+        "std": 0.0145,
+        "min": 0.9531,
+        "max": 1.0
+      },
+      "true_attributes": {
+        "mean": 0.987,
+        "std": 0.0145,
+        "min": 0.9531,
+        "max": 1.0
+      },
+      "contradiction": {
+        "mean": 0.013,
+        "std": 0.0145,
+        "min": 0.0,
+        "max": 0.0469
+      }
+    },
+    "noisy": {
+      "right_object": {
+        "mean": 0.9967,
+        "std": 0.0073,
+        "min": 0.9792,
+        "max": 1.0
+      },
+      "correct_description": {
+        "mean": 0.9792,
+        "std": 0.0176,
+        "min": 0.9427,
+        "max": 0.9948
+      },
+      "true_attributes": {
+        "mean": 0.9792,
+        "std": 0.0176,
+        "min": 0.9427,
+        "max": 0.9948
+      },
+      "contradiction": {
+        "mean": 0.0208,
+        "std": 0.0176,
+        "min": 0.0052,
+        "max": 0.0573
+      }
+    },
+    "very_noisy": {
+      "right_object": {
+        "mean": 0.9909,
+        "std": 0.0087,
+        "min": 0.974,
+        "max": 1.0
+      },
+      "correct_description": {
+        "mean": 0.9115,
+        "std": 0.0187,
+        "min": 0.8802,
+        "max": 0.9375
+      },
+      "true_attributes": {
+        "mean": 0.9128,
+        "std": 0.0198,
+        "min": 0.8802,
+        "max": 0.9375
+      },
+      "contradiction": {
+        "mean": 0.0866,
+        "std": 0.0203,
+        "min": 0.0625,
+        "max": 0.1198
+      }
+    },
+    "sight_and_touch": {
+      "right_object": {
+        "mean": 0.9967,
+        "std": 0.0073,
+        "min": 0.9792,
+        "max": 1.0
+      },
+      "correct_description": {
+        "mean": 0.987,
+        "std": 0.0145,
+        "min": 0.9531,
+        "max": 1.0
+      },
+      "true_attributes": {
+        "mean": 0.987,
+        "std": 0.0145,
+        "min": 0.9531,
+        "max": 1.0
+      },
+      "contradiction": {
+        "mean": 0.013,
+        "std": 0.0145,
+        "min": 0.0,
+        "max": 0.0469
+      }
+    },
+    "sight_only": {
+      "right_object": {
+        "mean": 0.9967,
+        "std": 0.0073,
+        "min": 0.9792,
+        "max": 1.0
+      },
+      "correct_description": {
+        "mean": 0.987,
+        "std": 0.0145,
+        "min": 0.9531,
+        "max": 1.0
+      },
+      "true_attributes": {
+        "mean": 0.987,
+        "std": 0.0145,
+        "min": 0.9531,
+        "max": 1.0
+      },
+      "contradiction": {
+        "mean": 0.013,
+        "std": 0.0145,
+        "min": 0.0,
+        "max": 0.0469
+      }
+    },
+    "noisy_sight_only": {
+      "right_object": {
+        "mean": 0.9948,
+        "std": 0.0074,
+        "min": 0.9792,
+        "max": 1.0
+      },
+      "correct_description": {
+        "mean": 0.985,
+        "std": 0.0138,
+        "min": 0.9531,
+        "max": 1.0
+      },
+      "true_attributes": {
+        "mean": 0.9857,
+        "std": 0.0141,
+        "min": 0.9531,
+        "max": 1.0
+      },
+      "contradiction": {
+        "mean": 0.0143,
+        "std": 0.0141,
+        "min": 0.0,
+        "max": 0.0469
+      }
+    },
+    "in_the_dark": {
+      "right_object": {
+        "mean": 0.9967,
+        "std": 0.0073,
+        "min": 0.9792,
+        "max": 1.0
+      },
+      "correct_description": {
+        "mean": 0.987,
+        "std": 0.0145,
+        "min": 0.9531,
+        "max": 1.0
+      },
+      "true_attributes": {
+        "mean": 0.987,
+        "std": 0.0145,
+        "min": 0.9531,
+        "max": 1.0
+      },
+      "contradiction": {
+        "mean": 0.013,
+        "std": 0.0145,
+        "min": 0.0,
+        "max": 0.0469
+      }
+    },
+    "half_hidden": {
+      "right_object": {
+        "mean": 0.9967,
+        "std": 0.0073,
+        "min": 0.9792,
+        "max": 1.0
+      },
+      "correct_description": {
+        "mean": 0.987,
+        "std": 0.0145,
+        "min": 0.9531,
+        "max": 1.0
+      },
+      "true_attributes": {
+        "mean": 0.987,
+        "std": 0.0145,
+        "min": 0.9531,
+        "max": 1.0
+      },
+      "contradiction": {
+        "mean": 0.013,
+        "std": 0.0145,
+        "min": 0.0,
+        "max": 0.0469
+      }
+    },
+    "noisy_one_lost": {
+      "right_object": {
+        "mean": 0.9967,
+        "std": 0.0073,
+        "min": 0.9792,
+        "max": 1.0
+      },
+      "correct_description": {
+        "mean": 0.9857,
+        "std": 0.0139,
+        "min": 0.9531,
+        "max": 0.9948
+      },
+      "true_attributes": {
+        "mean": 0.9857,
+        "std": 0.0139,
+        "min": 0.9531,
+        "max": 0.9948
+      },
+      "contradiction": {
+        "mean": 0.0143,
+        "std": 0.0139,
+        "min": 0.0052,
+        "max": 0.0469
+      }
+    },
+    "never_met_clear": {
+      "true_attributes": {
+        "mean": 0.7962,
+        "std": 0.0371,
+        "min": 0.75,
+        "max": 0.8542
+      }
+    },
+    "never_met_noisy": {
+      "true_attributes": {
+        "mean": 0.7572,
+        "std": 0.0326,
+        "min": 0.7292,
+        "max": 0.8177
+      }
+    },
+    "odd_temperature": {
+      "right_object": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "noticed": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 1001,
+      "clear": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.9895833333333334,
+        "true_attributes": 0.9895833333333334,
+        "contradiction": 0.010416666666666666
+      },
+      "noisy": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.9791666666666666,
+        "true_attributes": 0.9791666666666666,
+        "contradiction": 0.020833333333333332
+      },
+      "very_noisy": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.9010416666666666,
+        "true_attributes": 0.9010416666666666,
+        "contradiction": 0.09895833333333333
+      },
+      "sight_and_touch": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.9895833333333334,
+        "true_attributes": 0.9895833333333334,
+        "contradiction": 0.010416666666666666
+      },
+      "sight_only": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.9895833333333334,
+        "true_attributes": 0.9895833333333334,
+        "contradiction": 0.010416666666666666
+      },
+      "noisy_sight_only": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.9895833333333334,
+        "true_attributes": 0.9895833333333334,
+        "contradiction": 0.010416666666666666
+      },
+      "in_the_dark": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.9895833333333334,
+        "true_attributes": 0.9895833333333334,
+        "contradiction": 0.010416666666666666
+      },
+      "half_hidden": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.9895833333333334,
+        "true_attributes": 0.9895833333333334,
+        "contradiction": 0.010416666666666666
+      },
+      "noisy_one_lost": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.9895833333333334,
+        "true_attributes": 0.9895833333333334,
+        "contradiction": 0.010416666666666666
+      },
+      "never_met_clear": {
+        "n": 192,
+        "true_attributes": 0.8541666666666666
+      },
+      "never_met_noisy": {
+        "n": 192,
+        "true_attributes": 0.8177083333333334
+      },
+      "odd_temperature": {
+        "n": 72,
+        "right_object": 1.0,
+        "noticed": 1.0
+      }
+    },
+    {
+      "seed": 1002,
+      "clear": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 1.0,
+        "true_attributes": 1.0,
+        "contradiction": 0.0
+      },
+      "noisy": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.9947916666666666,
+        "true_attributes": 0.9947916666666666,
+        "contradiction": 0.005208333333333333
+      },
+      "very_noisy": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.9010416666666666,
+        "true_attributes": 0.9010416666666666,
+        "contradiction": 0.09895833333333333
+      },
+      "sight_and_touch": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 1.0,
+        "true_attributes": 1.0,
+        "contradiction": 0.0
+      },
+      "sight_only": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 1.0,
+        "true_attributes": 1.0,
+        "contradiction": 0.0
+      },
+      "noisy_sight_only": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 1.0,
+        "true_attributes": 1.0,
+        "contradiction": 0.0
+      },
+      "in_the_dark": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 1.0,
+        "true_attributes": 1.0,
+        "contradiction": 0.0
+      },
+      "half_hidden": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 1.0,
+        "true_attributes": 1.0,
+        "contradiction": 0.0
+      },
+      "noisy_one_lost": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.9947916666666666,
+        "true_attributes": 0.9947916666666666,
+        "contradiction": 0.005208333333333333
+      },
+      "never_met_clear": {
+        "n": 192,
+        "true_attributes": 0.8177083333333334
+      },
+      "never_met_noisy": {
+        "n": 192,
+        "true_attributes": 0.7864583333333334
+      },
+      "odd_temperature": {
+        "n": 72,
+        "right_object": 1.0,
+        "noticed": 1.0
+      }
+    },
+    {
+      "seed": 1003,
+      "clear": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.9895833333333334,
+        "true_attributes": 0.9895833333333334,
+        "contradiction": 0.010416666666666666
+      },
+      "noisy": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.9895833333333334,
+        "true_attributes": 0.9895833333333334,
+        "contradiction": 0.010416666666666666
+      },
+      "very_noisy": {
+        "n": 192,
+        "right_object": 0.9895833333333334,
+        "correct_description": 0.921875,
+        "true_attributes": 0.921875,
+        "contradiction": 0.07291666666666667
+      },
+      "sight_and_touch": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.9895833333333334,
+        "true_attributes": 0.9895833333333334,
+        "contradiction": 0.010416666666666666
+      },
+      "sight_only": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.9895833333333334,
+        "true_attributes": 0.9895833333333334,
+        "contradiction": 0.010416666666666666
+      },
+      "noisy_sight_only": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.9895833333333334,
+        "true_attributes": 0.9895833333333334,
+        "contradiction": 0.010416666666666666
+      },
+      "in_the_dark": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.9895833333333334,
+        "true_attributes": 0.9895833333333334,
+        "contradiction": 0.010416666666666666
+      },
+      "half_hidden": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.9895833333333334,
+        "true_attributes": 0.9895833333333334,
+        "contradiction": 0.010416666666666666
+      },
+      "noisy_one_lost": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.9895833333333334,
+        "true_attributes": 0.9895833333333334,
+        "contradiction": 0.010416666666666666
+      },
+      "never_met_clear": {
+        "n": 192,
+        "true_attributes": 0.765625
+      },
+      "never_met_noisy": {
+        "n": 192,
+        "true_attributes": 0.7291666666666666
+      },
+      "odd_temperature": {
+        "n": 72,
+        "right_object": 1.0,
+        "noticed": 1.0
+      }
+    },
+    {
+      "seed": 1004,
+      "clear": {
+        "n": 192,
+        "right_object": 0.9947916666666666,
+        "correct_description": 0.9947916666666666,
+        "true_attributes": 0.9947916666666666,
+        "contradiction": 0.005208333333333333
+      },
+      "noisy": {
+        "n": 192,
+        "right_object": 0.9947916666666666,
+        "correct_description": 0.9895833333333334,
+        "true_attributes": 0.9895833333333334,
+        "contradiction": 0.010416666666666666
+      },
+      "very_noisy": {
+        "n": 192,
+        "right_object": 0.984375,
+        "correct_description": 0.9270833333333334,
+        "true_attributes": 0.9322916666666666,
+        "contradiction": 0.06770833333333333
+      },
+      "sight_and_touch": {
+        "n": 192,
+        "right_object": 0.9947916666666666,
+        "correct_description": 0.9947916666666666,
+        "true_attributes": 0.9947916666666666,
+        "contradiction": 0.005208333333333333
+      },
+      "sight_only": {
+        "n": 192,
+        "right_object": 0.9947916666666666,
+        "correct_description": 0.9947916666666666,
+        "true_attributes": 0.9947916666666666,
+        "contradiction": 0.005208333333333333
+      },
+      "noisy_sight_only": {
+        "n": 192,
+        "right_object": 0.9895833333333334,
+        "correct_description": 0.9895833333333334,
+        "true_attributes": 0.9895833333333334,
+        "contradiction": 0.010416666666666666
+      },
+      "in_the_dark": {
+        "n": 192,
+        "right_object": 0.9947916666666666,
+        "correct_description": 0.9947916666666666,
+        "true_attributes": 0.9947916666666666,
+        "contradiction": 0.005208333333333333
+      },
+      "half_hidden": {
+        "n": 192,
+        "right_object": 0.9947916666666666,
+        "correct_description": 0.9947916666666666,
+        "true_attributes": 0.9947916666666666,
+        "contradiction": 0.005208333333333333
+      },
+      "noisy_one_lost": {
+        "n": 192,
+        "right_object": 0.9947916666666666,
+        "correct_description": 0.9947916666666666,
+        "true_attributes": 0.9947916666666666,
+        "contradiction": 0.005208333333333333
+      },
+      "never_met_clear": {
+        "n": 192,
+        "true_attributes": 0.8020833333333334
+      },
+      "never_met_noisy": {
+        "n": 192,
+        "true_attributes": 0.7447916666666666
+      },
+      "odd_temperature": {
+        "n": 72,
+        "right_object": 1.0,
+        "noticed": 1.0
+      }
+    },
+    {
+      "seed": 1005,
+      "clear": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.9895833333333334,
+        "true_attributes": 0.9895833333333334,
+        "contradiction": 0.010416666666666666
+      },
+      "noisy": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.984375,
+        "true_attributes": 0.984375,
+        "contradiction": 0.015625
+      },
+      "very_noisy": {
+        "n": 192,
+        "right_object": 0.9947916666666666,
+        "correct_description": 0.921875,
+        "true_attributes": 0.9270833333333334,
+        "contradiction": 0.07291666666666667
+      },
+      "sight_and_touch": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.9895833333333334,
+        "true_attributes": 0.9895833333333334,
+        "contradiction": 0.010416666666666666
+      },
+      "sight_only": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.9895833333333334,
+        "true_attributes": 0.9895833333333334,
+        "contradiction": 0.010416666666666666
+      },
+      "noisy_sight_only": {
+        "n": 192,
+        "right_object": 0.9947916666666666,
+        "correct_description": 0.984375,
+        "true_attributes": 0.984375,
+        "contradiction": 0.015625
+      },
+      "in_the_dark": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.9895833333333334,
+        "true_attributes": 0.9895833333333334,
+        "contradiction": 0.010416666666666666
+      },
+      "half_hidden": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.9895833333333334,
+        "true_attributes": 0.9895833333333334,
+        "contradiction": 0.010416666666666666
+      },
+      "noisy_one_lost": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.984375,
+        "true_attributes": 0.984375,
+        "contradiction": 0.015625
+      },
+      "never_met_clear": {
+        "n": 192,
+        "true_attributes": 0.828125
+      },
+      "never_met_noisy": {
+        "n": 192,
+        "true_attributes": 0.7760416666666666
+      },
+      "odd_temperature": {
+        "n": 72,
+        "right_object": 1.0,
+        "noticed": 1.0
+      }
+    },
+    {
+      "seed": 1006,
+      "clear": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.9947916666666666,
+        "true_attributes": 0.9947916666666666,
+        "contradiction": 0.005208333333333333
+      },
+      "noisy": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.9895833333333334,
+        "true_attributes": 0.9895833333333334,
+        "contradiction": 0.010416666666666666
+      },
+      "very_noisy": {
+        "n": 192,
+        "right_object": 0.9895833333333334,
+        "correct_description": 0.9375,
+        "true_attributes": 0.9375,
+        "contradiction": 0.0625
+      },
+      "sight_and_touch": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.9947916666666666,
+        "true_attributes": 0.9947916666666666,
+        "contradiction": 0.005208333333333333
+      },
+      "sight_only": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.9947916666666666,
+        "true_attributes": 0.9947916666666666,
+        "contradiction": 0.005208333333333333
+      },
+      "noisy_sight_only": {
+        "n": 192,
+        "right_object": 0.9947916666666666,
+        "correct_description": 0.9895833333333334,
+        "true_attributes": 0.9947916666666666,
+        "contradiction": 0.005208333333333333
+      },
+      "in_the_dark": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.9947916666666666,
+        "true_attributes": 0.9947916666666666,
+        "contradiction": 0.005208333333333333
+      },
+      "half_hidden": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.9947916666666666,
+        "true_attributes": 0.9947916666666666,
+        "contradiction": 0.005208333333333333
+      },
+      "noisy_one_lost": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.9947916666666666,
+        "true_attributes": 0.9947916666666666,
+        "contradiction": 0.005208333333333333
+      },
+      "never_met_clear": {
+        "n": 192,
+        "true_attributes": 0.796875
+      },
+      "never_met_noisy": {
+        "n": 192,
+        "true_attributes": 0.7395833333333334
+      },
+      "odd_temperature": {
+        "n": 72,
+        "right_object": 1.0,
+        "noticed": 1.0
+      }
+    },
+    {
+      "seed": 1007,
+      "clear": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.984375,
+        "true_attributes": 0.984375,
+        "contradiction": 0.015625
+      },
+      "noisy": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.9635416666666666,
+        "true_attributes": 0.9635416666666666,
+        "contradiction": 0.036458333333333336
+      },
+      "very_noisy": {
+        "n": 192,
+        "right_object": 0.9947916666666666,
+        "correct_description": 0.9010416666666666,
+        "true_attributes": 0.9010416666666666,
+        "contradiction": 0.09895833333333333
+      },
+      "sight_and_touch": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.984375,
+        "true_attributes": 0.984375,
+        "contradiction": 0.015625
+      },
+      "sight_only": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.984375,
+        "true_attributes": 0.984375,
+        "contradiction": 0.015625
+      },
+      "noisy_sight_only": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.984375,
+        "true_attributes": 0.984375,
+        "contradiction": 0.015625
+      },
+      "in_the_dark": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.984375,
+        "true_attributes": 0.984375,
+        "contradiction": 0.015625
+      },
+      "half_hidden": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.984375,
+        "true_attributes": 0.984375,
+        "contradiction": 0.015625
+      },
+      "noisy_one_lost": {
+        "n": 192,
+        "right_object": 1.0,
+        "correct_description": 0.984375,
+        "true_attributes": 0.984375,
+        "contradiction": 0.015625
+      },
+      "never_met_clear": {
+        "n": 192,
+        "true_attributes": 0.7552083333333334
+      },
+      "never_met_noisy": {
+        "n": 192,
+        "true_attributes": 0.734375
+      },
+      "odd_temperature": {
+        "n": 72,
+        "right_object": 1.0,
+        "noticed": 1.0
+      }
+    },
+    {
+      "seed": 1008,
+      "clear": {
+        "n": 192,
+        "right_object": 0.9791666666666666,
+        "correct_description": 0.953125,
+        "true_attributes": 0.953125,
+        "contradiction": 0.046875
+      },
+      "noisy": {
+        "n": 192,
+        "right_object": 0.9791666666666666,
+        "correct_description": 0.9427083333333334,
+        "true_attributes": 0.9427083333333334,
+        "contradiction": 0.057291666666666664
+      },
+      "very_noisy": {
+        "n": 192,
+        "right_object": 0.9739583333333334,
+        "correct_description": 0.8802083333333334,
+        "true_attributes": 0.8802083333333334,
+        "contradiction": 0.11979166666666667
+      },
+      "sight_and_touch": {
+        "n": 192,
+        "right_object": 0.9791666666666666,
+        "correct_description": 0.953125,
+        "true_attributes": 0.953125,
+        "contradiction": 0.046875
+      },
+      "sight_only": {
+        "n": 192,
+        "right_object": 0.9791666666666666,
+        "correct_description": 0.953125,
+        "true_attributes": 0.953125,
+        "contradiction": 0.046875
+      },
+      "noisy_sight_only": {
+        "n": 192,
+        "right_object": 0.9791666666666666,
+        "correct_description": 0.953125,
+        "true_attributes": 0.953125,
+        "contradiction": 0.046875
+      },
+      "in_the_dark": {
+        "n": 192,
+        "right_object": 0.9791666666666666,
+        "correct_description": 0.953125,
+        "true_attributes": 0.953125,
+        "contradiction": 0.046875
+      },
+      "half_hidden": {
+        "n": 192,
+        "right_object": 0.9791666666666666,
+        "correct_description": 0.953125,
+        "true_attributes": 0.953125,
+        "contradiction": 0.046875
+      },
+      "noisy_one_lost": {
+        "n": 192,
+        "right_object": 0.9791666666666666,
+        "correct_description": 0.953125,
+        "true_attributes": 0.953125,
+        "contradiction": 0.046875
+      },
+      "never_met_clear": {
+        "n": 192,
+        "true_attributes": 0.75
+      },
+      "never_met_noisy": {
+        "n": 192,
+        "true_attributes": 0.7291666666666666
+      },
+      "odd_temperature": {
+        "n": 72,
+        "right_object": 1.0,
+        "noticed": 1.0
+      }
+    }
+  ]
+}

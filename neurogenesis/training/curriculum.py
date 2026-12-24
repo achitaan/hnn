@@ -44,7 +44,8 @@ def _cosine(a: Optional[np.ndarray], b: Optional[np.ndarray]) -> float:
 
 def probe_stage_snapshot(brain: NeuroGenesisBrain, world: EmbodiedWorld) -> Dict[str, Any]:
     """Quick cognitive + physiological snapshot evaluated at the end of a developmental stage."""
-    ap = world.canonical("apple")
+    concepts = world.core_concepts
+    ap = world.canonical("apple" if "apple" in concepts else concepts[0])
     p_ap = brain.perceive(image=ap.image)
 
     all_top1, vis_top1, vis_top3, tt_top1 = 0, 0, 0, 0
@@ -54,7 +55,7 @@ def probe_stage_snapshot(brain: NeuroGenesisBrain, world: EmbodiedWorld) -> Dict
     mean_active_fracs = []
     mean_sops = []
 
-    for c in CORE_CONCEPTS:
+    for c in concepts:
         s = world.canonical(c)
         p_all = brain.perceive(image=s.image, touch=s.touch, taste=s.taste, sound=s.sound)
         p_vis = brain.perceive(image=s.image)
@@ -83,7 +84,7 @@ def probe_stage_snapshot(brain: NeuroGenesisBrain, world: EmbodiedWorld) -> Dict
                 tt_top1 += 1
             p_w = brain.perceive(words=[c])
             if p_w.imagined_image is not None:
-                w2v.append(_cosine(p_w.imagined_image, s.image))
+                w2v.append(_cosine(p_w.imagined_image, brain.look(s.image)))
             if p_w.imagined_touch is not None:
                 w2t.append(_cosine(p_w.imagined_touch, s.touch))
             if p_w.imagined_taste is not None:
@@ -105,16 +106,16 @@ def probe_stage_snapshot(brain: NeuroGenesisBrain, world: EmbodiedWorld) -> Dict
             for k in ("V_IT", "S1_TOUCH", "GC_TASTE", "A1_SOUND", "MAC_HUB", "LANG_NOUN", "LANG_ATTR")
         },
         "apple_predicted_nouns": [(w, round(sc, 3)) for w, sc in p_ap.predicted_nouns[:3]],
-        "four_sense_naming_acc": round(all_top1 / len(CORE_CONCEPTS), 4),
-        "vision_naming_top1": round(vis_top1 / len(CORE_CONCEPTS), 4),
-        "vision_naming_top3": round(vis_top3 / len(CORE_CONCEPTS), 4),
-        "touch_taste_naming_acc": round(tt_top1 / len(CORE_CONCEPTS), 4) if brain.current_stage >= 5 else 0.0,
+        "four_sense_naming_acc": round(all_top1 / len(concepts), 4),
+        "vision_naming_top1": round(vis_top1 / len(concepts), 4),
+        "vision_naming_top3": round(vis_top3 / len(concepts), 4),
+        "touch_taste_naming_acc": round(tt_top1 / len(concepts), 4) if brain.current_stage >= 5 else 0.0,
         "vision_to_touch_cos": safe_mean(v2t),
-        "vision_to_touch_coverage": len(v2t) / len(CORE_CONCEPTS),
+        "vision_to_touch_coverage": len(v2t) / len(concepts),
         "vision_to_taste_cos": safe_mean(v2g),
-        "vision_to_taste_coverage": len(v2g) / len(CORE_CONCEPTS),
+        "vision_to_taste_coverage": len(v2g) / len(concepts),
         "vision_to_sound_cos": safe_mean(v2a),
-        "vision_to_sound_coverage": len(v2a) / len(CORE_CONCEPTS),
+        "vision_to_sound_coverage": len(v2a) / len(concepts),
         "word_to_vision_cos": safe_mean(w2v),
         "word_to_touch_cos": safe_mean(w2t),
         "word_to_taste_cos": safe_mean(w2g),
@@ -140,10 +141,12 @@ def train_developmental_curriculum(
     a checkpoint after every developmental stage (stage_1.npz .. stage_6.npz + latest.npz).
     """
     world = world if world is not None else EmbodiedWorld(seed=seed)
-    brain = brain if brain is not None else NeuroGenesisBrain(seed=seed)
+    brain = brain if brain is not None else NeuroGenesisBrain(seed=seed, nouns=world.core_concepts)
     ep_cfg = dict(DEFAULT_STAGE_EPOCHS)
     if epochs_per_stage:
         ep_cfg.update(epochs_per_stage)
+
+    concepts = world.core_concepts
 
     ckpt_root = Path(checkpoint_dir) if checkpoint_dir is not None else None
     if ckpt_root is not None:
@@ -161,7 +164,7 @@ def train_developmental_curriculum(
         seq_ok = True
 
         for _ in range(n_ep):
-            order = list(CORE_CONCEPTS)
+            order = list(concepts)
             brain.rng.shuffle(order)
             for concept in order:
                 sample = world.sample(concept, variation=variation, sensory_noise=sensory_noise)
@@ -180,7 +183,7 @@ def train_developmental_curriculum(
             "description": stage_spec.description,
             "active_modalities": list(stage_spec.active_modalities),
             "epochs": n_ep,
-            "experiences": n_ep * len(CORE_CONCEPTS),
+            "experiences": n_ep * len(concepts),
             "elapsed_sec": round(elapsed, 2),
             "mean_trial_spikes": round(float(np.mean(trial_spikes)), 1),
             "mean_trial_sops": int(round(float(np.mean(trial_sops)))),

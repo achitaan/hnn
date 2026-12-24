@@ -1,0 +1,717 @@
+{
+  "seeds": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008
+  ],
+  "size": 1,
+  "learned_attention": true,
+  "several_views": false,
+  "summary": {
+    "object_choice": {
+      "quality": {
+        "mean": 0.9875,
+        "std": 0.0104,
+        "min": 0.97,
+        "max": 1.0
+      },
+      "position": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "two_qualities": {
+        "mean": 0.9712,
+        "std": 0.0181,
+        "min": 0.94,
+        "max": 0.99
+      },
+      "not": {
+        "mean": 0.9612,
+        "std": 0.03,
+        "min": 0.92,
+        "max": 1.0
+      },
+      "quality_not": {
+        "mean": 0.9163,
+        "std": 0.025,
+        "min": 0.87,
+        "max": 0.95
+      },
+      "relation": {
+        "mean": 0.9463,
+        "std": 0.0342,
+        "min": 0.9,
+        "max": 0.98
+      },
+      "other": {
+        "mean": 0.9912,
+        "std": 0.0064,
+        "min": 0.98,
+        "max": 1.0
+      },
+      "act": {
+        "mean": 0.9938,
+        "std": 0.0023,
+        "min": 0.99,
+        "max": 0.9971
+      },
+      "new_phrasing_object": {
+        "mean": 0.9666,
+        "std": 0.0106,
+        "min": 0.9486,
+        "max": 0.98
+      },
+      "new_phrasing_act": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "old_before": {
+      "right_object": {
+        "mean": 0.9991,
+        "std": 0.0025,
+        "min": 0.9931,
+        "max": 1.0
+      },
+      "correct_description": {
+        "mean": 0.9918,
+        "std": 0.0067,
+        "min": 0.9792,
+        "max": 1.0
+      },
+      "exact_wording": {
+        "mean": 0.9727,
+        "std": 0.0107,
+        "min": 0.9583,
+        "max": 0.9896
+      },
+      "contradiction": {
+        "mean": 0.0074,
+        "std": 0.0073,
+        "min": 0.0,
+        "max": 0.0208
+      }
+    },
+    "old_naming_before": {
+      "all_senses": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "vision_only": {
+        "mean": 0.9766,
+        "std": 0.0206,
+        "min": 0.9375,
+        "max": 1.0
+      },
+      "touch_taste": {
+        "mean": 0.9831,
+        "std": 0.0124,
+        "min": 0.9688,
+        "max": 1.0
+      }
+    },
+    "old_after": {
+      "right_object": {
+        "mean": 0.9961,
+        "std": 0.0054,
+        "min": 0.9861,
+        "max": 1.0
+      },
+      "correct_description": {
+        "mean": 0.9883,
+        "std": 0.0085,
+        "min": 0.9722,
+        "max": 1.0
+      },
+      "exact_wording": {
+        "mean": 0.9683,
+        "std": 0.011,
+        "min": 0.9514,
+        "max": 0.9861
+      },
+      "contradiction": {
+        "mean": 0.0104,
+        "std": 0.0074,
+        "min": 0.0,
+        "max": 0.0243
+      }
+    },
+    "old_naming_after": {
+      "all_senses": {
+        "mean": 0.9948,
+        "std": 0.0056,
+        "min": 0.9896,
+        "max": 1.0
+      },
+      "vision_only": {
+        "mean": 0.9492,
+        "std": 0.0322,
+        "min": 0.9062,
+        "max": 0.9896
+      },
+      "touch_taste": {
+        "mean": 0.9193,
+        "std": 0.0206,
+        "min": 0.8958,
+        "max": 0.9479
+      }
+    },
+    "new_after": {
+      "right_object": {
+        "mean": 0.9566,
+        "std": 0.0292,
+        "min": 0.9028,
+        "max": 0.9861
+      },
+      "correct_description": {
+        "mean": 0.8229,
+        "std": 0.0405,
+        "min": 0.7361,
+        "max": 0.875
+      },
+      "exact_wording": {
+        "mean": 0.4844,
+        "std": 0.0841,
+        "min": 0.3611,
+        "max": 0.6389
+      },
+      "contradiction": {
+        "mean": 0.1406,
+        "std": 0.0436,
+        "min": 0.0972,
+        "max": 0.2361
+      }
+    },
+    "new_naming_after": {
+      "all_senses": {
+        "mean": 0.9375,
+        "std": 0.0445,
+        "min": 0.875,
+        "max": 1.0
+      },
+      "vision_only": {
+        "mean": 0.7188,
+        "std": 0.0659,
+        "min": 0.625,
+        "max": 0.8333
+      },
+      "touch_taste": {
+        "mean": 0.8698,
+        "std": 0.0469,
+        "min": 0.7917,
+        "max": 0.9167
+      }
+    },
+    "old_untold": {
+      "right_object": {
+        "mean": 0.9952,
+        "std": 0.0069,
+        "min": 0.9826,
+        "max": 1.0
+      },
+      "correct_description": {
+        "mean": 0.8477,
+        "std": 0.0254,
+        "min": 0.8125,
+        "max": 0.8785
+      },
+      "exact_wording": {
+        "mean": 0.4952,
+        "std": 0.0251,
+        "min": 0.4479,
+        "max": 0.5312
+      },
+      "contradiction": {
+        "mean": 0.0994,
+        "std": 0.0243,
+        "min": 0.066,
+        "max": 0.1354
+      }
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 1001,
+      "object_choice": {
+        "quality": 0.98,
+        "position": 1.0,
+        "two_qualities": 0.98,
+        "not": 0.96,
+        "quality_not": 0.87,
+        "relation": 0.91,
+        "other": 0.98,
+        "act": 0.9914285714285714,
+        "new_phrasing_object": 0.9485714285714286,
+        "new_phrasing_act": 1.0
+      },
+      "old_before": {
+        "n": 288,
+        "right_object": 1.0,
+        "correct_description": 1.0,
+        "exact_wording": 0.9895833333333334,
+        "contradiction": 0.0
+      },
+      "old_naming_before": {
+        "all_senses": 1.0,
+        "vision_only": 1.0,
+        "touch_taste": 1.0
+      },
+      "old_after": {
+        "n": 288,
+        "right_object": 0.9965277777777778,
+        "correct_description": 0.9965277777777778,
+        "exact_wording": 0.9861111111111112,
+        "contradiction": 0.003472222222222222
+      },
+      "old_naming_after": {
+        "all_senses": 1.0,
+        "vision_only": 0.9895833333333334,
+        "touch_taste": 0.90625
+      },
+      "new_after": {
+        "n": 72,
+        "right_object": 0.9861111111111112,
+        "correct_description": 0.8333333333333334,
+        "exact_wording": 0.4444444444444444,
+        "contradiction": 0.1388888888888889
+      },
+      "new_naming_after": {
+        "all_senses": 0.9583333333333334,
+        "vision_only": 0.8333333333333334,
+        "touch_taste": 0.9166666666666666
+      },
+      "dales_law": true,
+      "old_untold": {
+        "n": 288,
+        "right_object": 1.0,
+        "correct_description": 0.8229166666666666,
+        "exact_wording": 0.4930555555555556,
+        "contradiction": 0.13541666666666666
+      }
+    },
+    {
+      "seed": 1002,
+      "object_choice": {
+        "quality": 0.99,
+        "position": 1.0,
+        "two_qualities": 0.99,
+        "not": 1.0,
+        "quality_not": 0.92,
+        "relation": 0.97,
+        "other": 0.99,
+        "act": 0.9942857142857143,
+        "new_phrasing_object": 0.9785714285714285,
+        "new_phrasing_act": 1.0
+      },
+      "old_before": {
+        "n": 288,
+        "right_object": 1.0,
+        "correct_description": 1.0,
+        "exact_wording": 0.9791666666666666,
+        "contradiction": 0.0
+      },
+      "old_naming_before": {
+        "all_senses": 1.0,
+        "vision_only": 0.9791666666666666,
+        "touch_taste": 0.96875
+      },
+      "old_after": {
+        "n": 288,
+        "right_object": 1.0,
+        "correct_description": 1.0,
+        "exact_wording": 0.9791666666666666,
+        "contradiction": 0.0
+      },
+      "old_naming_after": {
+        "all_senses": 1.0,
+        "vision_only": 0.9583333333333334,
+        "touch_taste": 0.90625
+      },
+      "new_after": {
+        "n": 72,
+        "right_object": 0.9722222222222222,
+        "correct_description": 0.8472222222222222,
+        "exact_wording": 0.3611111111111111,
+        "contradiction": 0.1527777777777778
+      },
+      "new_naming_after": {
+        "all_senses": 0.9583333333333334,
+        "vision_only": 0.625,
+        "touch_taste": 0.9166666666666666
+      },
+      "dales_law": true,
+      "old_untold": {
+        "n": 288,
+        "right_object": 0.9895833333333334,
+        "correct_description": 0.8611111111111112,
+        "exact_wording": 0.5104166666666666,
+        "contradiction": 0.08680555555555555
+      }
+    },
+    {
+      "seed": 1003,
+      "object_choice": {
+        "quality": 0.98,
+        "position": 1.0,
+        "two_qualities": 0.97,
+        "not": 0.92,
+        "quality_not": 0.95,
+        "relation": 0.97,
+        "other": 0.99,
+        "act": 0.9971428571428571,
+        "new_phrasing_object": 0.98,
+        "new_phrasing_act": 1.0
+      },
+      "old_before": {
+        "n": 288,
+        "right_object": 1.0,
+        "correct_description": 0.9895833333333334,
+        "exact_wording": 0.9583333333333334,
+        "contradiction": 0.010416666666666666
+      },
+      "old_naming_before": {
+        "all_senses": 1.0,
+        "vision_only": 0.9895833333333334,
+        "touch_taste": 0.9791666666666666
+      },
+      "old_after": {
+        "n": 288,
+        "right_object": 1.0,
+        "correct_description": 0.9895833333333334,
+        "exact_wording": 0.9583333333333334,
+        "contradiction": 0.010416666666666666
+      },
+      "old_naming_after": {
+        "all_senses": 0.9895833333333334,
+        "vision_only": 0.9375,
+        "touch_taste": 0.9375
+      },
+      "new_after": {
+        "n": 72,
+        "right_object": 0.9444444444444444,
+        "correct_description": 0.7361111111111112,
+        "exact_wording": 0.4583333333333333,
+        "contradiction": 0.2361111111111111
+      },
+      "new_naming_after": {
+        "all_senses": 0.9583333333333334,
+        "vision_only": 0.7083333333333334,
+        "touch_taste": 0.8333333333333334
+      },
+      "dales_law": true,
+      "old_untold": {
+        "n": 288,
+        "right_object": 1.0,
+        "correct_description": 0.8784722222222222,
+        "exact_wording": 0.4861111111111111,
+        "contradiction": 0.06597222222222222
+      }
+    },
+    {
+      "seed": 1004,
+      "object_choice": {
+        "quality": 0.99,
+        "position": 1.0,
+        "two_qualities": 0.94,
+        "not": 0.94,
+        "quality_not": 0.93,
+        "relation": 0.95,
+        "other": 1.0,
+        "act": 0.9942857142857143,
+        "new_phrasing_object": 0.9671428571428572,
+        "new_phrasing_act": 1.0
+      },
+      "old_before": {
+        "n": 288,
+        "right_object": 0.9930555555555556,
+        "correct_description": 0.9930555555555556,
+        "exact_wording": 0.9722222222222222,
+        "contradiction": 0.0
+      },
+      "old_naming_before": {
+        "all_senses": 1.0,
+        "vision_only": 0.9375,
+        "touch_taste": 0.9895833333333334
+      },
+      "old_after": {
+        "n": 288,
+        "right_object": 0.9895833333333334,
+        "correct_description": 0.9895833333333334,
+        "exact_wording": 0.96875,
+        "contradiction": 0.006944444444444444
+      },
+      "old_naming_after": {
+        "all_senses": 1.0,
+        "vision_only": 0.9166666666666666,
+        "touch_taste": 0.9375
+      },
+      "new_after": {
+        "n": 72,
+        "right_object": 0.9861111111111112,
+        "correct_description": 0.875,
+        "exact_wording": 0.4861111111111111,
+        "contradiction": 0.09722222222222222
+      },
+      "new_naming_after": {
+        "all_senses": 0.9583333333333334,
+        "vision_only": 0.75,
+        "touch_taste": 0.875
+      },
+      "dales_law": true,
+      "old_untold": {
+        "n": 288,
+        "right_object": 0.9826388888888888,
+        "correct_description": 0.8611111111111112,
+        "exact_wording": 0.53125,
+        "contradiction": 0.10416666666666667
+      }
+    },
+    {
+      "seed": 1005,
+      "object_choice": {
+        "quality": 1.0,
+        "position": 1.0,
+        "two_qualities": 0.99,
+        "not": 0.96,
+        "quality_not": 0.9,
+        "relation": 0.9,
+        "other": 0.99,
+        "act": 0.9957142857142857,
+        "new_phrasing_object": 0.9642857142857143,
+        "new_phrasing_act": 1.0
+      },
+      "old_before": {
+        "n": 288,
+        "right_object": 1.0,
+        "correct_description": 0.9895833333333334,
+        "exact_wording": 0.9791666666666666,
+        "contradiction": 0.010416666666666666
+      },
+      "old_naming_before": {
+        "all_senses": 1.0,
+        "vision_only": 0.9583333333333334,
+        "touch_taste": 0.9791666666666666
+      },
+      "old_after": {
+        "n": 288,
+        "right_object": 1.0,
+        "correct_description": 0.9861111111111112,
+        "exact_wording": 0.9722222222222222,
+        "contradiction": 0.013888888888888888
+      },
+      "old_naming_after": {
+        "all_senses": 0.9895833333333334,
+        "vision_only": 0.9270833333333334,
+        "touch_taste": 0.9270833333333334
+      },
+      "new_after": {
+        "n": 72,
+        "right_object": 0.9027777777777778,
+        "correct_description": 0.8333333333333334,
+        "exact_wording": 0.4305555555555556,
+        "contradiction": 0.1111111111111111
+      },
+      "new_naming_after": {
+        "all_senses": 0.875,
+        "vision_only": 0.6666666666666666,
+        "touch_taste": 0.7916666666666666
+      },
+      "dales_law": true,
+      "old_untold": {
+        "n": 288,
+        "right_object": 0.9895833333333334,
+        "correct_description": 0.8784722222222222,
+        "exact_wording": 0.5034722222222222,
+        "contradiction": 0.0798611111111111
+      }
+    },
+    {
+      "seed": 1006,
+      "object_choice": {
+        "quality": 0.97,
+        "position": 1.0,
+        "two_qualities": 0.95,
+        "not": 0.93,
+        "quality_not": 0.93,
+        "relation": 0.98,
+        "other": 0.99,
+        "act": 0.9928571428571429,
+        "new_phrasing_object": 0.9571428571428572,
+        "new_phrasing_act": 1.0
+      },
+      "old_before": {
+        "n": 288,
+        "right_object": 1.0,
+        "correct_description": 0.9930555555555556,
+        "exact_wording": 0.9756944444444444,
+        "contradiction": 0.006944444444444444
+      },
+      "old_naming_before": {
+        "all_senses": 1.0,
+        "vision_only": 0.96875,
+        "touch_taste": 0.9791666666666666
+      },
+      "old_after": {
+        "n": 288,
+        "right_object": 0.9861111111111112,
+        "correct_description": 0.9826388888888888,
+        "exact_wording": 0.9652777777777778,
+        "contradiction": 0.013888888888888888
+      },
+      "old_naming_after": {
+        "all_senses": 1.0,
+        "vision_only": 0.90625,
+        "touch_taste": 0.9479166666666666
+      },
+      "new_after": {
+        "n": 72,
+        "right_object": 0.9722222222222222,
+        "correct_description": 0.8333333333333334,
+        "exact_wording": 0.5555555555555556,
+        "contradiction": 0.125
+      },
+      "new_naming_after": {
+        "all_senses": 0.875,
+        "vision_only": 0.75,
+        "touch_taste": 0.875
+      },
+      "dales_law": true,
+      "old_untold": {
+        "n": 288,
+        "right_object": 1.0,
+        "correct_description": 0.8333333333333334,
+        "exact_wording": 0.5104166666666666,
+        "contradiction": 0.08333333333333333
+      }
+    },
+    {
+      "seed": 1007,
+      "object_choice": {
+        "quality": 1.0,
+        "position": 1.0,
+        "two_qualities": 0.98,
+        "not": 0.99,
+        "quality_not": 0.93,
+        "relation": 0.91,
+        "other": 0.99,
+        "act": 0.9942857142857143,
+        "new_phrasing_object": 0.9642857142857143,
+        "new_phrasing_act": 1.0
+      },
+      "old_before": {
+        "n": 288,
+        "right_object": 1.0,
+        "correct_description": 0.9895833333333334,
+        "exact_wording": 0.96875,
+        "contradiction": 0.010416666666666666
+      },
+      "old_naming_before": {
+        "all_senses": 1.0,
+        "vision_only": 0.9895833333333334,
+        "touch_taste": 0.96875
+      },
+      "old_after": {
+        "n": 288,
+        "right_object": 1.0,
+        "correct_description": 0.9895833333333334,
+        "exact_wording": 0.9652777777777778,
+        "contradiction": 0.010416666666666666
+      },
+      "old_naming_after": {
+        "all_senses": 0.9895833333333334,
+        "vision_only": 0.96875,
+        "touch_taste": 0.8958333333333334
+      },
+      "new_after": {
+        "n": 72,
+        "right_object": 0.9583333333333334,
+        "correct_description": 0.8055555555555556,
+        "exact_wording": 0.5,
+        "contradiction": 0.1527777777777778
+      },
+      "new_naming_after": {
+        "all_senses": 0.9166666666666666,
+        "vision_only": 0.75,
+        "touch_taste": 0.9166666666666666
+      },
+      "dales_law": true,
+      "old_untold": {
+        "n": 288,
+        "right_object": 1.0,
+        "correct_description": 0.8333333333333334,
+        "exact_wording": 0.4791666666666667,
+        "contradiction": 0.125
+      }
+    },
+    {
+      "seed": 1008,
+      "object_choice": {
+        "quality": 0.99,
+        "position": 1.0,
+        "two_qualities": 0.97,
+        "not": 0.99,
+        "quality_not": 0.9,
+        "relation": 0.98,
+        "other": 1.0,
+        "act": 0.99,
+        "new_phrasing_object": 0.9728571428571429,
+        "new_phrasing_act": 1.0
+      },
+      "old_before": {
+        "n": 288,
+        "right_object": 1.0,
+        "correct_description": 0.9791666666666666,
+        "exact_wording": 0.9583333333333334,
+        "contradiction": 0.020833333333333332
+      },
+      "old_naming_before": {
+        "all_senses": 1.0,
+        "vision_only": 0.9895833333333334,
+        "touch_taste": 1.0
+      },
+      "old_after": {
+        "n": 288,
+        "right_object": 0.9965277777777778,
+        "correct_description": 0.9722222222222222,
+        "exact_wording": 0.9513888888888888,
+        "contradiction": 0.024305555555555556
+      },
+      "old_naming_after": {
+        "all_senses": 0.9895833333333334,
+        "vision_only": 0.9895833333333334,
+        "touch_taste": 0.8958333333333334
+      },
+      "new_after": {
+        "n": 72,
+        "right_object": 0.9305555555555556,
+        "correct_description": 0.8194444444444444,
+        "exact_wording": 0.6388888888888888,
+        "contradiction": 0.1111111111111111
+      },
+      "new_naming_after": {
+        "all_senses": 1.0,
+        "vision_only": 0.6666666666666666,
+        "touch_taste": 0.8333333333333334
+      },
+      "dales_law": true,
+      "old_untold": {
+        "n": 288,
+        "right_object": 1.0,
+        "correct_description": 0.8125,
+        "exact_wording": 0.4479166666666667,
+        "contradiction": 0.11458333333333333
+      }
+    }
+  ]
+}

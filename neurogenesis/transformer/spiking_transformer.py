@@ -40,14 +40,16 @@ from __future__ import annotations
 
 import json
 import math
-from dataclasses import dataclass
+import re
+from dataclasses import dataclass, replace
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Dict, FrozenSet, List, Optional, Sequence, Tuple
 
 import numpy as np
 
 from neurogenesis.brain.connectome import BrainPerception, NeuroGenesisBrain
-from neurogenesis.engine.network import EventDrivenSpikingNetwork
+from neurogenesis.brain.exploration import Explorer
+from neurogenesis.engine.network import EventDrivenSpikingNetwork, SimulationResult
 from neurogenesis.transformer.episodes import (
     ACTION_MODES,
     ID_TO_TOKEN,
@@ -59,10 +61,12 @@ from neurogenesis.transformer.episodes import (
     parse_prompt,
     tokenize_text,
 )
+from neurogenesis.transformer.word_learning import MEANINGS, NOT, WordLesson, related_slots
 from neurogenesis.world.sensory_world import (
     ATTRIBUTE_WORDS,
     CONCEPT_SPECS,
     EmbodiedWorld,
+    SensorySample,
 )
 
 
@@ -75,6 +79,7 @@ N_NOUN_SLOTS = 36
 N_ATTRS = len(ATTRIBUTE_WORDS)  # 28
 N_VOCAB = len(VOCAB)            # 132
 N_GEN_STEPS = 14
+N_HEARD_WORDS = 192  # different words a brain with learned attention can tell apart
 
 HEAD_NAMES: Tuple[str, ...] = ("visual", "tactile", "taste", "acoustic", "position", "action")
 HEAD_ATTR_SLICES: Dict[str, Tuple[int, int]] = {
@@ -102,6 +107,11 @@ class WorkingMemorySlotState:
     imagined_sound: Optional[np.ndarray]
     encoding_spikes: int
     encoding_sops: int
+    felt_now: bool = False             # what is felt live overrules what was told (see `_recall_told_words`)
+    stated_attrs: Tuple[str, ...] = () # adjectives the prompt gave this object
+    surprises: Tuple[int, ...] = ()    # qualities far stronger than remembered, most telling first
+    unfamiliar: bool = False           # unlike anything met before (needs a second take, see `ask`)
+    takes: Tuple[Dict[str, np.ndarray], ...] = ()  # what an unfamiliar object felt like
 
 
 @dataclass
@@ -135,6 +145,10 @@ class ThoughtGenerationResult:
     # Detailed chronological spike trace of the attention + thought cascade for live UI
     attention_trace: Dict[str, Any]
     generation_steps: List[Dict[str, Any]]
+    # True when the words came from memory of being told, False when read off the senses
+    description_recalled: bool = False
+    # True when the object is unfamiliar and the brain asked what it is (see `hear_answer`)
+    asked: bool = False
 
 
 _OPPONENT_PAIRS: Tuple[Tuple[int, int], ...] = (
@@ -148,11 +162,28 @@ _OPPONENT_PAIRS: Tuple[Tuple[int, int], ...] = (
 
 _ATTR_TO_IDX: Dict[str, int] = {w: i for i, w in enumerate(ATTRIBUTE_WORDS)}
 _ATTR_SET = frozenset(ATTRIBUTE_WORDS)
+QUESTION = "i do not know this . what is it ?"
+_NAMING_WORDS = frozenset({"is", "called", "a", "an", "the"})
+_DESCRIBING_WORDS: Dict[str, str] = {
+    "tastes": "taste_bite", "feels": "touch_feel", "looks": "look_see", "sounds": "listen_hear",
+    "safe": "safety_check", "warning": "safety_check",
+}
 _OPP_MAP: Dict[int, int] = {}
 for _a_i, _b_i in _OPPONENT_PAIRS:
     _OPP_MAP[_a_i] = _b_i
     _OPP_MAP[_b_i] = _a_i
+_HEAD_OF: Dict[str, str] = {ATTRIBUTE_WORDS[i]: h for h, (a, b) in HEAD_ATTR_SLICES.items() for i in range(a, b)}
+_MEANING_IDX: Dict[str, int] = {m: i for i, m in enumerate(MEANINGS)}
 _Q_POP_MAP: Dict[str, str] = {"visual": "Q_VIS", "tactile": "Q_TOUCH", "taste": "Q_TASTE", "acoustic": "Q_SOUND"}
+_SENSES = ("image", "touch", "taste", "sound")
+_SENSE_CORTEX = {"image": "V_IT", "touch": "S1_TOUCH", "taste": "GC_TASTE", "sound": "A1_SOUND"}
+# A sensation overrules memory when it is off by at least this much, and by this many times the typical error
+_SURPRISE_MIN = 0.35
+_SURPRISE_RATIO = 4.0
+_JUDGEMENTS = frozenset(_ATTR_TO_IDX[w] for w in ("edible", "hazard"))
+# How much more of a quality than remembered makes it the thing to mention, at least and against the typical error
+_TELLING_MIN = 0.25
+_TELLING_RATIO = 3.0
 _BORDER_BUF_28D = np.empty((96, 3), dtype=np.float32)
 
 
@@ -400,6 +431,10 @@ def _extract_grounded_28d_from_brain_trace(
     return vec
 
 
+def _unit(v: np.ndarray) -> np.ndarray:
+    return v / (float(np.linalg.norm(v)) + 1e-9)
+
+
 class SpikingCorticalTransformer:
     """
     NeuroGenesis-GPT: Multi-Column, 6-Head Event-Driven Spiking Cortical Transformer.
@@ -420,7 +455,15 @@ class SpikingCorticalTransformer:
         seed: int = 42,
         use_cpp: bool = True,
         sensory_first_grounded: bool = True,
+        learned_attention: bool = False,
     ) -> None:
+        """
+        `learned_attention`: start without knowing what any word of a question means, and learn
+        it from sentences said while the meant object is pointed at (see `learn_words`).
+        When False, a hand-written word list and parser decide it (the original design).
+        """
+        self.learned_attention = learned_attention
+        self.heard_words: Dict[str, int] = {}
         self.seed = seed
         self.rng = np.random.default_rng(seed)
         self.use_cpp = use_cpp
@@ -449,18 +492,231 @@ class SpikingCorticalTransformer:
         self._recall_tx_groups: int = -1
         self._recall_cache: Dict[str, Tuple[BrainPerception, np.ndarray]] = {}
         self._recall_cache_version: Tuple[Any, ...] = ()
+        self._candidate_cache: Dict[str, Dict[str, Tuple[np.ndarray, np.ndarray]]] = {}
 
         # Persistent multi-turn prefrontal working-memory buffer
         self._wm_slots: List[WorkingMemorySlotState] = []
         self._wm_turn_count: int = 0
         self._wm_last_attended_slot: Optional[int] = None
         self._wm_last_attended_entity: Optional[str] = None
+        self._novelty: Optional[Explorer] = None
+        self._asked_about: Optional[WorkingMemorySlotState] = None
 
         # Build the multi-column Spiking Transformer cortex
         self.cortex = EventDrivenSpikingNetwork(seed=seed + 500)
         self._build_transformer_cortex()
         if self.sensory_first_grounded and len(self.sensory_brain.noun_word_to_slot) >= 4:
             self._calibrate_sensory_gain()
+
+    # Learning what words mean. Synapses onto a meaning settle where strengthening balances
+    # weakening, so a word only gets a meaning that fits nearly every time it is used.
+    WORD_LR = 0.10
+    WORD_LR_END = 0.02
+    WORD_LTD = 3.0
+    WORD_THETA = 3.4
+    WORD_EXPECTED = 0.5
+    WORD_GAP_MS = 130.0  # pause between words, long enough for spike traces to fade
+    WORD_BURST = tuple(1.0 + 2.3 * k for k in range(16))
+    WORD_EVIDENCE = 0.42  # share of a word's synapses that acts while listening; too little to fire a meaning
+    WORD_URGE = 3.1       # then this push to all meanings alike, so that the strongest one fires first
+    WORD_URGE_MS = (38.0, 46.0)
+    WORD_URGE_STEPS = 100
+
+    def hear(self, words: Sequence[str]) -> List[Tuple[str, str]]:
+        """
+        Listen to words one after another; returns (word, meaning) for those that evoke one.
+        Meanings first only gather evidence. If they could fire at once, a slightly shorter
+        axon would beat a stronger synapse.
+        """
+        net = self.cortex
+        known = [w for w in words if w in self.heard_words]
+        if not known:
+            return []
+        start, sl = net.populations["HEARD_WORD"].start_idx, net.populations["MEANING"].slice
+        n_meanings = sl.stop - sl.start
+        steps = np.linspace(*self.WORD_URGE_MS, self.WORD_URGE_STEPS)
+        within = np.arange(n_meanings) * (steps[1] - steps[0]) / (n_meanings + 1)
+        push = (steps[:, None] + within).ravel()
+        begins = np.arange(len(known))[:, None] * self.WORD_GAP_MS
+        n_push = len(known) * len(push)
+        times = np.concatenate([(begins + np.array(self.WORD_BURST)).ravel(), (begins + push).ravel()])
+        neurons = np.concatenate([
+            np.repeat([start + self.heard_words[w] for w in known], len(self.WORD_BURST)),
+            np.tile(np.arange(sl.start, sl.stop), len(known) * len(steps)),
+        ])
+        currents = np.concatenate([
+            np.full(len(known) * len(self.WORD_BURST), 1.85), np.full(n_push, self.WORD_URGE / len(steps)),
+        ])
+        order = np.argsort(times, kind="stable")
+        sim = net.run(
+            ext_times=times[order],
+            ext_neurons=neurons[order].astype(np.int32),
+            ext_currents=currents[order].astype(np.float32),
+            t_max=len(known) * self.WORD_GAP_MS,
+            max_spikes=20000,
+            group_tx_gain=self._g_tx_hear_arr,
+            backend=self.backend,
+        )
+        if sim.simultaneous_count:
+            raise AssertionError("simultaneous spikes while listening")
+        first: Dict[int, int] = {}
+        for t, nid in zip(sim.spike_times, sim.spike_neurons):
+            if sl.start <= nid < sl.stop:
+                first.setdefault(int(t // self.WORD_GAP_MS), int(nid) - sl.start)
+        return [(known[i], MEANINGS[m]) for i, m in sorted(first.items())]
+
+    def _understand(self, parsed: ParsedPrompt) -> ParsedPrompt:
+        """Replace what the hand-written parser says about which object is meant and what is done to it."""
+        nouns = self.sensory_brain.noun_word_to_slot
+        qualities: List[Tuple[str, str]] = []
+        negated: List[Tuple[str, str]] = []
+        position = relation = act = None
+        negate_next = False
+        for _, meaning in self.hear([w for w in parsed.query_tokens if w not in nouns]):
+            if meaning == NOT:
+                negate_next = True
+            elif meaning in _ATTR_TO_IDX:
+                cues = negated if negate_next else qualities
+                if (meaning, _HEAD_OF[meaning]) not in cues:
+                    cues.append((meaning, _HEAD_OF[meaning]))
+                negate_next = False
+            elif meaning in POS_KEYS:
+                position = position or meaning
+            elif meaning in ACTION_MODES:
+                act = act or meaning
+            else:
+                relation = relation or meaning
+        if relation == "rel_other" and negated and not qualities:
+            # "not the hot one, the other one" rejects the hot one once, not twice.
+            qualities, negated = negated, []
+        if not qualities and not negated and position is None:
+            named = [w for w in parsed.query_tokens if w in parsed.scene_entities]
+            if named:
+                position = f"pos_{parsed.scene_entities.index(named[0])}"
+            elif parsed.scene_entities:
+                position = "pos_last"
+        return replace(
+            parsed, query_cues=qualities, negated_cues=negated, position_cue=position, relation_cue=relation,
+            action_mode=act or "look_see",
+        )
+
+    @staticmethod
+    def _imagine(meanings: Sequence[str], keys: np.ndarray, previous_slot: Optional[int]) -> List[int]:
+        """Objects that a series of meanings leads to; none if nothing was understood."""
+        score = np.zeros(len(keys))
+        sign, slot, relation = 1.0, previous_slot, None
+        for m in meanings:
+            if m == NOT:
+                sign = -1.0
+            elif m in _ATTR_TO_IDX:
+                score += sign * keys[:, _ATTR_TO_IDX[m]]
+                sign = 1.0
+            elif m in POS_KEYS:
+                slot = len(keys) - 1 if m == "pos_last" else POS_KEYS.index(m)
+            elif m in REL_KEYS:
+                relation = relation or m
+        if score.any():
+            slot = int(np.argmax(score))
+        if slot is None:
+            return []
+        return related_slots(relation, slot, len(keys)) if relation else [slot]
+
+    def learn_words(
+        self, lesson: WordLesson, lr: float, settled: FrozenSet[str] = frozenset(), pointing: bool = True
+    ) -> int:
+        """
+        Joint attention: someone says a sentence, points at an object and acts on it. For every word, each
+        candidate meaning is tried out on the scene. Meanings that lead to the object pointed
+        at fire just after the word (their synapse strengthens); meanings that lead elsewhere
+        fire just before it (their synapse weakens). `settled` words keep their meaning.
+
+        With `pointing=False` the brain guesses an object itself and is only told yes or no.
+        """
+        if not self.learned_attention:
+            raise ValueError("this brain's attention is wired by hand; build it with learned_attention=True")
+        slots = self.encode_scene_to_working_memory(lesson.scene)
+        n = len(slots)
+        keys = np.stack([sl.contrast_keys for sl in slots])
+        words = tokenize_text(lesson.question)
+        learning = [i for i, w in enumerate(words) if w.isalnum() and w not in settled]
+        for i in learning:
+            if words[i] not in self.heard_words and len(self.heard_words) < N_HEARD_WORDS:
+                self.heard_words[words[i]] = len(self.heard_words)
+        learning = [i for i in learning if words[i] in self.heard_words]
+
+        # What the sentence means to the brain so far. Where that already leads to the right
+        # object there is little left to learn from it.
+        evoked = dict(self.hear(list(dict.fromkeys(words))))
+        meanings = [evoked[w] for w in words if w in evoked]
+        expected_act = next((m for m in meanings if m in ACTION_MODES), None) == lesson.action
+        if expected_act and lesson.target_slot in self._imagine(meanings, keys, lesson.previous_slot):
+            lr *= self.WORD_EXPECTED
+        qualities = {
+            i: _ATTR_TO_IDX[evoked[w]] for i, w in enumerate(words) if w in settled and evoked.get(w) in _ATTR_TO_IDX
+        }
+        anchor = lesson.previous_slot
+        if qualities:
+            anchor = int(np.argmax(keys[:, list(qualities.values())].sum(axis=1)))
+
+        target = lesson.target_slot
+        if not pointing:
+            guess = int(self.rng.integers(n))
+            if guess != target:
+                others = [s for s in range(n) if s != guess]
+                target = int(self.rng.choice(others))  # "no" leaves only the others to consider
+
+        # How often each meaning should be strengthened (good) or weakened (bad) by this scene.
+        rivals = [s for s in range(n) if s != target]
+        good = np.zeros(len(MEANINGS))
+        good[:N_ATTRS] = (keys[target] > keys[rivals]).mean(axis=0) * (keys[target] >= 0.36)
+        for k, pos in enumerate(POS_KEYS):
+            good[_MEANING_IDX[pos]] = (n - 1 if pos == "pos_last" else k) == target
+        good[_MEANING_IDX[lesson.action]] = 1.0  # the act is seen, whatever object is meant
+        bad = 1.0 - good
+        for rel in REL_KEYS:
+            i_rel = _MEANING_IDX[rel]
+            led_to = related_slots(rel, anchor, n) if anchor is not None else []
+            if target in led_to:
+                good[i_rel] = 1.0 / len(led_to)
+                bad[i_rel] = 0.5 * (1.0 - good[i_rel])  # vague, but not wrong
+            elif anchor is None and settled:
+                bad[i_rel] = 0.0  # the rest was not understood, so nothing can be concluded
+
+        net = self.cortex
+        word0, meaning0 = net.populations["HEARD_WORD"].start_idx, net.populations["MEANING"].start_idx
+        i_not = _MEANING_IDX[NOT]
+        ev: List[Tuple[float, int, float]] = []
+        for k, i in enumerate(learning):
+            t0 = k * self.WORD_GAP_MS
+            following = min((j for j in qualities if j > i), default=None)
+            if following is not None:
+                sign = {j: (-1.0 if j == following else 1.0) for j in qualities}
+                score = sum(sign[j] * keys[:, q] for j, q in qualities.items())
+                good[i_not] = float(score[target] > score[rivals].max())
+            else:
+                good[i_not] = 0.0
+            bad[i_not] = 0.0 if (settled and anchor is None) else 1.0 - good[i_not]
+            draw = self.rng.random(len(MEANINGS))
+            ev.append((t0 + 3.0, word0 + self.heard_words[words[i]], 1.85))
+            ev += [(t0 + 6.0 + 0.01 * m, meaning0 + int(m), 12.0) for m in np.nonzero(draw < good)[0]]
+            ev += [(t0 + 1.0 + 0.01 * m, meaning0 + int(m), 12.0) for m in np.nonzero(draw >= 1.0 - bad)[0]]
+        ev.sort()
+        if not ev:
+            return 0
+        sim = net.run(
+            ext_times=np.array([e[0] for e in ev]),
+            ext_neurons=np.array([e[1] for e in ev], dtype=np.int32),
+            ext_currents=np.array([e[2] for e in ev], dtype=np.float32),
+            t_max=len(learning) * self.WORD_GAP_MS,
+            enable_learning=True,
+            group_lr=self._word_lr_arr * np.float32(lr),
+            group_tx_gain=self._g_tx_silent_arr,
+            a_plus=1.0,
+            a_minus=self.WORD_LTD,
+            ltd_inactive=0.0,
+            backend=self.backend,
+        )
+        return sim.simultaneous_count
 
     def _sensory_state_version(self) -> Tuple[Any, ...]:
         br = self.sensory_brain
@@ -1027,6 +1283,55 @@ class SpikingCorticalTransformer:
             net.add_projection(f"RSG_{s}->VG_N", f"REL_SLOT_GATE_{s}", f"VAL_GATE_NOUN_{s}", connectivity=1.0, w_init_range=(0.10, 0.10), w_min=0.0, w_max=0.5, delay_range=(1.0, 1.25))
             net.add_projection(f"RSG_{s}->VG_A", f"REL_SLOT_GATE_{s}", f"VAL_GATE_ATTR_{s}", connectivity=1.0, w_init_range=(0.10, 0.10), w_min=0.0, w_max=0.5, delay_range=(1.0, 1.25))
 
+        # ---- 8. Learned word meanings: any heard word can come to evoke any meaning ----
+        if self.learned_attention:
+            net.add_population("HEARD_WORD", "WORD_MEANING", N_HEARD_WORDS, is_input=True, tau_m=12.0, tau_ref=2.0, theta_base=1.0, theta_adapt_inc=0.05, heterogeneity=0.0)
+            net.add_population("MEANING", "WORD_MEANING", len(MEANINGS), tau_m=20.0, tau_theta=20.0, tau_ref=3.0, theta_base=self.WORD_THETA, theta_adapt_inc=0.2, heterogeneity=0.005)
+            net.add_population("MEANING_INH", "WORD_MEANING", 4, is_inhibitory=True, tau_m=10.0, tau_theta=10.0, tau_ref=1.0, theta_base=0.72, theta_adapt_inc=0.02, heterogeneity=0.005)
+            net.add_projection("HEARD_WORD->MEANING", "HEARD_WORD", "MEANING", connectivity=1.0, w_init_range=(0.10, 0.20), w_min=0.0, w_max=1.0, delay_range=(1.0, 1.25))
+            net.add_projection("MEANING->INH", "MEANING", "MEANING_INH", connectivity=1.0, w_init_range=(0.90, 0.90), w_min=0.0, w_max=1.0, delay_range=(0.06, 0.10))
+            net.add_projection("MEANING_INH->MEANING", "MEANING_INH", "MEANING", connectivity=1.0, w_init_range=(-3.0, -3.0), w_min=-4.0, w_max=0.0, delay_range=(0.06, 0.10))
+
+        # ---- 9. Told-Description Memory (object x action -> the words heard for it) ----
+        # A conjunctive cell fires only when the attended object (0.95) and the action (0.55) coincide;
+        # repeated action volleys alone stay below 1.30. Its outgoing synapses start near zero, so an
+        # object/action pair that was never described stays silent and speech falls back to the senses.
+        net.add_population(
+            "TOLD_CONJ", "TOLD_MEM", N_NOUN_SLOTS * len(ACTION_MODES),
+            tau_m=6.0, tau_theta=18.0, tau_ref=3.0, theta_base=1.30, theta_adapt_inc=0.30, heterogeneity=0.005,
+        )
+        for role in (1, 2):
+            net.add_population(
+                f"TOLD_ATTR{role}", "TOLD_MEM", N_ATTRS,
+                tau_m=10.0, tau_theta=18.0, tau_ref=3.0, theta_base=0.80, theta_adapt_inc=0.30, heterogeneity=0.005,
+            )
+        w_noun = np.zeros((N_NOUN_SLOTS, N_NOUN_SLOTS * len(ACTION_MODES)), dtype=np.float32)
+        w_act = np.zeros((len(ACTION_MODES), N_NOUN_SLOTS * len(ACTION_MODES)), dtype=np.float32)
+        for slot in range(N_NOUN_SLOTS):
+            for a_i in range(len(ACTION_MODES)):
+                cell = slot * len(ACTION_MODES) + a_i
+                w_noun[slot, cell] = 0.95
+                w_act[a_i, cell] = 0.55
+        net.add_projection("RES_NOUN->TOLD_CONJ", "RESIDUAL_NOUN", "TOLD_CONJ", weights_matrix=w_noun, w_min=0.0, w_max=2.0, delay_range=(0.85, 1.05))
+        net.add_projection("Q_ACTION->TOLD_CONJ", "Q_ACTION", "TOLD_CONJ", weights_matrix=w_act, w_min=0.0, w_max=2.0, delay_range=(0.85, 1.05))
+        for role in (1, 2):
+            net.add_projection(
+                f"TOLD_CONJ->ATTR{role}", "TOLD_CONJ", f"TOLD_ATTR{role}",
+                connectivity=1.0, w_init_range=(0.005, 0.015), w_min=0.0, w_max=1.40, delay_range=(0.85, 1.05),
+            )
+
+        # Word-order habit: how often each word was heard first (or second) for an action. The three
+        # action volleys summate, so a stronger habit fires its neuron earlier and more often.
+        for role in (1, 2):
+            net.add_population(
+                f"ORDER_ATTR{role}", "TOLD_MEM", N_ATTRS,
+                tau_m=12.0, tau_theta=18.0, tau_ref=2.0, theta_base=0.40, theta_adapt_inc=0.10, heterogeneity=0.005,
+            )
+            net.add_projection(
+                f"Q_ACTION->ORDER{role}", "Q_ACTION", f"ORDER_ATTR{role}",
+                connectivity=1.0, w_init_range=(0.005, 0.015), w_min=0.0, w_max=1.00, delay_range=(0.85, 1.05),
+            )
+
         net.compile()
 
         pop_by_id: List[Tuple[str, str, bool]] = [("", "", False)] * net.n_neurons
@@ -1048,6 +1353,13 @@ class SpikingCorticalTransformer:
         l1_val_gates = {f"SG_{s}->VG_N" for s in range(MAX_WM_SLOTS)} | {f"SG_{s}->VG_A" for s in range(MAX_WM_SLOTS)}
         self._g_tx_attn: Dict[str, float] = {gn: 0.0 for gn in (lm_keep | rel_groups)}
         self._g_tx_attn_rel: Dict[str, float] = {gn: 0.0 for gn in (lm_keep | l1_val_gates)}
+        if self.learned_attention:
+            hearing = {"HEARD_WORD->MEANING", "MEANING->INH", "MEANING_INH->MEANING"}
+            heard = {gn: float(gn in hearing) for gn in net.groups}
+            heard["HEARD_WORD->MEANING"] = self.WORD_EVIDENCE
+            self._g_tx_hear_arr = net.build_group_array(heard, default=0.0).copy()
+            self._g_tx_silent_arr = np.zeros_like(self._g_tx_hear_arr)
+            self._word_lr_arr = net.build_group_array({"HEARD_WORD->MEANING": 1.0}, default=0.0).copy()
         self._g_tx_gen: Dict[str, float] = {gn: (1.0 if gn in lm_keep else 0.0) for gn in net.groups}
         self._g_tx_attn_arr: np.ndarray = net.build_group_array(self._g_tx_attn, default=1.0)
         self._g_tx_attn_rel_arr: np.ndarray = net.build_group_array(self._g_tx_attn_rel, default=1.0)
@@ -1068,6 +1380,170 @@ class SpikingCorticalTransformer:
     # -----------------------------------------------------------------------
     # Working-Memory Grounded Sensory Simulation + Contrast Normalization
     # -----------------------------------------------------------------------
+    def _remember(self, word: str) -> Tuple[BrainPerception, np.ndarray]:
+        """What the brain imagines when it thinks of a known word, and the 28D profile of that image."""
+        ver = self._sensory_state_version()
+        if ver != self._recall_cache_version:
+            self._recall_cache.clear()
+            self._candidate_cache.clear()
+            self._recall_cache_version = ver
+        cached = self._recall_cache.get(word)
+        if cached is not None:
+            return cached
+        trace = self._recall_concept_imagery(word)
+        # Complementary Learning Systems (CLS): if this concept has a fresh hippocampal
+        # episodic trace in sensory_brain.episodic_buffer (e.g. from Stage-8 online teaching),
+        # hippocampal pattern completion sharpens neocortical top-down sensory recall!
+        lived = [
+            m for m in self.sensory_brain.episodic_buffer
+            if m.get("concept") == word or (m.get("words") and m["words"][0] == word)
+        ]
+        if lived and self.sensory_first_grounded:
+            memories = self._most_typical_first(word, lived)
+            for sense in _SENSES:
+                imagined = getattr(trace, f"imagined_{sense}")
+                memory = next((m for m in memories if m.get(sense) is not None), None)
+                if memory is not None and imagined is not None:
+                    felt = np.asarray(memory[sense], dtype=np.float32)
+                    setattr(trace, f"imagined_{sense}", (0.35 * imagined + 0.65 * felt).astype(np.float32))
+        prof = self._profile(trace)
+        self._recall_cache[word] = (trace, prof)
+        return trace, prof
+
+    def _most_typical_first(self, word: str, lived: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:
+        """
+        Only the latest memory of `word`, or, in a brain that keeps an average picture with each
+        word, all of them, starting with the one that looks most like that picture: things met in
+        busy rooms were often half hidden.
+        """
+        br = self.sensory_brain
+        slot = br.noun_word_to_slot.get(word)
+        seen = [m for m in lived if m.get("image") is not None]
+        if not br.eye_to_words or slot is None or not br.times_pictured[slot] or not seen:
+            return [lived[-1]]
+        alike = br.match_pictures([m["image"] for m in seen])[:, slot]
+        return [seen[i] for i in np.argsort(-alike, kind="stable")]
+
+    def _profile(self, trace: BrainPerception, explicit_attrs: Sequence[str] = ()) -> np.ndarray:
+        return _extract_grounded_28d_from_brain_trace(
+            trace,
+            explicit_attrs=explicit_attrs,
+            sensory_grounded=self.sensory_first_grounded,
+            baseline_mean=self.sensory_baseline_mean,
+            baseline_std=self.sensory_baseline_std,
+        )
+
+    def _imagined_candidate(self, word: str) -> Dict[str, Tuple[np.ndarray, np.ndarray]]:
+        """Unit-length receptor and cortical patterns that imagining `word` would produce, per sense."""
+        trace, _ = self._remember(word)
+        cached = self._candidate_cache.get(word)
+        if cached is None:
+            cached = {}
+            for sense, pop in _SENSE_CORTEX.items():
+                imagined = getattr(trace, f"imagined_{sense}")
+                if imagined is not None:
+                    cached[sense] = (
+                        _unit(self._sense_encoder(sense).encode(imagined)),
+                        _unit(trace.activities[pop]),
+                    )
+            self._candidate_cache[word] = cached
+        return cached
+
+    def _sense_encoder(self, sense: str) -> Any:
+        br = self.sensory_brain
+        return {
+            "image": br.vis_encoder, "touch": br.touch_encoder,
+            "taste": br.taste_encoder, "sound": br.sound_encoder,
+        }[sense]
+
+    def _explorer(self) -> Optional[Explorer]:
+        """The brain's sense of what is new, or None if it has no memories to compare with."""
+        if not self.sensory_brain.episodic_buffer:
+            return None
+        if self._novelty is None or self._novelty.brain is not self.sensory_brain:
+            try:
+                self._novelty = Explorer(self.sensory_brain)
+            except ValueError:
+                return None
+        return self._novelty
+
+    def _recognise(self, felt: Dict[str, np.ndarray], trace: BrainPerception) -> str:
+        """
+        Recognition by imagination: picture every known object in turn and keep the one
+        whose imagined sensations best match what is being sensed. Uses only what the
+        brain has learned; senses that are missing are left out of the comparison. Only for
+        brains without memories of every object they can name: looking through those (`Explorer.closest`) copes far better
+        with a grainy view, as imagined pictures are blurry.
+        """
+        sensed = {
+            sense: (_unit(self._sense_encoder(sense).encode(v)), _unit(trace.activities[_SENSE_CORTEX[sense]]))
+            for sense, v in felt.items()
+        }
+        best_word, best_score = "", -1.0
+        for word in self.sensory_brain.noun_word_to_slot:
+            imagined = self._imagined_candidate(word)
+            score = 0.0
+            for sense, (receptors, cortex) in sensed.items():
+                if sense not in imagined:
+                    continue
+                match = float(receptors @ imagined[sense][0])
+                if sense == "image":
+                    # An imagined picture is blurry, so the cortical pattern has a say as well
+                    match = 0.5 * match + 0.175 * float(cortex @ imagined[sense][1])
+                score += match
+            if score > best_score:
+                best_word, best_score = word, score
+        return best_word
+
+    def _perceive_with_memory(
+        self, felt: Dict[str, np.ndarray], word: str
+    ) -> Tuple[BrainPerception, bool, Tuple[int, ...]]:
+        """
+        Predictive perception of an unnamed object. Memory of the recognised object
+        cleans up noise and fills in missing senses, except where a sensation differs
+        from memory by far more than the others do (a hot apple): there the sensation wins.
+        Returns the percept, whether anything felt surprising, and the qualities that are
+        far stronger than remembered, most telling first.
+        """
+        memory, usual = self._remember(word)
+        errors = {
+            sense: np.abs(felt[sense] - getattr(memory, f"imagined_{sense}"))
+            for sense in ("touch", "taste", "sound")
+            if sense in felt and getattr(memory, f"imagined_{sense}") is not None
+        }
+        if not errors:
+            return memory, False, ()
+        typical = float(np.median(np.concatenate(list(errors.values()))))
+        surprise = max(_SURPRISE_MIN, _SURPRISE_RATIO * typical)
+        surprised = any(bool((err > surprise).any()) for err in errors.values())
+        updates = {
+            f"imagined_{sense}": np.where(
+                err > surprise, felt[sense], getattr(memory, f"imagined_{sense}")
+            ).astype(np.float32)
+            for sense, err in errors.items()
+        }
+        percept = replace(memory, **updates)
+        if not surprised:
+            return percept, False, ()
+        rise = self._profile(percept) - usual
+        # What is felt comes before what is concluded from it
+        telling = sorted(
+            (int(i) for i in np.flatnonzero(rise >= max(_TELLING_MIN, _TELLING_RATIO * typical))),
+            key=lambda i: (i in _JUDGEMENTS, -rise[i]),
+        )
+        return percept, True, tuple(telling)
+
+    def _look_at(self, stim: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+        """Turn the eyes to the object once, so that everything after works on the same look."""
+        if stim is None:
+            return None
+        out = dict(stim)
+        if out.get("image") is not None:
+            out["image"] = self.sensory_brain.look(out["image"])
+        if out.get("again"):
+            out["again"] = self._look_at(out["again"])
+        return out
+
     def encode_scene_to_working_memory(
         self,
         entities: Sequence[str],
@@ -1077,11 +1553,6 @@ class SpikingCorticalTransformer:
         explicit_attrs = explicit_attrs or {}
         raw_stimuli = raw_stimuli or {}
 
-        ver = self._sensory_state_version()
-        if ver != self._recall_cache_version:
-            self._recall_cache.clear()
-            self._recall_cache_version = ver
-
         slots: List[WorkingMemorySlotState] = []
         raw_profiles: List[np.ndarray] = []
         noun_map = self.sensory_brain.noun_word_to_slot
@@ -1090,8 +1561,12 @@ class SpikingCorticalTransformer:
 
         for s_idx, ent in enumerate(entities[:MAX_WM_SLOTS]):
             ent_key = ent.strip().lower()
-            stim = raw_stimuli.get(s_idx)
+            stim = self._look_at(raw_stimuli.get(s_idx))
             ea_list = explicit_attrs.get(s_idx, ())
+            noun_slot = noun_map.get(ent_key, -1)
+            felt_now = stim is not None
+            surprises: Tuple[int, ...] = ()
+            takes: Tuple[Dict[str, np.ndarray], ...] = ()
 
             if stim is not None:
                 trace = self.sensory_brain.perceive(
@@ -1101,45 +1576,32 @@ class SpikingCorticalTransformer:
                     sound=stim.get("sound"),
                     words=[ent_key] if ent_key in noun_map else None,
                 )
-                prof = _extract_grounded_28d_from_brain_trace(
-                    trace,
-                    explicit_attrs=ea_list,
-                    sensory_grounded=self.sensory_first_grounded,
-                    baseline_mean=self.sensory_baseline_mean,
-                    baseline_std=self.sensory_baseline_std,
-                )
+                felt = {
+                    k: np.asarray(stim[k], dtype=np.float32) for k in _SENSES if stim.get(k) is not None
+                }
+                explorer = self._explorer() if felt and ent_key not in noun_map else None
+                again = {
+                    k: np.asarray(v, dtype=np.float32) for k, v in (stim.get("again") or {}).items() if k in felt
+                }
+                if again and explorer is not None and explorer.is_new([felt, again]):
+                    takes = (felt, again)
+                    # Nothing remembered fits, so perceive it as it is
+                    trace = replace(trace, **{
+                        f"imagined_{k}": np.mean([t[k] for t in takes], axis=0) for k in takes[1]
+                    })
+                elif felt and self.sensory_first_grounded and ent_key not in noun_map:
+                    remembered = {e["concept"] for e in self.sensory_brain.episodic_buffer}
+                    if explorer is not None and remembered == set(noun_map):
+                        recognised = explorer.closest([felt, again] if again else [felt])[0]
+                    else:
+                        recognised = self._recognise(felt, trace)
+                    felt = {k: np.mean([v, again[k]], axis=0) if k in again else v for k, v in felt.items()}
+                    percept, felt_now, surprises = self._perceive_with_memory(felt, recognised)
+                    noun_slot = noun_map[recognised]
+                    trace = replace(percept, sim=trace.sim)
+                prof = self._profile(trace, ea_list)
             elif ent_key in noun_map:
-                cached = self._recall_cache.get(ent_key)
-                if cached is None:
-                    trace = self._recall_concept_imagery(ent_key)
-                    # Complementary Learning Systems (CLS): if this concept has a fresh hippocampal
-                    # episodic trace in sensory_brain.episodic_buffer (e.g. from Stage-8 online teaching),
-                    # hippocampal pattern completion sharpens neocortical top-down sensory recall!
-                    ep_match = None
-                    for ep_mem in reversed(self.sensory_brain.episodic_buffer):
-                        if ep_mem.get("concept") == ent_key or (ep_mem.get("words") and ep_mem["words"][0] == ent_key):
-                            ep_match = ep_mem
-                            break
-                    if ep_match is not None and self.sensory_first_grounded:
-                        if ep_match.get("touch") is not None and trace.imagined_touch is not None:
-                            trace.imagined_touch = (0.35 * trace.imagined_touch + 0.65 * np.asarray(ep_match["touch"], dtype=np.float32)).astype(np.float32)
-                        if ep_match.get("taste") is not None and trace.imagined_taste is not None:
-                            trace.imagined_taste = (0.35 * trace.imagined_taste + 0.65 * np.asarray(ep_match["taste"], dtype=np.float32)).astype(np.float32)
-                        if ep_match.get("sound") is not None and trace.imagined_sound is not None:
-                            trace.imagined_sound = (0.35 * trace.imagined_sound + 0.65 * np.asarray(ep_match["sound"], dtype=np.float32)).astype(np.float32)
-                        if ep_match.get("image") is not None and trace.imagined_image is not None:
-                            trace.imagined_image = (0.35 * trace.imagined_image + 0.65 * np.asarray(ep_match["image"], dtype=np.float32)).astype(np.float32)
-                    base_prof = _extract_grounded_28d_from_brain_trace(
-                        trace,
-                        explicit_attrs=(),
-                        sensory_grounded=self.sensory_first_grounded,
-                        baseline_mean=self.sensory_baseline_mean,
-                        baseline_std=self.sensory_baseline_std,
-                    )
-                    self._recall_cache[ent_key] = (trace, base_prof)
-                else:
-                    trace, base_prof = cached
-
+                trace, base_prof = self._remember(ent_key)
                 prof = base_prof.copy()
                 if ea_list:
                     for ea in ea_list:
@@ -1161,7 +1623,6 @@ class SpikingCorticalTransformer:
                     baseline_std=self.sensory_baseline_std,
                 )
 
-            noun_slot = noun_map.get(ent_key, -1)
             if noun_slot < 0 and trace.predicted_nouns:
                 noun_slot = noun_map.get(trace.predicted_nouns[0][0], 0)
             if noun_slot < 0:
@@ -1181,6 +1642,11 @@ class SpikingCorticalTransformer:
                     imagined_sound=trace.imagined_sound,
                     encoding_spikes=trace.sim.total_spikes,
                     encoding_sops=trace.sim.synaptic_ops,
+                    felt_now=felt_now,
+                    stated_attrs=tuple(ea_list),
+                    surprises=surprises,
+                    unfamiliar=bool(takes),
+                    takes=takes,
                 )
             )
 
@@ -1296,6 +1762,8 @@ class SpikingCorticalTransformer:
         )
         net.apply_calcium_covariance_ltd({"Q_ACTION->ACTION_MOD_GATE": lr * 0.014})
 
+        told = self._remember_told_words(episode.target_noun, act_idx, episode.expected_attrs, lr)
+
         # ---- B. Local Causal STDP on Autoregressive LM_OUT Tracts (Token-by-Token!) ----
         target_toks = tokenize_text(episode.target_response) + ["<EOS>"]
         target_noun_slot = self.sensory_brain.noun_word_to_slot.get(episode.target_noun, 0)
@@ -1327,8 +1795,8 @@ class SpikingCorticalTransformer:
             return self.tok2id.get(tok_str, noun_cls_id)
 
         prev_tok_str = "<BOS>"
-        total_lm_spikes = sim_act.total_spikes
-        total_sim_ties = sim_act.simultaneous_count
+        total_lm_spikes = sim_act.total_spikes + told.total_spikes
+        total_sim_ties = sim_act.simultaneous_count + told.simultaneous_count
         single_attr_train = (len(episode.expected_attrs) == 1) and not (
             episode.action_mode == "safety_check" and val_idx == 1
         )
@@ -1419,6 +1887,98 @@ class SpikingCorticalTransformer:
             "parsed_entities": parsed.scene_entities,
         }
 
+    def hear_description(self, word: str, sentence: str, lr: float = 0.18) -> Dict[str, Any]:
+        """
+        Hear one sentence about a known object, such as "it feels cold and hard", and remember
+        it for the matching action. One hearing is enough; a later sentence replaces it.
+        """
+        key = word.strip().lower()
+        if key not in self.sensory_brain.noun_word_to_slot:
+            raise ValueError(f"{key!r} has not been met yet; teach it first")
+        tokens = tokenize_text(sentence)
+        action = next((_DESCRIBING_WORDS[t] for t in tokens if t in _DESCRIBING_WORDS), None)
+        attrs = list(dict.fromkeys(t for t in tokens if t in _ATTR_SET))[:2]
+        if action is None or not attrs:
+            raise ValueError(f"no describing verb or no known describing word in {sentence!r}")
+        sim = self._remember_told_words(key, ACTION_MODES.index(action), attrs, lr)
+        return {"action_mode": action, "attributes": attrs, "simultaneous_count": sim.simultaneous_count}
+
+    def _remember_told_words(
+        self, noun: str, act_idx: int, words: Sequence[str], lr: float
+    ) -> SimulationResult:
+        """
+        Fast Hebbian memory of the words heard for this object and action. The heard words fire
+        just after the object/action cell, so causal STDP binds them; synapses from that cell to
+        words that were not heard are depressed, so a later, different description replaces the old one.
+        """
+        net = self.cortex
+        noun_slot = self.sensory_brain.noun_word_to_slot.get(noun)
+        ext_n = [net.populations["Q_ACTION"].start_idx + act_idx]
+        ext_t = [2.0]
+        if noun_slot is not None:
+            ext_n.append(net.populations["RESIDUAL_NOUN"].start_idx + noun_slot)
+            ext_t.append(2.05)
+            for role, word in enumerate(words[:2], start=1):
+                ext_n.append(net.populations[f"TOLD_ATTR{role}"].start_idx + _ATTR_TO_IDX[word])
+                ext_t.append(5.0 + 0.1 * role)
+                ext_n.append(net.populations[f"ORDER_ATTR{role}"].start_idx + _ATTR_TO_IDX[word])
+                ext_t.append(5.3 + 0.1 * role)
+        tracts = ("TOLD_CONJ->ATTR1", "TOLD_CONJ->ATTR2")
+        habits = ("Q_ACTION->ORDER1", "Q_ACTION->ORDER2")
+        sim = net.run(
+            ext_times=np.array(ext_t, dtype=np.float64),
+            ext_neurons=np.array(ext_n, dtype=np.int32),
+            ext_currents=np.full(len(ext_n), 1.85, dtype=np.float32),
+            t_max=12.0,
+            enable_learning=True,
+            group_lr={**{g: lr * 5.0 for g in tracts}, **{g: lr * 1.6 for g in habits}},
+            group_tx_gain={g: 0.0 for g in tracts + habits},
+            a_plus=1.0,
+            a_minus=0.20,
+            ltd_inactive=0.0,
+            backend=self.backend,
+        )
+        net.apply_calcium_covariance_ltd(
+            {**{g: lr * 2.0 for g in tracts}, **{g: lr * 0.4 for g in habits}}
+        )
+        return sim
+
+    def _habitual_order(self, sim: SimulationResult, words: List[int]) -> List[int]:
+        """Swap two chosen words when the second is more habitually said first for this action."""
+        if len(words) != 2:
+            return words
+        lead = []
+        for w in words:
+            drive = []
+            for role in (1, 2):
+                n = self.cortex.populations[f"ORDER_ATTR{role}"].start_idx + w
+                cnt = int(sim.spike_counts[n])
+                drive.append(cnt * (1.0 + math.exp(-float(sim.first_spike_times[n]) / 12.0)) if cnt else 0.0)
+            lead.append(drive[0] - drive[1])
+        return words[::-1] if lead[1] > lead[0] else words
+
+    def _recall_told_words(self, sim: SimulationResult, slot: WorkingMemorySlotState) -> List[int]:
+        """
+        Attribute indices recalled from memory, in spoken order, or [] if nothing was ever told.
+        An object recognised by sensing it recalls them too, unless something about it feels
+        surprising. Surprises, a named object that is also sensed, and words stated in the
+        prompt overrule memory.
+        """
+        if slot.felt_now:
+            return []
+        words: List[int] = []
+        for role in (1, 2):
+            pop = self.cortex.populations[f"TOLD_ATTR{role}"]
+            fired = np.nonzero(sim.spike_counts[pop.slice] > 0)[0]
+            if fired.size:
+                words.append(int(fired[np.argmin(sim.first_spike_times[pop.slice][fired])]))
+            elif role == 1:
+                return []
+        stated = {_ATTR_TO_IDX[a] for a in slot.stated_attrs if a in _ATTR_TO_IDX}
+        if any(_OPP_MAP.get(w) in stated for w in words):
+            return []
+        return words
+
     def consolidate_sleep(self, replay_episodes: Sequence[ReasoningEpisode], n_replay: int = 36) -> Dict[str, Any]:
         """Stage 7 NREM Sleep Replay & Tononi-Cirelli Synaptic Homeostasis (SHY)."""
         net = self.cortex
@@ -1461,6 +2021,10 @@ class SpikingCorticalTransformer:
             "GEN_PREV->ROUTE",
             "LM_HID->LM_OUT",
             "GEN_PREV->LM_OUT",
+            "TOLD_CONJ->ATTR1",
+            "TOLD_CONJ->ATTR2",
+            "Q_ACTION->ORDER1",
+            "Q_ACTION->ORDER2",
         ]
         downscaled = 0
         for gname in plastic_names:
@@ -1508,9 +2072,26 @@ class SpikingCorticalTransformer:
         attributes: Optional[Sequence[str]] = None,
         n_exposures: int = 6,
         run_sleep: bool = False,
+        several_views: bool = False,
+        descriptions: Sequence[str] = (),
+        views: Optional[Sequence[SensorySample]] = None,
     ) -> Dict[str, Any]:
+        """
+        Meet a new object. With `several_views`, a known object of the world is shown from
+        `n_exposures` different angles instead of the same perfect look every time.
+        `descriptions` are sentences said about it meanwhile, such as "it feels cold and hard";
+        whatever is left unsaid is described from the senses. `views` are sensations to learn
+        from instead of the world's own, such as those of the object it just asked about.
+        """
         key = word.strip().lower()
-        if image is None and key in CONCEPT_SPECS:
+        if views is not None:
+            pass
+        elif several_views:
+            if key not in CONCEPT_SPECS:
+                raise ValueError(f"the world has no object called {key!r} to look at")
+            views = [self.world.sample(key, variation=0.85, sensory_noise=0.035) for _ in range(n_exposures)]
+            attributes = attributes or CONCEPT_SPECS[key].attributes
+        elif image is None and key in CONCEPT_SPECS:
             sample = self.world.canonical(key)
             image, touch, taste, sound = sample.image, sample.touch, sample.taste, sample.sound
             attributes = attributes or CONCEPT_SPECS[key].attributes
@@ -1522,9 +2103,31 @@ class SpikingCorticalTransformer:
             taste=taste,
             sound=sound,
             attributes=attributes,
+            views=views,
             n_exposures=n_exposures,
             sleep_after=run_sleep,
         )
+        self._learn_to_say(key)
+
+        for sentence in descriptions:
+            self.hear_description(key, sentence)
+
+        self.stage = max(self.stage, 8)
+        return {
+            **res,
+            "transformer_vocab_id": self.tok2id.get(key, -1),
+            "ready_for_zero_shot_reasoning": True,
+        }
+
+    def _can_say(self, key: str, slot: int) -> bool:
+        """Whether the neuron that names this object leads to its word, and not to a placeholder."""
+        link = self.cortex.groups["ENT_GATE->LM_OUT"].slice
+        from_slot = self.cortex.syn_pre[link] == self.cortex.populations["ENT_GATE"].start_idx + slot
+        said = self.cortex.syn_post[link][from_slot] - self.cortex.populations["LM_OUT"].start_idx
+        return key in self.tok2id and self.tok2id[key] in said
+
+    def _learn_to_say(self, key: str) -> None:
+        """Link a named object to a spoken word, taking a spare one if the name is new to speech."""
         slot = int(self.sensory_brain.noun_word_to_slot[key])
 
         if key not in self.tok2id:
@@ -1555,12 +2158,33 @@ class SpikingCorticalTransformer:
                 self.cortex.syn_weight[global_syn] = min(ent_grp.w_max, max(1.55, mean_w))
                 self._rebuild_cortex_csr()
 
-        self.stage = max(self.stage, 8)
-        return {
-            **res,
-            "transformer_vocab_id": self.tok2id.get(key, -1),
-            "ready_for_zero_shot_reasoning": True,
-        }
+    def hear_answer(self, answer: str, n_exposures: int = 6) -> Dict[str, Any]:
+        """
+        Learn what the object it just asked about is, from an answer such as
+        "it is a soup . it feels hot and wet ." and from what it sensed. The name is the first
+        word after "is" or "called". It can be a known word: then this is another example of it.
+        """
+        slot = self._asked_about
+        if slot is None:
+            raise ValueError("the brain has not asked about anything")
+        sentences = [s.split() for s in re.split(r"[.!?;]", answer.lower()) if s.strip()]
+        first = sentences[0] if sentences else []
+        start = next((i for i, w in enumerate(first) if w in ("is", "called")), len(first))
+        name = next((w for w in first[start:] if w not in _NAMING_WORDS), None)
+        if name is None or name in _ATTR_SET or name == "not":
+            raise ValueError(f"no name in {answer!r}; say for example 'it is a soup .'")
+        if name not in self.tok2id and not any(t.startswith("<NEW_") for t in self.tok2id):
+            raise ValueError(f"no room left to learn to say {name!r}")
+        described = [" ".join(s) for s in sentences if any(w in _DESCRIBING_WORDS for w in s)]
+        views = [
+            SensorySample(concept=name, words=(name,), **{s: t.get(s) for s in _SENSES}) for t in slot.takes
+        ]
+        out = self.teach_concept_online(name, views=views, n_exposures=n_exposures, descriptions=described)
+        # The object still in mind now has a name, so "is it safe ?" can follow
+        slot.entity_name, slot.noun_slot = name, self.sensory_brain.noun_word_to_slot[name]
+        slot.unfamiliar, slot.felt_now, slot.takes = False, False, ()
+        self._asked_about = None
+        return out
 
     # -----------------------------------------------------------------------
     # Multi-Turn Persistent Prefrontal Working Memory API
@@ -1599,6 +2223,8 @@ class SpikingCorticalTransformer:
 
         known = list(self.sensory_brain.noun_word_to_slot.keys())
         parsed = parse_prompt(prompt, known_nouns=known)
+        if self.learned_attention:
+            parsed = self._understand(parsed)
 
         existing_names = [s.entity_name for s in self._wm_slots]
         existing_set = set(existing_names)
@@ -1681,8 +2307,15 @@ class SpikingCorticalTransformer:
         raw_stimuli: Optional[Dict[int, Dict[str, Any]]] = None,
         max_gen_tokens: int = 13,
     ) -> ThoughtGenerationResult:
+        """
+        Think about one prompt. `raw_stimuli` maps an object's place in the scene to what is
+        sensed (`image`, `touch`, `taste`, `sound`). With a second take of the same object under
+        `again`, the brain can tell that it is unfamiliar, and then asks what it is.
+        """
         known = list(self.sensory_brain.noun_word_to_slot.keys())
         parsed = parse_prompt(prompt, known_nouns=known)
+        if self.learned_attention:
+            parsed = self._understand(parsed)
         if parsed.scene_entities:
             entities = parsed.scene_entities
         elif raw_stimuli:
@@ -1714,6 +2347,11 @@ class SpikingCorticalTransformer:
         turn_index: int = 1,
         max_gen_tokens: int = 13,
     ) -> ThoughtGenerationResult:
+        # Names picked up by the senses alone, such as while exploring, have no spoken word yet
+        for word, noun_slot in self.sensory_brain.noun_word_to_slot.items():
+            if not self._can_say(word, noun_slot):
+                self._learn_to_say(word)
+
         n_slots = len(wm_slots)
         use_relational = (parsed.relation_cue in REL_KEYS) and (n_slots >= 2)
 
@@ -1734,8 +2372,11 @@ class SpikingCorticalTransformer:
         n_pos_cues = len(valid_pos_cues)
         has_neg = len(valid_neg_cues) > 0
 
-        # Synchronized Working-Memory Value volley timing
-        volley_t = 8.2 if use_relational else (5.5 if (n_pos_cues >= 2 or has_neg) else 4.6)
+        # Every query below is a single volley. Two volleys closer than about 4 ms add up in a
+        # coincidence neuron and fire it although memory holds nothing that matches.
+        # Synchronized Working-Memory Value volley timing (after the slowest possible choice)
+        pure_negation = has_neg and n_pos_cues == 0
+        volley_t = 8.2 if use_relational else 6.7 if pure_negation else 5.5 if (n_pos_cues >= 2 or has_neg) else 4.6
         for s_idx, slot in enumerate(wm_slots):
             k_start = net.populations[f"WM_KEY_{s_idx}"].start_idx
             vn_start = net.populations[f"WM_VAL_NOUN_{s_idx}"].start_idx
@@ -1778,29 +2419,28 @@ class SpikingCorticalTransformer:
             q_neg_start = net.populations["Q_NEG"].start_idx
             for attr_name, _ in valid_neg_cues:
                 a_i = attr_to_i[attr_name]
-                for qt in (1.1, 3.6):
-                    ext_t.append(qt + a_i * 0.013)
-                    ext_n.append(q_neg_start + a_i)
-                    ext_c.append(1.80)
+                ext_t.append(2.0 + a_i * 0.013)
+                ext_n.append(q_neg_start + a_i)
+                ext_c.append(1.80)
 
         active_entity_cues = False
-        q_pos_times = (2.8, 5.2) if has_neg else (1.6, 4.4)
+        q_time = 2.8 if has_neg else 2.0
         for attr_name, head_name in valid_pos_cues:
             a0, _ = HEAD_ATTR_SLICES[head_name]
             local_a = attr_to_i[attr_name] - a0
             q_start = net.populations[q_pop_map[head_name]].start_idx
-            for qt in q_pos_times:
-                ext_t.append(qt + local_a * 0.019)
-                ext_n.append(q_start + local_a)
-                ext_c.append(1.80)
+            ext_t.append(q_time + local_a * 0.019)
+            ext_n.append(q_start + local_a)
+            ext_c.append(1.80)
             active_entity_cues = True
 
-        # Pure negation (no positive cue): tonic selection drive to all present SLOT_GATEs after NEG_GABA clamps negated slots
-        if has_neg and not active_entity_cues:
+        # Pure negation (no positive cue): tonic selection drive to all present SLOT_GATEs, late enough
+        # for NEG_GABA to have clamped slots that hold the negated quality only weakly
+        if pure_negation:
             for s_idx in range(n_slots):
                 sg_pop = net.populations[f"SLOT_GATE_{s_idx}"]
                 for k_sg in range(sg_pop.size):
-                    ext_t.append(4.65 + s_idx * 0.037 + k_sg * 0.004)
+                    ext_t.append(5.8 + s_idx * 0.037 + k_sg * 0.004)
                     ext_n.append(sg_pop.start_idx + k_sg)
                     ext_c.append(1.18)
 
@@ -1809,24 +2449,21 @@ class SpikingCorticalTransformer:
             if pos_idx >= n_slots and pos_idx < 3:
                 pos_idx = 3
             q_pos_start = net.populations["Q_POS"].start_idx
-            for qt in (1.6, 4.4):
-                ext_t.append(qt)
-                ext_n.append(q_pos_start + pos_idx)
-                ext_c.append(1.80)
+            ext_t.append(2.0)
+            ext_n.append(q_pos_start + pos_idx)
+            ext_c.append(1.80)
 
         if use_relational:
             rel_idx = REL_KEYS.index(str(parsed.relation_cue))
             q_rel_start = net.populations["Q_REL"].start_idx
-            for qt in (4.13, 6.93):
-                ext_t.append(qt)
-                ext_n.append(q_rel_start + rel_idx)
-                ext_c.append(1.80)
+            ext_t.append(5.0)
+            ext_n.append(q_rel_start + rel_idx)
+            ext_c.append(1.80)
             occ_start = net.populations["WM_OCCUPANCY"].start_idx
             for s_idx in range(n_slots):
-                for qt in (5.31, 8.11):
-                    ext_t.append(qt + s_idx * 0.037)
-                    ext_n.append(occ_start + s_idx)
-                    ext_c.append(1.80)
+                ext_t.append(6.5 + s_idx * 0.037)
+                ext_n.append(occ_start + s_idx)
+                ext_c.append(1.80)
 
         act_idx = ACTION_MODES.index(parsed.action_mode)
         q_act_start = net.populations["Q_ACTION"].start_idx
@@ -2013,6 +2650,18 @@ class SpikingCorticalTransformer:
                 if len(top_a_idxs) >= 2:
                     break
 
+        # What is unlike the memory of the object is worth saying before what is usual for it
+        gate_cnt = sim_attn.spike_counts[net.populations["ACTION_MOD_GATE"].slice]
+        surprises = [i for i in wm_slots[attended_slot].surprises if gate_cnt[i] > 0]
+        if surprises:
+            usual, top_a_idxs = top_a_idxs, []
+            for i in (*surprises, *usual):
+                if len(top_a_idxs) < 2 and i not in top_a_idxs and opp_map.get(i) not in top_a_idxs:
+                    top_a_idxs.append(i)
+
+        told_words = self._recall_told_words(sim_attn, wm_slots[attended_slot])
+        top_a_idxs = told_words or self._habitual_order(sim_attn, top_a_idxs)
+
         thought_attrs = [ATTRIBUTE_WORDS[i] for i in top_a_idxs[:2]]
 
         # ---- STEP 3: Autoregressive Causal Token-by-Token Spiking Generation! ----
@@ -2138,6 +2787,12 @@ class SpikingCorticalTransformer:
             prev_tok_str = next_tok
 
         gen_text = decode_tokens([self.tok2id.get(t, 0) for t in gen_toks])
+        asked = wm_slots[attended_slot].unfamiliar
+        self._asked_about = wm_slots[attended_slot] if asked else None
+        if asked:
+            # A set phrase in place of the sentence, which would have named the closest known object
+            gen_toks, gen_text = QUESTION.split(), QUESTION
+            attended_entity = wm_slots[attended_slot].entity_name
 
         enc_spikes = 0 if wm_reused else sum(s.encoding_spikes for s in wm_slots)
         enc_sops = 0 if wm_reused else sum(s.encoding_sops for s in wm_slots)
@@ -2224,6 +2879,8 @@ class SpikingCorticalTransformer:
             synaptic_ops=int(total_sops),
             attention_trace=attn_trace,
             generation_steps=gen_step_logs,
+            description_recalled=bool(told_words) and not asked,
+            asked=asked,
         )
 
     def _rebuild_cortex_csr(self) -> None:
@@ -2249,6 +2906,8 @@ class SpikingCorticalTransformer:
                     "sleep_cycles": self.sleep_cycles,
                     "pretrain_episodes_seen": self.pretrain_episodes_seen,
                     "sensory_first_grounded": self.sensory_first_grounded,
+                    "learned_attention": self.learned_attention,
+                    "heard_words": self.heard_words,
                     "vocab": self.vocab,
                     "sensory_path": sens_path.name,
                 }
@@ -2267,6 +2926,7 @@ class SpikingCorticalTransformer:
             seed=int(meta["seed"]),
             use_cpp=use_cpp,
             sensory_first_grounded=bool(meta["sensory_first_grounded"]),
+            learned_attention=bool(meta.get("learned_attention", False)),
         )
         saved_w = data["cortex_syn_weight"].astype(np.float32)
         saved_post = data["cortex_syn_post"].astype(np.int32)
@@ -2291,6 +2951,7 @@ class SpikingCorticalTransformer:
             model.cortex.theta_base[:n_saved_neu] = saved_th
         else:
             raise ValueError(f"Checkpoint has more neurons ({n_saved_neu}) than cortex ({n_cur_neu})")
+        model.heard_words = dict(meta.get("heard_words", {}))
         model._rebuild_cortex_csr()
         model.stage = int(meta["stage"])
         model.sleep_cycles = int(meta["sleep_cycles"])

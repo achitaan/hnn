@@ -1,0 +1,2375 @@
+{
+  "world": "original",
+  "seeds": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008
+  ],
+  "summary": {
+    "noticing_clear_sight": {
+      "new_noticed": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "known_mistaken_for_new": {
+        "mean": 0.0390625,
+        "std": 0.02693770946038698
+      }
+    },
+    "noticing_clear_touch_and_taste": {
+      "new_noticed": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "known_mistaken_for_new": {
+        "mean": 0.0013020833333333333,
+        "std": 0.0034449886862820186
+      }
+    },
+    "noticing_clear_all_senses": {
+      "new_noticed": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "known_mistaken_for_new": {
+        "mean": 0.0013020833333333333,
+        "std": 0.0034449886862820186
+      }
+    },
+    "noticing_noisy_sight": {
+      "new_noticed": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "known_mistaken_for_new": {
+        "mean": 0.03776041666666667,
+        "std": 0.016418646110570954
+      }
+    },
+    "noticing_noisy_touch_and_taste": {
+      "new_noticed": {
+        "mean": 0.796875,
+        "std": 0.06400107149710682
+      },
+      "known_mistaken_for_new": {
+        "mean": 0.09895833333333334,
+        "std": 0.013779954745128074
+      }
+    },
+    "noticing_noisy_all_senses": {
+      "new_noticed": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "known_mistaken_for_new": {
+        "mean": 0.037760416666666664,
+        "std": 0.01799514968891309
+      }
+    },
+    "noticing_very_noisy_sight": {
+      "new_noticed": {
+        "mean": 0.9244791666666667,
+        "std": 0.023146339628426
+      },
+      "known_mistaken_for_new": {
+        "mean": 0.18880208333333331,
+        "std": 0.04523685616156304
+      }
+    },
+    "noticing_very_noisy_touch_and_taste": {
+      "new_noticed": {
+        "mean": 0.6744791666666667,
+        "std": 0.05201818842562026
+      },
+      "known_mistaken_for_new": {
+        "mean": 0.1640625,
+        "std": 0.03283729222114191
+      }
+    },
+    "noticing_very_noisy_all_senses": {
+      "new_noticed": {
+        "mean": 0.984375,
+        "std": 0.013779954745128074
+      },
+      "known_mistaken_for_new": {
+        "mean": 0.1640625,
+        "std": 0.024842166703566298
+      }
+    },
+    "before": {
+      "old_sight": {
+        "mean": 0.9600694444444444,
+        "std": 0.012875344595652208
+      },
+      "old_touch_and_taste": {
+        "mean": 0.9722222222222223,
+        "std": 0.020833333333333336
+      },
+      "old_all_senses": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "old_sight_memory": {
+        "mean": 0.967013888888889,
+        "std": 0.011902178125696258
+      }
+    },
+    "curious_3x": {
+      "new_sight": {
+        "mean": 0.6388888888888888,
+        "std": 0.0809854429839625
+      },
+      "new_touch_and_taste": {
+        "mean": 0.3263888888888889,
+        "std": 0.18980069956550621
+      },
+      "new_all_senses": {
+        "mean": 0.2986111111111111,
+        "std": 0.16652192789280273
+      },
+      "old_sight": {
+        "mean": 0.9461805555555556,
+        "std": 0.03215322773863218
+      },
+      "old_touch_and_taste": {
+        "mean": 0.9809027777777778,
+        "std": 0.013779954745128074
+      },
+      "old_all_senses": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "new_sight_memory": {
+        "mean": 0.9305555555555556,
+        "std": 0.0340206908719886
+      },
+      "old_sight_memory": {
+        "mean": 0.9739583333333335,
+        "std": 0.010842010413886117
+      },
+      "time_on_new": {
+        "mean": 0.7916666666666666,
+        "std": 0.09521742500557007
+      }
+    },
+    "curious_6x": {
+      "new_sight": {
+        "mean": 0.7395833333333334,
+        "std": 0.04593318248376028
+      },
+      "new_touch_and_taste": {
+        "mean": 0.6805555555555556,
+        "std": 0.08673608331108885
+      },
+      "new_all_senses": {
+        "mean": 0.6875,
+        "std": 0.0989431031164931
+      },
+      "old_sight": {
+        "mean": 0.9461805555555556,
+        "std": 0.032894609933153504
+      },
+      "old_touch_and_taste": {
+        "mean": 0.9739583333333334,
+        "std": 0.021333690499035596
+      },
+      "old_all_senses": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "new_sight_memory": {
+        "mean": 0.9722222222222221,
+        "std": 0.02777777777777779
+      },
+      "old_sight_memory": {
+        "mean": 0.9670138888888888,
+        "std": 0.00966625757435767
+      },
+      "time_on_new": {
+        "mean": 0.7604166666666667,
+        "std": 0.04995657836784085
+      }
+    },
+    "curious_12x": {
+      "new_sight": {
+        "mean": 0.8159722222222222,
+        "std": 0.07341102261064576
+      },
+      "new_touch_and_taste": {
+        "mean": 0.8194444444444445,
+        "std": 0.10393492741038726
+      },
+      "new_all_senses": {
+        "mean": 0.8368055555555556,
+        "std": 0.07662526559275662
+      },
+      "old_sight": {
+        "mean": 0.9375,
+        "std": 0.03182344232608222
+      },
+      "old_touch_and_taste": {
+        "mean": 0.9756944444444444,
+        "std": 0.024796626487996024
+      },
+      "old_all_senses": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "new_sight_memory": {
+        "mean": 0.9930555555555556,
+        "std": 0.01837327299350411
+      },
+      "old_sight_memory": {
+        "mean": 0.9652777777777778,
+        "std": 0.01964185503295967
+      },
+      "time_on_new": {
+        "mean": 0.7309027777777778,
+        "std": 0.03735665762387154
+      }
+    },
+    "random_3x": {
+      "new_sight": {
+        "mean": 0.2881944444444444,
+        "std": 0.13098150079069457
+      },
+      "new_touch_and_taste": {
+        "mean": 0.059027777777777776,
+        "std": 0.08150482357156598
+      },
+      "new_all_senses": {
+        "mean": 0.04166666666666667,
+        "std": 0.04606423319938056
+      },
+      "old_sight": {
+        "mean": 0.9618055555555556,
+        "std": 0.023804356251392527
+      },
+      "old_touch_and_taste": {
+        "mean": 0.9809027777777778,
+        "std": 0.01190217812569626
+      },
+      "old_all_senses": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "new_sight_memory": {
+        "mean": 0.4618055555555556,
+        "std": 0.1648848620914412
+      },
+      "old_sight_memory": {
+        "mean": 0.9618055555555556,
+        "std": 0.015135065776182892
+      },
+      "time_on_new": {
+        "mean": 0.25,
+        "std": 0.1075828707279838
+      }
+    },
+    "random_6x": {
+      "new_sight": {
+        "mean": 0.4305555555555556,
+        "std": 0.10668257983150845
+      },
+      "new_touch_and_taste": {
+        "mean": 0.11458333333333334,
+        "std": 0.08832012043039517
+      },
+      "new_all_senses": {
+        "mean": 0.059027777777777776,
+        "std": 0.04697135159190515
+      },
+      "old_sight": {
+        "mean": 0.9496527777777777,
+        "std": 0.015430893085617335
+      },
+      "old_touch_and_taste": {
+        "mean": 0.9722222222222222,
+        "std": 0.02196026152894709
+      },
+      "old_all_senses": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "new_sight_memory": {
+        "mean": 0.65625,
+        "std": 0.12023117842486657
+      },
+      "old_sight_memory": {
+        "mean": 0.9722222222222223,
+        "std": 0.012028130608117209
+      },
+      "time_on_new": {
+        "mean": 0.2222222222222222,
+        "std": 0.03928371006591931
+      }
+    },
+    "random_12x": {
+      "new_sight": {
+        "mean": 0.6423611111111112,
+        "std": 0.057997545446146034
+      },
+      "new_touch_and_taste": {
+        "mean": 0.2222222222222222,
+        "std": 0.07479395565464589
+      },
+      "new_all_senses": {
+        "mean": 0.19791666666666669,
+        "std": 0.10434013334247721
+      },
+      "old_sight": {
+        "mean": 0.9496527777777779,
+        "std": 0.029411587406419155
+      },
+      "old_touch_and_taste": {
+        "mean": 0.9704861111111112,
+        "std": 0.01619336641161253
+      },
+      "old_all_senses": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "new_sight_memory": {
+        "mean": 0.8506944444444444,
+        "std": 0.08886447147270643
+      },
+      "old_sight_memory": {
+        "mean": 0.9774305555555556,
+        "std": 0.01190217812569626
+      },
+      "time_on_new": {
+        "mean": 0.22916666666666669,
+        "std": 0.019641855032959652
+      }
+    },
+    "rounds_3x": {
+      "new_sight": {
+        "mean": 0.39236111111111116,
+        "std": 0.13134916888456763
+      },
+      "new_touch_and_taste": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "new_all_senses": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "old_sight": {
+        "mean": 0.9375,
+        "std": 0.025983731852596836
+      },
+      "old_touch_and_taste": {
+        "mean": 0.9704861111111112,
+        "std": 0.022435499971041824
+      },
+      "old_all_senses": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "new_sight_memory": {
+        "mean": 0.5381944444444444,
+        "std": 0.22521316205807673
+      },
+      "old_sight_memory": {
+        "mean": 0.9618055555555556,
+        "std": 0.026670644957877125
+      },
+      "time_on_new": {
+        "mean": 0.2152777777777778,
+        "std": 0.07047841364647375
+      }
+    },
+    "rounds_6x": {
+      "new_sight": {
+        "mean": 0.6076388888888888,
+        "std": 0.07275113486026721
+      },
+      "new_touch_and_taste": {
+        "mean": 0.013888888888888888,
+        "std": 0.02777777777777778
+      },
+      "new_all_senses": {
+        "mean": 0.010416666666666666,
+        "std": 0.019332515148715354
+      },
+      "old_sight": {
+        "mean": 0.9392361111111112,
+        "std": 0.026839626447465823
+      },
+      "old_touch_and_taste": {
+        "mean": 0.9739583333333334,
+        "std": 0.02243549997104181
+      },
+      "old_all_senses": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "new_sight_memory": {
+        "mean": 0.8645833333333333,
+        "std": 0.08031273268208594
+      },
+      "old_sight_memory": {
+        "mean": 0.9756944444444444,
+        "std": 0.019332515148715358
+      },
+      "time_on_new": {
+        "mean": 0.21180555555555552,
+        "std": 0.023804356251392513
+      }
+    },
+    "rounds_12x": {
+      "new_sight": {
+        "mean": 0.6944444444444444,
+        "std": 0.07479395565464589
+      },
+      "new_touch_and_taste": {
+        "mean": 0.3229166666666667,
+        "std": 0.13884547932730698
+      },
+      "new_all_senses": {
+        "mean": 0.11458333333333334,
+        "std": 0.07004944792302782
+      },
+      "old_sight": {
+        "mean": 0.9392361111111112,
+        "std": 0.020760869345662167
+      },
+      "old_touch_and_taste": {
+        "mean": 0.9774305555555556,
+        "std": 0.02076086934566217
+      },
+      "old_all_senses": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "new_sight_memory": {
+        "mean": 0.9166666666666665,
+        "std": 0.03402069087198858
+      },
+      "old_sight_memory": {
+        "mean": 0.984375,
+        "std": 0.01462873224509784
+      },
+      "time_on_new": {
+        "mean": 0.19965277777777776,
+        "std": 0.015430893085617342
+      }
+    },
+    "object_by_object_3x": {
+      "new_sight": {
+        "mean": 0.1875,
+        "std": 0.09796344430323531
+      },
+      "new_touch_and_taste": {
+        "mean": 0.1388888888888889,
+        "std": 0.09622504486493763
+      },
+      "new_all_senses": {
+        "mean": 0.1284722222222222,
+        "std": 0.09413501188698582
+      },
+      "old_sight": {
+        "mean": 0.9496527777777778,
+        "std": 0.023993532918550796
+      },
+      "old_touch_and_taste": {
+        "mean": 0.9722222222222223,
+        "std": 0.01388888888888891
+      },
+      "old_all_senses": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "new_sight_memory": {
+        "mean": 0.23958333333333331,
+        "std": 0.11697833699946539
+      },
+      "old_sight_memory": {
+        "mean": 0.9722222222222223,
+        "std": 0.013888888888888881
+      },
+      "time_on_new": {
+        "mean": 0.29166666666666663,
+        "std": 0.15651982874423118
+      }
+    },
+    "object_by_object_6x": {
+      "new_sight": {
+        "mean": 0.2326388888888889,
+        "std": 0.1110568443869408
+      },
+      "new_touch_and_taste": {
+        "mean": 0.2326388888888889,
+        "std": 0.14362581861073911
+      },
+      "new_all_senses": {
+        "mean": 0.2222222222222222,
+        "std": 0.11702985796078276
+      },
+      "old_sight": {
+        "mean": 0.9600694444444444,
+        "std": 0.022435499971041807
+      },
+      "old_touch_and_taste": {
+        "mean": 0.9722222222222222,
+        "std": 0.015528249843748546
+      },
+      "old_all_senses": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "new_sight_memory": {
+        "mean": 0.32291666666666663,
+        "std": 0.13744913481173254
+      },
+      "old_sight_memory": {
+        "mean": 0.9774305555555556,
+        "std": 0.013779954745128074
+      },
+      "time_on_new": {
+        "mean": 0.2222222222222222,
+        "std": 0.09622504486493763
+      }
+    },
+    "object_by_object_12x": {
+      "new_sight": {
+        "mean": 0.4722222222222222,
+        "std": 0.16433554953054488
+      },
+      "new_touch_and_taste": {
+        "mean": 0.40625,
+        "std": 0.15831962659969442
+      },
+      "new_all_senses": {
+        "mean": 0.4270833333333333,
+        "std": 0.11942627445777666
+      },
+      "old_sight": {
+        "mean": 0.9461805555555556,
+        "std": 0.026386604433282414
+      },
+      "old_touch_and_taste": {
+        "mean": 0.9722222222222223,
+        "std": 0.021960261528947072
+      },
+      "old_all_senses": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "new_sight_memory": {
+        "mean": 0.6215277777777778,
+        "std": 0.20456664335632552
+      },
+      "old_sight_memory": {
+        "mean": 0.96875,
+        "std": 0.016652192789280276
+      },
+      "time_on_new": {
+        "mean": 0.2152777777777778,
+        "std": 0.07047841364647375
+      }
+    },
+    "random_new_only_3x": {
+      "new_sight": {
+        "mean": 0.7152777777777777,
+        "std": 0.0853347619961424
+      },
+      "new_touch_and_taste": {
+        "mean": 0.19444444444444445,
+        "std": 0.12187450538044614
+      },
+      "new_all_senses": {
+        "mean": 0.1875,
+        "std": 0.10462860537027335
+      },
+      "old_sight": {
+        "mean": 0.951388888888889,
+        "std": 0.036746545987008196
+      },
+      "old_touch_and_taste": {
+        "mean": 0.9722222222222223,
+        "std": 0.019641855032959673
+      },
+      "old_all_senses": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "new_sight_memory": {
+        "mean": 0.9513888888888888,
+        "std": 0.07948279959902498
+      },
+      "old_sight_memory": {
+        "mean": 0.9618055555555556,
+        "std": 0.02054194369131813
+      },
+      "time_on_new": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    },
+    "random_new_only_6x": {
+      "new_sight": {
+        "mean": 0.7881944444444444,
+        "std": 0.08441142903571679
+      },
+      "new_touch_and_taste": {
+        "mean": 0.5069444444444444,
+        "std": 0.12936066673748026
+      },
+      "new_all_senses": {
+        "mean": 0.5243055555555556,
+        "std": 0.06278868513897613
+      },
+      "old_sight": {
+        "mean": 0.935763888888889,
+        "std": 0.03985500098350346
+      },
+      "old_touch_and_taste": {
+        "mean": 0.96875,
+        "std": 0.018042195912175808
+      },
+      "old_all_senses": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "new_sight_memory": {
+        "mean": 0.9618055555555556,
+        "std": 0.033843035919475586
+      },
+      "old_sight_memory": {
+        "mean": 0.9513888888888888,
+        "std": 0.02598373185259683
+      },
+      "time_on_new": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    },
+    "random_new_only_12x": {
+      "new_sight": {
+        "mean": 0.84375,
+        "std": 0.033843035919475545
+      },
+      "new_touch_and_taste": {
+        "mean": 0.7743055555555556,
+        "std": 0.10617281146819901
+      },
+      "new_all_senses": {
+        "mean": 0.7951388888888888,
+        "std": 0.09413501188698585
+      },
+      "old_sight": {
+        "mean": 0.9166666666666666,
+        "std": 0.0537914353639919
+      },
+      "old_touch_and_taste": {
+        "mean": 0.953125,
+        "std": 0.020760869345662167
+      },
+      "old_all_senses": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "new_sight_memory": {
+        "mean": 0.9930555555555556,
+        "std": 0.012028130608117209
+      },
+      "old_sight_memory": {
+        "mean": 0.9496527777777778,
+        "std": 0.023993532918550796
+      },
+      "time_on_new": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 1001,
+      "noticing_clear_sight": {
+        "new_noticed": 1.0,
+        "known_mistaken_for_new": 0.0625
+      },
+      "noticing_clear_touch_and_taste": {
+        "new_noticed": 1.0,
+        "known_mistaken_for_new": 0.0
+      },
+      "noticing_clear_all_senses": {
+        "new_noticed": 1.0,
+        "known_mistaken_for_new": 0.0
+      },
+      "noticing_noisy_sight": {
+        "new_noticed": 1.0,
+        "known_mistaken_for_new": 0.052083333333333336
+      },
+      "noticing_noisy_touch_and_taste": {
+        "new_noticed": 0.75,
+        "known_mistaken_for_new": 0.09375
+      },
+      "noticing_noisy_all_senses": {
+        "new_noticed": 1.0,
+        "known_mistaken_for_new": 0.052083333333333336
+      },
+      "noticing_very_noisy_sight": {
+        "new_noticed": 0.9583333333333334,
+        "known_mistaken_for_new": 0.22916666666666666
+      },
+      "noticing_very_noisy_touch_and_taste": {
+        "new_noticed": 0.7083333333333334,
+        "known_mistaken_for_new": 0.14583333333333334
+      },
+      "noticing_very_noisy_all_senses": {
+        "new_noticed": 0.9791666666666666,
+        "known_mistaken_for_new": 0.20833333333333334
+      },
+      "before": {
+        "old_sight": 0.9583333333333334,
+        "old_touch_and_taste": 0.9583333333333334,
+        "old_all_senses": 1.0,
+        "old_sight_memory": 0.9583333333333334
+      },
+      "curious_3x": {
+        "new_sight": 0.4722222222222222,
+        "new_touch_and_taste": 0.3611111111111111,
+        "new_all_senses": 0.3055555555555556,
+        "old_sight": 0.9444444444444444,
+        "old_touch_and_taste": 0.9583333333333334,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.9444444444444444,
+        "old_sight_memory": 0.9583333333333334,
+        "time_on_new": 0.9444444444444444
+      },
+      "curious_6x": {
+        "new_sight": 0.6666666666666666,
+        "new_touch_and_taste": 0.6388888888888888,
+        "new_all_senses": 0.6388888888888888,
+        "old_sight": 0.9027777777777778,
+        "old_touch_and_taste": 0.9444444444444444,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 1.0,
+        "old_sight_memory": 0.9722222222222222,
+        "time_on_new": 0.75
+      },
+      "curious_12x": {
+        "new_sight": 0.8333333333333334,
+        "new_touch_and_taste": 0.9722222222222222,
+        "new_all_senses": 0.9722222222222222,
+        "old_sight": 0.875,
+        "old_touch_and_taste": 0.9166666666666666,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 1.0,
+        "old_sight_memory": 0.9722222222222222,
+        "time_on_new": 0.7777777777777778
+      },
+      "random_3x": {
+        "new_sight": 0.3333333333333333,
+        "new_touch_and_taste": 0.2222222222222222,
+        "new_all_senses": 0.1388888888888889,
+        "old_sight": 0.9444444444444444,
+        "old_touch_and_taste": 0.9722222222222222,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.5555555555555556,
+        "old_sight_memory": 0.9305555555555556,
+        "time_on_new": 0.3333333333333333
+      },
+      "random_6x": {
+        "new_sight": 0.5,
+        "new_touch_and_taste": 0.2777777777777778,
+        "new_all_senses": 0.08333333333333333,
+        "old_sight": 0.9444444444444444,
+        "old_touch_and_taste": 0.9444444444444444,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.7222222222222222,
+        "old_sight_memory": 0.9861111111111112,
+        "time_on_new": 0.2222222222222222
+      },
+      "random_12x": {
+        "new_sight": 0.5555555555555556,
+        "new_touch_and_taste": 0.3333333333333333,
+        "new_all_senses": 0.3333333333333333,
+        "old_sight": 0.9166666666666666,
+        "old_touch_and_taste": 0.9444444444444444,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.8055555555555556,
+        "old_sight_memory": 0.9861111111111112,
+        "time_on_new": 0.20833333333333334
+      },
+      "rounds_3x": {
+        "new_sight": 0.5833333333333334,
+        "new_touch_and_taste": 0.0,
+        "new_all_senses": 0.0,
+        "old_sight": 0.9166666666666666,
+        "old_touch_and_taste": 0.9305555555555556,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.8333333333333334,
+        "old_sight_memory": 0.9444444444444444,
+        "time_on_new": 0.2777777777777778
+      },
+      "rounds_6x": {
+        "new_sight": 0.6666666666666666,
+        "new_touch_and_taste": 0.0,
+        "new_all_senses": 0.0,
+        "old_sight": 0.9166666666666666,
+        "old_touch_and_taste": 0.9305555555555556,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.9444444444444444,
+        "old_sight_memory": 0.9444444444444444,
+        "time_on_new": 0.2222222222222222
+      },
+      "rounds_12x": {
+        "new_sight": 0.5833333333333334,
+        "new_touch_and_taste": 0.4166666666666667,
+        "new_all_senses": 0.05555555555555555,
+        "old_sight": 0.9166666666666666,
+        "old_touch_and_taste": 0.9444444444444444,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.9722222222222222,
+        "old_sight_memory": 0.9583333333333334,
+        "time_on_new": 0.20833333333333334
+      },
+      "object_by_object_3x": {
+        "new_sight": 0.3055555555555556,
+        "new_touch_and_taste": 0.3055555555555556,
+        "new_all_senses": 0.08333333333333333,
+        "old_sight": 0.9583333333333334,
+        "old_touch_and_taste": 0.9722222222222222,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.3333333333333333,
+        "old_sight_memory": 0.9722222222222222,
+        "time_on_new": 0.4444444444444444
+      },
+      "object_by_object_6x": {
+        "new_sight": 0.3055555555555556,
+        "new_touch_and_taste": 0.25,
+        "new_all_senses": 0.08333333333333333,
+        "old_sight": 0.9722222222222222,
+        "old_touch_and_taste": 0.9583333333333334,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.3333333333333333,
+        "old_sight_memory": 0.9861111111111112,
+        "time_on_new": 0.2222222222222222
+      },
+      "object_by_object_12x": {
+        "new_sight": 0.5833333333333334,
+        "new_touch_and_taste": 0.6111111111111112,
+        "new_all_senses": 0.4444444444444444,
+        "old_sight": 0.9444444444444444,
+        "old_touch_and_taste": 0.9583333333333334,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.8333333333333334,
+        "old_sight_memory": 0.9722222222222222,
+        "time_on_new": 0.2777777777777778
+      },
+      "random_new_only_3x": {
+        "new_sight": 0.75,
+        "new_touch_and_taste": 0.25,
+        "new_all_senses": 0.05555555555555555,
+        "old_sight": 0.9583333333333334,
+        "old_touch_and_taste": 0.9444444444444444,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 1.0,
+        "old_sight_memory": 0.9583333333333334,
+        "time_on_new": 1.0
+      },
+      "random_new_only_6x": {
+        "new_sight": 0.75,
+        "new_touch_and_taste": 0.5833333333333334,
+        "new_all_senses": 0.3888888888888889,
+        "old_sight": 0.9027777777777778,
+        "old_touch_and_taste": 0.9305555555555556,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 1.0,
+        "old_sight_memory": 0.9166666666666666,
+        "time_on_new": 1.0
+      },
+      "random_new_only_12x": {
+        "new_sight": 0.8055555555555556,
+        "new_touch_and_taste": 0.8888888888888888,
+        "new_all_senses": 0.8333333333333334,
+        "old_sight": 0.9305555555555556,
+        "old_touch_and_taste": 0.9166666666666666,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 1.0,
+        "old_sight_memory": 0.9166666666666666,
+        "time_on_new": 1.0
+      }
+    },
+    {
+      "seed": 1002,
+      "noticing_clear_sight": {
+        "new_noticed": 1.0,
+        "known_mistaken_for_new": 0.03125
+      },
+      "noticing_clear_touch_and_taste": {
+        "new_noticed": 1.0,
+        "known_mistaken_for_new": 0.010416666666666666
+      },
+      "noticing_clear_all_senses": {
+        "new_noticed": 1.0,
+        "known_mistaken_for_new": 0.0
+      },
+      "noticing_noisy_sight": {
+        "new_noticed": 1.0,
+        "known_mistaken_for_new": 0.052083333333333336
+      },
+      "noticing_noisy_touch_and_taste": {
+        "new_noticed": 0.7708333333333334,
+        "known_mistaken_for_new": 0.09375
+      },
+      "noticing_noisy_all_senses": {
+        "new_noticed": 1.0,
+        "known_mistaken_for_new": 0.0625
+      },
+      "noticing_very_noisy_sight": {
+        "new_noticed": 0.9375,
+        "known_mistaken_for_new": 0.19791666666666666
+      },
+      "noticing_very_noisy_touch_and_taste": {
+        "new_noticed": 0.6666666666666666,
+        "known_mistaken_for_new": 0.16666666666666666
+      },
+      "noticing_very_noisy_all_senses": {
+        "new_noticed": 1.0,
+        "known_mistaken_for_new": 0.16666666666666666
+      },
+      "before": {
+        "old_sight": 0.9583333333333334,
+        "old_touch_and_taste": 0.9861111111111112,
+        "old_all_senses": 1.0,
+        "old_sight_memory": 0.9861111111111112
+      },
+      "curious_3x": {
+        "new_sight": 0.6666666666666666,
+        "new_touch_and_taste": 0.3333333333333333,
+        "new_all_senses": 0.3888888888888889,
+        "old_sight": 0.9444444444444444,
+        "old_touch_and_taste": 1.0,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 1.0,
+        "old_sight_memory": 0.9861111111111112,
+        "time_on_new": 0.7222222222222222
+      },
+      "curious_6x": {
+        "new_sight": 0.6944444444444444,
+        "new_touch_and_taste": 0.75,
+        "new_all_senses": 0.8333333333333334,
+        "old_sight": 0.9861111111111112,
+        "old_touch_and_taste": 1.0,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 1.0,
+        "old_sight_memory": 0.9861111111111112,
+        "time_on_new": 0.6944444444444444
+      },
+      "curious_12x": {
+        "new_sight": 0.7222222222222222,
+        "new_touch_and_taste": 0.7777777777777778,
+        "new_all_senses": 0.9166666666666666,
+        "old_sight": 0.9722222222222222,
+        "old_touch_and_taste": 0.9722222222222222,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 1.0,
+        "old_sight_memory": 0.9861111111111112,
+        "time_on_new": 0.7083333333333334
+      },
+      "random_3x": {
+        "new_sight": 0.4722222222222222,
+        "new_touch_and_taste": 0.1111111111111111,
+        "new_all_senses": 0.027777777777777776,
+        "old_sight": 0.9722222222222222,
+        "old_touch_and_taste": 0.9861111111111112,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.6666666666666666,
+        "old_sight_memory": 0.9861111111111112,
+        "time_on_new": 0.4444444444444444
+      },
+      "random_6x": {
+        "new_sight": 0.5277777777777778,
+        "new_touch_and_taste": 0.1388888888888889,
+        "new_all_senses": 0.05555555555555555,
+        "old_sight": 0.9722222222222222,
+        "old_touch_and_taste": 1.0,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.8333333333333334,
+        "old_sight_memory": 0.9861111111111112,
+        "time_on_new": 0.2777777777777778
+      },
+      "random_12x": {
+        "new_sight": 0.6944444444444444,
+        "new_touch_and_taste": 0.2777777777777778,
+        "new_all_senses": 0.1388888888888889,
+        "old_sight": 0.9583333333333334,
+        "old_touch_and_taste": 0.9722222222222222,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.9722222222222222,
+        "old_sight_memory": 0.9861111111111112,
+        "time_on_new": 0.25
+      },
+      "rounds_3x": {
+        "new_sight": 0.5277777777777778,
+        "new_touch_and_taste": 0.0,
+        "new_all_senses": 0.0,
+        "old_sight": 0.9166666666666666,
+        "old_touch_and_taste": 0.9861111111111112,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.8611111111111112,
+        "old_sight_memory": 0.9861111111111112,
+        "time_on_new": 0.3333333333333333
+      },
+      "rounds_6x": {
+        "new_sight": 0.5555555555555556,
+        "new_touch_and_taste": 0.0,
+        "new_all_senses": 0.0,
+        "old_sight": 0.9305555555555556,
+        "old_touch_and_taste": 1.0,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.9722222222222222,
+        "old_sight_memory": 0.9861111111111112,
+        "time_on_new": 0.25
+      },
+      "rounds_12x": {
+        "new_sight": 0.5833333333333334,
+        "new_touch_and_taste": 0.3055555555555556,
+        "new_all_senses": 0.16666666666666666,
+        "old_sight": 0.9444444444444444,
+        "old_touch_and_taste": 1.0,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.9444444444444444,
+        "old_sight_memory": 1.0,
+        "time_on_new": 0.20833333333333334
+      },
+      "object_by_object_3x": {
+        "new_sight": 0.2222222222222222,
+        "new_touch_and_taste": 0.16666666666666666,
+        "new_all_senses": 0.2222222222222222,
+        "old_sight": 0.9722222222222222,
+        "old_touch_and_taste": 0.9861111111111112,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.3333333333333333,
+        "old_sight_memory": 1.0,
+        "time_on_new": 0.4444444444444444
+      },
+      "object_by_object_6x": {
+        "new_sight": 0.25,
+        "new_touch_and_taste": 0.3333333333333333,
+        "new_all_senses": 0.3055555555555556,
+        "old_sight": 0.9583333333333334,
+        "old_touch_and_taste": 1.0,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.5,
+        "old_sight_memory": 1.0,
+        "time_on_new": 0.3333333333333333
+      },
+      "object_by_object_12x": {
+        "new_sight": 0.6388888888888888,
+        "new_touch_and_taste": 0.5277777777777778,
+        "new_all_senses": 0.6111111111111112,
+        "old_sight": 0.9722222222222222,
+        "old_touch_and_taste": 1.0,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.9722222222222222,
+        "old_sight_memory": 0.9861111111111112,
+        "time_on_new": 0.3333333333333333
+      },
+      "random_new_only_3x": {
+        "new_sight": 0.5555555555555556,
+        "new_touch_and_taste": 0.19444444444444445,
+        "new_all_senses": 0.2222222222222222,
+        "old_sight": 0.9722222222222222,
+        "old_touch_and_taste": 0.9861111111111112,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 1.0,
+        "old_sight_memory": 0.9861111111111112,
+        "time_on_new": 1.0
+      },
+      "random_new_only_6x": {
+        "new_sight": 0.7222222222222222,
+        "new_touch_and_taste": 0.5277777777777778,
+        "new_all_senses": 0.6111111111111112,
+        "old_sight": 0.9583333333333334,
+        "old_touch_and_taste": 0.9722222222222222,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.9722222222222222,
+        "old_sight_memory": 0.9861111111111112,
+        "time_on_new": 1.0
+      },
+      "random_new_only_12x": {
+        "new_sight": 0.8055555555555556,
+        "new_touch_and_taste": 0.8333333333333334,
+        "new_all_senses": 0.9444444444444444,
+        "old_sight": 0.9583333333333334,
+        "old_touch_and_taste": 0.9583333333333334,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 1.0,
+        "old_sight_memory": 0.9722222222222222,
+        "time_on_new": 1.0
+      }
+    },
+    {
+      "seed": 1003,
+      "noticing_clear_sight": {
+        "new_noticed": 1.0,
+        "known_mistaken_for_new": 0.041666666666666664
+      },
+      "noticing_clear_touch_and_taste": {
+        "new_noticed": 1.0,
+        "known_mistaken_for_new": 0.0
+      },
+      "noticing_clear_all_senses": {
+        "new_noticed": 1.0,
+        "known_mistaken_for_new": 0.0
+      },
+      "noticing_noisy_sight": {
+        "new_noticed": 1.0,
+        "known_mistaken_for_new": 0.052083333333333336
+      },
+      "noticing_noisy_touch_and_taste": {
+        "new_noticed": 0.875,
+        "known_mistaken_for_new": 0.125
+      },
+      "noticing_noisy_all_senses": {
+        "new_noticed": 1.0,
+        "known_mistaken_for_new": 0.052083333333333336
+      },
+      "noticing_very_noisy_sight": {
+        "new_noticed": 0.9375,
+        "known_mistaken_for_new": 0.14583333333333334
+      },
+      "noticing_very_noisy_touch_and_taste": {
+        "new_noticed": 0.6875,
+        "known_mistaken_for_new": 0.20833333333333334
+      },
+      "noticing_very_noisy_all_senses": {
+        "new_noticed": 0.9791666666666666,
+        "known_mistaken_for_new": 0.1875
+      },
+      "before": {
+        "old_sight": 0.9444444444444444,
+        "old_touch_and_taste": 0.9861111111111112,
+        "old_all_senses": 1.0,
+        "old_sight_memory": 0.9583333333333334
+      },
+      "curious_3x": {
+        "new_sight": 0.7222222222222222,
+        "new_touch_and_taste": 0.3055555555555556,
+        "new_all_senses": 0.3055555555555556,
+        "old_sight": 0.875,
+        "old_touch_and_taste": 0.9861111111111112,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.9166666666666666,
+        "old_sight_memory": 0.9861111111111112,
+        "time_on_new": 0.8333333333333334
+      },
+      "curious_6x": {
+        "new_sight": 0.8055555555555556,
+        "new_touch_and_taste": 0.7777777777777778,
+        "new_all_senses": 0.7222222222222222,
+        "old_sight": 0.9583333333333334,
+        "old_touch_and_taste": 0.9722222222222222,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.9166666666666666,
+        "old_sight_memory": 0.9583333333333334,
+        "time_on_new": 0.8055555555555556
+      },
+      "curious_12x": {
+        "new_sight": 0.8611111111111112,
+        "new_touch_and_taste": 0.8333333333333334,
+        "new_all_senses": 0.8333333333333334,
+        "old_sight": 0.9444444444444444,
+        "old_touch_and_taste": 0.9861111111111112,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.9444444444444444,
+        "old_sight_memory": 0.9166666666666666,
+        "time_on_new": 0.7083333333333334
+      },
+      "random_3x": {
+        "new_sight": 0.3888888888888889,
+        "new_touch_and_taste": 0.0,
+        "new_all_senses": 0.0,
+        "old_sight": 0.9166666666666666,
+        "old_touch_and_taste": 0.9861111111111112,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.5,
+        "old_sight_memory": 0.9583333333333334,
+        "time_on_new": 0.2777777777777778
+      },
+      "random_6x": {
+        "new_sight": 0.3888888888888889,
+        "new_touch_and_taste": 0.0,
+        "new_all_senses": 0.0,
+        "old_sight": 0.9722222222222222,
+        "old_touch_and_taste": 0.9861111111111112,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.5,
+        "old_sight_memory": 0.9583333333333334,
+        "time_on_new": 0.19444444444444445
+      },
+      "random_12x": {
+        "new_sight": 0.5555555555555556,
+        "new_touch_and_taste": 0.25,
+        "new_all_senses": 0.16666666666666666,
+        "old_sight": 0.8888888888888888,
+        "old_touch_and_taste": 0.9722222222222222,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.6944444444444444,
+        "old_sight_memory": 0.9722222222222222,
+        "time_on_new": 0.2361111111111111
+      },
+      "rounds_3x": {
+        "new_sight": 0.3333333333333333,
+        "new_touch_and_taste": 0.0,
+        "new_all_senses": 0.0,
+        "old_sight": 0.9305555555555556,
+        "old_touch_and_taste": 0.9861111111111112,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.3611111111111111,
+        "old_sight_memory": 0.9027777777777778,
+        "time_on_new": 0.2222222222222222
+      },
+      "rounds_6x": {
+        "new_sight": 0.5,
+        "new_touch_and_taste": 0.08333333333333333,
+        "new_all_senses": 0.027777777777777776,
+        "old_sight": 0.9444444444444444,
+        "old_touch_and_taste": 0.9861111111111112,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.75,
+        "old_sight_memory": 1.0,
+        "time_on_new": 0.2222222222222222
+      },
+      "rounds_12x": {
+        "new_sight": 0.6944444444444444,
+        "new_touch_and_taste": 0.5555555555555556,
+        "new_all_senses": 0.16666666666666666,
+        "old_sight": 0.9305555555555556,
+        "old_touch_and_taste": 0.9861111111111112,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.8888888888888888,
+        "old_sight_memory": 1.0,
+        "time_on_new": 0.2222222222222222
+      },
+      "object_by_object_3x": {
+        "new_sight": 0.25,
+        "new_touch_and_taste": 0.19444444444444445,
+        "new_all_senses": 0.2222222222222222,
+        "old_sight": 0.9166666666666666,
+        "old_touch_and_taste": 0.9861111111111112,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.2777777777777778,
+        "old_sight_memory": 0.9861111111111112,
+        "time_on_new": 0.3333333333333333
+      },
+      "object_by_object_6x": {
+        "new_sight": 0.3611111111111111,
+        "new_touch_and_taste": 0.4722222222222222,
+        "new_all_senses": 0.3333333333333333,
+        "old_sight": 0.9305555555555556,
+        "old_touch_and_taste": 0.9861111111111112,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.4444444444444444,
+        "old_sight_memory": 0.9861111111111112,
+        "time_on_new": 0.3333333333333333
+      },
+      "object_by_object_12x": {
+        "new_sight": 0.5555555555555556,
+        "new_touch_and_taste": 0.5833333333333334,
+        "new_all_senses": 0.4444444444444444,
+        "old_sight": 0.9027777777777778,
+        "old_touch_and_taste": 0.9722222222222222,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.6111111111111112,
+        "old_sight_memory": 0.9305555555555556,
+        "time_on_new": 0.2222222222222222
+      },
+      "random_new_only_3x": {
+        "new_sight": 0.8055555555555556,
+        "new_touch_and_taste": 0.2777777777777778,
+        "new_all_senses": 0.16666666666666666,
+        "old_sight": 0.8611111111111112,
+        "old_touch_and_taste": 0.9861111111111112,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.9444444444444444,
+        "old_sight_memory": 0.9166666666666666,
+        "time_on_new": 1.0
+      },
+      "random_new_only_6x": {
+        "new_sight": 0.7777777777777778,
+        "new_touch_and_taste": 0.6388888888888888,
+        "new_all_senses": 0.5555555555555556,
+        "old_sight": 0.8611111111111112,
+        "old_touch_and_taste": 0.9722222222222222,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.9444444444444444,
+        "old_sight_memory": 0.9027777777777778,
+        "time_on_new": 1.0
+      },
+      "random_new_only_12x": {
+        "new_sight": 0.8611111111111112,
+        "new_touch_and_taste": 0.8611111111111112,
+        "new_all_senses": 0.8611111111111112,
+        "old_sight": 0.8194444444444444,
+        "old_touch_and_taste": 0.9722222222222222,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.9722222222222222,
+        "old_sight_memory": 0.9027777777777778,
+        "time_on_new": 1.0
+      }
+    },
+    {
+      "seed": 1004,
+      "noticing_clear_sight": {
+        "new_noticed": 1.0,
+        "known_mistaken_for_new": 0.08333333333333333
+      },
+      "noticing_clear_touch_and_taste": {
+        "new_noticed": 1.0,
+        "known_mistaken_for_new": 0.0
+      },
+      "noticing_clear_all_senses": {
+        "new_noticed": 1.0,
+        "known_mistaken_for_new": 0.0
+      },
+      "noticing_noisy_sight": {
+        "new_noticed": 1.0,
+        "known_mistaken_for_new": 0.010416666666666666
+      },
+      "noticing_noisy_touch_and_taste": {
+        "new_noticed": 0.875,
+        "known_mistaken_for_new": 0.09375
+      },
+      "noticing_noisy_all_senses": {
+        "new_noticed": 1.0,
+        "known_mistaken_for_new": 0.020833333333333332
+      },
+      "noticing_very_noisy_sight": {
+        "new_noticed": 0.9375,
+        "known_mistaken_for_new": 0.20833333333333334
+      },
+      "noticing_very_noisy_touch_and_taste": {
+        "new_noticed": 0.6875,
+        "known_mistaken_for_new": 0.21875
+      },
+      "noticing_very_noisy_all_senses": {
+        "new_noticed": 0.9791666666666666,
+        "known_mistaken_for_new": 0.13541666666666666
+      },
+      "before": {
+        "old_sight": 0.9583333333333334,
+        "old_touch_and_taste": 1.0,
+        "old_all_senses": 1.0,
+        "old_sight_memory": 0.9583333333333334
+      },
+      "curious_3x": {
+        "new_sight": 0.75,
+        "new_touch_and_taste": 0.3611111111111111,
+        "new_all_senses": 0.19444444444444445,
+        "old_sight": 0.9583333333333334,
+        "old_touch_and_taste": 1.0,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.9166666666666666,
+        "old_sight_memory": 0.9722222222222222,
+        "time_on_new": 0.6666666666666666
+      },
+      "curious_6x": {
+        "new_sight": 0.7777777777777778,
+        "new_touch_and_taste": 0.7222222222222222,
+        "new_all_senses": 0.5277777777777778,
+        "old_sight": 0.9305555555555556,
+        "old_touch_and_taste": 1.0,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 1.0,
+        "old_sight_memory": 0.9583333333333334,
+        "time_on_new": 0.75
+      },
+      "curious_12x": {
+        "new_sight": 0.8611111111111112,
+        "new_touch_and_taste": 0.8611111111111112,
+        "new_all_senses": 0.75,
+        "old_sight": 0.9444444444444444,
+        "old_touch_and_taste": 1.0,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 1.0,
+        "old_sight_memory": 0.9722222222222222,
+        "time_on_new": 0.7361111111111112
+      },
+      "random_3x": {
+        "new_sight": 0.3611111111111111,
+        "new_touch_and_taste": 0.0,
+        "new_all_senses": 0.05555555555555555,
+        "old_sight": 0.9583333333333334,
+        "old_touch_and_taste": 1.0,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.6111111111111112,
+        "old_sight_memory": 0.9583333333333334,
+        "time_on_new": 0.2777777777777778
+      },
+      "random_6x": {
+        "new_sight": 0.5277777777777778,
+        "new_touch_and_taste": 0.027777777777777776,
+        "new_all_senses": 0.1111111111111111,
+        "old_sight": 0.9305555555555556,
+        "old_touch_and_taste": 1.0,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.75,
+        "old_sight_memory": 0.9583333333333334,
+        "time_on_new": 0.2777777777777778
+      },
+      "random_12x": {
+        "new_sight": 0.6388888888888888,
+        "new_touch_and_taste": 0.08333333333333333,
+        "new_all_senses": 0.3333333333333333,
+        "old_sight": 0.9722222222222222,
+        "old_touch_and_taste": 1.0,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.7777777777777778,
+        "old_sight_memory": 0.9722222222222222,
+        "time_on_new": 0.2222222222222222
+      },
+      "rounds_3x": {
+        "new_sight": 0.5277777777777778,
+        "new_touch_and_taste": 0.0,
+        "new_all_senses": 0.0,
+        "old_sight": 0.9166666666666666,
+        "old_touch_and_taste": 1.0,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.75,
+        "old_sight_memory": 0.9861111111111112,
+        "time_on_new": 0.2777777777777778
+      },
+      "rounds_6x": {
+        "new_sight": 0.7222222222222222,
+        "new_touch_and_taste": 0.0,
+        "new_all_senses": 0.0,
+        "old_sight": 0.9166666666666666,
+        "old_touch_and_taste": 1.0,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.9166666666666666,
+        "old_sight_memory": 1.0,
+        "time_on_new": 0.19444444444444445
+      },
+      "rounds_12x": {
+        "new_sight": 0.6944444444444444,
+        "new_touch_and_taste": 0.19444444444444445,
+        "new_all_senses": 0.16666666666666666,
+        "old_sight": 0.9305555555555556,
+        "old_touch_and_taste": 0.9861111111111112,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.9166666666666666,
+        "old_sight_memory": 1.0,
+        "time_on_new": 0.19444444444444445
+      },
+      "object_by_object_3x": {
+        "new_sight": 0.16666666666666666,
+        "new_touch_and_taste": 0.027777777777777776,
+        "new_all_senses": 0.0,
+        "old_sight": 0.9305555555555556,
+        "old_touch_and_taste": 0.9722222222222222,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.1388888888888889,
+        "old_sight_memory": 0.9722222222222222,
+        "time_on_new": 0.1111111111111111
+      },
+      "object_by_object_6x": {
+        "new_sight": 0.3055555555555556,
+        "new_touch_and_taste": 0.19444444444444445,
+        "new_all_senses": 0.2777777777777778,
+        "old_sight": 0.9722222222222222,
+        "old_touch_and_taste": 0.9722222222222222,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.3333333333333333,
+        "old_sight_memory": 0.9722222222222222,
+        "time_on_new": 0.2222222222222222
+      },
+      "object_by_object_12x": {
+        "new_sight": 0.6944444444444444,
+        "new_touch_and_taste": 0.4722222222222222,
+        "new_all_senses": 0.5555555555555556,
+        "old_sight": 0.9583333333333334,
+        "old_touch_and_taste": 1.0,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.7777777777777778,
+        "old_sight_memory": 0.9722222222222222,
+        "time_on_new": 0.2777777777777778
+      },
+      "random_new_only_3x": {
+        "new_sight": 0.7222222222222222,
+        "new_touch_and_taste": 0.1111111111111111,
+        "new_all_senses": 0.2222222222222222,
+        "old_sight": 0.9722222222222222,
+        "old_touch_and_taste": 1.0,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.9444444444444444,
+        "old_sight_memory": 0.9583333333333334,
+        "time_on_new": 1.0
+      },
+      "random_new_only_6x": {
+        "new_sight": 0.8333333333333334,
+        "new_touch_and_taste": 0.4166666666666667,
+        "new_all_senses": 0.5277777777777778,
+        "old_sight": 0.9444444444444444,
+        "old_touch_and_taste": 0.9861111111111112,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.9444444444444444,
+        "old_sight_memory": 0.9583333333333334,
+        "time_on_new": 1.0
+      },
+      "random_new_only_12x": {
+        "new_sight": 0.8333333333333334,
+        "new_touch_and_taste": 0.8611111111111112,
+        "new_all_senses": 0.8333333333333334,
+        "old_sight": 0.9444444444444444,
+        "old_touch_and_taste": 0.9444444444444444,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 1.0,
+        "old_sight_memory": 0.9583333333333334,
+        "time_on_new": 1.0
+      }
+    },
+    {
+      "seed": 1005,
+      "noticing_clear_sight": {
+        "new_noticed": 1.0,
+        "known_mistaken_for_new": 0.0
+      },
+      "noticing_clear_touch_and_taste": {
+        "new_noticed": 1.0,
+        "known_mistaken_for_new": 0.0
+      },
+      "noticing_clear_all_senses": {
+        "new_noticed": 1.0,
+        "known_mistaken_for_new": 0.0
+      },
+      "noticing_noisy_sight": {
+        "new_noticed": 1.0,
+        "known_mistaken_for_new": 0.041666666666666664
+      },
+      "noticing_noisy_touch_and_taste": {
+        "new_noticed": 0.8125,
+        "known_mistaken_for_new": 0.10416666666666667
+      },
+      "noticing_noisy_all_senses": {
+        "new_noticed": 1.0,
+        "known_mistaken_for_new": 0.010416666666666666
+      },
+      "noticing_very_noisy_sight": {
+        "new_noticed": 0.8958333333333334,
+        "known_mistaken_for_new": 0.22916666666666666
+      },
+      "noticing_very_noisy_touch_and_taste": {
+        "new_noticed": 0.75,
+        "known_mistaken_for_new": 0.15625
+      },
+      "noticing_very_noisy_all_senses": {
+        "new_noticed": 0.9791666666666666,
+        "known_mistaken_for_new": 0.15625
+      },
+      "before": {
+        "old_sight": 0.9861111111111112,
+        "old_touch_and_taste": 0.9722222222222222,
+        "old_all_senses": 1.0,
+        "old_sight_memory": 0.9583333333333334
+      },
+      "curious_3x": {
+        "new_sight": 0.6666666666666666,
+        "new_touch_and_taste": 0.4722222222222222,
+        "new_all_senses": 0.5555555555555556,
+        "old_sight": 1.0,
+        "old_touch_and_taste": 0.9861111111111112,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.9444444444444444,
+        "old_sight_memory": 0.9583333333333334,
+        "time_on_new": 0.8888888888888888
+      },
+      "curious_6x": {
+        "new_sight": 0.7777777777777778,
+        "new_touch_and_taste": 0.6666666666666666,
+        "new_all_senses": 0.7777777777777778,
+        "old_sight": 1.0,
+        "old_touch_and_taste": 1.0,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.9722222222222222,
+        "old_sight_memory": 0.9583333333333334,
+        "time_on_new": 0.7777777777777778
+      },
+      "curious_12x": {
+        "new_sight": 0.8333333333333334,
+        "new_touch_and_taste": 0.8611111111111112,
+        "new_all_senses": 0.8055555555555556,
+        "old_sight": 0.9583333333333334,
+        "old_touch_and_taste": 1.0,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 1.0,
+        "old_sight_memory": 0.9722222222222222,
+        "time_on_new": 0.75
+      },
+      "random_3x": {
+        "new_sight": 0.3055555555555556,
+        "new_touch_and_taste": 0.0,
+        "new_all_senses": 0.0,
+        "old_sight": 1.0,
+        "old_touch_and_taste": 0.9861111111111112,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.4166666666666667,
+        "old_sight_memory": 0.9583333333333334,
+        "time_on_new": 0.16666666666666666
+      },
+      "random_6x": {
+        "new_sight": 0.5,
+        "new_touch_and_taste": 0.19444444444444445,
+        "new_all_senses": 0.0,
+        "old_sight": 0.9444444444444444,
+        "old_touch_and_taste": 0.9861111111111112,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.6944444444444444,
+        "old_sight_memory": 0.9583333333333334,
+        "time_on_new": 0.19444444444444445
+      },
+      "random_12x": {
+        "new_sight": 0.6944444444444444,
+        "new_touch_and_taste": 0.19444444444444445,
+        "new_all_senses": 0.05555555555555555,
+        "old_sight": 0.9583333333333334,
+        "old_touch_and_taste": 0.9583333333333334,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.9444444444444444,
+        "old_sight_memory": 0.9583333333333334,
+        "time_on_new": 0.25
+      },
+      "rounds_3x": {
+        "new_sight": 0.4166666666666667,
+        "new_touch_and_taste": 0.0,
+        "new_all_senses": 0.0,
+        "old_sight": 0.9861111111111112,
+        "old_touch_and_taste": 0.9722222222222222,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.3611111111111111,
+        "old_sight_memory": 0.9583333333333334,
+        "time_on_new": 0.16666666666666666
+      },
+      "rounds_6x": {
+        "new_sight": 0.5833333333333334,
+        "new_touch_and_taste": 0.0,
+        "new_all_senses": 0.0,
+        "old_sight": 0.9861111111111112,
+        "old_touch_and_taste": 0.9722222222222222,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.75,
+        "old_sight_memory": 0.9583333333333334,
+        "time_on_new": 0.19444444444444445
+      },
+      "rounds_12x": {
+        "new_sight": 0.7777777777777778,
+        "new_touch_and_taste": 0.3055555555555556,
+        "new_all_senses": 0.1388888888888889,
+        "old_sight": 0.9444444444444444,
+        "old_touch_and_taste": 0.9444444444444444,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.8611111111111112,
+        "old_sight_memory": 0.9722222222222222,
+        "time_on_new": 0.19444444444444445
+      },
+      "object_by_object_3x": {
+        "new_sight": 0.1388888888888889,
+        "new_touch_and_taste": 0.05555555555555555,
+        "new_all_senses": 0.08333333333333333,
+        "old_sight": 0.9861111111111112,
+        "old_touch_and_taste": 0.9722222222222222,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.16666666666666666,
+        "old_sight_memory": 0.9583333333333334,
+        "time_on_new": 0.2222222222222222
+      },
+      "object_by_object_6x": {
+        "new_sight": 0.2777777777777778,
+        "new_touch_and_taste": 0.05555555555555555,
+        "new_all_senses": 0.16666666666666666,
+        "old_sight": 1.0,
+        "old_touch_and_taste": 0.9722222222222222,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.3055555555555556,
+        "old_sight_memory": 0.9583333333333334,
+        "time_on_new": 0.2222222222222222
+      },
+      "object_by_object_12x": {
+        "new_sight": 0.4444444444444444,
+        "new_touch_and_taste": 0.3055555555555556,
+        "new_all_senses": 0.2222222222222222,
+        "old_sight": 0.9861111111111112,
+        "old_touch_and_taste": 0.9861111111111112,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.4722222222222222,
+        "old_sight_memory": 0.9722222222222222,
+        "time_on_new": 0.16666666666666666
+      },
+      "random_new_only_3x": {
+        "new_sight": 0.7777777777777778,
+        "new_touch_and_taste": 0.2777777777777778,
+        "new_all_senses": 0.3055555555555556,
+        "old_sight": 0.9722222222222222,
+        "old_touch_and_taste": 0.9861111111111112,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 1.0,
+        "old_sight_memory": 0.9583333333333334,
+        "time_on_new": 1.0
+      },
+      "random_new_only_6x": {
+        "new_sight": 0.9166666666666666,
+        "new_touch_and_taste": 0.25,
+        "new_all_senses": 0.5555555555555556,
+        "old_sight": 0.9722222222222222,
+        "old_touch_and_taste": 0.9861111111111112,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.9722222222222222,
+        "old_sight_memory": 0.9583333333333334,
+        "time_on_new": 1.0
+      },
+      "random_new_only_12x": {
+        "new_sight": 0.8888888888888888,
+        "new_touch_and_taste": 0.5833333333333334,
+        "new_all_senses": 0.6388888888888888,
+        "old_sight": 0.9444444444444444,
+        "old_touch_and_taste": 0.9861111111111112,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 1.0,
+        "old_sight_memory": 0.9583333333333334,
+        "time_on_new": 1.0
+      }
+    },
+    {
+      "seed": 1006,
+      "noticing_clear_sight": {
+        "new_noticed": 1.0,
+        "known_mistaken_for_new": 0.052083333333333336
+      },
+      "noticing_clear_touch_and_taste": {
+        "new_noticed": 1.0,
+        "known_mistaken_for_new": 0.0
+      },
+      "noticing_clear_all_senses": {
+        "new_noticed": 1.0,
+        "known_mistaken_for_new": 0.010416666666666666
+      },
+      "noticing_noisy_sight": {
+        "new_noticed": 1.0,
+        "known_mistaken_for_new": 0.052083333333333336
+      },
+      "noticing_noisy_touch_and_taste": {
+        "new_noticed": 0.8125,
+        "known_mistaken_for_new": 0.10416666666666667
+      },
+      "noticing_noisy_all_senses": {
+        "new_noticed": 1.0,
+        "known_mistaken_for_new": 0.052083333333333336
+      },
+      "noticing_very_noisy_sight": {
+        "new_noticed": 0.8958333333333334,
+        "known_mistaken_for_new": 0.17708333333333334
+      },
+      "noticing_very_noisy_touch_and_taste": {
+        "new_noticed": 0.7083333333333334,
+        "known_mistaken_for_new": 0.13541666666666666
+      },
+      "noticing_very_noisy_all_senses": {
+        "new_noticed": 0.9583333333333334,
+        "known_mistaken_for_new": 0.16666666666666666
+      },
+      "before": {
+        "old_sight": 0.9444444444444444,
+        "old_touch_and_taste": 0.9583333333333334,
+        "old_all_senses": 1.0,
+        "old_sight_memory": 0.9583333333333334
+      },
+      "curious_3x": {
+        "new_sight": 0.6111111111111112,
+        "new_touch_and_taste": 0.027777777777777776,
+        "new_all_senses": 0.0,
+        "old_sight": 0.9444444444444444,
+        "old_touch_and_taste": 0.9722222222222222,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.8888888888888888,
+        "old_sight_memory": 0.9722222222222222,
+        "time_on_new": 0.7777777777777778
+      },
+      "curious_6x": {
+        "new_sight": 0.75,
+        "new_touch_and_taste": 0.5277777777777778,
+        "new_all_senses": 0.6111111111111112,
+        "old_sight": 0.9027777777777778,
+        "old_touch_and_taste": 0.9583333333333334,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.9722222222222222,
+        "old_sight_memory": 0.9722222222222222,
+        "time_on_new": 0.7222222222222222
+      },
+      "curious_12x": {
+        "new_sight": 0.8888888888888888,
+        "new_touch_and_taste": 0.5833333333333334,
+        "new_all_senses": 0.75,
+        "old_sight": 0.9027777777777778,
+        "old_touch_and_taste": 0.9722222222222222,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 1.0,
+        "old_sight_memory": 0.9722222222222222,
+        "time_on_new": 0.6527777777777778
+      },
+      "random_3x": {
+        "new_sight": 0.2777777777777778,
+        "new_touch_and_taste": 0.1388888888888889,
+        "new_all_senses": 0.027777777777777776,
+        "old_sight": 0.9583333333333334,
+        "old_touch_and_taste": 0.9861111111111112,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.5,
+        "old_sight_memory": 0.9722222222222222,
+        "time_on_new": 0.2777777777777778
+      },
+      "random_6x": {
+        "new_sight": 0.4444444444444444,
+        "new_touch_and_taste": 0.1111111111111111,
+        "new_all_senses": 0.027777777777777776,
+        "old_sight": 0.9305555555555556,
+        "old_touch_and_taste": 0.9583333333333334,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.6666666666666666,
+        "old_sight_memory": 0.9722222222222222,
+        "time_on_new": 0.19444444444444445
+      },
+      "random_12x": {
+        "new_sight": 0.6944444444444444,
+        "new_touch_and_taste": 0.25,
+        "new_all_senses": 0.05555555555555555,
+        "old_sight": 0.9583333333333334,
+        "old_touch_and_taste": 0.9722222222222222,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.9166666666666666,
+        "old_sight_memory": 0.9722222222222222,
+        "time_on_new": 0.2222222222222222
+      },
+      "rounds_3x": {
+        "new_sight": 0.25,
+        "new_touch_and_taste": 0.0,
+        "new_all_senses": 0.0,
+        "old_sight": 0.9444444444444444,
+        "old_touch_and_taste": 0.9583333333333334,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.5,
+        "old_sight_memory": 0.9722222222222222,
+        "time_on_new": 0.16666666666666666
+      },
+      "rounds_6x": {
+        "new_sight": 0.6666666666666666,
+        "new_touch_and_taste": 0.0,
+        "new_all_senses": 0.0,
+        "old_sight": 0.9027777777777778,
+        "old_touch_and_taste": 0.9583333333333334,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.8888888888888888,
+        "old_sight_memory": 0.9722222222222222,
+        "time_on_new": 0.2222222222222222
+      },
+      "rounds_12x": {
+        "new_sight": 0.8055555555555556,
+        "new_touch_and_taste": 0.2777777777777778,
+        "new_all_senses": 0.0,
+        "old_sight": 0.9166666666666666,
+        "old_touch_and_taste": 1.0,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.9166666666666666,
+        "old_sight_memory": 0.9861111111111112,
+        "time_on_new": 0.19444444444444445
+      },
+      "object_by_object_3x": {
+        "new_sight": 0.3055555555555556,
+        "new_touch_and_taste": 0.16666666666666666,
+        "new_all_senses": 0.16666666666666666,
+        "old_sight": 0.9305555555555556,
+        "old_touch_and_taste": 0.9583333333333334,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.3333333333333333,
+        "old_sight_memory": 0.9583333333333334,
+        "time_on_new": 0.3333333333333333
+      },
+      "object_by_object_6x": {
+        "new_sight": 0.25,
+        "new_touch_and_taste": 0.3333333333333333,
+        "new_all_senses": 0.3333333333333333,
+        "old_sight": 0.9444444444444444,
+        "old_touch_and_taste": 0.9722222222222222,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.3333333333333333,
+        "old_sight_memory": 0.9722222222222222,
+        "time_on_new": 0.2222222222222222
+      },
+      "object_by_object_12x": {
+        "new_sight": 0.3888888888888889,
+        "new_touch_and_taste": 0.3611111111111111,
+        "new_all_senses": 0.4722222222222222,
+        "old_sight": 0.9305555555555556,
+        "old_touch_and_taste": 0.9305555555555556,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.5,
+        "old_sight_memory": 0.9861111111111112,
+        "time_on_new": 0.16666666666666666
+      },
+      "random_new_only_3x": {
+        "new_sight": 0.6111111111111112,
+        "new_touch_and_taste": 0.05555555555555555,
+        "new_all_senses": 0.05555555555555555,
+        "old_sight": 0.9444444444444444,
+        "old_touch_and_taste": 0.9583333333333334,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.75,
+        "old_sight_memory": 0.9583333333333334,
+        "time_on_new": 1.0
+      },
+      "random_new_only_6x": {
+        "new_sight": 0.7777777777777778,
+        "new_touch_and_taste": 0.6666666666666666,
+        "new_all_senses": 0.5555555555555556,
+        "old_sight": 0.9027777777777778,
+        "old_touch_and_taste": 0.9583333333333334,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.8888888888888888,
+        "old_sight_memory": 0.9583333333333334,
+        "time_on_new": 1.0
+      },
+      "random_new_only_12x": {
+        "new_sight": 0.8055555555555556,
+        "new_touch_and_taste": 0.6388888888888888,
+        "new_all_senses": 0.6944444444444444,
+        "old_sight": 0.8333333333333334,
+        "old_touch_and_taste": 0.9583333333333334,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 1.0,
+        "old_sight_memory": 0.9583333333333334,
+        "time_on_new": 1.0
+      }
+    },
+    {
+      "seed": 1007,
+      "noticing_clear_sight": {
+        "new_noticed": 1.0,
+        "known_mistaken_for_new": 0.041666666666666664
+      },
+      "noticing_clear_touch_and_taste": {
+        "new_noticed": 1.0,
+        "known_mistaken_for_new": 0.0
+      },
+      "noticing_clear_all_senses": {
+        "new_noticed": 1.0,
+        "known_mistaken_for_new": 0.0
+      },
+      "noticing_noisy_sight": {
+        "new_noticed": 1.0,
+        "known_mistaken_for_new": 0.020833333333333332
+      },
+      "noticing_noisy_touch_and_taste": {
+        "new_noticed": 0.6666666666666666,
+        "known_mistaken_for_new": 0.10416666666666667
+      },
+      "noticing_noisy_all_senses": {
+        "new_noticed": 1.0,
+        "known_mistaken_for_new": 0.03125
+      },
+      "noticing_very_noisy_sight": {
+        "new_noticed": 0.9375,
+        "known_mistaken_for_new": 0.09375
+      },
+      "noticing_very_noisy_touch_and_taste": {
+        "new_noticed": 0.6041666666666666,
+        "known_mistaken_for_new": 0.16666666666666666
+      },
+      "noticing_very_noisy_all_senses": {
+        "new_noticed": 1.0,
+        "known_mistaken_for_new": 0.125
+      },
+      "before": {
+        "old_sight": 0.9722222222222222,
+        "old_touch_and_taste": 0.9305555555555556,
+        "old_all_senses": 1.0,
+        "old_sight_memory": 0.9722222222222222
+      },
+      "curious_3x": {
+        "new_sight": 0.5833333333333334,
+        "new_touch_and_taste": 0.08333333333333333,
+        "new_all_senses": 0.16666666666666666,
+        "old_sight": 0.9444444444444444,
+        "old_touch_and_taste": 0.9722222222222222,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.9444444444444444,
+        "old_sight_memory": 0.9722222222222222,
+        "time_on_new": 0.6666666666666666
+      },
+      "curious_6x": {
+        "new_sight": 0.75,
+        "new_touch_and_taste": 0.5833333333333334,
+        "new_all_senses": 0.6111111111111112,
+        "old_sight": 0.9444444444444444,
+        "old_touch_and_taste": 0.9583333333333334,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.9722222222222222,
+        "old_sight_memory": 0.9583333333333334,
+        "time_on_new": 0.7222222222222222
+      },
+      "curious_12x": {
+        "new_sight": 0.8611111111111112,
+        "new_touch_and_taste": 0.8055555555555556,
+        "new_all_senses": 0.7777777777777778,
+        "old_sight": 0.9305555555555556,
+        "old_touch_and_taste": 0.9722222222222222,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 1.0,
+        "old_sight_memory": 0.9583333333333334,
+        "time_on_new": 0.75
+      },
+      "random_3x": {
+        "new_sight": 0.05555555555555555,
+        "new_touch_and_taste": 0.0,
+        "new_all_senses": 0.0,
+        "old_sight": 0.9861111111111112,
+        "old_touch_and_taste": 0.9583333333333334,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.1111111111111111,
+        "old_sight_memory": 0.9583333333333334,
+        "time_on_new": 0.1111111111111111
+      },
+      "random_6x": {
+        "new_sight": 0.19444444444444445,
+        "new_touch_and_taste": 0.1388888888888889,
+        "new_all_senses": 0.1388888888888889,
+        "old_sight": 0.9583333333333334,
+        "old_touch_and_taste": 0.9444444444444444,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.4444444444444444,
+        "old_sight_memory": 0.9861111111111112,
+        "time_on_new": 0.16666666666666666
+      },
+      "random_12x": {
+        "new_sight": 0.6944444444444444,
+        "new_touch_and_taste": 0.25,
+        "new_all_senses": 0.25,
+        "old_sight": 0.9583333333333334,
+        "old_touch_and_taste": 0.9583333333333334,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.8888888888888888,
+        "old_sight_memory": 1.0,
+        "time_on_new": 0.19444444444444445
+      },
+      "rounds_3x": {
+        "new_sight": 0.25,
+        "new_touch_and_taste": 0.0,
+        "new_all_senses": 0.0,
+        "old_sight": 0.9722222222222222,
+        "old_touch_and_taste": 0.9444444444444444,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.25,
+        "old_sight_memory": 0.9583333333333334,
+        "time_on_new": 0.1111111111111111
+      },
+      "rounds_6x": {
+        "new_sight": 0.5277777777777778,
+        "new_touch_and_taste": 0.0,
+        "new_all_senses": 0.0,
+        "old_sight": 0.9722222222222222,
+        "old_touch_and_taste": 0.9583333333333334,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.8055555555555556,
+        "old_sight_memory": 0.9583333333333334,
+        "time_on_new": 0.16666666666666666
+      },
+      "rounds_12x": {
+        "new_sight": 0.6944444444444444,
+        "new_touch_and_taste": 0.08333333333333333,
+        "new_all_senses": 0.027777777777777776,
+        "old_sight": 0.9861111111111112,
+        "old_touch_and_taste": 0.9722222222222222,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.9444444444444444,
+        "old_sight_memory": 0.9722222222222222,
+        "time_on_new": 0.16666666666666666
+      },
+      "object_by_object_3x": {
+        "new_sight": 0.0,
+        "new_touch_and_taste": 0.0,
+        "new_all_senses": 0.0,
+        "old_sight": 0.9722222222222222,
+        "old_touch_and_taste": 0.9444444444444444,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.0,
+        "old_sight_memory": 0.9583333333333334,
+        "time_on_new": 0.0
+      },
+      "object_by_object_6x": {
+        "new_sight": 0.0,
+        "new_touch_and_taste": 0.0,
+        "new_all_senses": 0.0,
+        "old_sight": 0.9722222222222222,
+        "old_touch_and_taste": 0.9444444444444444,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.0,
+        "old_sight_memory": 0.9583333333333334,
+        "time_on_new": 0.0
+      },
+      "object_by_object_12x": {
+        "new_sight": 0.25,
+        "new_touch_and_taste": 0.1388888888888889,
+        "new_all_senses": 0.3055555555555556,
+        "old_sight": 0.9583333333333334,
+        "old_touch_and_taste": 0.9583333333333334,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.3333333333333333,
+        "old_sight_memory": 0.9583333333333334,
+        "time_on_new": 0.1111111111111111
+      },
+      "random_new_only_3x": {
+        "new_sight": 0.8055555555555556,
+        "new_touch_and_taste": 0.0,
+        "new_all_senses": 0.1111111111111111,
+        "old_sight": 0.9444444444444444,
+        "old_touch_and_taste": 0.9444444444444444,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.9722222222222222,
+        "old_sight_memory": 0.9722222222222222,
+        "time_on_new": 1.0
+      },
+      "random_new_only_6x": {
+        "new_sight": 0.8888888888888888,
+        "new_touch_and_taste": 0.4166666666666667,
+        "new_all_senses": 0.5277777777777778,
+        "old_sight": 0.9583333333333334,
+        "old_touch_and_taste": 0.9583333333333334,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 1.0,
+        "old_sight_memory": 0.9583333333333334,
+        "time_on_new": 1.0
+      },
+      "random_new_only_12x": {
+        "new_sight": 0.8611111111111112,
+        "new_touch_and_taste": 0.7222222222222222,
+        "new_all_senses": 0.7222222222222222,
+        "old_sight": 0.9305555555555556,
+        "old_touch_and_taste": 0.9583333333333334,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 1.0,
+        "old_sight_memory": 0.9583333333333334,
+        "time_on_new": 1.0
+      }
+    },
+    {
+      "seed": 1008,
+      "noticing_clear_sight": {
+        "new_noticed": 1.0,
+        "known_mistaken_for_new": 0.0
+      },
+      "noticing_clear_touch_and_taste": {
+        "new_noticed": 1.0,
+        "known_mistaken_for_new": 0.0
+      },
+      "noticing_clear_all_senses": {
+        "new_noticed": 1.0,
+        "known_mistaken_for_new": 0.0
+      },
+      "noticing_noisy_sight": {
+        "new_noticed": 1.0,
+        "known_mistaken_for_new": 0.020833333333333332
+      },
+      "noticing_noisy_touch_and_taste": {
+        "new_noticed": 0.8125,
+        "known_mistaken_for_new": 0.07291666666666667
+      },
+      "noticing_noisy_all_senses": {
+        "new_noticed": 1.0,
+        "known_mistaken_for_new": 0.020833333333333332
+      },
+      "noticing_very_noisy_sight": {
+        "new_noticed": 0.8958333333333334,
+        "known_mistaken_for_new": 0.22916666666666666
+      },
+      "noticing_very_noisy_touch_and_taste": {
+        "new_noticed": 0.5833333333333334,
+        "known_mistaken_for_new": 0.11458333333333333
+      },
+      "noticing_very_noisy_all_senses": {
+        "new_noticed": 1.0,
+        "known_mistaken_for_new": 0.16666666666666666
+      },
+      "before": {
+        "old_sight": 0.9583333333333334,
+        "old_touch_and_taste": 0.9861111111111112,
+        "old_all_senses": 1.0,
+        "old_sight_memory": 0.9861111111111112
+      },
+      "curious_3x": {
+        "new_sight": 0.6388888888888888,
+        "new_touch_and_taste": 0.6666666666666666,
+        "new_all_senses": 0.4722222222222222,
+        "old_sight": 0.9583333333333334,
+        "old_touch_and_taste": 0.9722222222222222,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.8888888888888888,
+        "old_sight_memory": 0.9861111111111112,
+        "time_on_new": 0.8333333333333334
+      },
+      "curious_6x": {
+        "new_sight": 0.6944444444444444,
+        "new_touch_and_taste": 0.7777777777777778,
+        "new_all_senses": 0.7777777777777778,
+        "old_sight": 0.9444444444444444,
+        "old_touch_and_taste": 0.9583333333333334,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.9444444444444444,
+        "old_sight_memory": 0.9722222222222222,
+        "time_on_new": 0.8611111111111112
+      },
+      "curious_12x": {
+        "new_sight": 0.6666666666666666,
+        "new_touch_and_taste": 0.8611111111111112,
+        "new_all_senses": 0.8888888888888888,
+        "old_sight": 0.9722222222222222,
+        "old_touch_and_taste": 0.9861111111111112,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 1.0,
+        "old_sight_memory": 0.9722222222222222,
+        "time_on_new": 0.7638888888888888
+      },
+      "random_3x": {
+        "new_sight": 0.1111111111111111,
+        "new_touch_and_taste": 0.0,
+        "new_all_senses": 0.08333333333333333,
+        "old_sight": 0.9583333333333334,
+        "old_touch_and_taste": 0.9722222222222222,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.3333333333333333,
+        "old_sight_memory": 0.9722222222222222,
+        "time_on_new": 0.1111111111111111
+      },
+      "random_6x": {
+        "new_sight": 0.3611111111111111,
+        "new_touch_and_taste": 0.027777777777777776,
+        "new_all_senses": 0.05555555555555555,
+        "old_sight": 0.9444444444444444,
+        "old_touch_and_taste": 0.9583333333333334,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.6388888888888888,
+        "old_sight_memory": 0.9722222222222222,
+        "time_on_new": 0.25
+      },
+      "random_12x": {
+        "new_sight": 0.6111111111111112,
+        "new_touch_and_taste": 0.1388888888888889,
+        "new_all_senses": 0.25,
+        "old_sight": 0.9861111111111112,
+        "old_touch_and_taste": 0.9861111111111112,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.8055555555555556,
+        "old_sight_memory": 0.9722222222222222,
+        "time_on_new": 0.25
+      },
+      "rounds_3x": {
+        "new_sight": 0.25,
+        "new_touch_and_taste": 0.0,
+        "new_all_senses": 0.0,
+        "old_sight": 0.9166666666666666,
+        "old_touch_and_taste": 0.9861111111111112,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.3888888888888889,
+        "old_sight_memory": 0.9861111111111112,
+        "time_on_new": 0.16666666666666666
+      },
+      "rounds_6x": {
+        "new_sight": 0.6388888888888888,
+        "new_touch_and_taste": 0.027777777777777776,
+        "new_all_senses": 0.05555555555555555,
+        "old_sight": 0.9444444444444444,
+        "old_touch_and_taste": 0.9861111111111112,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.8888888888888888,
+        "old_sight_memory": 0.9861111111111112,
+        "time_on_new": 0.2222222222222222
+      },
+      "rounds_12x": {
+        "new_sight": 0.7222222222222222,
+        "new_touch_and_taste": 0.4444444444444444,
+        "new_all_senses": 0.19444444444444445,
+        "old_sight": 0.9444444444444444,
+        "old_touch_and_taste": 0.9861111111111112,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.8888888888888888,
+        "old_sight_memory": 0.9861111111111112,
+        "time_on_new": 0.20833333333333334
+      },
+      "object_by_object_3x": {
+        "new_sight": 0.1111111111111111,
+        "new_touch_and_taste": 0.19444444444444445,
+        "new_all_senses": 0.25,
+        "old_sight": 0.9305555555555556,
+        "old_touch_and_taste": 0.9861111111111112,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.3333333333333333,
+        "old_sight_memory": 0.9722222222222222,
+        "time_on_new": 0.4444444444444444
+      },
+      "object_by_object_6x": {
+        "new_sight": 0.1111111111111111,
+        "new_touch_and_taste": 0.2222222222222222,
+        "new_all_senses": 0.2777777777777778,
+        "old_sight": 0.9305555555555556,
+        "old_touch_and_taste": 0.9722222222222222,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.3333333333333333,
+        "old_sight_memory": 0.9861111111111112,
+        "time_on_new": 0.2222222222222222
+      },
+      "object_by_object_12x": {
+        "new_sight": 0.2222222222222222,
+        "new_touch_and_taste": 0.25,
+        "new_all_senses": 0.3611111111111111,
+        "old_sight": 0.9166666666666666,
+        "old_touch_and_taste": 0.9722222222222222,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.4722222222222222,
+        "old_sight_memory": 0.9722222222222222,
+        "time_on_new": 0.16666666666666666
+      },
+      "random_new_only_3x": {
+        "new_sight": 0.6944444444444444,
+        "new_touch_and_taste": 0.3888888888888889,
+        "new_all_senses": 0.3611111111111111,
+        "old_sight": 0.9861111111111112,
+        "old_touch_and_taste": 0.9722222222222222,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 1.0,
+        "old_sight_memory": 0.9861111111111112,
+        "time_on_new": 1.0
+      },
+      "random_new_only_6x": {
+        "new_sight": 0.6388888888888888,
+        "new_touch_and_taste": 0.5555555555555556,
+        "new_all_senses": 0.4722222222222222,
+        "old_sight": 0.9861111111111112,
+        "old_touch_and_taste": 0.9861111111111112,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.9722222222222222,
+        "old_sight_memory": 0.9722222222222222,
+        "time_on_new": 1.0
+      },
+      "random_new_only_12x": {
+        "new_sight": 0.8888888888888888,
+        "new_touch_and_taste": 0.8055555555555556,
+        "new_all_senses": 0.8333333333333334,
+        "old_sight": 0.9722222222222222,
+        "old_touch_and_taste": 0.9305555555555556,
+        "old_all_senses": 1.0,
+        "new_sight_memory": 0.9722222222222222,
+        "old_sight_memory": 0.9722222222222222,
+        "time_on_new": 1.0
+      }
+    }
+  ]
+}

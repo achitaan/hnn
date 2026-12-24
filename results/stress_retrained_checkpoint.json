@@ -1,0 +1,315 @@
+{
+  "checkpoint": "/home/user/hnn/checkpoints/gpt_latest.npz",
+  "seed": 42,
+  "timestamp_utc": "2026-12-24T09:58:32Z",
+  "elapsed_s": 4.45,
+  "total_neurons": 3413,
+  "total_synapses": 366918,
+  "dales_law_valid": true,
+  "strictly_sequential": true,
+  "total_simultaneous_spikes": 0,
+  "hard_stress_composite": 99.374,
+  "suites": {
+    "wm_3_4_entity": {
+      "n_episodes": 24,
+      "entity_coref_acc": 1.0,
+      "attr_hit_rate": 1.0,
+      "attr_recall": 1.0,
+      "grounded_sentence_acc": 1.0,
+      "spoken_grounded_acc": 1.0,
+      "exact_match_acc": 1.0,
+      "hallucination_rate": 0.0,
+      "strictly_sequential": true,
+      "total_simultaneous_spikes": 0,
+      "mean_spikes_per_episode": 1285.5,
+      "mean_ops_per_episode": 91168,
+      "mean_active_neuron_fraction": 0.1231,
+      "latency_ms_per_ep": 13.78,
+      "failure_samples": []
+    },
+    "multi_cue_conjunction": {
+      "n_episodes": 20,
+      "entity_coref_acc": 1.0,
+      "attr_hit_rate": 1.0,
+      "attr_recall": 1.0,
+      "grounded_sentence_acc": 1.0,
+      "spoken_grounded_acc": 1.0,
+      "exact_match_acc": 1.0,
+      "hallucination_rate": 0.0,
+      "strictly_sequential": true,
+      "total_simultaneous_spikes": 0,
+      "mean_spikes_per_episode": 1180.2,
+      "mean_ops_per_episode": 82504,
+      "mean_active_neuron_fraction": 0.1233,
+      "latency_ms_per_ep": 5.77,
+      "failure_samples": []
+    },
+    "noisy_raw_sensory": {
+      "n_episodes": 20,
+      "entity_coref_acc": 1.0,
+      "attr_hit_rate": 1.0,
+      "attr_recall": 1.0,
+      "grounded_sentence_acc": 1.0,
+      "spoken_grounded_acc": 1.0,
+      "exact_match_acc": 1.0,
+      "hallucination_rate": 0.0,
+      "strictly_sequential": true,
+      "total_simultaneous_spikes": 0,
+      "mean_spikes_per_episode": 1883.7,
+      "mean_ops_per_episode": 160255,
+      "mean_active_neuron_fraction": 0.1146,
+      "latency_ms_per_ep": 44.24,
+      "failure_samples": []
+    },
+    "adversarial_order_swaps": {
+      "n_episodes": 28,
+      "entity_coref_acc": 1.0,
+      "attr_hit_rate": 1.0,
+      "attr_recall": 0.9643,
+      "grounded_sentence_acc": 1.0,
+      "spoken_grounded_acc": 1.0,
+      "exact_match_acc": 0.9286,
+      "hallucination_rate": 0.0,
+      "strictly_sequential": true,
+      "total_simultaneous_spikes": 0,
+      "mean_spikes_per_episode": 874.4,
+      "mean_ops_per_episode": 60713,
+      "mean_active_neuron_fraction": 0.1129,
+      "latency_ms_per_ep": 5.02,
+      "failure_samples": [],
+      "n_pairs": 14,
+      "pair_swap_entity_consistency": 1.0,
+      "pair_swap_grounded_consistency": 1.0,
+      "pair_swap_same_prediction_rate": 1.0
+    },
+    "gabaergic_negation": {
+      "n_episodes": 12,
+      "entity_coref_acc": 1.0,
+      "attr_hit_rate": 1.0,
+      "attr_recall": 1.0,
+      "grounded_sentence_acc": 1.0,
+      "spoken_grounded_acc": 1.0,
+      "exact_match_acc": 1.0,
+      "hallucination_rate": 0.0,
+      "strictly_sequential": true,
+      "total_simultaneous_spikes": 0,
+      "mean_spikes_per_episode": 942.0,
+      "mean_ops_per_episode": 66075,
+      "mean_active_neuron_fraction": 0.1157,
+      "latency_ms_per_ep": 5.95,
+      "failure_samples": []
+    },
+    "continual_6_novel": {
+      "novel_concepts_taught": [
+        "orange",
+        "peach",
+        "glass",
+        "feather",
+        "soup",
+        "ember"
+      ],
+      "exposures_per_concept": 6,
+      "transformer_retraining_steps": 0,
+      "elapsed_s": 0.89,
+      "dales_law_valid": true,
+      "novel_6_reasoning": {
+        "n_episodes": 24,
+        "entity_coref_acc": 0.9583,
+        "attr_hit_rate": 1.0,
+        "attr_recall": 0.8333,
+        "grounded_sentence_acc": 0.9583,
+        "spoken_grounded_acc": 0.9583,
+        "exact_match_acc": 0.625,
+        "hallucination_rate": 0.0,
+        "strictly_sequential": true,
+        "total_simultaneous_spikes": 0,
+        "mean_spikes_per_episode": 864.2,
+        "mean_ops_per_episode": 60675,
+        "mean_active_neuron_fraction": 0.1116,
+        "latency_ms_per_ep": 10.25,
+        "failure_samples": [
+          {
+            "episode_id": "stress_nov6_003",
+            "category": "novel_6_orange",
+            "prompt": "i see a orange next to a peach . i taste the sour one .",
+            "expected": "it is the orange, it tastes sweet and sour.",
+            "generated": "it is the peach, it tastes sweet and edible.",
+            "attended_entity": "peach",
+            "target_noun": "orange",
+            "thought_attributes": [
+              "sweet",
+              "edible"
+            ],
+            "slot_attention": [
+              0.0,
+              1.0
+            ]
+          }
+        ]
+      },
+      "old_24_retention": {
+        "n_episodes": 24,
+        "entity_coref_acc": 1.0,
+        "attr_hit_rate": 1.0,
+        "attr_recall": 0.9792,
+        "grounded_sentence_acc": 1.0,
+        "spoken_grounded_acc": 1.0,
+        "exact_match_acc": 0.9167,
+        "hallucination_rate": 0.0,
+        "strictly_sequential": true,
+        "total_simultaneous_spikes": 0,
+        "mean_spikes_per_episode": 796.5,
+        "mean_ops_per_episode": 52582,
+        "mean_active_neuron_fraction": 0.1124,
+        "latency_ms_per_ep": 9.6,
+        "failure_samples": []
+      },
+      "per_novel_concept": {
+        "orange": {
+          "entity_acc": 0.75,
+          "grounded_acc": 0.75,
+          "spoken_grounded_acc": 0.75
+        },
+        "peach": {
+          "entity_acc": 1.0,
+          "grounded_acc": 1.0,
+          "spoken_grounded_acc": 1.0
+        },
+        "glass": {
+          "entity_acc": 1.0,
+          "grounded_acc": 1.0,
+          "spoken_grounded_acc": 1.0
+        },
+        "feather": {
+          "entity_acc": 1.0,
+          "grounded_acc": 1.0,
+          "spoken_grounded_acc": 1.0
+        },
+        "soup": {
+          "entity_acc": 1.0,
+          "grounded_acc": 1.0,
+          "spoken_grounded_acc": 1.0
+        },
+        "ember": {
+          "entity_acc": 1.0,
+          "grounded_acc": 1.0,
+          "spoken_grounded_acc": 1.0
+        }
+      },
+      "teach_logs": {
+        "orange": {
+          "vocab_id": 98,
+          "slot": 24,
+          "spikes": 3583
+        },
+        "peach": {
+          "vocab_id": 99,
+          "slot": 25,
+          "spikes": 3557
+        },
+        "glass": {
+          "vocab_id": 100,
+          "slot": 26,
+          "spikes": 4082
+        },
+        "feather": {
+          "vocab_id": 101,
+          "slot": 27,
+          "spikes": 3920
+        },
+        "soup": {
+          "vocab_id": 102,
+          "slot": 28,
+          "spikes": 3936
+        },
+        "ember": {
+          "vocab_id": 103,
+          "slot": 29,
+          "spikes": 3583
+        }
+      }
+    },
+    "relational_cross_slot": {
+      "n_episodes": 16,
+      "entity_coref_acc": 1.0,
+      "attr_hit_rate": 1.0,
+      "attr_recall": 1.0,
+      "grounded_sentence_acc": 1.0,
+      "spoken_grounded_acc": 1.0,
+      "exact_match_acc": 1.0,
+      "hallucination_rate": 0.0,
+      "strictly_sequential": true,
+      "total_simultaneous_spikes": 0,
+      "mean_spikes_per_episode": 983.4,
+      "mean_ops_per_episode": 66856,
+      "mean_active_neuron_fraction": 0.1214,
+      "latency_ms_per_ep": 7.06,
+      "failure_samples": []
+    },
+    "multi_turn_working_memory": {
+      "n_dialogues": 6,
+      "n_episodes": 20,
+      "n_followup_turns": 14,
+      "entity_coref_acc": 1.0,
+      "attr_hit_rate": 1.0,
+      "grounded_sentence_acc": 1.0,
+      "spoken_grounded_acc": 1.0,
+      "hallucination_rate": 0.0,
+      "wm_reuse_rate": 1.0,
+      "mean_turn1_spikes": 1149.2,
+      "mean_followup_spikes": 444.4,
+      "spike_reduction_pct": 61.3,
+      "strictly_sequential": true,
+      "total_simultaneous_spikes": 0,
+      "latency_ms_per_turn": 6.23,
+      "failure_samples": []
+    }
+  },
+  "multi_seed_stability": {
+    "seeds": [
+      42,
+      101,
+      202
+    ],
+    "retrain_per_seed": false,
+    "strictly_sequential_all_seeds": true,
+    "total_simultaneous_spikes": 0,
+    "entity_coref_mean": 1.0,
+    "entity_coref_std": 0.0,
+    "grounded_sentence_mean": 1.0,
+    "grounded_sentence_std": 0.0,
+    "grounded_sentence_min": 1.0,
+    "grounded_sentence_max": 1.0,
+    "raw_sensory_grounded_mean": 1.0,
+    "raw_sensory_grounded_std": 0.0,
+    "per_seed": {
+      "42": {
+        "entity_coref_acc": 1.0,
+        "grounded_sentence_acc": 1.0,
+        "spoken_grounded_acc": 1.0,
+        "raw_sensory_entity_acc": 1.0,
+        "raw_sensory_grounded_acc": 1.0,
+        "strictly_sequential": true,
+        "total_simultaneous_spikes": 0
+      },
+      "101": {
+        "entity_coref_acc": 1.0,
+        "grounded_sentence_acc": 1.0,
+        "spoken_grounded_acc": 1.0,
+        "raw_sensory_entity_acc": 1.0,
+        "raw_sensory_grounded_acc": 1.0,
+        "strictly_sequential": true,
+        "total_simultaneous_spikes": 0
+      },
+      "202": {
+        "entity_coref_acc": 1.0,
+        "grounded_sentence_acc": 1.0,
+        "spoken_grounded_acc": 1.0,
+        "raw_sensory_entity_acc": 1.0,
+        "raw_sensory_grounded_acc": 1.0,
+        "strictly_sequential": true,
+        "total_simultaneous_spikes": 0
+      }
+    }
+  }
+}

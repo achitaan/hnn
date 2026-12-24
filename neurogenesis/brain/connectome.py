@@ -39,12 +39,13 @@ strictly asynchronous, one-neuron-at-a-time continuous-time event-driven engine:
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 
 import numpy as np
 
+from neurogenesis.brain import gaze
 from neurogenesis.engine.encoders import (
     SOUND_DIMS,
     TASTE_DIMS,
@@ -61,6 +62,9 @@ from neurogenesis.world.sensory_world import (
 )
 
 
+_MEMORY_SENSES: Tuple[str, ...] = ("image", "touch", "taste", "sound")
+
+
 @dataclass(frozen=True)
 class DevelopmentalStage:
     stage_id: int
@@ -71,6 +75,8 @@ class DevelopmentalStage:
     plastic_tracts: Dict[str, float]
 
 
+# The senses' own input maps (*_in->*) learn slowly on purpose. Learning them faster pulls
+# similar objects onto the same neurons, and what is merged there cannot be told apart later.
 DEVELOPMENTAL_STAGES: Tuple[DevelopmentalStage, ...] = (
     DevelopmentalStage(
         stage_id=1,
@@ -78,7 +84,7 @@ DEVELOPMENTAL_STAGES: Tuple[DevelopmentalStage, ...] = (
         age_label="0-3 Months (Visual Critical Period)",
         description="Retinal & V1->IT visual cortex self-organizes object shapes, colors, and textures purely from sight without touch, taste, sound, or words.",
         active_modalities=("vision",),
-        plastic_tracts={"vis_in->V_IT": 0.095},
+        plastic_tracts={"vis_in->V_IT": 0.0285},
     ),
     DevelopmentalStage(
         stage_id=2,
@@ -87,8 +93,8 @@ DEVELOPMENTAL_STAGES: Tuple[DevelopmentalStage, ...] = (
         description="Somatosensory cortex S1 matures as the infant grasps objects; coincidence detection in MAC_HUB binds sight and touch into grounded multimodal concepts.",
         active_modalities=("vision", "touch"),
         plastic_tracts={
-            "vis_in->V_IT": 0.005,
-            "touch_in->S1_TOUCH": 0.095,
+            "vis_in->V_IT": 0.0015,
+            "touch_in->S1_TOUCH": 0.003,
             "V_IT->MAC_HUB": 0.16,
             "S1_TOUCH->MAC_HUB": 0.16,
             "MAC_HUB->V_IT": 0.18,
@@ -105,7 +111,7 @@ DEVELOPMENTAL_STAGES: Tuple[DevelopmentalStage, ...] = (
         description="Gustatory & olfactory cortex GC develops during oral exploration, binding sweet/sour/salty/bitter/spicy flavor and edibility/hazard valence onto visuo-tactile objects.",
         active_modalities=("vision", "touch", "taste"),
         plastic_tracts={
-            "taste_in->GC_TASTE": 0.095,
+            "taste_in->GC_TASTE": 0.003,
             "GC_TASTE->MAC_HUB": 0.18,
             "MAC_HUB->GC_TASTE": 0.20,
             "MAC_HUB->MAC_HUB": 0.03,
@@ -122,7 +128,7 @@ DEVELOPMENTAL_STAGES: Tuple[DevelopmentalStage, ...] = (
         description="Auditory cortex A1 binds environmental acoustics (crunch, splash, crackle, harmonic ring, silence) onto mature multimodal sensorimotor concepts.",
         active_modalities=("vision", "touch", "taste", "sound"),
         plastic_tracts={
-            "sound_in->A1_SOUND": 0.095,
+            "sound_in->A1_SOUND": 0.003,
             "A1_SOUND->MAC_HUB": 0.18,
             "MAC_HUB->A1_SOUND": 0.20,
             "V_IT->A1_SOUND": 0.14,
@@ -218,8 +224,59 @@ class NeuroGenesisBrain:
     N_MAC = 160
 
     NOVEL_NOUN_OFFSET = 24
+    BALANCE_ON_TEACH = True
 
-    def __init__(self, seed: int = 42):
+    # How far sight's own input map may drift, relative to the stage rates. Shared by all
+    # known objects, so a richer world changes the map less per look.
+    SIGHT_PLASTICITY = 4.8
+
+    # Naming an object from the senses (see `_naming_gains`)
+    NAMING_TAU_M = 80.0      # ms over which a word neuron adds up evidence before it speaks
+    NAMING_DRIVE = 2.7       # total evidence the active senses may send to one word neuron
+    NAMING_HUB_SHARE = 0.3   # strength of the hub's vote relative to a sense that is really active
+
+    REPLAYED_PER_WORD = 3    # memories of each object that sleep goes through
+    # The direct path from the eye to the word neurons (only with `eye_to_words`)
+    EYE_TO_WORD_RATE = 0.02   # least that a look moves a word's picture; the first looks move it more
+    EYE_TO_WORD_NORM = 0.5    # total strength (root of summed squares) of a word's picture
+    EYE_TO_WORD_DRIVE = 0.8
+    NAMED_TO_SENSES = 2.0     # gain from a word that sight has found onto the senses it is imagined with
+    URGE = 1.6                # total push given to every word neuron at the end of a look
+    URGE_MS = (74.0, 90.0)
+    URGE_STEPS = 80
+    EYE_INHIBITION = 0.8      # share of what all words' pictures have in common that is cancelled
+
+    # Choosing where to look, in units of familiarity (0-1)
+    MOVEMENT_TRUST = 0.1      # how much the best-moving candidate gains
+    OBJECT_TRUST = 0.01       # what one unit of log-odds of being an object is worth
+    OBJECT_TRUST_LEARNING = 0.006  # the same while learning, when familiarity is left out
+
+    def __init__(self, seed: int = 42, size: int = 1, nouns: Sequence[str] = CORE_CONCEPTS,
+                 *, eye_to_words: bool = True, seeks_objects: bool = True):
+        """
+        `size` multiplies every sensory cortex and the hub. Each memory is then carried by
+        `size` times more neurons with proportionally weaker synapses, so the total drive
+        onto any neuron stays the same. (Adding neurons without that keeps memories as
+        coarse as before and makes naming from sight worse.)
+
+        `nouns` are the words the brain grows up with; 12 more slots stay free for later ones.
+
+        `eye_to_words` adds a direct path from the eye to the word neurons. The visual cortex
+        answers with about five neurons per picture, too few to tell apart objects that look
+        different every time; this path keeps all that the eye reports.
+
+        `seeks_objects` makes the brain look for the object in pictures larger than its centre
+        of gaze, and in films (see `look`). Otherwise it takes in the whole picture at once.
+        """
+        if size < 1:
+            raise ValueError("size must be at least 1")
+        self.size = int(size)
+        self.eye_to_words = bool(eye_to_words)
+        self.seeks_objects = bool(seeks_objects)
+        self.NOVEL_NOUN_OFFSET = len(nouns)
+        self.N_NOUN_SLOTS = len(nouns) + 12
+        for name in ("N_V_IT", "N_S1", "N_GC", "N_A1", "N_MAC"):
+            setattr(self, name, getattr(type(self), name) * self.size)
         self.seed = seed
         self.rng = np.random.default_rng(seed)
 
@@ -232,7 +289,7 @@ class NeuroGenesisBrain:
         # Dual-stream lexical vocabulary tables
         self.noun_slot_to_word: List[Optional[str]] = [None] * self.N_NOUN_SLOTS
         self.noun_word_to_slot: Dict[str, int] = {}
-        for idx, word in enumerate(CORE_CONCEPTS):
+        for idx, word in enumerate(nouns):
             self.noun_slot_to_word[idx] = word
             self.noun_word_to_slot[word] = idx
 
@@ -258,9 +315,20 @@ class NeuroGenesisBrain:
         self.gen_sound = np.full((self.N_A1, len(SOUND_DIMS)), 0.3, dtype=np.float32)
         self.gen_sound_count = np.zeros(self.N_A1, dtype=np.float32)
 
+        # How many looks each word's picture (vis_in->LANG_NOUN) is the average of
+        self.times_pictured = np.zeros(self.N_NOUN_SLOTS, dtype=np.int32)
+
+        # How often each range of each cue (see `gaze.CUES`) was seen on things that stood still
+        # and on the thing that moved, in films
+        self.object_cues = np.zeros((2, len(gaze.CUES), 10))
+
         # Hippocampal episodic replay buffer
         self.episodic_buffer: List[Dict[str, Any]] = []
-        self.max_episodic_buffer: int = 96
+        # Things that look different each time take more than a few memories to know again
+        self.memories_per_word: int = 12 if self.eye_to_words else self.REPLAYED_PER_WORD
+        self.max_episodic_buffer: int = (
+            max(96, self.memories_per_word * self.N_NOUN_SLOTS) if self.eye_to_words else 96
+        )
 
         # Build connectome
         self.net = self._build_connectome(seed)
@@ -302,6 +370,18 @@ class NeuroGenesisBrain:
                 mat[chosen, j] = init_rng.uniform(active_range[0], active_range[1], size=len(chosen)).astype(np.float32)
             return mat
 
+        grown = {"V_IT", "S1_TOUCH", "GC_TASTE", "A1_SOUND", "MAC_HUB"}
+
+        def add_projection(name: str, pre: str, post: str, **kw: Any) -> None:
+            """Project from a grown population with synapses weakened in proportion to `size`."""
+            if self.size > 1 and pre in grown:
+                if kw.get("weights_matrix") is not None:
+                    kw["weights_matrix"] = kw["weights_matrix"] / self.size
+                if "w_init_range" in kw:
+                    kw["w_init_range"] = tuple(w / self.size for w in kw["w_init_range"])
+                kw["w_max"] = kw["w_max"] / self.size
+            net.add_projection(name, pre, post, **kw)
+
         # --- 1. Sensory Input Populations (304 neurons) ---
         net.add_population("vis_in", "retina", self.N_VIS_IN, is_input=True, tau_m=10.0, theta_base=1.0, tau_ref=3.0, theta_adapt_inc=0.0, heterogeneity=0.0)
         net.add_population("touch_in", "touch_in", self.N_TOUCH_IN, is_input=True, tau_m=10.0, theta_base=1.0, tau_ref=3.0, theta_adapt_inc=0.0, heterogeneity=0.0)
@@ -330,7 +410,7 @@ class NeuroGenesisBrain:
         net.add_population("MAC_inh", "association", 16, is_inhibitory=True, tau_m=14.0, tau_theta=10.0, tau_ref=6.0, theta_base=0.90, theta_adapt_inc=0.10, heterogeneity=0.0)
 
         # Dual-Stream Language Cortex (LANG_NOUN + LANG_ATTR)
-        net.add_population("LANG_NOUN", "language", self.N_NOUN_SLOTS, tau_m=13.5, tau_theta=10.0, tau_ref=2.8, theta_base=1.55, theta_adapt_inc=0.45, target_rate=0.0, heterogeneity=0.004)
+        net.add_population("LANG_NOUN", "language", self.N_NOUN_SLOTS, tau_m=self.NAMING_TAU_M, tau_theta=10.0, tau_ref=2.8, theta_base=1.55, theta_adapt_inc=0.45, target_rate=0.0, heterogeneity=0.004)
         net.add_population("LANG_noun_inh", "language", 6, is_inhibitory=True, tau_m=5.5, tau_theta=8.0, tau_ref=2.2, theta_base=0.52, theta_adapt_inc=0.08, heterogeneity=0.0)
 
         net.add_population("LANG_ATTR", "language", self.N_ATTR_SLOTS, tau_m=14.0, tau_theta=10.0, tau_ref=3.0, theta_base=1.22, theta_adapt_inc=0.45, target_rate=0.0, heterogeneity=0.004)
@@ -348,8 +428,8 @@ class NeuroGenesisBrain:
             i2e[:t1, :] = -0.35 / n1
             i2e[t1:t2, :] = -1.00 / n2
             i2e[t2:, :] = -3.20 / n3
-            net.add_projection(f"{exc_name}->{inh_name}", exc_name, inh_name, weights_matrix=e2i, w_min=0.0, w_max=1.0, delay_range=(0.06, 0.13))
-            net.add_projection(f"{inh_name}->{exc_name}", inh_name, exc_name, weights_matrix=i2e, w_min=-4.0, w_max=0.0, delay_range=(0.06, 0.13))
+            add_projection(f"{exc_name}->{inh_name}", exc_name, inh_name, weights_matrix=e2i, w_min=0.0, w_max=1.0, delay_range=(0.06, 0.13))
+            add_projection(f"{inh_name}->{exc_name}", inh_name, exc_name, weights_matrix=i2e, w_min=-4.0, w_max=0.0, delay_range=(0.06, 0.13))
 
         add_graded_ei("V_IT", "V_IT_inh", self.N_V_IT, 12, e_gain=0.28)
         add_graded_ei("S1_TOUCH", "S1_inh", self.N_S1, 8, e_gain=0.28)
@@ -358,58 +438,58 @@ class NeuroGenesisBrain:
         add_graded_ei("MAC_HUB", "MAC_inh", self.N_MAC, 16, e_gain=0.28)
 
         # Crisp 1-winner WTA among object nouns & gentle multi-label competition among attributes
-        net.add_projection("LANG_NOUN->LANG_noun_inh", "LANG_NOUN", "LANG_noun_inh", connectivity=1.0, w_init_range=(0.76, 0.80), w_min=0.0, w_max=1.0, delay_range=(0.05, 0.11))
-        net.add_projection("LANG_noun_inh->LANG_NOUN", "LANG_noun_inh", "LANG_NOUN", connectivity=1.0, w_init_range=(-0.62, -0.58), w_min=-1.2, w_max=0.0, delay_range=(0.05, 0.11))
+        add_projection("LANG_NOUN->LANG_noun_inh", "LANG_NOUN", "LANG_noun_inh", connectivity=1.0, w_init_range=(0.76, 0.80), w_min=0.0, w_max=1.0, delay_range=(0.05, 0.11))
+        add_projection("LANG_noun_inh->LANG_NOUN", "LANG_noun_inh", "LANG_NOUN", connectivity=1.0, w_init_range=(-0.62, -0.58), w_min=-1.2, w_max=0.0, delay_range=(0.05, 0.11))
 
-        net.add_projection("LANG_ATTR->LANG_attr_inh", "LANG_ATTR", "LANG_attr_inh", connectivity=1.0, w_init_range=(0.24, 0.28), w_min=0.0, w_max=1.0, delay_range=(0.12, 0.22))
-        net.add_projection("LANG_attr_inh->LANG_ATTR", "LANG_attr_inh", "LANG_ATTR", connectivity=1.0, w_init_range=(-0.18, -0.15), w_min=-1.0, w_max=0.0, delay_range=(0.12, 0.22))
+        add_projection("LANG_ATTR->LANG_attr_inh", "LANG_ATTR", "LANG_attr_inh", connectivity=1.0, w_init_range=(0.24, 0.28), w_min=0.0, w_max=1.0, delay_range=(0.12, 0.22))
+        add_projection("LANG_attr_inh->LANG_ATTR", "LANG_attr_inh", "LANG_ATTR", connectivity=1.0, w_init_range=(-0.18, -0.15), w_min=-1.0, w_max=0.0, delay_range=(0.12, 0.22))
 
         # --- 4. Feedforward Sensory Input -> Primary Cortical Maps (Calibrated Full-Feature Integration) ---
-        net.add_projection(
+        add_projection(
             "vis_in->V_IT", "vis_in", "V_IT",
             weights_matrix=silent_synapse_matrix(self.N_VIS_IN, self.N_V_IT, 0.35, (0.04, 0.12)),
             w_min=0.0, w_max=0.35, delay_range=(1.0, 2.2), symmetric_stdp=False, target_weight_sum=3.20,
         )
-        net.add_projection(
+        add_projection(
             "touch_in->S1_TOUCH", "touch_in", "S1_TOUCH",
             weights_matrix=silent_synapse_matrix(self.N_TOUCH_IN, self.N_S1, 0.35, (0.06, 0.18)),
             w_min=0.0, w_max=0.42, delay_range=(1.0, 2.2), symmetric_stdp=False, target_weight_sum=3.05,
         )
-        net.add_projection(
+        add_projection(
             "taste_in->GC_TASTE", "taste_in", "GC_TASTE",
             weights_matrix=silent_synapse_matrix(self.N_TASTE_IN, self.N_GC, 0.35, (0.06, 0.16)),
             w_min=0.0, w_max=0.40, delay_range=(1.0, 2.2), symmetric_stdp=False, target_weight_sum=3.15,
         )
-        net.add_projection(
+        add_projection(
             "sound_in->A1_SOUND", "sound_in", "A1_SOUND",
             weights_matrix=silent_synapse_matrix(self.N_SOUND_IN, self.N_A1, 0.40, (0.08, 0.22)),
             w_min=0.0, w_max=0.48, delay_range=(1.0, 2.2), symmetric_stdp=False, target_weight_sum=2.95,
         )
-        net.add_projection("noun_in->LANG_NOUN", "noun_in", "LANG_NOUN", one_to_one=True, w_init_range=(3.80, 3.85), w_min=0.0, w_max=4.0, delay_range=(0.7, 1.1), symmetric_stdp=False, target_weight_sum=0.0)
-        net.add_projection("attr_in->LANG_ATTR", "attr_in", "LANG_ATTR", one_to_one=True, w_init_range=(2.60, 2.65), w_min=0.0, w_max=3.0, delay_range=(0.7, 1.1), symmetric_stdp=False, target_weight_sum=0.0)
+        add_projection("noun_in->LANG_NOUN", "noun_in", "LANG_NOUN", one_to_one=True, w_init_range=(3.80, 3.85), w_min=0.0, w_max=4.0, delay_range=(0.7, 1.1), symmetric_stdp=False, target_weight_sum=0.0)
+        add_projection("attr_in->LANG_ATTR", "attr_in", "LANG_ATTR", one_to_one=True, w_init_range=(2.60, 2.65), w_min=0.0, w_max=3.0, delay_range=(0.7, 1.1), symmetric_stdp=False, target_weight_sum=0.0)
 
         # --- 5. Long-Range Myelinated Hub-and-Spoke Tracts (Exact Turrigiano on Vis/Touch->MAC!) ---
-        net.add_projection(
+        add_projection(
             "V_IT->MAC_HUB", "V_IT", "MAC_HUB",
             weights_matrix=silent_synapse_matrix(self.N_V_IT, self.N_MAC, 0.22, (0.06, 0.14), silent_val=0.001),
             w_min=0.0, w_max=0.90, delay_range=(2.0, 3.4), symmetric_stdp=True, target_weight_sum=5.4,
         )
-        net.add_projection(
+        add_projection(
             "S1_TOUCH->MAC_HUB", "S1_TOUCH", "MAC_HUB",
             weights_matrix=silent_synapse_matrix(self.N_S1, self.N_MAC, 0.24, (0.07, 0.16), silent_val=0.001),
             w_min=0.0, w_max=0.85, delay_range=(2.0, 3.4), symmetric_stdp=True, target_weight_sum=4.4,
         )
-        net.add_projection("GC_TASTE->MAC_HUB", "GC_TASTE", "MAC_HUB", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.80, delay_range=(2.0, 3.4), symmetric_stdp=True, target_weight_sum=-5.0)
-        net.add_projection("A1_SOUND->MAC_HUB", "A1_SOUND", "MAC_HUB", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.80, delay_range=(2.0, 3.4), symmetric_stdp=True, target_weight_sum=-5.0)
+        add_projection("GC_TASTE->MAC_HUB", "GC_TASTE", "MAC_HUB", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.80, delay_range=(2.0, 3.4), symmetric_stdp=True, target_weight_sum=-5.0)
+        add_projection("A1_SOUND->MAC_HUB", "A1_SOUND", "MAC_HUB", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.80, delay_range=(2.0, 3.4), symmetric_stdp=True, target_weight_sum=-5.0)
 
         # MAC_HUB -> Sensory (top-down predictive mental imagery!)
-        net.add_projection("MAC_HUB->V_IT", "MAC_HUB", "V_IT", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.82, delay_range=(2.2, 3.8), symmetric_stdp=True, target_weight_sum=-6.0)
-        net.add_projection("MAC_HUB->S1_TOUCH", "MAC_HUB", "S1_TOUCH", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.82, delay_range=(2.2, 3.8), symmetric_stdp=True, target_weight_sum=-6.0)
-        net.add_projection("MAC_HUB->GC_TASTE", "MAC_HUB", "GC_TASTE", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.82, delay_range=(2.2, 3.8), symmetric_stdp=True, target_weight_sum=-6.0)
-        net.add_projection("MAC_HUB->A1_SOUND", "MAC_HUB", "A1_SOUND", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.84, delay_range=(2.2, 3.8), symmetric_stdp=True, target_weight_sum=-6.0)
+        add_projection("MAC_HUB->V_IT", "MAC_HUB", "V_IT", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.82, delay_range=(2.2, 3.8), symmetric_stdp=True, target_weight_sum=-6.0)
+        add_projection("MAC_HUB->S1_TOUCH", "MAC_HUB", "S1_TOUCH", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.82, delay_range=(2.2, 3.8), symmetric_stdp=True, target_weight_sum=-6.0)
+        add_projection("MAC_HUB->GC_TASTE", "MAC_HUB", "GC_TASTE", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.82, delay_range=(2.2, 3.8), symmetric_stdp=True, target_weight_sum=-6.0)
+        add_projection("MAC_HUB->A1_SOUND", "MAC_HUB", "A1_SOUND", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.84, delay_range=(2.2, 3.8), symmetric_stdp=True, target_weight_sum=-6.0)
 
         # Intra-MAC Hippocampal CA3 Auto-Associative Pattern Completion
-        net.add_projection("MAC_HUB->MAC_HUB", "MAC_HUB", "MAC_HUB", connectivity=0.45, allow_self=False, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.28, delay_range=(1.8, 3.0), symmetric_stdp=True, target_weight_sum=-2.5)
+        add_projection("MAC_HUB->MAC_HUB", "MAC_HUB", "MAC_HUB", connectivity=0.45, allow_self=False, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.28, delay_range=(1.8, 3.0), symmetric_stdp=True, target_weight_sum=-2.5)
 
         # Direct Cortico-Cortical Cross-Modal Shortcuts
         for pre_p, post_p in (
@@ -419,23 +499,29 @@ class NeuroGenesisBrain:
             ("V_IT", "A1_SOUND"), ("A1_SOUND", "V_IT"),
             ("S1_TOUCH", "A1_SOUND"), ("A1_SOUND", "S1_TOUCH"),
         ):
-            net.add_projection(f"{pre_p}->{post_p}", pre_p, post_p, connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.52, delay_range=(2.4, 4.0), symmetric_stdp=True, target_weight_sum=-4.5)
+            add_projection(f"{pre_p}->{post_p}", pre_p, post_p, connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.52, delay_range=(2.4, 4.0), symmetric_stdp=True, target_weight_sum=-4.5)
 
         # --- 6. Dual-Stream Language Grounding Pathways (Normalized Per-Tract Budgets!) ---
-        net.add_projection("MAC_HUB->LANG_NOUN", "MAC_HUB", "LANG_NOUN", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.62, delay_range=(2.2, 3.6), symmetric_stdp=True, target_weight_sum=-2.65)
-        net.add_projection("LANG_NOUN->MAC_HUB", "LANG_NOUN", "MAC_HUB", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=1.18, delay_range=(2.2, 3.6), symmetric_stdp=True, target_weight_sum=-5.5)
+        add_projection("MAC_HUB->LANG_NOUN", "MAC_HUB", "LANG_NOUN", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.62, delay_range=(2.2, 3.6), symmetric_stdp=True, target_weight_sum=-2.65)
+        add_projection("LANG_NOUN->MAC_HUB", "LANG_NOUN", "MAC_HUB", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=1.18, delay_range=(2.2, 3.6), symmetric_stdp=True, target_weight_sum=-5.5)
 
         sens_caps = {"V_IT": -2.85, "S1_TOUCH": -1.70, "GC_TASTE": -1.70, "A1_SOUND": -1.40}
         for sens_p in ("V_IT", "S1_TOUCH", "GC_TASTE", "A1_SOUND"):
-            net.add_projection(f"{sens_p}->LANG_NOUN", sens_p, "LANG_NOUN", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.62, delay_range=(2.4, 3.8), symmetric_stdp=True, target_weight_sum=sens_caps[sens_p])
-            net.add_projection(f"LANG_NOUN->{sens_p}", "LANG_NOUN", sens_p, connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=1.12, delay_range=(2.4, 3.8), symmetric_stdp=True, target_weight_sum=-5.0)
+            add_projection(f"{sens_p}->LANG_NOUN", sens_p, "LANG_NOUN", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.62, delay_range=(2.4, 3.8), symmetric_stdp=True, target_weight_sum=sens_caps[sens_p])
+            add_projection(f"LANG_NOUN->{sens_p}", "LANG_NOUN", sens_p, connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=1.12, delay_range=(2.4, 3.8), symmetric_stdp=True, target_weight_sum=-5.0)
 
-        net.add_projection("MAC_HUB->LANG_ATTR", "MAC_HUB", "LANG_ATTR", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.42, delay_range=(2.3, 3.8), symmetric_stdp=True, target_weight_sum=-5.0)
-        net.add_projection("LANG_ATTR->MAC_HUB", "LANG_ATTR", "MAC_HUB", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.65, delay_range=(2.3, 3.8), symmetric_stdp=True, target_weight_sum=-5.5)
+        add_projection("MAC_HUB->LANG_ATTR", "MAC_HUB", "LANG_ATTR", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.42, delay_range=(2.3, 3.8), symmetric_stdp=True, target_weight_sum=-5.0)
+        add_projection("LANG_ATTR->MAC_HUB", "LANG_ATTR", "MAC_HUB", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.65, delay_range=(2.3, 3.8), symmetric_stdp=True, target_weight_sum=-5.5)
 
         for sens_p in ("V_IT", "S1_TOUCH", "GC_TASTE", "A1_SOUND"):
-            net.add_projection(f"{sens_p}->LANG_ATTR", sens_p, "LANG_ATTR", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.48, delay_range=(2.4, 3.8), symmetric_stdp=True, target_weight_sum=-5.0)
-            net.add_projection(f"LANG_ATTR->{sens_p}", "LANG_ATTR", sens_p, connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.95, delay_range=(2.4, 3.8), symmetric_stdp=True, target_weight_sum=-5.5)
+            add_projection(f"{sens_p}->LANG_ATTR", sens_p, "LANG_ATTR", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.48, delay_range=(2.4, 3.8), symmetric_stdp=True, target_weight_sum=-5.0)
+            add_projection(f"LANG_ATTR->{sens_p}", "LANG_ATTR", sens_p, connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.95, delay_range=(2.4, 3.8), symmetric_stdp=True, target_weight_sum=-5.5)
+
+        if self.eye_to_words:
+            net.add_population("EYE_inh", "visual", self.N_VIS_IN, is_inhibitory=True, tau_m=5.0, theta_base=0.90, tau_ref=2.0, theta_adapt_inc=0.0, heterogeneity=0.0)
+            add_projection("vis_in->EYE_inh", "vis_in", "EYE_inh", one_to_one=True, w_init_range=(2.0, 2.0), w_min=0.0, w_max=2.0, delay_range=(0.05, 0.11))
+            add_projection("vis_in->LANG_NOUN", "vis_in", "LANG_NOUN", connectivity=1.0, w_init_range=(0.0, 0.0), w_min=0.0, w_max=1.0, delay_range=(1.0, 2.2), symmetric_stdp=True)
+            add_projection("EYE_inh->LANG_NOUN", "EYE_inh", "LANG_NOUN", connectivity=1.0, w_init_range=(0.0, 0.0), w_min=-1.0, w_max=0.0, delay_range=(1.0, 2.2))
 
         net.compile()
 
@@ -450,6 +536,81 @@ class NeuroGenesisBrain:
             net.theta_base[pop.start_idx + t2:pop.end_idx] = 1.12
 
         return net
+
+    # ------------------------------------------------------------------
+    # Turning the Eyes to an Object
+    # ------------------------------------------------------------------
+
+    def look(self, view: np.ndarray, *, learning: bool = False) -> np.ndarray:
+        """
+        What the centre of gaze (24x24) sees of `view`, which is a picture or a film (frames
+        first).
+
+        On a plain ground, everything that stands out is the object.
+
+        A brain that `seeks_objects` turns to what moves in a film, to what looks like an object
+        of any kind, and to what looks like one it has a word for (see `_familiarity`). While
+        `learning` it leaves the last out, so that it does not see what it expects, and films
+        teach it what objects are like: which cues go with moving and which with standing still.
+        """
+        view = np.asarray(view, dtype=np.float32)
+        film = view if view.ndim == 4 else None
+        picture = view if film is None else film[len(film) // 2]
+        close_up = picture.shape == (gaze.FOVEA, gaze.FOVEA, 3)
+        if close_up and (not self.seeks_objects or gaze.looked_at(picture)):
+            return picture
+        if self.seeks_objects:
+            standing_out = gaze.on_bare_ground(picture)
+            if standing_out is not None:
+                return gaze.look_at(picture, standing_out)
+        if close_up:
+            return picture
+        whole = gaze.shrink(picture)
+        by_familiarity = not learning and self.eye_to_words and bool(self.times_pictured.any())
+        knows_objects = bool(self.object_cues.any())
+        if not self.seeks_objects or (film is None and not by_familiarity and not knows_objects):
+            return whole
+        masks = gaze.candidates(picture)
+        if len(masks) == 0:
+            return whole
+        cues = gaze.describe(picture, masks)
+        worth = (self.OBJECT_TRUST_LEARNING if learning else self.OBJECT_TRUST) * self._objectness(cues)
+        if film is not None:
+            together = gaze.moving_together(gaze.movement(film), masks)
+            worth += self.MOVEMENT_TRUST * together / max(float(together.max()), 0.1)
+        if learning and film is not None:
+            self._learn_object_cues(masks, cues, int(worth.argmax()))
+        if not by_familiarity:
+            return gaze.look_at(picture, masks[int(worth.argmax())])
+        looks = [gaze.look_at(picture, mask) for mask in masks]
+        return looks[int((worth + self._familiarity(looks)).argmax())]
+
+    def _objectness(self, cues: np.ndarray) -> np.ndarray:
+        """Log-odds that each candidate is an object, adding up what its cues say one by one."""
+        seen = self.object_cues + 1.0
+        odds = np.log(seen / seen.sum(axis=2, keepdims=True))
+        return (odds[1] - odds[0])[np.arange(cues.shape[1]), cues].sum(axis=1)
+
+    def _learn_object_cues(self, masks: np.ndarray, cues: np.ndarray, moved: int) -> None:
+        """Hebbian counting: strengthen the cues of what moved, and, against them, of what stood still."""
+        which = np.arange(cues.shape[1])
+        self.object_cues[1, which, cues[moved]] += 1.0
+        apart = (masks & masks[moved]).sum(axis=(1, 2)) < 0.2 * masks.sum(axis=(1, 2))
+        for still in cues[apart]:
+            self.object_cues[0, which, still] += 1.0 / apart.sum()
+
+    def _familiarity(self, looks: Sequence[np.ndarray]) -> np.ndarray:
+        """How closely each look matches the best-matching word's picture (cosine)."""
+        return self.match_pictures(looks).max(axis=1)
+
+    def match_pictures(self, looks: Sequence[np.ndarray]) -> np.ndarray:
+        """Cosine between each look and each word's picture, by word slot; 0 for words never pictured."""
+        seen = np.array([self.vis_encoder.encode(x) for x in looks])
+        # The number of spikes each receptor would send, as in `build_external_spikes`
+        spikes = sum((seen >= threshold).astype(np.float32) for threshold in (0.14, 0.26, 0.38))
+        pictures = self.net.get_group_weights_matrix("vis_in->LANG_NOUN")
+        spikes /= np.linalg.norm(spikes, axis=1, keepdims=True) + 1e-9
+        return spikes @ (pictures / np.maximum(np.linalg.norm(pictures, axis=0), 1e-9))
 
     # ------------------------------------------------------------------
     # Asynchronous Multimodal Spike Encoding
@@ -636,6 +797,9 @@ class NeuroGenesisBrain:
         """High-ACh encoding state: suppresses top-down reverberation while STDP writes cleanly."""
         gains: Dict[str, float] = {}
         for gname in self.net.group_order:
+            if gname in ("vis_in->LANG_NOUN", "EYE_inh->LANG_NOUN"):
+                gains[gname] = 0.0
+                continue
             if "inh" in gname or "_in->" in gname:
                 continue
             if gname in ("V_IT->MAC_HUB", "S1_TOUCH->MAC_HUB", "GC_TASTE->MAC_HUB", "A1_SOUND->MAC_HUB"):
@@ -709,6 +873,39 @@ class NeuroGenesisBrain:
                 elif post_pop == "LANG_NOUN":
                     # Bottom-up active senses dominate lexical readout over imagined unstimulated cortices
                     gains[gname] = 0.60
+        if self.eye_to_words:
+            gains["vis_in->LANG_NOUN"] = gains["EYE_inh->LANG_NOUN"] = 0.0
+        if has_sensory and not has_lang:
+            gains.update(self._naming_gains(mods))
+        return gains
+
+    def _naming_gains(self, active_modalities: Set[str]) -> Dict[str, float]:
+        """
+        Gains onto the word neurons when naming an object from the senses:
+          - Senses that are only imagined do not vote. They echo what the active senses
+            already said, and often echo it wrong.
+          - Divisive normalisation: the active senses share a fixed amount of drive, so a
+            word neuron hears them all out instead of firing on the first few spikes.
+        """
+        tracts = {
+            "vision": "V_IT->LANG_NOUN",
+            "touch": "S1_TOUCH->LANG_NOUN",
+            "taste": "GC_TASTE->LANG_NOUN",
+            "sound": "A1_SOUND->LANG_NOUN",
+        }
+        capacity = sum(abs(self.net.groups[g].target_weight_sum) for m, g in tracts.items() if m in active_modalities)
+        sensed = self.NAMING_DRIVE / capacity
+        gains = {g: (sensed if m in active_modalities else 0.0) for m, g in tracts.items()}
+        gains["MAC_HUB->LANG_NOUN"] = self.NAMING_HUB_SHARE * sensed
+        if self.eye_to_words and "vision" in active_modalities:
+            # Sight has one vote among the senses, and here it is cast by the eye, not by V_IT
+            share = 1.0 / len(active_modalities)
+            gains = {g: v * (1.0 - share) for g, v in gains.items()}
+            gains["vis_in->LANG_NOUN"] = gains["EYE_inh->LANG_NOUN"] = share * self.EYE_TO_WORD_DRIVE
+            # What the eye has named brings the other senses to mind, as hearing the name would
+            for sense, area in (("touch", "S1_TOUCH"), ("taste", "GC_TASTE"), ("sound", "A1_SOUND")):
+                if sense not in active_modalities:
+                    gains[f"LANG_NOUN->{area}"] = self.NAMED_TO_SENSES
         return gains
 
     # ------------------------------------------------------------------
@@ -732,8 +929,10 @@ class NeuroGenesisBrain:
         stage_spec = DEVELOPMENTAL_STAGES[stage_id - 1]
         mods = set(active_modalities if active_modalities is not None else stage_spec.active_modalities)
         tracts = dict(plastic_tracts if plastic_tracts is not None else stage_spec.plastic_tracts)
+        if plastic_tracts is None and "vis_in->V_IT" in tracts:
+            tracts["vis_in->V_IT"] *= min(1.0, self.SIGHT_PLASTICITY / self.NOVEL_NOUN_OFFSET)
 
-        img = sample.image if "vision" in mods else None
+        img = self.look(sample.image, learning=True) if "vision" in mods else None
         tch = sample.touch if "touch" in mods else None
         tst = sample.taste if "taste" in mods else None
         snd = sample.sound if "sound" in mods else None
@@ -823,6 +1022,8 @@ class NeuroGenesisBrain:
         finally:
             self.net.is_lesioned[:] = prev_lesion
 
+        if self.eye_to_words and img is not None and wds:
+            self._picture_words(res)
         self._update_generative_fields(res, image=img, touch=tch, taste=tst, sound=snd, lr=0.16)
 
         self.current_stage = max(self.current_stage, stage_id)
@@ -838,14 +1039,52 @@ class NeuroGenesisBrain:
                 "words": tuple(wds) if wds is not None else None,
             }
             existing = [i for i, e in enumerate(self.episodic_buffer) if e["concept"] == sample.concept]
-            if len(existing) >= 3:
-                self.episodic_buffer[existing[0]] = ep
-            else:
-                self.episodic_buffer.append(ep)
-                if len(self.episodic_buffer) > self.max_episodic_buffer:
-                    self.episodic_buffer.pop(0)
+            if len(existing) >= self.memories_per_word:
+                # Forget the oldest memory of this object, so all of them stay recent
+                self.episodic_buffer.pop(existing[0])
+            self.episodic_buffer.append(ep)
+            if len(self.episodic_buffer) > self.max_episodic_buffer:
+                self.episodic_buffer.pop(0)
 
         return res
+
+    def _add_urge_to_speak(self, t: np.ndarray, n: np.ndarray, c: np.ndarray) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+        """
+        A slowly growing push to all word neurons alike once the look is over (the urgency
+        signal of Cisek et al. 2009). Until then they only gather evidence, so the word with
+        the most evidence speaks first, not the one whose evidence happened to arrive first.
+        """
+        words = self.net.populations["LANG_NOUN"].slice
+        known = words.start + np.flatnonzero([w is not None for w in self.noun_slot_to_word])
+        steps = np.linspace(*self.URGE_MS, self.URGE_STEPS)
+        within = np.arange(len(known)) * (steps[1] - steps[0]) / (len(known) + 1)
+        times = np.concatenate([t, (steps[:, None] + within).ravel()])
+        neurons = np.concatenate([n, np.tile(known, len(steps)).astype(n.dtype)])
+        currents = np.concatenate([c, np.full(len(steps) * len(known), self.URGE / len(steps), dtype=c.dtype)])
+        order = np.argsort(times, kind="stable")
+        return times[order], neurons[order], currents[order]
+
+    def _picture_words(self, result: SimulationResult) -> None:
+        """
+        Instar learning (Grossberg 1976): the eye's synapses onto a word neuron that was heard
+        drift towards what the eye reports now, so each word comes to hold the average look.
+        """
+        net = self.net
+        sl = net.groups["vis_in->LANG_NOUN"].slice
+        seen = result.spike_counts.astype(np.float32)
+        seen[: self._vis_off] = 0.0
+        seen[self._vis_off + self.N_VIS_IN :] = 0.0
+        size = float(np.linalg.norm(seen))
+        if size == 0.0:
+            return
+        pre, post, w = net.syn_pre[sl], net.syn_post[sl], net.syn_weight[sl]
+        heard = result.spike_counts[post] > 0
+        target = seen[pre] * (self.EYE_TO_WORD_NORM / size)
+        words = net.populations["LANG_NOUN"].slice
+        self.times_pictured += result.spike_counts[words] > 0
+        rate = np.maximum(1.0 / np.maximum(self.times_pictured, 1), self.EYE_TO_WORD_RATE)[post - words.start]
+        net.syn_weight[sl] = np.where(heard, w + rate * (target - w), w).astype(np.float32)
+        self._balance_eye_inhibition()
 
     def developmental_prune(self, tracts: Sequence[str], prune_threshold: float = 0.36, passes: int = 3) -> int:
         """
@@ -891,7 +1130,11 @@ class NeuroGenesisBrain:
 
         replayed = 0
         total_replay_spikes = 0
-        indices = np.arange(len(self.episodic_buffer))
+        # Sleep dwells on the newest memories of each object, however many are kept
+        newest: Dict[str, List[int]] = {}
+        for i, e in enumerate(self.episodic_buffer):
+            newest.setdefault(e["concept"], []).append(i)
+        indices = np.array(sorted(i for kept in newest.values() for i in kept[-self.REPLAYED_PER_WORD:]))
         tx_gains = self._encoding_tx_gains(())
 
         for _ in range(n_replay_cycles):
@@ -931,6 +1174,7 @@ class NeuroGenesisBrain:
                 prune_threshold=prune_threshold,
             )
 
+        self.balance_noun_inputs()
         self.sleep_cycles_completed += n_replay_cycles
         self.current_stage = max(self.current_stage, 6)
         return {
@@ -938,6 +1182,40 @@ class NeuroGenesisBrain:
             "total_replay_spikes": total_replay_spikes,
             "sleep_cycles": self.sleep_cycles_completed,
         }
+
+    def balance_noun_inputs(self) -> None:
+        """
+        Homeostasis on total synaptic strength (sum of squares, as in Oja's rule): every
+        noun ends up with equally strong input from each sense and from the hub. Without
+        it, nouns tied to a few common features shout down nouns tied to many specific ones.
+        """
+        net = self.net
+        senses = ("MAC_HUB", "V_IT", "S1_TOUCH", "GC_TASTE", "A1_SOUND")
+        for pre in senses + (("vis_in",) if self.eye_to_words else ()):
+            sl = net.groups[f"{pre}->LANG_NOUN"].slice
+            w, post = net.syn_weight[sl], net.syn_post[sl]
+            strength = np.sqrt(np.bincount(post, w.astype(np.float64) ** 2, net.n_neurons))
+            learned = strength > 0.05
+            if not learned.any():
+                continue
+            scale = np.ones(net.n_neurons)
+            scale[learned] = strength[learned].mean() / strength[learned]
+            net.syn_weight[sl] = np.clip(w * scale[post], net.syn_w_min[sl], net.syn_w_max[sl])
+        if self.eye_to_words:
+            self._balance_eye_inhibition()
+
+    def _balance_eye_inhibition(self) -> None:
+        """
+        Inhibition grows to match excitation (Vogels et al. 2011): what the eye reports for
+        nearly every object is cancelled, so the words compete on what sets objects apart.
+        """
+        net = self.net
+        shape = (self.N_VIS_IN, self.N_NOUN_SLOTS)
+        pictures = net.syn_weight[net.groups["vis_in->LANG_NOUN"].slice].reshape(shape)
+        learned = pictures.any(axis=0)
+        if learned.any():
+            shared = self.EYE_INHIBITION * pictures[:, learned].mean(axis=1)
+            net.syn_weight[net.groups["EYE_inh->LANG_NOUN"].slice] = np.repeat(-shared, self.N_NOUN_SLOTS)
 
     # ------------------------------------------------------------------
     # Online Few-Shot Adult Neurogenesis (Learn a Brand-New Concept Live!)
@@ -955,6 +1233,15 @@ class NeuroGenesisBrain:
                 return slot
         raise RuntimeError("All 12 neurogenesis noun slots are full")
 
+    def recruit_hub_neurons(self) -> np.ndarray:
+        """Make the 3 least-committed (silent/reserve) MAC_HUB neurons easier to fire (norepinephrine novelty boost)."""
+        mac_pop = self.net.populations["MAC_HUB"]
+        mac_load = self.net.get_group_weights_matrix("LANG_NOUN->MAC_HUB").max(axis=0)
+        reserve_local = np.argsort(mac_load)[:3]
+        for loc in reserve_local:
+            self.net.theta_base[mac_pop.start_idx + int(loc)] = 0.84
+        return reserve_local
+
     def teach_concept(
         self,
         word: str,
@@ -964,25 +1251,25 @@ class NeuroGenesisBrain:
         taste: Optional[np.ndarray] = None,
         sound: Optional[np.ndarray] = None,
         attributes: Optional[Sequence[str]] = None,
+        views: Optional[Sequence[SensorySample]] = None,
         n_exposures: int = 6,
         sleep_after: bool = True,
     ) -> Dict[str, Any]:
         """
         Teach the trained brain a brand-new concept in just a few live exposures via
         novelty-gated online STDP + adult hippocampal neurogenesis — without retraining!
+
+        `views` are different looks at the object (other angles, light, grip). They are shown
+        in turn instead of repeating one look, so pass at least `n_exposures` of them to never
+        repeat. The object is then learned at everyday strength rather than with a novelty boost.
         """
         key = word.strip().lower()
         slot = self.allocate_word_slot(key)
 
-        # Recruit 3 least-committed (silent/reserve) MAC_HUB neurons via norepinephrine novelty boost
-        mac_pop = self.net.populations["MAC_HUB"]
-        w_lm = self.net.get_group_weights_matrix("LANG_NOUN->MAC_HUB")  # [36, 96]
-        mac_load = w_lm.max(axis=0)
-        reserve_local = np.argsort(mac_load)[:3]
-        for loc in reserve_local:
-            g_idx = mac_pop.start_idx + int(loc)
-            self.net.theta_base[g_idx] = 0.84
+        reserve_local = self.recruit_hub_neurons()
 
+        if views:
+            image, touch, taste, sound = views[0].image, views[0].touch, views[0].taste, views[0].sound
         valid_attrs = [a.strip().lower() for a in (attributes or []) if a.strip().lower() in self.attr_word_to_slot]
         sample = SensorySample(
             concept=key,
@@ -1026,18 +1313,21 @@ class NeuroGenesisBrain:
             active_mods.append("sound")
 
         total_spikes = 0
-        for _ in range(n_exposures):
+        looks = [replace(v, concept=key, words=sample.words) for v in views] if views else [sample]
+        for i in range(n_exposures):
             res = self.experience(
-                sample,
+                looks[i % len(looks)],
                 stage_id=5,
                 plastic_tracts=novel_tracts,
-                neuromod_gain=1.35,
+                neuromod_gain=1.0 if views else 1.35,
                 active_modalities=active_mods,
                 record_episode=True,
                 apply_homeo=True,
             )
             total_spikes += res.total_spikes
 
+        if self.BALANCE_ON_TEACH:
+            self.balance_noun_inputs()
         sleep_info = None
         if sleep_after:
             sleep_info = self.sleep_consolidate(n_replay_cycles=1, downscale_factor=0.992, prune_threshold=0.02)
@@ -1072,10 +1362,14 @@ class NeuroGenesisBrain:
         subset of sensory modalities or words, and decode all emergent cross-modal
         mental imagery and spoken lexical predictions.
         """
+        if image is not None:
+            image = self.look(image)
         ext_t, ext_n, ext_c, active_mods = self.build_external_spikes(
             image=image, touch=touch, taste=taste, sound=sound, words=words,
             n_volleys=3, use_jitter=use_jitter,
         )
+        if self.eye_to_words and "vision" in active_mods and "language" not in active_mods:
+            ext_t, ext_n, ext_c = self._add_urge_to_speak(ext_t, ext_n, ext_c)
 
         # Respect developmental maturation stage
         prev_lesion = self.net.is_lesioned.copy()
@@ -1185,12 +1479,23 @@ class NeuroGenesisBrain:
         p.parent.mkdir(parents=True, exist_ok=True)
         meta = {
             "seed": self.seed,
+            "size": self.size,
+            "eye_to_words": self.eye_to_words,
+            "seeks_objects": self.seeks_objects,
             "current_stage": self.current_stage,
             "total_experiences": self.total_experiences,
             "sleep_cycles_completed": self.sleep_cycles_completed,
             "noun_slot_to_word": self.noun_slot_to_word,
             "attr_slot_to_word": self.attr_slot_to_word,
             "stage_history": self.stage_history,
+            "memories": [
+                {"concept": e["concept"], "words": e["words"], "senses": [k for k in _MEMORY_SENSES if e[k] is not None]}
+                for e in self.episodic_buffer
+            ],
+        }
+        memories = {
+            f"memory_{k}": np.stack(lived) for k in _MEMORY_SENSES
+            if (lived := [e[k] for e in self.episodic_buffer if e[k] is not None])
         }
         np.savez_compressed(
             p,
@@ -1205,6 +1510,9 @@ class NeuroGenesisBrain:
             gen_taste_count=self.gen_taste_count,
             gen_sound=self.gen_sound,
             gen_sound_count=self.gen_sound_count,
+            times_pictured=self.times_pictured,
+            object_cues=self.object_cues,
+            **memories,
             meta_json=np.array(json.dumps(meta)),
         )
         return p
@@ -1213,7 +1521,13 @@ class NeuroGenesisBrain:
     def load(cls, path: str | Path) -> "NeuroGenesisBrain":
         data = np.load(path, allow_pickle=False)
         meta = json.loads(str(data["meta_json"]))
-        brain = cls(seed=int(meta["seed"]))
+        brain = cls(
+            seed=int(meta["seed"]),
+            size=int(meta.get("size", 1)),
+            nouns=meta["noun_slot_to_word"][:-12],
+            eye_to_words=bool(meta.get("eye_to_words", False)),
+            seeks_objects=bool(meta.get("seeks_objects", False)),
+        )
         brain.net.syn_weight[:] = data["syn_weight"]
         brain.net.syn_delay[:] = data["syn_delay"]
         brain.net.theta_base[:] = data["theta_base"]
@@ -1225,6 +1539,10 @@ class NeuroGenesisBrain:
         brain.gen_taste_count[:] = data["gen_taste_count"]
         brain.gen_sound[:] = data["gen_sound"]
         brain.gen_sound_count[:] = data["gen_sound_count"]
+        if "times_pictured" in data:
+            brain.times_pictured[:] = data["times_pictured"]
+        if "object_cues" in data:
+            brain.object_cues[:] = data["object_cues"]
         brain.current_stage = int(meta["current_stage"])
         brain.total_experiences = int(meta["total_experiences"])
         brain.sleep_cycles_completed = int(meta["sleep_cycles_completed"])
@@ -1233,6 +1551,14 @@ class NeuroGenesisBrain:
         brain.noun_word_to_slot = {w: i for i, w in enumerate(brain.noun_slot_to_word) if w is not None}
         brain.attr_slot_to_word = list(meta["attr_slot_to_word"])
         brain.attr_word_to_slot = {w: i for i, w in enumerate(brain.attr_slot_to_word)}
+        # Checkpoints saved before memories were kept load without any
+        lived = {k: iter(data[f"memory_{k}"]) for k in _MEMORY_SENSES if f"memory_{k}" in data}
+        for m in meta.get("memories", []):
+            brain.episodic_buffer.append({
+                "concept": m["concept"], "words": None if m["words"] is None else tuple(m["words"]),
+                **{k: next(lived[k]).copy() if k in m["senses"] else None for k in _MEMORY_SENSES},
+            })
+        brain.max_episodic_buffer = max(brain.max_episodic_buffer, len(brain.episodic_buffer))
         return brain
 
     def summary(self) -> Dict[str, Any]:

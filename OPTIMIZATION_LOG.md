@@ -27,3 +27,15 @@ This file records every wave of our continuous 5-hour multi-worktree parallel op
 
 ## Wave 1 (merged)
 Kernel+sensory+attention+arch merged. Latency 366.3 -> 17.95 ms/ep, ops 1.21M -> 57k, grounded 71.25% -> 92.5%, entity coref 90% -> 100%, vision top-1 56.7% -> 96.7%, hard-stress composite 41.8 -> 78.6. Branches: exp/wave1-{kernel,sensory,attention,arch}.
+
+## Checkpoint retrained on the combined brain (2026-12-24)
+All checkpoints retrained with `gpt-train --from-scratch`, seed 42, on the combined brain plus told words for sensed objects and descriptions of new objects. Old checkpoint against new, on the same code: hard-stress composite 87.7 -> 97.9, noisy raw senses 75% -> 95%, vision naming 93.3% -> 97.5%, touch-and-taste naming 94.2% -> 95.8%, grounded 98.8% -> 97.5%, hallucination 0% -> 2.5% (2 of 80), exact match 32.5% -> 97.5%.
+
+## Checkpoint retrained with its memories kept (2026-12-24)
+Same recipe (`gpt-train --from-scratch`, seed 42) and identical synapses; the files now also hold the brain's 72 stored episodes, so a loaded brain asks about new objects. Loaded old checkpoint against new: hard-stress composite 97.9 -> 98.5, noisy raw senses 95% -> 100%, hallucination 2.5% -> 0%, exact match 97.5% -> 98.75%, old objects kept after 6 new ones 100% -> 95.8% (1 of 24 answers), odd temperature noticed 87% -> 71% (the same brain before saving: 71%).
+
+## Checkpoint raised with everything on (2026-12-24)
+`gpt-train --everything`, seed 42: close-ups and films of busy rooms, sight learned from films, learned question words. The sensory brain has 1028 neurons (was 932) because of the direct path from eye to words. Old checkpoint against new: hard-stress composite 98.5 -> 98.4, old objects kept after 6 new ones 95.8% -> 100%, hallucination 0% -> 0%, vision naming 97.5% -> 99.2%, touch-and-taste naming 95.8% -> 94.2%, new objects in the continual-learning test 100% -> 95.8%.
+
+## Checkpoint raised again with more memories (2026-12-24)
+`gpt-train --everything`, seed 42. Hard-stress composite 98.4 -> 99.4; imagined touch, taste and sound from sight come to mind for all pictures again (82-87% before).

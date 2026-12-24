@@ -1,0 +1,477 @@
+{
+  "seeds": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008
+  ],
+  "size": 2,
+  "learned_attention": false,
+  "several_views": true,
+  "summary": {
+    "old_before": {
+      "right_object": {
+        "mean": 0.9926,
+        "std": 0.0057,
+        "min": 0.9826,
+        "max": 1.0
+      },
+      "correct_description": {
+        "mean": 0.9219,
+        "std": 0.0239,
+        "min": 0.8958,
+        "max": 0.9653
+      },
+      "exact_wording": {
+        "mean": 0.5677,
+        "std": 0.046,
+        "min": 0.5104,
+        "max": 0.6458
+      },
+      "contradiction": {
+        "mean": 0.0686,
+        "std": 0.0209,
+        "min": 0.0312,
+        "max": 0.0938
+      }
+    },
+    "old_naming_before": {
+      "all_senses": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "vision_only": {
+        "mean": 0.9831,
+        "std": 0.0147,
+        "min": 0.9583,
+        "max": 1.0
+      },
+      "touch_taste": {
+        "mean": 0.9948,
+        "std": 0.0096,
+        "min": 0.9792,
+        "max": 1.0
+      }
+    },
+    "old_after": {
+      "right_object": {
+        "mean": 0.9883,
+        "std": 0.0049,
+        "min": 0.9826,
+        "max": 0.9965
+      },
+      "correct_description": {
+        "mean": 0.9167,
+        "std": 0.0224,
+        "min": 0.875,
+        "max": 0.9479
+      },
+      "exact_wording": {
+        "mean": 0.5538,
+        "std": 0.0369,
+        "min": 0.4896,
+        "max": 0.6111
+      },
+      "contradiction": {
+        "mean": 0.0699,
+        "std": 0.0234,
+        "min": 0.0382,
+        "max": 0.1042
+      }
+    },
+    "old_naming_after": {
+      "all_senses": {
+        "mean": 0.9987,
+        "std": 0.0037,
+        "min": 0.9896,
+        "max": 1.0
+      },
+      "vision_only": {
+        "mean": 0.9635,
+        "std": 0.0079,
+        "min": 0.9583,
+        "max": 0.9792
+      },
+      "touch_taste": {
+        "mean": 0.9661,
+        "std": 0.0277,
+        "min": 0.9375,
+        "max": 1.0
+      }
+    },
+    "new_after": {
+      "right_object": {
+        "mean": 0.9653,
+        "std": 0.0235,
+        "min": 0.9306,
+        "max": 1.0
+      },
+      "correct_description": {
+        "mean": 0.8299,
+        "std": 0.0313,
+        "min": 0.7778,
+        "max": 0.875
+      },
+      "exact_wording": {
+        "mean": 0.4132,
+        "std": 0.0391,
+        "min": 0.375,
+        "max": 0.4861
+      },
+      "contradiction": {
+        "mean": 0.151,
+        "std": 0.0352,
+        "min": 0.0972,
+        "max": 0.2083
+      }
+    },
+    "new_naming_after": {
+      "all_senses": {
+        "mean": 0.9792,
+        "std": 0.0315,
+        "min": 0.9167,
+        "max": 1.0
+      },
+      "vision_only": {
+        "mean": 0.7604,
+        "std": 0.0485,
+        "min": 0.7083,
+        "max": 0.8333
+      },
+      "touch_taste": {
+        "mean": 0.9688,
+        "std": 0.0295,
+        "min": 0.9167,
+        "max": 1.0
+      }
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 1001,
+      "old_before": {
+        "n": 288,
+        "right_object": 0.9965277777777778,
+        "correct_description": 0.8958333333333334,
+        "exact_wording": 0.5104166666666666,
+        "contradiction": 0.09375
+      },
+      "old_naming_before": {
+        "all_senses": 1.0,
+        "vision_only": 0.9895833333333334,
+        "touch_taste": 1.0
+      },
+      "old_after": {
+        "n": 288,
+        "right_object": 0.9930555555555556,
+        "correct_description": 0.9131944444444444,
+        "exact_wording": 0.5243055555555556,
+        "contradiction": 0.07291666666666667
+      },
+      "old_naming_after": {
+        "all_senses": 1.0,
+        "vision_only": 0.9583333333333334,
+        "touch_taste": 1.0
+      },
+      "new_after": {
+        "n": 72,
+        "right_object": 0.9444444444444444,
+        "correct_description": 0.8194444444444444,
+        "exact_wording": 0.3888888888888889,
+        "contradiction": 0.18055555555555555
+      },
+      "new_naming_after": {
+        "all_senses": 1.0,
+        "vision_only": 0.7083333333333334,
+        "touch_taste": 1.0
+      },
+      "dales_law": true
+    },
+    {
+      "seed": 1002,
+      "old_before": {
+        "n": 288,
+        "right_object": 0.9965277777777778,
+        "correct_description": 0.9027777777777778,
+        "exact_wording": 0.5208333333333334,
+        "contradiction": 0.0763888888888889
+      },
+      "old_naming_before": {
+        "all_senses": 1.0,
+        "vision_only": 0.9791666666666666,
+        "touch_taste": 0.9791666666666666
+      },
+      "old_after": {
+        "n": 288,
+        "right_object": 0.9895833333333334,
+        "correct_description": 0.875,
+        "exact_wording": 0.4895833333333333,
+        "contradiction": 0.10416666666666667
+      },
+      "old_naming_after": {
+        "all_senses": 1.0,
+        "vision_only": 0.9583333333333334,
+        "touch_taste": 0.96875
+      },
+      "new_after": {
+        "n": 72,
+        "right_object": 0.9722222222222222,
+        "correct_description": 0.8055555555555556,
+        "exact_wording": 0.375,
+        "contradiction": 0.1527777777777778
+      },
+      "new_naming_after": {
+        "all_senses": 0.9166666666666666,
+        "vision_only": 0.7083333333333334,
+        "touch_taste": 0.9583333333333334
+      },
+      "dales_law": true
+    },
+    {
+      "seed": 1003,
+      "old_before": {
+        "n": 288,
+        "right_object": 0.9895833333333334,
+        "correct_description": 0.9652777777777778,
+        "exact_wording": 0.5729166666666666,
+        "contradiction": 0.03125
+      },
+      "old_naming_before": {
+        "all_senses": 1.0,
+        "vision_only": 1.0,
+        "touch_taste": 1.0
+      },
+      "old_after": {
+        "n": 288,
+        "right_object": 0.9895833333333334,
+        "correct_description": 0.9375,
+        "exact_wording": 0.5625,
+        "contradiction": 0.03819444444444445
+      },
+      "old_naming_after": {
+        "all_senses": 1.0,
+        "vision_only": 0.9583333333333334,
+        "touch_taste": 0.9895833333333334
+      },
+      "new_after": {
+        "n": 72,
+        "right_object": 0.9444444444444444,
+        "correct_description": 0.8472222222222222,
+        "exact_wording": 0.4861111111111111,
+        "contradiction": 0.125
+      },
+      "new_naming_after": {
+        "all_senses": 0.9583333333333334,
+        "vision_only": 0.7083333333333334,
+        "touch_taste": 0.9583333333333334
+      },
+      "dales_law": true
+    },
+    {
+      "seed": 1004,
+      "old_before": {
+        "n": 288,
+        "right_object": 0.9965277777777778,
+        "correct_description": 0.9375,
+        "exact_wording": 0.5416666666666666,
+        "contradiction": 0.052083333333333336
+      },
+      "old_naming_before": {
+        "all_senses": 1.0,
+        "vision_only": 0.96875,
+        "touch_taste": 1.0
+      },
+      "old_after": {
+        "n": 288,
+        "right_object": 0.9965277777777778,
+        "correct_description": 0.9479166666666666,
+        "exact_wording": 0.6111111111111112,
+        "contradiction": 0.041666666666666664
+      },
+      "old_naming_after": {
+        "all_senses": 1.0,
+        "vision_only": 0.9583333333333334,
+        "touch_taste": 0.9375
+      },
+      "new_after": {
+        "n": 72,
+        "right_object": 0.9722222222222222,
+        "correct_description": 0.875,
+        "exact_wording": 0.4166666666666667,
+        "contradiction": 0.09722222222222222
+      },
+      "new_naming_after": {
+        "all_senses": 1.0,
+        "vision_only": 0.7916666666666666,
+        "touch_taste": 1.0
+      },
+      "dales_law": true
+    },
+    {
+      "seed": 1005,
+      "old_before": {
+        "n": 288,
+        "right_object": 1.0,
+        "correct_description": 0.9340277777777778,
+        "exact_wording": 0.6458333333333334,
+        "contradiction": 0.06597222222222222
+      },
+      "old_naming_before": {
+        "all_senses": 1.0,
+        "vision_only": 0.9895833333333334,
+        "touch_taste": 1.0
+      },
+      "old_after": {
+        "n": 288,
+        "right_object": 0.9861111111111112,
+        "correct_description": 0.9201388888888888,
+        "exact_wording": 0.5520833333333334,
+        "contradiction": 0.0763888888888889
+      },
+      "old_naming_after": {
+        "all_senses": 1.0,
+        "vision_only": 0.96875,
+        "touch_taste": 0.9583333333333334
+      },
+      "new_after": {
+        "n": 72,
+        "right_object": 0.9722222222222222,
+        "correct_description": 0.8611111111111112,
+        "exact_wording": 0.3888888888888889,
+        "contradiction": 0.125
+      },
+      "new_naming_after": {
+        "all_senses": 0.9583333333333334,
+        "vision_only": 0.75,
+        "touch_taste": 0.9583333333333334
+      },
+      "dales_law": true
+    },
+    {
+      "seed": 1006,
+      "old_before": {
+        "n": 288,
+        "right_object": 0.9895833333333334,
+        "correct_description": 0.9027777777777778,
+        "exact_wording": 0.5868055555555556,
+        "contradiction": 0.07291666666666667
+      },
+      "old_naming_before": {
+        "all_senses": 1.0,
+        "vision_only": 1.0,
+        "touch_taste": 0.9791666666666666
+      },
+      "old_after": {
+        "n": 288,
+        "right_object": 0.9826388888888888,
+        "correct_description": 0.9166666666666666,
+        "exact_wording": 0.5451388888888888,
+        "contradiction": 0.06597222222222222
+      },
+      "old_naming_after": {
+        "all_senses": 0.9895833333333334,
+        "vision_only": 0.9791666666666666,
+        "touch_taste": 0.9375
+      },
+      "new_after": {
+        "n": 72,
+        "right_object": 0.9861111111111112,
+        "correct_description": 0.7777777777777778,
+        "exact_wording": 0.3888888888888889,
+        "contradiction": 0.20833333333333334
+      },
+      "new_naming_after": {
+        "all_senses": 1.0,
+        "vision_only": 0.7916666666666666,
+        "touch_taste": 0.9583333333333334
+      },
+      "dales_law": true
+    },
+    {
+      "seed": 1007,
+      "old_before": {
+        "n": 288,
+        "right_object": 0.9895833333333334,
+        "correct_description": 0.90625,
+        "exact_wording": 0.5520833333333334,
+        "contradiction": 0.09375
+      },
+      "old_naming_before": {
+        "all_senses": 1.0,
+        "vision_only": 0.9583333333333334,
+        "touch_taste": 1.0
+      },
+      "old_after": {
+        "n": 288,
+        "right_object": 0.9826388888888888,
+        "correct_description": 0.8993055555555556,
+        "exact_wording": 0.5590277777777778,
+        "contradiction": 0.09722222222222222
+      },
+      "old_naming_after": {
+        "all_senses": 1.0,
+        "vision_only": 0.9583333333333334,
+        "touch_taste": 0.9375
+      },
+      "new_after": {
+        "n": 72,
+        "right_object": 0.9305555555555556,
+        "correct_description": 0.8194444444444444,
+        "exact_wording": 0.4027777777777778,
+        "contradiction": 0.1527777777777778
+      },
+      "new_naming_after": {
+        "all_senses": 1.0,
+        "vision_only": 0.7916666666666666,
+        "touch_taste": 1.0
+      },
+      "dales_law": true
+    },
+    {
+      "seed": 1008,
+      "old_before": {
+        "n": 288,
+        "right_object": 0.9826388888888888,
+        "correct_description": 0.9305555555555556,
+        "exact_wording": 0.6111111111111112,
+        "contradiction": 0.0625
+      },
+      "old_naming_before": {
+        "all_senses": 1.0,
+        "vision_only": 0.9791666666666666,
+        "touch_taste": 1.0
+      },
+      "old_after": {
+        "n": 288,
+        "right_object": 0.9861111111111112,
+        "correct_description": 0.9236111111111112,
+        "exact_wording": 0.5868055555555556,
+        "contradiction": 0.0625
+      },
+      "old_naming_after": {
+        "all_senses": 1.0,
+        "vision_only": 0.96875,
+        "touch_taste": 1.0
+      },
+      "new_after": {
+        "n": 72,
+        "right_object": 1.0,
+        "correct_description": 0.8333333333333334,
+        "exact_wording": 0.4583333333333333,
+        "contradiction": 0.16666666666666666
+      },
+      "new_naming_after": {
+        "all_senses": 1.0,
+        "vision_only": 0.8333333333333334,
+        "touch_taste": 0.9166666666666666
+      },
+      "dales_law": true
+    }
+  ]
+}
