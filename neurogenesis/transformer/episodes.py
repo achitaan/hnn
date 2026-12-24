@@ -235,7 +235,11 @@ def decode_tokens(ids: Sequence[int]) -> str:
         for i in ids
         if int(i) not in (TOKEN_TO_ID["<PAD>"], TOKEN_TO_ID["<BOS>"], TOKEN_TO_ID["<EOS>"])
     ]
-    out = " ".join(toks)
+    return join_tokens(toks)
+
+
+def join_tokens(tokens: Sequence[str]) -> str:
+    out = " ".join(tokens)
     out = out.replace(" ,", ",").replace(" .", ".").replace(" ?", "?")
     return out
 

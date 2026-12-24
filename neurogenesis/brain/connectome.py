@@ -9,7 +9,7 @@ strictly asynchronous, one-neuron-at-a-time continuous-time event-driven engine:
     - touch_in (48) : Somatosensory Mechanoreceptors & Thermoreceptors (8D x 6)
     - taste_in (60) : Gustatory Chemoreceptors + Olfactory Bulb + Valence (10D x 6)
     - sound_in (36) : Cochlear Acoustic Receptors (6D x 6)
-    - noun_in  (36) : Spoken Object Noun Input (24 core nouns + 12 neurogenesis slots)
+    - noun_in  (36) : Spoken Object Noun Input (24 core nouns + 12 neurogenesis slots, more when needed)
     - attr_in  (28) : Spoken Sensory Attribute Input (28 grounded adjectives)
 
   Cortical Processing Regions (628 neurons: 568 Excitatory Pyramidal + 60 GABAergic Interneurons):
@@ -331,7 +331,13 @@ class NeuroGenesisBrain:
         )
 
         # Build connectome
-        self.net = self._build_connectome(seed)
+        self.growths: List[int] = []   # how many noun slots were added each time room ran out
+        self._adopt(self._build_connectome(seed))
+        self._solo_lang_bursts = np.array((1.5, 4.9, 8.3, 24.0, 27.4, 30.8), dtype=np.float64)
+        self._multi_lang_bursts = np.array((10.0, 14.0, 38.0, 42.0), dtype=np.float64)
+
+    def _adopt(self, net: EventDrivenSpikingNetwork) -> None:
+        self.net = net
         self._vis_off = self.net.populations["vis_in"].start_idx
         self._touch_off = self.net.populations["touch_in"].start_idx
         self._taste_off = self.net.populations["taste_in"].start_idx
@@ -339,8 +345,6 @@ class NeuroGenesisBrain:
         self._noun_off = self.net.populations["noun_in"].start_idx
         self._attr_off = self.net.populations["attr_in"].start_idx
         self._encoding_tx_arr = self.net.build_group_array(self._encoding_tx_gains(()), default=1.0)
-        self._solo_lang_bursts = np.array((1.5, 4.9, 8.3, 24.0, 27.4, 30.8), dtype=np.float64)
-        self._multi_lang_bursts = np.array((10.0, 14.0, 38.0, 42.0), dtype=np.float64)
 
     @property
     def all_known_words(self) -> Dict[str, Tuple[str, int]]:
@@ -1221,8 +1225,22 @@ class NeuroGenesisBrain:
     # Online Few-Shot Adult Neurogenesis (Learn a Brand-New Concept Live!)
     # ------------------------------------------------------------------
 
+    def grow_vocabulary(self, n: int = 12) -> None:
+        """Grow `n` more word neurons. Everything the brain has learned stays exactly as it was."""
+        self.N_NOUN_SLOTS += n
+        grown = self._build_connectome(self.seed)
+        grown.inherit(self.net)
+        self._adopt(grown)
+        self.noun_slot_to_word += [None] * n
+        self.times_pictured = np.concatenate([self.times_pictured, np.zeros(n, dtype=self.times_pictured.dtype)])
+        self.growths.append(n)
+        # Room to remember meeting them, without pushing out older memories
+        self.max_episodic_buffer = max(self.max_episodic_buffer, 8 * self.N_NOUN_SLOTS)
+        if self.eye_to_words:
+            self._balance_eye_inhibition()
+
     def allocate_word_slot(self, word: str) -> int:
-        """Allocate a spare neurogenesis noun slot (24..35) for a brand-new word."""
+        """Find a free noun slot for a brand-new word, growing more when all are taken."""
         key = word.strip().lower()
         if key in self.noun_word_to_slot:
             return self.noun_word_to_slot[key]
@@ -1231,7 +1249,8 @@ class NeuroGenesisBrain:
                 self.noun_slot_to_word[slot] = key
                 self.noun_word_to_slot[key] = slot
                 return slot
-        raise RuntimeError("All 12 neurogenesis noun slots are full")
+        self.grow_vocabulary()
+        return self.allocate_word_slot(key)
 
     def recruit_hub_neurons(self) -> np.ndarray:
         """Make the 3 least-committed (silent/reserve) MAC_HUB neurons easier to fire (norepinephrine novelty boost)."""
@@ -1486,6 +1505,7 @@ class NeuroGenesisBrain:
             "total_experiences": self.total_experiences,
             "sleep_cycles_completed": self.sleep_cycles_completed,
             "noun_slot_to_word": self.noun_slot_to_word,
+            "growths": self.growths,
             "attr_slot_to_word": self.attr_slot_to_word,
             "stage_history": self.stage_history,
             "memories": [
@@ -1524,10 +1544,12 @@ class NeuroGenesisBrain:
         brain = cls(
             seed=int(meta["seed"]),
             size=int(meta.get("size", 1)),
-            nouns=meta["noun_slot_to_word"][:-12],
+            nouns=meta["noun_slot_to_word"][:-12 - sum(meta.get("growths", []))],
             eye_to_words=bool(meta.get("eye_to_words", False)),
             seeks_objects=bool(meta.get("seeks_objects", False)),
         )
+        for n in meta.get("growths", []):
+            brain.grow_vocabulary(int(n))
         brain.net.syn_weight[:] = data["syn_weight"]
         brain.net.syn_delay[:] = data["syn_delay"]
         brain.net.theta_base[:] = data["theta_base"]
