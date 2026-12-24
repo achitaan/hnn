@@ -2,17 +2,25 @@
 Notebook benchmark: how much more can a small brain do with something to write in and look
 things up in, and what happens when a note is wrong?
 
-many objects   The brain meets up to 100 invented objects one after another. It is told what each
-               is only if it asks. Then it senses about 30 of them again, clearly or noisily, next to a thing
-               it knows, and is asked about one. Without a notebook it has no room for more than
-               six new spoken names.
+many objects   The brain meets up to 100 invented objects one after another, in plain pictures or in films
+               of busy rooms. It is told what each is only if it asks. Then it senses about 30 of them
+               again next to a thing it knows, and is asked about one.
+false notes    The same with 30 objects that it only has notes about, a share of them false: they
+               describe another object. With two tellers, each errs on their own.
 handbook       Everyday objects are only named. A quarter of the object/action combinations were
                withheld from training, each once (as in `fair_benchmark`), and all are in a
-               notebook that somebody else wrote. A share of its notes is wrong: they describe
-               another object. `told` are combinations the brain was told itself.
+               notebook that somebody else wrote, again with a share of false notes. `told` are
+               combinations the brain was told itself.
 
-  none         no notebook
-  unsure       looks things up when unsure, and does not believe what goes against its senses
+How many objects it can hold:
+  six_names    room for six new names in its neurons and no notebook, as up to PR 12
+  growing      no notebook, but new neurons for every name
+  notebook     room for six new names, the rest on paper
+  both         new neurons for every name, and a notebook
+
+How it reads:
+  checks       looks things up when unsure, and weighs notes against its senses
+  two_tellers  the same, with two people's notes on everything
   gullible     looks things up when unsure, and believes everything
   always       always looks things up, even when sure, and believes everything
 
@@ -30,10 +38,11 @@ import json
 import os
 import tempfile
 from concurrent.futures import ProcessPoolExecutor
+from contextlib import contextmanager
 from dataclasses import replace
 from functools import partial
 from pathlib import Path
-from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Callable, Dict, Iterator, List, Optional, Sequence, Tuple
 from unittest import mock
 
 import numpy as np
@@ -47,16 +56,24 @@ from neurogenesis.transformer.episodes import (
 from neurogenesis.transformer.fair_benchmark import (
     _QUERIES, DEV_SEEDS, FINAL_SEEDS, _actions_for, build_fair_questions, summarize, untold_learners,
 )
-from neurogenesis.transformer.noisy_senses_benchmark import CONDITIONS, sense_object
+from neurogenesis.transformer.noisy_senses_benchmark import CONDITIONS, Condition, sense_object
 from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
 from neurogenesis.transformer.whole_brain_benchmark import raise_brain
 from neurogenesis.world.big_world import _COLORS, BigWorld
+from neurogenesis.world.room_world import RoomWorld
+from neurogenesis.world.scene_world import SceneWorld
 from neurogenesis.world.sensory_world import CONCEPT_SPECS, CORE_CONCEPTS, ConceptSpec, EmbodiedWorld
 
 READERS: Dict[str, Tuple[bool, bool]] = {   # looks things up when sure, checks notes
-    "unsure": (False, True), "gullible": (False, False), "always": (True, False),
+    "checks": (False, True), "two_tellers": (False, True), "gullible": (False, False), "always": (True, False),
 }
-MET = (6, 30, 100)
+HOLDS: Dict[str, Tuple[bool, Optional[int]]] = {   # has a notebook, most names in neurons
+    "six_names": (False, len(CORE_CONCEPTS) + 6), "growing": (False, None),
+    "notebook": (True, len(CORE_CONCEPTS) + 6), "both": (True, None),
+}
+MET = (30, 100)
+MET_BUSY = (100,)                                   # turning the eyes to things in films is slow
+ACTIONS_BUSY = 2                                    # so there is less to ask about each object there
 WRONG = (0.0, 0.1, 0.25, 0.5, 1.0)
 _COLOUR_WORDS = ("red", "yellow", "green", "blue", "brown", "white")   # the first colours of BigWorld
 
@@ -64,8 +81,8 @@ _COLOUR_WORDS = ("red", "yellow", "green", "blue", "brown", "white")   # the fir
 class InventedWorld(BigWorld):
     """`BigWorld` whose objects have the describing words for what they look like."""
 
-    def __init__(self, n_objects: int, seed: int = 0):
-        super().__init__(n_objects, seed)
+    def __init__(self, n_objects: int, seed: int = 0, **scene: Any):
+        super().__init__(n_objects, seed, **scene)
         for name, look in self._looks.items():
             words = [w for w, c in zip(_COLOUR_WORDS, _COLORS) if np.array_equal(look["color"], c)]
             self.specs[name] = replace(
@@ -73,9 +90,13 @@ class InventedWorld(BigWorld):
             )
 
 
+class InventedRooms(InventedWorld, SceneWorld):
+    """The same objects in busy rooms."""
+
+
 def reads_like(model: SpikingCorticalTransformer, reader: str, notebook: Optional[Notebook]) -> SpikingCorticalTransformer:
     model.notebook = notebook
-    model._notes_doubted.clear()
+    model._trust.clear()
     model.LOOKS_UP_WHEN_SURE, model.CHECKS_NOTES = READERS[reader]
     return model
 
@@ -117,8 +138,25 @@ def with_mistakes(
     for i in rng.permutation(len(notes))[: round(share * len(notes))]:
         name, action = notes[int(i)]
         false = [w for w in (describe(s, action) for s in specs.values()) if not is_true(w, specs[name], action)]
-        out.pages[name].said[action] = false[int(rng.integers(len(false)))]
+        if false:
+            out.write(name, said={action: false[int(rng.integers(len(false)))]})
     return out
+
+
+def two_tellers(a: Notebook, b: Notebook) -> Notebook:
+    """What two people wrote about the same things, side by side."""
+    out = copy.deepcopy(a)
+    for name, page in out.pages.items():
+        page.said = {act: {"a": notes[""], "b": b.pages[name].said[act][""]} for act, notes in page.said.items()}
+    return out
+
+
+def misleading_notebooks(
+    right: Notebook, specs: Dict[str, ConceptSpec], share: float, seed: int
+) -> Dict[str, Notebook]:
+    """A notebook with this share of false notes for each way of reading."""
+    one, other = (with_mistakes(right, specs, share, seed + 500_000 * k) for k in (0, 1))
+    return {how: two_tellers(one, other) if how == "two_tellers" else one for how in READERS}
 
 
 # -- Many objects -----------------------------------------------------------------
@@ -139,20 +177,37 @@ def meet(model: SpikingCorticalTransformer, world: InventedWorld, name: str, rng
     return True
 
 
+@contextmanager
+def looking_once(model: SpikingCorticalTransformer) -> Iterator[None]:
+    """Remember where the eyes turned to for each picture. Only while the brain does not learn."""
+    look, seen = model.sensory_brain.look, {}
+
+    def remembered(view: np.ndarray) -> np.ndarray:
+        key = (view.shape, view.tobytes())
+        if key not in seen:
+            seen[key] = look(view)
+        return seen[key]
+
+    with mock.patch.object(model.sensory_brain, "look", remembered):
+        yield
+
+
 def ask_about(
-    model: SpikingCorticalTransformer, world: InventedWorld, names: Sequence[str], condition: str, seed: int
+    model: SpikingCorticalTransformer, world: InventedWorld, names: Sequence[str], condition: Condition, seed: int,
+    n_actions: int = len(ACTION_MODES),
 ) -> Dict[str, float]:
-    """One question per object and action, next to a thing it knows."""
-    rng, everyday = np.random.default_rng(seed + 92_000), EmbodiedWorld(seed=seed)
+    """`n_actions` questions per object, each about another action, next to a thing it knows."""
+    rng = np.random.default_rng(seed + 92_000)
+    everyday = RoomWorld(seed, films=True) if isinstance(world, InventedRooms) else EmbodiedWorld(seed=seed)
     rows = []
     for name in names:
-        for action in ACTION_MODES:
+        for action in rng.permutation(ACTION_MODES)[:n_actions].tolist():
             place = int(rng.integers(2))
             scene = [(world, name), (everyday, str(rng.choice(CORE_CONCEPTS)))]
             stimuli = {}
             for i, (w, thing) in enumerate(scene if place == 0 else scene[::-1]):
-                stimuli[i] = sense_object(w, thing, CONDITIONS[condition], rng)
-                stimuli[i]["again"] = sense_object(w, thing, CONDITIONS[condition], rng)
+                stimuli[i] = sense_object(w, thing, condition, rng)
+                stimuli[i]["again"] = sense_object(w, thing, condition, rng)
             res = model.think_and_generate(
                 "i see an object next to another object . "
                 + _QUERIES[action].format(ref=f"the {('first', 'second')[place]} one"), raw_stimuli=stimuli,
@@ -166,35 +221,53 @@ def ask_about(
     return {"right_name": float(right), "correct_description": float(correct), "asks": float(asked)}
 
 
-def many_objects(model: SpikingCorticalTransformer, seed: int, reader: str) -> Dict[str, Any]:
-    """`reader` is "none", "unsure", or "misled": the last tests what false notes about 30 objects do."""
-    world = InventedWorld(MET[-1], seed=seed)
+def many_objects(model: SpikingCorticalTransformer, seed: int, holds: str, busy: bool) -> Dict[str, Any]:
+    world = InventedRooms(MET[-1], seed, films=True) if busy else InventedWorld(MET[-1], seed)
+    place = "busy" if busy else "plain"
     old = build_fair_questions(seed, CORE_CONCEPTS, CORE_CONCEPTS, per_action=1)
-    if reader != "none":
-        reads_like(model, "unsure", Notebook())
+    has_notebook, model.max_names = HOLDS[holds]
+    model.notebook = Notebook() if has_notebook else None
     rng, asked, out = np.random.default_rng(seed + 90_000), [], {}
-    for k, name in enumerate(world.all_concepts[: 30 if reader == "misled" else None], start=1):
+    for k, name in enumerate(world.all_concepts, start=1):
         asked.append(meet(model, world, name, rng))
-        if reader == "misled" or k not in MET:
+        if k not in (MET_BUSY if busy else MET):
             continue
         met = world.all_concepts[:k][:: max(1, k // 30)]   # about 30 of them, first to last
-        for condition in ("clear", "noisy"):
-            out[f"met_{k}_{condition}_{reader}"] = ask_about(model, world, met, condition, seed)
-        out[f"met_{k}_known_objects_{reader}"] = ask_twice(model, old, "clear", seed)
-        out[f"met_{k}_{reader}"] = {"asked_first": float(np.mean(asked))}
-    if reader == "misled":
-        right = model.notebook
-        no_notes = copy.deepcopy(right)
-        for page in no_notes.pages.values():
-            page.said.clear()
-        reads_like(model, "unsure", no_notes)
-        out["met_30_only_names_written"] = ask_about(model, world, world.all_concepts[:30], "clear", seed)
-        for share in (0.25, 1.0):
-            for how in ("unsure", "gullible"):
-                reads_like(model, how, with_mistakes(right, world.specs, share, seed))
-                out[f"met_30_wrong_{share:.2f}_{how}"] = ask_about(model, world, world.all_concepts[:30], "clear", seed)
+        senses = {"all_senses": CONDITIONS["clear"], "sight": Condition(senses=("image",))}
+        if not busy:
+            senses["noisy"] = CONDITIONS["noisy"]
+        with looking_once(model):   # the same pictures come up under every condition
+            for sensed, condition in senses.items():
+                out[f"{place}_{k}_{sensed}_{holds}"] = ask_about(
+                    model, world, met, condition, seed, ACTIONS_BUSY if busy else len(ACTION_MODES)
+                )
+        out[f"{place}_{k}_{holds}"] = {
+            "asked_first": float(np.mean(asked)), "thousand_neurons": model.total_neurons / 1000,
+            "million_synapses": model.total_synapses / 1e6,
+            "old_right_name": ask_twice(model, old, "clear", seed)["right_name"],
+        }
     if not (model.cortex.verify_dales_law() and model.sensory_brain.net.verify_dales_law()):
         raise AssertionError("Dale's law is broken")
+    return out
+
+
+def false_notes(model: SpikingCorticalTransformer, seed: int) -> Dict[str, Any]:
+    world, out = InventedWorld(30, seed), {}
+    model.notebook, model.max_names = Notebook(), len(CORE_CONCEPTS)
+    rng = np.random.default_rng(seed + 90_000)
+    for name in world.all_concepts:
+        meet(model, world, name, rng)
+    right = model.notebook
+    no_notes = copy.deepcopy(right)
+    for page in no_notes.pages.values():
+        page.said.clear()
+    model.notebook = no_notes
+    out["new_only_names_written"] = ask_about(model, world, world.all_concepts, CONDITIONS["clear"], seed)
+    for share in WRONG:
+        books = misleading_notebooks(right, world.specs, share, seed)
+        for how in ("checks", "two_tellers", "gullible"):
+            reads_like(model, how, books[how])
+            out[f"new_wrong_{share:.2f}_{how}"] = ask_about(model, world, world.all_concepts, CONDITIONS["clear"], seed)
     return out
 
 
@@ -225,7 +298,7 @@ def use_handbook(model: SpikingCorticalTransformer, seed: int) -> Dict[str, Any]
     questions = build_fair_questions(seed, CORE_CONCEPTS, CORE_CONCEPTS, per_action=2)
     right = handbook()
     specs = {c: CONCEPT_SPECS[c] for c in CORE_CONCEPTS}
-    books = {share: with_mistakes(right, specs, share, seed) for share in WRONG}
+    books = {share: misleading_notebooks(right, specs, share, seed) for share in WRONG}
     found: Dict[str, List[np.ndarray]] = {}
     for learner, withheld in untold_learners(model, seed):
         for kind in ("untold", "told"):
@@ -234,7 +307,7 @@ def use_handbook(model: SpikingCorticalTransformer, seed: int) -> Dict[str, Any]
             found.setdefault(f"handbook_{kind}_none", []).append(ask_named(learner, qs))
             for share, book in books.items():
                 for reader in READERS:
-                    reads_like(learner, reader, book)
+                    reads_like(learner, reader, book[reader])
                     found.setdefault(f"handbook_{kind}_wrong_{share:.2f}_{reader}", []).append(ask_named(learner, qs))
     return {
         k: dict(zip(("correct_description", "looked_up", "doubted"), np.concatenate(v).mean(axis=0).tolist()))
@@ -243,8 +316,9 @@ def use_handbook(model: SpikingCorticalTransformer, seed: int) -> Dict[str, Any]
 
 
 PARTS: Dict[str, Callable[[SpikingCorticalTransformer, int], Dict[str, Any]]] = {
-    **{f"many_{r}": partial(many_objects, reader=r) for r in ("none", "unsure", "misled")},
-    "handbook": use_handbook,
+    **{f"many_{h}_{b}": partial(many_objects, holds=h, busy=b) for b in (True, False) for h in HOLDS
+       if not (b and h == "six_names")},
+    "false_notes": false_notes, "handbook": use_handbook,
 }
 
 
@@ -258,10 +332,16 @@ def run_part(job: Tuple[str, int, str]) -> Dict[str, Any]:
     return PARTS[part](SpikingCorticalTransformer.load_checkpoint(Path(folder) / str(seed) / "brain.npz"), seed)
 
 
+def _shown(metric: str, s: Dict[str, float]) -> str:
+    scale = 1 if metric in ("thousand_neurons", "million_synapses") else 100
+    return f"{scale * s['mean']:.1f}±{scale * s['std']:.1f}"
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--final", action="store_true", help="report on the reserved final seeds")
     ap.add_argument("--brains", type=Path, help="folder to keep the raised brains in, and to take them from")
+    ap.add_argument("--parts", nargs="+", choices=tuple(PARTS), default=list(PARTS))
     ap.add_argument("--workers", type=int)
     ap.add_argument("--out", type=Path)
     args = ap.parse_args(argv)
@@ -269,13 +349,13 @@ def main(argv: Optional[List[str]] = None) -> int:
     with tempfile.TemporaryDirectory() as tmp, ProcessPoolExecutor(args.workers or os.cpu_count() or 1) as pool:
         folder = args.brains or Path(tmp)
         list(pool.map(grow_up, [(folder, s) for s in seeds if not (folder / str(s) / "brain.npz").exists()]))
-        jobs = [(folder, s, part) for part in PARTS for s in seeds]
+        jobs = [(folder, s, part) for part in args.parts for s in seeds]
         rows = [{"seed": s} for s in seeds]
         for (_, seed, _), found in zip(jobs, pool.map(run_part, jobs)):
             rows[seeds.index(seed)].update(found)
     summary = summarize(rows)
     for section, metrics in summary.items():
-        print(f"{section:40s} " + "  ".join(f"{m} {100*s['mean']:.1f}±{100*s['std']:.1f}" for m, s in metrics.items()))
+        print(f"{section:40s} " + "  ".join(f"{m} {_shown(m, s)}" for m, s in metrics.items()))
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps({"seeds": list(seeds), "summary": summary, "per_seed": rows}, indent=2))

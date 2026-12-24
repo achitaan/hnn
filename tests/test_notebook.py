@@ -24,7 +24,7 @@ def saved():
 @pytest.fixture
 def model(saved):
     out = copy.deepcopy(saved)
-    out.notebook = Notebook()
+    out.notebook, out.max_names = Notebook(), 30
     return out
 
 
@@ -83,6 +83,7 @@ def test_it_relies_on_itself_when_sure(model, monkeypatch):
 
 
 def forget_told(model):
+    model._fit = model._learn_what_fits()   # which words fit is learned from what it was told
     for tract in ("TOLD_CONJ->ATTR1", "TOLD_CONJ->ATTR2"):
         model.cortex.syn_weight[model.cortex.groups[tract].slice] = 0.0
     model.cortex.rebuild_csr()
@@ -101,17 +102,38 @@ def test_it_looks_up_what_it_was_never_told_but_not_against_its_senses(model):
     assert res.generated_text == own.generated_text
 
 
-def test_a_notebook_full_of_lies_loses_trust_and_can_regain_it(model):
+def test_a_teller_who_is_often_wrong_loses_trust_and_can_regain_it(model):
     forget_told(model)
     ask = lambda: model.think_and_generate("i see fire . i touch it .")  # noqa: E731
-    model.notebook.write("fire", said={"touch_feel": ("cold", "hard")})
+    model.notebook.write("fire", said={"touch_feel": ("cold", "hard")}, by="liar")
+    at_first = model._trust_in("liar")
     for _ in range(10):
         ask()
-    model.notebook.write("fire", said={"touch_feel": ("hot", "hazard")})
-    assert ask().doubted_note, "a note that fits is not believed either after ten that did not"
-    for _ in range(8):
+    low = model._trust_in("liar")
+    assert low < 0.5 < at_first == model._trust_in("somebody else")
+    model.notebook.write("fire", said={"touch_feel": ("hot", "hazard")}, by="liar")
+    for _ in range(10):
         res = ask()
-    assert res.looked_up
+    assert res.looked_up and model._trust_in("liar") > low
+
+
+def test_when_two_people_disagree_it_goes_by_its_senses(model):
+    forget_told(model)
+    for order in (("a", "b"), ("b", "a")):
+        model._trust.clear()
+        model.notebook = Notebook()
+        model.notebook.write("fire", said={"touch_feel": ("cold", "wet")}, by=order[0])
+        model.notebook.write("fire", said={"touch_feel": ("hot", "hazard")}, by=order[1])
+        res = model.think_and_generate("i see fire . i touch it .")
+        assert res.looked_up and {"hot", "hazard"} <= set(res.generated_tokens)
+        assert model._trust_in(order[1]) > model._trust_in(order[0])
+
+
+def test_with_room_for_every_name_it_writes_down_and_learns(model):
+    model.max_names = None
+    for name in WORLD.all_concepts[:8]:
+        meet(model, name, "it tastes sweet .")
+    assert set(WORLD.all_concepts[:8]) <= set(model.sensory_brain.noun_word_to_slot) & set(model.notebook.pages)
 
 
 def test_a_page_with_a_name_that_belongs_to_something_else_is_thrown_out(model):
@@ -130,7 +152,7 @@ def test_pages_survive_on_disk_and_another_brain_can_read_them(model, saved, tmp
     other = copy.deepcopy(saved)
     other.notebook = Notebook(path)
     mine, read = model.notebook.page(name), other.notebook.page(name)
-    assert read.said == mine.said == {"taste_bite": ("sweet", "wet")}
+    assert read.said == mine.said == {"taste_bite": {"": ("sweet", "wet")}}
     for a, b in zip(mine.sketches, read.sketches):
         assert all(np.array_equal(a[s], b[s]) for s in SENSES)
     res = other.think_and_generate("i look at it .", raw_stimuli={0: twice(name, seed=8)})

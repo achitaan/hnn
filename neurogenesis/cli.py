@@ -290,6 +290,35 @@ def cmd_gpt_teach(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_gpt_talk(args: argparse.Namespace) -> int:
+    from neurogenesis.conversation.conversation import Conversation, learn_to_converse
+    from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
+
+    ckpt = Path(args.checkpoint_dir) / "gpt_latest.npz"
+    saved = Path(args.memory)
+    if saved.exists():
+        talk = Conversation.load(saved)
+    elif ckpt.exists():
+        print("Learning to hold conversations (about 10 seconds) ...")
+        talk = learn_to_converse(SpikingCorticalTransformer.load_checkpoint(ckpt))
+    else:
+        print(f"Spiking GPT checkpoint not found at {ckpt}. Run `python -m neurogenesis gpt-train --everything` first.", file=sys.stderr)
+        return 1
+    print('Say something, such as "there is a bell and a pillow .", then "which one is loud ?". Empty line to stop.')
+    while True:
+        try:
+            line = input("> ").strip()
+        except EOFError:
+            break
+        if not line:
+            break
+        print(talk.say(line).text)
+    if args.save:
+        talk.save(saved)
+        print(f"What it learned is kept in {saved}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="neurogenesis",
@@ -363,6 +392,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_gteach.add_argument("--save", action="store_true")
     p_gteach.add_argument("--prompt", type=str, default=None, help="Optional zero-shot reasoning prompt to test immediately")
     p_gteach.set_defaults(func=cmd_gpt_teach)
+
+    p_talk = sub.add_parser("gpt-talk", help="Hold a conversation with a brain raised by gpt-train --everything")
+    p_talk.add_argument("--save", action="store_true", help="Keep the words and things it learned for next time")
+    p_talk.add_argument("--memory", default="talks/latest.npz", help="Where they are kept")
+    p_talk.set_defaults(func=cmd_gpt_talk)
 
     return p
 

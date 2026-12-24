@@ -27,7 +27,7 @@ _SENSES = ("image", "touch", "taste", "sound")
 class Page:
     name: str
     sketches: List[Sketch] = field(default_factory=list)               # one per take, by sense
-    said: Dict[str, Tuple[str, ...]] = field(default_factory=dict)     # describing words, by action
+    said: Dict[str, Dict[str, Tuple[str, ...]]] = field(default_factory=dict)  # describing words, by action and who said it
 
 
 class Notebook:
@@ -41,7 +41,7 @@ class Notebook:
             for entry in json.loads(self.path.read_text())["pages"]:
                 self.pages[entry["name"]] = Page(
                     entry["name"], [_unpack(s) for s in entry["sketches"]],
-                    {action: tuple(words) for action, words in entry["said"].items()},
+                    {action: {by: tuple(words) for by, words in notes.items()} for action, notes in entry["said"].items()},
                 )
 
     def __len__(self) -> int:
@@ -52,14 +52,18 @@ class Notebook:
 
     def write(
         self, name: str, takes: Sequence[Mapping[str, np.ndarray]] = (),
-        said: Optional[Mapping[str, Sequence[str]]] = None,
+        said: Optional[Mapping[str, Sequence[str]]] = None, by: str = "",
     ) -> Page:
-        """Add to the page of this name. What is said about an action replaces what stood there."""
+        """
+        Add to the page of this name. What someone (`by`) says about an action replaces what they
+        said before; what others said stays next to it.
+        """
         page = self.pages.setdefault(name, Page(name))
         # Kept as it would be read back, so that saving never changes what the brain sees
         page.sketches += [_unpack(_pack(t)) for t in takes]
         del page.sketches[: -self.SKETCHES_PER_PAGE]
-        page.said.update({action: tuple(words) for action, words in (said or {}).items()})
+        for action, words in (said or {}).items():
+            page.said.setdefault(action, {})[by] = tuple(words)
         self._save()
         return page
 

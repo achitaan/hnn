@@ -35,6 +35,14 @@ _C_F64_P = ctypes.POINTER(ctypes.c_double)
 _C_I64_P = ctypes.POINTER(ctypes.c_int64)
 
 
+_NEURON_ARRAYS = (
+    "is_lesioned", "tau_m", "tau_theta", "tau_ref", "v_rest", "v_reset", "theta_base", "theta_adapt_inc",
+    "tau_trace_pre", "tau_trace_post", "neuron_target_rate",
+    "inv_tau_m", "inv_tau_theta", "inv_tau_trace_pre", "inv_tau_trace_post",
+)
+_SYNAPSE_ARRAYS = ("syn_pre", "syn_post", "syn_weight", "syn_delay", "syn_group", "syn_w_min", "syn_w_max")
+
+
 def _load_cpp_kernel() -> Optional[ctypes.CDLL]:
     """Compile (if needed) and load the C++17 continuous-time spiking kernel."""
     global _LIB_CACHE
@@ -650,6 +658,46 @@ class EventDrivenSpikingNetwork:
             self.in_grp_end,
         ) = self._build_group_runs(self.in_row_ptr, self.in_syn_idx, self.syn_group, self.n_neurons)
         self._refresh_ptr_cache()
+
+    def inherit(self, old: "EventDrivenSpikingNetwork") -> None:
+        """
+        Take over everything `old` has learned. This network must have the same populations and
+        tracts, some of them larger: the extra neurons are the last ones of their population and
+        keep the synapses they were built with. Everything between older neurons stays as it was,
+        down to conduction delays and which synapses exist at all.
+        """
+        assert self.pop_order == old.pop_order and self.group_order == old.group_order, "not the same network grown"
+        for name in self.pop_order:
+            new_pop, old_pop = self.populations[name], old.populations[name]
+            assert new_pop.size >= old_pop.size, f"{name} would shrink"
+            kept = slice(new_pop.start_idx, new_pop.start_idx + old_pop.size)
+            for arr in _NEURON_ARRAYS:
+                getattr(self, arr)[kept] = getattr(old, arr)[old_pop.slice]
+
+        parts: Dict[str, List[np.ndarray]] = {arr: [] for arr in _SYNAPSE_ARRAYS}
+        start = 0
+        for name in self.group_order:
+            grp, was = self.groups[name], old.groups[name]
+            pre, post = self.populations[grp.pre_pop], self.populations[grp.post_pop]
+            old_pre, old_post = old.populations[grp.pre_pop], old.populations[grp.post_pop]
+            sl = grp.slice
+            is_new = (self.syn_pre[sl] >= pre.start_idx + old_pre.size) | (self.syn_post[sl] >= post.start_idx + old_post.size)
+            shift = {"syn_pre": pre.start_idx - old_pre.start_idx, "syn_post": post.start_idx - old_post.start_idx}
+            both = {
+                arr: np.concatenate([getattr(old, arr)[was.slice] + shift.get(arr, 0), getattr(self, arr)[sl][is_new]])
+                for arr in _SYNAPSE_ARRAYS
+            }
+            by_pre = np.argsort(both["syn_pre"], kind="stable")
+            for arr in _SYNAPSE_ARRAYS:
+                parts[arr].append(both[arr][by_pre])
+            grp.start_syn, grp.count = start, was.count + int(is_new.sum())
+            start += grp.count
+        for arr, pieces in parts.items():
+            setattr(self, arr, np.ascontiguousarray(np.concatenate(pieces), dtype=getattr(old, arr).dtype))
+        self.n_synapses = start
+        self.group_start_syn = np.array([self.groups[g].start_syn for g in self.group_order], dtype=np.int32)
+        self.group_count = np.array([self.groups[g].count for g in self.group_order], dtype=np.int32)
+        self.rebuild_csr()
 
     def build_group_array(self, values: Optional[Dict[str, float]], default: float = 1.0) -> np.ndarray:
         """Pre-compile a per-group float32 array for zero-overhead repeated run() calls."""

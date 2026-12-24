@@ -72,6 +72,9 @@ python -m neurogenesis gpt-benchmark --seed 42
 python -m neurogenesis gpt-think --prompt "I see a red apple next to hot coffee. I bite the cold one."
 python -m neurogenesis gpt-think --prompt "I see a cactus next to a pillow. I touch the sharp one."
 
+# Hold a conversation: it follows what is around, answers yes and no, and asks about words it does not know
+python -m neurogenesis gpt-talk
+
 # 4. Stage 8 Online Continual Teaching + Zero-Shot Reasoning (no Transformer retraining!)
 python -m neurogenesis gpt-teach --word soup --exposures 6 --prompt "I see soup next to ice. I taste the hot one."
 
