@@ -29,6 +29,7 @@ class Sorter:
     PUSH = 0.25          # evidence, in synapses of full strength, by which all kinds are pushed at a time
     PUSH_MS = 0.1
     MARGIN = 1.5         # lead below which the right kind still learns
+    LAPSES = 0.3         # share of cues that fail to get through in practice, so that none is relied on alone
 
     def __init__(self, kinds: Sequence[str], seed: int, n_cues: int = 512, use_cpp: bool = True):
         self.kinds = tuple(kinds)
@@ -37,6 +38,7 @@ class Sorter:
         self.cues: Dict[Hashable, int] = {}
         self.growths: List[int] = [n_cues]
         self.net = self._build(n_cues)
+        self.rng = np.random.default_rng(seed)
 
     def _build(self, n_cues: int) -> EventDrivenSpikingNetwork:
         net = EventDrivenSpikingNetwork(seed=self.seed)
@@ -84,13 +86,14 @@ class Sorter:
         right: Optional[Sequence[str]] = None,
     ) -> List[Tuple[Optional[str], float]]:
         """
-        The kind of each item and how far it was from needing no evidence at all (0 to 1). Only
-        `allowed` kinds are pushed. `right` holds the right answers back by the margin, for practice.
+        The kind of each item, and how early it won (1 is at once, 0 only with no evidence at all), which
+        can be compared between items. Only `allowed` kinds are pushed. `right` holds the right answers back by the margin, for practice.
         """
         if not items:
             return []
         kind0 = self.net.populations["KIND"].start_idx
-        steps = np.arange(int(np.ceil(self.THETA * 1.15 / self.PUSH)))
+        most = max(len(cues) for cues in items) + 1   # more evidence than this there cannot be
+        steps = np.arange(int(np.ceil((1.1 * most + self.MARGIN) / self.PUSH)))
         events = []
         for i, cues in enumerate(items):
             t0 = i * self.GAP_MS
@@ -100,6 +103,7 @@ class Sorter:
                 if allowed is not None and allowed[i] is not None and kind not in allowed[i]:
                     continue
                 push = np.full(len(steps), self.PUSH)
+                push[0] += self.THETA - most   # that far they can all be pushed at once
                 if right is not None and kind == right[i]:
                     push[0] -= self.MARGIN
                 events.append((t0 + 5.0 + steps * self.PUSH_MS + 0.001 * k, np.full(len(steps), kind0 + k), push))
@@ -119,6 +123,7 @@ class Sorter:
         """Answer, be told the right kinds, and learn from what was wrong or uncertain. Returns the mistakes."""
         for cues in items:
             self._neurons(cues, learning=True)
+        items = [[c for c, lost in zip(cues, self.rng.random(len(cues)) < self.LAPSES) if not lost] for cues in items]
         said = [k for k, _ in self.sort(items, allowed, right)]
         wrong = [i for i, (a, b) in enumerate(zip(said, right)) if a != b]
         if wrong:

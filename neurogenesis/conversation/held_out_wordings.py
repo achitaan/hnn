@@ -6,6 +6,7 @@ reporting a finished change: never tune on it, and never copy from it into the l
 
   {r}  what is talked about ("the hot one", "it", "the bell")      {n}  an object's name
   {s}  taste, feel, look or sound     {v}  bite, touch, look at, listen to     {q}  a quality
+  {w}  a word never heard before          {m}  what it means
 """
 
 from __future__ import annotations
@@ -47,6 +48,7 @@ DEV: Wordings = {
     "define": (
         "when i say {w} i mean {m} .", "{w} is just another word for {m} .", "you can say {w} for {m} .",
     ),
+    "new_thing": ("some {w} is {q} and {q2} .", "you should know that a {w} is {q} and {q2} ."),
 }
 
 FINAL: Wordings = {
@@ -95,6 +97,9 @@ FINAL: Wordings = {
     "define": (
         "people who say {w} want to say {m} .", "{w} , that is like {m} .", "if something is {m} we call it {w} .",
         "do you know {w} ? it is the same as {m} .", "the word {w} stands for {m} .",
+    ),
+    "new_thing": (
+        "every {w} is {q} and also {q2} .", "at home i have a {w} , it is {q} and {q2} .", "imagine a {w} , {q} and {q2} .",
     ),
 }
 
