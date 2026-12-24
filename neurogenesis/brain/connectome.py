@@ -754,7 +754,8 @@ class NeuroGenesisBrain:
         for gname in self.net.group_order:
             if gname in ("vis_in->LANG_NOUN", "EYE_inh->LANG_NOUN"):
                 gains[gname] = 0.0
-            elif "inh" in gname or "_in->" in gname:
+                continue
+            if "inh" in gname or "_in->" in gname:
                 continue
             if gname in ("V_IT->MAC_HUB", "S1_TOUCH->MAC_HUB", "GC_TASTE->MAC_HUB", "A1_SOUND->MAC_HUB"):
                 gains[gname] = 1.0

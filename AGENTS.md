@@ -32,6 +32,8 @@ Every change **must** preserve these invariants:
   - `encoders.py` — `VisualRetinaEncoder` (96-receptor), asynchronous spike encoders, external spike builders.
 - `neurogenesis/brain/` — `connectome.py` (`NeuroGenesisBrain`, sensory modalities, developmental stages, sleep consolidation, `teach_concept`).
 - `neurogenesis/brain/exploration.py` — `Explorer`: notices unfamiliar objects by comparing two takes of a thing with remembered episodes, chooses what to sense next, and learns from that one experience.
+- `neurogenesis/brain/gaze.py` — Finds the object in a large picture or film (patches of like colour, movement) and cuts out what the centre of gaze sees. Used by `NeuroGenesisBrain.look` when `seeks_objects=True`.
+- `neurogenesis/benchmarks/sight_benchmark.py` — Naming from hard pictures (`SceneWorld`): moved, resized, turned, half covered, busy background. Same seeds as `fair_benchmark`.
 - `neurogenesis/transformer/asking_benchmark.py` — Does the brain ask about objects it was never taught, and learn the answer? Same seeds as `fair_benchmark`.
 - `neurogenesis/benchmarks/exploration_benchmark.py` — Curious choice against random experiences and fixed lesson plans, with equal numbers of experiences. Same seeds as `fair_benchmark`.
 - `neurogenesis/transformer/` —
@@ -85,6 +87,7 @@ python3 -m neurogenesis.transformer.fair_benchmark --size 2  # sensory brain gro
 python3 -m neurogenesis.transformer.noisy_senses_benchmark
 python3 -m neurogenesis.benchmarks.exploration_benchmark --world big   # or original
 python3 -m neurogenesis.transformer.asking_benchmark
+python3 -m neurogenesis.benchmarks.sight_benchmark           # about 15 min on 4 cores
 ```
 
 ---
