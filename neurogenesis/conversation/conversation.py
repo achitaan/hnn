@@ -23,10 +23,11 @@ import numpy as np
 from neurogenesis.conversation.events import EVENT, OTHER, EventListener, Told, learn_events
 from neurogenesis.conversation.lessons import (
     ACT, ADD, ALL, CONFIRM, COUNT, DEFINE, DEFINED, DESCRIBE, IDENTIFY, KINDS, LITTLE, MEANS, PARTS, PHRASE, PICKS, PUT,
-    REMOVE, SAID, SAME, SIDE, TELL, THING, TURNS, WHERE, Lesson, build_lessons,
+    REMOVE, SAID, SAME, SIDE, TELL, THING, TURNS, WHERE, LESSONS, Lesson, build_lessons,
 )
 from neurogenesis.conversation.sorting import Sorter
 from neurogenesis.language.word_kinds import WordKinds
+from neurogenesis.language.word_store import WordStore
 from neurogenesis.transformer.episodes import ACTION_MODES, ParsedPrompt, build_reasoning_datasets, tokenize_text
 from neurogenesis.transformer.spiking_transformer import (
     _ATTR_TO_IDX, _HEAD_OF, _OPP_MAP, MAX_WM_SLOTS, N_PLANS, POS_KEYS, REL_KEYS, SpikingCorticalTransformer,
@@ -403,8 +404,15 @@ class _Question:
 class Conversation:
     """Talk to a trained brain, one utterance at a time: `Conversation(model).say("is it hot ?")`."""
 
-    def __init__(self, model: SpikingCorticalTransformer, listener: Listener, events: Optional[EventListener] = None):
-        self.model, self.listener, self.events = model, listener, events
+    def __init__(
+        self, model: SpikingCorticalTransformer, listener: Listener, events: Optional[EventListener] = None, words: Optional[WordStore] = None,
+    ):
+        """
+        `events`: understands who did what to whom. `words`: real words it knows from their
+        descriptions; with them it can work out some words by itself.
+        """
+        self.model, self.listener, self.events, self.words = model, listener, events, words
+        self.worked_out: Dict[str, str] = {}     # what it took such words to mean, until told otherwise
         self.start_over()
 
     def start_over(self) -> None:
@@ -454,6 +462,12 @@ class Conversation:
             answer = self._about_events(words, leaves=kind == REMOVE and bool(things))
             if answer is not None:
                 return answer
+        for w, s, p in zip(words, sorts, parts):
+            # A new word can be a name instead, unless that leaves the sentence without anything said or asked
+            name = p == THING and (kind in (ADD, REMOVE) or "quality" in sorts or "act" in sorts)
+            if s == NEW and kind != DEFINE and not name and self._work_out(w):
+                reply, kind = self._respond(words)
+                return f"i think {w} means {self.worked_out[w]} . {reply}", kind
 
         if kind == TELL and things and said:
             if all(self.listener.meaning(w) is None for w in said):
@@ -623,6 +637,20 @@ class Conversation:
         self.puzzle = (word, words)
         return f"what does {word} mean ?"
 
+    def _work_out(self, word: str) -> bool:
+        """
+        Take a new word to mean the quality that comes to mind with it, if there is exactly one. The
+        brain says so, since a description can mislead; "scarlet means hot" would put it right.
+        """
+        if self.words is None or not (word.isascii() and word.isalpha()):
+            return False
+        qualities = [w for w in self.words.describe([word])[0] if w in _ATTR_TO_IDX]
+        if len(qualities) != 1:
+            return False
+        self.listener.told(word, qualities[0])
+        self.worked_out[word] = qualities[0]
+        return True
+
     def _explains(self, words: Sequence[str], sorts: Sequence[Optional[str]]) -> bool:
         content = [s for s in sorts if s in ("quality", "act")]
         return len(content) == 1 and THING not in sorts
@@ -639,7 +667,7 @@ class Conversation:
         """Learn what a word means, and answer the question it was in, if there was one."""
         new = [w for w, p, s in zip(words, parts, sorts) if s == NEW and p != LITTLE]
         if not new and self.puzzle is None:
-            new = [w for w, s in zip(words, sorts) if s == NEW][:1]
+            new = [w for w, s in zip(words, sorts) if s == NEW][:1] or [w for w in words if w in self.worked_out][:1]
         new.sort(key=lambda w: parts[words.index(w)] != DEFINED)
         word = self.puzzle[0] if self.puzzle is not None else new[0] if new else None
         known = [w for w, p, s in zip(words, parts, sorts) if s in ("quality", "act") and w != word]
@@ -651,6 +679,7 @@ class Conversation:
         if self.puzzle is None and len(known) > 1 and all(sorts[words.index(w)] == "quality" for w in known):
             return self._note(word, [self.listener.meaning(w) for w in known])   # two qualities make a thing
         self.listener.told(word, self.listener.meaning(known[0]))
+        self.worked_out.pop(word, None)
         asked, self.puzzle = self.puzzle, None
         thanks = f"okay , {word} means {known[0]} ."
         return f"{thanks} {self._respond(asked[1])[0]}" if asked is not None and asked[1] else thanks
@@ -778,15 +807,17 @@ class Conversation:
             path.with_suffix(".talk.npz"), wants=ear.wants.net.syn_weight, plays=ear.plays.net.syn_weight, **forms,
             meta_json=json.dumps({
                 "seed": ear.wants.seed - 1, "wants": ear.wants.state(), "plays": ear.plays.state(), "little": sorted(ear.little),
-                "forms": ear.forms.state() if ear.forms is not None else None,
-                "events": self.events and self.events.state(),
-                "other_names": ear.other_names,
                 "content": sorted(ear.content), "heard": ear.heard,
                 "memories": [[x.kind, x.words, x.parts, x.act, x.known] for x in ear.memories],
+                "forms": ear.forms.state() if ear.forms is not None else None,
+                "events": self.events.state() if self.events is not None else None,
+                "other_names": ear.other_names, "worked_out": self.worked_out,
             }),
             **({"event_wants": self.events.wants.net.syn_weight, "event_plays": self.events.plays.net.syn_weight,
                 "event_voice": self.events.voice.net.syn_weight} if self.events else {}),
         )
+        if self.words is not None:
+            self.words.save(path.with_suffix(".words.npz"))
 
     @classmethod
     def load(cls, path: str | Path, use_cpp: bool = True) -> "Conversation":
@@ -810,7 +841,10 @@ class Conversation:
         if meta.get("events"):         # not in brains saved before they learned about events
             events = EventListener(model.sensory_brain.noun_word_to_slot, meta["events"]["seed"], use_cpp)
             events.restore(meta["events"], data["event_wants"], data["event_plays"], data["event_voice"])
-        return cls(model, ear, events)
+        words = path.with_suffix(".words.npz")
+        talk = cls(model, ear, events, WordStore.load(words, use_cpp=use_cpp) if words.exists() else None)
+        talk.worked_out = meta.get("worked_out", {})
+        return talk
 
 
 def revisit_relations(model: SpikingCorticalTransformer, seed: int, n: int = 160) -> List[str]:
@@ -839,13 +873,21 @@ def revisit_relations(model: SpikingCorticalTransformer, seed: int, n: int = 160
     return again
 
 
-def learn_to_converse(model: SpikingCorticalTransformer, seed: int = 0, n_lessons: int = 12000, word_kinds: Optional[WordKinds] = None) -> Conversation:
-    """Teach a brain that already knows words and objects to hold a conversation."""
+def learn_to_converse(
+    model: SpikingCorticalTransformer, seed: int = 0, n_lessons: int = 12000, word_kinds: Optional[WordKinds] = None, words: Optional[WordStore] = None,
+    without: Sequence[str] = (),
+) -> Conversation:
+    """
+    Teach a brain that already knows words and objects to hold a conversation. `word_kinds` and `words` are
+    what it knows from listening to real speech and from a dictionary. `without` leaves skills out, to
+    see what each is worth: "word forms", "events".
+    """
     revisit_relations(model, seed)
     listener = Listener(model, seed, word_kinds)
-    listener.forms = learn_word_forms(seed, use_cpp=model.backend == "cpp")
-    listener.learn(build_lessons(n_lessons, seed))
+    if "word forms" not in without:
+        listener.forms = learn_word_forms(seed, use_cpp=model.backend == "cpp")
+    listener.learn(build_lessons(n_lessons, seed, {k: v for k, v in LESSONS.items() if k != "doing" or listener.forms is not None}))
     for name, sentence in REPLIES.items():
         model.learn_reply(sentence, PLAN[name])
-    events = learn_events(tuple(model.sensory_brain.noun_word_to_slot), seed, use_cpp=model.backend == "cpp")
-    return Conversation(model, listener, events)
+    events = None if "events" in without else learn_events(tuple(model.sensory_brain.noun_word_to_slot), seed, use_cpp=model.backend == "cpp")
+    return Conversation(model, listener, events, words)

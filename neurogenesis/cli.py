@@ -307,6 +307,30 @@ def _kinds_heard() -> Any:
     return kinds
 
 
+def cmd_words(args: argparse.Namespace) -> int:
+    from neurogenesis.language.word_store import WordStore, real_words
+
+    lexicon, store = real_words()[: args.known], WordStore()
+    for i in range(0, len(lexicon), 100):
+        store.learn(lexicon[i:i + 100])
+    print(f"{len(store.words)} words heard, {len(lexicon)} of them explained; {store.n_neurons} neurons, {store.n_synapses} synapses")
+    for text in args.lookup:
+        words = "".join(c if "a" <= c <= "z" else " " for c in text.lower()).split()
+        if len(words) > 1:
+            print(f"{text}: {store.name([words])[0] or 'nothing comes to mind'}")
+            continue
+        if not words:
+            print(f"{text}: not a word")
+            continue
+        heard = store.hear(words)[0]
+        if heard is None:
+            guess = store.hear(words, certain_only=False)[0]
+            print(f"{text}: new to me" + (f", did you mean {guess}?" if guess else ""))
+        else:
+            print(f"{text}: " + (", ".join(sorted(store.describe([heard])[0])) or "heard, but never explained"))
+    return 0
+
+
 def cmd_gpt_talk(args: argparse.Namespace) -> int:
     from neurogenesis.conversation.conversation import Conversation, learn_to_converse
     from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
@@ -323,6 +347,13 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
         return 1
     if not args.no_listen and talk.listener.word_kinds is None:
         talk.listener.word_kinds = _kinds_heard()
+    if talk.words is None and args.words:
+        from neurogenesis.language.word_store import taught_store
+
+        kept = saved.with_name(f"words_{args.words}.npz")
+        if not kept.exists():
+            print(f"Learning {args.words} real words, only this once (about a minute for 10000) ...")
+        talk.words = taught_store(kept, args.words)
     print('Say something, such as "there is a bell and a pillow .", then "which one is loud ?". Empty line to stop.')
     while True:
         try:
@@ -411,10 +442,16 @@ def build_parser() -> argparse.ArgumentParser:
     p_gteach.add_argument("--prompt", type=str, default=None, help="Optional zero-shot reasoning prompt to test immediately")
     p_gteach.set_defaults(func=cmd_gpt_teach)
 
+    p_words = sub.add_parser("words", help="Teach a fresh word store common English words, then look some up")
+    p_words.add_argument("lookup", nargs="+", help="A word to describe, or several in quotes to be named, e.g. lemon 'yellow citrus fruit'")
+    p_words.add_argument("--known", type=int, default=5000, help="How many words to teach it first")
+    p_words.set_defaults(func=cmd_words)
+
     p_talk = sub.add_parser("gpt-talk", help="Hold a conversation with a brain raised by gpt-train --everything")
     p_talk.add_argument("--save", action="store_true", help="Keep the words and things it learned for next time")
     p_talk.add_argument("--no-listen", action="store_true", help="Do without real speech, which tells it how words are used that no lesson had")
     p_talk.add_argument("--memory", default="talks/latest.npz", help="Where they are kept")
+    p_talk.add_argument("--words", type=int, default=10000, help="How many real words it knows from descriptions (0 for none)")
     p_talk.set_defaults(func=cmd_gpt_talk)
 
     return p

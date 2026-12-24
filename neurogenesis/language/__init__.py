@@ -1,1 +1,1 @@
-"""Learning real language from real speech."""
+"""Learning real language: from real speech, and from a dictionary."""

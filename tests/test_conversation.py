@@ -1,6 +1,7 @@
 """Tests for a vocabulary that grows and for holding conversations."""
 
 import copy
+import hashlib
 from itertools import combinations
 
 import numpy as np
@@ -12,6 +13,7 @@ from neurogenesis.conversation.conversation import Conversation, Listener, learn
 from neurogenesis.conversation.lessons import LESSONS, REFERENCES, build_lessons
 from neurogenesis.conversation.nights_benchmark import understood
 from neurogenesis.conversation.sorting import Sorter
+from neurogenesis.language.word_store import WordStore
 from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
 from neurogenesis.world.big_world import BigWorld
 
@@ -228,3 +230,47 @@ def test_memories_for_the_night_survive_saving(talk, tmp_path):
     loaded = Conversation.load(tmp_path / "talk.npz").listener
     ear = talk.listener
     assert (loaded.memories, loaded.heard, loaded.content) == (ear.memories, ear.heard, ear.content) and ear.memories
+def test_thousands_of_words_to_say_stay_small_and_can_be_used_and_saved(trained, tmp_path):
+    model = copy.deepcopy(trained)
+    before, small = answers(model), model.cortex.n_synapses
+    for i in range(3000):
+        model.add_spoken_word(f"word{i}")
+    assert model.cortex.n_synapses < 3 * small    # 9 million if every new word were linked to every other
+    model.learn_reply("word7 {n} word2999 {q}", 6)
+    model.save_checkpoint(tmp_path / "brain.npz")
+    loaded = SpikingCorticalTransformer.load_checkpoint(tmp_path / "brain.npz")
+    for brain in (model, loaded):
+        assert answers(brain) == before and brain.cortex.verify_dales_law()
+        words, _, (_, _, ties), _ = brain._speak(6, brain.sensory_brain.noun_word_to_slot["apple"], 0, 0)
+        assert words == ["word7", "apple", "word2999", "red"] and ties == 0
+
+
+def test_brains_saved_with_all_words_linked_still_load(trained, tmp_path):
+    model = copy.deepcopy(trained)
+    model.sprouts_speech = False
+    model.grow(n_vocab=200)
+    model.learn_reply("okay the {n} is gone", 6)
+    model.save_checkpoint(tmp_path / "brain.npz")
+    loaded = SpikingCorticalTransformer.load_checkpoint(tmp_path / "brain.npz")
+    assert not loaded.sprouts_speech and np.array_equal(loaded.cortex.syn_weight, model.cortex.syn_weight)
+    assert answers(loaded) == answers(model)
+
+
+def test_brains_that_have_not_grown_are_built_as_before(trained):
+    # Delays come from the seed, not from the checkpoint, so one random draw more or less changes every saved brain
+    assert hashlib.md5(trained.cortex.syn_delay.tobytes()).hexdigest() == "6f616b935c804341a4d8cfe4ef847ad6"
+
+
+def test_it_works_out_what_a_new_word_means_and_can_be_corrected(talk, tmp_path):
+    talk.words = WordStore(n_words=64)
+    talk.words.learn([("scarlet", ["red", "color", "vivid"]), ("golden", ["yellow", "red"]), ("political", ["state"])])
+    talk.say("i see a apple and a banana .")
+    assert talk.say("is the apple scarlet ?").text == "i think scarlet means red . yes , the apple is red ."
+    assert talk.say("is the banana scarlet ?").text.startswith("no ,")        # by now it knows the word
+    assert talk.say("is the banana golden ?").text == "what does golden mean ?"      # two qualities come to mind
+    assert talk.say("is the banana political ?").text == "what does political mean ?"
+    talk.save(tmp_path / "talk.npz")
+    again = Conversation.load(tmp_path / "talk.npz")
+    assert again.say("scarlet means yellow .").text == "okay , scarlet means yellow ."
+    again.say("i see a apple and a banana .")
+    assert again.say("is the banana scarlet ?").text == "yes , the banana is yellow ."

@@ -76,6 +76,9 @@ python -m neurogenesis gpt-think --prompt "I see a cactus next to a pillow. I to
 python -m neurogenesis gpt-talk
 # The first time it also listens to real speech to children, to find out how words are used (2 more minutes; --no-listen skips it)
 
+# Teach a fresh word store 5,000 real words, then look some up
+python -m neurogenesis words lemon elefant "yellow citrus fruit"
+
 # 4. Stage 8 Online Continual Teaching + Zero-Shot Reasoning (no Transformer retraining!)
 python -m neurogenesis gpt-teach --word soup --exposures 6 --prompt "I see soup next to ice. I taste the hot one."
 
