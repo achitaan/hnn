@@ -1,0 +1,11934 @@
+{
+ "seeds": [
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008
+ ],
+ "questions_of_each_kind": 100,
+ "summary": {
+  "name": {
+   "right": [
+    99.1,
+    0.3
+   ],
+   "deaf": [
+    99.1,
+    0.3
+   ]
+  },
+  "confirm": {
+   "right": [
+    92.4,
+    2.2
+   ],
+   "deaf": [
+    0.0,
+    0.0
+   ]
+  },
+  "not so": {
+   "right": [
+    69.8,
+    4.1
+   ],
+   "deaf": [
+    0.1,
+    0.3
+   ]
+  },
+  "either": {
+   "right": [
+    72.5,
+    8.7
+   ],
+   "deaf": [
+    0.5,
+    0.5
+   ]
+  },
+  "identify": {
+   "right": [
+    94.4,
+    4.4
+   ],
+   "deaf": [
+    33.5,
+    5.0
+   ]
+  },
+  "not that": {
+   "right": [
+    69.2,
+    7.4
+   ],
+   "deaf": [
+    26.1,
+    7.3
+   ]
+  },
+  "in the row": {
+   "right": [
+    99.4,
+    0.7
+   ],
+   "deaf": [
+    37.6,
+    2.8
+   ]
+  },
+  "count": {
+   "right": [
+    91.4,
+    2.3
+   ],
+   "deaf": [
+    2.1,
+    0.8
+   ]
+  },
+  "every": {
+   "right": [
+    60.2,
+    7.9
+   ],
+   "deaf": [
+    1.4,
+    1.3
+   ]
+  },
+  "describe": {
+   "right": [
+    93.8,
+    3.0
+   ],
+   "deaf": [
+    1.8,
+    1.2
+   ]
+  },
+  "sensed": {
+   "right": [
+    86.2,
+    4.8
+   ],
+   "deaf": [
+    0.8,
+    0.8
+   ]
+  },
+  "told quality": {
+   "right": [
+    97.1,
+    3.2
+   ],
+   "deaf": [
+    0.2,
+    0.7
+   ]
+  },
+  "told event": {
+   "right": [
+    82.0,
+    9.0
+   ],
+   "deaf": [
+    0.5,
+    0.7
+   ]
+  },
+  "who": {
+   "right": [
+    83.0,
+    6.9
+   ],
+   "deaf": [
+    47.5,
+    6.6
+   ]
+  },
+  "who is there": {
+   "right": [
+    97.5,
+    1.7
+   ],
+   "deaf": [
+    52.8,
+    4.8
+   ]
+  },
+  "where is": {
+   "right": [
+    79.6,
+    11.1
+   ],
+   "deaf": [
+    2.2,
+    0.7
+   ]
+  },
+  "doing": {
+   "right": [
+    85.4,
+    3.3
+   ],
+   "deaf": [
+    1.2,
+    1.0
+   ]
+  },
+  "so": {
+   "right": [
+    76.1,
+    9.3
+   ],
+   "deaf": [
+    24.9,
+    4.0
+   ]
+  },
+  "happens": {
+   "right": [
+    62.6,
+    12.8
+   ],
+   "deaf": [
+    62.2,
+    13.4
+   ]
+  },
+  "it": {
+   "right": [
+    98.1,
+    2.5
+   ],
+   "deaf": [
+    0.1,
+    0.3
+   ]
+  },
+  "new thing": {
+   "right": [
+    98.9,
+    3.0
+   ],
+   "deaf": [
+    0.2,
+    0.4
+   ]
+  },
+  "new word": {
+   "right": [
+    49.5,
+    6.9
+   ],
+   "deaf": [
+    27.8,
+    7.4
+   ]
+  },
+  "told sides": {
+   "right": [
+    90.2,
+    4.3
+   ],
+   "deaf": [
+    0.9,
+    1.1
+   ]
+  },
+  "told place": {
+   "right": [
+    100.0,
+    0.0
+   ],
+   "deaf": [
+    0.5,
+    0.5
+   ]
+  },
+  "told doer": {
+   "right": [
+    98.5,
+    1.2
+   ],
+   "deaf": [
+    0.8,
+    0.8
+   ]
+  },
+  "told done to": {
+   "right": [
+    77.5,
+    5.7
+   ],
+   "deaf": [
+    0.8,
+    0.7
+   ]
+  },
+  "all": {
+   "right": [
+    84.8,
+    1.8
+   ],
+   "deaf": [
+    16.4,
+    0.8
+   ]
+  }
+ },
+ "runs": [
+  {
+   "seed": 1001,
+   "seconds_to_raise": 58,
+   "seconds_to_teach": 124,
+   "scores": {
+    "right": {
+     "name": 99.0,
+     "confirm": 94.0,
+     "not so": 73.0,
+     "either": 70.0,
+     "identify": 84.0,
+     "not that": 68.0,
+     "in the row": 99.0,
+     "count": 91.0,
+     "every": 52.0,
+     "describe": 89.0,
+     "sensed": 84.0,
+     "told quality": 100.0,
+     "told event": 83.0,
+     "who": 86.0,
+     "who is there": 97.0,
+     "where is": 99.0,
+     "doing": 83.0,
+     "so": 77.0,
+     "happens": 67.0,
+     "it": 100.0,
+     "new thing": 100.0,
+     "new word": 56.99999999999999,
+     "told sides": 85.0,
+     "told place": 100.0,
+     "told doer": 98.0,
+     "told done to": 85.0
+    },
+    "deaf": {
+     "name": 99.0,
+     "confirm": 0.0,
+     "not so": 0.0,
+     "either": 0.0,
+     "identify": 35.0,
+     "not that": 23.0,
+     "in the row": 42.0,
+     "count": 2.0,
+     "every": 0.0,
+     "describe": 2.0,
+     "sensed": 0.0,
+     "told quality": 0.0,
+     "told event": 1.0,
+     "who": 59.0,
+     "who is there": 56.99999999999999,
+     "where is": 2.0,
+     "doing": 2.0,
+     "so": 28.000000000000004,
+     "happens": 66.0,
+     "it": 0.0,
+     "new thing": 1.0,
+     "new word": 36.0,
+     "told sides": 0.0,
+     "told place": 0.0,
+     "told doer": 1.0,
+     "told done to": 1.0
+    }
+   },
+   "examples": [
+    [
+     "name",
+     [
+      "boot"
+     ],
+     [
+      "what is it ?"
+     ],
+     "it is the boot .",
+     true
+    ],
+    [
+     "name",
+     [
+      "basket"
+     ],
+     [
+      "what is it ?"
+     ],
+     "it is the basket .",
+     true
+    ],
+    [
+     "name",
+     [
+      "robot"
+     ],
+     [
+      "what is it ?"
+     ],
+     "it is the robot .",
+     true
+    ],
+    [
+     "name",
+     [
+      "popcorn"
+     ],
+     [
+      "what is it ?"
+     ],
+     "it is the popcorn .",
+     true
+    ],
+    [
+     "confirm",
+     [
+      "mouse",
+      "ant",
+      "woman"
+     ],
+     [
+      "answer me this , is the mouse green ?"
+     ],
+     "no , the mouse is not green .",
+     true
+    ],
+    [
+     "confirm",
+     [
+      "cactus",
+      "soap",
+      "shoe"
+     ],
+     [
+      "is the cactus what you would call cold ?"
+     ],
+     "yes , the cactus is cold .",
+     true
+    ],
+    [
+     "confirm",
+     [
+      "bee",
+      "hat",
+      "pear"
+     ],
+     [
+      "i heard that the hat is wet , is that true ?"
+     ],
+     "no , the hat is not wet .",
+     true
+    ],
+    [
+     "confirm",
+     [
+      "sheep",
+      "toilet",
+      "tree"
+     ],
+     [
+      "is the sheep what you would call spotted ?"
+     ],
+     "yes , the sheep is spotted .",
+     true
+    ],
+    [
+     "not so",
+     [
+      "key",
+      "candle",
+      "bee"
+     ],
+     [
+      "is the bee really not spotted ?"
+     ],
+     "yes , the bee is not spotted .",
+     true
+    ],
+    [
+     "not so",
+     [
+      "glove",
+      "woman",
+      "ring"
+     ],
+     [
+      "is the glove really not little ?"
+     ],
+     "no , the glove is little .",
+     true
+    ],
+    [
+     "not so",
+     [
+      "chicken",
+      "crayon",
+      "penguin"
+     ],
+     [
+      "is the crayon really not rough ?"
+     ],
+     "no , the crayon is rough .",
+     true
+    ],
+    [
+     "not so",
+     [
+      "phone",
+      "glove",
+      "mouse"
+     ],
+     [
+      "i heard the glove is not tiny , is it true ?"
+     ],
+     "no , the glove is tiny .",
+     true
+    ],
+    [
+     "either",
+     [
+      "coin",
+      "chair"
+     ],
+     [
+      "i forgot if the chair is heavy or light ."
+     ],
+     "the chair is light .",
+     true
+    ],
+    [
+     "either",
+     [
+      "ear",
+      "toilet"
+     ],
+     [
+      "is the toilet loud or perhaps quiet ?"
+     ],
+     "the toilet is loud .",
+     true
+    ],
+    [
+     "either",
+     [
+      "teddy",
+      "computer"
+     ],
+     [
+      "is the computer small or perhaps big ?"
+     ],
+     "the computer is big .",
+     true
+    ],
+    [
+     "either",
+     [
+      "water",
+      "hand"
+     ],
+     [
+      "is the hand wet or perhaps dry ?"
+     ],
+     "the hand is dry .",
+     true
+    ],
+    [
+     "identify",
+     [
+      "guitar",
+      "piano",
+      "cloud"
+     ],
+     [
+      "where do you see something big ?"
+     ],
+     "it is the cloud .",
+     true
+    ],
+    [
+     "identify",
+     [
+      "milk",
+      "ring",
+      "spoon"
+     ],
+     [
+      "where do you see something pink ?"
+     ],
+     "it is the spoon .",
+     true
+    ],
+    [
+     "identify",
+     [
+      "octopus",
+      "mushroom",
+      "pants"
+     ],
+     [
+      "where do you see something hot ?"
+     ],
+     "it is the pants .",
+     true
+    ],
+    [
+     "identify",
+     [
+      "girl",
+      "frog",
+      "balloon"
+     ],
+     [
+      "where do you see something rough ?"
+     ],
+     "it is the girl .",
+     true
+    ],
+    [
+     "not that",
+     [
+      "computer",
+      "tractor",
+      "candle"
+     ],
+     [
+      "hand me the one which is not large ."
+     ],
+     "it is the hand .",
+     false
+    ],
+    [
+     "not that",
+     [
+      "egg",
+      "crown",
+      "shirt"
+     ],
+     [
+      "which one here is certainly not grey ?"
+     ],
+     "it is the shirt .",
+     true
+    ],
+    [
+     "not that",
+     [
+      "pillow",
+      "chair",
+      "scarf"
+     ],
+     [
+      "which one here is certainly not large ?"
+     ],
+     "it is the pillow .",
+     true
+    ],
+    [
+     "not that",
+     [
+      "rocket",
+      "strawberry",
+      "saw"
+     ],
+     [
+      "let me see the one that is not heavy ."
+     ],
+     "it is the strawberry .",
+     true
+    ],
+    [
+     "in the row",
+     [
+      "bread",
+      "carrot",
+      "milk"
+     ],
+     [
+      "what have we got as the third one ?"
+     ],
+     "it is the milk .",
+     true
+    ],
+    [
+     "in the row",
+     [
+      "girl",
+      "pizza",
+      "carrot"
+     ],
+     [
+      "what have we got as the second one ?"
+     ],
+     "it is the pizza .",
+     true
+    ],
+    [
+     "in the row",
+     [
+      "candy",
+      "axe",
+      "cat"
+     ],
+     [
+      "let me know what is second ."
+     ],
+     "it is the axe .",
+     true
+    ],
+    [
+     "in the row",
+     [
+      "boy",
+      "candle",
+      "fork"
+     ],
+     [
+      "let me know what is third ."
+     ],
+     "it is the fork .",
+     true
+    ],
+    [
+     "count",
+     [
+      "cherry",
+      "broom",
+      "umbrella"
+     ],
+     [
+      "out of these , how many would be soft ?"
+     ],
+     "three of them are soft .",
+     true
+    ],
+    [
+     "count",
+     [
+      "rabbit",
+      "helicopter",
+      "octopus"
+     ],
+     [
+      "in all , how many are wet ?"
+     ],
+     "three of them are wet .",
+     true
+    ],
+    [
+     "count",
+     [
+      "candle",
+      "soup",
+      "computer"
+     ],
+     [
+      "out of these , how many would be large ?"
+     ],
+     "two of them are large .",
+     true
+    ],
+    [
+     "count",
+     [
+      "guitar",
+      "lion",
+      "robot"
+     ],
+     [
+      "let me know how many of them are quiet ."
+     ],
+     "one of them is quiet .",
+     true
+    ],
+    [
+     "every",
+     [
+      "cake",
+      "doll",
+      "ice"
+     ],
+     [
+      "tell me , are they grey , all of them ?"
+     ],
+     "yes , all of them are grey .",
+     true
+    ],
+    [
+     "every",
+     [
+      "cactus",
+      "feather",
+      "tractor"
+     ],
+     [
+      "is it so that all of them are large ?"
+     ],
+     "yes , all of them are large .",
+     true
+    ],
+    [
+     "every",
+     [
+      "bowl",
+      "fish",
+      "turtle"
+     ],
+     [
+      "is there nothing here that is not salty ?"
+     ],
+     "it is the fish .",
+     false
+    ],
+    [
+     "every",
+     [
+      "goat",
+      "tent",
+      "moon"
+     ],
+     [
+      "is it so that all of them are broken ?"
+     ],
+     "yes , all of them are broken .",
+     true
+    ],
+    [
+     "describe",
+     [
+      "door",
+      "bus",
+      "mountain"
+     ],
+     [
+      "tell me something about the door ."
+     ],
+     "the door is cold and smooth .",
+     true
+    ],
+    [
+     "describe",
+     [
+      "cherry",
+      "box",
+      "elephant"
+     ],
+     [
+      "tell me something about the box ."
+     ],
+     "the box is purple and dry .",
+     true
+    ],
+    [
+     "describe",
+     [
+      "trumpet",
+      "cherry",
+      "sheep"
+     ],
+     [
+      "tell me something about the trumpet ."
+     ],
+     "the trumpet is loud and hard .",
+     true
+    ],
+    [
+     "describe",
+     [
+      "bowl",
+      "watermelon",
+      "balloon"
+     ],
+     [
+      "tell me something about the bowl ."
+     ],
+     "the orange is orange and hard .",
+     false
+    ],
+    [
+     "sensed",
+     [
+      "carrot",
+      "orange"
+     ],
+     [
+      "let me know how the carrot sounds ."
+     ],
+     "the carrot sounds crunchy .",
+     true
+    ],
+    [
+     "sensed",
+     [
+      "shirt",
+      "egg"
+     ],
+     [
+      "when you try it , how does the shirt sound ?"
+     ],
+     "the shirt sounds loud .",
+     true
+    ],
+    [
+     "sensed",
+     [
+      "drum",
+      "kangaroo"
+     ],
+     [
+      "what would the drum feel like ?"
+     ],
+     "the drum feels smooth and hard .",
+     true
+    ],
+    [
+     "sensed",
+     [
+      "mouth",
+      "tent"
+     ],
+     [
+      "when you try it , how does the mouth look ?"
+     ],
+     "the mouth looks green .",
+     true
+    ],
+    [
+     "told quality",
+     [
+      "axe",
+      "cherry"
+     ],
+     [
+      "the axe is rough now .",
+      "let me know if the axe is smooth ."
+     ],
+     "no , the axe is not smooth .",
+     true
+    ],
+    [
+     "told quality",
+     [
+      "cat",
+      "star"
+     ],
+     [
+      "the star is heavy now .",
+      "i heard that the star is light , is that true ?"
+     ],
+     "no , the star is not light .",
+     true
+    ],
+    [
+     "told quality",
+     [
+      "boat",
+      "spoon"
+     ],
+     [
+      "the spoon is dry now .",
+      "answer me this , is the spoon wet ?"
+     ],
+     "no , the spoon is not wet .",
+     true
+    ],
+    [
+     "told quality",
+     [
+      "snow",
+      "door"
+     ],
+     [
+      "the door is hard now .",
+      "is the door what you would call soft ?"
+     ],
+     "no , the door is not soft .",
+     true
+    ],
+    [
+     "told event",
+     [
+      "present",
+      "turtle"
+     ],
+     [
+      "the present is hit by the turtle .",
+      "which one ended up hit ?"
+     ],
+     "it is the turtle .",
+     false
+    ],
+    [
+     "told event",
+     [
+      "lion",
+      "bee"
+     ],
+     [
+      "the lion licks the bee .",
+      "so which one did the licking here ?"
+     ],
+     "it is the lion .",
+     true
+    ],
+    [
+     "told event",
+     [
+      "dress",
+      "star"
+     ],
+     [
+      "the dress is eaten by the star .",
+      "which one do you see eating the dress ?"
+     ],
+     "it is the star .",
+     true
+    ],
+    [
+     "told event",
+     [
+      "glasses",
+      "bath"
+     ],
+     [
+      "the glasses hits the bath .",
+      "let me know who is hitting the bath ."
+     ],
+     "it is the glasses .",
+     true
+    ],
+    [
+     "who",
+     [
+      "computer",
+      "kick",
+      "",
+      "key"
+     ],
+     [
+      "which one ended up kicked ?"
+     ],
+     "it is the computer .",
+     false
+    ],
+    [
+     "who",
+     [
+      "horse",
+      "lift",
+      "",
+      "ring"
+     ],
+     [
+      "which one do you see lifting the ring ?"
+     ],
+     "it is the horse .",
+     true
+    ],
+    [
+     "who",
+     [
+      "candy",
+      "heat",
+      "",
+      "rabbit"
+     ],
+     [
+      "who would you say heated the rabbit ?"
+     ],
+     "it is the candy .",
+     true
+    ],
+    [
+     "who",
+     [
+      "ice",
+      "wash",
+      "",
+      "lamp"
+     ],
+     [
+      "which thing is it that the ice is washing ?"
+     ],
+     "it is the lamp .",
+     true
+    ],
+    [
+     "who is there",
+     [
+      "bear",
+      "",
+      "under",
+      "chili"
+     ],
+     [
+      "what have we got under the chili ?"
+     ],
+     "it is the bear .",
+     true
+    ],
+    [
+     "who is there",
+     [
+      "grapes",
+      "",
+      "far from",
+      "bath"
+     ],
+     [
+      "do you see which one is far from the bath ?"
+     ],
+     "it is the grapes .",
+     true
+    ],
+    [
+     "who is there",
+     [
+      "spider",
+      "",
+      "over",
+      "grapes"
+     ],
+     [
+      "what would i find over the grapes ?"
+     ],
+     "it is the spider .",
+     true
+    ],
+    [
+     "who is there",
+     [
+      "nose",
+      "",
+      "next to",
+      "umbrella"
+     ],
+     [
+      "what would i find next to the umbrella ?"
+     ],
+     "it is the nose .",
+     true
+    ],
+    [
+     "where is",
+     [
+      "chair",
+      "",
+      "behind",
+      "doll"
+     ],
+     [
+      "let me know where the chair is ."
+     ],
+     "the chair is behind the doll .",
+     true
+    ],
+    [
+     "where is",
+     [
+      "man",
+      "",
+      "on",
+      "kite"
+     ],
+     [
+      "have you seen the man , where is it ?"
+     ],
+     "the man is on the kite .",
+     true
+    ],
+    [
+     "where is",
+     [
+      "axe",
+      "",
+      "on",
+      "pepper"
+     ],
+     [
+      "show me where the axe is ."
+     ],
+     "the axe is on the pepper .",
+     true
+    ],
+    [
+     "where is",
+     [
+      "potato",
+      "",
+      "to the right of",
+      "kangaroo"
+     ],
+     [
+      "show me where the potato is ."
+     ],
+     "the potato is to the right of the kangaroo .",
+     true
+    ],
+    [
+     "doing",
+     [
+      "snowman",
+      "run",
+      "out of",
+      "fish"
+     ],
+     [
+      "let me know what the snowman is doing ."
+     ],
+     "the snowman is running out of the fish .",
+     true
+    ],
+    [
+     "doing",
+     [
+      "boat",
+      "walk",
+      "to",
+      "tooth"
+     ],
+     [
+      "let me know what the boat is doing ."
+     ],
+     "the boat is walking to the tooth .",
+     true
+    ],
+    [
+     "doing",
+     [
+      "pants",
+      "run",
+      "past",
+      "drum"
+     ],
+     [
+      "let me know what the pants is doing ."
+     ],
+     "the pants is running past the drum .",
+     true
+    ],
+    [
+     "doing",
+     [
+      "snake",
+      "shake",
+      "",
+      "boy"
+     ],
+     [
+      "do you see the snake , what is it doing ?"
+     ],
+     "the snake is shaking .",
+     true
+    ],
+    [
+     "so",
+     [
+      "chair",
+      "heat",
+      "",
+      "shoe"
+     ],
+     [
+      "do you see the shoe being heated by the chair ?"
+     ],
+     "yes , the chair is heating the shoe .",
+     true
+    ],
+    [
+     "so",
+     [
+      "bucket",
+      "catch",
+      "",
+      "mushroom"
+     ],
+     [
+      "do you see the mushroom being caught by the bucket ?"
+     ],
+     "yes , the bucket is catching the mushroom .",
+     true
+    ],
+    [
+     "so",
+     [
+      "pepper",
+      "",
+      "on",
+      "tree"
+     ],
+     [
+      "let me know if the pepper is on the tree ."
+     ],
+     "yes , the pepper is on the tree .",
+     true
+    ],
+    [
+     "so",
+     [
+      "pencil",
+      "squash",
+      "",
+      "elephant"
+     ],
+     [
+      "is it the pencil that is squashing the elephant ?"
+     ],
+     "yes , the pencil is squashing the elephant .",
+     true
+    ],
+    [
+     "happens",
+     [
+      "toothbrush",
+      "run",
+      "past",
+      "girl"
+     ],
+     [
+      "let me know what you see ."
+     ],
+     "the toothbrush is running past the girl .",
+     true
+    ],
+    [
+     "happens",
+     [
+      "paper",
+      "heat",
+      "",
+      "watch"
+     ],
+     [
+      "what is there to see ?"
+     ],
+     "it is the watch .",
+     false
+    ],
+    [
+     "happens",
+     [
+      "rocket",
+      "hug",
+      "",
+      "snowman"
+     ],
+     [
+      "let me know what you see ."
+     ],
+     "the rocket is hugging the snowman .",
+     true
+    ],
+    [
+     "happens",
+     [
+      "banana",
+      "roll",
+      "under",
+      "wood"
+     ],
+     [
+      "let me know what you see ."
+     ],
+     "the banana is rolling under the wood .",
+     true
+    ],
+    [
+     "it",
+     [
+      "doll",
+      "shirt"
+     ],
+     [
+      "over here is the doll .",
+      "it is loud , right ?"
+     ],
+     "yes , the doll is loud .",
+     true
+    ],
+    [
+     "it",
+     [
+      "watermelon",
+      "pepper"
+     ],
+     [
+      "somebody gave me the watermelon .",
+      "and is it soft ?"
+     ],
+     "yes , the watermelon is soft .",
+     true
+    ],
+    [
+     "it",
+     [
+      "rice",
+      "chair"
+     ],
+     [
+      "my friend has the chair .",
+      "can you tell if it is light ?"
+     ],
+     "no , the chair is not light .",
+     true
+    ],
+    [
+     "it",
+     [
+      "drum",
+      "popcorn"
+     ],
+     [
+      "somebody gave me the popcorn .",
+      "and is it big ?"
+     ],
+     "no , the popcorn is not big .",
+     true
+    ],
+    [
+     "new thing",
+     [
+      "bus"
+     ],
+     [
+      "listen , any zib is smooth and also soft .",
+      "would a zib be smooth ?"
+     ],
+     "yes , the zib is smooth .",
+     true
+    ],
+    [
+     "new thing",
+     [
+      "kite"
+     ],
+     [
+      "listen , any kiv is hard and also wet .",
+      "would a kiv be hard ?"
+     ],
+     "yes , the kiv is hard .",
+     true
+    ],
+    [
+     "new thing",
+     [
+      "axe"
+     ],
+     [
+      "my own modi is hot and hard , you know .",
+      "is it true that the modi is hot ?"
+     ],
+     "yes , the modi is hot .",
+     true
+    ],
+    [
+     "new thing",
+     [
+      "piano"
+     ],
+     [
+      "listen , any blicket is hard and also smooth .",
+      "would a blicket be hard ?"
+     ],
+     "yes , the blicket is hard .",
+     true
+    ],
+    [
+     "new word",
+     [
+      "crown",
+      "eye"
+     ],
+     [
+      "remember , kiv stands for pink .",
+      "do you see something kiv ?"
+     ],
+     "what does kiv mean ?",
+     false
+    ],
+    [
+     "new word",
+     [
+      "rabbit",
+      "mountain"
+     ],
+     [
+      "people here say fep when they mean brown .",
+      "so which one is fep ?"
+     ],
+     "it is the rabbit .",
+     true
+    ],
+    [
+     "new word",
+     [
+      "shell",
+      "girl"
+     ],
+     [
+      "i call tiny things kiv .",
+      "which of these would be kiv ?"
+     ],
+     "it is the girl .",
+     true
+    ],
+    [
+     "new word",
+     [
+      "ball",
+      "lion"
+     ],
+     [
+      "people here say kiv when they mean small .",
+      "so which one is kiv ?"
+     ],
+     "it is the lion .",
+     true
+    ],
+    [
+     "told sides",
+     [
+      "nose",
+      "paper"
+     ],
+     [
+      "the paper goes on the left .",
+      "the nose goes on the right .",
+      "which goes on the right ?"
+     ],
+     "it is the nose .",
+     true
+    ],
+    [
+     "told sides",
+     [
+      "ice",
+      "fork"
+     ],
+     [
+      "the fork goes on the left .",
+      "the ice goes on the right .",
+      "which goes on the left ?"
+     ],
+     "it is the ice .",
+     false
+    ],
+    [
+     "told sides",
+     [
+      "man",
+      "umbrella"
+     ],
+     [
+      "to the left we have the umbrella and to the right we have the man .",
+      "what do we have to the left ?"
+     ],
+     "it is the umbrella .",
+     true
+    ],
+    [
+     "told sides",
+     [
+      "pan",
+      "tiger"
+     ],
+     [
+      "left of us is the tiger , right of us is the pan .",
+      "what is left of us ?"
+     ],
+     "it is the tiger .",
+     true
+    ],
+    [
+     "told place",
+     [
+      "mouse",
+      "chicken"
+     ],
+     [
+      "there is the chicken next to the mouse .",
+      "let me know what is next to the mouse ."
+     ],
+     "it is the chicken .",
+     true
+    ],
+    [
+     "told place",
+     [
+      "kangaroo",
+      "nose"
+     ],
+     [
+      "we keep the nose on the kangaroo .",
+      "what do we keep on the kangaroo ?"
+     ],
+     "it is the nose .",
+     true
+    ],
+    [
+     "told place",
+     [
+      "clock",
+      "scarf"
+     ],
+     [
+      "there is the scarf below the clock .",
+      "let me know what is below the clock ."
+     ],
+     "it is the scarf .",
+     true
+    ],
+    [
+     "told place",
+     [
+      "elephant",
+      "monkey"
+     ],
+     [
+      "there is the elephant behind the monkey .",
+      "let me know what is behind the monkey ."
+     ],
+     "it is the elephant .",
+     true
+    ],
+    [
+     "told doer",
+     [
+      "snail",
+      "penguin"
+     ],
+     [
+      "the penguin has been cooled by the snail .",
+      "who has done the cooling ?"
+     ],
+     "it is the snail .",
+     true
+    ],
+    [
+     "told doer",
+     [
+      "coffee",
+      "glove"
+     ],
+     [
+      "see how the coffee greets the glove .",
+      "which one greets the other ?"
+     ],
+     "it is the coffee .",
+     true
+    ],
+    [
+     "told doer",
+     [
+      "bag",
+      "pig"
+     ],
+     [
+      "yesterday the bag gorped the pig .",
+      "which one did it ?"
+     ],
+     "it is the bag .",
+     true
+    ],
+    [
+     "told doer",
+     [
+      "crown",
+      "leaf"
+     ],
+     [
+      "the crown just blicked the leaf .",
+      "who was the one blicking ?"
+     ],
+     "it is the crown .",
+     true
+    ],
+    [
+     "told done to",
+     [
+      "snow",
+      "flower"
+     ],
+     [
+      "yesterday the flower heated the snow .",
+      "which one got heated ?"
+     ],
+     "it is the snow .",
+     true
+    ],
+    [
+     "told done to",
+     [
+      "balloon",
+      "boat"
+     ],
+     [
+      "the boat has been gorped by the balloon .",
+      "which one has been gorped ?"
+     ],
+     "it is the boat .",
+     true
+    ],
+    [
+     "told done to",
+     [
+      "carrot",
+      "rice"
+     ],
+     [
+      "poor the carrot , it was beaten by the rice .",
+      "who was the one beaten ?"
+     ],
+     "it is the rice .",
+     false
+    ],
+    [
+     "told done to",
+     [
+      "watch",
+      "guitar"
+     ],
+     [
+      "see how the guitar fools the watch .",
+      "whom does it fool ?"
+     ],
+     "it is the watch .",
+     true
+    ]
+   ]
+  },
+  {
+   "seed": 1002,
+   "seconds_to_raise": 71,
+   "seconds_to_teach": 115,
+   "scores": {
+    "right": {
+     "name": 100.0,
+     "confirm": 93.0,
+     "not so": 63.0,
+     "either": 78.0,
+     "identify": 96.0,
+     "not that": 76.0,
+     "in the row": 100.0,
+     "count": 93.0,
+     "every": 57.99999999999999,
+     "describe": 98.0,
+     "sensed": 87.0,
+     "told quality": 95.0,
+     "told event": 87.0,
+     "who": 91.0,
+     "who is there": 97.0,
+     "where is": 79.0,
+     "doing": 92.0,
+     "so": 86.0,
+     "happens": 42.0,
+     "it": 98.0,
+     "new thing": 100.0,
+     "new word": 49.0,
+     "told sides": 100.0,
+     "told place": 100.0,
+     "told doer": 100.0,
+     "told done to": 80.0
+    },
+    "deaf": {
+     "name": 100.0,
+     "confirm": 0.0,
+     "not so": 0.0,
+     "either": 1.0,
+     "identify": 39.0,
+     "not that": 39.0,
+     "in the row": 39.0,
+     "count": 3.0,
+     "every": 0.0,
+     "describe": 1.0,
+     "sensed": 2.0,
+     "told quality": 0.0,
+     "told event": 1.0,
+     "who": 46.0,
+     "who is there": 60.0,
+     "where is": 3.0,
+     "doing": 0.0,
+     "so": 26.0,
+     "happens": 38.0,
+     "it": 0.0,
+     "new thing": 0.0,
+     "new word": 26.0,
+     "told sides": 0.0,
+     "told place": 0.0,
+     "told doer": 2.0,
+     "told done to": 0.0
+    }
+   },
+   "examples": [
+    [
+     "name",
+     [
+      "puzzle"
+     ],
+     [
+      "what is it ?"
+     ],
+     "it is the puzzle .",
+     true
+    ],
+    [
+     "name",
+     [
+      "milk"
+     ],
+     [
+      "what is it ?"
+     ],
+     "it is the milk .",
+     true
+    ],
+    [
+     "name",
+     [
+      "lamp"
+     ],
+     [
+      "what is it ?"
+     ],
+     "it is the lamp .",
+     true
+    ],
+    [
+     "name",
+     [
+      "shell"
+     ],
+     [
+      "what is it ?"
+     ],
+     "it is the shell .",
+     true
+    ],
+    [
+     "confirm",
+     [
+      "watermelon",
+      "train",
+      "cow"
+     ],
+     [
+      "answer me this , is the train huge ?"
+     ],
+     "no , the train is not huge .",
+     true
+    ],
+    [
+     "confirm",
+     [
+      "basket",
+      "glove",
+      "owl"
+     ],
+     [
+      "do you happen to know if the owl is light ?"
+     ],
+     "yes , the owl is light .",
+     true
+    ],
+    [
+     "confirm",
+     [
+      "bowl",
+      "ball",
+      "water"
+     ],
+     [
+      "is the bowl what you would call dirty ?"
+     ],
+     "no , the bowl is not dirty .",
+     false
+    ],
+    [
+     "confirm",
+     [
+      "nose",
+      "piano",
+      "leaf"
+     ],
+     [
+      "let me know if the leaf is quiet ."
+     ],
+     "yes , the leaf is quiet .",
+     true
+    ],
+    [
+     "not so",
+     [
+      "lion",
+      "nose",
+      "monkey"
+     ],
+     [
+      "is the nose really not salty ?"
+     ],
+     "yes , the nose is not salty .",
+     true
+    ],
+    [
+     "not so",
+     [
+      "saw",
+      "pizza",
+      "coin"
+     ],
+     [
+      "it seems that the saw is not soft , yes or no ?"
+     ],
+     "yes , the saw is not soft .",
+     true
+    ],
+    [
+     "not so",
+     [
+      "whale",
+      "house",
+      "tomato"
+     ],
+     [
+      "you do not find the house cold , do you ?"
+     ],
+     "yes , the house is cold .",
+     false
+    ],
+    [
+     "not so",
+     [
+      "pepper",
+      "nose",
+      "eye"
+     ],
+     [
+      "is the nose really not big ?"
+     ],
+     "no , the nose is big .",
+     true
+    ],
+    [
+     "either",
+     [
+      "woman",
+      "chair"
+     ],
+     [
+      "is the chair light or perhaps heavy ?"
+     ],
+     "the chair is light .",
+     true
+    ],
+    [
+     "either",
+     [
+      "flower",
+      "mouth"
+     ],
+     [
+      "i forgot if the flower is heavy or light ."
+     ],
+     "the flower is heavy .",
+     true
+    ],
+    [
+     "either",
+     [
+      "tomato",
+      "butterfly"
+     ],
+     [
+      "of soft and hard , which one is the tomato ?"
+     ],
+     "it is the tomato .",
+     false
+    ],
+    [
+     "either",
+     [
+      "cow",
+      "glasses"
+     ],
+     [
+      "i forgot if the cow is smooth or rough ."
+     ],
+     "the cow is rough .",
+     true
+    ],
+    [
+     "identify",
+     [
+      "foot",
+      "hand",
+      "teddy"
+     ],
+     [
+      "which of these would be sweet ?"
+     ],
+     "it is the foot .",
+     true
+    ],
+    [
+     "identify",
+     [
+      "tractor",
+      "star",
+      "chair"
+     ],
+     [
+      "which one do i take if i like light things ?"
+     ],
+     "it is the tractor .",
+     true
+    ],
+    [
+     "identify",
+     [
+      "sandwich",
+      "foot",
+      "teddy"
+     ],
+     [
+      "where do you see something quiet ?"
+     ],
+     "it is the teddy .",
+     true
+    ],
+    [
+     "identify",
+     [
+      "hand",
+      "glove",
+      "bath"
+     ],
+     [
+      "which of these would be sour ?"
+     ],
+     "it is the hand .",
+     true
+    ],
+    [
+     "not that",
+     [
+      "boot",
+      "drum",
+      "glove"
+     ],
+     [
+      "let me see the one that is not large ."
+     ],
+     "it is the glove .",
+     true
+    ],
+    [
+     "not that",
+     [
+      "potato",
+      "octopus",
+      "dog"
+     ],
+     [
+      "i am after something that is not wet ."
+     ],
+     "it is the potato .",
+     true
+    ],
+    [
+     "not that",
+     [
+      "magnet",
+      "paper",
+      "airplane"
+     ],
+     [
+      "hand me the one which is not blue ."
+     ],
+     "it is the hand .",
+     false
+    ],
+    [
+     "not that",
+     [
+      "crayon",
+      "paper",
+      "toilet"
+     ],
+     [
+      "let me see the one that is not heavy ."
+     ],
+     "it is the crayon .",
+     true
+    ],
+    [
+     "in the row",
+     [
+      "ring",
+      "boy",
+      "rock"
+     ],
+     [
+      "what have we got as the third one ?"
+     ],
+     "it is the rock .",
+     true
+    ],
+    [
+     "in the row",
+     [
+      "radio",
+      "baby",
+      "sheep"
+     ],
+     [
+      "what have we got as the third one ?"
+     ],
+     "it is the sheep .",
+     true
+    ],
+    [
+     "in the row",
+     [
+      "bucket",
+      "lock",
+      "milk"
+     ],
+     [
+      "let me know what is last ."
+     ],
+     "it is the milk .",
+     true
+    ],
+    [
+     "in the row",
+     [
+      "sheep",
+      "lamp",
+      "baby"
+     ],
+     [
+      "let me know what is third ."
+     ],
+     "it is the baby .",
+     true
+    ],
+    [
+     "count",
+     [
+      "mouth",
+      "chicken",
+      "soup"
+     ],
+     [
+      "out of these , how many would be purple ?"
+     ],
+     "one of them is purple .",
+     true
+    ],
+    [
+     "count",
+     [
+      "couch",
+      "shirt",
+      "lemon"
+     ],
+     [
+      "let me know how many of them are sharp ."
+     ],
+     "one of them is sharp .",
+     true
+    ],
+    [
+     "count",
+     [
+      "cheese",
+      "sock",
+      "honey"
+     ],
+     [
+      "let me know how many of them are dry ."
+     ],
+     "two of them are dry .",
+     true
+    ],
+    [
+     "count",
+     [
+      "snowman",
+      "drum",
+      "snake"
+     ],
+     [
+      "out of these , how many would be hot ?"
+     ],
+     "three of them are hot .",
+     true
+    ],
+    [
+     "every",
+     [
+      "boot",
+      "cheese",
+      "scarf"
+     ],
+     [
+      "is it so that all of them are light ?"
+     ],
+     "yes , all of them are light .",
+     true
+    ],
+    [
+     "every",
+     [
+      "train",
+      "ice",
+      "computer"
+     ],
+     [
+      "tell me , are they crunchy , all of them ?"
+     ],
+     "no , the train is not crunchy .",
+     true
+    ],
+    [
+     "every",
+     [
+      "fish",
+      "duck",
+      "hand"
+     ],
+     [
+      "is it so that all of them are green ?"
+     ],
+     "no , the duck is not green .",
+     true
+    ],
+    [
+     "every",
+     [
+      "rabbit",
+      "corn",
+      "dog"
+     ],
+     [
+      "do you find every one of these dirty ?"
+     ],
+     "no , the dog is not dirty .",
+     true
+    ],
+    [
+     "describe",
+     [
+      "pepper",
+      "girl",
+      "bus"
+     ],
+     [
+      "tell me something about the pepper ."
+     ],
+     "the pepper is crunchy and spicy .",
+     true
+    ],
+    [
+     "describe",
+     [
+      "bath",
+      "pig",
+      "mushroom"
+     ],
+     [
+      "tell me something about the pig ."
+     ],
+     "the pig is heavy and loud .",
+     true
+    ],
+    [
+     "describe",
+     [
+      "magnet",
+      "coconut",
+      "motorcycle"
+     ],
+     [
+      "tell me something about the magnet ."
+     ],
+     "the magnet is big and cold .",
+     true
+    ],
+    [
+     "describe",
+     [
+      "robot",
+      "bowl",
+      "giraffe"
+     ],
+     [
+      "tell me something about the robot ."
+     ],
+     "the robot is yellow and heavy .",
+     true
+    ],
+    [
+     "sensed",
+     [
+      "drum",
+      "snow"
+     ],
+     [
+      "how do you think the drum looks ?"
+     ],
+     "the drum looks striped .",
+     true
+    ],
+    [
+     "sensed",
+     [
+      "motorcycle",
+      "water"
+     ],
+     [
+      "let me know how the motorcycle sounds ."
+     ],
+     "the motorcycle sounds loud .",
+     true
+    ],
+    [
+     "sensed",
+     [
+      "lamp",
+      "soap"
+     ],
+     [
+      "how do you think the lamp looks ?"
+     ],
+     "the lamp looks grey .",
+     true
+    ],
+    [
+     "sensed",
+     [
+      "lemon",
+      "broom"
+     ],
+     [
+      "what would the lemon taste like ?"
+     ],
+     "the lemon tastes sour .",
+     true
+    ],
+    [
+     "told quality",
+     [
+      "bus",
+      "crayon"
+     ],
+     [
+      "the crayon is hard now .",
+      "let me know if the crayon is hard ."
+     ],
+     "yes , the crayon is hard .",
+     true
+    ],
+    [
+     "told quality",
+     [
+      "moon",
+      "rock"
+     ],
+     [
+      "the moon is light now .",
+      "let me know if the moon is heavy ."
+     ],
+     "no , the moon is not heavy .",
+     true
+    ],
+    [
+     "told quality",
+     [
+      "corn",
+      "robot"
+     ],
+     [
+      "the robot is quiet now .",
+      "i heard that the robot is quiet , is that true ?"
+     ],
+     "yes , the robot is quiet .",
+     true
+    ],
+    [
+     "told quality",
+     [
+      "cactus",
+      "pillow"
+     ],
+     [
+      "the pillow is hot now .",
+      "is the pillow what you would call cold ?"
+     ],
+     "no , the pillow is not cold .",
+     true
+    ],
+    [
+     "told event",
+     [
+      "bath",
+      "sunflower"
+     ],
+     [
+      "the bath is painted by the sunflower .",
+      "which one ended up painted ?"
+     ],
+     "it is the sunflower .",
+     false
+    ],
+    [
+     "told event",
+     [
+      "trumpet",
+      "woman"
+     ],
+     [
+      "the woman squashes the trumpet .",
+      "who would you say squashed the trumpet ?"
+     ],
+     "it is the woman .",
+     true
+    ],
+    [
+     "told event",
+     [
+      "pizza",
+      "airplane"
+     ],
+     [
+      "the pizza is touched by the airplane .",
+      "which thing is it that the airplane is touching ?"
+     ],
+     "it is the pizza .",
+     true
+    ],
+    [
+     "told event",
+     [
+      "frog",
+      "saw"
+     ],
+     [
+      "the frog lifts the saw .",
+      "which one ended up lifted ?"
+     ],
+     "it is the frog .",
+     false
+    ],
+    [
+     "who",
+     [
+      "baby",
+      "touch",
+      "",
+      "fish"
+     ],
+     [
+      "who would you say touched the fish ?"
+     ],
+     "it is the baby .",
+     true
+    ],
+    [
+     "who",
+     [
+      "hat",
+      "heat",
+      "",
+      "bread"
+     ],
+     [
+      "which thing is it that the hat is heating ?"
+     ],
+     "it is the bread .",
+     true
+    ],
+    [
+     "who",
+     [
+      "strawberry",
+      "wash",
+      "",
+      "pillow"
+     ],
+     [
+      "which one has the strawberry washed ?"
+     ],
+     "it is the pillow .",
+     true
+    ],
+    [
+     "who",
+     [
+      "turtle",
+      "pull",
+      "",
+      "ice"
+     ],
+     [
+      "who would you say pulled the ice ?"
+     ],
+     "it is the turtle .",
+     true
+    ],
+    [
+     "who is there",
+     [
+      "box",
+      "",
+      "inside",
+      "couch"
+     ],
+     [
+      "do you see which one is inside the couch ?"
+     ],
+     "it is the present .",
+     false
+    ],
+    [
+     "who is there",
+     [
+      "orange",
+      "",
+      "behind",
+      "mint"
+     ],
+     [
+      "let me know what is behind the mint ."
+     ],
+     "it is the lemon .",
+     false
+    ],
+    [
+     "who is there",
+     [
+      "watch",
+      "",
+      "to the right of",
+      "bus"
+     ],
+     [
+      "let me know what is to the right of the bus ."
+     ],
+     "it is the watch .",
+     true
+    ],
+    [
+     "who is there",
+     [
+      "umbrella",
+      "",
+      "below",
+      "knife"
+     ],
+     [
+      "what have we got below the knife ?"
+     ],
+     "it is the umbrella .",
+     true
+    ],
+    [
+     "where is",
+     [
+      "peach",
+      "",
+      "over",
+      "coconut"
+     ],
+     [
+      "let me know where the peach is ."
+     ],
+     "the peach is above the coconut .",
+     true
+    ],
+    [
+     "where is",
+     [
+      "flower",
+      "",
+      "inside",
+      "spoon"
+     ],
+     [
+      "show me where the flower is ."
+     ],
+     "the flower is inside the spoon .",
+     true
+    ],
+    [
+     "where is",
+     [
+      "door",
+      "",
+      "below",
+      "octopus"
+     ],
+     [
+      "let me know where the door is ."
+     ],
+     "the phone is below the octopus .",
+     false
+    ],
+    [
+     "where is",
+     [
+      "airplane",
+      "",
+      "inside",
+      "penguin"
+     ],
+     [
+      "have you seen the airplane , where is it ?"
+     ],
+     "the airplane is inside the penguin .",
+     true
+    ],
+    [
+     "doing",
+     [
+      "mint",
+      "follow",
+      "",
+      "shoe"
+     ],
+     [
+      "do you see the mint , what is it doing ?"
+     ],
+     "the mint is following the shoe .",
+     true
+    ],
+    [
+     "doing",
+     [
+      "owl",
+      "run",
+      "around",
+      "cake"
+     ],
+     [
+      "what would you say the owl is doing ?"
+     ],
+     "the owl is running around the cake .",
+     true
+    ],
+    [
+     "doing",
+     [
+      "truck",
+      "touch",
+      "",
+      "rocket"
+     ],
+     [
+      "do you see the truck , what is it doing ?"
+     ],
+     "the truck is touching the rocket .",
+     true
+    ],
+    [
+     "doing",
+     [
+      "coconut",
+      "slide",
+      "around",
+      "mountain"
+     ],
+     [
+      "what would you say the coconut is doing ?"
+     ],
+     "the coconut is sliding around the mountain .",
+     true
+    ],
+    [
+     "so",
+     [
+      "bucket",
+      "chase",
+      "",
+      "owl"
+     ],
+     [
+      "i heard that the owl is chasing the bucket , is that true ?"
+     ],
+     "yes , the owl is chasing the bucket .",
+     false
+    ],
+    [
+     "so",
+     [
+      "paper",
+      "",
+      "in",
+      "sponge"
+     ],
+     [
+      "let me know if the paper is over the sponge ."
+     ],
+     "no , the paper is inside the sponge .",
+     true
+    ],
+    [
+     "so",
+     [
+      "bowl",
+      "",
+      "in front of",
+      "cactus"
+     ],
+     [
+      "let me know if the bowl is far from the cactus ."
+     ],
+     "no , the bowl is in front of the cactus .",
+     true
+    ],
+    [
+     "so",
+     [
+      "mountain",
+      "",
+      "in front of",
+      "flower"
+     ],
+     [
+      "let me know if the mountain is in front of the flower ."
+     ],
+     "yes , the mountain is in front of the flower .",
+     true
+    ],
+    [
+     "happens",
+     [
+      "pepper",
+      "push",
+      "",
+      "bath"
+     ],
+     [
+      "let me know what you see ."
+     ],
+     "the pepper is pushing the bath .",
+     true
+    ],
+    [
+     "happens",
+     [
+      "peach",
+      "spin",
+      "",
+      "crab"
+     ],
+     [
+      "so what is it that happens here ?"
+     ],
+     "the crab is white and broken .",
+     false
+    ],
+    [
+     "happens",
+     [
+      "couch",
+      "hit",
+      "",
+      "honey"
+     ],
+     [
+      "can you describe what is going on ?"
+     ],
+     "the couch is hitting the honey .",
+     true
+    ],
+    [
+     "happens",
+     [
+      "ant",
+      "cry",
+      "",
+      "pants"
+     ],
+     [
+      "what is there to see ?"
+     ],
+     "it is the ant .",
+     false
+    ],
+    [
+     "it",
+     [
+      "ball",
+      "mushroom"
+     ],
+     [
+      "let us talk about the ball .",
+      "do you find it small ?"
+     ],
+     "yes , the ball is small .",
+     true
+    ],
+    [
+     "it",
+     [
+      "boy",
+      "octopus"
+     ],
+     [
+      "over here is the octopus .",
+      "it is hot , right ?"
+     ],
+     "yes , the octopus is hot .",
+     true
+    ],
+    [
+     "it",
+     [
+      "spoon",
+      "star"
+     ],
+     [
+      "let us talk about the spoon .",
+      "do you find it loud ?"
+     ],
+     "no , the spoon is not loud .",
+     true
+    ],
+    [
+     "it",
+     [
+      "puzzle",
+      "chair"
+     ],
+     [
+      "somebody gave me the chair .",
+      "and is it hard ?"
+     ],
+     "yes , the chair is hard .",
+     true
+    ],
+    [
+     "new thing",
+     [
+      "shell"
+     ],
+     [
+      "listen , any spro is light and also soft .",
+      "would a spro be light ?"
+     ],
+     "yes , the spro is light .",
+     true
+    ],
+    [
+     "new thing",
+     [
+      "boot"
+     ],
+     [
+      "listen , any toma is hard and also smooth .",
+      "would a toma be hard ?"
+     ],
+     "yes , the toma is hard .",
+     true
+    ],
+    [
+     "new thing",
+     [
+      "shell"
+     ],
+     [
+      "yesterday i found a fep , big and rough .",
+      "was the fep big ?"
+     ],
+     "yes , the fep is big .",
+     true
+    ],
+    [
+     "new thing",
+     [
+      "snow"
+     ],
+     [
+      "my own tulver is big and soft , you know .",
+      "is it true that the tulver is small ?"
+     ],
+     "no , the tulver is not small .",
+     true
+    ],
+    [
+     "new word",
+     [
+      "bowl",
+      "lion"
+     ],
+     [
+      "people here say modi when they mean sharp .",
+      "so which one is modi ?"
+     ],
+     "it is the lion .",
+     true
+    ],
+    [
+     "new word",
+     [
+      "penguin",
+      "clock"
+     ],
+     [
+      "remember , zib stands for spicy .",
+      "do you see something zib ?"
+     ],
+     "what does zib mean ?",
+     false
+    ],
+    [
+     "new word",
+     [
+      "tractor",
+      "chocolate"
+     ],
+     [
+      "something tulver is something yellow .",
+      "hand me the tulver one ."
+     ],
+     "what does tulver mean ?",
+     false
+    ],
+    [
+     "new word",
+     [
+      "car",
+      "cake"
+     ],
+     [
+      "i call cold things toma .",
+      "which of these would be toma ?"
+     ],
+     "it is the car .",
+     true
+    ],
+    [
+     "told sides",
+     [
+      "peach",
+      "milk"
+     ],
+     [
+      "to the left we have the peach and to the right we have the milk .",
+      "what do we have to the right ?"
+     ],
+     "it is the milk .",
+     true
+    ],
+    [
+     "told sides",
+     [
+      "crayon",
+      "onion"
+     ],
+     [
+      "the crayon goes on the left .",
+      "the onion goes on the right .",
+      "which goes on the right ?"
+     ],
+     "it is the onion .",
+     true
+    ],
+    [
+     "told sides",
+     [
+      "snail",
+      "cow"
+     ],
+     [
+      "the snail sits left and the cow sits right .",
+      "which one sits left ?"
+     ],
+     "it is the snail .",
+     true
+    ],
+    [
+     "told sides",
+     [
+      "television",
+      "potato"
+     ],
+     [
+      "to the left we have the potato and to the right we have the television .",
+      "what do we have to the right ?"
+     ],
+     "it is the television .",
+     true
+    ],
+    [
+     "told place",
+     [
+      "cap",
+      "pan"
+     ],
+     [
+      "look , the cap sits in the pan .",
+      "which one sits in the pan ?"
+     ],
+     "it is the cap .",
+     true
+    ],
+    [
+     "told place",
+     [
+      "basket",
+      "soup"
+     ],
+     [
+      "there is the soup near the basket .",
+      "let me know what is near the basket ."
+     ],
+     "it is the soup .",
+     true
+    ],
+    [
+     "told place",
+     [
+      "snowman",
+      "puzzle"
+     ],
+     [
+      "there is the snowman inside the puzzle .",
+      "let me know what is inside the puzzle ."
+     ],
+     "it is the snowman .",
+     true
+    ],
+    [
+     "told place",
+     [
+      "basket",
+      "bag"
+     ],
+     [
+      "there is the basket next to the bag .",
+      "let me know what is next to the bag ."
+     ],
+     "it is the basket .",
+     true
+    ],
+    [
+     "told doer",
+     [
+      "glove",
+      "house"
+     ],
+     [
+      "yesterday the glove beat the house .",
+      "which one did it ?"
+     ],
+     "it is the glove .",
+     true
+    ],
+    [
+     "told doer",
+     [
+      "elephant",
+      "kangaroo"
+     ],
+     [
+      "poor the elephant , it was helped by the kangaroo .",
+      "who was it that helped it ?"
+     ],
+     "it is the kangaroo .",
+     true
+    ],
+    [
+     "told doer",
+     [
+      "saw",
+      "lion"
+     ],
+     [
+      "poor the saw , it was carried by the lion .",
+      "who was it that carried it ?"
+     ],
+     "it is the lion .",
+     true
+    ],
+    [
+     "told doer",
+     [
+      "hand",
+      "clock"
+     ],
+     [
+      "the clock just fooled the hand .",
+      "who was the one fooling ?"
+     ],
+     "it is the clock .",
+     true
+    ],
+    [
+     "told done to",
+     [
+      "star",
+      "doll"
+     ],
+     [
+      "the star just praised the doll .",
+      "who did it praise ?"
+     ],
+     "it is the doll .",
+     true
+    ],
+    [
+     "told done to",
+     [
+      "chili",
+      "bath"
+     ],
+     [
+      "the chili just caught the bath .",
+      "who did it catch ?"
+     ],
+     "it is the bath .",
+     true
+    ],
+    [
+     "told done to",
+     [
+      "rocket",
+      "pig"
+     ],
+     [
+      "see how the rocket blicks the pig .",
+      "whom does it blick ?"
+     ],
+     "it is the pig .",
+     true
+    ],
+    [
+     "told done to",
+     [
+      "wood",
+      "radio"
+     ],
+     [
+      "the radio has been stolen by the wood .",
+      "which one has been stolen ?"
+     ],
+     "it is the radio .",
+     true
+    ]
+   ]
+  },
+  {
+   "seed": 1003,
+   "seconds_to_raise": 64,
+   "seconds_to_teach": 107,
+   "scores": {
+    "right": {
+     "name": 99.0,
+     "confirm": 90.0,
+     "not so": 74.0,
+     "either": 74.0,
+     "identify": 96.0,
+     "not that": 64.0,
+     "in the row": 98.0,
+     "count": 90.0,
+     "every": 70.0,
+     "describe": 94.0,
+     "sensed": 91.0,
+     "told quality": 98.0,
+     "told event": 90.0,
+     "who": 87.0,
+     "who is there": 98.0,
+     "where is": 74.0,
+     "doing": 88.0,
+     "so": 54.0,
+     "happens": 60.0,
+     "it": 98.0,
+     "new thing": 100.0,
+     "new word": 62.0,
+     "told sides": 87.0,
+     "told place": 100.0,
+     "told doer": 100.0,
+     "told done to": 74.0
+    },
+    "deaf": {
+     "name": 99.0,
+     "confirm": 0.0,
+     "not so": 1.0,
+     "either": 0.0,
+     "identify": 30.0,
+     "not that": 23.0,
+     "in the row": 37.0,
+     "count": 2.0,
+     "every": 1.0,
+     "describe": 1.0,
+     "sensed": 1.0,
+     "told quality": 2.0,
+     "told event": 0.0,
+     "who": 55.00000000000001,
+     "who is there": 50.0,
+     "where is": 2.0,
+     "doing": 1.0,
+     "so": 16.0,
+     "happens": 59.0,
+     "it": 0.0,
+     "new thing": 1.0,
+     "new word": 41.0,
+     "told sides": 0.0,
+     "told place": 1.0,
+     "told doer": 1.0,
+     "told done to": 1.0
+    }
+   },
+   "examples": [
+    [
+     "name",
+     [
+      "pepper"
+     ],
+     [
+      "what is it ?"
+     ],
+     "it is the pepper .",
+     true
+    ],
+    [
+     "name",
+     [
+      "coin"
+     ],
+     [
+      "what is it ?"
+     ],
+     "it is the coin .",
+     true
+    ],
+    [
+     "name",
+     [
+      "kite"
+     ],
+     [
+      "what is it ?"
+     ],
+     "it is the kite .",
+     true
+    ],
+    [
+     "name",
+     [
+      "snow"
+     ],
+     [
+      "what is it ?"
+     ],
+     "it is the snow .",
+     true
+    ],
+    [
+     "confirm",
+     [
+      "man",
+      "watermelon",
+      "spider"
+     ],
+     [
+      "let me know if the watermelon is huge ."
+     ],
+     "no , the watermelon is not huge .",
+     true
+    ],
+    [
+     "confirm",
+     [
+      "television",
+      "hand",
+      "cap"
+     ],
+     [
+      "i heard that the television is big , is that true ?"
+     ],
+     "yes , the television is big .",
+     false
+    ],
+    [
+     "confirm",
+     [
+      "hat",
+      "sock",
+      "duck"
+     ],
+     [
+      "is the sock what you would call green ?"
+     ],
+     "no , the sock is not green .",
+     true
+    ],
+    [
+     "confirm",
+     [
+      "bag",
+      "airplane",
+      "penguin"
+     ],
+     [
+      "do you happen to know if the airplane is blue ?"
+     ],
+     "no , the airplane is not blue .",
+     true
+    ],
+    [
+     "not so",
+     [
+      "glove",
+      "tractor",
+      "whale"
+     ],
+     [
+      "i heard the glove is not large , is it true ?"
+     ],
+     "no , the glove is large .",
+     true
+    ],
+    [
+     "not so",
+     [
+      "strawberry",
+      "coconut",
+      "watch"
+     ],
+     [
+      "i heard the watch is not clean , is it true ?"
+     ],
+     "what does heard mean ?",
+     false
+    ],
+    [
+     "not so",
+     [
+      "pants",
+      "cactus",
+      "truck"
+     ],
+     [
+      "i heard the cactus is not hot , is it true ?"
+     ],
+     "no , the cactus is hot .",
+     true
+    ],
+    [
+     "not so",
+     [
+      "bag",
+      "bath",
+      "hat"
+     ],
+     [
+      "it seems that the bag is not black , yes or no ?"
+     ],
+     "yes , the bag is not black .",
+     true
+    ],
+    [
+     "either",
+     [
+      "door",
+      "eye"
+     ],
+     [
+      "i forgot if the door is dry or wet ."
+     ],
+     "the door is wet .",
+     true
+    ],
+    [
+     "either",
+     [
+      "whale",
+      "candle"
+     ],
+     [
+      "tell me , is the candle rather light or rather heavy ?"
+     ],
+     "the candle is heavy .",
+     true
+    ],
+    [
+     "either",
+     [
+      "fire",
+      "nose"
+     ],
+     [
+      "of dry and wet , which one is the nose ?"
+     ],
+     "it is the nose .",
+     false
+    ],
+    [
+     "either",
+     [
+      "ant",
+      "clock"
+     ],
+     [
+      "of wet and dry , which one is the ant ?"
+     ],
+     "it is the ant .",
+     false
+    ],
+    [
+     "identify",
+     [
+      "magnet",
+      "pepper",
+      "lion"
+     ],
+     [
+      "where do you see something sweet ?"
+     ],
+     "it is the magnet .",
+     true
+    ],
+    [
+     "identify",
+     [
+      "strawberry",
+      "ladder",
+      "chili"
+     ],
+     [
+      "could you say which one is pink ?"
+     ],
+     "it is the ladder .",
+     true
+    ],
+    [
+     "identify",
+     [
+      "train",
+      "coffee",
+      "moon"
+     ],
+     [
+      "where do you see something crunchy ?"
+     ],
+     "it is the train .",
+     true
+    ],
+    [
+     "identify",
+     [
+      "doll",
+      "shoe",
+      "television"
+     ],
+     [
+      "let me see the grey one ."
+     ],
+     "it is the shoe .",
+     true
+    ],
+    [
+     "not that",
+     [
+      "popcorn",
+      "radio",
+      "tent"
+     ],
+     [
+      "i am after something that is not huge ."
+     ],
+     "it is the tent .",
+     true
+    ],
+    [
+     "not that",
+     [
+      "penguin",
+      "castle",
+      "soup"
+     ],
+     [
+      "let me see the one that is not purple ."
+     ],
+     "it is the castle .",
+     true
+    ],
+    [
+     "not that",
+     [
+      "cloud",
+      "shirt",
+      "axe"
+     ],
+     [
+      "which one here is certainly not sharp ?"
+     ],
+     "it is the axe .",
+     true
+    ],
+    [
+     "not that",
+     [
+      "axe",
+      "man",
+      "pillow"
+     ],
+     [
+      "hand me the one which is not hot ."
+     ],
+     "it is the hand .",
+     false
+    ],
+    [
+     "in the row",
+     [
+      "pretzel",
+      "tomato",
+      "lock"
+     ],
+     [
+      "what have we got as the first one ?"
+     ],
+     "it is the pretzel .",
+     true
+    ],
+    [
+     "in the row",
+     [
+      "candy",
+      "radio",
+      "cactus"
+     ],
+     [
+      "what have we got as the third one ?"
+     ],
+     "it is the cactus .",
+     true
+    ],
+    [
+     "in the row",
+     [
+      "watermelon",
+      "frog",
+      "pretzel"
+     ],
+     [
+      "let me know what is third ."
+     ],
+     "it is the pretzel .",
+     true
+    ],
+    [
+     "in the row",
+     [
+      "man",
+      "baby",
+      "watermelon"
+     ],
+     [
+      "which thing do you see first ?"
+     ],
+     "it is the man .",
+     true
+    ],
+    [
+     "count",
+     [
+      "box",
+      "glove",
+      "rocket"
+     ],
+     [
+      "out of these , how many would be large ?"
+     ],
+     "two of them are large .",
+     true
+    ],
+    [
+     "count",
+     [
+      "feather",
+      "airplane",
+      "ice"
+     ],
+     [
+      "how many can you see that are smooth ?"
+     ],
+     "one of them is smooth .",
+     true
+    ],
+    [
+     "count",
+     [
+      "soap",
+      "tooth",
+      "pepper"
+     ],
+     [
+      "how many can you see that are blue ?"
+     ],
+     "one of them is blue .",
+     true
+    ],
+    [
+     "count",
+     [
+      "penguin",
+      "coffee",
+      "watch"
+     ],
+     [
+      "let me know how many of them are spicy ."
+     ],
+     "three of them are spicy .",
+     true
+    ],
+    [
+     "every",
+     [
+      "bag",
+      "robot",
+      "cactus"
+     ],
+     [
+      "tell me , are they black , all of them ?"
+     ],
+     "yes , all of them are black .",
+     true
+    ],
+    [
+     "every",
+     [
+      "cap",
+      "bag",
+      "key"
+     ],
+     [
+      "is there nothing here that is not little ?"
+     ],
+     "it is the key .",
+     false
+    ],
+    [
+     "every",
+     [
+      "glasses",
+      "flower",
+      "candle"
+     ],
+     [
+      "tell me , are they spotted , all of them ?"
+     ],
+     "no , the flower is not spotted .",
+     false
+    ],
+    [
+     "every",
+     [
+      "butterfly",
+      "candle",
+      "cactus"
+     ],
+     [
+      "do you find every one of these hard ?"
+     ],
+     "no , the butterfly is not hard .",
+     true
+    ],
+    [
+     "describe",
+     [
+      "shirt",
+      "lock",
+      "balloon"
+     ],
+     [
+      "tell me something about the lock ."
+     ],
+     "the lock is pink and heavy .",
+     true
+    ],
+    [
+     "describe",
+     [
+      "pineapple",
+      "mouth",
+      "bell"
+     ],
+     [
+      "tell me something about the bell ."
+     ],
+     "the bell is little and loud .",
+     true
+    ],
+    [
+     "describe",
+     [
+      "doll",
+      "box",
+      "tooth"
+     ],
+     [
+      "tell me something about the box ."
+     ],
+     "the box is dry and brown .",
+     true
+    ],
+    [
+     "describe",
+     [
+      "apple",
+      "tractor",
+      "television"
+     ],
+     [
+      "tell me something about the apple ."
+     ],
+     "the apple is grey and crunchy .",
+     true
+    ],
+    [
+     "sensed",
+     [
+      "saw",
+      "kangaroo"
+     ],
+     [
+      "what would the saw feel like ?"
+     ],
+     "the saw feels rough and hard .",
+     true
+    ],
+    [
+     "sensed",
+     [
+      "ring",
+      "foot"
+     ],
+     [
+      "when you try it , how does the ring feel ?"
+     ],
+     "the ring feels cold and hard .",
+     true
+    ],
+    [
+     "sensed",
+     [
+      "ant",
+      "lemon"
+     ],
+     [
+      "when you try it , how does the ant look ?"
+     ],
+     "the snow looks small and broken .",
+     false
+    ],
+    [
+     "sensed",
+     [
+      "cookie",
+      "chili"
+     ],
+     [
+      "how do you think the cookie looks ?"
+     ],
+     "i do not know .",
+     false
+    ],
+    [
+     "told quality",
+     [
+      "shoe",
+      "fork"
+     ],
+     [
+      "the shoe is cold now .",
+      "answer me this , is the shoe cold ?"
+     ],
+     "yes , the shoe is cold .",
+     true
+    ],
+    [
+     "told quality",
+     [
+      "umbrella",
+      "sunflower"
+     ],
+     [
+      "the umbrella is dry now .",
+      "do you happen to know if the umbrella is dry ?"
+     ],
+     "yes , the umbrella is dry .",
+     true
+    ],
+    [
+     "told quality",
+     [
+      "drum",
+      "key"
+     ],
+     [
+      "the drum is heavy now .",
+      "is the drum what you would call heavy ?"
+     ],
+     "yes , the drum is heavy .",
+     true
+    ],
+    [
+     "told quality",
+     [
+      "robot",
+      "snowman"
+     ],
+     [
+      "the snowman is hot now .",
+      "let me know if the snowman is cold ."
+     ],
+     "no , the snowman is not cold .",
+     true
+    ],
+    [
+     "told event",
+     [
+      "train",
+      "kite"
+     ],
+     [
+      "the train is thrown by the kite .",
+      "which one has the kite thrown ?"
+     ],
+     "it is the train .",
+     true
+    ],
+    [
+     "told event",
+     [
+      "bath",
+      "ladder"
+     ],
+     [
+      "the bath is kicked by the ladder .",
+      "who would you say kicked the bath ?"
+     ],
+     "it is the ladder .",
+     true
+    ],
+    [
+     "told event",
+     [
+      "bread",
+      "milk"
+     ],
+     [
+      "the milk touches the bread .",
+      "who would you say touched the bread ?"
+     ],
+     "it is the milk .",
+     true
+    ],
+    [
+     "told event",
+     [
+      "mouth",
+      "milk"
+     ],
+     [
+      "the mouth is touched by the milk .",
+      "who would you say touched the mouth ?"
+     ],
+     "it is the milk .",
+     true
+    ],
+    [
+     "who",
+     [
+      "ball",
+      "heat",
+      "",
+      "bottle"
+     ],
+     [
+      "so which one did the heating here ?"
+     ],
+     "it is the ball .",
+     true
+    ],
+    [
+     "who",
+     [
+      "lemon",
+      "lift",
+      "",
+      "rock"
+     ],
+     [
+      "which thing is it that the lemon is lifting ?"
+     ],
+     "it is the rock .",
+     true
+    ],
+    [
+     "who",
+     [
+      "frog",
+      "push",
+      "",
+      "butterfly"
+     ],
+     [
+      "so which one did the pushing here ?"
+     ],
+     "it is the frog .",
+     true
+    ],
+    [
+     "who",
+     [
+      "drum",
+      "throw",
+      "",
+      "chocolate"
+     ],
+     [
+      "who would you say threw the chocolate ?"
+     ],
+     "it is the drum .",
+     true
+    ],
+    [
+     "who is there",
+     [
+      "tree",
+      "",
+      "near",
+      "chocolate"
+     ],
+     [
+      "let me know what is near the chocolate ."
+     ],
+     "it is the tree .",
+     true
+    ],
+    [
+     "who is there",
+     [
+      "phone",
+      "",
+      "on",
+      "glove"
+     ],
+     [
+      "what would i find on the glove ?"
+     ],
+     "it is the phone .",
+     true
+    ],
+    [
+     "who is there",
+     [
+      "octopus",
+      "",
+      "over",
+      "snowman"
+     ],
+     [
+      "do you see which one is over the snowman ?"
+     ],
+     "it is the octopus .",
+     true
+    ],
+    [
+     "who is there",
+     [
+      "elephant",
+      "",
+      "below",
+      "chili"
+     ],
+     [
+      "do you see which one is below the chili ?"
+     ],
+     "it is the elephant .",
+     true
+    ],
+    [
+     "where is",
+     [
+      "tooth",
+      "",
+      "next to",
+      "hand"
+     ],
+     [
+      "show me where the tooth is ."
+     ],
+     "the tooth is beside the hand .",
+     true
+    ],
+    [
+     "where is",
+     [
+      "chair",
+      "",
+      "on",
+      "coconut"
+     ],
+     [
+      "let me know where the chair is ."
+     ],
+     "the chair is on the coconut .",
+     true
+    ],
+    [
+     "where is",
+     [
+      "ant",
+      "",
+      "under",
+      "cap"
+     ],
+     [
+      "let me know where the ant is ."
+     ],
+     "the ant is below the cap .",
+     true
+    ],
+    [
+     "where is",
+     [
+      "snake",
+      "",
+      "near",
+      "pants"
+     ],
+     [
+      "let me know where the snake is ."
+     ],
+     "the snake is near the pants .",
+     true
+    ],
+    [
+     "doing",
+     [
+      "sponge",
+      "fall",
+      "",
+      "tooth"
+     ],
+     [
+      "do you see the sponge , what is it doing ?"
+     ],
+     "the sponge is falling .",
+     true
+    ],
+    [
+     "doing",
+     [
+      "octopus",
+      "slide",
+      "past",
+      "house"
+     ],
+     [
+      "what has the octopus been doing ?"
+     ],
+     "the octopus is sliding past the house .",
+     true
+    ],
+    [
+     "doing",
+     [
+      "doll",
+      "crack",
+      "",
+      "banana"
+     ],
+     [
+      "what would you say the doll is doing ?"
+     ],
+     "the doll is cracking .",
+     true
+    ],
+    [
+     "doing",
+     [
+      "leaf",
+      "sing",
+      "",
+      "castle"
+     ],
+     [
+      "do you see the leaf , what is it doing ?"
+     ],
+     "the leaf is singing .",
+     true
+    ],
+    [
+     "so",
+     [
+      "dog",
+      "",
+      "in",
+      "pants"
+     ],
+     [
+      "let me know if the pants is in the dog ."
+     ],
+     "yes , the pants is in the dog .",
+     false
+    ],
+    [
+     "so",
+     [
+      "doll",
+      "",
+      "below",
+      "horse"
+     ],
+     [
+      "let me know if the doll is inside the horse ."
+     ],
+     "no , the doll is below the horse .",
+     true
+    ],
+    [
+     "so",
+     [
+      "bicycle",
+      "drop",
+      "",
+      "basket"
+     ],
+     [
+      "i heard that the bicycle is lifting the basket , is that true ?"
+     ],
+     "the basket is cooling the bicycle .",
+     false
+    ],
+    [
+     "so",
+     [
+      "pretzel",
+      "",
+      "in",
+      "television"
+     ],
+     [
+      "let me know if the pretzel is on the television ."
+     ],
+     "no , the pretzel is inside the television .",
+     true
+    ],
+    [
+     "happens",
+     [
+      "motorcycle",
+      "shake",
+      "",
+      "moon"
+     ],
+     [
+      "let me know what you see ."
+     ],
+     "the motorcycle is shaking .",
+     true
+    ],
+    [
+     "happens",
+     [
+      "box",
+      "eat",
+      "",
+      "coconut"
+     ],
+     [
+      "can you describe what is going on ?"
+     ],
+     "the box is biting the coconut .",
+     false
+    ],
+    [
+     "happens",
+     [
+      "tooth",
+      "burn",
+      "",
+      "truck"
+     ],
+     [
+      "what is there to see ?"
+     ],
+     "it is the tooth .",
+     false
+    ],
+    [
+     "happens",
+     [
+      "snowman",
+      "",
+      "on",
+      "ladder"
+     ],
+     [
+      "so what is it that happens here ?"
+     ],
+     "the snowman is on the ladder .",
+     true
+    ],
+    [
+     "it",
+     [
+      "tent",
+      "boy"
+     ],
+     [
+      "over here is the boy .",
+      "it is small , right ?"
+     ],
+     "no , the boy is not small .",
+     true
+    ],
+    [
+     "it",
+     [
+      "piano",
+      "mouse"
+     ],
+     [
+      "let us talk about the mouse .",
+      "do you find it light ?"
+     ],
+     "yes , the mouse is light .",
+     true
+    ],
+    [
+     "it",
+     [
+      "bell",
+      "train"
+     ],
+     [
+      "let us talk about the bell .",
+      "do you find it smooth ?"
+     ],
+     "no , the bell is not smooth .",
+     true
+    ],
+    [
+     "it",
+     [
+      "lemon",
+      "scarf"
+     ],
+     [
+      "do you see the scarf ?",
+      "is it a light one ?"
+     ],
+     "yes , the scarf is light .",
+     true
+    ],
+    [
+     "new thing",
+     [
+      "bear"
+     ],
+     [
+      "yesterday i found a fep , soft and smooth .",
+      "was the fep soft ?"
+     ],
+     "yes , the fep is soft .",
+     true
+    ],
+    [
+     "new thing",
+     [
+      "tractor"
+     ],
+     [
+      "we call this a zib , and it is hard and quiet .",
+      "so is the zib soft ?"
+     ],
+     "no , the zib is not soft .",
+     true
+    ],
+    [
+     "new thing",
+     [
+      "bicycle"
+     ],
+     [
+      "listen , any blicket is big and also cold .",
+      "would a blicket be small ?"
+     ],
+     "no , the blicket is not small .",
+     true
+    ],
+    [
+     "new thing",
+     [
+      "rose"
+     ],
+     [
+      "yesterday i found a zib , hard and big .",
+      "was the zib hard ?"
+     ],
+     "yes , the zib is hard .",
+     true
+    ],
+    [
+     "new word",
+     [
+      "whale",
+      "rock"
+     ],
+     [
+      "i call tiny things kiv .",
+      "which of these would be kiv ?"
+     ],
+     "it is the rock .",
+     true
+    ],
+    [
+     "new word",
+     [
+      "robot",
+      "fire"
+     ],
+     [
+      "i call sweet things wug .",
+      "which of these would be wug ?"
+     ],
+     "it is the fire .",
+     true
+    ],
+    [
+     "new word",
+     [
+      "cake",
+      "bee"
+     ],
+     [
+      "people here say blicket when they mean hard .",
+      "so which one is blicket ?"
+     ],
+     "it is the bee .",
+     true
+    ],
+    [
+     "new word",
+     [
+      "apple",
+      "piano"
+     ],
+     [
+      "something modi is something pink .",
+      "hand me the modi one ."
+     ],
+     "what does modi mean ?",
+     false
+    ],
+    [
+     "told sides",
+     [
+      "house",
+      "drum"
+     ],
+     [
+      "the house goes on the left .",
+      "the drum goes on the right .",
+      "which goes on the right ?"
+     ],
+     "it is the drum .",
+     true
+    ],
+    [
+     "told sides",
+     [
+      "egg",
+      "truck"
+     ],
+     [
+      "to the left we have the truck and to the right we have the egg .",
+      "what do we have to the left ?"
+     ],
+     "it is the truck .",
+     true
+    ],
+    [
+     "told sides",
+     [
+      "saw",
+      "potato"
+     ],
+     [
+      "the saw sits left and the potato sits right .",
+      "which one sits right ?"
+     ],
+     "it is the potato .",
+     true
+    ],
+    [
+     "told sides",
+     [
+      "soup",
+      "train"
+     ],
+     [
+      "left of us is the soup , right of us is the train .",
+      "what is right of us ?"
+     ],
+     "it is the train .",
+     true
+    ],
+    [
+     "told place",
+     [
+      "pants",
+      "kangaroo"
+     ],
+     [
+      "we keep the pants behind the kangaroo .",
+      "what do we keep behind the kangaroo ?"
+     ],
+     "it is the pants .",
+     true
+    ],
+    [
+     "told place",
+     [
+      "hammer",
+      "clock"
+     ],
+     [
+      "there is the hammer over the clock .",
+      "let me know what is over the clock ."
+     ],
+     "it is the hammer .",
+     true
+    ],
+    [
+     "told place",
+     [
+      "shoe",
+      "sunflower"
+     ],
+     [
+      "we keep the sunflower above the shoe .",
+      "what do we keep above the shoe ?"
+     ],
+     "it is the sunflower .",
+     true
+    ],
+    [
+     "told place",
+     [
+      "girl",
+      "truck"
+     ],
+     [
+      "we keep the truck to the left of the girl .",
+      "what do we keep to the left of the girl ?"
+     ],
+     "it is the truck .",
+     true
+    ],
+    [
+     "told doer",
+     [
+      "pillow",
+      "snail"
+     ],
+     [
+      "poor the pillow , it was eaten by the snail .",
+      "who was it that ate it ?"
+     ],
+     "it is the snail .",
+     true
+    ],
+    [
+     "told doer",
+     [
+      "spoon",
+      "house"
+     ],
+     [
+      "the spoon just hugged the house .",
+      "who was the one hugging ?"
+     ],
+     "it is the spoon .",
+     true
+    ],
+    [
+     "told doer",
+     [
+      "doll",
+      "cat"
+     ],
+     [
+      "the cat has been washed by the doll .",
+      "who has done the washing ?"
+     ],
+     "it is the doll .",
+     true
+    ],
+    [
+     "told doer",
+     [
+      "fork",
+      "kangaroo"
+     ],
+     [
+      "yesterday the kangaroo squashed the fork .",
+      "which one did it ?"
+     ],
+     "it is the kangaroo .",
+     true
+    ],
+    [
+     "told done to",
+     [
+      "eye",
+      "present"
+     ],
+     [
+      "yesterday the eye kicked the present .",
+      "which one got kicked ?"
+     ],
+     "it is the present .",
+     true
+    ],
+    [
+     "told done to",
+     [
+      "tent",
+      "toilet"
+     ],
+     [
+      "the toilet just blicked the tent .",
+      "who did it blick ?"
+     ],
+     "it is the tent .",
+     true
+    ],
+    [
+     "told done to",
+     [
+      "hat",
+      "octopus"
+     ],
+     [
+      "the octopus has been touched by the hat .",
+      "which one has been touched ?"
+     ],
+     "it is the octopus .",
+     true
+    ],
+    [
+     "told done to",
+     [
+      "giraffe",
+      "watermelon"
+     ],
+     [
+      "yesterday the watermelon greeted the giraffe .",
+      "which one got greeted ?"
+     ],
+     "it is the giraffe .",
+     true
+    ]
+   ]
+  },
+  {
+   "seed": 1004,
+   "seconds_to_raise": 57,
+   "seconds_to_teach": 105,
+   "scores": {
+    "right": {
+     "name": 99.0,
+     "confirm": 93.0,
+     "not so": 75.0,
+     "either": 78.0,
+     "identify": 99.0,
+     "not that": 71.0,
+     "in the row": 99.0,
+     "count": 93.0,
+     "every": 70.0,
+     "describe": 98.0,
+     "sensed": 88.0,
+     "told quality": 98.0,
+     "told event": 88.0,
+     "who": 88.0,
+     "who is there": 98.0,
+     "where is": 72.0,
+     "doing": 85.0,
+     "so": 78.0,
+     "happens": 52.0,
+     "it": 100.0,
+     "new thing": 100.0,
+     "new word": 53.0,
+     "told sides": 92.0,
+     "told place": 100.0,
+     "told doer": 97.0,
+     "told done to": 66.0
+    },
+    "deaf": {
+     "name": 99.0,
+     "confirm": 0.0,
+     "not so": 0.0,
+     "either": 1.0,
+     "identify": 27.0,
+     "not that": 20.0,
+     "in the row": 40.0,
+     "count": 1.0,
+     "every": 2.0,
+     "describe": 1.0,
+     "sensed": 0.0,
+     "told quality": 0.0,
+     "told event": 0.0,
+     "who": 44.0,
+     "who is there": 52.0,
+     "where is": 2.0,
+     "doing": 3.0,
+     "so": 26.0,
+     "happens": 55.00000000000001,
+     "it": 0.0,
+     "new thing": 0.0,
+     "new word": 32.0,
+     "told sides": 0.0,
+     "told place": 0.0,
+     "told doer": 0.0,
+     "told done to": 2.0
+    }
+   },
+   "examples": [
+    [
+     "name",
+     [
+      "basket"
+     ],
+     [
+      "what is it ?"
+     ],
+     "it is the basket .",
+     true
+    ],
+    [
+     "name",
+     [
+      "bowl"
+     ],
+     [
+      "what is it ?"
+     ],
+     "it is the bowl .",
+     true
+    ],
+    [
+     "name",
+     [
+      "tree"
+     ],
+     [
+      "what is it ?"
+     ],
+     "it is the tree .",
+     true
+    ],
+    [
+     "name",
+     [
+      "door"
+     ],
+     [
+      "what is it ?"
+     ],
+     "it is the door .",
+     true
+    ],
+    [
+     "confirm",
+     [
+      "chicken",
+      "door",
+      "feather"
+     ],
+     [
+      "let me know if the door is grey ."
+     ],
+     "no , the door is not grey .",
+     true
+    ],
+    [
+     "confirm",
+     [
+      "boat",
+      "lamp",
+      "chili"
+     ],
+     [
+      "is the chili what you would call pink ?"
+     ],
+     "no , the chili is not pink .",
+     true
+    ],
+    [
+     "confirm",
+     [
+      "television",
+      "bed",
+      "apple"
+     ],
+     [
+      "is the television what you would call sweet ?"
+     ],
+     "yes , the television is sweet .",
+     true
+    ],
+    [
+     "confirm",
+     [
+      "box",
+      "foot",
+      "bath"
+     ],
+     [
+      "is the bath what you would call yellow ?"
+     ],
+     "no , the bath is not yellow .",
+     true
+    ],
+    [
+     "not so",
+     [
+      "pineapple",
+      "present",
+      "corn"
+     ],
+     [
+      "you do not find the corn green , do you ?"
+     ],
+     "no , the corn is not green .",
+     false
+    ],
+    [
+     "not so",
+     [
+      "trumpet",
+      "hat",
+      "crayon"
+     ],
+     [
+      "is the hat really not spotted ?"
+     ],
+     "yes , the hat is not spotted .",
+     true
+    ],
+    [
+     "not so",
+     [
+      "camera",
+      "tree",
+      "soup"
+     ],
+     [
+      "is the tree really not brown ?"
+     ],
+     "no , the tree is brown .",
+     true
+    ],
+    [
+     "not so",
+     [
+      "castle",
+      "chocolate",
+      "grapes"
+     ],
+     [
+      "i heard the castle is not striped , is it true ?"
+     ],
+     "yes , the castle is not striped .",
+     true
+    ],
+    [
+     "either",
+     [
+      "clock",
+      "kangaroo"
+     ],
+     [
+      "i forgot if the clock is cold or hot ."
+     ],
+     "the clock is hot .",
+     true
+    ],
+    [
+     "either",
+     [
+      "mountain",
+      "hat"
+     ],
+     [
+      "of hot and cold , which one is the mountain ?"
+     ],
+     "it is the mountain .",
+     false
+    ],
+    [
+     "either",
+     [
+      "lion",
+      "doll"
+     ],
+     [
+      "is the doll hard or perhaps soft ?"
+     ],
+     "the doll is hard .",
+     true
+    ],
+    [
+     "either",
+     [
+      "ant",
+      "carrot"
+     ],
+     [
+      "tell me , is the carrot rather quiet or rather loud ?"
+     ],
+     "the carrot is loud .",
+     true
+    ],
+    [
+     "identify",
+     [
+      "book",
+      "house",
+      "soap"
+     ],
+     [
+      "where do you see something hard ?"
+     ],
+     "it is the house .",
+     true
+    ],
+    [
+     "identify",
+     [
+      "rose",
+      "watch",
+      "man"
+     ],
+     [
+      "could you say which one is hot ?"
+     ],
+     "it is the rose .",
+     true
+    ],
+    [
+     "identify",
+     [
+      "tree",
+      "star",
+      "egg"
+     ],
+     [
+      "let me see the purple one ."
+     ],
+     "it is the egg .",
+     true
+    ],
+    [
+     "identify",
+     [
+      "robot",
+      "television",
+      "doll"
+     ],
+     [
+      "which of these would be grey ?"
+     ],
+     "it is the television .",
+     true
+    ],
+    [
+     "not that",
+     [
+      "bowl",
+      "present",
+      "ball"
+     ],
+     [
+      "which one here is certainly not green ?"
+     ],
+     "it is the bowl .",
+     true
+    ],
+    [
+     "not that",
+     [
+      "teddy",
+      "tent",
+      "sandwich"
+     ],
+     [
+      "hand me the one which is not bitter ."
+     ],
+     "it is the hand .",
+     false
+    ],
+    [
+     "not that",
+     [
+      "chili",
+      "snow",
+      "nose"
+     ],
+     [
+      "let me see the one that is not quiet ."
+     ],
+     "it is the chili .",
+     true
+    ],
+    [
+     "not that",
+     [
+      "strawberry",
+      "glasses",
+      "bicycle"
+     ],
+     [
+      "let me see the one that is not spotted ."
+     ],
+     "it is the strawberry .",
+     true
+    ],
+    [
+     "in the row",
+     [
+      "lock",
+      "watermelon",
+      "rock"
+     ],
+     [
+      "let me know what is last ."
+     ],
+     "it is the rock .",
+     true
+    ],
+    [
+     "in the row",
+     [
+      "giraffe",
+      "hammer",
+      "pretzel"
+     ],
+     [
+      "what have we got as the first one ?"
+     ],
+     "it is the giraffe .",
+     true
+    ],
+    [
+     "in the row",
+     [
+      "toilet",
+      "rock",
+      "lock"
+     ],
+     [
+      "what have we got as the first one ?"
+     ],
+     "it is the toilet .",
+     true
+    ],
+    [
+     "in the row",
+     [
+      "pizza",
+      "tomato",
+      "axe"
+     ],
+     [
+      "what have we got as the second one ?"
+     ],
+     "it is the tomato .",
+     true
+    ],
+    [
+     "count",
+     [
+      "toilet",
+      "horse",
+      "axe"
+     ],
+     [
+      "let me know how many of them are white ."
+     ],
+     "two of them are white .",
+     false
+    ],
+    [
+     "count",
+     [
+      "motorcycle",
+      "hat",
+      "pear"
+     ],
+     [
+      "let me know how many of them are wet ."
+     ],
+     "one of them is wet .",
+     true
+    ],
+    [
+     "count",
+     [
+      "man",
+      "goat",
+      "clock"
+     ],
+     [
+      "out of these , how many would be hot ?"
+     ],
+     "three of them are hot .",
+     true
+    ],
+    [
+     "count",
+     [
+      "giraffe",
+      "airplane",
+      "bear"
+     ],
+     [
+      "in all , how many are warm ?"
+     ],
+     "one of them is warm .",
+     true
+    ],
+    [
+     "every",
+     [
+      "turtle",
+      "fish",
+      "onion"
+     ],
+     [
+      "is there nothing here that is not salty ?"
+     ],
+     "it is the fish .",
+     false
+    ],
+    [
+     "every",
+     [
+      "balloon",
+      "foot",
+      "tomato"
+     ],
+     [
+      "is there nothing here that is not black ?"
+     ],
+     "it is the tomato .",
+     false
+    ],
+    [
+     "every",
+     [
+      "cat",
+      "bath",
+      "fire"
+     ],
+     [
+      "is there nothing here that is not dry ?"
+     ],
+     "it is the fire .",
+     false
+    ],
+    [
+     "every",
+     [
+      "foot",
+      "snail",
+      "knife"
+     ],
+     [
+      "is it so that all of them are black ?"
+     ],
+     "yes , all of them are black .",
+     true
+    ],
+    [
+     "describe",
+     [
+      "kite",
+      "computer",
+      "crayon"
+     ],
+     [
+      "tell me something about the kite ."
+     ],
+     "the kite is black and large .",
+     true
+    ],
+    [
+     "describe",
+     [
+      "bread",
+      "turtle",
+      "sandwich"
+     ],
+     [
+      "tell me something about the bread ."
+     ],
+     "the bread is huge and salty .",
+     true
+    ],
+    [
+     "describe",
+     [
+      "sponge",
+      "strawberry",
+      "saw"
+     ],
+     [
+      "tell me something about the strawberry ."
+     ],
+     "the strawberry is spicy and sweet .",
+     true
+    ],
+    [
+     "describe",
+     [
+      "bucket",
+      "chair",
+      "rose"
+     ],
+     [
+      "tell me something about the chair ."
+     ],
+     "the chair is dry and hard .",
+     true
+    ],
+    [
+     "sensed",
+     [
+      "cherry",
+      "boat"
+     ],
+     [
+      "what would the cherry taste like ?"
+     ],
+     "the cherry tastes sour and sweet .",
+     true
+    ],
+    [
+     "sensed",
+     [
+      "orange",
+      "feather"
+     ],
+     [
+      "what would the orange taste like ?"
+     ],
+     "the lemon tastes sour and sweet .",
+     false
+    ],
+    [
+     "sensed",
+     [
+      "corn",
+      "egg"
+     ],
+     [
+      "let me know how the corn sounds ."
+     ],
+     "the corn sounds crunchy .",
+     true
+    ],
+    [
+     "sensed",
+     [
+      "pan",
+      "cactus"
+     ],
+     [
+      "let me know how the pan feels ."
+     ],
+     "the pan feels hot and hard .",
+     true
+    ],
+    [
+     "told quality",
+     [
+      "ice",
+      "potato"
+     ],
+     [
+      "the ice is smooth now .",
+      "answer me this , is the ice rough ?"
+     ],
+     "no , the ice is not rough .",
+     true
+    ],
+    [
+     "told quality",
+     [
+      "woman",
+      "boy"
+     ],
+     [
+      "the boy is small now .",
+      "is the boy what you would call big ?"
+     ],
+     "no , the boy is not big .",
+     true
+    ],
+    [
+     "told quality",
+     [
+      "camera",
+      "sock"
+     ],
+     [
+      "the sock is small now .",
+      "answer me this , is the sock small ?"
+     ],
+     "yes , the sock is small .",
+     true
+    ],
+    [
+     "told quality",
+     [
+      "moon",
+      "woman"
+     ],
+     [
+      "the woman is light now .",
+      "let me know if the woman is light ."
+     ],
+     "yes , the woman is light .",
+     true
+    ],
+    [
+     "told event",
+     [
+      "tent",
+      "girl"
+     ],
+     [
+      "the tent holds the girl .",
+      "which one ended up held ?"
+     ],
+     "it is the tent .",
+     false
+    ],
+    [
+     "told event",
+     [
+      "boot",
+      "corn"
+     ],
+     [
+      "the boot throws the corn .",
+      "which one do you see throwing the corn ?"
+     ],
+     "it is the boot .",
+     true
+    ],
+    [
+     "told event",
+     [
+      "airplane",
+      "girl"
+     ],
+     [
+      "the girl paints the airplane .",
+      "let me know who is painting the airplane ."
+     ],
+     "it is the girl .",
+     true
+    ],
+    [
+     "told event",
+     [
+      "truck",
+      "lock"
+     ],
+     [
+      "the truck holds the lock .",
+      "whom did the truck hold ?"
+     ],
+     "it is the lock .",
+     true
+    ],
+    [
+     "who",
+     [
+      "trumpet",
+      "kick",
+      "",
+      "hand"
+     ],
+     [
+      "which thing is it that the trumpet is kicking ?"
+     ],
+     "it is the hand .",
+     true
+    ],
+    [
+     "who",
+     [
+      "flower",
+      "bite",
+      "",
+      "cheese"
+     ],
+     [
+      "who would you say bit the cheese ?"
+     ],
+     "the cheese is to the left of the flower .",
+     false
+    ],
+    [
+     "who",
+     [
+      "rock",
+      "kick",
+      "",
+      "foot"
+     ],
+     [
+      "which one has the rock kicked ?"
+     ],
+     "it is the foot .",
+     true
+    ],
+    [
+     "who",
+     [
+      "duck",
+      "catch",
+      "",
+      "bee"
+     ],
+     [
+      "let me know who is catching the bee ."
+     ],
+     "it is the duck .",
+     true
+    ],
+    [
+     "who is there",
+     [
+      "motorcycle",
+      "",
+      "under",
+      "cap"
+     ],
+     [
+      "what have we got under the cap ?"
+     ],
+     "it is the motorcycle .",
+     true
+    ],
+    [
+     "who is there",
+     [
+      "octopus",
+      "",
+      "in front of",
+      "mountain"
+     ],
+     [
+      "what would i find in front of the mountain ?"
+     ],
+     "it is the octopus .",
+     true
+    ],
+    [
+     "who is there",
+     [
+      "mountain",
+      "",
+      "in",
+      "bag"
+     ],
+     [
+      "do you see which one is in the bag ?"
+     ],
+     "it is the mountain .",
+     true
+    ],
+    [
+     "who is there",
+     [
+      "milk",
+      "",
+      "beside",
+      "watermelon"
+     ],
+     [
+      "what would i find beside the watermelon ?"
+     ],
+     "it is the milk .",
+     true
+    ],
+    [
+     "where is",
+     [
+      "cat",
+      "",
+      "on",
+      "boot"
+     ],
+     [
+      "show me where the cat is ."
+     ],
+     "the cat is on the boot .",
+     true
+    ],
+    [
+     "where is",
+     [
+      "puzzle",
+      "",
+      "beside",
+      "frog"
+     ],
+     [
+      "let me know where the puzzle is ."
+     ],
+     "the puzzle is beside the frog .",
+     true
+    ],
+    [
+     "where is",
+     [
+      "doll",
+      "",
+      "below",
+      "sponge"
+     ],
+     [
+      "where has the doll got to ?"
+     ],
+     "it is the sponge .",
+     false
+    ],
+    [
+     "where is",
+     [
+      "apple",
+      "",
+      "below",
+      "umbrella"
+     ],
+     [
+      "have you seen the apple , where is it ?"
+     ],
+     "the apple is below the umbrella .",
+     true
+    ],
+    [
+     "doing",
+     [
+      "scissors",
+      "jump",
+      "through",
+      "soap"
+     ],
+     [
+      "do you see the scissors , what is it doing ?"
+     ],
+     "the scissors is flying through the soap .",
+     false
+    ],
+    [
+     "doing",
+     [
+      "clock",
+      "hold",
+      "",
+      "banana"
+     ],
+     [
+      "let me know what the clock is doing ."
+     ],
+     "the clock is holding the banana .",
+     true
+    ],
+    [
+     "doing",
+     [
+      "rock",
+      "slide",
+      "to",
+      "paper"
+     ],
+     [
+      "what would you say the rock is doing ?"
+     ],
+     "the rock is sliding to the paper .",
+     true
+    ],
+    [
+     "doing",
+     [
+      "rose",
+      "carry",
+      "",
+      "kangaroo"
+     ],
+     [
+      "let me know what the rose is doing ."
+     ],
+     "the rose is carrying the kangaroo .",
+     true
+    ],
+    [
+     "so",
+     [
+      "saw",
+      "catch",
+      "",
+      "wood"
+     ],
+     [
+      "is it the wood that is catching the saw ?"
+     ],
+     "no , the wood is flying onto the saw .",
+     false
+    ],
+    [
+     "so",
+     [
+      "sun",
+      "eat",
+      "",
+      "whale"
+     ],
+     [
+      "is it the sun that is eating the whale ?"
+     ],
+     "yes , the sun is eating the whale .",
+     true
+    ],
+    [
+     "so",
+     [
+      "glove",
+      "wash",
+      "",
+      "mouse"
+     ],
+     [
+      "do you see the mouse being washed by the glove ?"
+     ],
+     "yes , the glove is washing the mouse .",
+     true
+    ],
+    [
+     "so",
+     [
+      "snow",
+      "lick",
+      "",
+      "cherry"
+     ],
+     [
+      "do you see the cherry being hugged by the snow ?"
+     ],
+     "no , the snow is licking the cherry .",
+     true
+    ],
+    [
+     "happens",
+     [
+      "camera",
+      "shrink",
+      "",
+      "computer"
+     ],
+     [
+      "so what is it that happens here ?"
+     ],
+     "the door is to the left of the computer .",
+     false
+    ],
+    [
+     "happens",
+     [
+      "coconut",
+      "rise",
+      "",
+      "star"
+     ],
+     [
+      "what is there to see ?"
+     ],
+     "it is the coconut .",
+     false
+    ],
+    [
+     "happens",
+     [
+      "mushroom",
+      "",
+      "near",
+      "paper"
+     ],
+     [
+      "what is there to see ?"
+     ],
+     "it is the paper .",
+     false
+    ],
+    [
+     "happens",
+     [
+      "pan",
+      "slide",
+      "off",
+      "cherry"
+     ],
+     [
+      "let me know what you see ."
+     ],
+     "the pan is running off the cherry .",
+     false
+    ],
+    [
+     "it",
+     [
+      "dog",
+      "peach"
+     ],
+     [
+      "somebody gave me the dog .",
+      "and is it wet ?"
+     ],
+     "yes , the dog is wet .",
+     true
+    ],
+    [
+     "it",
+     [
+      "ball",
+      "spoon"
+     ],
+     [
+      "let us talk about the ball .",
+      "do you find it small ?"
+     ],
+     "yes , the ball is small .",
+     true
+    ],
+    [
+     "it",
+     [
+      "cap",
+      "boot"
+     ],
+     [
+      "let us talk about the cap .",
+      "do you find it cold ?"
+     ],
+     "yes , the cap is cold .",
+     true
+    ],
+    [
+     "it",
+     [
+      "elephant",
+      "rice"
+     ],
+     [
+      "somebody gave me the rice .",
+      "and is it smooth ?"
+     ],
+     "no , the rice is not smooth .",
+     true
+    ],
+    [
+     "new thing",
+     [
+      "television"
+     ],
+     [
+      "we call this a spro , and it is cold and quiet .",
+      "so is the spro cold ?"
+     ],
+     "yes , the spro is cold .",
+     true
+    ],
+    [
+     "new thing",
+     [
+      "axe"
+     ],
+     [
+      "my own wug is dry and hard , you know .",
+      "is it true that the wug is wet ?"
+     ],
+     "no , the wug is not wet .",
+     true
+    ],
+    [
+     "new thing",
+     [
+      "bear"
+     ],
+     [
+      "we call this a fep , and it is heavy and dry .",
+      "so is the fep heavy ?"
+     ],
+     "yes , the fep is heavy .",
+     true
+    ],
+    [
+     "new thing",
+     [
+      "hand"
+     ],
+     [
+      "we call this a kiv , and it is cold and light .",
+      "so is the kiv cold ?"
+     ],
+     "yes , the kiv is cold .",
+     true
+    ],
+    [
+     "new word",
+     [
+      "ring",
+      "hammer"
+     ],
+     [
+      "something toma is something red .",
+      "hand me the toma one ."
+     ],
+     "what does toma mean ?",
+     false
+    ],
+    [
+     "new word",
+     [
+      "castle",
+      "lion"
+     ],
+     [
+      "remember , wug stands for salty .",
+      "do you see something wug ?"
+     ],
+     "what does wug mean ?",
+     false
+    ],
+    [
+     "new word",
+     [
+      "cloud",
+      "sun"
+     ],
+     [
+      "i call sweet things toma .",
+      "which of these would be toma ?"
+     ],
+     "it is the sun .",
+     true
+    ],
+    [
+     "new word",
+     [
+      "feather",
+      "apple"
+     ],
+     [
+      "remember , tulver stands for loud .",
+      "do you see something tulver ?"
+     ],
+     "what does tulver mean ?",
+     false
+    ],
+    [
+     "told sides",
+     [
+      "fish",
+      "pig"
+     ],
+     [
+      "left of us is the pig , right of us is the fish .",
+      "what is right of us ?"
+     ],
+     "it is the fish .",
+     true
+    ],
+    [
+     "told sides",
+     [
+      "flower",
+      "bee"
+     ],
+     [
+      "to the left we have the flower and to the right we have the bee .",
+      "what do we have to the right ?"
+     ],
+     "it is the bee .",
+     true
+    ],
+    [
+     "told sides",
+     [
+      "ant",
+      "tomato"
+     ],
+     [
+      "the ant sits left and the tomato sits right .",
+      "which one sits right ?"
+     ],
+     "it is the tomato .",
+     true
+    ],
+    [
+     "told sides",
+     [
+      "motorcycle",
+      "wood"
+     ],
+     [
+      "left of us is the motorcycle , right of us is the wood .",
+      "what is right of us ?"
+     ],
+     "it is the wood .",
+     true
+    ],
+    [
+     "told place",
+     [
+      "puzzle",
+      "watermelon"
+     ],
+     [
+      "there is the watermelon below the puzzle .",
+      "let me know what is below the puzzle ."
+     ],
+     "it is the watermelon .",
+     true
+    ],
+    [
+     "told place",
+     [
+      "umbrella",
+      "mouth"
+     ],
+     [
+      "we keep the mouth over the umbrella .",
+      "what do we keep over the umbrella ?"
+     ],
+     "it is the mouth .",
+     true
+    ],
+    [
+     "told place",
+     [
+      "paper",
+      "drum"
+     ],
+     [
+      "look , the paper sits in the drum .",
+      "which one sits in the drum ?"
+     ],
+     "it is the paper .",
+     true
+    ],
+    [
+     "told place",
+     [
+      "crown",
+      "bowl"
+     ],
+     [
+      "there is the crown in the bowl .",
+      "let me know what is in the bowl ."
+     ],
+     "it is the crown .",
+     true
+    ],
+    [
+     "told doer",
+     [
+      "coconut",
+      "broom"
+     ],
+     [
+      "the coconut has been stolen by the broom .",
+      "who has done the stealing ?"
+     ],
+     "it is the broom .",
+     true
+    ],
+    [
+     "told doer",
+     [
+      "banana",
+      "truck"
+     ],
+     [
+      "yesterday the banana beat the truck .",
+      "which one did it ?"
+     ],
+     "it is the banana .",
+     true
+    ],
+    [
+     "told doer",
+     [
+      "star",
+      "moon"
+     ],
+     [
+      "yesterday the moon stole the star .",
+      "which one did it ?"
+     ],
+     "it is the moon .",
+     true
+    ],
+    [
+     "told doer",
+     [
+      "spider",
+      "owl"
+     ],
+     [
+      "the spider just fooled the owl .",
+      "who was the one fooling ?"
+     ],
+     "it is the spider .",
+     true
+    ],
+    [
+     "told done to",
+     [
+      "tent",
+      "computer"
+     ],
+     [
+      "see how the tent gorps the computer .",
+      "whom does it gorp ?"
+     ],
+     "it is the computer .",
+     true
+    ],
+    [
+     "told done to",
+     [
+      "drum",
+      "owl"
+     ],
+     [
+      "yesterday the owl washed the drum .",
+      "which one got washed ?"
+     ],
+     "it is the drum .",
+     true
+    ],
+    [
+     "told done to",
+     [
+      "ball",
+      "basket"
+     ],
+     [
+      "the ball just taught the basket .",
+      "who did it teach ?"
+     ],
+     "it is the basket .",
+     true
+    ],
+    [
+     "told done to",
+     [
+      "cheese",
+      "apple"
+     ],
+     [
+      "see how the cheese gorps the apple .",
+      "whom does it gorp ?"
+     ],
+     "it is the apple .",
+     true
+    ]
+   ]
+  },
+  {
+   "seed": 1005,
+   "seconds_to_raise": 69,
+   "seconds_to_teach": 102,
+   "scores": {
+    "right": {
+     "name": 99.0,
+     "confirm": 92.0,
+     "not so": 65.0,
+     "either": 72.0,
+     "identify": 95.0,
+     "not that": 73.0,
+     "in the row": 100.0,
+     "count": 89.0,
+     "every": 60.0,
+     "describe": 90.0,
+     "sensed": 87.0,
+     "told quality": 100.0,
+     "told event": 87.0,
+     "who": 82.0,
+     "who is there": 100.0,
+     "where is": 80.0,
+     "doing": 83.0,
+     "so": 83.0,
+     "happens": 59.0,
+     "it": 98.0,
+     "new thing": 100.0,
+     "new word": 47.0,
+     "told sides": 89.0,
+     "told place": 100.0,
+     "told doer": 98.0,
+     "told done to": 81.0
+    },
+    "deaf": {
+     "name": 99.0,
+     "confirm": 0.0,
+     "not so": 0.0,
+     "either": 1.0,
+     "identify": 30.0,
+     "not that": 18.0,
+     "in the row": 33.0,
+     "count": 2.0,
+     "every": 2.0,
+     "describe": 2.0,
+     "sensed": 2.0,
+     "told quality": 0.0,
+     "told event": 2.0,
+     "who": 49.0,
+     "who is there": 56.00000000000001,
+     "where is": 1.0,
+     "doing": 1.0,
+     "so": 23.0,
+     "happens": 57.99999999999999,
+     "it": 0.0,
+     "new thing": 0.0,
+     "new word": 20.0,
+     "told sides": 1.0,
+     "told place": 0.0,
+     "told doer": 0.0,
+     "told done to": 1.0
+    }
+   },
+   "examples": [
+    [
+     "name",
+     [
+      "ball"
+     ],
+     [
+      "what is it ?"
+     ],
+     "it is the ball .",
+     true
+    ],
+    [
+     "name",
+     [
+      "pepper"
+     ],
+     [
+      "what is it ?"
+     ],
+     "it is the pepper .",
+     true
+    ],
+    [
+     "name",
+     [
+      "bath"
+     ],
+     [
+      "what is it ?"
+     ],
+     "it is the bath .",
+     true
+    ],
+    [
+     "name",
+     [
+      "tractor"
+     ],
+     [
+      "what is it ?"
+     ],
+     "it is the tractor .",
+     true
+    ],
+    [
+     "confirm",
+     [
+      "crayon",
+      "cat",
+      "toothbrush"
+     ],
+     [
+      "do you happen to know if the crayon is white ?"
+     ],
+     "yes , the crayon is white .",
+     true
+    ],
+    [
+     "confirm",
+     [
+      "paper",
+      "fire",
+      "ladder"
+     ],
+     [
+      "do you happen to know if the ladder is dirty ?"
+     ],
+     "yes , the ladder is dirty .",
+     true
+    ],
+    [
+     "confirm",
+     [
+      "moon",
+      "spider",
+      "radio"
+     ],
+     [
+      "let me know if the spider is huge ."
+     ],
+     "no , the spider is not huge .",
+     true
+    ],
+    [
+     "confirm",
+     [
+      "popcorn",
+      "monkey",
+      "umbrella"
+     ],
+     [
+      "answer me this , is the umbrella sticky ?"
+     ],
+     "no , the umbrella is not sticky .",
+     true
+    ],
+    [
+     "not so",
+     [
+      "doll",
+      "cake",
+      "box"
+     ],
+     [
+      "i heard the cake is not soft , is it true ?"
+     ],
+     "no , the cake is soft .",
+     true
+    ],
+    [
+     "not so",
+     [
+      "dress",
+      "ball",
+      "bottle"
+     ],
+     [
+      "you do not find the ball small , do you ?"
+     ],
+     "no , the ball is not small .",
+     false
+    ],
+    [
+     "not so",
+     [
+      "crown",
+      "cheese",
+      "fire"
+     ],
+     [
+      "it seems that the cheese is not dry , yes or no ?"
+     ],
+     "no , the cheese is dry .",
+     true
+    ],
+    [
+     "not so",
+     [
+      "elephant",
+      "mouse",
+      "pan"
+     ],
+     [
+      "you do not find the pan salty , do you ?"
+     ],
+     "no , the pan is not salty .",
+     false
+    ],
+    [
+     "either",
+     [
+      "box",
+      "sponge"
+     ],
+     [
+      "of heavy and light , which one is the box ?"
+     ],
+     "it is the box .",
+     false
+    ],
+    [
+     "either",
+     [
+      "feather",
+      "axe"
+     ],
+     [
+      "of light and heavy , which one is the feather ?"
+     ],
+     "it is the feather .",
+     false
+    ],
+    [
+     "either",
+     [
+      "crab",
+      "cookie"
+     ],
+     [
+      "i forgot if the cookie is loud or quiet ."
+     ],
+     "the cookie is loud .",
+     true
+    ],
+    [
+     "either",
+     [
+      "kangaroo",
+      "train"
+     ],
+     [
+      "of cold and hot , which one is the kangaroo ?"
+     ],
+     "it is the kangaroo .",
+     false
+    ],
+    [
+     "identify",
+     [
+      "pretzel",
+      "girl",
+      "frog"
+     ],
+     [
+      "which one do i take if i like red things ?"
+     ],
+     "it is the pretzel .",
+     true
+    ],
+    [
+     "identify",
+     [
+      "pretzel",
+      "foot",
+      "honey"
+     ],
+     [
+      "could you say which one is sharp ?"
+     ],
+     "it is the pretzel .",
+     true
+    ],
+    [
+     "identify",
+     [
+      "balloon",
+      "sandwich",
+      "spoon"
+     ],
+     [
+      "could you say which one is pink ?"
+     ],
+     "it is the balloon .",
+     true
+    ],
+    [
+     "identify",
+     [
+      "cat",
+      "boy",
+      "shirt"
+     ],
+     [
+      "could you say which one is bitter ?"
+     ],
+     "it is the boy .",
+     true
+    ],
+    [
+     "not that",
+     [
+      "penguin",
+      "balloon",
+      "goat"
+     ],
+     [
+      "which one here is certainly not purple ?"
+     ],
+     "it is the balloon .",
+     true
+    ],
+    [
+     "not that",
+     [
+      "train",
+      "monkey",
+      "present"
+     ],
+     [
+      "i am after something that is not soft ."
+     ],
+     "it is the monkey .",
+     true
+    ],
+    [
+     "not that",
+     [
+      "bath",
+      "corn",
+      "butterfly"
+     ],
+     [
+      "hand me the one which is not black ."
+     ],
+     "it is the hand .",
+     false
+    ],
+    [
+     "not that",
+     [
+      "cheese",
+      "corn",
+      "couch"
+     ],
+     [
+      "hand me the one which is not dry ."
+     ],
+     "it is the cheese .",
+     true
+    ],
+    [
+     "in the row",
+     [
+      "boy",
+      "cow",
+      "radio"
+     ],
+     [
+      "let me know what is last ."
+     ],
+     "it is the radio .",
+     true
+    ],
+    [
+     "in the row",
+     [
+      "rocket",
+      "cactus",
+      "lock"
+     ],
+     [
+      "what have we got as the second one ?"
+     ],
+     "it is the cactus .",
+     true
+    ],
+    [
+     "in the row",
+     [
+      "axe",
+      "glasses",
+      "girl"
+     ],
+     [
+      "let me know what is last ."
+     ],
+     "it is the girl .",
+     true
+    ],
+    [
+     "in the row",
+     [
+      "glasses",
+      "frog",
+      "boy"
+     ],
+     [
+      "let me know what is last ."
+     ],
+     "it is the boy .",
+     true
+    ],
+    [
+     "count",
+     [
+      "toilet",
+      "elephant",
+      "cookie"
+     ],
+     [
+      "in all , how many are large ?"
+     ],
+     "two of them are large .",
+     true
+    ],
+    [
+     "count",
+     [
+      "coin",
+      "onion",
+      "car"
+     ],
+     [
+      "out of these , how many would be hard ?"
+     ],
+     "three of them are hard .",
+     true
+    ],
+    [
+     "count",
+     [
+      "soup",
+      "tree",
+      "key"
+     ],
+     [
+      "out of these , how many would be broken ?"
+     ],
+     "one of them is broken .",
+     true
+    ],
+    [
+     "count",
+     [
+      "penguin",
+      "foot",
+      "box"
+     ],
+     [
+      "in all , how many are orange ?"
+     ],
+     "two of them are orange .",
+     true
+    ],
+    [
+     "every",
+     [
+      "ball",
+      "dress",
+      "feather"
+     ],
+     [
+      "do you find every one of these orange ?"
+     ],
+     "yes , the feather is orange .",
+     false
+    ],
+    [
+     "every",
+     [
+      "soap",
+      "hat",
+      "pillow"
+     ],
+     [
+      "is it so that all of them are hard ?"
+     ],
+     "yes , all of them are hard .",
+     true
+    ],
+    [
+     "every",
+     [
+      "car",
+      "owl",
+      "door"
+     ],
+     [
+      "tell me , are they blue , all of them ?"
+     ],
+     "no , the owl is not blue .",
+     true
+    ],
+    [
+     "every",
+     [
+      "tractor",
+      "box",
+      "airplane"
+     ],
+     [
+      "tell me , are they yellow , all of them ?"
+     ],
+     "yes , all of them are yellow .",
+     true
+    ],
+    [
+     "describe",
+     [
+      "bee",
+      "water",
+      "cap"
+     ],
+     [
+      "tell me something about the cap ."
+     ],
+     "the cap is red and soft .",
+     true
+    ],
+    [
+     "describe",
+     [
+      "octopus",
+      "crab",
+      "dog"
+     ],
+     [
+      "tell me something about the octopus ."
+     ],
+     "the octopus is wet and soft .",
+     true
+    ],
+    [
+     "describe",
+     [
+      "dress",
+      "car",
+      "pizza"
+     ],
+     [
+      "tell me something about the dress ."
+     ],
+     "the dress is crunchy and soft .",
+     true
+    ],
+    [
+     "describe",
+     [
+      "dress",
+      "motorcycle",
+      "spider"
+     ],
+     [
+      "tell me something about the spider ."
+     ],
+     "the spider is tiny and purple .",
+     true
+    ],
+    [
+     "sensed",
+     [
+      "broom",
+      "peach"
+     ],
+     [
+      "what would the broom sound like ?"
+     ],
+     "the broom sounds loud .",
+     true
+    ],
+    [
+     "sensed",
+     [
+      "pretzel",
+      "hammer"
+     ],
+     [
+      "what would the pretzel taste like ?"
+     ],
+     "the pretzel tastes salty .",
+     true
+    ],
+    [
+     "sensed",
+     [
+      "coconut",
+      "phone"
+     ],
+     [
+      "what would the coconut taste like ?"
+     ],
+     "the coconut tastes sweet .",
+     true
+    ],
+    [
+     "sensed",
+     [
+      "tent",
+      "television"
+     ],
+     [
+      "let me know how the tent sounds ."
+     ],
+     "the tent sounds loud .",
+     true
+    ],
+    [
+     "told quality",
+     [
+      "teddy",
+      "mouse"
+     ],
+     [
+      "the teddy is dry now .",
+      "do you happen to know if the teddy is wet ?"
+     ],
+     "no , the teddy is not wet .",
+     true
+    ],
+    [
+     "told quality",
+     [
+      "shirt",
+      "box"
+     ],
+     [
+      "the box is smooth now .",
+      "answer me this , is the box rough ?"
+     ],
+     "no , the box is not rough .",
+     true
+    ],
+    [
+     "told quality",
+     [
+      "lion",
+      "ice"
+     ],
+     [
+      "the lion is small now .",
+      "i heard that the lion is small , is that true ?"
+     ],
+     "yes , the lion is small .",
+     true
+    ],
+    [
+     "told quality",
+     [
+      "mouth",
+      "eye"
+     ],
+     [
+      "the eye is big now .",
+      "i heard that the eye is big , is that true ?"
+     ],
+     "yes , the eye is big .",
+     true
+    ],
+    [
+     "told event",
+     [
+      "radio",
+      "grapes"
+     ],
+     [
+      "the radio licks the grapes .",
+      "which thing is it that the radio is licking ?"
+     ],
+     "it is the grapes .",
+     true
+    ],
+    [
+     "told event",
+     [
+      "ring",
+      "butterfly"
+     ],
+     [
+      "the butterfly is lifted by the ring .",
+      "whom did the ring lift ?"
+     ],
+     "it is the butterfly .",
+     true
+    ],
+    [
+     "told event",
+     [
+      "frog",
+      "fork"
+     ],
+     [
+      "the frog is pushed by the fork .",
+      "which one has the fork pushed ?"
+     ],
+     "it is the frog .",
+     true
+    ],
+    [
+     "told event",
+     [
+      "pineapple",
+      "bee"
+     ],
+     [
+      "the bee heats the pineapple .",
+      "who would you say heated the pineapple ?"
+     ],
+     "it is the bee .",
+     true
+    ],
+    [
+     "who",
+     [
+      "kangaroo",
+      "eat",
+      "",
+      "fish"
+     ],
+     [
+      "which one do you see eating the fish ?"
+     ],
+     "it is the kangaroo .",
+     true
+    ],
+    [
+     "who",
+     [
+      "lion",
+      "follow",
+      "",
+      "pepper"
+     ],
+     [
+      "which thing is it that the lion is following ?"
+     ],
+     "it is the pepper .",
+     true
+    ],
+    [
+     "who",
+     [
+      "frog",
+      "push",
+      "",
+      "bus"
+     ],
+     [
+      "which one do you see pushing the bus ?"
+     ],
+     "it is the frog .",
+     true
+    ],
+    [
+     "who",
+     [
+      "shell",
+      "squash",
+      "",
+      "ring"
+     ],
+     [
+      "which thing is it that the shell is squashing ?"
+     ],
+     "it is the ring .",
+     true
+    ],
+    [
+     "who is there",
+     [
+      "sock",
+      "",
+      "to the right of",
+      "nose"
+     ],
+     [
+      "what have we got to the right of the nose ?"
+     ],
+     "it is the sock .",
+     true
+    ],
+    [
+     "who is there",
+     [
+      "snow",
+      "",
+      "next to",
+      "bottle"
+     ],
+     [
+      "what have we got next to the bottle ?"
+     ],
+     "it is the snow .",
+     true
+    ],
+    [
+     "who is there",
+     [
+      "door",
+      "",
+      "above",
+      "scissors"
+     ],
+     [
+      "what have we got above the scissors ?"
+     ],
+     "it is the door .",
+     true
+    ],
+    [
+     "who is there",
+     [
+      "cake",
+      "",
+      "behind",
+      "book"
+     ],
+     [
+      "what would i find behind the book ?"
+     ],
+     "it is the cake .",
+     true
+    ],
+    [
+     "where is",
+     [
+      "paper",
+      "",
+      "in",
+      "bag"
+     ],
+     [
+      "have you seen the paper , where is it ?"
+     ],
+     "the paper is inside the bag .",
+     true
+    ],
+    [
+     "where is",
+     [
+      "house",
+      "",
+      "behind",
+      "phone"
+     ],
+     [
+      "have you seen the house , where is it ?"
+     ],
+     "the house is behind the phone .",
+     true
+    ],
+    [
+     "where is",
+     [
+      "candle",
+      "",
+      "in front of",
+      "hand"
+     ],
+     [
+      "let me know where the candle is ."
+     ],
+     "the candle is in front of the hand .",
+     true
+    ],
+    [
+     "where is",
+     [
+      "penguin",
+      "",
+      "above",
+      "door"
+     ],
+     [
+      "show me where the penguin is ."
+     ],
+     "the penguin is above the door .",
+     true
+    ],
+    [
+     "doing",
+     [
+      "elephant",
+      "cry",
+      "",
+      "boy"
+     ],
+     [
+      "do you see the elephant , what is it doing ?"
+     ],
+     "the elephant is crying .",
+     true
+    ],
+    [
+     "doing",
+     [
+      "doll",
+      "roll",
+      "over",
+      "cake"
+     ],
+     [
+      "what has the doll been doing ?"
+     ],
+     "the doll is rolling over the cake .",
+     true
+    ],
+    [
+     "doing",
+     [
+      "motorcycle",
+      "eat",
+      "",
+      "bowl"
+     ],
+     [
+      "what would you say the motorcycle is doing ?"
+     ],
+     "the motorcycle is eating the bowl .",
+     true
+    ],
+    [
+     "doing",
+     [
+      "orange",
+      "walk",
+      "through",
+      "snowman"
+     ],
+     [
+      "let me know what the orange is doing ."
+     ],
+     "the orange is walking through the snowman .",
+     true
+    ],
+    [
+     "so",
+     [
+      "man",
+      "wash",
+      "",
+      "tent"
+     ],
+     [
+      "do you see the tent being washed by the man ?"
+     ],
+     "yes , the man is washing the tent .",
+     true
+    ],
+    [
+     "so",
+     [
+      "woman",
+      "",
+      "on",
+      "magnet"
+     ],
+     [
+      "let me know if the magnet is on the woman ."
+     ],
+     "no , the magnet is below the woman .",
+     true
+    ],
+    [
+     "so",
+     [
+      "honey",
+      "",
+      "below",
+      "pear"
+     ],
+     [
+      "could it be that the honey is below the pear ?"
+     ],
+     "yes , the honey is below the pear .",
+     true
+    ],
+    [
+     "so",
+     [
+      "peach",
+      "",
+      "above",
+      "tractor"
+     ],
+     [
+      "let me know if the tractor is above the peach ."
+     ],
+     "no , the tractor is below the peach .",
+     true
+    ],
+    [
+     "happens",
+     [
+      "cat",
+      "slide",
+      "through",
+      "spider"
+     ],
+     [
+      "so what is it that happens here ?"
+     ],
+     "the cat is running through the spider .",
+     false
+    ],
+    [
+     "happens",
+     [
+      "pear",
+      "walk",
+      "under",
+      "saw"
+     ],
+     [
+      "what is there to see ?"
+     ],
+     "it is the saw .",
+     false
+    ],
+    [
+     "happens",
+     [
+      "carrot",
+      "grow",
+      "",
+      "wood"
+     ],
+     [
+      "let me know what you see ."
+     ],
+     "the carrot is growing .",
+     true
+    ],
+    [
+     "happens",
+     [
+      "ladder",
+      "burn",
+      "",
+      "nose"
+     ],
+     [
+      "let me know what you see ."
+     ],
+     "the ladder is burning .",
+     true
+    ],
+    [
+     "it",
+     [
+      "saw",
+      "puzzle"
+     ],
+     [
+      "let us talk about the puzzle .",
+      "do you find it light ?"
+     ],
+     "no , the puzzle is not light .",
+     true
+    ],
+    [
+     "it",
+     [
+      "star",
+      "clock"
+     ],
+     [
+      "somebody gave me the clock .",
+      "and is it rough ?"
+     ],
+     "no , the clock is not rough .",
+     true
+    ],
+    [
+     "it",
+     [
+      "elephant",
+      "grapes"
+     ],
+     [
+      "do you see the elephant ?",
+      "is it a heavy one ?"
+     ],
+     "no , the elephant is not heavy .",
+     true
+    ],
+    [
+     "it",
+     [
+      "sheep",
+      "orange"
+     ],
+     [
+      "somebody gave me the sheep .",
+      "and is it soft ?"
+     ],
+     "no , the sheep is not soft .",
+     true
+    ],
+    [
+     "new thing",
+     [
+      "honey"
+     ],
+     [
+      "we call this a blicket , and it is light and cold .",
+      "so is the blicket heavy ?"
+     ],
+     "no , the blicket is not heavy .",
+     true
+    ],
+    [
+     "new thing",
+     [
+      "rabbit"
+     ],
+     [
+      "yesterday i found a blicket , rough and soft .",
+      "was the blicket rough ?"
+     ],
+     "yes , the blicket is rough .",
+     true
+    ],
+    [
+     "new thing",
+     [
+      "mushroom"
+     ],
+     [
+      "my own blicket is quiet and soft , you know .",
+      "is it true that the blicket is quiet ?"
+     ],
+     "yes , the blicket is quiet .",
+     true
+    ],
+    [
+     "new thing",
+     [
+      "giraffe"
+     ],
+     [
+      "listen , any wug is smooth and also wet .",
+      "would a wug be rough ?"
+     ],
+     "no , the wug is not rough .",
+     true
+    ],
+    [
+     "new word",
+     [
+      "watermelon",
+      "egg"
+     ],
+     [
+      "remember , toma stands for yellow .",
+      "do you see something toma ?"
+     ],
+     "what does toma mean ?",
+     false
+    ],
+    [
+     "new word",
+     [
+      "cookie",
+      "flower"
+     ],
+     [
+      "i call hot things zib .",
+      "which of these would be zib ?"
+     ],
+     "it is the flower .",
+     true
+    ],
+    [
+     "new word",
+     [
+      "axe",
+      "fish"
+     ],
+     [
+      "people here say dax when they mean quiet .",
+      "so which one is dax ?"
+     ],
+     "it is the fish .",
+     true
+    ],
+    [
+     "new word",
+     [
+      "piano",
+      "ball"
+     ],
+     [
+      "remember , spro stands for quiet .",
+      "do you see something spro ?"
+     ],
+     "what does spro mean ?",
+     false
+    ],
+    [
+     "told sides",
+     [
+      "elephant",
+      "car"
+     ],
+     [
+      "to the left we have the elephant and to the right we have the car .",
+      "what do we have to the right ?"
+     ],
+     "it is the car .",
+     true
+    ],
+    [
+     "told sides",
+     [
+      "bicycle",
+      "shell"
+     ],
+     [
+      "left of us is the shell , right of us is the bicycle .",
+      "what is right of us ?"
+     ],
+     "it is the bicycle .",
+     true
+    ],
+    [
+     "told sides",
+     [
+      "trumpet",
+      "girl"
+     ],
+     [
+      "the girl goes on the left .",
+      "the trumpet goes on the right .",
+      "which goes on the left ?"
+     ],
+     "it is the trumpet .",
+     false
+    ],
+    [
+     "told sides",
+     [
+      "sun",
+      "toothbrush"
+     ],
+     [
+      "to the left we have the toothbrush and to the right we have the sun .",
+      "what do we have to the right ?"
+     ],
+     "it is the sun .",
+     true
+    ],
+    [
+     "told place",
+     [
+      "pizza",
+      "helicopter"
+     ],
+     [
+      "there is the pizza inside the helicopter .",
+      "let me know what is inside the helicopter ."
+     ],
+     "it is the pizza .",
+     true
+    ],
+    [
+     "told place",
+     [
+      "lion",
+      "foot"
+     ],
+     [
+      "there is the foot near the lion .",
+      "let me know what is near the lion ."
+     ],
+     "it is the foot .",
+     true
+    ],
+    [
+     "told place",
+     [
+      "woman",
+      "soap"
+     ],
+     [
+      "look , the woman sits beside the soap .",
+      "which one sits beside the soap ?"
+     ],
+     "it is the woman .",
+     true
+    ],
+    [
+     "told place",
+     [
+      "scissors",
+      "ring"
+     ],
+     [
+      "there is the ring above the scissors .",
+      "let me know what is above the scissors ."
+     ],
+     "it is the ring .",
+     true
+    ],
+    [
+     "told doer",
+     [
+      "sheep",
+      "shoe"
+     ],
+     [
+      "poor the sheep , it was greeted by the shoe .",
+      "who was it that greeted it ?"
+     ],
+     "it is the shoe .",
+     true
+    ],
+    [
+     "told doer",
+     [
+      "knife",
+      "helicopter"
+     ],
+     [
+      "poor the helicopter , it was praised by the knife .",
+      "who was it that praised it ?"
+     ],
+     "it is the knife .",
+     true
+    ],
+    [
+     "told doer",
+     [
+      "apple",
+      "bear"
+     ],
+     [
+      "poor the apple , it was fooled by the bear .",
+      "who was it that fooled it ?"
+     ],
+     "it is the bear .",
+     true
+    ],
+    [
+     "told doer",
+     [
+      "eye",
+      "airplane"
+     ],
+     [
+      "yesterday the eye dropped the airplane .",
+      "which one did it ?"
+     ],
+     "it is the eye .",
+     true
+    ],
+    [
+     "told done to",
+     [
+      "ball",
+      "scissors"
+     ],
+     [
+      "see how the scissors blicks the ball .",
+      "whom does it blick ?"
+     ],
+     "it is the ball .",
+     true
+    ],
+    [
+     "told done to",
+     [
+      "flower",
+      "cat"
+     ],
+     [
+      "yesterday the flower fooled the cat .",
+      "which one got fooled ?"
+     ],
+     "it is the cat .",
+     true
+    ],
+    [
+     "told done to",
+     [
+      "kangaroo",
+      "pepper"
+     ],
+     [
+      "yesterday the kangaroo lifted the pepper .",
+      "which one got lifted ?"
+     ],
+     "it is the pepper .",
+     true
+    ],
+    [
+     "told done to",
+     [
+      "fork",
+      "pretzel"
+     ],
+     [
+      "the pretzel has been gorped by the fork .",
+      "which one has been gorped ?"
+     ],
+     "it is the pretzel .",
+     true
+    ]
+   ]
+  },
+  {
+   "seed": 1006,
+   "seconds_to_raise": 67,
+   "seconds_to_teach": 120,
+   "scores": {
+    "right": {
+     "name": 99.0,
+     "confirm": 88.0,
+     "not so": 70.0,
+     "either": 52.0,
+     "identify": 92.0,
+     "not that": 68.0,
+     "in the row": 100.0,
+     "count": 90.0,
+     "every": 69.0,
+     "describe": 94.0,
+     "sensed": 76.0,
+     "told quality": 90.0,
+     "told event": 64.0,
+     "who": 77.0,
+     "who is there": 97.0,
+     "where is": 67.0,
+     "doing": 81.0,
+     "so": 80.0,
+     "happens": 80.0,
+     "it": 92.0,
+     "new thing": 91.0,
+     "new word": 43.0,
+     "told sides": 91.0,
+     "told place": 100.0,
+     "told doer": 100.0,
+     "told done to": 73.0
+    },
+    "deaf": {
+     "name": 99.0,
+     "confirm": 0.0,
+     "not so": 0.0,
+     "either": 1.0,
+     "identify": 39.0,
+     "not that": 22.0,
+     "in the row": 38.0,
+     "count": 3.0,
+     "every": 2.0,
+     "describe": 4.0,
+     "sensed": 1.0,
+     "told quality": 0.0,
+     "told event": 0.0,
+     "who": 45.0,
+     "who is there": 43.0,
+     "where is": 2.0,
+     "doing": 2.0,
+     "so": 28.000000000000004,
+     "happens": 80.0,
+     "it": 1.0,
+     "new thing": 0.0,
+     "new word": 22.0,
+     "told sides": 2.0,
+     "told place": 1.0,
+     "told doer": 0.0,
+     "told done to": 1.0
+    }
+   },
+   "examples": [
+    [
+     "name",
+     [
+      "sun"
+     ],
+     [
+      "what is it ?"
+     ],
+     "it is the sun .",
+     true
+    ],
+    [
+     "name",
+     [
+      "rock"
+     ],
+     [
+      "what is it ?"
+     ],
+     "it is the rock .",
+     true
+    ],
+    [
+     "name",
+     [
+      "book"
+     ],
+     [
+      "what is it ?"
+     ],
+     "it is the book .",
+     true
+    ],
+    [
+     "name",
+     [
+      "tree"
+     ],
+     [
+      "what is it ?"
+     ],
+     "it is the tree .",
+     true
+    ],
+    [
+     "confirm",
+     [
+      "paper",
+      "sponge",
+      "penguin"
+     ],
+     [
+      "do you happen to know if the paper is spicy ?"
+     ],
+     "no , the paper is not spicy .",
+     true
+    ],
+    [
+     "confirm",
+     [
+      "frog",
+      "key",
+      "whale"
+     ],
+     [
+      "is the whale what you would call little ?"
+     ],
+     "no , the whale is not little .",
+     true
+    ],
+    [
+     "confirm",
+     [
+      "door",
+      "grapes",
+      "shoe"
+     ],
+     [
+      "is the door what you would call soft ?"
+     ],
+     "no , the door is not soft .",
+     false
+    ],
+    [
+     "confirm",
+     [
+      "potato",
+      "wood",
+      "clock"
+     ],
+     [
+      "i heard that the wood is clean , is that true ?"
+     ],
+     "the wood is big and dry .",
+     false
+    ],
+    [
+     "not so",
+     [
+      "feather",
+      "toothbrush",
+      "leaf"
+     ],
+     [
+      "it seems that the leaf is not salty , yes or no ?"
+     ],
+     "yes , the leaf is not salty .",
+     true
+    ],
+    [
+     "not so",
+     [
+      "star",
+      "soup",
+      "mountain"
+     ],
+     [
+      "you do not find the mountain bitter , do you ?"
+     ],
+     "no , the mountain is not bitter .",
+     false
+    ],
+    [
+     "not so",
+     [
+      "pear",
+      "saw",
+      "crab"
+     ],
+     [
+      "is the pear really not soft ?"
+     ],
+     "yes , the pear is not soft .",
+     true
+    ],
+    [
+     "not so",
+     [
+      "chili",
+      "couch",
+      "ball"
+     ],
+     [
+      "i heard the ball is not big , is it true ?"
+     ],
+     "no , the ball is big .",
+     true
+    ],
+    [
+     "either",
+     [
+      "frog",
+      "chicken"
+     ],
+     [
+      "of heavy and light , which one is the chicken ?"
+     ],
+     "it is the chicken .",
+     false
+    ],
+    [
+     "either",
+     [
+      "cloud",
+      "motorcycle"
+     ],
+     [
+      "tell me , is the cloud rather loud or rather quiet ?"
+     ],
+     "no , the cloud is not quiet .",
+     false
+    ],
+    [
+     "either",
+     [
+      "saw",
+      "mountain"
+     ],
+     [
+      "tell me , is the saw rather rough or rather smooth ?"
+     ],
+     "the saw is smooth .",
+     true
+    ],
+    [
+     "either",
+     [
+      "cow",
+      "puzzle"
+     ],
+     [
+      "of small and big , which one is the cow ?"
+     ],
+     "it is the cow .",
+     false
+    ],
+    [
+     "identify",
+     [
+      "crab",
+      "eye",
+      "shoe"
+     ],
+     [
+      "could you say which one is hard ?"
+     ],
+     "it is the eye .",
+     true
+    ],
+    [
+     "identify",
+     [
+      "mouth",
+      "cherry",
+      "orange"
+     ],
+     [
+      "where do you see something purple ?"
+     ],
+     "it is the cherry .",
+     true
+    ],
+    [
+     "identify",
+     [
+      "shirt",
+      "apple",
+      "teddy"
+     ],
+     [
+      "where do you see something loud ?"
+     ],
+     "it is the teddy .",
+     false
+    ],
+    [
+     "identify",
+     [
+      "bee",
+      "chili",
+      "ball"
+     ],
+     [
+      "which of these would be big ?"
+     ],
+     "it is the ball .",
+     true
+    ],
+    [
+     "not that",
+     [
+      "shoe",
+      "cactus",
+      "mountain"
+     ],
+     [
+      "hand me the one which is not cold ."
+     ],
+     "it is the hand .",
+     false
+    ],
+    [
+     "not that",
+     [
+      "piano",
+      "cat",
+      "watermelon"
+     ],
+     [
+      "i am after something that is not quiet ."
+     ],
+     "it is the piano .",
+     true
+    ],
+    [
+     "not that",
+     [
+      "bowl",
+      "grapes",
+      "orange"
+     ],
+     [
+      "hand me the one which is not salty ."
+     ],
+     "it is the hand .",
+     false
+    ],
+    [
+     "not that",
+     [
+      "tomato",
+      "bee",
+      "flower"
+     ],
+     [
+      "hand me the one which is not spotted ."
+     ],
+     "it is the hand .",
+     false
+    ],
+    [
+     "in the row",
+     [
+      "rock",
+      "sheep",
+      "bread"
+     ],
+     [
+      "let me know what is last ."
+     ],
+     "it is the bread .",
+     true
+    ],
+    [
+     "in the row",
+     [
+      "sheep",
+      "trumpet",
+      "radio"
+     ],
+     [
+      "let me know what is third ."
+     ],
+     "it is the radio .",
+     true
+    ],
+    [
+     "in the row",
+     [
+      "trumpet",
+      "pizza",
+      "bicycle"
+     ],
+     [
+      "which thing do you see second ?"
+     ],
+     "it is the pizza .",
+     true
+    ],
+    [
+     "in the row",
+     [
+      "bucket",
+      "train",
+      "boy"
+     ],
+     [
+      "which thing do you see first ?"
+     ],
+     "it is the bucket .",
+     true
+    ],
+    [
+     "count",
+     [
+      "castle",
+      "toothbrush",
+      "trumpet"
+     ],
+     [
+      "how many can you see that are sticky ?"
+     ],
+     "three of them are sticky .",
+     true
+    ],
+    [
+     "count",
+     [
+      "spoon",
+      "penguin",
+      "book"
+     ],
+     [
+      "out of these , how many would be loud ?"
+     ],
+     "it is the book .",
+     false
+    ],
+    [
+     "count",
+     [
+      "chocolate",
+      "cactus",
+      "crayon"
+     ],
+     [
+      "out of these , how many would be loud ?"
+     ],
+     "it is the crayon .",
+     false
+    ],
+    [
+     "count",
+     [
+      "balloon",
+      "camera",
+      "wood"
+     ],
+     [
+      "how many can you see that are blue ?"
+     ],
+     "three of them are blue .",
+     true
+    ],
+    [
+     "every",
+     [
+      "egg",
+      "bear",
+      "computer"
+     ],
+     [
+      "tell me , are they soft , all of them ?"
+     ],
+     "yes , all of them are soft .",
+     true
+    ],
+    [
+     "every",
+     [
+      "soup",
+      "popcorn",
+      "radio"
+     ],
+     [
+      "is it so that all of them are huge ?"
+     ],
+     "yes , all of them are huge .",
+     true
+    ],
+    [
+     "every",
+     [
+      "foot",
+      "lion",
+      "bell"
+     ],
+     [
+      "do you find every one of these dirty ?"
+     ],
+     "no , the lion is not dirty .",
+     true
+    ],
+    [
+     "every",
+     [
+      "watch",
+      "magnet",
+      "camera"
+     ],
+     [
+      "is there nothing here that is not blue ?"
+     ],
+     "it is the watch .",
+     false
+    ],
+    [
+     "describe",
+     [
+      "chocolate",
+      "dog",
+      "eye"
+     ],
+     [
+      "tell me something about the chocolate ."
+     ],
+     "the chocolate is bitter and hard .",
+     true
+    ],
+    [
+     "describe",
+     [
+      "rabbit",
+      "owl",
+      "pepper"
+     ],
+     [
+      "tell me something about the pepper ."
+     ],
+     "the pepper is red and spicy .",
+     true
+    ],
+    [
+     "describe",
+     [
+      "pillow",
+      "chair",
+      "umbrella"
+     ],
+     [
+      "tell me something about the pillow ."
+     ],
+     "the pillow is big and soft .",
+     true
+    ],
+    [
+     "describe",
+     [
+      "chili",
+      "honey",
+      "spider"
+     ],
+     [
+      "tell me something about the honey ."
+     ],
+     "the honey is striped and sticky .",
+     true
+    ],
+    [
+     "sensed",
+     [
+      "rose",
+      "leaf"
+     ],
+     [
+      "how do you think the rose looks ?"
+     ],
+     "the rose looks red .",
+     true
+    ],
+    [
+     "sensed",
+     [
+      "coconut",
+      "bear"
+     ],
+     [
+      "let me know how the coconut feels ."
+     ],
+     "the coconut feels rough and hard .",
+     true
+    ],
+    [
+     "sensed",
+     [
+      "fish",
+      "pear"
+     ],
+     [
+      "when you try it , how does the fish look ?"
+     ],
+     "the fish looks white .",
+     true
+    ],
+    [
+     "sensed",
+     [
+      "pear",
+      "shoe"
+     ],
+     [
+      "how do you think the pear feels ?"
+     ],
+     "the pear feels smooth .",
+     true
+    ],
+    [
+     "told quality",
+     [
+      "orange",
+      "key"
+     ],
+     [
+      "the orange is soft now .",
+      "answer me this , is the orange hard ?"
+     ],
+     "no , the lemon is not hard .",
+     false
+    ],
+    [
+     "told quality",
+     [
+      "cloud",
+      "banana"
+     ],
+     [
+      "the banana is light now .",
+      "let me know if the banana is heavy ."
+     ],
+     "no , the banana is not heavy .",
+     true
+    ],
+    [
+     "told quality",
+     [
+      "hat",
+      "candle"
+     ],
+     [
+      "the candle is hot now .",
+      "do you happen to know if the candle is cold ?"
+     ],
+     "no , the candle is not cold .",
+     true
+    ],
+    [
+     "told quality",
+     [
+      "pear",
+      "chili"
+     ],
+     [
+      "the pear is wet now .",
+      "let me know if the pear is dry ."
+     ],
+     "no , the pear is not dry .",
+     true
+    ],
+    [
+     "told event",
+     [
+      "lamp",
+      "shell"
+     ],
+     [
+      "the lamp lifts the shell .",
+      "who would you say lifted the shell ?"
+     ],
+     "it is the lamp .",
+     true
+    ],
+    [
+     "told event",
+     [
+      "tomato",
+      "pillow"
+     ],
+     [
+      "the tomato holds the pillow .",
+      "whom did the tomato hold ?"
+     ],
+     "it is the pillow .",
+     true
+    ],
+    [
+     "told event",
+     [
+      "candy",
+      "candle"
+     ],
+     [
+      "the candy is licked by the candle .",
+      "let me know who is licking the candy ."
+     ],
+     "it is the candle .",
+     true
+    ],
+    [
+     "told event",
+     [
+      "snail",
+      "airplane"
+     ],
+     [
+      "the airplane is lifted by the snail .",
+      "which one has the snail lifted ?"
+     ],
+     "it is the airplane .",
+     true
+    ],
+    [
+     "who",
+     [
+      "potato",
+      "carry",
+      "",
+      "bottle"
+     ],
+     [
+      "which one has the potato carried ?"
+     ],
+     "it is the bottle .",
+     true
+    ],
+    [
+     "who",
+     [
+      "giraffe",
+      "paint",
+      "",
+      "mouth"
+     ],
+     [
+      "which thing is it that the giraffe is painting ?"
+     ],
+     "yes , the giraffe is painting the mouth .",
+     false
+    ],
+    [
+     "who",
+     [
+      "bottle",
+      "catch",
+      "",
+      "bus"
+     ],
+     [
+      "which one do you see catching the bus ?"
+     ],
+     "it is the bottle .",
+     true
+    ],
+    [
+     "who",
+     [
+      "lamp",
+      "lift",
+      "",
+      "flower"
+     ],
+     [
+      "which one has the lamp lifted ?"
+     ],
+     "it is the flower .",
+     true
+    ],
+    [
+     "who is there",
+     [
+      "boat",
+      "",
+      "beside",
+      "baby"
+     ],
+     [
+      "do you see which one is beside the baby ?"
+     ],
+     "it is the boat .",
+     true
+    ],
+    [
+     "who is there",
+     [
+      "truck",
+      "",
+      "beside",
+      "snake"
+     ],
+     [
+      "do you see which one is beside the snake ?"
+     ],
+     "it is the truck .",
+     true
+    ],
+    [
+     "who is there",
+     [
+      "bed",
+      "",
+      "behind",
+      "woman"
+     ],
+     [
+      "let me know what is behind the woman ."
+     ],
+     "it is the bed .",
+     true
+    ],
+    [
+     "who is there",
+     [
+      "rice",
+      "",
+      "in front of",
+      "box"
+     ],
+     [
+      "what have we got in front of the box ?"
+     ],
+     "it is the rice .",
+     true
+    ],
+    [
+     "where is",
+     [
+      "hat",
+      "",
+      "under",
+      "bag"
+     ],
+     [
+      "have you seen the hat , where is it ?"
+     ],
+     "the hat is below the bag .",
+     true
+    ],
+    [
+     "where is",
+     [
+      "mountain",
+      "",
+      "far from",
+      "turtle"
+     ],
+     [
+      "show me where the mountain is ."
+     ],
+     "the mountain is far from the turtle .",
+     true
+    ],
+    [
+     "where is",
+     [
+      "toilet",
+      "",
+      "inside",
+      "candle"
+     ],
+     [
+      "where has the toilet got to ?"
+     ],
+     "it is the candle .",
+     false
+    ],
+    [
+     "where is",
+     [
+      "crab",
+      "",
+      "below",
+      "puzzle"
+     ],
+     [
+      "have you seen the crab , where is it ?"
+     ],
+     "the crab is below the puzzle .",
+     true
+    ],
+    [
+     "doing",
+     [
+      "egg",
+      "rise",
+      "",
+      "elephant"
+     ],
+     [
+      "what would you say the egg is doing ?"
+     ],
+     "the egg is rising .",
+     true
+    ],
+    [
+     "doing",
+     [
+      "grapes",
+      "shake",
+      "",
+      "woman"
+     ],
+     [
+      "what would you say the grapes is doing ?"
+     ],
+     "the grapes is shaking .",
+     true
+    ],
+    [
+     "doing",
+     [
+      "giraffe",
+      "crawl",
+      "past",
+      "popcorn"
+     ],
+     [
+      "do you see the giraffe , what is it doing ?"
+     ],
+     "the giraffe is crawling past the popcorn .",
+     true
+    ],
+    [
+     "doing",
+     [
+      "pencil",
+      "rise",
+      "",
+      "bee"
+     ],
+     [
+      "what would you say the pencil is doing ?"
+     ],
+     "the pencil is rising .",
+     true
+    ],
+    [
+     "so",
+     [
+      "bag",
+      "heat",
+      "",
+      "cookie"
+     ],
+     [
+      "i heard that the bag is heating the cookie , is that true ?"
+     ],
+     "yes , the bag is heating the cookie .",
+     true
+    ],
+    [
+     "so",
+     [
+      "boat",
+      "",
+      "beside",
+      "ring"
+     ],
+     [
+      "could it be that the boat is in the ring ?"
+     ],
+     "no , the boat is beside the ring .",
+     true
+    ],
+    [
+     "so",
+     [
+      "paper",
+      "",
+      "in",
+      "truck"
+     ],
+     [
+      "could it be that the truck is in the paper ?"
+     ],
+     "yes , the truck is in the paper .",
+     false
+    ],
+    [
+     "so",
+     [
+      "cap",
+      "",
+      "to the left of",
+      "bee"
+     ],
+     [
+      "let me know if the bee is to the left of the cap ."
+     ],
+     "no , the bee is to the right of the cap .",
+     true
+    ],
+    [
+     "happens",
+     [
+      "soap",
+      "walk",
+      "out of",
+      "truck"
+     ],
+     [
+      "can you describe what is going on ?"
+     ],
+     "the soap is walking out of the truck .",
+     true
+    ],
+    [
+     "happens",
+     [
+      "octopus",
+      "slide",
+      "out of",
+      "egg"
+     ],
+     [
+      "so what is it that happens here ?"
+     ],
+     "the octopus is sliding out of the egg .",
+     true
+    ],
+    [
+     "happens",
+     [
+      "mountain",
+      "roll",
+      "under",
+      "basket"
+     ],
+     [
+      "let me know what you see ."
+     ],
+     "the mountain is rolling under the basket .",
+     true
+    ],
+    [
+     "happens",
+     [
+      "umbrella",
+      "crack",
+      "",
+      "saw"
+     ],
+     [
+      "what is there to see ?"
+     ],
+     "the umbrella is cracking .",
+     true
+    ],
+    [
+     "it",
+     [
+      "tomato",
+      "shirt"
+     ],
+     [
+      "my friend has the shirt .",
+      "can you tell if it is quiet ?"
+     ],
+     "yes , the shirt is quiet .",
+     true
+    ],
+    [
+     "it",
+     [
+      "soap",
+      "goat"
+     ],
+     [
+      "over here is the soap .",
+      "it is wet , right ?"
+     ],
+     "no , the soap is not wet .",
+     true
+    ],
+    [
+     "it",
+     [
+      "ladder",
+      "onion"
+     ],
+     [
+      "do you see the onion ?",
+      "is it a light one ?"
+     ],
+     "yes , the onion is light .",
+     true
+    ],
+    [
+     "it",
+     [
+      "scissors",
+      "broom"
+     ],
+     [
+      "do you see the broom ?",
+      "is it a small one ?"
+     ],
+     "no , the broom is not small .",
+     true
+    ],
+    [
+     "new thing",
+     [
+      "basket"
+     ],
+     [
+      "yesterday i found a fep , cold and big .",
+      "was the fep cold ?"
+     ],
+     "yes , the fep is cold .",
+     true
+    ],
+    [
+     "new thing",
+     [
+      "octopus"
+     ],
+     [
+      "we call this a tulver , and it is hard and quiet .",
+      "so is the tulver soft ?"
+     ],
+     "no , the tulver is not soft .",
+     true
+    ],
+    [
+     "new thing",
+     [
+      "candle"
+     ],
+     [
+      "listen , any tulver is light and also soft .",
+      "would a tulver be heavy ?"
+     ],
+     "no , the tulver is not heavy .",
+     true
+    ],
+    [
+     "new thing",
+     [
+      "snake"
+     ],
+     [
+      "we call this a blicket , and it is hard and rough .",
+      "so is the blicket hard ?"
+     ],
+     "yes , the blicket is hard .",
+     true
+    ],
+    [
+     "new word",
+     [
+      "ball",
+      "cheese"
+     ],
+     [
+      "remember , toma stands for sour .",
+      "do you see something toma ?"
+     ],
+     "what does toma mean ?",
+     false
+    ],
+    [
+     "new word",
+     [
+      "paper",
+      "shoe"
+     ],
+     [
+      "remember , modi stands for wet .",
+      "do you see something modi ?"
+     ],
+     "what does modi mean ?",
+     false
+    ],
+    [
+     "new word",
+     [
+      "crab",
+      "bee"
+     ],
+     [
+      "i call wet things dax .",
+      "which of these would be dax ?"
+     ],
+     "it is the bee .",
+     true
+    ],
+    [
+     "new word",
+     [
+      "balloon",
+      "hat"
+     ],
+     [
+      "i call hard things kiv .",
+      "which of these would be kiv ?"
+     ],
+     "it is the hat .",
+     true
+    ],
+    [
+     "told sides",
+     [
+      "motorcycle",
+      "present"
+     ],
+     [
+      "the motorcycle goes on the left .",
+      "the present goes on the right .",
+      "which goes on the right ?"
+     ],
+     "it is the present .",
+     true
+    ],
+    [
+     "told sides",
+     [
+      "sun",
+      "boat"
+     ],
+     [
+      "to the left we have the sun and to the right we have the boat .",
+      "what do we have to the right ?"
+     ],
+     "it is the boat .",
+     true
+    ],
+    [
+     "told sides",
+     [
+      "chili",
+      "snail"
+     ],
+     [
+      "left of us is the chili , right of us is the snail .",
+      "what is left of us ?"
+     ],
+     "it is the chili .",
+     true
+    ],
+    [
+     "told sides",
+     [
+      "rocket",
+      "ice"
+     ],
+     [
+      "the ice sits left and the rocket sits right .",
+      "which one sits right ?"
+     ],
+     "it is the rocket .",
+     true
+    ],
+    [
+     "told place",
+     [
+      "pear",
+      "radio"
+     ],
+     [
+      "we keep the pear in the radio .",
+      "what do we keep in the radio ?"
+     ],
+     "it is the pear .",
+     true
+    ],
+    [
+     "told place",
+     [
+      "bell",
+      "pants"
+     ],
+     [
+      "we keep the pants below the bell .",
+      "what do we keep below the bell ?"
+     ],
+     "it is the pants .",
+     true
+    ],
+    [
+     "told place",
+     [
+      "snowman",
+      "potato"
+     ],
+     [
+      "there is the potato to the left of the snowman .",
+      "let me know what is to the left of the snowman ."
+     ],
+     "it is the potato .",
+     true
+    ],
+    [
+     "told place",
+     [
+      "basket",
+      "bath"
+     ],
+     [
+      "we keep the bath inside the basket .",
+      "what do we keep inside the basket ?"
+     ],
+     "it is the bath .",
+     true
+    ],
+    [
+     "told doer",
+     [
+      "shell",
+      "couch"
+     ],
+     [
+      "the couch has been thrown by the shell .",
+      "who has done the throwing ?"
+     ],
+     "it is the shell .",
+     true
+    ],
+    [
+     "told doer",
+     [
+      "train",
+      "candy"
+     ],
+     [
+      "the train has been praised by the candy .",
+      "who has done the praising ?"
+     ],
+     "it is the candy .",
+     true
+    ],
+    [
+     "told doer",
+     [
+      "pan",
+      "octopus"
+     ],
+     [
+      "the pan has been praised by the octopus .",
+      "who has done the praising ?"
+     ],
+     "it is the octopus .",
+     true
+    ],
+    [
+     "told doer",
+     [
+      "pear",
+      "glasses"
+     ],
+     [
+      "poor the glasses , it was blicked by the pear .",
+      "who was it that blicked it ?"
+     ],
+     "it is the pear .",
+     true
+    ],
+    [
+     "told done to",
+     [
+      "train",
+      "clock"
+     ],
+     [
+      "poor the clock , it was fooled by the train .",
+      "who was the one fooled ?"
+     ],
+     "it is the train .",
+     false
+    ],
+    [
+     "told done to",
+     [
+      "tomato",
+      "car"
+     ],
+     [
+      "poor the tomato , it was blicked by the car .",
+      "who was the one blicked ?"
+     ],
+     "it is the car .",
+     false
+    ],
+    [
+     "told done to",
+     [
+      "chair",
+      "dog"
+     ],
+     [
+      "see how the dog steals the chair .",
+      "whom does it steal ?"
+     ],
+     "it is the chair .",
+     true
+    ],
+    [
+     "told done to",
+     [
+      "watermelon",
+      "kangaroo"
+     ],
+     [
+      "the watermelon has been eaten by the kangaroo .",
+      "which one has been eaten ?"
+     ],
+     "it is the watermelon .",
+     true
+    ]
+   ]
+  },
+  {
+   "seed": 1007,
+   "seconds_to_raise": 63,
+   "seconds_to_teach": 123,
+   "scores": {
+    "right": {
+     "name": 99.0,
+     "confirm": 95.0,
+     "not so": 67.0,
+     "either": 73.0,
+     "identify": 98.0,
+     "not that": 54.0,
+     "in the row": 100.0,
+     "count": 96.0,
+     "every": 52.0,
+     "describe": 93.0,
+     "sensed": 84.0,
+     "told quality": 96.0,
+     "told event": 70.0,
+     "who": 68.0,
+     "who is there": 94.0,
+     "where is": 70.0,
+     "doing": 84.0,
+     "so": 71.0,
+     "happens": 57.99999999999999,
+     "it": 100.0,
+     "new thing": 100.0,
+     "new word": 44.0,
+     "told sides": 91.0,
+     "told place": 100.0,
+     "told doer": 98.0,
+     "told done to": 80.0
+    },
+    "deaf": {
+     "name": 99.0,
+     "confirm": 0.0,
+     "not so": 0.0,
+     "either": 0.0,
+     "identify": 28.000000000000004,
+     "not that": 27.0,
+     "in the row": 34.0,
+     "count": 3.0,
+     "every": 0.0,
+     "describe": 3.0,
+     "sensed": 0.0,
+     "told quality": 0.0,
+     "told event": 0.0,
+     "who": 36.0,
+     "who is there": 51.0,
+     "where is": 3.0,
+     "doing": 0.0,
+     "so": 28.999999999999996,
+     "happens": 59.0,
+     "it": 0.0,
+     "new thing": 0.0,
+     "new word": 26.0,
+     "told sides": 1.0,
+     "told place": 1.0,
+     "told doer": 2.0,
+     "told done to": 0.0
+    }
+   },
+   "examples": [
+    [
+     "name",
+     [
+      "baby"
+     ],
+     [
+      "what is it ?"
+     ],
+     "it is the baby .",
+     true
+    ],
+    [
+     "name",
+     [
+      "bottle"
+     ],
+     [
+      "what is it ?"
+     ],
+     "it is the bottle .",
+     true
+    ],
+    [
+     "name",
+     [
+      "mint"
+     ],
+     [
+      "what is it ?"
+     ],
+     "it is the mint .",
+     true
+    ],
+    [
+     "name",
+     [
+      "soap"
+     ],
+     [
+      "what is it ?"
+     ],
+     "it is the soap .",
+     true
+    ],
+    [
+     "confirm",
+     [
+      "paper",
+      "toilet",
+      "bucket"
+     ],
+     [
+      "i heard that the toilet is heavy , is that true ?"
+     ],
+     "no , the toilet is not heavy .",
+     true
+    ],
+    [
+     "confirm",
+     [
+      "pepper",
+      "radio",
+      "sheep"
+     ],
+     [
+      "let me know if the sheep is smooth ."
+     ],
+     "no , the sheep is not smooth .",
+     true
+    ],
+    [
+     "confirm",
+     [
+      "pan",
+      "doll",
+      "airplane"
+     ],
+     [
+      "i heard that the pan is warm , is that true ?"
+     ],
+     "yes , the pan is warm .",
+     false
+    ],
+    [
+     "confirm",
+     [
+      "couch",
+      "cap",
+      "hand"
+     ],
+     [
+      "is the couch what you would call black ?"
+     ],
+     "no , the couch is not black .",
+     true
+    ],
+    [
+     "not so",
+     [
+      "toilet",
+      "goat",
+      "carrot"
+     ],
+     [
+      "is the goat really not hot ?"
+     ],
+     "no , the goat is hot .",
+     true
+    ],
+    [
+     "not so",
+     [
+      "cactus",
+      "lock",
+      "balloon"
+     ],
+     [
+      "is the balloon really not rough ?"
+     ],
+     "yes , the balloon is not rough .",
+     true
+    ],
+    [
+     "not so",
+     [
+      "pepper",
+      "bell",
+      "bath"
+     ],
+     [
+      "i heard the bell is not quiet , is it true ?"
+     ],
+     "no , the bell is quiet .",
+     true
+    ],
+    [
+     "not so",
+     [
+      "train",
+      "scissors",
+      "television"
+     ],
+     [
+      "you do not find the television crunchy , do you ?"
+     ],
+     "no , the television is not crunchy .",
+     false
+    ],
+    [
+     "either",
+     [
+      "knife",
+      "camera"
+     ],
+     [
+      "is the camera wet or perhaps dry ?"
+     ],
+     "the camera is wet .",
+     true
+    ],
+    [
+     "either",
+     [
+      "potato",
+      "banana"
+     ],
+     [
+      "of small and big , which one is the potato ?"
+     ],
+     "it is the potato .",
+     false
+    ],
+    [
+     "either",
+     [
+      "clock",
+      "monkey"
+     ],
+     [
+      "of wet and dry , which one is the clock ?"
+     ],
+     "it is the clock .",
+     false
+    ],
+    [
+     "either",
+     [
+      "wood",
+      "tent"
+     ],
+     [
+      "i forgot if the tent is heavy or light ."
+     ],
+     "the tent is heavy .",
+     true
+    ],
+    [
+     "identify",
+     [
+      "couch",
+      "honey",
+      "bottle"
+     ],
+     [
+      "let me see the grey one ."
+     ],
+     "it is the couch .",
+     true
+    ],
+    [
+     "identify",
+     [
+      "doll",
+      "pizza",
+      "strawberry"
+     ],
+     [
+      "where do you see something sticky ?"
+     ],
+     "it is the doll .",
+     true
+    ],
+    [
+     "identify",
+     [
+      "shoe",
+      "present",
+      "candle"
+     ],
+     [
+      "could you say which one is cold ?"
+     ],
+     "it is the candle .",
+     true
+    ],
+    [
+     "identify",
+     [
+      "apple",
+      "sock",
+      "banana"
+     ],
+     [
+      "let me see the dry one ."
+     ],
+     "it is the sock .",
+     true
+    ],
+    [
+     "not that",
+     [
+      "balloon",
+      "spider",
+      "soup"
+     ],
+     [
+      "let me see the one that is not bitter ."
+     ],
+     "yes , the soup is not bitter .",
+     false
+    ],
+    [
+     "not that",
+     [
+      "fish",
+      "duck",
+      "hand"
+     ],
+     [
+      "let me see the one that is not smooth ."
+     ],
+     "no , the hand is smooth .",
+     false
+    ],
+    [
+     "not that",
+     [
+      "tractor",
+      "toothbrush",
+      "snake"
+     ],
+     [
+      "hand me the one which is not heavy ."
+     ],
+     "it is the hand .",
+     false
+    ],
+    [
+     "not that",
+     [
+      "guitar",
+      "tree",
+      "octopus"
+     ],
+     [
+      "i am after something that is not brown ."
+     ],
+     "it is the guitar .",
+     true
+    ],
+    [
+     "in the row",
+     [
+      "man",
+      "fork",
+      "candy"
+     ],
+     [
+      "which thing do you see first ?"
+     ],
+     "it is the man .",
+     true
+    ],
+    [
+     "in the row",
+     [
+      "candy",
+      "bread",
+      "ring"
+     ],
+     [
+      "which thing do you see last ?"
+     ],
+     "it is the ring .",
+     true
+    ],
+    [
+     "in the row",
+     [
+      "sheep",
+      "candy",
+      "lamp"
+     ],
+     [
+      "which thing do you see first ?"
+     ],
+     "it is the sheep .",
+     true
+    ],
+    [
+     "in the row",
+     [
+      "milk",
+      "dress",
+      "popcorn"
+     ],
+     [
+      "let me know what is second ."
+     ],
+     "it is the dress .",
+     true
+    ],
+    [
+     "count",
+     [
+      "watch",
+      "pear",
+      "water"
+     ],
+     [
+      "how many can you see that are blue ?"
+     ],
+     "two of them are blue .",
+     true
+    ],
+    [
+     "count",
+     [
+      "axe",
+      "toothbrush",
+      "piano"
+     ],
+     [
+      "out of these , how many would be bitter ?"
+     ],
+     "two of them are bitter .",
+     false
+    ],
+    [
+     "count",
+     [
+      "bowl",
+      "shell",
+      "fish"
+     ],
+     [
+      "in all , how many are salty ?"
+     ],
+     "one of them is salty .",
+     true
+    ],
+    [
+     "count",
+     [
+      "snail",
+      "guitar",
+      "piano"
+     ],
+     [
+      "let me know how many of them are grey ."
+     ],
+     "two of them are grey .",
+     true
+    ],
+    [
+     "every",
+     [
+      "bucket",
+      "scarf",
+      "bag"
+     ],
+     [
+      "is there nothing here that is not hard ?"
+     ],
+     "it is the bucket .",
+     false
+    ],
+    [
+     "every",
+     [
+      "rabbit",
+      "guitar",
+      "chicken"
+     ],
+     [
+      "is there nothing here that is not tiny ?"
+     ],
+     "it is the rabbit .",
+     false
+    ],
+    [
+     "every",
+     [
+      "castle",
+      "mountain",
+      "glasses"
+     ],
+     [
+      "is it so that all of them are huge ?"
+     ],
+     "yes , all of them are huge .",
+     true
+    ],
+    [
+     "every",
+     [
+      "scarf",
+      "mouse",
+      "pepper"
+     ],
+     [
+      "is it so that all of them are little ?"
+     ],
+     "yes , all of them are little .",
+     true
+    ],
+    [
+     "describe",
+     [
+      "eye",
+      "lamp",
+      "bus"
+     ],
+     [
+      "tell me something about the eye ."
+     ],
+     "the eye is pink and small .",
+     true
+    ],
+    [
+     "describe",
+     [
+      "water",
+      "television",
+      "snake"
+     ],
+     [
+      "tell me something about the water ."
+     ],
+     "the water is large and cold .",
+     true
+    ],
+    [
+     "describe",
+     [
+      "bucket",
+      "lamp",
+      "baby"
+     ],
+     [
+      "tell me something about the baby ."
+     ],
+     "the baby is sticky and warm .",
+     true
+    ],
+    [
+     "describe",
+     [
+      "pillow",
+      "wood",
+      "apple"
+     ],
+     [
+      "tell me something about the pillow ."
+     ],
+     "the pillow is dry and loud .",
+     true
+    ],
+    [
+     "sensed",
+     [
+      "hat",
+      "pizza"
+     ],
+     [
+      "when you try it , how does the hat look ?"
+     ],
+     "the hat looks white .",
+     true
+    ],
+    [
+     "sensed",
+     [
+      "car",
+      "sandwich"
+     ],
+     [
+      "what would the car feel like ?"
+     ],
+     "the car feels heavy and hard .",
+     true
+    ],
+    [
+     "sensed",
+     [
+      "mouth",
+      "apple"
+     ],
+     [
+      "how do you think the mouth looks ?"
+     ],
+     "i do not know .",
+     false
+    ],
+    [
+     "sensed",
+     [
+      "camera",
+      "basket"
+     ],
+     [
+      "what would the camera feel like ?"
+     ],
+     "the camera feels heavy and hard .",
+     true
+    ],
+    [
+     "told quality",
+     [
+      "clock",
+      "dress"
+     ],
+     [
+      "the dress is smooth now .",
+      "i heard that the dress is rough , is that true ?"
+     ],
+     "no , the dress is not rough .",
+     true
+    ],
+    [
+     "told quality",
+     [
+      "shell",
+      "bucket"
+     ],
+     [
+      "the bucket is cold now .",
+      "answer me this , is the bucket hot ?"
+     ],
+     "no , the bucket is not hot .",
+     true
+    ],
+    [
+     "told quality",
+     [
+      "key",
+      "boot"
+     ],
+     [
+      "the boot is hot now .",
+      "do you happen to know if the boot is hot ?"
+     ],
+     "yes , the dress is hot .",
+     false
+    ],
+    [
+     "told quality",
+     [
+      "piano",
+      "house"
+     ],
+     [
+      "the house is light now .",
+      "is the house what you would call light ?"
+     ],
+     "yes , the house is light .",
+     true
+    ],
+    [
+     "told event",
+     [
+      "television",
+      "cloud"
+     ],
+     [
+      "the cloud chases the television .",
+      "which one ended up chased ?"
+     ],
+     "it is the cloud .",
+     false
+    ],
+    [
+     "told event",
+     [
+      "bottle",
+      "feather"
+     ],
+     [
+      "the bottle is followed by the feather .",
+      "who would you say followed the bottle ?"
+     ],
+     "it is the feather .",
+     true
+    ],
+    [
+     "told event",
+     [
+      "bicycle",
+      "mouth"
+     ],
+     [
+      "the mouth throws the bicycle .",
+      "which one do you see throwing the bicycle ?"
+     ],
+     "it is the mouth .",
+     true
+    ],
+    [
+     "told event",
+     [
+      "milk",
+      "bowl"
+     ],
+     [
+      "the milk kicks the bowl .",
+      "so which one did the kicking here ?"
+     ],
+     "it is the milk .",
+     true
+    ],
+    [
+     "who",
+     [
+      "peach",
+      "hold",
+      "",
+      "hammer"
+     ],
+     [
+      "which one do you see holding the hammer ?"
+     ],
+     "it is the peach .",
+     true
+    ],
+    [
+     "who",
+     [
+      "feather",
+      "follow",
+      "",
+      "pineapple"
+     ],
+     [
+      "who would you say followed the pineapple ?"
+     ],
+     "it is the feather .",
+     true
+    ],
+    [
+     "who",
+     [
+      "bus",
+      "squash",
+      "",
+      "watch"
+     ],
+     [
+      "whom did the bus squash ?"
+     ],
+     "it is the watch .",
+     true
+    ],
+    [
+     "who",
+     [
+      "fork",
+      "paint",
+      "",
+      "snow"
+     ],
+     [
+      "which one has the fork painted ?"
+     ],
+     "it is the snow .",
+     true
+    ],
+    [
+     "who is there",
+     [
+      "water",
+      "",
+      "to the right of",
+      "clock"
+     ],
+     [
+      "what would i find to the right of the clock ?"
+     ],
+     "it is the water .",
+     true
+    ],
+    [
+     "who is there",
+     [
+      "cake",
+      "",
+      "behind",
+      "coin"
+     ],
+     [
+      "what have we got behind the coin ?"
+     ],
+     "it is the cake .",
+     true
+    ],
+    [
+     "who is there",
+     [
+      "sunflower",
+      "",
+      "above",
+      "mint"
+     ],
+     [
+      "let me know what is above the mint ."
+     ],
+     "it is the sunflower .",
+     true
+    ],
+    [
+     "who is there",
+     [
+      "popcorn",
+      "",
+      "near",
+      "ice"
+     ],
+     [
+      "what have we got near the ice ?"
+     ],
+     "it is the popcorn .",
+     true
+    ],
+    [
+     "where is",
+     [
+      "watch",
+      "",
+      "next to",
+      "bell"
+     ],
+     [
+      "have you seen the watch , where is it ?"
+     ],
+     "the watch is beside the bell .",
+     true
+    ],
+    [
+     "where is",
+     [
+      "bicycle",
+      "",
+      "in",
+      "lock"
+     ],
+     [
+      "let me know where the bicycle is ."
+     ],
+     "the bicycle is inside the lock .",
+     true
+    ],
+    [
+     "where is",
+     [
+      "butterfly",
+      "",
+      "near",
+      "water"
+     ],
+     [
+      "have you seen the butterfly , where is it ?"
+     ],
+     "the butterfly is in front of the water .",
+     true
+    ],
+    [
+     "where is",
+     [
+      "snake",
+      "",
+      "over",
+      "orange"
+     ],
+     [
+      "show me where the snake is ."
+     ],
+     "the snake is above the lemon .",
+     false
+    ],
+    [
+     "doing",
+     [
+      "rose",
+      "rise",
+      "",
+      "snake"
+     ],
+     [
+      "let me know what the rose is doing ."
+     ],
+     "the rose is rising .",
+     true
+    ],
+    [
+     "doing",
+     [
+      "boat",
+      "walk",
+      "out of",
+      "lamp"
+     ],
+     [
+      "let me know what the boat is doing ."
+     ],
+     "the boat is walking out of the lamp .",
+     true
+    ],
+    [
+     "doing",
+     [
+      "spoon",
+      "heat",
+      "",
+      "doll"
+     ],
+     [
+      "what has the spoon been doing ?"
+     ],
+     "the spoon is heating the doll .",
+     true
+    ],
+    [
+     "doing",
+     [
+      "drum",
+      "jump",
+      "over",
+      "butterfly"
+     ],
+     [
+      "what has the drum been doing ?"
+     ],
+     "the drum is jumping over the butterfly .",
+     true
+    ],
+    [
+     "so",
+     [
+      "moon",
+      "",
+      "near",
+      "trumpet"
+     ],
+     [
+      "could it be that the moon is over the trumpet ?"
+     ],
+     "no , the moon is near the trumpet .",
+     true
+    ],
+    [
+     "so",
+     [
+      "coin",
+      "hit",
+      "",
+      "bed"
+     ],
+     [
+      "do you see the bed being caught by the coin ?"
+     ],
+     "no , the coin is hitting the bed .",
+     true
+    ],
+    [
+     "so",
+     [
+      "scissors",
+      "heat",
+      "",
+      "boy"
+     ],
+     [
+      "i heard that the scissors is heating the boy , is that true ?"
+     ],
+     "yes , the scissors is heating the boy .",
+     true
+    ],
+    [
+     "so",
+     [
+      "banana",
+      "break",
+      "",
+      "shoe"
+     ],
+     [
+      "do you see the shoe being broken by the banana ?"
+     ],
+     "i see the banana .",
+     false
+    ],
+    [
+     "happens",
+     [
+      "lamp",
+      "walk",
+      "off",
+      "eye"
+     ],
+     [
+      "what is there to see ?"
+     ],
+     "it is the lamp .",
+     false
+    ],
+    [
+     "happens",
+     [
+      "trumpet",
+      "fly",
+      "past",
+      "chili"
+     ],
+     [
+      "so what is it that happens here ?"
+     ],
+     "the trumpet is flying past the chili .",
+     true
+    ],
+    [
+     "happens",
+     [
+      "shoe",
+      "jump",
+      "through",
+      "sunflower"
+     ],
+     [
+      "what is there to see ?"
+     ],
+     "it is the shoe .",
+     false
+    ],
+    [
+     "happens",
+     [
+      "snow",
+      "spin",
+      "",
+      "fire"
+     ],
+     [
+      "let me know what you see ."
+     ],
+     "the fire is far from the snow .",
+     false
+    ],
+    [
+     "it",
+     [
+      "shell",
+      "fish"
+     ],
+     [
+      "let us talk about the shell .",
+      "do you find it cold ?"
+     ],
+     "no , the shell is not cold .",
+     true
+    ],
+    [
+     "it",
+     [
+      "fork",
+      "carrot"
+     ],
+     [
+      "do you see the carrot ?",
+      "is it a rough one ?"
+     ],
+     "yes , the carrot is rough .",
+     true
+    ],
+    [
+     "it",
+     [
+      "chicken",
+      "bottle"
+     ],
+     [
+      "do you see the chicken ?",
+      "is it a smooth one ?"
+     ],
+     "yes , the chicken is smooth .",
+     true
+    ],
+    [
+     "it",
+     [
+      "lemon",
+      "water"
+     ],
+     [
+      "over here is the water .",
+      "it is wet , right ?"
+     ],
+     "yes , the water is wet .",
+     true
+    ],
+    [
+     "new thing",
+     [
+      "knife"
+     ],
+     [
+      "listen , any tulver is loud and also big .",
+      "would a tulver be loud ?"
+     ],
+     "yes , the tulver is loud .",
+     true
+    ],
+    [
+     "new thing",
+     [
+      "frog"
+     ],
+     [
+      "we call this a tulver , and it is small and smooth .",
+      "so is the tulver big ?"
+     ],
+     "no , the tulver is not big .",
+     true
+    ],
+    [
+     "new thing",
+     [
+      "butterfly"
+     ],
+     [
+      "listen , any kiv is quiet and also smooth .",
+      "would a kiv be loud ?"
+     ],
+     "no , the kiv is not loud .",
+     true
+    ],
+    [
+     "new thing",
+     [
+      "leaf"
+     ],
+     [
+      "yesterday i found a toma , quiet and cold .",
+      "was the toma loud ?"
+     ],
+     "no , the toma is not loud .",
+     true
+    ],
+    [
+     "new word",
+     [
+      "flower",
+      "pizza"
+     ],
+     [
+      "i call spotted things blicket .",
+      "which of these would be blicket ?"
+     ],
+     "it is the pizza .",
+     true
+    ],
+    [
+     "new word",
+     [
+      "cherry",
+      "motorcycle"
+     ],
+     [
+      "people here say toma when they mean orange .",
+      "so which one is toma ?"
+     ],
+     "it is the cherry .",
+     true
+    ],
+    [
+     "new word",
+     [
+      "cap",
+      "bag"
+     ],
+     [
+      "people here say modi when they mean spotted .",
+      "so which one is modi ?"
+     ],
+     "it is the cap .",
+     true
+    ],
+    [
+     "new word",
+     [
+      "bread",
+      "pig"
+     ],
+     [
+      "remember , kiv stands for sticky .",
+      "do you see something kiv ?"
+     ],
+     "what does kiv mean ?",
+     false
+    ],
+    [
+     "told sides",
+     [
+      "crab",
+      "basket"
+     ],
+     [
+      "to the left we have the basket and to the right we have the crab .",
+      "what do we have to the left ?"
+     ],
+     "it is the basket .",
+     true
+    ],
+    [
+     "told sides",
+     [
+      "glove",
+      "pencil"
+     ],
+     [
+      "to the left we have the glove and to the right we have the pencil .",
+      "what do we have to the left ?"
+     ],
+     "it is the glove .",
+     true
+    ],
+    [
+     "told sides",
+     [
+      "butterfly",
+      "candle"
+     ],
+     [
+      "left of us is the butterfly , right of us is the candle .",
+      "what is left of us ?"
+     ],
+     "it is the butterfly .",
+     true
+    ],
+    [
+     "told sides",
+     [
+      "flower",
+      "sun"
+     ],
+     [
+      "the sun sits left and the flower sits right .",
+      "which one sits left ?"
+     ],
+     "it is the sun .",
+     true
+    ],
+    [
+     "told place",
+     [
+      "present",
+      "bucket"
+     ],
+     [
+      "look , the bucket sits on the present .",
+      "which one sits on the present ?"
+     ],
+     "it is the bucket .",
+     true
+    ],
+    [
+     "told place",
+     [
+      "strawberry",
+      "sock"
+     ],
+     [
+      "we keep the sock on the strawberry .",
+      "what do we keep on the strawberry ?"
+     ],
+     "it is the sock .",
+     true
+    ],
+    [
+     "told place",
+     [
+      "bell",
+      "camera"
+     ],
+     [
+      "look , the camera sits above the bell .",
+      "which one sits above the bell ?"
+     ],
+     "it is the camera .",
+     true
+    ],
+    [
+     "told place",
+     [
+      "bath",
+      "honey"
+     ],
+     [
+      "there is the honey to the left of the bath .",
+      "let me know what is to the left of the bath ."
+     ],
+     "it is the honey .",
+     true
+    ],
+    [
+     "told doer",
+     [
+      "cactus",
+      "strawberry"
+     ],
+     [
+      "the strawberry just threw the cactus .",
+      "who was the one throwing ?"
+     ],
+     "it is the goat .",
+     false
+    ],
+    [
+     "told doer",
+     [
+      "television",
+      "cherry"
+     ],
+     [
+      "poor the cherry , it was touched by the television .",
+      "who was it that touched it ?"
+     ],
+     "it is the television .",
+     true
+    ],
+    [
+     "told doer",
+     [
+      "wood",
+      "radio"
+     ],
+     [
+      "poor the radio , it was tickled by the wood .",
+      "who was it that tickled it ?"
+     ],
+     "it is the wood .",
+     true
+    ],
+    [
+     "told doer",
+     [
+      "crayon",
+      "sponge"
+     ],
+     [
+      "yesterday the sponge fooled the crayon .",
+      "which one did it ?"
+     ],
+     "it is the sponge .",
+     true
+    ],
+    [
+     "told done to",
+     [
+      "car",
+      "grapes"
+     ],
+     [
+      "yesterday the grapes broke the car .",
+      "which one got broken ?"
+     ],
+     "it is the car .",
+     true
+    ],
+    [
+     "told done to",
+     [
+      "crown",
+      "guitar"
+     ],
+     [
+      "poor the crown , it was beaten by the guitar .",
+      "who was the one beaten ?"
+     ],
+     "it is the guitar .",
+     false
+    ],
+    [
+     "told done to",
+     [
+      "saw",
+      "sunflower"
+     ],
+     [
+      "the sunflower has been dropped by the saw .",
+      "which one has been dropped ?"
+     ],
+     "it is the sunflower .",
+     true
+    ],
+    [
+     "told done to",
+     [
+      "man",
+      "flower"
+     ],
+     [
+      "see how the man blicks the flower .",
+      "whom does it blick ?"
+     ],
+     "it is the flower .",
+     true
+    ]
+   ]
+  },
+  {
+   "seed": 1008,
+   "seconds_to_raise": 61,
+   "seconds_to_teach": 116,
+   "scores": {
+    "right": {
+     "name": 99.0,
+     "confirm": 94.0,
+     "not so": 71.0,
+     "either": 83.0,
+     "identify": 95.0,
+     "not that": 80.0,
+     "in the row": 99.0,
+     "count": 89.0,
+     "every": 51.0,
+     "describe": 94.0,
+     "sensed": 93.0,
+     "told quality": 100.0,
+     "told event": 87.0,
+     "who": 85.0,
+     "who is there": 99.0,
+     "where is": 96.0,
+     "doing": 87.0,
+     "so": 80.0,
+     "happens": 83.0,
+     "it": 99.0,
+     "new thing": 100.0,
+     "new word": 41.0,
+     "told sides": 87.0,
+     "told place": 100.0,
+     "told doer": 97.0,
+     "told done to": 81.0
+    },
+    "deaf": {
+     "name": 99.0,
+     "confirm": 0.0,
+     "not so": 0.0,
+     "either": 0.0,
+     "identify": 40.0,
+     "not that": 37.0,
+     "in the row": 38.0,
+     "count": 1.0,
+     "every": 4.0,
+     "describe": 0.0,
+     "sensed": 0.0,
+     "told quality": 0.0,
+     "told event": 0.0,
+     "who": 46.0,
+     "who is there": 53.0,
+     "where is": 3.0,
+     "doing": 1.0,
+     "so": 23.0,
+     "happens": 83.0,
+     "it": 0.0,
+     "new thing": 0.0,
+     "new word": 19.0,
+     "told sides": 3.0,
+     "told place": 1.0,
+     "told doer": 0.0,
+     "told done to": 0.0
+    }
+   },
+   "examples": [
+    [
+     "name",
+     [
+      "carrot"
+     ],
+     [
+      "what is it ?"
+     ],
+     "it is the carrot .",
+     true
+    ],
+    [
+     "name",
+     [
+      "bicycle"
+     ],
+     [
+      "what is it ?"
+     ],
+     "it is the bicycle .",
+     true
+    ],
+    [
+     "name",
+     [
+      "scarf"
+     ],
+     [
+      "what is it ?"
+     ],
+     "it is the scarf .",
+     true
+    ],
+    [
+     "name",
+     [
+      "cake"
+     ],
+     [
+      "what is it ?"
+     ],
+     "it is the cake .",
+     true
+    ],
+    [
+     "confirm",
+     [
+      "boy",
+      "ball",
+      "rice"
+     ],
+     [
+      "i heard that the ball is dry , is that true ?"
+     ],
+     "no , the ball is not dry .",
+     true
+    ],
+    [
+     "confirm",
+     [
+      "doll",
+      "soap",
+      "pepper"
+     ],
+     [
+      "i heard that the pepper is clean , is that true ?"
+     ],
+     "no , the pepper is not clean .",
+     true
+    ],
+    [
+     "confirm",
+     [
+      "cloud",
+      "apple",
+      "bed"
+     ],
+     [
+      "do you happen to know if the bed is sweet ?"
+     ],
+     "yes , the bed is sweet .",
+     true
+    ],
+    [
+     "confirm",
+     [
+      "turtle",
+      "scissors",
+      "sheep"
+     ],
+     [
+      "do you happen to know if the scissors is soft ?"
+     ],
+     "no , the scissors is not soft .",
+     true
+    ],
+    [
+     "not so",
+     [
+      "cactus",
+      "ant",
+      "tiger"
+     ],
+     [
+      "is the tiger really not black ?"
+     ],
+     "yes , the tiger is not black .",
+     true
+    ],
+    [
+     "not so",
+     [
+      "water",
+      "airplane",
+      "doll"
+     ],
+     [
+      "it seems that the doll is not clean , yes or no ?"
+     ],
+     "yes , the doll is not clean .",
+     false
+    ],
+    [
+     "not so",
+     [
+      "piano",
+      "crab",
+      "bear"
+     ],
+     [
+      "is the bear really not grey ?"
+     ],
+     "no , the bear is grey .",
+     true
+    ],
+    [
+     "not so",
+     [
+      "pepper",
+      "bowl",
+      "nose"
+     ],
+     [
+      "is the nose really not sweet ?"
+     ],
+     "yes , the nose is not sweet .",
+     true
+    ],
+    [
+     "either",
+     [
+      "camera",
+      "house"
+     ],
+     [
+      "tell me , is the camera rather dry or rather wet ?"
+     ],
+     "the camera is wet .",
+     true
+    ],
+    [
+     "either",
+     [
+      "bread",
+      "rose"
+     ],
+     [
+      "i forgot if the rose is heavy or light ."
+     ],
+     "the rose is light .",
+     true
+    ],
+    [
+     "either",
+     [
+      "crab",
+      "elephant"
+     ],
+     [
+      "tell me , is the crab rather dry or rather wet ?"
+     ],
+     "the crab is wet .",
+     true
+    ],
+    [
+     "either",
+     [
+      "airplane",
+      "bear"
+     ],
+     [
+      "is the bear cold or perhaps hot ?"
+     ],
+     "the bear is cold .",
+     true
+    ],
+    [
+     "identify",
+     [
+      "bicycle",
+      "moon",
+      "kite"
+     ],
+     [
+      "which one do i take if i like huge things ?"
+     ],
+     "it is the moon .",
+     true
+    ],
+    [
+     "identify",
+     [
+      "cherry",
+      "peach",
+      "water"
+     ],
+     [
+      "where do you see something broken ?"
+     ],
+     "it is the water .",
+     true
+    ],
+    [
+     "identify",
+     [
+      "bell",
+      "shirt",
+      "sun"
+     ],
+     [
+      "where do you see something sweet ?"
+     ],
+     "it is the shirt .",
+     true
+    ],
+    [
+     "identify",
+     [
+      "drum",
+      "puzzle",
+      "tree"
+     ],
+     [
+      "let me see the crunchy one ."
+     ],
+     "it is the drum .",
+     true
+    ],
+    [
+     "not that",
+     [
+      "lion",
+      "ladder",
+      "camera"
+     ],
+     [
+      "hand me the one which is not smooth ."
+     ],
+     "it is the hand .",
+     false
+    ],
+    [
+     "not that",
+     [
+      "train",
+      "trumpet",
+      "drum"
+     ],
+     [
+      "hand me the one which is not huge ."
+     ],
+     "it is the hand .",
+     false
+    ],
+    [
+     "not that",
+     [
+      "baby",
+      "bee",
+      "magnet"
+     ],
+     [
+      "let me see the one that is not tiny ."
+     ],
+     "it is the bee .",
+     true
+    ],
+    [
+     "not that",
+     [
+      "chocolate",
+      "bread",
+      "foot"
+     ],
+     [
+      "i am after something that is not yellow ."
+     ],
+     "it is the bread .",
+     true
+    ],
+    [
+     "in the row",
+     [
+      "candy",
+      "glasses",
+      "lamp"
+     ],
+     [
+      "which thing do you see second ?"
+     ],
+     "it is the glasses .",
+     true
+    ],
+    [
+     "in the row",
+     [
+      "broom",
+      "flower",
+      "cat"
+     ],
+     [
+      "let me know what is last ."
+     ],
+     "it is the cat .",
+     true
+    ],
+    [
+     "in the row",
+     [
+      "giraffe",
+      "candle",
+      "girl"
+     ],
+     [
+      "let me know what is first ."
+     ],
+     "it is the giraffe .",
+     true
+    ],
+    [
+     "in the row",
+     [
+      "elephant",
+      "watermelon",
+      "candle"
+     ],
+     [
+      "which thing do you see last ?"
+     ],
+     "it is the candle .",
+     true
+    ],
+    [
+     "count",
+     [
+      "woman",
+      "milk",
+      "camera"
+     ],
+     [
+      "in all , how many are little ?"
+     ],
+     "three of them are little .",
+     true
+    ],
+    [
+     "count",
+     [
+      "guitar",
+      "snowman",
+      "candy"
+     ],
+     [
+      "let me know how many of them are brown ."
+     ],
+     "three of them are brown .",
+     true
+    ],
+    [
+     "count",
+     [
+      "television",
+      "bowl",
+      "foot"
+     ],
+     [
+      "out of these , how many would be salty ?"
+     ],
+     "one of them is salty .",
+     true
+    ],
+    [
+     "count",
+     [
+      "leaf",
+      "pineapple",
+      "chicken"
+     ],
+     [
+      "how many can you see that are small ?"
+     ],
+     "three of them are small .",
+     true
+    ],
+    [
+     "every",
+     [
+      "camera",
+      "saw",
+      "pear"
+     ],
+     [
+      "tell me , are they clean , all of them ?"
+     ],
+     "no , the camera is not clean .",
+     false
+    ],
+    [
+     "every",
+     [
+      "orange",
+      "nose",
+      "hand"
+     ],
+     [
+      "do you find every one of these orange ?"
+     ],
+     "yes , the hand is orange .",
+     false
+    ],
+    [
+     "every",
+     [
+      "feather",
+      "lemon",
+      "goat"
+     ],
+     [
+      "is there nothing here that is not bitter ?"
+     ],
+     "it is the feather .",
+     false
+    ],
+    [
+     "every",
+     [
+      "bear",
+      "glove",
+      "mint"
+     ],
+     [
+      "is there nothing here that is not hard ?"
+     ],
+     "it is the mint .",
+     false
+    ],
+    [
+     "describe",
+     [
+      "ant",
+      "snake",
+      "soap"
+     ],
+     [
+      "tell me something about the soap ."
+     ],
+     "the soap is blue and smooth .",
+     true
+    ],
+    [
+     "describe",
+     [
+      "chicken",
+      "sandwich",
+      "kite"
+     ],
+     [
+      "tell me something about the kite ."
+     ],
+     "the kite is purple and bitter .",
+     true
+    ],
+    [
+     "describe",
+     [
+      "turtle",
+      "tractor",
+      "castle"
+     ],
+     [
+      "tell me something about the tractor ."
+     ],
+     "the tractor is orange and loud .",
+     true
+    ],
+    [
+     "describe",
+     [
+      "strawberry",
+      "rabbit",
+      "kangaroo"
+     ],
+     [
+      "tell me something about the kangaroo ."
+     ],
+     "the kangaroo is crunchy and soft .",
+     true
+    ],
+    [
+     "sensed",
+     [
+      "balloon",
+      "fire"
+     ],
+     [
+      "what would the balloon feel like ?"
+     ],
+     "the balloon feels smooth and light .",
+     true
+    ],
+    [
+     "sensed",
+     [
+      "coffee",
+      "camera"
+     ],
+     [
+      "let me know how the coffee looks ."
+     ],
+     "the coffee looks white .",
+     false
+    ],
+    [
+     "sensed",
+     [
+      "tractor",
+      "key"
+     ],
+     [
+      "what would the tractor feel like ?"
+     ],
+     "the tractor feels rough and heavy .",
+     true
+    ],
+    [
+     "sensed",
+     [
+      "grapes",
+      "toilet"
+     ],
+     [
+      "when you try it , how does the grapes taste ?"
+     ],
+     "the grapes tastes sweet .",
+     true
+    ],
+    [
+     "told quality",
+     [
+      "penguin",
+      "tomato"
+     ],
+     [
+      "the penguin is hard now .",
+      "answer me this , is the penguin soft ?"
+     ],
+     "no , the penguin is not soft .",
+     true
+    ],
+    [
+     "told quality",
+     [
+      "basket",
+      "soup"
+     ],
+     [
+      "the basket is dry now .",
+      "i heard that the basket is wet , is that true ?"
+     ],
+     "no , the basket is not wet .",
+     true
+    ],
+    [
+     "told quality",
+     [
+      "watermelon",
+      "scissors"
+     ],
+     [
+      "the scissors is heavy now .",
+      "do you happen to know if the scissors is light ?"
+     ],
+     "no , the scissors is not light .",
+     true
+    ],
+    [
+     "told quality",
+     [
+      "peach",
+      "tooth"
+     ],
+     [
+      "the tooth is wet now .",
+      "i heard that the tooth is wet , is that true ?"
+     ],
+     "yes , the tooth is wet .",
+     true
+    ],
+    [
+     "told event",
+     [
+      "dress",
+      "fish"
+     ],
+     [
+      "the dress throws the fish .",
+      "so which one did the throwing here ?"
+     ],
+     "it is the dress .",
+     true
+    ],
+    [
+     "told event",
+     [
+      "banana",
+      "book"
+     ],
+     [
+      "the book is heated by the banana .",
+      "so which one did the heating here ?"
+     ],
+     "it is the banana .",
+     true
+    ],
+    [
+     "told event",
+     [
+      "chicken",
+      "shoe"
+     ],
+     [
+      "the shoe is pulled by the chicken .",
+      "so which one did the pulling here ?"
+     ],
+     "it is the chicken .",
+     true
+    ],
+    [
+     "told event",
+     [
+      "lamp",
+      "rock"
+     ],
+     [
+      "the lamp drops the rock .",
+      "which one do you see dropping the rock ?"
+     ],
+     "it is the lamp .",
+     true
+    ],
+    [
+     "who",
+     [
+      "tree",
+      "eat",
+      "",
+      "motorcycle"
+     ],
+     [
+      "whom did the tree eat ?"
+     ],
+     "it is the motorcycle .",
+     true
+    ],
+    [
+     "who",
+     [
+      "feather",
+      "hug",
+      "",
+      "couch"
+     ],
+     [
+      "let me know who is hugging the couch ."
+     ],
+     "it is the feather .",
+     true
+    ],
+    [
+     "who",
+     [
+      "penguin",
+      "bite",
+      "",
+      "boat"
+     ],
+     [
+      "which one do you see biting the boat ?"
+     ],
+     "it is the penguin .",
+     true
+    ],
+    [
+     "who",
+     [
+      "turtle",
+      "eat",
+      "",
+      "sponge"
+     ],
+     [
+      "whom did the turtle eat ?"
+     ],
+     "it is the sponge .",
+     true
+    ],
+    [
+     "who is there",
+     [
+      "shell",
+      "",
+      "on",
+      "axe"
+     ],
+     [
+      "what would i find on the axe ?"
+     ],
+     "it is the shell .",
+     true
+    ],
+    [
+     "who is there",
+     [
+      "coffee",
+      "",
+      "above",
+      "elephant"
+     ],
+     [
+      "let me know what is above the elephant ."
+     ],
+     "it is the coffee .",
+     true
+    ],
+    [
+     "who is there",
+     [
+      "soap",
+      "",
+      "under",
+      "helicopter"
+     ],
+     [
+      "what have we got under the helicopter ?"
+     ],
+     "it is the soap .",
+     true
+    ],
+    [
+     "who is there",
+     [
+      "sunflower",
+      "",
+      "next to",
+      "foot"
+     ],
+     [
+      "let me know what is next to the foot ."
+     ],
+     "it is the sunflower .",
+     true
+    ],
+    [
+     "where is",
+     [
+      "fire",
+      "",
+      "far from",
+      "monkey"
+     ],
+     [
+      "show me where the fire is ."
+     ],
+     "the fire is far from the monkey .",
+     true
+    ],
+    [
+     "where is",
+     [
+      "water",
+      "",
+      "far from",
+      "cherry"
+     ],
+     [
+      "let me know where the water is ."
+     ],
+     "the water is far from the cherry .",
+     true
+    ],
+    [
+     "where is",
+     [
+      "baby",
+      "",
+      "beside",
+      "tooth"
+     ],
+     [
+      "where has the baby got to ?"
+     ],
+     "the baby is beside the tooth .",
+     true
+    ],
+    [
+     "where is",
+     [
+      "carrot",
+      "",
+      "in front of",
+      "hand"
+     ],
+     [
+      "show me where the carrot is ."
+     ],
+     "the carrot is in front of the hand .",
+     true
+    ],
+    [
+     "doing",
+     [
+      "soup",
+      "fly",
+      "around",
+      "phone"
+     ],
+     [
+      "what has the soup been doing ?"
+     ],
+     "the soup is jumping around the phone .",
+     false
+    ],
+    [
+     "doing",
+     [
+      "snake",
+      "shake",
+      "",
+      "corn"
+     ],
+     [
+      "what would you say the snake is doing ?"
+     ],
+     "the snake is shaking .",
+     true
+    ],
+    [
+     "doing",
+     [
+      "giraffe",
+      "hit",
+      "",
+      "watch"
+     ],
+     [
+      "let me know what the giraffe is doing ."
+     ],
+     "the giraffe is hitting the watch .",
+     true
+    ],
+    [
+     "doing",
+     [
+      "mountain",
+      "follow",
+      "",
+      "mouse"
+     ],
+     [
+      "what has the mountain been doing ?"
+     ],
+     "the mountain is following the mouse .",
+     true
+    ],
+    [
+     "so",
+     [
+      "candle",
+      "",
+      "in front of",
+      "cactus"
+     ],
+     [
+      "let me know if the candle is beside the cactus ."
+     ],
+     "yes , the candle is in front of the cactus .",
+     false
+    ],
+    [
+     "so",
+     [
+      "ice",
+      "",
+      "in front of",
+      "fire"
+     ],
+     [
+      "let me know if the fire is in front of the ice ."
+     ],
+     "no , the fire is behind the ice .",
+     true
+    ],
+    [
+     "so",
+     [
+      "spoon",
+      "",
+      "inside",
+      "rocket"
+     ],
+     [
+      "let me know if the spoon is behind the rocket ."
+     ],
+     "no , the spoon is inside the rocket .",
+     true
+    ],
+    [
+     "so",
+     [
+      "bag",
+      "pull",
+      "",
+      "rabbit"
+     ],
+     [
+      "do you see the bag being pulled by the rabbit ?"
+     ],
+     "no , the rabbit is pushing the bag .",
+     false
+    ],
+    [
+     "happens",
+     [
+      "honey",
+      "touch",
+      "",
+      "book"
+     ],
+     [
+      "what is there to see ?"
+     ],
+     "the honey is touching the book .",
+     true
+    ],
+    [
+     "happens",
+     [
+      "frog",
+      "slide",
+      "off",
+      "car"
+     ],
+     [
+      "what is there to see ?"
+     ],
+     "the car is growing .",
+     false
+    ],
+    [
+     "happens",
+     [
+      "man",
+      "roll",
+      "around",
+      "bowl"
+     ],
+     [
+      "so what is it that happens here ?"
+     ],
+     "the man is rolling around the bowl .",
+     true
+    ],
+    [
+     "happens",
+     [
+      "pants",
+      "catch",
+      "",
+      "cake"
+     ],
+     [
+      "let me know what you see ."
+     ],
+     "the pants is catching the cake .",
+     true
+    ],
+    [
+     "it",
+     [
+      "bread",
+      "ball"
+     ],
+     [
+      "my friend has the ball .",
+      "can you tell if it is big ?"
+     ],
+     "yes , the ball is big .",
+     true
+    ],
+    [
+     "it",
+     [
+      "pear",
+      "doll"
+     ],
+     [
+      "somebody gave me the doll .",
+      "and is it wet ?"
+     ],
+     "yes , the doll is wet .",
+     true
+    ],
+    [
+     "it",
+     [
+      "octopus",
+      "duck"
+     ],
+     [
+      "let us talk about the octopus .",
+      "do you find it dry ?"
+     ],
+     "no , the octopus is not dry .",
+     true
+    ],
+    [
+     "it",
+     [
+      "bell",
+      "crab"
+     ],
+     [
+      "do you see the crab ?",
+      "is it a soft one ?"
+     ],
+     "yes , the crab is soft .",
+     true
+    ],
+    [
+     "new thing",
+     [
+      "crown"
+     ],
+     [
+      "we call this a blicket , and it is soft and wet .",
+      "so is the blicket hard ?"
+     ],
+     "no , the blicket is not hard .",
+     true
+    ],
+    [
+     "new thing",
+     [
+      "strawberry"
+     ],
+     [
+      "listen , any fep is loud and also small .",
+      "would a fep be loud ?"
+     ],
+     "yes , the fep is loud .",
+     true
+    ],
+    [
+     "new thing",
+     [
+      "star"
+     ],
+     [
+      "we call this a fep , and it is wet and cold .",
+      "so is the fep dry ?"
+     ],
+     "no , the fep is not dry .",
+     true
+    ],
+    [
+     "new thing",
+     [
+      "duck"
+     ],
+     [
+      "my own dax is dry and loud , you know .",
+      "is it true that the dax is wet ?"
+     ],
+     "no , the dax is not wet .",
+     true
+    ],
+    [
+     "new word",
+     [
+      "bottle",
+      "watch"
+     ],
+     [
+      "i call clean things dax .",
+      "which of these would be dax ?"
+     ],
+     "it is the watch .",
+     false
+    ],
+    [
+     "new word",
+     [
+      "bread",
+      "pencil"
+     ],
+     [
+      "i call crunchy things kiv .",
+      "which of these would be kiv ?"
+     ],
+     "it is the bread .",
+     true
+    ],
+    [
+     "new word",
+     [
+      "shirt",
+      "banana"
+     ],
+     [
+      "remember , kiv stands for dry .",
+      "do you see something kiv ?"
+     ],
+     "what does kiv mean ?",
+     false
+    ],
+    [
+     "new word",
+     [
+      "grapes",
+      "pretzel"
+     ],
+     [
+      "people here say toma when they mean sharp .",
+      "so which one is toma ?"
+     ],
+     "it is the grapes .",
+     true
+    ],
+    [
+     "told sides",
+     [
+      "strawberry",
+      "sun"
+     ],
+     [
+      "the strawberry sits left and the sun sits right .",
+      "which one sits left ?"
+     ],
+     "it is the strawberry .",
+     true
+    ],
+    [
+     "told sides",
+     [
+      "fire",
+      "radio"
+     ],
+     [
+      "the radio goes on the left .",
+      "the fire goes on the right .",
+      "which goes on the right ?"
+     ],
+     "it is the fire .",
+     true
+    ],
+    [
+     "told sides",
+     [
+      "book",
+      "knife"
+     ],
+     [
+      "to the left we have the knife and to the right we have the book .",
+      "what do we have to the left ?"
+     ],
+     "it is the knife .",
+     true
+    ],
+    [
+     "told sides",
+     [
+      "couch",
+      "giraffe"
+     ],
+     [
+      "left of us is the couch , right of us is the giraffe .",
+      "what is right of us ?"
+     ],
+     "it is the giraffe .",
+     true
+    ],
+    [
+     "told place",
+     [
+      "chocolate",
+      "watermelon"
+     ],
+     [
+      "we keep the chocolate below the watermelon .",
+      "what do we keep below the watermelon ?"
+     ],
+     "it is the chocolate .",
+     true
+    ],
+    [
+     "told place",
+     [
+      "glove",
+      "pretzel"
+     ],
+     [
+      "look , the glove sits to the left of the pretzel .",
+      "which one sits to the left of the pretzel ?"
+     ],
+     "it is the glove .",
+     true
+    ],
+    [
+     "told place",
+     [
+      "butterfly",
+      "wood"
+     ],
+     [
+      "there is the wood above the butterfly .",
+      "let me know what is above the butterfly ."
+     ],
+     "it is the wood .",
+     true
+    ],
+    [
+     "told place",
+     [
+      "clock",
+      "onion"
+     ],
+     [
+      "look , the onion sits in front of the clock .",
+      "which one sits in front of the clock ?"
+     ],
+     "it is the onion .",
+     true
+    ],
+    [
+     "told doer",
+     [
+      "crab",
+      "watermelon"
+     ],
+     [
+      "the watermelon just heated the crab .",
+      "who was the one heating ?"
+     ],
+     "it is the watermelon .",
+     true
+    ],
+    [
+     "told doer",
+     [
+      "box",
+      "chili"
+     ],
+     [
+      "the chili just blicked the box .",
+      "who was the one blicking ?"
+     ],
+     "it is the chili .",
+     true
+    ],
+    [
+     "told doer",
+     [
+      "leaf",
+      "airplane"
+     ],
+     [
+      "the leaf has been thrown by the airplane .",
+      "who has done the throwing ?"
+     ],
+     "it is the airplane .",
+     true
+    ],
+    [
+     "told doer",
+     [
+      "milk",
+      "scarf"
+     ],
+     [
+      "yesterday the milk bit the scarf .",
+      "which one did it ?"
+     ],
+     "it is the scarf .",
+     false
+    ],
+    [
+     "told done to",
+     [
+      "scissors",
+      "bear"
+     ],
+     [
+      "the bear just washed the scissors .",
+      "who did it wash ?"
+     ],
+     "it is the scissors .",
+     true
+    ],
+    [
+     "told done to",
+     [
+      "crab",
+      "robot"
+     ],
+     [
+      "the robot has been thrown by the crab .",
+      "which one has been thrown ?"
+     ],
+     "it is the robot .",
+     true
+    ],
+    [
+     "told done to",
+     [
+      "airplane",
+      "glove"
+     ],
+     [
+      "the glove just fooled the airplane .",
+      "who did it fool ?"
+     ],
+     "it is the airplane .",
+     true
+    ],
+    [
+     "told done to",
+     [
+      "broom",
+      "bus"
+     ],
+     [
+      "the broom has been gorped by the bus .",
+      "which one has been gorped ?"
+     ],
+     "it is the broom .",
+     true
+    ]
+   ]
+  }
+ ],
+ "first_version_on_the_same_questions": {
+  "name": {
+   "right": [
+    99.1,
+    0.3
+   ],
+   "deaf": [
+    99.1,
+    0.3
+   ]
+  },
+  "confirm": {
+   "right": [
+    79.1,
+    10.0
+   ],
+   "deaf": [
+    0.0,
+    0.0
+   ]
+  },
+  "not so": {
+   "right": [
+    68.9,
+    5.0
+   ],
+   "deaf": [
+    0.1,
+    0.3
+   ]
+  },
+  "either": {
+   "right": [
+    68.4,
+    12.8
+   ],
+   "deaf": [
+    0.5,
+    0.5
+   ]
+  },
+  "identify": {
+   "right": [
+    89.1,
+    9.0
+   ],
+   "deaf": [
+    31.8,
+    6.5
+   ]
+  },
+  "not that": {
+   "right": [
+    72.8,
+    6.2
+   ],
+   "deaf": [
+    27.0,
+    7.2
+   ]
+  },
+  "in the row": {
+   "right": [
+    99.4,
+    0.7
+   ],
+   "deaf": [
+    37.6,
+    2.8
+   ]
+  },
+  "count": {
+   "right": [
+    89.5,
+    2.9
+   ],
+   "deaf": [
+    2.1,
+    0.8
+   ]
+  },
+  "every": {
+   "right": [
+    56.9,
+    13.8
+   ],
+   "deaf": [
+    1.4,
+    1.3
+   ]
+  },
+  "describe": {
+   "right": [
+    93.4,
+    2.3
+   ],
+   "deaf": [
+    1.9,
+    1.1
+   ]
+  },
+  "sensed": {
+   "right": [
+    87.8,
+    2.1
+   ],
+   "deaf": [
+    0.8,
+    0.8
+   ]
+  },
+  "told quality": {
+   "right": [
+    85.5,
+    10.7
+   ],
+   "deaf": [
+    0.2,
+    0.7
+   ]
+  },
+  "told event": {
+   "right": [
+    68.2,
+    8.9
+   ],
+   "deaf": [
+    0.8,
+    1.1
+   ]
+  },
+  "who": {
+   "right": [
+    78.4,
+    10.6
+   ],
+   "deaf": [
+    41.4,
+    8.1
+   ]
+  },
+  "who is there": {
+   "right": [
+    88.6,
+    10.8
+   ],
+   "deaf": [
+    47.2,
+    8.4
+   ]
+  },
+  "where is": {
+   "right": [
+    93.1,
+    9.6
+   ],
+   "deaf": [
+    2.2,
+    1.0
+   ]
+  },
+  "doing": {
+   "right": [
+    86.0,
+    2.8
+   ],
+   "deaf": [
+    1.2,
+    1.0
+   ]
+  },
+  "so": {
+   "right": [
+    73.9,
+    8.4
+   ],
+   "deaf": [
+    25.6,
+    4.4
+   ]
+  },
+  "happens": {
+   "right": [
+    76.1,
+    10.2
+   ],
+   "deaf": [
+    76.2,
+    9.8
+   ]
+  },
+  "it": {
+   "right": [
+    38.2,
+    8.0
+   ],
+   "deaf": [
+    3.0,
+    1.0
+   ]
+  },
+  "new thing": {
+   "right": [
+    75.4,
+    4.1
+   ],
+   "deaf": [
+    0.1,
+    0.3
+   ]
+  },
+  "new word": {
+   "right": [
+    44.9,
+    6.5
+   ],
+   "deaf": [
+    26.1,
+    4.7
+   ]
+  },
+  "told sides": {
+   "right": [
+    24.0,
+    7.0
+   ],
+   "deaf": [
+    26.1,
+    6.9
+   ]
+  },
+  "told place": {
+   "right": [
+    29.5,
+    13.4
+   ],
+   "deaf": [
+    1.4,
+    1.0
+   ]
+  },
+  "told doer": {
+   "right": [
+    51.2,
+    5.6
+   ],
+   "deaf": [
+    20.5,
+    3.9
+   ]
+  },
+  "told done to": {
+   "right": [
+    61.8,
+    2.3
+   ],
+   "deaf": [
+    19.4,
+    1.9
+   ]
+  },
+  "all": {
+   "right": [
+    72.3,
+    2.0
+   ],
+   "deaf": [
+    19.0,
+    1.2
+   ]
+  }
+ }
+}

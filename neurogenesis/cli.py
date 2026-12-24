@@ -359,9 +359,27 @@ def cmd_gpt_speak(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_gpt_parent(args: argparse.Namespace) -> int:
+    from neurogenesis.family.benchmark import examine
+    from neurogenesis.family.parent import Child
+
+    child, shown = Child(args.seed, args.way), 4
+    ages = [0, *[a for a in (100, 200, 400, 800, 1600, 3200) if a < args.sentences], args.sentences]
+    for start, end in zip(ages, ages[1:]):
+        for i in range(start, end):
+            x = child.exchange()
+            if i >= end - shown:
+                print(x)
+        can = examine(child.speaker, args.seed)
+        print(f"-- after {end} sentences it says {100 * can['everyday sentences']:.0f}% of new sentences without a mistake, "
+              f"and {100 * can['special pasts']:.0f}% of pasts like \"went\"\n")
+    return 0
+
+
 def cmd_gpt_talk(args: argparse.Namespace) -> int:
     from neurogenesis.brain.notebook import Notebook
-    from neurogenesis.conversation.conversation import Conversation, learn_to_converse
+    from neurogenesis.conversation.conversation import learn_to_converse
+    from neurogenesis.family.talk import Talk, raise_speaker
     from neurogenesis.language.listening import Listening
     from neurogenesis.mind.mind import Mind, learn_everything
     from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
@@ -375,28 +393,32 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
         if not listening.done:
             print("Meanwhile it listens to 4.3 million words of real speech to children (only this once: a download of 29 MB, then about two and a half minutes).")
     if saved.exists():
-        talk = Mind.load(saved, home=home) if args.every_skill else Conversation.load(saved)
+        talk = Mind.load(saved, home=home) if args.every_skill else Talk.load(saved)
     elif ckpt.exists() and args.every_skill:
         print("Learning to talk, wish, foresee, use tools and find its way about a home (a few minutes) ...")
         talk = learn_everything(SpikingCorticalTransformer.load_checkpoint(ckpt))
     elif ckpt.exists():
         print("Learning to hold conversations (about three minutes, or half of that with --set-phrases) ...")
-        talk = learn_to_converse(SpikingCorticalTransformer.load_checkpoint(ckpt), own_sentences=not args.set_phrases)
+        talk = Talk(learn_to_converse(SpikingCorticalTransformer.load_checkpoint(ckpt), own_sentences=not args.set_phrases), raise_speaker())
     else:
         print(f"Spiking GPT checkpoint not found at {ckpt}. Run `python -m neurogenesis gpt-train --everything` first.", file=sys.stderr)
         return 1
-    if talk.words is None and args.words:
+    # Every skill goes without the speaker that learns from corrections: the two were never raised as one
+    conversation = talk if args.every_skill else talk.conversation
+    if conversation.words is None and args.words:
         from neurogenesis.language.word_store import taught_store
 
         kept = saved.with_name(f"words_{args.words}.npz")
         if not kept.exists():
             print(f"Learning {args.words} real words, only this once (about a minute for 10000) ...")
-        talk.words = taught_store(kept, args.words)
+        conversation.words = taught_store(kept, args.words)
     if args.notebook:
-        talk.model.notebook = Notebook(args.notebook)
+        conversation.model.notebook = Notebook(args.notebook)
     if args.every_skill:
         print('It can also do this: "i soak the pillow .", "why is it wet ?", "i want to drink something cold ."')
     print('Say something, such as "there is a bell and a pillow .", then "which one is loud ?".')
+    if not args.every_skill:
+        print('Or tell it what somebody did, such as "the girl found a coin yesterday .". If it says that wrongly, say "no , the girl found a coin yesterday .".')
     print('If it gets you wrong, say it again: "in other words , ...". "good night" lets it sleep and starts a new day; an empty line stops.')
     while True:
         try:
@@ -409,7 +431,7 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
             waited = not listening.done
             kinds, together = listening.heard()
             if kinds is not None:
-                talk.listener.word_kinds, talk.together = kinds, together
+                conversation.listener.word_kinds, conversation.together = kinds, together
             if listening.failed is not None:
                 print(f"(It could not listen to real speech: {listening.failed}. It goes on without.)", file=sys.stderr)
             elif waited and listening.done:

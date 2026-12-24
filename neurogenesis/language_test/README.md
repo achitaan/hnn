@@ -100,6 +100,7 @@ overall 88.9, vocabulary 89.2 (its world 92.8, real words 85.5), grammar 72.0 (i
 understanding 98.0, speaking 96.2. It learned from its senses and lessons, 5 million words said to children, and a
 dictionary. The skills in it were developed in other branches, some of which had used the final items before (see
 `results/language_test_final_uses.jsonl`), so this is not a first look at them.
+Joined with the grounded brain (`whole`, `results/language_test_final_whole.json`, 8 final seeds, one run) it scores the same, 88.9.
 
 Practice items, 4 tuning seeds for the brains (`results/language_test_practice_*.json`):
 
