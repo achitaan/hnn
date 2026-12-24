@@ -35,6 +35,10 @@ Every change **must** preserve these invariants:
 - `neurogenesis/brain/gaze.py` — Finds the object in a large picture or film (patches of like colour, movement) and cuts out what the centre of gaze sees. Used by `NeuroGenesisBrain.look` when `seeks_objects=True`.
 - `neurogenesis/benchmarks/sight_benchmark.py` — Naming from hard pictures (`SceneWorld`): moved, resized, turned, half covered, busy background. Same seeds as `fair_benchmark`.
 - `neurogenesis/transformer/whole_brain_benchmark.py` — One brain with every improvement, tested on every skill, in plain pictures and busy rooms. Same seeds as `fair_benchmark`.
+- `neurogenesis/shared/` — What all skills share, so that what one learns can help the others:
+  - `experience.py` — `Diary` of `Episode`s: what was sensed before and after something was done, in one form for every skill. Never put in it what only the world knows.
+  - `interfaces.py` — what the parts can ask of each other (`Outcomes`, `WordMeanings`, `Home`).
+  - `scoring.py` — `paired` differences between brains and `carried_over`, the test of whether a lesson in one skill helps another, with its controls. Use these instead of comparing averages.
 - `neurogenesis/world/room_world.py` — `RoomWorld`: the everyday objects in the hard pictures of `SceneWorld`.
 - `neurogenesis/transformer/asking_benchmark.py` — Does the brain ask about objects it was never taught, and learn the answer? Same seeds as `fair_benchmark`.
 - `neurogenesis/benchmarks/exploration_benchmark.py` — Curious choice against random experiences and fixed lesson plans, with equal numbers of experiences. Same seeds as `fair_benchmark`.
