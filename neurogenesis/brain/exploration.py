@@ -33,9 +33,10 @@ class Explorer:
     BLUR = 1.0              # pixels; graininess would otherwise swamp the edge detectors
     PICTURE_SHARE = 2 / 3   # say of a word's average picture, against single memories, in what is seen
     PICTURE_ERROR = 0.018   # mismatch always allowed for, so that a grainy look at a well-known thing is not strange
-    # The same two once the brain knows how looks vary (then mismatch is in units of `NeuroGenesisBrain.likeness`)
+    # The same once the brain knows how looks vary (then mismatch is in units of `NeuroGenesisBrain.likeness`)
     TUNED_PICTURE_SHARE = 0.75
     TUNED_PICTURE_ERROR = 10.0
+    CURIOUS_ABOVE_TUNED = 0.9
     UNKNOWN_SENSE = 3.0     # strangeness of a sense never met with a word, when choosing between words
     MEMORIES_PER_WORD = 8   # at least: room for two of each sense, enough to know how much it varies
 
@@ -46,6 +47,8 @@ class Explorer:
         self.memories_per_word = max(self.MEMORIES_PER_WORD, brain.memories_per_word)
         self._make_room()
         self.curious_above = self.CURIOUS_ABOVE_PICTURED if brain.eye_to_words else self.CURIOUS_ABOVE
+        if brain.eye_is_tuned:
+            self.curious_above = self.CURIOUS_ABOVE_TUNED
         self.times_sensed: Counter = Counter(
             (e["concept"], sense) for e in brain.episodic_buffer for sense in SENSES if e[sense] is not None
         )
