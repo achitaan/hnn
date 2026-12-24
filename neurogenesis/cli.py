@@ -306,19 +306,30 @@ def cmd_gpt_teach(args: argparse.Namespace) -> int:
 
 
 def cmd_gpt_talk(args: argparse.Namespace) -> int:
+    from neurogenesis.brain.notebook import Notebook
     from neurogenesis.conversation.conversation import Conversation, learn_to_converse
+    from neurogenesis.mind.mind import Mind, learn_everything
     from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
+    from neurogenesis.world.home_world import HomeWorld
 
     ckpt = Path(args.checkpoint_dir) / "gpt_latest.npz"
     saved = Path(args.memory)
+    home = HomeWorld.large(0).copy(7) if args.every_skill else None
     if saved.exists():
-        talk = Conversation.load(saved)
+        talk = Mind.load(saved, home=home) if args.every_skill else Conversation.load(saved)
+    elif ckpt.exists() and args.every_skill:
+        print("Learning to talk, wish, foresee, use tools and find its way about a home (a few minutes) ...")
+        talk = learn_everything(SpikingCorticalTransformer.load_checkpoint(ckpt))
     elif ckpt.exists():
         print("Learning to hold conversations (about half a minute) ...")
         talk = learn_to_converse(SpikingCorticalTransformer.load_checkpoint(ckpt))
     else:
         print(f"Spiking GPT checkpoint not found at {ckpt}. Run `python -m neurogenesis gpt-train --everything` first.", file=sys.stderr)
         return 1
+    if args.notebook:
+        talk.model.notebook = Notebook(args.notebook)
+    if args.every_skill:
+        print('It can also do this: "i soak the pillow .", "why is it wet ?", "i want to drink something cold ."')
     print('Say something, such as "there is a bell and a pillow .", then "which one is loud ?". Empty line to stop.')
     while True:
         try:
@@ -412,6 +423,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_gteach.set_defaults(func=cmd_gpt_teach)
 
     p_talk = sub.add_parser("gpt-talk", help="Hold a conversation with a brain raised by gpt-train --everything")
+    p_talk.add_argument("--every-skill", action="store_true", help="One brain with every skill (keep it in another --memory)")
+    p_talk.add_argument("--notebook", default=None, help="JSON notebook to write in, and to look things up in when unsure")
     p_talk.add_argument("--save", action="store_true", help="Keep the words and things it learned for next time")
     p_talk.add_argument("--memory", default="talks/latest.npz", help="Where they are kept")
     p_talk.set_defaults(func=cmd_gpt_talk)

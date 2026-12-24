@@ -6,7 +6,10 @@ One brain per seed grows up (`gpt-train --everything`). From there it learns to 
   alone    only the one skill that is tested
   joined   every skill, one after another: wishes, events, tools, acting (see `mind.learn_everything`)
 
-and both take the same test, the one the skill was built with. The skills it grew up with are tested
+  later    the joined brain after it has met 20 invented things, heard 8 new words for qualities, and
+           written all of it in a notebook
+
+and all take the same test, the one the skill was built with. The skills it grew up with are tested
 before (`alone`) and after learning everything else (`joined`).
 
 Then the joined brain is talked to. Nobody says which skill a sentence needs (`Mind.say`), and no
@@ -34,6 +37,7 @@ import numpy as np
 
 from neurogenesis.benchmarks.acting_benchmark import get_brain
 from neurogenesis.benchmarks.wishes_benchmark import same, wishes_in_words
+from neurogenesis.brain.notebook import Notebook
 from neurogenesis.conversation import held_out_goals
 from neurogenesis.conversation.benchmark import OPPOSITE, evaluate
 from neurogenesis.conversation.conversation import Conversation, learn_to_converse
@@ -45,7 +49,9 @@ from neurogenesis.transformer.asking_benchmark import answer_about, ask as ask_t
 from neurogenesis.transformer.fair_benchmark import (
     DEV_SEEDS, FINAL_SEEDS, _actions_for, ask, build_fair_questions, choose_objects,
 )
-from neurogenesis.transformer.noisy_senses_benchmark import evaluate_noisy_senses
+from neurogenesis.transformer.episodes import format_grounded_response
+from neurogenesis.transformer.noisy_senses_benchmark import CONDITIONS as SENSED, evaluate_noisy_senses, sense_object
+from neurogenesis.transformer.notebook_benchmark import InventedWorld, describe
 from neurogenesis.transformer.reasoning import things_played_with
 from neurogenesis.transformer.reasoning_benchmark import QUALITIES as FEELINGS, ask as ask_events, build_questions, has, real_state
 from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
@@ -61,7 +67,9 @@ from neurogenesis.world.workbench import NEW_WORDS, TOOLS, WORDS, Workbench
 ALONE: Dict[str, Tuple[str, ...]] = {
     "talk": (), "wishes": ("wishes", "acting"), "events": ("events",), "tools": ("tools",),
 }
-JOINED = "all"
+JOINED, LATER = "all", "later"
+CONDITIONS = ("alone", "joined", "later")
+NEW_THINGS, NEW_QUALITIES = 20, 8
 BUDGET = 80
 Section = Dict[str, float]
 
@@ -73,12 +81,42 @@ def workshop(seed: int) -> Callable[[str], Optional[RealThing]]:
 
 
 def get_mind(seed: int, which: str, folder: Path) -> Mind:
-    return Mind.load(folder / "minds" / f"{seed}-{which}.npz", home=HomeWorld.large(seed).copy(seed + 7), workshop=workshop(seed))
+    mind = Mind.load(folder / "minds" / f"{seed}-{which}.npz", home=HomeWorld.large(seed).copy(seed + 7), workshop=workshop(seed))
+    if which == LATER:
+        mind.model.notebook = copy.deepcopy(Notebook(_notebook(seed, folder)))
+        mind.model.notebook.path = None       # tests write nothing down for the next one
+    return mind
+
+
+def _notebook(seed: int, folder: Path) -> Path:
+    return folder / "minds" / f"{seed}-{LATER}.notebook.json"
+
+
+def _made_up(rng: np.random.Generator) -> str:
+    return "".join(str(rng.choice(list("kmprtvz"))) + str(rng.choice(list("aeiou"))) for _ in range(3)) + "x"
+
+
+def live_on(mind: Mind, seed: int) -> None:
+    """Meet many new things, one after another, and hear new words for qualities it knows."""
+    world, rng = InventedWorld(NEW_THINGS, seed), np.random.default_rng(seed + 212_000)
+    for name in world.all_concepts:
+        mind.meet([_shown(world, name, rng)])
+        if mind.unknown:
+            spec = world.specs[name]
+            mind.say(" ".join([f"it is a {name} .", *(
+                format_grounded_response(name, a, describe(spec, a)) for a in ("touch_feel", "listen_hear"))]))
+    for quality in rng.choice(("hot", "cold", "wet", "dry", "hard", "soft", "loud", "quiet"), NEW_QUALITIES, replace=False):
+        mind.say(f"{_made_up(rng)} means {quality} .")
+    mind.start_over()
+
+
+def _shown(world: InventedWorld, name: str, rng: np.random.Generator) -> Dict[str, Any]:
+    return {**sense_object(world, name, SENSED["clear"], rng), "again": sense_object(world, name, SENSED["clear"], rng)}
 
 
 def raise_minds(seed: int, folder: Path) -> None:
     """The same brain, having learned each skill alone, and all of them."""
-    paths = {which: folder / "minds" / f"{seed}-{which}.npz" for which in (*ALONE, JOINED)}
+    paths = {which: folder / "minds" / f"{seed}-{which}.npz" for which in (*ALONE, JOINED, LATER)}
     if all(p.exists() for p in paths.values()):
         return
     start = Mind(m := get_brain(seed, folder), learn_to_converse(m, seed).listener)
@@ -88,6 +126,10 @@ def raise_minds(seed: int, folder: Path) -> None:
             learn_skill(mind, skill, seed)
         learn_what_is_called_for(mind, seed)
         mind.save(paths[which])
+    _notebook(seed, folder).unlink(missing_ok=True)
+    mind.model.notebook = Notebook(_notebook(seed, folder))
+    live_on(mind, seed)
+    mind.save(paths[LATER])
 
 
 # -- The test each skill was built with ----------------------------------------------
@@ -171,6 +213,17 @@ def test_wishes(mind: Mind, seed: int, final: bool) -> Dict[str, Section]:
             mind.actor.move_to(_day(seed, i, goal))
             marks.append(want is not None and mind.actor.pursue(want, BUDGET) is not None)
     return {"wishes": {"understood": float(np.mean(understood)), "reached": float(np.mean(reached)), "reached_goal_given": float(np.mean(given))}}
+
+
+def test_new_things(mind: Mind, seed: int, final: bool) -> Dict[str, Section]:
+    """Whether it still knows each of the things it met while living on, and what they are like."""
+    world, rng = InventedWorld(NEW_THINGS, seed), np.random.default_rng(seed + 213_000)
+    rows = []
+    for name in world.all_concepts:
+        said = mind.meet([_shown(world, name, rng)]).text
+        rows.append((name in said.split(), "what is it" in said))
+    named, asks = np.mean(rows, axis=0)
+    return {"things_met_later": {"named": float(named), "asks_again": float(asks)}}
 
 
 OWN_TEST = {"talk": test_talk, "events": test_events, "tools": test_tools, "wishes": test_wishes}
@@ -363,15 +416,22 @@ def summarize(rows: Sequence[Dict[str, Any]]) -> Dict[str, Dict[str, Section]]:
 
 # -- Running it -----------------------------------------------------------------------
 
+def conditions_for(part: str) -> Tuple[str, ...]:
+    return {"one talk": ("joined", "later"), "new things": ("later",)}.get(part, CONDITIONS)
+
+
 def run_job(job: Tuple[int, str, str], folder: Path, final: bool) -> Dict[str, Any]:
     seed, part, which = job
+    get = partial(get_mind, seed, folder=folder)
+    learned = LATER if which == "later" else JOINED
     if part == "first skills":
-        model = get_brain(seed, folder) if which == "alone" else get_mind(seed, JOINED, folder).model
-        out = test_first_skills(model, seed)
+        out = test_first_skills(get_brain(seed, folder) if which == "alone" else get(learned).model, seed)
     elif part == "one talk":
-        out = test_one_talk(get_mind(seed, JOINED, folder), seed, final)
+        out = test_one_talk(get(learned), seed, final)
+    elif part == "new things":
+        out = test_new_things(get(learned), seed, final)
     else:
-        out = OWN_TEST[part](get_mind(seed, part if which == "alone" else JOINED, folder), seed, final)
+        out = OWN_TEST[part](get(part if which == "alone" else learned), seed, final)
     return {"seed": seed, "which": which, "sections": out}
 
 
@@ -379,24 +439,24 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--final", action="store_true", help="report on the reserved final seeds and wordings")
     ap.add_argument("--dir", type=Path, default=Path("/tmp/brains"), help="where raised brains are kept")
-    ap.add_argument("--parts", nargs="+", default=["first skills", *OWN_TEST, "one talk"])
+    ap.add_argument("--parts", nargs="+", default=["first skills", *OWN_TEST, "new things", "one talk"])
     ap.add_argument("--workers", type=int)
     ap.add_argument("--out", type=Path)
     args = ap.parse_args(argv)
     seeds = FINAL_SEEDS if args.final else DEV_SEEDS
     with ProcessPoolExecutor(args.workers or os.cpu_count() or 1) as pool:
         list(pool.map(partial(raise_minds, folder=args.dir), seeds))
-        jobs = [(s, part, w) for part in args.parts for w in (("joined",) if part == "one talk" else ("alone", "joined")) for s in seeds]
+        jobs = [(s, part, w) for part in args.parts for w in conditions_for(part) for s in seeds]
         rows = list(pool.map(partial(run_job, folder=args.dir, final=args.final), jobs))
     per_seed = {
         which: [{"seed": s, **{k: v for r in rows if r["seed"] == s and r["which"] == which for k, v in r["sections"].items()}} for s in seeds]
-        for which in ("alone", "joined")
+        for which in CONDITIONS
     }
     summary = {which: summarize(r) for which, r in per_seed.items() if len(r[0]) > 1}
-    print(f"{'':58s}{'alone':>14s}{'joined':>14s}")
-    for section, metrics in summary["joined"].items():
-        for m in metrics:
-            cells = [summary.get(w, {}).get(section, {}).get(m) for w in ("alone", "joined")]
+    print(f"{'':58s}" + "".join(f"{w:>14s}" for w in CONDITIONS))
+    for section in dict.fromkeys(k for which in summary.values() for k in which):
+        for m in dict.fromkeys(m for which in summary.values() for m in which.get(section, {})):
+            cells = [summary.get(w, {}).get(section, {}).get(m) for w in CONDITIONS]
             print(f"{section + ' ' + m:58s}" + "".join(f"{100*c['mean']:8.1f}±{100*c['std']:4.1f} " if c else " " * 14 for c in cells))
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)

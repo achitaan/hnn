@@ -7,6 +7,7 @@ One brain with every skill, and one way to talk to it.
   tools                           fetched in the middle of a sentence when the senses are not enough
   events                          "i soak the pillow . i cool it . is it hard ?"
   plans and causes                "how do i make it hard ?", "why ?", "make it hard ."
+  a notebook                      what it is told goes in there, and what is only there it reads up on
   wishes                          "i want to drink something cold .": it walks off and gets it
 
 What an utterance calls for is sorted out by a spiking circuit (`Sorter`) that learned it from
@@ -40,7 +41,7 @@ from neurogenesis.transformer.spiking_transformer import (
 from neurogenesis.transformer.tool_talk import ToolTalk
 from neurogenesis.transformer.trying import Thing, try_until
 from neurogenesis.world.home_world import WARMTH_WORDS, Goal, HomeWorld, split_wishes
-from neurogenesis.world.sensory_world import ATTRIBUTE_WORDS, CORE_CONCEPTS
+from neurogenesis.world.sensory_world import ATTRIBUTE_WORDS, CORE_CONCEPTS, SensorySample
 
 WHAT_IS_IT = "i do not know this . what is it ?"
 NO_IDEA = "i do not know ."
@@ -200,6 +201,10 @@ class Mind(Conversation):
             odd = self.tools is not None and self.tools._only_odd(sensed)
             shown = {k: v for k, v in sensed.items() if k != "again"} if odd else sensed
             slot = self.model.encode_scene_to_working_memory(["object_0"], raw_stimuli={0: shown})[0]
+            if slot.only_on_paper:
+                self._study(slot.entity_name)
+                slot.noun_slot = self._nouns[slot.entity_name]
+                self._familiar.add(self._handle(slot.entity_name))
             if slot.unfamiliar:
                 thing = f"new#{i}"
                 self.unknown.append(thing)
@@ -215,6 +220,15 @@ class Mind(Conversation):
         if self.unknown:
             text.append(self._ask_what_it_is())
         return Reply(" ".join(text), "add", self.last, self._ties)
+
+    def _study(self, name: str) -> bool:
+        """Learn a thing that it only has a page about in its notebook, from the sketches there."""
+        page = self.model.notebook.page(name) if self.model.notebook is not None else None
+        if page is None or not page.sketches or name in self.model.sensory_brain.noun_word_to_slot:
+            return False
+        self.model.teach_concept_online(name, views=[SensorySample(concept=name, words=(name,), **s) for s in page.sketches])
+        self.listener.little.discard(name)
+        return True
 
     def _ask_what_it_is(self) -> str:
         self.last = self.unknown[0]
@@ -257,6 +271,8 @@ class Mind(Conversation):
             if learned is not None:
                 return Reply(learned, DEFINE, self.last, self._ties)
         words = tokenize_text(text)
+        for word in words:
+            self._study(word)
         if self.actor is not None and self.wishes is not None and self.puzzle is None:
             if self._calls_for(words, wish=True) == WISH:
                 goal = self.wishes.understand(text)
@@ -633,8 +649,12 @@ class _Watched:
 SKILLS = ("wishes", "events", "tools", "acting")
 
 
-def learn_skill(mind: Mind, skill: str, seed: int, home: Optional[HomeWorld] = None, play: int = 3000) -> None:
-    """One more thing to learn, whatever the brain knows already (`acting` is of use only with `wishes`)."""
+def learn_skill(mind: Mind, skill: str, seed: int, home: Optional[HomeWorld] = None, play: int = 3000,
+                talks: int = 800) -> None:
+    """
+    One more thing to learn, whatever the brain knows already (`acting` is of use only with
+    `wishes`). `play` are steps about the home, `talks` the talks in which to try out tools.
+    """
     from neurogenesis.training.tool_practice import raise_tool_user
     from neurogenesis.transformer.tool_talk_benchmark import practise_talking
     from neurogenesis.world.sensory_world import EmbodiedWorld
@@ -649,7 +669,7 @@ def learn_skill(mind: Mind, skill: str, seed: int, home: Optional[HomeWorld] = N
     elif skill == "tools":
         bench = Workbench(seed)
         mind.tools = ToolTalk(model, raise_tool_user(model.sensory_brain, bench, seed), seed)
-        practise_talking(mind.tools, bench, EmbodiedWorld(seed=seed), seed)
+        practise_talking(mind.tools, bench, EmbodiedWorld(seed=seed), seed, talks)
     elif skill == "acting":
         mind.actor = Actor(model, (home if home is not None else HomeWorld.large(seed)).copy(seed + 7), seed)
         mind.actor.play(play)
@@ -669,11 +689,11 @@ def learn_what_is_called_for(mind: Mind, seed: int) -> None:
 
 def learn_everything(
     model: SpikingCorticalTransformer, seed: int = 0, home: Optional[HomeWorld] = None,
-    workshop: Optional[Callable[[str], Optional[Thing]]] = None, play: int = 3000,
+    workshop: Optional[Callable[[str], Optional[Thing]]] = None, play: int = 3000, talks: int = 800,
 ) -> Mind:
     """Teach one brain that knows words and objects to converse, and then every other skill, one after another."""
     mind = Mind(model, learn_to_converse(model, seed).listener, workshop=workshop)
     for skill in SKILLS:
-        learn_skill(mind, skill, seed, home, play)
+        learn_skill(mind, skill, seed, home, play, talks)
     learn_what_is_called_for(mind, seed)
     return mind

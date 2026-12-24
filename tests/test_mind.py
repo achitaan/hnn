@@ -1,0 +1,143 @@
+"""One brain with every skill, and one way to talk to it."""
+
+import copy
+
+import numpy as np
+import pytest
+
+from neurogenesis.brain.notebook import Notebook
+from neurogenesis.conversation.conversation import Conversation
+from neurogenesis.mind import held_out_wordings
+from neurogenesis.mind.benchmark import workshop
+from neurogenesis.mind.lessons import COMPARE, HAPPEN, HOW, LESSONS, MAKE, TALK, WHY, WISH
+from neurogenesis.mind.mind import WHAT_IS_IT, Mind, learn_everything
+from neurogenesis.training.tool_practice import bench_with
+from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
+from neurogenesis.transformer.tool_talk_benchmark import a_scene
+from neurogenesis.world.home_world import Goal, HomeWorld
+from neurogenesis.world.sensory_world import EmbodiedWorld
+from neurogenesis.world.workbench import TOOLS, Workbench
+
+SEED = 3
+
+
+@pytest.fixture(scope="module")
+def raised():
+    model = SpikingCorticalTransformer.load_checkpoint("checkpoints/gpt_latest.npz")
+    return learn_everything(model, SEED, workshop=workshop(SEED), play=1500, talks=60)
+
+
+@pytest.fixture
+def mind(raised):
+    fresh = copy.deepcopy(raised)
+    fresh.start_over()
+    return fresh
+
+
+def come_upon(mind, kinds, condition="clear", odd=(None, None), seed=0):
+    rng = np.random.default_rng(seed)
+    things, sensed = a_scene(EmbodiedWorld(SEED), rng, condition, list(odd), kinds)
+    return things, mind.meet([sensed[0], sensed[1]], bench_with(Workbench(SEED), TOOLS, things, rng)).text
+
+
+def test_no_held_out_wording_is_in_the_lessons():
+    taught = {t for ways in LESSONS.values() for t in ways}
+    assert not taught & {t for words in (held_out_wordings.DEV, held_out_wordings.FINAL) for ways in words.values() for t in ways}
+
+
+def test_small_talk_is_answered_as_without_the_other_skills(mind):
+    lines = ["there is a bell and a pillow .", "which one is loud ?", "is it soft ?", "the pillow is wet now .", "is the pillow dry ?"]
+    only_talk = copy.deepcopy(Conversation(mind.model, mind.listener))
+    for line in lines:
+        reply = mind.say(line)
+        assert (reply.text, mind.calls[:1]) == (only_talk.say(line).text, [TALK])
+        assert reply.simultaneous_count == 0
+
+
+def test_what_happens_counts_for_every_later_question(mind):
+    mind.say("i see a pillow and a bell .")
+    assert mind.say("is the pillow wet ?").text.startswith("no")
+    mind.say("i soak the pillow .")
+    assert mind.calls == [HAPPEN]
+    assert mind.say("is it wet ?").text.startswith("yes")
+    assert "soak" in mind.say("why is it wet ?").text and mind.calls == [WHY]
+    assert mind.say("is the bell wet ?").text.startswith("no")
+
+
+def test_what_was_said_before_is_changed_by_what_happens(mind):
+    mind.say("i see a coffee .")
+    mind.say("the coffee is cold now .")
+    assert mind.say("is it hot ?").text.startswith("no")
+    mind.say("i heat it .")
+    assert mind.say("is it hot ?").text.startswith("yes")
+
+
+def test_plans_are_told_or_carried_out(mind):
+    mind.say("i see a pillow .")
+    assert "soak" in mind.say("how do i make it wet ?").text and mind.calls == [HOW]
+    assert mind.say("is it wet ?").text.startswith("no")
+    assert mind.say("make it wet .").text.endswith("is wet .") and mind.calls == [MAKE]
+    assert mind.say("is it wet ?").text.startswith("yes")
+
+
+def test_compares_what_is_really_there_with_a_tool(mind):
+    things, _ = come_upon(mind, ("ice", "coffee"), "very_noisy")
+    hotter = int(things[1].really("touch", 0) > things[0].really("touch", 0))
+    assert ("first", "second")[hotter] in mind.say("which one is hotter ?").text
+    assert mind.calls == [COMPARE] and mind.used_tool in (None, "thermometer")
+
+
+def test_learns_what_a_new_thing_is_and_uses_it_with_every_skill(mind):
+    things, said = come_upon(mind, ("soup", "feather"), seed=1)
+    assert said.endswith(WHAT_IS_IT)
+    while mind.unknown:
+        mind.say(f"it is a {things[mind.places[mind.unknown[0]]].kind} .")
+    first = things[0].kind
+    assert first in mind.say("what is the first one ?").text
+    mind.say(f"i soak the {first} .")
+    assert mind.calls == [HAPPEN] and mind.say("is it wet ?").text.startswith("yes")
+
+
+def test_walks_off_to_get_what_is_wished_for(mind):
+    world = HomeWorld.large(SEED).copy(5)
+    world.new_day(Goal("touch", (), thing="pillow"))
+    mind.actor.move_to(world)
+    said = mind.say("i want to touch the pillow .")
+    assert mind.calls == [WISH] and said.text == "here is the pillow ."
+    assert world.things[world.held] == "pillow"
+    assert mind.say("is it soft ?").text.startswith("yes")
+
+
+def test_reads_up_on_what_is_only_in_its_notebook(mind, tmp_path):
+    rng = np.random.default_rng(4)
+    things, sensed = a_scene(EmbodiedWorld(SEED), rng, "clear", [None, None], ("soup", "feather"))
+    look = mind.model._look_at(sensed[0])
+    book = Notebook(tmp_path / "notes.json")
+    book.write(things[0].kind, [{k: v for k, v in look.items() if k != "again"}, look["again"]])
+    mind.model.notebook = Notebook(tmp_path / "notes.json")
+    assert things[0].kind not in mind.model.sensory_brain.noun_word_to_slot
+    assert mind.meet([sensed[0]]).text == f"i see the {things[0].kind} ."
+    assert things[0].kind in mind.model.sensory_brain.noun_word_to_slot
+
+
+def test_a_saved_mind_answers_and_acts_the_same(raised, tmp_path):
+    raised.save(tmp_path / "mind.npz")
+    lines = ["i see a pillow and a bell .", "i soak the pillow .", "is it wet ?", "why is it wet ?", "i want to touch the ice ."]
+    said = []
+    for path in (None, tmp_path / "mind.npz"):
+        home = HomeWorld.large(SEED).copy(SEED + 7)
+        fresh = copy.deepcopy(raised) if path is None else Mind.load(path, home=home, workshop=workshop(SEED))
+        fresh.start_over()
+        world = home.copy(5)
+        world.new_day()
+        fresh.actor.move_to(world)
+        said.append([fresh.say(line).text for line in lines])
+    assert said[0] == said[1]
+
+
+def test_learning_every_skill_leaves_the_brain_it_grew_up_with_alone(raised):
+    before = SpikingCorticalTransformer.load_checkpoint("checkpoints/gpt_latest.npz")
+    for prompt in ("i see a apple next to a coffee . i bite the cold one .", "i see a bell next to a pillow . i listen to the loud one ."):
+        assert raised.model.think_and_generate(prompt).generated_text == before.think_and_generate(prompt).generated_text
+    for net in (raised.model.cortex, raised.model.sensory_brain.net, raised.switch.calls.net):
+        assert net.verify_dales_law()
