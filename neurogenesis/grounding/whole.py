@@ -23,7 +23,7 @@ from __future__ import annotations
 import copy
 from typing import List, Optional, Sequence
 
-from neurogenesis.conversation.conversation import Conversation
+from neurogenesis.conversation.conversation import LOST, Conversation
 from neurogenesis.grounding.first_lessons import DESCRIBE, IDENTIFY, LITTLE, THING as NOUN
 from neurogenesis.grounding.first_listener import NEW
 from neurogenesis.grounding.talk import Talk, spelled_out
@@ -66,13 +66,20 @@ class Whole:
         if not self.everyday:
             self.heard.append(text)
             if not self._only_grounded(text):
-                return self.conversation.say(text).text
+                reply = self.conversation.say(text).text
+                if LOST not in reply or not self._named(text):
+                    return reply
             self.everyday = True
             return [self._say(x) for x in self.heard][-1]
         return self._say(text)
 
     def judge(self, sentences: Sequence[str]) -> Optional[List[float]]:
         return self.conversation.judge(sentences)
+
+    def _named(self, text: str) -> List[str]:
+        """The things and people in it that the talking half cannot name."""
+        ear, other = self.talk.ear, self.conversation
+        return [w for w in ear.apart(tokenize_text(spelled_out(text))) if ear.sort_of(w) == NOUN and other.listener.own_name(w) not in other._nouns]
 
     def _only_grounded(self, text: str) -> bool:
         """
@@ -106,10 +113,10 @@ class Whole:
             thought = self._think_of(word)
             if thought:
                 return f"{thought} {talk.say(' '.join(words))}"
-            if NOUN not in sorts:                # with a thing named, there is something to say anyway
-                talk.puzzle = word, words
-                return talk.voice.say("ask", {"<word>": [word]})
         reply = talk.say(" ".join(words))
+        if word and kind == IDENTIFY and {*sorts} <= {None, NEW} and talk.puzzle is None and not talk.met:       # it just named something
+            talk.puzzle = word, words
+            return talk.voice.say("ask", {"<word>": [word]})
         if talk.puzzle is not None and talk.puzzle[1]:
             asked = talk.puzzle[1]
             thought = self._think_of(word or talk.puzzle[0])
