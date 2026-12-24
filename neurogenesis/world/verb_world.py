@@ -1,11 +1,9 @@
 """
 Things happening, and sentences about them, for learning verbs.
 
-What happens to whom and which sentences say so come from VerbNet, a dictionary of English verbs
-made by linguists (`verbs.json`, see `tools/make_verb_table.py`): 73 verbs that toddlers use, in 45
-classes with a common meaning. What VerbNet does not tell is made up here: a way of moving for every
-verb, so that running does not look like walking, how badly things are seen, and what else is
-going on at the same time.
+What happens to whom and which sentences say so is in `verbs.py`, a small table written by hand. Added
+here are a way of moving for every verb, so that running does not look like walking, how badly
+things are seen, and what else is going on at the same time.
 
 Usually several things happen at once among the same people and things, and nobody points. A gift
 can be seen as giving and as getting: `other_side` is the same happening with the other one in
@@ -14,17 +12,15 @@ the leading part.
 
 from __future__ import annotations
 
-import json
 from dataclasses import dataclass, field, replace
-from pathlib import Path
 from typing import Dict, FrozenSet, List, Optional, Sequence, Set, Tuple
 
 import numpy as np
 
 from neurogenesis.world.sensory_world import CORE_CONCEPTS, EmbodiedWorld
+from neurogenesis.world.verbs import CLASS_OF, VERBS
 
-VERBS: Dict[str, dict] = json.loads(Path(__file__).with_name("verbs.json").read_text())
-CLASS_OF: Dict[str, str] = {v: d["class"] for v, d in VERBS.items()}
+PEOPLE = ("A", "B")      # who in a frame is a person
 PERSONS: Tuple[str, ...] = ("girl", "boy", "woman", "man", "baby", "doctor")
 PRONOUNS: Dict[str, FrozenSet[str]] = {
     "she": frozenset({"girl", "woman", "doctor"}), "he": frozenset({"boy", "man", "doctor"}), "it": frozenset(),
@@ -72,6 +68,7 @@ class VerbWorld:
     IMAGINED = 0.3           # mistaken impressions per happening
     PRONOUN = 0.25
     UNRELATED = 2            # other things going on
+    PERSON_AS_THING = 0.2    # somebody carries the baby instead of the apple
 
     def __init__(self, seed: int):
         self.senses = EmbodiedWorld(seed)
@@ -87,16 +84,11 @@ class VerbWorld:
     def happen(self, verb: str, frame: Optional[dict] = None, cast: Sequence[Participant] = ()) -> Tuple[Happening, Dict[str, str]]:
         """Someone does it, as far as possible the ones in `cast`. Also returns who has which role."""
         frame = frame or self._pick(VERBS[verb]["frames"])
-        noun_phrases = [p for p in frame["sentence"] if p != "VERB"]
         free = [replace(p, seen=set()) for p in cast]
         self.rng.shuffle(free)
         who, roles = [], {}
         for role, seen in frame["seen"].items():
-            # "slid John the book" needs somebody who can take it
-            taker = role == "Destination" and [None, role] in noun_phrases[1:-1]
-            person = taker or role in VERBS[verb]["persons"]
-            if role in ("Destination", "Theme") and not taker and self.rng.random() < 0.2:
-                person = not person and [None, role] not in noun_phrases[:1]
+            person = role in PEOPLE or role == "T" and self.rng.random() < self.PERSON_AS_THING
             one = next((p for p in free if p.person == person), None)
             if one is None:
                 taken = {p.word for p in (*who, *free)}

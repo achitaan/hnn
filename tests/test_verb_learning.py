@@ -28,7 +28,7 @@ def raise_learner(model, world, new=(), rounds=12, **how):
 
 @pytest.fixture(scope="module")
 def learner(model):
-    return raise_learner(model, VerbWorld(0), new=[v for v in VERBS if CLASS_OF[v] in ("give-13.1", "eat-39.1")])
+    return raise_learner(model, VerbWorld(0), new=[v for v in VERBS if CLASS_OF[v] in ("giving", "eating")])
 
 
 def people(**seen):

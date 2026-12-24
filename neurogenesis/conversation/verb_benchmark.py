@@ -2,7 +2,7 @@
 New verbs: does the sentence around a verb help to find out what it means?
 
 A brain first hears sentences with familiar verbs, 20 for each, while seeing what they say. Then
-come verbs from 12 of the 45 VerbNet classes, none of which it has ever heard a verb of. They have
+come verbs of 12 of the 44 kinds, none of which it has ever heard a verb of. They have
 invented names, sit in sentences that start in a way no lesson does, and are said while three or four
 things are going on among the same people and things. Nobody tells which one is meant.
 
@@ -48,7 +48,7 @@ from neurogenesis.transformer.fair_benchmark import DEV_SEEDS, FINAL_SEEDS
 from neurogenesis.world.verb_world import CLASS_OF, VERBS, Happening, Scene, VerbWorld
 
 CONDITIONS = ("sentence", "names", "word", "sentence_only", "pointed", "hard_childhood")
-TWO_SIDED = ("give-13.1", "get-13.5.1", "steal-10.5")    # one of them is new for every brain
+TWO_SIDED = ("giving", "getting", "taking")    # one of them is new for every brain
 NEW_CLASSES = 12
 LESSONS_PER_VERB = 20
 HEARINGS = 10

@@ -1,0 +1,135 @@
+"""
+Who did what to whom, told in conversation: "the coin gorps the bell . what got gorped ?"
+
+Every conversation shows the brain two or three things, tells what two of them do, and asks. The
+wordings are in no lesson, and half of the verbs are invented.
+
+  who      who did it (`doer`), and whom it was done to (`done to`), after active and passive sentences
+  two      two things happened, and the question is about the first
+  ordinary an ordinary question ("is the bell loud ?") after an event gets the answer it gets without
+
+  brain          `Conversation` with what it learned about events
+  before         the same without that part (PR 14)
+  first_named    a fixed rule: the one named first did it
+
+Tune on DEV_SEEDS with DEV wordings, report on FINAL_SEEDS with FINAL wordings once.
+
+    python3 -m neurogenesis.conversation.events_benchmark
+    python3 -m neurogenesis.conversation.events_benchmark --final --out results/events_final.json
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+from collections import defaultdict
+from concurrent.futures import ProcessPoolExecutor
+from functools import partial
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Sequence, Tuple
+
+import numpy as np
+
+from neurogenesis.conversation.benchmark import _SYLLABLES, raised_brain
+from neurogenesis.conversation.conversation import Conversation, learn_to_converse
+from neurogenesis.conversation.events import DOABLE
+from neurogenesis.transformer.fair_benchmark import DEV_SEEDS, FINAL_SEEDS
+from neurogenesis.world.sensory_world import CORE_CONCEPTS
+from neurogenesis.world.verbs import forms
+
+ACTIVE, PASSIVE, DOER, DONE_TO = "active", "passive", "doer", "done to"
+Wordings = Dict[str, Tuple[str, ...]]
+DEV: Wordings = {
+    ACTIVE: ("see , the {a} {past} the {b} .", "the {a} {s} the {b} again ."),
+    PASSIVE: ("see , the {b} was {done} by the {a} .", "the {b} is {done} again by the {a} ."),
+    DOER: ("so what {past} the {b} ?", "which thing is {ing} ?"),
+    DONE_TO: ("so what was {done} ?", "which thing did the {a} {plain} ?"),
+}
+FINAL: Wordings = {
+    ACTIVE: ("yesterday the {a} {past} the {b} .", "this {a} always {s} that {b} .", "suddenly the {a} was {ing} the {b} .", "can you see the {a} {ing} the {b} ?"),
+    PASSIVE: ("yesterday the {b} was {done} by the {a} .", "this {b} is always {done} by that {a} .", "suddenly the {b} got {done} by the {a} .", "the poor {b} is being {done} by the {a} ."),
+    DOER: ("do you know what {past} the {b} ?", "which of these was {ing} ?", "and who did all the {ing} ?", "the {b} was {done} by what ?"),
+    DONE_TO: ("do you know what was {done} ?", "which of these did the {a} {plain} ?", "and who was {done} there ?", "the {a} {past} what ?"),
+}
+ORDINARY = ("is the {n} loud ?", "is the {n} sweet ?", "what does the {n} feel like ?", "which one is red ?", "what is next to the {n} ?")
+N = 160
+
+
+def conversations(seed: int, wordings: Wordings) -> List[Dict[str, Any]]:
+    rng = np.random.default_rng(seed + 210_000)
+
+    def pick(options):
+        return options[int(rng.integers(len(options)))]
+
+    def event(a: str, b: str, how: str, side: str) -> Tuple[str, str, str]:
+        verb = pick(list(DOABLE)) if rng.random() < 0.5 else "".join(rng.choice(_SYLLABLES, size=2)) + "p"
+        parts = {"a": a, "b": b, **forms(verb)}
+        return pick(wordings[how]).format(**parts), pick(wordings[side]).format(**parts), verb
+
+    out = []
+    for i in range(N):
+        how, side = (ACTIVE, PASSIVE)[i % 2], (DOER, DONE_TO)[i // 2 % 2]
+        a, b, c, d = (str(x) for x in rng.choice(CORE_CONCEPTS, 4, replace=False))
+        shown = f"i see a {a} and a {b} ." if rng.random() < 0.5 else f"i see a {b} and a {a} ."
+        told, asked, verb = event(a, b, how, side)
+        right, wrong = (a, b) if side == DOER else (b, a)
+        out.append({"kind": f"{how}, {side}", "told": [shown, told], "asked": asked, "right": right, "wrong": [wrong], "new": verb not in DOABLE,
+                    "first_named": (a if how == ACTIVE else b) if side == DOER else (b if how == ACTIVE else a)})
+        if i < N // 4:
+            other, _, _ = event(c, d, pick((ACTIVE, PASSIVE)), side)
+            out.append({"kind": "two", "told": [shown, told, other], "asked": asked, "right": right, "wrong": [wrong, c, d], "first_named": out[-1]["first_named"]})
+            out.append({"kind": "ordinary", "told": [shown], "event": told, "asked": pick(ORDINARY).format(n=pick((a, b)))})
+    return out
+
+
+def run_seed(seed: int, folder: str, final: bool) -> Dict[str, Any]:
+    talk = learn_to_converse(raised_brain(seed, Path(folder)), seed)
+    learned = talk.events
+    out: Dict[str, List[float]] = defaultdict(list)
+
+    def reply(sentences: Sequence[str], events: bool) -> str:
+        talk.events = learned if events else None
+        talk.start_over()
+        return [talk.say(s) for s in sentences][-1].text
+
+    for c in conversations(seed, FINAL if final else DEV):
+        if c["kind"] == "ordinary":
+            out["brain: ordinary unchanged"].append(reply([*c["told"], c["event"], c["asked"]], True) == reply([*c["told"], c["asked"]], False))
+            continue
+        for name in ("brain", "before"):
+            words = reply([*c["told"], c["asked"]], name == "brain").split()
+            good = c["right"] in words and not set(c["wrong"]) & set(words)
+            out[f"{name}: {c['kind']}"].append(good)
+            if c["kind"] != "two":
+                out[f"{name}: all"].append(good)
+                out[f"{name}: {'new' if c['new'] else 'familiar'} verbs"].append(good)
+        out["first_named: " + c["kind"]].append(c["first_named"] == c["right"])
+        if c["kind"] != "two":
+            out["first_named: all"].append(c["first_named"] == c["right"])
+    if not all(s.net.verify_dales_law() for s in (learned.wants, learned.plays)):
+        raise AssertionError("Dale's law is broken")
+    return {"seed": seed, **{k: float(np.mean(v)) for k, v in out.items()}}
+
+
+def main(argv: Optional[List[str]] = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--final", action="store_true", help="report on the reserved final seeds and wordings")
+    ap.add_argument("--brains", default="/tmp/neurogenesis_brains", help="where raised brains are kept")
+    ap.add_argument("--workers", type=int)
+    ap.add_argument("--out", type=Path)
+    args = ap.parse_args(argv)
+    seeds = FINAL_SEEDS if args.final else DEV_SEEDS
+    with ProcessPoolExecutor(args.workers or min(len(seeds), os.cpu_count() or 1)) as pool:
+        rows = list(pool.map(partial(run_seed, folder=args.brains, final=args.final), seeds))
+    summary = {k: {"mean": float(np.mean(v)), "std": float(np.std(v))} for k in sorted(rows[0]) if k != "seed" for v in [[r[k] for r in rows]]}
+    for k, s in summary.items():
+        print(f"{k:32s} {100 * s['mean']:.1f}±{100 * s['std']:.1f}")
+    if args.out:
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(json.dumps({"seeds": list(seeds), "summary": summary, "per_seed": rows}, indent=2) + "\n")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
