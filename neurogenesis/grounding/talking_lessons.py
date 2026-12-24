@@ -17,7 +17,7 @@ from typing import Dict, List, Mapping, Sequence, Tuple
 import numpy as np
 
 from neurogenesis.grounding.first_lessons import (
-    ACT, ADD, CONFIRM, DEFINE, DEFINED, DESCRIBE, IDENTIFY, KINDS, LESSONS, LITTLE, MEANS, PARTS, PHRASE, PICKS, REFERENCES, SAID, TELL, THING, Lesson,
+    ACT, ADD, CONFIRM, DEFINE, DEFINED, DESCRIBE, IDENTIFY, LESSONS, LITTLE, MEANS, PHRASE, PICKS, REFERENCES, REMOVE, SAID, SAME, TELL, THING, Lesson,
     build_lessons, tag_reference,
 )
 from neurogenesis.grounding.sentences import does, doing, done
@@ -29,7 +29,10 @@ EITHER, EVERY, COUNT, WHO, WHERE_IS, DOING, SO, HAPPENS, EVENT, REALLY = MORE_KI
     "either", "every", "count", "who", "where is", "doing", "so", "happens", "event", "really",
 )
 WAY, DENIES = MORE_PARTS = ("way", "denies")
-ALL_KINDS, ALL_PARTS = KINDS + MORE_KINDS, PARTS + MORE_PARTS
+# What it takes over from the conversations about fewer words, by name, as these may learn more
+KINDS = (DESCRIBE, CONFIRM, IDENTIFY, SAME, ADD, REMOVE, TELL, DEFINE)
+GROUPS = ("scene", "describe", "confirm", "identify", "same", "add", "remove", "tell", "define", "new_thing")
+ALL_KINDS, ALL_PARTS = KINDS + MORE_KINDS, (THING, PICKS, SAID, ACT, DEFINED, MEANS, PHRASE, LITTLE) + MORE_PARTS
 
 # {r} a phrase for a thing, {q} {q2} qualities; the rest as in `sentences.py`: {A} {B} are "the dog",
 # {p} a place, {does} {doing} {done} {do} forms of a verb
@@ -467,7 +470,7 @@ DEV_TALKS.update({
     ),
 })
 # Written before the third version was worked on, for reporting it once
-FINAL_ASKED: Dict[str, Tuple[str, ...]] = {
+THIRD_ASKED: Dict[str, Tuple[str, ...]] = {
     CONFIRM: ("would it be fair to call {A} {q} ?", "say , is {A} {q} or not ?", "i can not see if {A} is {q} , is it ?", "you there , do you find {A} is {q} ?", "in your view , is {A} {q} ?"),
     "not so": (
         "am i to believe that {A} is not {q} ?", "my sister claims {A} is not {q} , is she right ?", "{A} isn't {q} , correct ?", "so you tell me that {A} is not {q} ?",
@@ -495,7 +498,7 @@ FINAL_ASKED: Dict[str, Tuple[str, ...]] = {
     SO: ("could you say if {A} is {doing} {B} ?", "do i see it right that {A} is {p} {B} ?", "isn't {A} {doing} {B} ?", "it looks as if {A} is {p} {B} , is that so ?", "was it {A} that {did} {B} ?"),
     HAPPENS: ("could you say what is going on ?", "i can not see it , what is happening ?", "so what are they up to ?", "what is it that you see there ?"),
 }
-FINAL_TALKS: Dict[str, Tuple[Tuple[Tuple[str, ...], str], ...]] = {
+THIRD_TALKS: Dict[str, Tuple[Tuple[Tuple[str, ...], str], ...]] = {
     "it": (
         (("this here is {A} .",), "would you say it is {q} ?"), (("she gave {A} to me .",), "isn't it {q} ?"), (("you know {A} ?",), "so is it {q} or not ?"),
         (("i was thinking about {A} .",), "it isn't {q} , is it ?"), (("i dropped {A} .",), "do you believe it is {q} ?"),
@@ -528,6 +531,69 @@ FINAL_TALKS: Dict[str, Tuple[Tuple[Tuple[str, ...], str], ...]] = {
     ),
     "claimed not": (
         (("he told us {A} is not {q} .",), "is he right about that ?"), (("everybody says {A} isn't {q} .",), "do you think so too ?"), (("i believe {A} is not {q} .",), "is that correct ?"),
+    ),
+}
+DEV_ASKED = {k: (*forms, *THIRD_ASKED[k]) for k, forms in DEV_ASKED.items()}
+DEV_TALKS = {k: (*some, *THIRD_TALKS[k]) for k, some in DEV_TALKS.items()}
+# The fourth set, for the version that learns from its mix-ups
+FINAL_ASKED: Dict[str, Tuple[str, ...]] = {
+    CONFIRM: ("have you noticed if {A} is {q} ?", "should i expect {A} to be {q} ?", "if you had to say , is {A} {q} ?", "between us , is {A} {q} ?", "do you suppose {A} is {q} ?"),
+    "not so": ("do i hear that {A} is not {q} ?", "my uncle insists {A} is not {q} , is that so ?", "suppose i say {A} is not {q} , am i right ?", "so in the end {A} is not {q} , right ?"),
+    "is not": ("isn't {A} a bit {q} ?", "surely {A} isn't {q} , is it ?", "wouldn't you find {A} {q} ?", "why , isn't {A} {q} ?", "isn't it clear that {A} is {q} ?"),
+    "false": ("would i lie if i say {A} is {q} ?", "could it be false that {A} is {q} ?", "is it a lie that {A} is {q} ?", "do you think it is untrue that {A} is {q} ?"),
+    EITHER: ("what word fits {A} , {q} or {q2} ?", "{A} , would that be {q} or rather {q2} ?", "is it a {q} or a {q2} thing , {A} ?", "help me out , is {A} {q} or {q2} ?"),
+    IDENTIFY: ("which one would you call {q} ?", "someone wants the {q} one , which is that ?", "say which one seems {q} .", "point me to the {q} one .", "what do they call the one that is {q} ?"),
+    "not that": ("which one would you never call {q} ?", "someone wants the one that is not {q} , which is that ?", "say which one is not at all {q} .", "point me to the one that isn't {q} ."),
+    COUNT: ("say the number of {q} things .", "how many here would you call {q} ?", "if you look at them , how many are {q} ?", "how many {q} things did i bring ?"),
+    EVERY: ("could one say they are all {q} ?", "is there none that is not {q} ?", "are these all {q} , what do you say ?", "does every single one count as {q} ?"),
+    "in the row": ("what would you call the {p} one ?", "the {p} one , say what it is .", "do you know the {p} one ?"),
+    WHO: (
+        "whom do you see {doing} {B} ?", "someone {does} {B} , who ?", "who might be {doing} {B} ?", "would you tell me who {does} {B} ?", "whom would {A} be {doing} ?",
+        "what does {A} {do} over there ?", "who has been {done} by {A} ?",
+    ),
+    "who is there": ("what might be {p} {B} ?", "something is {p} {B} , what ?", "would you tell me what is {p} {B} ?", "whom do you see {p} {B} ?"),
+    "sensed": ("how would you say {A} {sense}s ?", "tell him how {A} {sense}s .", "is there a word for how {A} {sense}s ?", "how must {A} {sense} ?"),
+    WHERE_IS: ("would you tell me where {A} is ?", "where might {A} be ?", "somebody lost {A} , where is it ?", "so {A} , where is that ?", "where should i look for {A} ?"),
+    DOING: ("would you tell me what {A} is doing ?", "what might {A} be doing ?", "look at {A} , what does it do ?", "so {A} , what is that doing ?"),
+    SO: (
+        "would you say {A} is {doing} {B} ?", "have you noticed if {A} is {p} {B} ?", "it seems that {A} is {doing} {B} , or am i wrong ?", "my uncle says {A} is {p} {B} , is that so ?",
+        "is {B} the one {done} by {A} ?", "tell him if {A} is {doing} {B} .", "do you suppose {A} is {p} {B} ?",
+    ),
+    HAPPENS: ("would you tell me what goes on ?", "what might be going on here ?", "i was not looking , what happens ?", "tell him what you see .", "what is all that ?"),
+}
+FINAL_TALKS: Dict[str, Tuple[Tuple[Tuple[str, ...], str], ...]] = {
+    "it": (
+        (("my uncle has {A} .",), "do you suppose it is {q} ?"), (("this one is {A} .",), "is it a bit {q} ?"), (("they talked of {A} .",), "could one call it {q} ?"),
+        (("she keeps {A} .",), "surely it is {q} , isn't it ?"),
+    ),
+    "new thing": (
+        (("my uncle has a {x} , {q} and {q2} .",), "do you suppose the {x} is {q} ?"), (("a {x} has to be both {q} and {q2} .",), "would you call a {x} {q} ?"),
+        (("he found a {x} . they say it is {q} and {q2} .",), "so , is that {x} {q} ?"),
+    ),
+    "new word": (
+        (("my uncle says {x} when he means {q} .",), "which one would he call {x} ?"), (("if something is {q} , then it is {x} too .",), "which one is that , the {x} one ?"),
+        (("where i live , {x} means {q} .",), "point me to the {x} one ."),
+    ),
+    "told sides": (
+        (("{A} sleeps on the left and {B} sleeps on the right .",), "who sleeps on the {side} ?"), (("they put {A} on the left , but {B} on the right .",), "say what they put on the {side} ."),
+        (("you find {A} on the left and {B} on the right .",), "what would i find on the {side} ?"),
+    ),
+    "told place": (
+        (("my uncle left {A} {p} {B} .",), "what did he leave {p} {B} ?"), (("for a while {A} was {p} {B} .",), "what was it that was {p} {B} ?"), (("we keep {A} {p} {B} .",), "do you know what we keep {p} {B} ?"),
+    ),
+    "told doer": (
+        (("this morning {A} {did} {B} .",), "do you know who {did} whom , who was {doing} ?"), (("my uncle saw {A} {doing} {B} .",), "who was seen {doing} ?"), (("poor {B} got {done} by {A} .",), "who is to blame for the {doing} ?"),
+        (("{A} would not stop {doing} {B} .",), "which one was {doing} ?"),
+    ),
+    "told done to": (
+        (("this morning {A} {did} {B} .",), "do you know which one got {done} ?"), (("my uncle saw {A} {doing} {B} .",), "who was seen being {done} ?"), (("poor {B} got {done} by {A} .",), "say who was {done} ."),
+        (("{A} would not stop {doing} {B} .",), "whom was {A} {doing} ?"),
+    ),
+    "claimed": (
+        (("my uncle says {A} is {q} .",), "would you say so ?"), (("i would call {A} {q} .",), "have i got that right ?"), (("people think {A} is {q} .",), "is that how it is ?"), (("she is sure {A} is {q} .",), "is she right about it ?"),
+    ),
+    "claimed not": (
+        (("my uncle says {A} is not {q} .",), "would you say so ?"), (("i would say {A} isn't {q} .",), "have i got that right ?"), (("she is sure {A} is not {q} .",), "is she right about it ?"),
     ),
 }
 # Things to do to something that no lesson has, for talks about who did what: {do} {does} {doing} {did} {done}
@@ -591,7 +657,7 @@ def _alike(form: str) -> str:
 
 _TEST_FORMS = [
     f for asked_ in (DEV_ASKED, FINAL_ASKED) for forms in asked_.values() for f in forms
-] + [f for some in (*WAS_FINAL_TALKS.values(), *FINAL_TALKS.values()) for before, question in some for f in (*before, question)] + list(SHARED_FORMS)
+] + [f for some in (*WAS_FINAL_TALKS.values(), *THIRD_TALKS.values(), *FINAL_TALKS.values()) for before, question in some for f in (*before, question)] + list(SHARED_FORMS)
 _TESTED = frozenset(_alike(f) for f in _TEST_FORMS)
 
 
@@ -603,7 +669,7 @@ def talking_lessons(n: int, seed: int, things: Sequence[str]) -> List[Lesson]:
     def pick(options):
         return options[int(rng.integers(len(options)))]
 
-    old = build_lessons(n, seed, {k: v for k, v in LESSONS.items() if k != "safe"}, things=things)
+    old = build_lessons(n, seed, {k: LESSONS[k] for k in GROUPS}, things=things)
     known = {*adjectives}
     from neurogenesis.world.sensory_world import ATTRIBUTE_WORDS      # some of these are unknown in this world
 

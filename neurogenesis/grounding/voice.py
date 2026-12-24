@@ -16,7 +16,7 @@ from __future__ import annotations
 from collections import Counter, defaultdict
 from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
-from neurogenesis.conversation.sorting import Sorter
+from neurogenesis.grounding.sorting import Sorter
 from neurogenesis.grounding.talking_lessons import ANSWERS
 
 END = "<end>"

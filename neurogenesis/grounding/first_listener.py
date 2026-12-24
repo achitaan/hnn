@@ -13,7 +13,7 @@ from typing import Dict, FrozenSet, List, Optional, Sequence, Set, Tuple
 
 import numpy as np
 
-from neurogenesis.conversation.sorting import Sorter
+from neurogenesis.grounding.sorting import Sorter
 from neurogenesis.grounding.first_lessons import (
     ACT, ADD, CONFIRM, DEFINE, DEFINED, DESCRIBE, IDENTIFY, KINDS, LITTLE, MEANS, PARTS, PHRASE, PICKS, REMOVE, SAID,
     TELL, THING, Lesson,

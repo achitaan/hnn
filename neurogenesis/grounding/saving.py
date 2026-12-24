@@ -17,7 +17,7 @@ from typing import Dict
 
 import numpy as np
 
-from neurogenesis.conversation.sorting import Sorter
+from neurogenesis.grounding.sorting import Sorter
 from neurogenesis.grounding.brain import GroundedBrain
 from neurogenesis.grounding.judging import Choice, WordCells
 from neurogenesis.grounding.meaning import Lexicon, Meanings
@@ -25,8 +25,8 @@ from neurogenesis.grounding.senses import SENSES
 from neurogenesis.grounding.talk import GROUP, Talk
 from neurogenesis.world.everyday_world import EverydayWorld
 
-VERSION = 2
-_STATS = ("heard", "together", "common", "fits", "other", "wary", "share")
+VERSION = 3
+_STATS = (*Meanings.OF_WORDS, "common", "share")
 _EAR_SETS = ("little", "places", "ends", "before_names", "doing", "double")
 
 

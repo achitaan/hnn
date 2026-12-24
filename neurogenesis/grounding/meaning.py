@@ -27,6 +27,8 @@ class Meanings:
     TESTED = 3             # times that a word must have been checked before its own record counts;
     HOPE, HOPE_FIT = 2.5, 0.7      # until then it is taken to be fairly clear, and things to fit it less than its memory
 
+    OF_WORDS = ("heard", "together", "fits", "other", "wary", "mended")      # what is kept for each word
+
     def __init__(self, share: np.ndarray, room: int = 64):
         n_cells, self.share = len(share), share
         self.heard = np.zeros(room)
@@ -36,9 +38,10 @@ class Meanings:
         # How strongly a word answers when it is said of what is sensed, and otherwise: count, mean, squares
         self.fits, self.other = np.zeros((room, 3)), np.zeros((room, 3))
         self.wary = np.zeros(room)                    # how much more evidence than usual the word needs, after it was used wrongly
+        self.mended = np.zeros((room, n_cells))       # how synapses changed when the word was mixed up with another one
 
     def grow(self, room: int) -> None:
-        for name in ("heard", "together", "fits", "other", "wary"):
+        for name in self.OF_WORDS:
             old = getattr(self, name)
             new = np.zeros((room, *old.shape[1:]))
             new[: len(old)] = old
@@ -58,7 +61,9 @@ class Meanings:
         chance = self.DOUBT * np.sqrt(base * (1 - base) / (self.heard[ids, None] + self.CAUTION))
         p = base + np.sign(p - base) * np.maximum(np.abs(p - base) - chance, 0.0)
         p = np.clip(p, 0.003, 0.997)
-        return self.share * np.log(p / base), self.share * np.log((1 - p) / (1 - base))
+        mended = self.mended[ids]
+        return (self.share * np.log(p / base) + mended * (1 - self.common),
+                self.share * np.log((1 - p) / (1 - base)) - mended * self.common)
 
     def evidence(self, ids: np.ndarray, fired: np.ndarray) -> np.ndarray:
         """(words, things): how much better each thing fits each word than anything else would."""
@@ -83,6 +88,22 @@ class Meanings:
     def correct(self, word: int, too_eager: bool, step: float) -> None:
         """Somebody disagreed: the word was used of something that it does not fit, or was not used where it does."""
         self.wary[word] += step if too_eager else -step
+
+    def mix_up(self, said: int, rivals: np.ndarray, fired: np.ndarray, step: float, margin: float = 1.0) -> Optional[int]:
+        """
+        Somebody said the word `said` where one of its `rivals` came to mind as strongly, or nearly so:
+        the cells that fire now, and those that are silent, get stronger synapses to the one and weaker
+        ones to the other. Each synapse needs only its own cell, how often that fires, and which of the two words
+        it is on. Returns the other word, if there was one.
+        """
+        fit = self.evidence(np.r_[said, rivals], fired)[:, 0]
+        worst = int(np.argmax(fit[1:]))
+        if fit[0] - fit[1 + worst] >= margin:
+            return None
+        change = step * self.share * (fired - self.common)
+        self.mended[said] += change
+        self.mended[rivals[worst]] -= change
+        return int(rivals[worst])
 
     def clarity(self, ids: np.ndarray) -> np.ndarray:
         """How clearly the words tell what they are said of from everything else, in spreads."""
