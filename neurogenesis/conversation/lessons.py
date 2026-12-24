@@ -93,7 +93,8 @@ LESSONS: Dict[str, Tuple[str, ...]] = {
         "tell me what {r} is like .", "i wonder what {r} is like .", "what do you think {r} is like ?", "describe {r} .",
         "please describe {r} for me .", "say something about {r} .", "do you remember what {r} is like ?", "i forgot what {r} is like .",
         "what was {r} like ?", "what would {r} be like ?", "can you describe {r} ?", "describe {r} to my friend .", "now describe {r} .",
-        "my sister asks what {r} is like .", "what do you know about {r} ?", "talk about {r} .",
+        "my sister asks what {r} is like .", "what do you know about {r} ?", "talk about {r} .", "let us talk about {r} .",
+        "i want to talk about {r} .",
         "tell me all you know about {r} .", "what is there to say about {r} ?",
     ),
     "safe": (
@@ -384,17 +385,17 @@ LESSONS: Dict[str, Tuple[str, ...]] = {
         "which one is the {p} ?", "what is the {p} thing called ?", "what stands {p} here ?", "{p} comes which one ?",
         "which thing is {p} in the row ?",
     ),
-    # Not touching, tasting or looking at it, which is said to hear what it is like
+    # Not touching, tasting, looking at or talking about it, which is said to hear what it is like
     "mention": (
         "i have the {n} here .", "i like my {n} .", "i love the {n} .",
         "you like the {n} .", "she wants the {n} .", "he plays with the {n} .", "i play with the {n} .",
         "see the {n} ?", "do you see the {n} ?", "can you see the {n} ?",
         "you see the {n} .", "i show you the {n} .", "i point to the {n} .",
-        "let us talk about the {n} .", "i want to talk about the {n} .", "we talk about the {n} .", "think of the {n} .",
+        "think of the {n} .",
         "remember the {n} ?", "there is the {n} .", "there you see the {n} .", "that is the {n} .", "that is my {n} .",
         "i lift up the {n} .", "i turn the {n} around .", "i dream of the {n} .",
         "the {n} is in front of you .", "the {n} lies on the floor .", "the {n} is here .",
-        "the {n} belongs to me .", "i bring you the {n} .", "i give you the {n} .", "i ask you about the {n} .",
+        "the {n} belongs to me .", "i bring you the {n} .", "i give you the {n} .",
         "my sister likes the {n} .",
         "we have the {n} here with us .", "next , the {n} is in my hand .",
         "i grab the {n} .", "i reach for the {n} .", "i carry the {n} .",
