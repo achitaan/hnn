@@ -167,8 +167,6 @@ class Untouched(Consequences):
 class Copying(Consequences):
     """Expects what happened to the most similar thing it has lived through."""
 
-    lived: List[Tuple[State, str, State]] = []
-
     def foresee(self, state: State, event: str) -> State:
         def join(s: State) -> np.ndarray:
             return np.concatenate([s[k] for k, _ in FELT])

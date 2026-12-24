@@ -62,6 +62,7 @@ class Consequences:
         self.seed = seed
         self.events: Dict[str, int] = {}
         self.seen = 0
+        self.lived: List[Tuple[State, str, State]] = []   # memories to go over when learning more
         n_feel = N_FELT * self.TUNED
         net = EventDrivenSpikingNetwork(seed=seed + 7100)
         quick = dict(tau_m=2.0, theta_adapt_inc=0.0, tau_ref=1.0, heterogeneity=0.0, v_reset=0.0)
@@ -182,8 +183,9 @@ class Consequences:
     # -- storage ---------------------------------------------------------------------------
     def save(self, path: Path | str) -> None:
         plastic = self.net.syn_weight[self.net.groups["CASE->OUTCOME"].slice]
-        np.savez_compressed(path, weights=plastic, meta_json=json.dumps(
-            {"seed": self.seed, "events": self.events, "seen": self.seen}))
+        before, after = (np.array([_join(case[i]) for case in self.lived], np.float32) for i in (0, 2))
+        np.savez_compressed(path, weights=plastic, lived_before=before, lived_after=after, meta_json=json.dumps(
+            {"seed": self.seed, "events": self.events, "seen": self.seen, "lived": [e for _, e, _ in self.lived]}))
 
     @classmethod
     def load(cls, path: Path | str, backend: str = "cpp") -> "Consequences":
@@ -191,5 +193,7 @@ class Consequences:
             meta = json.loads(str(data["meta_json"]))
             out = cls(seed=int(meta["seed"]), backend=backend)
             out.net.syn_weight[out.net.groups["CASE->OUTCOME"].slice] = data["weights"]
+            if meta.get("lived"):
+                out.lived = [(_split(b), e, _split(a)) for b, e, a in zip(data["lived_before"], meta["lived"], data["lived_after"])]
         out.events, out.seen = dict(meta["events"]), int(meta["seen"])
         return out

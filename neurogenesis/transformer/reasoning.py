@@ -80,6 +80,7 @@ def play_with_things(model: "SpikingCorticalTransformer", seed: int, rounds: int
             before, event, after = lived[int(i)]
             before = {k: np.clip(v + rng.normal(0.0, 0.05, v.shape), 0.0, 1.0).astype(np.float32) for k, v in before.items()}
             model.consequences.watch(before, event, after, calm=SETTLE**again)
+    model.consequences.lived = list(lived)
     return lived
 
 
@@ -88,19 +89,23 @@ def _state_of(slot: "WorkingMemorySlotState") -> Optional[State]:
     return None if any(v is None for v in state.values()) else state
 
 
+def profile_of(model: "SpikingCorticalTransformer", state: State, image: Optional[np.ndarray] = None) -> np.ndarray:
+    """How much of each quality something has that feels like `state`."""
+    from neurogenesis.brain.connectome import BrainPerception
+
+    return model._profile(BrainPerception(
+        sim=None, stage_id=model.stage, input_modalities=[], imagined_image=image,
+        imagined_touch=state["touch"], imagined_taste=state["taste"], imagined_sound=state["sound"],
+        predicted_nouns=[], predicted_attributes=[], region_spike_counts={}, region_first_spike_ms={},
+        region_active_fractions={}, activities={},
+    ))
+
+
 def _picture(
     model: "SpikingCorticalTransformer", slot: "WorkingMemorySlotState", state: State, usual: np.ndarray
 ) -> "WorkingMemorySlotState":
     """The object in `slot` as it would be if it felt like `state`, compared with how it `usual`ly is."""
-    from neurogenesis.brain.connectome import BrainPerception
-
-    percept = BrainPerception(
-        sim=None, stage_id=model.stage, input_modalities=[], imagined_image=slot.imagined_image,
-        imagined_touch=state["touch"], imagined_taste=state["taste"], imagined_sound=state["sound"],
-        predicted_nouns=[], predicted_attributes=[], region_spike_counts={}, region_first_spike_ms={},
-        region_active_fractions={}, activities={},
-    )
-    profile = model._profile(percept)
+    profile = profile_of(model, state, slot.imagined_image)
     profile[:8] = slot.sensory_profile[:8]  # none of the events changes what it looks like
     rise = profile - usual
     changed = np.flatnonzero((rise >= NEWS) & (profile >= 0.5))
@@ -111,7 +116,7 @@ def _picture(
     )
 
 
-def _certainty(profile: np.ndarray, quality: str) -> float:
+def certainty(profile: np.ndarray, quality: str) -> float:
     """Above zero if something with this profile has the quality."""
     other = _OPPOSITE.get(quality)
     return float(profile[_IDX[quality]] - (profile[_IDX[other]] if other else 0.5))
@@ -191,14 +196,14 @@ def think_through(
         name = model.sensory_brain.noun_slot_to_word[slots[at].noun_slot] or slots[at].entity_name
         parsed = replace(parsed, position_cue=f"pos_{at}" if at < 3 else "pos_last", query_cues=[], negated_cues=[])
         if asks_if:
-            has = _certainty(slots[at].sensory_profile, quality) > 0
+            has = certainty(slots[at].sensory_profile, quality) > 0
             words = ["the", name, "is", *(() if has else ("not",)), quality, "."]
         else:
             state = _state_of(slots[at])
             if state is None:
                 return None
             steps = known.ways_to(
-                state, lambda s: _certainty(_picture(model, slots[at], s, usual[at]).sensory_profile, quality),
+                state, lambda s: certainty(_picture(model, slots[at], s, usual[at]).sensory_profile, quality),
                 max_steps=MAX_PLAN if asks_how else 1,
             )
             if steps is None:
