@@ -186,13 +186,18 @@ class EventListener:
     def _verb_cues(self, words: Sequence[str], about: Sequence[str]) -> Optional[Tuple[int, List[Hashable]]]:
         """
         Where the verb is that `about`, another sentence, has as well, and what is right around it, as in
-        "gets gorped by". None if there is none, or if it is used like a noun, as in "did the gorping".
+        "gets gorped by". Where it is used like a noun, what counts is what is done with it: "did the
+        gorping", "felt the gorping". None if there is no such verb.
         """
         theirs = self.content(about)
         at = next((i for i, w in enumerate(words) if w in self.content(words) and any(self._alike(w, x) for x in theirs)), None)
-        if at is None or words[at - 1] in ("the", "all"):
+        if at is None:
             return None
-        b2, b1, end, a1, _ = ["<start>", "<start>", *self._shape(words), "<end>", "<end>"][at:at + 5]
+        framed = ["<start>", "<start>", *self._shape(words), "<end>", "<end>"]
+        b2, b1, end, a1, _ = framed[at:at + 5]
+        if b1 == "the":
+            before = [w for w in framed[:at + 1] if w not in ("the", "all")]
+            return at, [("with it", before[-1]), ("with it", before[-2], before[-1])]
         return at, [("end", end), ("before", b1), (b1, end), (b2, b1, end), (end, "after", a1)]
 
     # -- Learning ---------------------------------------------------------------------
