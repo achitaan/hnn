@@ -12,19 +12,59 @@ contextual reasoning and continual lifelong learning (zero backpropagation):
 
 from __future__ import annotations
 
+import itertools
 import json
 import time
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, FrozenSet, List, Optional, Sequence, Set, Tuple
+
+import numpy as np
 
 from neurogenesis.brain.connectome import NeuroGenesisBrain
 from neurogenesis.training.curriculum import (
     train_developmental_curriculum,
     train_word_first_baseline,
 )
-from neurogenesis.transformer.episodes import ReasoningEpisode, build_reasoning_datasets
+from neurogenesis.transformer.episodes import (
+    _CONTRAST_SPECS,
+    ReasoningEpisode,
+    build_reasoning_datasets,
+    concept_sensory_profile,
+)
 from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
-from neurogenesis.world.sensory_world import EmbodiedWorld
+from neurogenesis.world.sensory_world import CONCEPT_SPECS, CORE_CONCEPTS, EmbodiedWorld
+
+
+def build_pointing_lessons(
+    train_episodes: Sequence[ReasoningEpisode], n: int, seed: int
+) -> List[Tuple[str, Tuple[str, ...], int]]:
+    """
+    (word, scene, index of the object pointed at) lessons for learning what describing
+    words mean. Scenes hold 2-4 objects, and only pairs that already occur in training.
+    """
+    pairs: Set[FrozenSet[str]] = {
+        frozenset(p) for ep in train_episodes for p in itertools.combinations(ep.scene_entities, 2)
+    }
+    profiles = {c: concept_sensory_profile(CONCEPT_SPECS[c]) for c in CORE_CONCEPTS}
+    rng = np.random.default_rng(seed + 31_000)
+    lessons: List[Tuple[str, Tuple[str, ...], int]] = []
+    while len(lessons) < n:
+        size = int(rng.choice([2, 3, 4], p=[0.6, 0.25, 0.15]))
+        scene = tuple(str(c) for c in rng.choice(CORE_CONCEPTS, size=size, replace=False))
+        if any(frozenset(p) not in pairs for p in itertools.combinations(scene, 2)):
+            continue
+        if rng.random() < 0.15:
+            slot = int(rng.integers(size))
+            words = [w for i, w in enumerate(("first", "second", "third")) if i == slot]
+            words += ["last"] if slot == size - 1 else []
+            lessons.append((str(rng.choice(words)), scene, slot))
+            continue
+        word, attr, _, gap = _CONTRAST_SPECS[int(rng.integers(len(_CONTRAST_SPECS)))]
+        values = np.array([profiles[c][attr] for c in scene])
+        slot = int(values.argmax())
+        if values[slot] >= 0.55 and values[slot] - np.delete(values, slot).max() >= gap:
+            lessons.append((word, scene, slot))
+    return lessons
 
 
 def pretrain_neurogenesis_gpt(
@@ -33,6 +73,8 @@ def pretrain_neurogenesis_gpt(
     reuse_sensory_checkpoint: bool = True,
     n_seq_epochs: int = 2,
     size: int = 1,
+    learned_attention: bool = False,
+    n_pointing_lessons: int = 6000,
     verbose: bool = True,
 ) -> Dict[str, Any]:
     """
@@ -40,7 +82,9 @@ def pretrain_neurogenesis_gpt(
     checkpoints (`gpt_stage_6.npz`, `gpt_stage_7.npz`, `gpt_latest.npz`).
 
     `size` grows the sensory brain (see `NeuroGenesisBrain`). A reused sensory
-    checkpoint must have been trained at the same size.
+    checkpoint must have been trained at the same size. With `learned_attention`, the
+    brain first learns what describing words refer to from `n_pointing_lessons` scenes in
+    which the meant object is pointed at, instead of having that wired in.
     """
     ckpt_dir = Path(checkpoint_dir)
     ckpt_dir.mkdir(parents=True, exist_ok=True)
@@ -72,12 +116,16 @@ def pretrain_neurogenesis_gpt(
         seed=seed,
         use_cpp=True,
         sensory_first_grounded=True,
+        learned_attention=learned_attention,
     )
 
     # Stage 6: Multi-Step Sequence, Coreference & Autoregressive Local STDP Pretraining
     t_s6 = time.perf_counter()
     total_pretrain_spikes = 0
     total_pretrain_ties = 0
+    if learned_attention:
+        for word, scene, slot in build_pointing_lessons(train_eps, n_pointing_lessons, seed):
+            total_pretrain_ties += model.learn_word(word, scene, slot)
     for ep_i in range(n_seq_epochs):
         lr = 0.18 if ep_i == 0 else 0.10
         for episode in train_eps:

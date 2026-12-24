@@ -219,16 +219,20 @@ class NeuroGenesisBrain:
 
     NOVEL_NOUN_OFFSET = 24
 
-    def __init__(self, seed: int = 42, size: int = 1):
+    def __init__(self, seed: int = 42, size: int = 1, nouns: Sequence[str] = CORE_CONCEPTS):
         """
         `size` multiplies every sensory cortex and the hub. Each memory is then carried by
         `size` times more neurons with proportionally weaker synapses, so the total drive
         onto any neuron stays the same. (Adding neurons without that keeps memories as
         coarse as before and makes naming from sight worse.)
+
+        `nouns` are the words the brain grows up with; 12 more slots stay free for later ones.
         """
         if size < 1:
             raise ValueError("size must be at least 1")
         self.size = int(size)
+        self.NOVEL_NOUN_OFFSET = len(nouns)
+        self.N_NOUN_SLOTS = len(nouns) + 12
         for name in ("N_V_IT", "N_S1", "N_GC", "N_A1", "N_MAC"):
             setattr(self, name, getattr(type(self), name) * self.size)
         self.seed = seed
@@ -243,7 +247,7 @@ class NeuroGenesisBrain:
         # Dual-stream lexical vocabulary tables
         self.noun_slot_to_word: List[Optional[str]] = [None] * self.N_NOUN_SLOTS
         self.noun_word_to_slot: Dict[str, int] = {}
-        for idx, word in enumerate(CORE_CONCEPTS):
+        for idx, word in enumerate(nouns):
             self.noun_slot_to_word[idx] = word
             self.noun_word_to_slot[word] = idx
 
@@ -1237,7 +1241,11 @@ class NeuroGenesisBrain:
     def load(cls, path: str | Path) -> "NeuroGenesisBrain":
         data = np.load(path, allow_pickle=False)
         meta = json.loads(str(data["meta_json"]))
-        brain = cls(seed=int(meta["seed"]), size=int(meta.get("size", 1)))
+        brain = cls(
+            seed=int(meta["seed"]),
+            size=int(meta.get("size", 1)),
+            nouns=meta["noun_slot_to_word"][:-12],
+        )
         brain.net.syn_weight[:] = data["syn_weight"]
         brain.net.syn_delay[:] = data["syn_delay"]
         brain.net.theta_base[:] = data["theta_base"]

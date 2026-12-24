@@ -50,7 +50,9 @@ from neurogenesis.brain.connectome import BrainPerception, NeuroGenesisBrain
 from neurogenesis.engine.network import EventDrivenSpikingNetwork
 from neurogenesis.transformer.episodes import (
     ACTION_MODES,
+    COMPARATIVE_CUES,
     ID_TO_TOKEN,
+    POSITION_CUES,
     ParsedPrompt,
     ReasoningEpisode,
     TOKEN_TO_ID,
@@ -429,7 +431,14 @@ class SpikingCorticalTransformer:
         seed: int = 42,
         use_cpp: bool = True,
         sensory_first_grounded: bool = True,
+        learned_attention: bool = False,
     ) -> None:
+        """
+        `learned_attention`: start with no link between describing words and the qualities
+        they refer to, and learn it from episodes in which the meant object is pointed at.
+        When False, that link is wired in by hand (the original design).
+        """
+        self.learned_attention = learned_attention
         self.seed = seed
         self.rng = np.random.default_rng(seed)
         self.use_cpp = use_cpp
@@ -471,6 +480,61 @@ class SpikingCorticalTransformer:
         self._build_transformer_cortex()
         if self.sensory_first_grounded and len(self.sensory_brain.noun_word_to_slot) >= 4:
             self._calibrate_sensory_gain()
+
+    # Learned attention: strongest word->quality synapse (one word alone, even repeated, stays
+    # below the attention neurons' threshold), and how fast links strengthen and weaken.
+    WORD_W_MAX = 0.80
+    WORD_LTP = 0.03
+    WORD_LTD = 0.12
+
+    def learn_word(self, word: str, scene: Sequence[str], target_slot: int) -> int:
+        """
+        Joint attention: someone says "the <word> one" and points at `scene[target_slot]`. The qualities in which the
+        pointed-at object beats every other object in view fire together with the word and
+        strengthen their link to it; links from that word to its other qualities weaken.
+        Over many scenes only the quality the word really refers to stays linked.
+        """
+        if not self.learned_attention:
+            raise ValueError("this brain's attention is wired by hand; build it with learned_attention=True")
+        if word in COMPARATIVE_CUES:
+            attr, head, _ = COMPARATIVE_CUES[word]
+            q_pop, q_idx = _Q_POP_MAP[head], _ATTR_TO_IDX[attr] - HEAD_ATTR_SLICES[head][0]
+        else:
+            q_pop, q_idx = "Q_POS", POS_KEYS.index(POSITION_CUES[word])
+        slots = self.encode_scene_to_working_memory(scene)
+        target = target_slot
+        keys = np.stack([sl.contrast_keys for sl in slots])
+        rivals = np.delete(keys, target, axis=0).max(axis=0)
+        stands_out = np.nonzero((keys[target] >= 0.36) & (keys[target] > rivals))[0]
+        times = ([target] if target < 3 else []) + ([3] if target == len(slots) - 1 else [])
+
+        net = self.cortex
+        ev: List[Tuple[float, int, float]] = [(1.0, net.populations[q_pop].start_idx + q_idx, 1.80)]
+        # The lesson is rehearsed in every working-memory slot, so it does not depend on position.
+        for s in range(MAX_WM_SLOTS):
+            ev += [(2.0 + 0.007 * a, net.populations[f"WM_KEY_{s}"].start_idx + int(a), 1.80) for a in stands_out]
+            ev += [(2.0, net.populations[f"TIME_CELL_{s}"].start_idx + t, 1.80) for t in times]
+            for h_name in ("visual", "tactile", "taste", "acoustic", "position"):
+                pop = net.populations[f"ATTN_{h_name}_{s}"]
+                # Attentive depolarisation: subthreshold unless the quality itself is present.
+                ev += [(3.6, pop.start_idx + k, 0.85) for k in range(pop.size)]
+        ev.sort()
+        silent = {gn: 0.0 for gn, g in net.groups.items() if g.pre_pop.startswith(("ATTN_", "Q_"))}
+        sim = net.run(
+            ext_times=np.array([e[0] for e in ev]),
+            ext_neurons=np.array([e[1] for e in ev], dtype=np.int32),
+            ext_currents=np.array([e[2] for e in ev], dtype=np.float32),
+            t_max=9.0,
+            enable_learning=True,
+            group_lr={gn: self.WORD_LTP for gn in self._word_groups},
+            group_tx_gain=silent,
+            a_plus=1.0,
+            a_minus=0.0,
+            ltd_inactive=0.0,
+            backend=self.backend,
+        )
+        net.apply_calcium_covariance_ltd({gn: self.WORD_LTD for gn in self._word_groups})
+        return sim.simultaneous_count
 
     def _sensory_state_version(self) -> Tuple[Any, ...]:
         br = self.sensory_brain
@@ -1037,6 +1101,19 @@ class SpikingCorticalTransformer:
             net.add_projection(f"RSG_{s}->VG_N", f"REL_SLOT_GATE_{s}", f"VAL_GATE_NOUN_{s}", connectivity=1.0, w_init_range=(0.10, 0.10), w_min=0.0, w_max=0.5, delay_range=(1.0, 1.25))
             net.add_projection(f"RSG_{s}->VG_A", f"REL_SLOT_GATE_{s}", f"VAL_GATE_ATTR_{s}", connectivity=1.0, w_init_range=(0.10, 0.10), w_min=0.0, w_max=0.5, delay_range=(1.0, 1.25))
 
+        # ---- 8. Learned word -> quality attention: every cue word reaches every quality ----
+        self._word_groups: List[str] = []
+        if self.learned_attention:
+            for q_pop in (*_Q_POP_MAP.values(), "Q_POS"):
+                for h_name in head_dims:
+                    for s in range(MAX_WM_SLOTS):
+                        name = f"WORD_{q_pop}->ATTN_{h_name}_{s}"
+                        net.add_projection(
+                            name, q_pop, f"ATTN_{h_name}_{s}", connectivity=1.0, w_init_range=(0.01, 0.03),
+                            w_min=0.0, w_max=self.WORD_W_MAX, delay_range=(1.0, 1.25),
+                        )
+                        self._word_groups.append(name)
+
         net.compile()
 
         pop_by_id: List[Tuple[str, str, bool]] = [("", "", False)] * net.n_neurons
@@ -1058,6 +1135,12 @@ class SpikingCorticalTransformer:
         l1_val_gates = {f"SG_{s}->VG_N" for s in range(MAX_WM_SLOTS)} | {f"SG_{s}->VG_A" for s in range(MAX_WM_SLOTS)}
         self._g_tx_attn: Dict[str, float] = {gn: 0.0 for gn in (lm_keep | rel_groups)}
         self._g_tx_attn_rel: Dict[str, float] = {gn: 0.0 for gn in (lm_keep | l1_val_gates)}
+        if self.learned_attention:
+            wired = {
+                f"Q_{h}->ATTN_{h}_{s}" for h in HEAD_ATTR_SLICES for s in range(MAX_WM_SLOTS)
+            } | {f"Q_POS->ATTN_position_{s}" for s in range(MAX_WM_SLOTS)}
+            for gains in (self._g_tx_attn, self._g_tx_attn_rel):
+                gains.update({gn: 0.0 for gn in wired})
         self._g_tx_gen: Dict[str, float] = {gn: (1.0 if gn in lm_keep else 0.0) for gn in net.groups}
         self._g_tx_attn_arr: np.ndarray = net.build_group_array(self._g_tx_attn, default=1.0)
         self._g_tx_attn_rel_arr: np.ndarray = net.build_group_array(self._g_tx_attn_rel, default=1.0)
@@ -2339,6 +2422,7 @@ class SpikingCorticalTransformer:
                     "sleep_cycles": self.sleep_cycles,
                     "pretrain_episodes_seen": self.pretrain_episodes_seen,
                     "sensory_first_grounded": self.sensory_first_grounded,
+                    "learned_attention": self.learned_attention,
                     "vocab": self.vocab,
                     "sensory_path": sens_path.name,
                 }
@@ -2357,6 +2441,7 @@ class SpikingCorticalTransformer:
             seed=int(meta["seed"]),
             use_cpp=use_cpp,
             sensory_first_grounded=bool(meta["sensory_first_grounded"]),
+            learned_attention=bool(meta.get("learned_attention", False)),
         )
         saved_w = data["cortex_syn_weight"].astype(np.float32)
         saved_post = data["cortex_syn_post"].astype(np.int32)
