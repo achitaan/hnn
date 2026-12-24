@@ -66,7 +66,7 @@ def try_until(
 ) -> Attempt:
     """Make `thing` have `quality`, with at most `budget` events. The brain itself feels whether it worked."""
     mind = model.consequences
-    if mind is None or not mind.events:
+    if mind is None or not mind.words:
         raise ValueError("this brain has not seen anything happen to things yet (see `reasoning.play_with_things`)")
     rng = np.random.default_rng(seed)
 
@@ -85,7 +85,7 @@ def try_until(
             event = plan[0]
         else:
             event = min(
-                (str(e) for e in rng.permutation(list(mind.events))),
+                (str(e) for e in rng.permutation(list(mind.words))),
                 key=lambda e: (here.count(e), -_apart(state, mind.foresee(state, e))),
             )
         event = str(event)

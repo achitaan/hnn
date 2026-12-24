@@ -28,6 +28,7 @@ from typing import Any, Callable, Dict, FrozenSet, List, NamedTuple, Optional, S
 
 import numpy as np
 
+from neurogenesis.shared.experience import Diary, Episode, Moment, join
 from neurogenesis.engine.network import EventDrivenSpikingNetwork, SimulationResult
 from neurogenesis.world.home_world import ACTIONS, MAX_PLACES, WARMTH_WORDS, Event, Goal, HomeWorld
 from neurogenesis.world.sensory_world import ATTRIBUTE_WORDS, CORE_CONCEPTS
@@ -81,6 +82,17 @@ def _check(result: SimulationResult) -> SimulationResult:
     if not result.is_strictly_sequential():
         raise AssertionError("simultaneous spikes")
     return result
+
+
+def changes(before: FrozenSet[Fact], after: FrozenSet[Fact]) -> List[Fact]:
+    """What an action brought about, going by the facts on either side of it."""
+    was, now = dict(before), dict(after)
+    out = [(g, now[g]) for g in ("place", "hand", "warmth", "lid") if g in now and now[g] != was.get(g)]
+    if was.get("thing") != now.get("thing") and "held" in (was.get("thing"), now.get("thing")):
+        out.append(("thing", now["thing"]))      # walking up to a thing does not move it
+    if "sensed" in now:
+        out.append(("sensed", now["sensed"]))
+    return out
 
 
 class ConsequenceNet:
@@ -156,6 +168,15 @@ class ConsequenceNet:
                 out.setdefault(group, value)
         return tuple(out.items())
 
+    def expect(self, facts: FrozenSet[Fact], action: str) -> List[Tuple[Fact, float]]:
+        """What `predict` says, with the share of times lately that it came true."""
+        fired = self._run(facts, action).spike_counts[self.net.populations["change"].slice]
+        out = []
+        for fact in self.predict(facts, action):
+            own = [j for j in np.flatnonzero(fired) if FACTS[self.effect_of[j]] == fact and self._trusted(j)]
+            out.append((fact, max((float((self.right[j] + 1) / (self.fired[j] + 2)) for j in own), default=0.0)))
+        return out
+
     def learn(self, facts: FrozenSet[Fact], action: str, effects: Sequence[Fact]) -> None:
         change = self.net.populations["change"]
         fired = np.flatnonzero(self._run(facts, action).spike_counts[change.slice])
@@ -187,6 +208,16 @@ class ConsequenceNet:
                     self.lost_faith.add(action)
                 self._belief[j] = belief
                 self.version += 1
+
+    def live(self, episode: Episode) -> int:
+        """Learn from an episode in a diary; returns how many changes came as a surprise."""
+        facts = frozenset(f for f in episode.before.facts if f in _FACT_INDEX)
+        effects = changes(facts, episode.after.facts)
+        if episode.action not in ACTIONS:
+            return 0                      # it has no muscles for that
+        surprises = len(set(effects) ^ set(self.predict(facts, episode.action)))
+        self.learn(facts, episode.action, effects)
+        return surprises
 
     def _neurons(self, action: str, effect: Fact, active: np.ndarray) -> List[int]:
         """
@@ -344,6 +375,7 @@ class Actor:
         self.map = SituationMap()
         self.hunches = SituationMap()
         self.learning = True
+        self.diary = Diary()         # everything that it does goes in here
         self.tried: Counter = Counter()
         self.pains = 0
         self._predicted: Dict[Tuple[FrozenSet[Fact], str, bool], Tuple[Fact, ...]] = {}
@@ -401,6 +433,7 @@ class Actor:
         self.given_up: Set[Any] = set()
         self.doubted: Set[Tuple[Any, ...]] = set()     # what did not work today, against expectation
         self.failures: Counter = Counter()
+        self.touch: Optional[np.ndarray] = None        # what the hand feels now
         self.fetched: Counter = Counter()              # as a key
         self.look_around()
 
@@ -427,8 +460,9 @@ class Actor:
             if thing not in self.things:
                 self._recall(thing, self.explorer.closest([{"image": world.glance(thing)}])[0], world.place)
             self.things[thing].where = world.place
+        self.touch = None
         if world.held is not None:
-            felt = world.feel()
+            felt = self.touch = world.feel()
             if world.held not in self.things:       # it woke up with something in its hand
                 self._recall(world.held, self.explorer.closest([{"image": world.glance(world.held), "touch": felt}])[0], HAND)
             known = self.things[world.held]
@@ -456,7 +490,7 @@ class Actor:
 
     def do(self, action: str, mind: Any) -> Event:
         """Act with something in mind, see what changed, and learn from it."""
-        before = self.situation(mind)
+        before, felt = self.situation(mind), self._felt(mind)
         event = self.world.act(action, None if isinstance(mind, tuple) else mind)
         self.pains += event.hurt
         self.look_around()
@@ -472,8 +506,11 @@ class Actor:
         self.tried[self._familiar(before), action] += 1
         if unfelt == before:
             self.failures[before, action] += 1
+        sensed = frozenset() if unfelt.sensed is None else frozenset({("sensed", unfelt.sensed)})
+        episode = Episode(Moment(felt, before.facts()), action, Moment(self._felt(mind), unfelt.facts() | sensed), "home")
+        self.diary.add(episode)
         if self.learning:
-            self.consequences.learn(before.facts(), action, self._changes(before, unfelt))
+            self.consequences.live(episode)
             for a in self.consequences.lost_faith:     # what worked here no longer does: try it everywhere again
                 for key in [k for k in self.tried if k[1] == a]:
                     del self.tried[key]
@@ -482,15 +519,9 @@ class Actor:
                 self.map.add(before, action, unfelt)
         return event
 
-    @staticmethod
-    def _changes(before: Situation, after: Situation) -> List[Fact]:
-        out: List[Fact] = [(g, getattr(after, g)) for g in ("place", "hand", "warmth", "lid")
-                           if getattr(after, g) != getattr(before, g)]
-        if after.where != before.where:
-            out.append(("thing", "held" if after.where == HAND else "here"))
-        if after.sensed is not None:
-            out.append(("sensed", after.sensed))
-        return out
+    def _felt(self, mind: Any) -> np.ndarray:
+        """What it feels of the thing in mind, which is nothing unless that is in its hand."""
+        return join({"touch": self.touch if mind is not None and mind == self.world.held else None})
 
     @staticmethod
     def _familiar(s: Situation) -> Tuple[Any, ...]:
