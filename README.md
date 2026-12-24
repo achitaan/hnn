@@ -74,7 +74,8 @@ python -m neurogenesis gpt-think --prompt "I see a cactus next to a pillow. I to
 
 # Hold a conversation: it follows what is around, counts, knows who did what to whom, understands "are the
 # apples cold ?", works out words from a dictionary, answers in its own sentences, and learns from
-# "in other words , ..." and overnight ("good night")
+# "in other words , ..." and overnight ("good night"). Tell it what somebody did ("i broke a cup ."), and correct
+# it when it says that wrongly ("no , i broke a cup .")
 python -m neurogenesis gpt-talk
 # The first time it also listens to real speech to children in the background, to find out how words are used (29 MB, 2.5 minutes; --no-listen skips it)
 
@@ -86,6 +87,9 @@ python -m neurogenesis words lemon elefant "yellow citrus fruit"
 
 # Hear it tell, in sentences it builds itself, what it senses and does
 python -m neurogenesis gpt-speak apple*2 coffee bell
+
+# Watch a brain that knows words but no grammar learn to speak from a parent ("you goed ? yes , you went .")
+python -m neurogenesis gpt-parent
 
 # 4. Stage 8 Online Continual Teaching + Zero-Shot Reasoning (no Transformer retraining!)
 python -m neurogenesis gpt-teach --word soup --exposures 6 --prompt "I see soup next to ice. I taste the hot one."
