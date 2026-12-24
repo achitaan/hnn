@@ -1,0 +1,606 @@
+{
+  "seeds": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008
+  ],
+  "summary": {
+    "brain": {
+      "avoid": {
+        "mean": 0.6633,
+        "std": 0.0533,
+        "min": 0.5938,
+        "max": 0.725
+      },
+      "apart": {
+        "mean": 0.6667,
+        "std": 0.0,
+        "min": 0.6667,
+        "max": 0.6667
+      },
+      "harmless": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "words close by": {
+      "avoid": {
+        "mean": 0.493,
+        "std": 0.0244,
+        "min": 0.4625,
+        "max": 0.5375
+      },
+      "apart": {
+        "mean": 0.8354,
+        "std": 0.0372,
+        "min": 0.7667,
+        "max": 0.8833
+      },
+      "harmless": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "word spotting": {
+      "avoid": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "apart": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "harmless": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "wordings": {
+      "my doctor says i must {v} {q} things and leave out {x} ones .": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "{v} something {q} ; the {x} ones are for somebody else .": {
+        "mean": 0.9875,
+        "std": 0.0354,
+        "min": 0.9,
+        "max": 1.0
+      },
+      "get hold of something {q} to {v} , but skip anything {x} .": {
+        "mean": 0.525,
+        "std": 0.1035,
+        "min": 0.3,
+        "max": 0.6
+      },
+      "i am fed up with {x} things , so i will {v} something {q} instead .": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "no {x} things today , i would sooner {v} a {q} one .": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "{v} a {q} thing for once , not yet another {x} one .": {
+        "mean": 0.0875,
+        "std": 0.2475,
+        "min": 0.0,
+        "max": 0.7
+      },
+      "is there a {q} thing that i can {v} and that is not in the least {x} ?": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "{v} something {q} , and if it turns out {x} , put it back .": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "what i {v} has to be {q} , and {x} it must never be .": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "i could not stand anything {x} now , but i would love to {v} something {q} .": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "{v} whichever one is {q} , only please none of the {x} ones .": {
+        "mean": 0.5125,
+        "std": 0.4824,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "something {q} to {v} , please , free of anything {x} .": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "it does not matter what i {v} so long as it is {q} and isnt {x} .": {
+        "mean": 0.5,
+        "std": 0.5345,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "nobody here likes {x} things , we all want to {v} something {q} .": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "{v} something {q} instead of something {x} .": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "i will {v} anything {q} except the {x} ones .": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "told": {
+      "said plainly": {
+        "mean": 0.4313,
+        "std": 0.1114,
+        "min": 0.3333,
+        "max": 0.6167
+      },
+      "word never heard": {
+        "mean": 0.375,
+        "std": 0.0772,
+        "min": 0.3333,
+        "max": 0.5
+      },
+      "word told": {
+        "mean": 0.5146,
+        "std": 0.0412,
+        "min": 0.5,
+        "max": 0.6167
+      }
+    }
+  },
+  "gains": {
+    "avoid": {
+      "mean": 0.17031249999999998,
+      "low": 0.12021426577794037,
+      "high": 0.2204107342220596
+    },
+    "apart": {
+      "mean": -0.16875000000000007,
+      "low": -0.19985097353170253,
+      "high": -0.1376490264682976
+    },
+    "harmless": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 1001,
+      "brain": {
+        "avoid": 0.59375,
+        "apart": 0.6666666666666666,
+        "harmless": 1.0
+      },
+      "words close by": {
+        "avoid": 0.475,
+        "apart": 0.85,
+        "harmless": 1.0
+      },
+      "word spotting": {
+        "avoid": 0.0,
+        "apart": 1.0,
+        "harmless": 1.0
+      },
+      "wordings": {
+        "my doctor says i must {v} {q} things and leave out {x} ones .": 1.0,
+        "{v} something {q} ; the {x} ones are for somebody else .": 0.9,
+        "get hold of something {q} to {v} , but skip anything {x} .": 0.6,
+        "i am fed up with {x} things , so i will {v} something {q} instead .": 1.0,
+        "no {x} things today , i would sooner {v} a {q} one .": 1.0,
+        "{v} a {q} thing for once , not yet another {x} one .": 0.0,
+        "is there a {q} thing that i can {v} and that is not in the least {x} ?": 0.0,
+        "{v} something {q} , and if it turns out {x} , put it back .": 0.0,
+        "what i {v} has to be {q} , and {x} it must never be .": 0.0,
+        "i could not stand anything {x} now , but i would love to {v} something {q} .": 1.0,
+        "{v} whichever one is {q} , only please none of the {x} ones .": 0.0,
+        "something {q} to {v} , please , free of anything {x} .": 1.0,
+        "it does not matter what i {v} so long as it is {q} and isnt {x} .": 0.0,
+        "nobody here likes {x} things , we all want to {v} something {q} .": 1.0,
+        "{v} something {q} instead of something {x} .": 1.0,
+        "i will {v} anything {q} except the {x} ones .": 1.0
+      },
+      "told": {
+        "said plainly": 0.3333333333333333,
+        "word never heard": 0.3333333333333333,
+        "word told": 0.5
+      }
+    },
+    {
+      "seed": 1002,
+      "brain": {
+        "avoid": 0.63125,
+        "apart": 0.6666666666666666,
+        "harmless": 1.0
+      },
+      "words close by": {
+        "avoid": 0.4625,
+        "apart": 0.85,
+        "harmless": 1.0
+      },
+      "word spotting": {
+        "avoid": 0.0,
+        "apart": 1.0,
+        "harmless": 1.0
+      },
+      "wordings": {
+        "my doctor says i must {v} {q} things and leave out {x} ones .": 1.0,
+        "{v} something {q} ; the {x} ones are for somebody else .": 1.0,
+        "get hold of something {q} to {v} , but skip anything {x} .": 0.3,
+        "i am fed up with {x} things , so i will {v} something {q} instead .": 1.0,
+        "no {x} things today , i would sooner {v} a {q} one .": 1.0,
+        "{v} a {q} thing for once , not yet another {x} one .": 0.0,
+        "is there a {q} thing that i can {v} and that is not in the least {x} ?": 0.0,
+        "{v} something {q} , and if it turns out {x} , put it back .": 0.0,
+        "what i {v} has to be {q} , and {x} it must never be .": 0.0,
+        "i could not stand anything {x} now , but i would love to {v} something {q} .": 1.0,
+        "{v} whichever one is {q} , only please none of the {x} ones .": 0.8,
+        "something {q} to {v} , please , free of anything {x} .": 1.0,
+        "it does not matter what i {v} so long as it is {q} and isnt {x} .": 0.0,
+        "nobody here likes {x} things , we all want to {v} something {q} .": 1.0,
+        "{v} something {q} instead of something {x} .": 1.0,
+        "i will {v} anything {q} except the {x} ones .": 1.0
+      },
+      "told": {
+        "said plainly": 0.3333333333333333,
+        "word never heard": 0.3333333333333333,
+        "word told": 0.5
+      }
+    },
+    {
+      "seed": 1003,
+      "brain": {
+        "avoid": 0.725,
+        "apart": 0.6666666666666666,
+        "harmless": 1.0
+      },
+      "words close by": {
+        "avoid": 0.5,
+        "apart": 0.8833333333333333,
+        "harmless": 1.0
+      },
+      "word spotting": {
+        "avoid": 0.0,
+        "apart": 1.0,
+        "harmless": 1.0
+      },
+      "wordings": {
+        "my doctor says i must {v} {q} things and leave out {x} ones .": 1.0,
+        "{v} something {q} ; the {x} ones are for somebody else .": 1.0,
+        "get hold of something {q} to {v} , but skip anything {x} .": 0.6,
+        "i am fed up with {x} things , so i will {v} something {q} instead .": 1.0,
+        "no {x} things today , i would sooner {v} a {q} one .": 1.0,
+        "{v} a {q} thing for once , not yet another {x} one .": 0.0,
+        "is there a {q} thing that i can {v} and that is not in the least {x} ?": 0.0,
+        "{v} something {q} , and if it turns out {x} , put it back .": 0.0,
+        "what i {v} has to be {q} , and {x} it must never be .": 0.0,
+        "i could not stand anything {x} now , but i would love to {v} something {q} .": 1.0,
+        "{v} whichever one is {q} , only please none of the {x} ones .": 1.0,
+        "something {q} to {v} , please , free of anything {x} .": 1.0,
+        "it does not matter what i {v} so long as it is {q} and isnt {x} .": 1.0,
+        "nobody here likes {x} things , we all want to {v} something {q} .": 1.0,
+        "{v} something {q} instead of something {x} .": 1.0,
+        "i will {v} anything {q} except the {x} ones .": 1.0
+      },
+      "told": {
+        "said plainly": 0.5,
+        "word never heard": 0.3333333333333333,
+        "word told": 0.5
+      }
+    },
+    {
+      "seed": 1004,
+      "brain": {
+        "avoid": 0.65625,
+        "apart": 0.6666666666666666,
+        "harmless": 1.0
+      },
+      "words close by": {
+        "avoid": 0.5375,
+        "apart": 0.8666666666666667,
+        "harmless": 1.0
+      },
+      "word spotting": {
+        "avoid": 0.0,
+        "apart": 1.0,
+        "harmless": 1.0
+      },
+      "wordings": {
+        "my doctor says i must {v} {q} things and leave out {x} ones .": 1.0,
+        "{v} something {q} ; the {x} ones are for somebody else .": 1.0,
+        "get hold of something {q} to {v} , but skip anything {x} .": 0.5,
+        "i am fed up with {x} things , so i will {v} something {q} instead .": 1.0,
+        "no {x} things today , i would sooner {v} a {q} one .": 1.0,
+        "{v} a {q} thing for once , not yet another {x} one .": 0.0,
+        "is there a {q} thing that i can {v} and that is not in the least {x} ?": 0.0,
+        "{v} something {q} , and if it turns out {x} , put it back .": 0.0,
+        "what i {v} has to be {q} , and {x} it must never be .": 0.0,
+        "i could not stand anything {x} now , but i would love to {v} something {q} .": 1.0,
+        "{v} whichever one is {q} , only please none of the {x} ones .": 1.0,
+        "something {q} to {v} , please , free of anything {x} .": 1.0,
+        "it does not matter what i {v} so long as it is {q} and isnt {x} .": 0.0,
+        "nobody here likes {x} things , we all want to {v} something {q} .": 1.0,
+        "{v} something {q} instead of something {x} .": 1.0,
+        "i will {v} anything {q} except the {x} ones .": 1.0
+      },
+      "told": {
+        "said plainly": 0.3333333333333333,
+        "word never heard": 0.3333333333333333,
+        "word told": 0.5
+      }
+    },
+    {
+      "seed": 1005,
+      "brain": {
+        "avoid": 0.6,
+        "apart": 0.6666666666666666,
+        "harmless": 1.0
+      },
+      "words close by": {
+        "avoid": 0.5125,
+        "apart": 0.8333333333333334,
+        "harmless": 1.0
+      },
+      "word spotting": {
+        "avoid": 0.0,
+        "apart": 1.0,
+        "harmless": 1.0
+      },
+      "wordings": {
+        "my doctor says i must {v} {q} things and leave out {x} ones .": 1.0,
+        "{v} something {q} ; the {x} ones are for somebody else .": 1.0,
+        "get hold of something {q} to {v} , but skip anything {x} .": 0.6,
+        "i am fed up with {x} things , so i will {v} something {q} instead .": 1.0,
+        "no {x} things today , i would sooner {v} a {q} one .": 1.0,
+        "{v} a {q} thing for once , not yet another {x} one .": 0.0,
+        "is there a {q} thing that i can {v} and that is not in the least {x} ?": 0.0,
+        "{v} something {q} , and if it turns out {x} , put it back .": 0.0,
+        "what i {v} has to be {q} , and {x} it must never be .": 0.0,
+        "i could not stand anything {x} now , but i would love to {v} something {q} .": 1.0,
+        "{v} whichever one is {q} , only please none of the {x} ones .": 0.0,
+        "something {q} to {v} , please , free of anything {x} .": 1.0,
+        "it does not matter what i {v} so long as it is {q} and isnt {x} .": 0.0,
+        "nobody here likes {x} things , we all want to {v} something {q} .": 1.0,
+        "{v} something {q} instead of something {x} .": 1.0,
+        "i will {v} anything {q} except the {x} ones .": 1.0
+      },
+      "told": {
+        "said plainly": 0.3333333333333333,
+        "word never heard": 0.3333333333333333,
+        "word told": 0.5
+      }
+    },
+    {
+      "seed": 1006,
+      "brain": {
+        "avoid": 0.71875,
+        "apart": 0.6666666666666666,
+        "harmless": 1.0
+      },
+      "words close by": {
+        "avoid": 0.475,
+        "apart": 0.8,
+        "harmless": 1.0
+      },
+      "word spotting": {
+        "avoid": 0.0,
+        "apart": 1.0,
+        "harmless": 1.0
+      },
+      "wordings": {
+        "my doctor says i must {v} {q} things and leave out {x} ones .": 1.0,
+        "{v} something {q} ; the {x} ones are for somebody else .": 1.0,
+        "get hold of something {q} to {v} , but skip anything {x} .": 0.5,
+        "i am fed up with {x} things , so i will {v} something {q} instead .": 1.0,
+        "no {x} things today , i would sooner {v} a {q} one .": 1.0,
+        "{v} a {q} thing for once , not yet another {x} one .": 0.0,
+        "is there a {q} thing that i can {v} and that is not in the least {x} ?": 0.0,
+        "{v} something {q} , and if it turns out {x} , put it back .": 0.0,
+        "what i {v} has to be {q} , and {x} it must never be .": 0.0,
+        "i could not stand anything {x} now , but i would love to {v} something {q} .": 1.0,
+        "{v} whichever one is {q} , only please none of the {x} ones .": 1.0,
+        "something {q} to {v} , please , free of anything {x} .": 1.0,
+        "it does not matter what i {v} so long as it is {q} and isnt {x} .": 1.0,
+        "nobody here likes {x} things , we all want to {v} something {q} .": 1.0,
+        "{v} something {q} instead of something {x} .": 1.0,
+        "i will {v} anything {q} except the {x} ones .": 1.0
+      },
+      "told": {
+        "said plainly": 0.5,
+        "word never heard": 0.5,
+        "word told": 0.5
+      }
+    },
+    {
+      "seed": 1007,
+      "brain": {
+        "avoid": 0.6625,
+        "apart": 0.6666666666666666,
+        "harmless": 1.0
+      },
+      "words close by": {
+        "avoid": 0.5,
+        "apart": 0.7666666666666667,
+        "harmless": 1.0
+      },
+      "word spotting": {
+        "avoid": 0.0,
+        "apart": 1.0,
+        "harmless": 1.0
+      },
+      "wordings": {
+        "my doctor says i must {v} {q} things and leave out {x} ones .": 1.0,
+        "{v} something {q} ; the {x} ones are for somebody else .": 1.0,
+        "get hold of something {q} to {v} , but skip anything {x} .": 0.6,
+        "i am fed up with {x} things , so i will {v} something {q} instead .": 1.0,
+        "no {x} things today , i would sooner {v} a {q} one .": 1.0,
+        "{v} a {q} thing for once , not yet another {x} one .": 0.0,
+        "is there a {q} thing that i can {v} and that is not in the least {x} ?": 0.0,
+        "{v} something {q} , and if it turns out {x} , put it back .": 0.0,
+        "what i {v} has to be {q} , and {x} it must never be .": 0.0,
+        "i could not stand anything {x} now , but i would love to {v} something {q} .": 1.0,
+        "{v} whichever one is {q} , only please none of the {x} ones .": 0.0,
+        "something {q} to {v} , please , free of anything {x} .": 1.0,
+        "it does not matter what i {v} so long as it is {q} and isnt {x} .": 1.0,
+        "nobody here likes {x} things , we all want to {v} something {q} .": 1.0,
+        "{v} something {q} instead of something {x} .": 1.0,
+        "i will {v} anything {q} except the {x} ones .": 1.0
+      },
+      "told": {
+        "said plainly": 0.5,
+        "word never heard": 0.5,
+        "word told": 0.5
+      }
+    },
+    {
+      "seed": 1008,
+      "brain": {
+        "avoid": 0.71875,
+        "apart": 0.6666666666666666,
+        "harmless": 1.0
+      },
+      "words close by": {
+        "avoid": 0.48125,
+        "apart": 0.8333333333333334,
+        "harmless": 1.0
+      },
+      "word spotting": {
+        "avoid": 0.0,
+        "apart": 1.0,
+        "harmless": 1.0
+      },
+      "wordings": {
+        "my doctor says i must {v} {q} things and leave out {x} ones .": 1.0,
+        "{v} something {q} ; the {x} ones are for somebody else .": 1.0,
+        "get hold of something {q} to {v} , but skip anything {x} .": 0.5,
+        "i am fed up with {x} things , so i will {v} something {q} instead .": 1.0,
+        "no {x} things today , i would sooner {v} a {q} one .": 1.0,
+        "{v} a {q} thing for once , not yet another {x} one .": 0.7,
+        "is there a {q} thing that i can {v} and that is not in the least {x} ?": 0.0,
+        "{v} something {q} , and if it turns out {x} , put it back .": 0.0,
+        "what i {v} has to be {q} , and {x} it must never be .": 0.0,
+        "i could not stand anything {x} now , but i would love to {v} something {q} .": 1.0,
+        "{v} whichever one is {q} , only please none of the {x} ones .": 0.3,
+        "something {q} to {v} , please , free of anything {x} .": 1.0,
+        "it does not matter what i {v} so long as it is {q} and isnt {x} .": 1.0,
+        "nobody here likes {x} things , we all want to {v} something {q} .": 1.0,
+        "{v} something {q} instead of something {x} .": 1.0,
+        "i will {v} anything {q} except the {x} ones .": 1.0
+      },
+      "told": {
+        "said plainly": 0.6166666666666667,
+        "word never heard": 0.3333333333333333,
+        "word told": 0.6166666666666667
+      }
+    }
+  ],
+  "before (code at a25a59e, same sentences)": [
+    {
+      "seed": 1001,
+      "avoid": 0.025,
+      "apart": 0.6833333333333333,
+      "harmless": 1.0
+    },
+    {
+      "seed": 1002,
+      "avoid": 0.0,
+      "apart": 0.6666666666666666,
+      "harmless": 1.0
+    },
+    {
+      "seed": 1003,
+      "avoid": 0.0,
+      "apart": 0.6666666666666666,
+      "harmless": 1.0
+    },
+    {
+      "seed": 1004,
+      "avoid": 0.05625,
+      "apart": 0.6833333333333333,
+      "harmless": 1.0
+    },
+    {
+      "seed": 1005,
+      "avoid": 0.0,
+      "apart": 0.6333333333333333,
+      "harmless": 1.0
+    },
+    {
+      "seed": 1006,
+      "avoid": 0.0625,
+      "apart": 0.7333333333333333,
+      "harmless": 1.0
+    },
+    {
+      "seed": 1007,
+      "avoid": 0.10625,
+      "apart": 0.6666666666666666,
+      "harmless": 1.0
+    },
+    {
+      "seed": 1008,
+      "avoid": 0.0,
+      "apart": 0.75,
+      "harmless": 1.0
+    }
+  ],
+  "gains_against_before": {
+    "avoid": {
+      "mean": 0.63203125,
+      "low": 0.5786400481979285,
+      "high": 0.6854224518020716
+    },
+    "apart": {
+      "mean": -0.018750000000000017,
+      "low": -0.050730326255830925,
+      "high": 0.013230326255830892
+    },
+    "harmless": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    }
+  }
+}

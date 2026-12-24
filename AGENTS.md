@@ -45,6 +45,8 @@ Every change **must** preserve these invariants:
 - `neurogenesis/brain/outcomes.py` — `LearnedOutcomes`: one forecast from both learners of cause and effect, with how sure it is. Fulfils `Outcomes`.
 - `neurogenesis/brain/tinkering.py` — `Tinkerer`: plays with things in a `LivingHome` and writes into the diary what became of them.
 - `neurogenesis/benchmarks/diary_benchmark.py` — Does what was only done at home help in talk, does the workbench help at home, and does living on make it forget? With controls. Same seeds as `fair_benchmark`; its FINAL wordings have been used once.
+- `neurogenesis/brain/planning.py` — `Planner`: ranks plans by living through each many times from slightly different feelings, with anything that fulfils `Outcomes.foresee`; `Plan.trust` tells how often a plan came out right. `Events` puts `Consequences` in that form.
+- `neurogenesis/benchmarks/planning_benchmark.py` — First plans, "why", admitting that there is no way, and trying, against plans from a single forecast. Same seeds as `fair_benchmark`.
 - `neurogenesis/benchmarks/sight_benchmark.py` — Naming from hard pictures (`SceneWorld`): moved, resized, turned, half covered, busy background. Same seeds as `fair_benchmark`.
 - `neurogenesis/benchmarks/scaling_benchmark.py` — Naming, imagining, noticing, size and speed while one brain learns 300 objects one after the other. Same seeds as `fair_benchmark`.
 - `neurogenesis/transformer/whole_brain_benchmark.py` — One brain with every improvement, tested on every skill, in plain pictures and busy rooms. Same seeds as `fair_benchmark`.
@@ -82,7 +84,8 @@ Every change **must** preserve these invariants:
   - `sorting.py` — `Sorter`, a separate spiking circuit that sorts any number of cues into a few kinds and learns only from mistakes.
   - `lessons.py` — sentences with what they want and the part each word plays. `held_out_wordings.py` — test wordings: DEV, SECOND and THIRD (the last two were final sets once) for tuning, FINAL only for reporting. Never copy either into the lessons.
   - `conversation.py` — `Listener` (learned: what is wanted, which word does what) and `Conversation` (fixed rules: what to do about it).
-  - `goals.py` — `GoalListener`: learns which part each word plays in a wish, and turns the sentence into a `Goal` for the `Actor`. `held_out_goals.py` — test wordings: DEV for tuning, FINAL only for reporting (used once so far; unchanged code measured again after a merge). Never copy either into the lessons.
+  - `goals.py` — `GoalListener`: learns which part each word plays in a wish, and turns the sentence into a `Goal` for the `Actor`. With qualities in several places it judges each by its clause and the whole sentence. `held_out_goals.py` — test wordings: DEV for tuning, FINAL only for reporting (used once so far; unchanged code measured again after a merge). Never copy either into the lessons.
+    `held_out_not.py` — the same for what is not wanted (FINAL used once so far); `neurogenesis/benchmarks/unwanted_benchmark.py` tests it.
   - `benchmark.py` — ten-turn conversations in unheard wordings. Same seeds as `fair_benchmark`.
   - `benchmark.py` — ten-turn conversations in unheard wordings. Same seeds as `fair_benchmark`. `joined_brain` raises one brain with every language skill.
   - `verb_learning.py` — `VerbLearner`: guesses what a new verb means from the sentence it sits in and what is seen meanwhile. `verb_benchmark.py` tests it on verbs of kinds it never heard.
@@ -189,6 +192,8 @@ python3 -m neurogenesis.benchmarks.wishes_benchmark --brains-dir /tmp/brains   #
 python3 -m neurogenesis.benchmarks.diary_benchmark --brains-dir /tmp/brains   # 2 min; also --home living --play 6000, --part back, --part on
 python3 -m neurogenesis.benchmarks.help_benchmark --dir /tmp/brains          # with raised minds (10 min each, shared with mind.benchmark)
 python3 -m neurogenesis.benchmarks.carry_over_benchmark --dir /tmp/brains    # the same; --only picks directions
+python3 -m neurogenesis.benchmarks.unwanted_benchmark --brains-dir /tmp/brains   # "sweet but not wet" in unheard wordings; about 1 min with raised brains
+python3 -m neurogenesis.benchmarks.planning_benchmark --brains-dir /tmp/brains   # about 12 min with raised brains
 python3 -m neurogenesis.benchmarks.sight_benchmark           # about 15 min on 4 cores
 python3 -m neurogenesis.benchmarks.overhearing_benchmark --talk DIR --scenes DIR   # downloads: see its docstring; about 12 min
 python3 -m neurogenesis.benchmarks.overheard_names_benchmark --talk DIR --scenes DIR   # same downloads; raises brains first

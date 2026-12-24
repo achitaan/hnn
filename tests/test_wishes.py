@@ -6,8 +6,9 @@ import numpy as np
 import pytest
 
 from neurogenesis.brain.acting import Actor, ConsequenceNet, Situation
+from neurogenesis.conversation import held_out_goals, held_out_not
 from neurogenesis.conversation.conversation import learn_to_converse
-from neurogenesis.conversation.goals import GoalListener
+from neurogenesis.conversation.goals import LESSONS, GoalListener
 from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
 from neurogenesis.world.home_world import COIN, Goal, HomeWorld, all_wishes, split_wishes
 
@@ -40,6 +41,28 @@ def test_understands_wishes(listener, sentence, goal):
 def test_understands_a_word_it_was_just_told(listener):
     listener.listener.told("blicky", "cold")
     assert listener.understand("i want to touch something blicky and hard .") == Goal("touch", ("hard",), "cold")
+
+
+@pytest.mark.parametrize("sentence, goal", [
+    ("i want to eat something sweet rather than something wet .", Goal("taste", ("sweet",), avoid="wet")),
+    ("no wet things today , let me eat a sweet one .", Goal("taste", ("sweet",), avoid="wet")),
+    ("touch any smooth thing , not a wet one .", Goal("touch", ("smooth",), avoid="wet")),
+    ("i want to touch something smooth that is cold too .", Goal("touch", ("smooth",), "cold")),
+    ("why not eat something sweet ?", Goal("taste", ("sweet",))),
+])
+def test_tells_what_is_not_wanted(listener, sentence, goal):
+    assert listener.understand(sentence) == goal
+
+
+def test_a_word_told_to_mean_not_is_understood_in_wishes(listener):
+    listener.listener.told("zibble", "not")
+    assert listener.understand("eat something sweet , but it must zibble be wet .") == Goal("taste", ("sweet",), avoid="wet")
+
+
+def test_wordings_for_testing_are_not_lessons():
+    tests = {w for wordings in (held_out_goals.DEV, held_out_goals.FINAL, held_out_not.DEV, held_out_not.FINAL)
+             for templates in wordings.values() for w in templates}
+    assert not tests & {w for templates in LESSONS.values() for w in templates}
 
 
 def test_only_a_coin_opens_a_locked_cupboard():
