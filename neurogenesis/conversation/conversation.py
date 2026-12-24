@@ -463,7 +463,7 @@ class Reply:
 @dataclass
 class _Question:
     kind: str                       # DESCRIBE, CONFIRM, EITHER or IDENTIFY
-    act: Optional[str] = None
+    act: Optional[str] = None       # in which way it is sensed, if that was said
     quality: Optional[str] = None
     other: Optional[str] = None     # "is it hot or cold ?"
     turned: bool = False            # asked whether it is not so
@@ -679,7 +679,7 @@ class Conversation:
         elif kind in (ADD, REMOVE, TELL, DEFINE, COUNT, ALL, PUT):
             return LOST, kind
         else:
-            question = _Question(DESCRIBE, act="look_see")
+            question = _Question(DESCRIBE)
         answer = self._answer(question, words, parts)
         side = next((s for s, t in self.where.items() if t == self.last), None)
         if kind == WHERE and side is not None:
@@ -928,7 +928,8 @@ class Conversation:
             if self.speaker is not None and res.thought_attributes:
                 # The qualities belong to the thing whose name came to mind, now and then not the one in that place
                 about = res.attended_entity if res.attended_entity in scene else thing
-                return self._describe(about, question.act, res.thought_attributes[:2])
+                told = self.changed.get(about) if question.act is None else None      # asked for nothing in particular
+                return self._describe(about, question.act, told[-2:]) if told else self._describe(about, question.act or "look_see", res.thought_attributes[:2])
             return " ".join(res.generated_tokens)
         if question.kind == IDENTIFY:
             return self._speak("name", thing)
@@ -988,8 +989,8 @@ class Conversation:
         thing = self.name(thing)
         if act == "safety_check":
             return self.speaker.say(Message((Thing(thing),), (Fact(BE, 0, tuple(qualities)),), "no" if "hazard" in qualities else "yes"))
-        way = SENSE_VERBS.get(str(act))
-        return self.speaker.say(Message((Thing(thing),), (Fact(BE, 0, tuple(qualities), way if qualities[0] in SENSES[str(way)] else None),)))
+        way = SENSE_VERBS.get(act or "")
+        return self.speaker.say(Message((Thing(thing),), (Fact(BE, 0, tuple(qualities), way if way and qualities[0] in SENSES[way] else None),)))
 
     def _speak(self, reply: str, thing: str, quality: Optional[str] = None) -> str:
         if self.speaker is not None:

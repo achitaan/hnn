@@ -48,6 +48,12 @@ def test_one_conversation_uses_every_skill(talk):
     assert talk.say("are the apples cold ?").text.split()[0] in ("yes", "no")
 
 
+def test_it_tells_what_it_was_told(talk):
+    talk.say("there is a dax .")
+    talk.say("it is cold and soft .")
+    assert {"cold", "soft"} <= set(talk.say("what do you think the dax is like ?").text.split())
+
+
 def test_everything_survives_saving(talk, tmp_path):
     talk.listener.other_names["doorbell"] = "bell"
     talk.save(tmp_path / "brain.npz")
