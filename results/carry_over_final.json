@@ -1,0 +1,4869 @@
+{
+ "seeds": [
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008
+ ],
+ "final": true,
+ "labels": {
+  "told word, in talk": "works today",
+  "told word, in planning": "works today",
+  "told word, in fetching": "works today",
+  "told word, in comparing": "wiring",
+  "word heard in comparing, in talk": "learned",
+  "stove used at home, in talk": "learned",
+  "heated at the workbench, at home": "learned"
+ },
+ "summary": {
+  "told word, in talk": {
+   "scores": {
+    "never": 0.0,
+    "elsewhere": 1.0,
+    "directly": 1.0,
+    "wrongly": 0.33658854166666663,
+    "unrelated": 0.0,
+    "wiped": 0.0,
+    "chance": 0.5
+   },
+   "gain": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "against_wrong": {
+    "mean": 0.6634114583333334,
+    "low": 0.591525865974622,
+    "high": 0.7352970506920448
+   },
+   "against_wiped": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "against_unrelated": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "against_chance": {
+    "mean": 0.5,
+    "low": 0.5,
+    "high": 0.5
+   },
+   "room": 1.0,
+   "can_be_judged": true,
+   "carries_over": true,
+   "source_after_second_skill": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "known_after_lesson": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "told word, in planning": {
+   "scores": {
+    "never": 0.0,
+    "elsewhere": 1.0,
+    "directly": 1.0,
+    "wrongly": 0.017857142857142856,
+    "unrelated": 0.0,
+    "wiped": 0.0,
+    "chance": 0.25
+   },
+   "gain": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "against_wrong": {
+    "mean": 0.9821428571428572,
+    "low": 0.9399174240787004,
+    "high": 1.024368290207014
+   },
+   "against_wiped": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "against_unrelated": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   },
+   "against_chance": {
+    "mean": 0.75,
+    "low": 0.75,
+    "high": 0.75
+   },
+   "room": 1.0,
+   "can_be_judged": true,
+   "carries_over": true,
+   "source_after_second_skill": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "known_after_lesson": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "told word, in fetching": {
+   "scores": {
+    "never": 0.0,
+    "elsewhere": 0.99609375,
+    "directly": 0.99609375,
+    "wrongly": 0.1953125,
+    "unrelated": 0.0,
+    "wiped": 0.0,
+    "chance": 0.0
+   },
+   "gain": {
+    "mean": 0.99609375,
+    "low": 0.9868569365172157,
+    "high": 1.0053305634827843
+   },
+   "against_wrong": {
+    "mean": 0.80078125,
+    "low": 0.7525320810163236,
+    "high": 0.8490304189836764
+   },
+   "against_wiped": {
+    "mean": 0.99609375,
+    "low": 0.9868569365172157,
+    "high": 1.0053305634827843
+   },
+   "against_unrelated": {
+    "mean": 0.99609375,
+    "low": 0.9868569365172157,
+    "high": 1.0053305634827843
+   },
+   "against_chance": {
+    "mean": 0.99609375,
+    "low": 0.9868569365172157,
+    "high": 1.0053305634827843
+   },
+   "room": 0.99609375,
+   "can_be_judged": true,
+   "carries_over": true,
+   "source_after_second_skill": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "told word, in comparing": {
+   "scores": {
+    "never": 0.5026041666666666,
+    "elsewhere": 0.5026041666666666,
+    "directly": 1.0,
+    "wrongly": 0.5026041666666666,
+    "unrelated": 0.5026041666666666,
+    "wiped": 0.5026041666666666,
+    "chance": 0.5
+   },
+   "gain": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against_wrong": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against_wiped": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against_unrelated": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against_chance": {
+    "mean": 0.0026041666666666574,
+    "low": -0.030228672043490647,
+    "high": 0.03543700537682396
+   },
+   "room": 0.49739583333333337,
+   "can_be_judged": true,
+   "carries_over": false,
+   "source_after_second_skill": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "known_after_lesson": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "lessons": {
+    "amounts": [
+     0,
+     1,
+     2,
+     4,
+     8,
+     16,
+     25
+    ],
+    "never": [
+     0.5026041666666666,
+     0.5729166666666667,
+     0.6028645833333333,
+     0.765625,
+     0.9179687499999999,
+     1.0,
+     1.0
+    ],
+    "elsewhere": [
+     0.5026041666666666,
+     0.5729166666666667,
+     0.6028645833333333,
+     0.765625,
+     0.9179687499999999,
+     1.0,
+     1.0
+    ],
+    "level": 0.9005208333333333,
+    "needed": {
+     "never": 7.541880341880344,
+     "elsewhere": 7.541880341880344
+    },
+    "saved": 0.0
+   }
+  },
+  "word heard in comparing, in talk": {
+   "scores": {
+    "never": 0.0,
+    "elsewhere": 0.0,
+    "directly": 1.0,
+    "wrongly": 0.0,
+    "unrelated": 0.0,
+    "wiped": 0.0,
+    "chance": 0.5
+   },
+   "gain": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against_wrong": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against_wiped": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against_unrelated": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against_chance": {
+    "mean": -0.5,
+    "low": -0.5,
+    "high": -0.5
+   },
+   "room": 1.0,
+   "can_be_judged": true,
+   "carries_over": false,
+   "source_after_second_skill": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "known_after_lesson": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "stove used at home, in talk": {
+   "scores": {
+    "never": 0.0,
+    "elsewhere": 0.0,
+    "directly": 1.0,
+    "wrongly": 0.0,
+    "unrelated": 0.0,
+    "wiped": 0.0,
+    "chance": 0.10833333333333334
+   },
+   "gain": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against_wrong": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against_wiped": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against_unrelated": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against_chance": {
+    "mean": -0.10833333333333334,
+    "low": -0.10833333333333334,
+    "high": -0.10833333333333334
+   },
+   "room": 1.0,
+   "can_be_judged": true,
+   "carries_over": false,
+   "source_after_second_skill": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "lessons": {
+    "amounts": [
+     0,
+     2,
+     5,
+     10,
+     20,
+     40
+    ],
+    "never": [
+     0.0,
+     0.8611111111111112,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "elsewhere": [
+     0.0,
+     0.8611111111111112,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "level": 0.8,
+    "needed": {
+     "never": 1.8580645161290321,
+     "elsewhere": 1.8580645161290321
+    },
+    "saved": 0.0
+   }
+  },
+  "heated at the workbench, at home": {
+   "scores": {
+    "never": 0.51171875,
+    "elsewhere": 0.51171875,
+    "directly": 0.99609375,
+    "wrongly": 0.51171875,
+    "unrelated": 0.51171875,
+    "wiped": 0.51171875,
+    "chance": 0.0
+   },
+   "gain": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against_wrong": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against_wiped": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against_unrelated": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against_chance": {
+    "mean": 0.51171875,
+    "low": 0.4223689048711762,
+    "high": 0.6010685951288238
+   },
+   "room": 0.484375,
+   "can_be_judged": true,
+   "carries_over": false,
+   "source_after_second_skill": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "lessons": {
+    "amounts": [
+     100,
+     200,
+     400,
+     800,
+     1600,
+     3000
+    ],
+    "never": [
+     0.37109375,
+     0.51171875,
+     0.4765625,
+     0.75,
+     0.98046875,
+     0.99609375
+    ],
+    "elsewhere": [
+     0.37109375,
+     0.51171875,
+     0.4765625,
+     0.75,
+     0.98046875,
+     0.99609375
+    ],
+    "level": 0.87109375,
+    "needed": {
+     "never": 1220.3389830508474,
+     "elsewhere": 1220.3389830508474
+    },
+    "saved": 0.0
+   }
+  }
+ },
+ "per_seed": [
+  {
+   "seed": 1001,
+   "direction": "told word, in talk",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "known": {
+    "never": 1.0,
+    "elsewhere": 1.0
+   },
+   "never": 0.0,
+   "elsewhere": 1.0,
+   "directly": 1.0,
+   "wrongly": 0.296875,
+   "unrelated": 0.0,
+   "wiped": 0.0,
+   "chance": 0.5,
+   "examples": [
+    [
+     "is it ponazy ?",
+     "no , the mint is soft ."
+    ],
+    [
+     "is it tinozy ?",
+     "yes , the banana is quiet ."
+    ],
+    [
+     "is it bolegy ?",
+     "no , the flower is quiet ."
+    ],
+    [
+     "is it hard ?",
+     "no , the mint is soft ."
+    ],
+    [
+     "is it hard ?",
+     "no , the strawberry is soft ."
+    ],
+    [
+     "is it pirady ?",
+     "what does pirady mean ?"
+    ],
+    [
+     "is it ponazy ?",
+     "what does ponazy mean ?"
+    ],
+    [
+     "is it korigy ?",
+     "what does korigy mean ?"
+    ],
+    [
+     "is it bolegy ?",
+     "what does bolegy mean ?"
+    ],
+    [
+     "is it bolegy ?",
+     "what does bolegy mean ?"
+    ],
+    [
+     "is it melemy ?",
+     "what does melemy mean ?"
+    ],
+    [
+     "is it danozy ?",
+     "what does danozy mean ?"
+    ]
+   ]
+  },
+  {
+   "seed": 1002,
+   "direction": "told word, in talk",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "known": {
+    "never": 1.0,
+    "elsewhere": 1.0
+   },
+   "never": 0.0,
+   "elsewhere": 1.0,
+   "directly": 1.0,
+   "wrongly": 0.34375,
+   "unrelated": 0.0,
+   "wiped": 0.0,
+   "chance": 0.5,
+   "examples": [
+    [
+     "is it garagy ?",
+     "no , the pillow is soft ."
+    ],
+    [
+     "is it beligy ?",
+     "yes , the sponge is quiet ."
+    ],
+    [
+     "is it tovezy ?",
+     "no , the pillow is quiet ."
+    ],
+    [
+     "is it hard ?",
+     "no , the pillow is soft ."
+    ],
+    [
+     "is it soft ?",
+     "yes , the flower is soft ."
+    ],
+    [
+     "is it menagy ?",
+     "what does menagy mean ?"
+    ],
+    [
+     "is it pelomy ?",
+     "what does pelomy mean ?"
+    ],
+    [
+     "is it govogy ?",
+     "what does govogy mean ?"
+    ],
+    [
+     "is it pulizy ?",
+     "what does pulizy mean ?"
+    ],
+    [
+     "is it pulizy ?",
+     "what does pulizy mean ?"
+    ],
+    [
+     "is it pelomy ?",
+     "what does pelomy mean ?"
+    ],
+    [
+     "is it pulizy ?",
+     "what does pulizy mean ?"
+    ]
+   ]
+  },
+  {
+   "seed": 1003,
+   "direction": "told word, in talk",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "known": {
+    "never": 1.0,
+    "elsewhere": 1.0
+   },
+   "never": 0.0,
+   "elsewhere": 1.0,
+   "directly": 1.0,
+   "wrongly": 0.3333333333333333,
+   "unrelated": 0.0,
+   "wiped": 0.0,
+   "chance": 0.5,
+   "examples": [
+    [
+     "is it tavaty ?",
+     "yes , the mint is quiet ."
+    ],
+    [
+     "is it duruby ?",
+     "yes , the sponge is wet ."
+    ],
+    [
+     "is it tavaty ?",
+     "yes , the banana is quiet ."
+    ],
+    [
+     "is it soft ?",
+     "no , the apple is hard ."
+    ],
+    [
+     "is it loud ?",
+     "no , the mint is quiet ."
+    ],
+    [
+     "is it puvuzy ?",
+     "yes , the banana is dry ."
+    ],
+    [
+     "is it loud ?",
+     "no , the banana is quiet ."
+    ],
+    [
+     "is it puvuzy ?",
+     "yes , the coffee is soft ."
+    ],
+    [
+     "is it movaby ?",
+     "what does movaby mean ?"
+    ],
+    [
+     "is it tavaty ?",
+     "what does tavaty mean ?"
+    ],
+    [
+     "is it duruby ?",
+     "what does duruby mean ?"
+    ],
+    [
+     "is it puvuzy ?",
+     "what does puvuzy mean ?"
+    ]
+   ]
+  },
+  {
+   "seed": 1004,
+   "direction": "told word, in talk",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "known": {
+    "never": 1.0,
+    "elsewhere": 1.0
+   },
+   "never": 0.0,
+   "elsewhere": 1.0,
+   "directly": 1.0,
+   "wrongly": 0.296875,
+   "unrelated": 0.0,
+   "wiped": 0.0,
+   "chance": 0.5,
+   "examples": [
+    [
+     "is it givizy ?",
+     "no , the pretzel is loud ."
+    ],
+    [
+     "is it kinamy ?",
+     "no , the rock is dry ."
+    ],
+    [
+     "is it givizy ?",
+     "yes , the honey is quiet ."
+    ],
+    [
+     "is it soft ?",
+     "no , the bell is hard ."
+    ],
+    [
+     "is it quiet ?",
+     "yes , the snow is quiet ."
+    ],
+    [
+     "is it biluty ?",
+     "yes , the coin is dry ."
+    ],
+    [
+     "is it loud ?",
+     "no , the honey is quiet ."
+    ],
+    [
+     "is it biluty ?",
+     "yes , the water is soft ."
+    ],
+    [
+     "is it kolidy ?",
+     "what does kolidy mean ?"
+    ],
+    [
+     "is it givizy ?",
+     "what does givizy mean ?"
+    ],
+    [
+     "is it kinamy ?",
+     "what does kinamy mean ?"
+    ],
+    [
+     "is it kolidy ?",
+     "what does kolidy mean ?"
+    ]
+   ]
+  },
+  {
+   "seed": 1005,
+   "direction": "told word, in talk",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "known": {
+    "never": 1.0,
+    "elsewhere": 1.0
+   },
+   "never": 0.0,
+   "elsewhere": 1.0,
+   "directly": 1.0,
+   "wrongly": 0.26041666666666663,
+   "unrelated": 0.0,
+   "wiped": 0.0,
+   "chance": 0.5,
+   "examples": [
+    [
+     "is it kevaby ?",
+     "no , the coin is dry ."
+    ],
+    [
+     "is it gurimy ?",
+     "no , the apple is hard ."
+    ],
+    [
+     "is it pilomy ?",
+     "no , the pillow is quiet ."
+    ],
+    [
+     "is it soft ?",
+     "yes , the flower is soft ."
+    ],
+    [
+     "is it wet ?",
+     "yes , the strawberry is wet ."
+    ],
+    [
+     "is it wet ?",
+     "yes , the apple is wet ."
+    ],
+    [
+     "is it loud ?",
+     "no , the pillow is quiet ."
+    ],
+    [
+     "is it hot ?",
+     "no , the strawberry is cold ."
+    ],
+    [
+     "is it tuluty ?",
+     "no , the bell is hard ."
+    ],
+    [
+     "is it gurimy ?",
+     "what does gurimy mean ?"
+    ],
+    [
+     "is it firuty ?",
+     "what does firuty mean ?"
+    ],
+    [
+     "is it kevaby ?",
+     "what does kevaby mean ?"
+    ]
+   ]
+  },
+  {
+   "seed": 1006,
+   "direction": "told word, in talk",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "known": {
+    "never": 1.0,
+    "elsewhere": 1.0
+   },
+   "never": 0.0,
+   "elsewhere": 1.0,
+   "directly": 1.0,
+   "wrongly": 0.46875,
+   "unrelated": 0.0,
+   "wiped": 0.0,
+   "chance": 0.5,
+   "examples": [
+    [
+     "is it peludy ?",
+     "yes , the fire is dry ."
+    ],
+    [
+     "is it purigy ?",
+     "yes , the lemon is wet ."
+    ],
+    [
+     "is it kuriby ?",
+     "no , the flower is quiet ."
+    ],
+    [
+     "is it soft ?",
+     "yes , the water is soft ."
+    ],
+    [
+     "is it wet ?",
+     "no , the banana is dry ."
+    ],
+    [
+     "is it wet ?",
+     "no , the flower is dry ."
+    ],
+    [
+     "is it loud ?",
+     "no , the flower is quiet ."
+    ],
+    [
+     "is it hot ?",
+     "no , the water is cold ."
+    ],
+    [
+     "is it peludy ?",
+     "yes , the flower is soft ."
+    ],
+    [
+     "is it muvimy ?",
+     "what does muvimy mean ?"
+    ],
+    [
+     "is it feraty ?",
+     "what does feraty mean ?"
+    ],
+    [
+     "is it peludy ?",
+     "what does peludy mean ?"
+    ]
+   ]
+  },
+  {
+   "seed": 1007,
+   "direction": "told word, in talk",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "known": {
+    "never": 1.0,
+    "elsewhere": 1.0
+   },
+   "never": 0.0,
+   "elsewhere": 1.0,
+   "directly": 1.0,
+   "wrongly": 0.4583333333333333,
+   "unrelated": 0.0,
+   "wiped": 0.0,
+   "chance": 0.5,
+   "examples": [
+    [
+     "is it piviby ?",
+     "no , the strawberry is soft ."
+    ],
+    [
+     "is it boraby ?",
+     "yes , the cactus is dry ."
+    ],
+    [
+     "is it penuby ?",
+     "yes , the pretzel is loud ."
+    ],
+    [
+     "is it guviby ?",
+     "no , the chili is hot ."
+    ],
+    [
+     "is it falegy ?",
+     "no , the cactus is hard ."
+    ],
+    [
+     "is it firoby ?",
+     "yes , the strawberry is wet ."
+    ],
+    [
+     "is it hot ?",
+     "yes , the chili is hot ."
+    ],
+    [
+     "is it cold ?",
+     "no , the chili is hot ."
+    ],
+    [
+     "is it piviby ?",
+     "yes , the pillow is hot ."
+    ],
+    [
+     "is it bivady ?",
+     "yes , the flower is dry ."
+    ],
+    [
+     "is it boraby ?",
+     "what does boraby mean ?"
+    ],
+    [
+     "is it piviby ?",
+     "what does piviby mean ?"
+    ]
+   ]
+  },
+  {
+   "seed": 1008,
+   "direction": "told word, in talk",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "known": {
+    "never": 1.0,
+    "elsewhere": 1.0
+   },
+   "never": 0.0,
+   "elsewhere": 1.0,
+   "directly": 1.0,
+   "wrongly": 0.234375,
+   "unrelated": 0.0,
+   "wiped": 0.0,
+   "chance": 0.5,
+   "examples": [
+    [
+     "is it keragy ?",
+     "yes , the pretzel is dry ."
+    ],
+    [
+     "is it davoty ?",
+     "yes , the strawberry is wet ."
+    ],
+    [
+     "is it piremy ?",
+     "no , the pillow is quiet ."
+    ],
+    [
+     "is it soft ?",
+     "yes , the pillow is soft ."
+    ],
+    [
+     "is it wet ?",
+     "no , the pillow is dry ."
+    ],
+    [
+     "is it wet ?",
+     "no , the banana is dry ."
+    ],
+    [
+     "is it loud ?",
+     "no , the pillow is quiet ."
+    ],
+    [
+     "is it hot ?",
+     "no , the strawberry is cold ."
+    ],
+    [
+     "is it keragy ?",
+     "no , the coin is hard ."
+    ],
+    [
+     "is it moloty ?",
+     "what does moloty mean ?"
+    ],
+    [
+     "is it fulozy ?",
+     "what does fulozy mean ?"
+    ],
+    [
+     "is it keragy ?",
+     "what does keragy mean ?"
+    ]
+   ]
+  },
+  {
+   "seed": 1001,
+   "direction": "told word, in planning",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "known": {
+    "never": 1.0,
+    "elsewhere": 1.0
+   },
+   "never": 0.0,
+   "elsewhere": 1.0,
+   "directly": 1.0,
+   "wrongly": 0.14285714285714285,
+   "unrelated": 0.0,
+   "wiped": 0.0,
+   "chance": 0.25,
+   "examples": [
+    [
+     "is it pirady ?",
+     "no , the fire is hot ."
+    ],
+    [
+     "is it danozy ?",
+     "yes , the banana is dry ."
+    ],
+    [
+     "is it tinozy ?",
+     "no , the coin is loud ."
+    ],
+    [
+     "is it tinozy ?",
+     "no , the bell is loud ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it bovigy ?",
+     "what does bovigy mean ?"
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it bovigy ?",
+     "cool it ."
+    ],
+    [
+     "how do i make it pirady ?",
+     "yes , the bread is quiet ."
+    ],
+    [
+     "how do i make it bovigy ?",
+     "what does bovigy mean ?"
+    ]
+   ]
+  },
+  {
+   "seed": 1002,
+   "direction": "told word, in planning",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "known": {
+    "never": 1.0,
+    "elsewhere": 1.0
+   },
+   "never": 0.0,
+   "elsewhere": 1.0,
+   "directly": 1.0,
+   "wrongly": 0.0,
+   "unrelated": 0.0,
+   "wiped": 0.0,
+   "chance": 0.25,
+   "examples": [
+    [
+     "is it beligy ?",
+     "yes , the chili is quiet ."
+    ],
+    [
+     "is it beligy ?",
+     "no , the coin is loud ."
+    ],
+    [
+     "is it garagy ?",
+     "yes , the coin is hard ."
+    ],
+    [
+     "is it pelomy ?",
+     "yes , the pillow is soft ."
+    ],
+    [
+     "is it govogy ?",
+     "yes , the lemon is wet ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ],
+    [
+     "how do i make it menagy ?",
+     "cool it ."
+    ],
+    [
+     "how do i make it moviby ?",
+     "yes , the coin is loud ."
+    ],
+    [
+     "how do i make it menagy ?",
+     "it is the bread , it looks brown and rough ."
+    ],
+    [
+     "how do i make it moviby ?",
+     "it is the lemon , it looks yellow and bright ."
+    ],
+    [
+     "how do i make it menagy ?",
+     "it is the bread , it looks brown and rough ."
+    ]
+   ]
+  },
+  {
+   "seed": 1003,
+   "direction": "told word, in planning",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "known": {
+    "never": 1.0,
+    "elsewhere": 1.0
+   },
+   "never": 0.0,
+   "elsewhere": 1.0,
+   "directly": 1.0,
+   "wrongly": 0.0,
+   "unrelated": 0.0,
+   "wiped": 0.0,
+   "chance": 0.25,
+   "examples": [
+    [
+     "is it tevagy ?",
+     "no , the fire is hot ."
+    ],
+    [
+     "is it duruby ?",
+     "no , the wood is dry ."
+    ],
+    [
+     "is it movaby ?",
+     "no , the banana is quiet ."
+    ],
+    [
+     "is it movaby ?",
+     "no , the cactus is quiet ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it tevagy ?",
+     "cool it ."
+    ],
+    [
+     "how do i make it tevagy ?",
+     "cool it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ],
+    [
+     "how do i make it bality ?",
+     "yes , the coin is loud ."
+    ],
+    [
+     "how do i make it bality ?",
+     "what does bality mean ?"
+    ]
+   ]
+  },
+  {
+   "seed": 1004,
+   "direction": "told word, in planning",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "known": {
+    "never": 1.0,
+    "elsewhere": 1.0
+   },
+   "never": 0.0,
+   "elsewhere": 1.0,
+   "directly": 1.0,
+   "wrongly": 0.0,
+   "unrelated": 0.0,
+   "wiped": 0.0,
+   "chance": 0.25,
+   "examples": [
+    [
+     "is it donazy ?",
+     "yes , the coffee is hot ."
+    ],
+    [
+     "is it biluty ?",
+     "no , the apple is wet ."
+    ],
+    [
+     "is it filoby ?",
+     "yes , the watermelon is cold ."
+    ],
+    [
+     "is it filody ?",
+     "yes , the ice is hard ."
+    ],
+    [
+     "is it filody ?",
+     "yes , the apple is hard ."
+    ],
+    [
+     "is it filody ?",
+     "no , the flower is soft ."
+    ],
+    [
+     "is it filody ?",
+     "no , the snow is soft ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it donazy ?",
+     "what does donazy mean ?"
+    ],
+    [
+     "how do i make it donazy ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it donazy ?",
+     "yes , the coin is loud ."
+    ]
+   ]
+  },
+  {
+   "seed": 1005,
+   "direction": "told word, in planning",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "known": {
+    "never": 1.0,
+    "elsewhere": 1.0
+   },
+   "never": 0.0,
+   "elsewhere": 1.0,
+   "directly": 1.0,
+   "wrongly": 0.0,
+   "unrelated": 0.0,
+   "wiped": 0.0,
+   "chance": 0.25,
+   "examples": [
+    [
+     "is it taviby ?",
+     "yes , the sponge is quiet ."
+    ],
+    [
+     "is it gurimy ?",
+     "no , the coin is hard ."
+    ],
+    [
+     "is it kevaby ?",
+     "yes , the watermelon is wet ."
+    ],
+    [
+     "is it kevaby ?",
+     "yes , the strawberry is wet ."
+    ],
+    [
+     "is it kevaby ?",
+     "no , the pillow is dry ."
+    ],
+    [
+     "is it tuluty ?",
+     "no , the watermelon is wet ."
+    ],
+    [
+     "is it pilomy ?",
+     "no , the coffee is quiet ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it firuty ?",
+     "it is the snow , it looks white and bright ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ]
+   ]
+  },
+  {
+   "seed": 1006,
+   "direction": "told word, in planning",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "known": {
+    "never": 1.0,
+    "elsewhere": 1.0
+   },
+   "never": 0.0,
+   "elsewhere": 1.0,
+   "directly": 1.0,
+   "wrongly": 0.0,
+   "unrelated": 0.0,
+   "wiped": 0.0,
+   "chance": 0.25,
+   "examples": [
+    [
+     "is it feraty ?",
+     "yes , the fire is hot ."
+    ],
+    [
+     "is it puniby ?",
+     "no , the fire is hot ."
+    ],
+    [
+     "is it muvimy ?",
+     "yes , the water is soft ."
+    ],
+    [
+     "is it purigy ?",
+     "no , the bell is dry ."
+    ],
+    [
+     "is it peludy ?",
+     "yes , the cactus is dry ."
+    ],
+    [
+     "is it peludy ?",
+     "no , the apple is wet ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it feraty ?",
+     "what does feraty mean ?"
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it feraty ?",
+     "what does feraty mean ?"
+    ],
+    [
+     "how do i make it feraty ?",
+     "what does feraty mean ?"
+    ],
+    [
+     "how do i make it feraty ?",
+     "what does feraty mean ?"
+    ]
+   ]
+  },
+  {
+   "seed": 1007,
+   "direction": "told word, in planning",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "known": {
+    "never": 1.0,
+    "elsewhere": 1.0
+   },
+   "never": 0.0,
+   "elsewhere": 1.0,
+   "directly": 1.0,
+   "wrongly": 0.0,
+   "unrelated": 0.0,
+   "wiped": 0.0,
+   "chance": 0.25,
+   "examples": [
+    [
+     "is it fuvizy ?",
+     "no , the strawberry is cold ."
+    ],
+    [
+     "is it boraby ?",
+     "yes , the cactus is dry ."
+    ],
+    [
+     "is it guviby ?",
+     "no , the pillow is hot ."
+    ],
+    [
+     "is it falegy ?",
+     "yes , the sponge is soft ."
+    ],
+    [
+     "is it firoby ?",
+     "no , the cactus is dry ."
+    ],
+    [
+     "is it boraby ?",
+     "no , the lemon is wet ."
+    ],
+    [
+     "is it boraby ?",
+     "no , the water is wet ."
+    ],
+    [
+     "is it bivady ?",
+     "no , the bell is loud ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it fuvizy ?",
+     "what does fuvizy mean ?"
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it guviby ?",
+     "what does guviby mean ?"
+    ]
+   ]
+  },
+  {
+   "seed": 1008,
+   "direction": "told word, in planning",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "known": {
+    "never": 1.0,
+    "elsewhere": 1.0
+   },
+   "never": 0.0,
+   "elsewhere": 1.0,
+   "directly": 1.0,
+   "wrongly": 0.0,
+   "unrelated": 0.0,
+   "wiped": 0.0,
+   "chance": 0.25,
+   "examples": [
+    [
+     "is it donady ?",
+     "yes , the pillow is quiet ."
+    ],
+    [
+     "is it moloty ?",
+     "no , the chocolate is hard ."
+    ],
+    [
+     "is it davoty ?",
+     "yes , the coffee is wet ."
+    ],
+    [
+     "is it davoty ?",
+     "no , the pillow is dry ."
+    ],
+    [
+     "is it keragy ?",
+     "yes , the pillow is dry ."
+    ],
+    [
+     "is it keragy ?",
+     "no , the lemon is wet ."
+    ],
+    [
+     "is it donady ?",
+     "yes , the lemon is quiet ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it fulozy ?",
+     "what does fulozy mean ?"
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ]
+   ]
+  },
+  {
+   "seed": 1001,
+   "direction": "told word, in fetching",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "never": 0.0,
+   "elsewhere": 1.0,
+   "directly": 1.0,
+   "wrongly": 0.1875,
+   "unrelated": 0.0,
+   "wiped": 0.0,
+   "chance": 0.0,
+   "examples": [
+    [
+     "is it bovigy ?",
+     "yes , the bread is hot ."
+    ],
+    [
+     "is it bovigy ?",
+     "no , the strawberry is cold ."
+    ],
+    [
+     "is it danozy ?",
+     "yes , the cactus is dry ."
+    ],
+    [
+     "is it tinozy ?",
+     "no , the fire is loud ."
+    ],
+    [
+     "i want something ponazy .",
+     "what does ponazy mean ?"
+    ],
+    [
+     "i want something danozy .",
+     "what does danozy mean ?"
+    ],
+    [
+     "i want something bovigy .",
+     "here is the strawberry ."
+    ],
+    [
+     "i want something tinozy .",
+     "here is the strawberry ."
+    ],
+    [
+     "i want something pirady .",
+     "here is the honey ."
+    ],
+    [
+     "i want something tinozy .",
+     "what does tinozy mean ?"
+    ],
+    [
+     "i want something pirady .",
+     "what does pirady mean ?"
+    ],
+    [
+     "i want something danozy .",
+     "what does danozy mean ?"
+    ]
+   ]
+  },
+  {
+   "seed": 1002,
+   "direction": "told word, in fetching",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "never": 0.0,
+   "elsewhere": 0.96875,
+   "directly": 0.96875,
+   "wrongly": 0.15625,
+   "unrelated": 0.0,
+   "wiped": 0.0,
+   "chance": 0.0,
+   "examples": [
+    [
+     "is it moviby ?",
+     "yes , the chili is hot ."
+    ],
+    [
+     "is it moviby ?",
+     "no , the watermelon is cold ."
+    ],
+    [
+     "is it pulizy ?",
+     "yes , the chili is dry ."
+    ],
+    [
+     "is it beligy ?",
+     "no , the coin is loud ."
+    ],
+    [
+     "i want something garagy .",
+     "what does garagy mean ?"
+    ],
+    [
+     "i want something pulizy .",
+     "what does pulizy mean ?"
+    ],
+    [
+     "i want something moviby .",
+     "here is the coin ."
+    ],
+    [
+     "i want something beligy .",
+     "here is the sponge ."
+    ],
+    [
+     "i want something menagy .",
+     "here is the pillow ."
+    ],
+    [
+     "i want something beligy .",
+     "what does beligy mean ?"
+    ],
+    [
+     "i want something menagy .",
+     "what does menagy mean ?"
+    ],
+    [
+     "i want something pulizy .",
+     "what does pulizy mean ?"
+    ]
+   ]
+  },
+  {
+   "seed": 1003,
+   "direction": "told word, in fetching",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "never": 0.0,
+   "elsewhere": 1.0,
+   "directly": 1.0,
+   "wrongly": 0.25,
+   "unrelated": 0.0,
+   "wiped": 0.0,
+   "chance": 0.0,
+   "examples": [
+    [
+     "is it bality ?",
+     "yes , the fire is hot ."
+    ],
+    [
+     "is it bality ?",
+     "no , the coin is cold ."
+    ],
+    [
+     "is it bality ?",
+     "no , the coin is cold ."
+    ],
+    [
+     "i want something movaby .",
+     "what does movaby mean ?"
+    ],
+    [
+     "i want something beloby .",
+     "here is the bread ."
+    ],
+    [
+     "i want something duruby .",
+     "here is the lemon ."
+    ],
+    [
+     "i want something duruby .",
+     "here is the watermelon ."
+    ],
+    [
+     "i want something soft .",
+     "here is the flower ."
+    ],
+    [
+     "i want something quiet .",
+     "here is the sponge ."
+    ],
+    [
+     "i want something ponomy .",
+     "here is the bell ."
+    ],
+    [
+     "i want something puvuzy .",
+     "here is the mint ."
+    ],
+    [
+     "i want something puvuzy .",
+     "what does puvuzy mean ?"
+    ]
+   ]
+  },
+  {
+   "seed": 1004,
+   "direction": "told word, in fetching",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "never": 0.0,
+   "elsewhere": 1.0,
+   "directly": 1.0,
+   "wrongly": 0.25,
+   "unrelated": 0.0,
+   "wiped": 0.0,
+   "chance": 0.0,
+   "examples": [
+    [
+     "is it donazy ?",
+     "yes , the coffee is hot ."
+    ],
+    [
+     "is it filoby ?",
+     "yes , the snow is cold ."
+    ],
+    [
+     "is it filoby ?",
+     "yes , the snow is cold ."
+    ],
+    [
+     "i want something kolidy .",
+     "what does kolidy mean ?"
+    ],
+    [
+     "i want something donamy .",
+     "here is the mint ."
+    ],
+    [
+     "i want something kinamy .",
+     "here is the ice ."
+    ],
+    [
+     "i want something kinamy .",
+     "here is the sponge ."
+    ],
+    [
+     "i want something soft .",
+     "here is the banana ."
+    ],
+    [
+     "i want something quiet .",
+     "here is the banana ."
+    ],
+    [
+     "i want something filody .",
+     "here is the rock ."
+    ],
+    [
+     "i want something biluty .",
+     "here is the mint ."
+    ],
+    [
+     "i want something biluty .",
+     "what does biluty mean ?"
+    ]
+   ]
+  },
+  {
+   "seed": 1005,
+   "direction": "told word, in fetching",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "never": 0.0,
+   "elsewhere": 1.0,
+   "directly": 1.0,
+   "wrongly": 0.125,
+   "unrelated": 0.0,
+   "wiped": 0.0,
+   "chance": 0.0,
+   "examples": [
+    [
+     "is it firuty ?",
+     "yes , the pillow is hot ."
+    ],
+    [
+     "is it divudy ?",
+     "no , the coffee is soft ."
+    ],
+    [
+     "i want something gurimy .",
+     "what does gurimy mean ?"
+    ],
+    [
+     "i want something pilomy .",
+     "what does pilomy mean ?"
+    ],
+    [
+     "i want something taviby .",
+     "what does taviby mean ?"
+    ],
+    [
+     "i want something kevaby .",
+     "here is the sponge ."
+    ],
+    [
+     "i want something wet .",
+     "here is the sponge ."
+    ],
+    [
+     "i want something monody .",
+     "here is the honey ."
+    ],
+    [
+     "i want something kevaby .",
+     "here is the chocolate ."
+    ],
+    [
+     "i want something kevaby .",
+     "here is the chocolate ."
+    ],
+    [
+     "i want something divudy .",
+     "what does divudy mean ?"
+    ],
+    [
+     "i want something tuluty .",
+     "what does tuluty mean ?"
+    ]
+   ]
+  },
+  {
+   "seed": 1006,
+   "direction": "told word, in fetching",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "never": 0.0,
+   "elsewhere": 1.0,
+   "directly": 1.0,
+   "wrongly": 0.28125,
+   "unrelated": 0.0,
+   "wiped": 0.0,
+   "chance": 0.0,
+   "examples": [
+    [
+     "is it feraty ?",
+     "yes , the fire is hot ."
+    ],
+    [
+     "is it tiraty ?",
+     "no , the banana is soft ."
+    ],
+    [
+     "i want something muvimy .",
+     "what does muvimy mean ?"
+    ],
+    [
+     "i want something kuriby .",
+     "what does kuriby mean ?"
+    ],
+    [
+     "i want something fority .",
+     "what does fority mean ?"
+    ],
+    [
+     "i want something purigy .",
+     "here is the water ."
+    ],
+    [
+     "i want something wet .",
+     "here is the water ."
+    ],
+    [
+     "i want something puniby .",
+     "here is the snow ."
+    ],
+    [
+     "i want something purigy .",
+     "here is the chocolate ."
+    ],
+    [
+     "i want something purigy .",
+     "here is the coin ."
+    ],
+    [
+     "i want something tiraty .",
+     "what does tiraty mean ?"
+    ],
+    [
+     "i want something peludy .",
+     "what does peludy mean ?"
+    ]
+   ]
+  },
+  {
+   "seed": 1007,
+   "direction": "told word, in fetching",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "never": 0.0,
+   "elsewhere": 1.0,
+   "directly": 1.0,
+   "wrongly": 0.125,
+   "unrelated": 0.0,
+   "wiped": 0.0,
+   "chance": 0.0,
+   "examples": [
+    [
+     "is it fuvizy ?",
+     "yes , the bread is hot ."
+    ],
+    [
+     "is it fuvizy ?",
+     "no , the strawberry is cold ."
+    ],
+    [
+     "is it boraby ?",
+     "yes , the cactus is dry ."
+    ],
+    [
+     "is it penuby ?",
+     "no , the strawberry is quiet ."
+    ],
+    [
+     "i want something guviby .",
+     "what does guviby mean ?"
+    ],
+    [
+     "i want something piviby .",
+     "what does piviby mean ?"
+    ],
+    [
+     "i want something firoby .",
+     "here is the strawberry ."
+    ],
+    [
+     "i want something cold .",
+     "here is the coin ."
+    ],
+    [
+     "i want something guviby .",
+     "here is the lemon ."
+    ],
+    [
+     "i want something boraby .",
+     "what does boraby mean ?"
+    ],
+    [
+     "i want something penuby .",
+     "what does penuby mean ?"
+    ],
+    [
+     "i want something penuby .",
+     "what does penuby mean ?"
+    ]
+   ]
+  },
+  {
+   "seed": 1008,
+   "direction": "told word, in fetching",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "never": 0.0,
+   "elsewhere": 1.0,
+   "directly": 1.0,
+   "wrongly": 0.1875,
+   "unrelated": 0.0,
+   "wiped": 0.0,
+   "chance": 0.0,
+   "examples": [
+    [
+     "is it fulozy ?",
+     "yes , the coffee is hot ."
+    ],
+    [
+     "is it dunemy ?",
+     "no , the coffee is soft ."
+    ],
+    [
+     "i want something moloty .",
+     "what does moloty mean ?"
+    ],
+    [
+     "i want something piremy .",
+     "what does piremy mean ?"
+    ],
+    [
+     "i want something donady .",
+     "what does donady mean ?"
+    ],
+    [
+     "i want something davoty .",
+     "here is the sponge ."
+    ],
+    [
+     "i want something wet .",
+     "here is the sponge ."
+    ],
+    [
+     "i want something banegy .",
+     "here is the banana ."
+    ],
+    [
+     "i want something davoty .",
+     "here is the rock ."
+    ],
+    [
+     "i want something davoty .",
+     "here is the wood ."
+    ],
+    [
+     "i want something dunemy .",
+     "what does dunemy mean ?"
+    ],
+    [
+     "i want something keragy .",
+     "what does keragy mean ?"
+    ]
+   ]
+  },
+  {
+   "seed": 1001,
+   "direction": "told word, in comparing",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "known": {
+    "never": 1.0,
+    "elsewhere": 1.0
+   },
+   "never": 0.4895833333333333,
+   "elsewhere": 0.4895833333333333,
+   "directly": 1.0,
+   "wrongly": 0.4895833333333333,
+   "unrelated": 0.4895833333333333,
+   "wiped": 0.4895833333333333,
+   "chance": 0.5,
+   "lessons": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    16,
+    25
+   ],
+   "curves": {
+    "never": [
+     0.4895833333333333,
+     0.5,
+     0.6770833333333334,
+     0.7395833333333334,
+     0.9791666666666666,
+     1.0,
+     1.0
+    ],
+    "elsewhere": [
+     0.4895833333333333,
+     0.5,
+     0.6770833333333334,
+     0.7395833333333334,
+     0.9791666666666666,
+     1.0,
+     1.0
+    ]
+   },
+   "examples": [
+    [
+     "is it danozy ?",
+     "yes , the cactus is dry ."
+    ],
+    [
+     "which one is softer ?",
+     "the first one is softer ."
+    ],
+    [
+     "which one is colder ?",
+     "the first one is colder ."
+    ],
+    [
+     "which one is colder ?",
+     "the second one is colder ."
+    ],
+    [
+     "which one is more bovigy ?",
+     "the second one is more ."
+    ],
+    [
+     "which one is more danozy ?",
+     "the first one is more ."
+    ],
+    [
+     "which one is more ponazy ?",
+     "the second one is ponazy ."
+    ],
+    [
+     "which one is more melemy ?",
+     "the first one is more ."
+    ],
+    [
+     "which one is more melemy ?",
+     "the first one is melemy ."
+    ],
+    [
+     "which one is more ponazy ?",
+     "the second one is ponazy ."
+    ],
+    [
+     "which one is more korigy ?",
+     "the second one is korigy ."
+    ],
+    [
+     "which one is more korigy ?",
+     "the second one is korigy ."
+    ]
+   ]
+  },
+  {
+   "seed": 1002,
+   "direction": "told word, in comparing",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "known": {
+    "never": 1.0,
+    "elsewhere": 1.0
+   },
+   "never": 0.4895833333333333,
+   "elsewhere": 0.4895833333333333,
+   "directly": 1.0,
+   "wrongly": 0.4895833333333333,
+   "unrelated": 0.4895833333333333,
+   "wiped": 0.4895833333333333,
+   "chance": 0.5,
+   "lessons": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    16,
+    25
+   ],
+   "curves": {
+    "never": [
+     0.4895833333333333,
+     0.5520833333333334,
+     0.4791666666666667,
+     0.6666666666666666,
+     0.8854166666666666,
+     1.0,
+     1.0
+    ],
+    "elsewhere": [
+     0.4895833333333333,
+     0.5520833333333334,
+     0.4791666666666667,
+     0.6666666666666666,
+     0.8854166666666666,
+     1.0,
+     1.0
+    ]
+   },
+   "examples": [
+    [
+     "is it pulizy ?",
+     "yes , the chili is dry ."
+    ],
+    [
+     "which one is softer ?",
+     "the second one is softer ."
+    ],
+    [
+     "which one is colder ?",
+     "the second one is colder ."
+    ],
+    [
+     "which one is colder ?",
+     "the first one is colder ."
+    ],
+    [
+     "which one is more moviby ?",
+     "the second one is more ."
+    ],
+    [
+     "which one is more pulizy ?",
+     "the second one is more ."
+    ],
+    [
+     "which one is more garagy ?",
+     "the second one is garagy ."
+    ],
+    [
+     "which one is more pelomy ?",
+     "the first one is more ."
+    ],
+    [
+     "which one is more pelomy ?",
+     "the second one is pelomy ."
+    ],
+    [
+     "which one is more garagy ?",
+     "the second one is garagy ."
+    ],
+    [
+     "which one is more govogy ?",
+     "the first one is govogy ."
+    ],
+    [
+     "which one is more govogy ?",
+     "the first one is govogy ."
+    ]
+   ]
+  },
+  {
+   "seed": 1003,
+   "direction": "told word, in comparing",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "known": {
+    "never": 1.0,
+    "elsewhere": 1.0
+   },
+   "never": 0.5208333333333334,
+   "elsewhere": 0.5208333333333334,
+   "directly": 1.0,
+   "wrongly": 0.5208333333333334,
+   "unrelated": 0.5208333333333334,
+   "wiped": 0.5208333333333334,
+   "chance": 0.5,
+   "lessons": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    16,
+    25
+   ],
+   "curves": {
+    "never": [
+     0.5208333333333334,
+     0.53125,
+     0.4583333333333333,
+     0.8854166666666666,
+     0.8125,
+     1.0,
+     1.0
+    ],
+    "elsewhere": [
+     0.5208333333333334,
+     0.53125,
+     0.4583333333333333,
+     0.8854166666666666,
+     0.8125,
+     1.0,
+     1.0
+    ]
+   },
+   "examples": [
+    [
+     "which one is hotter ?",
+     "the second one is hotter ."
+    ],
+    [
+     "which one is more tavaty ?",
+     "the first one is more ."
+    ],
+    [
+     "which one is more ponomy ?",
+     "the first one is more ."
+    ],
+    [
+     "which one is more tevagy ?",
+     "the first one is tevagy ."
+    ],
+    [
+     "which one is more beloby ?",
+     "the second one is beloby ."
+    ],
+    [
+     "which one is more puvuzy ?",
+     "the second one is puvuzy ."
+    ],
+    [
+     "which one is more duruby ?",
+     "the second one is more ."
+    ],
+    [
+     "which one is more tevagy ?",
+     "the first one is tevagy ."
+    ],
+    [
+     "which one is more movaby ?",
+     "the first one is movaby ."
+    ],
+    [
+     "which one is more tevagy ?",
+     "the first one is tevagy ."
+    ],
+    [
+     "which one is more puvuzy ?",
+     "the first one is puvuzy ."
+    ],
+    [
+     "which one is more movaby ?",
+     "the first one is movaby ."
+    ]
+   ]
+  },
+  {
+   "seed": 1004,
+   "direction": "told word, in comparing",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "known": {
+    "never": 1.0,
+    "elsewhere": 1.0
+   },
+   "never": 0.5625,
+   "elsewhere": 0.5625,
+   "directly": 1.0,
+   "wrongly": 0.5625,
+   "unrelated": 0.5625,
+   "wiped": 0.5625,
+   "chance": 0.5,
+   "lessons": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    16,
+    25
+   ],
+   "curves": {
+    "never": [
+     0.5625,
+     0.65625,
+     0.6875,
+     0.8541666666666666,
+     0.9479166666666666,
+     1.0,
+     1.0
+    ],
+    "elsewhere": [
+     0.5625,
+     0.65625,
+     0.6875,
+     0.8541666666666666,
+     0.9479166666666666,
+     1.0,
+     1.0
+    ]
+   },
+   "examples": [
+    [
+     "which one is hotter ?",
+     "the first one is hotter ."
+    ],
+    [
+     "which one is more givizy ?",
+     "the first one is more ."
+    ],
+    [
+     "which one is more filody ?",
+     "the first one is more ."
+    ],
+    [
+     "which one is more filoby ?",
+     "the second one is filoby ."
+    ],
+    [
+     "which one is more donamy ?",
+     "the second one is donamy ."
+    ],
+    [
+     "which one is more biluty ?",
+     "the first one is biluty ."
+    ],
+    [
+     "which one is more kinamy ?",
+     "the second one is more ."
+    ],
+    [
+     "which one is more filoby ?",
+     "the first one is filoby ."
+    ],
+    [
+     "which one is more kolidy ?",
+     "the first one is kolidy ."
+    ],
+    [
+     "which one is more filoby ?",
+     "the second one is filoby ."
+    ],
+    [
+     "which one is more biluty ?",
+     "the second one is biluty ."
+    ],
+    [
+     "which one is more kolidy ?",
+     "the second one is kolidy ."
+    ]
+   ]
+  },
+  {
+   "seed": 1005,
+   "direction": "told word, in comparing",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "known": {
+    "never": 1.0,
+    "elsewhere": 1.0
+   },
+   "never": 0.5104166666666666,
+   "elsewhere": 0.5104166666666666,
+   "directly": 1.0,
+   "wrongly": 0.5104166666666666,
+   "unrelated": 0.5104166666666666,
+   "wiped": 0.5104166666666666,
+   "chance": 0.5,
+   "lessons": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    16,
+    25
+   ],
+   "curves": {
+    "never": [
+     0.5104166666666666,
+     0.5833333333333334,
+     0.7291666666666666,
+     0.8125,
+     0.9791666666666666,
+     1.0,
+     1.0
+    ],
+    "elsewhere": [
+     0.5104166666666666,
+     0.5833333333333334,
+     0.7291666666666666,
+     0.8125,
+     0.9791666666666666,
+     1.0,
+     1.0
+    ]
+   },
+   "examples": [
+    [
+     "which one is more divudy ?",
+     "the second one is more ."
+    ],
+    [
+     "which one is more taviby ?",
+     "the second one is more ."
+    ],
+    [
+     "which one is more monody ?",
+     "the first one is monody ."
+    ],
+    [
+     "which one is more firuty ?",
+     "the second one is more ."
+    ],
+    [
+     "which one is more kevaby ?",
+     "the first one is more ."
+    ],
+    [
+     "which one is more monody ?",
+     "the second one is monody ."
+    ],
+    [
+     "which one is more taviby ?",
+     "the second one is taviby ."
+    ],
+    [
+     "which one is more divudy ?",
+     "the first one is divudy ."
+    ],
+    [
+     "which one is more kevaby ?",
+     "the second one is kevaby ."
+    ],
+    [
+     "which one is more pilomy ?",
+     "the first one is more ."
+    ],
+    [
+     "which one is more gurimy ?",
+     "the first one is gurimy ."
+    ],
+    [
+     "which one is more pilomy ?",
+     "the first one is pilomy ."
+    ]
+   ]
+  },
+  {
+   "seed": 1006,
+   "direction": "told word, in comparing",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "known": {
+    "never": 1.0,
+    "elsewhere": 1.0
+   },
+   "never": 0.4479166666666667,
+   "elsewhere": 0.4479166666666667,
+   "directly": 1.0,
+   "wrongly": 0.4479166666666667,
+   "unrelated": 0.4479166666666667,
+   "wiped": 0.4479166666666667,
+   "chance": 0.5,
+   "lessons": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    16,
+    25
+   ],
+   "curves": {
+    "never": [
+     0.4479166666666667,
+     0.5,
+     0.65625,
+     0.7291666666666666,
+     0.9375,
+     1.0,
+     1.0
+    ],
+    "elsewhere": [
+     0.4479166666666667,
+     0.5,
+     0.65625,
+     0.7291666666666666,
+     0.9375,
+     1.0,
+     1.0
+    ]
+   },
+   "examples": [
+    [
+     "which one is more tiraty ?",
+     "the first one is more ."
+    ],
+    [
+     "which one is more fority ?",
+     "the first one is more ."
+    ],
+    [
+     "which one is more puniby ?",
+     "the first one is puniby ."
+    ],
+    [
+     "which one is more feraty ?",
+     "the second one is more ."
+    ],
+    [
+     "which one is more purigy ?",
+     "the second one is more ."
+    ],
+    [
+     "which one is more puniby ?",
+     "the second one is puniby ."
+    ],
+    [
+     "which one is more fority ?",
+     "the first one is fority ."
+    ],
+    [
+     "which one is more tiraty ?",
+     "the second one is tiraty ."
+    ],
+    [
+     "which one is more purigy ?",
+     "the second one is purigy ."
+    ],
+    [
+     "which one is more kuriby ?",
+     "the first one is more ."
+    ],
+    [
+     "which one is more muvimy ?",
+     "the first one is muvimy ."
+    ],
+    [
+     "which one is more kuriby ?",
+     "the second one is kuriby ."
+    ]
+   ]
+  },
+  {
+   "seed": 1007,
+   "direction": "told word, in comparing",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "known": {
+    "never": 1.0,
+    "elsewhere": 1.0
+   },
+   "never": 0.5416666666666666,
+   "elsewhere": 0.5416666666666666,
+   "directly": 1.0,
+   "wrongly": 0.5416666666666666,
+   "unrelated": 0.5416666666666666,
+   "wiped": 0.5416666666666666,
+   "chance": 0.5,
+   "lessons": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    16,
+    25
+   ],
+   "curves": {
+    "never": [
+     0.5416666666666666,
+     0.5833333333333334,
+     0.4895833333333333,
+     0.6979166666666666,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "elsewhere": [
+     0.5416666666666666,
+     0.5833333333333334,
+     0.4895833333333333,
+     0.6979166666666666,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "examples": [
+    [
+     "is it firoby ?",
+     "no , the chili is dry ."
+    ],
+    [
+     "which one is harder ?",
+     "the second one is harder ."
+    ],
+    [
+     "which one is hotter ?",
+     "the second one is hotter ."
+    ],
+    [
+     "which one is colder ?",
+     "the first one is colder ."
+    ],
+    [
+     "which one is more bivady ?",
+     "the first one is more ."
+    ],
+    [
+     "which one is more boraby ?",
+     "the second one is more ."
+    ],
+    [
+     "which one is more penuby ?",
+     "the second one is more ."
+    ],
+    [
+     "which one is more piviby ?",
+     "the second one is piviby ."
+    ],
+    [
+     "which one is more fuvizy ?",
+     "the first one is fuvizy ."
+    ],
+    [
+     "which one is more firoby ?",
+     "the first one is firoby ."
+    ],
+    [
+     "which one is more boraby ?",
+     "the second one is boraby ."
+    ],
+    [
+     "which one is more boraby ?",
+     "the first one is boraby ."
+    ]
+   ]
+  },
+  {
+   "seed": 1008,
+   "direction": "told word, in comparing",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "known": {
+    "never": 1.0,
+    "elsewhere": 1.0
+   },
+   "never": 0.4583333333333333,
+   "elsewhere": 0.4583333333333333,
+   "directly": 1.0,
+   "wrongly": 0.4583333333333333,
+   "unrelated": 0.4583333333333333,
+   "wiped": 0.4583333333333333,
+   "chance": 0.5,
+   "lessons": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    16,
+    25
+   ],
+   "curves": {
+    "never": [
+     0.4583333333333333,
+     0.6770833333333334,
+     0.6458333333333334,
+     0.7395833333333334,
+     0.8020833333333334,
+     1.0,
+     1.0
+    ],
+    "elsewhere": [
+     0.4583333333333333,
+     0.6770833333333334,
+     0.6458333333333334,
+     0.7395833333333334,
+     0.8020833333333334,
+     1.0,
+     1.0
+    ]
+   },
+   "examples": [
+    [
+     "which one is more dunemy ?",
+     "the first one is more ."
+    ],
+    [
+     "which one is more donady ?",
+     "the second one is more ."
+    ],
+    [
+     "which one is more banegy ?",
+     "the first one is banegy ."
+    ],
+    [
+     "which one is more fulozy ?",
+     "the first one is more ."
+    ],
+    [
+     "which one is more davoty ?",
+     "the first one is more ."
+    ],
+    [
+     "which one is more banegy ?",
+     "the second one is banegy ."
+    ],
+    [
+     "which one is more donady ?",
+     "the second one is donady ."
+    ],
+    [
+     "which one is more dunemy ?",
+     "the first one is dunemy ."
+    ],
+    [
+     "which one is more davoty ?",
+     "the first one is davoty ."
+    ],
+    [
+     "which one is more piremy ?",
+     "the second one is more ."
+    ],
+    [
+     "which one is more moloty ?",
+     "the second one is moloty ."
+    ],
+    [
+     "which one is more piremy ?",
+     "the second one is piremy ."
+    ]
+   ]
+  },
+  {
+   "seed": 1001,
+   "direction": "word heard in comparing, in talk",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "known": {
+    "never": 1.0,
+    "elsewhere": 1.0
+   },
+   "never": 0.0,
+   "elsewhere": 0.0,
+   "directly": 1.0,
+   "wrongly": 0.0,
+   "unrelated": 0.0,
+   "wiped": 0.0,
+   "chance": 0.5,
+   "examples": [
+    [
+     "which one is more ponazy ?",
+     "the first one is ponazy ."
+    ],
+    [
+     "which one is more melemy ?",
+     "the first one is melemy ."
+    ],
+    [
+     "which one is more korigy ?",
+     "the second one is korigy ."
+    ],
+    [
+     "is it melemy ?",
+     "what does melemy mean ?"
+    ],
+    [
+     "is it ponazy ?",
+     "no , the mint is soft ."
+    ],
+    [
+     "is it ponazy ?",
+     "what does ponazy mean ?"
+    ],
+    [
+     "is it bolegy ?",
+     "what does bolegy mean ?"
+    ],
+    [
+     "is it tinozy ?",
+     "what does tinozy mean ?"
+    ],
+    [
+     "is it ponazy ?",
+     "what does ponazy mean ?"
+    ],
+    [
+     "is it korigy ?",
+     "what does korigy mean ?"
+    ],
+    [
+     "is it korigy ?",
+     "what does korigy mean ?"
+    ],
+    [
+     "is it melemy ?",
+     "what does melemy mean ?"
+    ]
+   ]
+  },
+  {
+   "seed": 1002,
+   "direction": "word heard in comparing, in talk",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "known": {
+    "never": 1.0,
+    "elsewhere": 1.0
+   },
+   "never": 0.0,
+   "elsewhere": 0.0,
+   "directly": 1.0,
+   "wrongly": 0.0,
+   "unrelated": 0.0,
+   "wiped": 0.0,
+   "chance": 0.5,
+   "examples": [
+    [
+     "which one is more garagy ?",
+     "the first one is garagy ."
+    ],
+    [
+     "which one is more pelomy ?",
+     "the second one is pelomy ."
+    ],
+    [
+     "which one is more govogy ?",
+     "the first one is govogy ."
+    ],
+    [
+     "is it govogy ?",
+     "what does govogy mean ?"
+    ],
+    [
+     "is it garagy ?",
+     "no , the pillow is soft ."
+    ],
+    [
+     "is it garagy ?",
+     "what does garagy mean ?"
+    ],
+    [
+     "is it tovezy ?",
+     "what does tovezy mean ?"
+    ],
+    [
+     "is it tovezy ?",
+     "what does tovezy mean ?"
+    ],
+    [
+     "is it garagy ?",
+     "what does garagy mean ?"
+    ],
+    [
+     "is it govogy ?",
+     "what does govogy mean ?"
+    ],
+    [
+     "is it govogy ?",
+     "what does govogy mean ?"
+    ],
+    [
+     "is it pelomy ?",
+     "what does pelomy mean ?"
+    ]
+   ]
+  },
+  {
+   "seed": 1003,
+   "direction": "word heard in comparing, in talk",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "known": {
+    "never": 1.0,
+    "elsewhere": 1.0
+   },
+   "never": 0.0,
+   "elsewhere": 0.0,
+   "directly": 1.0,
+   "wrongly": 0.0,
+   "unrelated": 0.0,
+   "wiped": 0.0,
+   "chance": 0.5,
+   "examples": [
+    [
+     "which one is more bality ?",
+     "the second one is bality ."
+    ],
+    [
+     "which one is more beloby ?",
+     "the first one is beloby ."
+    ],
+    [
+     "which one is more bality ?",
+     "the second one is bality ."
+    ],
+    [
+     "which one is more ponomy ?",
+     "the first one is ponomy ."
+    ],
+    [
+     "which one is more beloby ?",
+     "the first one is beloby ."
+    ],
+    [
+     "is it cold ?",
+     "no , the bread is hot ."
+    ],
+    [
+     "is it soft ?",
+     "no , the pretzel is hard ."
+    ],
+    [
+     "is it bality ?",
+     "what does bality mean ?"
+    ],
+    [
+     "is it beloby ?",
+     "no , the apple is hard ."
+    ],
+    [
+     "is it movaby ?",
+     "yes , the coin is loud ."
+    ],
+    [
+     "is it movaby ?",
+     "what does movaby mean ?"
+    ],
+    [
+     "is it movaby ?",
+     "what does movaby mean ?"
+    ]
+   ]
+  },
+  {
+   "seed": 1004,
+   "direction": "word heard in comparing, in talk",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "known": {
+    "never": 1.0,
+    "elsewhere": 1.0
+   },
+   "never": 0.0,
+   "elsewhere": 0.0,
+   "directly": 1.0,
+   "wrongly": 0.0,
+   "unrelated": 0.0,
+   "wiped": 0.0,
+   "chance": 0.5,
+   "examples": [
+    [
+     "which one is more donazy ?",
+     "the first one is donazy ."
+    ],
+    [
+     "which one is more donamy ?",
+     "the second one is donamy ."
+    ],
+    [
+     "which one is more donazy ?",
+     "the first one is donazy ."
+    ],
+    [
+     "which one is more filody ?",
+     "the second one is filody ."
+    ],
+    [
+     "which one is more donamy ?",
+     "the first one is donamy ."
+    ],
+    [
+     "is it cold ?",
+     "no , the coffee is hot ."
+    ],
+    [
+     "is it wet ?",
+     "yes , the watermelon is wet ."
+    ],
+    [
+     "is it filoby ?",
+     "what does filoby mean ?"
+    ],
+    [
+     "is it donamy ?",
+     "no , the bell is hard ."
+    ],
+    [
+     "is it kolidy ?",
+     "yes , the rock is loud ."
+    ],
+    [
+     "is it kolidy ?",
+     "what does kolidy mean ?"
+    ],
+    [
+     "is it givizy ?",
+     "what does givizy mean ?"
+    ]
+   ]
+  },
+  {
+   "seed": 1005,
+   "direction": "word heard in comparing, in talk",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "known": {
+    "never": 1.0,
+    "elsewhere": 1.0
+   },
+   "never": 0.0,
+   "elsewhere": 0.0,
+   "directly": 1.0,
+   "wrongly": 0.0,
+   "unrelated": 0.0,
+   "wiped": 0.0,
+   "chance": 0.5,
+   "examples": [
+    [
+     "which one is more firuty ?",
+     "the second one is firuty ."
+    ],
+    [
+     "which one is more gurimy ?",
+     "the second one is gurimy ."
+    ],
+    [
+     "is it hard ?",
+     "no , the snow is soft ."
+    ],
+    [
+     "is it kevaby ?",
+     "what does kevaby mean ?"
+    ],
+    [
+     "is it gurimy ?",
+     "what does gurimy mean ?"
+    ],
+    [
+     "is it tuluty ?",
+     "what does tuluty mean ?"
+    ],
+    [
+     "is it pilomy ?",
+     "what does pilomy mean ?"
+    ],
+    [
+     "is it taviby ?",
+     "what does taviby mean ?"
+    ],
+    [
+     "is it kevaby ?",
+     "what does kevaby mean ?"
+    ],
+    [
+     "is it tuluty ?",
+     "what does tuluty mean ?"
+    ],
+    [
+     "is it firuty ?",
+     "what does firuty mean ?"
+    ],
+    [
+     "is it tuluty ?",
+     "what does tuluty mean ?"
+    ]
+   ]
+  },
+  {
+   "seed": 1006,
+   "direction": "word heard in comparing, in talk",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "known": {
+    "never": 1.0,
+    "elsewhere": 1.0
+   },
+   "never": 0.0,
+   "elsewhere": 0.0,
+   "directly": 1.0,
+   "wrongly": 0.0,
+   "unrelated": 0.0,
+   "wiped": 0.0,
+   "chance": 0.5,
+   "examples": [
+    [
+     "which one is more feraty ?",
+     "the second one is feraty ."
+    ],
+    [
+     "which one is more muvimy ?",
+     "the first one is muvimy ."
+    ],
+    [
+     "is it soft ?",
+     "yes , the banana is soft ."
+    ],
+    [
+     "is it peludy ?",
+     "what does peludy mean ?"
+    ],
+    [
+     "is it muvimy ?",
+     "what does muvimy mean ?"
+    ],
+    [
+     "is it peludy ?",
+     "what does peludy mean ?"
+    ],
+    [
+     "is it kuriby ?",
+     "what does kuriby mean ?"
+    ],
+    [
+     "is it fority ?",
+     "what does fority mean ?"
+    ],
+    [
+     "is it purigy ?",
+     "what does purigy mean ?"
+    ],
+    [
+     "is it peludy ?",
+     "what does peludy mean ?"
+    ],
+    [
+     "is it feraty ?",
+     "what does feraty mean ?"
+    ],
+    [
+     "is it kuriby ?",
+     "what does kuriby mean ?"
+    ]
+   ]
+  },
+  {
+   "seed": 1007,
+   "direction": "word heard in comparing, in talk",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "known": {
+    "never": 1.0,
+    "elsewhere": 1.0
+   },
+   "never": 0.0,
+   "elsewhere": 0.0,
+   "directly": 1.0,
+   "wrongly": 0.0,
+   "unrelated": 0.0,
+   "wiped": 0.0,
+   "chance": 0.5,
+   "examples": [
+    [
+     "which one is more boraby ?",
+     "the first one is boraby ."
+    ],
+    [
+     "is it wet ?",
+     "yes , the strawberry is wet ."
+    ],
+    [
+     "is it penuby ?",
+     "what does penuby mean ?"
+    ],
+    [
+     "is it fuvizy ?",
+     "what does fuvizy mean ?"
+    ],
+    [
+     "is it bivady ?",
+     "what does bivady mean ?"
+    ],
+    [
+     "is it firoby ?",
+     "yes , the sponge is wet ."
+    ],
+    [
+     "is it bivady ?",
+     "what does bivady mean ?"
+    ],
+    [
+     "is it bivady ?",
+     "what does bivady mean ?"
+    ],
+    [
+     "is it bivady ?",
+     "what does bivady mean ?"
+    ],
+    [
+     "is it fuvizy ?",
+     "what does fuvizy mean ?"
+    ],
+    [
+     "is it boraby ?",
+     "what does boraby mean ?"
+    ],
+    [
+     "is it bivady ?",
+     "what does bivady mean ?"
+    ]
+   ]
+  },
+  {
+   "seed": 1008,
+   "direction": "word heard in comparing, in talk",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "known": {
+    "never": 1.0,
+    "elsewhere": 1.0
+   },
+   "never": 0.0,
+   "elsewhere": 0.0,
+   "directly": 1.0,
+   "wrongly": 0.0,
+   "unrelated": 0.0,
+   "wiped": 0.0,
+   "chance": 0.5,
+   "examples": [
+    [
+     "which one is more fulozy ?",
+     "the second one is fulozy ."
+    ],
+    [
+     "which one is more moloty ?",
+     "the first one is moloty ."
+    ],
+    [
+     "is it soft ?",
+     "yes , the coffee is soft ."
+    ],
+    [
+     "is it keragy ?",
+     "what does keragy mean ?"
+    ],
+    [
+     "is it moloty ?",
+     "what does moloty mean ?"
+    ],
+    [
+     "is it keragy ?",
+     "what does keragy mean ?"
+    ],
+    [
+     "is it piremy ?",
+     "what does piremy mean ?"
+    ],
+    [
+     "is it donady ?",
+     "what does donady mean ?"
+    ],
+    [
+     "is it davoty ?",
+     "what does davoty mean ?"
+    ],
+    [
+     "is it keragy ?",
+     "what does keragy mean ?"
+    ],
+    [
+     "is it fulozy ?",
+     "what does fulozy mean ?"
+    ],
+    [
+     "is it piremy ?",
+     "what does piremy mean ?"
+    ]
+   ]
+  },
+  {
+   "seed": 1001,
+   "direction": "stove used at home, in talk",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "never": 0.0,
+   "elsewhere": 0.0,
+   "directly": 1.0,
+   "wrongly": 0.0,
+   "unrelated": 0.0,
+   "wiped": 0.0,
+   "chance": 0.10833333333333334,
+   "lessons": [
+    0,
+    2,
+    5,
+    10,
+    20,
+    40
+   ],
+   "curves": {
+    "never": [
+     0.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "elsewhere": [
+     0.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "examples": [
+    [
+     "how do i make it hot ?",
+     "no , the mint is cold ."
+    ],
+    [
+     "how do i make it hot ?",
+     "here is the chili ."
+    ],
+    [
+     "how do i make it cold ?",
+     "here is the chili ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "here is the chili ."
+    ],
+    [
+     "how do i make it hot ?",
+     "here is the chili ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ]
+   ]
+  },
+  {
+   "seed": 1002,
+   "direction": "stove used at home, in talk",
+   "source": {
+    "elsewhere": 0.96875,
+    "both": 0.96875
+   },
+   "never": 0.0,
+   "elsewhere": 0.0,
+   "directly": 1.0,
+   "wrongly": 0.0,
+   "unrelated": 0.0,
+   "wiped": 0.0,
+   "chance": 0.10833333333333334,
+   "lessons": [
+    0,
+    2,
+    5,
+    10,
+    20,
+    40
+   ],
+   "curves": {
+    "never": [
+     0.0,
+     0.5,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "elsewhere": [
+     0.0,
+     0.5,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "examples": [
+    [
+     "how do i make it cold ?",
+     "no , the pillow is hot ."
+    ],
+    [
+     "how do i make it cold ?",
+     "here is the chocolate ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "here is the mint ."
+    ],
+    [
+     "how do i make it cold ?",
+     "here is the chocolate ."
+    ],
+    [
+     "how do i make it hot ?",
+     "i do not know ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ]
+   ]
+  },
+  {
+   "seed": 1003,
+   "direction": "stove used at home, in talk",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "never": 0.0,
+   "elsewhere": 0.0,
+   "directly": 1.0,
+   "wrongly": 0.0,
+   "unrelated": 0.0,
+   "wiped": 0.0,
+   "chance": 0.10833333333333334,
+   "lessons": [
+    0,
+    2,
+    5,
+    10,
+    20,
+    40
+   ],
+   "curves": {
+    "never": [
+     0.0,
+     0.5,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "elsewhere": [
+     0.0,
+     0.5,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "examples": [
+    [
+     "how do i make it cold ?",
+     "no , the fire is hot ."
+    ],
+    [
+     "how do i make it cold ?",
+     "here is the coin ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "here is the snow ."
+    ],
+    [
+     "how do i make it cold ?",
+     "here is the coin ."
+    ],
+    [
+     "how do i make it hot ?",
+     "i do not know ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ]
+   ]
+  },
+  {
+   "seed": 1004,
+   "direction": "stove used at home, in talk",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "never": 0.0,
+   "elsewhere": 0.0,
+   "directly": 1.0,
+   "wrongly": 0.0,
+   "unrelated": 0.0,
+   "wiped": 0.0,
+   "chance": 0.10833333333333334,
+   "lessons": [
+    0,
+    2,
+    5,
+    10,
+    20,
+    40
+   ],
+   "curves": {
+    "never": [
+     0.0,
+     0.8888888888888888,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "elsewhere": [
+     0.0,
+     0.8888888888888888,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "examples": [
+    [
+     "how do i make it hot ?",
+     "no , the watermelon is cold ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "no , the snow is cold ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ]
+   ]
+  },
+  {
+   "seed": 1005,
+   "direction": "stove used at home, in talk",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "never": 0.0,
+   "elsewhere": 0.0,
+   "directly": 1.0,
+   "wrongly": 0.0,
+   "unrelated": 0.0,
+   "wiped": 0.0,
+   "chance": 0.10833333333333334,
+   "lessons": [
+    0,
+    2,
+    5,
+    10,
+    20,
+    40
+   ],
+   "curves": {
+    "never": [
+     0.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "elsewhere": [
+     0.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "examples": [
+    [
+     "how do i make it hot ?",
+     "here is the banana ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "here is the honey ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ]
+   ]
+  },
+  {
+   "seed": 1006,
+   "direction": "stove used at home, in talk",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "never": 0.0,
+   "elsewhere": 0.0,
+   "directly": 1.0,
+   "wrongly": 0.0,
+   "unrelated": 0.0,
+   "wiped": 0.0,
+   "chance": 0.10833333333333334,
+   "lessons": [
+    0,
+    2,
+    5,
+    10,
+    20,
+    40
+   ],
+   "curves": {
+    "never": [
+     0.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "elsewhere": [
+     0.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "examples": [
+    [
+     "how do i make it hot ?",
+     "no , the bell is cold ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "no , the fire is hot ."
+    ],
+    [
+     "how do i make it hot ?",
+     "no , the mint is cold ."
+    ],
+    [
+     "how do i make it hot ?",
+     "no , the apple is cold ."
+    ],
+    [
+     "how do i make it hot ?",
+     "no , the water is cold ."
+    ],
+    [
+     "how do i make it hot ?",
+     "no , the bell is cold ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ]
+   ]
+  },
+  {
+   "seed": 1007,
+   "direction": "stove used at home, in talk",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "never": 0.0,
+   "elsewhere": 0.0,
+   "directly": 1.0,
+   "wrongly": 0.0,
+   "unrelated": 0.0,
+   "wiped": 0.0,
+   "chance": 0.10833333333333334,
+   "lessons": [
+    0,
+    2,
+    5,
+    10,
+    20,
+    40
+   ],
+   "curves": {
+    "never": [
+     0.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "elsewhere": [
+     0.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "examples": [
+    [
+     "how do i make it cold ?",
+     "no , the chili is hot ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "here is the ice ."
+    ],
+    [
+     "how do i make it hot ?",
+     "here is the banana ."
+    ],
+    [
+     "how do i make it hot ?",
+     "no , the lemon is cold ."
+    ],
+    [
+     "how do i make it hot ?",
+     "no , the bell is cold ."
+    ],
+    [
+     "how do i make it cold ?",
+     "no , the chili is hot ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ]
+   ]
+  },
+  {
+   "seed": 1008,
+   "direction": "stove used at home, in talk",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "never": 0.0,
+   "elsewhere": 0.0,
+   "directly": 1.0,
+   "wrongly": 0.0,
+   "unrelated": 0.0,
+   "wiped": 0.0,
+   "chance": 0.10833333333333334,
+   "lessons": [
+    0,
+    2,
+    5,
+    10,
+    20,
+    40
+   ],
+   "curves": {
+    "never": [
+     0.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "elsewhere": [
+     0.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "examples": [
+    [
+     "how do i make it hot ?",
+     "here is the coin ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "here is the bread ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ]
+   ]
+  },
+  {
+   "seed": 1001,
+   "direction": "heated at the workbench, at home",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "never": 0.53125,
+   "elsewhere": 0.53125,
+   "directly": 1.0,
+   "wrongly": 0.53125,
+   "unrelated": 0.53125,
+   "wiped": 0.53125,
+   "chance": 0.0,
+   "lessons": [
+    100,
+    200,
+    400,
+    800,
+    1600,
+    3000
+   ],
+   "curves": {
+    "never": [
+     0.28125,
+     0.53125,
+     0.65625,
+     0.625,
+     1.0,
+     1.0
+    ],
+    "elsewhere": [
+     0.28125,
+     0.53125,
+     0.65625,
+     0.625,
+     1.0,
+     1.0
+    ]
+   },
+   "examples": [
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ]
+   ]
+  },
+  {
+   "seed": 1002,
+   "direction": "heated at the workbench, at home",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "never": 0.53125,
+   "elsewhere": 0.53125,
+   "directly": 0.96875,
+   "wrongly": 0.53125,
+   "unrelated": 0.53125,
+   "wiped": 0.53125,
+   "chance": 0.0,
+   "lessons": [
+    100,
+    200,
+    400,
+    800,
+    1600,
+    3000
+   ],
+   "curves": {
+    "never": [
+     0.4375,
+     0.53125,
+     0.40625,
+     0.1875,
+     1.0,
+     0.96875
+    ],
+    "elsewhere": [
+     0.4375,
+     0.53125,
+     0.40625,
+     0.1875,
+     1.0,
+     0.96875
+    ]
+   },
+   "examples": [
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ]
+   ]
+  },
+  {
+   "seed": 1003,
+   "direction": "heated at the workbench, at home",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "never": 0.4375,
+   "elsewhere": 0.4375,
+   "directly": 1.0,
+   "wrongly": 0.4375,
+   "unrelated": 0.4375,
+   "wiped": 0.4375,
+   "chance": 0.0,
+   "lessons": [
+    100,
+    200,
+    400,
+    800,
+    1600,
+    3000
+   ],
+   "curves": {
+    "never": [
+     0.40625,
+     0.4375,
+     0.6875,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "elsewhere": [
+     0.40625,
+     0.4375,
+     0.6875,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "examples": [
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ]
+   ]
+  },
+  {
+   "seed": 1004,
+   "direction": "heated at the workbench, at home",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "never": 0.40625,
+   "elsewhere": 0.40625,
+   "directly": 1.0,
+   "wrongly": 0.40625,
+   "unrelated": 0.40625,
+   "wiped": 0.40625,
+   "chance": 0.0,
+   "lessons": [
+    100,
+    200,
+    400,
+    800,
+    1600,
+    3000
+   ],
+   "curves": {
+    "never": [
+     0.46875,
+     0.40625,
+     0.46875,
+     0.9375,
+     1.0,
+     1.0
+    ],
+    "elsewhere": [
+     0.46875,
+     0.40625,
+     0.46875,
+     0.9375,
+     1.0,
+     1.0
+    ]
+   },
+   "examples": [
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ]
+   ]
+  },
+  {
+   "seed": 1005,
+   "direction": "heated at the workbench, at home",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "never": 0.65625,
+   "elsewhere": 0.65625,
+   "directly": 1.0,
+   "wrongly": 0.65625,
+   "unrelated": 0.65625,
+   "wiped": 0.65625,
+   "chance": 0.0,
+   "lessons": [
+    100,
+    200,
+    400,
+    800,
+    1600,
+    3000
+   ],
+   "curves": {
+    "never": [
+     0.40625,
+     0.65625,
+     0.375,
+     0.65625,
+     1.0,
+     1.0
+    ],
+    "elsewhere": [
+     0.40625,
+     0.65625,
+     0.375,
+     0.65625,
+     1.0,
+     1.0
+    ]
+   },
+   "examples": [
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ]
+   ]
+  },
+  {
+   "seed": 1006,
+   "direction": "heated at the workbench, at home",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "never": 0.59375,
+   "elsewhere": 0.59375,
+   "directly": 1.0,
+   "wrongly": 0.59375,
+   "unrelated": 0.59375,
+   "wiped": 0.59375,
+   "chance": 0.0,
+   "lessons": [
+    100,
+    200,
+    400,
+    800,
+    1600,
+    3000
+   ],
+   "curves": {
+    "never": [
+     0.40625,
+     0.59375,
+     0.65625,
+     0.96875,
+     0.84375,
+     1.0
+    ],
+    "elsewhere": [
+     0.40625,
+     0.59375,
+     0.65625,
+     0.96875,
+     0.84375,
+     1.0
+    ]
+   },
+   "examples": [
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ]
+   ]
+  },
+  {
+   "seed": 1007,
+   "direction": "heated at the workbench, at home",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "never": 0.34375,
+   "elsewhere": 0.34375,
+   "directly": 1.0,
+   "wrongly": 0.34375,
+   "unrelated": 0.34375,
+   "wiped": 0.34375,
+   "chance": 0.0,
+   "lessons": [
+    100,
+    200,
+    400,
+    800,
+    1600,
+    3000
+   ],
+   "curves": {
+    "never": [
+     0.28125,
+     0.34375,
+     0.09375,
+     0.65625,
+     1.0,
+     1.0
+    ],
+    "elsewhere": [
+     0.28125,
+     0.34375,
+     0.09375,
+     0.65625,
+     1.0,
+     1.0
+    ]
+   },
+   "examples": [
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ]
+   ]
+  },
+  {
+   "seed": 1008,
+   "direction": "heated at the workbench, at home",
+   "source": {
+    "elsewhere": 1.0,
+    "both": 1.0
+   },
+   "never": 0.59375,
+   "elsewhere": 0.59375,
+   "directly": 1.0,
+   "wrongly": 0.59375,
+   "unrelated": 0.59375,
+   "wiped": 0.59375,
+   "chance": 0.0,
+   "lessons": [
+    100,
+    200,
+    400,
+    800,
+    1600,
+    3000
+   ],
+   "curves": {
+    "never": [
+     0.28125,
+     0.59375,
+     0.46875,
+     0.96875,
+     1.0,
+     1.0
+    ],
+    "elsewhere": [
+     0.28125,
+     0.59375,
+     0.46875,
+     0.96875,
+     1.0,
+     1.0
+    ]
+   },
+   "examples": [
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it hot ?",
+     "heat it ."
+    ],
+    [
+     "how do i make it cold ?",
+     "cool it ."
+    ]
+   ]
+  }
+ ]
+}

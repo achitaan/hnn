@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Dict, NamedTuple, Sequence
+from typing import Dict, NamedTuple, Optional, Sequence
 
 import numpy as np
 from scipy import stats
@@ -34,14 +34,28 @@ def paired(after: Sequence[float], before: Sequence[float], sure: float = 0.95) 
 
 
 def carried_over(never: Sequence[float], elsewhere: Sequence[float], directly: Sequence[float],
-                 wrongly: Sequence[float], wiped: Sequence[float]) -> Dict[str, object]:
+                 wrongly: Sequence[float], wiped: Sequence[float], unrelated: Optional[Sequence[float]] = None,
+                 chance: Optional[Sequence[float]] = None) -> Dict[str, object]:
     """
     Does what was taught in one skill help another? Scores of the other skill, per brain: `never` taught,
-    taught `elsewhere`, taught `directly` there, and two controls: taught elsewhere but `wrongly`,
-    and taught elsewhere with the shared store `wiped` afterwards. All in shares of 1; no ratio is
-    formed, since it would explode when there is little to gain.
+    taught `elsewhere`, taught `directly` there, and the controls: taught elsewhere but `wrongly`,
+    taught elsewhere with the shared store `wiped` afterwards, and, if measured, an equally long lesson
+    about something `unrelated`, and what blind guessing scores (`chance`; a brain that says it does not
+    know scores 0, so beating `never` is not enough). All in shares of 1; no ratio is formed, since it
+    would explode when there is little to gain.
     """
-    gain, true, kept = paired(elsewhere, never), paired(elsewhere, wrongly), paired(elsewhere, wiped)
+    against = {"gain": never, "against_wrong": wrongly, "against_wiped": wiped, "against_unrelated": unrelated, "against_chance": chance}
+    found = {name: paired(elsewhere, scores) for name, scores in against.items() if scores is not None}
     room = float(np.mean(directly) - np.mean(never))
-    return {"gain": gain, "room": room, "against_wrong": true, "against_wiped": kept, "can_be_judged": room >= GAP,
-            "carries_over": room >= GAP and gain.better and true.better and kept.better}
+    return {**found, "room": room, "can_be_judged": room >= GAP,
+            "carries_over": room >= GAP and all(d.better for d in found.values())}
+
+
+def lessons_needed(lessons: Sequence[float], scores: Sequence[float], level: float) -> float:
+    """After how many lessons the score first reaches `level`, reading between the points measured; at most the last."""
+    for i, (n, score) in enumerate(zip(lessons, scores)):
+        if score >= level:
+            if i == 0:
+                return float(n)
+            return float(np.interp(level, [scores[i - 1], score], [lessons[i - 1], n]))
+    return float(lessons[-1])
