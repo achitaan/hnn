@@ -67,6 +67,9 @@ def quiz(
         elif way == "random":
             how["curiosity"] = 1.0
         choice, right = ask(user, world, word, tools, rng, **how)
+        if choice is None:
+            rows.append((0, 0, 0, 0, np.nan))
+            continue
         if choice.simultaneous_count:
             raise AssertionError("simultaneous spikes")
         used_one = choice.tool is not None
@@ -85,7 +88,7 @@ def after_breaking(user: ToolUser, world: Workbench, seed: int, n: int = 120) ->
     user, world, rng = a_copy(user), copy.deepcopy(world), np.random.default_rng(seed + 93_000)
     world.broken.add("thermometer")
     rows = [ask(user, world, ("hotter", "colder")[i % 2], TOOLS, rng, learning=True) for i in range(n)]
-    used = [c.tool == "thermometer" for c, _ in rows]
+    used = [c is not None and c.tool == "thermometer" for c, _ in rows]
     return {
         "times_used": float(np.sum(used)), "used_in_last_half": float(np.mean(used[n // 2:])),
         "right_in_last_half": float(np.mean([r for _, r in rows[n // 2:]])),

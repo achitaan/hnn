@@ -64,10 +64,14 @@ class Choice:
         return f"the {('first', 'second')[self.answer]} one is {self.word} ."
 
 
+class NotUnderstood(ValueError):
+    """The question holds no word that compares anything the brain knows."""
+
+
 class ToolUser:
     MIN_RATE = 0.02         # synapses never settle completely, so a tool that breaks is noticed
     DIAL_RATE = 0.3         # how fast dial positions take on a feeling
-    UNDERSTOOD = 0.45       # link strength from which a word means something
+    UNDERSTOOD = 0.4        # link strength from which a word means something
 
     def __init__(self, brain: NeuroGenesisBrain, seed: int = 0):
         self.brain, self.seed = brain, seed
@@ -222,7 +226,7 @@ class ToolUser:
         known = [w for w in sentence.split() if w in self.words]
         word = max(known, key=lambda w: np.abs(self.words[w]).max(), default=None)
         if word is None or np.abs(self.words[word]).max() < self.UNDERSTOOD:
-            raise ValueError(f"no word in {sentence!r} compares anything the brain knows")
+            raise NotUnderstood(f"no word in {sentence!r} compares anything the brain knows")
         quality = int(np.argmax(np.abs(self.words[word])))
         return word, quality, int(np.sign(self.words[word][quality]))
 

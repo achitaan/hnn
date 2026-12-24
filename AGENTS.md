@@ -32,6 +32,8 @@ Every change **must** preserve these invariants:
   - `encoders.py` — `VisualRetinaEncoder` (96-receptor), asynchronous spike encoders, external spike builders.
 - `neurogenesis/brain/` — `connectome.py` (`NeuroGenesisBrain`, sensory modalities, developmental stages, sleep consolidation, `teach_concept`).
 - `neurogenesis/brain/exploration.py` — `Explorer`: notices unfamiliar objects by comparing two takes of a thing with remembered episodes, chooses what to sense next, and learns from that one experience.
+- `neurogenesis/brain/tool_use.py` — `ToolUser`: finds out by playing what each tool's dial tells, learns comparing words ("hotter"), and learns from being right or wrong when fetching a tool is worth it.
+- `neurogenesis/world/workbench.py`, `neurogenesis/training/tool_practice.py`, `neurogenesis/transformer/tool_benchmark.py` — Things to compare and tools to measure them with, growing up with them, and the benchmark. Same seeds as `fair_benchmark`.
 - `neurogenesis/brain/gaze.py` — Finds the object in a large picture or film (patches of like colour, movement) and cuts out what the centre of gaze sees. Used by `NeuroGenesisBrain.look` when `seeks_objects=True`.
 - `neurogenesis/benchmarks/sight_benchmark.py` — Naming from hard pictures (`SceneWorld`): moved, resized, turned, half covered, busy background. Same seeds as `fair_benchmark`.
 - `neurogenesis/transformer/whole_brain_benchmark.py` — One brain with every improvement, tested on every skill, in plain pictures and busy rooms. Same seeds as `fair_benchmark`.
@@ -91,6 +93,7 @@ python3 -m neurogenesis.transformer.noisy_senses_benchmark
 python3 -m neurogenesis.benchmarks.exploration_benchmark --world big   # or original
 python3 -m neurogenesis.transformer.asking_benchmark
 python3 -m neurogenesis.benchmarks.sight_benchmark           # about 15 min on 4 cores
+python3 -m neurogenesis.transformer.tool_benchmark           # about 1 min; --speech raises whole brains too
 python3 -m neurogenesis.transformer.whole_brain_benchmark    # one brain, every skill; about 25 min on 4 cores
 ```
 
@@ -142,6 +145,9 @@ As of Wave 2 (`main` commit `591e962`):
 - **One way of looking**: close-ups (24x24) are now cut out, centred and turned upright like everything else (`gaze.on_bare_ground`), and speech looks at each thing once (`_look_at`). Without this, a brain raised in busy rooms named `54%` of close-ups (one dev seed). Raised on `BigWorld`'s centred pictures (`results/sight_final_one_look.json`, before: `sight_final_learned.json`): grainy ones `26.7%` to `94.6%`, clear ones `98.0%` to `95.4%`, new objects `95.4%` to `91.7%`; which way up a thing stands no longer helps to tell it apart.
 - **One way of recognising**: `Explorer.closest` weighs a word's average picture (`PICTURE_SHARE`) against single memories, for speech, asking and curiosity alike. Curiosity has its own, lower threshold (`CURIOUS_ABOVE`): lower still meets every new object but spreads practice too thin for the word neurons.
 - **What limits hard pictures**: splitting a picture into patches, pairing them, and the list of cues are fixed rules (`gaze.py`), computed on the picture rather than by spiking neurons, and assume objects of one or two flat colours.
+- **Using tools (8 final seeds, `results/tools_final.json`)**: asked which of two things is hotter, heavier, louder, more, ..., with a thermometer, scales, a sound meter, a counter and a meaningless toy within reach, the brain answers `97.5%` right where a tool can help, against `89.0%` by its senses alone. It fetches a tool for `37%` of those questions, for `1%` when its senses are clear, and always the fitting one. Fetching costs 0.1 of a right answer; over all questions it earns `91.2`, a hand-written rule that always takes the fitting tool `88.8`, senses alone `88.3`. Words ("warmer") and a tool (for hardness) that it never practised choosing with work after 25 hearings and 40 plays: `87.8%` to `95.8%` and `89.4%` to `96.1%`. A broken thermometer is used 11 times on average before it is mostly left alone.
+- **Speaking about a reading**: `ToolUser.with_reading` puts what a dial shows into the senses; the cortex does not doubt such a quality because the hand is noisy (`measured` in `raw_stimuli`). With very noisy senses, mentions of an odd temperature rise from `69.3%` to `99.7%`, with no false ones. Here the benchmark says when to use a tool; the brain picks which.
+- **What is still by hand in tool use**: linking dials, qualities and words (`_link`, `hear`), and the comparison itself, are local rules computed directly; only the weighing of options is spiking. The brain is not told what a tool is for, but knows the tools apart by name. `ToolUser` is separate from the checkpoints (`save`, `load`) and is not reached through `think_turn`.
 - **High-priority next targets** (see `HANDOFF.md` for full details):
   1. **Sensory recovery & metaplasticity**: Raise `touch_taste_naming_top1` back to `>=97%` (from `92.5%`), `word_to_vision_cos >= 0.90`, and add synaptic-tagging consolidation in `NeuroGenesisBrain.teach_concept` so old-24 retention on `stress_benchmark` reaches `>=92%`.
   2. **Exact-match & multi-seed stability**: Push `exact_match_acc` toward `>=85%` and verify 5-seed stability (`[42, 7, 101, 202, 999]`).

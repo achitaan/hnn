@@ -7,7 +7,7 @@ from typing import Any, Callable, Dict, Iterable, List, Mapping, Sequence, Tuple
 import numpy as np
 
 from neurogenesis.brain.connectome import NeuroGenesisBrain
-from neurogenesis.brain.tool_use import ToolUser
+from neurogenesis.brain.tool_use import NotUnderstood, ToolUser
 from neurogenesis.world.sensory_world import CORE_CONCEPTS
 from neurogenesis.world.workbench import TOOLS, WORDS, Thing, Workbench
 
@@ -51,11 +51,17 @@ def ask(
     user: ToolUser, world: Workbench, word: str, tools: Iterable[str], rng: np.random.Generator,
     learning: bool = False, **how: Any,
 ) -> Tuple[Any, bool]:
-    """One question about two new things. Returns the choice and whether the answer was right."""
+    """One question about two new things. Returns the choice and whether the answer was right.
+
+    A question that is not understood gets no answer: the choice is None, and that is not right.
+    """
     pair = world.pair(rng, word)
     noise = float(rng.choice(NOISES))
     senses = [two_takes(world, thing, rng, noise) for thing in pair]
-    choice = user.answer(f"which one is {word} ?", *senses, bench_with(world, tools, pair, rng), **how)
+    try:
+        choice = user.answer(f"which one is {word} ?", *senses, bench_with(world, tools, pair, rng), **how)
+    except NotUnderstood:
+        return None, False
     right = choice.answer == world.right_answer(word, *pair)
     if learning:
         user.learn(choice, float(right) - EFFORT * (choice.tool is not None))
