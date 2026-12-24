@@ -507,6 +507,8 @@ class Conversation:
         self.listener.sleep(lr=self.NIGHT_LR)
 
     # -- One utterance -------------------------------------------------------
+    _STANDING = ("scene", "changed", "lacks", "where", "last", "question", "puzzle", "happened")     # what a correction takes back
+
     def say(self, text: str) -> Reply:
         """
         Answer. If the person says the last sentence again "in other words", it learns from the
@@ -520,7 +522,10 @@ class Conversation:
             if any(w not in _STOPS for w in words):
                 self.__dict__.update(copy.deepcopy(stood))
                 self.listener.compare(self.listener.plain(unclear), self.listener.plain(words))
-        self._before = (words, {k: copy.deepcopy(self.__dict__[k]) for k in ("scene", "changed", "lacks", "where", "last", "question", "puzzle", "happened")})
+        self._before = (words, {k: copy.deepcopy(self.__dict__[k]) for k in self._STANDING})
+        return self._reply(words)
+
+    def _reply(self, words: Sequence[str]) -> Reply:
         sentences: List[List[str]] = [[]]
         for word in words:
             sentences[-1].append(word)
@@ -671,6 +676,11 @@ class Conversation:
         return any(p == THING and w in self._nouns or p == PICKS and self.listener.meaning(w) not in (None, NOT) for w, p in zip(words, parts))
 
     # -- Things coming, going and changing -------------------------------------
+    @staticmethod
+    def name(thing: str) -> str:
+        """The word for a thing in `scene`; there they are the same."""
+        return thing
+
     @property
     def _nouns(self) -> Dict[str, int]:
         return self.model.sensory_brain.noun_word_to_slot
@@ -911,6 +921,7 @@ class Conversation:
     def _describe(self, thing: str, act: Optional[str], qualities: Sequence[str]) -> str:
         """In its own words, what a thing is like."""
         assert self.speaker is not None
+        thing = self.name(thing)
         if act == "safety_check":
             return self.speaker.say(Message((Thing(thing),), (Fact(BE, 0, tuple(qualities)),), "no" if "hazard" in qualities else "yes"))
         way = SENSE_VERBS.get(str(act))
@@ -926,7 +937,7 @@ class Conversation:
             }.get(reply)
             if message is not None:      # it has no sentences of its own yet for how many there are and on which side
                 how, fact, first = message
-                return self.speaker.say(Message((Thing(thing, 1, how),), (fact,), first))
+                return self.speaker.say(Message((Thing(self.name(thing), 1, how),), (fact,), first))
         q = _ATTR_TO_IDX[quality] if quality else 0
         words, _, (_, _, ties), _ = self.model._speak(PLAN[reply], self._nouns[thing], q, q)
         self._ties += ties
