@@ -1,6 +1,6 @@
 {
   "seed": 42,
-  "elapsed_s": 77.18,
+  "elapsed_s": 59.1,
   "architecture": {
     "total_neurons": 3413,
     "sensory_foundation_neurons": 1028,
@@ -23,7 +23,7 @@
       "hallucination_rate": 0.0,
       "strictly_sequential": true,
       "total_simultaneous_spikes": 0,
-      "mean_spikes_per_episode": 880.1,
+      "mean_spikes_per_episode": 880.3,
       "mean_ops_per_episode": 61189,
       "mean_active_neuron_fraction": 0.1134,
       "total_neurons": 3413,
@@ -89,7 +89,7 @@
             "sweet",
             "crunchy"
           ],
-          "spikes": 883,
+          "spikes": 886,
           "simultaneous_count": 0,
           "grounded_ok": true
         },
@@ -137,7 +137,7 @@
             "sweet",
             "crunchy"
           ],
-          "spikes": 883,
+          "spikes": 886,
           "simultaneous_count": 0,
           "grounded_ok": true
         },
@@ -185,7 +185,7 @@
             "dry",
             "hard"
           ],
-          "spikes": 878,
+          "spikes": 876,
           "simultaneous_count": 0,
           "grounded_ok": true
         },
@@ -233,7 +233,7 @@
             "crunchy",
             "loud"
           ],
-          "spikes": 852,
+          "spikes": 859,
           "simultaneous_count": 0,
           "grounded_ok": true
         },
@@ -281,7 +281,7 @@
             "sweet",
             "wet"
           ],
-          "spikes": 879,
+          "spikes": 875,
           "simultaneous_count": 0,
           "grounded_ok": true
         },
@@ -377,7 +377,7 @@
             "quiet",
             "soft"
           ],
-          "spikes": 875,
+          "spikes": 877,
           "simultaneous_count": 0,
           "grounded_ok": true
         },
@@ -425,7 +425,7 @@
             "red",
             "round"
           ],
-          "spikes": 890,
+          "spikes": 894,
           "simultaneous_count": 0,
           "grounded_ok": true
         }
@@ -1059,9 +1059,9 @@
       "crunchy"
     ],
     "generated": "it is the apple, it tastes sweet and crunchy.",
-    "total_spikes": 883,
+    "total_spikes": 886,
     "simultaneous_count": 0,
-    "active_neuron_fraction": 0.1122
+    "active_neuron_fraction": 0.1131
   },
   "continual_learning": {
     "novel_concepts": [
@@ -1070,10 +1070,10 @@
       "glass"
     ],
     "neurogenesis_gpt": {
-      "old_unseen_pair_entity_acc": 1.0,
-      "old_unseen_pair_grounded_acc": 1.0,
-      "novel_reasoning_entity_acc": 0.9583,
-      "novel_reasoning_grounded_acc": 0.9167,
+      "old_unseen_pair_entity_acc": 0.9875,
+      "old_unseen_pair_grounded_acc": 0.9875,
+      "novel_reasoning_entity_acc": 1.0,
+      "novel_reasoning_grounded_acc": 0.9583,
       "novel_samples": [
         {
           "episode_id": "nov_0001",
@@ -1224,11 +1224,11 @@
           "category": "novel_continual",
           "prompt": "i see a soup next to a coffee . i taste the salty one .",
           "expected": "it is the soup, it tastes savory and salty.",
-          "generated": "it is the coffee, it tastes bitter and wet.",
-          "attended_entity": "coffee",
+          "generated": "it is the soup, it tastes savory and salty.",
+          "attended_entity": "soup",
           "slot_attention": [
-            0.0,
-            1.0
+            1.0,
+            0.0
           ],
           "head_attention": {
             "visual": [
@@ -1240,7 +1240,7 @@
               0.0
             ],
             "taste": [
-              0.0,
+              1.0,
               0.0
             ],
             "acoustic": [
@@ -1260,12 +1260,12 @@
             ]
           },
           "thought_attributes": [
-            "bitter",
-            "wet"
+            "savory",
+            "salty"
           ],
-          "spikes": 754,
+          "spikes": 806,
           "simultaneous_count": 0,
-          "grounded_ok": false
+          "grounded_ok": true
         }
       ],
       "exposures_per_concept": 6,

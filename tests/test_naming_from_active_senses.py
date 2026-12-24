@@ -48,7 +48,8 @@ def test_hearing_a_word_is_not_affected_by_naming_gains():
 def test_memories_of_an_object_are_replaced_oldest_first():
     brain = NeuroGenesisBrain(seed=3)
     world = EmbodiedWorld(seed=3)
-    for stage in (2, 2, 2, 5, 5, 5):
+    kept = brain.memories_per_word
+    for stage in [2] * kept + [5] * kept:
         brain.experience(world.sample("apple"), stage_id=stage, plastic_tracts={})
-    assert Counter(m["concept"] for m in brain.episodic_buffer) == {"apple": 3}
+    assert Counter(m["concept"] for m in brain.episodic_buffer) == {"apple": kept}
     assert all(m["words"] is not None and m["taste"] is not None for m in brain.episodic_buffer)
