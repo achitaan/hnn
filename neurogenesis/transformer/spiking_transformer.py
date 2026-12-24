@@ -154,6 +154,10 @@ _OPPONENT_PAIRS: Tuple[Tuple[int, int], ...] = (
 
 _ATTR_TO_IDX: Dict[str, int] = {w: i for i, w in enumerate(ATTRIBUTE_WORDS)}
 _ATTR_SET = frozenset(ATTRIBUTE_WORDS)
+_DESCRIBING_WORDS: Dict[str, str] = {
+    "tastes": "taste_bite", "feels": "touch_feel", "looks": "look_see", "sounds": "listen_hear",
+    "safe": "safety_check", "warning": "safety_check",
+}
 _OPP_MAP: Dict[int, int] = {}
 for _a_i, _b_i in _OPPONENT_PAIRS:
     _OPP_MAP[_a_i] = _b_i
@@ -1649,7 +1653,7 @@ class SpikingCorticalTransformer:
         )
         net.apply_calcium_covariance_ltd({"Q_ACTION->ACTION_MOD_GATE": lr * 0.014})
 
-        told = self._remember_told_words(episode, act_idx, lr)
+        told = self._remember_told_words(episode.target_noun, act_idx, episode.expected_attrs, lr)
 
         # ---- B. Local Causal STDP on Autoregressive LM_OUT Tracts (Token-by-Token!) ----
         target_toks = tokenize_text(episode.target_response) + ["<EOS>"]
@@ -1774,20 +1778,38 @@ class SpikingCorticalTransformer:
             "parsed_entities": parsed.scene_entities,
         }
 
-    def _remember_told_words(self, episode: ReasoningEpisode, act_idx: int, lr: float) -> SimulationResult:
+    def hear_description(self, word: str, sentence: str, lr: float = 0.18) -> Dict[str, Any]:
+        """
+        Hear one sentence about a known object, such as "it feels cold and hard", and remember
+        it for the matching action. One hearing is enough; a later sentence replaces it.
+        """
+        key = word.strip().lower()
+        if key not in self.sensory_brain.noun_word_to_slot:
+            raise ValueError(f"{key!r} has not been met yet; teach it first")
+        tokens = tokenize_text(sentence)
+        action = next((_DESCRIBING_WORDS[t] for t in tokens if t in _DESCRIBING_WORDS), None)
+        attrs = list(dict.fromkeys(t for t in tokens if t in _ATTR_SET))[:2]
+        if action is None or not attrs:
+            raise ValueError(f"no describing verb or no known describing word in {sentence!r}")
+        sim = self._remember_told_words(key, ACTION_MODES.index(action), attrs, lr)
+        return {"action_mode": action, "attributes": attrs, "simultaneous_count": sim.simultaneous_count}
+
+    def _remember_told_words(
+        self, noun: str, act_idx: int, words: Sequence[str], lr: float
+    ) -> SimulationResult:
         """
         Fast Hebbian memory of the words heard for this object and action. The heard words fire
         just after the object/action cell, so causal STDP binds them; synapses from that cell to
         words that were not heard are depressed, so a later, different description replaces the old one.
         """
         net = self.cortex
-        noun_slot = self.sensory_brain.noun_word_to_slot.get(episode.target_noun)
+        noun_slot = self.sensory_brain.noun_word_to_slot.get(noun)
         ext_n = [net.populations["Q_ACTION"].start_idx + act_idx]
         ext_t = [2.0]
         if noun_slot is not None:
             ext_n.append(net.populations["RESIDUAL_NOUN"].start_idx + noun_slot)
             ext_t.append(2.05)
-            for role, word in enumerate(episode.expected_attrs[:2], start=1):
+            for role, word in enumerate(words[:2], start=1):
                 ext_n.append(net.populations[f"TOLD_ATTR{role}"].start_idx + _ATTR_TO_IDX[word])
                 ext_t.append(5.0 + 0.1 * role)
                 ext_n.append(net.populations[f"ORDER_ATTR{role}"].start_idx + _ATTR_TO_IDX[word])
@@ -1942,10 +1964,13 @@ class SpikingCorticalTransformer:
         n_exposures: int = 6,
         run_sleep: bool = False,
         several_views: bool = False,
+        descriptions: Sequence[str] = (),
     ) -> Dict[str, Any]:
         """
-        Teach a new word. With `several_views`, a known object of the world is shown from
+        Meet a new object. With `several_views`, a known object of the world is shown from
         `n_exposures` different angles instead of the same perfect look every time.
+        `descriptions` are sentences said about it meanwhile, such as "it feels cold and hard";
+        whatever is left unsaid is described from the senses.
         """
         key = word.strip().lower()
         views = None
@@ -1999,6 +2024,9 @@ class SpikingCorticalTransformer:
                 self.cortex.syn_post[global_syn] = target_post
                 self.cortex.syn_weight[global_syn] = min(ent_grp.w_max, max(1.55, mean_w))
                 self._rebuild_cortex_csr()
+
+        for sentence in descriptions:
+            self.hear_description(key, sentence)
 
         self.stage = max(self.stage, 8)
         return {

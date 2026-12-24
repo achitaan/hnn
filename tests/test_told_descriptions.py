@@ -70,3 +70,21 @@ def test_checkpoint_keeps_the_memory(model, tmp_path):
     model.save_checkpoint(tmp_path / "m.npz")
     again = SpikingCorticalTransformer.load_checkpoint(tmp_path / "m.npz")
     assert again.think_and_generate(FEEL).description_recalled
+
+
+def test_hears_a_new_object_described_while_meeting_it(model):
+    model.teach_concept_online("glass", descriptions=["it feels cold and smooth ."])
+    felt = model.think_and_generate("i see a glass . i touch it .")
+    assert felt.description_recalled and felt.thought_attributes == ["cold", "smooth"]
+    # what was not said still comes from the senses
+    assert not model.think_and_generate("i see a glass . i look at it .").description_recalled
+    # hearing it once more, differently, replaces what was remembered
+    model.hear_description("glass", "it feels hard and dry")
+    assert model.think_and_generate("i see a glass . i touch it .").thought_attributes == ["hard", "dry"]
+
+
+def test_refuses_what_it_cannot_understand(model):
+    with pytest.raises(ValueError, match="not been met"):
+        model.hear_description("zeppelin", "it feels cold")
+    with pytest.raises(ValueError, match="describing"):
+        model.hear_description("apple", "it is on the table")
