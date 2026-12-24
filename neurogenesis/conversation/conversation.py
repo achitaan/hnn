@@ -13,6 +13,7 @@ count, it judges the things in view one after the other; the tally itself is kep
 
 from __future__ import annotations
 
+import copy
 import json
 from dataclasses import dataclass, replace
 from pathlib import Path
@@ -422,6 +423,17 @@ class Conversation:
         self.model, self.listener, self.events, self.words, self.speaker = model, listener, events, words, speaker
         self.worked_out: Dict[str, str] = {}     # what it took such words to mean, until told otherwise
         self.start_over()
+
+    def __deepcopy__(self, memo: Dict[int, Any]) -> "Conversation":
+        """A brain that can go its own way from here. What talking does not change is shared, since some of it is large."""
+        ear = self.listener
+        memo.update({id(x): x for x in (ear.word_kinds, ear.forms, self.words, self.events and self.events.wants, self.events and self.events.plays,
+                                        self.events and self.events.voice) if x is not None})
+        new = object.__new__(type(self))
+        memo[id(self)] = new
+        for name, value in vars(self).items():
+            setattr(new, name, copy.deepcopy(value, memo))
+        return new
 
     def start_over(self) -> None:
         self.scene: List[str] = []                       # things in view, in the order they came up

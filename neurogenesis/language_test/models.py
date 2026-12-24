@@ -131,3 +131,19 @@ class TalkerProbe(Talker):
             short = ear._in_short(shape, ear._parts(shape, sorts, "?"))
             out.append(float(ear.wants.sort([ear._sentence_cues(shape, short)], [ear._may_want(sorts, True)])[0][1]))
         return out
+
+
+class Joined(Talker):
+    """
+    The talking brain with every language skill (`learn_to_converse` with `word_kinds`, `words` and
+    `own_sentences`). It judges sentences by how much its words are at home where they stand.
+    """
+    name = "joined"
+
+    def judge(self, sentences: Sequence[str]) -> Optional[List[float]]:
+        from neurogenesis.language.childes import split_word
+
+        kinds = self.conversation.listener.word_kinds
+        if kinds is None:
+            return None
+        return kinds.at_home([[x for y in words_of(s) if y not in ".,?;!" for x in split_word(y)] for s in sentences])
