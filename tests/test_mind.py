@@ -254,3 +254,9 @@ def test_learns_from_the_day_while_it_sleeps(mind):
     lived = mind.actor.consequences.lived
     mind.sleep()
     assert mind._learned_from == len(mind.diary) and mind.actor.consequences.lived > lived
+
+
+def test_still_hears_where_things_are_put(mind):
+    mind.say("i see a bell and a pillow .")
+    assert mind.say("the bell is on the left of the pillow .").text == "the bell is on the left . the pillow is on the right ."
+    assert "pillow" in mind.say("what is on the right ?").text

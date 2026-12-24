@@ -703,10 +703,10 @@ class Mind(Conversation):
         return None if best is None else best.names
 
     def _plan(self, steps: Sequence[str]) -> str:
-        return " , then ".join(self._put(self.model.consequences.step(e)) for e in steps) + " ."
+        return " , then ".join(self._in_words(self.model.consequences.step(e)) for e in steps) + " ."
 
     @staticmethod
-    def _put(step: Step) -> str:
+    def _in_words(step: Step) -> str:
         """One step in words. Rooms and furniture have no names, only the numbers by which it knows them."""
         place = dict(step.needs).get("place")
         act = f"{step.action} it{'' if step.using is None else f' with {step.using}'}"
