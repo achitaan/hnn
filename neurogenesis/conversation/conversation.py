@@ -616,7 +616,7 @@ class Conversation:
         if newcomer is not None and qualities and words[-1] != "?" and not {THING, NEW} & {*sorts}:
             self.puzzle = None
             return self._note(newcomer, qualities), TELL     # "there is a dax . it is cold and hard ."
-        if kind == REALLY:
+        if kind == REALLY and not (self.events is not None and self.events.reminds(words, self.happened)):     # "so what was eaten ?"
             return self._is_it_so(claim), kind
 
         if kind == DEFINE or (self.puzzle is not None and self._explains(words, sorts)):
