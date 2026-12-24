@@ -134,15 +134,32 @@ class Reader:
         for stem in [w for w in kinds.kind_of if len(w) > 1 and counts[w] >= 2 and w not in LITTLE and w not in PERSON]:
             for form, ending in ENDINGS.items():
                 w = spell(stem, ending)
-                if w != stem and w in kinds.kind_of and w not in self.parts and w not in LITTLE and w not in JOIN:
+                if w != stem and w in kinds.kind_of and w not in self.parts and w not in LITTLE and w not in JOIN and len(stem) > 2 and self._alike(w, stem):
                     self.parts[w] = (stem, form)
         stems = Counter()
         for w, n in counts.items():
             if w not in LITTLE and w not in PERSON and w not in JOIN:
                 stems[self.parts.get(w, (w,))[0]] += n
         self.own = {w for w, _ in stems.most_common(own)}
+        self._looked: Set[str] = set()
+        self.counts = counts
+
+    def _alike(self, word: str, stem: str) -> bool:
+        """A word with an ending is a thing if its stem is, where both are known well ("news" is not "new" + "s")."""
+        if word not in self.kinds.kind_of or stem not in self.kinds.kind_of:
+            return True
+        return (self.kinds.kind_of[word] in self.things) == (self.kinds.kind_of[stem] in self.things)
 
     def kind(self, word: str) -> Optional[int]:
+        if word not in self.parts and word not in self._looked and word not in LITTLE and word not in JOIN and word not in PERSON:
+            self._looked.add(word)
+            for form, ending in ENDINGS.items():      # a word heard rarely may be a known one with an ending
+                for cut in (1, 2, 3):
+                    stem = word[:-cut]
+                    for s in (stem, stem + "e", stem[:-1] + "y" if stem.endswith("i") else stem):
+                        if len(s) > 2 and s != word and self.counts[s] >= 2 and spell(s, ending) == word and self.kinds.kind(s) is not None and self._alike(word, s):
+                            self.parts[word] = (s, form)
+                            return self.kinds.kind_of[s]
         k = self.kinds.kind(word)
         if k is None and word not in self.parts:
             for form, ending in ENDINGS.items():
@@ -188,8 +205,10 @@ class Reader:
                 continue
             k = self.kind(w)
             stem, form = self.parts.get(w, (w, None))
+            k = self.kind(stem) if stem != w else k
             thing = k in self.things
-            form = None if form == "many" and not thing else form
+            agrees = form == "many" and not thing
+            form = None if agrees else form
             before |= {part} if form == "before" else set()
             if thing:
                 role = "other" if said_who or acted else "who"
@@ -203,8 +222,8 @@ class Reader:
             items.append(Item(self.symbol(stem), stem, form, how if thing else None, role, thing, part))
             how = None if thing else how
             steps.append((items[-1].symbol, len(items) - 1))
-            if form:
-                steps.append(("+" + ENDINGS[form], None))
+            if form or agrees:
+                steps.append(("+" + ENDINGS[form or "many"], None))
         return Meaning(tuple(items), frozenset(no), frozenset(before), frozenset(whole), asks, part + 1), steps
 
 
@@ -213,20 +232,27 @@ def may_follow(m: Meaning, done: Sequence[Tuple[str, Optional[int]]], kinds: Set
     it = m.items
     if done and done[-1][1] is not None and it[done[-1][1]].form:
         return frozenset({"+" + ENDINGS[it[done[-1][1]].form]})
+    # Whether a word for something done takes "-s" is not part of the meaning: it agrees, and that is learned
+    agrees = {"+s"} if done and done[-1][1] is not None and it[done[-1][1]].thing is False else set()
     said = {i for _, i in done if i is not None}
     nots = sum(s in NOT for s, _ in done)
     so_far = [x for x, _ in done]
     # Little words go with what is said: none twice in a row, nor the same two again ("a be a be")
     out = {w for w in LITTLE if (w not in NOT or nots < len(m.no)) and so_far[-1:] != [w] and not (len(so_far) >= 3 and so_far[-3] == so_far[-1] and so_far[-2] == w) and so_far.count(w) < 3}
     unsaid = False
-    for i in range(len(it)):
-        ways = (set(FORMS[it[i].symbol]) if it[i].thing is None else {it[i].symbol}) & kinds
-        if i not in said and ways:      # what it has no word for it cannot say
-            out |= ways
+    def ways(i: int) -> Set[str]:
+        return (set(FORMS[it[i].symbol]) if it[i].thing is None else {it[i].symbol}) & kinds
+    # One part of the sentence after another: so each quality is said with what it belongs to
+    now = min((it[i].part for i in range(len(it)) if i not in said and ways(i)), default=None)
+    # A part starts with the word that joins it on ("but", "when"), as the parts were heard
+    joining = [i for i in range(len(it)) if i not in said and it[i].part == now and it[i].role == "join" and ways(i)]
+    for i in joining[:1] or range(len(it)):
+        if i not in said and it[i].part == now:      # what it has no word for it cannot say
+            out |= ways(i)
             unsaid = True
     if not unsaid and done and nots >= len(m.no):
         out.add(END)
-    return frozenset(out & kinds)
+    return frozenset((out | agrees) & kinds)
 
 
 # -- Saying it --------------------------------------------------------------------------
@@ -269,6 +295,9 @@ class RealSpeaker:
         cues += [("0 f", f) for f in features] + [("1 f", one, f) for f in features]
         cues += [("0 u", u) for u in unsaid] + [("1 u", one, u) for u in unsaid]
         cues += [("U", tuple(unsaid)), ("1 U", one, tuple(unsaid))]
+        # "a" or "an" goes by the sound of the word that comes after it
+        sounds = tuple(sorted({it[i].word[0] in "aeiou" for i in left if it[i].thing is not None and (it[i].how == "new" or it[i].role == "on")}))
+        cues.append(("sound", one, sounds))
         cues += [("ago", one, s) for s in sorted({s for s, _ in done[:-1]})]
         if last is not None:
             cues.append(("last", one, it[last].symbol, it[last].form))
@@ -294,7 +323,8 @@ class RealSpeaker:
     @staticmethod
     def _which(m: Meaning, done: Sequence[Tuple[str, Optional[int]]], step: str) -> Optional[int]:
         said = {i for _, i in done if i is not None}
-        return next((i for i, x in enumerate(m.items) if i not in said and (x.symbol == step or (x.thing is None and step in FORMS[x.symbol]))), None)
+        fits = [i for i, x in enumerate(m.items) if i not in said and (x.symbol == step or (x.thing is None and step in FORMS[x.symbol]))]
+        return min(fits, key=lambda i: m.items[i].part) if fits else None      # the part being said now
 
     def _shuffled(self, m: Meaning, steps: List[Tuple[str, Optional[int]]]) -> Tuple[Meaning, List[Tuple[str, Optional[int]]]]:
         """What is meant comes in no order."""

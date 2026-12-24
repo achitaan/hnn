@@ -217,6 +217,8 @@ class Speaker:
                 break
             # Nor is it done while something in mind is unsaid ("it" will do for what was talked about just now)
             may = [can[i] - {END} if must[i] - set(steps[i]) else can[i] for i in open_]
+            # Nor does it say the same two steps twice over ("look at look at")
+            may = [m - {steps[i][-2]} if len(steps[i]) >= 3 and steps[i][-3] == steps[i][-1] else m for m, i in zip(may, open_)]
             chosen = self.next.sort([self._cues(meant[i], steps[i]) for i in open_], may)
             # When nothing comes to mind, it tries harder, at something it has not said yet
             stuck = [j for j, (step, _) in enumerate(chosen) if step is None]
