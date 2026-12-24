@@ -69,65 +69,78 @@ the options. A model without `judge` gets 50% on sentence pairs, and the result 
 
 ## Results
 
-Final items, taken once. The brains are the mean of the 8 final seeds; chance is 8 runs; there is
-one trigram model. (50) means the model has no way to say which of two sentences is better, so those
-count as guessed. Files: `results/language_test_final_*.json`.
+Final items, taken once by each. The brains are the mean of the 8 final seeds; chance is 8 runs;
+there are two transformers and one trigram model. (50) means the model has no way to say which of
+two sentences is better, so those count as guessed. Files: `results/language_test_final_*.json`.
 
-| | Chance | Trigram | PR 12 brain | PR 14 brain |
-|---|---|---|---|---|
-| **Overall** | 36.4 | 47.4 | 50.8 | 69.6 |
-| Vocabulary | 50.5 | 64.3 | 65.0 | 73.7 |
-| &nbsp;&nbsp;in its world | 49.8 | 55.8 | 80.1 | 97.4 |
-| &nbsp;&nbsp;common real words | 51.3 | 72.9 | (50) | (50) |
-| Grammar | 49.4 | 73.0 | (50) | (50) |
-| &nbsp;&nbsp;in its world | 48.4 | 91.7 | (50) | (50) |
-| &nbsp;&nbsp;Zorro | 49.7 | 66.5 | (50) | (50) |
-| &nbsp;&nbsp;BLiMP | 49.9 | 60.9 | (50) | (50) |
-| Understanding | 44.4 | 43.9 | 29.5 | 56.0 |
-| Speaking | 1.1 | 8.3 | 58.5 | 98.7 |
-| Different sentence shapes when speaking | 139 | 3 | 7 | 9 |
+| | Chance | Trigram | Small transformer | PR 12 brain | PR 14 brain |
+|---|---|---|---|---|---|
+| **Overall** | 36.4 | 47.4 | 74.6 | 50.8 | 69.6 |
+| Vocabulary | 50.5 | 64.3 | 78.6 | 65.0 | 73.7 |
+| &nbsp;&nbsp;in its world | 49.8 | 55.8 | 90.4 | 80.1 | 97.4 |
+| &nbsp;&nbsp;common real words | 51.3 | 72.9 | 66.8 | (50) | (50) |
+| Grammar | 49.4 | 73.0 | 71.7 | (50) | (50) |
+| &nbsp;&nbsp;in its world | 48.4 | 91.7 | 94.8 | (50) | (50) |
+| &nbsp;&nbsp;Zorro | 49.7 | 66.5 | 60.7 | (50) | (50) |
+| &nbsp;&nbsp;BLiMP | 49.9 | 60.9 | 59.5 | (50) | (50) |
+| Understanding | 44.4 | 43.9 | 73.0 | 29.5 | 56.0 |
+| Speaking | 1.1 | 8.3 | 75.2 | 58.5 | 98.7 |
+| Different sentence shapes when speaking | 139 | 3 | 16 | 7 | 9 |
 
-Practice items, 4 tuning seeds (`results/language_test_practice_*.json`):
+Practice items, 4 tuning seeds for the brains (`results/language_test_practice_*.json`):
 
-| | Chance | Trigram | PR 12 brain | PR 14 brain |
-|---|---|---|---|---|
-| **Overall** | 37.1 | 45.6 | 54.4 | 67.9 |
-| Vocabulary | 50.3 | 57.2 | 62.3 | 73.8 |
-| &nbsp;&nbsp;in its world | 51.7 | 48.3 | 74.6 | 97.5 |
-| &nbsp;&nbsp;common real words | 49.0 | 66.0 | (50) | (50) |
-| Grammar | 50.3 | 73.4 | (50) | (50) |
-| &nbsp;&nbsp;in its world | 49.9 | 93.0 | (50) | (50) |
-| &nbsp;&nbsp;Zorro | 49.8 | 67.0 | (50) | (50) |
-| &nbsp;&nbsp;BLiMP | 51.2 | 60.2 | (50) | (50) |
-| Understanding | 46.3 | 46.0 | 31.4 | 60.3 |
-| Speaking | 1.2 | 5.8 | 73.8 | 87.5 |
-| Different sentence shapes when speaking | 78 | 3 | 6 | 8 |
+| | Chance | Trigram | Small transformer | PR 12 brain | PR 14 brain |
+|---|---|---|---|---|---|
+| **Overall** | 37.1 | 45.6 | 73.4 | 54.4 | 67.9 |
+| Vocabulary | 50.3 | 57.2 | 74.7 | 62.3 | 73.8 |
+| &nbsp;&nbsp;in its world | 51.7 | 48.3 | 90.8 | 74.6 | 97.5 |
+| &nbsp;&nbsp;common real words | 49.0 | 66.0 | 58.6 | (50) | (50) |
+| Grammar | 50.3 | 73.4 | 72.0 | (50) | (50) |
+| &nbsp;&nbsp;in its world | 49.9 | 93.0 | 95.5 | (50) | (50) |
+| &nbsp;&nbsp;Zorro | 49.8 | 67.0 | 61.8 | (50) | (50) |
+| &nbsp;&nbsp;BLiMP | 51.2 | 60.2 | 58.6 | (50) | (50) |
+| Understanding | 46.3 | 46.0 | 71.7 | 31.4 | 60.3 |
+| Speaking | 1.2 | 5.8 | 75.4 | 73.8 | 87.5 |
+| Different sentence shapes when speaking | 78 | 3 | 12 | 6 | 8 |
 
 - **"PR 12 brain"** is the brain that `gpt-train --everything` raises, answering through
   `think_turn`. **"PR 14 brain"** is the same brain after its conversation lessons. Both run on
   PR 14's code.
 - **Neither brain can judge a sentence**, and neither knows a real word outside its world. That is
-  half of this test, and the trigram model, which only counts which words follow which in 5 million
-  words of child-directed speech, is ahead of both there.
-- **The trigram model cannot read a scene** (44% on understanding, where guessing gets 44%) and
-  cannot answer in words.
+  half of this test. The trigram model, which only counts which words follow which in 5 million
+  words of child-directed speech, is ahead of both there, but it cannot read a scene (44% on
+  understanding, where guessing gets 44%) or answer in words.
+- **The small transformer is ahead of PR 14 overall** (74.6% against 69.6%), in grammar and in
+  understanding (73% against 56%). PR 14 is ahead in speaking (99% against 75%) and in the words of
+  its world (97% against 90%). The comparison is not even: the transformer has two layers and 96
+  units, was trained for two hours by backpropagation, and read 600,000 words of child-directed
+  speech and a textbook of 40,000 lines that tells it the facts of the brain's world and asks the
+  same kinds of question as this test, in other wordings. The brain found the facts out by sensing,
+  and its lessons were not written for this test. The two transformers also differ a lot in
+  speaking (86% and 65%).
 - A brain can score **below chance** on understanding: it answers in words, and an answer that names
   none of the options counts as wrong, while guessing always picks one.
-- Where PR 14 fails, on the final items: "which one is **not** rough" 7%, who **does** something to
-  whom 0% (who it is done to: 83%), a question with "not" in it 0%, "how many" 0%, "are they all"
-  51%, where something was said to be put 23%, "it" after another sentence 59% (99% in the practice
-  wordings). It does well on what a word means (99%), a word explained a moment ago (96%), two
-  qualities at once (92%), yes or no (99%), and what was just said to have changed (100%).
-- PR 14 speaks in 9 sentence shapes over 240 replies, PR 12 in 7.
+- Where PR 14 fails, on the final items, with the transformer in brackets: "which one is **not**
+  rough" 7% (92%), who **does** something to whom 0% (52%), a question with "not" in it 0% (59%),
+  "how many" 0% (48%), "are they all" 51% (83%), where something was said to be put 23% (43%), "it"
+  after another sentence 59% (89%; PR 14 gets 99% in the practice wordings). PR 14 does well on what
+  a word means (99%), a word explained a moment ago (96%), two qualities at once (92%), yes or no
+  (99%), and what was just said to have changed (100%, the transformer 55%).
+- Nothing here gets who does what to whom: the transformer guesses both ways, and PR 14 is right
+  about who it is done to (83%) but never about who does it, so it is not reading the question.
+- PR 14 speaks in 9 sentence shapes over 240 replies, PR 12 in 7, the transformer in 16.
 - **A guess at grammar for PR 14** (`pr14_probe`): counting a sentence as better the sooner the
   listening circuit settles on what it wants gives 72% on the brain's own sentences, 59% on Zorro
   and 52% on BLiMP. It is all or nothing: 100% on six of the eleven contrasts in its world, 0% on two
   (adjective before noun, plural after "two"), identical in all 8 brains. So it reflects which word
   orders the lessons used, not a sense of grammar. It is not counted in the table.
-- **The small transformer is not in the tables yet.** After a quarter of an hour of training (1,100
-  steps) it was at 73% on grammar but still guessing on scene questions (49%, practice items), so
-  that says how little it was trained, not what a transformer can do. A longer training is running.
+- After a quarter of an hour of training (1,100 steps) the transformer was at 73% on grammar but
+  still guessing on scene questions. It took 6,200 steps, with the answer of each textbook line
+  counting five times as much as the other words, to get the scores above. Those settings were
+  chosen on the practice items.
 - Scores on a single topic come from 60 questions or fewer, so they can be off by 6 points or more.
+- Other work that tunes on the practice items should expect less on the final ones: one thread
+  reported 95% on understanding in practice and 75% on the final items.
 - A first sealed version of the final items was replaced before any tuning. A check of every kind of
   question showed that on two-quality questions some things were the answer more often than others
   (knowing only that gave 46%, guessing 33%). The earlier runs are still in the list of uses.
