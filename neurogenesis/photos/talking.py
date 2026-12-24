@@ -59,7 +59,7 @@ class Talker:
     RATE = (0.2, 0.02)   # change of a synapse from the first lesson to the last, shared by the cells that fire
     HEARD = 30           # times a cue must have come up to get a cell of its own
     TRUST = 1.5          # in sight while learning
-    TRUST_SPEAKING = 2.0
+    TRUST_SPEAKING = 1.75
     STRONGEST, WEAKEST, STEP = 9.0, -9.0, 0.05   # the slow push, in the same units as SCALE
     LONGEST = 18
 
