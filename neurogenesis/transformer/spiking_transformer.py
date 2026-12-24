@@ -1936,9 +1936,20 @@ class SpikingCorticalTransformer:
         attributes: Optional[Sequence[str]] = None,
         n_exposures: int = 6,
         run_sleep: bool = False,
+        several_views: bool = False,
     ) -> Dict[str, Any]:
+        """
+        Teach a new word. With `several_views`, a known object of the world is shown from
+        `n_exposures` different angles instead of the same perfect look every time.
+        """
         key = word.strip().lower()
-        if image is None and key in CONCEPT_SPECS:
+        views = None
+        if several_views:
+            if key not in CONCEPT_SPECS:
+                raise ValueError(f"the world has no object called {key!r} to look at")
+            views = [self.world.sample(key, variation=0.85, sensory_noise=0.035) for _ in range(n_exposures)]
+            attributes = attributes or CONCEPT_SPECS[key].attributes
+        elif image is None and key in CONCEPT_SPECS:
             sample = self.world.canonical(key)
             image, touch, taste, sound = sample.image, sample.touch, sample.taste, sample.sound
             attributes = attributes or CONCEPT_SPECS[key].attributes
@@ -1950,6 +1961,7 @@ class SpikingCorticalTransformer:
             taste=taste,
             sound=sound,
             attributes=attributes,
+            views=views,
             n_exposures=n_exposures,
             sleep_after=run_sleep,
         )

@@ -201,7 +201,9 @@ def name_from_senses(
     return {k: v / n for k, v in hits.items()}
 
 
-def evaluate_forgetting(model: SpikingCorticalTransformer, seed: int) -> Dict[str, Any]:
+def evaluate_forgetting(
+    model: SpikingCorticalTransformer, seed: int, several_views: bool = False
+) -> Dict[str, Any]:
     """Same questions about the 24 original objects before and after learning 6 new ones."""
     old_q = build_fair_questions(seed, CORE_CONCEPTS, CORE_CONCEPTS)
     new_q = build_fair_questions(seed, NOVEL_CONCEPTS, CORE_CONCEPTS)
@@ -211,7 +213,7 @@ def evaluate_forgetting(model: SpikingCorticalTransformer, seed: int) -> Dict[st
         "old_naming_before": name_from_senses(learner.sensory_brain, CORE_CONCEPTS, seed),
     }
     for word in NOVEL_CONCEPTS:
-        learner.teach_concept_online(word, n_exposures=6)
+        learner.teach_concept_online(word, n_exposures=6, several_views=several_views)
     out["old_after"] = ask(learner, old_q)
     out["old_naming_after"] = name_from_senses(learner.sensory_brain, CORE_CONCEPTS, seed)
     out["new_after"] = ask(learner, new_q)
@@ -250,7 +252,9 @@ def describe_untold(model: SpikingCorticalTransformer, seed: int, folds: int = 4
     return {"n": n, **{k: sum(p[k] * p["n"] for p in parts) / n for k in parts[0] if k != "n"}}
 
 
-def run_seed(seed: int, size: int = 1, learned_attention: bool = False) -> Dict[str, Any]:
+def run_seed(
+    seed: int, size: int = 1, learned_attention: bool = False, several_views: bool = False
+) -> Dict[str, Any]:
     with tempfile.TemporaryDirectory() as tmp:
         model = pretrain_neurogenesis_gpt(
             checkpoint_dir=tmp, seed=seed, size=size, learned_attention=learned_attention,
@@ -258,7 +262,7 @@ def run_seed(seed: int, size: int = 1, learned_attention: bool = False) -> Dict[
         )["model"]
     return {
         "seed": seed, "object_choice": choose_objects(model, seed),
-        **evaluate_forgetting(model, seed), "old_untold": describe_untold(model, seed),
+        **evaluate_forgetting(model, seed, several_views), "old_untold": describe_untold(model, seed),
     }
 
 
@@ -283,15 +287,16 @@ def summarize(rows: Sequence[Dict[str, Any]]) -> Dict[str, Dict[str, Dict[str, f
 
 def run_fair_benchmark(
     seeds: Sequence[int] = DEV_SEEDS, size: int = 1, workers: Optional[int] = None,
-    learned_attention: bool = False,
+    learned_attention: bool = False, several_views: bool = False,
 ) -> Dict[str, Any]:
     n_workers = workers or min(len(seeds), os.cpu_count() or 1)
     if n_workers > 1:
         with ProcessPoolExecutor(n_workers) as pool:
-            rows = list(pool.map(run_seed, seeds, [size] * len(seeds), [learned_attention] * len(seeds)))
+            n = len(seeds)
+            rows = list(pool.map(run_seed, seeds, [size] * n, [learned_attention] * n, [several_views] * n))
     else:
-        rows = [run_seed(s, size, learned_attention) for s in seeds]
-    return {"seeds": list(seeds), "size": size, "learned_attention": learned_attention, "summary": summarize(rows), "per_seed": rows}
+        rows = [run_seed(s, size, learned_attention, several_views) for s in seeds]
+    return {"seeds": list(seeds), "size": size, "learned_attention": learned_attention, "several_views": several_views, "summary": summarize(rows), "per_seed": rows}
 
 
 def main(argv: Optional[List[str]] = None) -> int:
@@ -300,11 +305,12 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--seeds", type=int, nargs="+")
     ap.add_argument("--size", type=int, default=1, help="how many times larger the sensory brain is")
     ap.add_argument("--learned-attention", action="store_true")
+    ap.add_argument("--several-views", action="store_true", help="show each new object from several angles")
     ap.add_argument("--workers", type=int)
     ap.add_argument("--out", type=Path)
     args = ap.parse_args(argv)
     seeds = args.seeds or (FINAL_SEEDS if args.final else DEV_SEEDS)
-    report = run_fair_benchmark(seeds, args.size, args.workers, args.learned_attention)
+    report = run_fair_benchmark(seeds, args.size, args.workers, args.learned_attention, args.several_views)
     print(f"Brains trained from scratch: {len(seeds)} (seeds {list(seeds)}, size {args.size})")
     for section, metrics in report["summary"].items():
         line = "  ".join(f"{m} {100*s['mean']:.1f}±{100*s['std']:.1f}" for m, s in metrics.items())

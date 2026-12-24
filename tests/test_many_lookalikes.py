@@ -53,3 +53,18 @@ def test_brain_names_a_world_of_lookalikes():
         assert res.sim.simultaneous_count == 0
         correct += res.predicted_nouns[0][0] == name
     assert correct / 30 >= 0.9
+
+
+def test_sight_map_changes_less_per_look_in_a_richer_world(monkeypatch):
+    def rate(n_objects, tracts=None):
+        world = BigWorld(n_objects, seed=5)
+        brain = NeuroGenesisBrain(seed=5, nouns=world.core_concepts)
+        used = {}
+        run = brain.net.run
+        monkeypatch.setattr(brain.net, "run", lambda *a, **k: used.update(k["group_lr"]) or run(*a, **k))
+        brain.experience(world.canonical(world.core_concepts[0]), stage_id=1, plastic_tracts=tracts)
+        return used["vis_in->V_IT"]
+
+    assert np.isclose(rate(20), 3 * rate(60))
+    # Rates that a caller sets itself (the ablation baselines) are left alone
+    assert rate(60, {"vis_in->V_IT": 0.07}) == 0.07

@@ -39,9 +39,9 @@ strictly asynchronous, one-neuron-at-a-time continuous-time event-driven engine:
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 
 import numpy as np
 
@@ -222,6 +222,15 @@ class NeuroGenesisBrain:
     NOVEL_NOUN_OFFSET = 24
     BALANCE_ON_TEACH = True
 
+    # How far sight's own input map may drift, relative to the stage rates. Shared by all
+    # known objects, so a richer world changes the map less per look.
+    SIGHT_PLASTICITY = 4.8
+
+    # Naming an object from the senses (see `_naming_gains`)
+    NAMING_TAU_M = 80.0      # ms over which a word neuron adds up evidence before it speaks
+    NAMING_DRIVE = 2.7       # total evidence the active senses may send to one word neuron
+    NAMING_HUB_SHARE = 0.3   # strength of the hub's vote relative to a sense that is really active
+
     def __init__(self, seed: int = 42, size: int = 1, nouns: Sequence[str] = CORE_CONCEPTS):
         """
         `size` multiplies every sensory cortex and the hub. Each memory is then carried by
@@ -360,7 +369,7 @@ class NeuroGenesisBrain:
         net.add_population("MAC_inh", "association", 16, is_inhibitory=True, tau_m=14.0, tau_theta=10.0, tau_ref=6.0, theta_base=0.90, theta_adapt_inc=0.10, heterogeneity=0.0)
 
         # Dual-Stream Language Cortex (LANG_NOUN + LANG_ATTR)
-        net.add_population("LANG_NOUN", "language", self.N_NOUN_SLOTS, tau_m=13.5, tau_theta=10.0, tau_ref=2.8, theta_base=1.55, theta_adapt_inc=0.45, target_rate=0.0, heterogeneity=0.004)
+        net.add_population("LANG_NOUN", "language", self.N_NOUN_SLOTS, tau_m=self.NAMING_TAU_M, tau_theta=10.0, tau_ref=2.8, theta_base=1.55, theta_adapt_inc=0.45, target_rate=0.0, heterogeneity=0.004)
         net.add_population("LANG_noun_inh", "language", 6, is_inhibitory=True, tau_m=5.5, tau_theta=8.0, tau_ref=2.2, theta_base=0.52, theta_adapt_inc=0.08, heterogeneity=0.0)
 
         net.add_population("LANG_ATTR", "language", self.N_ATTR_SLOTS, tau_m=14.0, tau_theta=10.0, tau_ref=3.0, theta_base=1.22, theta_adapt_inc=0.45, target_rate=0.0, heterogeneity=0.004)
@@ -739,6 +748,28 @@ class NeuroGenesisBrain:
                 elif post_pop == "LANG_NOUN":
                     # Bottom-up active senses dominate lexical readout over imagined unstimulated cortices
                     gains[gname] = 0.60
+        if has_sensory and not has_lang:
+            gains.update(self._naming_gains(mods))
+        return gains
+
+    def _naming_gains(self, active_modalities: Set[str]) -> Dict[str, float]:
+        """
+        Gains onto the word neurons when naming an object from the senses:
+          - Senses that are only imagined do not vote. They echo what the active senses
+            already said, and often echo it wrong.
+          - Divisive normalisation: the active senses share a fixed amount of drive, so a
+            word neuron hears them all out instead of firing on the first few spikes.
+        """
+        tracts = {
+            "vision": "V_IT->LANG_NOUN",
+            "touch": "S1_TOUCH->LANG_NOUN",
+            "taste": "GC_TASTE->LANG_NOUN",
+            "sound": "A1_SOUND->LANG_NOUN",
+        }
+        capacity = sum(abs(self.net.groups[g].target_weight_sum) for m, g in tracts.items() if m in active_modalities)
+        sensed = self.NAMING_DRIVE / capacity
+        gains = {g: (sensed if m in active_modalities else 0.0) for m, g in tracts.items()}
+        gains["MAC_HUB->LANG_NOUN"] = self.NAMING_HUB_SHARE * sensed
         return gains
 
     # ------------------------------------------------------------------
@@ -762,6 +793,8 @@ class NeuroGenesisBrain:
         stage_spec = DEVELOPMENTAL_STAGES[stage_id - 1]
         mods = set(active_modalities if active_modalities is not None else stage_spec.active_modalities)
         tracts = dict(plastic_tracts if plastic_tracts is not None else stage_spec.plastic_tracts)
+        if plastic_tracts is None and "vis_in->V_IT" in tracts:
+            tracts["vis_in->V_IT"] *= min(1.0, self.SIGHT_PLASTICITY / self.NOVEL_NOUN_OFFSET)
 
         img = sample.image if "vision" in mods else None
         tch = sample.touch if "touch" in mods else None
@@ -869,11 +902,11 @@ class NeuroGenesisBrain:
             }
             existing = [i for i, e in enumerate(self.episodic_buffer) if e["concept"] == sample.concept]
             if len(existing) >= 3:
-                self.episodic_buffer[existing[0]] = ep
-            else:
-                self.episodic_buffer.append(ep)
-                if len(self.episodic_buffer) > self.max_episodic_buffer:
-                    self.episodic_buffer.pop(0)
+                # Forget the oldest memory of this object, so all three stay recent
+                self.episodic_buffer.pop(existing[0])
+            self.episodic_buffer.append(ep)
+            if len(self.episodic_buffer) > self.max_episodic_buffer:
+                self.episodic_buffer.pop(0)
 
         return res
 
@@ -1013,12 +1046,17 @@ class NeuroGenesisBrain:
         taste: Optional[np.ndarray] = None,
         sound: Optional[np.ndarray] = None,
         attributes: Optional[Sequence[str]] = None,
+        views: Optional[Sequence[SensorySample]] = None,
         n_exposures: int = 6,
         sleep_after: bool = True,
     ) -> Dict[str, Any]:
         """
         Teach the trained brain a brand-new concept in just a few live exposures via
         novelty-gated online STDP + adult hippocampal neurogenesis — without retraining!
+
+        `views` are different looks at the object (other angles, light, grip). They are shown
+        in turn instead of repeating one look, so pass at least `n_exposures` of them to never
+        repeat. The object is then learned at everyday strength rather than with a novelty boost.
         """
         key = word.strip().lower()
         slot = self.allocate_word_slot(key)
@@ -1032,6 +1070,8 @@ class NeuroGenesisBrain:
             g_idx = mac_pop.start_idx + int(loc)
             self.net.theta_base[g_idx] = 0.84
 
+        if views:
+            image, touch, taste, sound = views[0].image, views[0].touch, views[0].taste, views[0].sound
         valid_attrs = [a.strip().lower() for a in (attributes or []) if a.strip().lower() in self.attr_word_to_slot]
         sample = SensorySample(
             concept=key,
@@ -1075,12 +1115,13 @@ class NeuroGenesisBrain:
             active_mods.append("sound")
 
         total_spikes = 0
-        for _ in range(n_exposures):
+        looks = [replace(v, concept=key, words=sample.words) for v in views] if views else [sample]
+        for i in range(n_exposures):
             res = self.experience(
-                sample,
+                looks[i % len(looks)],
                 stage_id=5,
                 plastic_tracts=novel_tracts,
-                neuromod_gain=1.35,
+                neuromod_gain=1.0 if views else 1.35,
                 active_modalities=active_mods,
                 record_episode=True,
                 apply_homeo=True,

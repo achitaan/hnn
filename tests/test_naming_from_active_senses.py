@@ -1,0 +1,44 @@
+"""Tests for naming from the senses that are really active, and for keeping recent memories."""
+
+from collections import Counter
+
+import pytest
+
+from neurogenesis.brain.connectome import NeuroGenesisBrain
+from neurogenesis.world.sensory_world import EmbodiedWorld
+
+NOUN_TRACTS = {
+    "vision": "V_IT->LANG_NOUN",
+    "touch": "S1_TOUCH->LANG_NOUN",
+    "taste": "GC_TASTE->LANG_NOUN",
+    "sound": "A1_SOUND->LANG_NOUN",
+}
+
+
+@pytest.mark.parametrize("active", [("vision",), ("touch", "taste"), tuple(NOUN_TRACTS)])
+def test_only_active_senses_vote_and_total_evidence_is_fixed(active):
+    brain = NeuroGenesisBrain(seed=3)
+    gains = brain._retrieval_tx_gains(active)
+    total = 0.0
+    for sense, tract in NOUN_TRACTS.items():
+        if sense in active:
+            total += gains[tract] * abs(brain.net.groups[tract].target_weight_sum)
+        else:
+            assert gains[tract] == 0.0
+    assert total == pytest.approx(brain.NAMING_DRIVE)
+
+
+def test_hearing_a_word_is_not_affected_by_naming_gains():
+    brain = NeuroGenesisBrain(seed=3)
+    gains = brain._retrieval_tx_gains(("language",), words=["apple"])
+    assert all(gains[tract] == 0.0 for tract in NOUN_TRACTS.values())
+    assert gains["LANG_NOUN->MAC_HUB"] == 1.0
+
+
+def test_memories_of_an_object_are_replaced_oldest_first():
+    brain = NeuroGenesisBrain(seed=3)
+    world = EmbodiedWorld(seed=3)
+    for stage in (2, 2, 2, 5, 5, 5):
+        brain.experience(world.sample("apple"), stage_id=stage, plastic_tracts={})
+    assert Counter(m["concept"] for m in brain.episodic_buffer) == {"apple": 3}
+    assert all(m["words"] is not None and m["taste"] is not None for m in brain.episodic_buffer)
