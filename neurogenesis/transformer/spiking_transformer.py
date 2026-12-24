@@ -61,6 +61,7 @@ from neurogenesis.transformer.episodes import (
     parse_prompt,
     tokenize_text,
 )
+from neurogenesis.transformer.operations import Described, Operations, described_things
 from neurogenesis.transformer.word_learning import MEANINGS, NOT, WordLesson, related_slots
 from neurogenesis.world.sensory_world import (
     ATTRIBUTE_WORDS,
@@ -456,12 +457,19 @@ class SpikingCorticalTransformer:
         use_cpp: bool = True,
         sensory_first_grounded: bool = True,
         learned_attention: bool = False,
+        learned_operations: bool = False,
     ) -> None:
         """
         `learned_attention`: start without knowing what any word of a question means, and learn
         it from sentences said while the meant object is pointed at (see `learn_words`).
         When False, a hand-written word list and parser decide it (the original design).
+
+        `learned_operations`: also learn what words such as "not" and "next to" do (see
+        `operations.py`), instead of only which of the listed effects each of them has.
         """
+        if learned_operations and not learned_attention:
+            raise ValueError("learned_operations needs learned_attention")
+        self.operations: Optional[Operations] = Operations() if learned_operations else None
         self.learned_attention = learned_attention
         self.heard_words: Dict[str, int] = {}
         self.seed = seed
@@ -567,6 +575,12 @@ class SpikingCorticalTransformer:
 
     def _understand(self, parsed: ParsedPrompt) -> ParsedPrompt:
         """Replace what the hand-written parser says about which object is meant and what is done to it."""
+        if self.operations is not None:  # which object is found in `_find`, once the scene is in mind
+            heard = self.hear([w for w in parsed.query_tokens if w not in self.sensory_brain.noun_word_to_slot])
+            act = next((m for _, m in heard if m in ACTION_MODES), "look_see")
+            return replace(
+                parsed, query_cues=[], negated_cues=[], position_cue=None, relation_cue=None, action_mode=act
+            )
         nouns = self.sensory_brain.noun_word_to_slot
         qualities: List[Tuple[str, str]] = []
         negated: List[Tuple[str, str]] = []
@@ -599,6 +613,31 @@ class SpikingCorticalTransformer:
             parsed, query_cues=qualities, negated_cues=negated, position_cue=position, relation_cue=relation,
             action_mode=act or "look_see",
         )
+
+    def _described(
+        self, words: Sequence[str], slots: Sequence[WorkingMemorySlotState], previous: Optional[int], lesson: bool = False
+    ) -> Described:
+        """What the words of a question describe, as maps over the objects in mind."""
+        n = len(slots)
+        keys = np.stack([sl.contrast_keys for sl in slots])
+        places = np.eye(n)
+        maps: Dict[str, Optional[np.ndarray]] = {a: keys[:, i] for a, i in _ATTR_TO_IDX.items()}
+        maps.update({POS_KEYS[k]: places[min(k, n - 1)] for k in range(3)}, pos_last=places[-1])
+        lit_by = {w: maps.get(meaning) for w, meaning in self.hear(list(dict.fromkeys(words)))}
+        lit_by.update({sl.entity_name: places[i] for i, sl in enumerate(slots)})
+        return described_things(words, lit_by, previous, n, lesson)
+
+    def _find(self, parsed: ParsedPrompt, slots: Sequence[WorkingMemorySlotState], previous: Optional[int]) -> int:
+        """The object a question is about, by what its words were learned to do."""
+        if previous is not None and set(parsed.query_tokens) & {"it", "that"} and "one" not in parsed.query_tokens:
+            return previous
+        return int(np.argmax(self.operations.evidence(self._described(parsed.query_tokens, slots, previous))))
+
+    def learn_operations(self, lesson: WordLesson, lr: float) -> None:
+        """Someone says a sentence and points at an object; words that describe nothing learn what they do."""
+        slots = self.encode_scene_to_working_memory(lesson.scene)
+        words = tokenize_text(lesson.question)
+        self.operations.learn(self._described(words, slots, lesson.previous_slot, lesson=True), lesson.target_slot, lr)
 
     @staticmethod
     def _imagine(meanings: Sequence[str], keys: np.ndarray, previous_slot: Optional[int]) -> List[int]:
@@ -696,6 +735,9 @@ class SpikingCorticalTransformer:
             else:
                 good[i_not] = 0.0
             bad[i_not] = 0.0 if (settled and anchor is None) else 1.0 - good[i_not]
+            if self.operations is not None:  # such words mean nothing by themselves, they do something
+                unlisted = [i_not, *(_MEANING_IDX[r] for r in REL_KEYS)]
+                good[unlisted], bad[unlisted] = 0.0, 1.0
             draw = self.rng.random(len(MEANINGS))
             ev.append((t0 + 3.0, word0 + self.heard_words[words[i]], 1.85))
             ev += [(t0 + 6.0 + 0.01 * m, meaning0 + int(m), 12.0) for m in np.nonzero(draw < good)[0]]
@@ -2353,6 +2395,9 @@ class SpikingCorticalTransformer:
                 self._learn_to_say(word)
 
         n_slots = len(wm_slots)
+        if self.operations is not None:
+            found = self._find(parsed, wm_slots, self._wm_last_attended_slot if wm_reused else None)
+            parsed = replace(parsed, query_cues=[], position_cue=POS_KEYS[found], relation_cue=None)
         use_relational = (parsed.relation_cue in REL_KEYS) and (n_slots >= 2)
 
         # ---- STEP 2: 6-Head Dendritic Spiking Attention + Optional Layer-2 Relational Routing + Thought FFN ----
@@ -2907,6 +2952,8 @@ class SpikingCorticalTransformer:
                     "pretrain_episodes_seen": self.pretrain_episodes_seen,
                     "sensory_first_grounded": self.sensory_first_grounded,
                     "learned_attention": self.learned_attention,
+                    "operations": None if self.operations is None else {
+                        w: [float(x) for x in v] for w, v in self.operations.weights.items()},
                     "heard_words": self.heard_words,
                     "vocab": self.vocab,
                     "sensory_path": sens_path.name,
@@ -2927,7 +2974,10 @@ class SpikingCorticalTransformer:
             use_cpp=use_cpp,
             sensory_first_grounded=bool(meta["sensory_first_grounded"]),
             learned_attention=bool(meta.get("learned_attention", False)),
+            learned_operations=meta.get("operations") is not None,
         )
+        if model.operations is not None:
+            model.operations.weights = {w: np.array(v) for w, v in meta["operations"].items()}
         saved_w = data["cortex_syn_weight"].astype(np.float32)
         saved_post = data["cortex_syn_post"].astype(np.int32)
         saved_th = data["cortex_theta_base"].astype(np.float32)

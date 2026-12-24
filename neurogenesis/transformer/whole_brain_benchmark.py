@@ -11,7 +11,9 @@ answer and from exploring, and still know the old objects afterwards.
   sight      grew up on close-ups and on films of a busy room, learned from them what objects
              look like, turns its eyes to them, and has a direct path from eye to words
   words      learned from pointing what question words mean
-  together   both; `gpt-train --everything` raises this one
+  together   both
+  operations as together, but it also learns what words such as "not" and "next to" do;
+             `gpt-train --everything` raises this one
 
 All brains get the same questions and pictures: plain ones, and busy rooms with the everyday
 objects that they can speak about (`RoomWorld`).
@@ -53,6 +55,7 @@ BRAINS: Dict[str, Dict[str, Any]] = {
     "sight": {"films": True},
     "words": {"brain_options": OLD_SIGHT, "learned_attention": True},
     "together": {"films": True, "learned_attention": True},
+    "operations": {"films": True, "learned_attention": True, "learned_operations": True},
 }
 EXPERIENCES = 36   # self-chosen, with every known object and 6 new ones around
 
