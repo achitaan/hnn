@@ -29,6 +29,7 @@ from neurogenesis.brain.acting import Actor
 from neurogenesis.brain.consequences import FELT, State
 from neurogenesis.brain.tool_use import NotUnderstood, ToolUser
 from neurogenesis.conversation.conversation import LOST, NEW, REPLIES, Conversation, Listener, Reply, _Question, learn_to_converse
+from neurogenesis.conversation.events import build_event_lessons
 from neurogenesis.conversation.goals import LESSONS as WISH_LESSONS, GoalListener, say as say_wish, ways_to_say
 from neurogenesis.conversation.lessons import ADD, DEFINE, DEFINED, LITTLE, TELL, THING, Lesson, build_lessons
 from neurogenesis.conversation.sorting import Sorter
@@ -78,7 +79,8 @@ class Switchboard:
         view = "in view" if in_view else "not in view"
         return [*self.ear._sentence_cues(shape, shape), *((view, w) for w in shape), *((view, str(i)) for i in range(self.VIEW))]
 
-    def learn(self, goals: Sequence[Goal], n: int = 600) -> None:
+    def learn(self, goals: Sequence[Goal], n: int = 600, told: Sequence[Sequence[str]] = ()) -> None:
+        """`told`: sentences about who did what to whom, which are talk as well."""
         ear, rng = self.ear, np.random.default_rng(self.seed + 200_000)
         slots = {"n": CORE_CONCEPTS, "q": ATTRIBUTE_WORDS, "e": sorted(self.events), "c": sorted(self.comparing)}
         heard: List[Tuple[str, Lesson, bool]] = []
@@ -88,6 +90,7 @@ class Switchboard:
             heard.append((TALK, lesson, not absent))
             if ANY & set(lesson.words) and lesson.kind not in (ADD, DEFINE, TELL):
                 heard.append((WISH, lesson, False))     # nothing like that is here, so somebody goes and gets it
+        heard += [(TALK, Lesson(TALK, tuple(words), (LITTLE,) * len(words)), bool(rng.random() < 0.7)) for words in told]
         for _ in range(3 * n):
             goal = goals[rng.integers(len(goals))]
             ways = ways_to_say(goal)
@@ -701,7 +704,8 @@ def learn_what_is_called_for(mind: Mind, seed: int) -> None:
     comparing = [w for w, link in words.items() if np.abs(link).max() >= ToolUser.UNDERSTOOD]
     known = mind.model.consequences
     mind.switch = Switchboard(mind.listener, seed, known.events if known is not None else (), comparing)
-    mind.switch.learn(split_wishes(seed)[0])
+    events = [] if mind.events is None else build_event_lessons(600, seed + 1)
+    mind.switch.learn(split_wishes(seed)[0], told=[words for x in events for words in (x.told, x.asked)])
 
 
 def learn_everything(
