@@ -122,14 +122,20 @@ def move(film: np.ndarray, radii) -> np.ndarray:
 class Cells:
     """The cells behind a set of receptors: ON cells first, then their OFF partners."""
     LEVELS = (0.35, 0.6, 0.8, 0.93)
+    STEPS = 5              # further thresholds at even steps, which tell apart what is rare: gone altogether, or only smaller
 
-    def __init__(self) -> None:
+    def __init__(self, stepped: bool = False) -> None:
+        self.stepped = stepped
         self.thresholds: Optional[np.ndarray] = None
         self.share: Optional[np.ndarray] = None       # what is left of each cell's say
 
     def adjust(self, felt: np.ndarray) -> None:
         """Set thresholds so that each cell fires for a certain share of what is commonly felt."""
         self.thresholds = np.quantile(felt, self.LEVELS, axis=0).astype(np.float32)
+        if self.stepped:
+            low, high = np.quantile(felt, (0.005, 0.995), axis=0)
+            steps = [low + (high - low) * (k + 0.5) / self.STEPS for k in range(self.STEPS)]
+            self.thresholds = np.concatenate([self.thresholds, np.array(steps, np.float32)])
         fired = np.array([self.fire(f) for f in felt], np.float32)
         z = (fired - fired.mean(axis=0)) / (fired.std(axis=0) + 1e-3)
         alike = (z.T @ z / len(z)) ** 2 - 1.0 / len(z)       # less what chance alone would make

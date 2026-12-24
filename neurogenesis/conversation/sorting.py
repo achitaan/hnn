@@ -94,6 +94,8 @@ class Sorter:
         kind0 = self.net.populations["KIND"].start_idx
         most = max(len(cues) for cues in items) + 1   # more evidence than this there cannot be
         steps = np.arange(int(np.ceil((1.1 * most + self.MARGIN) / self.PUSH)))
+        # So many cues could make a kind fire before any push, even one that is not allowed; then it takes more to fire
+        theta = max(self.THETA, most)
         events = []
         for i, cues in enumerate(items):
             t0 = i * self.GAP_MS
@@ -103,11 +105,14 @@ class Sorter:
                 if allowed is not None and allowed[i] is not None and kind not in allowed[i]:
                     continue
                 push = np.full(len(steps), self.PUSH)
-                push[0] += self.THETA - most   # that far they can all be pushed at once
+                push[0] += theta - most   # that far they can all be pushed at once
                 if right is not None and kind == right[i]:
                     push[0] -= self.MARGIN
                 events.append((t0 + 5.0 + steps * self.PUSH_MS + 0.001 * k, np.full(len(steps), kind0 + k), push))
+        kinds = self.net.populations["KIND"].slice
+        self.net.theta_base[kinds] = theta
         sim = self._run(events, len(items))
+        self.net.theta_base[kinds] = self.THETA
         out: List[Tuple[Optional[str], float]] = [(None, 0.0)] * len(items)
         for t, nid in zip(sim.spike_times, sim.spike_neurons):
             i = int(t // self.GAP_MS)

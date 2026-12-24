@@ -34,7 +34,7 @@ class GroundedBrain:
     def __init__(self, world: EverydayWorld, seed: int = 0):
         self.world, self.seed = world, seed
         self.sense_thing = ThingSenses()
-        self.cells = {s: Cells() for s in SENSES}
+        self.cells = {s: Cells(stepped=s != THING) for s in SENSES}
         self.sorter = Sorter(ROLES, seed + 1)
         self.usual_size: Dict[int, Tuple[int, float]] = {}
         self._before: Dict[str, List[np.ndarray]] = {s: [] for s in SENSES}

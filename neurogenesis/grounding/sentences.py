@@ -183,21 +183,39 @@ class Teacher:
             p, verb = self._pick(PATHS), self._pick(GOING)
             while withheld(verb, p):
                 p, verb = self._pick(PATHS), self._pick(GOING)
-            a, b = self._two([p, verb], [p])
-            words = fill(opened(self._pick(GOING_FORMS), r), a=self._describe(a, share), b=self._describe(b, share), p=p, verb=verb)
-            return Lesson(words, scene=world.scene(a, b, verb=verb, path=p))
+            return self._going(verb, p)
         if kind == "staying":
-            verb = self._pick(STAYING + GOING)
-            a, b = self._two([verb], [])
-            return Lesson(fill(opened(self._pick(STAYING_FORMS), r), a=self._describe(a, share), verb=verb), scene=world.scene(a, b, verb=verb))
+            return self._staying(self._pick(STAYING + GOING))
         verb = self._pick(ACTING)
         if kind == "command":
             b = world.thing(self._who(verb + " done"))
             words = fill(opened(self._pick(COMMANDS), r), b=self._describe(b, share), verb=verb)
             return Lesson(words, scene=world.scene(world.thing(SELF, altered=0), b, verb=verb))
+        return self._acting(verb)
+
+    def show(self, verb: str) -> Lesson:
+        """Another film in which this happens."""
+        if verb in ACTING:
+            return self._acting(verb)
+        if verb in GOING and self.rng.random() < 0.6:
+            return self._going(verb, self._pick([p for p in PATHS if not withheld(verb, p)]))
+        return self._staying(verb)
+
+    def _going(self, verb: str, p: str, share: float = 0.3) -> Lesson:
+        a, b = self._two([p, verb], [p])
+        form = opened(self._pick(GOING_FORMS), self.rng)
+        words = fill(form, a=self._describe(a, share), b=self._describe(b, share), p=p, verb=verb)
+        return Lesson(words, scene=self.world.scene(a, b, verb=verb, path=p))
+
+    def _staying(self, verb: str, share: float = 0.3) -> Lesson:
+        a, b = self._two([verb], [])
+        words = fill(opened(self._pick(STAYING_FORMS), self.rng), a=self._describe(a, share), verb=verb)
+        return Lesson(words, scene=self.world.scene(a, b, verb=verb))
+
+    def _acting(self, verb: str, share: float = 0.3) -> Lesson:
         a, b = self._two([verb], [verb + " done"])
-        words = fill(opened(self._pick(ACTING_FORMS), r), a=self._describe(a, share), b=self._describe(b, share), verb=verb)
-        return Lesson(words, scene=world.scene(a, b, verb=verb))
+        words = fill(opened(self._pick(ACTING_FORMS), self.rng), a=self._describe(a, share), b=self._describe(b, share), verb=verb)
+        return Lesson(words, scene=self.world.scene(a, b, verb=verb))
 
 
 # -- Tests ---------------------------------------------------------------------------

@@ -35,9 +35,9 @@ from neurogenesis.grounding.brain import FIRST, ROLES, SECOND, GroundedBrain
 from neurogenesis.grounding.judging import LEVELS, WordCells
 from neurogenesis.grounding.meaning import Meanings
 from neurogenesis.grounding.senses import MOVE, THING, WHERE, Cells
-from neurogenesis.grounding.sentences import Teacher, withheld
+from neurogenesis.grounding.sentences import Teacher, does, doing, done, withheld
 from neurogenesis.grounding.talking_lessons import (
-    ALL_KINDS, ALL_PARTS, ASKED, COUNT, DENIES, DOING, EITHER, EVENT, EVERY, HAPPENS, ORDER_WORDS, REALLY, SO, WAY, WHERE_IS, WHO, _GOES, _PART, asked,
+    ALL_KINDS, ALL_PARTS, ASKED, COUNT, DENIES, DOING, EITHER, EVENT, EVERY, HAPPENS, KINDS, MORE_KINDS, ORDER_WORDS, REALLY, SO, WAY, WHERE_IS, WHO, _GOES, _PART, asked,
     did, talking_lessons, verb_slots,
 )
 from neurogenesis.grounding.voice import END, Message, Voice
@@ -176,8 +176,8 @@ class Ear(Listener):
         else:                  # from now on it evokes the same
             one, other = self.lexicon.hear([word])[0], self.lexicon.ids[meaning]
             for m in self.lexicon.senses.values():
-                for kept in (m.heard, m.together, m.fits, m.other, m.wary):
-                    kept[one] = kept[other]
+                for name in m.OF_WORDS:
+                    getattr(m, name)[one] = getattr(m, name)[other]
 
     def sort_of(self, word: str) -> Optional[str]:
         if word not in self._sorts:
@@ -244,7 +244,7 @@ class Ear(Listener):
             possible.update({IDENTIFY: False, SAME: False, CONFIRM: False, DESCRIBE: False})
         if self.told_of and named < 2:       # after somebody told of something, "who did it ?" makes sense
             possible[WHO] = True
-        wants = frozenset(k for k in (*Listener._may_want(sorts, puzzled), *ALL_KINDS[8:]) if possible.get(k, True))
+        wants = frozenset(k for k in (*Listener._may_want(sorts, puzzled).intersection(KINDS), *MORE_KINDS) if possible.get(k, True))
         if NOUN in sorts and "quality" in sorts[len(sorts) - sorts[::-1].index(NOUN):]:     # something is said or asked of it
             wants -= {DESCRIBE, ADD, REMOVE, SAME}
             if sorts[len(sorts) - sorts[::-1].index(NOUN):].count("quality") > 1:
@@ -358,7 +358,8 @@ class Event:
 class Talk:
     CHECKED = 0.5            # how likely a word must be to be taken as true
     SURE = 0.9               # the same for saying it without being asked
-    RIVAL = 0.5              # and what share of the evidence for the best word for it
+    TURNED = 1.5             # by how much more evidence it is the other way round
+    RIVAL = 0.8              # and what share of the evidence for the best word for it
 
     def __init__(self, brain: GroundedBrain, seed: int = 0):
         self.brain, self.lexicon, self.seed = brain, brain.lexicon, seed
@@ -376,7 +377,7 @@ class Talk:
 
     # -- Learning to talk -------------------------------------------------------------
 
-    def learn(self, n_lessons: int = 8000, films: int = 4000, guesses: int = 3000) -> "Talk":
+    def learn(self, n_lessons: int = 8000, films: int = 4000, guesses: int = 3000, mix_ups: int = 6000) -> "Talk":
         room = len(self.lexicon.senses[THING].heard)
         cells = Cells()
         cells.thresholds, cells.share = np.full(2 * MOST + 2, 0.5, np.float32), np.ones(2 * MOST + 2)
@@ -394,6 +395,7 @@ class Talk:
         roles = [(w, p in (LITTLE, PHRASE)) for lesson in lessons for w, p in zip(lesson.words, lesson.parts)]
         self.ear.little = {w for w, small in roles if small} - {w for w, small in roles if not small}
         self._listen(films)
+        self._mix_ups(mix_ups)
         self._yesterday(1200)
         self.ear.learn([replace(lesson, words=tuple(self.ear.apart(lesson.words))) for lesson in lessons])
         self.ear._sorts.clear()
@@ -557,6 +559,42 @@ class Talk:
         # Ways to go are the phrases that follow words which can also stand without one ("walks into", but not "stands on")
         free = {w for w, c in near.items() if any(after != "<where>" for _, after in c)}
         self.ways = {p for p, words in follows.items() if sum(n for w, n in words.items() if w in free) >= 2}
+
+    def _mix_ups(self, n: int) -> None:
+        """
+        Watch films, think of a word for what happens, and hear which one somebody else says. Only words
+        with the same ending can stand for each other: "walks" is no wrong word for what "walking" is said of.
+        What it mixed up lately, it is often shown again.
+        """
+        teacher, sense = Teacher(self.brain.world), self.lexicon.senses[MOVE]
+        alike: Dict[str, List[int]] = defaultdict(list)
+        for w in self.usual:
+            if self.ear.sort_of(w) == MOVE:
+                alike[self._ending(w)].append(self.lexicon.ids[w])
+        names = list(self.lexicon.ids)
+        ending = {i: e for e, ids in alike.items() for i in ids}
+        before: List[np.ndarray] = []
+        checked: Set[int] = set()
+        again: List[str] = []
+        for k in range(n):
+            once_more = bool(again) and self.rng.random() < 0.7
+            lesson = teacher.show(str(self.rng.choice(again))) if once_more else teacher.watch()
+            said = [i for w in lesson.words if (i := self.lexicon.ids.get(w)) in ending]
+            if len(said) != 1 or len(alike[ending[said[0]]]) < 2:
+                continue
+            i, fired = said[0], self.brain.watch(lesson.scene)[MOVE]
+            other = sense.mix_up(i, np.array([j for j in alike[ending[i]] if j != i]), fired, 0.03 / (1 + 2 * k / n))
+            if other is not None:
+                again += [v for v in (*STAYING, *GOING, *ACTING) if v == lesson.scene.verb or names[other] in (does(v), doing(v), done(v))]
+                again = again[-20:]
+            if once_more:
+                continue
+            if k > n / 2 and len(before) == self.brain.OTHERS:      # its words answer differently now, so it checks them anew
+                if i not in checked:
+                    checked.add(i)
+                    sense.fits[i], sense.other[i] = 0.0, 0.0
+                sense.compare(np.array([i]), fired, np.array(before))
+            before = [fired, *before][: self.brain.OTHERS]
 
     def _yesterday(self, n: int) -> None:
         """Somebody tells of a film just seen: "the dog threw the ball". Forms that are new to it get the meaning of what it saw."""
@@ -796,7 +834,8 @@ class Talk:
     def _relate(self, words: Sequence[str], seek: Optional[str] = None) -> Tuple[Optional[Event], bool]:
         """The event a sentence speaks of, seen with the right one of its things in mind first, and whether it is just so."""
         roles = self.brain.roles(words)
-        roles = [None if self.ear.sort_of(w) in (None, NOT) else r for w, r in zip(words, roles)]
+        sorts = [self.ear.sort_of(w) for w in words]       # knows better whether a word is for a place, by how it is used
+        roles = [None if s in (None, NOT) else s if s in (WHERE, MOVE) and w in self.lexicon.ids else r for w, s, r in zip(words, sorts, roles)]
         if seek is not None:          # the one asked for is not the one that is named
             named = SECOND if seek == FIRST else FIRST
             roles = [named if r in ROLES else r for r in roles]
@@ -816,6 +855,15 @@ class Talk:
                     meanings, all_ = self.lexicon.senses[MOVE], [self.lexicon.ids[w] for w in self.usual]
                     fit = meanings.evidence(np.array([self.lexicon.ids[w] for w in said]), view)[:, 0]
                     fits = bool(fit.min() >= self.RIVAL * meanings.evidence(np.array(all_), view).max())
+                if role in ROLES and fits and len(said) == 1:      # calls it what the other one does
+                    who = best.first if role == FIRST else best.second
+                    if who is not None:
+                        who.name = said[0]
+                if role in (WHERE, MOVE) and fits and seek is None:       # or is it the other one who does it to this one?
+                    ids = np.array([self.lexicon.ids[w] for w in said])
+                    for other in (e for e in self.events if e.first is best.second and e.second is best.first and not e.told):
+                        here, there = (self.lexicon.senses[sense].evidence(ids, e.fired[sense]).sum() for e in (best, other))
+                        fits &= bool(there - here < self.TURNED)
         return best, fits
 
     # -- One utterance ------------------------------------------------------------------------
@@ -1178,10 +1226,12 @@ class Talk:
             return self.voice.say("lost", {})
         self.last = event.first
         about = [self.ear.sort_of(w) for w in words]
-        kind, slots, _ = self._statement(event, where=True if MOVE not in about else False if fits else None)
+        other = [e for e in self.events if not fits and not e.told and e.first is event.second and e.second is event.first]
+        kind, slots, _ = max((self._statement(e, where=True if MOVE not in about else False if fits else None) for e in (event, *other)), key=lambda x: x[2])
         if not fits:                  # what it would say itself of what it sees is so
             answer = {w for said in slots.values() for x in said for w in x.split()}
-            fits = kind == "doing" and answer == {w for w, s in zip(words, about) if s in (NOUN, MOVE, WHERE)}
+            asked = {w for w, s in zip(words, about) if s in (NOUN, MOVE, WHERE)}
+            fits = kind == "doing" and slots["<1>"][0] == event.first.name and len(answer) == len(asked) and all(any(self._same(w, a) for a in answer) for w in asked)
         if event.told and not (event.second and event.first):
             return self.voice.say("yes" if fits else "no", {})
         return self.voice.say(f"{'yes' if fits else 'no'} {kind}", slots)
@@ -1190,7 +1240,7 @@ class Talk:
 
     def remember(self) -> tuple:
         """All that a conversation can change about what words mean, for `forget_since`."""
-        kept = {s: [x.copy() for x in (m.heard, m.together, m.common, m.fits, m.other, m.wary)] + [m.all] for s, m in self.lexicon.senses.items()}
+        kept = {s: {name: getattr(m, name).copy() for name in (*m.OF_WORDS, "common")} | {"all": m.all} for s, m in self.lexicon.senses.items()}
         return dict(self.lexicon.ids), kept, dict(self.ear.acts), set(self.ear.little), dict(self.brain.usual_size)
 
     def forget_since(self, before: tuple) -> None:
@@ -1201,6 +1251,6 @@ class Talk:
             return
         self.lexicon.ids, self.ear.acts, self.ear.little, self.brain.usual_size = dict(ids), dict(acts), set(little), dict(sizes)
         for s, m in self.lexicon.senses.items():
-            *arrays, m.all = kept[s]
-            m.heard, m.together, m.common, m.fits, m.other, m.wary = (x.copy() for x in arrays)
+            for name, x in kept[s].items():
+                setattr(m, name, x if name == "all" else x.copy())
         self.ear._sorts.clear()

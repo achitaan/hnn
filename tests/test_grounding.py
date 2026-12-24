@@ -7,7 +7,8 @@ import pytest
 
 from neurogenesis.grounding.brain import FIRST, SECOND, GroundedBrain
 from neurogenesis.grounding.judging import CLEAREST, LEVELS, Choice
-from neurogenesis.grounding.senses import THING
+from neurogenesis.grounding.meaning import Meanings
+from neurogenesis.grounding.senses import THING, Cells
 from neurogenesis.grounding.sentences import (
     ACTING_FORMS, COMMANDS, DEV_FORMS, FINAL_FORMS, GOING_FORMS, PLACED, STAYING_FORMS, Examiner, Teacher, does, doing, done, withheld,
 )
@@ -116,3 +117,39 @@ def test_order_of_words_is_learned_from_watching(brain):
     passive = brain.roles("the ball is pushed by the car".split())
     assert (active[1], active[4]) == (FIRST, SECOND)
     assert (passive[1], passive[6]) == (SECOND, FIRST)
+
+
+def test_words_that_are_mixed_up_are_told_apart():
+    """Two words of which only one rare cell differs, among many that vary by chance."""
+    rng = np.random.default_rng(0)
+    m = Meanings(np.ones(40))
+
+    def felt(word):
+        fired = rng.random(40) < 0.5
+        fired[0] = word == 1
+        return fired.astype(float)
+
+    for _ in range(60):
+        word = int(rng.integers(2))
+        m.learn(np.array([word]), felt(word))
+    m.share = np.r_[0.02, np.ones(39)]       # it has little say
+    ids = np.array([0, 1])
+
+    def right():
+        rng_words = [int(w) for w in rng.integers(2, size=300)]
+        return np.mean([m.evidence(ids, felt(w))[:, 0].argmax() == w for w in rng_words])
+
+    before = right()
+    m.share = np.ones(40)
+    for _ in range(1500):
+        word = int(rng.integers(2))
+        m.mix_up(word, np.array([1 - word]), felt(word), 0.03)
+    assert right() > max(before, 0.95)
+
+
+def test_cells_tell_gone_from_smaller():
+    """Being gone is rare, so thresholds at common values alone cannot see it."""
+    felt = np.r_[np.ones(960), np.full(20, 0.5), np.zeros(20)][:, None].astype(np.float32)
+    cells = Cells(stepped=True)
+    cells.adjust(felt)
+    assert (cells.fire(np.array([0.5])) != cells.fire(np.array([0.0]))).any()
