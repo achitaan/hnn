@@ -8,14 +8,15 @@ takes the sentence pairs of the shared language test (`language_test`), and one 
 
   swapped     real sentences that no brain heard, against the same with two neighbours swapped
 
-  spiking     the circuit of `grammar.SentenceCircuit`
+  spiking     the circuit of `grammar.SentenceCircuit`; it judges sentences and does nothing else
+  joined      the talking brain of PR 14 with that circuit as its ear for grammar: it takes the whole test
   no memory   the same without the slow memory of what was said earlier in the sentence
   usage kinds the same with the kinds of words from `word_kinds`
   three words counting which word followed which two (a word trigram with back-off) on the same
               sentences; arithmetic, not neurons: the usual yardstick for "only local word order"
 
 Seeds follow `fair_benchmark`. Tune on DEV_SEEDS with the practice items. `--final` takes the
-locked final items on FINAL_SEEDS, for the spiking column only, and is recorded in the ledger:
+locked final items on FINAL_SEEDS, for the joined brain only, and is recorded in the ledger:
 use it once, to report a finished change.
 
     python3 -m neurogenesis.language.grammar_benchmark                      # about 40 min on 4 cores
@@ -34,7 +35,7 @@ import numpy as np
 
 from neurogenesis.language import corpus
 from neurogenesis.language.grammar import SentenceCircuit
-from neurogenesis.language.listener import HEARD, HEARD_FOR_KINDS, GrammarEar, raise_listener
+from neurogenesis.language.listener import HEARD, HEARD_FOR_KINDS, GrammarEar, TalkerWithEar, raise_listener
 from neurogenesis.language_test.models import Model
 from neurogenesis.language_test.run import DEV_SEEDS, FINAL_SEEDS, take_test
 
@@ -86,8 +87,12 @@ class ThreeWords(Model):
 
 def make(column: str, n_heard: int, notes: Optional[Path] = None):
     def one(seed: int) -> Model:
-        if column == "three words":
-            model: Model = ThreeWords(corpus.split_childes(seed, max(n_heard, HEARD_FOR_KINDS))[0][:n_heard])
+        if column == "joined":
+            from neurogenesis.language_test.run import _talking
+
+            model: Model = TalkerWithEar(_talking(seed), raise_listener(seed, n_heard))
+        elif column == "three words":
+            model = ThreeWords(corpus.split_childes(seed, max(n_heard, HEARD_FOR_KINDS))[0][:n_heard])
         else:
             model = GrammarEar(raise_listener(
                 seed, n_heard, kinds="usage" if column == "usage kinds" else "company",
@@ -118,7 +123,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--out", type=Path)
     args = ap.parse_args(argv)
     seeds = tuple(args.seeds or (FINAL_SEEDS if args.final else DEV_SEEDS))
-    columns = args.columns or (["spiking"] if args.final else ["spiking", "no memory", "usage kinds", "three words"])
+    columns = args.columns or (["joined"] if args.final else ["spiking", "no memory", "usage kinds", "three words"])
     corpus.childes()   # download before the workers start
     results: Dict[str, Any] = {}
     notes = args.out.with_suffix(".swapped.jsonl") if args.out else None
@@ -127,8 +132,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         notes.write_text("")
     for column in columns:
         out = take_test(make(column, args.heard, notes), seeds, args.final, args.workers, args.note, name=column)
-        results[column] = {k: out[k] for k in ("overall", "sections", "parts", "topics", "seeds", "test", "per_seed") if k in out}
-        print(column, {k: round(100 * v[0], 1) for k, v in out["parts"].items() if "grammar" in k or "real" in k}, flush=True)
+        results[column] = {k: out[k] for k in ("overall", "sections", "parts", "topics", "speaking", "seeds", "test", "per_seed") if k in out}
+        print(column, "overall", round(100 * out["overall"][0], 1), {k: round(100 * v[0], 1) for k, v in out["parts"].items()}, flush=True)
     if args.out and notes is not None:
         rows = [json.loads(line) for line in notes.read_text().splitlines()]
         notes.unlink()
