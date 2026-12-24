@@ -59,15 +59,15 @@ def test_exploring_uses_only_the_chosen_sense_and_forgets_no_sense(grown):
     brain, world, known, new = grown
     brain = copy.deepcopy(brain)
     explorer = Explorer(brain, np.random.default_rng(5))
-    for sense in ("taste", "touch", "sound", *["image"] * 7):
+    for sense in ("taste", "touch", "sound", *["image"] * explorer.memories_per_word):
         result = explorer.explore(world.sample(new[0]), sense)
         assert result.simultaneous_count == 0
         memory = brain.episodic_buffer[-1]
         assert {s for s in SENSES if memory[s] is not None} == {"image", sense}
     mine = [m for m in brain.episodic_buffer if m["concept"] == new[0]]
-    assert len(mine) == explorer.MEMORIES_PER_WORD
+    assert len(mine) == explorer.memories_per_word
     assert all(any(m[s] is not None for m in mine) for s in SENSES)
-    assert Counter(m["concept"] for m in brain.episodic_buffer)[known[0]] == 3
+    assert Counter(m["concept"] for m in brain.episodic_buffer)[known[0]] == brain.memories_per_word
     assert brain.net.verify_dales_law()
 
 
@@ -81,7 +81,7 @@ def test_a_much_explored_brain_can_still_judge_what_is_new(grown):
             explorer._store(world.sample(name), {"image", sense})
     for name in known:
         mine = [m for m in brain.episodic_buffer if m["concept"] == name]
-        assert len(mine) == explorer.MEMORIES_PER_WORD
+        assert len(mine) == explorer.memories_per_word
         assert all(sum(m[s] is not None for m in mine) >= 2 for s in SENSES)
     fresh = Explorer(brain, np.random.default_rng(6))
     assert fresh.name(takes(world, known[0], fresh.rng)) == known[0]
@@ -90,12 +90,13 @@ def test_a_much_explored_brain_can_still_judge_what_is_new(grown):
 
 def test_choosing_for_itself_teaches_more_than_random_experiences(grown):
     brain, world, known, new = grown
-    learned = {}
-    for policy in ("curious", "random"):
-        pupil = copy.deepcopy(brain)
-        play(pupil, world, known, new, policy, steps=6 * len(new), seed=5)
-        learned[policy] = naming(pupil, world, new, seed=5, tries=4)["all_senses"]
-    assert learned["curious"] > learned["random"] + 0.2
+    learned = {"curious": [], "random": []}
+    for policy, scores in learned.items():
+        for seed in (5, 6, 7):
+            pupil = copy.deepcopy(brain)
+            play(pupil, world, known, new, policy, steps=6 * len(new), seed=seed)
+            scores.append(naming(pupil, world, new, seed=seed, tries=4)["all_senses"])
+    assert np.mean(learned["curious"]) > np.mean(learned["random"]) + 0.2
 
 
 def test_a_screen_of_static_does_not_hold_its_attention(grown):

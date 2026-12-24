@@ -82,6 +82,9 @@ python -m neurogenesis words lemon elefant "yellow citrus fruit"
 # Hear it tell, in sentences it builds itself, what it senses and does
 python -m neurogenesis gpt-speak apple*2 coffee bell
 
+# The same brain with every skill: it also foresees events, gives reasons, uses tools, fetches things and keeps a notebook
+python -m neurogenesis gpt-talk --every-skill --memory talks/every_skill.npz --notebook talks/notes.json --save
+
 # 4. Stage 8 Online Continual Teaching + Zero-Shot Reasoning (no Transformer retraining!)
 python -m neurogenesis gpt-teach --word soup --exposures 6 --prompt "I see soup next to ice. I taste the hot one."
 

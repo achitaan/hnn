@@ -25,6 +25,7 @@ from neurogenesis.training.curriculum import (
     train_word_first_baseline,
 )
 from neurogenesis.transformer.episodes import ReasoningEpisode, build_reasoning_datasets
+from neurogenesis.transformer.reasoning import play_with_things
 from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
 from neurogenesis.transformer.word_learning import FIRST_KINDS_MIX, WordLesson, build_word_lessons
 from neurogenesis.world.room_world import RoomWorld
@@ -37,11 +38,12 @@ CLOSE_UPS = 1 / 3   # share of what a brain with everything on sees up close and
 def everything_on(seed: int) -> Dict[str, Any]:
     """
     Options for `pretrain_neurogenesis_gpt` that raise a brain with every improvement: it grows
-    up on close-ups and on films of a busy room, and learns what question words mean.
+    up on close-ups and on films of a busy room, learns what question words mean, and plays with
+    things to find out what heating, cooling, soaking and dropping do.
     """
     return {
         "world": RoomWorld(seed, films=True, close_ups=CLOSE_UPS), "learned_attention": True,
-        "reuse_sensory_checkpoint": False,
+        "reuse_sensory_checkpoint": False, "watches_events": True,
     }
 
 
@@ -86,6 +88,7 @@ def pretrain_neurogenesis_gpt(
     n_word_lessons: Tuple[int, int] = (6000, 3000),
     world: Optional[EmbodiedWorld] = None,
     brain_options: Optional[Dict[str, Any]] = None,
+    watches_events: bool = False,
     verbose: bool = True,
 ) -> Dict[str, Any]:
     """
@@ -99,7 +102,8 @@ def pretrain_neurogenesis_gpt(
 
     `world` is where the senses grow up and new objects are met later (by default a plain
     `EmbodiedWorld`), and `brain_options` go to `NeuroGenesisBrain`, such as `seeks_objects`.
-    Neither fits a reused sensory checkpoint.
+    Neither fits a reused sensory checkpoint. With `watches_events` it plays with half of the
+    things at the end, so that it can think through what happens to any of them (see `reasoning`).
     """
     if reuse_sensory_checkpoint and (world is not None or brain_options):
         raise ValueError("world and brain_options need reuse_sensory_checkpoint=False")
@@ -157,6 +161,8 @@ def pretrain_neurogenesis_gpt(
     # Stage 7: NREM Sleep Replay & Synaptic Homeostasis (SHY)
     t_s7 = time.perf_counter()
     sleep_stats = model.consolidate_sleep(train_eps, n_replay=36)
+    if watches_events:
+        play_with_things(model, seed)
     s7_time = time.perf_counter() - t_s7
     model.save_checkpoint(ckpt_dir / "gpt_stage_7.npz")
     model.save_checkpoint(ckpt_dir / "gpt_latest.npz")
