@@ -56,10 +56,14 @@ Every change **must** preserve these invariants:
 - `neurogenesis/language/` — Real words:
   - `word_store.py` — `WordStore`, a separate spiking store of spellings and descriptions; `real_words()` lists 31,243 common words from `words.json.gz` (made by `build_words.py`).
   - `benchmark.py` — the store at 1,000 to 30,000 words. `speech_benchmark.py` — what a growing vocabulary costs the speech cortex.
+- `neurogenesis/language_test/` — The shared test of real language that every line of work on language takes (see its `README.md`): vocabulary, grammar (own pairs plus Zorro and BLiMP), understanding and speaking.
+  - `items.py` — the practice items and how they are made. `data/final.lock` — the final items, scrambled; only `run --final` opens it, and each use is written to `results/language_test_final_uses.jsonl`. **Never print, save or tune on final items**, and never train on the wordings of `items.py`, on `data/`, or on Zorro or BLiMP.
+  - `models.py` — what a model must be able to do, and the adapters for the brains (`pr12`, `pr14`). `baselines.py` — chance, a trigram model and a small transformer, which read child-directed speech (AO-CHILDES, fetched on first use) and `lessons.world_text`.
+  - `lessons.py` — a textbook of the brain's world in plain English that any model may learn from.
 - `neurogenesis/world/` — Synthetic multi-sensory concept stimuli.
 - `neurogenesis/training/` — Developmental & GPT training pipelines.
 - `neurogenesis/server/` & `web/` — FastAPI server and interactive Brain / Spiking GPT Studio UI.
-- `tests/` — Pytest suite (`test_engine.py`, `test_brain.py`, `test_transformer.py`, `test_api.py`, `test_stress_benchmark.py`, `test_relational_and_multiturn.py`, `test_told_descriptions.py`, `test_combined_brain.py`, `test_conversation.py`).
+- `tests/` — Pytest suite (`test_engine.py`, `test_brain.py`, `test_transformer.py`, `test_api.py`, `test_stress_benchmark.py`, `test_relational_and_multiturn.py`, `test_told_descriptions.py`, `test_combined_brain.py`, `test_conversation.py`, `test_language_test.py`).
 - `checkpoints/` — Trained `.npz` weights and training history JSONs (committed on `main` only).
 - `results/` — Benchmark JSONs and PNG plots (committed on `main` only).
 - `OPTIMIZATION_LOG.md` & `HANDOFF.md` — Campaign progression ledger and resume notes.
@@ -106,6 +110,7 @@ python3 -m neurogenesis.conversation.benchmark               # raises brains fir
 python3 -m neurogenesis.language.benchmark                   # real words; about 9 min on 4 cores
 python3 -m neurogenesis.language.speech_benchmark            # about 2 min
 python3 -m neurogenesis.transformer.whole_brain_benchmark    # one brain, every skill; about 25 min on 4 cores
+python3 -m neurogenesis.language_test.run pr14               # the shared language test, practice items; --final only to report a finished change
 ```
 
 ---
