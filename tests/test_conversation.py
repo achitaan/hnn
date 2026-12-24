@@ -1,13 +1,14 @@
 """Tests for a vocabulary that grows and for holding conversations."""
 
 import copy
+from itertools import combinations
 
 import numpy as np
 import pytest
 
 from neurogenesis.conversation import held_out_wordings as held_out
 from neurogenesis.conversation.benchmark import make_up
-from neurogenesis.conversation.conversation import Conversation, learn_to_converse
+from neurogenesis.conversation.conversation import Conversation, Listener, learn_to_converse
 from neurogenesis.conversation.lessons import LESSONS, REFERENCES
 from neurogenesis.conversation.sorting import Sorter
 from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
@@ -115,12 +116,35 @@ def test_sentences_it_cannot_make_sense_of_do_not_break_it(talk):
 
 
 def test_test_wordings_are_not_lessons():
-    taught = {t for table in (LESSONS, REFERENCES) for forms in table.values() for t in forms}
-    for table in (held_out.DEV, held_out.FINAL):
-        assert not taught & {t for forms in table.values() for t in forms}
-    assert not {t for v in held_out.DEV.values() for t in v} & {t for v in held_out.FINAL.values() for t in v}
+    def forms(*tables):
+        return {t.strip(" .?!") for table in tables for v in table.values() for t in v} - {"it"}
+
+    sets = {
+        "lessons": forms(LESSONS, REFERENCES), "dev": forms(held_out.DEV, held_out.DEV_REFERENCES),
+        "second": forms(held_out.SECOND, held_out.SECOND_REFERENCES), "final": forms(held_out.FINAL, held_out.FINAL_REFERENCES),
+    }
+    for (a, first), (b, second) in combinations(sets.items(), 2):
+        assert not first & second, (a, b)
 
 
 def test_made_up_conversations_are_repeatable():
     a, b = (make_up(7, held_out.DEV, held_out.DEV_REFERENCES) for _ in range(2))
     assert [(t.kind, t.text) for t in a] == [(t.kind, t.text) for t in b] and len(a) >= 11
+
+
+def test_a_word_can_be_asked_about_and_explained_in_one_breath(talk):
+    talk.say("i see a apple and a snow .")
+    assert talk.say("what is blicky ? it means cold .").text == "okay , blicky means cold ."
+    assert talk.say("which one is blicky ?").text == "it is the snow ."
+
+
+def test_whoever_takes_a_thing_is_not_what_leaves(talk):
+    talk.say("i see a apple and a bell .")
+    assert talk.say("the cat ran away with the bell .").text == "okay , the bell is gone ."
+    assert talk.scene == ["apple"]
+
+
+def test_words_rule_out_some_readings():
+    may = Listener._may_want
+    assert not {"tell", "remove", "add", "define"} & may([None, None, "quality"], False)
+    assert "define" in may([None, None, "quality"], True) and "define" in may(["<new>", None, "quality"], False)
