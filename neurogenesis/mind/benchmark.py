@@ -119,7 +119,7 @@ def raise_minds(seed: int, folder: Path) -> None:
     paths = {which: folder / "minds" / f"{seed}-{which}.npz" for which in (*ALONE, JOINED, LATER)}
     if all(p.exists() for p in paths.values()):
         return
-    start = Mind(m := get_brain(seed, folder), learn_to_converse(m, seed).listener)
+    start = Mind.of(learn_to_converse(get_brain(seed, folder), seed))
     for which, skills in {**ALONE, JOINED: ("wishes", "events", "tools", "acting")}.items():
         mind = copy.deepcopy(start)
         for skill in skills:

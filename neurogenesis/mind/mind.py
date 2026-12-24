@@ -33,7 +33,7 @@ from neurogenesis.conversation.goals import LESSONS as WISH_LESSONS, GoalListene
 from neurogenesis.conversation.lessons import ADD, DEFINE, DEFINED, LITTLE, TELL, THING, Lesson, build_lessons
 from neurogenesis.conversation.sorting import Sorter
 from neurogenesis.mind.lessons import CALLS, COMPARE, HAPPEN, HOW, MAKE, TALK, WHY, WISH, build
-from neurogenesis.transformer.episodes import ParsedPrompt, tokenize_text
+from neurogenesis.transformer.episodes import ParsedPrompt
 from neurogenesis.transformer.reasoning import MAX_PLAN, NEWS, _picture, _state_of, certainty, play_with_things
 from neurogenesis.transformer.spiking_transformer import (
     _ATTR_TO_IDX, _OPP_MAP, MAX_WM_SLOTS, SpikingCorticalTransformer, ThoughtGenerationResult,
@@ -143,13 +143,25 @@ class Mind(Conversation):
     def __init__(
         self, model: SpikingCorticalTransformer, listener: Listener, switch: Optional[Switchboard] = None,
         tools: Optional[ToolTalk] = None, wishes: Optional[GoalListener] = None, actor: Optional[Actor] = None,
-        workshop: Optional[Callable[[str], Optional[Thing]]] = None,
+        workshop: Optional[Callable[[str], Optional[Thing]]] = None, **language: Any,
     ):
-        """`workshop` takes a name and gives a real thing of that kind to try things out on, or None."""
+        """
+        `workshop` takes a name and gives a real thing of that kind to try things out on, or None.
+        `language`: the parts of a `Conversation` that it may have or not (`events`, `words`, `speaker` ...).
+        """
         self.switch, self.tools, self.wishes = switch, tools, wishes
         self.actor, self.workshop = actor, workshop
         self._told: Dict[str, Tuple[State, State]] = {}
-        super().__init__(model, listener)
+        super().__init__(model, listener, **language)
+
+    @classmethod
+    def of(cls, talk: Conversation, *skills: Any, **more: Any) -> "Mind":
+        """The same brain as in the conversation, with these skills as well."""
+        mind = cls(talk.model, talk.listener, *skills, **more, **{k: getattr(talk, k) for k in ("events", "words", "speaker", "together", "order")})
+        mind.worked_out = talk.worked_out
+        return mind
+
+    _STANDING = (*Conversation._STANDING, "sensed", "places", "states", "story", "told_last", "unknown")
 
     def start_over(self) -> None:
         super().start_over()
@@ -261,25 +273,29 @@ class Mind(Conversation):
             return super()._speak(reply, thing, quality)
         return REPLIES[reply].replace("the {n}", "it").format(q=quality)     # there is no word for it yet
 
+    def _describe(self, thing: str, act: Optional[str], qualities: Sequence[str]) -> str:
+        return super()._describe(thing, act, qualities) if thing in self._nouns else f"it is {' and '.join(qualities)} ."
+
     # -- One utterance -------------------------------------------------------------
     def say(self, text: str) -> Reply:
         self.used_tool, self.calls = None, []
-        text = text.lower().strip()
+        return super().say(text.lower().strip())
+
+    def _reply(self, words: Sequence[str]) -> Reply:
+        text = " ".join(words)
         if self.unknown:
-            self._ties = 0
             learned = self._hear_what_it_is(text)
             if learned is not None:
                 return Reply(learned, DEFINE, self.last, self._ties)
-        words = tokenize_text(text)
         for word in words:
             self._study(word)
         if self.actor is not None and self.wishes is not None and self.puzzle is None:
             if self._calls_for(words, wish=True) == WISH:
                 goal = self.wishes.understand(text)
                 if goal is not None:
-                    self.calls, self._ties = [WISH], 0
+                    self.calls = [WISH]
                     return Reply(self._fetch(goal), WISH, self.last, self._ties)
-        return super().say(text)
+        return super()._reply(words)
 
     def _qualities(self, words: Sequence[str]) -> List[str]:
         meanings = (self.listener.meaning(w) for w in words if self.listener.sort_of(w) == "quality")
@@ -328,10 +344,11 @@ class Mind(Conversation):
         self.calls.append(TALK)
         return super()._respond(words)
 
-    def _note(self, thing: str, qualities: Sequence[Optional[str]]) -> str:
-        reply = super()._note(thing, qualities)
-        if reply != LOST:
-            self.told_last = (thing, next(q for q in qualities if q in _ATTR_TO_IDX))
+    def _note(self, thing: str, qualities: Sequence[Optional[str]], lacks: Sequence[Optional[str]] = ()) -> str:
+        reply = super()._note(thing, qualities, lacks)
+        so = [q for q in qualities if q in _ATTR_TO_IDX]
+        if reply != LOST and so:
+            self.told_last = (thing, so[0])
         return reply
 
     def _remove(self, thing: str) -> str:
@@ -628,7 +645,7 @@ class Mind(Conversation):
             tools = ToolTalk.load(path.with_suffix(".checking.npz"), model, ToolUser.load(path.with_suffix(".tools.npz"), model.sensory_brain))
         if "actor" in meta["has"] and home is not None:
             actor = Actor.load(path.with_suffix(".acting.npz"), model, home)
-        return cls(model, ear, switch, tools, wishes, actor, workshop)
+        return cls.of(talk, switch, tools, wishes, actor, workshop)
 
 
 class _Watched:
@@ -689,10 +706,11 @@ def learn_what_is_called_for(mind: Mind, seed: int) -> None:
 
 def learn_everything(
     model: SpikingCorticalTransformer, seed: int = 0, home: Optional[HomeWorld] = None,
-    workshop: Optional[Callable[[str], Optional[Thing]]] = None, play: int = 3000, talks: int = 800,
+    workshop: Optional[Callable[[str], Optional[Thing]]] = None, play: int = 3000, talks: int = 800, **language: Any,
 ) -> Mind:
-    """Teach one brain that knows words and objects to converse, and then every other skill, one after another."""
-    mind = Mind(model, learn_to_converse(model, seed).listener, workshop=workshop)
+    """Teach one brain that knows words and objects to converse, and then every other skill, one after
+    another. `language`: what else to give `learn_to_converse`."""
+    mind = Mind.of(learn_to_converse(model, seed, **language), workshop=workshop)
     for skill in SKILLS:
         learn_skill(mind, skill, seed, home, play, talks)
     learn_what_is_called_for(mind, seed)
