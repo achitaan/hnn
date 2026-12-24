@@ -32,7 +32,8 @@ class Explorer:
     CURIOUS_ABOVE_PICTURED = 0.8    # that for brains with pictures of words, to which known things look less strange
     BLUR = 1.0              # pixels; graininess would otherwise swamp the edge detectors
     PICTURE_SHARE = 2 / 3   # say of a word's average picture, against single memories, in what is seen
-    PICTURE_ERROR = 0.018   # mismatch always allowed for, so that a grainy look at a well-known thing is not strange
+    TUNED_PICTURE_SHARE = 0.85      # the same once the brain knows how looks vary (`NeuroGenesisBrain.likeness`)
+    PICTURE_ERROR = 0.018   # until then, mismatch always allowed for, so that a grainy look at a well-known thing is not strange
     UNKNOWN_SENSE = 3.0     # strangeness of a sense never met with a word, when choosing between words
     MEMORIES_PER_WORD = 8   # at least: room for two of each sense, enough to know how much it varies
 
@@ -130,6 +131,7 @@ class Explorer:
             usual = self.usual_mismatch[sense]
             expected[sense] = max(usual, (usual + wobble) / 2)
         pictured = self._picture_mismatch([t["image"] for t in takes]) if "image" in codes else {}
+        share, error = (self.TUNED_PICTURE_SHARE, 0.0) if self.brain.eye_is_tuned else (self.PICTURE_SHARE, self.PICTURE_ERROR)
         best_word, best, least = "", float("inf"), float("inf")
         for word, memories in self._memories().items():
             strangeness = []
@@ -140,9 +142,9 @@ class Explorer:
                     strange = mismatch / expected[sense]
                     if sense == "image" and word in pictured:
                         # Senses noisier than usual blur the comparison with pictures just as much
-                        unlike = (pictured[word] + self.PICTURE_ERROR) / (self.usual_picture_mismatch + self.PICTURE_ERROR)
+                        unlike = (pictured[word] + error) / (self.usual_picture_mismatch + error)
                         unlike *= self.usual_mismatch[sense] / expected[sense]
-                        strange = (1.0 - self.PICTURE_SHARE) * strange + self.PICTURE_SHARE * unlike
+                        strange = (1.0 - share) * strange + share * unlike
                     strangeness.append(strange)
             if not strangeness:
                 continue
@@ -157,8 +159,10 @@ class Explorer:
         brain = self.brain
         if not brain.eye_to_words or not brain.times_pictured.any():
             return {}
-        match = brain.match_pictures([brain.look(v) for v in views]).mean(axis=0)
-        return {w: 1.0 - float(match[s]) for w, s in brain.noun_word_to_slot.items() if brain.times_pictured[s]}
+        looks = [brain.look(v) for v in views]
+        mismatch = -brain.likeness(looks) if brain.eye_is_tuned else 1.0 - brain.match_pictures(looks)
+        mismatch = mismatch.mean(axis=0)
+        return {w: float(mismatch[s]) for w, s in brain.noun_word_to_slot.items() if brain.times_pictured[s]}
 
     def is_new(self, takes: Sequence[Take]) -> bool:
         return self.recognise(takes)[1] > self.NEW_ABOVE

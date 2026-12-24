@@ -204,3 +204,18 @@ def test_brain_saved_when_pictures_were_the_synapses_still_loads(grown, tmp_path
     assert loaded.looks_compared == 0
     assert np.array_equal(loaded.looks_like, loaded._synapses("vision"))
     assert np.array_equal(loaded.net.syn_weight, brain.net.syn_weight)
+
+
+def test_recognition_uses_what_varies_between_looks(grown):
+    """Speech and curiosity recognise things by `Explorer`, which must profit from the tuned eye too."""
+    _, world = grown
+    rng = np.random.default_rng(12)
+    looks = {n: [world.sample(n, rng=rng).image for _ in range(8)] for n in world.core_concepts}
+    right = {}
+    for tuned in (False, True):
+        brain = copy.deepcopy(grown[0])
+        brain.LOOKS_TO_TUNE = 100 if tuned else 10**9
+        assert brain.eye_is_tuned == tuned
+        explorer = Explorer(brain, np.random.default_rng(1))
+        right[tuned] = np.mean([explorer.closest([{"image": x}])[0] == n for n, seen in looks.items() for x in seen])
+    assert right[True] >= right[False] and right[True] > 0.5
