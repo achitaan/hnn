@@ -46,7 +46,7 @@ from neurogenesis.conversation.conversation import Conversation
 from neurogenesis.conversation.joined_benchmark import who_did_what
 from neurogenesis.mind import held_out_wordings
 from neurogenesis.mind.lessons import COMPARE, HAPPEN, HOW, MAKE, TALK, WHY, WISH
-from neurogenesis.mind.mind import Mind, learn_skill, learn_what_is_called_for
+from neurogenesis.mind.mind import Mind, learn_shared_meanings, learn_skill, learn_what_is_called_for
 from neurogenesis.training.tool_practice import bench_with
 from neurogenesis.transformer.asking_benchmark import answer_about, ask as ask_twice
 from neurogenesis.transformer.fair_benchmark import (
@@ -128,6 +128,7 @@ def raise_minds(seed: int, folder: Path) -> None:
         mind = copy.deepcopy(start)
         for skill in skills:
             learn_skill(mind, skill, seed)
+        learn_shared_meanings(mind, seed)
         learn_what_is_called_for(mind, seed)
         mind.save(paths[which])
     _notebook(seed, folder).unlink(missing_ok=True)
