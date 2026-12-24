@@ -5,6 +5,8 @@ import copy
 import pytest
 
 from neurogenesis.conversation.conversation import learn_to_converse
+from neurogenesis.family.talk import Talk as Teller
+from neurogenesis.family.talk import raise_speaker
 from neurogenesis.grounding.brain import GroundedBrain
 from neurogenesis.grounding.talk import Talk
 from neurogenesis.grounding.whole import Whole
@@ -19,7 +21,7 @@ def raised():
     words.learn([("scarlet", ("red", "colour")), ("honest", ("truth", "person")), ("wet", ("water",))])
     talking = learn_to_converse(SpikingCorticalTransformer.load_checkpoint("checkpoints/gpt_latest.npz"), seed=42, words=words)
     grounded = Talk(GroundedBrain(EverydayWorld(3), 3).grow_up(share=0.3), 3).learn(3000, 1500, 1500)
-    return Whole(talking, grounded), grounded.remember()
+    return Whole(talking, grounded, Teller(talking, raise_speaker(0))), grounded.remember()
 
 
 @pytest.fixture
@@ -70,3 +72,23 @@ def test_a_copy_goes_its_own_way(whole):
     other = copy.deepcopy(whole)
     other.say("there is a bell .")
     assert len(whole.heard) == 1 and len(whole.conversation.scene) == 1 and len(other.conversation.scene) == 2
+
+
+def test_what_somebody_did_is_said_back_and_can_be_corrected(whole):
+    fact = "the dog found a coin ."
+    whole.say(fact)
+    about = whole.teller.last.about
+    for _ in range(8):      # it is made to say it wrongly
+        whole.teller.speaker.hear(("the", "dog", "finded", "a", "coin", "."), about, "brain")
+    whole.start_over()
+    assert whole.say(fact).endswith("the dog finded a coin .")
+    assert whole.say(f"no , {fact}") == fact
+    assert whole.say("what did the dog find ?") == fact
+    assert not whole.everyday
+
+
+def test_what_the_teller_was_told_is_not_lost_on_the_grounded_half(whole):
+    whole.say("the dog found a coin .")
+    whole.say("the rabbit chased the dog .")
+    assert whole.everyday and whole.heard[0] == "the dog found a coin ."
+    assert "rabbit" in whole.say("who chased the dog ?")

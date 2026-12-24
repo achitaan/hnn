@@ -10,6 +10,9 @@ itself and to the whole:
   - questions with a real word that no lesson had ("which one is scarlet ?"), and with real words that mean none
     of what it can sense, where it should ask
   - told, with nothing in view. Here the talking half begins, and it is compared by itself as well
+  - told what somebody did, with rare words as often as common ones ("some mice opened a door ."): whether it says
+    that back without a mistake, at once, when it was corrected ("no , ..."), and later. The `family.Talk` in it is
+    compared by itself (`--only corrected` measures nothing else)
 
     python -m neurogenesis.grounding.whole_benchmark [--final] [--out results/whole_final.json]
 """
@@ -33,6 +36,11 @@ import numpy as np
 
 from neurogenesis.conversation.benchmark import joined_brain
 from neurogenesis.conversation.conversation import Conversation
+from neurogenesis.family.english import say_it
+from neurogenesis.family.speaker import Speaker
+from neurogenesis.family.talk import Talk as Teller
+from neurogenesis.family.talk import raise_speaker
+from neurogenesis.family.talk_benchmark import happenings, meaning
 from neurogenesis.grounding.brain import GroundedBrain
 from neurogenesis.grounding.saving import load, save
 from neurogenesis.grounding.first_lessons import CONFIRM, IDENTIFY
@@ -89,15 +97,48 @@ def talking_half(seed: int, folder: Path) -> Conversation:
 
 
 def whole_brain(seed: int, folder: Path = Path(BRAINS)) -> Whole:
-    """Raises both halves, or takes those kept in `folder`."""
-    return Whole(talking_half(seed, folder), grounded_half(seed, folder))
+    """Raises both halves and the speaker who can be corrected, or takes those kept in `folder`."""
+    conversation, path = talking_half(seed, folder), folder / str(seed) / "teller.npz"
+    if not path.exists():
+        raise_speaker(seed).save(path)
+    return Whole(conversation, grounded_half(seed, folder), Teller(conversation, Speaker.load(path)))
+
+
+def corrected(whole: Whole, seed: int, n: int, keep: List[tuple]) -> Dict[str, Dict[str, float]]:
+    """How it says what it is told somebody did, and what a correction changes. Each is told to a brain nobody corrected before."""
+    before, out = whole.talk.remember(), {}
+    for name, brain in (("teller", whole.teller), ("whole", whole)):
+        at_once, after, later = [], [], []
+        for h in happenings(seed, n):
+            fresh = copy.deepcopy(brain)
+            fresh.start_over()
+            teller = fresh.teller if name == "whole" else fresh
+
+            def say(text: str) -> str:
+                said = fresh.say(text)
+                if teller.puzzle is not None:       # it asks what a word means
+                    said = fresh.say(meaning(teller.puzzle[0], h))
+                return said if name == "whole" else said.text
+
+            told, right = " ".join(say_it(h, "parent")), " ".join(say_it(h, "brain"))
+            said = [say(told)]
+            at_once.append(said[0].endswith(right))
+            if not at_once[-1]:
+                said.append(say(f"no , {told}"))
+                after.append(said[1].endswith(right))
+            later.append(tuple(teller.speaker.say(h)) == say_it(h, "brain"))
+            whole.talk.forget_since(before)
+            keep.append(("corrected", name, [told], said, later[-1]))
+        for kind, hits in (("said back at once", at_once), ("said back once corrected", after), ("said later", later)):
+            if hits:
+                out.setdefault(kind, {})[name] = 100.0 * float(np.mean(hits))
+    return out
 
 
 def compare(whole: Whole, seed: int, final: bool, n: int, keep: List[tuple], only: Sequence[str] = ()) -> Dict[str, Dict[str, float]]:
     world, talk = EverydayWorld(seed + 60_000), whole.talk
     before = talk.remember()
     hits: Dict[str, Dict[str, List[bool]]] = {}
-    fresh_conversation = whole.conversation
 
     def grounded(seen: Any) -> Callable[[str], str]:
         talk.start_over()
@@ -106,23 +147,23 @@ def compare(whole: Whole, seed: int, final: bool, n: int, keep: List[tuple], onl
         return talk.say
 
     def both(seen: Any) -> Callable[[str], str]:
+        if seen is None:        # what one question teaches the talking half does not leak into the next
+            fresh = copy.deepcopy(whole)
+            fresh.start_over()
+            return fresh.say
         whole.start_over()
-        if seen is not None:
-            whole.watch(seen) if isinstance(seen, Scene) else whole.look(seen)
+        whole.watch(seen) if isinstance(seen, Scene) else whole.look(seen)
         return whole.say
 
     def talking(seen: Any) -> Callable[[str], str]:
-        fresh = copy.deepcopy(fresh_conversation)
+        fresh = copy.deepcopy(whole.conversation)
         return lambda text: fresh.say(text).text
 
     def ask(kind: str, seen: Any, sentences: Sequence[str], check: Callable[[str], bool], who: Dict[str, Callable]) -> None:
         for name, begin in who.items():
-            if seen is None and name == "whole":
-                whole.conversation = copy.deepcopy(fresh_conversation)       # what one question teaches does not leak into the next
             say = begin(seen)
             said = [say(s) for s in sentences][-1]
             talk.forget_since(before)
-            whole.conversation = fresh_conversation
             hits.setdefault(kind, {}).setdefault(name, []).append(bool(check(said)))
             keep.append((kind, name, list(sentences), said, hits[kind][name][-1]))
 
@@ -171,19 +212,22 @@ def compare(whole: Whole, seed: int, final: bool, n: int, keep: List[tuple], onl
     return {kind: {name: 100.0 * float(np.mean(x)) for name, x in by.items()} for kind, by in hits.items()}
 
 
-def evaluate(seed: int, final: bool, n: int, folder: str) -> Dict[str, Any]:
+def evaluate(seed: int, final: bool, n: int, folder: str, only: Sequence[str] = ()) -> Dict[str, Any]:
     start = time.time()
     whole = whole_brain(seed, Path(folder))
     keep: List[tuple] = []
-    scores = compare(whole, seed, final, n, keep)
+    scores = compare(whole, seed, final, n, keep, only)
+    if not only or "corrected" in only:
+        scores.update(corrected(whole, seed, n, keep))
     return {"seed": seed, "seconds": round(time.time() - start), "scores": scores, "examples": keep[:: max(1, n // 2)]}
 
 
 def summary(runs: Sequence[Dict[str, Any]]) -> Dict[str, Dict[str, Tuple[float, float]]]:
     kinds = runs[0]["scores"]
-    out = {k: {name: [r["scores"][k][name] for r in runs] for name in by} for k, by in kinds.items()}
+    out = {k: {name: [r["scores"][k][name] for r in runs if k in r["scores"]] for name in by} for k, by in kinds.items()}
     seen = [k for k in KINDS_ASKED if k in kinds]
-    out["all kinds of question"] = {name: [float(np.mean([r["scores"][k][name] for k in seen])) for r in runs] for name in ("grounded", "whole")}
+    if seen:
+        out["all kinds of question"] = {name: [float(np.mean([r["scores"][k][name] for k in seen])) for r in runs] for name in ("grounded", "whole")}
     return {k: {name: (round(float(np.mean(x)), 1), round(float(np.std(x)), 1)) for name, x in by.items()} for k, by in out.items()}
 
 
@@ -192,11 +236,12 @@ def main() -> None:
     parser.add_argument("--final", action="store_true")
     parser.add_argument("--n", type=int, default=100, help="questions of each kind")
     parser.add_argument("--brains", default=BRAINS)
+    parser.add_argument("--only", nargs="*", default=(), help="kinds of question that contain one of these")
     parser.add_argument("--out")
     args = parser.parse_args()
     seeds = FINAL_SEEDS if args.final else DEV_SEEDS
     with ProcessPoolExecutor(min(len(seeds), os.cpu_count() or 1), mp_context=get_context("spawn")) as pool:
-        runs = list(pool.map(evaluate, seeds, [args.final] * len(seeds), [args.n] * len(seeds), [args.brains] * len(seeds)))
+        runs = list(pool.map(evaluate, seeds, [args.final] * len(seeds), [args.n] * len(seeds), [args.brains] * len(seeds), [args.only] * len(seeds)))
     table = summary(runs)
     for kind, by in table.items():
         print(f"{kind:34}" + "".join(f"{name:>10} {m:5.1f} ± {s:4.1f}" for name, (m, s) in by.items()))

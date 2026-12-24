@@ -90,18 +90,19 @@ class Sorter:
 
     def sort(
         self, items: Sequence[Cues], allowed: Optional[Sequence[Optional[FrozenSet[str]]]] = None,
-        right: Optional[Sequence[str]] = None,
+        right: Optional[Sequence[str]] = None, margin: Optional[float] = None,
     ) -> List[Tuple[Optional[str], float]]:
         """
         The kind of each item, and how early it won (1 is at once, 0 only with no evidence at all), which
         can be compared between items. Only `allowed` kinds are pushed. `right` holds the right answers back by the margin, for practice.
         """
+        margin = self.MARGIN if margin is None else margin
         if not items:
             return []
         kind0 = self.net.populations["KIND"].start_idx
         present = [self._neurons(cues, learning=False) for cues in items]
         least, most = self._evidence(items, present)
-        steps = np.arange(int(np.ceil((1.1 * most - least + self.MARGIN) / self.PUSH)))
+        steps = np.arange(int(np.ceil((1.1 * most - least + margin) / self.PUSH)))
         # More than about 40 cues could make a kind fire before any push, even one that is not allowed; if `ROOMY`, it then takes more to fire
         theta = max(self.THETA, most) if self.ROOMY else self.THETA
         events = []
@@ -113,7 +114,7 @@ class Sorter:
             push = np.full((len(steps), len(ks)), self.PUSH)
             push[0] += theta - most   # that far they can all be pushed at once
             if right is not None:
-                push[0, ks == self.kinds.index(right[i])] -= self.MARGIN
+                push[0, ks == self.kinds.index(right[i])] -= margin
             times = (t0 + 5.0 + steps * self.PUSH_MS)[:, None] + 0.001 * ks
             events.append((times.ravel(), np.broadcast_to(kind0 + ks, times.shape).ravel(), push.ravel()))
         kinds = self.net.populations["KIND"].slice

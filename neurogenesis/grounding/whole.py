@@ -8,6 +8,8 @@ things and 45 doings by seeing and feeling them. `Whole` holds both:
   - What it is shown (`look`, `watch`), it sees with the grounded senses, and talks about that way.
   - When somebody only tells it things, the talking brain answers. As soon as a thing or quality comes up that
     only the other one knows, the other one thinks the conversation through again and goes on.
+  - What somebody did ("the dog found a coin yesterday .") goes to `family.Talk` as long as nothing is in view, if
+    the brain has it and it understands every word. That one says it back and can be corrected ("no , ...").
   - Before the grounded half asks what a word means, it looks in the talking half's `WordStore`.
   - Whether a sentence is good English, the talking half judges.
 
@@ -24,6 +26,8 @@ import copy
 from typing import List, Optional, Sequence
 
 from neurogenesis.conversation.conversation import LOST, Conversation
+from neurogenesis.family.talk import UNKNOWN
+from neurogenesis.family.talk import Talk as Teller
 from neurogenesis.grounding.first_lessons import DESCRIBE, IDENTIFY, LITTLE, THING as NOUN
 from neurogenesis.grounding.first_listener import NEW
 from neurogenesis.grounding.talk import Talk, spelled_out
@@ -36,20 +40,23 @@ _STOPS = frozenset(".?!;")
 
 
 class Whole:
-    def __init__(self, conversation: Conversation, talk: Talk):
-        self.conversation, self.talk = conversation, talk
+    def __init__(self, conversation: Conversation, talk: Talk, teller: Optional[Teller] = None):
+        """The `teller`, if any, goes around the same conversation."""
+        assert teller is None or teller.conversation is conversation
+        self.conversation, self.talk, self.teller = conversation, talk, teller
         self.start_over()
 
     def __deepcopy__(self, memo: dict) -> "Whole":
         """A brain that can go its own way from here, if what the grounded half is taught is taken back with `Talk.forget_since`."""
         new = Whole.__new__(Whole)
-        new.__dict__.update(self.__dict__, conversation=copy.deepcopy(self.conversation, memo), heard=list(self.heard))
+        new.__dict__.update(self.__dict__, conversation=copy.deepcopy(self.conversation, memo), teller=copy.deepcopy(self.teller, memo), heard=list(self.heard))
         return new
 
     def start_over(self) -> None:
-        self.conversation.start_over()
+        (self.teller or self.conversation).start_over()
         self.talk.start_over()
         self.heard: List[str] = []            # what was said, as long as nothing was shown and the talking brain answers
+        self.told_everyday = False            # whether the teller took something that the rest of the talking half has no idea of
         self.everyday = False                 # whether the grounded half is the one that talks
 
     def look(self, things: Sequence[Thing]) -> None:
@@ -65,7 +72,12 @@ class Whole:
     def say(self, text: str) -> str:
         if not self.everyday:
             self.heard.append(text)
-            if not self._only_grounded(text):
+            other = self.told_everyday or self._only_grounded(text)
+            told = self._told(text)
+            if told is not None:
+                self.told_everyday = other
+                return told
+            if not other:
                 reply = self.conversation.say(text).text
                 if LOST not in reply or not self._named(text):
                     return reply
@@ -75,6 +87,19 @@ class Whole:
 
     def judge(self, sentences: Sequence[str]) -> Optional[List[float]]:
         return self.conversation.judge(sentences)
+
+    def _told(self, text: str) -> Optional[str]:
+        """What the teller says, if all of this is about what somebody did, and it knows what to say."""
+        if self.teller is None:
+            return None
+        _, answers = self.teller.consider(text)
+        puzzle, self.teller.puzzle = self.teller.puzzle, None
+        if not answers or any(a is None or a in (LOST, UNKNOWN) for a in answers):
+            return None
+        if puzzle is not None and self.talk.ear.sort_of(puzzle[0]) not in (None, NEW):
+            return None       # the grounded half knows that word
+        self.teller.puzzle = puzzle
+        return " ".join(answers)
 
     def _named(self, text: str) -> List[str]:
         """The things and people in it that the talking half cannot name."""
