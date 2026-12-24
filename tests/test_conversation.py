@@ -121,7 +121,8 @@ def test_test_wordings_are_not_lessons():
 
     sets = {
         "lessons": forms(LESSONS, REFERENCES), "dev": forms(held_out.DEV, held_out.DEV_REFERENCES),
-        "second": forms(held_out.SECOND, held_out.SECOND_REFERENCES), "final": forms(held_out.FINAL, held_out.FINAL_REFERENCES),
+        "second": forms(held_out.SECOND, held_out.SECOND_REFERENCES), "third": forms(held_out.THIRD, held_out.THIRD_REFERENCES),
+        "final": forms(held_out.FINAL, held_out.FINAL_REFERENCES),
     }
     for (a, first), (b, second) in combinations(sets.items(), 2):
         assert not first & second, (a, b)

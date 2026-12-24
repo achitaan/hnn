@@ -261,6 +261,7 @@ WORDINGS: Dict[str, Tuple[Wordings, Wordings]] = {
     "lesson": ({k: [t for t in v if (k != "define" or "{w}" in t) and (k != "identify" or "{r}" not in t)] for k, v in LESSONS.items()}, REFERENCES),
     "dev": (held_out.DEV, held_out.DEV_REFERENCES),
     "second": (held_out.SECOND, held_out.SECOND_REFERENCES),
+    "third": (held_out.THIRD, held_out.THIRD_REFERENCES),
     "final": (held_out.FINAL, held_out.FINAL_REFERENCES),
 }
 
@@ -362,7 +363,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--final", action="store_true", help="report on the reserved final seeds and wordings")
     ap.add_argument("--conversations", type=int, default=60, help="per brain and column")
     ap.add_argument("--brains", default="/tmp/neurogenesis_brains", help="where raised brains are kept")
-    ap.add_argument("--wordings", choices=("dev", "second", "final"), help="use these instead of the usual ones")
+    ap.add_argument("--wordings", choices=("dev", "second", "third", "final"), help="use these instead of the usual ones")
     ap.add_argument("--workers", type=int)
     ap.add_argument("--out", type=Path)
     args = ap.parse_args(argv)

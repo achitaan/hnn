@@ -21,7 +21,7 @@ import numpy as np
 
 from neurogenesis.conversation.lessons import (
     ACT, ADD, CONFIRM, DEFINE, DEFINED, DESCRIBE, IDENTIFY, KINDS, LITTLE, MEANS, PARTS, PHRASE, PICKS, REMOVE, SAID,
-    SAME, TELL, THING, Lesson, build_lessons,
+    SAME, TELL, THING, Lesson, build_lessons, lessons_on_many, mix,
 )
 from neurogenesis.conversation.sorting import Sorter
 from neurogenesis.transformer.episodes import ACTION_MODES, ParsedPrompt, build_reasoning_datasets, tokenize_text
@@ -57,6 +57,7 @@ class Listener:
     LR = (0.10, 0.01)      # from the first lesson to the last
     UNKNOWN = 0.2          # how often a content word is treated as unknown, to practise on what is around it
     MISSED = 0.1           # the same for little words
+    MISSED_NAMING = 0.25   # and for those in phrases for things ("our apple", "the salty object")
     EXPLAINED = 0.8        # and for words being explained, which usually are unknown
     INTERRUPTED = 0.3      # how often unknown little words come before a sentence, and half as often after it
 
@@ -139,7 +140,7 @@ class Listener:
         """
         found = self._other_forms(lesson.words)
         return replace(lesson, words=tuple(
-            x[0] if x is not None and (x[1] == "going on" or x[1] == "before" and p == ACT) else w for w, p, x in zip(lesson.words, lesson.parts, found)
+            x[0] if x is not None and (x[1] in ("going on", "many") or x[1] == "before" and p == ACT) else w for w, p, x in zip(lesson.words, lesson.parts, found)
         ))
 
     _MAY_BE: Dict[Optional[str], FrozenSet[str]] = {
@@ -213,7 +214,7 @@ class Listener:
         for lesson, lr in zip(lessons, np.geomspace(*self.LR, len(lessons))):
             lesson = self._interrupted(lesson)
             sorts = [self.sort_of(w) for w in lesson.words]
-            chance = {LITTLE: self.MISSED, PHRASE: self.MISSED, DEFINED: self.EXPLAINED}
+            chance = {LITTLE: self.MISSED, PHRASE: self.MISSED_NAMING, DEFINED: self.EXPLAINED}
             new_thing = lesson.kind == TELL and lesson.words.count("and") == 1
             sorts = [
                 NEW if not lesson.known and w.isalnum() and self.rng.random() < (self.EXPLAINED if new_thing and p == THING else chance.get(p, self.UNKNOWN)) else s
@@ -338,7 +339,8 @@ class Conversation:
         if kind == TELL and things and said:
             if all(self.listener.meaning(w) is None for w in said):
                 return self._ask(said[0], words), kind
-            return self._note(things[0], [self.listener.meaning(w) for w in said]), kind
+            # "All of a sudden the ice is hot": what changes is more likely something it knows than a new word
+            return self._note(min(things, key=lambda t: t not in self._nouns), [self.listener.meaning(w) for w in said]), kind
         if kind == ADD and things:
             known = [t for t in things if t in self._nouns]
             if known:
@@ -582,12 +584,12 @@ def revisit_relations(model: SpikingCorticalTransformer, seed: int, n: int = 160
     return again
 
 
-def learn_to_converse(model: SpikingCorticalTransformer, seed: int = 0, n_lessons: int = 6200) -> Conversation:
+def learn_to_converse(model: SpikingCorticalTransformer, seed: int = 0, n_lessons: int = 12_400) -> Conversation:
     """Teach a brain that already knows words and objects to hold a conversation."""
     revisit_relations(model, seed)
     listener = Listener(model, seed)
     listener.forms = learn_word_forms(seed, use_cpp=model.backend == "cpp")
-    listener.learn(build_lessons(n_lessons, seed))
+    listener.learn(mix(build_lessons(n_lessons, seed), lessons_on_many(n_lessons // 32, seed)))
     for name, sentence in REPLIES.items():
         model.learn_reply(sentence, PLAN[name])
     return Conversation(model, listener)
