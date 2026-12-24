@@ -368,9 +368,9 @@ def _made_once(path: Path, make: Callable[[Path], None]) -> Path:
     return path
 
 
-def joined_brain(seed: int, folder: Path) -> Conversation:
+def joined_brain(seed: int, folder: Path, model: Optional[SpikingCorticalTransformer] = None) -> Conversation:
     """
-    One brain with every language skill. What it takes from real speech and from the dictionary is kept
+    One brain with every language skill, by default the one of `raised_brain`. What it takes from real speech and from the dictionary is kept
     in `folder`; the first time that takes half an hour, most of it for word order and the dictionary.
     """
     def listen(path: Path) -> None:
@@ -382,7 +382,7 @@ def joined_brain(seed: int, folder: Path) -> Conversation:
     together = _made_once(folder / "together.npz", listen)
     order = _made_once(folder / str(seed) / "order.npz", lambda path: raise_listener(seed).save(path))
     return learn_to_converse(
-        raised_brain(seed, folder), seed, word_kinds=kinds_heard(seed, folder), words=WordStore.load(words),
+        model or raised_brain(seed, folder), seed, word_kinds=kinds_heard(seed, folder), words=WordStore.load(words),
         together=Togetherness.load(together), order=SentenceCircuit.load(order), own_sentences=True,
     )
 

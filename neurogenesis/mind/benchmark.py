@@ -39,8 +39,9 @@ from neurogenesis.benchmarks.acting_benchmark import get_brain
 from neurogenesis.benchmarks.wishes_benchmark import same, wishes_in_words
 from neurogenesis.brain.notebook import Notebook
 from neurogenesis.conversation import held_out_goals
-from neurogenesis.conversation.benchmark import OPPOSITE, evaluate
-from neurogenesis.conversation.conversation import Conversation, learn_to_converse
+from neurogenesis.conversation import events_benchmark
+from neurogenesis.conversation.benchmark import OPPOSITE, evaluate, joined_brain
+from neurogenesis.conversation.conversation import Conversation
 from neurogenesis.mind import held_out_wordings
 from neurogenesis.mind.lessons import COMPARE, HAPPEN, HOW, MAKE, TALK, WHY, WISH
 from neurogenesis.mind.mind import Mind, learn_skill, learn_what_is_called_for
@@ -119,7 +120,7 @@ def raise_minds(seed: int, folder: Path) -> None:
     paths = {which: folder / "minds" / f"{seed}-{which}.npz" for which in (*ALONE, JOINED, LATER)}
     if all(p.exists() for p in paths.values()):
         return
-    start = Mind.of(learn_to_converse(get_brain(seed, folder), seed))
+    start = Mind.of(joined_brain(seed, folder, get_brain(seed, folder)))
     for which, skills in {**ALONE, JOINED: ("wishes", "events", "tools", "acting")}.items():
         mind = copy.deepcopy(start)
         for skill in skills:
