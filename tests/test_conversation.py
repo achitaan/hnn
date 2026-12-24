@@ -155,6 +155,10 @@ def test_words_rule_out_some_readings():
     ("is it true that the coffee is not hot ?", "no , the coffee is hot ."),
     ("is it true that the apple is not hot ?", "yes , the apple is not hot ."),
     ("the apple is not hot , is it ?", "no , the apple is cold ."),
+    ("isn't the coffee hot ?", "yes , the coffee is hot ."),
+    ("the apple isn't hot , right ?", "yes , the apple is not hot ."),
+    ("is it false that the apple is hot ?", "yes , the apple is not hot ."),
+    ("is the apple hot or cold ?", "the apple is cold ."),
 ])
 def test_not(talk, said, answer):
     talk.say("i see a apple and a coffee .")
@@ -191,3 +195,27 @@ def test_being_told_that_something_is_not_so(talk):
     assert talk.say("is the coffee hot ?").text == "yes , the coffee is hot ."
     assert talk.say("the apple is not red .").text == "okay , the apple is not red ."
     assert talk.say("is the apple red ?").text == "no , the apple is not red ."
+
+
+def test_whether_what_was_said_is_so(talk):
+    talk.say("i see a apple and a coffee .")
+    assert talk.say("she says the apple is hot . is that true ?").text.endswith("no , the apple is cold .")
+    assert talk.say("is the apple hot ?").text == "no , the apple is cold ."     # it did not take their word for it
+    talk.say("the apple is hot now .")
+    assert talk.say("is the apple hot ?").text == "yes , the apple is hot ."
+
+
+def test_a_thing_can_be_named_first_and_described_after(talk):
+    talk.say("i see a bell .")
+    assert talk.say("there is a dax .").text == "what does dax mean ?"
+    assert talk.say("it is cold and soft .").text == "okay , the dax is cold ."
+    assert talk.say("is the dax hard ?").text == "no , the dax is soft ."
+
+
+def test_it_is_what_was_just_mentioned(talk):
+    talk.say("i see a apple and a coffee .")
+    talk.say("i like the apple .")
+    assert talk.scene == ["apple", "coffee"]
+    assert talk.say("is it hot ?").text == "no , the apple is cold ."
+    talk.say("the coffee is gone .")
+    assert talk.say("was it hot ?").text == "yes , the coffee is hot ."
