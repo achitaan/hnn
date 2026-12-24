@@ -287,6 +287,23 @@ def cmd_gpt_teach(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_gpt_parent(args: argparse.Namespace) -> int:
+    from neurogenesis.family.benchmark import examine
+    from neurogenesis.family.parent import Child
+
+    child, shown = Child(args.seed, args.way), 4
+    ages = [0, *[a for a in (100, 200, 400, 800, 1600, 3200) if a < args.sentences], args.sentences]
+    for start, end in zip(ages, ages[1:]):
+        for i in range(start, end):
+            x = child.exchange()
+            if i >= end - shown:
+                print(x)
+        can = examine(child.speaker, args.seed)
+        print(f"-- after {end} sentences it says {100 * can['everyday sentences']:.0f}% of new sentences without a mistake, "
+              f"and {100 * can['special pasts']:.0f}% of pasts like \"went\"\n")
+    return 0
+
+
 def cmd_gpt_talk(args: argparse.Namespace) -> int:
     from neurogenesis.conversation.conversation import Conversation, learn_to_converse
     from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
@@ -393,6 +410,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_talk.add_argument("--save", action="store_true", help="Keep the words and things it learned for next time")
     p_talk.add_argument("--memory", default="talks/latest.npz", help="Where they are kept")
     p_talk.set_defaults(func=cmd_gpt_talk)
+
+    p_parent = sub.add_parser("gpt-parent", help="Watch a brain that knows words but no grammar learn to speak from a parent")
+    p_parent.add_argument("--seed", type=int, default=42)
+    p_parent.add_argument("--way", choices=("listens", "shown", "corrected", "asks"), default="corrected", help="How it learns")
+    p_parent.add_argument("--sentences", type=int, default=800, help="How many sentences the parent says")
+    p_parent.set_defaults(func=cmd_gpt_parent)
 
     return p
 

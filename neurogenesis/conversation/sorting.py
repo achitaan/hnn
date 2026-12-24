@@ -83,17 +83,18 @@ class Sorter:
 
     def sort(
         self, items: Sequence[Cues], allowed: Optional[Sequence[Optional[FrozenSet[str]]]] = None,
-        right: Optional[Sequence[str]] = None,
+        right: Optional[Sequence[str]] = None, margin: Optional[float] = None,
     ) -> List[Tuple[Optional[str], float]]:
         """
         The kind of each item, and how early it won (1 is at once, 0 only with no evidence at all), which
         can be compared between items. Only `allowed` kinds are pushed. `right` holds the right answers back by the margin, for practice.
         """
+        margin = self.MARGIN if margin is None else margin
         if not items:
             return []
         kind0 = self.net.populations["KIND"].start_idx
         most = max(len(cues) for cues in items) + 1   # more evidence than this there cannot be
-        steps = np.arange(int(np.ceil((1.1 * most + self.MARGIN) / self.PUSH)))
+        steps = np.arange(int(np.ceil((1.1 * most + margin) / self.PUSH)))
         events = []
         for i, cues in enumerate(items):
             t0 = i * self.GAP_MS
@@ -105,7 +106,7 @@ class Sorter:
                 push = np.full(len(steps), self.PUSH)
                 push[0] += self.THETA - most   # that far they can all be pushed at once
                 if right is not None and kind == right[i]:
-                    push[0] -= self.MARGIN
+                    push[0] -= margin
                 events.append((t0 + 5.0 + steps * self.PUSH_MS + 0.001 * k, np.full(len(steps), kind0 + k), push))
         sim = self._run(events, len(items))
         out: List[Tuple[Optional[str], float]] = [(None, 0.0)] * len(items)
