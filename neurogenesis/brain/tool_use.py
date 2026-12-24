@@ -7,7 +7,8 @@ Three things are learned, each with a local rule, and none is told:
    feeling that change together get linked (Hebbian covariance), so each tool comes to
    stand for a quality, whichever way its dial runs.
 2. Hearing. "this one is hotter" is said about one of two things. Every word gets linked to the
-   qualities in which the thing meant exceeds the other.
+   qualities in which the thing meant exceeds the other (`shared.words.Meanings`, which other
+   skills may use and add to as well).
 3. Being right or wrong. Before answering, the brain considers its options one by one: trust its
    senses, or fetch a tool. A small spiking circuit (`VALUE` neurons) says how good each
    seems, by how soon it fires. Afterwards dopamine, the difference between what was hoped
@@ -29,6 +30,7 @@ import numpy as np
 
 from neurogenesis.brain.connectome import NeuroGenesisBrain
 from neurogenesis.engine.network import EventDrivenSpikingNetwork
+from neurogenesis.shared.words import Meanings
 
 Take = Mapping[str, np.ndarray]
 
@@ -113,18 +115,20 @@ class ValueCircuit:
 class ToolUser:
     MIN_RATE = 0.02         # synapses never settle completely, so a tool that breaks is noticed
     DIAL_RATE = 0.3         # how fast dial positions take on a feeling
-    UNDERSTOOD = 0.4        # link strength from which a word means something
+    UNDERSTOOD = Meanings.UNDERSTOOD
 
-    def __init__(self, brain: NeuroGenesisBrain, seed: int = 0):
+    def __init__(self, brain: NeuroGenesisBrain, seed: int = 0, meanings: Optional[Meanings] = None):
         self.brain, self.seed = brain, seed
+        self.meanings = meanings if meanings is not None else Meanings()
         self.rng = np.random.default_rng(seed)
-        self.words: Dict[str, np.ndarray] = {}
-        self.times_heard: Dict[str, int] = {}
         # Per tool: how dial and qualities vary, alone and together
         self.tools: Dict[str, Dict[str, Any]] = {}
-        self.usual_change = np.full(N_QUALITIES, 0.25)
         # Clearness of each quality, clearness whatever the quality, and help from a tool
         self.values = ValueCircuit((N_QUALITIES + 1) * len(CLEAR_AT) + len(HELP_AT), seed)
+
+    @property
+    def words(self) -> Dict[str, np.ndarray]:
+        return self.meanings.links
 
     @property
     def net(self) -> EventDrivenSpikingNetwork:
@@ -230,28 +234,24 @@ class ToolUser:
 
     def hear(self, sentence: str, this: Sequence[Take], other: Sequence[Take]) -> None:
         """A sentence about `this`, said while both things are there."""
-        differs = self.feel(this)[0] - self.feel(other)[0]
-        self.usual_change += 0.02 * (np.abs(differs) - self.usual_change)
-        seen = np.tanh(2.0 * differs / self.usual_change)
-        for word in dict.fromkeys(w for w in sentence.split() if w.isalnum()):
-            self.times_heard[word] = self.times_heard.get(word, 0) + 1
-            old = self.words.get(word, np.zeros(N_QUALITIES))
-            self.words[word] = old + max(1.0 / self.times_heard[word], self.MIN_RATE) * (seen - old)
+        self.meanings.hear_of(sentence.split(), self.feel(this)[0], self.feel(other)[0])
 
-    def understand(self, sentence: str) -> Tuple[str, int, int]:
-        """The word with the strongest link decides: that word, the quality it is about, and which way."""
-        known = [w for w in sentence.split() if w in self.words]
-        word = max(known, key=lambda w: np.abs(self.words[w]).max(), default=None)
-        if word is None or np.abs(self.words[word]).max() < self.UNDERSTOOD:
+    def understand(self, sentence: str, unknown: Sequence[str] = ()) -> Tuple[str, int, int]:
+        """
+        The word that decides, the quality it is about, and which way. Some word must be one for
+        comparing: "hotter", or "more" in "more hot". `unknown`: words that may matter but mean nothing yet.
+        """
+        words = sentence.split()
+        word = self.meanings.decides(words, unknown) if set(words) & set(self.meanings.comparing()) else None
+        if word is None:
             raise NotUnderstood(f"no word in {sentence!r} compares anything the brain knows")
-        quality = int(np.argmax(np.abs(self.words[word])))
-        return word, quality, int(np.sign(self.words[word][quality]))
+        return word, *self.meanings.about(word)
 
     # -- 3. Choosing ----------------------------------------------------------
 
     def tool_for(self, word: str, bench: Iterable[str]) -> str:
         """The tool whose dial goes most closely with what `word` is about."""
-        quality = self.understand(word)[1]
+        quality = self.meanings.about(word)[0]
         return max((t for t in bench if t in self.tools), key=lambda t: abs(self.tells(t)[quality]))
 
     def _cells(self, quality: int, clearness: float, helps: Optional[float]) -> np.ndarray:
@@ -265,7 +265,7 @@ class ToolUser:
 
     def answer(
         self, question: str, first: Sequence[Take], second: Sequence[Take], bench: Mapping[str, Any],
-        *, curiosity: float = 0.0, only: Optional[Sequence[Optional[str]]] = None,
+        *, curiosity: float = 0.0, only: Optional[Sequence[Optional[str]]] = None, unknown: Sequence[str] = (),
     ) -> Choice:
         """
         Answer a question that compares two things, each sensed at least twice. `bench` holds the
@@ -273,7 +273,7 @@ class ToolUser:
         With `curiosity` the brain sometimes tries any option, to learn from it. `only` leaves it
         just these options (for comparison).
         """
-        word, quality, direction = self.understand(question)
+        word, quality, direction = self.understand(question, unknown)
         (a, wobble_a), (b, wobble_b) = self.feel(first), self.feel(second)
         felt = b - a
         clearness = abs(felt[quality]) / np.sqrt((wobble_a[quality] ** 2 + wobble_b[quality] ** 2) / 2)
@@ -307,12 +307,10 @@ class ToolUser:
         }
         np.savez_compressed(
             path, weights=self.net.syn_weight, theta_base=self.net.theta_base, times_used=self.values.times_used,
-            usual_change=self.usual_change, words=np.array(list(self.words.values())).reshape(-1, N_QUALITIES),
             meta_json=json.dumps({
-                "seed": self.seed, "tools": list(self.tools), "words": list(self.words),
-                "times_heard": self.times_heard,
+                "seed": self.seed, "tools": list(self.tools),
             }),
-            **arrays,
+            **self.meanings.state(), **arrays,
         )
 
     @classmethod
@@ -321,9 +319,11 @@ class ToolUser:
         meta = json.loads(str(data["meta_json"]))
         user = cls(brain, int(meta["seed"]))
         user.net.syn_weight[:], user.net.theta_base[:] = data["weights"], data["theta_base"]
-        user.values.times_used, user.usual_change = data["times_used"], data["usual_change"]
-        user.words = dict(zip(meta["words"], data["words"]))
-        user.times_heard = meta["times_heard"]
+        user.values.times_used, user.meanings = data["times_used"], Meanings.restore(data)
+        if "words" in meta:     # saved before other skills shared these; all of them were for comparing
+            user.meanings.links = {w: row.copy() for w, row in zip(meta["words"], data["words"])}
+            user.meanings.times_heard, user.meanings.usual_change = meta["times_heard"], data["usual_change"].copy()
+            user.meanings.compares = {w: 1 for w in meta["words"]}
         for i, tool in enumerate(meta["tools"]):
             link = {k: data[f"tool{i}_{k}"] for k in ("times", "dial", "felt", "both", "seen", "feels")}
             user.tools[tool] = {**link, "times": int(link["times"]), "dial": float(link["dial"])}

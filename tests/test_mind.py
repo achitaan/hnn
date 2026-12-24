@@ -11,7 +11,7 @@ from neurogenesis.mind import held_out_wordings
 from neurogenesis.mind.benchmark import workshop
 from neurogenesis.mind.lessons import COMPARE, HAPPEN, HOW, LESSONS, MAKE, TALK, WHY, WISH
 from neurogenesis.mind.mind import WHAT_IS_IT, Mind, learn_everything
-from neurogenesis.training.tool_practice import bench_with
+from neurogenesis.training.tool_practice import CLEAR, bench_with, two_takes, two_that_differ
 from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
 from neurogenesis.transformer.tool_talk_benchmark import a_scene
 from neurogenesis.world.home_world import Goal, HomeWorld
@@ -96,6 +96,27 @@ def test_learns_what_a_new_thing_is_and_uses_it_with_every_skill(mind):
     assert first in mind.say("what is the first one ?").text
     mind.say(f"i soak the {first} .")
     assert mind.calls == [HAPPEN] and mind.say("is it wet ?").text.startswith("yes")
+
+
+def test_a_word_heard_while_comparing_is_understood_everywhere(mind):
+    world, rng = Workbench(SEED), np.random.default_rng(SEED)
+    assert mind.say("i see a fire .") and "plomy" in mind.say("is it plomy ?").text.split()[-3:]     # what does plomy mean ?
+    mind.start_over()
+    for _ in range(25):
+        pair = two_that_differ(world, rng, "touch", 0, 1)
+        mind.tools.tools.hear("this one is more plomy .", *(two_takes(world, t, rng, CLEAR) for t in pair))
+    for thing, answer in (("fire", "yes"), ("ice", "no")):
+        mind.start_over()
+        mind.say(f"i see a {thing} .")
+        assert mind.say("is it plomy ?").text.split()[0] == answer
+    assert "heat" in mind.say("how do i make it plomy ?").text
+
+
+def test_a_word_told_in_talk_compares(mind):
+    mind.say("plomy means hot .")
+    things, _ = come_upon(mind, ("ice", "coffee"))
+    hotter = int(things[1].really("touch", 0) > things[0].really("touch", 0))
+    assert ("first", "second")[hotter] in mind.say("which one is more plomy ?").text
 
 
 def test_walks_off_to_get_what_is_wished_for(mind):

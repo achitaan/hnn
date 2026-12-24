@@ -24,11 +24,13 @@ from neurogenesis.conversation.lessons import (
     SAME, TELL, THING, Lesson, build_lessons,
 )
 from neurogenesis.conversation.sorting import Sorter
+from neurogenesis.shared.experience import FELT
+from neurogenesis.shared.words import Meanings
 from neurogenesis.transformer.episodes import ACTION_MODES, ParsedPrompt, build_reasoning_datasets, tokenize_text
 from neurogenesis.transformer.spiking_transformer import (
     _ATTR_TO_IDX, _HEAD_OF, _OPP_MAP, MAX_WM_SLOTS, N_PLANS, POS_KEYS, REL_KEYS, SpikingCorticalTransformer, ThoughtGenerationResult,
 )
-from neurogenesis.transformer.word_learning import NOT, build_word_lessons
+from neurogenesis.transformer.word_learning import MEANINGS, NOT, build_word_lessons
 from neurogenesis.world.sensory_world import ATTRIBUTE_WORDS
 
 REPLIES: Dict[str, str] = {
@@ -47,6 +49,7 @@ _SENSED_BY = {"visual": "look_see", "tactile": "touch_feel", "taste": "taste_bit
 _STOPS = frozenset(".?!;")
 _CLASS = {THING: "<thing>", "quality": "<quality>", "act": "<act>", "place": "<place>", "relation": "<relation>"}
 NEW = "<new>"
+FELT_QUALITIES = tuple(w for w in ATTRIBUTE_WORDS if _HEAD_OF[w] != "visual")     # colours and the like rest on pictures
 
 
 class Listener:
@@ -66,20 +69,27 @@ class Listener:
         self.plays = Sorter(PARTS, seed + 2, n_cues=2048, use_cpp=backend)
         self.little: Set[str] = set()     # words that so far were only ever little ones
         self._meanings: Dict[str, Optional[str]] = {}
+        self.meanings = Meanings()        # what words have to do with sensations; shared with other skills
 
     def meaning(self, word: str) -> Optional[str]:
         """
         What the word evokes. The senses learned the plain describing words together with the objects;
-        everything else was learned from pointing or by being told.
+        everything else was learned from pointing or by being told. Failing that, it may have been heard
+        while comparing things or when something changed: then it means the same as the describing word
+        that it is most like, or, if there is none, stands for itself.
         """
         if word in _ATTR_TO_IDX:
             return word
         if word not in self._meanings:
             self._meanings[word] = dict(self.model.hear([word])).get(word)
+        if self._meanings[word] is None and word not in self.little and word not in self.model.sensory_brain.noun_word_to_slot:
+            return self.meanings.like(word, FELT_QUALITIES) or (word if self.meanings.has_own(word) else None)
         return self._meanings[word]
 
     def told(self, word: str, meaning: str) -> None:
-        self.model.learn_meaning(word, meaning)
+        if meaning in MEANINGS:
+            self.model.learn_meaning(word, meaning)
+        self.meanings.told(word, meaning)
         self._meanings.clear()
         self.little.discard(word)
 
@@ -90,7 +100,7 @@ class Listener:
         if word in self.little:
             return None
         meaning = self.meaning(word)
-        if meaning in _ATTR_TO_IDX:
+        if meaning in _ATTR_TO_IDX or meaning is not None and self.meanings.has_own(meaning):
             return "quality"
         if meaning in ACTION_MODES:
             return "act"
@@ -251,6 +261,15 @@ class Conversation:
         self.model, self.listener = model, listener
         self.start_over()
 
+    @property
+    def meanings(self) -> Meanings:
+        """What words have to do with sensations, for every skill that uses it."""
+        return self.listener.meanings
+
+    @meanings.setter
+    def meanings(self, meanings: Meanings) -> None:
+        self.listener.meanings = meanings
+
     def start_over(self) -> None:
         self.scene: List[str] = []                       # things in view, in the order they came up
         self.changed: Dict[str, List[str]] = {}          # what was said to be different about each
@@ -303,7 +322,7 @@ class Conversation:
             # Others may be named too ("the cat took the apple"); what leaves was here, or at least is known
             return self._remove(min(things, key=lambda t: (t not in self.scene, t not in self._nouns))), kind
         act = next((m for m in self._meanings(words, parts, ACT) if m in ACTION_MODES), None)
-        quality = next((m for m in self._meanings(words, parts, SAID) if m in _ATTR_TO_IDX), None)
+        quality = next((m for m in self._meanings(words, parts, SAID) if m in _ATTR_TO_IDX or self.meanings.has_own(m)), None)
         lacking = {CONFIRM: quality is None, DESCRIBE: act is None}.get(kind, False)
         if kind in (SAME, IDENTIFY) and things:   # "is the apple blicky ?" can pass for either
             lacking = any(parts[words.index(w)] != THING for w in unknown)
@@ -457,7 +476,7 @@ class Conversation:
         return res
 
     def _answer(self, question: _Question, words: Sequence[str], parts: Sequence[str]) -> str:
-        sense = _SENSED_BY[_HEAD_OF[question.quality]] if question.kind == CONFIRM else None
+        sense = self._sensed_by(question.quality) if question.kind == CONFIRM else None
         pointed = self._point(words, parts, question.act or sense or "look_see")
         if pointed is None:
             return LOST
@@ -469,6 +488,12 @@ class Conversation:
             return " ".join(res.generated_tokens)
         if question.kind == IDENTIFY:
             return self._speak("name", thing)
+        if question.quality not in _ATTR_TO_IDX:     # there is no other word for it: only how it feels can tell
+            felt = [getattr(res.wm_slots[res.attended_slot], f"imagined_{s}") for s, _ in FELT]
+            if any(f is None for f in felt):
+                return LOST
+            yes = self.meanings.fits_felt(question.quality, np.concatenate(felt)) > 0
+            return REPLIES["yes" if yes else "no"].format(n=thing.split("#")[0], q=question.quality)
         # What comes to mind when sensing it that way decides; failing that, how strong the quality is
         q = _ATTR_TO_IDX[question.quality]
         opposite = ATTRIBUTE_WORDS[_OPP_MAP[q]] if q in _OPP_MAP else None
@@ -484,6 +509,13 @@ class Conversation:
         if yes:
             return self._speak("yes", thing, question.quality)
         return self._speak("no_but", thing, opposite) if opposite is not None else self._speak("no", thing, question.quality)
+
+    def _sensed_by(self, quality: str) -> str:
+        """What one does to find out about a quality."""
+        if quality in _HEAD_OF:
+            return _SENSED_BY[_HEAD_OF[quality]]
+        ends = np.cumsum([n for _, n in FELT])
+        return ("touch_feel", "taste_bite", "listen_hear")[int(np.searchsorted(ends, self.meanings.about(quality)[0], side="right"))]
 
     def _speak(self, reply: str, thing: str, quality: Optional[str] = None) -> str:
         q = _ATTR_TO_IDX[quality] if quality else 0
@@ -502,6 +534,7 @@ class Conversation:
             meta_json=json.dumps({
                 "seed": ear.wants.seed - 1, "wants": ear.wants.state(), "plays": ear.plays.state(), "little": sorted(ear.little),
             }),
+            **ear.meanings.state(),
         )
 
     @classmethod
@@ -514,6 +547,7 @@ class Conversation:
         ear.wants.restore(meta["wants"], data["wants"])
         ear.plays.restore(meta["plays"], data["plays"])
         ear.little = set(meta["little"])
+        ear.meanings = Meanings.restore(data)
         return cls(model, ear)
 
 

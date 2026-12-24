@@ -49,6 +49,7 @@ Every change **must** preserve these invariants:
 - `neurogenesis/transformer/reasoning_benchmark.py` — Questions whose answers were never told but follow from the senses and events. Same seeds as `fair_benchmark`.
 - `neurogenesis/shared/` — What all skills share, so that what one learns can help the others:
   - `experience.py` — `Diary` of `Episode`s: what was sensed before and after something was done, in one form for every skill. Never put in it what only the world knows.
+  - `words.py` — `Meanings` (`mind.meanings`): one row of links per word, from the word to the 24 sensations and number, used by talk, comparing and events. Learned from words said of one thing, of one of two, or of a change, and from going over memories (`mind.learn_shared_meanings`). Colours, places, things and verbs of movement are not in it.
   - `interfaces.py` — what the parts can ask of each other (`Outcomes`, `WordMeanings`, `Home`).
   - `scoring.py` — `paired` differences between brains and `carried_over`, the test of whether a lesson in one skill helps another, with its controls. Use these instead of comparing averages.
 - `neurogenesis/world/room_world.py` — `RoomWorld`: the everyday objects in the hard pictures of `SceneWorld`.
@@ -140,6 +141,7 @@ python3 -m neurogenesis.transformer.tool_benchmark           # about 1 min; --sp
 python3 -m neurogenesis.transformer.tool_talk_benchmark      # about 20 min on 4 cores with saved brains (--brains)
 python3 -m neurogenesis.benchmarks.scaling_benchmark          # 24 to 300 objects; about 6 min on 4 cores
 python3 -m neurogenesis.mind.benchmark --dir /tmp/brains     # one brain with all skills; the first time it raises brains and teaches them, about 12 min per 4 seeds
+python3 -m neurogenesis.benchmarks.word_meanings_benchmark --dir /tmp/brains   # is a word heard in one skill understood in another; needs the minds of mind.benchmark; about 5 min (final seeds 10 min)
 python3 -m neurogenesis.transformer.whole_brain_benchmark    # one brain, every skill; about 25 min on 4 cores
 ```
 
@@ -248,3 +250,5 @@ As of Wave 2 (`main` commit `591e962`):
   1. **Sensory recovery & metaplasticity**: Raise `touch_taste_naming_top1` back to `>=97%` (from `92.5%`), `word_to_vision_cos >= 0.90`, and add synaptic-tagging consolidation in `NeuroGenesisBrain.teach_concept` so old-24 retention on `stress_benchmark` reaches `>=92%`.
   2. **Exact-match & multi-seed stability**: Push `exact_match_acc` toward `>=85%` and verify 5-seed stability (`[42, 7, 101, 202, 999]`).
   3. **Sparsity / SynOps Pareto**: Reduce active neuron fraction (`<10%`), spikes/episode (`<650`), and SynOps (`<35k`) via sleep-SHY pruning and kernel refinements.
+- **One meaning per word (8 final seeds, fresh wordings, `results/word_meanings_final.json`)**: an invented word heard only while comparing two things ("this one is more plomy") is right in talk `97.6%` of the time, and in plans and wishes `100%`; heard of single things it compares rightly `88.2%`, heard while things change `100%`. Never taught or wiped: `0%` (the brain asks what it means); taught with another word's lessons: `22-47%`. Words for weight, which had no word before, work too (`99.1%` in talk). Told in talk, then compared: `95.4%`, but that is wiring, since the links are copied. Built in, not learned: one row of links per word whether it is said of one thing, of two or of a change; what counts as the same meaning (`Meanings.ALIKE`); and that "more" and the quality after it are heard as one piece once "more" has turned out not to count there. The rows are numbers changed by a local rule, not spiking neurons, as the comparing words were before. Every old skill scores exactly as before (`results/word_meanings_old_skills_final.json`; same wordings as in earlier reports of the joined brain).
+- **Tried without gain for shared meanings**: averaging what is felt with a word (takes "loud" for "hard", since loud things are hard), error-correcting learning over all words of a memory (unstable), and extra lessons with "more" for the `Switchboard` (one of four brains then misrouted "is it hot ?").
