@@ -1214,10 +1214,14 @@ class SpikingCorticalTransformer:
 
         # LM_OUT fast lateral k-WTA
         net.add_projection("LM_OUT->INH", "LM_OUT", "LM_INH", connectivity=1.0, w_init_range=(0.75, 0.75), w_min=0.0, w_max=1.0, delay_range=(0.06, 0.10))
-        # A new word only needs holding back once it takes part in syntax, so that is when it gets these synapses
-        w_calm = np.zeros((net.populations["LM_INH"].size, n_vocab), dtype=np.float32)
-        w_calm[:, :N_VOCAB if self.sprouts_speech else n_vocab] = -1.60
-        net.add_projection("LM_INH->LM_OUT", "LM_INH", "LM_OUT", weights_matrix=w_calm, w_min=-2.5, w_max=0.0, delay_range=(0.06, 0.10))
+        # A new word only needs holding back once it takes part in syntax, so that is when it gets these synapses.
+        # (Weights are drawn at random even though they are all equal, so that all later delays stay the same.)
+        calm: Dict[str, Any] = {"connectivity": 1.0, "w_init_range": (-1.60, -1.60)}
+        if n_vocab > N_VOCAB and self.sprouts_speech:
+            w_calm = np.zeros((net.populations["LM_INH"].size, n_vocab), dtype=np.float32)
+            w_calm[:, :N_VOCAB] = -1.60
+            calm = {"weights_matrix": w_calm}
+        net.add_projection("LM_INH->LM_OUT", "LM_INH", "LM_OUT", **calm, w_min=-2.5, w_max=0.0, delay_range=(0.06, 0.10))
 
         # 6. Biophysical GABAergic Negation Attention Microcircuit ("not hot" -> Q_NEG -> NEG_COINC_s -> NEG_GABA_s -| SLOT_GATE_s)
         # Appended strictly at the end so all existing neuron/synapse indices remain backward-compatible with prior checkpoints!

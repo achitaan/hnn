@@ -1,6 +1,7 @@
 """Tests for a vocabulary that grows and for holding conversations."""
 
 import copy
+import hashlib
 from itertools import combinations
 
 import numpy as np
@@ -174,3 +175,8 @@ def test_brains_saved_with_all_words_linked_still_load(trained, tmp_path):
     loaded = SpikingCorticalTransformer.load_checkpoint(tmp_path / "brain.npz")
     assert not loaded.sprouts_speech and np.array_equal(loaded.cortex.syn_weight, model.cortex.syn_weight)
     assert answers(loaded) == answers(model)
+
+
+def test_brains_that_have_not_grown_are_built_as_before(trained):
+    # Delays come from the seed, not from the checkpoint, so one random draw more or less changes every saved brain
+    assert hashlib.md5(trained.cortex.syn_delay.tobytes()).hexdigest() == "6f616b935c804341a4d8cfe4ef847ad6"
