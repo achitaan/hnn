@@ -152,19 +152,27 @@ def ask(model: SpikingCorticalTransformer, questions: Sequence[ReasoningEpisode]
 
 
 def choose_objects(model: SpikingCorticalTransformer, seed: int, per_kind: int = 100) -> Dict[str, float]:
-    """How often the brain attends the object that is meant, by kind of question."""
+    """
+    How often the brain attends the object that is meant, by kind of question, and how often
+    it gets the act right; both again for sentences phrased in ways that lessons never use.
+    """
     train = build_reasoning_datasets(seed=seed)["train"]
-    hits: Dict[str, List[bool]] = {k: [] for k in ALL_KINDS}
-    for q in build_word_lessons(train, per_kind * len(ALL_KINDS), seed, held_out=True):
-        if q.previous_slot is None:
-            res = model.think_and_generate(q.prompt, max_gen_tokens=1)
-        else:
-            scene = f"i see a {' , a '.join(q.scene)} . i look at the {q.scene[q.previous_slot]} ."
-            model.think_turn(scene, max_gen_tokens=1, reset=True)
-            res = model.think_turn(f"{q.question} .", max_gen_tokens=1)
-        if res.simultaneous_count:
-            raise AssertionError(f"simultaneous spikes on {q.prompt!r}")
-        hits[q.kind].append(res.attended_slot == q.target_slot)
+    hits: Dict[str, List[bool]] = {k: [] for k in (*ALL_KINDS, "act", "new_phrasing_object", "new_phrasing_act")}
+    for new in (False, True):
+        questions = build_word_lessons(
+            train, per_kind * len(ALL_KINDS), seed, held_out=True, new_phrasing=new
+        )
+        for q in questions:
+            if q.previous_slot is None:
+                res = model.think_and_generate(q.prompt, max_gen_tokens=1)
+            else:
+                scene = f"i see a {' , a '.join(q.scene)} . i look at the {q.scene[q.previous_slot]} ."
+                model.think_turn(scene, max_gen_tokens=1, reset=True)
+                res = model.think_turn(f"{q.question} .", max_gen_tokens=1)
+            if res.simultaneous_count:
+                raise AssertionError(f"simultaneous spikes on {q.prompt!r}")
+            hits["new_phrasing_object" if new else q.kind].append(res.attended_slot == q.target_slot)
+            hits["new_phrasing_act" if new else "act"].append(res.action_mode == q.action)
     model.reset_working_memory()
     return {k: float(np.mean(v)) for k, v in hits.items()}
 

@@ -76,7 +76,7 @@ N_NOUN_SLOTS = 36
 N_ATTRS = len(ATTRIBUTE_WORDS)  # 28
 N_VOCAB = len(VOCAB)            # 132
 N_GEN_STEPS = 14
-N_HEARD_WORDS = 160  # different words a brain with learned attention can tell apart
+N_HEARD_WORDS = 192  # different words a brain with learned attention can tell apart
 
 HEAD_NAMES: Tuple[str, ...] = ("visual", "tactile", "taste", "acoustic", "position", "action")
 HEAD_ATTR_SLICES: Dict[str, Tuple[int, int]] = {
@@ -479,7 +479,7 @@ class SpikingCorticalTransformer:
     WORD_LR = 0.10
     WORD_LR_END = 0.02
     WORD_LTD = 3.0
-    WORD_THETA = 4.0
+    WORD_THETA = 3.4
     WORD_EXPECTED = 0.5
     WORD_GAP_MS = 130.0  # pause between words, long enough for spike traces to fade
     WORD_BURST = tuple(1.0 + 2.3 * k for k in range(16))
@@ -510,11 +510,11 @@ class SpikingCorticalTransformer:
         return [(known[i], MEANINGS[m]) for i, m in sorted(first.items())]
 
     def _understand(self, parsed: ParsedPrompt) -> ParsedPrompt:
-        """Replace everything the hand-written parser says about which object is meant."""
+        """Replace what the hand-written parser says about which object is meant and what is done to it."""
         nouns = self.sensory_brain.noun_word_to_slot
         qualities: List[Tuple[str, str]] = []
         negated: List[Tuple[str, str]] = []
-        position = relation = None
+        position = relation = act = None
         negate_next = False
         for _, meaning in self.hear([w for w in parsed.query_tokens if w not in nouns]):
             if meaning == NOT:
@@ -526,6 +526,8 @@ class SpikingCorticalTransformer:
                 negate_next = False
             elif meaning in POS_KEYS:
                 position = position or meaning
+            elif meaning in ACTION_MODES:
+                act = act or meaning
             else:
                 relation = relation or meaning
         if relation == "rel_other" and negated and not qualities:
@@ -537,7 +539,10 @@ class SpikingCorticalTransformer:
                 position = f"pos_{parsed.scene_entities.index(named[0])}"
             elif parsed.scene_entities:
                 position = "pos_last"
-        return replace(parsed, query_cues=qualities, negated_cues=negated, position_cue=position, relation_cue=relation)
+        return replace(
+            parsed, query_cues=qualities, negated_cues=negated, position_cue=position, relation_cue=relation,
+            action_mode=act or "look_see",
+        )
 
     @staticmethod
     def _imagine(meanings: Sequence[str], keys: np.ndarray, previous_slot: Optional[int]) -> List[int]:
@@ -552,7 +557,7 @@ class SpikingCorticalTransformer:
                 sign = 1.0
             elif m in POS_KEYS:
                 slot = len(keys) - 1 if m == "pos_last" else POS_KEYS.index(m)
-            else:
+            elif m in REL_KEYS:
                 relation = relation or m
         if score.any():
             slot = int(np.argmax(score))
@@ -564,7 +569,7 @@ class SpikingCorticalTransformer:
         self, lesson: WordLesson, lr: float, settled: FrozenSet[str] = frozenset(), pointing: bool = True
     ) -> int:
         """
-        Joint attention: someone says a sentence and points at an object. For every word, each
+        Joint attention: someone says a sentence, points at an object and acts on it. For every word, each
         candidate meaning is tried out on the scene. Meanings that lead to the object pointed
         at fire just after the word (their synapse strengthens); meanings that lead elsewhere
         fire just before it (their synapse weakens). `settled` words keep their meaning.
@@ -586,7 +591,9 @@ class SpikingCorticalTransformer:
         # What the sentence means to the brain so far. Where that already leads to the right
         # object there is little left to learn from it.
         evoked = dict(self.hear(list(dict.fromkeys(words))))
-        if lesson.target_slot in self._imagine([evoked[w] for w in words if w in evoked], keys, lesson.previous_slot):
+        meanings = [evoked[w] for w in words if w in evoked]
+        expected_act = next((m for m in meanings if m in ACTION_MODES), None) == lesson.action
+        if expected_act and lesson.target_slot in self._imagine(meanings, keys, lesson.previous_slot):
             lr *= self.WORD_EXPECTED
         qualities = {
             i: _ATTR_TO_IDX[evoked[w]] for i, w in enumerate(words) if w in settled and evoked.get(w) in _ATTR_TO_IDX
@@ -608,6 +615,7 @@ class SpikingCorticalTransformer:
         good[:N_ATTRS] = (keys[target] > keys[rivals]).mean(axis=0) * (keys[target] >= 0.36)
         for k, pos in enumerate(POS_KEYS):
             good[_MEANING_IDX[pos]] = (n - 1 if pos == "pos_last" else k) == target
+        good[_MEANING_IDX[lesson.action]] = 1.0  # the act is seen, whatever object is meant
         bad = 1.0 - good
         for rel in REL_KEYS:
             i_rel = _MEANING_IDX[rel]

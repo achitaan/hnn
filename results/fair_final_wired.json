@@ -14,9 +14,9 @@
   "summary": {
     "object_choice": {
       "quality": {
-        "mean": 0.9925,
-        "std": 0.0104,
-        "min": 0.98,
+        "mean": 0.9888,
+        "std": 0.0136,
+        "min": 0.97,
         "max": 1.0
       },
       "position": {
@@ -26,33 +26,51 @@
         "max": 1.0
       },
       "two_qualities": {
-        "mean": 0.9625,
-        "std": 0.0183,
-        "min": 0.94,
+        "mean": 0.9763,
+        "std": 0.0192,
+        "min": 0.95,
         "max": 1.0
       },
       "not": {
-        "mean": 0.9637,
-        "std": 0.013,
-        "min": 0.94,
-        "max": 0.98
+        "mean": 0.9775,
+        "std": 0.0071,
+        "min": 0.97,
+        "max": 0.99
       },
       "quality_not": {
-        "mean": 0.9413,
-        "std": 0.03,
-        "min": 0.9,
-        "max": 1.0
+        "mean": 0.95,
+        "std": 0.016,
+        "min": 0.92,
+        "max": 0.97
       },
       "relation": {
-        "mean": 0.9862,
-        "std": 0.0092,
-        "min": 0.97,
-        "max": 1.0
+        "mean": 0.98,
+        "std": 0.012,
+        "min": 0.96,
+        "max": 0.99
       },
       "other": {
         "mean": 0.9912,
-        "std": 0.0099,
+        "std": 0.0113,
         "min": 0.97,
+        "max": 1.0
+      },
+      "act": {
+        "mean": 0.9984,
+        "std": 0.0012,
+        "min": 0.9971,
+        "max": 1.0
+      },
+      "new_phrasing_object": {
+        "mean": 0.9777,
+        "std": 0.0065,
+        "min": 0.9657,
+        "max": 0.9857
+      },
+      "new_phrasing_act": {
+        "mean": 0.9996,
+        "std": 0.0007,
+        "min": 0.9986,
         "max": 1.0
       }
     },
@@ -199,13 +217,16 @@
     {
       "seed": 1001,
       "object_choice": {
-        "quality": 1.0,
+        "quality": 0.98,
         "position": 1.0,
-        "two_qualities": 0.95,
-        "not": 0.97,
+        "two_qualities": 0.97,
+        "not": 0.98,
         "quality_not": 0.96,
         "relation": 0.99,
-        "other": 1.0
+        "other": 1.0,
+        "act": 1.0,
+        "new_phrasing_object": 0.9857142857142858,
+        "new_phrasing_act": 1.0
       },
       "old_before": {
         "n": 288,
@@ -248,13 +269,16 @@
     {
       "seed": 1002,
       "object_choice": {
-        "quality": 1.0,
+        "quality": 0.99,
         "position": 1.0,
-        "two_qualities": 0.94,
-        "not": 0.98,
-        "quality_not": 0.93,
-        "relation": 1.0,
-        "other": 1.0
+        "two_qualities": 0.95,
+        "not": 0.99,
+        "quality_not": 0.94,
+        "relation": 0.97,
+        "other": 0.99,
+        "act": 0.9985714285714286,
+        "new_phrasing_object": 0.9757142857142858,
+        "new_phrasing_act": 1.0
       },
       "old_before": {
         "n": 288,
@@ -297,13 +321,16 @@
     {
       "seed": 1003,
       "object_choice": {
-        "quality": 0.98,
+        "quality": 0.97,
         "position": 1.0,
-        "two_qualities": 0.97,
-        "not": 0.97,
-        "quality_not": 0.95,
+        "two_qualities": 0.99,
+        "not": 0.98,
+        "quality_not": 0.96,
         "relation": 0.99,
-        "other": 0.97
+        "other": 0.98,
+        "act": 0.9971428571428571,
+        "new_phrasing_object": 0.9828571428571429,
+        "new_phrasing_act": 1.0
       },
       "old_before": {
         "n": 288,
@@ -346,13 +373,16 @@
     {
       "seed": 1004,
       "object_choice": {
-        "quality": 0.98,
+        "quality": 0.97,
         "position": 1.0,
-        "two_qualities": 0.95,
-        "not": 0.95,
-        "quality_not": 0.92,
-        "relation": 0.98,
-        "other": 1.0
+        "two_qualities": 0.99,
+        "not": 0.98,
+        "quality_not": 0.96,
+        "relation": 0.99,
+        "other": 0.99,
+        "act": 0.9985714285714286,
+        "new_phrasing_object": 0.9728571428571429,
+        "new_phrasing_act": 1.0
       },
       "old_before": {
         "n": 288,
@@ -397,11 +427,14 @@
       "object_choice": {
         "quality": 1.0,
         "position": 1.0,
-        "two_qualities": 0.97,
+        "two_qualities": 0.99,
         "not": 0.97,
-        "quality_not": 0.94,
-        "relation": 0.97,
-        "other": 0.99
+        "quality_not": 0.95,
+        "relation": 0.96,
+        "other": 1.0,
+        "act": 0.9985714285714286,
+        "new_phrasing_object": 0.9757142857142858,
+        "new_phrasing_act": 0.9985714285714286
       },
       "old_before": {
         "n": 288,
@@ -446,11 +479,14 @@
       "object_choice": {
         "quality": 1.0,
         "position": 1.0,
-        "two_qualities": 0.96,
-        "not": 0.96,
-        "quality_not": 1.0,
+        "two_qualities": 0.95,
+        "not": 0.97,
+        "quality_not": 0.97,
         "relation": 0.99,
-        "other": 0.99
+        "other": 1.0,
+        "act": 0.9971428571428571,
+        "new_phrasing_object": 0.9828571428571429,
+        "new_phrasing_act": 0.9985714285714286
       },
       "old_before": {
         "n": 288,
@@ -493,13 +529,16 @@
     {
       "seed": 1007,
       "object_choice": {
-        "quality": 0.98,
+        "quality": 1.0,
         "position": 1.0,
-        "two_qualities": 0.96,
-        "not": 0.94,
-        "quality_not": 0.9,
+        "two_qualities": 0.97,
+        "not": 0.98,
+        "quality_not": 0.92,
         "relation": 0.98,
-        "other": 0.99
+        "other": 0.97,
+        "act": 0.9971428571428571,
+        "new_phrasing_object": 0.9657142857142857,
+        "new_phrasing_act": 1.0
       },
       "old_before": {
         "n": 288,
@@ -546,9 +585,12 @@
         "position": 1.0,
         "two_qualities": 1.0,
         "not": 0.97,
-        "quality_not": 0.93,
-        "relation": 0.99,
-        "other": 0.99
+        "quality_not": 0.94,
+        "relation": 0.97,
+        "other": 1.0,
+        "act": 1.0,
+        "new_phrasing_object": 0.98,
+        "new_phrasing_act": 1.0
       },
       "old_before": {
         "n": 288,

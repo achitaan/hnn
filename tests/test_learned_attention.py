@@ -8,7 +8,7 @@ from neurogenesis.transformer.curriculum import teach_words
 from neurogenesis.transformer.episodes import build_reasoning_datasets
 from neurogenesis.transformer.fair_benchmark import choose_objects
 from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
-from neurogenesis.transformer.word_learning import FIRST_KINDS_MIX, build_word_lessons
+from neurogenesis.transformer.word_learning import ALL_KINDS, FIRST_KINDS_MIX, build_word_lessons
 
 CKPT = "checkpoints/stage_6.npz"
 
@@ -28,8 +28,10 @@ def taught():
 
 def test_choice_is_at_chance_before_lessons_and_learned_after(taught):
     before, after = choose_objects(_new_brain(), 42, per_kind=40), choose_objects(taught, 42, per_kind=40)
-    assert np.mean(list(before.values())) < 0.55
-    assert np.mean(list(after.values())) > 0.85
+    assert np.mean([before[k] for k in ALL_KINDS]) < 0.55
+    assert np.mean([after[k] for k in ALL_KINDS]) > 0.85
+    assert before["act"] < 0.3 and after["act"] > 0.95
+    assert after["new_phrasing_act"] > 0.95 and after["new_phrasing_object"] > 0.85
     assert taught.cortex.verify_dales_law()
 
 
@@ -48,6 +50,7 @@ def test_words_survive_saving(taught, tmp_path):
     words = list(taught.heard_words)
     assert loaded.hear(words) == taught.hear(words)
     assert ("hot", "hot") in loaded.hear(words)
+    assert ("bite", "taste_bite") in loaded.hear(words)
 
 
 def test_unknown_words_mean_nothing(taught):

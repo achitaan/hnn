@@ -18,6 +18,7 @@ import numpy as np
 
 from neurogenesis.transformer.episodes import (
     _CONTRAST_SPECS,
+    ACTION_MODES,
     COMPARATIVE_CUES,
     ReasoningEpisode,
     concept_sensory_profile,
@@ -25,11 +26,11 @@ from neurogenesis.transformer.episodes import (
 from neurogenesis.world.sensory_world import ATTRIBUTE_WORDS, CONCEPT_SPECS, CORE_CONCEPTS
 
 # What a word can turn out to mean: a quality, a place in the order of mention, a step from
-# the object found so far to another one, or "not" for the quality that follows.
+# the object found so far to another one, "not" for the quality that follows, or an act.
 POSITIONS: Tuple[str, ...] = ("pos_0", "pos_1", "pos_2", "pos_last")
 RELATIONS: Tuple[str, ...] = ("rel_other", "rel_adjacent", "rel_left", "rel_right")
 NOT = "not"
-MEANINGS: Tuple[str, ...] = (*ATTRIBUTE_WORDS, *POSITIONS, *RELATIONS, NOT)
+MEANINGS: Tuple[str, ...] = (*ATTRIBUTE_WORDS, *POSITIONS, *RELATIONS, NOT, *ACTION_MODES)
 
 FIRST_KINDS: Tuple[str, ...] = ("quality", "position")
 FIRST_KINDS_MIX: Tuple[str, ...] = ("quality",) * 5 + ("position",)
@@ -39,10 +40,37 @@ _WORDS_FOR: Dict[str, List[str]] = defaultdict(list)
 for _word, (_attr, _, _) in COMPARATIVE_CUES.items():
     _WORDS_FOR[_attr].append(_word)
 _GAP = {attr: gap for _, attr, _, gap in _CONTRAST_SPECS}
-_ACTIONS = {
-    "food": ("i bite {}", "i taste {}", "i touch {}", "i hold {}", "i look at {}", "i listen to {}"),
-    "other": ("i touch {}", "i hold {}", "i look at {}", "i listen to {}", "i tap {}", "is {} safe"),
+_ACT_WORDS = {
+    "taste_bite": "bite eat taste chew drink sip lick smell",
+    "touch_feel": "touch feel hold grab poke press squeeze",
+    "look_see": "look_at inspect observe describe",
+    "listen_hear": "listen_to hear tap drop hit knock ring",
 }
+
+
+def _sayings(templates: Sequence[str]) -> List[Tuple[str, str]]:
+    return [
+        (t.format(verb.replace("_", " ")), mode)
+        for mode, verbs in _ACT_WORDS.items() for verb in verbs.split() for t in templates
+    ]
+
+
+# The same little words turn up with different acts, so only the act word itself tells them apart.
+_SAYINGS: Tuple[Tuple[str, str], ...] = (
+    *_sayings(("i {} {{}}", "i want to {} {{}}")),
+    *((f"she {v} {{}}", m) for v, m in (
+        ("bites", "taste_bite"), ("eats", "taste_bite"), ("touches", "touch_feel"))),
+    *((t.format(v), m) for t in ("how does {{}} {}", "tell me how {{}} {}s") for v, m in (
+        ("taste", "taste_bite"), ("feel", "touch_feel"), ("sound", "listen_hear"))),
+    *((t, "safety_check") for t in (
+        "is {} safe", "i want to know if {} is safe", "is {} a danger", "should i avoid {}", "avoid {}",
+        "warn me about {}", "i want a warning about {}", "tell me if {} is safe")),
+)
+# Never used in lessons.
+_NEW_SAYINGS: Tuple[Tuple[str, str], ...] = (
+    *_sayings(("let me {} {{}}", "can you {} {{}}", "please {} {{}}", "now we {} {{}}")),
+    *((t, "safety_check") for t in ("do you think {} is safe", "please avoid {}", "could {} be a danger")),
+)
 _RELATION_PHRASES = (
     ("next to", "rel_adjacent"), ("beside", "rel_adjacent"), ("near", "rel_adjacent"),
     ("adjacent to", "rel_adjacent"), ("left of", "rel_left"), ("before", "rel_left"),
@@ -56,6 +84,7 @@ class WordLesson:
     question: str
     scene: Tuple[str, ...]
     target_slot: int
+    action: str  # what the speaker is seen doing
     previous_slot: Optional[int] = None  # object talked about just before ("... now the other one")
 
     @property
@@ -81,11 +110,13 @@ def build_word_lessons(
     kinds: Sequence[str] = ALL_KINDS,
     held_out: bool = False,
     concepts: Sequence[str] = CORE_CONCEPTS,
+    new_phrasing: bool = False,
 ) -> List[WordLesson]:
     """
     `n` lessons, cycling through `kinds`. By default every pair in a scene also occurs in
     `train_episodes`; with `held_out`, the meant object never occurs there with any other
-    object in the scene.
+    object in the scene. `new_phrasing` wraps the same kinds of question in sentences that
+    lessons never use.
     """
     seen = training_pairs(train_episodes)
     values = {c: concept_sensory_profile(CONCEPT_SPECS[c]) for c in concepts}
@@ -116,20 +147,23 @@ def build_word_lessons(
                 return None
         elif any(frozenset(p) not in seen for p in itertools.combinations(scene, 2)):
             return None
-        say = pick(_ACTIONS["food" if CONCEPT_SPECS[scene[t]].category == "food" else "other"])
+        food = CONCEPT_SPECS[scene[t]].category == "food"
+        say, act = pick(_NEW_SAYINGS if new_phrasing else _SAYINGS)
+        if act == ("safety_check" if food else "taste_bite"):
+            return None
 
         if kind == "quality":
             # Every describing word comes up equally often, however few objects it fits.
             word = words[quality_count % len(words)]
             if COMPARATIVE_CUES[word][0] not in quality_of(scene, t):
                 return None
-            return WordLesson(kind, say.format(f"the {word} one"), scene, t)
+            return WordLesson(kind, say.format(f"the {word} one"), scene, t, act)
         if kind == "position":
             names = [("first", "second", "third")[t]] if t < 3 else []
             if t == size - 1:
                 names += ["last", "it"]
             word = pick(names)
-            return WordLesson(kind, say.format(word if word == "it" else f"the {word} one"), scene, t)
+            return WordLesson(kind, say.format(word if word == "it" else f"the {word} one"), scene, t, act)
         if kind == "two_qualities":
             strong = [a for a in ATTRIBUTE_WORDS if values[scene[t]][a] >= 0.55]
             options = [
@@ -141,13 +175,13 @@ def build_word_lessons(
             if not options:
                 return None
             a, b = pick(options)
-            return WordLesson(kind, say.format(f"the {pick(_WORDS_FOR[a])} {pick(_WORDS_FOR[b])} one"), scene, t)
+            return WordLesson(kind, say.format(f"the {pick(_WORDS_FOR[a])} {pick(_WORDS_FOR[b])} one"), scene, t, act)
         if kind == "not":
             options = [a for a in ATTRIBUTE_WORDS if all(beats(a, r, scene[t]) for r in rivals)]
             if not options:
                 return None
             word = pick(_WORDS_FOR[pick(options)])
-            return WordLesson(kind, say.format(pick((f"the not {word} one", f"the one that is not {word}"))), scene, t)
+            return WordLesson(kind, say.format(pick((f"the not {word} one", f"the one that is not {word}"))), scene, t, act)
         if kind == "quality_not":
             strong = [a for a in ATTRIBUTE_WORDS if values[scene[t]][a] >= 0.55]
             options = [
@@ -159,7 +193,7 @@ def build_word_lessons(
             if not options:
                 return None
             a, b = pick(options)
-            return WordLesson(kind, say.format(f"the {pick(_WORDS_FOR[a])} not {pick(_WORDS_FOR[b])} one"), scene, t)
+            return WordLesson(kind, say.format(f"the {pick(_WORDS_FOR[a])} not {pick(_WORDS_FOR[b])} one"), scene, t, act)
 
         anchor = int(rng.integers(size))
         if anchor == t:
@@ -170,18 +204,18 @@ def build_word_lessons(
             if related_slots(relation, anchor, size) != [t] or not options:
                 return None
             word = pick(_WORDS_FOR[pick(options)])
-            return WordLesson(kind, say.format(f"the one {phrase} the {word} one"), scene, t)
+            return WordLesson(kind, say.format(f"the one {phrase} the {word} one"), scene, t, act)
         if kind == "other":
             # With more than two objects "the other one" is loose talk: fine as a lesson, unfair as a test.
             if held_out and size != 2:
                 return None
             if rng.random() < 0.5:
-                return WordLesson(kind, say.format("the other one"), scene, t, previous_slot=anchor)
+                return WordLesson(kind, say.format("the other one"), scene, t, act, previous_slot=anchor)
             options = quality_of(scene, anchor)
             if not options:
                 return None
             word = pick(_WORDS_FOR[pick(options)])
-            return WordLesson(kind, f"not the {word} one , " + say.format("the other one"), scene, t)
+            return WordLesson(kind, f"not the {word} one , " + say.format("the other one"), scene, t, act)
         raise ValueError(f"unknown kind {kind!r}")
 
     lessons: List[WordLesson] = []
