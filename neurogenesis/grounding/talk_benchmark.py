@@ -31,7 +31,7 @@ for _name in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS"):     # each process has
 
 import numpy as np
 
-from neurogenesis.conversation.lessons import CONFIRM, IDENTIFY
+from neurogenesis.grounding.first_lessons import CONFIRM, IDENTIFY
 from neurogenesis.grounding.brain import GroundedBrain
 from neurogenesis.grounding.sentences import doing, withheld
 from neurogenesis.grounding.talk import Talk

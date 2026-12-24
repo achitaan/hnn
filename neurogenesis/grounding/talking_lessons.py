@@ -1,7 +1,7 @@
 """
 What people say to and around the brain while it learns to talk (`talk.py`).
 
-The wordings of PR 14's conversation lessons are kept (`conversation/lessons.py`). Added are
+The wordings of PR 14's conversation lessons are kept (`first_lessons.py`). Added are
 questions about several things at once, about what is not so and about what happens, and the
 answers that grown-ups give, from which the brain learns to form its own.
 
@@ -16,7 +16,7 @@ from typing import Dict, List, Mapping, Sequence, Tuple
 
 import numpy as np
 
-from neurogenesis.conversation.lessons import (
+from neurogenesis.grounding.first_lessons import (
     ACT, ADD, CONFIRM, DEFINE, DEFINED, DESCRIBE, IDENTIFY, KINDS, LESSONS, LITTLE, MEANS, PARTS, PHRASE, PICKS, REFERENCES, SAID, TELL, THING, Lesson,
     build_lessons, tag_reference,
 )

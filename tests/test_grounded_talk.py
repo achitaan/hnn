@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from neurogenesis.conversation.lessons import LESSONS
+from neurogenesis.grounding.first_lessons import LESSONS
 from neurogenesis.grounding.brain import GroundedBrain
 from neurogenesis.grounding.saving import load, save
 from neurogenesis.grounding.senses import MOVE, WHERE

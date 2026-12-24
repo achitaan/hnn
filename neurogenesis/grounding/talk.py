@@ -26,8 +26,8 @@ from typing import Dict, FrozenSet, List, Optional, Sequence, Set, Tuple
 
 import numpy as np
 
-from neurogenesis.conversation.conversation import NEW, Listener, _CLASS
-from neurogenesis.conversation.lessons import (
+from neurogenesis.grounding.first_listener import NEW, Listener, _CLASS
+from neurogenesis.grounding.first_lessons import (
     ACT, ADD, CONFIRM, DEFINE, DEFINED, DESCRIBE, IDENTIFY, LITTLE, MEANS, PHRASE, PICKS, REMOVE, SAID, SAME, SENSE_VERBS, TELL, THING as NOUN, Lesson,
 )
 from neurogenesis.conversation.sorting import Sorter

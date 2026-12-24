@@ -7,12 +7,16 @@ drawn pictures with the feel, taste and sound that `CONCEPT_SPECS` gives them, p
 test takes them to be of one colour, or of others than the picture. The brain names what it sees by itself; it is not
 told. It does not judge whether sentences are English, which counts as guessing.
 
-    python -m neurogenesis.grounding.language_test [--final --note "..."] [--out FILE]
+With `--whole` the test goes to the `Whole` brain instead, which is told what is in view, like the talking
+brain by itself, and which does judge sentences.
+
+    python -m neurogenesis.grounding.language_test [--whole] [--final --note "..."] [--out FILE]
 """
 
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 from typing import Sequence
 
@@ -53,15 +57,38 @@ def test_taker(seed: int):
     return Grounded(Talk(GroundedBrain(EverydayWorld(seed), seed).grow_up(), seed).learn())
 
 
+def whole_test_taker(seed: int):
+    from neurogenesis.grounding.whole_benchmark import whole_brain
+    from neurogenesis.language_test.models import Model, shown
+
+    class Both(Model):
+        name = "whole"
+
+        def __init__(self, whole):
+            self.whole, self.before = whole, whole.talk.remember()
+
+        def reply(self, scene: Sequence[str], context: Sequence[str], text: str) -> str:
+            self.whole.talk.forget_since(self.before)       # what one question teaches does not leak into the next
+            whole = copy.deepcopy(self.whole)
+            whole.start_over()
+            return [whole.say(sentence) for sentence in (shown(scene), *context, text)][-1]
+
+        def judge(self, sentences: Sequence[str]):
+            return self.whole.judge(sentences)
+
+    return Both(whole_brain(seed))
+
+
 def main() -> None:
     from neurogenesis.language_test.run import DEV_SEEDS, FINAL_SEEDS, show, take_test
 
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--whole", action="store_true", help="the brain that also has the talking half")
     parser.add_argument("--final", action="store_true", help="the locked final items; every use is recorded")
     parser.add_argument("--note", default="")
     parser.add_argument("--out")
     args = parser.parse_args()
-    result = take_test(test_taker, FINAL_SEEDS if args.final else DEV_SEEDS, args.final, note=args.note, name="grounded_talk")
+    result = take_test(whole_test_taker if args.whole else test_taker, FINAL_SEEDS if args.final else DEV_SEEDS, args.final, note=args.note, name="whole" if args.whole else "grounded_talk")
     print(show([result]))
     print("\n".join(f"{100 * v[0]:6.1f}  {k}" for k, v in result["topics"].items() if "/world/" in k and not k.startswith("grammar")))
     if args.out:
