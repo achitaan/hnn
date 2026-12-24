@@ -103,7 +103,7 @@ def split_childes(seed: int, n_heard: int, n_test: int = 2000) -> Tuple[List[Sen
     heard_set = set(heard_pool)
     rng = np.random.default_rng(seed)
     heard = [heard_pool[i] for i in rng.choice(len(heard_pool), size=min(n_heard, len(heard_pool)), replace=False)]
-    fresh = [s for s in dict.fromkeys(unheard_pool) if s not in heard_set and 4 <= len(s) <= 10]
+    fresh = [s for s in dict.fromkeys(unheard_pool) if s not in heard_set and 4 <= len(s) <= 10 and len(set(s[:-1])) > 1]
     test = [fresh[i] for i in np.random.default_rng(1000 + seed).choice(len(fresh), size=min(n_test, len(fresh)), replace=False)]
     return heard, test
 
