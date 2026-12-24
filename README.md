@@ -75,6 +75,9 @@ python -m neurogenesis gpt-think --prompt "I see a cactus next to a pillow. I to
 # Hold a conversation: it follows what is around, answers yes and no, and asks about words it does not know
 python -m neurogenesis gpt-talk
 
+# The same brain with every skill: it also foresees events, gives reasons, uses tools, fetches things and keeps a notebook
+python -m neurogenesis gpt-talk --every-skill --memory talks/every_skill.npz --notebook talks/notes.json --save
+
 # 4. Stage 8 Online Continual Teaching + Zero-Shot Reasoning (no Transformer retraining!)
 python -m neurogenesis gpt-teach --word soup --exposures 6 --prompt "I see soup next to ice. I taste the hot one."
 
