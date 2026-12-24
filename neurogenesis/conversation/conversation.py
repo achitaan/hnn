@@ -26,7 +26,7 @@ from neurogenesis.conversation.lessons import (
 from neurogenesis.conversation.sorting import Sorter
 from neurogenesis.transformer.episodes import ACTION_MODES, ParsedPrompt, build_reasoning_datasets, tokenize_text
 from neurogenesis.transformer.spiking_transformer import (
-    _ATTR_TO_IDX, _HEAD_OF, _OPP_MAP, MAX_WM_SLOTS, N_PLANS, POS_KEYS, REL_KEYS, SpikingCorticalTransformer,
+    _ATTR_TO_IDX, _HEAD_OF, _OPP_MAP, MAX_WM_SLOTS, N_PLANS, POS_KEYS, REL_KEYS, SpikingCorticalTransformer, ThoughtGenerationResult,
 )
 from neurogenesis.transformer.word_learning import NOT, build_word_lessons
 from neurogenesis.world.sensory_world import ATTRIBUTE_WORDS
@@ -39,6 +39,7 @@ REPLIES: Dict[str, str] = {
     "see": "i see the {n} .",
     "noted": "okay , the {n} is {q} .",
     "gone": "okay , the {n} is gone .",
+    "here": "here is the {n} .",
 }
 PLAN: Dict[str, int] = {name: N_PLANS + i for i, name in enumerate(REPLIES)}
 LOST = "i do not understand ."
@@ -412,7 +413,8 @@ class Conversation:
             self._slots[key] = self.model.encode_scene_to_working_memory(things, {i: list(q) for i, (_, q) in enumerate(key)})
         return self._slots[key]
 
-    def _answer(self, question: _Question, words: Sequence[str], parts: Sequence[str]) -> str:
+    def _point(self, words: Sequence[str], parts: Sequence[str], act: str) -> Optional[Tuple[List[str], ParsedPrompt]]:
+        """The things to choose from, and what the sentence says about which one is meant; None if there is nothing."""
         cues: List[Tuple[str, str]] = []
         negated: List[Tuple[str, str]] = []
         place = relation = named = None
@@ -439,20 +441,28 @@ class Conversation:
         elif not scene or (self.last not in scene and self.last is not None and not (named or cues or negated or place or relation)):
             scene = [self.last] if self.last is not None else []
         if not scene:
-            return LOST
+            return None
         if not cues and not negated and place is None:
             anchor = named or self.last
             place = POS_KEYS[min(scene.index(anchor), 3)] if anchor in scene else "pos_last"
-        sense = _SENSED_BY[_HEAD_OF[question.quality]] if question.kind == CONFIRM else None
-        parsed = ParsedPrompt(
+        return scene, ParsedPrompt(
             raw_text=" ".join(words), tokens=list(words), scene_entities=list(scene), entity_explicit_attrs={},
-            query_cues=cues, position_cue=place, action_mode=question.act or sense or "look_see", action_word="",
+            query_cues=cues, position_cue=place, action_mode=act, action_word="",
             negated_cues=negated, relation_cue=relation, query_tokens=list(words),
         )
-        res = self.model._think_and_generate_with_slots(
-            parsed.raw_text, parsed, self._in_mind(scene), max_gen_tokens=13 if question.kind == DESCRIBE else 0,
-        )
+
+    def _think(self, scene: Sequence[str], parsed: ParsedPrompt, max_words: int) -> ThoughtGenerationResult:
+        res = self.model._think_and_generate_with_slots(parsed.raw_text, parsed, self._in_mind(scene), max_gen_tokens=max_words)
         self._ties += res.simultaneous_count
+        return res
+
+    def _answer(self, question: _Question, words: Sequence[str], parts: Sequence[str]) -> str:
+        sense = _SENSED_BY[_HEAD_OF[question.quality]] if question.kind == CONFIRM else None
+        pointed = self._point(words, parts, question.act or sense or "look_see")
+        if pointed is None:
+            return LOST
+        scene, parsed = pointed
+        res = self._think(scene, parsed, 13 if question.kind == DESCRIBE else 0)
         thing = self.last = scene[res.attended_slot]
         self.question = question
         if question.kind == DESCRIBE:

@@ -1,0 +1,68 @@
+"""
+Sentences that call for thinking events through, comparing, or making something happen, as heard
+while growing up. Test wordings are in `held_out_wordings`; none of those is used here.
+"""
+
+from __future__ import annotations
+
+from typing import Dict, List, Sequence, Tuple
+
+import numpy as np
+
+# What an utterance calls for
+TALK, WISH, HAPPEN, HOW, WHY, MAKE, COMPARE = CALLS = ("talk", "wish", "happen", "how", "why", "make", "compare")
+
+LESSONS: Dict[str, Tuple[str, ...]] = {
+    HAPPEN: (
+        "i {e} {r} .", "now i {e} {r} .", "we {e} {r} .", "then i {e} {r} .", "first i {e} {r} .", "and i {e} {r} .",
+        "please {e} {r} .", "you {e} {r} .", "i want to {e} {r} .", "let us {e} {r} .", "they {e} {r} .",
+        "can you {e} {r} ?", "she wants to {e} {r} .", "what if i {e} {r} ?", "{e} {r} .", "now {e} {r} .",
+        "i {e} {r} again .", "you may {e} {r} .", "i just had to {e} {r} .", "if you {e} {r} , what then ?",
+        "i am about to {e} {r} .", "he likes to {e} {r} .", "oh no , i {e} {r} .", "this time i {e} {r} .",
+        "my sister and i {e} {r} .", "could you {e} {r} for me ?", "after that i {e} {r} .", "well , {e} {r} then .",
+    ),
+    HOW: (
+        "how do i make {r} {q} ?", "how do we make {r} {q} ?", "how does {r} get {q} ?", "how do i get {r} {q} ?",
+        "what do i have to do to make {r} {q} ?", "how could {r} become {q} ?", "do you know how to make {r} {q} ?",
+        "i want to know how to make {r} {q} .", "show me how to get {r} {q} .", "what should i do if i want {r} to be {q} ?",
+        "what makes {r} {q} ?", "tell me how to make {r} {q} .", "how can one make {r} {q} ?", "how is {r} made {q} ?",
+        "what does it take to make {r} {q} ?", "what do you do to get {r} {q} ?", "i wonder how to make {r} {q} .",
+        "how will {r} ever be {q} ?", "by doing what will {r} be {q} ?", "what do people do so that {r} becomes {q} ?",
+        "which way could i make {r} {q} ?", "in what way does {r} become {q} ?",
+    ),
+    WHY: (
+        "why ?", "why is that ?", "how come ?", "and why ?", "but why ?", "why is it so ?", "tell me why .",
+        "why is {r} {q} ?", "why did {r} get {q} ?", "why has {r} become {q} ?", "what is the reason that {r} is {q} ?",
+        "tell me why {r} is {q} .", "how did {r} get {q} ?", "i wonder why {r} is {q} .", "why would {r} be {q} ?",
+        "can you say why {r} is {q} ?", "what did i do that {r} is {q} ?", "why do you think {r} is {q} ?",
+        "how did {r} become {q} ?", "what has been done to {r} , it is {q} ?", "because of what is {r} {q} ?",
+        "i want to know why {r} is {q} .", "why is {r} suddenly {q} ?", "what could have made it so that {r} is {q} ?",
+    ),
+    MAKE: (
+        "make {r} {q} .", "can you make {r} {q} ?", "you should make {r} {q} .", "i want you to make {r} {q} .",
+        "get {r} {q} .", "could you make {r} {q} for me ?", "now make {r} {q} .", "let {r} become {q} .",
+        "will you make {r} {q} ?", "make {r} {q} for me .", "find out how and make {r} {q} .", "you have to make {r} {q} .",
+        "would you make {r} {q} please ?", "turn {r} into something {q} .", "i want {r} to be {q} , make it so .",
+        "do what it takes to make {r} {q} .", "see if you can make {r} {q} .", "i ask you to make {r} {q} .",
+        "{r} should be {q} , do something .", "your job is to make {r} {q} .",
+    ),
+    COMPARE: (
+        "which one is {c} ?", "which is {c} ?", "which of the two is {c} ?", "do you know which one is {c} ?",
+        "show me the {c} one .", "find the {c} one .", "what is {c} , this one or that one ?", "and which one is {c} ?",
+        "tell me which is {c} .", "is the first or the second one {c} ?", "where is the {c} one ?", "give me the {c} one .",
+        "now which one is {c} ?", "i want the {c} one .", "which one would you say is {c} ?", "point at the {c} one .",
+        "of these two , which one is {c} ?", "can you find out which one is {c} ?", "one is {c} , which one is it ?",
+        "compare them , which one is {c} ?",
+    ),
+}
+
+
+def build(call: str, n: int, words: Dict[str, Sequence[str]], rng: np.random.Generator) -> List[List[str]]:
+    """`words` holds the options for each slot: `n` things, `q` qualities, `e` events, `c` comparing words."""
+    templates = LESSONS[call]
+    out = []
+    for i in range(n):
+        slots = {k: str(v[int(rng.integers(len(v)))]) for k, v in words.items() if len(v)}
+        slots["r"] = "it" if rng.random() < 0.35 else f"the {slots['n']}"
+        out.append(templates[i % len(templates)].format(**slots).split())
+    return out

@@ -19,9 +19,11 @@ a neuron, which facts describe a situation) is computed directly, not by spiking
 
 from __future__ import annotations
 
+import json
 from collections import Counter, deque
 from dataclasses import dataclass
 from functools import partial
+from pathlib import Path
 from typing import Any, Callable, Dict, FrozenSet, List, NamedTuple, Optional, Sequence, Set, Tuple
 
 import numpy as np
@@ -62,7 +64,8 @@ class Situation(NamedTuple):
         thing = "held" if self.where == HAND else "here" if self.where == self.place else "away"
         always = {("place", self.place), ("thing", thing), ("hand", self.hand), ("warmth", self.warmth), ("harm", self.harm)}
         cupboard = {("lid", self.lid), ("holding", self.holding)}
-        return frozenset(always | {(g, v) for g, v in cupboard if v is not None})
+        # A thing whose name was learned later has no neuron here: the hand is then just full
+        return frozenset(always | {f for f in cupboard if f in _FACT_INDEX})
 
     def after(self, effects: Sequence[Fact]) -> "Situation":
         out = self._replace(sensed=None)
@@ -352,6 +355,42 @@ class Actor:
         self.world = world
         self.wake_up()
 
+    # -- Keeping what was learned -------------------------------------------
+
+    def save(self, path: str | Path) -> None:
+        """What it knows about this home and its own actions. `model` has its own `save_checkpoint`."""
+        if not self.imagines:
+            raise ValueError("only a brain that imagines can be saved")
+        net = self.consequences
+        n = len(net.effect_of)
+        np.savez_compressed(
+            path, weights=net.net.syn_weight, strength=net.strength, usual=net.usual, seen=net.seen, fired=net.fired, right=net.right,
+            meta_json=json.dumps({
+                "lived": net.lived, "effect_of": net.effect_of, "learning": self.learning, "pains": self.pains,
+                "neurons_for": [[action, list(effect), own] for (action, effect), own in net.neurons_for.items()],
+                "believed": [[j, net._belief[j][1]] for j in range(n) if j in net._belief],
+                "tried": [[list(where), action, times] for (where, action), times in self.tried.items()],
+            }),
+        )
+
+    @classmethod
+    def load(cls, path: str | Path, model: Any, world: HomeWorld, seed: int = 0) -> "Actor":
+        """`world` should be the home it knows, or a copy of it."""
+        actor = cls(model, world, seed)
+        net = actor.consequences
+        with np.load(path, allow_pickle=False) as data:
+            meta = json.loads(str(data["meta_json"]))
+            net.net.syn_weight[:] = data["weights"]
+            for name in ("strength", "usual", "seen", "fired", "right"):
+                getattr(net, name)[:] = data[name]
+        net.lived, net.effect_of = meta["lived"], meta["effect_of"]
+        net.neurons_for = {(action, tuple(effect)): own for action, effect, own in meta["neurons_for"]}
+        net._belief = {j: ((net.strength[:, j] > net.ALWAYS).tobytes(), trusted) for j, trusted in meta["believed"]}
+        net.version += 1
+        actor.learning, actor.pains = meta["learning"], meta["pains"]
+        actor.tried = Counter({(tuple(where), action): times for where, action, times in meta["tried"]})
+        return actor
+
     # -- Sensing ------------------------------------------------------------
 
     def wake_up(self) -> None:
@@ -390,6 +429,8 @@ class Actor:
             self.things[thing].where = world.place
         if world.held is not None:
             felt = world.feel()
+            if world.held not in self.things:       # it woke up with something in its hand
+                self._recall(world.held, self.explorer.closest([{"image": world.glance(world.held), "touch": felt}])[0], HAND)
             known = self.things[world.held]
             if known.where != HAND:       # just picked up: the hand can correct the eye
                 word = self.explorer.closest([{"image": world.glance(world.held), "touch": felt}])[0]

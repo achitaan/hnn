@@ -19,7 +19,7 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Callable, Dict, List, Mapping, Optional, Set, Tuple
+from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Set, Tuple
 
 import numpy as np
 
@@ -93,12 +93,7 @@ class ToolTalk:
         ties += thought.simultaneous_count
         slot, tool = thought.attended_slot, None
         if checks:
-            if self.rng.random() < curiosity:
-                pick = checks[int(self.rng.integers(len(checks)))]
-                fetch = self.rng.random() < 0.5
-            else:
-                pick = max(checks, key=lambda c: c.hope_fetching - c.hope_leaving)
-                fetch = pick.hope_fetching > pick.hope_leaving
+            pick, fetch = self.choose(checks, curiosity)
             if fetch:
                 tool = pick.tool
                 self._read(tool, slot, bench)
@@ -108,6 +103,13 @@ class ToolTalk:
                 ties += thought.simultaneous_count
                 checks = [pick]
         return Turn(thought.generated_text, tool, thought.attended_slot, thought, checks, ties)
+
+    def choose(self, checks: Sequence[Check], curiosity: float = 0.0) -> Tuple[Check, bool]:
+        """The check that seems most worth it, and whether to go and make it."""
+        if self.rng.random() < curiosity:
+            return checks[int(self.rng.integers(len(checks)))], self.rng.random() < 0.5
+        pick = max(checks, key=lambda c: c.hope_fetching - c.hope_leaving)
+        return pick, pick.hope_fetching > pick.hope_leaving
 
     def learn(self, turn: Turn, reward: float) -> None:
         """Hear whether what was said was right (0 to 1), less what fetching a tool cost."""
