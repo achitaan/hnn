@@ -96,24 +96,24 @@ class Whole:
         return " ".join(said)
 
     def _respond(self, words: List[str]) -> str:
-        talk = self.talk
-        apart = talk.ear.apart(words)
-        kind, parts, sorts = talk.ear.understand(apart, talk.puzzle is not None)
-        if kind in (IDENTIFY, DESCRIBE, SO) and {*sorts} <= {None, NEW, NOUN}:
-            # It must hang on a word that it does not know, though not on one the talking half takes for a little one
-            new = [(p == LITTLE, w) for w, p, s in zip(apart, parts, sorts) if s == NEW and w not in self.conversation.listener.little]
-            word = min(new, key=lambda x: x[0])[1] if new else None
-            thought = word and self._think_of(word)
+        talk, ear, other = self.talk, self.talk.ear, self.conversation.listener
+        apart = ear.apart(words)
+        kind, parts, sorts = ear.understand(apart, talk.puzzle is not None)
+        # The one that matters most is a word that the talking half hardly ever heard, and one that seems to play a part
+        new = [(other.familiar(w), p == LITTLE, w) for w, p, s in zip(apart, parts, sorts) if s == NEW and w not in other.little]
+        word = min(new, key=lambda x: x[:2])[2] if new else None
+        if word and kind in (IDENTIFY, DESCRIBE, SO) and {*sorts} <= {None, NEW, NOUN}:       # then it must hang on that word
+            thought = self._think_of(word)
             if thought:
                 return f"{thought} {talk.say(' '.join(words))}"
-            if word and NOUN not in sorts:       # with a thing named, there is something to say anyway
+            if NOUN not in sorts:                # with a thing named, there is something to say anyway
                 talk.puzzle = word, words
                 return talk.voice.say("ask", {"<word>": [word]})
         reply = talk.say(" ".join(words))
         if talk.puzzle is not None and talk.puzzle[1]:
-            word, asked = talk.puzzle
-            thought = self._think_of(word)
-            if thought is not None:
+            asked = talk.puzzle[1]
+            thought = self._think_of(word or talk.puzzle[0])
+            if thought:
                 talk.puzzle = None
                 return f"{thought} {talk.say(' '.join(asked))}"
         return reply
