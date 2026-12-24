@@ -18,7 +18,7 @@ from neurogenesis.world.everyday_world import ACTING, ADJECTIVES, GOING, PATHS, 
 
 @pytest.fixture(scope="module")
 def brain():
-    return GroundedBrain(EverydayWorld(3), 3).grow_up(share=0.12)
+    return GroundedBrain(EverydayWorld(3), 3).grow_up(share=0.2)
 
 
 def test_every_thing_has_a_picture_of_its_own():
