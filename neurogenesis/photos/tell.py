@@ -31,7 +31,7 @@ def raise_brain(seed: int, n_photos: int) -> Tuple[PhotoWords, DeepEye]:
     looks = eye.look(pictures)
     words = PhotoWords(vocabulary, eye.n_cells, eye.n_active, seed)
     words.learn(looks, said)
-    words.settle(looks[:500])
+    words.settle(looks[:2000])
     return words, eye
 
 

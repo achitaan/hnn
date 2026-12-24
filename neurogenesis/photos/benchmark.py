@@ -131,7 +131,7 @@ def run_seed(seed: int, condition: str, final: bool, n_photos: int, halfway: Seq
     for stop in [*halfway, len(looks)]:
         words.learn(looks, said, done, stop)
         done = stop
-        words.settle(looks[:500])
+        words.settle(looks[:2000])
         scores, details = measure(words.fits(test_looks), words, test, seed)
         curve[stop] = scores
     if keep:
