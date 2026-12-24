@@ -6,7 +6,7 @@ Take the language test.
     python3 -m neurogenesis.language_test.run pr14 --final --note "finished: plural endings" --out results/x.json
 
 Models: chance, trigram, transformer, pr12 (the brain as raised), pr14 (after conversation lessons),
-pr14_probe (the same, with a guess at grammar). Brains are raised first (3 minutes each, kept in
+pr14_probe (the same, with a guess at grammar), joined (the brain with every language skill). Brains are raised first (3 minutes each, kept in
 /tmp/neurogenesis_brains). To test your own model, give `take_test` anything that follows
 `models.Model`:
 
@@ -28,7 +28,7 @@ from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 from neurogenesis.language_test import lock
 from neurogenesis.language_test.items import Item, dev_items
-from neurogenesis.language_test.models import Chance, Describer, Model, Talker, TalkerProbe
+from neurogenesis.language_test.models import Chance, Describer, Joined, Model, Talker, TalkerProbe
 from neurogenesis.language_test.scoring import averaged, evaluate, without_judging
 
 DEV_SEEDS: Tuple[int, ...] = (1, 2, 3, 4)                       # the same as `fair_benchmark`
@@ -46,6 +46,12 @@ def _talking(seed: int) -> Any:
     from neurogenesis.conversation.conversation import learn_to_converse
 
     return learn_to_converse(_brain(seed), seed)
+
+
+def _joined(seed: int) -> Any:
+    from neurogenesis.conversation.benchmark import joined_brain
+
+    return joined_brain(seed, Path(os.environ.get("NEUROGENESIS_BRAINS", BRAINS)))
 
 
 def _trigram(seed: int) -> Model:
@@ -71,7 +77,7 @@ def _transformer(seed: int) -> Model:
 MODELS: Dict[str, Callable[[int], Model]] = {
     "chance": Chance, "trigram": _trigram, "transformer": _transformer,
     "pr12": lambda seed: Describer(_brain(seed)), "pr14": lambda seed: Talker(_talking(seed)),
-    "pr14_probe": lambda seed: TalkerProbe(_talking(seed)),
+    "joined": lambda seed: Joined(_joined(seed)), "pr14_probe": lambda seed: TalkerProbe(_talking(seed)),
 }
 # The text baselines are not tuned on anything here, so they keep their own seeds for both tests
 _OWN_SEEDS: Dict[str, Tuple[int, ...]] = {"trigram": (0,), "transformer": (0, 1)}

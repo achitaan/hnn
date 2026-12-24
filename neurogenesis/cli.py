@@ -287,24 +287,28 @@ def cmd_gpt_teach(args: argparse.Namespace) -> int:
     return 0
 
 
-def _kinds_heard() -> Any:
-    """How words are used in real speech; listened to once, and then kept next to the downloaded speech."""
+def _listen_to_speech(talk: Any) -> None:
+    """How words are used in real speech, and which are said together; listened to once, and then kept next to the downloaded speech."""
     from neurogenesis.language.childes import FOLDER, heard_speech
+    from neurogenesis.language.togetherness import Togetherness
     from neurogenesis.language.word_kinds import WordKinds
 
-    path = FOLDER / "word_kinds.npz"
-    if path.exists():
-        return WordKinds.load(path)
-    print("Listening to 4.3 million words of real speech to children (once, about two minutes, after a download of 47 MB) ...")
-    try:
-        speech = heard_speech()
-    except OSError as error:
-        print(f"Could not get the speech ({error}); going on without it.", file=sys.stderr)
-        return None
-    kinds = WordKinds(seed=0)
-    kinds.listen(speech)
-    kinds.save(path)
-    return kinds
+    kinds_path, together_path = FOLDER / "word_kinds.npz", FOLDER / "together.npz"
+    if not (kinds_path.exists() and together_path.exists()):
+        print("Listening to 4.3 million words of real speech to children (once, about two minutes, after a download of 47 MB) ...")
+        try:
+            speech = heard_speech()
+        except OSError as error:
+            print(f"Could not get the speech ({error}); going on without it.", file=sys.stderr)
+            return
+        if not kinds_path.exists():
+            kinds = WordKinds(seed=0)
+            kinds.listen(speech)
+            kinds.save(kinds_path)
+        together = Togetherness()
+        together.listen(speech)
+        together.save(together_path)
+    talk.listener.word_kinds, talk.together = WordKinds.load(kinds_path), Togetherness.load(together_path)
 
 
 def cmd_words(args: argparse.Namespace) -> int:
@@ -375,8 +379,8 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
     else:
         print(f"Spiking GPT checkpoint not found at {ckpt}. Run `python -m neurogenesis gpt-train --everything` first.", file=sys.stderr)
         return 1
-    if not args.no_listen and talk.listener.word_kinds is None:
-        talk.listener.word_kinds = _kinds_heard()
+    if not args.no_listen and (talk.listener.word_kinds is None or talk.together is None):
+        _listen_to_speech(talk)
     if talk.words is None and args.words:
         from neurogenesis.language.word_store import taught_store
 
