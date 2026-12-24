@@ -52,7 +52,7 @@ TOLD: Dict[str, Tuple[str, ...]] = {
         "the {b} is {done} by the {a} .", "the {b} was {done} by the {a} .", "the {b} is being {done} by the {a} .",
         "the {b} will be {done} by the {a} .", "look , the {b} is {done} by the {a} .", "now the {b} is {done} by the {a} .",
         "a {b} was {done} by a {a} .", "the {b} has been {done} by the {a} .", "today the {b} was {done} by the {a} .",
-        "the {b} got {done} by the {a} .", "i think the {b} is {done} by the {a} .",
+        "the {b} got {done} by the {a} .", "the {b} gets {done} by the {a} .", "i think the {b} is {done} by the {a} .",
         "did you see the {b} being {done} by the {a} ?", "did you see how the {b} was {done} by the {a} ?",
         "you know , my {b} was {done} by the {a} .", "do you see that the {b} is {done} by the {a} ?", "there , a {b} is being {done} by the {a} .",
         "we saw the {b} get {done} by the {a} .", "guess what , the {b} got {done} by the {a} .", "the {b} wants to be {done} by the {a} .",
@@ -72,6 +72,9 @@ ASKED: Dict[str, Tuple[str, ...]] = {
         "what has {done} the {b} ?", "who has been {ing} ?", "what {past} it ?", "so who {s} the {b} ?", "by what was the {b} {done} ?",
         "who was the {b} {done} by ?", "and the {b} , what {past} it ?", "what could be {ing} the {b} ?", "which thing {past} the {b} ?",
         "what was {ing} here ?", "what is doing the {ing} ?", "do you see what is {ing} the {b} ?", "the {b} is {done} by which one ?",
+        "who {past} ?", "which one {past} ?", "what {s} ?", "which of them {s} ?", "which is the one that {past} ?", "who is the one that {s} ?",
+        "which one did it ?", "who did that ?", "what did that ?", "what is the {ing} one ?", "who is behind the {ing} ?", "who began the {ing} ?",
+        "which of the two {past} ?", "what keeps {ing} ?", "which is the {ing} one ?",
     ),
     ASKS_DONE_TO: (
         "what is {done} ?", "what was {done} ?", "what is being {done} ?", "what does the {a} {plain} ?", "what did the {a} {plain} ?",
@@ -84,6 +87,13 @@ ASKED: Dict[str, Tuple[str, ...]] = {
         "what has the {a} {done} ?", "what has been {done} ?", "so what does the {a} {plain} ?", "who did the {a} {plain} ?",
         "which one does the {a} {plain} ?", "and the {a} , what did it {plain} ?", "what could the {a} be {ing} ?", "which thing was {done} ?",
         "what was {done} here ?", "what was the {a} {ing} ?", "do you see what the {a} is {ing} ?", "what was it that got {done} ?", "the {a} is {ing} which one ?",
+        "who had to take the {ing} ?", "what feels the {ing} ?", "which one got the {ing} ?", "what has to bear the {ing} ?", "who did it happen to ?",
+        "to which one did it happen ?", "what was it done to ?", "who was that done to ?", "which one does that happen to ?",
+        "what is the {done} one ?", "which is the one being {done} ?", "who is at the other end of the {ing} ?",
+        "what will get {done} ?", "who is getting {done} ?", "what keeps getting {done} ?", "who became {done} ?", "say who had to be {done} .",
+        "is it the one that was {done} ?", "who had the {ing} ?", "what comes in for the {ing} ?",
+        "who is the one {done} ?", "which one is it done to ?", "which one takes the {ing} ?", "which thing gets the {ing} ?",
+        "what suffers the {ing} ?", "the one that is {done} is what ?", "tell me the one that is {done} .",
     ),
 }
 
@@ -141,6 +151,7 @@ class EventListener:
         self.nouns = {*nouns, *PERSONS}
         self.wants = Sorter(WANTS, seed + 21, n_cues=2048, use_cpp=use_cpp)
         self.plays = Sorter(SIDES, seed + 22, n_cues=1024, use_cpp=use_cpp)
+        self.voice = Sorter(SIDES, seed + 23, n_cues=1024, use_cpp=use_cpp)    # the part of the one before the verb
         self.familiar: set = set()        # words heard often enough to be used as they are
         self.goes_with: Dict[str, set] = {}   # "ate" and "eating", heard about the same event
 
@@ -172,6 +183,18 @@ class EventListener:
         by = "by" in shape
         return [("before", b1), ("after", a1), ("after2", a1, a2), nth, (nth, "by", by), (nth, "after", a1), (nth, "before", b1)]
 
+    def _verb_cues(self, words: Sequence[str], about: Sequence[str]) -> Optional[Tuple[int, List[Hashable]]]:
+        """
+        Where the verb is that `about`, another sentence, has as well, and what is right around it, as in
+        "gets gorped by". None if there is none, or if it is used like a noun, as in "did the gorping".
+        """
+        theirs = self.content(about)
+        at = next((i for i, w in enumerate(words) if w in self.content(words) and any(self._alike(w, x) for x in theirs)), None)
+        if at is None or words[at - 1] in ("the", "all"):
+            return None
+        b2, b1, end, a1, _ = ["<start>", "<start>", *self._shape(words), "<end>", "<end>"][at:at + 5]
+        return at, [("end", end), ("before", b1), (b1, end), (b2, b1, end), (end, "after", a1)]
+
     # -- Learning ---------------------------------------------------------------------
     def learn(self, lessons: Sequence[EventLesson], other: Sequence[Sequence[str]]) -> None:
         """`other` are sentences that are said in conversations about something else."""
@@ -182,7 +205,19 @@ class EventListener:
         for k in range(0, len(lessons), batch):
             items: List[Tuple[Sequence[str], str]] = []
             sides: List[Tuple[List[Hashable], str]] = []
+            voices: List[Tuple[List[Hashable], str]] = []
+
+            def note_voice(words: Sequence[str], about: Sequence[str], doer: str, asked_for: Optional[str] = None) -> None:
+                verb = self._verb_cues(words, about)
+                if verb is not None:
+                    before = next((w for w in words[:verb[0]] if w in self.nouns), asked_for)
+                    if before is not None:
+                        voices.append((verb[1], DOER if before == doer else DONE_TO))
+
             for x in lessons[k:k + batch]:
+                for a, b in product(self.content(x.told), self.content(x.asked)):
+                    self.goes_with.setdefault(a, set()).add(b)
+                    self.goes_with.setdefault(b, set()).add(a)
                 shape = self._shape(x.told)
                 acting = [p.word for p in x.seen.who if "acts" in p.seen]
                 if len(acting) == 1:      # otherwise it did not notice who did it
@@ -190,13 +225,12 @@ class EventListener:
                         (self._place_cues(shape, i), DOER if w == acting[0] else DONE_TO)
                         for i, w in enumerate(x.told) if w in self.nouns
                     ]
+                    note_voice(x.told, x.asked, acting[0])
                 items.append((x.told, EVENT))
-                for a, b in product(self.content(x.told), self.content(x.asked)):
-                    self.goes_with.setdefault(a, set()).add(b)
-                    self.goes_with.setdefault(b, set()).add(a)
                 told = self.understand(x.told)
                 if told is not None and x.looked_at in (told.doer, told.done_to):
                     items.append((x.asked, ASKS_DOER if x.looked_at == told.doer else ASKS_DONE_TO))
+                    note_voice(x.asked, x.told, told.doer, x.looked_at)
                     asked = self._shape(x.asked)     # one named in the question has the part it had before
                     sides += [
                         (self._place_cues(asked, i), DOER if w == told.doer else DONE_TO)
@@ -206,6 +240,8 @@ class EventListener:
             rate = rates[k // batch]
             if sides:
                 self.plays.practise([c for c, _ in sides], [s for _, s in sides], rate)
+            if voices:
+                self.voice.practise([c for c, _ in voices], [v for _, v in voices], rate)
             self.wants.practise([self._sentence_cues(self._shape(w)) for w, _ in items], [kind for _, kind in items], rate)
 
     def _get_familiar(self, lessons: Sequence[EventLesson], other: Sequence[Sequence[str]]) -> None:
@@ -230,7 +266,9 @@ class EventListener:
         """
         A sentence that does not name two cannot tell who did what to whom. One with the verb of
         something told before (`told`) is about that, however it is put. If a question names one of
-        the two, it asks for the other, so what counts is the part of the one named.
+        the two, it asks for the other, so what counts is the part of the one named. If it
+        names nobody, "who" or "which one" stands where a name would, and what counts are the words around
+        the verb, which it also knows from sentences that are no questions ("gets gorped").
         """
         named = {w for w in words if w in self.nouns}
         could = {ASKS_DOER, ASKS_DONE_TO} | ({EVENT} if len(named) > 1 else set())
@@ -241,6 +279,10 @@ class EventListener:
             i = next(i for i, w in enumerate(words) if w in named)
             part, _ = self.plays.sort([self._place_cues(self._shape(words), i)])[0]
             wants = {DOER: ASKS_DONE_TO, DONE_TO: ASKS_DOER}.get(part, wants)
+        elif wants in (ASKS_DOER, ASKS_DONE_TO) and not named:
+            verb = next((v for event in told[::-1] if (v := self._verb_cues(words, event.words)) is not None), None)
+            part = self.voice.sort([verb[1]])[0][0] if verb is not None else None
+            wants = {DOER: ASKS_DOER, DONE_TO: ASKS_DONE_TO}.get(part, wants)
         return wants
 
     def _reminds(self, words: Sequence[str], told: Sequence[Told]) -> bool:
@@ -282,12 +324,13 @@ class EventListener:
 
     # -- Saving ----------------------------------------------------------------------------
     def state(self) -> Dict[str, Any]:
-        return {"seed": self.wants.seed - 21, "wants": self.wants.state(), "plays": self.plays.state(), "familiar": sorted(self.familiar),
+        return {"seed": self.wants.seed - 21, "wants": self.wants.state(), "plays": self.plays.state(), "voice": self.voice.state(), "familiar": sorted(self.familiar),
                 "goes_with": {a: sorted(b) for a, b in sorted(self.goes_with.items())}}
 
-    def restore(self, state: Dict[str, Any], wants: np.ndarray, plays: np.ndarray) -> None:
+    def restore(self, state: Dict[str, Any], wants: np.ndarray, plays: np.ndarray, voice: np.ndarray) -> None:
         self.wants.restore(state["wants"], wants)
         self.plays.restore(state["plays"], plays)
+        self.voice.restore(state["voice"], voice)
         self.familiar = set(state["familiar"])
         self.goes_with = {a: set(b) for a, b in state["goes_with"].items()}
 

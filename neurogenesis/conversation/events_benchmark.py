@@ -60,14 +60,28 @@ THIRD: Wordings = {
     DOER: ("what do you think {past} the {b} ?", "name the one that was {ing} .", "and what thing keeps {ing} the {b} ?", "whatever {past} the {b} ?", "is there something that {past} the {b} ?"),
     DONE_TO: ("what do you think the {a} {past} ?", "name the one that was {done} .", "and what thing does the {a} keep {ing} ?", "whatever did the {a} {plain} ?", "is there something that was {done} ?"),
 }
-FINAL: Wordings = {
+# Reported once with fewer ways of asking (results/events_final_fewer_questions.json), then used for tuning
+FOURTH: Wordings = {
     ACTIVE: ("in the garden the {a} {past} the {b} .", "believe it or not , the {a} {s} the {b} .", "every day the {a} {s} one {b} .", "while we were asleep the {a} {past} the {b} ."),
     PASSIVE: ("in the garden the {b} was {done} by the {a} .", "believe it or not , the {b} is {done} by the {a} .", "every day one {b} is {done} by the {a} .", "while we were asleep the {b} was {done} by the {a} ."),
     DOER: ("quick , what {past} the {b} ?", "show me the thing that {s} the {b} .", "point at the one {ing} .", "any idea who was {ing} just now ?", "i forgot who did the {ing} ."),
     DONE_TO: ("quick , what did the {a} {plain} ?", "show me the thing that the {a} {s} .", "point at the one being {done} .", "any idea who was {done} just now ?", "i forgot who got {done} ."),
 }
+# Never reported, but looked at while tuning
+FIFTH: Wordings = {
+    ACTIVE: ("at noon the {a} {past} the {b} .", "nobody knew that the {a} {past} the {b} .", "again and again the {a} {s} the {b} .", "right now a {a} is {ing} the {b} ."),
+    PASSIVE: ("at noon the {b} was {done} by the {a} .", "nobody knew that the {b} was {done} by the {a} .", "again and again the {b} is {done} by the {a} .", "right now the {b} is being {done} by a {a} ."),
+    DOER: ("let me know who {past} .", "which one would you say was {ing} ?", "who on earth {past} the {b} ?", "all that {ing} , who did it ?", "guess which one {s} ."),
+    DONE_TO: ("let me know who was {done} .", "which one would you say got {done} ?", "who on earth did the {a} {plain} ?", "all that {ing} , who was it done to ?", "guess which one is always {done} ."),
+}
+FINAL: Wordings = {
+    ACTIVE: ("before lunch the {a} {past} the {b} .", "i dreamed that the {a} {past} the {b} .", "without a word the {a} {s} the {b} .", "over there the {a} is {ing} the {b} ."),
+    PASSIVE: ("before lunch the {b} was {done} by the {a} .", "i dreamed that the {b} was {done} by the {a} .", "without a word the {b} gets {done} by the {a} .", "over there the {b} is being {done} by the {a} ."),
+    DOER: ("remind me who {past} .", "of those two , which one was {ing} ?", "what in the world {past} the {b} ?", "somebody was {ing} , but who ?", "try to say which one {s} ."),
+    DONE_TO: ("remind me who was {done} .", "of those two , which one got {done} ?", "what in the world did the {a} {plain} ?", "somebody was {done} , but who ?", "try to say which one the {a} {s} ."),
+}
 ORDINARY = ("is the {n} loud ?", "is the {n} sweet ?", "what does the {n} feel like ?", "which one is red ?", "what is next to the {n} ?")
-WORDINGS: Dict[str, Wordings] = {"dev": DEV, "second": SECOND, "third": THIRD, "final": FINAL}
+WORDINGS: Dict[str, Wordings] = {"dev": DEV, "second": SECOND, "third": THIRD, "fourth": FOURTH, "fifth": FIFTH, "final": FINAL}
 N = 160
 
 
@@ -122,7 +136,7 @@ def run_seed(seed: int, folder: str, wordings: str) -> Dict[str, Any]:
         out["first_named: " + c["kind"]].append(c["first_named"] == c["right"])
         if c["kind"] != "two":
             out["first_named: all"].append(c["first_named"] == c["right"])
-    if not all(s.net.verify_dales_law() for s in (learned.wants, learned.plays)):
+    if not all(s.net.verify_dales_law() for s in (learned.wants, learned.plays, learned.voice)):
         raise AssertionError("Dale's law is broken")
     return {"seed": seed, **{k: float(np.mean(v)) for k, v in out.items()}}
 

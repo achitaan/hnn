@@ -529,7 +529,8 @@ class Conversation:
                 "seed": ear.wants.seed - 1, "wants": ear.wants.state(), "plays": ear.plays.state(), "little": sorted(ear.little),
                 "events": self.events and self.events.state(),
             }),
-            **({"event_wants": self.events.wants.net.syn_weight, "event_plays": self.events.plays.net.syn_weight} if self.events else {}),
+            **({"event_wants": self.events.wants.net.syn_weight, "event_plays": self.events.plays.net.syn_weight,
+                "event_voice": self.events.voice.net.syn_weight} if self.events else {}),
         )
 
     @classmethod
@@ -545,7 +546,7 @@ class Conversation:
         events = None
         if meta.get("events"):         # not in brains saved before they learned about events
             events = EventListener(model.sensory_brain.noun_word_to_slot, meta["events"]["seed"], use_cpp)
-            events.restore(meta["events"], data["event_wants"], data["event_plays"])
+            events.restore(meta["events"], data["event_wants"], data["event_plays"], data["event_voice"])
         return cls(model, ear, events)
 
 

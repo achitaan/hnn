@@ -9,7 +9,7 @@ from neurogenesis.conversation.conversation import PLAN, REPLIES, Conversation, 
 from neurogenesis.conversation.events import (
     ASKED, ASKS_DOER, ASKS_DONE_TO, DOABLE, EVENT, OTHER, TOLD, EventListener, build_event_lessons, learn_events,
 )
-from neurogenesis.conversation.events_benchmark import DEV, FINAL, SECOND, THIRD
+from neurogenesis.conversation.events_benchmark import WORDINGS
 from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
 from neurogenesis.world.sensory_world import CORE_CONCEPTS
 from neurogenesis.world.verbs import VERBS, forms
@@ -61,9 +61,9 @@ def test_a_told_event_reminds_it_of_the_question(ear):
 
 def test_test_wordings_are_not_in_the_lessons():
     lessons = {w for d in (TOLD, ASKED) for ws in d.values() for w in ws}
-    sets = [{w for ws in d.values() for w in ws} for d in (DEV, SECOND, THIRD, FINAL)]
+    sets = [{w for ws in d.values() for w in ws} for d in WORDINGS.values()]
     assert not lessons & set.union(*sets)
-    assert not sets[3] & (sets[0] | sets[1] | sets[2])
+    assert not sets[-1] & set.union(*sets[:-1])
 
 
 def test_lessons_are_as_seen():
@@ -93,6 +93,6 @@ def test_both_backends_agree():
     for use_cpp in (True, False):
         learner = EventListener(CORE_CONCEPTS, 1, use_cpp)
         learner.learn(lessons, other)
-        weights.append(np.concatenate([learner.wants.net.syn_weight, learner.plays.net.syn_weight]))
+        weights.append(np.concatenate([learner.wants.net.syn_weight, learner.plays.net.syn_weight, learner.voice.net.syn_weight]))
         assert learner.wants.net.verify_dales_law()
     assert np.allclose(*weights, atol=1e-3)
