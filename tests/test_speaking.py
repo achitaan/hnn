@@ -101,7 +101,7 @@ def test_conversation_in_its_own_sentences(speaker):
     class Brain:      # only what `Conversation` needs in order to speak
         backend = "cpp"
         heard_words = {}
-    talk = Conversation(Brain(), Listener(Brain()), speaker)
+    talk = Conversation(Brain(), Listener(Brain()), speaker=speaker)
     assert talk._speak("yes", "apple", "cold") == "yes , the apple is cold ."
     assert talk._speak("gone", "bell") == "okay , the bell is gone ."
     assert talk._describe("coffee", "touch_feel", ["hot", "wet"]) == "the coffee feels hot and wet ."

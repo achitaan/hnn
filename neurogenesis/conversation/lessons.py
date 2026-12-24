@@ -86,7 +86,8 @@ LESSONS: Dict[str, Tuple[str, ...]] = {
         "tell me what {r} is like .", "i wonder what {r} is like .", "what do you think {r} is like ?", "describe {r} .",
         "please describe {r} for me .", "say something about {r} .", "do you remember what {r} is like ?", "i forgot what {r} is like .",
         "what was {r} like ?", "what would {r} be like ?", "can you describe {r} ?", "describe {r} to my friend .", "now describe {r} .",
-        "my sister asks what {r} is like .",
+        "my sister asks what {r} is like .", "what do you know about {r} ?", "talk about {r} .",
+        "tell me all you know about {r} .", "what is there to say about {r} ?",
     ),
     "safe": (
         "is {r} safe ?", "and is {r} safe ?", "do you think {r} is safe ?", "tell me if {r} is safe .", "i want to know if {r} is safe .",
