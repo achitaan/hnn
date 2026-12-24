@@ -1,14 +1,14 @@
 {
   "checkpoint": "/home/user/hnn/checkpoints/gpt_latest.npz",
   "seed": 42,
-  "timestamp_utc": "2026-12-24T02:54:00Z",
-  "elapsed_s": 1.91,
-  "total_neurons": 3079,
-  "total_synapses": 351510,
+  "timestamp_utc": "2026-12-24T07:59:34Z",
+  "elapsed_s": 3.67,
+  "total_neurons": 3413,
+  "total_synapses": 366918,
   "dales_law_valid": true,
   "strictly_sequential": true,
   "total_simultaneous_spikes": 0,
-  "hard_stress_composite": 98.512,
+  "hard_stress_composite": 98.374,
   "suites": {
     "wm_3_4_entity": {
       "n_episodes": 24,
@@ -21,28 +21,47 @@
       "hallucination_rate": 0.0,
       "strictly_sequential": true,
       "total_simultaneous_spikes": 0,
-      "mean_spikes_per_episode": 1294.4,
-      "mean_ops_per_episode": 83832,
-      "mean_active_neuron_fraction": 0.1316,
-      "latency_ms_per_ep": 3.67,
+      "mean_spikes_per_episode": 1284.2,
+      "mean_ops_per_episode": 91167,
+      "mean_active_neuron_fraction": 0.1228,
+      "latency_ms_per_ep": 5.02,
       "failure_samples": []
     },
     "multi_cue_conjunction": {
       "n_episodes": 20,
-      "entity_coref_acc": 1.0,
+      "entity_coref_acc": 0.95,
       "attr_hit_rate": 1.0,
-      "attr_recall": 1.0,
-      "grounded_sentence_acc": 1.0,
-      "spoken_grounded_acc": 1.0,
-      "exact_match_acc": 1.0,
+      "attr_recall": 0.975,
+      "grounded_sentence_acc": 0.95,
+      "spoken_grounded_acc": 0.95,
+      "exact_match_acc": 0.95,
       "hallucination_rate": 0.0,
       "strictly_sequential": true,
       "total_simultaneous_spikes": 0,
-      "mean_spikes_per_episode": 1177.0,
-      "mean_ops_per_episode": 75701,
-      "mean_active_neuron_fraction": 0.1313,
-      "latency_ms_per_ep": 1.93,
-      "failure_samples": []
+      "mean_spikes_per_episode": 1177.5,
+      "mean_ops_per_episode": 82463,
+      "mean_active_neuron_fraction": 0.1225,
+      "latency_ms_per_ep": 2.84,
+      "failure_samples": [
+        {
+          "episode_id": "stress_conj_014",
+          "category": "multi_cue_conjunction",
+          "prompt": "i see a snow , a chili , and a water . i touch the blue cold one .",
+          "expected": "it is the water, it feels wet and soft.",
+          "generated": "it is the snow, it feels cold and soft.",
+          "attended_entity": "snow",
+          "target_noun": "water",
+          "thought_attributes": [
+            "cold",
+            "soft"
+          ],
+          "slot_attention": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
     },
     "noisy_raw_sensory": {
       "n_episodes": 20,
@@ -55,66 +74,31 @@
       "hallucination_rate": 0.0,
       "strictly_sequential": true,
       "total_simultaneous_spikes": 0,
-      "mean_spikes_per_episode": 1607.4,
-      "mean_ops_per_episode": 137653,
-      "mean_active_neuron_fraction": 0.1214,
-      "latency_ms_per_ep": 13.3,
+      "mean_spikes_per_episode": 1866.2,
+      "mean_ops_per_episode": 158565,
+      "mean_active_neuron_fraction": 0.1144,
+      "latency_ms_per_ep": 27.99,
       "failure_samples": []
     },
     "adversarial_order_swaps": {
       "n_episodes": 28,
-      "entity_coref_acc": 0.9286,
+      "entity_coref_acc": 1.0,
       "attr_hit_rate": 1.0,
       "attr_recall": 0.9643,
-      "grounded_sentence_acc": 0.9286,
-      "spoken_grounded_acc": 0.9286,
-      "exact_match_acc": 0.8571,
+      "grounded_sentence_acc": 1.0,
+      "spoken_grounded_acc": 1.0,
+      "exact_match_acc": 0.9286,
       "hallucination_rate": 0.0,
       "strictly_sequential": true,
       "total_simultaneous_spikes": 0,
-      "mean_spikes_per_episode": 878.6,
-      "mean_ops_per_episode": 56841,
-      "mean_active_neuron_fraction": 0.1197,
-      "latency_ms_per_ep": 1.85,
-      "failure_samples": [
-        {
-          "episode_id": "stress_swap_pair_13_fwd",
-          "category": "adversarial_order_swap",
-          "prompt": "i see a red apple next to a sweet watermelon . i bite the crunchy one .",
-          "expected": "it is the apple, it tastes sweet and crunchy.",
-          "generated": "it is the watermelon, it tastes sweet and crunchy.",
-          "attended_entity": "watermelon",
-          "target_noun": "apple",
-          "thought_attributes": [
-            "sweet",
-            "crunchy"
-          ],
-          "slot_attention": [
-            0.0,
-            1.0
-          ]
-        },
-        {
-          "episode_id": "stress_swap_pair_13_rev",
-          "category": "adversarial_order_swap",
-          "prompt": "i see a sweet watermelon next to a red apple . i bite the crunchy one .",
-          "expected": "it is the apple, it tastes sweet and crunchy.",
-          "generated": "it is the watermelon, it tastes sweet and crunchy.",
-          "attended_entity": "watermelon",
-          "target_noun": "apple",
-          "thought_attributes": [
-            "sweet",
-            "crunchy"
-          ],
-          "slot_attention": [
-            1.0,
-            0.0
-          ]
-        }
-      ],
+      "mean_spikes_per_episode": 873.4,
+      "mean_ops_per_episode": 60711,
+      "mean_active_neuron_fraction": 0.1126,
+      "latency_ms_per_ep": 2.91,
+      "failure_samples": [],
       "n_pairs": 14,
-      "pair_swap_entity_consistency": 0.9286,
-      "pair_swap_grounded_consistency": 0.9286,
+      "pair_swap_entity_consistency": 1.0,
+      "pair_swap_grounded_consistency": 1.0,
       "pair_swap_same_prediction_rate": 1.0
     },
     "gabaergic_negation": {
@@ -128,10 +112,10 @@
       "hallucination_rate": 0.0,
       "strictly_sequential": true,
       "total_simultaneous_spikes": 0,
-      "mean_spikes_per_episode": 935.6,
-      "mean_ops_per_episode": 60849,
-      "mean_active_neuron_fraction": 0.123,
-      "latency_ms_per_ep": 1.85,
+      "mean_spikes_per_episode": 941.2,
+      "mean_ops_per_episode": 66074,
+      "mean_active_neuron_fraction": 0.1154,
+      "latency_ms_per_ep": 2.56,
       "failure_samples": []
     },
     "continual_6_novel": {
@@ -145,59 +129,59 @@
       ],
       "exposures_per_concept": 6,
       "transformer_retraining_steps": 0,
-      "elapsed_s": 0.4,
+      "elapsed_s": 0.79,
       "dales_law_valid": true,
       "novel_6_reasoning": {
         "n_episodes": 24,
-        "entity_coref_acc": 1.0,
-        "attr_hit_rate": 1.0,
-        "attr_recall": 0.9375,
-        "grounded_sentence_acc": 1.0,
-        "spoken_grounded_acc": 1.0,
+        "entity_coref_acc": 0.9583,
+        "attr_hit_rate": 0.9583,
+        "attr_recall": 0.8125,
+        "grounded_sentence_acc": 0.9583,
+        "spoken_grounded_acc": 0.9583,
         "exact_match_acc": 0.625,
-        "hallucination_rate": 0.0,
+        "hallucination_rate": 0.0417,
         "strictly_sequential": true,
         "total_simultaneous_spikes": 0,
-        "mean_spikes_per_episode": 872.2,
-        "mean_ops_per_episode": 57533,
-        "mean_active_neuron_fraction": 0.1196,
-        "latency_ms_per_ep": 2.97,
-        "failure_samples": []
+        "mean_spikes_per_episode": 866.4,
+        "mean_ops_per_episode": 60726,
+        "mean_active_neuron_fraction": 0.1123,
+        "latency_ms_per_ep": 5.93,
+        "failure_samples": [
+          {
+            "episode_id": "stress_nov6_018",
+            "category": "novel_6_soup",
+            "prompt": "i see a apple next to a soup . i taste the salty one .",
+            "expected": "it is the soup, it tastes savory and salty.",
+            "generated": "it is the apple, it tastes sweet and crunchy.",
+            "attended_entity": "apple",
+            "target_noun": "soup",
+            "thought_attributes": [
+              "sweet",
+              "crunchy"
+            ],
+            "slot_attention": [
+              1.0,
+              0.0
+            ]
+          }
+        ]
       },
       "old_24_retention": {
         "n_episodes": 24,
         "entity_coref_acc": 1.0,
         "attr_hit_rate": 1.0,
-        "attr_recall": 0.9792,
-        "grounded_sentence_acc": 0.9583,
-        "spoken_grounded_acc": 0.9583,
+        "attr_recall": 1.0,
+        "grounded_sentence_acc": 1.0,
+        "spoken_grounded_acc": 1.0,
         "exact_match_acc": 0.9583,
-        "hallucination_rate": 0.0417,
+        "hallucination_rate": 0.0,
         "strictly_sequential": true,
         "total_simultaneous_spikes": 0,
-        "mean_spikes_per_episode": 797.0,
-        "mean_ops_per_episode": 49643,
-        "mean_active_neuron_fraction": 0.1218,
-        "latency_ms_per_ep": 2.66,
-        "failure_samples": [
-          {
-            "episode_id": "stress_old24_008",
-            "category": "old_24_retention",
-            "prompt": "i see a apple next to a bread . i bite the brown one .",
-            "expected": "it is the bread, it tastes savory and edible.",
-            "generated": "it is the bread, it tastes salty and savory.",
-            "attended_entity": "bread",
-            "target_noun": "bread",
-            "thought_attributes": [
-              "salty",
-              "savory"
-            ],
-            "slot_attention": [
-              0.0,
-              1.0
-            ]
-          }
-        ]
+        "mean_spikes_per_episode": 799.8,
+        "mean_ops_per_episode": 52609,
+        "mean_active_neuron_fraction": 0.1135,
+        "latency_ms_per_ep": 4.6,
+        "failure_samples": []
       },
       "per_novel_concept": {
         "orange": {
@@ -221,9 +205,9 @@
           "spoken_grounded_acc": 1.0
         },
         "soup": {
-          "entity_acc": 1.0,
-          "grounded_acc": 1.0,
-          "spoken_grounded_acc": 1.0
+          "entity_acc": 0.8,
+          "grounded_acc": 0.8,
+          "spoken_grounded_acc": 0.8
         },
         "ember": {
           "entity_acc": 1.0,
@@ -235,32 +219,32 @@
         "orange": {
           "vocab_id": 98,
           "slot": 24,
-          "spikes": 3294
+          "spikes": 3583
         },
         "peach": {
           "vocab_id": 99,
           "slot": 25,
-          "spikes": 3256
+          "spikes": 3557
         },
         "glass": {
           "vocab_id": 100,
           "slot": 26,
-          "spikes": 3127
+          "spikes": 4082
         },
         "feather": {
           "vocab_id": 101,
           "slot": 27,
-          "spikes": 2979
+          "spikes": 3920
         },
         "soup": {
           "vocab_id": 102,
           "slot": 28,
-          "spikes": 3088
+          "spikes": 3936
         },
         "ember": {
           "vocab_id": 103,
           "slot": 29,
-          "spikes": 2976
+          "spikes": 3583
         }
       }
     },
@@ -275,10 +259,10 @@
       "hallucination_rate": 0.0,
       "strictly_sequential": true,
       "total_simultaneous_spikes": 0,
-      "mean_spikes_per_episode": 981.5,
-      "mean_ops_per_episode": 61854,
-      "mean_active_neuron_fraction": 0.129,
-      "latency_ms_per_ep": 1.93,
+      "mean_spikes_per_episode": 979.0,
+      "mean_ops_per_episode": 66813,
+      "mean_active_neuron_fraction": 0.1201,
+      "latency_ms_per_ep": 3.91,
       "failure_samples": []
     },
     "multi_turn_working_memory": {
@@ -291,12 +275,12 @@
       "spoken_grounded_acc": 1.0,
       "hallucination_rate": 0.0,
       "wm_reuse_rate": 1.0,
-      "mean_turn1_spikes": 1121.7,
-      "mean_followup_spikes": 447.4,
-      "spike_reduction_pct": 60.1,
+      "mean_turn1_spikes": 1147.7,
+      "mean_followup_spikes": 442.0,
+      "spike_reduction_pct": 61.5,
       "strictly_sequential": true,
       "total_simultaneous_spikes": 0,
-      "latency_ms_per_turn": 2.38,
+      "latency_ms_per_turn": 4.77,
       "failure_samples": []
     }
   },

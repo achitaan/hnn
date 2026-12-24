@@ -34,6 +34,8 @@ Every change **must** preserve these invariants:
 - `neurogenesis/brain/exploration.py` — `Explorer`: notices unfamiliar objects by comparing two takes of a thing with remembered episodes, chooses what to sense next, and learns from that one experience.
 - `neurogenesis/brain/gaze.py` — Finds the object in a large picture or film (patches of like colour, movement) and cuts out what the centre of gaze sees. Used by `NeuroGenesisBrain.look` when `seeks_objects=True`.
 - `neurogenesis/benchmarks/sight_benchmark.py` — Naming from hard pictures (`SceneWorld`): moved, resized, turned, half covered, busy background. Same seeds as `fair_benchmark`.
+- `neurogenesis/transformer/whole_brain_benchmark.py` — One brain with every improvement, tested on every skill, in plain pictures and busy rooms. Same seeds as `fair_benchmark`.
+- `neurogenesis/world/room_world.py` — `RoomWorld`: the everyday objects in the hard pictures of `SceneWorld`.
 - `neurogenesis/transformer/asking_benchmark.py` — Does the brain ask about objects it was never taught, and learn the answer? Same seeds as `fair_benchmark`.
 - `neurogenesis/benchmarks/exploration_benchmark.py` — Curious choice against random experiences and fixed lesson plans, with equal numbers of experiences. Same seeds as `fair_benchmark`.
 - `neurogenesis/transformer/` —
@@ -74,6 +76,7 @@ pytest -v
 ```bash
 python3 -m neurogenesis train       # Sensory brain (Stages 1-6)
 python3 -m neurogenesis gpt-train   # Spiking Cortical Transformer (Stages 6-7)
+python3 -m neurogenesis gpt-train --everything   # one new brain with every improvement, senses included (3 min); makes the committed checkpoint
 ```
 
 ### Run Benchmarks
@@ -88,6 +91,7 @@ python3 -m neurogenesis.transformer.noisy_senses_benchmark
 python3 -m neurogenesis.benchmarks.exploration_benchmark --world big   # or original
 python3 -m neurogenesis.transformer.asking_benchmark
 python3 -m neurogenesis.benchmarks.sight_benchmark           # about 15 min on 4 cores
+python3 -m neurogenesis.transformer.whole_brain_benchmark    # one brain, every skill; about 25 min on 4 cores
 ```
 
 ---
@@ -133,8 +137,11 @@ As of Wave 2 (`main` commit `591e962`):
 - **Noticing new objects** needs two takes: with one, any fixed threshold calls every known object new once the senses are noisy. It also needs stored episodes, which checkpoints now contain.
 - **Hard pictures (8 final seeds, `results/sight_final.json`)**: 30 invented objects moved, resized, turned, half covered and on a busy background (`SceneWorld`). Guessing names `3.3%`, pixel comparison with 60 stored looks per object `5.3%`, the default brain `3.2%`. A brain made with `NeuroGenesisBrain(eye_to_words=True, seeks_objects=True)` names `68.4%` from five-frame films and `38.2%` from still pictures (`98.3%` with all senses, before: `93.4%`), and 6 new objects taught from 6 films each `54.2%` and `30.4%`. **Both parts are needed** (dev seeds, `results/sight_ablation_dev.json`): from films, seeking alone gives `12.8%`; from stills, the eye path alone `6.2%`. **It is worse on easy pictures**: `67.1%` against `76.1%` for the default brain raised on them, while pixels alone reach `98.8%`. (Superseded in part by the next entry.)
 - **Objects learned from films (8 final seeds, `results/sight_final_learned.json`; PR 11 as it was: `sight_final.json`)**: while growing up on films, the brain counts which general cues (`gaze.CUES`: size, outline, shading, ...) go with moving and which with standing still, and uses that to choose where to look. Naming from hard still pictures rises from `38.2%` to `61.8%`; films stay level (`68.4%` to `67.0%`, within noise). The figures above for a loss on easy pictures no longer hold: raised on them, the new sight names `95.2%` against `76.1%` for the old one, and on `BigWorld`'s ready-centred pictures `98.0%` against `82.2%` (new objects `95.4%` against `62.5%`). Six new objects in hard pictures: `44.6%` from stills (was `30.4%`), `47.9%` from films (was `54.2%`, within noise).
-- **The new sight is now the default** for new brains. The committed checkpoint keeps the old sight until it is retrained. On the fair and noisy-senses benchmarks (dev seeds) every description score is identical with either sight; only naming from sight changes, for the better (`results/fair_final_new_sight.json`).
-- **What limits hard pictures**: splitting a picture into patches, pairing them, and the list of cues are fixed rules (`gaze.py`), computed on the picture rather than by spiking neurons, and assume objects of one or two flat colours. Grainy pictures still defeat the word neurons (`26.7%`, old sight `12.0%`); looking up memories (`Explorer.closest`) does far better there.
+- **The new sight is now the default** for new brains. On the fair and noisy-senses benchmarks (dev seeds) every description score is identical with either sight; only naming from sight changes, for the better (`results/fair_final_new_sight.json`).
+- **One brain with everything on (8 final seeds, `results/whole_brain_final.json`)**: `gpt-train --everything` raises it on one third close-ups and two thirds films of busy rooms (`RoomWorld`, the everyday objects it can speak about), with learned question words. The same brain does every test. Against a brain with the old sight and wired words ("separate"): right object by sight in busy films `4.7%` to `64.1%`, busy stills `4.7%` to `54.0%`; with all senses known objects in busy films are no longer taken for new (`83.6%` to `0.1%`). **The price is on plain pictures**: right object by sight `99.7%` to `92.6%`, very noisy senses `99.1%` to `95.2%`, "the red not soft one" `95.9%` to `88.2%`, new objects learned by exploring alone `96.2%` to `76.8%` (varies widely between brains). Never-told descriptions do not improve (`85.0%` to `82.6%`).
+- **One way of looking**: close-ups (24x24) are now cut out, centred and turned upright like everything else (`gaze.on_bare_ground`), and speech looks at each thing once (`_look_at`). Without this, a brain raised in busy rooms named `54%` of close-ups (one dev seed). Raised on `BigWorld`'s centred pictures (`results/sight_final_one_look.json`, before: `sight_final_learned.json`): grainy ones `26.7%` to `94.6%`, clear ones `98.0%` to `95.4%`, new objects `95.4%` to `91.7%`; which way up a thing stands no longer helps to tell it apart.
+- **One way of recognising**: `Explorer.closest` weighs a word's average picture (`PICTURE_SHARE`) against single memories, for speech, asking and curiosity alike. Curiosity has its own, lower threshold (`CURIOUS_ABOVE`): lower still meets every new object but spreads practice too thin for the word neurons.
+- **What limits hard pictures**: splitting a picture into patches, pairing them, and the list of cues are fixed rules (`gaze.py`), computed on the picture rather than by spiking neurons, and assume objects of one or two flat colours.
 - **High-priority next targets** (see `HANDOFF.md` for full details):
   1. **Sensory recovery & metaplasticity**: Raise `touch_taste_naming_top1` back to `>=97%` (from `92.5%`), `word_to_vision_cos >= 0.90`, and add synaptic-tagging consolidation in `NeuroGenesisBrain.teach_concept` so old-24 retention on `stress_benchmark` reaches `>=92%`.
   2. **Exact-match & multi-seed stability**: Push `exact_match_acc` toward `>=85%` and verify 5-seed stability (`[42, 7, 101, 202, 999]`).
