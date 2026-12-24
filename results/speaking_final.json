@@ -31,16 +31,12 @@
    0.0266
   ],
   "told | unheard, own | well formed": [
-   0.887,
-   0.0528
+   0.941,
+   0.0264
   ],
   "told | unheard, own | says what was meant": [
-   0.7755,
-   0.077
-  ],
-  "told | unheard, own | link-grammar": [
-   0.96,
-   0.0196
+   0.822,
+   0.052
   ],
   "told | unheard, copying | well formed": [
    0.7975,
@@ -299,22 +295,21 @@
      "says what was meant": 0.792
     },
     "unheard, own": {
-     "well formed": 0.864,
-     "says what was meant": 0.776,
-     "link-grammar": 0.976,
+     "well formed": 0.932,
+     "says what was meant": 0.844,
      "_wrong": [
       "when i bit the apples , they did not taste savory .",
-      "the coffee was .",
       "the banana is bitterer than the rocks .",
       "the pretzel is crunchy and the bell looks blue .",
       "the wood is bitterer than the fires .",
-      "the water was .",
       "the pretzel was not savorier than the bananas .",
-      "it does .",
-      "the chilis were .",
       "the mints are not taste sweet .",
       "the honey that i tasted sour and bitter .",
-      "i held the wood and it sounds quiet and crunchy ."
+      "i held the wood and it sounds quiet and crunchy .",
+      "the pretzels that i listened to did not taste bitter .",
+      "the cactus is green and the chocolate looks blue .",
+      "when i bit the snow , it tastes savory and sour .",
+      "the pillow was white but the ice did not white ."
      ]
     },
     "unheard, copying": {
@@ -521,8 +516,8 @@
      "says what was meant": 0.772
     },
     "unheard, own": {
-     "well formed": 0.944,
-     "says what was meant": 0.792,
+     "well formed": 0.956,
+     "says what was meant": 0.8,
      "link-grammar": 0.988,
      "_wrong": [
       "i look at it .",
@@ -532,7 +527,7 @@
       "the apples that i bit tasted salty and sour .",
       "the bananas that i bit felt hard and cold .",
       "the sponges are not bitterer than the chocolate .",
-      "the chocolate that .",
+      "the chocolate that i tastes savory and spicy .",
       "the pillow does not look blue .",
       "the flowers and the apple taste sweet .",
       "i bite it .",
@@ -733,22 +728,22 @@
      "says what was meant": 0.788
     },
     "unheard, own": {
-     "well formed": 0.936,
-     "says what was meant": 0.828,
+     "well formed": 0.964,
+     "says what was meant": 0.856,
      "link-grammar": 0.98,
      "_wrong": [
       "when i touch the bread , it sounds crunchy .",
       "when i bite the mint , it taste salty .",
-      "i bit the chili and it was .",
       "the ice and the flowers look yellow .",
       "i touched the sponges .",
-      "the ice was .",
       "i tasted some chocolate .",
       "when i touched the chocolate , it tasted bright and white .",
       "the flowers are not sound crunchy .",
-      "i see .",
       "i did not look at it .",
-      "i see ."
+      "i did not bite it .",
+      "when i taste the mint , it taste sour .",
+      "when i looked at the coffee , it tasted sweet and sour .",
+      "i did not hold it ."
      ]
     },
     "unheard, copying": {
@@ -761,7 +756,7 @@
      "link-grammar": 0.988,
      "_wrong": [
       "i see some imona .",
-      "there is some imona and .",
+      "there is some imona and it oranges .",
       "i see some tove .",
       "there is some imona beside some wug .",
       "there is some ubavo .",
@@ -944,22 +939,22 @@
      "says what was meant": 0.816
     },
     "unheard, own": {
-     "well formed": 0.928,
-     "says what was meant": 0.812,
-     "link-grammar": 0.944,
+     "well formed": 0.972,
+     "says what was meant": 0.84,
+     "link-grammar": 0.96,
      "_wrong": [
       "the flower looked yellow but the bread looked yellow .",
-      "the bananas that .",
+      "the bananas that i taste salty and sour .",
       "the apple that i look at does not crunchy .",
-      "the mint was .",
       "the wood is not soft .",
       "the ice felt sharp but the fire felt sharp .",
       "i do not touch it .",
-      "the rocks that .",
+      "the rocks that i held were red and white .",
       "the wood that i look at does not rough .",
       "the watermelon that i look at looks green .",
       "the fires feel rough .",
-      "the bread sounded loud but the ice sounded loud ."
+      "the bread sounded loud but the ice sounded loud .",
+      "i do not see it ."
      ]
     },
     "unheard, copying": {
@@ -1158,22 +1153,22 @@
      "says what was meant": 0.78
     },
     "unheard, own": {
-     "well formed": 0.804,
-     "says what was meant": 0.664,
+     "well formed": 0.88,
+     "says what was meant": 0.74,
      "link-grammar": 0.96,
      "_wrong": [
-      "the lemon was .",
       "i see the rock .",
       "i listen to some rock .",
       "the strawberry does not sound quiet .",
       "i bite the chilis taste sour .",
       "i tasted the snow and it did not quiet .",
-      "the wood was .",
       "they taste bitter .",
       "the bananas and the sponges do not look brown .",
       "i tasted the fire and it did not spicy .",
       "i bit the bell and it did not bite does not bite does not bite does not bite does not bite does not bite does not bite does not bite does not bite does",
-      "the bread looks round but the mint did not look round ."
+      "the bread looks round but the mint did not look round .",
+      "i see the snow .",
+      "they sound loud ."
      ]
     },
     "unheard, copying": {
@@ -1383,7 +1378,7 @@
       "the chili that i looked bright and brown .",
       "the apple tastes spicy and the fires taste spicy and sweet .",
       "there is some coffee four lemons .",
-      "i tasted i tasted i tasted an .",
+      "i tasted i tasted i tasted an strawberry .",
       "the sponge is savorier than the pretzels .",
       "there is some chocolate an apple .",
       "there is a pretzel four lemons .",
@@ -1578,7 +1573,7 @@
       "the chocolate that i tasted savory and salty .",
       "the coin was savorier than the snow .",
       "they are savorier than the honey .",
-      "the strawberries did not feel smooth but the sponge felt .",
+      "the strawberries did not feel smooth but the sponge felt that i touched felt smooth .",
       "there was a edible bell .",
       "the ice that i listened to tasted salty and sweet .",
       "it was not savorier than the pretzels ."
@@ -1589,9 +1584,9 @@
      "says what was meant": 0.856
     },
     "unheard, own": {
-     "well formed": 0.852,
-     "says what was meant": 0.7,
-     "link-grammar": 0.956,
+     "well formed": 0.936,
+     "says what was meant": 0.772,
+     "link-grammar": 0.96,
      "_wrong": [
       "the bells that i held were blue and brown .",
       "the mint that i held sounded quiet .",
@@ -1599,12 +1594,12 @@
       "the rock does not feel smooth .",
       "i looked at the apple and it does not sound quiet .",
       "the fires that i held were white and green .",
-      "the coin that i held was .",
-      "i tasted .",
+      "the coin that i held was quiet and crunchy .",
       "i held the chili .",
       "it sounded crunchy .",
       "the chocolate that i listened to is rough and hot .",
-      "the mint that i tastes and it does ."
+      "the mint that i tastes and it does not tastes and it doeses savory and spicy .",
+      "the sponges that i listen to is wet and sharp ."
      ]
     },
     "unheard, copying": {
@@ -1808,22 +1803,22 @@
      "says what was meant": 0.832
     },
     "unheard, own": {
-     "well formed": 0.828,
-     "says what was meant": 0.712,
-     "link-grammar": 0.924,
+     "well formed": 0.948,
+     "says what was meant": 0.804,
+     "link-grammar": 0.964,
      "_wrong": [
-      "the wood felt .",
-      "the banana that .",
+      "the banana that i bit was rough and hot .",
       "the mint that i touch look at is crunchy and quiet .",
-      "the lemon that i look at is .",
-      "the apple that .",
+      "the apple that i touch sounds quiet and crunchy .",
       "i see the fire .",
-      "the wood sounded .",
-      "the wood that .",
-      "the honey that .",
+      "the wood that i bit was quiet and crunchy .",
+      "the honey that i looks round and red .",
       "i see the ice .",
       "i see the flower .",
-      "the bell sounded ."
+      "the ice does not taste salty .",
+      "i do not listen to them .",
+      "the bread is savorier than the cactus .",
+      "i do not listen to them ."
      ]
     },
     "unheard, copying": {
