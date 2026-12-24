@@ -95,6 +95,8 @@ class Talk:
         if corrected is not None:
             return self._learn(corrected)
         denied, words = words[0] == "no", self._without_opener(words)
+        if not self._of_others(words) and self.conversation.takes(" ".join(words)):
+            return None      # "i heat the bread ." is done here and now, and "i want something cold ." asks for something
         if "happened" in words and words[-1] == "?" or words[:4] == ("tell", "me", "what", "happened"):
             return " ".join(self._tell(h) for h in self.told[-3:]) if self.told else UNKNOWN
         asks_who = words[:1] == ("who",) and words[-1] == "?"
@@ -117,6 +119,11 @@ class Talk:
         if self.conversation.events is not None and self.conversation.events.wants_what(words) == DONE_BY_THINGS:
             self.conversation.say(" ".join(words))      # so that it can be asked in passive ways as well
         return self._tell(h)
+
+    def _of_others(self, words: Sequence[str]) -> bool:
+        """Whether somebody other than the two who talk has a part in it."""
+        people = {"he", "she", "we", "they"}
+        return any(w in people or (n := _known(self.speaker, w, "nouns")) is not None and n not in self.conversation._nouns for w in words)
 
     def _among_things(self, words: Sequence[str]) -> bool:
         """Whether this is about what one thing in view did to another ("the bell hit the coin ."), or asks about that."""
@@ -333,10 +340,11 @@ class Talk:
         self.speaker.save(Path(path).with_suffix(".family.npz"))
 
     @classmethod
-    def load(cls, path: str | Path) -> "Talk":
+    def load(cls, path: str | Path, conversation: Optional[Conversation] = None) -> "Talk":
+        """`conversation`: the one kept at `path`, if it is of another kind (`mind.Mind`) and already there."""
         family = Path(path).with_suffix(".family.npz")
         # Conversations saved before it could speak about events have no speaker yet
-        return cls(Conversation.load(path), Speaker.load(family) if family.exists() else raise_speaker())
+        return cls(conversation or Conversation.load(path), Speaker.load(family) if family.exists() else raise_speaker())
 
 
 def raise_speaker(seed: int = 0, sentences: int = 1600) -> Speaker:

@@ -590,6 +590,10 @@ class Conversation:
         self._before = (words, {k: copy.deepcopy(self.__dict__[k]) for k in self._STANDING})
         return self._reply(words)
 
+    def takes(self, text: str) -> bool:
+        """Whether this is meant for something else than talk that the brain can do; see `mind.Mind`."""
+        return False
+
     def _reply(self, words: Sequence[str]) -> Reply:
         sentences: List[List[str]] = [[]]
         for word in words:

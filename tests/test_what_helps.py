@@ -4,8 +4,9 @@ import numpy as np
 import pytest
 
 from neurogenesis.benchmarks.carry_over_benchmark import (
-    FELT_AS, LessonHome, directions, Examiner, invent_words, mixed_up, things_asked_about, what_to_do,
+    FELT_AS, LessonHome, directions, Examiner, invent_words, mixed_up, things_asked_about,
 )
+from neurogenesis.mind.benchmark import what_happens
 from neurogenesis.benchmarks.help_benchmark import CONDITIONS, judge, play
 from neurogenesis.shared.scoring import carried_over, lessons_needed
 from neurogenesis.transformer.reasoning import things_played_with
@@ -17,13 +18,13 @@ SEED = 3
 
 def test_an_answer_is_followed_in_the_real_home():
     home = HomeWorld.large(SEED)
-    assert what_to_do("heat it .", home) == ["heat"]
-    assert what_to_do("soak it , then cool it .", home) == ["soak", "cool"]
-    assert what_to_do(f"take it to room {home.stove} and use it there .", home) == ["heat"]
-    assert what_to_do("use the freezer .", home) == ["cool"]
+    assert what_happens("heat it .", home) == ["heat"]
+    assert what_happens("soak it , then cool it .", home) == ["soak", "cool"]
+    assert what_happens(f"take it to room {home.stove} and use it there .", home) == ["heat"]
+    assert what_happens("use the freezer .", home) == ["cool"]
     other = next(p for p in range(home.n_places) if p not in (home.stove, home.freezer))
     for useless in ("use it .", f"take it to room {other} and use it there .", "i do not know .", "drop it , then drop it , then heat it ."):
-        assert what_to_do(useless, home) is None
+        assert what_happens(useless, home) is None
 
 
 def test_lessons_and_tests_are_about_different_things():

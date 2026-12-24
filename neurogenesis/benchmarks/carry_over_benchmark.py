@@ -33,7 +33,6 @@ import argparse
 import copy
 import json
 import os
-import re
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from functools import partial
@@ -44,7 +43,7 @@ from unittest import mock
 import numpy as np
 
 from neurogenesis.benchmarks.acting_benchmark import get_brain
-from neurogenesis.mind.benchmark import JOINED, get_mind
+from neurogenesis.mind.benchmark import JOINED, get_mind, what_happens
 from neurogenesis.mind.mind import Mind, learn_everything, learn_skill
 from neurogenesis.shared.scoring import Difference, carried_over, lessons_needed, paired
 from neurogenesis.training.tool_practice import CLEAR, bench_with, two_takes
@@ -121,6 +120,51 @@ def hear_compared(words: Words, seed: int, mind: Mind, times: int = HEARD) -> No
                     break
             this = int(np.argmax(real))
             mind.tools.tools.hear(f"this one is more {words[quality]} .", *(two_takes(bench, pair[k], rng, CLEAR) for k in (this, 1 - this)))
+
+
+COMMENTS = {      # what somebody says in passing about one of two things that are there
+    "alone": ("the {p} one is {w} .", "look , the {p} one is {w} .", "i think the {p} one is {w} ."),
+    "against": ("the {p} one is more {w} .", "look , the {p} one is more {w} .", "i think the {p} one is more {w} ."),
+}
+
+
+def chat_about(words: Words, seed: int, mind: Mind, how: str, times: int = HEARD) -> None:
+    """
+    An ordinary talk, not a lesson: the brain comes upon two things, and somebody says of one of them that it
+    is plomy (`alone`), or more plomy (`against` the other). Nobody explains the word or says whom to compare.
+    """
+    world, bench, rng = EmbodiedWorld(seed=seed), Workbench(seed), np.random.default_rng((seed, 226_000))
+    for i in range(times):
+        for quality in rng.permutation(list(words)):
+            sense, at, direction = FELT_AS[quality]
+            while True:
+                things, sensed = a_scene(world, rng, "clear", [None, None], things_played_with(seed))
+                real = [direction * (t.really(sense, at) - 0.5) for t in things]
+                this = int(np.argmax(real))
+                if real[this] - real[1 - this] >= 0.02 and (how == "against" or real[this] >= 0.12):
+                    break
+            mind.meet([sensed[0], sensed[1]])
+            mind.say(COMMENTS[how][i % 3].format(p=("first", "second")[this], w=words[quality]))
+    mind.start_over()
+
+
+ERRANDS = ("i want something {q} .", "i would like something {q} .", "find something {q} .")
+
+
+def do_errands(seed: int, mind: Mind, broken: Optional[str] = None, days: int = 8, a_day: int = 5) -> None:
+    """It looks about a new home by itself, then gets what it is asked for, in talk, and sleeps on every day."""
+    kinds, rng = things_played_with(seed), np.random.default_rng((seed, 227_000))
+    learn_skill(mind, "acting", seed, LessonHome.for_lesson(seed, kinds, broken), play=PLAY // 3, go_on=True)
+    mind.sleep()
+    for day in range(days):
+        for i in range(a_day):
+            warmth = str(rng.choice(WARMTH_WORDS))
+            home = LessonHome.for_lesson(seed, kinds, broken).copy(seed * 1000 + 900 + day * a_day + i)
+            home.new_day()
+            mind.start_over()
+            mind.actor.move_to(home)
+            mind.say(ERRANDS[i % len(ERRANDS)].format(q=warmth))
+        mind.sleep()
 
 
 class LessonHome(HomeWorld):
@@ -225,7 +269,7 @@ class Examiner:
                     continue
                 mind.start_over()
                 mind.say(f"i see a {c} .")
-                steps = what_to_do(self.ask(mind, f"how do i make it {words[quality]} ?"), home)
+                steps = what_happens(self.ask(mind, f"how do i make it {words[quality]} ?"), home)
                 right.append(steps is not None and has(happen_in_turn(state, steps), quality) is True)
         return float(np.mean(right))
 
@@ -257,31 +301,6 @@ class Examiner:
             actor.move_to(home)
             reached.append(actor.pursue(goal, BUDGET) is not None)
         return float(np.mean(reached))
-
-
-_PLACE = re.compile(r"\b(stove|freezer|(?:room|place) (\d+))\b")
-
-
-def what_to_do(said: str, home: HomeWorld) -> Optional[List[str]]:
-    """
-    What really happens to a thing when somebody follows the answer. "heat it" is heating, and so is using
-    it at the stove, but the answer has to say where: "take it to room 4 and use it there" or "use the stove".
-    None if there is nothing in it to follow, or more than two steps.
-    """
-    steps, place = [], None
-    for clause in said.split(" , then "):
-        named = _PLACE.search(clause)
-        if named:
-            place = {"stove": home.stove, "freezer": home.freezer}.get(named[1], named[2])
-        for word in clause.split():
-            if word in EVENTS:
-                steps.append(word)
-            elif word == "use":
-                happens = None if place is None else {home.stove: "heat", home.freezer: "cool"}.get(int(place))
-                if happens is None:
-                    return None
-                steps.append(happens)
-    return steps if 0 < len(steps) <= 2 else None
 
 
 # -- Directions ------------------------------------------------------------------------
@@ -345,6 +364,18 @@ def directions(seed: int, exam: Examiner) -> Dict[str, Direction]:
             "learned", talk, elsewhere=partial(hear_compared, new, seed), directly=partial(tell_meanings, new),
             wrongly=partial(hear_compared, mixed_up(new), seed), unrelated=partial(hear_compared, other, seed),
             chance=0.5, source=compare, known=known_talk),
+        "word heard in talk of two things, in talk": Direction(
+            "learned", talk, elsewhere=partial(chat_about, new, seed, how="against"), directly=partial(tell_meanings, new),
+            wrongly=partial(chat_about, mixed_up(new), seed, how="against"), unrelated=partial(chat_about, other, seed, how="against"),
+            chance=0.5, source=compare, known=known_talk),
+        "word heard in talk of one thing, in comparing": Direction(
+            "learned", compare, elsewhere=partial(chat_about, new, seed, how="alone"), directly=partial(hear_compared, new, seed),
+            wrongly=partial(chat_about, mixed_up(new), seed, how="alone"), unrelated=partial(chat_about, other, seed, how="alone"),
+            chance=0.5, source=talk, known=known_compare),
+        "errands at home, in talk": Direction(
+            "learned", how, begin=without("events", "acting"), elsewhere=partial(do_errands, seed), directly=partial(play_at_bench, seed),
+            wrongly=lambda m: do_errands(seed, m, "random"), unrelated=lambda m: do_errands(seed, m, "dead"),
+            chance=1 / acts / 2 + 1 / acts / rooms / 2, source=goals),
         "stove used at home, in talk": Direction(
             "learned", how, begin=without("events", "acting"), elsewhere=partial(live_at_home, seed),
             directly=partial(play_at_bench, seed), wrongly=lambda m: live_at_home(seed, m, broken="random"),

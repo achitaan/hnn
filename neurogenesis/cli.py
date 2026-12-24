@@ -393,18 +393,17 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
         if not listening.done:
             print("Meanwhile it listens to 4.3 million words of real speech to children (only this once: a download of 29 MB, then about two and a half minutes).")
     if saved.exists():
-        talk = Mind.load(saved, home=home) if args.every_skill else Talk.load(saved)
+        talk = Talk.load(saved, Mind.load(saved, home=home) if args.every_skill else None)
     elif ckpt.exists() and args.every_skill:
         print("Learning to talk, wish, foresee, use tools and find its way about a home (a few minutes) ...")
-        talk = learn_everything(SpikingCorticalTransformer.load_checkpoint(ckpt))
+        talk = Talk(learn_everything(SpikingCorticalTransformer.load_checkpoint(ckpt)), raise_speaker())
     elif ckpt.exists():
         print("Learning to hold conversations (about three minutes, or half of that with --set-phrases) ...")
         talk = Talk(learn_to_converse(SpikingCorticalTransformer.load_checkpoint(ckpt), own_sentences=not args.set_phrases), raise_speaker())
     else:
         print(f"Spiking GPT checkpoint not found at {ckpt}. Run `python -m neurogenesis gpt-train --everything` first.", file=sys.stderr)
         return 1
-    # Every skill goes without the speaker that learns from corrections: the two were never raised as one
-    conversation = talk if args.every_skill else talk.conversation
+    conversation = talk.conversation
     if conversation.words is None and args.words:
         from neurogenesis.language.word_store import taught_store
 
@@ -417,8 +416,7 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
     if args.every_skill:
         print('It can also do this: "i soak the pillow .", "why is it wet ?", "i want to drink something cold ."')
     print('Say something, such as "there is a bell and a pillow .", then "which one is loud ?".')
-    if not args.every_skill:
-        print('Or tell it what somebody did, such as "the girl found a coin yesterday .". If it says that wrongly, say "no , the girl found a coin yesterday .".')
+    print('Or tell it what somebody did, such as "the girl found a coin yesterday .". If it says that wrongly, say "no , the girl found a coin yesterday .".')
     print('If it gets you wrong, say it again: "in other words , ...". "good night" lets it sleep and starts a new day; an empty line stops.')
     while True:
         try:

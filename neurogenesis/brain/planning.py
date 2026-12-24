@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import itertools
 from dataclasses import dataclass
-from typing import Callable, Dict, List, Optional, Protocol, Sequence, Tuple
+from typing import Callable, Dict, List, Optional, Protocol, Sequence, Set, Tuple
 
 import numpy as np
 
@@ -33,14 +33,17 @@ class Foresees(Protocol):
 
 
 class Events:
-    """`Consequences` in the form of `Outcomes`. It does not say how sure it is, so it counts as sure of every event it knows."""
+    """
+    `Consequences` in the form of `Outcomes`. It does not say how sure it is, so it counts as sure of every event it knows.
+    With `anywhere`, there are also things that can only be done somewhere else (see `Consequences.step`).
+    """
 
-    def __init__(self, known: Consequences) -> None:
-        self.known = known
+    def __init__(self, known: Consequences, anywhere: bool = False) -> None:
+        self.known, self.anywhere = known, anywhere
 
     @property
     def steps(self) -> List[Step]:
-        return [(event, None) for event in self.known.events]
+        return [(event, None) for event in self.known.worth_doing(self.anywhere)]
 
     def foresee(self, before: Moment, action: str, using: Optional[str] = None) -> Tuple[Moment, float]:
         after = self.known.foresee(split(before.felt), action)
@@ -61,6 +64,8 @@ class Plan:
 class Planner:
     TIMES = 16           # how often each plan is lived through
     WOBBLE = 0.10        # how much a feeling differs from one time to the next
+    FEW = 5              # with more steps than this to choose from, most plans of several steps are lived through only once ...
+    KEPT = 12            # ... and only so many, that came out right or nearly so, as often as all others
     HOPELESS = 0.15      # with no plan trusted more than this, it is better to say that there is no way
 
     def __init__(self, outcomes: Foresees, steps: Sequence[Step], seed: int = 0, times: int = TIMES) -> None:
@@ -76,11 +81,14 @@ class Planner:
         rng = np.random.default_rng(self.seed)
         right: Dict[Tuple[Step, ...], float] = {}
         fit: Dict[Tuple[Step, ...], float] = {}
+        kept: Optional[Set[Tuple[Step, ...]]] = None
         for time in range(self.times):
             reached = {(): (now if time == 0 else self._disturbed(now, rng), 1.0)}
             for length in range(1, max_steps + 1):
                 further = {}
                 for (done, (moment, sure)), step in itertools.product(reached.items(), self.steps):
+                    if kept is not None and (*done, step) not in kept:
+                        continue
                     after, how_sure = self.outcomes.foresee(moment, *step[:2])
                     much = float(fits(after))
                     plan = (*done, step)
@@ -89,7 +97,10 @@ class Planner:
                     if length < max_steps:
                         further[plan] = (after if time == 0 else self._disturbed(after, rng), sure * how_sure)
                 reached = further
-        plans = [Plan(p, right[p] / self.times, fit[p] / self.times) for p in right]
+            if time == 0 and len(self.steps) > self.FEW and max_steps > 1:
+                long = sorted((p for p in right if len(p) > 1), key=lambda p: -fit[p])[:self.KEPT]
+                kept = {(step,) for step in self.steps} | {p[:n] for p in long for n in range(1, len(p) + 1)}
+        plans = [Plan(p, right[p] / self.times, fit[p] / self.times) for p in (right if kept is None else kept)]
         return sorted(plans, key=lambda p: (-round(p.trust, 6), len(p.steps), -p.margin))
 
     def best(self, now: Moment, fits: Callable[[Moment], float], max_steps: int = 2) -> Optional[Plan]:

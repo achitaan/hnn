@@ -23,7 +23,7 @@ To talk with it (the first time it is raised, which takes about 40 minutes):
 from __future__ import annotations
 
 import copy
-from typing import List, Optional, Sequence
+from typing import Any, Dict, List, Optional, Sequence
 
 from neurogenesis.conversation.conversation import LOST, Conversation
 from neurogenesis.family.talk import UNKNOWN
@@ -58,6 +58,11 @@ class Whole:
         self.heard: List[str] = []            # what was said, as long as nothing was shown and the talking brain answers
         self.told_everyday = False            # whether the teller took something that the rest of the talking half has no idea of
         self.everyday = False                 # whether the grounded half is the one that talks
+
+    def meet(self, stimuli: Sequence[Dict[str, Any]], **more: Any) -> str:
+        """Come upon things of the talking half's own world, if that half has every skill (`mind.Mind.meet`)."""
+        self.start_over()
+        return self.conversation.meet(stimuli, **more).text
 
     def look(self, things: Sequence[Thing]) -> None:
         self.start_over()

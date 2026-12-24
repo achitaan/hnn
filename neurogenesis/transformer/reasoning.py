@@ -126,9 +126,12 @@ def certainty(profile: np.ndarray, quality: str) -> float:
 
 
 def plans_for(known: Consequences, state: State, fit: Callable[[State], float], max_steps: int = MAX_PLAN,
-              hopeless: float = Planner.HOPELESS) -> List[Plan]:
-    """Ways to make a thing that feels like `state` fit, the most trusted first, without those trusted no more than `hopeless`."""
-    events = Events(known)
+              hopeless: float = Planner.HOPELESS, anywhere: bool = False) -> List[Plan]:
+    """
+    Ways to make a thing that feels like `state` fit, the most trusted first, without those trusted no more than `hopeless`.
+    With `anywhere`, also ways that lead somewhere else first.
+    """
+    events = Events(known, anywhere)
     planner = Planner(events, events.steps, known.seed)
     return [p for p in planner.rank(Moment(join(state)), lambda m: fit(split(m.felt)), max_steps) if p.trust > hopeless]
 

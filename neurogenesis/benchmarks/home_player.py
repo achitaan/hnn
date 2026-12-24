@@ -274,7 +274,7 @@ class Housekeeper:
                     self._do(Act("use", thing, device))
                 after = self._sense_all()
                 sense, at = max(((s, k) for s, n in FELT for k in range(n)), key=lambda c: abs(after[c[0]][c[1]] - before[c[0]][c[1]]))
-                for event in known.events if known is not None else ():
+                for event in known.words if known is not None else ():
                     miss = abs(float(known.foresee(before, event)[sense][at] - after[sense][at]))
                     misses.setdefault(device, {}).setdefault(event, []).append(miss)
         self.does = {device: min(m, key=lambda e: np.mean(m[e])) for device, m in misses.items()}

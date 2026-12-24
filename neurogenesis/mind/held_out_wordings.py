@@ -1,7 +1,7 @@
 """
 Ways of asking a brain with every skill to use one of them, which no lesson uses.
 
-Written before the code that understands them. DEV, SECOND, THIRD and FOURTH may be used while tuning. FINAL is only for
+Written before the code that understands them. DEV, SECOND, THIRD, FOURTH and FIFTH may be used while tuning. FINAL is only for
 reporting a finished change: never tune on it, and never copy from it into the lessons.
 Wordings for talking about things and for wishes are in `conversation.held_out_wordings` and
 `conversation.held_out_goals`.
@@ -95,8 +95,9 @@ FOURTH: Wordings = {
     ),
 }
 
-# Written before "make" and "why" were taught to rule out plain talk, and before the lessons changed for that
-FINAL: Wordings = {
+# Were FINAL for `results/joined_final_newest_wordings.json` (written before "make" and "why" were taught to rule out plain talk)
+# and for two later reports, and may be used while tuning since
+FIFTH: Wordings = {
     "happen": (
         "without a word i {e} {r} .", "at last i {e} {r} .", "all by myself i {e} {r} .", "oh dear , i {e} {r} again .",
         "to pass the time i {e} {r} .",
@@ -116,5 +117,29 @@ FINAL: Wordings = {
     "compare": (
         "look at the two , which one is {c} ?", "one more thing , which one is {c} ?", "help me , which one of them is {c} ?",
         "is there one that is {c} , and which ?", "between you and me , which one is {c} ?",
+    ),
+}
+
+# Written before the diary, shared word meanings and the planner were tried in one brain
+FINAL: Wordings = {
+    "happen": (
+        "with great care i {e} {r} .", "since you ask , i {e} {r} .", "both of us {e} {r} .", "for fun i {e} {r} .",
+        "mind you , i {e} {r} right here .",
+    ),
+    "how": (
+        "what do you suggest to make {r} {q} ?", "how would a clever person make {r} {q} ?", "i have no idea how to get {r} {q} , do you ?",
+        "what should be done with {r} until it is {q} ?", "say i need {r} {q} by tonight , how do i manage that ?",
+    ),
+    "why": (
+        "why , of all things , is {r} {q} ?", "i never understood why {r} is {q} .", "{r} was not {q} before , why is it now ?",
+        "to what do we owe it that {r} is {q} ?", "why must {r} be so {q} ?",
+    ),
+    "make": (
+        "quick , make {r} {q} !", "i bet you can not make {r} {q} , try it .", "would you be able to make {r} {q} by yourself ?",
+        "do me a favour and get {r} {q} .", "from now on you make {r} {q} , so begin .",
+    ),
+    "compare": (
+        "if i asked you which one is {c} , what would you say ?", "forget the rest , which one is {c} ?", "touch both and say which one is {c} .",
+        "so which of the pair is {c} ?", "they are not the same , which one is {c} ?",
     ),
 }

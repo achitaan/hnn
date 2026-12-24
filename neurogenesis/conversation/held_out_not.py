@@ -1,8 +1,7 @@
 """
 Fresh ways of saying what is not wanted, for testing whether the brain understands "not".
 
-FINAL was written before anything was changed about how wishes are understood, and is only for reporting:
-never tune on it, and never copy from it into the lessons. DEV may be used while tuning.
+FINAL is only for reporting: never tune on it, and never copy from it into the lessons. DEV and SECOND may be used while tuning.
 Placeholders as in `held_out_goals`; {r} is one more wanted quality that stands apart from {q}.
 
   avoid     something wanted and something unwanted
@@ -33,7 +32,8 @@ DEV: Wordings = {
     ),
 }
 
-FINAL: Wordings = {
+# Was FINAL for `results/unwanted_final.json` (written before anything was changed about how wishes are understood)
+SECOND: Wordings = {
     "avoid": (
         "my doctor says i must {v} {q} things and leave out {x} ones .",
         "{v} something {q} ; the {x} ones are for somebody else .",
@@ -61,5 +61,27 @@ FINAL: Wordings = {
         "there is nothing i would rather {v} than something {q} .", "do not forget to {v} something {q} .",
         "if it is not too much trouble , {v} something {q} .", "you have never let me {v} something {q} , so now i will .",
         "no doubt you can {v} something {q} .", "i have not had the chance to {v} something {q} yet .",
+    ),
+}
+
+# Written before the brain that understands these was joined with the diary and shared word meanings
+FINAL: Wordings = {
+    "avoid": (
+        "{v} the sort of thing that is {q} , as long as nobody could say it is {x} .", "keep all {x} things to yourself and let me {v} something {q} .",
+        "between something {q} and something {x} i would {v} the first .", "i only {v} {q} things , {x} ones i throw away .",
+        "could it be something {q} that i {v} , and please not {x} again ?", "{x} would be a mistake , {v} something {q} .",
+        "{v} something {q} . whatever you do , stay clear of {x} ones .", "bring no {x} thing , for i want to {v} a {q} one .",
+        "{v} a {q} one ; i can do without {x} ones .", "it is not {x} things that i {v} but {q} ones .",
+        "i will {v} something {q} as soon as all the {x} things are out of the way .", "{v} a thing that is {q} though not {x} .",
+    ),
+    "apart": (
+        "{v} something {q} , {r} if at all possible .", "how about a {q} thing to {v} , and how about a {r} one at that ?",
+        "a thing to {v} has to be {q} for me and {r} for you .", "{v} the {q} thing that everybody calls {r} .",
+        "first of all it is {q} , second it is {r} , and third i {v} it .",
+    ),
+    "harmless": (
+        "i see no reason why we should wait , {v} something {q} .", "is there not a single {q} thing to {v} here ?",
+        "you never know , perhaps i can {v} something {q} .", "it is no secret that i like to {v} something {q} .",
+        "not now , but later , i want to {v} something {q} .",
     ),
 }

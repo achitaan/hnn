@@ -390,7 +390,8 @@ class Consequences:
         doing = self.doings.get(event)
         return Step(event) if doing is None else Step(doing.action, doing.using, doing.needs)
 
-    def _worth_doing(self, anywhere: bool) -> List[str]:
+    def worth_doing(self, anywhere: bool = False) -> List[str]:
+        """The events that a plan may be made of, without those that have mostly not worked."""
         return [e for e in (self.events if anywhere else self.words)
                 if e not in self.doings or self.doings[e].reliable > self.TRUST]
 
@@ -403,7 +404,7 @@ class Consequences:
         """
         reached: List[Tuple[Tuple[str, ...], State]] = [((), state)]
         for _ in range(max_steps):
-            reached = [((*done, e), self.foresee(s, e)) for done, s in reached for e in self._worth_doing(anywhere)]
+            reached = [((*done, e), self.foresee(s, e)) for done, s in reached for e in self.worth_doing(anywhere)]
             best = max(reached, key=lambda r: fit(r[1]), default=None)
             if best is not None and fit(best[1]) > 0:
                 return best[0]

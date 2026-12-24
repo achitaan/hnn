@@ -30,6 +30,7 @@ import numpy as np
 
 from neurogenesis.brain.acting import Actor
 from neurogenesis.brain.consequences import FELT, Consequences, State, Step
+from neurogenesis.brain.planning import Planner
 from neurogenesis.brain.tool_use import NotUnderstood, ToolUser
 from neurogenesis.conversation.conversation import FELT_QUALITIES, LOST, NEW, REPLIES, Conversation, Listener, Reply, _Question, learn_to_converse
 from neurogenesis.conversation.events import build_event_lessons
@@ -40,7 +41,7 @@ from neurogenesis.mind.lessons import CALLS, COMPARE, HAPPEN, HOW, MAKE, TALK, W
 from neurogenesis.shared.experience import Diary, Episode, Moment, join
 from neurogenesis.shared.words import Meanings
 from neurogenesis.transformer.episodes import ParsedPrompt, tokenize_text
-from neurogenesis.transformer.reasoning import MAX_PLAN, NEWS, _picture, _state_of, certainty, play_with_things
+from neurogenesis.transformer.reasoning import MAX_PLAN, NEWS, _picture, _state_of, certainty, plans_for, play_with_things
 from neurogenesis.transformer.spiking_transformer import (
     _ATTR_TO_IDX, _OPP_MAP, MAX_WM_SLOTS, SpikingCorticalTransformer, ThoughtGenerationResult,
 )
@@ -53,6 +54,7 @@ WHAT_IS_IT = "i do not know this . what is it ?"
 NO_IDEA = "i do not know ."
 NOT_FOUND = "i can not find it ."
 ANY = {"something", "anything"}
+POINTS = {"it", "place"}      # a word, and a sort of word, that say which thing is meant
 ERRAND = 80         # actions it may take to fetch something
 
 HOME = "home"
@@ -170,6 +172,8 @@ class Switchboard:
 class Mind(Conversation):
     """`tools`, `wishes`, `actor` and `workshop` may be missing; the brain then does without that skill."""
 
+    SURE_ENOUGH = Planner.HOPELESS      # a plan has to be trusted more than this to be told to somebody
+
     def __init__(
         self, model: SpikingCorticalTransformer, listener: Listener, switch: Optional[Switchboard] = None,
         tools: Optional[ToolTalk] = None, wishes: Optional[GoalListener] = None, actor: Optional[Actor] = None,
@@ -222,6 +226,11 @@ class Mind(Conversation):
         if self.actor is not None and self.actor.learning:
             for episode in self.diary.only(lambda e: e.where == HOME).sample(REMINDERS, rng):
                 self.actor.consequences.live(episode)       # so that one bad day does not undo many good ones
+
+    def sleep(self) -> None:
+        """The day is over: it also goes over what was done, and what came of it."""
+        super().sleep()
+        self.learn_from_diary()
 
     def forget_shared(self) -> None:
         """Lose the diary, and what was learned from it about the doings of other skills."""
@@ -353,6 +362,12 @@ class Mind(Conversation):
         return super()._describe(thing, act, qualities) if thing in self._nouns else f"it is {' and '.join(qualities)} ."
 
     # -- One utterance -------------------------------------------------------------
+    def takes(self, text: str) -> bool:
+        """Whether one of its skills is meant, or it waits for an answer, so that this is no story about somebody."""
+        words = [self.listener.own_name(w) for w in tokenize_text(text)]
+        words = self.listener.plain(words)
+        return bool(self.unknown) or self._calls_for(words, wish=self.actor is not None and self.wishes is not None) != TALK
+
     def say(self, text: str) -> Reply:
         self.used_tool, self.calls = None, []
         return super().say(text.lower().strip())
@@ -413,6 +428,9 @@ class Mind(Conversation):
 
     def _respond(self, words: List[str]) -> Tuple[str, str]:
         words = [self._deed(w) for w in words]
+        heard = self._pick_up(words)
+        if heard is not None:
+            return heard, TELL
         if self.puzzle is None:
             call = self._calls_for(words)
             act = {HAPPEN: self._happen, HOW: self._how, WHY: self._why, MAKE: self._make, COMPARE: self._compare}.get(call)
@@ -422,6 +440,45 @@ class Mind(Conversation):
                 return reply, call
         self.calls.append(TALK)
         return super()._respond(words)
+
+    def _pick_up(self, words: List[str]) -> Optional[str]:
+        """
+        Somebody says a word that was never explained about a thing that is really there: "the first one is
+        plomy", or next to a word that compares, "the first one is more plomy". It feels what the thing is like, or
+        how it differs from the other one or from before something happened to it, and what the word goes with
+        that way becomes its meaning bit by bit. None if the sentence is about something else.
+        """
+        if words[-1] == "?" or self.puzzle is not None or self.switch is None or not self.sensed:
+            return None
+        new = [w for before, w in zip(["", *words], words) if before not in ("a", "an", "the") and self._is_unexplained(w)]
+        sorts = self.listener.sorts_of(words)
+        if len(new) != 1 or not (POINTS & {*words, *sorts} or any(w in self.scene for w in words)):
+            return None              # nothing in it says which thing is meant, or several words are new
+        thing = self.last if "it" in words else self._which([w for w in words if w not in new])
+        if thing not in self.sensed:
+            return None
+        said = [w for w in words if w in new or w in self.switch.comparing]
+        now = self._felt_of(thing)
+        if set(said) & self.switch.comparing:
+            other = [t for t in self.scene if t in self.sensed and t != thing]
+            if len(other) != 1:
+                return None          # than which other one ?
+            self.meanings.hear_of(said, now, self._felt_of(other[0]))
+        else:
+            self.meanings.hear_of(said, now)
+        self.last = thing
+        return REPLIES["noted"].format(n=self.name(thing), q=" ".join(said))
+
+    def _is_unexplained(self, word: str) -> bool:
+        """Whether it has at most a meaning for the word that it found out by itself."""
+        ear = self.listener
+        return (word.isalnum() and word not in _ATTR_TO_IDX and word not in self._nouns and word not in ear.little and word not in self.switch.comparing
+                and word not in self.model.heard_words and not ear.familiar(word))
+
+    def _felt_of(self, thing: str) -> np.ndarray:
+        """What it feels of a thing that is there, on average over all takes."""
+        sensed = self.sensed[thing]
+        return np.mean([join(take) for take in (sensed, sensed.get("again", sensed))], axis=0)
 
     def _deed(self, word: str) -> str:
         """The event it has seen most of that a new word for doing something stands for."""
@@ -630,8 +687,15 @@ class Mind(Conversation):
         self.last, fit = thing, self._fit(thing, quality)
         if fit(state) > 0:
             return self._speak("yes", thing, quality)
-        steps = self.model.consequences.ways_to(state, fit, MAX_PLAN, anywhere=True)
+        steps = self._way_to(state, fit, MAX_PLAN)
         return NO_IDEA if steps is None else self._plan(steps)
+
+    def _way_to(self, state: State, fit: Callable[[State], float], max_steps: int) -> Optional[Tuple[str, ...]]:
+        """The plan it trusts most, and of equally trusted ones the one with the least to do and to walk; None if it trusts none enough."""
+        known = self.model.consequences
+        plans = plans_for(known, state, fit, max_steps, self.SURE_ENOUGH, anywhere=True)
+        best = min(plans, key=lambda p: (-round(p.trust, 6), len(p.steps), sum(bool(known.step(e).needs) for e in p.names), -p.margin), default=None)
+        return None if best is None else best.names
 
     def _plan(self, steps: Sequence[str]) -> str:
         return " , then ".join(self._put(self.model.consequences.step(e)) for e in steps) + " ."
@@ -666,7 +730,7 @@ class Mind(Conversation):
             cause, was = (event if now and not was else cause if now else None), now
         if cause is not None:
             return self._plan([cause])
-        steps = known.ways_to(_state_of(self.model.encode_scene_to_working_memory([self.name(thing)])[0]), fit, 1, anywhere=True)
+        steps = self._way_to(_state_of(self.model.encode_scene_to_working_memory([self.name(thing)])[0]), fit, 1)
         return NO_IDEA if steps is None else self._plan(steps)
 
     def _make(self, words: List[str]) -> Optional[str]:
@@ -826,7 +890,7 @@ def learn_shared_meanings(mind: Mind, seed: int) -> None:
     mind.meanings.recall([
         (tuple(w for w in e["words"] if w in FELT_QUALITIES), join(e)) for e in brain.episodic_buffer], seed)
     if known is not None:
-        for before, event, after in (e for e in known.lived if e[1] in known.words):     # not deeds that no single word names
+        for before, event, after in (e for e in known.lived if e[1] not in known.doings):     # nobody said a word at the others
             mind.meanings.hear((event,), Moment(join(before)), Moment(join(after)), doing=True)
     if mind.tools is not None:
         hear_more(mind.tools.tools, Workbench(seed), np.random.default_rng(seed + 97_000))
@@ -853,7 +917,8 @@ def learn_everything(
     another. `language`: what else to give `learn_to_converse`."""
     mind = Mind.of(learn_to_converse(model, seed, **language), workshop=workshop)
     for skill in SKILLS:
-        learn_skill(mind, skill, seed, home, play, talks)
+        learn_skill(mind, skill, seed, home, play, talks, go_on=True)
+    mind.learn_from_diary()
     learn_shared_meanings(mind, seed)
     learn_what_is_called_for(mind, seed)
     return mind
