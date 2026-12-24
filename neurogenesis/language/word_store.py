@@ -261,3 +261,15 @@ class WordStore:
             store.words = meta["words"]
             store.net.restore_synapses({k: data[k] for k in data.files if k != "meta"})
         return store
+
+
+def taught_store(path: Path | str, n: int = 10000) -> WordStore:
+    """The store kept at `path`; if there is none, a new one taught the `n` most frequent words (about a minute)."""
+    path = Path(path)
+    if not path.exists():
+        lexicon, store = real_words()[:n], WordStore()
+        for i in range(0, len(lexicon), 200):
+            store.learn(lexicon[i:i + 200])
+        path.parent.mkdir(parents=True, exist_ok=True)
+        store.save(path)
+    return WordStore.load(path)
