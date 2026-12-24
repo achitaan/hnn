@@ -301,6 +301,14 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
     else:
         print(f"Spiking GPT checkpoint not found at {ckpt}. Run `python -m neurogenesis gpt-train --everything` first.", file=sys.stderr)
         return 1
+    if args.listen and talk.listener.word_kinds is None:
+        from neurogenesis.language.childes import heard_speech
+        from neurogenesis.language.word_kinds import WordKinds
+
+        print("Listening to 4.3 million words of real speech to children (about two minutes, after a download of 48 MB) ...")
+        kinds = WordKinds(seed=0)
+        kinds.listen(heard_speech())
+        talk.listener.word_kinds = kinds
     print('Say something, such as "there is a bell and a pillow .", then "which one is loud ?". Empty line to stop.')
     while True:
         try:
@@ -391,6 +399,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_talk = sub.add_parser("gpt-talk", help="Hold a conversation with a brain raised by gpt-train --everything")
     p_talk.add_argument("--save", action="store_true", help="Keep the words and things it learned for next time")
+    p_talk.add_argument("--listen", action="store_true", help="First listen to real speech, to know how words are used that no lesson had")
     p_talk.add_argument("--memory", default="talks/latest.npz", help="Where they are kept")
     p_talk.set_defaults(func=cmd_gpt_talk)
 
