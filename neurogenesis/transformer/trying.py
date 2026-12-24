@@ -16,7 +16,7 @@ from typing import TYPE_CHECKING, List, Protocol, Tuple
 import numpy as np
 
 from neurogenesis.brain.consequences import FELT, Consequences, State
-from neurogenesis.transformer.reasoning import MAX_PLAN, certainty, profile_of
+from neurogenesis.transformer.reasoning import certainty, plans_for, profile_of
 
 if TYPE_CHECKING:
     from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
@@ -80,9 +80,10 @@ def try_until(
         if len(out.events) == GIVE_UP:
             state, out.events = thing.fresh(), []
         here = [e for s, e in done if _apart(s, state) < SAME_THING]
-        plan = mind.ways_to(state, fit, MAX_PLAN)
-        if plan is not None and here.count(plan[0]) < 2:
-            event = plan[0]
+        # The most trusted plan whose first event has not failed here twice already
+        plan = next((p for p in plans_for(mind, state, fit) if here.count(p.names[0]) < 2), None)
+        if plan is not None:
+            event = plan.names[0]
         else:
             event = min(
                 (str(e) for e in rng.permutation(list(mind.events))),
