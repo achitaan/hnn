@@ -8,8 +8,9 @@ Every seed learns to hear from scratch, from other recordings in another order. 
                stranger (shorter words are not in the corpus and stay typed): each word alone, with
                what the lessons or also everyday sentences lead it to expect, asking for every word
                it is unsure of, or with every word said twice (summed, a few also in spikes)
-  talk         the conversations of `conversation.benchmark`, typed and heard (in spikes): never
-               asking, asking for every unclear word, or only where it matters (`talk.SpokenTalk`)
+  talk         the conversations of `conversation.benchmark`, typed and heard: never asking, asking
+               for every unclear word, or only where it matters (`talk.SpokenTalk`). Words are made
+               out by summing, and in the first conversations in spikes as well, to compare
   new words    20 words it was never taught, from 1, 5 or 20 recordings each
 
 Seeds follow `fair_benchmark`: DEV_SEEDS hear the `tuning` people, FINAL_SEEDS the `final` ones.
@@ -17,7 +18,7 @@ Seeds follow `fair_benchmark`: DEV_SEEDS hear the `tuning` people, FINAL_SEEDS t
 One thread per brain, or they get in each other's way:
 
     export OPENBLAS_NUM_THREADS=1
-    python3 -m neurogenesis.hearing.benchmark                 # 4 brains at a time, about 40 minutes each
+    python3 -m neurogenesis.hearing.benchmark                 # 3 brains at a time; an ear takes about 35 minutes to learn
     python3 -m neurogenesis.hearing.benchmark --final --out results/hearing_final.json
 """
 
@@ -45,6 +46,7 @@ from neurogenesis.transformer.episodes import tokenize_text
 from neurogenesis.transformer.fair_benchmark import DEV_SEEDS, FINAL_SEEDS
 
 FEWEST = 12        # recordings a word needs to be learned at all
+SOONER = 20.0      # lead below which a brain asks that would rather ask too often
 EVERYDAY = (300_000, 150_000)     # everyday sentences to learn from, as they were said and retold
 
 
@@ -167,12 +169,18 @@ def listeners(ear: Ear, plain: Ear, room: Room, spiking: bool) -> Dict[str, Way]
         room.sentences += 1
         return ear.hear_sentence(said, spiking=spiking, again=lambda i, _: room.repeat(words[i]), gist=gist)
 
+    def asks_sooner(words: List[str], gist: Any = None) -> List[str]:
+        ear.UNSURE = SOONER
+        heard = asks_where_it_matters(words, gist)
+        del ear.UNSURE
+        return heard
+
     def asks_for_all(words: List[str], gist: Any = None) -> List[str]:
         return asks_where_it_matters(words)
 
     def said_twice(words: List[str], gist: Any = None) -> List[str]:
         return ear.hear_sentence(room.say(words, 2), spiking=spiking)
-    return {f.__name__: f for f in (alone, lessons_only, in_sentence, asks_for_all, asks_where_it_matters, said_twice)}
+    return {f.__name__: f for f in (alone, lessons_only, in_sentence, asks_for_all, asks_where_it_matters, asks_sooner, said_twice)}
 
 
 def hear_sentences(room: Room, ways: Dict[str, Way], texts: List[List[str]]) -> Dict[str, Dict[str, float]]:
@@ -232,13 +240,16 @@ def run_job(job: Tuple[int, bool, int, str, str]) -> Dict[str, Any]:
     room = Room(ear, speech, rows, seed)
     texts = [tokenize_text(t.text) for k in range(60) for t in make_up(1000 * seed + k + 700_000, *WORDINGS[which])]
     ways, summed = (listeners(ear, plain, room, spiking) for spiking in (True, False))
-    summed.pop("asks_where_it_matters")     # nothing matters outside a conversation
-    out["sentences"] = hear_sentences(room, summed, texts)
+    # Nothing matters outside a conversation
+    out["sentences"] = hear_sentences(room, {k: way for k, way in summed.items() if k not in ("asks_where_it_matters", "asks_sooner")}, texts)
     out["sentences_in_spikes"], out["same_in_sums"] = (hear_sentences(room, {"asks_for_all": w["asks_for_all"]}, texts[:30]) for w in (ways, summed))
+    ear._net = None       # large, and copied along otherwise
     out["new_words"] = new_words(ear, speech, group, rng)
     print(seed, round(time.time() - t0), out["sentences"], out["new_words"], flush=True)
     if n:
-        out["talk"] = talk(room, {k: ways[k] for k in ("in_sentence", "asks_for_all", "asks_where_it_matters")}, seed, which, n, Path(brains))
+        asking = "asks_where_it_matters"
+        out["talk"] = talk(room, {k: summed[k] for k in ("in_sentence", "asks_for_all", asking, "asks_sooner")}, seed, which, n, Path(brains))
+        out["talk_in_spikes"], out["talk_same_in_sums"] = (talk(room, {asking: w[asking]}, seed, which, min(n, 4), Path(brains))[asking] for w in (ways, summed))
         print(seed, round(time.time() - t0), {k: v["every turn"] for k, v in out["talk"].items()}, flush=True)
     return out
 
@@ -250,7 +261,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--speech", default=str(FOLDER))
     ap.add_argument("--brains", default="/tmp/neurogenesis_brains")
     ap.add_argument("--seeds", type=int, nargs="*")
-    ap.add_argument("--workers", type=int, default=os.cpu_count())
+    ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 1) - 1), help="each needs about 4 GB of memory")
     ap.add_argument("--out", type=Path)
     args = ap.parse_args(argv)
     seeds = args.seeds or (FINAL_SEEDS if args.final else DEV_SEEDS)

@@ -3,12 +3,16 @@ Learning to tell spoken words apart, whoever says them.
 
   sound -> cochlea -> SOUND (cells that each like one short shape of sound) -> WORD
 
-`SoundCells` come to prefer the shapes of sound that occur in speech, by competition. What differs
+Six groups of cells each hear something else in the same sound (`GROUPS`): how loud every pitch is, what
+suddenly starts, how neighbouring pitches differ, in shorter or longer stretches. They mishear different
+words, so they do better together than any one of them, however large.
+
+The `SoundCells` of a group come to prefer the shapes of sound that occur in speech, by competition. What differs
 when several people say the same moment of the same word is toned down first, because it says who is
 speaking and not what is said. A cell that fires passes its spike down delay lines, so there is one
 synapse for every cell and part of the word: "an s at the start" and "an s at the end" count apart.
 
-Word neurons add up what arrives and are then all pushed towards their threshold at the same
+Word neurons learn from each group by itself, add up what arrives and are then all pushed towards their threshold at the same
 pace, as in `conversation.sorting`, so the word with the most evidence fires first. In a sentence, the
 words around it add evidence of their own (`EXPECT`), which is learned from the lesson sentences.
 
@@ -27,16 +31,34 @@ from pathlib import Path
 from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
-from scipy.sparse import csr_matrix, vstack
+from scipy.sparse import csr_matrix, hstack, vstack
 
 from neurogenesis.engine.network import EventDrivenSpikingNetwork
 from neurogenesis.hearing.cochlea import BANDS, MOMENTS, cochlea
 
-SHAPE = 10          # moments (100 ms) that one sound cell listens to
 HOP = 2             # moments between two looks
 PARTS = 8           # parts of a second that word neurons tell apart
 WINNERS = 10        # sound cells that fire at each look
 START, END = "<start>", "<end>"
+
+
+def _change(x: np.ndarray, reach: int, axis: int) -> np.ndarray:
+    """How the loudness around each moment (axis 1) or pitch (axis 2) rises from `reach` before it to `reach` after it."""
+    padded = np.pad(x, [(reach, reach) if a == axis else (0, 0) for a in range(3)], mode="edge")
+    n = x.shape[axis]
+    return padded.take(np.arange(n) + 2 * reach, axis=axis) - padded.take(np.arange(n), axis=axis)
+
+
+# What cells can hear in the cochlea's report, the logarithm of how strong each pitch is
+ASPECTS: Dict[str, Callable[[np.ndarray], np.ndarray]] = {
+    "level": lambda x: x,
+    "loudness": lambda x: np.exp(x / 3),                         # as loud as it seems: only what is strong counts
+    "starts": lambda x: _change(x, 1, 1),
+    "loud starts": lambda x: _change(np.exp(x / 3), 2, 1),
+    "slopes": lambda x: _change(x, 3, 2),                        # between neighbouring pitches
+}
+# (aspect, moments of 10 ms that one cell listens to) for each group of cells
+GROUPS = (("level", 10), ("loud starts", 10), ("starts", 10), ("level", 5), ("loudness", 5), ("slopes", 5))
 
 
 def adapt(loudness: np.ndarray) -> np.ndarray:
@@ -58,27 +80,32 @@ def other_voice(x: np.ndarray, rng: np.random.Generator, pitch: float = 2.0, lat
     return np.take_along_axis(x, low[:, None], axis=2) * (1 - part) + np.take_along_axis(x, low[:, None] + 1, axis=2) * part
 
 
-def _shapes(x: np.ndarray, hop: int) -> np.ndarray:
-    """Every stretch of SHAPE moments, evened out in level and contrast: (n, looks, SHAPE * BANDS)."""
-    v = np.lib.stride_tricks.sliding_window_view(x, SHAPE, axis=1)[:, ::hop]
+def _shapes(x: np.ndarray, length: int, hop: int) -> np.ndarray:
+    """Every stretch of `length` moments, evened out in level and contrast: (n, looks, length * BANDS)."""
+    v = np.lib.stride_tricks.sliding_window_view(x, length, axis=1)[:, ::hop]
     v = v.reshape(*v.shape[:2], -1)
     v = v - v.mean(axis=-1, keepdims=True)
     return v / np.sqrt(v.var(axis=-1, keepdims=True) + 0.1)
 
 
 class SoundCells:
-    """Cells that each prefer one short shape of sound."""
+    """A group of cells that each prefer one short shape of the same aspect of sound."""
 
-    def __init__(self, n: int, seed: int, directions: int = 20):
+    def __init__(self, n: int, seed: int, aspect: str = "level", length: int = 10, directions: int = 20):
         self.n, self.directions = n, directions
+        self.aspect, self.length = aspect, length
         self.rng = np.random.default_rng(seed + 77)
-        self.mean = np.zeros(SHAPE * BANDS, np.float32)
-        self.view = np.zeros((SHAPE * BANDS, directions), np.float32)
+        self.mean = np.zeros(length * BANDS, np.float32)
+        self.view = np.zeros((length * BANDS, directions), np.float32)
         self.prefers = np.zeros((directions, n), np.float32)
 
-    def grow(self, x: np.ndarray, words: np.ndarray, rounds: int = 8) -> None:
-        """Listen to many words, `words[i]` being the one said in `x[i]`."""
-        shapes = _shapes(x, 4)
+    def _attend(self, loudness: np.ndarray) -> np.ndarray:
+        return adapt(ASPECTS[self.aspect](np.asarray(loudness, dtype=np.float32)))
+
+    def grow(self, loudness: np.ndarray, words: np.ndarray, rounds: int = 8) -> None:
+        """Listen to many words, `words[i]` being the one said in `loudness[i]`."""
+        x = self._attend(loudness)
+        shapes = _shapes(x, self.length, 4)
         self.mean = shapes.reshape(-1, shapes.shape[-1]).mean(axis=0)
         # Across voices: how the same moment of the same word differs. Across moments: how those averages differ.
         voices = np.zeros((shapes.shape[-1],) * 2, np.float32)
@@ -94,7 +121,7 @@ class SoundCells:
         between = np.cov((np.concatenate(averages) - self.mean) @ calm, rowvar=False)
         self.view = (calm @ np.linalg.eigh(between)[1][:, -self.directions:]).astype(np.float32)
 
-        looks = _shapes(x[self.rng.permutation(len(x))[:4000]], 1)
+        looks = _shapes(x[self.rng.permutation(len(x))[:4000]], self.length, 1)
         pick = self.rng.permutation(looks.shape[1])[:20]
         heard = (looks[:, pick].reshape(-1, looks.shape[-1]) - self.mean) @ self.view
         self.prefers = self._compete(heard, rounds).T
@@ -111,21 +138,21 @@ class SoundCells:
             cells = moved / np.linalg.norm(moved, axis=1, keepdims=True)
         return cells.astype(np.float32)
 
-    def winners(self, x: np.ndarray, hop: int) -> Tuple[np.ndarray, np.ndarray]:
+    def winners(self, loudness: np.ndarray, hop: int) -> Tuple[np.ndarray, np.ndarray]:
         """The cells that fire at each look, (n, looks, WINNERS) in no order, and how strongly each was driven."""
-        shapes = _shapes(x, hop)
+        shapes = _shapes(self._attend(loudness), self.length, hop)
         n, looks, _ = shapes.shape
         drive = (shapes.reshape(n * looks, -1) - self.mean) @ self.view @ self.prefers
-        best = np.argpartition(-drive, WINNERS, axis=1)[:, :WINNERS]
+        best = np.argpartition(drive, self.n - WINNERS, axis=1)[:, -WINNERS:]
         return tuple(a.reshape(n, looks, WINNERS) for a in (best, np.take_along_axis(drive, best, axis=1)))
 
-    def fire(self, x: np.ndarray) -> csr_matrix:
+    def fire(self, loudness: np.ndarray) -> csr_matrix:
         """Which cells fire in which part of each word: (n, cells * PARTS) of ones."""
         rows = []
-        for part in np.array_split(x, max(1, len(x) // 500)):
+        for part in np.array_split(loudness, max(1, len(loudness) // 25)):
             best = self.winners(part, HOP)[0]
             n, looks, _ = best.shape
-            when = (np.arange(looks) * HOP + SHAPE / 2) / MOMENTS * PARTS
+            when = (np.arange(looks) * HOP + self.length / 2) / MOMENTS * PARTS
             here = when.astype(int)
             near = np.clip(np.where(when - here < 0.5, here - 1, here + 1), 0, PARTS - 1)   # parts overlap
             lines = np.concatenate([best * PARTS + p[None, :, None] for p in (here, near)], axis=2).reshape(n, -1)
@@ -135,7 +162,7 @@ class SoundCells:
             rows.append((lines[new].astype(np.int32), new.sum(axis=1)))
         ids = np.concatenate([r[0] for r in rows])
         ends = np.concatenate([[0], np.cumsum(np.concatenate([r[1] for r in rows]))])
-        return csr_matrix((np.ones(len(ids), np.float32), ids, ends), shape=(len(x), self.n * PARTS))
+        return csr_matrix((np.ones(len(ids), np.float32), ids, ends), shape=(len(loudness), self.n * PARTS))
 
 
 @dataclass
@@ -159,14 +186,14 @@ class Ear:
     BATCH = 256
     RIVALS = 8             # words at most that are pushed down by one mistake
 
-    def __init__(self, words: Sequence[str], seed: int = 0, n_cells: int = 2500, use_cpp: bool = True):
+    def __init__(self, words: Sequence[str], seed: int = 0, n_cells: int = 2500, use_cpp: bool = True, groups: Sequence[Tuple[str, int]] = GROUPS):
         self.words = tuple(words)
         self.index = {w: i for i, w in enumerate(self.words)}
         self.seed = seed
         self.backend = "cpp" if use_cpp else "python"
         self.rng = np.random.default_rng(seed + 78)
-        self.cells = SoundCells(n_cells, seed)
-        self.sound = np.zeros((n_cells * PARTS, len(self.words)), np.float32)   # synapses SOUND -> WORD
+        self.groups = [SoundCells(n_cells, seed + 1000 * i, aspect, length) for i, (aspect, length) in enumerate(groups)]
+        self.sound = np.zeros((len(groups) * n_cells * PARTS, len(self.words)), np.float32)   # synapses SOUND -> WORD
         self.contexts: Dict[Tuple[str, ...], int] = {}
         self.expect = np.zeros((0, len(self.words)), np.float32)                # synapses EXPECT -> WORD
         self.remembered: Optional[csr_matrix] = None
@@ -178,11 +205,19 @@ class Ear:
         """Practise on recordings and the words said in them, each also in `voices` made-up voices."""
         y = np.array([self.index[w] for w in words])
         some = np.sort(self.rng.permutation(len(y))[:12_000])
-        self.cells.grow(adapt(loudness[some]), y[some])
+        self.sound = np.concatenate([
+            self._learn_from(cells, loudness, y, some, rounds, voices, verbose) for cells in self.groups
+        ]) / np.float32(len(self.groups))
+        self._net = None
+
+    def _learn_from(self, cells: SoundCells, loudness: np.ndarray, y: np.ndarray, some: np.ndarray, rounds: int, voices: int, verbose: bool) -> np.ndarray:
+        """Let one group of cells grow, and practise naming words with it alone. Returns its synapses."""
+        cells.grow(loudness[some], y[some])
         chunks = np.array_split(np.arange(len(y)), max(1, len(y) // 2000))      # no need to hold it all at once
-        spikes = [vstack([self.cells.fire(adapt(loudness[c])) for c in chunks], format="csr")]
+        spikes = [vstack([cells.fire(loudness[c]) for c in chunks], format="csr")]
         for _ in range(voices):
-            spikes.append(vstack([self.cells.fire(other_voice(adapt(loudness[c]), self.rng)) for c in chunks], format="csr"))
+            spikes.append(vstack([cells.fire(other_voice(np.asarray(loudness[c], np.float32), self.rng)) for c in chunks], format="csr"))
+        sound = np.zeros((cells.n * PARTS, len(self.words)), np.float32)
         order_of = [(i, j) for i in range(voices + 1) for j in range(0, len(y), self.BATCH)]
         for r, lr in enumerate(np.geomspace(*self.LR, rounds)):
             shuffles = [self.rng.permutation(len(y)) for _ in spikes]
@@ -190,10 +225,10 @@ class Ear:
             for k in self.rng.permutation(len(order_of)):
                 i, j = order_of[k]
                 rows = shuffles[i][j:j + self.BATCH]
-                wrong += self._practise(spikes[i][rows], y[rows], lr)
+                wrong += self._practise(sound, spikes[i][rows], y[rows], lr)
             if verbose:
-                print(f"round {r + 1}: {wrong / (len(y) * len(spikes)):.3f} wrong in practice", flush=True)
-        self._net = None
+                print(f"{cells.aspect}, round {r + 1}: {wrong / (len(y) * len(spikes)):.3f} wrong in practice", flush=True)
+        return sound
 
     def _change(self, evidence: np.ndarray, right: np.ndarray, margin: float) -> Tuple[np.ndarray, int]:
         """+1 for the right word per rival that came too close, -1 for each rival (at most RIVALS)."""
@@ -208,18 +243,18 @@ class Ear:
         change[here, right] = (lead < margin).sum(axis=1)
         return change, int((lead.min(axis=1) <= 0).sum())
 
-    def _practise(self, spikes: csr_matrix, right: np.ndarray, lr: float) -> int:
+    def _practise(self, sound: np.ndarray, spikes: csr_matrix, right: np.ndarray, lr: float) -> int:
         spikes.data = (self.rng.random(spikes.nnz) >= self.LAPSES).astype(np.float32)
         spikes.eliminate_zeros()
         used, column = np.unique(spikes.indices, return_inverse=True)
         small = csr_matrix((spikes.data, column.astype(np.int32), spikes.indptr), shape=(len(right), len(used)))
-        change, wrong = self._change(np.asarray(small @ self.sound[used]), right, self.MARGIN)
-        self.sound[used] += np.float32(lr) * np.asarray(small.T @ change)
+        change, wrong = self._change(np.asarray(small @ sound[used]), right, self.MARGIN)
+        sound[used] += np.float32(lr) * np.asarray(small.T @ change)
         return wrong
 
     # -- Listening ---------------------------------------------------------------
     def fire(self, loudness: np.ndarray) -> csr_matrix:
-        return self.cells.fire(adapt(loudness))
+        return hstack([cells.fire(loudness) for cells in self.groups], format="csr")
 
     def evidence(self, spikes: csr_matrix) -> np.ndarray:
         """What reaches each word neuron, computed directly. `hear` lets the neurons find out."""
@@ -258,7 +293,7 @@ class Ear:
     THETA = 4000.0
     RUSH, PUSH = 10.0, 0.1 # evidence by which all words are pushed at a time, first and then
     PACE_MS, TAU_MS = 0.25, 20_000.0
-    UNSURE = 20.0          # lead below which it asks to hear a word again
+    UNSURE = 14.0          # lead below which it asks to hear a word again
     PATIENCE = 3           # how often it asks for the same word
     LIKELY = 5             # how many words come to mind before the rest are silenced
 
@@ -305,10 +340,10 @@ class Ear:
     def hear_running(self, wave: np.ndarray, rate: int) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
         """
         Speech of any length, without words found in it: (when in ms, cells, drive), one row every
-        10 ms with the cells that fire for the 100 ms of sound around that time.
+        10 ms with the cells of the first group that fire for the stretch of sound around that time.
         """
-        cells, drive = self.cells.winners(adapt(cochlea(wave, rate, moments=None)[None]), 1)
-        return 10.0 * (np.arange(cells.shape[1]) + SHAPE / 2), cells[0], drive[0]
+        cells, drive = self.groups[0].winners(cochlea(wave, rate, moments=None)[None], 1)
+        return 10.0 * (np.arange(cells.shape[1]) + self.groups[0].length / 2), cells[0], drive[0]
 
     # -- Sentences ---------------------------------------------------------------
     @staticmethod
@@ -429,14 +464,14 @@ class Ear:
         with remembered recordings of known words. Only the synapses onto the new word neuron
         change, so words already known keep theirs.
         """
-        x = adapt(loudness)
-        new = self.cells.fire(np.concatenate([x, *(other_voice(x, self.rng) for _ in range(max(1, voices // len(x))))]))
+        x = np.asarray(loudness, dtype=np.float32)
+        new = self.fire(np.concatenate([x, *(other_voice(x, self.rng) for _ in range(max(1, voices // len(x))))]))
         others = self.evidence(new).max(axis=1)
         old, own = self.remembered, np.zeros(0, np.float32)
         if old is not None:
             own = self.evidence(old)[np.arange(old.shape[0]), self.remembered_words]
         synapses = np.zeros(len(self.sound), np.float32)
-        for step in np.geomspace(lr, lr / 10, rounds):
+        for step in np.geomspace(lr, lr / 10, rounds) / len(self.groups):
             missed = new @ synapses < others + self.MARGIN
             change = np.asarray(new.T @ missed.astype(np.float32))
             if old is not None:
@@ -453,17 +488,19 @@ class Ear:
     def save(self, path: str | Path) -> None:
         old = self.remembered if self.remembered is not None else csr_matrix((0, len(self.sound)), dtype=np.float32)
         np.savez_compressed(
-            path, old_cells=old.indices.astype(np.int32), old_ends=old.indptr, old_words=self.remembered_words, mean=self.cells.mean, view=self.cells.view, prefers=self.cells.prefers.astype(np.float16), sound=self.sound.astype(np.float16),
+            path, old_cells=old.indices.astype(np.int32), old_ends=old.indptr, old_words=self.remembered_words, sound=self.sound.astype(np.float16),
             expect=self.expect.astype(np.float16),
-            meta_json=json.dumps({"seed": self.seed, "words": self.words, "contexts": [list(c) for c in self.contexts]}),
+            **{f"{name}_{i}": getattr(cells, name).astype(kind) for i, cells in enumerate(self.groups) for name, kind in (("mean", np.float32), ("view", np.float32), ("prefers", np.float16))},
+            meta_json=json.dumps({"seed": self.seed, "words": self.words, "groups": [(g.aspect, g.length) for g in self.groups], "contexts": [list(c) for c in self.contexts]}),
         )
 
     @classmethod
     def load(cls, path: str | Path, use_cpp: bool = True) -> "Ear":
         data = np.load(path, allow_pickle=False)
         meta = json.loads(str(data["meta_json"]))
-        ear = cls(meta["words"], meta["seed"], n_cells=data["prefers"].shape[1], use_cpp=use_cpp)
-        ear.cells.mean, ear.cells.view, ear.cells.prefers = data["mean"], data["view"], data["prefers"].astype(np.float32)
+        ear = cls(meta["words"], meta["seed"], n_cells=data["prefers_0"].shape[1], use_cpp=use_cpp, groups=[tuple(g) for g in meta["groups"]])
+        for i, cells in enumerate(ear.groups):
+            cells.mean, cells.view, cells.prefers = data[f"mean_{i}"], data[f"view_{i}"], data[f"prefers_{i}"].astype(np.float32)
         ear.sound, ear.expect = data["sound"].astype(np.float32), data["expect"].astype(np.float32)
         if len(data["old_words"]):
             cells = data["old_cells"]

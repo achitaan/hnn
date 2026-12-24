@@ -84,7 +84,7 @@ def test_sentences_help_where_the_sound_does_not(ear):
     learner.__dict__.update(ear.__dict__, contexts={}, expect=np.zeros((0, len(WORDS)), np.float32), rng=np.random.default_rng(0))
     # Everything sounds the same here, so only the neighbours can tell
     learner.learn_sentences(sentences, {w: np.flatnonzero(said == w) for w in ("apple", "bell")}, np.zeros_like(evidence))
-    silence = learner.cells.fire(np.zeros((1, MOMENTS, BANDS), np.float32))[0]
+    silence = learner.fire(np.zeros((1, MOMENTS, BANDS), np.float32))[0]
     assert learner.hear(silence, learner.around(["bite", "the", None, "."], 2)).word == "apple"
     assert learner.hear(silence, learner.around(["ring", "the", None, "."], 2)).word == "bell"
     # What is typed is taken as it is

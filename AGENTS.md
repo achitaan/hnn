@@ -106,7 +106,7 @@ python3 -m neurogenesis.conversation.benchmark               # raises brains fir
 export OPENBLAS_NUM_THREADS=1                               # for the next two: one thread per process, or it takes twice as long
 python3 -m neurogenesis.hearing.corpus                       # once: downloads 36 GB of speech, keeps 2 GB (needs `pip install soundfile`)
 git clone --depth 1 https://github.com/UIUCLearningLanguageLab/AOCHILDES /tmp/neurogenesis_speech/AOCHILDES
-python3 -m neurogenesis.hearing.benchmark                    # raises ears first (10 min each, kept with the recordings)
+python3 -m neurogenesis.hearing.benchmark                    # raises ears first (35 min each, kept with the recordings)
 python3 -m neurogenesis.transformer.whole_brain_benchmark    # one brain, every skill; about 25 min on 4 cores
 ```
 
