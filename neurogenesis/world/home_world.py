@@ -6,6 +6,9 @@ take many steps: search the rooms, open a cupboard, fetch a thing, heat or cool 
 The home (doors and furniture) stays the same for as long as the world exists; every new day the
 objects lie somewhere else, some have been left to warm up or cool down, and the cupboards are shut.
 One action in ten slips and does nothing.
+
+`HomeWorld.large` is a harder home: twelve rooms, twelve things, and four cupboards of which two
+are locked and open only for someone who has a coin in the hand. `rearranged` moves its furniture.
 """
 
 from __future__ import annotations
@@ -21,6 +24,9 @@ from neurogenesis.world.sensory_world import CONCEPT_SPECS, CORE_CONCEPTS, Embod
 
 ACTIONS: Tuple[str, ...] = ("north", "south", "east", "west", "grab", "drop", "open", "use", "taste", "listen")
 N_PLACES = 6                      # two rows of three rooms
+MAX_PLACES = 12
+COIN = "coin"
+WARMTH_WORDS: Tuple[str, ...] = ("hot", "cold")
 _STEP = {"north": (-1, 0), "south": (1, 0), "east": (0, 1), "west": (0, -1)}
 HOT, COLD = 0.66, 0.31            # as in the descriptions: bread (0.70) is hot, mint (0.30) is cold
 STOVE_HEAT, FREEZER_COLD = 0.92, 0.06
@@ -39,9 +45,12 @@ class Goal:
     sense: str
     qualities: Tuple[str, ...]
     temperature: Optional[str] = None
+    avoid: Optional[str] = None        # a quality it must not have
+    thing: Optional[str] = None        # only this kind of thing will do
 
     def __str__(self) -> str:
-        return f"{self.sense} something {' and '.join(filter(None, (self.temperature, *self.qualities)))}"
+        qualities = " and ".join(filter(None, (self.temperature, *self.qualities)))
+        return f"{self.sense} {self.thing or 'something'} {qualities}" + (f" but not {self.avoid}" if self.avoid else "")
 
 
 @dataclass
@@ -52,7 +61,12 @@ class Event:
 
 
 def has_qualities(concept: str, goal: Goal) -> bool:
-    return set(goal.qualities) <= set(CONCEPT_SPECS[concept].attributes)
+    """Apart from the temperature, which can change."""
+    qualities = CONCEPT_SPECS[concept].attributes
+    return (
+        set(goal.qualities) <= set(qualities) and goal.thing in (None, concept)
+        and (goal.avoid in (None, *WARMTH_WORDS) or goal.avoid not in qualities)
+    )
 
 
 def is_harmful(concept: str) -> bool:
@@ -78,23 +92,42 @@ class HomeWorld:
     IN_CUPBOARD = 0.35       # share of things put away in a cupboard
     LEFT_OUT = 0.3           # share of things whose temperature is not the usual one
 
-    def __init__(self, seed: int, things_per_day: int = 8, senses: Optional[EmbodiedWorld] = None):
+    def __init__(self, seed: int, things_per_day: int = 8, senses: Optional[EmbodiedWorld] = None, *,
+                 rows: int = 2, columns: int = 3, cupboards: int = 2, locked: int = 0):
         self.rng = np.random.default_rng(seed + 120_000)
         self.senses = senses if senses is not None else EmbodiedWorld(seed)
         self.things_per_day = things_per_day
+        self.rows, self.columns, self.n_places = rows, columns, rows * columns
+        self.n_cupboards, self.n_locked = cupboards, locked
         self.doors = self._build_doors()
-        rooms = self.rng.permutation(N_PLACES)
-        self.stove, self.freezer = int(rooms[0]), int(rooms[1])
-        self.cupboards = tuple(int(r) for r in rooms[2:4])
+        self._place_furniture()
         self.new_day()
 
+    @classmethod
+    def large(cls, seed: int) -> "HomeWorld":
+        return cls(seed, 12, rows=3, columns=4, cupboards=4, locked=2)
+
+    def _place_furniture(self) -> None:
+        rooms = self.rng.permutation(self.n_places)
+        self.stove, self.freezer = int(rooms[0]), int(rooms[1])
+        self.cupboards = tuple(int(r) for r in rooms[2:2 + self.n_cupboards])
+        self.locked_cupboards = frozenset(self.cupboards[:self.n_locked])
+
+    def rearranged(self, seed: int) -> "HomeWorld":
+        """The same rooms and doors, with all furniture somewhere else."""
+        twin = self.copy(seed)
+        while {twin.stove, twin.freezer, *twin.cupboards} & {self.stove, self.freezer}:
+            twin._place_furniture()
+        twin.new_day()
+        return twin
+
     def _build_doors(self) -> Dict[Tuple[int, str], int]:
-        """All rooms can be reached; one of the seven possible doorways at random is walled up."""
+        """All rooms can be reached; one doorway at random is walled up."""
         def neighbours() -> List[Tuple[int, str, int]]:
             return [
-                (r * 3 + c, d, (r + dr) * 3 + c + dc)
-                for r in range(2) for c in range(3) for d, (dr, dc) in _STEP.items()
-                if 0 <= r + dr < 2 and 0 <= c + dc < 3
+                (r * self.columns + c, d, (r + dr) * self.columns + c + dc)
+                for r in range(self.rows) for c in range(self.columns) for d, (dr, dc) in _STEP.items()
+                if 0 <= r + dr < self.rows and 0 <= c + dc < self.columns
             ]
         all_doors = neighbours()
         a, _, b = all_doors[self.rng.integers(len(all_doors))]
@@ -115,6 +148,8 @@ class HomeWorld:
         if goal is not None:
             fitting = [c for c in LOOSE_THINGS if has_qualities(c, goal) and not is_harmful(c)]
             things.append(fitting[rng.integers(len(fitting))])
+        if self.n_locked and COIN not in things:
+            things.append(COIN)
         others = [c for c in LOOSE_THINGS if c not in things]
         things += list(rng.choice(others, self.things_per_day - len(things), replace=False))
         self.things = [str(t) for t in rng.permutation(things)]
@@ -122,14 +157,14 @@ class HomeWorld:
         self.inside: List[bool] = []
         self.temperature: List[float] = []
         for name in self.things:
-            put_away = rng.random() < self.IN_CUPBOARD
-            self.where.append(int(rng.choice(self.cupboards)) if put_away else int(rng.integers(N_PLACES)))
+            put_away = rng.random() < self.IN_CUPBOARD and not (self.n_locked and name == COIN)
+            self.where.append(int(rng.choice(self.cupboards)) if put_away else int(rng.integers(self.n_places)))
             self.inside.append(bool(put_away))
             usual = CONCEPT_SPECS[name].touch[0]
             self.temperature.append(float(rng.uniform(0, 1)) if rng.random() < self.LEFT_OUT else usual)
         self.shut = set(self.cupboards)
         self.held: Optional[int] = None
-        self.place = int(rng.integers(N_PLACES))
+        self.place = int(rng.integers(self.n_places))
 
     # -- What can be sensed -------------------------------------------------
 
@@ -143,7 +178,9 @@ class HomeWorld:
     def cupboard_here(self) -> Optional[str]:
         if self.place not in self.cupboards:
             return None
-        return "shut" if self.place in self.shut else "open"
+        if self.place not in self.shut:
+            return "open"
+        return "locked" if self.place in self.locked_cupboards else "shut"
 
     def _sample(self, thing: int) -> SensorySample:
         return self.senses.sample(self.things[thing], rng=self.rng)
@@ -183,7 +220,8 @@ class HomeWorld:
             if held is not None:
                 self.held, self.where[held] = None, self.place
         elif action == "open":
-            self.shut.discard(self.place)
+            if self.place not in self.locked_cupboards or (held is not None and self.things[held] == COIN):
+                self.shut.discard(self.place)
         elif action == "use":
             if held is not None and self.place == self.stove:
                 self.temperature[held] = STOVE_HEAT
@@ -201,6 +239,8 @@ class HomeWorld:
         if goal.sense != "touch" and event.sensed != goal.sense:
             return False
         warmth = self.temperature[held]
+        if goal.avoid == "hot" and warmth >= HOT or goal.avoid == "cold" and warmth <= COLD:
+            return False
         return goal.temperature is None or (warmth >= HOT if goal.temperature == "hot" else warmth <= COLD)
 
     def route(self, start: int, to: int) -> List[str]:
@@ -227,3 +267,30 @@ def split_goals(seed: int) -> Tuple[List[Goal], List[Goal]]:
     order = np.random.default_rng(seed + 130_000).permutation(len(goals))
     half = len(goals) // 2
     return [goals[i] for i in order[:half]], [goals[i] for i in order[half:]]
+
+
+def all_wishes() -> List[Goal]:
+    """`all_goals`, and also goals with a quality to avoid, and goals about one kind of thing."""
+    goals = all_goals()
+    harmless = [c for c in LOOSE_THINGS if not is_harmful(c)]
+    for goal in list(goals):
+        if goal.temperature is None:
+            for avoid in (*QUALITIES[goal.sense], *(WARMTH_WORDS if goal.sense != "listen" else ())):
+                wish = Goal(goal.sense, goal.qualities, None, avoid=avoid)
+                plain = [c for c in harmless if has_qualities(c, goal)]
+                fitting = [c for c in plain if has_qualities(c, wish)]
+                if avoid in WARMTH_WORDS or fitting and len(fitting) < len(plain):    # it must make a difference
+                    goals.append(wish)
+    goals += [
+        Goal(sense, (), warmth, thing=c) for c in harmless for sense in QUALITIES
+        for warmth in ((None,) if sense == "listen" else (None, "hot", "cold"))
+    ]
+    return goals
+
+
+def split_wishes(seed: int) -> Tuple[List[Goal], List[Goal]]:
+    """Half of the wishes to learn from, the other half never met before."""
+    wishes = all_wishes()
+    order = np.random.default_rng(seed + 135_000).permutation(len(wishes))
+    half = len(wishes) // 2
+    return [wishes[i] for i in order[:half]], [wishes[i] for i in order[half:]]

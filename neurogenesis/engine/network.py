@@ -401,8 +401,12 @@ class EventDrivenSpikingNetwork:
         symmetric_stdp: bool = False,
         target_weight_sum: float = 0.0,
         weights_matrix: Optional[np.ndarray] = None,
+        pairs: Optional[Tuple[np.ndarray, np.ndarray]] = None,
     ) -> SynapseGroup:
-        """Connect two populations with individualized axonal conduction delays."""
+        """
+        Connect two populations with individualized axonal conduction delays. `pairs` lists the
+        connected neurons, for projections too sparse for a matrix.
+        """
         assert not self.compiled, "Cannot add projections after compile()"
         assert name not in self.groups, f"Projection {name} already exists"
 
@@ -433,7 +437,11 @@ class EventDrivenSpikingNetwork:
         post_list: List[int] = []
         w_list: List[float] = []
 
-        if one_to_one:
+        if pairs is not None:
+            pre_idx = (np.asarray(pairs[0]) + p_pre.start_idx).astype(np.int32)
+            post_idx = (np.asarray(pairs[1]) + p_post.start_idx).astype(np.int32)
+            weights = self.rng.uniform(w_init_range[0], w_init_range[1], size=len(pre_idx)).astype(np.float32)
+        elif one_to_one:
             assert p_pre.size == p_post.size, f"one_to_one requires equal sizes ({p_pre.size} vs {p_post.size})"
             pre_idx = np.arange(p_pre.start_idx, p_pre.end_idx, dtype=np.int32)
             post_idx = np.arange(p_post.start_idx, p_post.end_idx, dtype=np.int32)

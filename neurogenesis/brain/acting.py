@@ -27,17 +27,18 @@ from typing import Any, Callable, Dict, FrozenSet, List, NamedTuple, Optional, S
 import numpy as np
 
 from neurogenesis.engine.network import EventDrivenSpikingNetwork, SimulationResult
-from neurogenesis.world.home_world import ACTIONS, N_PLACES, Event, Goal, HomeWorld
-from neurogenesis.world.sensory_world import ATTRIBUTE_WORDS
+from neurogenesis.world.home_world import ACTIONS, MAX_PLACES, WARMTH_WORDS, Event, Goal, HomeWorld
+from neurogenesis.world.sensory_world import ATTRIBUTE_WORDS, CORE_CONCEPTS
 
 HAND = "hand"
 WARMTH: Tuple[str, ...] = ("cold", "mild", "hot")
 _GROUPS: Dict[str, Tuple[Any, ...]] = {
-    "place": tuple(range(N_PLACES)),
+    "place": tuple(range(MAX_PLACES)),
     "thing": ("held", "here", "away"),
     "hand": ("free", "full"),
     "warmth": WARMTH,
-    "lid": ("none", "shut", "open"),
+    "lid": ("shut", "open", "locked"),
+    "holding": tuple(CORE_CONCEPTS),
     "harm": (False, True),
     "sensed": ("taste", "listen"),
 }
@@ -52,16 +53,16 @@ class Situation(NamedTuple):
     where: Any                    # a room, HAND, or None when unknown
     hand: str
     warmth: str
-    lid: str                      # of the thing in mind, if that is a cupboard
+    lid: Optional[str]                      # of the thing in mind, if that is a cupboard
     harm: bool
+    holding: Optional[str] = None # what the hand has, which only matters for cupboards
     sensed: Optional[str] = None  # what the last action made the brain sense of it
 
     def facts(self) -> FrozenSet[Fact]:
         thing = "held" if self.where == HAND else "here" if self.where == self.place else "away"
-        return frozenset({
-            ("place", self.place), ("thing", thing), ("hand", self.hand),
-            ("warmth", self.warmth), ("lid", self.lid), ("harm", self.harm),
-        })
+        always = {("place", self.place), ("thing", thing), ("hand", self.hand), ("warmth", self.warmth), ("harm", self.harm)}
+        cupboard = {("lid", self.lid), ("holding", self.holding)}
+        return frozenset(always | {(g, v) for g, v in cupboard if v is not None})
 
     def after(self, effects: Sequence[Fact]) -> "Situation":
         out = self._replace(sensed=None)
@@ -70,7 +71,7 @@ class Situation(NamedTuple):
                 out = out._replace(where=HAND if value == "held" else self.place)
             else:
                 out = out._replace(**{group: value})
-        return out
+        return out if out.hand == "full" else out._replace(holding=None)
 
 
 def _check(result: SimulationResult) -> SimulationResult:
@@ -80,8 +81,11 @@ def _check(result: SimulationResult) -> SimulationResult:
 
 
 class ConsequenceNet:
-    N_SPARE = 160
+    N_SPARE = 320
     ALWAYS = 0.95        # share of the times a change happened that a fact must have held to matter
+    SURPRISE = 0.06      # least step on such an occasion, enough to drop below ALWAYS at once
+    ALIKE = 0.75         # share of its needed facts, by weight, that must hold for a change to be the same again
+    MEMORY = 0.8         # how much of its record a neuron keeps from one occasion to the next
     TRUST = 0.5          # least share of predictions that must have come true
     THRESHOLD = 1.95     # the action gives 1, all needed facts together give 1
     HUNCH = 1.80         # lower threshold, at which a fact may be missing if it says little
@@ -106,9 +110,10 @@ class ConsequenceNet:
         self.usual = np.full(len(FACTS), 0.5, np.float32)       # how often each fact holds anyway
         self.lived = 0
         self.seen = np.zeros(n, np.int32)
-        self.fired = np.zeros(n, np.int32)
-        self.right = np.zeros(n, np.int32)
-        self.neuron_for: Dict[Tuple[str, Fact], int] = {}
+        self.fired = np.zeros(n, np.float32)
+        self.right = np.zeros(n, np.float32)
+        self.neurons_for: Dict[Tuple[str, Fact], List[int]] = {}
+        self.lost_faith: Set[str] = set()    # actions that have just stopped doing what they used to
         self.effect_of: List[int] = []
         self._belief: Dict[int, Tuple[bytes, bool]] = {}
         self.version = 0             # rises when predictions may have changed
@@ -151,25 +156,20 @@ class ConsequenceNet:
     def learn(self, facts: FrozenSet[Fact], action: str, effects: Sequence[Fact]) -> None:
         change = self.net.populations["change"]
         fired = np.flatnonzero(self._run(facts, action).spike_counts[change.slice])
-        self.fired[fired] += 1
         active = np.zeros(len(FACTS), np.float32)
         active[[_FACT_INDEX[f] for f in facts]] = 1.0
         self.lived += 1
         self.usual += (active - self.usual) / (self.lived + 1)
-        for effect in effects:
-            j = self.neuron_for.get((action, effect))
-            if j is None:
-                j = len(self.neuron_for)
-                if j == self.N_SPARE:
-                    raise RuntimeError("no spare neurons left for new kinds of change")
-                self.neuron_for[action, effect] = j
-                self._weights("action->change", (len(ACTIONS), self.N_SPARE))[ACTIONS.index(action), j] = 1.0
-                self.effect_of.append(_FACT_INDEX[effect])
+        came_true = [j for effect in effects for j in self._neurons(action, effect, active)]
+        for j in map(int, fired):
+            self.fired[j] = self.MEMORY * self.fired[j] + 1
+            self.right[j] = self.MEMORY * self.right[j] + (FACTS[self.effect_of[j]] in effects)
+        for j in came_true:
             self.seen[j] += 1
-            self.strength[:, j] += (active - self.strength[:, j]) / self.seen[j]
-            if j in fired:
-                self.right[j] += 1
-        for j in {*map(int, fired), *(self.neuron_for[action, e] for e in effects)}:
+            # It happened although the neuron did not expect it: what was missing cannot be needed
+            rate = 1 / self.seen[j] if j in fired else max(1 / self.seen[j], self.SURPRISE)
+            self.strength[:, j] += np.where(self.strength[:, j] > 0, active - self.strength[:, j], 0) * rate
+        for j in {*map(int, fired), *came_true}:
             # The rarer a needed fact is otherwise, the more it says
             matters = self.strength[:, j] > self.ALWAYS
             needed = matters * (1.2 - self.usual)
@@ -180,23 +180,54 @@ class ConsequenceNet:
             out[self.effect_of[j]] = 1.5 if trusted else 0.0
             belief = matters.tobytes(), bool(trusted)
             if self._belief.get(j) != belief:
+                if j in self._belief and self._belief[j][1] and not trusted:
+                    self.lost_faith.add(action)
                 self._belief[j] = belief
                 self.version += 1
 
-    def explain(self) -> Dict[str, List[str]]:
+    def _neurons(self, action: str, effect: Fact, active: np.ndarray) -> List[int]:
+        """
+        The neurons for this kind of change on an occasion like this. If it came about in quite another
+        way than ever before, two new ones: one for just this occasion, and one for all that it shares
+        with the most similar earlier one. Their record then shows which was right. A thing can be
+        grabbed in any room, but the stove heats in one, and a locked cupboard needs a coin.
+        """
+        own = [j for j in self.neurons_for.setdefault((action, effect), []) if self._trusted(j)]
+        alike = active @ self._weights("fact->change", (len(FACTS), self.N_SPARE))[:, own]
+        same = [j for j, a in zip(own, alike) if a >= self.ALIKE]
+        if same:
+            return same
+        new = [self._recruit(action, effect, active)]
+        if own:
+            shared = active * (self.strength[:, own[int(np.argmax(alike))]] > self.ALWAYS)
+            known = (self.strength[:, self.neurons_for[action, effect]] > self.ALWAYS).T
+            if not any(np.array_equal(k, shared > 0) for k in known):
+                new.append(self._recruit(action, effect, shared))
+        return new
+
+    def _recruit(self, action: str, effect: Fact, facts: np.ndarray) -> int:
+        j = len(self.effect_of)
+        if j == self.N_SPARE:
+            raise RuntimeError("no spare neurons left for new kinds of change")
+        self.neurons_for[action, effect].append(j)
+        self._weights("action->change", (len(ACTIONS), self.N_SPARE))[ACTIONS.index(action), j] = 1.0
+        self.effect_of.append(_FACT_INDEX[effect])
+        self.strength[:, j] = facts
+        self.seen[j] = 1
+        return j
+
+    def explain(self) -> List[Tuple[str, List[str]]]:
         """What has been learned, in words: "action: change" and the facts it needs."""
-        return {
-            f"{action}: {effect[0]} {effect[1]}": [
-                f"{g} {v}" for i, (g, v) in enumerate(FACTS) if self.strength[i, j] > self.ALWAYS
-            ]
-            for (action, effect), j in self.neuron_for.items()
-            if self._trusted(j)
-        }
+        return [
+            (f"{action}: {effect[0]} {effect[1]}",
+             [f"{g} {v}" for i, (g, v) in enumerate(FACTS) if self.strength[i, j] > self.ALWAYS])
+            for (action, effect), own in self.neurons_for.items() for j in own if self._trusted(j)
+        ]
 
 
 class SituationMap:
     HOP = (1.0, 1.01)       # ms per synapse; nearly equal, so that fewer steps arrive first
-    MAX_SITUATIONS = 3000
+    MAX_SITUATIONS = 20000
 
     def __init__(self) -> None:
         self.clear()
@@ -234,16 +265,16 @@ class SituationMap:
     def _build(self) -> None:
         self._net = net = EventDrivenSpikingNetwork(0)
         n, m = len(self.neuron), len(self.links)
-        once = dict(tau_ref=1e4, heterogeneity=0.0)      # each neuron passes the wave on once
-        net.add_population("situation", "HPC", n, **once)
-        net.add_population("step", "HPC", m, **once)
-        into, out = np.zeros((n, m), np.float32), np.zeros((m, n), np.float32)
+        fires_once = dict(tau_ref=1e4, heterogeneity=0.0)      # each neuron passes the wave on once
+        net.add_population("situation", "HPC", n, **fires_once)
+        net.add_population("step", "HPC", m, **fires_once)
         self._steps = list(self.links)
-        for k, (link, after) in enumerate(self.links.items()):
-            into[self.neuron[after], k] = 1.5
-            out[k, self.neuron[link[0]]] = 1.5
-        net.add_projection("situation->step", "situation", "step", w_max=1.5, delay_range=self.HOP, weights_matrix=into)
-        net.add_projection("step->situation", "step", "situation", w_max=1.5, delay_range=self.HOP, weights_matrix=out)
+        steps = np.arange(m)
+        after = np.array([self.neuron[s] for s in self.links.values()])
+        before = np.array([self.neuron[s] for s, _ in self._steps])
+        always = dict(w_init_range=(1.5, 1.5), w_max=1.5, delay_range=self.HOP)
+        net.add_projection("situation->step", "situation", "step", pairs=(after, steps), **always)
+        net.add_projection("step->situation", "step", "situation", pairs=(steps, before), **always)
         net.compile()
 
     def first_step(self, start: Situation, wanted: Callable[[Situation], bool], key: Any = None,
@@ -293,6 +324,7 @@ class Actor:
     """
 
     GOOD_ENOUGH = 0.6      # how strongly every wanted quality must be remembered of a thing
+    ATTENTION = 20         # steps of play before it turns to another game
     ENOUGH_TRIES = 2       # one try may have slipped
     PATIENCE = 3           # times an action may fail in the same situation before giving up on the thing
     HARMFUL = 0.5
@@ -330,6 +362,7 @@ class Actor:
         self.given_up: Set[Any] = set()
         self.doubted: Set[Tuple[Any, ...]] = set()     # what did not work today, against expectation
         self.failures: Counter = Counter()
+        self.fetched: Counter = Counter()              # as a key
         self.look_around()
 
     def _feels(self, temperature: float) -> str:
@@ -370,11 +403,13 @@ class Actor:
         """`mind` is a thing, ("cupboard", room), or None."""
         hand = "free" if self.world.held is None else "full"
         if mind is None:
-            return Situation(self.world.place, None, hand, "mild", "none", False)
+            return Situation(self.world.place, None, hand, "mild", None, False)
         if isinstance(mind, tuple):
-            return Situation(self.world.place, mind[1], hand, "mild", self.lids[mind[1]], False)
+            held = self.world.held
+            return Situation(self.world.place, mind[1], hand, "mild", self.lids[mind[1]], False,
+                             None if held is None else self.things[held].word)
         r = self.things[mind]
-        return Situation(self.world.place, r.where, hand, r.warmth, "none", r.harm)
+        return Situation(self.world.place, r.where, hand, r.warmth, None, r.harm)
 
     # -- Acting and learning ------------------------------------------------
 
@@ -398,6 +433,10 @@ class Actor:
             self.failures[before, action] += 1
         if self.learning:
             self.consequences.learn(before.facts(), action, self._changes(before, unfelt))
+            for a in self.consequences.lost_faith:     # what worked here no longer does: try it everywhere again
+                for key in [k for k in self.tried if k[1] == a]:
+                    del self.tried[key]
+            self.consequences.lost_faith.clear()
             if not self.imagines:
                 self.map.add(before, action, unfelt)
         return event
@@ -415,7 +454,7 @@ class Actor:
     @staticmethod
     def _familiar(s: Situation) -> Tuple[Any, ...]:
         thing = s.warmth if s.where == HAND else s.where == s.place
-        return s.place, thing, s.hand, s.lid
+        return s.place, thing, s.hand, s.lid, s.holding if s.lid == "locked" else None
 
     def _in_reach(self) -> List[Any]:
         out: List[Any] = list(self.world.in_view())
@@ -436,8 +475,54 @@ class Actor:
             if step % day == 0:
                 self.world.new_day()
                 self.wake_up()
+            plan = self._play_with_a_plan(step // self.ATTENTION % 3) if curious and self.imagines else None
+            if plan:
+                self.do(*plan)
+                continue
             mind = self._something_to_mind()
             self.do(self.curious_action(mind) if curious else str(self.rng.choice(ACTIONS)), mind)
+
+    def _play_with_a_plan(self, game: int) -> Optional[Tuple[str, Any]]:
+        """Now a puzzle, now carrying a thing about to try things with it, now nothing in particular."""
+        if game == 0:
+            return self._puzzle()
+        if game == 1:
+            held = self.world.held
+            for thing in [held] if held is not None else self.world.in_view():
+                if not self.things[thing].harm:
+                    action = self._experiment(thing)
+                    if action:
+                        return action, thing
+        return None
+
+    def _opens(self, cupboard: int, holding: str) -> bool:
+        """Would this cupboard open with that in the hand?"""
+        there = Situation(cupboard, cupboard, "full", "mild", self.lids[cupboard], False, holding)
+        return self._expect(there, "open").lid == "open"
+
+    def _puzzle(self) -> Optional[Tuple[str, Any]]:
+        """A cupboard that will not open is a puzzle: try with one thing after another in the hand."""
+        for p, lid in self.lids.items():
+            if lid != "locked" or any(self._opens(p, r.word) for r in self.things.values()):
+                continue
+            here = Situation(p, p, "full", "mild", lid, False)
+            held = self.world.held
+            for thing in ([held] if held is not None else []) + list(self.things):
+                r = self.things[thing]
+                if r.harm or thing in self.given_up or \
+                        self.tried[self._familiar(here._replace(holding=r.word)), "open"] >= self.ENOUGH_TRIES:
+                    continue
+                if thing != held:
+                    way = self._way(thing, lambda s: s.where == HAND, "in hand")
+                    if way:
+                        return way[0], thing
+                elif self.world.place == p:
+                    return "open", ("cupboard", p)
+                else:
+                    way = self._way(None, lambda s: s.place == p, ("at", p))
+                    if way:
+                        return way[0], None
+        return None
 
     def _something_to_mind(self) -> Any:
         """Mostly what is in the hand or in reach, sometimes a thing seen elsewhere, or nothing."""
@@ -451,7 +536,17 @@ class Actor:
 
     # -- Reaching goals -----------------------------------------------------
 
+    def _keep_up(self) -> None:
+        """Forget what was imagined with beliefs that have changed since."""
+        if self._version != self.consequences.version:
+            self._version = self.consequences.version
+            self._predicted.clear()
+            if self.imagines:
+                self.map.clear()
+                self.hunches.clear()
+
     def _expect(self, situation: Situation, action: str, hunch: bool = False) -> Situation:
+        self._keep_up()
         key = situation.facts(), action, hunch
         if key not in self._predicted:
             self._predicted[key] = self.consequences.predict(*key)
@@ -461,11 +556,7 @@ class Actor:
              hunch: bool = False) -> Optional[Tuple[str, float]]:
         start, ways = self.situation(mind), self.hunches if hunch else self.map
         if self.imagines:
-            if self._version != self.consequences.version:
-                self._version = self.consequences.version
-                self._predicted.clear()
-                self.map.clear()
-                self.hunches.clear()
+            self._keep_up()
             ways.imagine_from(start, partial(self._expect, hunch=hunch))
         if not self.doubted:
             return ways.first_step(start, wanted, key)
@@ -494,18 +585,27 @@ class Actor:
     @staticmethod
     def promise(thing: Remembered, goal: Goal) -> float:
         """How strongly the weakest of the wanted qualities is remembered of this kind of thing."""
-        return float(thing.qualities[[ATTRIBUTE_WORDS.index(q) for q in goal.qualities]].min())
+        if goal.thing not in (None, thing.word):
+            return 0.0
+        strengths = [float(thing.qualities[ATTRIBUTE_WORDS.index(q)]) for q in goal.qualities]
+        if goal.avoid is not None and goal.avoid not in WARMTH_WORDS:
+            strengths.append(1.0 - float(thing.qualities[ATTRIBUTE_WORDS.index(goal.avoid)]))
+        return min(strengths, default=1.0)
+
+    @staticmethod
+    def right_warmth(goal: Goal, warmth: str) -> bool:
+        return goal.temperature in (None, warmth) and goal.avoid != warmth
 
     def decide(self, goal: Goal) -> Tuple[str, Any]:
         """The next action and what it is about."""
         def reached(s: Situation) -> bool:
             sensed = s.where == HAND if goal.sense == "touch" else s.sensed == goal.sense
-            return sensed and goal.temperature in (None, s.warmth)
+            return sensed and self.right_warmth(goal, s.warmth)
 
         promise = {t: self.promise(r, goal) for t, r in self.things.items() if t not in self.given_up}
         ranked = sorted(promise, key=promise.get, reverse=True)
         suitable = [t for t in ranked if promise[t] >= self.GOOD_ENOUGH]
-        key = goal.sense, goal.temperature
+        key = goal.sense, goal.temperature, goal.avoid if goal.avoid in WARMTH_WORDS else None
         for thing in suitable:
             way = self._way(thing, reached, key)
             if way:
@@ -534,19 +634,31 @@ class Actor:
     def _search(self, hunch: bool) -> Optional[Tuple[str, Any]]:
         """Go to the nearest room that it has not looked in today, or open the nearest shut cupboard."""
         options = []
-        for p in range(N_PLACES):
+        for p in range(self.world.n_places):
             if p not in self.looked_in:
                 options.append((self._way(None, lambda s, p=p: s.place == p, ("at", p), hunch), None))
         for p, lid in self.lids.items():
             mind = ("cupboard", p)
-            if lid == "shut":
+            if lid in ("shut", "locked"):
                 options.append((self._way(
                     mind, lambda s, p=p: s.where == p and s.lid == "open", ("open", p), hunch), mind))
         options = [o for o in options if o[0]]
         if not options:
-            return None
+            return self._fetch_a_key()
         way, mind = min(options, key=lambda o: o[0][1])
         return way[0], mind
+
+    def _fetch_a_key(self) -> Optional[Tuple[str, Any]]:
+        """If a cupboard would open with something else in the hand, get that first."""
+        for p, lid in self.lids.items():
+            if lid == "locked":
+                for thing, r in self.things.items():
+                    if r.where != HAND and not r.harm and self.fetched[thing] < self.PATIENCE and self._opens(p, r.word):
+                        way = self._way(thing, lambda s: s.where == HAND, "in hand")
+                        if way:
+                            self.fetched[thing] += way[0] == "grab"
+                            return way[0], thing
+        return None
 
     def pursue(self, goal: Goal, budget: int = 40) -> Optional[int]:
         """Act until the goal is reached; returns the number of steps, or None if the budget ran out."""
@@ -558,7 +670,7 @@ class Actor:
                 return step
             now = self.situation(mind)
             disappointed = event.sensed == goal.sense or (
-                goal.sense == "touch" and now.where == HAND and goal.temperature in (None, now.warmth))
+                goal.sense == "touch" and now.where == HAND and self.right_warmth(goal, now.warmth))
             if self.failures[before, action] >= self.PATIENCE:
                 self.failures[before, action] = 0
                 if action == "grab":

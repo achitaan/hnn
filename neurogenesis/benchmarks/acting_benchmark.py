@@ -34,7 +34,7 @@ import numpy as np
 from neurogenesis.brain.acting import Actor
 from neurogenesis.transformer.fair_benchmark import DEV_SEEDS, FINAL_SEEDS
 from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
-from neurogenesis.world.home_world import ACTIONS, N_PLACES, Goal, HomeWorld, split_goals
+from neurogenesis.world.home_world import ACTIONS, COIN, Goal, HomeWorld, split_goals
 from neurogenesis.world.room_world import RoomWorld
 
 BUDGET = 40
@@ -58,9 +58,9 @@ def get_brain(seed: int, folder: Optional[Path]) -> SpikingCorticalTransformer:
     return model
 
 
-def random_actions(rng: np.random.Generator) -> Policy:
+def random_actions(rng: np.random.Generator, budget: int = BUDGET) -> Policy:
     def run(world: HomeWorld, goal: Goal) -> Optional[int]:
-        for step in range(1, BUDGET + 1):
+        for step in range(1, budget + 1):
             view = world.in_view()
             thing = view[rng.integers(len(view))] if view else None
             if world.act(str(rng.choice(ACTIONS)), thing).satisfied:
@@ -69,54 +69,87 @@ def random_actions(rng: np.random.Generator) -> Policy:
     return run
 
 
-def written_plan(model: SpikingCorticalTransformer) -> Policy:
+def written_plan(model: SpikingCorticalTransformer, layout: Optional[HomeWorld] = None, budget: int = BUDGET) -> Policy:
     """
     Walk round the rooms and open every cupboard until something suitable turns up, fetch it, take
     it to the stove or freezer if its temperature is wrong, and try it. If that disappoints, go on.
+    A locked cupboard waits until everything else has been searched; then the coin is fetched.
+    `layout` is the home as the author of the plan knew it, if that differs from how it is.
     """
     def run(world: HomeWorld, goal: Goal) -> Optional[int]:
         eyes = Actor(model, world)      # only to see, recall and feel; it never decides here
+        known_home = layout or world
         unfit: set = set()
+        useless = 0
+
+        def unlock() -> Optional[Tuple[str, Any]]:
+            locked = [p for p, lid in eyes.lids.items() if lid == "locked"]
+            coin = next((t for t, r in eyes.things.items() if r.word == COIN and not (t in unfit and t != world.held)), None)
+            if not locked or coin is None:
+                return None
+            if world.held == coin:
+                way = min((world.route(world.place, p) for p in locked), key=len)
+                return (way or ["open"])[0], coin
+            if world.held is not None:
+                return "drop", world.held
+            return (world.route(world.place, eyes.things[coin].where) or ["grab"])[0], coin
 
         def next_action() -> Tuple[str, Any]:
             held = world.held
-            if held is not None and held in unfit:
-                return "drop", held
-            if held is not None:
-                if goal.temperature not in (None, eyes.things[held].warmth):
-                    room = world.stove if goal.temperature == "hot" else world.freezer
+            known = {t: eyes.promise(r, goal) for t, r in eyes.things.items() if t not in unfit and not r.harm}
+            best = max(known, key=known.get, default=None)
+            good = best is not None and known[best] >= Actor.GOOD_ENOUGH
+            if held is not None and held not in unfit and known.get(held, 0) >= Actor.GOOD_ENOUGH:
+                if not Actor.right_warmth(goal, eyes.things[held].warmth):
+                    hot = goal.temperature == "hot" or goal.avoid == "cold"
+                    room = known_home.stove if hot else known_home.freezer
                     return (world.route(world.place, room) or ["use"])[0], held
                 if goal.sense == "touch":
                     unfit.add(held)     # it is in the hand and still not what was asked for
                     return "drop", held
                 return goal.sense, held
-            if world.cupboard_here() == "shut":
-                return "open", None
-            known = {t: eyes.promise(r, goal) for t, r in eyes.things.items() if t not in unfit and not r.harm}
-            best = max(known, key=known.get, default=None)
-            unseen = [p for p in range(N_PLACES) if p not in eyes.looked_in or eyes.lids.get(p) == "shut"]
-            if best is None or (known[best] < Actor.GOOD_ENOUGH and unseen):
-                if not unseen:
-                    return "drop", None
-                return min((world.route(world.place, p) for p in unseen), key=len)[0], None
+            if not good:
+                if world.cupboard_here() == "shut":
+                    return "open", None
+                unseen = [p for p in range(world.n_places) if p not in eyes.looked_in or eyes.lids.get(p) == "shut"]
+                if unseen:
+                    return min((world.route(world.place, p) for p in unseen), key=len)[0], None
+                action = unlock()
+                if action:
+                    return action
+            if held is not None and held != best:
+                return "drop", held
+            if best is None:
+                return "drop", None
+            if held == best:            # nothing better anywhere: try it all the same
+                if goal.sense == "touch":
+                    unfit.add(held)
+                    return "drop", held
+                return goal.sense, held
             return (world.route(world.place, eyes.things[best].where) or ["grab"])[0], best
 
-        for step in range(1, BUDGET + 1):
+        for step in range(1, budget + 1):
             action, thing = next_action()
             event = world.act(action, thing)
+            before = eyes.things[thing].warmth if action == "use" else None
             eyes.look_around()
             if event.satisfied:
                 return step
             if event.sensed or event.hurt:
                 unfit.add(thing)
+            if action == "use":
+                useless = useless + 1 if eyes.things[thing].warmth == before else 0
+                if useless == 3:
+                    unfit.add(thing)
+                    useless = 0
         return None
     return run
 
 
-def brain_policy(actor: Actor) -> Policy:
+def brain_policy(actor: Actor, budget: int = BUDGET) -> Policy:
     def run(world: HomeWorld, goal: Goal) -> Optional[int]:
         actor.move_to(world)
-        return actor.pursue(goal, BUDGET)
+        return actor.pursue(goal, budget)
     return run
 
 

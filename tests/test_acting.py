@@ -14,7 +14,7 @@ CHECKPOINT = Path(__file__).resolve().parents[1] / "checkpoints" / "gpt_latest.n
 
 def facts(place, thing, warmth="mild"):
     where = {"held": HAND, "here": place, "away": None}[thing]
-    return Situation(place, where, "full" if thing == "held" else "free", warmth, "none", False).facts()
+    return Situation(place, where, "full" if thing == "held" else "free", warmth, None, False).facts()
 
 
 def teach(net, trials, rng):
@@ -63,7 +63,7 @@ def test_a_hunch_ignores_only_what_says_little():
 
 def test_the_wave_finds_the_shortest_way():
     def at(p):
-        return Situation(p, None, "free", "mild", "none", False)
+        return Situation(p, None, "free", "mild", None, False)
     ways = SituationMap()
     for a, action, b in ((0, "east", 1), (1, "east", 2), (2, "east", 3), (0, "south", 4), (4, "east", 3)):
         ways.add(at(a), action, at(b))
