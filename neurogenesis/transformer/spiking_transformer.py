@@ -1549,14 +1549,15 @@ class SpikingCorticalTransformer:
         return best_word
 
     def _perceive_with_memory(
-        self, felt: Dict[str, np.ndarray], word: str
+        self, felt: Dict[str, np.ndarray], word: str, measured: Optional[Dict[str, Sequence[int]]] = None
     ) -> Tuple[BrainPerception, bool, Tuple[int, ...]]:
         """
         Predictive perception of an unnamed object. Memory of the recognised object
         cleans up noise and fills in missing senses, except where a sensation differs
         from memory by far more than the others do (a hot apple): there the sensation wins.
         Returns the percept, whether anything felt surprising, and the qualities that are
-        far stronger than remembered, most telling first.
+        far stronger than remembered, most telling first. Qualities that a tool `measured`
+        are not doubted because the senses are noisy.
         """
         memory, usual = self._remember(word)
         errors = {
@@ -1568,10 +1569,14 @@ class SpikingCorticalTransformer:
             return memory, False, ()
         typical = float(np.median(np.concatenate(list(errors.values()))))
         surprise = max(_SURPRISE_MIN, _SURPRISE_RATIO * typical)
-        surprised = any(bool((err > surprise).any()) for err in errors.values())
+        limit = {sense: np.full(err.shape, surprise) for sense, err in errors.items()}
+        for sense, which in (measured or {}).items():
+            if sense in limit:
+                limit[sense][list(which)] = _SURPRISE_MIN
+        surprised = any(bool((err > limit[sense]).any()) for sense, err in errors.items())
         updates = {
             f"imagined_{sense}": np.where(
-                err > surprise, felt[sense], getattr(memory, f"imagined_{sense}")
+                err > limit[sense], felt[sense], getattr(memory, f"imagined_{sense}")
             ).astype(np.float32)
             for sense, err in errors.items()
         }
@@ -1579,9 +1584,17 @@ class SpikingCorticalTransformer:
         if not surprised:
             return percept, False, ()
         rise = self._profile(percept) - usual
+        least = np.full(rise.shape, max(_TELLING_MIN, _TELLING_RATIO * typical))
+        if measured:
+            known = {}
+            for sense in measured.keys() & errors.keys():
+                known[f"imagined_{sense}"] = getattr(memory, f"imagined_{sense}").copy()
+                which = list(measured[sense])
+                known[f"imagined_{sense}"][which] = updates[f"imagined_{sense}"][which]
+            least[self._profile(replace(memory, **known)) - usual >= _TELLING_MIN] = _TELLING_MIN
         # What is felt comes before what is concluded from it
         telling = sorted(
-            (int(i) for i in np.flatnonzero(rise >= max(_TELLING_MIN, _TELLING_RATIO * typical))),
+            (int(i) for i in np.flatnonzero(rise >= least)),
             key=lambda i: (i in _JUDGEMENTS, -rise[i]),
         )
         return percept, True, tuple(telling)
@@ -1648,7 +1661,8 @@ class SpikingCorticalTransformer:
                     else:
                         recognised = self._recognise(felt, trace)
                     felt = {k: np.mean([v, again[k]], axis=0) if k in again else v for k, v in felt.items()}
-                    percept, felt_now, surprises = self._perceive_with_memory(felt, recognised)
+                    percept, felt_now, surprises = self._perceive_with_memory(
+                        felt, recognised, stim.get("measured"))
                     noun_slot = noun_map[recognised]
                     trace = replace(percept, sim=trace.sim)
                 prof = self._profile(trace, ea_list)
