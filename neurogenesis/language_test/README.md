@@ -92,6 +92,8 @@ PR 14's brain with further lessons on "not", counting, sides and order
 understanding 81.5, speaking 98.7. Questions with "not" in them reach only 48%.
 With more ways of asking (`results/language_test_final_more_wordings.json`, a second run, after choosing what to work on
 from the scores of the first): overall 77.8, vocabulary 73.7, grammar (50), understanding 91.0, speaking 96.4.
+With leaving, mentioning and describing told apart (`results/language_test_final_leaving.json`, a third run): overall 78.2,
+vocabulary 73.7, grammar (50), understanding 90.3, speaking 98.7. This version knows the words of `data/child_words.txt` by sight.
 
 Practice items, 4 tuning seeds for the brains (`results/language_test_practice_*.json`):
 

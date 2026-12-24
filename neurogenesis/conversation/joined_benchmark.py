@@ -13,7 +13,7 @@ Seeds follow `fair_benchmark`: tune on DEV_SEEDS. `--final` uses FINAL_SEEDS and
 the last three tests, and leaves the language test out. Every one of those sets had been used
 for reporting by the skill's own benchmark before, so they are held out from lessons, not unseen by people.
 
-    python3 -m neurogenesis.conversation.joined_benchmark            # raises brains first (half an hour each), then about 25 min on 4 cores
+    python3 -m neurogenesis.conversation.joined_benchmark            # raises brains first (half an hour each), then about 40 min on 4 cores
     python3 -m neurogenesis.conversation.joined_benchmark --final --skills none --out results/joined_language_final.json
 """
 
@@ -69,10 +69,10 @@ def measure(talk: Conversation, seed: int, final: bool, n: int) -> Dict[str, Dic
     if not final:
         test = take_language_test(Joined(copy.deepcopy(talk)), dev_items())
         out["language test"] = {"overall": test["overall"], **test["sections"], **test["parts"]}
-    for wordings in ("final",) if final else ("dev", "second"):
+    for wordings in ("final", "final_2") if final else ("dev", "second", "third", "talk"):
         out[f"conversations, {wordings}"] = hold_conversations(talker(talk), seed, wordings, n)
     forms = forms_benchmark
-    out["word forms"] = forms.ask(talk, seed, forms.FINAL if final else {k: forms.DEV[k] + forms.SECOND[k] for k in forms.DEV}, n)
+    out["word forms"] = forms.ask(talk, seed, forms.FINAL if final else {k: forms.DEV[k] + forms.SECOND[k] + forms.THIRD[k] for k in forms.DEV}, n)
     out["events"] = _events(copy.deepcopy(talk), seed, "final" if final else "dev")
     return out
 
