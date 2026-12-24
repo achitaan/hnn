@@ -11,7 +11,8 @@ what a `RunningEar` hears, and at the end the best row of words is kept. What fi
 sounds.
 
 Nothing here is told where a word ends, and nothing uses gradients: it is counting, and choosing the best
-row of words. It is computed, not done by spiking neurons.
+row of words. In clear speech spiking neurons choose (`WordRace`). Looking up how familiar a word is, and all
+that `WordHearer` does, are computed.
 """
 
 from __future__ import annotations
@@ -23,6 +24,7 @@ from typing import Dict, List, NamedTuple, Optional, Sequence, Tuple
 import numpy as np
 
 from neurogenesis.listening.running_ear import CENTRE, STEP, RunningEar
+from neurogenesis.listening.word_race import Contest, WordRace
 
 VOWELS = frozenset("AA AE AH AO AW AY EH ER EY IH IY OW OY UH UW".split())
 Word = Tuple[str, ...]
@@ -42,9 +44,13 @@ class WordMemory:
     LIKE_WORDS = 50.0        # the same for sounds after a sound inside words
     CLOSING = 0.25           # chance, before anything is heard, that a word ends after a sound
 
-    def __init__(self, vowels: Optional[frozenset] = VOWELS):
-        """`vowels`: sounds of which every word needs one. None when it is not known which sounds are vowels."""
+    TOGETHER = 20            # utterances that compete before anything is learned from them, with spikes
+
+    def __init__(self, vowels: Optional[frozenset] = VOWELS, spikes: bool = True):
+        """`vowels`: sounds of which every word needs one. None when it is not known which sounds are vowels.
+        `spikes`: spiking neurons (`WordRace`) find the most familiar row of words. Computing it gives the same rows."""
         self.vowels = vowels
+        self.race = WordRace(LONGEST) if spikes else None
         self.words: Counter = Counter()
         self.after: Counter = Counter()        # (word, next word)
         self.before_any: Counter = Counter()   # word, whatever comes next
@@ -112,6 +118,42 @@ class WordMemory:
             j, last = i, before
         return row[::-1]
 
+    def _contest(self, utterance: Sequence[str]) -> Contest:
+        """Everything that may be a word in these sounds, and how unlikely each is after each."""
+        u, n = tuple(utterance), len(utterance)
+        new = self.NEW[0] + self.NEW[1] * self.kinds
+        opens, closes = [self._next_sound(EDGE, x) for x in u], [self._next_sound(x, EDGE) for x in u]
+        goes_on = [1.0] + [self._next_sound(a, b) for a, b in zip(u, u[1:])]
+        starting: List[list] = [[] for _ in range(n)]
+        ending: List[list] = [[] for _ in range(n + 1)]
+        ending[0].append((-1, START, self.before_any.get(START, 0) + self.NEIGHBOURS))
+        for i in range(n):
+            like, vowel = opens[i], self.vowels is None
+            for j in range(i + 1, min(n, i + LONGEST) + 1):
+                if j > i + 1:
+                    like *= goes_on[j - 1]
+                vowel = vowel or u[j - 1] in self.vowels
+                if vowel or (i == 0 and j == n):
+                    w = u[i:j]
+                    starting[i].append((j, w, (self.words.get(w, 0) + new * like * closes[j - 1]) / (self.total + new) * self.NEIGHBOURS))
+                    ending[j].append((i, w, self.before_any.get(w, 0) + self.NEIGHBOURS))
+        rows, after = [], self.after
+        for i in range(n):
+            for h, before, heard in ending[i]:
+                # a word that was never heard here before is as likely as it is anywhere
+                rows += [(h, i, j, heard / (after.get((before, w), 0) + alone)) for j, w, alone in starting[i]]
+        rows += [(h, n, n + 1, 1.0 / self._stops(w)) for h, w, _ in ending[n]]
+        h, i, j, against = zip(*rows)
+        return Contest(n, np.array(h), np.array(i), np.array(j), np.maximum(np.log(against), 0.0))
+
+    def cut_all(self, utterances: Sequence[Sequence[str]]) -> List[List[Word]]:
+        """Like `cut`, for several utterances."""
+        if self.race is None:
+            return [self.cut(u) for u in utterances]
+        short = [u for u in utterances if len(u) > 1]
+        ends = iter(self.race.run([self._contest(u) for u in short]))
+        return [[tuple(u)] if len(u) < 2 else [tuple(u[a:b]) for e in [next(ends)] for a, b in zip([0] + e, e)] for u in utterances]
+
     def _stops(self, w: Word) -> float:
         return (self.after.get((w, END), 0) + 0.2 * self.NEIGHBOURS) / (self.before_any.get(w, 0) + self.NEIGHBOURS)
 
@@ -127,17 +169,19 @@ class WordMemory:
             first = [words_between(u, b) for u, b in zip(utterances, breaks)]
             for row in first:
                 self._count(row, 1)
-        out = []
-        for i, u in enumerate(utterances):
-            if first is not None:
-                self._count(first[i], -1)
-            out.append(self.cut(u))
-            self._count(out[-1], 1)
+        out: List[List[Word]] = []
+        step = 1 if self.race is None else self.TOGETHER
+        for i in range(0, len(utterances), step):
+            for row in first[i:i + step] if first is not None else ():
+                self._count(row, -1)
+            out += self.cut_all(utterances[i:i + step])
+            for row in out[i:]:
+                self._count(row, 1)
         return out
 
     def breaks(self, utterances: Sequence[Sequence[str]]) -> List[List[bool]]:
         """Whether a word ends after each sound but the last."""
-        return [[k == len(w) - 1 for w in self.cut(u) for k in range(len(w))][:-1] for u in utterances]
+        return [[k == len(w) - 1 for w in row for k in range(len(w))][:-1] for row in self.cut_all(utterances)]
 
 
 class Place(NamedTuple):

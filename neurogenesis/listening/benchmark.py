@@ -32,7 +32,7 @@ WITHOUT = {   # the brain with one part taken away, each with the head starts th
     "without expectation": (dict(expectation=False), {"syllables to babies": 2.2, "sounds to babies": 2.3, "sounds read aloud": 3.5}),
     "without own breaks": (dict(own_breaks=False), {"syllables to babies": 12.0, "sounds to babies": 6.5, "sounds read aloud": 8.0}),
 }
-COMPETE = {"then its words compete": VOWELS, "then its words compete, any sound may be a word": None}   # single sounds only
+COMPETE = {"then its words compete": VOWELS, "then its words compete, any sound may be a word": None}
 Breaks = List[List[bool]]
 
 
@@ -190,7 +190,9 @@ def _one(job) -> Tuple[str, str, int, Dict[str, float]]:
         brain.listen(heard)
         memory = WordMemory(COMPETE[what])
         memory.listen(heard, brain.breaks(heard))
-        return setting, what, seed, {what: score(test, memory.breaks([h.sounds for h in test]))}
+        result = score(test, memory.breaks([h.sounds for h in test]))
+        result["spikes_per_utterance"] = memory.race.spikes / memory.race.runs
+        return setting, what, seed, {what: result}
     if head_start is None:
         brain = settle([h.sounds for h in learn], seed=seed)
     else:
@@ -212,7 +214,7 @@ def run(seeds: Sequence[int], final: bool, settings: Sequence[str], processes: i
             jobs.append((setting, "brain", seed, final, h, {}, 0.0))
             jobs += [(setting, "brain " + k, seed, final, starts[setting], parts, 0.0) for k, (parts, starts) in WITHOUT.items()]
             jobs.append((setting, "brain, settled by itself", seed, final, None, {}, 0.0))
-            if not setting.startswith("syllables"):
+            if not setting.startswith("syllables"):   # with syllables it is worse: 86.0 against 91.0 on tuning seeds
                 jobs += [(setting, what, seed, final, h, {}, 0.0) for what in COMPETE]
             if setting == "sounds read aloud":
                 jobs += [(setting, f"brain, {s:.0%} of sounds misheard", seed, final, h, {}, s) for s in MISHEARD]
