@@ -25,7 +25,8 @@ import numpy as np
 from neurogenesis.conversation.events import EVENT, OTHER, EventListener, Told, learn_events
 from neurogenesis.conversation.lessons import (
     ACT, ADD, ALL, CONFIRM, COUNT, DEFINE, DEFINED, DESCRIBE, EITHER, IDENTIFY, KINDS, LESSONS, LITTLE, MEANS, PARTS, PHRASE, PICKS,
-    PUT, REALLY, REMOVE, SAID, SAME, SENSE_VERBS, SIDE, TELL, THING, TURNS, WHERE, Lesson, build_lessons,
+    PUT, REALLY, REMOVE, SAID, SAME, SENSE_VERBS, SIDE, TELL, THING, TURNS, WHERE, Lesson, build_lessons, lessons_on_many,
+    mix,
 )
 from neurogenesis.conversation.sorting import Sorter
 from neurogenesis.language.childes import split_word
@@ -100,6 +101,7 @@ class Listener:
     LR = (0.10, 0.01)      # from the first lesson to the last
     UNKNOWN = 0.2          # how often a content word is treated as unknown, to practise on what is around it
     MISSED = 0.1           # the same for little words
+    MISSED_NAMING = 0.25   # and for those in phrases for things ("our apple", "the salty object")
     EXPLAINED = 0.8        # and for words being explained, which usually are unknown
     DAY_LR = 0.05          # for lessons spread over days, when nobody knows how many are still to come
     ROOM = 300             # sentences it can keep in mind for the nights
@@ -211,7 +213,7 @@ class Listener:
         """
         found = self._other_forms(lesson.words)
         return replace(lesson, words=tuple(
-            x[0] if x is not None and (x[1] == "going on" or x[1] == "before" and p == ACT) else w for w, p, x in zip(lesson.words, lesson.parts, found)
+            x[0] if x is not None and (x[1] in ("going on", "many") or x[1] == "before" and p == ACT) else w for w, p, x in zip(lesson.words, lesson.parts, found)
         ))
 
     def heard_as(self, word: str) -> str:
@@ -383,7 +385,7 @@ class Listener:
         """Work out one sentence, and learn from what was wrong or uncertain. Returns the mistakes."""
         lesson = self._interrupted(lesson)
         sorts = [self.sort_of(w) for w in lesson.words]
-        chance = {LITTLE: self.MISSED, PHRASE: self.MISSED, DEFINED: self.EXPLAINED}
+        chance = {LITTLE: self.MISSED, PHRASE: self.MISSED_NAMING, DEFINED: self.EXPLAINED}
         new_thing = lesson.kind == TELL and lesson.words.count("and") == 1
         sorts = [
             NEW if not lesson.known and w.isalnum() and self.rng.random() < (self.EXPLAINED if new_thing and p == THING else chance.get(p, self.UNKNOWN)) else s
@@ -625,7 +627,9 @@ class Conversation:
                 elif p == SAID:
                     (lacks if turned else has).append(self.listener.meaning(w))
                     turned = False
-            thing, (quality, turned) = things[0], (has[0], False) if has else (lacks[0], True)
+            # "All of a sudden the ice is hot": it is more likely something it knows that changes than a new word
+            thing = min(things, key=lambda t: t not in self._nouns)
+            quality, turned = (has[0], False) if has else (lacks[0], True)
             before = self.changed.get(thing), self.lacks.get(thing)
             answer = self._note(thing, has, lacks)
             if quality in _ATTR_TO_IDX:
@@ -1126,7 +1130,7 @@ def revisit_relations(model: SpikingCorticalTransformer, seed: int, n: int = 160
 
 
 def learn_to_converse(
-    model: SpikingCorticalTransformer, seed: int = 0, n_lessons: int = 16000, word_kinds: Optional[WordKinds] = None, words: Optional[WordStore] = None,
+    model: SpikingCorticalTransformer, seed: int = 0, n_lessons: int = 24_000, word_kinds: Optional[WordKinds] = None, words: Optional[WordStore] = None,
     own_sentences: bool = False, together: Optional[Togetherness] = None,
     order: Optional[SentenceCircuit] = None, without: Sequence[str] = (),
 ) -> Conversation:
@@ -1139,7 +1143,8 @@ def learn_to_converse(
     listener = Listener(model, seed, word_kinds)
     if "word forms" not in without:
         listener.forms = learn_word_forms(seed, use_cpp=model.backend == "cpp")
-    listener.learn(build_lessons(n_lessons, seed, {k: v for k, v in LESSONS.items() if k != "doing" or listener.forms is not None}))
+    lessons = build_lessons(n_lessons, seed, {k: v for k, v in LESSONS.items() if k != "doing" or listener.forms is not None})
+    listener.learn(mix(lessons, lessons_on_many(n_lessons // 32, seed)) if listener.forms is not None else lessons)
     for name, sentence in REPLIES.items():
         model.learn_reply(sentence, PLAN[name])
     events = None if "events" in without else learn_events(tuple(model.sensory_brain.noun_word_to_slot), seed, use_cpp=model.backend == "cpp")

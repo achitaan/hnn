@@ -1,11 +1,11 @@
 """
 Wordings that no lesson uses, for testing whether the brain understands what is meant.
 
-DEV and SECOND may be used while tuning, but never copied into the lessons. SECOND was the final
-set for the first version of the conversation code. FINAL was written after that version and before
-the lessons were widened. It is only for reporting a finished change: never tune on it. NIGHTS was
-written before anything about sleep (`nights`) was tried, for reporting that; the same holds for it.
-TALK is for tuning, like DEV and SECOND, but as hard as FINAL and NIGHTS.
+DEV, SECOND and THIRD may be used while tuning, but never copied into the lessons. SECOND was the
+final set for the first version of the conversation code, THIRD the one for the wider lessons and the
+first two versions with word forms. FINAL was written after those. It is only for reporting a finished
+change: never tune on it. NIGHTS was written before anything about sleep (`nights`) was tried, for
+reporting that; the same holds for it. TALK is for tuning, like DEV and SECOND, but as hard as THIRD and NIGHTS.
 
   {r}  what is talked about ("the hot one", "it", "the bell")      {n}  an object's name
   {s}  taste, feel, look or sound     {v}  bite, touch, look at, listen to     {q}  a quality
@@ -124,7 +124,7 @@ SECOND_REFERENCES: Wordings = {
     "other": ("the other thing", "the other of the two"),
 }
 
-FINAL: Wordings = {
+THIRD: Wordings = {
     "scene": (
         "my basket holds a {a}", "grandma left us a {a}", "can you see it , a {a}", "beside the window stands a {a}",
         "all i own is a {a}", "picture this , a {a}",
@@ -182,7 +182,7 @@ FINAL: Wordings = {
         "a {w} is always {q} , and it is {q2} .", "there exists a {w} which is {q} and {q2} .",
     ),
 }
-FINAL_REFERENCES: Wordings = {
+THIRD_REFERENCES: Wordings = {
     "quality": ("the {q} object", "the one i find {q}", "our {q} friend", "the one that feels {q}"),
     "name": ("our {n}", "the {n} there", "that old {n}", "her {n}"),
     "place": ("the {p} object", "the {p} one of all"),
@@ -420,4 +420,68 @@ EVERYDAY_REFERENCES: Wordings = {
     "beside": ("the one right by the {n}", "the thing next to the {n}"),
     "it": ("it",),
     "other": ("the other thing", "the other one over there"),
+}
+
+FINAL: Wordings = {
+    "scene": (
+        "behind the door i spy a {a}", "uncle tom packed a {a}", "someone has drawn a {a}", "what do we have , a {a}",
+        "under my bed there is a {a}", "good morning , today we have a {a}",
+    ),
+    "describe": (
+        "suppose we {v} {r} , what then ?", "do tell me how {r} {s}s .", "nothing is better than to {v} {r} .",
+        "could anyone say how {r} {s}s ?", "it is fun to {v} {r} .", "let the baby {v} {r} .", "may i {v} {r} please ?",
+        "is it nice to {v} {r} ?", "write down how {r} {s}s .", "in your own words , how does {r} {s} ?",
+        "you had better {v} {r} .", "how did you find it to {v} {r} ?", "close your eyes and {v} {r} .", "how exactly does {r} {s} ?",
+    ),
+    "safe": (
+        "can i trust that {r} is safe ?", "is {r} safe at home ?", "they told me {r} is safe , is that right ?",
+        "before we play , is {r} safe ?", "surely {r} is safe ?",
+    ),
+    "confirm": (
+        "excuse me , is {r} {q} ?", "in your view , is {r} {q} ?", "some claim {r} is {q} , is that true ?", "is {r} by any chance {q} ?",
+        "could you check if {r} is {q} ?", "are you saying {r} is {q} ?", "i cannot tell , is {r} {q} ?", "would you agree that {r} is {q} ?",
+        "is {r} even a bit {q} ?", "since when is {r} {q} ?", "is it a fact that {r} is {q} ?", "let me know whether {r} is {q} .",
+    ),
+    "identify": (
+        "what among these is {q} ?", "i cannot find the {q} one , which is it ?", "say the name of the {q} one .",
+        "which one would you call {q} ?", "help me find the {q} one .", "somewhere here is something {q} , what is it ?",
+        "only one is {q} , which ?", "if i want something {q} , what do i take ?", "pass me the {q} one .",
+        "what is the thing called that is {q} ?", "tell me the {q} one .", "do any of these seem {q} ?",
+    ),
+    "same": (
+        "next question , {r} ?", "ah , and {r} ?", "what would you say about {r} ?", "again , but for {r} .", "how does it stand with {r} ?",
+        "same thing , {r} ?", "not this , i meant {r} .", "let us look into {r} .", "does that go for {r} too ?", "i am curious about {r} too .",
+    ),
+    "add": (
+        "guess what , a {n} !", "daddy brought home a {n} .", "a {n} drops onto the table .", "please welcome a {n} .",
+        "i will place a {n} here .", "a {n} is new here .", "my aunt gave me a {n} .", "there is one more thing , a {n} .",
+        "out of the bag comes a {n} .",
+    ),
+    "remove": (
+        "i lent the {n} to a friend .", "the {n} is lost .", "a dog grabbed the {n} and ran .", "we finished the {n} .",
+        "there goes the {n} , bye .", "i returned the {n} .", "the {n} is no longer here .", "she carried the {n} away .",
+        "nobody can find the {n} any more .", "the {n} slipped away .",
+    ),
+    "tell": (
+        "in the sun the {n} got {q} .", "please note that the {n} is {q} .", "to my surprise the {n} is {q} .",
+        "the {n} changed , it is {q} now .", "take care , the {n} is really {q} .", "my father made the {n} {q} .",
+        "as of today the {n} is {q} .", "the {n} is suddenly {q} .", "the {n} went {q} .",
+    ),
+    "define": (
+        "to say {w} is to say {m} .", "{w} is used for things that are {m} .", "at my school {w} means {m} .",
+        "you call something {w} if it is {m} .", "here is a new word , {w} , it means {m} .", "what is {m} is {w} .",
+        "{w} , that is to say {m} .", "listen , {w} is the word for {m} .",
+    ),
+    "new_thing": (
+        "a {w} must be {q} and {q2} .", "take my {w} , it is {q} and {q2} .", "a real {w} is {q} and {q2} .",
+        "a {w} is {q} , and {q2} as well .", "somewhere there is a {w} , it is {q} and {q2} .",
+    ),
+}
+FINAL_REFERENCES: Wordings = {
+    "quality": ("the {q} item", "the one i call {q}", "that lovely {q} one", "the one that seems {q}"),
+    "name": ("the big {n}", "the {n} right here", "this old {n}", "my dear {n}"),
+    "place": ("the {p} item", "the {p} one you see"),
+    "beside": ("the item beside the {n}", "the one just beside the {n}", "the neighbour next to the {n}"),
+    "it": ("it",),
+    "other": ("the other item", "the other one over there", "the remaining other one"),
 }

@@ -10,6 +10,7 @@ from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransfor
 from neurogenesis.word_forms.benchmark import by_rule, is_exception, split
 from neurogenesis.word_forms.families import Company, find_past
 from neurogenesis.word_forms.lessons import learn_word_forms, load_forms
+from neurogenesis.word_forms.spiking_families import find_past_spiking, hearings
 from neurogenesis.word_forms.word_forms import Change, Example, WordForms, apply, difference
 
 
@@ -96,7 +97,8 @@ def test_word_forms_survive_saving(talk, tmp_path):
     assert loaded.listener.forms.heard == talk.listener.forms.heard
 
 
-def test_it_finds_out_from_use_that_went_belongs_to_go():
+@pytest.mark.parametrize("way", ["computed", "spiking"])
+def test_it_finds_out_from_use_that_went_belongs_to_go(way):
     """In made-up speech where only what stands around the words links them."""
     rng = np.random.default_rng(0)
     past = {"go": "went", "eat": "ate", "see": "saw", "take": "took", "sing": "sang", "fall": "fell", "teach": "taught", "ride": "rode",
@@ -109,7 +111,11 @@ def test_it_finds_out_from_use_that_went_belongs_to_go():
             sentences += [f"i want to {verb} {what} now .".split(), f"yesterday she {past.get(verb, verb + 'ed')} {what} again .".split(),
                           f"he is {verb.removesuffix('e')}ing {what} now .".split()]
         sentences += [f"look at the {verb}s there .".split()] * 12
-    regular, found = find_past(Company(sentences))
+    company = Company(sentences)
+    if way == "spiking":
+        regular, found = find_past_spiking(company, hearings(sentences, company, 200), 1)
+    else:
+        regular, found = find_past(company)
     pairs = {(m.base, m.form) for m in found}
     assert set(regular) == {(w, w + "ed") for w in regular_ones}
     assert ("go", "went") in pairs and pairs <= set(past.items()) and len(pairs) >= 6
@@ -126,3 +132,21 @@ def test_doing_and_having_done_are_not_leaving(talk):
 def test_a_bit_is_not_a_bite(talk):
     talk.say("i see a apple .")
     assert talk.say("the apple is a bit hot .").text == "okay , the apple is hot ."
+
+
+def test_naming_several_of_each(talk):
+    for text in ("in the garden there are apples and bells .", "there are bells and cactuses ."):
+        talk.start_over()
+        talk.say(text)
+        assert len(talk.scene) == 2, text
+
+
+def test_what_changes_is_the_thing_it_knows(talk):
+    talk.say("i see a rock .")
+    assert talk.say("all of a sudden the rock is hot .").text == "okay , the rock is hot ."
+
+
+def test_it_understands_forms_it_would_not_say(forms):
+    usual = frozenset((w, "many") for w in ("cactus", "glass", "apple"))
+    assert [forms.recognise(w, usual) for w in ("cactuses", "glasses", "apples")] == sorted(usual, key=lambda x: ["cactus", "glass", "apple"].index(x[0]))
+    assert forms.recognise("cactusing", usual) is None

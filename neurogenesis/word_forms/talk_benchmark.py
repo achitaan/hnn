@@ -3,7 +3,7 @@ Does a conversation still work when words come in other forms ("are the apples c
 
 The same brains hold the same short conversations with and without having learned word forms. FINAL
 wordings were written before the brain was changed to do better and are only for reporting; tune on
-DEV and SECOND, which was the final set of the first version.
+the others. SECOND and THIRD were the final sets of the first two versions.
 
     python3 -m neurogenesis.word_forms.talk_benchmark            # brains come from conversation.benchmark
     python3 -m neurogenesis.word_forms.talk_benchmark --final --out results/word_forms_talk_final.json
@@ -45,7 +45,7 @@ SECOND: Dict[str, Tuple[str, ...]] = {
     "taste_bite": ("then i licked the {ns} .", "he is tasting the {n} .", "i was licking the {n} .", "we tasted the {ns} ."),
     "most": ("name the {most} one .", "which of them is the {most} ?", "i want the {most} one ."),
 }
-FINAL: Dict[str, Tuple[str, ...]] = {
+THIRD: Dict[str, Tuple[str, ...]] = {
     "scene": ("i found {ns} and {ms} .", "you can see {ns} and {ms} here .", "in the box there are {ns} and {ms} .", "now there are {ms} and {ns} ."),
     "plural": ("do you know if the {ns} are {q} ?", "were the {ns} {q} ?", "i wonder if these {ns} are {q} .", "tell me if the {ns} are {q} .",
                "the {ns} are {q} , are they not ?"),
@@ -54,6 +54,17 @@ FINAL: Dict[str, Tuple[str, ...]] = {
     "taste_bite": ("yesterday i tasted the {n} .", "my friend is licking the {n} .", "the boy tasted the {ns} .", "we were tasting the {n} .",
                    "i was just biting the {ns} ."),
     "most": ("tell me which one is the {most} .", "what would be the {most} thing here ?", "find the {most} one .", "is there one that is the {most} ?"),
+}
+FINAL: Dict[str, Tuple[str, ...]] = {
+    "scene": ("behind the door i spy {ns} and {ms} .", "mother brought {ms} and {ns} .", "what do we have , {ns} and {ms} .",
+              "under my bed there are {ns} and {ms} .", "someone has drawn {ms} and {ns} ."),
+    "plural": ("excuse me , are the {ns} {q} ?", "are you saying the {ns} are {q} ?", "i cannot tell , are the {ns} {q} ?",
+               "let me know whether the {ns} are {q} .", "would you agree that the {ns} are {q} ?"),
+    "touch_feel": ("last night i touched the {ns} .", "the baby is holding the {n} .", "grandpa held the {ns} .", "all of us were touching the {n} .",
+                   "for a moment i was holding the {n} .", "then the girl squeezed the {n} ."),
+    "taste_bite": ("last night i tasted the {ns} .", "the baby is licking the {n} .", "grandpa tasted the {n} .", "all of us were tasting the {ns} .",
+                   "then the girl was biting the {n} ."),
+    "most": ("say the name of the {most} one .", "what among these is the {most} ?", "which one would you call the {most} ?", "pass me the {most} one ."),
 }
 MOST = {"hot": "hottest", "cold": "coldest", "soft": "softest", "hard": "hardest", "smooth": "smoothest", "rough": "roughest",
         "wet": "wettest", "dry": "driest", "loud": "loudest", "sweet": "sweetest"}
@@ -98,7 +109,7 @@ def ask(talk: Any, seed: int, wordings: Dict[str, Tuple[str, ...]], n: int, log:
 def run_job(job: Tuple[int, bool, int, str]) -> Dict[str, Any]:
     seed, final, n, folder = job
     talk = learn_to_converse(raised_brain(seed, Path(folder)), seed)
-    wordings, log = FINAL if final else {k: DEV[k] + SECOND[k] for k in DEV}, []
+    wordings, log = FINAL if final else {k: DEV[k] + SECOND[k] + THIRD[k] for k in DEV}, []
     forms, talk.listener.forms = talk.listener.forms, None
     without = ask(talk, seed, wordings, n)
     talk.listener.forms = forms
