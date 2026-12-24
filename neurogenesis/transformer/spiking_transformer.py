@@ -1475,6 +1475,10 @@ class SpikingCorticalTransformer:
         if cached is not None:
             return cached
         trace = self._recall_concept_imagery(word)
+        if not self.sensory_brain.in_cortex(word):
+            # Words that grew later do not reach the senses' cortex: their own synapses tell what the thing is like
+            for sense, usual in self.sensory_brain.recall(word).items():
+                setattr(trace, f"imagined_{sense}", usual)
         # Complementary Learning Systems (CLS): if this concept has a fresh hippocampal
         # episodic trace in sensory_brain.episodic_buffer (e.g. from Stage-8 online teaching),
         # hippocampal pattern completion sharpens neocortical top-down sensory recall!
