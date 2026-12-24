@@ -326,8 +326,8 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
     if saved.exists():
         talk = Conversation.load(saved)
     elif ckpt.exists():
-        print("Learning to hold conversations (about half a minute) ...")
-        talk = learn_to_converse(SpikingCorticalTransformer.load_checkpoint(ckpt))
+        print("Learning to hold conversations (about two minutes, or half a minute with --set-phrases) ...")
+        talk = learn_to_converse(SpikingCorticalTransformer.load_checkpoint(ckpt), own_sentences=not args.set_phrases)
     else:
         print(f"Spiking GPT checkpoint not found at {ckpt}. Run `python -m neurogenesis gpt-train --everything` first.", file=sys.stderr)
         return 1
@@ -427,6 +427,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_talk = sub.add_parser("gpt-talk", help="Hold a conversation with a brain raised by gpt-train --everything")
     p_talk.add_argument("--save", action="store_true", help="Keep the words and things it learned for next time")
     p_talk.add_argument("--memory", default="talks/latest.npz", help="Where they are kept")
+    p_talk.add_argument("--set-phrases", action="store_true", help="Answer in the few sentences it learned whole, instead of building its own")
     p_talk.set_defaults(func=cmd_gpt_talk)
 
     return p

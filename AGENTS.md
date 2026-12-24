@@ -51,6 +51,11 @@ Every change **must** preserve these invariants:
   - `lessons.py` — sentences with what they want and the part each word plays. `held_out_wordings.py` — test wordings: DEV for tuning, FINAL only for reporting. Never copy either into the lessons.
   - `conversation.py` — `Listener` (learned: what is wanted, which word does what) and `Conversation` (fixed rules: what to do about it).
   - `benchmark.py` — ten-turn conversations in unheard wordings. Same seeds as `fair_benchmark`.
+- `neurogenesis/speaking/` — Building sentences word by word (`gpt-speak`, and the replies of `gpt-talk`):
+  - `meaning.py` — `Message`: what is meant, without words. `lessons.py` — what a grown-up says about it; `withheld` kinds of message are kept out to test for composition.
+  - `speaker.py` — `Speaker`: a `Sorter` that chooses the next word, ending, thing or quality; learned by listening. `narrator.py` — `Narrator` (fixed rules: what is worth saying about what is sensed) and `learn_to_speak`.
+  - `judge.py` — strict English grammar that reads sentences back, for scoring only. **Never use it in lessons or while speaking.**
+  - `benchmark.py` — grammar, meaning and truth, in fresh scenes and in conversation. Same seeds as `fair_benchmark`.
 - `neurogenesis/world/` — Synthetic multi-sensory concept stimuli.
 - `neurogenesis/training/` — Developmental & GPT training pipelines.
 - `neurogenesis/server/` & `web/` — FastAPI server and interactive Brain / Spiking GPT Studio UI.
@@ -97,6 +102,7 @@ python3 -m neurogenesis.benchmarks.exploration_benchmark --world big   # or orig
 python3 -m neurogenesis.transformer.asking_benchmark
 python3 -m neurogenesis.benchmarks.sight_benchmark           # about 15 min on 4 cores
 python3 -m neurogenesis.conversation.benchmark               # raises brains first (3 min each, kept in /tmp), then about 1 min
+python3 -m neurogenesis.speaking.benchmark                   # same brains, then about 3 min per brain; install link-grammar for a second opinion
 python3 -m neurogenesis.transformer.whole_brain_benchmark    # one brain, every skill; about 25 min on 4 cores
 ```
 
