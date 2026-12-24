@@ -36,3 +36,6 @@ Same recipe (`gpt-train --from-scratch`, seed 42) and identical synapses; the fi
 
 ## Checkpoint raised with everything on (2026-12-24)
 `gpt-train --everything`, seed 42: close-ups and films of busy rooms, sight learned from films, learned question words. The sensory brain has 1028 neurons (was 932) because of the direct path from eye to words. Old checkpoint against new: hard-stress composite 98.5 -> 98.4, old objects kept after 6 new ones 95.8% -> 100%, hallucination 0% -> 0%, vision naming 97.5% -> 99.2%, touch-and-taste naming 95.8% -> 94.2%, new objects in the continual-learning test 100% -> 95.8%.
+
+## Checkpoint raised again with more memories (2026-12-24)
+`gpt-train --everything`, seed 42. Hard-stress composite 98.4 -> 99.4; imagined touch, taste and sound from sight come to mind for all pictures again (82-87% before).
