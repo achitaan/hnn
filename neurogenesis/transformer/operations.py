@@ -11,9 +11,16 @@ follows it, through synapses that start at zero:
 When someone points at an object, each synapse that was in use changes by how much more it spoke
 for that object than for what the brain expected (three factors: word, map, surprise). Nobody
 says that there is such a thing as "not" or "left of", so words for other steps can be learned too.
+Synapses also fade a little each time their word is heard, so that little words such as "one",
+which only happen to stand near "not", end up doing nothing.
 
-Still built in: that a word acts on the next thing described, that change comes in these two
-forms, and that maps add up. This is computed with a local rule, not by spiking neurons; the
+Lessons have one such effect each. To understand a question, effects are applied in turn, from
+the last word to the first, each to whatever all the words after it have found: "next to the one
+that is not hot" finds what is not hot, then looks beside it. Words that do nothing mark where one
+effect ends and the next begins ("next to | the one that is | not"); neighbours act together.
+
+Still built in: that a word acts on what is described after it, that change comes in these two
+forms, and that qualities add up. This is computed with a local rule, not by spiking neurons; the
 place it arrives at then drives the spiking attention.
 """
 
@@ -45,11 +52,35 @@ class Operations:
     LR, LR_END = 0.30, 0.03
     SHARPNESS = 8.0   # how strongly the brain expects the object that stands out most
 
+    FADING = 0.01     # how much synapses shrink towards zero per lesson, in units of the learning rate
+    DOES_NOTHING = 0.15   # a word whose synapses are all weaker than this only separates others
+
     def __init__(self) -> None:
         self.weights: Dict[str, np.ndarray] = {}
 
+    def _acting_together(self, words: Sequence[str]) -> List[List[str]]:
+        """Runs of neighbouring words that do something, the last run first."""
+        runs: List[List[str]] = [[]]
+        for w in reversed(words):
+            if w in self.weights and np.abs(self.weights[w]).max() > self.DOES_NOTHING:
+                runs[-1].append(w)
+            elif runs[-1]:
+                runs.append([])
+        return [r for r in runs if r]
+
     def evidence(self, described: Described) -> np.ndarray:
         """How much a sentence speaks for each object."""
+        found = np.zeros(len(described[0][1]))
+        for words, seen in reversed(described):
+            found = found + seen
+            for k, run in enumerate(self._acting_together(words)):
+                if k:  # the thing found so far, as a clear place
+                    found = np.eye(len(found))[int(np.argmax(found))]
+                found = found + np.sum([self.weights[w] for w in run], axis=0) @ _changes(found)
+        return found
+
+    def _added_up(self, described: Described) -> np.ndarray:
+        """The same for a lesson, which has one effect, spread over any of its words."""
         total = np.zeros(len(described[0][1]))
         for words, seen in described:
             total += seen
@@ -60,14 +91,15 @@ class Operations:
 
     def learn(self, described: Described, target: int, lr: float) -> None:
         """Someone pointed at `target`."""
-        evidence = self.evidence(described)
+        evidence = self._added_up(described)
         expected = np.exp(self.SHARPNESS * (evidence - evidence.max()))
         surprise = -expected / expected.sum()
         surprise[target] += 1.0
         for words, seen in described:
             change = lr * (_changes(seen) @ surprise)
             for w in dict.fromkeys(words):
-                self.weights[w] = self.weights.get(w, 0.0) + change
+                changed = self.weights.get(w, 0.0) + change
+                self.weights[w] = np.sign(changed) * np.maximum(np.abs(changed) - lr * self.FADING, 0.0)
 
 
 def described_things(

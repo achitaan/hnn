@@ -10,7 +10,7 @@ from neurogenesis.transformer.curriculum import teach_words
 from neurogenesis.transformer.episodes import build_reasoning_datasets
 from neurogenesis.transformer.fair_benchmark import choose_objects
 from neurogenesis.transformer.operations import Operations, described_things
-from neurogenesis.transformer.operations_benchmark import invented_words
+from neurogenesis.transformer.operations_benchmark import combined, invented_words
 from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
 from neurogenesis.transformer.word_learning import FIRST_KINDS_MIX, build_word_lessons
 
@@ -40,6 +40,20 @@ def test_a_new_kind_of_step_is_learned_from_pointing():
         at = int(rng.integers(2))
         ops.learn([(["blick"], np.eye(4)[at])], at + 2, 0.2)
     assert [int(np.argmax(ops.evidence([(["blick"], np.eye(4)[at])]))) for at in (0, 1)] == [2, 3]
+
+
+def test_effects_apply_in_turn():
+    ops = Operations()
+    ops.weights = {"not": np.eye(8)[0] * -2, "after": np.eye(8)[5] - np.eye(8)[4], "the": np.zeros(8)}
+    hot = np.array([0.0, 0.9, 0.8])
+    assert int(np.argmax(ops.evidence([(["the", "not"], hot)]))) == 0
+    assert int(np.argmax(ops.evidence([(["after", "the", "not"], hot)]))) == 1
+    assert int(np.argmax(ops.evidence([(["after", "the", "after", "the"], np.eye(3)[0])]))) == 2
+
+
+def test_combinations_that_no_lesson_has(taught):
+    for kind, right in combined(taught, 42).items():
+        assert right > 0.7, kind
 
 
 def test_not_and_next_to_come_from_lessons_alone(taught):

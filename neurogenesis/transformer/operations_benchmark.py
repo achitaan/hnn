@@ -18,6 +18,7 @@ import argparse
 import copy
 import json
 import os
+import re
 import tempfile
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -53,18 +54,46 @@ def invented_words(model: Any, seed: int, n_lessons: int = 300, n_questions: int
         learner.think_and_generate(q.prompt, max_gen_tokens=1).attended_slot == q.target_slot for q in questions]))
 
 
-def two_in_one(model: Any, seed: int, n_questions: int = 200) -> float:
-    """Two such words about one thing, "the one next to the one that is not hot", which no lesson has."""
+def combined_questions(seed: int, n: int = 150) -> Dict[str, List[Tuple[Tuple[str, ...], str, int]]]:
+    """
+    Up to `n` (scene, question, meant object) of each kind with two such words about one thing. No
+    lesson has two, and the object asked about first is never seen in lessons with the others.
+    """
     train = build_reasoning_datasets(seed=seed)["train"]
-    hits = []
-    for q in build_word_lessons(train, 6 * n_questions, seed, ("not",), held_out=True):
-        beside = related_slots("rel_adjacent", q.target_slot, len(q.scene))
-        if len(q.scene) < 3 or len(beside) != 1 or "the one that is" not in q.question or len(hits) == n_questions:
-            continue
-        said = q.question.replace("the one that is", "the one next to the one that is")
-        res = model.think_and_generate(f"i see a {' , a '.join(q.scene)} . {said} .", max_gen_tokens=1)
-        hits.append(res.attended_slot == beside[0])
-    return float(np.mean(hits))
+    rng = np.random.default_rng(seed + 71_000)
+    said = {"rel_adjacent": ("next to", "beside", "near", "adjacent to"),
+            "rel_left": ("left of", "before"), "rel_right": ("right of", "after")}
+    out: Dict[str, List[Tuple[Tuple[str, ...], str, int]]] = {}
+
+    def add(kind: str, lesson: Any, phrase: str, target: int) -> None:
+        start = re.search(r"the (one that is|\w+ not \w+ one|not \w+ one|\w+ one)", lesson.question).start()
+        question = f"{lesson.question[:start]}the one {phrase} {lesson.question[start:]}"
+        if len(out.setdefault(kind, [])) < n:
+            out[kind].append((lesson.scene, question, target))
+
+    for base in ("not", "quality_not"):
+        for q in build_word_lessons(train, 6 * n, seed, (base,), held_out=True):
+            size = len(q.scene)
+            for relation in ("rel_adjacent", str(rng.choice(["rel_left", "rel_right"]))):
+                found = related_slots(relation, q.target_slot, size)
+                if size > 2 and len(found) == 1:
+                    where = "next_to" if relation == "rel_adjacent" else "left_or_right_of"
+                    add(f"{where}_{base}", q, str(rng.choice(said[relation])), found[0])
+    for q in build_word_lessons(train, 6 * n, seed, ("quality",), held_out=True):
+        for relation, step in (("rel_left", -2), ("rel_right", 2)):
+            if 0 <= q.target_slot + step < len(q.scene):
+                first, second = rng.choice(said[relation], 2)
+                add("left_of_left_of", q, f"{first} the one {second}", q.target_slot + step)
+    return out
+
+
+def combined(model: Any, seed: int) -> Dict[str, float]:
+    return {
+        kind: float(np.mean([
+            model.think_and_generate(f"i see a {' , a '.join(scene)} . {said} .", max_gen_tokens=1).attended_slot == t
+            for scene, said, t in questions]))
+        for kind, questions in combined_questions(seed).items()
+    }
 
 
 def run_job(job: Tuple[str, int]) -> Dict[str, Any]:
@@ -76,7 +105,7 @@ def run_job(job: Tuple[str, int]) -> Dict[str, Any]:
     out: Dict[str, Any] = {
         "brain": which, "seed": seed, "object_choice": choose_objects(model, seed),
         "invented": {"right_object": invented_words(model, seed)},
-        "two_in_one": {"right_object": two_in_one(model, seed)},
+        "combined": combined(model, seed),
     }
     if which == "learned":
         out["weights"] = {w: [round(float(x), 3) for x in v] for w, v in model.operations.weights.items()}
