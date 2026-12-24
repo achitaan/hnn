@@ -29,18 +29,22 @@ Take = Mapping[str, np.ndarray]
 class Explorer:
     NEW_ABOVE = 1.5         # times the expected mismatch at which a thing counts as new
     CURIOUS_ABOVE = 1.1     # the same for wanting a closer look, which costs less than a needless question
+    CURIOUS_ABOVE_PICTURED = 0.8    # that for brains with pictures of words, to which known things look less strange
     BLUR = 1.0              # pixels; graininess would otherwise swamp the edge detectors
     PICTURE_SHARE = 2 / 3   # say of a word's average picture, against single memories, in what is seen
-    MEMORIES_PER_WORD = 8   # room for two memories of each sense, enough to know how much it varies
+    UNKNOWN_SENSE = 3.0     # strangeness of a sense never met with a word, when choosing between words
+    MEMORIES_PER_WORD = 8   # at least: room for two of each sense, enough to know how much it varies
 
     def __init__(self, brain: NeuroGenesisBrain, rng: Optional[np.random.Generator] = None):
         self.brain = brain
         self.rng = rng if rng is not None else brain.rng
         self._codes: Dict[int, Tuple[Dict[str, Any], Dict[str, np.ndarray]]] = {}
         # Several memories per word must fit without pushing out the objects learned first
+        self.memories_per_word = max(self.MEMORIES_PER_WORD, brain.memories_per_word)
         brain.max_episodic_buffer = max(
-            brain.max_episodic_buffer, self.MEMORIES_PER_WORD * brain.N_NOUN_SLOTS
+            brain.max_episodic_buffer, self.memories_per_word * brain.N_NOUN_SLOTS
         )
+        self.curious_above = self.CURIOUS_ABOVE_PICTURED if brain.eye_to_words else self.CURIOUS_ABOVE
         self.times_sensed: Counter = Counter(
             (e["concept"], sense) for e in brain.episodic_buffer for sense in SENSES if e[sense] is not None
         )
@@ -130,7 +134,7 @@ class Explorer:
             remembered = self._memories()
         else:
             remembered = {word: [self._code(m) for m in memories] for word, memories in among.items()}
-        best_word, best = "", float("inf")
+        best_word, best, least = "", float("inf"), float("inf")
         for word, memories in remembered.items():
             strangeness = []
             for sense, seen in codes.items():
@@ -143,8 +147,12 @@ class Explorer:
                         unlike = pictured[word] / self.usual_picture_mismatch * self.usual_mismatch[sense] / expected[sense]
                         strange = (1.0 - self.PICTURE_SHARE) * strange + self.PICTURE_SHARE * unlike
                     strangeness.append(strange)
-            if strangeness and np.mean(strangeness) < best:
-                best_word, best = word, float(np.mean(strangeness))
+            if not strangeness:
+                continue
+            unknown = len(codes) - len(strangeness)
+            doubt = (sum(strangeness) + unknown * self.UNKNOWN_SENSE) / len(codes)
+            if doubt < least:
+                best_word, best, least = word, float(np.mean(strangeness)), doubt
         return best_word, best
 
     def _picture_mismatch(self, views: Sequence[np.ndarray]) -> Dict[str, float]:
@@ -178,7 +186,7 @@ class Explorer:
         for thing, glances in in_view.items():
             word, strangeness = self.recognise(glances)
             for sense in SENSES:
-                if strangeness > self.CURIOUS_ABOVE:
+                if strangeness > self.curious_above:
                     interest[thing, sense] = 2.0 + min(strangeness, 20.0) / 20.0
                 else:
                     interest[thing, sense] = 1.0 / (1 + self.times_sensed[word, sense])
@@ -230,7 +238,7 @@ class Explorer:
             **{s: getattr(sample, s).copy() if s in used else None for s in SENSES},
         })
         mine = [e for e in buffer if e["concept"] == sample.concept]
-        if len(mine) > self.MEMORIES_PER_WORD:
+        if len(mine) > self.memories_per_word:
             held = Counter(s for e in mine for s in SENSES if e[s] is not None)
             spare = [e for e in mine if all(held[s] > 2 for s in SENSES if e[s] is not None)]
             gone = (spare or mine)[0]
