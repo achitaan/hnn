@@ -23,7 +23,7 @@ import numpy as np
 from neurogenesis.brain.consequences import Consequences
 from neurogenesis.shared.experience import Moment, join, split
 
-Step = Tuple[str, Optional[str]]      # what to do, and what with
+Step = Tuple[str, Optional[str]]      # what to do, and what with; anything after that is passed over
 
 
 class Foresees(Protocol):
@@ -55,7 +55,7 @@ class Plan:
 
     @property
     def names(self) -> Tuple[str, ...]:
-        return tuple(name for name, _ in self.steps)
+        return tuple(step[0] for step in self.steps)
 
 
 class Planner:
@@ -81,7 +81,7 @@ class Planner:
             for length in range(1, max_steps + 1):
                 further = {}
                 for (done, (moment, sure)), step in itertools.product(reached.items(), self.steps):
-                    after, how_sure = self.outcomes.foresee(moment, *step)
+                    after, how_sure = self.outcomes.foresee(moment, *step[:2])
                     much = float(fits(after))
                     plan = (*done, step)
                     right[plan] = right.get(plan, 0.0) + sure * how_sure * (much > 0)
