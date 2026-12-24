@@ -71,6 +71,8 @@ class DevelopmentalStage:
     plastic_tracts: Dict[str, float]
 
 
+# The senses' own input maps (*_in->*) learn slowly on purpose. Learning them faster pulls
+# similar objects onto the same neurons, and what is merged there cannot be told apart later.
 DEVELOPMENTAL_STAGES: Tuple[DevelopmentalStage, ...] = (
     DevelopmentalStage(
         stage_id=1,
@@ -78,7 +80,7 @@ DEVELOPMENTAL_STAGES: Tuple[DevelopmentalStage, ...] = (
         age_label="0-3 Months (Visual Critical Period)",
         description="Retinal & V1->IT visual cortex self-organizes object shapes, colors, and textures purely from sight without touch, taste, sound, or words.",
         active_modalities=("vision",),
-        plastic_tracts={"vis_in->V_IT": 0.095},
+        plastic_tracts={"vis_in->V_IT": 0.0285},
     ),
     DevelopmentalStage(
         stage_id=2,
@@ -87,8 +89,8 @@ DEVELOPMENTAL_STAGES: Tuple[DevelopmentalStage, ...] = (
         description="Somatosensory cortex S1 matures as the infant grasps objects; coincidence detection in MAC_HUB binds sight and touch into grounded multimodal concepts.",
         active_modalities=("vision", "touch"),
         plastic_tracts={
-            "vis_in->V_IT": 0.005,
-            "touch_in->S1_TOUCH": 0.095,
+            "vis_in->V_IT": 0.0015,
+            "touch_in->S1_TOUCH": 0.003,
             "V_IT->MAC_HUB": 0.16,
             "S1_TOUCH->MAC_HUB": 0.16,
             "MAC_HUB->V_IT": 0.18,
@@ -105,7 +107,7 @@ DEVELOPMENTAL_STAGES: Tuple[DevelopmentalStage, ...] = (
         description="Gustatory & olfactory cortex GC develops during oral exploration, binding sweet/sour/salty/bitter/spicy flavor and edibility/hazard valence onto visuo-tactile objects.",
         active_modalities=("vision", "touch", "taste"),
         plastic_tracts={
-            "taste_in->GC_TASTE": 0.095,
+            "taste_in->GC_TASTE": 0.003,
             "GC_TASTE->MAC_HUB": 0.18,
             "MAC_HUB->GC_TASTE": 0.20,
             "MAC_HUB->MAC_HUB": 0.03,
@@ -122,7 +124,7 @@ DEVELOPMENTAL_STAGES: Tuple[DevelopmentalStage, ...] = (
         description="Auditory cortex A1 binds environmental acoustics (crunch, splash, crackle, harmonic ring, silence) onto mature multimodal sensorimotor concepts.",
         active_modalities=("vision", "touch", "taste", "sound"),
         plastic_tracts={
-            "sound_in->A1_SOUND": 0.095,
+            "sound_in->A1_SOUND": 0.003,
             "A1_SOUND->MAC_HUB": 0.18,
             "MAC_HUB->A1_SOUND": 0.20,
             "V_IT->A1_SOUND": 0.14,
@@ -218,6 +220,7 @@ class NeuroGenesisBrain:
     N_MAC = 160
 
     NOVEL_NOUN_OFFSET = 24
+    BALANCE_ON_TEACH = True
 
     def __init__(self, seed: int = 42, size: int = 1, nouns: Sequence[str] = CORE_CONCEPTS):
         """
@@ -958,6 +961,7 @@ class NeuroGenesisBrain:
                 prune_threshold=prune_threshold,
             )
 
+        self.balance_noun_inputs()
         self.sleep_cycles_completed += n_replay_cycles
         self.current_stage = max(self.current_stage, 6)
         return {
@@ -965,6 +969,24 @@ class NeuroGenesisBrain:
             "total_replay_spikes": total_replay_spikes,
             "sleep_cycles": self.sleep_cycles_completed,
         }
+
+    def balance_noun_inputs(self) -> None:
+        """
+        Homeostasis on total synaptic strength (sum of squares, as in Oja's rule): every
+        noun ends up with equally strong input from each sense and from the hub. Without
+        it, nouns tied to a few common features shout down nouns tied to many specific ones.
+        """
+        net = self.net
+        for pre in ("MAC_HUB", "V_IT", "S1_TOUCH", "GC_TASTE", "A1_SOUND"):
+            sl = net.groups[f"{pre}->LANG_NOUN"].slice
+            w, post = net.syn_weight[sl], net.syn_post[sl]
+            strength = np.sqrt(np.bincount(post, w.astype(np.float64) ** 2, net.n_neurons))
+            learned = strength > 0.05
+            if not learned.any():
+                continue
+            scale = np.ones(net.n_neurons)
+            scale[learned] = strength[learned].mean() / strength[learned]
+            net.syn_weight[sl] = np.clip(w * scale[post], net.syn_w_min[sl], net.syn_w_max[sl])
 
     # ------------------------------------------------------------------
     # Online Few-Shot Adult Neurogenesis (Learn a Brand-New Concept Live!)
@@ -1065,6 +1087,8 @@ class NeuroGenesisBrain:
             )
             total_spikes += res.total_spikes
 
+        if self.BALANCE_ON_TEACH:
+            self.balance_noun_inputs()
         sleep_info = None
         if sleep_after:
             sleep_info = self.sleep_consolidate(n_replay_cycles=1, downscale_factor=0.992, prune_threshold=0.02)
