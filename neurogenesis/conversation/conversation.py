@@ -108,6 +108,21 @@ class Listener:
     # The part that this kind of sentence needs exactly once, and what others that seemed to have it are instead
     _NEEDS = {DESCRIBE: (ACT, LITTLE), CONFIRM: (SAID, PICKS), DEFINE: (DEFINED, LITTLE), TELL: (THING, THING)}
 
+    @staticmethod
+    def _may_want(sorts: Sequence[Optional[str]], puzzled: bool) -> FrozenSet[str]:
+        """
+        The kinds of sentences these words could make. Without a thing in it nothing is said to have
+        left, and nothing is explained unless there is a word to explain, or it was just asked about.
+        """
+        new = NEW in sorts
+        thing, quality = new or THING in sorts, new or "quality" in sorts
+        meanings = sum(s in ("quality", "act") for s in sorts)
+        possible = {
+            ADD: thing, REMOVE: thing, TELL: thing and quality, CONFIRM: quality,
+            DEFINE: meanings > 1 or meanings == 1 and (new or puzzled),
+        }
+        return frozenset(k for k in KINDS if possible.get(k, True))
+
     def _shape(self, words: Sequence[str], sorts: Sequence[Optional[str]]) -> List[str]:
         return [_CLASS.get(s, NEW if s == NEW else w) for w, s in zip(words, sorts)]
 
@@ -168,7 +183,7 @@ class Listener:
                     [self._MAY_BE[sorts[i]] for i in open_],
                 )
             short = self._in_short(shape, self._parts(shape, sorts, "?"))
-            self.wants.practise([self._sentence_cues(shape, short)], [lesson.kind], lr)
+            self.wants.practise([self._sentence_cues(shape, short)], [lesson.kind], lr, [self._may_want(sorts, True) | {lesson.kind}])
 
     def _interrupted(self, lesson: Lesson) -> Lesson:
         """People also say things that do not matter."""
@@ -187,12 +202,15 @@ class Listener:
         allowed = [self._MAY_BE[s] - ({SAID} if kind == IDENTIFY else set()) for s in sorts]
         return [p or LITTLE for p, _ in self.plays.sort([self._word_cues(shape, i, kind) for i in range(len(shape))], allowed)]
 
-    def understand(self, words: Sequence[str]) -> Tuple[str, List[str], List[Optional[str]]]:
-        """(what the sentence wants, the part of each word, the sort of each word)"""
+    def understand(self, words: Sequence[str], puzzled: bool = True) -> Tuple[str, List[str], List[Optional[str]]]:
+        """
+        (what the sentence wants, the part of each word, the sort of each word). `puzzled`: whether
+        the meaning of some word was just asked for, so that the answer may leave the word out.
+        """
         sorts = [self.sort_of(w) for w in words]
         shape = self._shape(words, sorts)
         short = self._in_short(shape, self._parts(shape, sorts, "?"))
-        kind = self.wants.sort([self._sentence_cues(shape, short)])[0][0] or DESCRIBE
+        kind = self.wants.sort([self._sentence_cues(shape, short)], [self._may_want(sorts, puzzled)])[0][0] or DESCRIBE
         parts = [LITTLE if p == PHRASE else p for p in self._parts(shape, sorts, kind)]
 
         # Some sentences make no sense without a certain part. Where none or several were found, the
@@ -200,6 +218,8 @@ class Listener:
         if kind in self._NEEDS:
             part, instead = self._NEEDS[kind]
             found = [i for i, p in enumerate(parts) if p == part]
+            if kind == DESCRIBE and "act" in sorts:   # a known word for it is better than a guess
+                found = [i for i in found if sorts[i] == "act"] or [i for i, s in enumerate(sorts) if s == "act"]
             could = found or [i for i, s in enumerate(sorts) if part in self._MAY_BE[s] and (s is not None)]
             if len(could) > 1 or not found and could:
                 early = self.plays.sort([self._word_cues(shape, i, kind) for i in could], [frozenset({part})] * len(could))
@@ -248,14 +268,18 @@ class Conversation:
             if token in _STOPS:
                 sentences.append([])
         said, kind = [], DESCRIBE
-        for words in sentences:
-            if any(w not in _STOPS for w in words):
+        sentences = [words for words in sentences if any(w not in _STOPS for w in words)]
+        for i, words in enumerate(sentences):
+            word = self._word_explained_next(*sentences[i:i + 2]) if i + 1 < len(sentences) else None
+            if word is not None:
+                self.puzzle = (word, [])
+            else:
                 reply, kind = self._respond(words)
                 said.append(reply)
         return Reply(" ".join(said), kind, self.last, self._ties)
 
     def _respond(self, words: List[str]) -> Tuple[str, str]:
-        kind, parts, sorts = self.listener.understand(words)
+        kind, parts, sorts = self.listener.understand(words, self.puzzle is not None)
         things = [w for w, p in zip(words, parts) if p == THING]
         said = [w for w, p in zip(words, parts) if p == SAID]
         unknown = [w for w, s, p in zip(words, sorts, parts) if s == NEW and p != LITTLE]
@@ -275,7 +299,8 @@ class Conversation:
             if known:
                 return " ".join(self._add(t) for t in known), kind
         if kind == REMOVE and things:
-            return self._remove(things[0]), kind
+            # Others may be named too ("the cat took the apple"); what leaves was here, or at least is known
+            return self._remove(min(things, key=lambda t: (t not in self.scene, t not in self._nouns))), kind
         act = next((m for m in self._meanings(words, parts, ACT) if m in ACTION_MODES), None)
         quality = next((m for m in self._meanings(words, parts, SAID) if m in _ATTR_TO_IDX), None)
         lacking = {CONFIRM: quality is None, DESCRIBE: act is None}.get(kind, False)
@@ -288,6 +313,8 @@ class Conversation:
         if unknown and (lacking or not self._points(words, parts)):
             wanted = {CONFIRM: SAID, DESCRIBE: ACT}.get(kind, PICKS) if lacking else PICKS
             return self._ask(next((w for w in unknown if parts[words.index(w)] == wanted), unknown[0]), words), kind
+        if kind == IDENTIFY and things and PICKS not in parts and self.question is not None:
+            kind = SAME     # nobody asks which one the apple is: it is about the last question again
         if kind == SAME and self.question is not None:
             question = self.question
         elif kind == CONFIRM and quality is not None:
@@ -346,9 +373,19 @@ class Conversation:
         content = [s for s in sorts if s in ("quality", "act")]
         return len(content) == 1 and THING not in sorts
 
+    def _word_explained_next(self, words: Sequence[str], then: Sequence[str]) -> Optional[str]:
+        """The new word in "have you heard of W ? it means M ." """
+        kind, _, sorts = self.listener.understand(then)
+        new = [w for w in words if self.listener.sort_of(w) == NEW]
+        if kind == DEFINE and len(new) == 1 and self._explains(then, sorts) and NEW not in sorts:
+            return new[0]
+        return None
+
     def _be_told(self, words: Sequence[str], parts: Sequence[str], sorts: Sequence[Optional[str]]) -> Optional[str]:
         """Learn what a word means, and answer the question it was in, if there was one."""
         new = [w for w, p, s in zip(words, parts, sorts) if s == NEW and p != LITTLE]
+        if not new and self.puzzle is None:
+            new = [w for w, s in zip(words, sorts) if s == NEW][:1]
         new.sort(key=lambda w: parts[words.index(w)] != DEFINED)
         word = self.puzzle[0] if self.puzzle is not None else new[0] if new else None
         known = [w for w, p, s in zip(words, parts, sorts) if s in ("quality", "act") and w != word]
@@ -362,7 +399,7 @@ class Conversation:
         self.listener.told(word, self.listener.meaning(known[0]))
         asked, self.puzzle = self.puzzle, None
         thanks = f"okay , {word} means {known[0]} ."
-        return f"{thanks} {self._respond(asked[1])[0]}" if asked is not None else thanks
+        return f"{thanks} {self._respond(asked[1])[0]}" if asked is not None and asked[1] else thanks
 
     # -- Answering ---------------------------------------------------------------
     def _meanings(self, words: Sequence[str], parts: Sequence[str], part: str) -> List[str]:
@@ -380,7 +417,7 @@ class Conversation:
         negated: List[Tuple[str, str]] = []
         place = relation = named = None
         negate = False
-        for w, p in zip(words, parts):
+        for i, (w, p) in enumerate(zip(words, parts)):
             if p == THING and w in self._nouns:
                 named = named or w
             elif p == PICKS:
@@ -394,7 +431,7 @@ class Conversation:
                     pass     # whatever was last talked about, as when nothing is said
                 elif m in POS_KEYS:
                     place = place or m
-                elif m in REL_KEYS:
+                elif m in REL_KEYS and (m == "rel_other" or any(q == THING or x == "it" for x, q in zip(words[i:], parts[i:]))):
                     relation = relation or m
         scene = self.scene
         if named is not None and named not in scene:
