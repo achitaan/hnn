@@ -16,12 +16,13 @@ or a page speaks for. What it learns, it learns from errands: whether what it ga
 
 from __future__ import annotations
 
+from functools import partial
 from typing import Callable, Dict, Iterator, List, Optional, Sequence, Set, Tuple
 
 import numpy as np
 
 from neurogenesis.benchmarks.home_player import KEY, SURE, Housekeeper
-from neurogenesis.brain.choosing import ANSWER, Chooser, Decision, Option, ahead
+from neurogenesis.brain.choosing import ANSWER, Chooser, Comparison, Decision, Option, same_twice
 from neurogenesis.brain.consequences import FELT, Consequences, State
 from neurogenesis.mind.mind import Mind
 from neurogenesis.shared.interfaces import Act
@@ -31,10 +32,6 @@ from neurogenesis.world.living_home import KINDS, LivingHome
 
 PRACTICE = 240             # errands
 PRACTICE_FROM = 5000       # tests begin at task 0
-SAME_DIAL = 0.05           # two readings of the same thing further apart than this contradict each other
-DIAL_WOBBLE = 0.012
-HAND_WOBBLE = 0.035
-FITTING = 0.5              # a tool that goes less closely with what is asked is not blamed if it misleads
 MORE = 0.1                 # how much more clearly as wished a change must make it
 
 
@@ -88,9 +85,7 @@ class ChoosingHousekeeper(Housekeeper):
         done = self._hears(super().do_task())
         self._account()
         self.chooser.hear(self._way, done)
-        for help_, meant in self._claims.items():           # who had said that it was this one, or another?
-            if done or meant == self._gave:
-                self.chooser.proved(help_, done and meant == self._gave)
+        self.chooser.was(self._claims, self._gave, done)
         return done
 
     def _give(self, thing: int) -> bool:
@@ -175,8 +170,7 @@ class ChoosingHousekeeper(Housekeeper):
 
     def _read_twice(self, tool: int, thing: int) -> Optional[float]:
         """None if it does not say the same twice."""
-        first, again = self._dial(tool, thing), self._dial(tool, thing)
-        return None if first is None or again is None or abs(first - again) > SAME_DIAL else (first + again) / 2
+        return same_twice(self._dial(tool, thing), self._dial(tool, thing))
 
     # -- Comparing ----------------------------------------------------------------------
 
@@ -187,40 +181,23 @@ class ChoosingHousekeeper(Housekeeper):
         _, quality, direction = user.understand(words)
         alike = [i for i, t in self.things.items() if t.word == kind and self._is_known(t)]
         alike = alike if len(alike) > 1 else [i for i, t in self.things.items() if t.word == kind]
-        own: Dict[int, float] = {}
-        said: Dict[int, Dict[str, float]] = {i: {} for i in alike}
-        used: Set[str] = set()
-        closest = 0.0                                       # how closely the tool goes with it that `said` is from
+        tools = self._tools_here()
+
+        def feel(things: Sequence[int]) -> Tuple[List[float], float]:
+            felt = {i: self._feel_twice(i, quality) for i in self._round(things)}
+            return [direction * felt[i][0] for i in things], float(np.mean([w for _, w in felt.values()]))
+
+        def read(name: str, things: Sequence[int]) -> Optional[List[float]]:
+            shown = self._carry_round(tools[name], things)
+            return None if shown is None else [direction * np.sign(user.tells(name)[quality]) * shown[i] for i in things]
+
+        comparison = Comparison(self.chooser, partial(self._choose, "comparing"), {t: abs(float(user.tells(t)[quality])) for t in tools},
+                                read, feel, acts_to_answer=self._to_bring)
         while len(alike) > 1:
-            best = max(alike, key=lambda i: own.get(i, 0.0))
-            view = dict(own=own.get(best, 0.0), said=said[best])
-            in_view = {best, max(alike, key=lambda i: said[i].get("tool", 0.0))}
-            options = [Option(ANSWER, i, own.get(i, 0.0), said[i], acts=self._to_bring(i)) for i in sorted(in_view)]
-            if not own:
-                options.append(Option("look", **view))
-            tools = {t: i for t, i in self._tools_here().items() if t not in used}
-            options += [Option("tool", t, **view, fits=abs(float(user.tells(t)[quality]))) for t in tools]
-            pick = self._choose("comparing", options)
-            if pick.means == ANSWER:
-                self._give(pick.what)
-                alike.remove(pick.what)                     # it cannot be had
-            elif pick.means == "look":
-                levels = {i: direction * self._feel_twice(i, quality) for i in self._round(alike)}
-                own = dict(zip(alike, ahead([levels[i] for i in alike], HAND_WOBBLE)))
-            else:
-                used.add(pick.what)
-                up = direction * np.sign(user.tells(pick.what)[quality])
-                shown = self._carry_round(tools[pick.what], alike)
-                if shown is None:
-                    self.chooser.proved(pick.what, False)
-                    for i in alike:
-                        said[i].setdefault("tool", 0.0)
-                elif pick.fits > closest:
-                    closest = pick.fits
-                    for i, speaks in zip(alike, ahead([up * shown[i] for i in alike], DIAL_WOBBLE)):
-                        said[i]["tool"] = speaks * pick.fits
-                    if pick.fits >= FITTING:
-                        self._claims[pick.what] = max(alike, key=lambda i: said[i]["tool"])
+            best = comparison.most(alike)
+            self._claims = comparison.claim()
+            self._give(best)
+            alike.remove(best)                              # it cannot be had
         for i in alike:
             self._give(i)
 
@@ -231,15 +208,16 @@ class ChoosingHousekeeper(Housekeeper):
             left.remove(nearest)
             yield nearest
 
-    def _feel_twice(self, thing: int, quality: int) -> float:
-        """How strong a quality seems in the hand."""
+    def _feel_twice(self, thing: int, quality: int) -> Tuple[float, float]:
+        """How strong a quality seems in the hand, and how much that wobbles."""
         if not self._get(thing):
-            return 0.5
+            return 0.5, 0.0
         takes = []
         for _ in range(2):
             self._until(Act("listen"), lambda s: s.felt is not None and "sound" in s.felt, 6)
             takes.append({**self._usual(self.things[thing]), **self.things[thing].felt})
-        return float(self.mind.tools.tools.feel(takes)[0][quality])
+        level, wobble = self.mind.tools.tools.feel(takes)
+        return float(level[quality]), float(wobble[quality])
 
     def _carry_round(self, tool: int, alike: Sequence[int]) -> Optional[Dict[int, float]]:
         """What the tool shows on each of them; None if it contradicts itself on the first."""

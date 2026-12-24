@@ -82,10 +82,10 @@ class _Limit:
         return KnowsAll(self.home, self.done).run() if self.plan else give_anything(self.home, np.random.default_rng((self.home.seed, self.done)))
 
 
-def play(player: Player, tasks: int, order: np.random.Generator) -> Dict[str, Dict[str, float]]:
+def play(player: Player, tasks: int, order: np.random.Generator, kinds: Sequence[str] = KINDS) -> Dict[str, Dict[str, float]]:
     """All tasks, the kinds mixed: for each kind the share done and the acts it took."""
-    todo = [(kind, n) for kind in KINDS for n in range(tasks)]
-    marks: Dict[str, List[Tuple[bool, int]]] = {kind: [] for kind in KINDS}
+    todo = [(kind, n) for kind in kinds for n in range(tasks)]
+    marks: Dict[str, List[Tuple[bool, int]]] = {kind: [] for kind in kinds}
     for k in order.permutation(len(todo)):
         kind, n = todo[int(k)]
         player.home.begin(kind, n)
