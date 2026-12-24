@@ -33,8 +33,12 @@ Every change **must** preserve these invariants:
 - `neurogenesis/brain/` — `connectome.py` (`NeuroGenesisBrain`, sensory modalities, developmental stages, sleep consolidation, `teach_concept`).
 - `neurogenesis/brain/exploration.py` — `Explorer`: notices unfamiliar objects by comparing two takes of a thing with remembered episodes, chooses what to sense next, and learns from that one experience.
 - `neurogenesis/brain/gaze.py` — Finds the object in a large picture or film (patches of like colour, movement) and cuts out what the centre of gaze sees. Used by `NeuroGenesisBrain.look` when `seeks_objects=True`.
+- `neurogenesis/brain/consequences.py` — `Consequences`: a small spiking network that learns what an event does to a thing from how the thing feels, and foresees it for others.
 - `neurogenesis/benchmarks/sight_benchmark.py` — Naming from hard pictures (`SceneWorld`): moved, resized, turned, half covered, busy background. Same seeds as `fair_benchmark`.
 - `neurogenesis/transformer/whole_brain_benchmark.py` — One brain with every improvement, tested on every skill, in plain pictures and busy rooms. Same seeds as `fair_benchmark`.
+- `neurogenesis/world/events.py` — What heating, cooling, soaking and dropping really do. Only for lessons and marking, never at inference.
+- `neurogenesis/transformer/reasoning.py` — Thinks events through to answer "is it hard ?", "how do i make it hard ?", "why ?"; `play_with_things` teaches it.
+- `neurogenesis/transformer/reasoning_benchmark.py` — Questions whose answers were never told but follow from the senses and events. Same seeds as `fair_benchmark`.
 - `neurogenesis/world/room_world.py` — `RoomWorld`: the everyday objects in the hard pictures of `SceneWorld`.
 - `neurogenesis/transformer/asking_benchmark.py` — Does the brain ask about objects it was never taught, and learn the answer? Same seeds as `fair_benchmark`.
 - `neurogenesis/benchmarks/exploration_benchmark.py` — Curious choice against random experiences and fixed lesson plans, with equal numbers of experiences. Same seeds as `fair_benchmark`.
@@ -79,6 +83,8 @@ python3 -m neurogenesis gpt-train   # Spiking Cortical Transformer (Stages 6-7)
 python3 -m neurogenesis gpt-train --everything   # one new brain with every improvement, senses included (3 min); makes the committed checkpoint
 ```
 
+`python3 -m neurogenesis gpt-play` lets an already trained brain find out what events do (10 s); `--everything` includes it.
+
 ### Run Benchmarks
 ```bash
 python3 -m neurogenesis benchmark
@@ -91,6 +97,7 @@ python3 -m neurogenesis.transformer.noisy_senses_benchmark
 python3 -m neurogenesis.benchmarks.exploration_benchmark --world big   # or original
 python3 -m neurogenesis.transformer.asking_benchmark
 python3 -m neurogenesis.benchmarks.sight_benchmark           # about 15 min on 4 cores
+python3 -m neurogenesis.transformer.reasoning_benchmark      # working out what was never told; about 7 min on 4 cores
 python3 -m neurogenesis.transformer.whole_brain_benchmark    # one brain, every skill; about 25 min on 4 cores
 ```
 
@@ -141,6 +148,9 @@ As of Wave 2 (`main` commit `591e962`):
 - **One brain with everything on (8 final seeds, `results/whole_brain_final.json`)**: `gpt-train --everything` raises it on one third close-ups and two thirds films of busy rooms (`RoomWorld`, the everyday objects it can speak about), with learned question words. The same brain does every test. Against a brain with the old sight and wired words ("separate"): right object by sight in busy films `4.7%` to `64.1%`, busy stills `4.7%` to `54.0%`; with all senses known objects in busy films are no longer taken for new (`83.6%` to `0.1%`). **The price is on plain pictures**: right object by sight `99.7%` to `92.6%`, very noisy senses `99.1%` to `95.2%`, "the red not soft one" `95.9%` to `88.2%`, new objects learned by exploring alone `96.2%` to `76.8%` (varies widely between brains). Never-told descriptions do not improve (`85.0%` to `82.6%`).
 - **One way of looking**: close-ups (24x24) are now cut out, centred and turned upright like everything else (`gaze.on_bare_ground`), and speech looks at each thing once (`_look_at`). Without this, a brain raised in busy rooms named `54%` of close-ups (one dev seed). Raised on `BigWorld`'s centred pictures (`results/sight_final_one_look.json`, before: `sight_final_learned.json`): grainy ones `26.7%` to `94.6%`, clear ones `98.0%` to `95.4%`, new objects `95.4%` to `91.7%`; which way up a thing stands no longer helps to tell it apart.
 - **One way of recognising**: `Explorer.closest` weighs a word's average picture (`PICTURE_SHARE`) against single memories, for speech, asking and curiosity alike. Curiosity has its own, lower threshold (`CURIOUS_ABOVE`): lower still meets every new object but spreads practice too thin for the word neurons.
+- **Working out what was never told (8 final seeds, `results/reasoning_final.json`)**: after 160 events with 12 of the 24 everyday things, the brain answers about the other 12, with one event / two / three: `87.4%` / `87.9%` / `87.2%` for qualities that change (`96.3%` / `93.7%` / `91.8%` for those that stay). Copying what happened to the most similar thing gives `77.8%` / `79.3%` / `79.8%`, and the real rules applied to what the brain imagines about `95%`. Plans that need two steps work `53.4%` of the time (copying `37.7%`, real rules `97.2%`). The "is it", "how" and "why" answers are set phrases, reading the question is hand-written, and looking for a plan tries every series of up to two events. The events are four simple rules of a made-up world. Only `think_and_generate` does this, not `think_turn`.
+- **What the untold descriptions measure (same file)**: of the `17.8%` that count as wrong, `7.9` points say only things that are true of the object ("the bell sounds crunchy and loud", where "hard" was expected), `3.3` are too close to call, `3.6` are false and `3.1` name the wrong object. That score cannot say much more about reasoning.
+- **Learning consequences**: replaying what was lived through with ever smaller changes (`SETTLE`) raised two-step plans from `54%` to `68%` (16 tuning seeds, noisy); choosing uncertain events to try, more events, and silencing random senses did not help. The engine drops any input of `0.003` or less, so circuits that add up many weak spikes need a high threshold and strong synapses.
 - **What limits hard pictures**: splitting a picture into patches, pairing them, and the list of cues are fixed rules (`gaze.py`), computed on the picture rather than by spiking neurons, and assume objects of one or two flat colours.
 - **High-priority next targets** (see `HANDOFF.md` for full details):
   1. **Sensory recovery & metaplasticity**: Raise `touch_taste_naming_top1` back to `>=97%` (from `92.5%`), `word_to_vision_cos >= 0.90`, and add synaptic-tagging consolidation in `NeuroGenesisBrain.teach_concept` so old-24 retention on `stress_benchmark` reaches `>=92%`.

@@ -47,6 +47,7 @@ from typing import Any, Dict, FrozenSet, List, Optional, Sequence, Tuple
 
 import numpy as np
 
+from neurogenesis.brain.consequences import Consequences
 from neurogenesis.brain.connectome import BrainPerception, NeuroGenesisBrain
 from neurogenesis.brain.exploration import Explorer
 from neurogenesis.engine.network import EventDrivenSpikingNetwork, SimulationResult
@@ -61,6 +62,7 @@ from neurogenesis.transformer.episodes import (
     parse_prompt,
     tokenize_text,
 )
+from neurogenesis.transformer import reasoning
 from neurogenesis.transformer.word_learning import MEANINGS, NOT, WordLesson, related_slots
 from neurogenesis.world.sensory_world import (
     ATTRIBUTE_WORDS,
@@ -149,6 +151,8 @@ class ThoughtGenerationResult:
     description_recalled: bool = False
     # True when the object is unfamiliar and the brain asked what it is (see `hear_answer`)
     asked: bool = False
+    # Events the brain thought through to get to its answer, in order (see `reasoning`)
+    imagined_events: Tuple[str, ...] = ()
 
 
 _OPPONENT_PAIRS: Tuple[Tuple[int, int], ...] = (
@@ -501,6 +505,9 @@ class SpikingCorticalTransformer:
         self._wm_last_attended_entity: Optional[str] = None
         self._novelty: Optional[Explorer] = None
         self._asked_about: Optional[WorkingMemorySlotState] = None
+
+        # What happens to things that are heated, dropped ... (learned by `reasoning.play_with_things`)
+        self.consequences: Optional[Consequences] = None
 
         # Build the multi-column Spiking Transformer cortex
         self.cortex = EventDrivenSpikingNetwork(seed=seed + 500)
@@ -1515,7 +1522,6 @@ class SpikingCorticalTransformer:
         raw_stimuli = raw_stimuli or {}
 
         slots: List[WorkingMemorySlotState] = []
-        raw_profiles: List[np.ndarray] = []
         noun_map = self.sensory_brain.noun_word_to_slot
         attr_to_i = _ATTR_TO_IDX
         opp_map = _OPP_MAP
@@ -1589,7 +1595,6 @@ class SpikingCorticalTransformer:
             if noun_slot < 0:
                 noun_slot = 0
 
-            raw_profiles.append(prof)
             slots.append(
                 WorkingMemorySlotState(
                     slot_idx=s_idx,
@@ -1611,19 +1616,22 @@ class SpikingCorticalTransformer:
                 )
             )
 
-        # Lateral cross-slot sensory contrast normalization (biological PFC scene comparison!)
-        if len(slots) >= 2:
-            mat = np.stack(raw_profiles, axis=0)
-            mean_v = mat.mean(axis=0, keepdims=True)
-            diff = mat - mean_v
-            rel = 1.0 / (1.0 + np.exp(-diff / 0.14))
-            contrasted = np.empty_like(mat)
-            contrasted[:, :8] = np.clip(0.75 * mat[:, :8] + 0.25 * rel[:, :8], 0.0, 1.0)
-            contrasted[:, 8:] = np.clip(0.42 * mat[:, 8:] + 0.58 * rel[:, 8:], 0.0, 1.0)
-            for s_idx, slot in enumerate(slots):
-                slot.contrast_keys = contrasted[s_idx].astype(np.float32)
-
+        self._compare_slots(slots)
         return slots
+
+    @staticmethod
+    def _compare_slots(slots: Sequence[WorkingMemorySlotState]) -> None:
+        """Lateral cross-slot sensory contrast normalization (biological PFC scene comparison!)"""
+        if len(slots) < 2:
+            return
+        mat = np.stack([slot.sensory_profile for slot in slots], axis=0)
+        diff = mat - mat.mean(axis=0, keepdims=True)
+        rel = 1.0 / (1.0 + np.exp(-diff / 0.14))
+        contrasted = np.empty_like(mat)
+        contrasted[:, :8] = np.clip(0.75 * mat[:, :8] + 0.25 * rel[:, :8], 0.0, 1.0)
+        contrasted[:, 8:] = np.clip(0.42 * mat[:, 8:] + 0.58 * rel[:, 8:], 0.0, 1.0)
+        for slot, keys in zip(slots, contrasted):
+            slot.contrast_keys = keys.astype(np.float32)
 
     # -----------------------------------------------------------------------
     # Stage 6 Developmental Pretraining: Local STDP + Homeostasis (Zero Backprop!)
@@ -2272,7 +2280,14 @@ class SpikingCorticalTransformer:
         Think about one prompt. `raw_stimuli` maps an object's place in the scene to what is
         sensed (`image`, `touch`, `taste`, `sound`). With a second take of the same object under
         `again`, the brain can tell that it is unfamiliar, and then asks what it is.
+
+        A brain that has watched what happens to things also answers "i cool the water . is it
+        hard ?", "how do i make the pillow hard ?" and "the water is hard now . why ?".
         """
+        if self.consequences is not None:
+            reasoned = reasoning.think_through(self, prompt, raw_stimuli, max_gen_tokens)
+            if reasoned is not None:
+                return reasoned
         known = list(self.sensory_brain.noun_word_to_slot.keys())
         parsed = parse_prompt(prompt, known_nouns=known)
         if self.learned_attention:
@@ -2855,6 +2870,8 @@ class SpikingCorticalTransformer:
         path.parent.mkdir(parents=True, exist_ok=True)
         sens_path = path.with_suffix(".sensory.npz")
         self.sensory_brain.save(sens_path)
+        if self.consequences is not None:
+            self.consequences.save(path.with_suffix(".consequences.npz"))
         np.savez_compressed(
             path,
             cortex_syn_weight=self.cortex.syn_weight,
@@ -2871,6 +2888,7 @@ class SpikingCorticalTransformer:
                     "heard_words": self.heard_words,
                     "vocab": self.vocab,
                     "sensory_path": sens_path.name,
+                    "knows_consequences": self.consequences is not None,
                 }
             ),
         )
@@ -2913,6 +2931,8 @@ class SpikingCorticalTransformer:
         else:
             raise ValueError(f"Checkpoint has more neurons ({n_saved_neu}) than cortex ({n_cur_neu})")
         model.heard_words = dict(meta.get("heard_words", {}))
+        if meta.get("knows_consequences"):
+            model.consequences = Consequences.load(path.with_suffix(".consequences.npz"), backend=model.backend)
         model._rebuild_cortex_csr()
         model.stage = int(meta["stage"])
         model.sleep_cycles = int(meta["sleep_cycles"])
