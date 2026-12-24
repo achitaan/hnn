@@ -19,7 +19,7 @@ import ast
 import json
 from collections import Counter
 from pathlib import Path
-from typing import Any, Callable, Dict, Hashable, List, Optional, Sequence, Set, Tuple
+from typing import Any, Callable, Dict, FrozenSet, Hashable, List, Optional, Sequence, Set, Tuple
 
 import numpy as np
 
@@ -41,10 +41,19 @@ class SentenceSorter(Sorter):
     START, STRONGEST = 1.0, 20.0
     SILENCE = -400.0
     LAPSES = 0.0
+    LEAST = 0.95
 
     def _evidence(self, items: Sequence[Any], present: Sequence[np.ndarray]) -> Tuple[float, float]:
         n = max(len(ids) for ids in present) + 1
-        return 0.95 * n, 1.5 * n      # synapses start at 1, and the best kind has always gained
+        return self.LEAST * n, 1.5 * n      # synapses start at 1, and most of the best kind's have gained
+
+    def again(self, items: Sequence[Any], allowed: Sequence[FrozenSet[str]]) -> List[Tuple[Optional[str], float]]:
+        """When nothing comes to mind: listen to weaker evidence too."""
+        self.LEAST = 0.2
+        try:
+            return self.sort(items, allowed)
+        finally:
+            del self.LEAST
 
 
 class Speaker:
@@ -198,11 +207,23 @@ class Speaker:
             frozenset(k for k in self.next.kinds if not k.startswith("<")
                       or int(k[-2]) < len(m.things if k.startswith("<thing") else m.qualities)) for m in messages
         ]
+        must = [
+            {f"<quality {i}>" for i in range(len(m.qualities))} | {f"<thing {i}>" for i, t in enumerate(m.things) if t.how != GIVEN}
+            for m in messages
+        ]
         open_ = list(range(len(messages)))
         for _ in range(MAX_STEPS):
             if not open_:
                 break
-            chosen = self.next.sort([self._cues(meant[i], steps[i]) for i in open_], [can[i] for i in open_])
+            # Nor is it done while something in mind is unsaid ("it" will do for what was talked about just now)
+            may = [can[i] - {END} if must[i] - set(steps[i]) else can[i] for i in open_]
+            chosen = self.next.sort([self._cues(meant[i], steps[i]) for i in open_], may)
+            # When nothing comes to mind, it tries harder, at something it has not said yet
+            stuck = [j for j, (step, _) in enumerate(chosen) if step is None]
+            if stuck:
+                fresh = [may[j] - {s for s in steps[open_[j]] if not s.startswith("+")} for j in stuck]
+                for j, again in zip(stuck, self.next.again([self._cues(meant[open_[j]], steps[open_[j]]) for j in stuck], fresh)):
+                    chosen[j] = again
             for i, (step, _) in zip(open_, chosen):
                 steps[i].append(step or END)
             open_ = [i for i in open_ if steps[i][-1] != END]
