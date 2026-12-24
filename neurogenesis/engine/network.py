@@ -452,7 +452,9 @@ class EventDrivenSpikingNetwork:
             post_idx = (nz_j + p_post.start_idx).astype(np.int32)
             weights = mat[nz_i, nz_j].astype(np.float32)
         else:
-            if connectivity >= 0.999:
+            if connectivity <= 0.0:   # no synapses yet; they are sprouted later (see `sprout`)
+                ii = jj = np.empty(0, dtype=np.int32)
+            elif connectivity >= 0.999:
                 ii, jj = np.meshgrid(
                     np.arange(p_pre.size, dtype=np.int32),
                     np.arange(p_post.size, dtype=np.int32),
@@ -698,6 +700,53 @@ class EventDrivenSpikingNetwork:
         self.group_start_syn = np.array([self.groups[g].start_syn for g in self.group_order], dtype=np.int32)
         self.group_count = np.array([self.groups[g].count for g in self.group_order], dtype=np.int32)
         self.rebuild_csr()
+
+    def sprout(
+        self, name: str, pre: np.ndarray, post: np.ndarray, weight: np.ndarray | float,
+        delay: np.ndarray, w_max: Optional[np.ndarray] = None,
+    ) -> None:
+        """
+        Grow new synapses in the tract `name`, from neurons `pre` to neurons `post` (numbered over the
+        whole network). `w_max` limits each new synapse on its own; by default the tract's limit holds.
+        Existing synapses keep their weights and delays, but not their index.
+        """
+        grp = self.groups[name]
+        n = len(pre)
+        if n == 0:
+            return
+        limit = np.full(n, grp.w_max, dtype=np.float32) if w_max is None else np.asarray(w_max, dtype=np.float32)
+        weight = np.broadcast_to(np.asarray(weight, dtype=np.float32), n)
+        assert np.all(weight >= grp.w_min) and np.all(weight <= limit) and np.all(limit <= grp.w_max), "weight out of range"
+        for ids, pop in ((pre, self.populations[grp.pre_pop]), (post, self.populations[grp.post_pop])):
+            assert np.min(ids) >= pop.start_idx and np.max(ids) < pop.end_idx, f"not neurons of {pop.name}"
+        new = {
+            "syn_pre": pre, "syn_post": post, "syn_weight": weight, "syn_delay": np.maximum(delay, 0.15),
+            "syn_group": np.full(n, grp.group_id), "syn_w_min": np.full(n, grp.w_min), "syn_w_max": limit,
+        }
+        at = grp.start_syn + grp.count
+        self._set_synapses(
+            {a: np.concatenate([getattr(self, a)[:at], np.asarray(new[a], dtype=getattr(self, a).dtype), getattr(self, a)[at:]])
+             for a in _SYNAPSE_ARRAYS}
+        )
+
+    def _set_synapses(self, arrays: Dict[str, np.ndarray]) -> None:
+        """Replace all synapses. They must be sorted by tract."""
+        for a in _SYNAPSE_ARRAYS:
+            setattr(self, a, np.ascontiguousarray(arrays[a], dtype=getattr(self, a).dtype))
+        self.n_synapses = len(self.syn_pre)
+        counts = np.bincount(self.syn_group, minlength=self.n_groups)
+        starts = np.concatenate([[0], np.cumsum(counts)[:-1]])
+        for g, start, count in zip(self.group_order, starts, counts):
+            self.groups[g].start_syn, self.groups[g].count = int(start), int(count)
+        self.group_start_syn, self.group_count = starts.astype(np.int32), counts.astype(np.int32)
+        self.rebuild_csr()
+
+    def synapse_state(self) -> Dict[str, np.ndarray]:
+        """Every synapse, for saving a network that has sprouted new ones."""
+        return {a: getattr(self, a).copy() for a in _SYNAPSE_ARRAYS}
+
+    def restore_synapses(self, state: Dict[str, np.ndarray]) -> None:
+        self._set_synapses(state)
 
     def build_group_array(self, values: Optional[Dict[str, float]], default: float = 1.0) -> np.ndarray:
         """Pre-compile a per-group float32 array for zero-overhead repeated run() calls."""

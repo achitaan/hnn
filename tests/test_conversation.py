@@ -148,3 +148,29 @@ def test_words_rule_out_some_readings():
     may = Listener._may_want
     assert not {"tell", "remove", "add", "define"} & may([None, None, "quality"], False)
     assert "define" in may([None, None, "quality"], True) and "define" in may(["<new>", None, "quality"], False)
+
+
+def test_thousands_of_words_to_say_stay_small_and_can_be_used_and_saved(trained, tmp_path):
+    model = copy.deepcopy(trained)
+    before, small = answers(model), model.cortex.n_synapses
+    for i in range(3000):
+        model.add_spoken_word(f"word{i}")
+    assert model.cortex.n_synapses < 3 * small    # 9 million if every new word were linked to every other
+    model.learn_reply("word7 {n} word2999 {q}", 6)
+    model.save_checkpoint(tmp_path / "brain.npz")
+    loaded = SpikingCorticalTransformer.load_checkpoint(tmp_path / "brain.npz")
+    for brain in (model, loaded):
+        assert answers(brain) == before and brain.cortex.verify_dales_law()
+        words, _, (_, _, ties), _ = brain._speak(6, brain.sensory_brain.noun_word_to_slot["apple"], 0, 0)
+        assert words == ["word7", "apple", "word2999", "red"] and ties == 0
+
+
+def test_brains_saved_with_all_words_linked_still_load(trained, tmp_path):
+    model = copy.deepcopy(trained)
+    model.sprouts_speech = False
+    model.grow(n_vocab=200)
+    model.learn_reply("okay the {n} is gone", 6)
+    model.save_checkpoint(tmp_path / "brain.npz")
+    loaded = SpikingCorticalTransformer.load_checkpoint(tmp_path / "brain.npz")
+    assert not loaded.sprouts_speech and np.array_equal(loaded.cortex.syn_weight, model.cortex.syn_weight)
+    assert answers(loaded) == answers(model)

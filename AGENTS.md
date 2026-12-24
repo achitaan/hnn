@@ -51,6 +51,9 @@ Every change **must** preserve these invariants:
   - `lessons.py` — sentences with what they want and the part each word plays. `held_out_wordings.py` — test wordings: DEV for tuning, FINAL only for reporting. Never copy either into the lessons.
   - `conversation.py` — `Listener` (learned: what is wanted, which word does what) and `Conversation` (fixed rules: what to do about it).
   - `benchmark.py` — ten-turn conversations in unheard wordings. Same seeds as `fair_benchmark`.
+- `neurogenesis/language/` — Real words:
+  - `word_store.py` — `WordStore`, a separate spiking store of spellings and descriptions; `real_words()` lists 31,243 common words from `words.json.gz` (made by `build_words.py`).
+  - `benchmark.py` — the store at 1,000 to 30,000 words. `speech_benchmark.py` — what a growing vocabulary costs the speech cortex.
 - `neurogenesis/world/` — Synthetic multi-sensory concept stimuli.
 - `neurogenesis/training/` — Developmental & GPT training pipelines.
 - `neurogenesis/server/` & `web/` — FastAPI server and interactive Brain / Spiking GPT Studio UI.
@@ -97,6 +100,8 @@ python3 -m neurogenesis.benchmarks.exploration_benchmark --world big   # or orig
 python3 -m neurogenesis.transformer.asking_benchmark
 python3 -m neurogenesis.benchmarks.sight_benchmark           # about 15 min on 4 cores
 python3 -m neurogenesis.conversation.benchmark               # raises brains first (3 min each, kept in /tmp), then about 1 min
+python3 -m neurogenesis.language.benchmark                   # real words; about 9 min on 4 cores
+python3 -m neurogenesis.language.speech_benchmark            # about 2 min
 python3 -m neurogenesis.transformer.whole_brain_benchmark    # one brain, every skill; about 25 min on 4 cores
 ```
 
@@ -151,6 +156,9 @@ As of Wave 2 (`main` commit `591e962`):
 - **More varied lessons (8 final seeds, one run on a fresh FINAL set)**: 530 sentence forms instead of 146, and readings that the words cannot support are ruled out (`Listener._may_want`: nothing leaves in a sentence without a thing). Turns right `85.2%` to `90.7%` (`results/conversation_final_fewer_lessons.json`, `results/conversation_final_varied.json`), flawless conversations `24.8%` to `40.4%`, the same question about another thing `55.6%` to `75.4%`, things leaving `58.4%` to `85.3%`. **Not better**: new words being explained (`69.1%` to `70.0%`) and then used (`41.5%` to `47.2%`), although on SECOND, used for tuning, they reached `100%`. In lesson wordings the same question about another thing went from `86.6%` to `80.4%`. Twice as many lessons did not help. FINAL has now been used: tune further only with a new set.
 - **What is learned and what is fixed there**: what a sentence wants, which word does what, word meanings and the reply sentences are learned by local plasticity, from lessons that state the kind of sentence and the part of each word. Fixed are what to do for each kind, how yes and no are decided, that a yes-or-no question has exactly one quality in question, and the phrases `what does X mean ?`, `okay , X means Y .` and `i do not understand .`.
 - **Vocabulary without a limit**: `NeuroGenesisBrain.grow_vocabulary` and `SpikingCorticalTransformer.grow` add word neurons when all are taken. `EventDrivenSpikingNetwork.inherit` keeps every older neuron, synapse and delay, so old answers are identical. Networks are rebuilt in the same steps on loading (`growths`), since new random synapses depend on the sizes. After 40 new names the brain says all 40 (invented objects, all senses) and still picks the right old object `97.1%` of the time (before: `97.8%`).
+- **Thousands of words in speech (`results/words_speech.json`, one brain)**: words learned later start without syntax synapses and sprout them when first used in a sentence (`_sprout_speech`, `EventDrivenSpikingNetwork.sprout`). Linking all pairs, as before, made synapses grow with the square of the vocabulary. `n_heard` still grows by 42 synapses a word (`HEARD_WORD->MEANING`), and each noun costs about 380 in the cortex.
+- **Real words (8 final seeds, `results/words_final.json`)**: `WordStore` taught 30,000 words uses `739k` synapses (24 a word) and gets every tested word right, spelled correctly, including the first 500 learned. What declines as words are added is ambiguity, not memory: from half a description `96.8%` (1,000 words) to `78.3%` (30,000), against `79.0%` when all descriptions are compared by computation; misspelled words `90.0%` to `80.2%` against `80.3%`. (In the `first` columns the computed figures are too high: ties go to the word learned first.) **Limits**: letters stand in for sounds, a meaning is only a list of other words, one sense per word, and the store is not yet used in conversations or tied to the senses.
+- **Shared neurons for words were not smaller**: sparse codes need (active cells) squared synapses per link, 50 to 700 a word against 2 to 4 for word-to-description links with a neuron per word (computed, one seed).
 - **What limits hard pictures**: splitting a picture into patches, pairing them, and the list of cues are fixed rules (`gaze.py`), computed on the picture rather than by spiking neurons, and assume objects of one or two flat colours.
 - **High-priority next targets** (see `HANDOFF.md` for full details):
   1. **Sensory recovery & metaplasticity**: Raise `touch_taste_naming_top1` back to `>=97%` (from `92.5%`), `word_to_vision_cos >= 0.90`, and add synaptic-tagging consolidation in `NeuroGenesisBrain.teach_concept` so old-24 retention on `stress_benchmark` reaches `>=92%`.
