@@ -197,6 +197,11 @@ class EventListener:
                 told = self.understand(x.told)
                 if told is not None and x.looked_at in (told.doer, told.done_to):
                     items.append((x.asked, ASKS_DOER if x.looked_at == told.doer else ASKS_DONE_TO))
+                    asked = self._shape(x.asked)     # one named in the question has the part it had before
+                    sides += [
+                        (self._place_cues(asked, i), DOER if w == told.doer else DONE_TO)
+                        for i, w in enumerate(x.asked) if w in (told.doer, told.done_to)
+                    ]
             items += [(other[int(j)], OTHER) for j in rng.integers(len(other), size=batch)]
             rate = rates[k // batch]
             if sides:
@@ -221,10 +226,25 @@ class EventListener:
         }
 
     # -- Understanding ------------------------------------------------------------------
-    def wants_what(self, words: Sequence[str]) -> str:
-        """A sentence that does not name two cannot tell who did what to whom."""
-        could = frozenset(WANTS if len({w for w in words if w in self.nouns}) > 1 else (ASKS_DOER, ASKS_DONE_TO, OTHER))
-        return self.wants.sort([self._sentence_cues(self._shape(words))], [could])[0][0] or OTHER
+    def wants_what(self, words: Sequence[str], told: Sequence[Told] = ()) -> str:
+        """
+        A sentence that does not name two cannot tell who did what to whom. One with the verb of
+        something told before (`told`) is about that, however it is put. If a question names one of
+        the two, it asks for the other, so what counts is the part of the one named.
+        """
+        named = {w for w in words if w in self.nouns}
+        could = {ASKS_DOER, ASKS_DONE_TO} | ({EVENT} if len(named) > 1 else set())
+        if not self._reminds(words, told):
+            could.add(OTHER)
+        wants = self.wants.sort([self._sentence_cues(self._shape(words))], [frozenset(could)])[0][0] or OTHER
+        if wants in (ASKS_DOER, ASKS_DONE_TO) and len(named) == 1:
+            i = next(i for i, w in enumerate(words) if w in named)
+            part, _ = self.plays.sort([self._place_cues(self._shape(words), i)])[0]
+            wants = {DOER: ASKS_DONE_TO, DONE_TO: ASKS_DOER}.get(part, wants)
+        return wants
+
+    def _reminds(self, words: Sequence[str], told: Sequence[Told]) -> bool:
+        return any(self._alike(w, x) for event in told for x in self.content(event.words) for w in self.content(words))
 
     def understand(self, words: Sequence[str]) -> Optional[Told]:
         """Who does it to whom; None unless two are named."""

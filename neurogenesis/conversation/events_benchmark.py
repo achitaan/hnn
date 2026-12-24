@@ -53,14 +53,21 @@ SECOND: Wordings = {
     DOER: ("do you know what {past} the {b} ?", "which of these was {ing} ?", "and who did all the {ing} ?", "the {b} was {done} by what ?"),
     DONE_TO: ("do you know what was {done} ?", "which of these did the {a} {plain} ?", "and who was {done} there ?", "the {a} {past} what ?"),
 }
-FINAL: Wordings = {
+# Reported once before a told event could remind it of a question (results/events_final_before_reminding.json), then used for tuning
+THIRD: Wordings = {
     ACTIVE: ("last night the {a} {past} the {b} twice .", "my friend says the {a} is {ing} the {b} .", "listen , a {a} has just {done} the {b} .", "the {a} will soon {plain} your {b} ."),
     PASSIVE: ("last night the {b} was {done} twice by the {a} .", "my friend says the {b} is {done} by the {a} .", "listen , a {b} has just been {done} by the {a} .", "your {b} will soon be {done} by the {a} ."),
     DOER: ("what do you think {past} the {b} ?", "name the one that was {ing} .", "and what thing keeps {ing} the {b} ?", "whatever {past} the {b} ?", "is there something that {past} the {b} ?"),
     DONE_TO: ("what do you think the {a} {past} ?", "name the one that was {done} .", "and what thing does the {a} keep {ing} ?", "whatever did the {a} {plain} ?", "is there something that was {done} ?"),
 }
+FINAL: Wordings = {
+    ACTIVE: ("in the garden the {a} {past} the {b} .", "believe it or not , the {a} {s} the {b} .", "every day the {a} {s} one {b} .", "while we were asleep the {a} {past} the {b} ."),
+    PASSIVE: ("in the garden the {b} was {done} by the {a} .", "believe it or not , the {b} is {done} by the {a} .", "every day one {b} is {done} by the {a} .", "while we were asleep the {b} was {done} by the {a} ."),
+    DOER: ("quick , what {past} the {b} ?", "show me the thing that {s} the {b} .", "point at the one {ing} .", "any idea who was {ing} just now ?", "i forgot who did the {ing} ."),
+    DONE_TO: ("quick , what did the {a} {plain} ?", "show me the thing that the {a} {s} .", "point at the one being {done} .", "any idea who was {done} just now ?", "i forgot who got {done} ."),
+}
 ORDINARY = ("is the {n} loud ?", "is the {n} sweet ?", "what does the {n} feel like ?", "which one is red ?", "what is next to the {n} ?")
-WORDINGS: Dict[str, Wordings] = {"dev": DEV, "second": SECOND, "final": FINAL}
+WORDINGS: Dict[str, Wordings] = {"dev": DEV, "second": SECOND, "third": THIRD, "final": FINAL}
 N = 160
 
 

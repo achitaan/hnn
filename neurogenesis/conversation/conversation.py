@@ -339,7 +339,7 @@ class Conversation:
     def _about_events(self, words: List[str], leaves: bool) -> Optional[Tuple[str, str]]:
         """Remember what is said to happen and answer who did it, or whom it was done to; None if it is about something else."""
         self.events.nouns.update(self._nouns)
-        wants = self.events.wants_what(words)
+        wants = self.events.wants_what(words, self.happened)
         if wants == OTHER:
             return None
         if wants == EVENT:

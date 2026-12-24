@@ -9,7 +9,7 @@ from neurogenesis.conversation.conversation import PLAN, REPLIES, Conversation, 
 from neurogenesis.conversation.events import (
     ASKED, ASKS_DOER, ASKS_DONE_TO, DOABLE, EVENT, OTHER, TOLD, EventListener, build_event_lessons, learn_events,
 )
-from neurogenesis.conversation.events_benchmark import DEV, FINAL, SECOND
+from neurogenesis.conversation.events_benchmark import DEV, FINAL, SECOND, THIRD
 from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
 from neurogenesis.world.sensory_world import CORE_CONCEPTS
 from neurogenesis.world.verbs import VERBS, forms
@@ -50,11 +50,20 @@ def test_which_one_a_question_asks_for(ear):
     assert ear.wants_what("the apple is red .".split()) == OTHER
 
 
+def test_a_told_event_reminds_it_of_the_question(ear):
+    told = [ear.understand("the coin gorps the bell .".split())]
+    for text, wanted in (
+        ("name whichever got gorped .", ASKS_DONE_TO), ("the bell was gorped by what ?", ASKS_DOER), ("the coin gorped what ?", ASKS_DONE_TO),
+    ):
+        assert ear.wants_what(text.split(), told) == wanted
+    assert ear.wants_what("the bell is loud .".split(), told) == OTHER
+
+
 def test_test_wordings_are_not_in_the_lessons():
     lessons = {w for d in (TOLD, ASKED) for ws in d.values() for w in ws}
-    sets = [{w for ws in d.values() for w in ws} for d in (DEV, SECOND, FINAL)]
+    sets = [{w for ws in d.values() for w in ws} for d in (DEV, SECOND, THIRD, FINAL)]
     assert not lessons & set.union(*sets)
-    assert not sets[2] & (sets[0] | sets[1])
+    assert not sets[3] & (sets[0] | sets[1] | sets[2])
 
 
 def test_lessons_are_as_seen():
