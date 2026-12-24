@@ -122,3 +122,24 @@ def test_swapped_changes_only_the_order():
     for _ in range(10):
         t = corpus.swapped(s, rng)
         assert t != s and sorted(t) == sorted(s) and t[-1] == "?"
+
+
+def test_a_saved_circuit_judges_as_before(tmp_path):
+    from neurogenesis.language.kinds import WordKinds, company
+
+    rng = np.random.default_rng(2)
+    heard = _language(rng, 150, lambda a, b: True)
+    words = sorted({w for s in heard for w in s})
+    kinds = WordKinds(6, seed=2)
+    kinds.learn(company(heard, words, n_context=10, n_cues=6), {w: 1.0 for w in words})
+    circuit = SentenceCircuit(kinds.kind_of, COMMON, seed=2, guess=kinds.guess)
+    circuit.expecting = type(circuit.expecting)(seed=2, n_cues=64, n_next=8)   # small, so that it has to grow
+    circuit.expecting.SEEN = 1
+    circuit.listen(heard)
+    assert len(circuit.expecting.sizes) > 1
+    test = _language(rng, 12, lambda a, b: True) + [("the", "blicks", "that", "the", "dog", "sees", "are", "wuggy", ".")]
+    path = tmp_path / "ear.npz"
+    circuit.save(path, kinds)
+    again = SentenceCircuit.load(path)
+    assert np.array_equal(again.wrongness(test), circuit.wrongness(test))
+    assert again.thing("blicks") == circuit.thing("blicks") is not None

@@ -137,6 +137,15 @@ class WordKinds:
         chosen = self._choose([sound(w) or ["?"] for w in words]) if words else []
         return {w: k for w, k in zip(words, chosen) if k is not None}
 
+    def state(self) -> Dict[str, object]:
+        return {"n_kinds": self.n_kinds, "seed": self.sorter.seed, "sorter": self.sorter.state()}
+
+    @classmethod
+    def restore(cls, state: Dict[str, object], weights: np.ndarray) -> "WordKinds":
+        out = cls(int(state["n_kinds"]), seed=int(state["seed"]))
+        out.sorter.restore(state["sorter"], weights)
+        return out
+
     def members(self) -> Dict[int, List[str]]:
         out: Dict[int, List[str]] = {}
         for w, k in self.kind_of.items():
