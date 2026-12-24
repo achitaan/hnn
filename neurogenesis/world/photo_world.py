@@ -53,7 +53,10 @@ class Photos:
 
 
 def load(split: str, home: Path = HOME) -> Photos:
-    """`lessons` (from COCO's training photos), `dev` or `final` (two halves of its validation photos)."""
+    """
+    `lessons` and `talk` (both from COCO's training photos, `talk` for learning to speak about photos
+    whose words were not learned from them), `dev` or `final` (two halves of its validation photos).
+    """
     file = home / f"{split}.npz"
     if not file.exists():
         raise FileNotFoundError(f"{file} is missing; run python3 -m neurogenesis.world.photo_world first")
@@ -82,7 +85,7 @@ def _fetch(url: str) -> Optional[np.ndarray]:
     return shrink(raw)
 
 
-def prepare(n_lessons: int, home: Path = HOME, seed: int = 0, workers: int = 32) -> None:
+def prepare(n_lessons: int, n_talk: int, home: Path = HOME, seed: int = 0, workers: int = 32) -> None:
     home.mkdir(parents=True, exist_ok=True)
     if not (home / CAPTIONS).exists():
         partial = home / (CAPTIONS + ".part")
@@ -98,8 +101,10 @@ def prepare(n_lessons: int, home: Path = HOME, seed: int = 0, workers: int = 32)
             column = {c["id"]: i for i, c in enumerate(marked["categories"])}
             kinds = [c["name"] for c in marked["categories"]]
             order = [int(i) for i in rng.permutation(sorted(said))]
-            splits = {"lessons": order[:n_lessons]} if part == "train2017" else {"dev": order[:2500], "final": order[2500:]}
+            splits = {"lessons": order[:n_lessons], "talk": order[n_lessons:n_lessons + n_talk]} if part == "train2017" else {"dev": order[:2500], "final": order[2500:]}
             for split, ids in splits.items():
+                if not ids or (home / f"{split}.npz").exists():
+                    continue
                 row = {p: i for i, p in enumerate(ids)}
                 objects = np.zeros((len(ids), len(kinds)), dtype=bool)
                 for a in marked["annotations"]:
@@ -115,6 +120,7 @@ def prepare(n_lessons: int, home: Path = HOME, seed: int = 0, workers: int = 32)
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--photos", type=int, default=20000, help="photos for lessons")
+    parser.add_argument("--talk", type=int, default=20000, help="more photos, for learning to speak about them")
     parser.add_argument("--home", type=Path, default=HOME)
     args = parser.parse_args()
-    prepare(args.photos, args.home)
+    prepare(args.photos, args.talk, args.home)
