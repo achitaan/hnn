@@ -1,0 +1,76 @@
+"""What verbs do to things: after "ate" the apple is gone, after "washed" it is still there."""
+
+import re
+
+import numpy as np
+import pytest
+
+from neurogenesis.conversation import held_out_wordings as held_out
+from neurogenesis.conversation.conversation import Conversation, learn_to_converse
+from neurogenesis.conversation.lessons import build_lessons
+from neurogenesis.conversation.outcomes import EVERYDAY, GONE, STILL_THERE, Outcomes, learn_outcomes, outcome
+from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
+from neurogenesis.world.more_verbs import MORE_VERBS, all_forms
+from neurogenesis.world.sensory_world import CORE_CONCEPTS
+from neurogenesis.world.verbs import VERBS
+
+
+@pytest.fixture(scope="module")
+def outcomes():
+    return learn_outcomes(seed=3)
+
+
+def test_it_learns_from_watching_what_becomes_of_things(outcomes):
+    for word in ("took", "eaten", "hiding", "lost"):
+        assert outcomes.after(word) == GONE
+    for word in ("washed", "kisses", "painting", "seen"):
+        assert outcomes.after(word) == STILL_THERE
+    assert outcomes.after("gorped") is None
+
+
+def test_most_verbs_are_learned_as_they_were_shown(outcomes):
+    words = {(w, outcome(v)) for v in EVERYDAY for w in all_forms(v).values() if v != "leave"}
+    assert np.mean([outcomes.after(w) == o for w, o in words]) > 0.9
+
+
+def test_both_engines_learn_the_same_outcomes():
+    fast, slow = learn_outcomes(3, 300), learn_outcomes(3, 300, use_cpp=False)
+    assert np.allclose(fast.circuit.net.syn_weight, slow.circuit.net.syn_weight, atol=1e-4)
+    assert fast.circuit.net.verify_dales_law()
+
+
+def test_outcomes_survive_saving(outcomes):
+    again = Outcomes(3)
+    again.restore(outcomes.state(), outcomes.circuit.net.syn_weight)
+    assert all(again.after(w) == outcomes.after(w) for w in ("took", "washed", "gorped"))
+
+
+def test_the_new_verbs_are_not_in_the_old_table():
+    assert not {*VERBS} & {*MORE_VERBS}
+    assert all_forms("see")["ing"] == "seeing" and all_forms("grab")["past"] == "grabbed" and all_forms("eat")["done"] == "eaten"
+
+
+def test_sentences_for_testing_are_not_lessons():
+    things = re.compile(rf"\b({'|'.join(CORE_CONCEPTS)})\b")
+    lessons = {things.sub("{n}", " ".join(x.words)) for x in build_lessons(40_000, 0)}
+    tested = {*held_out.GONE, *held_out.STILL_THERE, *held_out.GONE_FINAL, *held_out.STILL_THERE_FINAL}
+    for wordings in (held_out.SECOND, held_out.THIRD, held_out.TALK, held_out.NIGHTS, held_out.FINAL, held_out.FINAL_2, held_out.FINAL_3):
+        tested |= {*wordings["remove"], *wordings["add"]}
+    assert not lessons & tested
+
+
+def test_it_hears_whether_a_thing_is_gone(tmp_path):
+    model = SpikingCorticalTransformer.load_checkpoint("checkpoints/gpt_latest.npz")
+    talk = learn_to_converse(model, 0)
+    talk.save(tmp_path / "talk.npz")
+    for conversation in (talk, Conversation.load(tmp_path / "talk.npz")):
+        for text, gone in (("my uncle ate the apple .", True), ("somebody took the apple .", True), ("the apple was eaten .", True),
+                           ("my uncle washed the apple .", False), ("somebody kissed the apple .", False), ("the apple was painted .", False)):
+            conversation.start_over()
+            conversation.say("i see a coin , a bell and a apple .")
+            assert ("gone" in conversation.say(text).text.split()) == gone, text
+            assert ("apple" in conversation.scene) != gone
+        conversation.start_over()
+        for text in ("i see a coin and a apple .", "the coin ate the apple ."):
+            conversation.say(text)
+        assert "apple" in conversation.say("so what was eaten ?").text.split()

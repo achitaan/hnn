@@ -6,6 +6,11 @@ final set for the first version of the conversation code, THIRD the one for the 
 first two versions with word forms. FINAL was written after those, FINAL_2 too. They are only for reporting a finished
 change: never tune on them. NIGHTS was written before anything about sleep (`nights`) was tried, for
 reporting that; the same holds for it. TALK is for tuning, like DEV and SECOND, but as hard as THIRD and NIGHTS.
+FINAL_3 was written before the brain learned what verbs do to things (`outcomes`), and has been used once, for
+reporting that. FINAL_2 was looked at while tuning that, so with `outcomes` it is no longer unseen.
+
+GONE and STILL_THERE are sentences in which something happens to a thing. After the first it is out of
+reach, after the others it is not. GONE_FINAL and STILL_THERE_FINAL are only for reporting, and have been used once.
 
   {r}  what is talked about ("the hot one", "it", "the bell")      {n}  an object's name
   {s}  taste, feel, look or sound     {v}  bite, touch, look at, listen to     {q}  a quality
@@ -548,3 +553,102 @@ FINAL_2_REFERENCES: Wordings = {
     "it": ("it",),
     "other": ("the other item", "the other one we have"),
 }
+
+FINAL_3: Wordings = {
+    "scene": (
+        "what do we have today , a {a}", "come and see , a {a}", "under the bed i spy a {a}", "my pocket holds a {a}",
+        "this morning i woke up to a {a}", "somebody lent me a {a}",
+    ),
+    "describe": (
+        "shall we {v} {r} ?", "ever wondered how {r} {s}s ?", "mommy lets me {v} {r} .", "i cannot remember how {r} {s}s .",
+        "be so kind and {v} {r} .", "with your own words , how does {r} {s} ?", "what surprises you when you {v} {r} ?",
+        "a baby would love to {v} {r} .", "dare to {v} {r} ?", "it has been long since we {v} {r} .",
+        "how {r} {s}s is what i want to hear .", "quick , {v} {r} !",
+    ),
+    "safe": (
+        "nothing bad happens with {r} , it is safe , no ?", "do grown ups think {r} is safe ?", "am i allowed near {r} , is it safe ?",
+        "how do you know {r} is safe ?",
+    ),
+    "confirm": (
+        "suppose i asked , is {r} {q} ?", "is it a fact that {r} is {q} ?", "{r} , {q} or no ?", "grandpa claims {r} is {q} , what do you think ?",
+        "one question , is {r} {q} ?", "is {r} truly {q} ?", "you would agree {r} is {q} , yes ?", "would you bet that {r} is {q} ?",
+        "might it be that {r} is {q} ?", "is {r} feeling {q} ?", "look again , is {r} {q} ?",
+    ),
+    "identify": (
+        "where can i see something {q} ?", "tell mommy which one is {q} .", "of these toys , which is {q} ?", "i spy something {q} , what is it ?",
+        "please name whatever is {q} .", "the {q} one , do you know what it is ?", "who is the {q} one here ?", "pass me the {q} one .",
+        "can you tell which one is {q} ?", "one of them must be {q} , which one ?", "quick , what is {q} ?",
+    ),
+    "same": (
+        "alright , {r} now ?", "does the same go for {r} ?", "um , and {r} ?", "let us ask that of {r} .", "sorry , not that , {r} .",
+        "forget that one , what about {r} ?", "now over to {r} .", "how would it be for {r} ?", "try that with {r} .",
+    ),
+    "add": (
+        "mommy hands me a {n} .", "ta da , a {n} !", "a {n} walks in .", "we went to the shop and got a {n} .", "i am bringing out a {n} .",
+        "here you go , a {n} .", "it is my birthday and i got a {n} .", "now a {n} sits here as well .", "out of the box comes a {n} .",
+    ),
+    "remove": (
+        "mommy packed the {n} into her bag .", "the {n} is nowhere to be seen .", "my brother snatched the {n} .", "we returned the {n} to its owner .",
+        "the {n} rolled under the fence and was gone .", "i swapped the {n} for some candy .", "daddy drove off with the {n} .", "the {n} has moved to another town .",
+        "the baby swallowed the {n} .", "poof , the {n} is gone .", "they shipped the {n} far away .", "the garbage man took the {n} .",
+        "i buried the {n} in the garden .", "no {n} here any longer .",
+    ),
+    "tell": (
+        "my goodness , the {n} is {q} .", "the {n} was left in the yard and is now {q} .", "after its nap the {n} feels {q} .",
+        "mommy says the {n} has gotten {q} .", "bad news , the {n} is {q} .", "as you can see the {n} is {q} .", "the {n} is {q} , i just checked .",
+        "little by little the {n} got {q} .",
+    ),
+    "define": (
+        "{w} , i was told , is {m} .", "a fancy word for {m} is {w} .", "{w} has the same meaning as {m} .", "kids say {w} if something is {m} .",
+        "daddy taught me that {w} means {m} .", "do not worry , {w} is only {m} .", "if you hear {w} , think {m} .",
+    ),
+    "new_thing": (
+        "guess what , a {w} is {q} and {q2} .", "i once held a {w} , it was {q} and {q2} .", "your average {w} is {q} and {q2} .",
+        "a {w} , as we know , is {q} and {q2} .", "mommy says a {w} is {q} and {q2} .",
+    ),
+}
+FINAL_3_REFERENCES: Wordings = {
+    "quality": ("the {q} toy", "the one with the {q} feel", "that {q} friend of ours", "the one that seems {q}"),
+    "name": ("the {n} of ours", "this lovely {n}", "daddy's {n}", "the {n} from before"),
+    "place": ("the {p} toy", "the {p} one you saw"),
+    "beside": ("the toy next to the {n}", "the one that is right beside the {n}"),
+    "it": ("it",),
+    "other": ("the other toy", "the other one over there"),
+}
+
+GONE: Tuple[str, ...] = (
+    "a thief took the {n} .", "my uncle has eaten the {n} .", "the mouse stole the {n} .", "i gave the {n} to the neighbor .",
+    "she sold the {n} at the market .", "i lost the {n} .", "a crow grabbed the {n} .", "my sister hid the {n} .",
+    "the {n} was stolen last night .", "the {n} got eaten .", "the {n} has been sold .", "i will mail the {n} to my aunt .",
+    "he is throwing the {n} into the river .", "a giant drank the {n} .", "grandpa finished the {n} .", "the wind took the {n} .",
+    "the {n} was sent to grandpa .", "i donated the {n} .", "a robber grabbed the {n} .", "my cousin kept the {n} for himself .",
+    "the {n} left with the train .", "somebody pinched the {n} from us .", "the teacher confiscated the {n} .", "the {n} was lost at sea .",
+    "the cook used up the {n} .", "my aunt bought the {n} from me .", "the fish swallowed the {n} .", "the {n} was given to the poor .",
+)
+STILL_THERE: Tuple[str, ...] = (
+    "a thief watched the {n} .", "my uncle has cleaned the {n} .", "the mouse sniffed the {n} .", "i showed the {n} to the neighbor .",
+    "she painted the {n} at the market .", "i found the {n} .", "a crow pecked the {n} .", "my sister washed the {n} .",
+    "the {n} was painted last night .", "the {n} got scratched .", "the {n} has been washed .", "i will describe the {n} to my aunt .",
+    "he is turning the {n} around .", "a giant tickled the {n} .", "grandpa fixed the {n} .", "the wind shook the {n} .",
+    "the {n} was admired by grandpa .", "i patted the {n} .", "a robber saw the {n} .", "my cousin drew the {n} for himself .",
+    "the {n} played with the train .", "somebody pinched the {n} .", "the teacher measured the {n} .", "the {n} was cleaned at noon .",
+    "the cook wiped the {n} .", "my aunt hugged the {n} .", "the fish kissed the {n} .", "the {n} was shown to the children .",
+)
+GONE_FINAL: Tuple[str, ...] = (
+    "a monkey took the {n} .", "the king has eaten the {n} .", "my neighbor stole the {n} .", "the girl gave the {n} to her teacher .",
+    "yesterday he sold the {n} .", "the pirate lost the {n} .", "a boy grabbed the {n} .", "the clown is hiding the {n} .",
+    "the {n} was bought by a lady .", "the {n} got thrown into the lake .", "the {n} was taken by the police .", "tomorrow i will send the {n} to a friend .",
+    "a goat ate the {n} for lunch .", "the queen drank the {n} .", "mommy finished the {n} .", "the storm blew the {n} into the sea .",
+    "the {n} was mailed this morning .", "the farmer traded the {n} for a pig .", "a dragon burned the {n} to ashes .", "the {n} sailed away .",
+    "a lion gobbled the {n} .", "the {n} flew to the moon .", "my grandma gave the {n} to the zoo .", "the thieves carried the {n} to their cave .",
+    "the magician made the {n} disappear .", "a stranger pocketed the {n} .", "the river swept the {n} along .", "the witch smuggled the {n} out .",
+)
+STILL_THERE_FINAL: Tuple[str, ...] = (
+    "a monkey touched the {n} .", "the king has seen the {n} .", "my neighbor cleaned the {n} .", "the girl showed the {n} to her teacher .",
+    "yesterday he washed the {n} .", "the pirate found the {n} .", "a boy tickled the {n} .", "the clown is shaking the {n} .",
+    "the {n} was painted by a lady .", "the {n} got wiped with a cloth .", "the {n} was watched by the police .", "tomorrow i will show the {n} to a friend .",
+    "a goat licked the {n} for fun .", "the queen loves the {n} .", "mommy fixed the {n} .", "the storm shook the {n} a little .",
+    "the {n} was polished this morning .", "the farmer brushed the {n} for an hour .", "a dragon stared at the {n} .", "the {n} danced around .",
+    "a lion scratched the {n} .", "the {n} smiled at the moon .", "my grandma knitted the {n} a hat .", "the thieves counted the {n} twice .",
+    "the magician tapped the {n} .", "a stranger admired the {n} .", "the river splashed the {n} .", "the witch poked the {n} .",
+)

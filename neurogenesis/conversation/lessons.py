@@ -14,7 +14,9 @@ from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 
 import numpy as np
 
+from neurogenesis.conversation.outcomes import EVERYDAY, GONE, STILL_THERE, outcome
 from neurogenesis.word_forms.lessons import load_forms
+from neurogenesis.world.more_verbs import all_forms
 from neurogenesis.world.sensory_world import ATTRIBUTE_WORDS, CORE_CONCEPTS
 
 # What a sentence wants
@@ -262,7 +264,7 @@ LESSONS: Dict[str, Tuple[str, ...]] = {
         "the {n} floats away .", "he hid the {n} from us .", "the {n} is hidden now .",
         "we had to give the {n} back .", "the {n} fell into the water and is gone .", "somebody bought the {n} and took it .",
         "the dog has eaten the {n} .", "somebody has stolen the {n} .", "someone has taken the {n} .",
-        "someone took the {n} from us .", "the birds have eaten the {n} .", "he has thrown the {n} out .",
+        "someone took the {n} from us .", "i can not find the {n} .", "nobody knows where the {n} went .", "nobody can see the {n} now .", "we looked for the {n} but it is lost .", "the {n} got away .", "the {n} sank to the ground of the sea .", "off goes the {n} .", "away goes the {n} .", "the birds have eaten the {n} .", "he has thrown the {n} out .",
     ),
     "tell": (
         "now the {n} is {q} .", "the {n} is {q} now .", "the {n} is {q} .", "look , the {n} is {q} .", "the {n} gets {q} .",
@@ -457,7 +459,7 @@ LESSONS: Dict[str, Tuple[str, ...]] = {
         "the {n} belongs to me .", "i bring you the {n} .", "i give you the {n} .",
         "my sister likes the {n} .",
         "we have the {n} here with us .", "next , the {n} is in my hand .",
-        "i grab the {n} .", "i reach for the {n} .", "i carry the {n} .",
+        "i reach for the {n} .", "i carry the {n} .",
         "i show my friend the {n} .", "i lift the {n} up .",
         "he picks out the {n} .", "i shake the {n} .",
     ),
@@ -495,7 +497,63 @@ LESSONS: Dict[str, Tuple[str, ...]] = {
         "what do you think , is it true ?", "yes or no ?", "tell me if that is true .", "tell me if it is so .",
         "i want to know if that is true .", "is it as they say ?", "was that right ?",
     ),
+    # Somebody does something to a thing, and the grown-up looks whether it is still there. The same
+    # sentences are said of both kinds of doing, so that only the verb can tell
+    "done": (
+        "{who} {past} the {n} .", "{who} {past} my {n} {tail} .", "{who} {past} your {n} .", "{who} {s} the {n} .",
+        "{who} has {done} the {n} .", "{who} is {ing} the {n} .", "{who} was {ing} the {n} {tail} .", "{who} will {plain} the {n} .",
+        "{who} just {past} the {n} .", "yesterday {who} {past} the {n} .", "look , {who} {past} the {n} .", "oh , {who} has {done} the {n} .",
+        "then {who} came and {past} the {n} .", "{who} {past} the {n} {tail} .", "{who} {past} the {n} , you know .",
+        "i saw how {who} {past} the {n} .", "{who} wanted to {plain} the {n} and did it .", "at last {who} {past} the {n} .",
+        "{who} is going to {plain} the {n} .", "{who} had to {plain} the {n} .", "i think {who} {past} the {n} .", "{who} started {ing} the {n} .",
+        "and so i {past} the {n} .", "i {past} the {n} {tail} .", "i have {done} the {n} .", "i am {ing} the {n} .", "i will {plain} the {n} {tail} .",
+        "so we {past} the {n} .", "we {past} our {n} {tail} .", "now i {plain} the {n} .", "let me {plain} the {n} .", "today i {past} the {n} .",
+        "the {n} was {done} just now .", "the {n} was {done} by {who} .", "the {n} just got {done} .", "the {n} got {done} by {who} .", "the {n} has now been {done} .",
+        "the {n} is being {done} .", "the {n} is {done} by {who} .", "the {n} will be {done} .", "the {n} was {done} {tail} .", "my {n} has been {done} by {who} .",
+        "it was {who} who {past} the {n} .", "the {n} ? {who} {past} it .", "guess who {past} the {n} , {who} did .",
+    ),
+    "not_done": (
+        "{who} did not {plain} the {n} .", "{who} has not {done} the {n} .", "nobody {past} the {n} .", "i will not {plain} the {n} .",
+        "do not {plain} the {n} .", "the {n} was not {done} .", "we never {plain} the {n} .",
+    ),
+    "to_whom": (
+        "{who} {past} the {n} to {whom} .", "{who} {past} my {n} to {whom} {tail} .", "{who} has {done} the {n} to {whom} .", "{who} is {ing} the {n} to {whom} .",
+        "{who} will {plain} the {n} to {whom} .", "i {past} the {n} to {whom} .", "i will {plain} the {n} to {whom} .", "we {past} the {n} to {whom} .",
+        "the {n} was {done} to {whom} .", "the {n} was {done} to {whom} by {who} .", "the {n} has been {done} to {whom} .", "i {past} {whom} the {n} .",
+        "{who} {past} {whom} the {n} .", "i am {ing} {whom} the {n} .", "the {n} got {done} to {whom} .",
+    ),
+    # Where a thing goes can matter more than the verb: one can carry the apple around, or away
+    "moved_away": (
+        "{who} {past} the {n} {away} .", "{who} {past} my {n} {away} .", "{who} has {done} the {n} {away} .", "{who} is {ing} the {n} {away} .",
+        "{who} will {plain} the {n} {away} .", "i {past} the {n} {away} .", "we {past} the {n} {away} .", "the {n} was {done} {away} .",
+        "{who} {past} away the {n} .", "{who} {past} off with the {n} .", "{who} left and {past} the {n} {away} .", "the {n} was {done} {away} by {who} .",
+        "the {n} has been {done} {away} .", "the {n} got {done} {away} .", "i am {ing} the {n} {away} .",
+        "{who} said farewell to the {n} .", "we say farewell to the {n} .", "farewell , {n} .",
+    ),
 }
+
+AWAY: Tuple[str, ...] = (
+    "away", "off", "out", "out of the house", "away from here", "out of here", "far away", "away with him", "to the cellar", "to his room",
+    "to another town", "out of the garden", "down the hill and away", "over the hills", "back to its owner", "through the gate",
+)
+DOERS: Tuple[str, ...] = (
+    "she", "he", "they", "somebody", "the boy", "a man", "the woman", "my mother", "your father", "her friend", "the dog", "a bird",
+    "a little girl", "the baby", "the old man", "our doctor", "the cat", "a horse", "someone", "his brother", "the big bear",
+)
+WHOM: Tuple[str, ...] = ("her", "him", "them", "the girl", "a boy", "his mother", "my father", "the baby", "our friends", "some people", "the cat", "everybody", "the old woman")
+TAILS: Tuple[str, ...] = (
+    "now", "again", "today", "at school", "for fun", "in the morning", "with a friend", "in the kitchen", "all by himself", "after dinner",
+    "very quickly", "for me", "once more", "in the park", "with both hands", "before bed",
+)
+# One can do them to a thing, and they are not already ways to feel, taste, see or hear it, or words for what it is like
+DONE_TO_THINGS: Tuple[str, ...] = tuple(
+    v for v, d in EVERYDAY.items()
+    if any(f["sentence"] == [[None, "A"], "VERB", [None, "T"]] for f in d["frames"]) and v not in ("hold", "touch", "bite", "taste", "bring", *ATTRIBUTE_WORDS)
+)
+MOVED: Tuple[str, ...] = tuple(v for v in DONE_TO_THINGS if v in ("carry", "push", "pull", "roll", "drive", "kick", "move", "drop", "throw", "take", "blow", "slide", "send"))
+TO_WHOM: Tuple[str, ...] = ("give", "hand", "send", "mail", "throw", "show")
+_NOT_BY_ME = ("get", "buy", "catch", "take", "grab")     # when I do them, the thing may well be with me
+
 
 REFERENCES: Dict[str, Tuple[str, ...]] = {
     "quality": (
@@ -577,7 +635,7 @@ class Lesson:
 _KIND_OF: Dict[str, str] = {
     "scene": ADD, "several": ADD, "what_like": DESCRIBE, "safe": DESCRIBE, "new_thing": TELL, "denied": CONFIRM, "tag_not": CONFIRM,
     "which_not": IDENTIFY, "tell_not": TELL, "which_side": IDENTIFY, "order": IDENTIFY, "doing": DESCRIBE, "mention": ADD,
-    "not_so": CONFIRM, "false": CONFIRM,
+    "moved_away": REMOVE, "not_done": ADD, "not_so": CONFIRM, "false": CONFIRM,
 }
 
 _MANY_ARE = {"is": "are", "was": "were", "this": "these", "has": "have", "comes": "come", "rolls": "roll"}
@@ -614,7 +672,7 @@ def build_lessons(n: int, seed: int, wordings: Mapping[str, Sequence[str]] = LES
 
     out: List[Lesson] = []
     groups = [k for k in wordings if k != "doing"]
-    groups += [g for g in ("same", "same", "remove", "remove", "confirm") if g in wordings]     # these take the most practice
+    groups += [g for g in ("same", "same", "same", "remove", "remove", "confirm", "done") if g in wordings]     # these take the most practice
     # Few of these are enough, and many would make every unknown word pass for something one does
     groups = [*groups * 3, "doing", "doing"] if "doing" in wordings else groups
     for i in range(n):
@@ -628,6 +686,17 @@ def build_lessons(n: int, seed: int, wordings: Mapping[str, Sequence[str]] = LES
         if group == "new_thing":
             w = pick(things)
         template = pick(wordings[group])
+        verb = None
+        if group in ("done", "not_done", "moved_away", "to_whom"):
+            could = {"moved_away": MOVED, "to_whom": TO_WHOM}.get(group, tuple(DONE_TO_THINGS))
+            if re.search(r"\b(i|we|me)\b", template):
+                could = [v for v in could if v not in _NOT_BY_ME]
+            if group != "moved_away":      # as often one that takes the thing away as one that does not
+                lost = GONE if rng.random() < 0.5 else STILL_THERE
+                could = [v for v in could if outcome(v) == lost]
+            verb = pick(could)
+            words_for = {**all_forms(verb), "who": pick(DOERS), "whom": pick(WHOM), "tail": pick(TAILS), "away": pick(AWAY)}
+            template = re.sub(r"\{(\w+)\}", lambda m: words_for.get(m[1], m[0]), template)
         words = tag(
             template, reference({"identify": "quality", "denied": "unlike", "tag_not": "unlike", "not_so": "unlike", "false": "unlike", "either": "unlike", "confirm": "unlike"}.get(group)), n=n1, n2=n2, d=d, d2=d2,
             p=pick(PLACES), q=q, **{"not": "not", "false": pick(("false", "untrue"))}, q2=q2, w=w, m=m, s=SENSE_VERBS[act],
@@ -637,7 +706,7 @@ def build_lessons(n: int, seed: int, wordings: Mapping[str, Sequence[str]] = LES
             words = [(x, PICKS if p in (SAID, TURNS) else p) for x, p in words]
         if group == "new_thing":
             words = [(x, THING if p == DEFINED else p) for x, p in words]
-        kind = _KIND_OF.get(group, group)
+        kind = _KIND_OF.get(group, group) if verb is None or group in _KIND_OF else REMOVE if outcome(verb) == GONE else ADD
         out.append(Lesson(kind, tuple(x for x, _ in words), tuple(p for _, p in words), {"safe": "safety_check", "what_like": "look_see"}.get(group, act), group == "doing"))
     return out
 

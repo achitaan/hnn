@@ -28,6 +28,7 @@ from neurogenesis.conversation.lessons import (
     PUT, REALLY, REMOVE, SAID, SAME, SENSE_VERBS, SIDE, TELL, THING, TURNS, WHERE, Lesson, build_lessons, lessons_on_many,
     mix,
 )
+from neurogenesis.conversation.outcomes import OUTCOMES, Outcomes, learn_outcomes
 from neurogenesis.conversation.sorting import Sorter
 from neurogenesis.language.childes import split_word
 from neurogenesis.language.grammar import SentenceCircuit
@@ -99,6 +100,7 @@ class Listener:
     """
 
     LR = (0.10, 0.01)      # from the first lesson to the last
+    MISSED_DOING = 0.5     # and for verbs, to practise on what they do to things
     UNKNOWN = 0.2          # how often a content word is treated as unknown, to practise on what is around it
     MISSED = 0.1           # the same for little words
     MISSED_NAMING = 0.25   # and for those in phrases for things ("our apple", "the salty object")
@@ -112,8 +114,8 @@ class Listener:
     MISTAKEN_TIMES = 5     # how often it goes over such a sentence at once
     INTERRUPTED = 0.3      # how often unknown little words come before a sentence, and half as often after it
 
-    def __init__(self, model: SpikingCorticalTransformer, seed: int = 0, word_kinds: Optional[WordKinds] = None):
-        self.model = model
+    def __init__(self, model: SpikingCorticalTransformer, seed: int = 0, word_kinds: Optional[WordKinds] = None, outcomes: Optional[Outcomes] = None):
+        self.model, self.outcomes = model, outcomes
         self.word_kinds = word_kinds
         self.literally = False      # whether to take every word as itself
         self._stand_ins: Dict[str, str] = {}
@@ -177,7 +179,11 @@ class Listener:
             return "relation"
         if meaning == NOT:
             return "not"
-        return None if meaning is not None or word in self.model.heard_words or not word.isalnum() else NEW
+        return None if meaning is not None or word in self.model.heard_words or not word.isalnum() or self._outcome(word) else NEW
+
+    def _outcome(self, word: str) -> Optional[str]:
+        """What happens to a thing when this is done to it, as far as the brain has seen."""
+        return self.outcomes.after(word) if self.outcomes is not None else None
 
     def _other_forms(self, words: Sequence[str]) -> List[Optional[Tuple[str, str]]]:
         """For each unheard word that is another form of a word it knows: which word, and what the form means."""
@@ -223,7 +229,7 @@ class Listener:
         used even more like it: then it probably has a meaning too, which is worth asking about. So does
         a word that is used unlike any it knows: "all" is no "mine" and no "called".
         """
-        if self.word_kinds is None or self.literally or not word.isalnum() or word in self.little or word in self.model.sensory_brain.noun_word_to_slot:
+        if self.word_kinds is None or self.literally or not word.isalnum() or word in self.little or word in self.model.sensory_brain.noun_word_to_slot or self._outcome(word):
             return word
         if word not in self._stand_ins:
             alike = None
@@ -304,6 +310,21 @@ class Listener:
             cues += [(name + "three", a, b, c) for a, b, c in zip(framed, framed[1:], framed[2:])]
             cues.append((name + "content", *[w for w in words if w.startswith("<")][:4]))
         return cues
+
+    def _doing_cues(self, words: Sequence[str], shape: Sequence[str], parts: Sequence[str]) -> List[Tuple[str, ...]]:
+        """What the verbs in it do to things, whichever verbs they are, and what is around them."""
+        doing = {f"<{o}>" for o in OUTCOMES}
+        marked = [f"<{o}>" if (s == NEW or not s.startswith("<")) and (o := self._outcome(w)) else s for w, s in zip(words, shape)]
+        if not doing & {*marked}:
+            return []
+        short = self._in_short(marked, parts)
+        framed = ["<start>", *short, "<end>"]
+        order = [w for w in short if w in ("<one>", "not", "by", *doing)]
+        return [
+            *(("does_has", w) for w in short if w in doing),
+            *(("does_pair", a, b) for a, b in zip(framed, framed[1:]) if {a, b} & doing),
+            *(("does_three", a, b, c) for a, b, c in zip(framed, framed[1:], framed[2:]) if {a, b, c} & doing), ("does_order", *order[:6]),
+        ]
 
     @staticmethod
     def _word_cues(shape: Sequence[str], i: int, kind: str) -> List[Tuple[str, ...]]:
@@ -408,7 +429,9 @@ class Listener:
         chance = {LITTLE: self.MISSED, PHRASE: self.MISSED_NAMING, DEFINED: self.EXPLAINED}
         new_thing = lesson.kind == TELL and lesson.words.count("and") == 1
         sorts = [
-            NEW if not lesson.known and w.isalnum() and self.rng.random() < (self.EXPLAINED if new_thing and p == THING else chance.get(p, self.UNKNOWN)) else s
+            NEW if not lesson.known and w.isalnum() and self.rng.random() < (
+                self.EXPLAINED if new_thing and p == THING else self.MISSED_DOING if p == LITTLE and self._outcome(w) else chance.get(p, self.UNKNOWN)
+            ) else s
             for w, s, p in zip(lesson.words, sorts, lesson.parts)
         ]
         shape = self._shape(lesson.words, sorts)
@@ -419,9 +442,10 @@ class Listener:
                 [self._word_cues(shape, i, kind) for i in open_], [lesson.parts[i] for i in open_], lr,
                 [self._MAY_BE[sorts[i]] for i in open_],
             )
-        short = self._in_short(shape, self._parts(shape, sorts, "?"))
+        parts = self._parts(shape, sorts, "?")
+        cues = self._sentence_cues(shape, self._in_short(shape, parts)) + self._doing_cues(lesson.words, shape, parts)
         may_want = self._may_want(sorts, True, lesson.words[-1] == "?", "it" in lesson.words) | {lesson.kind}
-        return wrong + self.wants.practise([self._sentence_cues(shape, short)], [lesson.kind], lr, [may_want])
+        return wrong + self.wants.practise([cues], [lesson.kind], lr, [may_want])
 
     def _interrupted(self, lesson: Lesson) -> Lesson:
         """People also say things that do not matter."""
@@ -445,11 +469,12 @@ class Listener:
         (what the sentence wants, the part of each word, the sort of each word). `puzzled`: whether
         the meaning of some word was just asked for, so that the answer may leave the word out.
         """
-        words = [self.heard_as(w) for w in words]
+        heard, words = words, [self.heard_as(w) for w in words]
         sorts = self.sorts_of(words)
         shape = self._shape(words, sorts)
-        short = self._in_short(shape, self._parts(shape, sorts, "?"))
-        kind = self.wants.sort([self._sentence_cues(shape, short)], [self._may_want(sorts, puzzled, words[-1] == "?", "it" in words, self._does(words, sorts))])[0][0] or DESCRIBE
+        parts = self._parts(shape, sorts, "?")
+        cues = self._sentence_cues(shape, self._in_short(shape, parts)) + self._doing_cues(heard, shape, parts)
+        kind = self.wants.sort([cues], [self._may_want(sorts, puzzled, words[-1] == "?", "it" in words, self._does(words, sorts))])[0][0] or DESCRIBE
         parts = [LITTLE if p == PHRASE else p for p in self._parts(shape, sorts, kind)]
 
         # Some sentences make no sense without a certain part. Where none or several were found, the
@@ -523,7 +548,7 @@ class Conversation:
     def __deepcopy__(self, memo: Dict[int, Any]) -> "Conversation":
         """A brain that can go its own way from here. What talking does not change is shared, since some of it is large."""
         ear = self.listener
-        memo.update({id(x): x for x in (ear.word_kinds, ear.forms, self.words, self.together, self.order, self.events and self.events.wants, self.events and self.events.plays,
+        memo.update({id(x): x for x in (ear.word_kinds, ear.forms, ear.outcomes, self.words, self.together, self.order, self.events and self.events.wants, self.events and self.events.plays,
                                         self.events and self.events.voice) if x is not None})
         new = object.__new__(type(self))
         memo[id(self)] = new
@@ -1082,8 +1107,10 @@ class Conversation:
                 **{k: [[x.kind, x.words, x.parts, x.act, x.known] for x in kept] for k, kept in (("memories", ear.memories), ("mistaken", ear.mistaken))},
                 "forms": ear.forms.state() if ear.forms is not None else None,
                 "events": self.events.state() if self.events is not None else None,
+                "outcomes": ear.outcomes.state() if ear.outcomes is not None else None,
                 "other_names": ear.other_names, "worked_out": self.worked_out,
             }),
+            **({"outcomes": ear.outcomes.circuit.net.syn_weight} if ear.outcomes else {}),
             **({"event_wants": self.events.wants.net.syn_weight, "event_plays": self.events.plays.net.syn_weight,
                 "event_voice": self.events.voice.net.syn_weight} if self.events else {}),
         )
@@ -1117,6 +1144,9 @@ class Conversation:
         ear.heard = meta.get("heard", 6000)
         ear.memories = kept["memories"] or [ear._plain_lesson(x) for x in build_lessons(ear.ROOM, meta["seed"])]
         ear.mistaken = kept["mistaken"]
+        if meta.get("outcomes"):       # nor about what verbs do to things
+            ear.outcomes = Outcomes(meta["outcomes"]["seed"], use_cpp)
+            ear.outcomes.restore(meta["outcomes"], data["outcomes"])
         events = None
         if meta.get("events"):         # not in brains saved before they learned about events
             events = EventListener(model.sensory_brain.noun_word_to_slot, meta["events"]["seed"], use_cpp)
@@ -1160,17 +1190,18 @@ def revisit_relations(model: SpikingCorticalTransformer, seed: int, n: int = 160
 
 
 def learn_to_converse(
-    model: SpikingCorticalTransformer, seed: int = 0, n_lessons: int = 24_000, word_kinds: Optional[WordKinds] = None, words: Optional[WordStore] = None,
+    model: SpikingCorticalTransformer, seed: int = 0, n_lessons: int = 28_000, word_kinds: Optional[WordKinds] = None, words: Optional[WordStore] = None,
     own_sentences: bool = False, together: Optional[Togetherness] = None,
     order: Optional[SentenceCircuit] = None, without: Sequence[str] = (),
 ) -> Conversation:
     """
     Teach a brain that already knows words and objects to hold a conversation. `word_kinds`, `together`,
     `order` and `words` are what it knows from listening to real speech and from a dictionary. With `own_sentences` it learns to
-    build its replies itself. `without` leaves skills out, to see what each is worth: "word forms", "events".
+    build its replies itself. `without` leaves skills out, to see what each is worth: "word forms", "events",
+    "outcomes" (what verbs do to things).
     """
     revisit_relations(model, seed)
-    listener = Listener(model, seed, word_kinds)
+    listener = Listener(model, seed, word_kinds, None if "outcomes" in without else learn_outcomes(seed, use_cpp=model.backend == "cpp"))
     if "word forms" not in without:
         listener.forms = learn_word_forms(seed, use_cpp=model.backend == "cpp")
     lessons = build_lessons(n_lessons, seed, {k: v for k, v in LESSONS.items() if k != "doing" or listener.forms is not None})
