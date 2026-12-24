@@ -23,7 +23,6 @@ from typing import Callable, Dict, Hashable, List, Optional, Sequence, Tuple
 import numpy as np
 
 from neurogenesis.language.expecting import Expecting
-from neurogenesis.language.kinds import WordKinds
 
 START = "<s>"
 Sentence = Sequence[str]
@@ -97,28 +96,6 @@ class SentenceCircuit:
                 progress(start, len(items), float(np.mean(surprises[-200:])))
         return float(np.mean(surprises[-max(1, len(surprises) // 10):]))
 
-    # -- Saving --------------------------------------------------------------------
-    def save(self, path: str | Path) -> None:
-        """Keep the circuit, with the kinds of words behind it if it guesses with `kinds.WordKinds`."""
-        kinds = getattr(self.guess, "__self__", None)
-        np.savez_compressed(
-            path, next=self.expecting.net.syn_weight, **({"kinds": kinds.sorter.net.syn_weight} if kinds is not None else {}),
-            meta_json=json.dumps({
-                "expecting": self.expecting.state(), "kinds": kinds.state() if kinds is not None else None, "kind_of": self.kind_of,
-                "familiar": sorted(self.familiar), "own": sorted(self.own), "use": self.use,
-            }),
-        )
-
-    @classmethod
-    def load(cls, path: str | Path) -> "SentenceCircuit":
-        data = np.load(path, allow_pickle=False)
-        meta = json.loads(str(data["meta_json"]))
-        kinds = WordKinds.restore(meta["kinds"], data["kinds"]) if meta["kinds"] else None
-        new = cls(meta["kind_of"], (), meta["expecting"]["seed"], meta["use"], kinds.guess if kinds is not None else None)
-        new.familiar, new.own = frozenset(meta["familiar"]), frozenset(meta["own"])
-        new.expecting = Expecting.restore(meta["expecting"], data["next"])
-        return new
-
     # -- Judging -------------------------------------------------------------------
     def wrongness(self, sentences: Sequence[Sentence], batch: int = 400) -> np.ndarray:
         """How wrong each sentence sounds: the surprise at each of its words, summed."""
@@ -144,6 +121,41 @@ class SentenceCircuit:
         w = self.wrongness([s for pair in pairs for s in pair])
         good, bad = w[0::2], w[1::2]
         return np.where(good < bad, 1.0, np.where(good == bad, 0.5, 0.0))
+
+
+    # -- Saving ----------------------------------------------------------------------
+    def save(self, path: "str | Path", kinds: Optional[object] = None) -> None:
+        """
+        Keep the circuit in one .npz file. `kinds` is the `kinds.WordKinds` whose `guess` it uses for
+        words never heard, found by itself if the circuit was given just that.
+        """
+        kinds = kinds or getattr(self.guess, "__self__", None)
+        meta = {
+            "kind_of": self.kind_of, "familiar": sorted(self.familiar), "own": sorted(self.own), "use": list(self.use),
+            "expecting": self.expecting.state(), "kinds": kinds.state() if kinds is not None else None,
+        }
+        arrays = {"synapses": self.expecting.net.syn_weight}
+        if kinds is not None:
+            arrays["kinds_synapses"] = kinds.sorter.net.syn_weight
+        np.savez_compressed(path, meta=np.array(json.dumps(meta)), **arrays)
+
+    @classmethod
+    def load(cls, path: "str | Path", use_cpp: bool = True) -> "SentenceCircuit":
+        with np.load(path) as f:
+            meta = json.loads(str(f["meta"]))
+            synapses = f["synapses"]
+            kinds_synapses = f["kinds_synapses"] if "kinds_synapses" in f else None
+        guess = None
+        if meta["kinds"] is not None:
+            from neurogenesis.language.kinds import WordKinds
+
+            kinds = WordKinds.restore(meta["kinds"], kinds_synapses)
+            kinds.kind_of = dict(meta["kind_of"])
+            guess = kinds.guess
+        out = cls(meta["kind_of"], [], seed=int(meta["expecting"]["seed"]), use=meta["use"], guess=guess)
+        out.familiar, out.own = frozenset(meta["familiar"]), frozenset(meta["own"])
+        out.expecting = Expecting.restore(meta["expecting"], synapses, use_cpp)
+        return out
 
 
 def common_words(sentences: Sequence[Sentence]) -> List[str]:
