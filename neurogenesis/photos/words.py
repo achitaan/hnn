@@ -31,7 +31,7 @@ from neurogenesis.world.photo_world import words_of
 class PhotoWords:
     THETA = 1000.0
     SCALE = 2.5          # evidence, in full synapses, that makes a word e times as likely
-    RATE = 2.0           # change in a lesson, shared by all the cells that fire
+    RATE = 5.0           # change in a lesson, shared by all the cells that fire
     HABIT = 0.01         # how fast a neuron learns how common its word is
     STEPS = 200          # of the slow push, covering SPAN spreads either way
     SPAN = 8.0
@@ -63,13 +63,13 @@ class PhotoWords:
     def save(self, path: Path, eye: Eye) -> None:
         with open(path, "wb") as f:
             np.savez_compressed(f, words=np.array(self.words), weights=self.net.syn_weight, common=self.common, usual=self.usual,
-                                spread=self.spread, n_features=eye.n_features, n_firing=eye.n_firing, **{f"eye_{k}": getattr(eye, k) for k in Eye.GROWN})
+                                spread=self.spread, n_features=eye.n_features, n_firing=eye.n_firing, n_close=eye.n_close, **{f"eye_{k}": getattr(eye, k) for k in Eye.GROWN if getattr(eye, k) is not None})
 
     @classmethod
     def load(cls, path: Path) -> Tuple["PhotoWords", Eye]:
         with np.load(path, allow_pickle=False) as d:
-            eye = Eye(0, int(d["n_features"]), int(d["n_firing"]) / int(d["n_features"]))
-            for k in Eye.GROWN:
+            eye = Eye(0, int(d["n_features"]), int(d["n_firing"]) / int(d["n_features"]), int(d["n_close"]))
+            for k in (k for k in Eye.GROWN if f"eye_{k}" in d):
                 setattr(eye, k, d[f"eye_{k}"])
             words = cls([str(w) for w in d["words"]], eye.n_cells, eye.n_active, 0)
             words.net.syn_weight[:] = d["weights"]

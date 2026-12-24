@@ -12,7 +12,8 @@ the captions. It is never told which objects are in a photo. Then, on held-out p
   first_word  whether the word that fits most unusually well was used by any of five people about
               this photo; `first_word_luck` is how often it was used about other photos
 
-    after        the new eye
+    after        the new eye, which looks at the whole photo and then closer at its parts
+    whole_only   the new eye without looking closer
     first_eye    the receptors the brain already had, with the same lessons
     mismatched   the new eye, with every photo's captions swapped for another photo's
 
@@ -42,11 +43,11 @@ from neurogenesis.photos.words import PhotoWords, common_words, said_about
 from neurogenesis.transformer.fair_benchmark import DEV_SEEDS, FINAL_SEEDS
 from neurogenesis.world.photo_world import Photos, load
 
-CONDITIONS = ("after", "first_eye", "mismatched")
+CONDITIONS = ("after", "whole_only", "first_eye", "mismatched")
 
 
 def raise_eye(seed: int, condition: str, photos: Photos, order: np.ndarray):
-    eye = FirstEye() if condition == "first_eye" else Eye(seed)
+    eye = FirstEye() if condition == "first_eye" else Eye(seed, n_close=0 if condition == "whole_only" else 100)
     eye.grow_up(photos.pictures[np.sort(order[:3000])])
     return eye
 

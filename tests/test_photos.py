@@ -30,7 +30,7 @@ def coloured_photos(n: int, seed: int) -> Photos:
 @pytest.fixture(scope="module")
 def raised():
     lessons = coloured_photos(300, 0)
-    eye = Eye(0, n_features=40)
+    eye = Eye(0, n_features=40, n_close=10)
     eye.grow_up(lessons.pictures, n_patches=20_000)
     words = PhotoWords(common_words(lessons.captions), eye.n_cells, eye.n_active, 0)
     looks = eye.look(lessons.pictures)
@@ -48,7 +48,8 @@ def test_every_photo_makes_the_same_number_of_cells_fire(raised):
     looks = eye.look(coloured_photos(20, 1).pictures)
     assert looks.shape == (20, eye.n_active)
     assert all(len(set(row)) == eye.n_active for row in looks)
-    assert (np.bincount(looks[0] // eye.n_features, minlength=2 * PLACES) == eye.n_firing).all()
+    assert (np.bincount(looks[0] // eye.n_features, minlength=2 * PLACES + 2)[:2 * PLACES] == eye.n_firing).all()
+    assert (looks[:, -eye.n_close:] >= 2 * PLACES * eye.n_features).all() and looks.max() < eye.n_cells
 
 
 def test_learns_which_word_goes_with_what_in_new_photos(raised):
@@ -117,3 +118,25 @@ def test_shrinks_any_photo_file():
     Image.new("RGB", (200, 130), (10, 200, 30)).save(file, "PNG")
     small = shrink(file.getvalue())
     assert small.shape == (SIDE, SIDE, 3) and tuple(small[5, 5]) == (10, 200, 30)
+
+
+def test_looking_closer_does_not_care_where_a_small_thing_is(raised):
+    """The cells of the closer look overlap more between two places of one thing than between two things."""
+    eye, _ = raised
+
+    def small(colour, y, x):
+        picture = np.full((1, SIDE, SIDE, 3), 120, dtype=np.uint8)
+        picture[0, y:y + 20, x:x + 20] = COLOURS[colour]
+        return set(eye.look(picture)[0, -eye.n_close:])
+
+    here, there, other = small("red", 6, 6), small("red", 54, 54), small("blue", 6, 6)
+    assert len(here & there) > len(here & other)
+
+
+def test_brain_without_a_closer_look_can_be_saved(tmp_path):
+    pictures = coloured_photos(40, 5).pictures
+    eye = Eye(0, n_features=40, n_close=0)
+    eye.grow_up(pictures, n_patches=5_000, rounds=2)
+    PhotoWords(["red"], eye.n_cells, eye.n_active, 0).save(tmp_path / "brain.npz", eye)
+    _, again = PhotoWords.load(tmp_path / "brain.npz")
+    assert np.array_equal(eye.look(pictures), again.look(pictures))

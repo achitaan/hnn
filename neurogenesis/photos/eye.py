@@ -12,6 +12,11 @@ it is there unusually strongly, and an OFF cell, which says that it is unusually
 the most unusual twentieth of either kind fires, so every photo makes the same number of cells
 fire once.
 
+Then it looks closer, at twice the detail, at 36 small parts one after another. There it does not matter where
+something is: a feature has one ON and one OFF cell for all parts together. The hundred that were among the
+most unusual in the most parts fire too. That finds small things without having to know first
+where the thing is.
+
 All of this is computed directly, not by spiking neurons; what it hands on are the cells that fire.
 """
 
@@ -29,29 +34,34 @@ PATCH = 6
 STEP = 2
 GRIDS = (1, 3)
 PLACES = sum(g * g for g in GRIDS)
+CLOSE_STEP = 3   # when looking closer, at the full 96x96
+PARTS = 6        # by 6
 
 
 class Eye:
-    GROWN = ("mean", "whiten", "features", "usual", "spread")
+    GROWN = ("mean", "whiten", "features", "usual", "spread", "close_usual", "close_spread")
 
-    def __init__(self, seed: int, n_features: int = 400, firing: float = 0.05):
+    def __init__(self, seed: int, n_features: int = 400, firing: float = 0.05, n_close: int = 100):
         self.rng = np.random.default_rng([seed, 1])
         self.n_features = n_features
         self.n_firing = max(1, int(round(firing * n_features)))
-        self.mean = self.whiten = self.features = self.usual = self.spread = None
+        self.n_close = n_close       # 0: do not look closer
+        self.n_each = max(1, self.n_firing // 4)     # unusual features of either kind that count in each part
+        for grown in self.GROWN:
+            setattr(self, grown, None)
 
     @property
     def n_cells(self) -> int:
-        return 2 * PLACES * self.n_features
+        return 2 * (PLACES + bool(self.n_close)) * self.n_features
 
     @property
     def n_active(self) -> int:
-        return 2 * PLACES * self.n_firing
+        return 2 * PLACES * self.n_firing + self.n_close
 
     @staticmethod
-    def _patches(pictures: np.ndarray, step: int) -> Tuple[np.ndarray, int]:
-        f = SIDE // SMALL
-        x = pictures.reshape(len(pictures), SMALL, f, SMALL, f, 3).mean((2, 4), dtype=np.float32) / 255
+    def _patches(pictures: np.ndarray, step: int, side: int = SMALL) -> Tuple[np.ndarray, int]:
+        f = SIDE // side
+        x = pictures.reshape(len(pictures), side, f, side, f, 3).mean((2, 4), dtype=np.float32) / 255
         w = np.lib.stride_tricks.sliding_window_view(x, (PATCH, PATCH), axis=(1, 2))[:, ::step, ::step]
         q = w.reshape(-1, 3 * PATCH * PATCH).copy()
         q -= q.mean(1, keepdims=True)
@@ -88,6 +98,9 @@ class Eye:
         self.features = cells
         found = self._found(pictures[:4000])
         self.usual, self.spread = found.mean(0), found.std(0) + 1e-6
+        if self.n_close:
+            found = self._found_close(pictures[:1000])
+            self.close_usual, self.close_spread = found.mean((0, 1)), found.std((0, 1)) + 1e-6
 
     def _found(self, pictures: np.ndarray) -> np.ndarray:
         reach = self.whiten @ self.features.T
@@ -106,8 +119,39 @@ class Eye:
                         place += 1
         return out
 
+    def _found_close(self, pictures: np.ndarray) -> np.ndarray:
+        reach = self.whiten @ self.features.T
+        out = np.empty((len(pictures), PARTS * PARTS, self.n_features), dtype=np.float32)
+        for i in range(0, len(pictures), 32):
+            q, side = self._patches(pictures[i:i + 32], CLOSE_STEP, SIDE)
+            r = (q - self.mean) @ reach - 0.5
+            np.maximum(r, 0, out=r)
+            edge = np.linspace(0, side, PARTS + 1).round().astype(int)
+            r = np.add.reduceat(r.reshape(-1, side, side, self.n_features), edge[:-1], axis=1)
+            r = np.add.reduceat(r, edge[:-1], axis=2)
+            size = np.diff(edge)
+            out[i:i + 32] = (r / (size[:, None] * size)[:, :, None]).reshape(len(r), -1, self.n_features)
+        return out
+
+    def _look_close(self, pictures: np.ndarray) -> np.ndarray:
+        z = (self._found_close(pictures) - self.close_usual) / self.close_spread
+        times = np.empty((len(z), 2, self.n_features))
+        for off, unusual in enumerate((-z, z)):
+            nth = np.partition(unusual, self.n_each - 1, axis=2)[:, :, self.n_each - 1, None]
+            # In how many parts, and among equals how strongly over all
+            times[:, off] = (unusual <= nth).sum(1) - 0.5 * np.tanh(unusual.mean(1))
+        times = times.reshape(len(z), -1)
+        return 2 * PLACES * self.n_features + np.sort(np.argpartition(-times, self.n_close, axis=1)[:, :self.n_close], axis=1)
+
     def look(self, pictures: np.ndarray) -> np.ndarray:
         """The cells that fire for each photo, (photos, n_active)."""
+        whole = self._look_at_all(pictures)
+        if not self.n_close:
+            return whole
+        close = [self._look_close(pictures[i:i + 256]) for i in range(0, len(pictures), 256)]
+        return np.concatenate([whole, np.concatenate(close).astype(np.int32)], axis=1)
+
+    def _look_at_all(self, pictures: np.ndarray) -> np.ndarray:
         out = np.empty((len(pictures), 2, PLACES, self.n_firing), dtype=np.int32)
         for i in range(0, len(pictures), 512):
             z = (self._found(pictures[i:i + 512]) - self.usual) / self.spread
