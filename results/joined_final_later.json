@@ -1,0 +1,2079 @@
+{
+  "seeds": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008
+  ],
+  "final": true,
+  "summary": {
+    "later": {
+      "object_choice": {
+        "quality": {
+          "mean": 0.9825,
+          "std": 0.0089
+        },
+        "position": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "two_qualities": {
+          "mean": 0.9675,
+          "std": 0.0167
+        },
+        "not": {
+          "mean": 0.9563,
+          "std": 0.0207
+        },
+        "quality_not": {
+          "mean": 0.8838,
+          "std": 0.0316
+        },
+        "relation": {
+          "mean": 0.945,
+          "std": 0.0298
+        },
+        "other": {
+          "mean": 0.985,
+          "std": 0.0107
+        },
+        "act": {
+          "mean": 0.9886,
+          "std": 0.0031
+        },
+        "new_phrasing_object": {
+          "mean": 0.9627,
+          "std": 0.0121
+        },
+        "new_phrasing_act": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "told": {
+        "right_object": {
+          "mean": 0.9928,
+          "std": 0.0039
+        },
+        "correct_description": {
+          "mean": 0.9863,
+          "std": 0.0068
+        },
+        "exact_wording": {
+          "mean": 0.9603,
+          "std": 0.0127
+        },
+        "contradiction": {
+          "mean": 0.0117,
+          "std": 0.0054
+        }
+      },
+      "plain_clear": {
+        "right_object": {
+          "mean": 0.9928,
+          "std": 0.0039
+        },
+        "correct_description": {
+          "mean": 0.9863,
+          "std": 0.0068
+        },
+        "true_attributes": {
+          "mean": 0.987,
+          "std": 0.0074
+        },
+        "contradiction": {
+          "mean": 0.0117,
+          "std": 0.0054
+        }
+      },
+      "plain_noisy": {
+        "right_object": {
+          "mean": 0.9922,
+          "std": 0.0048
+        },
+        "correct_description": {
+          "mean": 0.9785,
+          "std": 0.0094
+        },
+        "true_attributes": {
+          "mean": 0.9798,
+          "std": 0.0098
+        },
+        "contradiction": {
+          "mean": 0.0189,
+          "std": 0.0096
+        }
+      },
+      "plain_very_noisy": {
+        "right_object": {
+          "mean": 0.9603,
+          "std": 0.0118
+        },
+        "correct_description": {
+          "mean": 0.8945,
+          "std": 0.0192
+        },
+        "true_attributes": {
+          "mean": 0.9134,
+          "std": 0.0162
+        },
+        "contradiction": {
+          "mean": 0.0814,
+          "std": 0.0111
+        }
+      },
+      "plain_sight_and_touch": {
+        "right_object": {
+          "mean": 0.9928,
+          "std": 0.0039
+        },
+        "correct_description": {
+          "mean": 0.9863,
+          "std": 0.0068
+        },
+        "true_attributes": {
+          "mean": 0.987,
+          "std": 0.0074
+        },
+        "contradiction": {
+          "mean": 0.0117,
+          "std": 0.0054
+        }
+      },
+      "plain_sight_only": {
+        "right_object": {
+          "mean": 0.972,
+          "std": 0.021
+        },
+        "correct_description": {
+          "mean": 0.9655,
+          "std": 0.0224
+        },
+        "true_attributes": {
+          "mean": 0.9701,
+          "std": 0.0192
+        },
+        "contradiction": {
+          "mean": 0.0286,
+          "std": 0.0172
+        }
+      },
+      "plain_noisy_sight_only": {
+        "right_object": {
+          "mean": 0.9746,
+          "std": 0.02
+        },
+        "correct_description": {
+          "mean": 0.9681,
+          "std": 0.0209
+        },
+        "true_attributes": {
+          "mean": 0.9733,
+          "std": 0.0166
+        },
+        "contradiction": {
+          "mean": 0.0254,
+          "std": 0.0148
+        }
+      },
+      "plain_in_the_dark": {
+        "right_object": {
+          "mean": 0.9928,
+          "std": 0.0039
+        },
+        "correct_description": {
+          "mean": 0.9863,
+          "std": 0.0068
+        },
+        "true_attributes": {
+          "mean": 0.987,
+          "std": 0.0074
+        },
+        "contradiction": {
+          "mean": 0.0117,
+          "std": 0.0054
+        }
+      },
+      "plain_half_hidden": {
+        "right_object": {
+          "mean": 0.9928,
+          "std": 0.0039
+        },
+        "correct_description": {
+          "mean": 0.9863,
+          "std": 0.0068
+        },
+        "true_attributes": {
+          "mean": 0.987,
+          "std": 0.0074
+        },
+        "contradiction": {
+          "mean": 0.0117,
+          "std": 0.0054
+        }
+      },
+      "plain_noisy_one_lost": {
+        "right_object": {
+          "mean": 0.9818,
+          "std": 0.0079
+        },
+        "correct_description": {
+          "mean": 0.9727,
+          "std": 0.0117
+        },
+        "true_attributes": {
+          "mean": 0.9785,
+          "std": 0.0109
+        },
+        "contradiction": {
+          "mean": 0.0202,
+          "std": 0.0094
+        }
+      },
+      "plain_never_met_clear": {
+        "true_attributes": {
+          "mean": 0.8066,
+          "std": 0.0338
+        }
+      },
+      "plain_never_met_noisy": {
+        "true_attributes": {
+          "mean": 0.7611,
+          "std": 0.0278
+        }
+      },
+      "plain_odd_temperature": {
+        "right_object": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "noticed": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "busy_still_sight": {
+        "right_object": {
+          "mean": 0.5547,
+          "std": 0.0545
+        },
+        "correct_description": {
+          "mean": 0.5508,
+          "std": 0.053
+        },
+        "contradiction": {
+          "mean": 0.3411,
+          "std": 0.0679
+        }
+      },
+      "busy_still_all_senses": {
+        "right_object": {
+          "mean": 0.9961,
+          "std": 0.0078
+        },
+        "correct_description": {
+          "mean": 0.9883,
+          "std": 0.0087
+        },
+        "contradiction": {
+          "mean": 0.0091,
+          "std": 0.0087
+        }
+      },
+      "busy_film_sight": {
+        "right_object": {
+          "mean": 0.6602,
+          "std": 0.0381
+        },
+        "correct_description": {
+          "mean": 0.6576,
+          "std": 0.0415
+        },
+        "contradiction": {
+          "mean": 0.2578,
+          "std": 0.0364
+        }
+      },
+      "busy_film_all_senses": {
+        "right_object": {
+          "mean": 0.9961,
+          "std": 0.0078
+        },
+        "correct_description": {
+          "mean": 0.9883,
+          "std": 0.0087
+        },
+        "contradiction": {
+          "mean": 0.0091,
+          "std": 0.0087
+        }
+      },
+      "asks": {
+        "about_new": {
+          "mean": 0.9661,
+          "std": 0.0235
+        },
+        "about_known": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      },
+      "after_6_new": {
+        "new_right_name": {
+          "mean": 0.849,
+          "std": 0.0413
+        },
+        "new_correct_description": {
+          "mean": 0.8086,
+          "std": 0.0663
+        },
+        "old_right_name": {
+          "mean": 0.9948,
+          "std": 0.0048
+        },
+        "old_correct_description": {
+          "mean": 0.9883,
+          "std": 0.0072
+        }
+      },
+      "talk": {
+        "every turn": {
+          "mean": 0.9037,
+          "std": 0.0176
+        },
+        "flawless conversations": {
+          "mean": 0.4,
+          "std": 0.0768
+        },
+        "ask about new thing": {
+          "mean": 0.9803,
+          "std": 0.0558
+        },
+        "describe": {
+          "mean": 0.9344,
+          "std": 0.0273
+        },
+        "new thing described": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "new word used": {
+          "mean": 0.4771,
+          "std": 0.1982
+        },
+        "same question, other thing": {
+          "mean": 0.7074,
+          "std": 0.0941
+        },
+        "scene": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "thing arrives": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "thing changes": {
+          "mean": 0.8307,
+          "std": 0.0766
+        },
+        "thing leaves": {
+          "mean": 0.8326,
+          "std": 0.0821
+        },
+        "unknown word": {
+          "mean": 0.9262,
+          "std": 0.0814
+        },
+        "which one": {
+          "mean": 0.926,
+          "std": 0.0421
+        },
+        "word explained": {
+          "mean": 0.717,
+          "std": 0.1291
+        },
+        "yes or no": {
+          "mean": 0.9374,
+          "std": 0.0346
+        }
+      },
+      "events": {
+        "choose": {
+          "mean": 0.9766,
+          "std": 0.017
+        },
+        "describe": {
+          "mean": 0.8187,
+          "std": 0.0438
+        },
+        "how_1": {
+          "mean": 0.897,
+          "std": 0.0601
+        },
+        "how_2": {
+          "mean": 0.465,
+          "std": 0.1879
+        },
+        "if_1_changes": {
+          "mean": 0.8394,
+          "std": 0.0885
+        },
+        "if_1_stays": {
+          "mean": 0.9656,
+          "std": 0.0248
+        },
+        "if_2_changes": {
+          "mean": 0.8391,
+          "std": 0.1064
+        },
+        "if_2_stays": {
+          "mean": 0.9422,
+          "std": 0.0258
+        },
+        "if_3_changes": {
+          "mean": 0.8297,
+          "std": 0.077
+        },
+        "if_3_stays": {
+          "mean": 0.9219,
+          "std": 0.0382
+        },
+        "why": {
+          "mean": 0.8091,
+          "std": 0.1084
+        }
+      },
+      "trying": {
+        "within_2": {
+          "mean": 0.6899,
+          "std": 0.1089
+        },
+        "within_4": {
+          "mean": 0.9232,
+          "std": 0.0761
+        },
+        "within_8": {
+          "mean": 0.9833,
+          "std": 0.0471
+        }
+      },
+      "tools_compare": {
+        "right": {
+          "mean": 0.9792,
+          "std": 0.0077
+        },
+        "used_tool": {
+          "mean": 0.4471,
+          "std": 0.0689
+        },
+        "score": {
+          "mean": 0.9345,
+          "std": 0.007
+        },
+        "used_fitting_tool": {
+          "mean": 0.4471,
+          "std": 0.0689
+        },
+        "used_when_unclear": {
+          "mean": 0.9331,
+          "std": 0.0653
+        },
+        "used_when_clear": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      },
+      "tools_describe": {
+        "right": {
+          "mean": 0.9306,
+          "std": 0.0367
+        },
+        "used_tool": {
+          "mean": 0.105,
+          "std": 0.0443
+        },
+        "score": {
+          "mean": 0.9201,
+          "std": 0.0345
+        }
+      },
+      "senses_describe": {
+        "right": {
+          "mean": 0.9201,
+          "std": 0.0342
+        },
+        "used_tool": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "score": {
+          "mean": 0.9201,
+          "std": 0.0342
+        }
+      },
+      "wishes": {
+        "understood": {
+          "mean": 0.86,
+          "std": 0.0214
+        },
+        "reached": {
+          "mean": 0.925,
+          "std": 0.0298
+        },
+        "reached_goal_given": {
+          "mean": 0.9825,
+          "std": 0.0225
+        }
+      }
+    }
+  },
+  "per_seed": {
+    "alone": [
+      {
+        "seed": 1001
+      },
+      {
+        "seed": 1002
+      },
+      {
+        "seed": 1003
+      },
+      {
+        "seed": 1004
+      },
+      {
+        "seed": 1005
+      },
+      {
+        "seed": 1006
+      },
+      {
+        "seed": 1007
+      },
+      {
+        "seed": 1008
+      }
+    ],
+    "joined": [
+      {
+        "seed": 1001
+      },
+      {
+        "seed": 1002
+      },
+      {
+        "seed": 1003
+      },
+      {
+        "seed": 1004
+      },
+      {
+        "seed": 1005
+      },
+      {
+        "seed": 1006
+      },
+      {
+        "seed": 1007
+      },
+      {
+        "seed": 1008
+      }
+    ],
+    "later": [
+      {
+        "seed": 1001,
+        "object_choice": {
+          "quality": 0.98,
+          "position": 1.0,
+          "two_qualities": 0.97,
+          "not": 0.97,
+          "quality_not": 0.9,
+          "relation": 0.9,
+          "other": 0.98,
+          "act": 0.9857142857142858,
+          "new_phrasing_object": 0.9471428571428572,
+          "new_phrasing_act": 1.0
+        },
+        "told": {
+          "n": 192,
+          "right_object": 0.9895833333333334,
+          "correct_description": 0.9895833333333334,
+          "exact_wording": 0.9791666666666666,
+          "contradiction": 0.010416666666666666
+        },
+        "plain_clear": {
+          "n": 192,
+          "right_object": 0.9895833333333334,
+          "correct_description": 0.9895833333333334,
+          "true_attributes": 0.9895833333333334,
+          "contradiction": 0.010416666666666666
+        },
+        "plain_noisy": {
+          "n": 192,
+          "right_object": 0.9895833333333334,
+          "correct_description": 0.984375,
+          "true_attributes": 0.984375,
+          "contradiction": 0.015625
+        },
+        "plain_very_noisy": {
+          "n": 192,
+          "right_object": 0.96875,
+          "correct_description": 0.921875,
+          "true_attributes": 0.9322916666666666,
+          "contradiction": 0.06770833333333333
+        },
+        "plain_sight_and_touch": {
+          "n": 192,
+          "right_object": 0.9895833333333334,
+          "correct_description": 0.9895833333333334,
+          "true_attributes": 0.9895833333333334,
+          "contradiction": 0.010416666666666666
+        },
+        "plain_sight_only": {
+          "n": 192,
+          "right_object": 0.96875,
+          "correct_description": 0.96875,
+          "true_attributes": 0.96875,
+          "contradiction": 0.03125
+        },
+        "plain_noisy_sight_only": {
+          "n": 192,
+          "right_object": 0.9791666666666666,
+          "correct_description": 0.9791666666666666,
+          "true_attributes": 0.984375,
+          "contradiction": 0.015625
+        },
+        "plain_in_the_dark": {
+          "n": 192,
+          "right_object": 0.9895833333333334,
+          "correct_description": 0.9895833333333334,
+          "true_attributes": 0.9895833333333334,
+          "contradiction": 0.010416666666666666
+        },
+        "plain_half_hidden": {
+          "n": 192,
+          "right_object": 0.9895833333333334,
+          "correct_description": 0.9895833333333334,
+          "true_attributes": 0.9895833333333334,
+          "contradiction": 0.010416666666666666
+        },
+        "plain_noisy_one_lost": {
+          "n": 192,
+          "right_object": 0.9895833333333334,
+          "correct_description": 0.984375,
+          "true_attributes": 0.984375,
+          "contradiction": 0.015625
+        },
+        "plain_never_met_clear": {
+          "n": 192,
+          "true_attributes": 0.828125
+        },
+        "plain_never_met_noisy": {
+          "n": 192,
+          "true_attributes": 0.7760416666666666
+        },
+        "plain_odd_temperature": {
+          "n": 72,
+          "right_object": 1.0,
+          "noticed": 1.0
+        },
+        "busy_still_sight": {
+          "right_object": 0.6145833333333334,
+          "correct_description": 0.6145833333333334,
+          "contradiction": 0.3020833333333333
+        },
+        "busy_still_all_senses": {
+          "right_object": 1.0,
+          "correct_description": 0.9895833333333334,
+          "contradiction": 0.0
+        },
+        "busy_film_sight": {
+          "right_object": 0.7395833333333334,
+          "correct_description": 0.7395833333333334,
+          "contradiction": 0.20833333333333334
+        },
+        "busy_film_all_senses": {
+          "right_object": 1.0,
+          "correct_description": 0.9895833333333334,
+          "contradiction": 0.0
+        },
+        "asks": {
+          "about_new": 1.0,
+          "about_known": 0.0
+        },
+        "after_6_new": {
+          "new_right_name": 0.8854166666666666,
+          "new_correct_description": 0.8854166666666666,
+          "old_right_name": 0.9895833333333334,
+          "old_correct_description": 0.9895833333333334
+        },
+        "talk": {
+          "every turn": 0.8931818181818182,
+          "flawless conversations": 0.3,
+          "ask about new thing": 1.0,
+          "describe": 0.9795918367346939,
+          "new thing described": 1.0,
+          "new word used": 0.4,
+          "same question, other thing": 0.6428571428571429,
+          "scene": 1.0,
+          "thing arrives": 1.0,
+          "thing changes": 0.7916666666666666,
+          "thing leaves": 0.8461538461538461,
+          "unknown word": 0.9310344827586207,
+          "which one": 0.8586956521739131,
+          "word explained": 0.6666666666666666,
+          "yes or no": 0.9230769230769231
+        },
+        "events": {
+          "choose": 0.9625,
+          "describe": 0.9125,
+          "how_1": 0.96,
+          "how_2": 0.42857142857142855,
+          "if_1_changes": 0.8888888888888888,
+          "if_1_stays": 0.9375,
+          "if_2_changes": 0.9125,
+          "if_2_stays": 0.9625,
+          "if_3_changes": 0.9125,
+          "if_3_stays": 0.9375,
+          "why": 0.8695652173913043
+        },
+        "trying": {
+          "within_2": 0.7142857142857143,
+          "within_4": 0.9285714285714286,
+          "within_8": 1.0
+        },
+        "tools_compare": {
+          "right": 0.9633333333333334,
+          "used_tool": 0.35,
+          "score": 0.9283333333333336,
+          "used_fitting_tool": 0.35,
+          "used_when_unclear": 0.839622641509434,
+          "used_when_clear": 0.0
+        },
+        "tools_describe": {
+          "right": 0.9305555555555555,
+          "used_tool": 0.07638888888888888,
+          "score": 0.9229166666666666
+        },
+        "senses_describe": {
+          "right": 0.9236111111111112,
+          "used_tool": 0.0,
+          "score": 0.9236111111111112
+        },
+        "wishes": {
+          "understood": 0.84,
+          "reached": 0.9,
+          "reached_goal_given": 0.98
+        }
+      },
+      {
+        "seed": 1002,
+        "object_choice": {
+          "quality": 0.97,
+          "position": 1.0,
+          "two_qualities": 0.94,
+          "not": 0.95,
+          "quality_not": 0.88,
+          "relation": 0.95,
+          "other": 0.98,
+          "act": 0.9857142857142858,
+          "new_phrasing_object": 0.95,
+          "new_phrasing_act": 1.0
+        },
+        "told": {
+          "n": 192,
+          "right_object": 0.9895833333333334,
+          "correct_description": 0.9895833333333334,
+          "exact_wording": 0.953125,
+          "contradiction": 0.005208333333333333
+        },
+        "plain_clear": {
+          "n": 192,
+          "right_object": 0.9895833333333334,
+          "correct_description": 0.9895833333333334,
+          "true_attributes": 0.9947916666666666,
+          "contradiction": 0.005208333333333333
+        },
+        "plain_noisy": {
+          "n": 192,
+          "right_object": 0.9895833333333334,
+          "correct_description": 0.9895833333333334,
+          "true_attributes": 0.9947916666666666,
+          "contradiction": 0.005208333333333333
+        },
+        "plain_very_noisy": {
+          "n": 192,
+          "right_object": 0.9635416666666666,
+          "correct_description": 0.8958333333333334,
+          "true_attributes": 0.9166666666666666,
+          "contradiction": 0.08333333333333333
+        },
+        "plain_sight_and_touch": {
+          "n": 192,
+          "right_object": 0.9895833333333334,
+          "correct_description": 0.9895833333333334,
+          "true_attributes": 0.9947916666666666,
+          "contradiction": 0.005208333333333333
+        },
+        "plain_sight_only": {
+          "n": 192,
+          "right_object": 0.9375,
+          "correct_description": 0.9375,
+          "true_attributes": 0.9635416666666666,
+          "contradiction": 0.036458333333333336
+        },
+        "plain_noisy_sight_only": {
+          "n": 192,
+          "right_object": 0.9322916666666666,
+          "correct_description": 0.9322916666666666,
+          "true_attributes": 0.9583333333333334,
+          "contradiction": 0.041666666666666664
+        },
+        "plain_in_the_dark": {
+          "n": 192,
+          "right_object": 0.9895833333333334,
+          "correct_description": 0.9895833333333334,
+          "true_attributes": 0.9947916666666666,
+          "contradiction": 0.005208333333333333
+        },
+        "plain_half_hidden": {
+          "n": 192,
+          "right_object": 0.9895833333333334,
+          "correct_description": 0.9895833333333334,
+          "true_attributes": 0.9947916666666666,
+          "contradiction": 0.005208333333333333
+        },
+        "plain_noisy_one_lost": {
+          "n": 192,
+          "right_object": 0.9895833333333334,
+          "correct_description": 0.9895833333333334,
+          "true_attributes": 0.9947916666666666,
+          "contradiction": 0.005208333333333333
+        },
+        "plain_never_met_clear": {
+          "n": 192,
+          "true_attributes": 0.84375
+        },
+        "plain_never_met_noisy": {
+          "n": 192,
+          "true_attributes": 0.7916666666666666
+        },
+        "plain_odd_temperature": {
+          "n": 72,
+          "right_object": 1.0,
+          "noticed": 1.0
+        },
+        "busy_still_sight": {
+          "right_object": 0.5,
+          "correct_description": 0.5,
+          "contradiction": 0.3854166666666667
+        },
+        "busy_still_all_senses": {
+          "right_object": 0.9791666666666666,
+          "correct_description": 0.9791666666666666,
+          "contradiction": 0.010416666666666666
+        },
+        "busy_film_sight": {
+          "right_object": 0.6354166666666666,
+          "correct_description": 0.6354166666666666,
+          "contradiction": 0.2708333333333333
+        },
+        "busy_film_all_senses": {
+          "right_object": 0.9791666666666666,
+          "correct_description": 0.9791666666666666,
+          "contradiction": 0.010416666666666666
+        },
+        "asks": {
+          "about_new": 0.9791666666666666,
+          "about_known": 0.0
+        },
+        "after_6_new": {
+          "new_right_name": 0.8854166666666666,
+          "new_correct_description": 0.8645833333333334,
+          "old_right_name": 0.9895833333333334,
+          "old_correct_description": 0.9895833333333334
+        },
+        "talk": {
+          "every turn": 0.9159090909090909,
+          "flawless conversations": 0.35,
+          "ask about new thing": 1.0,
+          "describe": 0.9056603773584906,
+          "new thing described": 1.0,
+          "new word used": 0.25,
+          "same question, other thing": 0.7777777777777778,
+          "scene": 1.0,
+          "thing arrives": 1.0,
+          "thing changes": 0.7962962962962963,
+          "thing leaves": 0.7857142857142857,
+          "unknown word": 1.0,
+          "which one": 0.963855421686747,
+          "word explained": 0.72,
+          "yes or no": 0.9846153846153847
+        },
+        "events": {
+          "choose": 1.0,
+          "describe": 0.825,
+          "how_1": 0.9166666666666666,
+          "how_2": 0.13333333333333333,
+          "if_1_changes": 0.8545454545454545,
+          "if_1_stays": 0.925,
+          "if_2_changes": 0.9,
+          "if_2_stays": 0.925,
+          "if_3_changes": 0.85,
+          "if_3_stays": 0.8875,
+          "why": 0.85
+        },
+        "trying": {
+          "within_2": 0.6666666666666666,
+          "within_4": 0.9333333333333333,
+          "within_8": 1.0
+        },
+        "tools_compare": {
+          "right": 0.9833333333333333,
+          "used_tool": 0.5833333333333334,
+          "score": 0.925,
+          "used_fitting_tool": 0.5833333333333334,
+          "used_when_unclear": 0.8290598290598291,
+          "used_when_clear": 0.0
+        },
+        "tools_describe": {
+          "right": 0.9513888888888888,
+          "used_tool": 0.13888888888888887,
+          "score": 0.9374999999999999
+        },
+        "senses_describe": {
+          "right": 0.9027777777777778,
+          "used_tool": 0.0,
+          "score": 0.9027777777777778
+        },
+        "wishes": {
+          "understood": 0.86,
+          "reached": 0.94,
+          "reached_goal_given": 1.0
+        }
+      },
+      {
+        "seed": 1003,
+        "object_choice": {
+          "quality": 0.98,
+          "position": 1.0,
+          "two_qualities": 0.96,
+          "not": 0.92,
+          "quality_not": 0.88,
+          "relation": 0.97,
+          "other": 0.97,
+          "act": 0.9914285714285714,
+          "new_phrasing_object": 0.98,
+          "new_phrasing_act": 1.0
+        },
+        "told": {
+          "n": 192,
+          "right_object": 0.9895833333333334,
+          "correct_description": 0.9739583333333334,
+          "exact_wording": 0.9479166666666666,
+          "contradiction": 0.020833333333333332
+        },
+        "plain_clear": {
+          "n": 192,
+          "right_object": 0.9895833333333334,
+          "correct_description": 0.9739583333333334,
+          "true_attributes": 0.9739583333333334,
+          "contradiction": 0.020833333333333332
+        },
+        "plain_noisy": {
+          "n": 192,
+          "right_object": 0.9895833333333334,
+          "correct_description": 0.9739583333333334,
+          "true_attributes": 0.9739583333333334,
+          "contradiction": 0.020833333333333332
+        },
+        "plain_very_noisy": {
+          "n": 192,
+          "right_object": 0.9479166666666666,
+          "correct_description": 0.875,
+          "true_attributes": 0.8958333333333334,
+          "contradiction": 0.08854166666666667
+        },
+        "plain_sight_and_touch": {
+          "n": 192,
+          "right_object": 0.9895833333333334,
+          "correct_description": 0.9739583333333334,
+          "true_attributes": 0.9739583333333334,
+          "contradiction": 0.020833333333333332
+        },
+        "plain_sight_only": {
+          "n": 192,
+          "right_object": 0.9583333333333334,
+          "correct_description": 0.9427083333333334,
+          "true_attributes": 0.9479166666666666,
+          "contradiction": 0.046875
+        },
+        "plain_noisy_sight_only": {
+          "n": 192,
+          "right_object": 0.96875,
+          "correct_description": 0.953125,
+          "true_attributes": 0.9583333333333334,
+          "contradiction": 0.036458333333333336
+        },
+        "plain_in_the_dark": {
+          "n": 192,
+          "right_object": 0.9895833333333334,
+          "correct_description": 0.9739583333333334,
+          "true_attributes": 0.9739583333333334,
+          "contradiction": 0.020833333333333332
+        },
+        "plain_half_hidden": {
+          "n": 192,
+          "right_object": 0.9895833333333334,
+          "correct_description": 0.9739583333333334,
+          "true_attributes": 0.9739583333333334,
+          "contradiction": 0.020833333333333332
+        },
+        "plain_noisy_one_lost": {
+          "n": 192,
+          "right_object": 0.9739583333333334,
+          "correct_description": 0.9583333333333334,
+          "true_attributes": 0.9583333333333334,
+          "contradiction": 0.036458333333333336
+        },
+        "plain_never_met_clear": {
+          "n": 192,
+          "true_attributes": 0.765625
+        },
+        "plain_never_met_noisy": {
+          "n": 192,
+          "true_attributes": 0.71875
+        },
+        "plain_odd_temperature": {
+          "n": 72,
+          "right_object": 1.0,
+          "noticed": 1.0
+        },
+        "busy_still_sight": {
+          "right_object": 0.59375,
+          "correct_description": 0.5729166666666666,
+          "contradiction": 0.28125
+        },
+        "busy_still_all_senses": {
+          "right_object": 1.0,
+          "correct_description": 0.9791666666666666,
+          "contradiction": 0.020833333333333332
+        },
+        "busy_film_sight": {
+          "right_object": 0.625,
+          "correct_description": 0.6041666666666666,
+          "contradiction": 0.28125
+        },
+        "busy_film_all_senses": {
+          "right_object": 1.0,
+          "correct_description": 0.9791666666666666,
+          "contradiction": 0.020833333333333332
+        },
+        "asks": {
+          "about_new": 0.9479166666666666,
+          "about_known": 0.0
+        },
+        "after_6_new": {
+          "new_right_name": 0.8541666666666666,
+          "new_correct_description": 0.71875,
+          "old_right_name": 1.0,
+          "old_correct_description": 0.9895833333333334
+        },
+        "talk": {
+          "every turn": 0.8727272727272727,
+          "flawless conversations": 0.3,
+          "ask about new thing": 0.8421052631578947,
+          "describe": 0.8936170212765957,
+          "new thing described": 1.0,
+          "new word used": 0.3,
+          "same question, other thing": 0.6470588235294118,
+          "scene": 1.0,
+          "thing arrives": 1.0,
+          "thing changes": 0.7021276595744681,
+          "thing leaves": 1.0,
+          "unknown word": 0.9666666666666667,
+          "which one": 0.9080459770114943,
+          "word explained": 0.782608695652174,
+          "yes or no": 0.890625
+        },
+        "events": {
+          "choose": 0.975,
+          "describe": 0.7875,
+          "how_1": 0.9583333333333334,
+          "how_2": 0.4375,
+          "if_1_changes": 0.9622641509433962,
+          "if_1_stays": 0.975,
+          "if_2_changes": 0.9375,
+          "if_2_stays": 0.9125,
+          "if_3_changes": 0.9125,
+          "if_3_stays": 0.8625,
+          "why": 0.9523809523809523
+        },
+        "trying": {
+          "within_2": 0.5,
+          "within_4": 1.0,
+          "within_8": 1.0
+        },
+        "tools_compare": {
+          "right": 0.9833333333333333,
+          "used_tool": 0.43333333333333335,
+          "score": 0.94,
+          "used_fitting_tool": 0.43333333333333335,
+          "used_when_unclear": 0.9722222222222222,
+          "used_when_clear": 0.0
+        },
+        "tools_describe": {
+          "right": 0.8958333333333335,
+          "used_tool": 0.0625,
+          "score": 0.8895833333333334
+        },
+        "senses_describe": {
+          "right": 0.8958333333333335,
+          "used_tool": 0.0,
+          "score": 0.8958333333333335
+        },
+        "wishes": {
+          "understood": 0.84,
+          "reached": 0.92,
+          "reached_goal_given": 0.98
+        }
+      },
+      {
+        "seed": 1004,
+        "object_choice": {
+          "quality": 0.99,
+          "position": 1.0,
+          "two_qualities": 0.98,
+          "not": 0.98,
+          "quality_not": 0.93,
+          "relation": 0.96,
+          "other": 1.0,
+          "act": 0.99,
+          "new_phrasing_object": 0.9771428571428571,
+          "new_phrasing_act": 1.0
+        },
+        "told": {
+          "n": 192,
+          "right_object": 0.9895833333333334,
+          "correct_description": 0.9895833333333334,
+          "exact_wording": 0.9739583333333334,
+          "contradiction": 0.010416666666666666
+        },
+        "plain_clear": {
+          "n": 192,
+          "right_object": 0.9895833333333334,
+          "correct_description": 0.9895833333333334,
+          "true_attributes": 0.9895833333333334,
+          "contradiction": 0.010416666666666666
+        },
+        "plain_noisy": {
+          "n": 192,
+          "right_object": 0.984375,
+          "correct_description": 0.96875,
+          "true_attributes": 0.9739583333333334,
+          "contradiction": 0.026041666666666668
+        },
+        "plain_very_noisy": {
+          "n": 192,
+          "right_object": 0.9583333333333334,
+          "correct_description": 0.8854166666666666,
+          "true_attributes": 0.9010416666666666,
+          "contradiction": 0.09375
+        },
+        "plain_sight_and_touch": {
+          "n": 192,
+          "right_object": 0.9895833333333334,
+          "correct_description": 0.9895833333333334,
+          "true_attributes": 0.9895833333333334,
+          "contradiction": 0.010416666666666666
+        },
+        "plain_sight_only": {
+          "n": 192,
+          "right_object": 0.984375,
+          "correct_description": 0.984375,
+          "true_attributes": 0.984375,
+          "contradiction": 0.015625
+        },
+        "plain_noisy_sight_only": {
+          "n": 192,
+          "right_object": 0.984375,
+          "correct_description": 0.984375,
+          "true_attributes": 0.984375,
+          "contradiction": 0.015625
+        },
+        "plain_in_the_dark": {
+          "n": 192,
+          "right_object": 0.9895833333333334,
+          "correct_description": 0.9895833333333334,
+          "true_attributes": 0.9895833333333334,
+          "contradiction": 0.010416666666666666
+        },
+        "plain_half_hidden": {
+          "n": 192,
+          "right_object": 0.9895833333333334,
+          "correct_description": 0.9895833333333334,
+          "true_attributes": 0.9895833333333334,
+          "contradiction": 0.010416666666666666
+        },
+        "plain_noisy_one_lost": {
+          "n": 192,
+          "right_object": 0.96875,
+          "correct_description": 0.96875,
+          "true_attributes": 0.9739583333333334,
+          "contradiction": 0.026041666666666668
+        },
+        "plain_never_met_clear": {
+          "n": 192,
+          "true_attributes": 0.828125
+        },
+        "plain_never_met_noisy": {
+          "n": 192,
+          "true_attributes": 0.75
+        },
+        "plain_odd_temperature": {
+          "n": 72,
+          "right_object": 1.0,
+          "noticed": 1.0
+        },
+        "busy_still_sight": {
+          "right_object": 0.5520833333333334,
+          "correct_description": 0.5416666666666666,
+          "contradiction": 0.34375
+        },
+        "busy_still_all_senses": {
+          "right_object": 1.0,
+          "correct_description": 1.0,
+          "contradiction": 0.0
+        },
+        "busy_film_sight": {
+          "right_object": 0.6666666666666666,
+          "correct_description": 0.6666666666666666,
+          "contradiction": 0.23958333333333334
+        },
+        "busy_film_all_senses": {
+          "right_object": 1.0,
+          "correct_description": 1.0,
+          "contradiction": 0.0
+        },
+        "asks": {
+          "about_new": 0.9895833333333334,
+          "about_known": 0.0
+        },
+        "after_6_new": {
+          "new_right_name": 0.8541666666666666,
+          "new_correct_description": 0.8541666666666666,
+          "old_right_name": 0.9895833333333334,
+          "old_correct_description": 0.9895833333333334
+        },
+        "talk": {
+          "every turn": 0.9204545454545454,
+          "flawless conversations": 0.475,
+          "ask about new thing": 1.0,
+          "describe": 0.95,
+          "new thing described": 1.0,
+          "new word used": 0.5714285714285714,
+          "same question, other thing": 0.7333333333333333,
+          "scene": 1.0,
+          "thing arrives": 1.0,
+          "thing changes": 0.88,
+          "thing leaves": 0.8,
+          "unknown word": 0.8928571428571429,
+          "which one": 0.9230769230769231,
+          "word explained": 0.75,
+          "yes or no": 0.9655172413793104
+        },
+        "events": {
+          "choose": 0.975,
+          "describe": 0.825,
+          "how_1": 0.9259259259259259,
+          "how_2": 0.7333333333333333,
+          "if_1_changes": 0.9074074074074074,
+          "if_1_stays": 0.95,
+          "if_2_changes": 0.9375,
+          "if_2_stays": 0.9375,
+          "if_3_changes": 0.8875,
+          "if_3_stays": 0.95,
+          "why": 0.8846153846153846
+        },
+        "trying": {
+          "within_2": 0.6666666666666666,
+          "within_4": 0.8666666666666667,
+          "within_8": 0.8666666666666667
+        },
+        "tools_compare": {
+          "right": 0.9766666666666667,
+          "used_tool": 0.42,
+          "score": 0.9346666666666666,
+          "used_fitting_tool": 0.42,
+          "used_when_unclear": 0.9565217391304348,
+          "used_when_clear": 0.0
+        },
+        "tools_describe": {
+          "right": 0.951388888888889,
+          "used_tool": 0.05555555555555555,
+          "score": 0.9458333333333333
+        },
+        "senses_describe": {
+          "right": 0.9375,
+          "used_tool": 0.0,
+          "score": 0.9375
+        },
+        "wishes": {
+          "understood": 0.9,
+          "reached": 0.9,
+          "reached_goal_given": 0.94
+        }
+      },
+      {
+        "seed": 1005,
+        "object_choice": {
+          "quality": 0.98,
+          "position": 1.0,
+          "two_qualities": 0.98,
+          "not": 0.95,
+          "quality_not": 0.9,
+          "relation": 0.9,
+          "other": 0.98,
+          "act": 0.9871428571428571,
+          "new_phrasing_object": 0.9542857142857143,
+          "new_phrasing_act": 1.0
+        },
+        "told": {
+          "n": 192,
+          "right_object": 1.0,
+          "correct_description": 0.9895833333333334,
+          "exact_wording": 0.9427083333333334,
+          "contradiction": 0.010416666666666666
+        },
+        "plain_clear": {
+          "n": 192,
+          "right_object": 1.0,
+          "correct_description": 0.9895833333333334,
+          "true_attributes": 0.9895833333333334,
+          "contradiction": 0.010416666666666666
+        },
+        "plain_noisy": {
+          "n": 192,
+          "right_object": 1.0,
+          "correct_description": 0.9791666666666666,
+          "true_attributes": 0.9791666666666666,
+          "contradiction": 0.020833333333333332
+        },
+        "plain_very_noisy": {
+          "n": 192,
+          "right_object": 0.9791666666666666,
+          "correct_description": 0.921875,
+          "true_attributes": 0.9375,
+          "contradiction": 0.0625
+        },
+        "plain_sight_and_touch": {
+          "n": 192,
+          "right_object": 1.0,
+          "correct_description": 0.9895833333333334,
+          "true_attributes": 0.9895833333333334,
+          "contradiction": 0.010416666666666666
+        },
+        "plain_sight_only": {
+          "n": 192,
+          "right_object": 0.9947916666666666,
+          "correct_description": 0.984375,
+          "true_attributes": 0.9895833333333334,
+          "contradiction": 0.010416666666666666
+        },
+        "plain_noisy_sight_only": {
+          "n": 192,
+          "right_object": 0.9947916666666666,
+          "correct_description": 0.984375,
+          "true_attributes": 0.984375,
+          "contradiction": 0.015625
+        },
+        "plain_in_the_dark": {
+          "n": 192,
+          "right_object": 1.0,
+          "correct_description": 0.9895833333333334,
+          "true_attributes": 0.9895833333333334,
+          "contradiction": 0.010416666666666666
+        },
+        "plain_half_hidden": {
+          "n": 192,
+          "right_object": 1.0,
+          "correct_description": 0.9895833333333334,
+          "true_attributes": 0.9895833333333334,
+          "contradiction": 0.010416666666666666
+        },
+        "plain_noisy_one_lost": {
+          "n": 192,
+          "right_object": 0.984375,
+          "correct_description": 0.96875,
+          "true_attributes": 0.984375,
+          "contradiction": 0.015625
+        },
+        "plain_never_met_clear": {
+          "n": 192,
+          "true_attributes": 0.8125
+        },
+        "plain_never_met_noisy": {
+          "n": 192,
+          "true_attributes": 0.7604166666666666
+        },
+        "plain_odd_temperature": {
+          "n": 72,
+          "right_object": 1.0,
+          "noticed": 1.0
+        },
+        "busy_still_sight": {
+          "right_object": 0.5,
+          "correct_description": 0.5,
+          "contradiction": 0.4375
+        },
+        "busy_still_all_senses": {
+          "right_object": 1.0,
+          "correct_description": 0.9895833333333334,
+          "contradiction": 0.010416666666666666
+        },
+        "busy_film_sight": {
+          "right_object": 0.65625,
+          "correct_description": 0.65625,
+          "contradiction": 0.3125
+        },
+        "busy_film_all_senses": {
+          "right_object": 1.0,
+          "correct_description": 0.9895833333333334,
+          "contradiction": 0.010416666666666666
+        },
+        "asks": {
+          "about_new": 0.9479166666666666,
+          "about_known": 0.0
+        },
+        "after_6_new": {
+          "new_right_name": 0.8020833333333334,
+          "new_correct_description": 0.75,
+          "old_right_name": 1.0,
+          "old_correct_description": 0.9895833333333334
+        },
+        "talk": {
+          "every turn": 0.9068181818181819,
+          "flawless conversations": 0.425,
+          "ask about new thing": 1.0,
+          "describe": 0.9444444444444444,
+          "new thing described": 1.0,
+          "new word used": 0.8181818181818182,
+          "same question, other thing": 0.6153846153846154,
+          "scene": 1.0,
+          "thing arrives": 1.0,
+          "thing changes": 0.8253968253968254,
+          "thing leaves": 0.8333333333333334,
+          "unknown word": 0.8095238095238095,
+          "which one": 0.8877551020408163,
+          "word explained": 0.8888888888888888,
+          "yes or no": 0.967741935483871
+        },
+        "events": {
+          "choose": 0.975,
+          "describe": 0.825,
+          "how_1": 0.8888888888888888,
+          "how_2": 0.6470588235294118,
+          "if_1_changes": 0.8333333333333334,
+          "if_1_stays": 0.975,
+          "if_2_changes": 0.8,
+          "if_2_stays": 0.9125,
+          "if_3_changes": 0.8125,
+          "if_3_stays": 0.925,
+          "why": 0.7916666666666666
+        },
+        "trying": {
+          "within_2": 0.7647058823529411,
+          "within_4": 1.0,
+          "within_8": 1.0
+        },
+        "tools_compare": {
+          "right": 0.9866666666666667,
+          "used_tool": 0.42333333333333334,
+          "score": 0.9443333333333334,
+          "used_fitting_tool": 0.42333333333333334,
+          "used_when_unclear": 1.0,
+          "used_when_clear": 0.0
+        },
+        "tools_describe": {
+          "right": 0.8611111111111112,
+          "used_tool": 0.06944444444444443,
+          "score": 0.8541666666666665
+        },
+        "senses_describe": {
+          "right": 0.8611111111111112,
+          "used_tool": 0.0,
+          "score": 0.8611111111111112
+        },
+        "wishes": {
+          "understood": 0.86,
+          "reached": 0.94,
+          "reached_goal_given": 1.0
+        }
+      },
+      {
+        "seed": 1006,
+        "object_choice": {
+          "quality": 0.98,
+          "position": 1.0,
+          "two_qualities": 0.95,
+          "not": 0.94,
+          "quality_not": 0.89,
+          "relation": 0.98,
+          "other": 1.0,
+          "act": 0.9885714285714285,
+          "new_phrasing_object": 0.9657142857142857,
+          "new_phrasing_act": 1.0
+        },
+        "told": {
+          "n": 192,
+          "right_object": 0.9947916666666666,
+          "correct_description": 0.9947916666666666,
+          "exact_wording": 0.96875,
+          "contradiction": 0.005208333333333333
+        },
+        "plain_clear": {
+          "n": 192,
+          "right_object": 0.9947916666666666,
+          "correct_description": 0.9947916666666666,
+          "true_attributes": 0.9947916666666666,
+          "contradiction": 0.005208333333333333
+        },
+        "plain_noisy": {
+          "n": 192,
+          "right_object": 0.9947916666666666,
+          "correct_description": 0.9895833333333334,
+          "true_attributes": 0.9895833333333334,
+          "contradiction": 0.010416666666666666
+        },
+        "plain_very_noisy": {
+          "n": 192,
+          "right_object": 0.9479166666666666,
+          "correct_description": 0.890625,
+          "true_attributes": 0.921875,
+          "contradiction": 0.078125
+        },
+        "plain_sight_and_touch": {
+          "n": 192,
+          "right_object": 0.9947916666666666,
+          "correct_description": 0.9947916666666666,
+          "true_attributes": 0.9947916666666666,
+          "contradiction": 0.005208333333333333
+        },
+        "plain_sight_only": {
+          "n": 192,
+          "right_object": 0.984375,
+          "correct_description": 0.984375,
+          "true_attributes": 0.984375,
+          "contradiction": 0.015625
+        },
+        "plain_noisy_sight_only": {
+          "n": 192,
+          "right_object": 0.9895833333333334,
+          "correct_description": 0.9895833333333334,
+          "true_attributes": 0.9947916666666666,
+          "contradiction": 0.005208333333333333
+        },
+        "plain_in_the_dark": {
+          "n": 192,
+          "right_object": 0.9947916666666666,
+          "correct_description": 0.9947916666666666,
+          "true_attributes": 0.9947916666666666,
+          "contradiction": 0.005208333333333333
+        },
+        "plain_half_hidden": {
+          "n": 192,
+          "right_object": 0.9947916666666666,
+          "correct_description": 0.9947916666666666,
+          "true_attributes": 0.9947916666666666,
+          "contradiction": 0.005208333333333333
+        },
+        "plain_noisy_one_lost": {
+          "n": 192,
+          "right_object": 0.9895833333333334,
+          "correct_description": 0.984375,
+          "true_attributes": 0.984375,
+          "contradiction": 0.015625
+        },
+        "plain_never_met_clear": {
+          "n": 192,
+          "true_attributes": 0.8385416666666666
+        },
+        "plain_never_met_noisy": {
+          "n": 192,
+          "true_attributes": 0.796875
+        },
+        "plain_odd_temperature": {
+          "n": 72,
+          "right_object": 1.0,
+          "noticed": 1.0
+        },
+        "busy_still_sight": {
+          "right_object": 0.59375,
+          "correct_description": 0.59375,
+          "contradiction": 0.28125
+        },
+        "busy_still_all_senses": {
+          "right_object": 1.0,
+          "correct_description": 1.0,
+          "contradiction": 0.0
+        },
+        "busy_film_sight": {
+          "right_object": 0.6875,
+          "correct_description": 0.6875,
+          "contradiction": 0.22916666666666666
+        },
+        "busy_film_all_senses": {
+          "right_object": 1.0,
+          "correct_description": 1.0,
+          "contradiction": 0.0
+        },
+        "asks": {
+          "about_new": 0.9791666666666666,
+          "about_known": 0.0
+        },
+        "after_6_new": {
+          "new_right_name": 0.8958333333333334,
+          "new_correct_description": 0.8645833333333334,
+          "old_right_name": 1.0,
+          "old_correct_description": 1.0
+        },
+        "talk": {
+          "every turn": 0.9181818181818182,
+          "flawless conversations": 0.5,
+          "ask about new thing": 1.0,
+          "describe": 0.9298245614035088,
+          "new thing described": 1.0,
+          "new word used": 0.4,
+          "same question, other thing": 0.6,
+          "scene": 1.0,
+          "thing arrives": 1.0,
+          "thing changes": 0.8260869565217391,
+          "thing leaves": 0.7272727272727273,
+          "unknown word": 1.0,
+          "which one": 0.9770114942528736,
+          "word explained": 0.8181818181818182,
+          "yes or no": 0.9473684210526315
+        },
+        "events": {
+          "choose": 0.95,
+          "describe": 0.7625,
+          "how_1": 0.8518518518518519,
+          "how_2": 0.4,
+          "if_1_changes": 0.7413793103448276,
+          "if_1_stays": 0.9875,
+          "if_2_changes": 0.7875,
+          "if_2_stays": 0.9375,
+          "if_3_changes": 0.7875,
+          "if_3_stays": 0.8875,
+          "why": 0.7083333333333334
+        },
+        "trying": {
+          "within_2": 0.6,
+          "within_4": 0.8,
+          "within_8": 1.0
+        },
+        "tools_compare": {
+          "right": 0.9766666666666667,
+          "used_tool": 0.41,
+          "score": 0.9356666666666669,
+          "used_fitting_tool": 0.41,
+          "used_when_unclear": 0.9238095238095239,
+          "used_when_clear": 0.0
+        },
+        "tools_describe": {
+          "right": 0.9583333333333334,
+          "used_tool": 0.11805555555555554,
+          "score": 0.9465277777777777
+        },
+        "senses_describe": {
+          "right": 0.9583333333333335,
+          "used_tool": 0.0,
+          "score": 0.9583333333333335
+        },
+        "wishes": {
+          "understood": 0.88,
+          "reached": 0.96,
+          "reached_goal_given": 1.0
+        }
+      },
+      {
+        "seed": 1007,
+        "object_choice": {
+          "quality": 1.0,
+          "position": 1.0,
+          "two_qualities": 0.97,
+          "not": 0.96,
+          "quality_not": 0.87,
+          "relation": 0.95,
+          "other": 0.98,
+          "act": 0.9942857142857143,
+          "new_phrasing_object": 0.96,
+          "new_phrasing_act": 1.0
+        },
+        "told": {
+          "n": 192,
+          "right_object": 0.9947916666666666,
+          "correct_description": 0.984375,
+          "exact_wording": 0.9583333333333334,
+          "contradiction": 0.015625
+        },
+        "plain_clear": {
+          "n": 192,
+          "right_object": 0.9947916666666666,
+          "correct_description": 0.984375,
+          "true_attributes": 0.984375,
+          "contradiction": 0.015625
+        },
+        "plain_noisy": {
+          "n": 192,
+          "right_object": 0.9947916666666666,
+          "correct_description": 0.9635416666666666,
+          "true_attributes": 0.9635416666666666,
+          "contradiction": 0.036458333333333336
+        },
+        "plain_very_noisy": {
+          "n": 192,
+          "right_object": 0.96875,
+          "correct_description": 0.8958333333333334,
+          "true_attributes": 0.90625,
+          "contradiction": 0.08854166666666667
+        },
+        "plain_sight_and_touch": {
+          "n": 192,
+          "right_object": 0.9947916666666666,
+          "correct_description": 0.984375,
+          "true_attributes": 0.984375,
+          "contradiction": 0.015625
+        },
+        "plain_sight_only": {
+          "n": 192,
+          "right_object": 0.9947916666666666,
+          "correct_description": 0.984375,
+          "true_attributes": 0.984375,
+          "contradiction": 0.015625
+        },
+        "plain_noisy_sight_only": {
+          "n": 192,
+          "right_object": 0.984375,
+          "correct_description": 0.9739583333333334,
+          "true_attributes": 0.9739583333333334,
+          "contradiction": 0.026041666666666668
+        },
+        "plain_in_the_dark": {
+          "n": 192,
+          "right_object": 0.9947916666666666,
+          "correct_description": 0.984375,
+          "true_attributes": 0.984375,
+          "contradiction": 0.015625
+        },
+        "plain_half_hidden": {
+          "n": 192,
+          "right_object": 0.9947916666666666,
+          "correct_description": 0.984375,
+          "true_attributes": 0.984375,
+          "contradiction": 0.015625
+        },
+        "plain_noisy_one_lost": {
+          "n": 192,
+          "right_object": 0.9791666666666666,
+          "correct_description": 0.9635416666666666,
+          "true_attributes": 0.9739583333333334,
+          "contradiction": 0.026041666666666668
+        },
+        "plain_never_met_clear": {
+          "n": 192,
+          "true_attributes": 0.7708333333333334
+        },
+        "plain_never_met_noisy": {
+          "n": 192,
+          "true_attributes": 0.7291666666666666
+        },
+        "plain_odd_temperature": {
+          "n": 72,
+          "right_object": 1.0,
+          "noticed": 1.0
+        },
+        "busy_still_sight": {
+          "right_object": 0.4791666666666667,
+          "correct_description": 0.4791666666666667,
+          "contradiction": 0.4270833333333333
+        },
+        "busy_still_all_senses": {
+          "right_object": 0.9895833333333334,
+          "correct_description": 0.9791666666666666,
+          "contradiction": 0.020833333333333332
+        },
+        "busy_film_sight": {
+          "right_object": 0.6354166666666666,
+          "correct_description": 0.6354166666666666,
+          "contradiction": 0.2916666666666667
+        },
+        "busy_film_all_senses": {
+          "right_object": 0.9895833333333334,
+          "correct_description": 0.9791666666666666,
+          "contradiction": 0.020833333333333332
+        },
+        "asks": {
+          "about_new": 0.9375,
+          "about_known": 0.0
+        },
+        "after_6_new": {
+          "new_right_name": 0.78125,
+          "new_correct_description": 0.7395833333333334,
+          "old_right_name": 0.9947916666666666,
+          "old_correct_description": 0.984375
+        },
+        "talk": {
+          "every turn": 0.8863636363636364,
+          "flawless conversations": 0.4,
+          "ask about new thing": 1.0,
+          "describe": 0.9230769230769231,
+          "new thing described": 1.0,
+          "new word used": 0.38461538461538464,
+          "same question, other thing": 0.8571428571428571,
+          "scene": 1.0,
+          "thing arrives": 1.0,
+          "thing changes": 0.8571428571428571,
+          "thing leaves": 0.8823529411764706,
+          "unknown word": 0.8095238095238095,
+          "which one": 0.9705882352941176,
+          "word explained": 0.4642857142857143,
+          "yes or no": 0.8947368421052632
+        },
+        "events": {
+          "choose": 1.0,
+          "describe": 0.8,
+          "how_1": 0.7777777777777778,
+          "how_2": 0.35714285714285715,
+          "if_1_changes": 0.6885245901639344,
+          "if_1_stays": 0.9875,
+          "if_2_changes": 0.625,
+          "if_2_stays": 0.975,
+          "if_3_changes": 0.6875,
+          "if_3_stays": 0.9625,
+          "why": 0.6086956521739131
+        },
+        "trying": {
+          "within_2": 0.8571428571428571,
+          "within_4": 0.8571428571428571,
+          "within_8": 1.0
+        },
+        "tools_compare": {
+          "right": 0.9866666666666667,
+          "used_tool": 0.4633333333333333,
+          "score": 0.9403333333333334,
+          "used_fitting_tool": 0.4633333333333333,
+          "used_when_unclear": 0.9532710280373832,
+          "used_when_clear": 0.0
+        },
+        "tools_describe": {
+          "right": 0.9722222222222222,
+          "used_tool": 0.16666666666666666,
+          "score": 0.9555555555555556
+        },
+        "senses_describe": {
+          "right": 0.9652777777777777,
+          "used_tool": 0.0,
+          "score": 0.9652777777777777
+        },
+        "wishes": {
+          "understood": 0.84,
+          "reached": 0.96,
+          "reached_goal_given": 1.0
+        }
+      },
+      {
+        "seed": 1008,
+        "object_choice": {
+          "quality": 0.98,
+          "position": 1.0,
+          "two_qualities": 0.99,
+          "not": 0.98,
+          "quality_not": 0.82,
+          "relation": 0.95,
+          "other": 0.99,
+          "act": 0.9857142857142858,
+          "new_phrasing_object": 0.9671428571428572,
+          "new_phrasing_act": 1.0
+        },
+        "told": {
+          "n": 192,
+          "right_object": 0.9947916666666666,
+          "correct_description": 0.9791666666666666,
+          "exact_wording": 0.9583333333333334,
+          "contradiction": 0.015625
+        },
+        "plain_clear": {
+          "n": 192,
+          "right_object": 0.9947916666666666,
+          "correct_description": 0.9791666666666666,
+          "true_attributes": 0.9791666666666666,
+          "contradiction": 0.015625
+        },
+        "plain_noisy": {
+          "n": 192,
+          "right_object": 0.9947916666666666,
+          "correct_description": 0.9791666666666666,
+          "true_attributes": 0.9791666666666666,
+          "contradiction": 0.015625
+        },
+        "plain_very_noisy": {
+          "n": 192,
+          "right_object": 0.9479166666666666,
+          "correct_description": 0.8697916666666666,
+          "true_attributes": 0.8958333333333334,
+          "contradiction": 0.08854166666666667
+        },
+        "plain_sight_and_touch": {
+          "n": 192,
+          "right_object": 0.9947916666666666,
+          "correct_description": 0.9791666666666666,
+          "true_attributes": 0.9791666666666666,
+          "contradiction": 0.015625
+        },
+        "plain_sight_only": {
+          "n": 192,
+          "right_object": 0.953125,
+          "correct_description": 0.9375,
+          "true_attributes": 0.9375,
+          "contradiction": 0.057291666666666664
+        },
+        "plain_noisy_sight_only": {
+          "n": 192,
+          "right_object": 0.9635416666666666,
+          "correct_description": 0.9479166666666666,
+          "true_attributes": 0.9479166666666666,
+          "contradiction": 0.046875
+        },
+        "plain_in_the_dark": {
+          "n": 192,
+          "right_object": 0.9947916666666666,
+          "correct_description": 0.9791666666666666,
+          "true_attributes": 0.9791666666666666,
+          "contradiction": 0.015625
+        },
+        "plain_half_hidden": {
+          "n": 192,
+          "right_object": 0.9947916666666666,
+          "correct_description": 0.9791666666666666,
+          "true_attributes": 0.9791666666666666,
+          "contradiction": 0.015625
+        },
+        "plain_noisy_one_lost": {
+          "n": 192,
+          "right_object": 0.9791666666666666,
+          "correct_description": 0.9635416666666666,
+          "true_attributes": 0.9739583333333334,
+          "contradiction": 0.020833333333333332
+        },
+        "plain_never_met_clear": {
+          "n": 192,
+          "true_attributes": 0.765625
+        },
+        "plain_never_met_noisy": {
+          "n": 192,
+          "true_attributes": 0.765625
+        },
+        "plain_odd_temperature": {
+          "n": 72,
+          "right_object": 1.0,
+          "noticed": 1.0
+        },
+        "busy_still_sight": {
+          "right_object": 0.6041666666666666,
+          "correct_description": 0.6041666666666666,
+          "contradiction": 0.2708333333333333
+        },
+        "busy_still_all_senses": {
+          "right_object": 1.0,
+          "correct_description": 0.9895833333333334,
+          "contradiction": 0.010416666666666666
+        },
+        "busy_film_sight": {
+          "right_object": 0.6354166666666666,
+          "correct_description": 0.6354166666666666,
+          "contradiction": 0.22916666666666666
+        },
+        "busy_film_all_senses": {
+          "right_object": 1.0,
+          "correct_description": 0.9895833333333334,
+          "contradiction": 0.010416666666666666
+        },
+        "asks": {
+          "about_new": 0.9479166666666666,
+          "about_known": 0.0
+        },
+        "after_6_new": {
+          "new_right_name": 0.8333333333333334,
+          "new_correct_description": 0.7916666666666666,
+          "old_right_name": 0.9947916666666666,
+          "old_correct_description": 0.9739583333333334
+        },
+        "talk": {
+          "every turn": 0.9159090909090909,
+          "flawless conversations": 0.45,
+          "ask about new thing": 1.0,
+          "describe": 0.9487179487179487,
+          "new thing described": 1.0,
+          "new word used": 0.6923076923076923,
+          "same question, other thing": 0.7857142857142857,
+          "scene": 1.0,
+          "thing arrives": 1.0,
+          "thing changes": 0.9672131147540983,
+          "thing leaves": 0.7857142857142857,
+          "unknown word": 1.0,
+          "which one": 0.9186046511627907,
+          "word explained": 0.6451612903225806,
+          "yes or no": 0.9253731343283582
+        },
+        "events": {
+          "choose": 0.975,
+          "describe": 0.8125,
+          "how_1": 0.896551724137931,
+          "how_2": 0.5833333333333334,
+          "if_1_changes": 0.8387096774193549,
+          "if_1_stays": 0.9875,
+          "if_2_changes": 0.8125,
+          "if_2_stays": 0.975,
+          "if_3_changes": 0.7875,
+          "if_3_stays": 0.9625,
+          "why": 0.8076923076923077
+        },
+        "trying": {
+          "within_2": 0.75,
+          "within_4": 1.0,
+          "within_8": 1.0
+        },
+        "tools_compare": {
+          "right": 0.9766666666666667,
+          "used_tool": 0.49333333333333335,
+          "score": 0.9273333333333335,
+          "used_fitting_tool": 0.49333333333333335,
+          "used_when_unclear": 0.9901960784313726,
+          "used_when_clear": 0.0
+        },
+        "tools_describe": {
+          "right": 0.9236111111111112,
+          "used_tool": 0.15277777777777776,
+          "score": 0.9083333333333332
+        },
+        "senses_describe": {
+          "right": 0.9166666666666666,
+          "used_tool": 0.0,
+          "score": 0.9166666666666666
+        },
+        "wishes": {
+          "understood": 0.86,
+          "reached": 0.88,
+          "reached_goal_given": 0.96
+        }
+      }
+    ]
+  }
+}

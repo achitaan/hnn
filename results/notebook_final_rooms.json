@@ -1,0 +1,3555 @@
+{
+  "seeds": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008
+  ],
+  "note": "six_names is from an earlier run: it has no notebook, so nothing changed for it. before_average_looks is the same measurement on the version before pages were compared by average look.",
+  "summary": {
+    "plain_30_all_senses_six_names": {
+      "right_name": {
+        "mean": 0.1992,
+        "std": 0.0024,
+        "min": 0.1933,
+        "max": 0.2
+      },
+      "correct_description": {
+        "mean": 0.1992,
+        "std": 0.0024,
+        "min": 0.1933,
+        "max": 0.2
+      },
+      "asks": {
+        "mean": 0.8008,
+        "std": 0.0024,
+        "min": 0.8,
+        "max": 0.8067
+      }
+    },
+    "plain_30_sight_six_names": {
+      "right_name": {
+        "mean": 0.1992,
+        "std": 0.0024,
+        "min": 0.1933,
+        "max": 0.2
+      },
+      "correct_description": {
+        "mean": 0.1992,
+        "std": 0.0024,
+        "min": 0.1933,
+        "max": 0.2
+      },
+      "asks": {
+        "mean": 0.2592,
+        "std": 0.1083,
+        "min": 0.1267,
+        "max": 0.3867
+      }
+    },
+    "plain_30_noisy_six_names": {
+      "right_name": {
+        "mean": 0.1942,
+        "std": 0.009,
+        "min": 0.1733,
+        "max": 0.2
+      },
+      "correct_description": {
+        "mean": 0.1942,
+        "std": 0.009,
+        "min": 0.1733,
+        "max": 0.2
+      },
+      "asks": {
+        "mean": 0.8042,
+        "std": 0.0107,
+        "min": 0.7933,
+        "max": 0.8267
+      }
+    },
+    "plain_30_six_names": {
+      "asked_first": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "thousand_neurons": {
+        "mean": 3.413,
+        "std": 0.0,
+        "min": 3.413,
+        "max": 3.413
+      },
+      "million_synapses": {
+        "mean": 0.3669,
+        "std": 0.0001,
+        "min": 0.3668,
+        "max": 0.367
+      },
+      "old_right_name": {
+        "mean": 0.9753,
+        "std": 0.0272,
+        "min": 0.9271,
+        "max": 1.0
+      }
+    },
+    "plain_100_all_senses_six_names": {
+      "right_name": {
+        "mean": 0.0588,
+        "std": 0.0,
+        "min": 0.0588,
+        "max": 0.0588
+      },
+      "correct_description": {
+        "mean": 0.0588,
+        "std": 0.0,
+        "min": 0.0588,
+        "max": 0.0588
+      },
+      "asks": {
+        "mean": 0.9412,
+        "std": 0.0,
+        "min": 0.9412,
+        "max": 0.9412
+      }
+    },
+    "plain_100_sight_six_names": {
+      "right_name": {
+        "mean": 0.0588,
+        "std": 0.0,
+        "min": 0.0588,
+        "max": 0.0588
+      },
+      "correct_description": {
+        "mean": 0.0588,
+        "std": 0.0,
+        "min": 0.0588,
+        "max": 0.0588
+      },
+      "asks": {
+        "mean": 0.2956,
+        "std": 0.1358,
+        "min": 0.1059,
+        "max": 0.5059
+      }
+    },
+    "plain_100_noisy_six_names": {
+      "right_name": {
+        "mean": 0.0574,
+        "std": 0.0027,
+        "min": 0.0529,
+        "max": 0.0588
+      },
+      "correct_description": {
+        "mean": 0.0574,
+        "std": 0.0027,
+        "min": 0.0529,
+        "max": 0.0588
+      },
+      "asks": {
+        "mean": 0.9426,
+        "std": 0.0027,
+        "min": 0.9412,
+        "max": 0.9471
+      }
+    },
+    "plain_100_six_names": {
+      "asked_first": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "thousand_neurons": {
+        "mean": 3.413,
+        "std": 0.0,
+        "min": 3.413,
+        "max": 3.413
+      },
+      "million_synapses": {
+        "mean": 0.3669,
+        "std": 0.0001,
+        "min": 0.3668,
+        "max": 0.367
+      },
+      "old_right_name": {
+        "mean": 0.9753,
+        "std": 0.0272,
+        "min": 0.9271,
+        "max": 1.0
+      }
+    },
+    "busy_100_all_senses_notebook": {
+      "right_name": {
+        "mean": 0.9669,
+        "std": 0.0152,
+        "min": 0.9412,
+        "max": 0.9853
+      },
+      "correct_description": {
+        "mean": 0.932,
+        "std": 0.0135,
+        "min": 0.9118,
+        "max": 0.9412
+      },
+      "asks": {
+        "mean": 0.0331,
+        "std": 0.0152,
+        "min": 0.0147,
+        "max": 0.0588
+      }
+    },
+    "busy_100_sight_notebook": {
+      "right_name": {
+        "mean": 0.3235,
+        "std": 0.0314,
+        "min": 0.2794,
+        "max": 0.3824
+      },
+      "correct_description": {
+        "mean": 0.3088,
+        "std": 0.0416,
+        "min": 0.25,
+        "max": 0.3824
+      },
+      "asks": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "old_right_name": {
+        "mean": 0.638,
+        "std": 0.0397,
+        "min": 0.5938,
+        "max": 0.6875
+      }
+    },
+    "busy_100_notebook": {
+      "asked_first": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "thousand_neurons": {
+        "mean": 3.413,
+        "std": 0.0,
+        "min": 3.413,
+        "max": 3.413
+      },
+      "million_synapses": {
+        "mean": 0.3669,
+        "std": 0.0001,
+        "min": 0.3668,
+        "max": 0.367
+      },
+      "old_right_name": {
+        "mean": 0.9766,
+        "std": 0.0247,
+        "min": 0.9375,
+        "max": 1.0
+      }
+    },
+    "plain_30_all_senses_notebook": {
+      "right_name": {
+        "mean": 0.9967,
+        "std": 0.005,
+        "min": 0.9867,
+        "max": 1.0
+      },
+      "correct_description": {
+        "mean": 0.9783,
+        "std": 0.0191,
+        "min": 0.9533,
+        "max": 1.0
+      },
+      "asks": {
+        "mean": 0.0033,
+        "std": 0.005,
+        "min": 0.0,
+        "max": 0.0133
+      }
+    },
+    "plain_30_sight_notebook": {
+      "right_name": {
+        "mean": 0.9542,
+        "std": 0.0369,
+        "min": 0.8933,
+        "max": 1.0
+      },
+      "correct_description": {
+        "mean": 0.94,
+        "std": 0.0436,
+        "min": 0.8533,
+        "max": 1.0
+      },
+      "asks": {
+        "mean": 0.0025,
+        "std": 0.005,
+        "min": 0.0,
+        "max": 0.0133
+      },
+      "old_right_name": {
+        "mean": 0.8919,
+        "std": 0.0482,
+        "min": 0.8229,
+        "max": 0.9792
+      }
+    },
+    "plain_30_noisy_notebook": {
+      "right_name": {
+        "mean": 0.9733,
+        "std": 0.0151,
+        "min": 0.9533,
+        "max": 1.0
+      },
+      "correct_description": {
+        "mean": 0.9433,
+        "std": 0.0198,
+        "min": 0.92,
+        "max": 0.9733
+      },
+      "asks": {
+        "mean": 0.0267,
+        "std": 0.0151,
+        "min": 0.0,
+        "max": 0.0467
+      }
+    },
+    "plain_30_notebook": {
+      "asked_first": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "thousand_neurons": {
+        "mean": 3.413,
+        "std": 0.0,
+        "min": 3.413,
+        "max": 3.413
+      },
+      "million_synapses": {
+        "mean": 0.3669,
+        "std": 0.0001,
+        "min": 0.3668,
+        "max": 0.367
+      },
+      "old_right_name": {
+        "mean": 0.9753,
+        "std": 0.0272,
+        "min": 0.9271,
+        "max": 1.0
+      }
+    },
+    "plain_100_all_senses_notebook": {
+      "right_name": {
+        "mean": 0.9919,
+        "std": 0.0089,
+        "min": 0.9824,
+        "max": 1.0
+      },
+      "correct_description": {
+        "mean": 0.9676,
+        "std": 0.0137,
+        "min": 0.9471,
+        "max": 0.9882
+      },
+      "asks": {
+        "mean": 0.0081,
+        "std": 0.0089,
+        "min": 0.0,
+        "max": 0.0176
+      }
+    },
+    "plain_100_sight_notebook": {
+      "right_name": {
+        "mean": 0.9287,
+        "std": 0.036,
+        "min": 0.8765,
+        "max": 0.9706
+      },
+      "correct_description": {
+        "mean": 0.8993,
+        "std": 0.0309,
+        "min": 0.8529,
+        "max": 0.9412
+      },
+      "asks": {
+        "mean": 0.0007,
+        "std": 0.0021,
+        "min": 0.0,
+        "max": 0.0059
+      },
+      "old_right_name": {
+        "mean": 0.849,
+        "std": 0.0489,
+        "min": 0.7604,
+        "max": 0.9167
+      }
+    },
+    "plain_100_noisy_notebook": {
+      "right_name": {
+        "mean": 0.9691,
+        "std": 0.0129,
+        "min": 0.9529,
+        "max": 0.9941
+      },
+      "correct_description": {
+        "mean": 0.9382,
+        "std": 0.0144,
+        "min": 0.9176,
+        "max": 0.9588
+      },
+      "asks": {
+        "mean": 0.0309,
+        "std": 0.0129,
+        "min": 0.0059,
+        "max": 0.0471
+      }
+    },
+    "plain_100_notebook": {
+      "asked_first": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "thousand_neurons": {
+        "mean": 3.413,
+        "std": 0.0,
+        "min": 3.413,
+        "max": 3.413
+      },
+      "million_synapses": {
+        "mean": 0.3669,
+        "std": 0.0001,
+        "min": 0.3668,
+        "max": 0.367
+      },
+      "old_right_name": {
+        "mean": 0.9753,
+        "std": 0.0272,
+        "min": 0.9271,
+        "max": 1.0
+      }
+    },
+    "busy_100_all_senses_growing": {
+      "right_name": {
+        "mean": 0.9504,
+        "std": 0.0248,
+        "min": 0.9118,
+        "max": 0.9853
+      },
+      "correct_description": {
+        "mean": 0.9504,
+        "std": 0.0248,
+        "min": 0.9118,
+        "max": 0.9853
+      },
+      "asks": {
+        "mean": 0.0496,
+        "std": 0.0248,
+        "min": 0.0147,
+        "max": 0.0882
+      }
+    },
+    "busy_100_sight_growing": {
+      "right_name": {
+        "mean": 0.3419,
+        "std": 0.0549,
+        "min": 0.2647,
+        "max": 0.4265
+      },
+      "correct_description": {
+        "mean": 0.3419,
+        "std": 0.0549,
+        "min": 0.2647,
+        "max": 0.4265
+      },
+      "asks": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "old_right_name": {
+        "mean": 0.5729,
+        "std": 0.0546,
+        "min": 0.5,
+        "max": 0.6667
+      }
+    },
+    "busy_100_growing": {
+      "asked_first": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "thousand_neurons": {
+        "mean": 5.333,
+        "std": 0.0,
+        "min": 5.333,
+        "max": 5.333
+      },
+      "million_synapses": {
+        "mean": 0.5653,
+        "std": 0.0001,
+        "min": 0.5652,
+        "max": 0.5654
+      },
+      "old_right_name": {
+        "mean": 0.9349,
+        "std": 0.0183,
+        "min": 0.8958,
+        "max": 0.9583
+      }
+    },
+    "plain_30_all_senses_growing": {
+      "right_name": {
+        "mean": 0.9925,
+        "std": 0.0083,
+        "min": 0.98,
+        "max": 1.0
+      },
+      "correct_description": {
+        "mean": 0.9925,
+        "std": 0.0083,
+        "min": 0.98,
+        "max": 1.0
+      },
+      "asks": {
+        "mean": 0.0075,
+        "std": 0.0083,
+        "min": 0.0,
+        "max": 0.02
+      }
+    },
+    "plain_30_sight_growing": {
+      "right_name": {
+        "mean": 0.9567,
+        "std": 0.0429,
+        "min": 0.8733,
+        "max": 1.0
+      },
+      "correct_description": {
+        "mean": 0.9567,
+        "std": 0.0429,
+        "min": 0.8733,
+        "max": 1.0
+      },
+      "asks": {
+        "mean": 0.0025,
+        "std": 0.005,
+        "min": 0.0,
+        "max": 0.0133
+      },
+      "old_right_name": {
+        "mean": 0.8984,
+        "std": 0.0408,
+        "min": 0.8438,
+        "max": 0.9792
+      }
+    },
+    "plain_30_noisy_growing": {
+      "right_name": {
+        "mean": 0.9675,
+        "std": 0.0169,
+        "min": 0.9467,
+        "max": 1.0
+      },
+      "correct_description": {
+        "mean": 0.9642,
+        "std": 0.0171,
+        "min": 0.9467,
+        "max": 1.0
+      },
+      "asks": {
+        "mean": 0.0325,
+        "std": 0.0169,
+        "min": 0.0,
+        "max": 0.0533
+      }
+    },
+    "plain_30_growing": {
+      "asked_first": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "thousand_neurons": {
+        "mean": 3.893,
+        "std": 0.0,
+        "min": 3.893,
+        "max": 3.893
+      },
+      "million_synapses": {
+        "mean": 0.4147,
+        "std": 0.0001,
+        "min": 0.4147,
+        "max": 0.4149
+      },
+      "old_right_name": {
+        "mean": 0.9792,
+        "std": 0.0201,
+        "min": 0.9479,
+        "max": 1.0
+      }
+    },
+    "plain_100_all_senses_growing": {
+      "right_name": {
+        "mean": 0.9882,
+        "std": 0.0083,
+        "min": 0.9765,
+        "max": 1.0
+      },
+      "correct_description": {
+        "mean": 0.9882,
+        "std": 0.0083,
+        "min": 0.9765,
+        "max": 1.0
+      },
+      "asks": {
+        "mean": 0.0118,
+        "std": 0.0083,
+        "min": 0.0,
+        "max": 0.0235
+      }
+    },
+    "plain_100_sight_growing": {
+      "right_name": {
+        "mean": 0.9228,
+        "std": 0.0383,
+        "min": 0.8529,
+        "max": 0.9706
+      },
+      "correct_description": {
+        "mean": 0.9228,
+        "std": 0.0383,
+        "min": 0.8529,
+        "max": 0.9706
+      },
+      "asks": {
+        "mean": 0.0007,
+        "std": 0.0021,
+        "min": 0.0,
+        "max": 0.0059
+      },
+      "old_right_name": {
+        "mean": 0.7956,
+        "std": 0.0562,
+        "min": 0.6667,
+        "max": 0.8438
+      }
+    },
+    "plain_100_noisy_growing": {
+      "right_name": {
+        "mean": 0.9603,
+        "std": 0.0088,
+        "min": 0.9471,
+        "max": 0.9706
+      },
+      "correct_description": {
+        "mean": 0.9574,
+        "std": 0.0098,
+        "min": 0.9471,
+        "max": 0.9706
+      },
+      "asks": {
+        "mean": 0.0397,
+        "std": 0.0088,
+        "min": 0.0294,
+        "max": 0.0529
+      }
+    },
+    "plain_100_growing": {
+      "asked_first": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "thousand_neurons": {
+        "mean": 5.333,
+        "std": 0.0,
+        "min": 5.333,
+        "max": 5.333
+      },
+      "million_synapses": {
+        "mean": 0.5653,
+        "std": 0.0001,
+        "min": 0.5652,
+        "max": 0.5654
+      },
+      "old_right_name": {
+        "mean": 0.931,
+        "std": 0.0215,
+        "min": 0.8958,
+        "max": 0.9688
+      }
+    },
+    "busy_100_all_senses_both": {
+      "right_name": {
+        "mean": 0.9559,
+        "std": 0.0193,
+        "min": 0.9265,
+        "max": 0.9853
+      },
+      "correct_description": {
+        "mean": 0.9559,
+        "std": 0.0193,
+        "min": 0.9265,
+        "max": 0.9853
+      },
+      "asks": {
+        "mean": 0.0441,
+        "std": 0.0193,
+        "min": 0.0147,
+        "max": 0.0735
+      }
+    },
+    "busy_100_sight_both": {
+      "right_name": {
+        "mean": 0.3456,
+        "std": 0.055,
+        "min": 0.2647,
+        "max": 0.4265
+      },
+      "correct_description": {
+        "mean": 0.3456,
+        "std": 0.055,
+        "min": 0.2647,
+        "max": 0.4265
+      },
+      "asks": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "old_right_name": {
+        "mean": 0.5742,
+        "std": 0.0535,
+        "min": 0.5,
+        "max": 0.6667
+      }
+    },
+    "busy_100_both": {
+      "asked_first": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "thousand_neurons": {
+        "mean": 5.333,
+        "std": 0.0,
+        "min": 5.333,
+        "max": 5.333
+      },
+      "million_synapses": {
+        "mean": 0.5653,
+        "std": 0.0001,
+        "min": 0.5652,
+        "max": 0.5654
+      },
+      "old_right_name": {
+        "mean": 0.9349,
+        "std": 0.0183,
+        "min": 0.8958,
+        "max": 0.9583
+      }
+    },
+    "plain_30_all_senses_both": {
+      "right_name": {
+        "mean": 0.9942,
+        "std": 0.009,
+        "min": 0.98,
+        "max": 1.0
+      },
+      "correct_description": {
+        "mean": 0.9942,
+        "std": 0.009,
+        "min": 0.98,
+        "max": 1.0
+      },
+      "asks": {
+        "mean": 0.0058,
+        "std": 0.009,
+        "min": 0.0,
+        "max": 0.02
+      }
+    },
+    "plain_30_sight_both": {
+      "right_name": {
+        "mean": 0.9567,
+        "std": 0.0387,
+        "min": 0.8867,
+        "max": 1.0
+      },
+      "correct_description": {
+        "mean": 0.9567,
+        "std": 0.0387,
+        "min": 0.8867,
+        "max": 1.0
+      },
+      "asks": {
+        "mean": 0.0025,
+        "std": 0.005,
+        "min": 0.0,
+        "max": 0.0133
+      },
+      "old_right_name": {
+        "mean": 0.8958,
+        "std": 0.0424,
+        "min": 0.8438,
+        "max": 0.9792
+      }
+    },
+    "plain_30_noisy_both": {
+      "right_name": {
+        "mean": 0.9683,
+        "std": 0.0162,
+        "min": 0.9467,
+        "max": 1.0
+      },
+      "correct_description": {
+        "mean": 0.9675,
+        "std": 0.0169,
+        "min": 0.9467,
+        "max": 1.0
+      },
+      "asks": {
+        "mean": 0.0317,
+        "std": 0.0162,
+        "min": 0.0,
+        "max": 0.0533
+      }
+    },
+    "plain_30_both": {
+      "asked_first": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "thousand_neurons": {
+        "mean": 3.893,
+        "std": 0.0,
+        "min": 3.893,
+        "max": 3.893
+      },
+      "million_synapses": {
+        "mean": 0.4147,
+        "std": 0.0001,
+        "min": 0.4147,
+        "max": 0.4149
+      },
+      "old_right_name": {
+        "mean": 0.9792,
+        "std": 0.0201,
+        "min": 0.9479,
+        "max": 1.0
+      }
+    },
+    "plain_100_all_senses_both": {
+      "right_name": {
+        "mean": 0.989,
+        "std": 0.0086,
+        "min": 0.9765,
+        "max": 1.0
+      },
+      "correct_description": {
+        "mean": 0.989,
+        "std": 0.0086,
+        "min": 0.9765,
+        "max": 1.0
+      },
+      "asks": {
+        "mean": 0.011,
+        "std": 0.0086,
+        "min": 0.0,
+        "max": 0.0235
+      }
+    },
+    "plain_100_sight_both": {
+      "right_name": {
+        "mean": 0.9213,
+        "std": 0.0439,
+        "min": 0.8412,
+        "max": 0.9706
+      },
+      "correct_description": {
+        "mean": 0.9213,
+        "std": 0.0439,
+        "min": 0.8412,
+        "max": 0.9706
+      },
+      "asks": {
+        "mean": 0.0007,
+        "std": 0.0021,
+        "min": 0.0,
+        "max": 0.0059
+      },
+      "old_right_name": {
+        "mean": 0.793,
+        "std": 0.0547,
+        "min": 0.6667,
+        "max": 0.8438
+      }
+    },
+    "plain_100_noisy_both": {
+      "right_name": {
+        "mean": 0.9618,
+        "std": 0.0094,
+        "min": 0.9471,
+        "max": 0.9765
+      },
+      "correct_description": {
+        "mean": 0.961,
+        "std": 0.0099,
+        "min": 0.9471,
+        "max": 0.9765
+      },
+      "asks": {
+        "mean": 0.0382,
+        "std": 0.0094,
+        "min": 0.0235,
+        "max": 0.0529
+      }
+    },
+    "plain_100_both": {
+      "asked_first": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "thousand_neurons": {
+        "mean": 5.333,
+        "std": 0.0,
+        "min": 5.333,
+        "max": 5.333
+      },
+      "million_synapses": {
+        "mean": 0.5653,
+        "std": 0.0001,
+        "min": 0.5652,
+        "max": 0.5654
+      },
+      "old_right_name": {
+        "mean": 0.931,
+        "std": 0.0215,
+        "min": 0.8958,
+        "max": 0.9688
+      }
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 1001,
+      "plain_30_all_senses_six_names": {
+        "right_name": 0.2,
+        "correct_description": 0.2,
+        "asks": 0.8
+      },
+      "plain_30_sight_six_names": {
+        "right_name": 0.2,
+        "correct_description": 0.2,
+        "asks": 0.38666666666666666
+      },
+      "plain_30_noisy_six_names": {
+        "right_name": 0.2,
+        "correct_description": 0.2,
+        "asks": 0.7933333333333333
+      },
+      "plain_30_six_names": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.413,
+        "million_synapses": 0.366995,
+        "old_right_name": 1.0
+      },
+      "plain_100_all_senses_six_names": {
+        "right_name": 0.058823529411764705,
+        "correct_description": 0.058823529411764705,
+        "asks": 0.9411764705882353
+      },
+      "plain_100_sight_six_names": {
+        "right_name": 0.058823529411764705,
+        "correct_description": 0.058823529411764705,
+        "asks": 0.47058823529411764
+      },
+      "plain_100_noisy_six_names": {
+        "right_name": 0.058823529411764705,
+        "correct_description": 0.058823529411764705,
+        "asks": 0.9411764705882353
+      },
+      "plain_100_six_names": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.413,
+        "million_synapses": 0.366995,
+        "old_right_name": 1.0
+      },
+      "busy_100_all_senses_notebook": {
+        "right_name": 0.9705882352941176,
+        "correct_description": 0.9411764705882353,
+        "asks": 0.029411764705882353
+      },
+      "busy_100_sight_notebook": {
+        "right_name": 0.27941176470588236,
+        "correct_description": 0.27941176470588236,
+        "asks": 0.0,
+        "old_right_name": 0.6666666666666666
+      },
+      "busy_100_notebook": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.413,
+        "million_synapses": 0.366995,
+        "old_right_name": 1.0
+      },
+      "plain_30_all_senses_notebook": {
+        "right_name": 1.0,
+        "correct_description": 0.98,
+        "asks": 0.0
+      },
+      "plain_30_sight_notebook": {
+        "right_name": 0.9666666666666667,
+        "correct_description": 0.94,
+        "asks": 0.0,
+        "old_right_name": 0.9791666666666666
+      },
+      "plain_30_noisy_notebook": {
+        "right_name": 1.0,
+        "correct_description": 0.9733333333333334,
+        "asks": 0.0
+      },
+      "plain_30_notebook": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.413,
+        "million_synapses": 0.366995,
+        "old_right_name": 1.0
+      },
+      "plain_100_all_senses_notebook": {
+        "right_name": 0.9882352941176471,
+        "correct_description": 0.9470588235294117,
+        "asks": 0.011764705882352941
+      },
+      "plain_100_sight_notebook": {
+        "right_name": 0.9411764705882353,
+        "correct_description": 0.8941176470588236,
+        "asks": 0.0,
+        "old_right_name": 0.9166666666666666
+      },
+      "plain_100_noisy_notebook": {
+        "right_name": 0.9941176470588236,
+        "correct_description": 0.9588235294117647,
+        "asks": 0.0058823529411764705
+      },
+      "plain_100_notebook": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.413,
+        "million_synapses": 0.366995,
+        "old_right_name": 1.0
+      },
+      "busy_100_all_senses_growing": {
+        "right_name": 0.9264705882352942,
+        "correct_description": 0.9264705882352942,
+        "asks": 0.07352941176470588
+      },
+      "busy_100_sight_growing": {
+        "right_name": 0.3235294117647059,
+        "correct_description": 0.3235294117647059,
+        "asks": 0.0,
+        "old_right_name": 0.6145833333333334
+      },
+      "busy_100_growing": {
+        "asked_first": 1.0,
+        "thousand_neurons": 5.333,
+        "million_synapses": 0.565427,
+        "old_right_name": 0.9375
+      },
+      "plain_30_all_senses_growing": {
+        "right_name": 0.9933333333333333,
+        "correct_description": 0.9933333333333333,
+        "asks": 0.006666666666666667
+      },
+      "plain_30_sight_growing": {
+        "right_name": 0.9666666666666667,
+        "correct_description": 0.9666666666666667,
+        "asks": 0.0,
+        "old_right_name": 0.9791666666666666
+      },
+      "plain_30_noisy_growing": {
+        "right_name": 1.0,
+        "correct_description": 1.0,
+        "asks": 0.0
+      },
+      "plain_30_growing": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.893,
+        "million_synapses": 0.414875,
+        "old_right_name": 1.0
+      },
+      "plain_100_all_senses_growing": {
+        "right_name": 0.9882352941176471,
+        "correct_description": 0.9882352941176471,
+        "asks": 0.011764705882352941
+      },
+      "plain_100_sight_growing": {
+        "right_name": 0.9176470588235294,
+        "correct_description": 0.9176470588235294,
+        "asks": 0.0,
+        "old_right_name": 0.8333333333333334
+      },
+      "plain_100_noisy_growing": {
+        "right_name": 0.9705882352941176,
+        "correct_description": 0.9647058823529412,
+        "asks": 0.029411764705882353
+      },
+      "plain_100_growing": {
+        "asked_first": 1.0,
+        "thousand_neurons": 5.333,
+        "million_synapses": 0.565427,
+        "old_right_name": 0.9270833333333334
+      },
+      "busy_100_all_senses_both": {
+        "right_name": 0.9558823529411765,
+        "correct_description": 0.9558823529411765,
+        "asks": 0.04411764705882353
+      },
+      "busy_100_sight_both": {
+        "right_name": 0.3235294117647059,
+        "correct_description": 0.3235294117647059,
+        "asks": 0.0,
+        "old_right_name": 0.6145833333333334
+      },
+      "busy_100_both": {
+        "asked_first": 1.0,
+        "thousand_neurons": 5.333,
+        "million_synapses": 0.565427,
+        "old_right_name": 0.9375
+      },
+      "plain_30_all_senses_both": {
+        "right_name": 1.0,
+        "correct_description": 1.0,
+        "asks": 0.0
+      },
+      "plain_30_sight_both": {
+        "right_name": 0.9666666666666667,
+        "correct_description": 0.9666666666666667,
+        "asks": 0.0,
+        "old_right_name": 0.9791666666666666
+      },
+      "plain_30_noisy_both": {
+        "right_name": 1.0,
+        "correct_description": 1.0,
+        "asks": 0.0
+      },
+      "plain_30_both": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.893,
+        "million_synapses": 0.414875,
+        "old_right_name": 1.0
+      },
+      "plain_100_all_senses_both": {
+        "right_name": 0.9882352941176471,
+        "correct_description": 0.9882352941176471,
+        "asks": 0.011764705882352941
+      },
+      "plain_100_sight_both": {
+        "right_name": 0.9294117647058824,
+        "correct_description": 0.9294117647058824,
+        "asks": 0.0,
+        "old_right_name": 0.8125
+      },
+      "plain_100_noisy_both": {
+        "right_name": 0.9764705882352941,
+        "correct_description": 0.9764705882352941,
+        "asks": 0.023529411764705882
+      },
+      "plain_100_both": {
+        "asked_first": 1.0,
+        "thousand_neurons": 5.333,
+        "million_synapses": 0.565427,
+        "old_right_name": 0.9270833333333334
+      }
+    },
+    {
+      "seed": 1002,
+      "plain_30_all_senses_six_names": {
+        "right_name": 0.2,
+        "correct_description": 0.2,
+        "asks": 0.8
+      },
+      "plain_30_sight_six_names": {
+        "right_name": 0.2,
+        "correct_description": 0.2,
+        "asks": 0.21333333333333335
+      },
+      "plain_30_noisy_six_names": {
+        "right_name": 0.2,
+        "correct_description": 0.2,
+        "asks": 0.8
+      },
+      "plain_30_six_names": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.413,
+        "million_synapses": 0.366817,
+        "old_right_name": 0.9270833333333334
+      },
+      "plain_100_all_senses_six_names": {
+        "right_name": 0.058823529411764705,
+        "correct_description": 0.058823529411764705,
+        "asks": 0.9411764705882353
+      },
+      "plain_100_sight_six_names": {
+        "right_name": 0.058823529411764705,
+        "correct_description": 0.058823529411764705,
+        "asks": 0.2411764705882353
+      },
+      "plain_100_noisy_six_names": {
+        "right_name": 0.058823529411764705,
+        "correct_description": 0.058823529411764705,
+        "asks": 0.9411764705882353
+      },
+      "plain_100_six_names": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.413,
+        "million_synapses": 0.366817,
+        "old_right_name": 0.9270833333333334
+      },
+      "busy_100_all_senses_notebook": {
+        "right_name": 0.9852941176470589,
+        "correct_description": 0.9117647058823529,
+        "asks": 0.014705882352941176
+      },
+      "busy_100_sight_notebook": {
+        "right_name": 0.3088235294117647,
+        "correct_description": 0.25,
+        "asks": 0.0,
+        "old_right_name": 0.59375
+      },
+      "busy_100_notebook": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.413,
+        "million_synapses": 0.366817,
+        "old_right_name": 0.9375
+      },
+      "plain_30_all_senses_notebook": {
+        "right_name": 1.0,
+        "correct_description": 1.0,
+        "asks": 0.0
+      },
+      "plain_30_sight_notebook": {
+        "right_name": 1.0,
+        "correct_description": 1.0,
+        "asks": 0.0,
+        "old_right_name": 0.8645833333333334
+      },
+      "plain_30_noisy_notebook": {
+        "right_name": 0.9533333333333334,
+        "correct_description": 0.9533333333333334,
+        "asks": 0.04666666666666667
+      },
+      "plain_30_notebook": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.413,
+        "million_synapses": 0.366817,
+        "old_right_name": 0.9270833333333334
+      },
+      "plain_100_all_senses_notebook": {
+        "right_name": 0.9823529411764705,
+        "correct_description": 0.9705882352941176,
+        "asks": 0.01764705882352941
+      },
+      "plain_100_sight_notebook": {
+        "right_name": 0.9647058823529412,
+        "correct_description": 0.9235294117647059,
+        "asks": 0.0,
+        "old_right_name": 0.8333333333333334
+      },
+      "plain_100_noisy_notebook": {
+        "right_name": 0.9529411764705882,
+        "correct_description": 0.9352941176470588,
+        "asks": 0.047058823529411764
+      },
+      "plain_100_notebook": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.413,
+        "million_synapses": 0.366817,
+        "old_right_name": 0.9270833333333334
+      },
+      "busy_100_all_senses_growing": {
+        "right_name": 0.9411764705882353,
+        "correct_description": 0.9411764705882353,
+        "asks": 0.058823529411764705
+      },
+      "busy_100_sight_growing": {
+        "right_name": 0.3235294117647059,
+        "correct_description": 0.3235294117647059,
+        "asks": 0.0,
+        "old_right_name": 0.6041666666666666
+      },
+      "busy_100_growing": {
+        "asked_first": 1.0,
+        "thousand_neurons": 5.333,
+        "million_synapses": 0.565249,
+        "old_right_name": 0.8958333333333334
+      },
+      "plain_30_all_senses_growing": {
+        "right_name": 1.0,
+        "correct_description": 1.0,
+        "asks": 0.0
+      },
+      "plain_30_sight_growing": {
+        "right_name": 1.0,
+        "correct_description": 1.0,
+        "asks": 0.0,
+        "old_right_name": 0.8958333333333334
+      },
+      "plain_30_noisy_growing": {
+        "right_name": 0.9466666666666667,
+        "correct_description": 0.9466666666666667,
+        "asks": 0.05333333333333334
+      },
+      "plain_30_growing": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.893,
+        "million_synapses": 0.414697,
+        "old_right_name": 0.9583333333333334
+      },
+      "plain_100_all_senses_growing": {
+        "right_name": 0.9823529411764705,
+        "correct_description": 0.9823529411764705,
+        "asks": 0.01764705882352941
+      },
+      "plain_100_sight_growing": {
+        "right_name": 0.9705882352941176,
+        "correct_description": 0.9705882352941176,
+        "asks": 0.0,
+        "old_right_name": 0.8229166666666666
+      },
+      "plain_100_noisy_growing": {
+        "right_name": 0.9470588235294117,
+        "correct_description": 0.9470588235294117,
+        "asks": 0.052941176470588235
+      },
+      "plain_100_growing": {
+        "asked_first": 1.0,
+        "thousand_neurons": 5.333,
+        "million_synapses": 0.565249,
+        "old_right_name": 0.9166666666666666
+      },
+      "busy_100_all_senses_both": {
+        "right_name": 0.9411764705882353,
+        "correct_description": 0.9411764705882353,
+        "asks": 0.058823529411764705
+      },
+      "busy_100_sight_both": {
+        "right_name": 0.3235294117647059,
+        "correct_description": 0.3235294117647059,
+        "asks": 0.0,
+        "old_right_name": 0.6041666666666666
+      },
+      "busy_100_both": {
+        "asked_first": 1.0,
+        "thousand_neurons": 5.333,
+        "million_synapses": 0.565249,
+        "old_right_name": 0.8958333333333334
+      },
+      "plain_30_all_senses_both": {
+        "right_name": 1.0,
+        "correct_description": 1.0,
+        "asks": 0.0
+      },
+      "plain_30_sight_both": {
+        "right_name": 1.0,
+        "correct_description": 1.0,
+        "asks": 0.0,
+        "old_right_name": 0.8958333333333334
+      },
+      "plain_30_noisy_both": {
+        "right_name": 0.9466666666666667,
+        "correct_description": 0.9466666666666667,
+        "asks": 0.05333333333333334
+      },
+      "plain_30_both": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.893,
+        "million_synapses": 0.414697,
+        "old_right_name": 0.9583333333333334
+      },
+      "plain_100_all_senses_both": {
+        "right_name": 0.9823529411764705,
+        "correct_description": 0.9823529411764705,
+        "asks": 0.01764705882352941
+      },
+      "plain_100_sight_both": {
+        "right_name": 0.9647058823529412,
+        "correct_description": 0.9647058823529412,
+        "asks": 0.0,
+        "old_right_name": 0.8229166666666666
+      },
+      "plain_100_noisy_both": {
+        "right_name": 0.9470588235294117,
+        "correct_description": 0.9470588235294117,
+        "asks": 0.052941176470588235
+      },
+      "plain_100_both": {
+        "asked_first": 1.0,
+        "thousand_neurons": 5.333,
+        "million_synapses": 0.565249,
+        "old_right_name": 0.9166666666666666
+      }
+    },
+    {
+      "seed": 1003,
+      "plain_30_all_senses_six_names": {
+        "right_name": 0.19333333333333333,
+        "correct_description": 0.19333333333333333,
+        "asks": 0.8066666666666666
+      },
+      "plain_30_sight_six_names": {
+        "right_name": 0.2,
+        "correct_description": 0.2,
+        "asks": 0.16666666666666666
+      },
+      "plain_30_noisy_six_names": {
+        "right_name": 0.19333333333333333,
+        "correct_description": 0.19333333333333333,
+        "asks": 0.8066666666666666
+      },
+      "plain_30_six_names": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.413,
+        "million_synapses": 0.366878,
+        "old_right_name": 1.0
+      },
+      "plain_100_all_senses_six_names": {
+        "right_name": 0.058823529411764705,
+        "correct_description": 0.058823529411764705,
+        "asks": 0.9411764705882353
+      },
+      "plain_100_sight_six_names": {
+        "right_name": 0.058823529411764705,
+        "correct_description": 0.058823529411764705,
+        "asks": 0.19411764705882353
+      },
+      "plain_100_noisy_six_names": {
+        "right_name": 0.052941176470588235,
+        "correct_description": 0.052941176470588235,
+        "asks": 0.9470588235294117
+      },
+      "plain_100_six_names": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.413,
+        "million_synapses": 0.366878,
+        "old_right_name": 1.0
+      },
+      "busy_100_all_senses_notebook": {
+        "right_name": 0.9411764705882353,
+        "correct_description": 0.9411764705882353,
+        "asks": 0.058823529411764705
+      },
+      "busy_100_sight_notebook": {
+        "right_name": 0.38235294117647056,
+        "correct_description": 0.38235294117647056,
+        "asks": 0.0,
+        "old_right_name": 0.6458333333333334
+      },
+      "busy_100_notebook": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.413,
+        "million_synapses": 0.366878,
+        "old_right_name": 1.0
+      },
+      "plain_30_all_senses_notebook": {
+        "right_name": 0.9866666666666667,
+        "correct_description": 0.9666666666666667,
+        "asks": 0.013333333333333334
+      },
+      "plain_30_sight_notebook": {
+        "right_name": 0.98,
+        "correct_description": 0.9666666666666667,
+        "asks": 0.0,
+        "old_right_name": 0.8958333333333334
+      },
+      "plain_30_noisy_notebook": {
+        "right_name": 0.98,
+        "correct_description": 0.9266666666666666,
+        "asks": 0.02
+      },
+      "plain_30_notebook": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.413,
+        "million_synapses": 0.366878,
+        "old_right_name": 1.0
+      },
+      "plain_100_all_senses_notebook": {
+        "right_name": 1.0,
+        "correct_description": 0.9882352941176471,
+        "asks": 0.0
+      },
+      "plain_100_sight_notebook": {
+        "right_name": 0.9705882352941176,
+        "correct_description": 0.9411764705882353,
+        "asks": 0.0,
+        "old_right_name": 0.8645833333333334
+      },
+      "plain_100_noisy_notebook": {
+        "right_name": 0.9705882352941176,
+        "correct_description": 0.9588235294117647,
+        "asks": 0.029411764705882353
+      },
+      "plain_100_notebook": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.413,
+        "million_synapses": 0.366878,
+        "old_right_name": 1.0
+      },
+      "busy_100_all_senses_growing": {
+        "right_name": 0.9117647058823529,
+        "correct_description": 0.9117647058823529,
+        "asks": 0.08823529411764706
+      },
+      "busy_100_sight_growing": {
+        "right_name": 0.39705882352941174,
+        "correct_description": 0.39705882352941174,
+        "asks": 0.0,
+        "old_right_name": 0.53125
+      },
+      "busy_100_growing": {
+        "asked_first": 1.0,
+        "thousand_neurons": 5.333,
+        "million_synapses": 0.56531,
+        "old_right_name": 0.9583333333333334
+      },
+      "plain_30_all_senses_growing": {
+        "right_name": 0.98,
+        "correct_description": 0.98,
+        "asks": 0.02
+      },
+      "plain_30_sight_growing": {
+        "right_name": 0.98,
+        "correct_description": 0.98,
+        "asks": 0.0,
+        "old_right_name": 0.8958333333333334
+      },
+      "plain_30_noisy_growing": {
+        "right_name": 0.9733333333333334,
+        "correct_description": 0.9666666666666667,
+        "asks": 0.02666666666666667
+      },
+      "plain_30_growing": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.893,
+        "million_synapses": 0.414758,
+        "old_right_name": 1.0
+      },
+      "plain_100_all_senses_growing": {
+        "right_name": 1.0,
+        "correct_description": 1.0,
+        "asks": 0.0
+      },
+      "plain_100_sight_growing": {
+        "right_name": 0.9529411764705882,
+        "correct_description": 0.9529411764705882,
+        "asks": 0.0,
+        "old_right_name": 0.8229166666666666
+      },
+      "plain_100_noisy_growing": {
+        "right_name": 0.9647058823529412,
+        "correct_description": 0.9647058823529412,
+        "asks": 0.03529411764705882
+      },
+      "plain_100_growing": {
+        "asked_first": 1.0,
+        "thousand_neurons": 5.333,
+        "million_synapses": 0.56531,
+        "old_right_name": 0.96875
+      },
+      "busy_100_all_senses_both": {
+        "right_name": 0.9264705882352942,
+        "correct_description": 0.9264705882352942,
+        "asks": 0.07352941176470588
+      },
+      "busy_100_sight_both": {
+        "right_name": 0.39705882352941174,
+        "correct_description": 0.39705882352941174,
+        "asks": 0.0,
+        "old_right_name": 0.53125
+      },
+      "busy_100_both": {
+        "asked_first": 1.0,
+        "thousand_neurons": 5.333,
+        "million_synapses": 0.56531,
+        "old_right_name": 0.9583333333333334
+      },
+      "plain_30_all_senses_both": {
+        "right_name": 0.98,
+        "correct_description": 0.98,
+        "asks": 0.02
+      },
+      "plain_30_sight_both": {
+        "right_name": 0.98,
+        "correct_description": 0.98,
+        "asks": 0.0,
+        "old_right_name": 0.8958333333333334
+      },
+      "plain_30_noisy_both": {
+        "right_name": 0.9733333333333334,
+        "correct_description": 0.9733333333333334,
+        "asks": 0.02666666666666667
+      },
+      "plain_30_both": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.893,
+        "million_synapses": 0.414758,
+        "old_right_name": 1.0
+      },
+      "plain_100_all_senses_both": {
+        "right_name": 1.0,
+        "correct_description": 1.0,
+        "asks": 0.0
+      },
+      "plain_100_sight_both": {
+        "right_name": 0.9705882352941176,
+        "correct_description": 0.9705882352941176,
+        "asks": 0.0,
+        "old_right_name": 0.8229166666666666
+      },
+      "plain_100_noisy_both": {
+        "right_name": 0.9647058823529412,
+        "correct_description": 0.9647058823529412,
+        "asks": 0.03529411764705882
+      },
+      "plain_100_both": {
+        "asked_first": 1.0,
+        "thousand_neurons": 5.333,
+        "million_synapses": 0.56531,
+        "old_right_name": 0.96875
+      }
+    },
+    {
+      "seed": 1004,
+      "plain_30_all_senses_six_names": {
+        "right_name": 0.2,
+        "correct_description": 0.2,
+        "asks": 0.8
+      },
+      "plain_30_sight_six_names": {
+        "right_name": 0.2,
+        "correct_description": 0.2,
+        "asks": 0.16
+      },
+      "plain_30_noisy_six_names": {
+        "right_name": 0.19333333333333333,
+        "correct_description": 0.19333333333333333,
+        "asks": 0.8066666666666666
+      },
+      "plain_30_six_names": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.413,
+        "million_synapses": 0.366825,
+        "old_right_name": 0.9895833333333334
+      },
+      "plain_100_all_senses_six_names": {
+        "right_name": 0.058823529411764705,
+        "correct_description": 0.058823529411764705,
+        "asks": 0.9411764705882353
+      },
+      "plain_100_sight_six_names": {
+        "right_name": 0.058823529411764705,
+        "correct_description": 0.058823529411764705,
+        "asks": 0.2823529411764706
+      },
+      "plain_100_noisy_six_names": {
+        "right_name": 0.058823529411764705,
+        "correct_description": 0.058823529411764705,
+        "asks": 0.9411764705882353
+      },
+      "plain_100_six_names": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.413,
+        "million_synapses": 0.366825,
+        "old_right_name": 0.9895833333333334
+      },
+      "busy_100_all_senses_notebook": {
+        "right_name": 0.9852941176470589,
+        "correct_description": 0.9117647058823529,
+        "asks": 0.014705882352941176
+      },
+      "busy_100_sight_notebook": {
+        "right_name": 0.3235294117647059,
+        "correct_description": 0.3235294117647059,
+        "asks": 0.0,
+        "old_right_name": 0.6041666666666666
+      },
+      "busy_100_notebook": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.413,
+        "million_synapses": 0.366825,
+        "old_right_name": 0.9895833333333334
+      },
+      "plain_30_all_senses_notebook": {
+        "right_name": 0.9933333333333333,
+        "correct_description": 0.9533333333333334,
+        "asks": 0.006666666666666667
+      },
+      "plain_30_sight_notebook": {
+        "right_name": 0.9866666666666667,
+        "correct_description": 0.9666666666666667,
+        "asks": 0.0,
+        "old_right_name": 0.9375
+      },
+      "plain_30_noisy_notebook": {
+        "right_name": 0.9733333333333334,
+        "correct_description": 0.9266666666666666,
+        "asks": 0.02666666666666667
+      },
+      "plain_30_notebook": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.413,
+        "million_synapses": 0.366825,
+        "old_right_name": 0.9895833333333334
+      },
+      "plain_100_all_senses_notebook": {
+        "right_name": 0.9823529411764705,
+        "correct_description": 0.9529411764705882,
+        "asks": 0.01764705882352941
+      },
+      "plain_100_sight_notebook": {
+        "right_name": 0.8764705882352941,
+        "correct_description": 0.8529411764705882,
+        "asks": 0.0058823529411764705,
+        "old_right_name": 0.8958333333333334
+      },
+      "plain_100_noisy_notebook": {
+        "right_name": 0.9764705882352941,
+        "correct_description": 0.9294117647058824,
+        "asks": 0.023529411764705882
+      },
+      "plain_100_notebook": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.413,
+        "million_synapses": 0.366825,
+        "old_right_name": 0.9895833333333334
+      },
+      "busy_100_all_senses_growing": {
+        "right_name": 0.9852941176470589,
+        "correct_description": 0.9852941176470589,
+        "asks": 0.014705882352941176
+      },
+      "busy_100_sight_growing": {
+        "right_name": 0.2647058823529412,
+        "correct_description": 0.2647058823529412,
+        "asks": 0.0,
+        "old_right_name": 0.5
+      },
+      "busy_100_growing": {
+        "asked_first": 1.0,
+        "thousand_neurons": 5.333,
+        "million_synapses": 0.565257,
+        "old_right_name": 0.9375
+      },
+      "plain_30_all_senses_growing": {
+        "right_name": 0.98,
+        "correct_description": 0.98,
+        "asks": 0.02
+      },
+      "plain_30_sight_growing": {
+        "right_name": 1.0,
+        "correct_description": 1.0,
+        "asks": 0.0,
+        "old_right_name": 0.9270833333333334
+      },
+      "plain_30_noisy_growing": {
+        "right_name": 0.9733333333333334,
+        "correct_description": 0.9666666666666667,
+        "asks": 0.02666666666666667
+      },
+      "plain_30_growing": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.893,
+        "million_synapses": 0.414705,
+        "old_right_name": 0.9791666666666666
+      },
+      "plain_100_all_senses_growing": {
+        "right_name": 0.9823529411764705,
+        "correct_description": 0.9823529411764705,
+        "asks": 0.01764705882352941
+      },
+      "plain_100_sight_growing": {
+        "right_name": 0.8529411764705882,
+        "correct_description": 0.8529411764705882,
+        "asks": 0.0058823529411764705,
+        "old_right_name": 0.84375
+      },
+      "plain_100_noisy_growing": {
+        "right_name": 0.9529411764705882,
+        "correct_description": 0.9529411764705882,
+        "asks": 0.047058823529411764
+      },
+      "plain_100_growing": {
+        "asked_first": 1.0,
+        "thousand_neurons": 5.333,
+        "million_synapses": 0.565257,
+        "old_right_name": 0.9375
+      },
+      "busy_100_all_senses_both": {
+        "right_name": 0.9852941176470589,
+        "correct_description": 0.9852941176470589,
+        "asks": 0.014705882352941176
+      },
+      "busy_100_sight_both": {
+        "right_name": 0.2647058823529412,
+        "correct_description": 0.2647058823529412,
+        "asks": 0.0,
+        "old_right_name": 0.5
+      },
+      "busy_100_both": {
+        "asked_first": 1.0,
+        "thousand_neurons": 5.333,
+        "million_synapses": 0.565257,
+        "old_right_name": 0.9375
+      },
+      "plain_30_all_senses_both": {
+        "right_name": 0.98,
+        "correct_description": 0.98,
+        "asks": 0.02
+      },
+      "plain_30_sight_both": {
+        "right_name": 0.9933333333333333,
+        "correct_description": 0.9933333333333333,
+        "asks": 0.0,
+        "old_right_name": 0.9270833333333334
+      },
+      "plain_30_noisy_both": {
+        "right_name": 0.9733333333333334,
+        "correct_description": 0.9733333333333334,
+        "asks": 0.02666666666666667
+      },
+      "plain_30_both": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.893,
+        "million_synapses": 0.414705,
+        "old_right_name": 0.9791666666666666
+      },
+      "plain_100_all_senses_both": {
+        "right_name": 0.9823529411764705,
+        "correct_description": 0.9823529411764705,
+        "asks": 0.01764705882352941
+      },
+      "plain_100_sight_both": {
+        "right_name": 0.8411764705882353,
+        "correct_description": 0.8411764705882353,
+        "asks": 0.0058823529411764705,
+        "old_right_name": 0.84375
+      },
+      "plain_100_noisy_both": {
+        "right_name": 0.9588235294117647,
+        "correct_description": 0.9588235294117647,
+        "asks": 0.041176470588235294
+      },
+      "plain_100_both": {
+        "asked_first": 1.0,
+        "thousand_neurons": 5.333,
+        "million_synapses": 0.565257,
+        "old_right_name": 0.9375
+      }
+    },
+    {
+      "seed": 1005,
+      "plain_30_all_senses_six_names": {
+        "right_name": 0.2,
+        "correct_description": 0.2,
+        "asks": 0.8
+      },
+      "plain_30_sight_six_names": {
+        "right_name": 0.2,
+        "correct_description": 0.2,
+        "asks": 0.12666666666666668
+      },
+      "plain_30_noisy_six_names": {
+        "right_name": 0.2,
+        "correct_description": 0.2,
+        "asks": 0.7933333333333333
+      },
+      "plain_30_six_names": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.413,
+        "million_synapses": 0.366802,
+        "old_right_name": 0.96875
+      },
+      "plain_100_all_senses_six_names": {
+        "right_name": 0.058823529411764705,
+        "correct_description": 0.058823529411764705,
+        "asks": 0.9411764705882353
+      },
+      "plain_100_sight_six_names": {
+        "right_name": 0.058823529411764705,
+        "correct_description": 0.058823529411764705,
+        "asks": 0.10588235294117647
+      },
+      "plain_100_noisy_six_names": {
+        "right_name": 0.058823529411764705,
+        "correct_description": 0.058823529411764705,
+        "asks": 0.9411764705882353
+      },
+      "plain_100_six_names": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.413,
+        "million_synapses": 0.366802,
+        "old_right_name": 0.96875
+      },
+      "busy_100_all_senses_notebook": {
+        "right_name": 0.9705882352941176,
+        "correct_description": 0.9264705882352942,
+        "asks": 0.029411764705882353
+      },
+      "busy_100_sight_notebook": {
+        "right_name": 0.3382352941176471,
+        "correct_description": 0.3235294117647059,
+        "asks": 0.0,
+        "old_right_name": 0.6875
+      },
+      "busy_100_notebook": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.413,
+        "million_synapses": 0.366802,
+        "old_right_name": 0.96875
+      },
+      "plain_30_all_senses_notebook": {
+        "right_name": 1.0,
+        "correct_description": 0.9533333333333334,
+        "asks": 0.0
+      },
+      "plain_30_sight_notebook": {
+        "right_name": 0.8933333333333333,
+        "correct_description": 0.8533333333333334,
+        "asks": 0.0,
+        "old_right_name": 0.8645833333333334
+      },
+      "plain_30_noisy_notebook": {
+        "right_name": 0.9666666666666667,
+        "correct_description": 0.92,
+        "asks": 0.03333333333333333
+      },
+      "plain_30_notebook": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.413,
+        "million_synapses": 0.366802,
+        "old_right_name": 0.96875
+      },
+      "plain_100_all_senses_notebook": {
+        "right_name": 1.0,
+        "correct_description": 0.9705882352941176,
+        "asks": 0.0
+      },
+      "plain_100_sight_notebook": {
+        "right_name": 0.8823529411764706,
+        "correct_description": 0.8588235294117647,
+        "asks": 0.0,
+        "old_right_name": 0.8125
+      },
+      "plain_100_noisy_notebook": {
+        "right_name": 0.9588235294117647,
+        "correct_description": 0.9176470588235294,
+        "asks": 0.041176470588235294
+      },
+      "plain_100_notebook": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.413,
+        "million_synapses": 0.366802,
+        "old_right_name": 0.96875
+      },
+      "busy_100_all_senses_growing": {
+        "right_name": 0.9705882352941176,
+        "correct_description": 0.9705882352941176,
+        "asks": 0.029411764705882353
+      },
+      "busy_100_sight_growing": {
+        "right_name": 0.29411764705882354,
+        "correct_description": 0.29411764705882354,
+        "asks": 0.0,
+        "old_right_name": 0.6666666666666666
+      },
+      "busy_100_growing": {
+        "asked_first": 1.0,
+        "thousand_neurons": 5.333,
+        "million_synapses": 0.565234,
+        "old_right_name": 0.9270833333333334
+      },
+      "plain_30_all_senses_growing": {
+        "right_name": 1.0,
+        "correct_description": 1.0,
+        "asks": 0.0
+      },
+      "plain_30_sight_growing": {
+        "right_name": 0.8733333333333333,
+        "correct_description": 0.8733333333333333,
+        "asks": 0.0,
+        "old_right_name": 0.8854166666666666
+      },
+      "plain_30_noisy_growing": {
+        "right_name": 0.9666666666666667,
+        "correct_description": 0.9666666666666667,
+        "asks": 0.03333333333333333
+      },
+      "plain_30_growing": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.893,
+        "million_synapses": 0.414682,
+        "old_right_name": 0.96875
+      },
+      "plain_100_all_senses_growing": {
+        "right_name": 1.0,
+        "correct_description": 1.0,
+        "asks": 0.0
+      },
+      "plain_100_sight_growing": {
+        "right_name": 0.8941176470588236,
+        "correct_description": 0.8941176470588236,
+        "asks": 0.0,
+        "old_right_name": 0.7916666666666666
+      },
+      "plain_100_noisy_growing": {
+        "right_name": 0.9588235294117647,
+        "correct_description": 0.9470588235294117,
+        "asks": 0.041176470588235294
+      },
+      "plain_100_growing": {
+        "asked_first": 1.0,
+        "thousand_neurons": 5.333,
+        "million_synapses": 0.565234,
+        "old_right_name": 0.9270833333333334
+      },
+      "busy_100_all_senses_both": {
+        "right_name": 0.9705882352941176,
+        "correct_description": 0.9705882352941176,
+        "asks": 0.029411764705882353
+      },
+      "busy_100_sight_both": {
+        "right_name": 0.3088235294117647,
+        "correct_description": 0.3088235294117647,
+        "asks": 0.0,
+        "old_right_name": 0.6666666666666666
+      },
+      "busy_100_both": {
+        "asked_first": 1.0,
+        "thousand_neurons": 5.333,
+        "million_synapses": 0.565234,
+        "old_right_name": 0.9270833333333334
+      },
+      "plain_30_all_senses_both": {
+        "right_name": 1.0,
+        "correct_description": 1.0,
+        "asks": 0.0
+      },
+      "plain_30_sight_both": {
+        "right_name": 0.8866666666666667,
+        "correct_description": 0.8866666666666667,
+        "asks": 0.0,
+        "old_right_name": 0.8645833333333334
+      },
+      "plain_30_noisy_both": {
+        "right_name": 0.9666666666666667,
+        "correct_description": 0.9666666666666667,
+        "asks": 0.03333333333333333
+      },
+      "plain_30_both": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.893,
+        "million_synapses": 0.414682,
+        "old_right_name": 0.96875
+      },
+      "plain_100_all_senses_both": {
+        "right_name": 1.0,
+        "correct_description": 1.0,
+        "asks": 0.0
+      },
+      "plain_100_sight_both": {
+        "right_name": 0.888235294117647,
+        "correct_description": 0.888235294117647,
+        "asks": 0.0,
+        "old_right_name": 0.7916666666666666
+      },
+      "plain_100_noisy_both": {
+        "right_name": 0.9588235294117647,
+        "correct_description": 0.9529411764705882,
+        "asks": 0.041176470588235294
+      },
+      "plain_100_both": {
+        "asked_first": 1.0,
+        "thousand_neurons": 5.333,
+        "million_synapses": 0.565234,
+        "old_right_name": 0.9270833333333334
+      }
+    },
+    {
+      "seed": 1006,
+      "plain_30_all_senses_six_names": {
+        "right_name": 0.2,
+        "correct_description": 0.2,
+        "asks": 0.8
+      },
+      "plain_30_sight_six_names": {
+        "right_name": 0.2,
+        "correct_description": 0.2,
+        "asks": 0.26666666666666666
+      },
+      "plain_30_noisy_six_names": {
+        "right_name": 0.17333333333333334,
+        "correct_description": 0.17333333333333334,
+        "asks": 0.8266666666666667
+      },
+      "plain_30_six_names": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.413,
+        "million_synapses": 0.366979,
+        "old_right_name": 0.96875
+      },
+      "plain_100_all_senses_six_names": {
+        "right_name": 0.058823529411764705,
+        "correct_description": 0.058823529411764705,
+        "asks": 0.9411764705882353
+      },
+      "plain_100_sight_six_names": {
+        "right_name": 0.058823529411764705,
+        "correct_description": 0.058823529411764705,
+        "asks": 0.23529411764705882
+      },
+      "plain_100_noisy_six_names": {
+        "right_name": 0.052941176470588235,
+        "correct_description": 0.052941176470588235,
+        "asks": 0.9470588235294117
+      },
+      "plain_100_six_names": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.413,
+        "million_synapses": 0.366979,
+        "old_right_name": 0.96875
+      },
+      "busy_100_all_senses_notebook": {
+        "right_name": 0.9705882352941176,
+        "correct_description": 0.9411764705882353,
+        "asks": 0.029411764705882353
+      },
+      "busy_100_sight_notebook": {
+        "right_name": 0.29411764705882354,
+        "correct_description": 0.29411764705882354,
+        "asks": 0.0,
+        "old_right_name": 0.59375
+      },
+      "busy_100_notebook": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.413,
+        "million_synapses": 0.366979,
+        "old_right_name": 0.96875
+      },
+      "plain_30_all_senses_notebook": {
+        "right_name": 1.0,
+        "correct_description": 1.0,
+        "asks": 0.0
+      },
+      "plain_30_sight_notebook": {
+        "right_name": 0.9533333333333334,
+        "correct_description": 0.9466666666666667,
+        "asks": 0.013333333333333334,
+        "old_right_name": 0.8229166666666666
+      },
+      "plain_30_noisy_notebook": {
+        "right_name": 0.96,
+        "correct_description": 0.9333333333333333,
+        "asks": 0.04
+      },
+      "plain_30_notebook": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.413,
+        "million_synapses": 0.366979,
+        "old_right_name": 0.96875
+      },
+      "plain_100_all_senses_notebook": {
+        "right_name": 1.0,
+        "correct_description": 0.9647058823529412,
+        "asks": 0.0
+      },
+      "plain_100_sight_notebook": {
+        "right_name": 0.9470588235294117,
+        "correct_description": 0.9117647058823529,
+        "asks": 0.0,
+        "old_right_name": 0.7604166666666666
+      },
+      "plain_100_noisy_notebook": {
+        "right_name": 0.9705882352941176,
+        "correct_description": 0.9411764705882353,
+        "asks": 0.029411764705882353
+      },
+      "plain_100_notebook": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.413,
+        "million_synapses": 0.366979,
+        "old_right_name": 0.96875
+      },
+      "busy_100_all_senses_growing": {
+        "right_name": 0.9705882352941176,
+        "correct_description": 0.9705882352941176,
+        "asks": 0.029411764705882353
+      },
+      "busy_100_sight_growing": {
+        "right_name": 0.3235294117647059,
+        "correct_description": 0.3235294117647059,
+        "asks": 0.0,
+        "old_right_name": 0.53125
+      },
+      "busy_100_growing": {
+        "asked_first": 1.0,
+        "thousand_neurons": 5.333,
+        "million_synapses": 0.565411,
+        "old_right_name": 0.9375
+      },
+      "plain_30_all_senses_growing": {
+        "right_name": 1.0,
+        "correct_description": 1.0,
+        "asks": 0.0
+      },
+      "plain_30_sight_growing": {
+        "right_name": 0.9666666666666667,
+        "correct_description": 0.9666666666666667,
+        "asks": 0.013333333333333334,
+        "old_right_name": 0.84375
+      },
+      "plain_30_noisy_growing": {
+        "right_name": 0.9533333333333334,
+        "correct_description": 0.9466666666666667,
+        "asks": 0.04666666666666667
+      },
+      "plain_30_growing": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.893,
+        "million_synapses": 0.414859,
+        "old_right_name": 0.9791666666666666
+      },
+      "plain_100_all_senses_growing": {
+        "right_name": 0.9882352941176471,
+        "correct_description": 0.9882352941176471,
+        "asks": 0.011764705882352941
+      },
+      "plain_100_sight_growing": {
+        "right_name": 0.9352941176470588,
+        "correct_description": 0.9352941176470588,
+        "asks": 0.0,
+        "old_right_name": 0.6666666666666666
+      },
+      "plain_100_noisy_growing": {
+        "right_name": 0.9647058823529412,
+        "correct_description": 0.9647058823529412,
+        "asks": 0.03529411764705882
+      },
+      "plain_100_growing": {
+        "asked_first": 1.0,
+        "thousand_neurons": 5.333,
+        "million_synapses": 0.565411,
+        "old_right_name": 0.9270833333333334
+      },
+      "busy_100_all_senses_both": {
+        "right_name": 0.9705882352941176,
+        "correct_description": 0.9705882352941176,
+        "asks": 0.029411764705882353
+      },
+      "busy_100_sight_both": {
+        "right_name": 0.3235294117647059,
+        "correct_description": 0.3235294117647059,
+        "asks": 0.0,
+        "old_right_name": 0.5416666666666666
+      },
+      "busy_100_both": {
+        "asked_first": 1.0,
+        "thousand_neurons": 5.333,
+        "million_synapses": 0.565411,
+        "old_right_name": 0.9375
+      },
+      "plain_30_all_senses_both": {
+        "right_name": 1.0,
+        "correct_description": 1.0,
+        "asks": 0.0
+      },
+      "plain_30_sight_both": {
+        "right_name": 0.9666666666666667,
+        "correct_description": 0.9666666666666667,
+        "asks": 0.013333333333333334,
+        "old_right_name": 0.84375
+      },
+      "plain_30_noisy_both": {
+        "right_name": 0.96,
+        "correct_description": 0.9533333333333334,
+        "asks": 0.04
+      },
+      "plain_30_both": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.893,
+        "million_synapses": 0.414859,
+        "old_right_name": 0.9791666666666666
+      },
+      "plain_100_all_senses_both": {
+        "right_name": 0.9882352941176471,
+        "correct_description": 0.9882352941176471,
+        "asks": 0.011764705882352941
+      },
+      "plain_100_sight_both": {
+        "right_name": 0.9352941176470588,
+        "correct_description": 0.9352941176470588,
+        "asks": 0.0,
+        "old_right_name": 0.6666666666666666
+      },
+      "plain_100_noisy_both": {
+        "right_name": 0.9647058823529412,
+        "correct_description": 0.9647058823529412,
+        "asks": 0.03529411764705882
+      },
+      "plain_100_both": {
+        "asked_first": 1.0,
+        "thousand_neurons": 5.333,
+        "million_synapses": 0.565411,
+        "old_right_name": 0.9270833333333334
+      }
+    },
+    {
+      "seed": 1007,
+      "plain_30_all_senses_six_names": {
+        "right_name": 0.2,
+        "correct_description": 0.2,
+        "asks": 0.8
+      },
+      "plain_30_sight_six_names": {
+        "right_name": 0.2,
+        "correct_description": 0.2,
+        "asks": 0.38666666666666666
+      },
+      "plain_30_noisy_six_names": {
+        "right_name": 0.2,
+        "correct_description": 0.2,
+        "asks": 0.8
+      },
+      "plain_30_six_names": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.413,
+        "million_synapses": 0.366782,
+        "old_right_name": 0.9479166666666666
+      },
+      "plain_100_all_senses_six_names": {
+        "right_name": 0.058823529411764705,
+        "correct_description": 0.058823529411764705,
+        "asks": 0.9411764705882353
+      },
+      "plain_100_sight_six_names": {
+        "right_name": 0.058823529411764705,
+        "correct_description": 0.058823529411764705,
+        "asks": 0.5058823529411764
+      },
+      "plain_100_noisy_six_names": {
+        "right_name": 0.058823529411764705,
+        "correct_description": 0.058823529411764705,
+        "asks": 0.9411764705882353
+      },
+      "plain_100_six_names": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.413,
+        "million_synapses": 0.366782,
+        "old_right_name": 0.9479166666666666
+      },
+      "busy_100_all_senses_notebook": {
+        "right_name": 0.9558823529411765,
+        "correct_description": 0.9411764705882353,
+        "asks": 0.04411764705882353
+      },
+      "busy_100_sight_notebook": {
+        "right_name": 0.3235294117647059,
+        "correct_description": 0.27941176470588236,
+        "asks": 0.0,
+        "old_right_name": 0.6875
+      },
+      "busy_100_notebook": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.413,
+        "million_synapses": 0.366782,
+        "old_right_name": 0.9479166666666666
+      },
+      "plain_30_all_senses_notebook": {
+        "right_name": 0.9933333333333333,
+        "correct_description": 0.98,
+        "asks": 0.006666666666666667
+      },
+      "plain_30_sight_notebook": {
+        "right_name": 0.94,
+        "correct_description": 0.9333333333333333,
+        "asks": 0.0,
+        "old_right_name": 0.875
+      },
+      "plain_30_noisy_notebook": {
+        "right_name": 0.9866666666666667,
+        "correct_description": 0.9666666666666667,
+        "asks": 0.013333333333333334
+      },
+      "plain_30_notebook": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.413,
+        "million_synapses": 0.366782,
+        "old_right_name": 0.9479166666666666
+      },
+      "plain_100_all_senses_notebook": {
+        "right_name": 1.0,
+        "correct_description": 0.9823529411764705,
+        "asks": 0.0
+      },
+      "plain_100_sight_notebook": {
+        "right_name": 0.9411764705882353,
+        "correct_description": 0.9176470588235294,
+        "asks": 0.0,
+        "old_right_name": 0.8645833333333334
+      },
+      "plain_100_noisy_notebook": {
+        "right_name": 0.9705882352941176,
+        "correct_description": 0.9352941176470588,
+        "asks": 0.029411764705882353
+      },
+      "plain_100_notebook": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.413,
+        "million_synapses": 0.366782,
+        "old_right_name": 0.9479166666666666
+      },
+      "busy_100_all_senses_growing": {
+        "right_name": 0.9558823529411765,
+        "correct_description": 0.9558823529411765,
+        "asks": 0.04411764705882353
+      },
+      "busy_100_sight_growing": {
+        "right_name": 0.38235294117647056,
+        "correct_description": 0.38235294117647056,
+        "asks": 0.0,
+        "old_right_name": 0.5833333333333334
+      },
+      "busy_100_growing": {
+        "asked_first": 1.0,
+        "thousand_neurons": 5.333,
+        "million_synapses": 0.565214,
+        "old_right_name": 0.9375
+      },
+      "plain_30_all_senses_growing": {
+        "right_name": 0.9933333333333333,
+        "correct_description": 0.9933333333333333,
+        "asks": 0.006666666666666667
+      },
+      "plain_30_sight_growing": {
+        "right_name": 0.9466666666666667,
+        "correct_description": 0.9466666666666667,
+        "asks": 0.0,
+        "old_right_name": 0.8645833333333334
+      },
+      "plain_30_noisy_growing": {
+        "right_name": 0.9733333333333334,
+        "correct_description": 0.9666666666666667,
+        "asks": 0.02666666666666667
+      },
+      "plain_30_growing": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.893,
+        "million_synapses": 0.414662,
+        "old_right_name": 0.9479166666666666
+      },
+      "plain_100_all_senses_growing": {
+        "right_name": 0.9882352941176471,
+        "correct_description": 0.9882352941176471,
+        "asks": 0.011764705882352941
+      },
+      "plain_100_sight_growing": {
+        "right_name": 0.9529411764705882,
+        "correct_description": 0.9529411764705882,
+        "asks": 0.0,
+        "old_right_name": 0.78125
+      },
+      "plain_100_noisy_growing": {
+        "right_name": 0.9705882352941176,
+        "correct_description": 0.9705882352941176,
+        "asks": 0.029411764705882353
+      },
+      "plain_100_growing": {
+        "asked_first": 1.0,
+        "thousand_neurons": 5.333,
+        "million_synapses": 0.565214,
+        "old_right_name": 0.8958333333333334
+      },
+      "busy_100_all_senses_both": {
+        "right_name": 0.9558823529411765,
+        "correct_description": 0.9558823529411765,
+        "asks": 0.04411764705882353
+      },
+      "busy_100_sight_both": {
+        "right_name": 0.39705882352941174,
+        "correct_description": 0.39705882352941174,
+        "asks": 0.0,
+        "old_right_name": 0.5833333333333334
+      },
+      "busy_100_both": {
+        "asked_first": 1.0,
+        "thousand_neurons": 5.333,
+        "million_synapses": 0.565214,
+        "old_right_name": 0.9375
+      },
+      "plain_30_all_senses_both": {
+        "right_name": 0.9933333333333333,
+        "correct_description": 0.9933333333333333,
+        "asks": 0.006666666666666667
+      },
+      "plain_30_sight_both": {
+        "right_name": 0.94,
+        "correct_description": 0.94,
+        "asks": 0.0,
+        "old_right_name": 0.8645833333333334
+      },
+      "plain_30_noisy_both": {
+        "right_name": 0.9733333333333334,
+        "correct_description": 0.9733333333333334,
+        "asks": 0.02666666666666667
+      },
+      "plain_30_both": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.893,
+        "million_synapses": 0.414662,
+        "old_right_name": 0.9479166666666666
+      },
+      "plain_100_all_senses_both": {
+        "right_name": 0.9941176470588236,
+        "correct_description": 0.9941176470588236,
+        "asks": 0.0058823529411764705
+      },
+      "plain_100_sight_both": {
+        "right_name": 0.9470588235294117,
+        "correct_description": 0.9470588235294117,
+        "asks": 0.0,
+        "old_right_name": 0.78125
+      },
+      "plain_100_noisy_both": {
+        "right_name": 0.9705882352941176,
+        "correct_description": 0.9705882352941176,
+        "asks": 0.029411764705882353
+      },
+      "plain_100_both": {
+        "asked_first": 1.0,
+        "thousand_neurons": 5.333,
+        "million_synapses": 0.565214,
+        "old_right_name": 0.8958333333333334
+      }
+    },
+    {
+      "seed": 1008,
+      "plain_30_all_senses_six_names": {
+        "right_name": 0.2,
+        "correct_description": 0.2,
+        "asks": 0.8
+      },
+      "plain_30_sight_six_names": {
+        "right_name": 0.19333333333333333,
+        "correct_description": 0.19333333333333333,
+        "asks": 0.36666666666666664
+      },
+      "plain_30_noisy_six_names": {
+        "right_name": 0.19333333333333333,
+        "correct_description": 0.19333333333333333,
+        "asks": 0.8066666666666666
+      },
+      "plain_30_six_names": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.413,
+        "million_synapses": 0.366869,
+        "old_right_name": 1.0
+      },
+      "plain_100_all_senses_six_names": {
+        "right_name": 0.058823529411764705,
+        "correct_description": 0.058823529411764705,
+        "asks": 0.9411764705882353
+      },
+      "plain_100_sight_six_names": {
+        "right_name": 0.058823529411764705,
+        "correct_description": 0.058823529411764705,
+        "asks": 0.32941176470588235
+      },
+      "plain_100_noisy_six_names": {
+        "right_name": 0.058823529411764705,
+        "correct_description": 0.058823529411764705,
+        "asks": 0.9411764705882353
+      },
+      "plain_100_six_names": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.413,
+        "million_synapses": 0.366869,
+        "old_right_name": 1.0
+      },
+      "busy_100_all_senses_notebook": {
+        "right_name": 0.9558823529411765,
+        "correct_description": 0.9411764705882353,
+        "asks": 0.04411764705882353
+      },
+      "busy_100_sight_notebook": {
+        "right_name": 0.3382352941176471,
+        "correct_description": 0.3382352941176471,
+        "asks": 0.0,
+        "old_right_name": 0.625
+      },
+      "busy_100_notebook": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.413,
+        "million_synapses": 0.366869,
+        "old_right_name": 1.0
+      },
+      "plain_30_all_senses_notebook": {
+        "right_name": 1.0,
+        "correct_description": 0.9933333333333333,
+        "asks": 0.0
+      },
+      "plain_30_sight_notebook": {
+        "right_name": 0.9133333333333333,
+        "correct_description": 0.9133333333333333,
+        "asks": 0.006666666666666667,
+        "old_right_name": 0.8958333333333334
+      },
+      "plain_30_noisy_notebook": {
+        "right_name": 0.9666666666666667,
+        "correct_description": 0.9466666666666667,
+        "asks": 0.03333333333333333
+      },
+      "plain_30_notebook": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.413,
+        "million_synapses": 0.366869,
+        "old_right_name": 1.0
+      },
+      "plain_100_all_senses_notebook": {
+        "right_name": 0.9823529411764705,
+        "correct_description": 0.9647058823529412,
+        "asks": 0.01764705882352941
+      },
+      "plain_100_sight_notebook": {
+        "right_name": 0.9058823529411765,
+        "correct_description": 0.8941176470588236,
+        "asks": 0.0,
+        "old_right_name": 0.84375
+      },
+      "plain_100_noisy_notebook": {
+        "right_name": 0.9588235294117647,
+        "correct_description": 0.9294117647058824,
+        "asks": 0.041176470588235294
+      },
+      "plain_100_notebook": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.413,
+        "million_synapses": 0.366869,
+        "old_right_name": 1.0
+      },
+      "busy_100_all_senses_growing": {
+        "right_name": 0.9411764705882353,
+        "correct_description": 0.9411764705882353,
+        "asks": 0.058823529411764705
+      },
+      "busy_100_sight_growing": {
+        "right_name": 0.4264705882352941,
+        "correct_description": 0.4264705882352941,
+        "asks": 0.0,
+        "old_right_name": 0.5520833333333334
+      },
+      "busy_100_growing": {
+        "asked_first": 1.0,
+        "thousand_neurons": 5.333,
+        "million_synapses": 0.565301,
+        "old_right_name": 0.9479166666666666
+      },
+      "plain_30_all_senses_growing": {
+        "right_name": 0.9933333333333333,
+        "correct_description": 0.9933333333333333,
+        "asks": 0.006666666666666667
+      },
+      "plain_30_sight_growing": {
+        "right_name": 0.92,
+        "correct_description": 0.92,
+        "asks": 0.006666666666666667,
+        "old_right_name": 0.8958333333333334
+      },
+      "plain_30_noisy_growing": {
+        "right_name": 0.9533333333333334,
+        "correct_description": 0.9533333333333334,
+        "asks": 0.04666666666666667
+      },
+      "plain_30_growing": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.893,
+        "million_synapses": 0.414749,
+        "old_right_name": 1.0
+      },
+      "plain_100_all_senses_growing": {
+        "right_name": 0.9764705882352941,
+        "correct_description": 0.9764705882352941,
+        "asks": 0.023529411764705882
+      },
+      "plain_100_sight_growing": {
+        "right_name": 0.9058823529411765,
+        "correct_description": 0.9058823529411765,
+        "asks": 0.0,
+        "old_right_name": 0.8020833333333334
+      },
+      "plain_100_noisy_growing": {
+        "right_name": 0.9529411764705882,
+        "correct_description": 0.9470588235294117,
+        "asks": 0.047058823529411764
+      },
+      "plain_100_growing": {
+        "asked_first": 1.0,
+        "thousand_neurons": 5.333,
+        "million_synapses": 0.565301,
+        "old_right_name": 0.9479166666666666
+      },
+      "busy_100_all_senses_both": {
+        "right_name": 0.9411764705882353,
+        "correct_description": 0.9411764705882353,
+        "asks": 0.058823529411764705
+      },
+      "busy_100_sight_both": {
+        "right_name": 0.4264705882352941,
+        "correct_description": 0.4264705882352941,
+        "asks": 0.0,
+        "old_right_name": 0.5520833333333334
+      },
+      "busy_100_both": {
+        "asked_first": 1.0,
+        "thousand_neurons": 5.333,
+        "million_synapses": 0.565301,
+        "old_right_name": 0.9479166666666666
+      },
+      "plain_30_all_senses_both": {
+        "right_name": 1.0,
+        "correct_description": 1.0,
+        "asks": 0.0
+      },
+      "plain_30_sight_both": {
+        "right_name": 0.92,
+        "correct_description": 0.92,
+        "asks": 0.006666666666666667,
+        "old_right_name": 0.8958333333333334
+      },
+      "plain_30_noisy_both": {
+        "right_name": 0.9533333333333334,
+        "correct_description": 0.9533333333333334,
+        "asks": 0.04666666666666667
+      },
+      "plain_30_both": {
+        "asked_first": 1.0,
+        "thousand_neurons": 3.893,
+        "million_synapses": 0.414749,
+        "old_right_name": 1.0
+      },
+      "plain_100_all_senses_both": {
+        "right_name": 0.9764705882352941,
+        "correct_description": 0.9764705882352941,
+        "asks": 0.023529411764705882
+      },
+      "plain_100_sight_both": {
+        "right_name": 0.8941176470588236,
+        "correct_description": 0.8941176470588236,
+        "asks": 0.0,
+        "old_right_name": 0.8020833333333334
+      },
+      "plain_100_noisy_both": {
+        "right_name": 0.9529411764705882,
+        "correct_description": 0.9529411764705882,
+        "asks": 0.047058823529411764
+      },
+      "plain_100_both": {
+        "asked_first": 1.0,
+        "thousand_neurons": 5.333,
+        "million_synapses": 0.565301,
+        "old_right_name": 0.9479166666666666
+      }
+    }
+  ],
+  "before_average_looks": {
+    "summary": {
+      "busy_100_all_senses_notebook": {
+        "right_name": {
+          "mean": 0.9669,
+          "std": 0.0152,
+          "min": 0.9412,
+          "max": 0.9853
+        },
+        "correct_description": {
+          "mean": 0.9357,
+          "std": 0.0207,
+          "min": 0.9118,
+          "max": 0.9706
+        },
+        "asks": {
+          "mean": 0.0331,
+          "std": 0.0152,
+          "min": 0.0147,
+          "max": 0.0588
+        }
+      },
+      "busy_100_sight_notebook": {
+        "right_name": {
+          "mean": 0.125,
+          "std": 0.036,
+          "min": 0.0588,
+          "max": 0.1618
+        },
+        "correct_description": {
+          "mean": 0.0864,
+          "std": 0.0199,
+          "min": 0.0588,
+          "max": 0.1176
+        },
+        "asks": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "old_right_name": {
+          "mean": 0.6562,
+          "std": 0.0125,
+          "min": 0.6354,
+          "max": 0.6771
+        }
+      },
+      "busy_100_notebook": {
+        "asked_first": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "thousand_neurons": {
+          "mean": 3.413,
+          "std": 0.0,
+          "min": 3.413,
+          "max": 3.413
+        },
+        "million_synapses": {
+          "mean": 0.3669,
+          "std": 0.0001,
+          "min": 0.3668,
+          "max": 0.367
+        },
+        "old_right_name": {
+          "mean": 0.9766,
+          "std": 0.0247,
+          "min": 0.9375,
+          "max": 1.0
+        }
+      },
+      "plain_30_all_senses_notebook": {
+        "right_name": {
+          "mean": 0.9967,
+          "std": 0.005,
+          "min": 0.9867,
+          "max": 1.0
+        },
+        "correct_description": {
+          "mean": 0.9783,
+          "std": 0.0191,
+          "min": 0.9533,
+          "max": 1.0
+        },
+        "asks": {
+          "mean": 0.0033,
+          "std": 0.005,
+          "min": 0.0,
+          "max": 0.0133
+        }
+      },
+      "plain_30_sight_notebook": {
+        "right_name": {
+          "mean": 0.7275,
+          "std": 0.0855,
+          "min": 0.6067,
+          "max": 0.8267
+        },
+        "correct_description": {
+          "mean": 0.4658,
+          "std": 0.0654,
+          "min": 0.3933,
+          "max": 0.58
+        },
+        "asks": {
+          "mean": 0.0008,
+          "std": 0.0024,
+          "min": 0.0,
+          "max": 0.0067
+        },
+        "old_right_name": {
+          "mean": 0.8919,
+          "std": 0.0416,
+          "min": 0.8542,
+          "max": 0.9583
+        }
+      },
+      "plain_30_noisy_notebook": {
+        "right_name": {
+          "mean": 0.9733,
+          "std": 0.0151,
+          "min": 0.9533,
+          "max": 1.0
+        },
+        "correct_description": {
+          "mean": 0.9392,
+          "std": 0.019,
+          "min": 0.92,
+          "max": 0.9733
+        },
+        "asks": {
+          "mean": 0.0267,
+          "std": 0.0151,
+          "min": 0.0,
+          "max": 0.0467
+        }
+      },
+      "plain_30_notebook": {
+        "asked_first": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "thousand_neurons": {
+          "mean": 3.413,
+          "std": 0.0,
+          "min": 3.413,
+          "max": 3.413
+        },
+        "million_synapses": {
+          "mean": 0.3669,
+          "std": 0.0001,
+          "min": 0.3668,
+          "max": 0.367
+        },
+        "old_right_name": {
+          "mean": 0.9753,
+          "std": 0.0272,
+          "min": 0.9271,
+          "max": 1.0
+        }
+      },
+      "plain_100_all_senses_notebook": {
+        "right_name": {
+          "mean": 0.9919,
+          "std": 0.0089,
+          "min": 0.9824,
+          "max": 1.0
+        },
+        "correct_description": {
+          "mean": 0.9676,
+          "std": 0.0137,
+          "min": 0.9471,
+          "max": 0.9882
+        },
+        "asks": {
+          "mean": 0.0081,
+          "std": 0.0089,
+          "min": 0.0,
+          "max": 0.0176
+        }
+      },
+      "plain_100_sight_notebook": {
+        "right_name": {
+          "mean": 0.6331,
+          "std": 0.1119,
+          "min": 0.4471,
+          "max": 0.8412
+        },
+        "correct_description": {
+          "mean": 0.325,
+          "std": 0.0704,
+          "min": 0.2294,
+          "max": 0.4294
+        },
+        "asks": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "old_right_name": {
+          "mean": 0.8815,
+          "std": 0.0522,
+          "min": 0.8125,
+          "max": 0.9583
+        }
+      },
+      "plain_100_noisy_notebook": {
+        "right_name": {
+          "mean": 0.9691,
+          "std": 0.0129,
+          "min": 0.9529,
+          "max": 0.9941
+        },
+        "correct_description": {
+          "mean": 0.9353,
+          "std": 0.0163,
+          "min": 0.9118,
+          "max": 0.9588
+        },
+        "asks": {
+          "mean": 0.0309,
+          "std": 0.0129,
+          "min": 0.0059,
+          "max": 0.0471
+        }
+      },
+      "plain_100_notebook": {
+        "asked_first": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "thousand_neurons": {
+          "mean": 3.413,
+          "std": 0.0,
+          "min": 3.413,
+          "max": 3.413
+        },
+        "million_synapses": {
+          "mean": 0.3669,
+          "std": 0.0001,
+          "min": 0.3668,
+          "max": 0.367
+        },
+        "old_right_name": {
+          "mean": 0.9753,
+          "std": 0.0272,
+          "min": 0.9271,
+          "max": 1.0
+        }
+      }
+    },
+    "per_seed": [
+      {
+        "seed": 1001,
+        "busy_100_all_senses_notebook": {
+          "right_name": 0.9705882352941176,
+          "correct_description": 0.9411764705882353,
+          "asks": 0.029411764705882353
+        },
+        "busy_100_sight_notebook": {
+          "right_name": 0.1323529411764706,
+          "correct_description": 0.07352941176470588,
+          "asks": 0.0,
+          "old_right_name": 0.65625
+        },
+        "busy_100_notebook": {
+          "asked_first": 1.0,
+          "thousand_neurons": 3.413,
+          "million_synapses": 0.366995,
+          "old_right_name": 1.0
+        },
+        "plain_30_all_senses_notebook": {
+          "right_name": 1.0,
+          "correct_description": 0.98,
+          "asks": 0.0
+        },
+        "plain_30_sight_notebook": {
+          "right_name": 0.7866666666666666,
+          "correct_description": 0.48,
+          "asks": 0.0,
+          "old_right_name": 0.9583333333333334
+        },
+        "plain_30_noisy_notebook": {
+          "right_name": 1.0,
+          "correct_description": 0.9733333333333334,
+          "asks": 0.0
+        },
+        "plain_30_notebook": {
+          "asked_first": 1.0,
+          "thousand_neurons": 3.413,
+          "million_synapses": 0.366995,
+          "old_right_name": 1.0
+        },
+        "plain_100_all_senses_notebook": {
+          "right_name": 0.9882352941176471,
+          "correct_description": 0.9470588235294117,
+          "asks": 0.011764705882352941
+        },
+        "plain_100_sight_notebook": {
+          "right_name": 0.6823529411764706,
+          "correct_description": 0.4294117647058823,
+          "asks": 0.0,
+          "old_right_name": 0.9583333333333334
+        },
+        "plain_100_noisy_notebook": {
+          "right_name": 0.9941176470588236,
+          "correct_description": 0.9588235294117647,
+          "asks": 0.0058823529411764705
+        },
+        "plain_100_notebook": {
+          "asked_first": 1.0,
+          "thousand_neurons": 3.413,
+          "million_synapses": 0.366995,
+          "old_right_name": 1.0
+        }
+      },
+      {
+        "seed": 1002,
+        "busy_100_all_senses_notebook": {
+          "right_name": 0.9705882352941176,
+          "correct_description": 0.9117647058823529,
+          "asks": 0.029411764705882353
+        },
+        "busy_100_sight_notebook": {
+          "right_name": 0.16176470588235295,
+          "correct_description": 0.10294117647058823,
+          "asks": 0.0,
+          "old_right_name": 0.65625
+        },
+        "busy_100_notebook": {
+          "asked_first": 1.0,
+          "thousand_neurons": 3.413,
+          "million_synapses": 0.366817,
+          "old_right_name": 0.9375
+        },
+        "plain_30_all_senses_notebook": {
+          "right_name": 1.0,
+          "correct_description": 1.0,
+          "asks": 0.0
+        },
+        "plain_30_sight_notebook": {
+          "right_name": 0.7133333333333334,
+          "correct_description": 0.4533333333333333,
+          "asks": 0.0,
+          "old_right_name": 0.8541666666666666
+        },
+        "plain_30_noisy_notebook": {
+          "right_name": 0.9533333333333334,
+          "correct_description": 0.9533333333333334,
+          "asks": 0.04666666666666667
+        },
+        "plain_30_notebook": {
+          "asked_first": 1.0,
+          "thousand_neurons": 3.413,
+          "million_synapses": 0.366817,
+          "old_right_name": 0.9270833333333334
+        },
+        "plain_100_all_senses_notebook": {
+          "right_name": 0.9823529411764705,
+          "correct_description": 0.9705882352941176,
+          "asks": 0.01764705882352941
+        },
+        "plain_100_sight_notebook": {
+          "right_name": 0.6470588235294118,
+          "correct_description": 0.3411764705882353,
+          "asks": 0.0,
+          "old_right_name": 0.8541666666666666
+        },
+        "plain_100_noisy_notebook": {
+          "right_name": 0.9529411764705882,
+          "correct_description": 0.9352941176470588,
+          "asks": 0.047058823529411764
+        },
+        "plain_100_notebook": {
+          "asked_first": 1.0,
+          "thousand_neurons": 3.413,
+          "million_synapses": 0.366817,
+          "old_right_name": 0.9270833333333334
+        }
+      },
+      {
+        "seed": 1003,
+        "busy_100_all_senses_notebook": {
+          "right_name": 0.9411764705882353,
+          "correct_description": 0.9264705882352942,
+          "asks": 0.058823529411764705
+        },
+        "busy_100_sight_notebook": {
+          "right_name": 0.16176470588235295,
+          "correct_description": 0.07352941176470588,
+          "asks": 0.0,
+          "old_right_name": 0.6458333333333334
+        },
+        "busy_100_notebook": {
+          "asked_first": 1.0,
+          "thousand_neurons": 3.413,
+          "million_synapses": 0.366878,
+          "old_right_name": 1.0
+        },
+        "plain_30_all_senses_notebook": {
+          "right_name": 0.9866666666666667,
+          "correct_description": 0.9666666666666667,
+          "asks": 0.013333333333333334
+        },
+        "plain_30_sight_notebook": {
+          "right_name": 0.6133333333333333,
+          "correct_description": 0.3933333333333333,
+          "asks": 0.0,
+          "old_right_name": 0.90625
+        },
+        "plain_30_noisy_notebook": {
+          "right_name": 0.98,
+          "correct_description": 0.9266666666666666,
+          "asks": 0.02
+        },
+        "plain_30_notebook": {
+          "asked_first": 1.0,
+          "thousand_neurons": 3.413,
+          "million_synapses": 0.366878,
+          "old_right_name": 1.0
+        },
+        "plain_100_all_senses_notebook": {
+          "right_name": 1.0,
+          "correct_description": 0.9882352941176471,
+          "asks": 0.0
+        },
+        "plain_100_sight_notebook": {
+          "right_name": 0.6176470588235294,
+          "correct_description": 0.3411764705882353,
+          "asks": 0.0,
+          "old_right_name": 0.90625
+        },
+        "plain_100_noisy_notebook": {
+          "right_name": 0.9705882352941176,
+          "correct_description": 0.9588235294117647,
+          "asks": 0.029411764705882353
+        },
+        "plain_100_notebook": {
+          "asked_first": 1.0,
+          "thousand_neurons": 3.413,
+          "million_synapses": 0.366878,
+          "old_right_name": 1.0
+        }
+      },
+      {
+        "seed": 1004,
+        "busy_100_all_senses_notebook": {
+          "right_name": 0.9852941176470589,
+          "correct_description": 0.9264705882352942,
+          "asks": 0.014705882352941176
+        },
+        "busy_100_sight_notebook": {
+          "right_name": 0.1323529411764706,
+          "correct_description": 0.10294117647058823,
+          "asks": 0.0,
+          "old_right_name": 0.65625
+        },
+        "busy_100_notebook": {
+          "asked_first": 1.0,
+          "thousand_neurons": 3.413,
+          "million_synapses": 0.366825,
+          "old_right_name": 0.9895833333333334
+        },
+        "plain_30_all_senses_notebook": {
+          "right_name": 0.9933333333333333,
+          "correct_description": 0.9533333333333334,
+          "asks": 0.006666666666666667
+        },
+        "plain_30_sight_notebook": {
+          "right_name": 0.7,
+          "correct_description": 0.3933333333333333,
+          "asks": 0.0,
+          "old_right_name": 0.9479166666666666
+        },
+        "plain_30_noisy_notebook": {
+          "right_name": 0.9733333333333334,
+          "correct_description": 0.92,
+          "asks": 0.02666666666666667
+        },
+        "plain_30_notebook": {
+          "asked_first": 1.0,
+          "thousand_neurons": 3.413,
+          "million_synapses": 0.366825,
+          "old_right_name": 0.9895833333333334
+        },
+        "plain_100_all_senses_notebook": {
+          "right_name": 0.9823529411764705,
+          "correct_description": 0.9529411764705882,
+          "asks": 0.01764705882352941
+        },
+        "plain_100_sight_notebook": {
+          "right_name": 0.6529411764705882,
+          "correct_description": 0.2823529411764706,
+          "asks": 0.0,
+          "old_right_name": 0.9479166666666666
+        },
+        "plain_100_noisy_notebook": {
+          "right_name": 0.9764705882352941,
+          "correct_description": 0.9294117647058824,
+          "asks": 0.023529411764705882
+        },
+        "plain_100_notebook": {
+          "asked_first": 1.0,
+          "thousand_neurons": 3.413,
+          "million_synapses": 0.366825,
+          "old_right_name": 0.9895833333333334
+        }
+      },
+      {
+        "seed": 1005,
+        "busy_100_all_senses_notebook": {
+          "right_name": 0.9558823529411765,
+          "correct_description": 0.9117647058823529,
+          "asks": 0.04411764705882353
+        },
+        "busy_100_sight_notebook": {
+          "right_name": 0.08823529411764706,
+          "correct_description": 0.07352941176470588,
+          "asks": 0.0,
+          "old_right_name": 0.65625
+        },
+        "busy_100_notebook": {
+          "asked_first": 1.0,
+          "thousand_neurons": 3.413,
+          "million_synapses": 0.366802,
+          "old_right_name": 0.96875
+        },
+        "plain_30_all_senses_notebook": {
+          "right_name": 1.0,
+          "correct_description": 0.9533333333333334,
+          "asks": 0.0
+        },
+        "plain_30_sight_notebook": {
+          "right_name": 0.6066666666666667,
+          "correct_description": 0.48,
+          "asks": 0.0,
+          "old_right_name": 0.8645833333333334
+        },
+        "plain_30_noisy_notebook": {
+          "right_name": 0.9666666666666667,
+          "correct_description": 0.92,
+          "asks": 0.03333333333333333
+        },
+        "plain_30_notebook": {
+          "asked_first": 1.0,
+          "thousand_neurons": 3.413,
+          "million_synapses": 0.366802,
+          "old_right_name": 0.96875
+        },
+        "plain_100_all_senses_notebook": {
+          "right_name": 1.0,
+          "correct_description": 0.9705882352941176,
+          "asks": 0.0
+        },
+        "plain_100_sight_notebook": {
+          "right_name": 0.4470588235294118,
+          "correct_description": 0.23529411764705882,
+          "asks": 0.0,
+          "old_right_name": 0.8125
+        },
+        "plain_100_noisy_notebook": {
+          "right_name": 0.9588235294117647,
+          "correct_description": 0.9117647058823529,
+          "asks": 0.041176470588235294
+        },
+        "plain_100_notebook": {
+          "asked_first": 1.0,
+          "thousand_neurons": 3.413,
+          "million_synapses": 0.366802,
+          "old_right_name": 0.96875
+        }
+      },
+      {
+        "seed": 1006,
+        "busy_100_all_senses_notebook": {
+          "right_name": 0.9705882352941176,
+          "correct_description": 0.9558823529411765,
+          "asks": 0.029411764705882353
+        },
+        "busy_100_sight_notebook": {
+          "right_name": 0.058823529411764705,
+          "correct_description": 0.058823529411764705,
+          "asks": 0.0,
+          "old_right_name": 0.6354166666666666
+        },
+        "busy_100_notebook": {
+          "asked_first": 1.0,
+          "thousand_neurons": 3.413,
+          "million_synapses": 0.366979,
+          "old_right_name": 0.96875
+        },
+        "plain_30_all_senses_notebook": {
+          "right_name": 1.0,
+          "correct_description": 1.0,
+          "asks": 0.0
+        },
+        "plain_30_sight_notebook": {
+          "right_name": 0.7533333333333333,
+          "correct_description": 0.5266666666666666,
+          "asks": 0.006666666666666667,
+          "old_right_name": 0.8541666666666666
+        },
+        "plain_30_noisy_notebook": {
+          "right_name": 0.96,
+          "correct_description": 0.9266666666666666,
+          "asks": 0.04
+        },
+        "plain_30_notebook": {
+          "asked_first": 1.0,
+          "thousand_neurons": 3.413,
+          "million_synapses": 0.366979,
+          "old_right_name": 0.96875
+        },
+        "plain_100_all_senses_notebook": {
+          "right_name": 1.0,
+          "correct_description": 0.9647058823529412,
+          "asks": 0.0
+        },
+        "plain_100_sight_notebook": {
+          "right_name": 0.5529411764705883,
+          "correct_description": 0.22941176470588234,
+          "asks": 0.0,
+          "old_right_name": 0.8333333333333334
+        },
+        "plain_100_noisy_notebook": {
+          "right_name": 0.9705882352941176,
+          "correct_description": 0.9235294117647059,
+          "asks": 0.029411764705882353
+        },
+        "plain_100_notebook": {
+          "asked_first": 1.0,
+          "thousand_neurons": 3.413,
+          "million_synapses": 0.366979,
+          "old_right_name": 0.96875
+        }
+      },
+      {
+        "seed": 1007,
+        "busy_100_all_senses_notebook": {
+          "right_name": 0.9558823529411765,
+          "correct_description": 0.9411764705882353,
+          "asks": 0.04411764705882353
+        },
+        "busy_100_sight_notebook": {
+          "right_name": 0.14705882352941177,
+          "correct_description": 0.11764705882352941,
+          "asks": 0.0,
+          "old_right_name": 0.6666666666666666
+        },
+        "busy_100_notebook": {
+          "asked_first": 1.0,
+          "thousand_neurons": 3.413,
+          "million_synapses": 0.366782,
+          "old_right_name": 0.9479166666666666
+        },
+        "plain_30_all_senses_notebook": {
+          "right_name": 0.9933333333333333,
+          "correct_description": 0.98,
+          "asks": 0.006666666666666667
+        },
+        "plain_30_sight_notebook": {
+          "right_name": 0.8266666666666667,
+          "correct_description": 0.42,
+          "asks": 0.0,
+          "old_right_name": 0.8645833333333334
+        },
+        "plain_30_noisy_notebook": {
+          "right_name": 0.9866666666666667,
+          "correct_description": 0.9466666666666667,
+          "asks": 0.013333333333333334
+        },
+        "plain_30_notebook": {
+          "asked_first": 1.0,
+          "thousand_neurons": 3.413,
+          "million_synapses": 0.366782,
+          "old_right_name": 0.9479166666666666
+        },
+        "plain_100_all_senses_notebook": {
+          "right_name": 1.0,
+          "correct_description": 0.9823529411764705,
+          "asks": 0.0
+        },
+        "plain_100_sight_notebook": {
+          "right_name": 0.8411764705882353,
+          "correct_description": 0.36470588235294116,
+          "asks": 0.0,
+          "old_right_name": 0.8645833333333334
+        },
+        "plain_100_noisy_notebook": {
+          "right_name": 0.9705882352941176,
+          "correct_description": 0.9352941176470588,
+          "asks": 0.029411764705882353
+        },
+        "plain_100_notebook": {
+          "asked_first": 1.0,
+          "thousand_neurons": 3.413,
+          "million_synapses": 0.366782,
+          "old_right_name": 0.9479166666666666
+        }
+      },
+      {
+        "seed": 1008,
+        "busy_100_all_senses_notebook": {
+          "right_name": 0.9852941176470589,
+          "correct_description": 0.9705882352941176,
+          "asks": 0.014705882352941176
+        },
+        "busy_100_sight_notebook": {
+          "right_name": 0.11764705882352941,
+          "correct_description": 0.08823529411764706,
+          "asks": 0.0,
+          "old_right_name": 0.6770833333333334
+        },
+        "busy_100_notebook": {
+          "asked_first": 1.0,
+          "thousand_neurons": 3.413,
+          "million_synapses": 0.366869,
+          "old_right_name": 1.0
+        },
+        "plain_30_all_senses_notebook": {
+          "right_name": 1.0,
+          "correct_description": 0.9933333333333333,
+          "asks": 0.0
+        },
+        "plain_30_sight_notebook": {
+          "right_name": 0.82,
+          "correct_description": 0.58,
+          "asks": 0.0,
+          "old_right_name": 0.8854166666666666
+        },
+        "plain_30_noisy_notebook": {
+          "right_name": 0.9666666666666667,
+          "correct_description": 0.9466666666666667,
+          "asks": 0.03333333333333333
+        },
+        "plain_30_notebook": {
+          "asked_first": 1.0,
+          "thousand_neurons": 3.413,
+          "million_synapses": 0.366869,
+          "old_right_name": 1.0
+        },
+        "plain_100_all_senses_notebook": {
+          "right_name": 0.9823529411764705,
+          "correct_description": 0.9647058823529412,
+          "asks": 0.01764705882352941
+        },
+        "plain_100_sight_notebook": {
+          "right_name": 0.6235294117647059,
+          "correct_description": 0.3764705882352941,
+          "asks": 0.0,
+          "old_right_name": 0.875
+        },
+        "plain_100_noisy_notebook": {
+          "right_name": 0.9588235294117647,
+          "correct_description": 0.9294117647058824,
+          "asks": 0.041176470588235294
+        },
+        "plain_100_notebook": {
+          "asked_first": 1.0,
+          "thousand_neurons": 3.413,
+          "million_synapses": 0.366869,
+          "old_right_name": 1.0
+        }
+      }
+    ]
+  }
+}

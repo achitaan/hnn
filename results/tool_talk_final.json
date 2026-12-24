@@ -1,0 +1,2212 @@
+{
+  "seeds": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008
+  ],
+  "summary": {
+    "all_senses": {
+      "right": {
+        "mean": 0.9519,
+        "std": 0.0117,
+        "min": 0.9352,
+        "max": 0.9684
+      },
+      "used_tool": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "score": {
+        "mean": 0.9519,
+        "std": 0.0117,
+        "min": 0.9352,
+        "max": 0.9684
+      }
+    },
+    "clear_senses": {
+      "right": {
+        "mean": 0.9991,
+        "std": 0.0025,
+        "min": 0.9931,
+        "max": 1.0
+      },
+      "used_tool": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "score": {
+        "mean": 0.9991,
+        "std": 0.0025,
+        "min": 0.9931,
+        "max": 1.0
+      }
+    },
+    "noisy_senses": {
+      "right": {
+        "mean": 0.9615,
+        "std": 0.0257,
+        "min": 0.919,
+        "max": 0.9977
+      },
+      "used_tool": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "score": {
+        "mean": 0.9615,
+        "std": 0.0257,
+        "min": 0.919,
+        "max": 0.9977
+      }
+    },
+    "very_noisy_senses": {
+      "right": {
+        "mean": 0.895,
+        "std": 0.0231,
+        "min": 0.8657,
+        "max": 0.9329
+      },
+      "used_tool": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "score": {
+        "mean": 0.895,
+        "std": 0.0231,
+        "min": 0.8657,
+        "max": 0.9329
+      }
+    },
+    "odd_and_asked_about_senses": {
+      "right": {
+        "mean": 0.9115,
+        "std": 0.0215,
+        "min": 0.875,
+        "max": 0.9306
+      },
+      "used_tool": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "score": {
+        "mean": 0.9115,
+        "std": 0.0215,
+        "min": 0.875,
+        "max": 0.9306
+      }
+    },
+    "odd_otherwise_senses": {
+      "right": {
+        "mean": 0.9516,
+        "std": 0.0187,
+        "min": 0.9253,
+        "max": 0.9757
+      },
+      "used_tool": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "score": {
+        "mean": 0.9516,
+        "std": 0.0187,
+        "min": 0.9253,
+        "max": 0.9757
+      }
+    },
+    "nothing_odd_senses": {
+      "right": {
+        "mean": 0.9792,
+        "std": 0.013,
+        "min": 0.963,
+        "max": 0.9931
+      },
+      "used_tool": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "score": {
+        "mean": 0.9792,
+        "std": 0.013,
+        "min": 0.963,
+        "max": 0.9931
+      }
+    },
+    "looking_senses": {
+      "right": {
+        "mean": 0.9633,
+        "std": 0.0119,
+        "min": 0.9468,
+        "max": 0.9792
+      },
+      "used_tool": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "score": {
+        "mean": 0.9633,
+        "std": 0.0119,
+        "min": 0.9468,
+        "max": 0.9792
+      }
+    },
+    "very_noisy_odd_senses": {
+      "right": {
+        "mean": 0.7956,
+        "std": 0.0476,
+        "min": 0.7292,
+        "max": 0.8542
+      },
+      "used_tool": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "score": {
+        "mean": 0.7956,
+        "std": 0.0476,
+        "min": 0.7292,
+        "max": 0.8542
+      }
+    },
+    "talk_senses": {
+      "hotter_right": {
+        "mean": 0.8562,
+        "std": 0.0308,
+        "min": 0.8167,
+        "max": 0.9
+      },
+      "it_understood": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "described_right": {
+        "mean": 0.8708,
+        "std": 0.054,
+        "min": 0.7833,
+        "max": 0.95
+      },
+      "tool_to_compare": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "tool_to_describe": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "says_the_same_again": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "fetches_again": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "all_rule": {
+      "right": {
+        "mean": 0.9589,
+        "std": 0.0145,
+        "min": 0.9437,
+        "max": 0.9792
+      },
+      "used_tool": {
+        "mean": 0.6437,
+        "std": 0.0072,
+        "min": 0.6358,
+        "max": 0.6543
+      },
+      "score": {
+        "mean": 0.8945,
+        "std": 0.0138,
+        "min": 0.8798,
+        "max": 0.9137
+      }
+    },
+    "clear_rule": {
+      "right": {
+        "mean": 0.9991,
+        "std": 0.0025,
+        "min": 0.9931,
+        "max": 1.0
+      },
+      "used_tool": {
+        "mean": 0.6667,
+        "std": 0.0,
+        "min": 0.6667,
+        "max": 0.6667
+      },
+      "score": {
+        "mean": 0.9325,
+        "std": 0.0025,
+        "min": 0.9264,
+        "max": 0.9333
+      }
+    },
+    "noisy_rule": {
+      "right": {
+        "mean": 0.9661,
+        "std": 0.0278,
+        "min": 0.9213,
+        "max": 1.0
+      },
+      "used_tool": {
+        "mean": 0.647,
+        "std": 0.016,
+        "min": 0.6204,
+        "max": 0.6667
+      },
+      "score": {
+        "mean": 0.9014,
+        "std": 0.0262,
+        "min": 0.8593,
+        "max": 0.9333
+      }
+    },
+    "very_noisy_rule": {
+      "right": {
+        "mean": 0.9115,
+        "std": 0.025,
+        "min": 0.8796,
+        "max": 0.9583
+      },
+      "used_tool": {
+        "mean": 0.6175,
+        "std": 0.0142,
+        "min": 0.6019,
+        "max": 0.6435
+      },
+      "score": {
+        "mean": 0.8497,
+        "std": 0.0237,
+        "min": 0.8194,
+        "max": 0.894
+      }
+    },
+    "odd_and_asked_about_rule": {
+      "right": {
+        "mean": 0.9557,
+        "std": 0.0164,
+        "min": 0.9271,
+        "max": 0.9792
+      },
+      "used_tool": {
+        "mean": 0.9583,
+        "std": 0.0145,
+        "min": 0.9375,
+        "max": 0.9792
+      },
+      "score": {
+        "mean": 0.8599,
+        "std": 0.015,
+        "min": 0.8333,
+        "max": 0.8812
+      }
+    },
+    "odd_otherwise_rule": {
+      "right": {
+        "mean": 0.9486,
+        "std": 0.0199,
+        "min": 0.9201,
+        "max": 0.9757
+      },
+      "used_tool": {
+        "mean": 0.4792,
+        "std": 0.0072,
+        "min": 0.4688,
+        "max": 0.4896
+      },
+      "score": {
+        "mean": 0.9007,
+        "std": 0.0192,
+        "min": 0.8729,
+        "max": 0.9267
+      }
+    },
+    "nothing_odd_rule": {
+      "right": {
+        "mean": 0.9748,
+        "std": 0.0168,
+        "min": 0.9537,
+        "max": 0.9931
+      },
+      "used_tool": {
+        "mean": 0.6534,
+        "std": 0.0084,
+        "min": 0.6435,
+        "max": 0.662
+      },
+      "score": {
+        "mean": 0.9095,
+        "std": 0.0159,
+        "min": 0.8894,
+        "max": 0.9269
+      }
+    },
+    "looking_rule": {
+      "right": {
+        "mean": 0.9633,
+        "std": 0.0119,
+        "min": 0.9468,
+        "max": 0.9792
+      },
+      "used_tool": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "score": {
+        "mean": 0.9633,
+        "std": 0.0119,
+        "min": 0.9468,
+        "max": 0.9792
+      }
+    },
+    "very_noisy_odd_rule": {
+      "right": {
+        "mean": 0.9049,
+        "std": 0.0264,
+        "min": 0.875,
+        "max": 0.9583
+      },
+      "used_tool": {
+        "mean": 0.9102,
+        "std": 0.0272,
+        "min": 0.875,
+        "max": 0.9583
+      },
+      "score": {
+        "mean": 0.8139,
+        "std": 0.0238,
+        "min": 0.7875,
+        "max": 0.8625
+      }
+    },
+    "talk_rule": {
+      "hotter_right": {
+        "mean": 0.9062,
+        "std": 0.0479,
+        "min": 0.8167,
+        "max": 0.9667
+      },
+      "it_understood": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "described_right": {
+        "mean": 0.925,
+        "std": 0.0295,
+        "min": 0.8667,
+        "max": 0.95
+      },
+      "tool_to_compare": {
+        "mean": 0.5125,
+        "std": 0.1284,
+        "min": 0.3167,
+        "max": 0.65
+      },
+      "tool_to_describe": {
+        "mean": 0.9396,
+        "std": 0.0344,
+        "min": 0.8667,
+        "max": 0.9833
+      },
+      "says_the_same_again": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "fetches_again": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "all_learned": {
+      "right": {
+        "mean": 0.9564,
+        "std": 0.0126,
+        "min": 0.9414,
+        "max": 0.9738
+      },
+      "used_tool": {
+        "mean": 0.0965,
+        "std": 0.0407,
+        "min": 0.0463,
+        "max": 0.1674
+      },
+      "score": {
+        "mean": 0.9467,
+        "std": 0.0125,
+        "min": 0.9344,
+        "max": 0.9691
+      }
+    },
+    "clear_learned": {
+      "right": {
+        "mean": 0.9991,
+        "std": 0.0025,
+        "min": 0.9931,
+        "max": 1.0
+      },
+      "used_tool": {
+        "mean": 0.0515,
+        "std": 0.0522,
+        "min": 0.0023,
+        "max": 0.1458
+      },
+      "score": {
+        "mean": 0.994,
+        "std": 0.0056,
+        "min": 0.9854,
+        "max": 0.9998
+      }
+    },
+    "noisy_learned": {
+      "right": {
+        "mean": 0.9653,
+        "std": 0.0276,
+        "min": 0.9213,
+        "max": 0.9977
+      },
+      "used_tool": {
+        "mean": 0.0775,
+        "std": 0.0331,
+        "min": 0.0347,
+        "max": 0.1412
+      },
+      "score": {
+        "mean": 0.9575,
+        "std": 0.0259,
+        "min": 0.9171,
+        "max": 0.9882
+      }
+    },
+    "very_noisy_learned": {
+      "right": {
+        "mean": 0.9048,
+        "std": 0.0205,
+        "min": 0.8773,
+        "max": 0.9421
+      },
+      "used_tool": {
+        "mean": 0.1606,
+        "std": 0.0507,
+        "min": 0.0903,
+        "max": 0.2407
+      },
+      "score": {
+        "mean": 0.8887,
+        "std": 0.0239,
+        "min": 0.8579,
+        "max": 0.9319
+      }
+    },
+    "odd_and_asked_about_learned": {
+      "right": {
+        "mean": 0.9371,
+        "std": 0.0144,
+        "min": 0.9062,
+        "max": 0.9514
+      },
+      "used_tool": {
+        "mean": 0.1302,
+        "std": 0.0678,
+        "min": 0.0556,
+        "max": 0.2813
+      },
+      "score": {
+        "mean": 0.924,
+        "std": 0.0132,
+        "min": 0.8965,
+        "max": 0.9413
+      }
+    },
+    "odd_otherwise_learned": {
+      "right": {
+        "mean": 0.9501,
+        "std": 0.0192,
+        "min": 0.9236,
+        "max": 0.9757
+      },
+      "used_tool": {
+        "mean": 0.076,
+        "std": 0.0377,
+        "min": 0.0226,
+        "max": 0.1319
+      },
+      "score": {
+        "mean": 0.9425,
+        "std": 0.0202,
+        "min": 0.9125,
+        "max": 0.9734
+      }
+    },
+    "nothing_odd_learned": {
+      "right": {
+        "mean": 0.9777,
+        "std": 0.0145,
+        "min": 0.9583,
+        "max": 0.9931
+      },
+      "used_tool": {
+        "mean": 0.1016,
+        "std": 0.0456,
+        "min": 0.0417,
+        "max": 0.1713
+      },
+      "score": {
+        "mean": 0.9676,
+        "std": 0.0153,
+        "min": 0.9461,
+        "max": 0.9831
+      }
+    },
+    "looking_learned": {
+      "right": {
+        "mean": 0.9633,
+        "std": 0.0119,
+        "min": 0.9468,
+        "max": 0.9792
+      },
+      "used_tool": {
+        "mean": 0.022,
+        "std": 0.0204,
+        "min": 0.0,
+        "max": 0.0579
+      },
+      "score": {
+        "mean": 0.9611,
+        "std": 0.0117,
+        "min": 0.9454,
+        "max": 0.9785
+      }
+    },
+    "very_noisy_odd_learned": {
+      "right": {
+        "mean": 0.8542,
+        "std": 0.0193,
+        "min": 0.8229,
+        "max": 0.875
+      },
+      "used_tool": {
+        "mean": 0.2318,
+        "std": 0.0769,
+        "min": 0.1146,
+        "max": 0.3333
+      },
+      "score": {
+        "mean": 0.831,
+        "std": 0.0235,
+        "min": 0.7979,
+        "max": 0.8615
+      }
+    },
+    "talk_learned": {
+      "hotter_right": {
+        "mean": 0.9062,
+        "std": 0.0479,
+        "min": 0.8167,
+        "max": 0.9667
+      },
+      "it_understood": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "described_right": {
+        "mean": 0.9125,
+        "std": 0.0406,
+        "min": 0.8167,
+        "max": 0.9333
+      },
+      "tool_to_compare": {
+        "mean": 0.5125,
+        "std": 0.1284,
+        "min": 0.3167,
+        "max": 0.65
+      },
+      "tool_to_describe": {
+        "mean": 0.2604,
+        "std": 0.1282,
+        "min": 0.1333,
+        "max": 0.5167
+      },
+      "says_the_same_again": {
+        "mean": 0.9979,
+        "std": 0.0059,
+        "min": 0.9833,
+        "max": 1.0
+      },
+      "fetches_again": {
+        "mean": 0.0188,
+        "std": 0.0188,
+        "min": 0.0,
+        "max": 0.05
+      }
+    },
+    "asks_what_it_is_clear": {
+      "new": {
+        "mean": 0.9938,
+        "std": 0.0116,
+        "min": 0.975,
+        "max": 1.0
+      },
+      "new_without_tool_talk": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "familiar": {
+        "mean": 0.0031,
+        "std": 0.0088,
+        "min": 0.0,
+        "max": 0.025
+      },
+      "familiar_without_tool_talk": {
+        "mean": 0.0031,
+        "std": 0.0088,
+        "min": 0.0,
+        "max": 0.025
+      },
+      "familiar_but_odd": {
+        "mean": 0.0063,
+        "std": 0.0116,
+        "min": 0.0,
+        "max": 0.025
+      },
+      "familiar_but_odd_without_tool_talk": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "asks_what_it_is_noisy": {
+      "new": {
+        "mean": 0.7031,
+        "std": 0.0828,
+        "min": 0.6,
+        "max": 0.825
+      },
+      "new_without_tool_talk": {
+        "mean": 0.825,
+        "std": 0.0327,
+        "min": 0.775,
+        "max": 0.875
+      },
+      "familiar": {
+        "mean": 0.0125,
+        "std": 0.0189,
+        "min": 0.0,
+        "max": 0.05
+      },
+      "familiar_without_tool_talk": {
+        "mean": 0.0344,
+        "std": 0.0326,
+        "min": 0.0,
+        "max": 0.1
+      },
+      "familiar_but_odd": {
+        "mean": 0.0406,
+        "std": 0.0399,
+        "min": 0.0,
+        "max": 0.1
+      },
+      "familiar_but_odd_without_tool_talk": {
+        "mean": 0.5188,
+        "std": 0.0651,
+        "min": 0.425,
+        "max": 0.65
+      }
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 1001,
+      "all_senses": {
+        "right": 0.945216049382716,
+        "used_tool": 0.0,
+        "score": 0.945216049382716
+      },
+      "clear_senses": {
+        "right": 0.9930555555555556,
+        "used_tool": 0.0,
+        "score": 0.9930555555555556
+      },
+      "noisy_senses": {
+        "right": 0.9375,
+        "used_tool": 0.0,
+        "score": 0.9375
+      },
+      "very_noisy_senses": {
+        "right": 0.9050925925925927,
+        "used_tool": 0.0,
+        "score": 0.9050925925925927
+      },
+      "odd_and_asked_about_senses": {
+        "right": 0.9236111111111112,
+        "used_tool": 0.0,
+        "score": 0.9236111111111112
+      },
+      "odd_otherwise_senses": {
+        "right": 0.925347222222222,
+        "used_tool": 0.0,
+        "score": 0.925347222222222
+      },
+      "nothing_odd_senses": {
+        "right": 0.9861111111111112,
+        "used_tool": 0.0,
+        "score": 0.9861111111111112
+      },
+      "looking_senses": {
+        "right": 0.9560185185185185,
+        "used_tool": 0.0,
+        "score": 0.9560185185185185
+      },
+      "very_noisy_odd_senses": {
+        "right": 0.8541666666666667,
+        "used_tool": 0.0,
+        "score": 0.8541666666666667
+      },
+      "talk_senses": {
+        "hotter_right": 0.8833333333333333,
+        "it_understood": 1.0,
+        "described_right": 0.95,
+        "tool_to_compare": 0.0,
+        "tool_to_describe": 0.0,
+        "says_the_same_again": 1.0,
+        "fetches_again": 0.0
+      },
+      "all_rule": {
+        "right": 0.9436728395061728,
+        "used_tool": 0.6388888888888888,
+        "score": 0.8797839506172834
+      },
+      "clear_rule": {
+        "right": 0.9930555555555556,
+        "used_tool": 0.6666666666666666,
+        "score": 0.9263888888888884
+      },
+      "noisy_rule": {
+        "right": 0.9398148148148147,
+        "used_tool": 0.6342592592592592,
+        "score": 0.8763888888888883
+      },
+      "very_noisy_rule": {
+        "right": 0.8981481481481483,
+        "used_tool": 0.6157407407407408,
+        "score": 0.8365740740740736
+      },
+      "odd_and_asked_about_rule": {
+        "right": 0.9444444444444443,
+        "used_tool": 0.9444444444444443,
+        "score": 0.8499999999999993
+      },
+      "odd_otherwise_rule": {
+        "right": 0.9201388888888888,
+        "used_tool": 0.47222222222222215,
+        "score": 0.8729166666666662
+      },
+      "nothing_odd_rule": {
+        "right": 0.9745370370370371,
+        "used_tool": 0.6574074074074074,
+        "score": 0.9087962962962958
+      },
+      "looking_rule": {
+        "right": 0.9560185185185185,
+        "used_tool": 0.0,
+        "score": 0.9560185185185185
+      },
+      "very_noisy_odd_rule": {
+        "right": 0.90625,
+        "used_tool": 0.90625,
+        "score": 0.8156249999999993
+      },
+      "talk_rule": {
+        "hotter_right": 0.8166666666666667,
+        "it_understood": 1.0,
+        "described_right": 0.95,
+        "tool_to_compare": 0.6333333333333333,
+        "tool_to_describe": 0.9666666666666667,
+        "says_the_same_again": 1.0,
+        "fetches_again": 0.0
+      },
+      "all_learned": {
+        "right": 0.9444444444444444,
+        "used_tool": 0.09104938271604937,
+        "score": 0.9353395061728393
+      },
+      "clear_learned": {
+        "right": 0.9930555555555556,
+        "used_tool": 0.03935185185185185,
+        "score": 0.9891203703703704
+      },
+      "noisy_learned": {
+        "right": 0.9375,
+        "used_tool": 0.08333333333333333,
+        "score": 0.9291666666666666
+      },
+      "very_noisy_learned": {
+        "right": 0.9027777777777778,
+        "used_tool": 0.15046296296296297,
+        "score": 0.8877314814814813
+      },
+      "odd_and_asked_about_learned": {
+        "right": 0.9270833333333334,
+        "used_tool": 0.05555555555555555,
+        "score": 0.9215277777777778
+      },
+      "odd_otherwise_learned": {
+        "right": 0.923611111111111,
+        "used_tool": 0.11111111111111112,
+        "score": 0.9124999999999998
+      },
+      "nothing_odd_learned": {
+        "right": 0.9837962962962964,
+        "used_tool": 0.08796296296296297,
+        "score": 0.9749999999999999
+      },
+      "looking_learned": {
+        "right": 0.9560185185185185,
+        "used_tool": 0.004629629629629629,
+        "score": 0.9555555555555555
+      },
+      "very_noisy_odd_learned": {
+        "right": 0.8645833333333334,
+        "used_tool": 0.11458333333333334,
+        "score": 0.8531249999999999
+      },
+      "talk_learned": {
+        "hotter_right": 0.8166666666666667,
+        "it_understood": 1.0,
+        "described_right": 0.9333333333333333,
+        "tool_to_compare": 0.6333333333333333,
+        "tool_to_describe": 0.18333333333333332,
+        "says_the_same_again": 1.0,
+        "fetches_again": 0.016666666666666666
+      },
+      "asks_what_it_is_clear": {
+        "new": 1.0,
+        "new_without_tool_talk": 1.0,
+        "familiar": 0.0,
+        "familiar_without_tool_talk": 0.0,
+        "familiar_but_odd": 0.025,
+        "familiar_but_odd_without_tool_talk": 1.0
+      },
+      "asks_what_it_is_noisy": {
+        "new": 0.725,
+        "new_without_tool_talk": 0.8,
+        "familiar": 0.0,
+        "familiar_without_tool_talk": 0.05,
+        "familiar_but_odd": 0.025,
+        "familiar_but_odd_without_tool_talk": 0.475
+      }
+    },
+    {
+      "seed": 1002,
+      "all_senses": {
+        "right": 0.9537037037037038,
+        "used_tool": 0.0,
+        "score": 0.9537037037037038
+      },
+      "clear_senses": {
+        "right": 1.0,
+        "used_tool": 0.0,
+        "score": 1.0
+      },
+      "noisy_senses": {
+        "right": 0.9837962962962964,
+        "used_tool": 0.0,
+        "score": 0.9837962962962964
+      },
+      "very_noisy_senses": {
+        "right": 0.8773148148148148,
+        "used_tool": 0.0,
+        "score": 0.8773148148148148
+      },
+      "odd_and_asked_about_senses": {
+        "right": 0.8854166666666666,
+        "used_tool": 0.0,
+        "score": 0.8854166666666666
+      },
+      "odd_otherwise_senses": {
+        "right": 0.9583333333333334,
+        "used_tool": 0.0,
+        "score": 0.9583333333333334
+      },
+      "nothing_odd_senses": {
+        "right": 0.9930555555555556,
+        "used_tool": 0.0,
+        "score": 0.9930555555555556
+      },
+      "looking_senses": {
+        "right": 0.9699074074074073,
+        "used_tool": 0.0,
+        "score": 0.9699074074074073
+      },
+      "very_noisy_odd_senses": {
+        "right": 0.7291666666666667,
+        "used_tool": 0.0,
+        "score": 0.7291666666666667
+      },
+      "talk_senses": {
+        "hotter_right": 0.85,
+        "it_understood": 1.0,
+        "described_right": 0.85,
+        "tool_to_compare": 0.0,
+        "tool_to_describe": 0.0,
+        "says_the_same_again": 1.0,
+        "fetches_again": 0.0
+      },
+      "all_rule": {
+        "right": 0.9691358024691359,
+        "used_tool": 0.6466049382716049,
+        "score": 0.9044753086419748
+      },
+      "clear_rule": {
+        "right": 1.0,
+        "used_tool": 0.6666666666666666,
+        "score": 0.9333333333333328
+      },
+      "noisy_rule": {
+        "right": 1.0,
+        "used_tool": 0.6666666666666666,
+        "score": 0.9333333333333328
+      },
+      "very_noisy_rule": {
+        "right": 0.9074074074074073,
+        "used_tool": 0.6064814814814814,
+        "score": 0.8467592592592588
+      },
+      "odd_and_asked_about_rule": {
+        "right": 0.9583333333333334,
+        "used_tool": 0.9583333333333334,
+        "score": 0.8624999999999993
+      },
+      "odd_otherwise_rule": {
+        "right": 0.9565972222222222,
+        "used_tool": 0.4791666666666667,
+        "score": 0.9086805555555552
+      },
+      "nothing_odd_rule": {
+        "right": 0.9930555555555556,
+        "used_tool": 0.662037037037037,
+        "score": 0.9268518518518513
+      },
+      "looking_rule": {
+        "right": 0.9699074074074073,
+        "used_tool": 0.0,
+        "score": 0.9699074074074073
+      },
+      "very_noisy_odd_rule": {
+        "right": 0.875,
+        "used_tool": 0.875,
+        "score": 0.7874999999999993
+      },
+      "talk_rule": {
+        "hotter_right": 0.9666666666666667,
+        "it_understood": 1.0,
+        "described_right": 0.95,
+        "tool_to_compare": 0.6166666666666667,
+        "tool_to_describe": 0.95,
+        "says_the_same_again": 1.0,
+        "fetches_again": 0.0
+      },
+      "all_learned": {
+        "right": 0.9660493827160493,
+        "used_tool": 0.10185185185185183,
+        "score": 0.955864197530864
+      },
+      "clear_learned": {
+        "right": 1.0,
+        "used_tool": 0.046296296296296294,
+        "score": 0.9953703703703705
+      },
+      "noisy_learned": {
+        "right": 0.9976851851851851,
+        "used_tool": 0.0949074074074074,
+        "score": 0.9881944444444444
+      },
+      "very_noisy_learned": {
+        "right": 0.9004629629629629,
+        "used_tool": 0.16435185185185186,
+        "score": 0.8840277777777775
+      },
+      "odd_and_asked_about_learned": {
+        "right": 0.9409722222222222,
+        "used_tool": 0.15625,
+        "score": 0.9253472222222222
+      },
+      "odd_otherwise_learned": {
+        "right": 0.9583333333333334,
+        "used_tool": 0.07638888888888888,
+        "score": 0.9506944444444444
+      },
+      "nothing_odd_learned": {
+        "right": 0.9930555555555556,
+        "used_tool": 0.09953703703703703,
+        "score": 0.9831018518518516
+      },
+      "looking_learned": {
+        "right": 0.9699074074074073,
+        "used_tool": 0.04398148148148148,
+        "score": 0.9655092592592592
+      },
+      "very_noisy_odd_learned": {
+        "right": 0.8333333333333333,
+        "used_tool": 0.2916666666666667,
+        "score": 0.8041666666666665
+      },
+      "talk_learned": {
+        "hotter_right": 0.9666666666666667,
+        "it_understood": 1.0,
+        "described_right": 0.9166666666666666,
+        "tool_to_compare": 0.6166666666666667,
+        "tool_to_describe": 0.36666666666666664,
+        "says_the_same_again": 1.0,
+        "fetches_again": 0.03333333333333333
+      },
+      "asks_what_it_is_clear": {
+        "new": 0.975,
+        "new_without_tool_talk": 1.0,
+        "familiar": 0.0,
+        "familiar_without_tool_talk": 0.0,
+        "familiar_but_odd": 0.0,
+        "familiar_but_odd_without_tool_talk": 1.0
+      },
+      "asks_what_it_is_noisy": {
+        "new": 0.775,
+        "new_without_tool_talk": 0.85,
+        "familiar": 0.0,
+        "familiar_without_tool_talk": 0.025,
+        "familiar_but_odd": 0.025,
+        "familiar_but_odd_without_tool_talk": 0.5
+      }
+    },
+    {
+      "seed": 1003,
+      "all_senses": {
+        "right": 0.9429012345679013,
+        "used_tool": 0.0,
+        "score": 0.9429012345679013
+      },
+      "clear_senses": {
+        "right": 1.0,
+        "used_tool": 0.0,
+        "score": 1.0
+      },
+      "noisy_senses": {
+        "right": 0.9560185185185186,
+        "used_tool": 0.0,
+        "score": 0.9560185185185186
+      },
+      "very_noisy_senses": {
+        "right": 0.8726851851851851,
+        "used_tool": 0.0,
+        "score": 0.8726851851851851
+      },
+      "odd_and_asked_about_senses": {
+        "right": 0.9166666666666669,
+        "used_tool": 0.0,
+        "score": 0.9166666666666669
+      },
+      "odd_otherwise_senses": {
+        "right": 0.9409722222222223,
+        "used_tool": 0.0,
+        "score": 0.9409722222222223
+      },
+      "nothing_odd_senses": {
+        "right": 0.9629629629629629,
+        "used_tool": 0.0,
+        "score": 0.9629629629629629
+      },
+      "looking_senses": {
+        "right": 0.9513888888888888,
+        "used_tool": 0.0,
+        "score": 0.9513888888888888
+      },
+      "very_noisy_odd_senses": {
+        "right": 0.8020833333333333,
+        "used_tool": 0.0,
+        "score": 0.8020833333333333
+      },
+      "talk_senses": {
+        "hotter_right": 0.8166666666666667,
+        "it_understood": 1.0,
+        "described_right": 0.8833333333333333,
+        "tool_to_compare": 0.0,
+        "tool_to_describe": 0.0,
+        "says_the_same_again": 1.0,
+        "fetches_again": 0.0
+      },
+      "all_rule": {
+        "right": 0.9459876543209877,
+        "used_tool": 0.6358024691358025,
+        "score": 0.882407407407407
+      },
+      "clear_rule": {
+        "right": 1.0,
+        "used_tool": 0.6666666666666666,
+        "score": 0.9333333333333328
+      },
+      "noisy_rule": {
+        "right": 0.9583333333333334,
+        "used_tool": 0.6388888888888888,
+        "score": 0.8944444444444439
+      },
+      "very_noisy_rule": {
+        "right": 0.8796296296296295,
+        "used_tool": 0.6018518518518519,
+        "score": 0.8194444444444441
+      },
+      "odd_and_asked_about_rule": {
+        "right": 0.9479166666666666,
+        "used_tool": 0.9479166666666666,
+        "score": 0.8531249999999994
+      },
+      "odd_otherwise_rule": {
+        "right": 0.9392361111111112,
+        "used_tool": 0.4739583333333333,
+        "score": 0.8918402777777773
+      },
+      "nothing_odd_rule": {
+        "right": 0.9537037037037037,
+        "used_tool": 0.6435185185185186,
+        "score": 0.8893518518518514
+      },
+      "looking_rule": {
+        "right": 0.9513888888888888,
+        "used_tool": 0.0,
+        "score": 0.9513888888888888
+      },
+      "very_noisy_odd_rule": {
+        "right": 0.8854166666666667,
+        "used_tool": 0.8854166666666667,
+        "score": 0.7968749999999993
+      },
+      "talk_rule": {
+        "hotter_right": 0.9166666666666666,
+        "it_understood": 1.0,
+        "described_right": 0.9333333333333333,
+        "tool_to_compare": 0.5,
+        "tool_to_describe": 0.9333333333333333,
+        "says_the_same_again": 1.0,
+        "fetches_again": 0.0
+      },
+      "all_learned": {
+        "right": 0.9452160493827161,
+        "used_tool": 0.08024691358024691,
+        "score": 0.9371913580246913
+      },
+      "clear_learned": {
+        "right": 1.0,
+        "used_tool": 0.009259259259259259,
+        "score": 0.9990740740740741
+      },
+      "noisy_learned": {
+        "right": 0.9583333333333334,
+        "used_tool": 0.06481481481481481,
+        "score": 0.9518518518518518
+      },
+      "very_noisy_learned": {
+        "right": 0.8773148148148149,
+        "used_tool": 0.16666666666666666,
+        "score": 0.860648148148148
+      },
+      "odd_and_asked_about_learned": {
+        "right": 0.9409722222222223,
+        "used_tool": 0.11458333333333333,
+        "score": 0.9295138888888888
+      },
+      "odd_otherwise_learned": {
+        "right": 0.9375,
+        "used_tool": 0.05902777777777778,
+        "score": 0.9315972222222221
+      },
+      "nothing_odd_learned": {
+        "right": 0.9583333333333334,
+        "used_tool": 0.08564814814814814,
+        "score": 0.9497685185185184
+      },
+      "looking_learned": {
+        "right": 0.9513888888888888,
+        "used_tool": 0.0,
+        "score": 0.9513888888888888
+      },
+      "very_noisy_odd_learned": {
+        "right": 0.8645833333333333,
+        "used_tool": 0.29166666666666663,
+        "score": 0.8354166666666665
+      },
+      "talk_learned": {
+        "hotter_right": 0.9166666666666666,
+        "it_understood": 1.0,
+        "described_right": 0.9333333333333333,
+        "tool_to_compare": 0.5,
+        "tool_to_describe": 0.2,
+        "says_the_same_again": 1.0,
+        "fetches_again": 0.0
+      },
+      "asks_what_it_is_clear": {
+        "new": 1.0,
+        "new_without_tool_talk": 1.0,
+        "familiar": 0.025,
+        "familiar_without_tool_talk": 0.025,
+        "familiar_but_odd": 0.025,
+        "familiar_but_odd_without_tool_talk": 1.0
+      },
+      "asks_what_it_is_noisy": {
+        "new": 0.775,
+        "new_without_tool_talk": 0.875,
+        "familiar": 0.0,
+        "familiar_without_tool_talk": 0.0,
+        "familiar_but_odd": 0.0,
+        "familiar_but_odd_without_tool_talk": 0.5
+      }
+    },
+    {
+      "seed": 1004,
+      "all_senses": {
+        "right": 0.9683641975308643,
+        "used_tool": 0.0,
+        "score": 0.9683641975308643
+      },
+      "clear_senses": {
+        "right": 1.0,
+        "used_tool": 0.0,
+        "score": 1.0
+      },
+      "noisy_senses": {
+        "right": 0.9722222222222222,
+        "used_tool": 0.0,
+        "score": 0.9722222222222222
+      },
+      "very_noisy_senses": {
+        "right": 0.9328703703703705,
+        "used_tool": 0.0,
+        "score": 0.9328703703703705
+      },
+      "odd_and_asked_about_senses": {
+        "right": 0.9270833333333334,
+        "used_tool": 0.0,
+        "score": 0.9270833333333334
+      },
+      "odd_otherwise_senses": {
+        "right": 0.9756944444444446,
+        "used_tool": 0.0,
+        "score": 0.9756944444444446
+      },
+      "nothing_odd_senses": {
+        "right": 0.9861111111111112,
+        "used_tool": 0.0,
+        "score": 0.9861111111111112
+      },
+      "looking_senses": {
+        "right": 0.9791666666666666,
+        "used_tool": 0.0,
+        "score": 0.9791666666666666
+      },
+      "very_noisy_odd_senses": {
+        "right": 0.8333333333333334,
+        "used_tool": 0.0,
+        "score": 0.8333333333333334
+      },
+      "talk_senses": {
+        "hotter_right": 0.9,
+        "it_understood": 1.0,
+        "described_right": 0.8833333333333333,
+        "tool_to_compare": 0.0,
+        "tool_to_describe": 0.0,
+        "says_the_same_again": 1.0,
+        "fetches_again": 0.0
+      },
+      "all_rule": {
+        "right": 0.9791666666666666,
+        "used_tool": 0.654320987654321,
+        "score": 0.913734567901234
+      },
+      "clear_rule": {
+        "right": 1.0,
+        "used_tool": 0.6666666666666666,
+        "score": 0.9333333333333328
+      },
+      "noisy_rule": {
+        "right": 0.9791666666666666,
+        "used_tool": 0.6527777777777778,
+        "score": 0.9138888888888883
+      },
+      "very_noisy_rule": {
+        "right": 0.9583333333333334,
+        "used_tool": 0.6435185185185186,
+        "score": 0.893981481481481
+      },
+      "odd_and_asked_about_rule": {
+        "right": 0.9791666666666666,
+        "used_tool": 0.9791666666666666,
+        "score": 0.8812499999999991
+      },
+      "odd_otherwise_rule": {
+        "right": 0.9756944444444446,
+        "used_tool": 0.4895833333333333,
+        "score": 0.9267361111111109
+      },
+      "nothing_odd_rule": {
+        "right": 0.9837962962962963,
+        "used_tool": 0.6574074074074073,
+        "score": 0.9180555555555548
+      },
+      "looking_rule": {
+        "right": 0.9791666666666666,
+        "used_tool": 0.0,
+        "score": 0.9791666666666666
+      },
+      "very_noisy_odd_rule": {
+        "right": 0.9583333333333334,
+        "used_tool": 0.9583333333333334,
+        "score": 0.8624999999999993
+      },
+      "talk_rule": {
+        "hotter_right": 0.9,
+        "it_understood": 1.0,
+        "described_right": 0.9,
+        "tool_to_compare": 0.5333333333333333,
+        "tool_to_describe": 0.9333333333333333,
+        "says_the_same_again": 1.0,
+        "fetches_again": 0.0
+      },
+      "all_learned": {
+        "right": 0.9737654320987654,
+        "used_tool": 0.046296296296296294,
+        "score": 0.9691358024691357
+      },
+      "clear_learned": {
+        "right": 1.0,
+        "used_tool": 0.0023148148148148147,
+        "score": 0.9997685185185186
+      },
+      "noisy_learned": {
+        "right": 0.9791666666666666,
+        "used_tool": 0.034722222222222224,
+        "score": 0.9756944444444444
+      },
+      "very_noisy_learned": {
+        "right": 0.9421296296296295,
+        "used_tool": 0.10185185185185185,
+        "score": 0.9319444444444444
+      },
+      "odd_and_asked_about_learned": {
+        "right": 0.951388888888889,
+        "used_tool": 0.10069444444444443,
+        "score": 0.9413194444444444
+      },
+      "odd_otherwise_learned": {
+        "right": 0.9756944444444446,
+        "used_tool": 0.022569444444444444,
+        "score": 0.9734374999999998
+      },
+      "nothing_odd_learned": {
+        "right": 0.9861111111111112,
+        "used_tool": 0.041666666666666664,
+        "score": 0.9819444444444445
+      },
+      "looking_learned": {
+        "right": 0.9791666666666666,
+        "used_tool": 0.006944444444444444,
+        "score": 0.9784722222222223
+      },
+      "very_noisy_odd_learned": {
+        "right": 0.875,
+        "used_tool": 0.22916666666666666,
+        "score": 0.8520833333333331
+      },
+      "talk_learned": {
+        "hotter_right": 0.9,
+        "it_understood": 1.0,
+        "described_right": 0.9333333333333333,
+        "tool_to_compare": 0.5333333333333333,
+        "tool_to_describe": 0.3,
+        "says_the_same_again": 1.0,
+        "fetches_again": 0.05
+      },
+      "asks_what_it_is_clear": {
+        "new": 1.0,
+        "new_without_tool_talk": 1.0,
+        "familiar": 0.0,
+        "familiar_without_tool_talk": 0.0,
+        "familiar_but_odd": 0.0,
+        "familiar_but_odd_without_tool_talk": 1.0
+      },
+      "asks_what_it_is_noisy": {
+        "new": 0.625,
+        "new_without_tool_talk": 0.825,
+        "familiar": 0.025,
+        "familiar_without_tool_talk": 0.1,
+        "familiar_but_odd": 0.1,
+        "familiar_but_odd_without_tool_talk": 0.65
+      }
+    },
+    {
+      "seed": 1005,
+      "all_senses": {
+        "right": 0.9351851851851852,
+        "used_tool": 0.0,
+        "score": 0.9351851851851852
+      },
+      "clear_senses": {
+        "right": 1.0,
+        "used_tool": 0.0,
+        "score": 1.0
+      },
+      "noisy_senses": {
+        "right": 0.9189814814814815,
+        "used_tool": 0.0,
+        "score": 0.9189814814814815
+      },
+      "very_noisy_senses": {
+        "right": 0.8865740740740741,
+        "used_tool": 0.0,
+        "score": 0.8865740740740741
+      },
+      "odd_and_asked_about_senses": {
+        "right": 0.875,
+        "used_tool": 0.0,
+        "score": 0.875
+      },
+      "odd_otherwise_senses": {
+        "right": 0.9270833333333335,
+        "used_tool": 0.0,
+        "score": 0.9270833333333335
+      },
+      "nothing_odd_senses": {
+        "right": 0.9861111111111112,
+        "used_tool": 0.0,
+        "score": 0.9861111111111112
+      },
+      "looking_senses": {
+        "right": 0.9467592592592593,
+        "used_tool": 0.0,
+        "score": 0.9467592592592593
+      },
+      "very_noisy_odd_senses": {
+        "right": 0.75,
+        "used_tool": 0.0,
+        "score": 0.75
+      },
+      "talk_senses": {
+        "hotter_right": 0.8833333333333333,
+        "it_understood": 1.0,
+        "described_right": 0.7833333333333333,
+        "tool_to_compare": 0.0,
+        "tool_to_describe": 0.0,
+        "says_the_same_again": 1.0,
+        "fetches_again": 0.0
+      },
+      "all_rule": {
+        "right": 0.945216049382716,
+        "used_tool": 0.6358024691358024,
+        "score": 0.8816358024691353
+      },
+      "clear_rule": {
+        "right": 1.0,
+        "used_tool": 0.6666666666666666,
+        "score": 0.9333333333333328
+      },
+      "noisy_rule": {
+        "right": 0.9212962962962963,
+        "used_tool": 0.6203703703703703,
+        "score": 0.8592592592592587
+      },
+      "very_noisy_rule": {
+        "right": 0.9143518518518517,
+        "used_tool": 0.6203703703703703,
+        "score": 0.8523148148148144
+      },
+      "odd_and_asked_about_rule": {
+        "right": 0.9270833333333331,
+        "used_tool": 0.9375,
+        "score": 0.8333333333333326
+      },
+      "odd_otherwise_rule": {
+        "right": 0.9236111111111112,
+        "used_tool": 0.46875,
+        "score": 0.8767361111111107
+      },
+      "nothing_odd_rule": {
+        "right": 0.9861111111111112,
+        "used_tool": 0.6574074074074073,
+        "score": 0.9203703703703697
+      },
+      "looking_rule": {
+        "right": 0.9467592592592593,
+        "used_tool": 0.0,
+        "score": 0.9467592592592593
+      },
+      "very_noisy_odd_rule": {
+        "right": 0.8854166666666667,
+        "used_tool": 0.90625,
+        "score": 0.7947916666666661
+      },
+      "talk_rule": {
+        "hotter_right": 0.95,
+        "it_understood": 1.0,
+        "described_right": 0.8666666666666667,
+        "tool_to_compare": 0.3333333333333333,
+        "tool_to_describe": 0.8666666666666667,
+        "says_the_same_again": 1.0,
+        "fetches_again": 0.0
+      },
+      "all_learned": {
+        "right": 0.941358024691358,
+        "used_tool": 0.06944444444444445,
+        "score": 0.9344135802469137
+      },
+      "clear_learned": {
+        "right": 1.0,
+        "used_tool": 0.011574074074074073,
+        "score": 0.9988425925925924
+      },
+      "noisy_learned": {
+        "right": 0.9212962962962963,
+        "used_tool": 0.04166666666666666,
+        "score": 0.9171296296296296
+      },
+      "very_noisy_learned": {
+        "right": 0.9027777777777778,
+        "used_tool": 0.1550925925925926,
+        "score": 0.8872685185185183
+      },
+      "odd_and_asked_about_learned": {
+        "right": 0.9062499999999999,
+        "used_tool": 0.09722222222222221,
+        "score": 0.8965277777777777
+      },
+      "odd_otherwise_learned": {
+        "right": 0.9253472222222223,
+        "used_tool": 0.04513888888888889,
+        "score": 0.9208333333333331
+      },
+      "nothing_odd_learned": {
+        "right": 0.9861111111111112,
+        "used_tool": 0.08333333333333331,
+        "score": 0.9777777777777776
+      },
+      "looking_learned": {
+        "right": 0.9467592592592593,
+        "used_tool": 0.013888888888888888,
+        "score": 0.9453703703703703
+      },
+      "very_noisy_odd_learned": {
+        "right": 0.8229166666666667,
+        "used_tool": 0.25,
+        "score": 0.7979166666666664
+      },
+      "talk_learned": {
+        "hotter_right": 0.95,
+        "it_understood": 1.0,
+        "described_right": 0.8166666666666667,
+        "tool_to_compare": 0.3333333333333333,
+        "tool_to_describe": 0.13333333333333333,
+        "says_the_same_again": 1.0,
+        "fetches_again": 0.0
+      },
+      "asks_what_it_is_clear": {
+        "new": 0.975,
+        "new_without_tool_talk": 1.0,
+        "familiar": 0.0,
+        "familiar_without_tool_talk": 0.0,
+        "familiar_but_odd": 0.0,
+        "familiar_but_odd_without_tool_talk": 1.0
+      },
+      "asks_what_it_is_noisy": {
+        "new": 0.65,
+        "new_without_tool_talk": 0.8,
+        "familiar": 0.025,
+        "familiar_without_tool_talk": 0.025,
+        "familiar_but_odd": 0.025,
+        "familiar_but_odd_without_tool_talk": 0.425
+      }
+    },
+    {
+      "seed": 1006,
+      "all_senses": {
+        "right": 0.9552469135802469,
+        "used_tool": 0.0,
+        "score": 0.9552469135802469
+      },
+      "clear_senses": {
+        "right": 1.0,
+        "used_tool": 0.0,
+        "score": 1.0
+      },
+      "noisy_senses": {
+        "right": 0.9513888888888888,
+        "used_tool": 0.0,
+        "score": 0.9513888888888888
+      },
+      "very_noisy_senses": {
+        "right": 0.9143518518518517,
+        "used_tool": 0.0,
+        "score": 0.9143518518518517
+      },
+      "odd_and_asked_about_senses": {
+        "right": 0.9305555555555557,
+        "used_tool": 0.0,
+        "score": 0.9305555555555557
+      },
+      "odd_otherwise_senses": {
+        "right": 0.9618055555555557,
+        "used_tool": 0.0,
+        "score": 0.9618055555555557
+      },
+      "nothing_odd_senses": {
+        "right": 0.9629629629629629,
+        "used_tool": 0.0,
+        "score": 0.9629629629629629
+      },
+      "looking_senses": {
+        "right": 0.9675925925925927,
+        "used_tool": 0.0,
+        "score": 0.9675925925925927
+      },
+      "very_noisy_odd_senses": {
+        "right": 0.84375,
+        "used_tool": 0.0,
+        "score": 0.84375
+      },
+      "talk_senses": {
+        "hotter_right": 0.8166666666666667,
+        "it_understood": 1.0,
+        "described_right": 0.8333333333333334,
+        "tool_to_compare": 0.0,
+        "tool_to_describe": 0.0,
+        "says_the_same_again": 1.0,
+        "fetches_again": 0.0
+      },
+      "all_rule": {
+        "right": 0.9560185185185185,
+        "used_tool": 0.6450617283950618,
+        "score": 0.8915123456790118
+      },
+      "clear_rule": {
+        "right": 1.0,
+        "used_tool": 0.6666666666666666,
+        "score": 0.9333333333333328
+      },
+      "noisy_rule": {
+        "right": 0.9560185185185186,
+        "used_tool": 0.6435185185185186,
+        "score": 0.8916666666666663
+      },
+      "very_noisy_rule": {
+        "right": 0.9120370370370371,
+        "used_tool": 0.625,
+        "score": 0.8495370370370365
+      },
+      "odd_and_asked_about_rule": {
+        "right": 0.9618055555555555,
+        "used_tool": 0.96875,
+        "score": 0.8649305555555548
+      },
+      "odd_otherwise_rule": {
+        "right": 0.9548611111111112,
+        "used_tool": 0.484375,
+        "score": 0.9064236111111108
+      },
+      "nothing_odd_rule": {
+        "right": 0.9537037037037037,
+        "used_tool": 0.6435185185185186,
+        "score": 0.8893518518518514
+      },
+      "looking_rule": {
+        "right": 0.9675925925925927,
+        "used_tool": 0.0,
+        "score": 0.9675925925925927
+      },
+      "very_noisy_odd_rule": {
+        "right": 0.9166666666666667,
+        "used_tool": 0.9375,
+        "score": 0.8229166666666659
+      },
+      "talk_rule": {
+        "hotter_right": 0.9,
+        "it_understood": 1.0,
+        "described_right": 0.95,
+        "tool_to_compare": 0.31666666666666665,
+        "tool_to_describe": 0.9833333333333333,
+        "says_the_same_again": 1.0,
+        "fetches_again": 0.0
+      },
+      "all_learned": {
+        "right": 0.9567901234567903,
+        "used_tool": 0.07098765432098765,
+        "score": 0.9496913580246913
+      },
+      "clear_learned": {
+        "right": 1.0,
+        "used_tool": 0.04166666666666666,
+        "score": 0.9958333333333331
+      },
+      "noisy_learned": {
+        "right": 0.9537037037037037,
+        "used_tool": 0.08101851851851852,
+        "score": 0.9456018518518516
+      },
+      "very_noisy_learned": {
+        "right": 0.9166666666666666,
+        "used_tool": 0.09027777777777778,
+        "score": 0.9076388888888888
+      },
+      "odd_and_asked_about_learned": {
+        "right": 0.9444444444444445,
+        "used_tool": 0.10069444444444443,
+        "score": 0.9343749999999998
+      },
+      "odd_otherwise_learned": {
+        "right": 0.9600694444444445,
+        "used_tool": 0.05381944444444444,
+        "score": 0.9546875
+      },
+      "nothing_odd_learned": {
+        "right": 0.9606481481481483,
+        "used_tool": 0.07407407407407408,
+        "score": 0.9532407407407406
+      },
+      "looking_learned": {
+        "right": 0.9675925925925927,
+        "used_tool": 0.018518518518518517,
+        "score": 0.9657407407407407
+      },
+      "very_noisy_odd_learned": {
+        "right": 0.875,
+        "used_tool": 0.13541666666666666,
+        "score": 0.8614583333333332
+      },
+      "talk_learned": {
+        "hotter_right": 0.9,
+        "it_understood": 1.0,
+        "described_right": 0.9333333333333333,
+        "tool_to_compare": 0.31666666666666665,
+        "tool_to_describe": 0.21666666666666667,
+        "says_the_same_again": 1.0,
+        "fetches_again": 0.0
+      },
+      "asks_what_it_is_clear": {
+        "new": 1.0,
+        "new_without_tool_talk": 1.0,
+        "familiar": 0.0,
+        "familiar_without_tool_talk": 0.0,
+        "familiar_but_odd": 0.0,
+        "familiar_but_odd_without_tool_talk": 1.0
+      },
+      "asks_what_it_is_noisy": {
+        "new": 0.65,
+        "new_without_tool_talk": 0.825,
+        "familiar": 0.0,
+        "familiar_without_tool_talk": 0.0,
+        "familiar_but_odd": 0.0,
+        "familiar_but_odd_without_tool_talk": 0.55
+      }
+    },
+    {
+      "seed": 1007,
+      "all_senses": {
+        "right": 0.9675925925925926,
+        "used_tool": 0.0,
+        "score": 0.9675925925925926
+      },
+      "clear_senses": {
+        "right": 1.0,
+        "used_tool": 0.0,
+        "score": 1.0
+      },
+      "noisy_senses": {
+        "right": 0.9976851851851851,
+        "used_tool": 0.0,
+        "score": 0.9976851851851851
+      },
+      "very_noisy_senses": {
+        "right": 0.9050925925925924,
+        "used_tool": 0.0,
+        "score": 0.9050925925925924
+      },
+      "odd_and_asked_about_senses": {
+        "right": 0.9305555555555555,
+        "used_tool": 0.0,
+        "score": 0.9305555555555555
+      },
+      "odd_otherwise_senses": {
+        "right": 0.96875,
+        "used_tool": 0.0,
+        "score": 0.96875
+      },
+      "nothing_odd_senses": {
+        "right": 0.9907407407407407,
+        "used_tool": 0.0,
+        "score": 0.9907407407407407
+      },
+      "looking_senses": {
+        "right": 0.9768518518518517,
+        "used_tool": 0.0,
+        "score": 0.9768518518518517
+      },
+      "very_noisy_odd_senses": {
+        "right": 0.8020833333333333,
+        "used_tool": 0.0,
+        "score": 0.8020833333333333
+      },
+      "talk_senses": {
+        "hotter_right": 0.85,
+        "it_understood": 1.0,
+        "described_right": 0.85,
+        "tool_to_compare": 0.0,
+        "tool_to_describe": 0.0,
+        "says_the_same_again": 1.0,
+        "fetches_again": 0.0
+      },
+      "all_rule": {
+        "right": 0.9776234567901234,
+        "used_tool": 0.6527777777777778,
+        "score": 0.9123456790123451
+      },
+      "clear_rule": {
+        "right": 1.0,
+        "used_tool": 0.6666666666666666,
+        "score": 0.9333333333333328
+      },
+      "noisy_rule": {
+        "right": 1.0,
+        "used_tool": 0.6666666666666666,
+        "score": 0.9333333333333328
+      },
+      "very_noisy_rule": {
+        "right": 0.9328703703703702,
+        "used_tool": 0.625,
+        "score": 0.8703703703703699
+      },
+      "odd_and_asked_about_rule": {
+        "right": 0.9722222222222223,
+        "used_tool": 0.9722222222222223,
+        "score": 0.8749999999999991
+      },
+      "odd_otherwise_rule": {
+        "right": 0.96875,
+        "used_tool": 0.48611111111111116,
+        "score": 0.9201388888888884
+      },
+      "nothing_odd_rule": {
+        "right": 0.9930555555555556,
+        "used_tool": 0.662037037037037,
+        "score": 0.9268518518518513
+      },
+      "looking_rule": {
+        "right": 0.9768518518518517,
+        "used_tool": 0.0,
+        "score": 0.9768518518518517
+      },
+      "very_noisy_odd_rule": {
+        "right": 0.9166666666666666,
+        "used_tool": 0.9166666666666666,
+        "score": 0.8249999999999993
+      },
+      "talk_rule": {
+        "hotter_right": 0.8666666666666667,
+        "it_understood": 1.0,
+        "described_right": 0.9166666666666666,
+        "tool_to_compare": 0.65,
+        "tool_to_describe": 0.9333333333333333,
+        "says_the_same_again": 1.0,
+        "fetches_again": 0.0
+      },
+      "all_learned": {
+        "right": 0.970679012345679,
+        "used_tool": 0.16743827160493827,
+        "score": 0.953935185185185
+      },
+      "clear_learned": {
+        "right": 1.0,
+        "used_tool": 0.14583333333333334,
+        "score": 0.9854166666666665
+      },
+      "noisy_learned": {
+        "right": 0.9976851851851851,
+        "used_tool": 0.1412037037037037,
+        "score": 0.9835648148148147
+      },
+      "very_noisy_learned": {
+        "right": 0.9143518518518517,
+        "used_tool": 0.2152777777777778,
+        "score": 0.8928240740740738
+      },
+      "odd_and_asked_about_learned": {
+        "right": 0.9479166666666666,
+        "used_tool": 0.28125000000000006,
+        "score": 0.9197916666666665
+      },
+      "odd_otherwise_learned": {
+        "right": 0.9670138888888888,
+        "used_tool": 0.10763888888888888,
+        "score": 0.9562499999999999
+      },
+      "nothing_odd_learned": {
+        "right": 0.9907407407407407,
+        "used_tool": 0.1712962962962963,
+        "score": 0.9736111111111109
+      },
+      "looking_learned": {
+        "right": 0.9768518518518517,
+        "used_tool": 0.03009259259259259,
+        "score": 0.9738425925925925
+      },
+      "very_noisy_odd_learned": {
+        "right": 0.8541666666666666,
+        "used_tool": 0.3333333333333333,
+        "score": 0.8208333333333331
+      },
+      "talk_learned": {
+        "hotter_right": 0.8666666666666667,
+        "it_understood": 1.0,
+        "described_right": 0.9,
+        "tool_to_compare": 0.65,
+        "tool_to_describe": 0.5166666666666667,
+        "says_the_same_again": 1.0,
+        "fetches_again": 0.016666666666666666
+      },
+      "asks_what_it_is_clear": {
+        "new": 1.0,
+        "new_without_tool_talk": 1.0,
+        "familiar": 0.0,
+        "familiar_without_tool_talk": 0.0,
+        "familiar_but_odd": 0.0,
+        "familiar_but_odd_without_tool_talk": 1.0
+      },
+      "asks_what_it_is_noisy": {
+        "new": 0.825,
+        "new_without_tool_talk": 0.85,
+        "familiar": 0.0,
+        "familiar_without_tool_talk": 0.025,
+        "familiar_but_odd": 0.05,
+        "familiar_but_odd_without_tool_talk": 0.525
+      }
+    },
+    {
+      "seed": 1008,
+      "all_senses": {
+        "right": 0.9467592592592594,
+        "used_tool": 0.0,
+        "score": 0.9467592592592594
+      },
+      "clear_senses": {
+        "right": 1.0,
+        "used_tool": 0.0,
+        "score": 1.0
+      },
+      "noisy_senses": {
+        "right": 0.9745370370370369,
+        "used_tool": 0.0,
+        "score": 0.9745370370370369
+      },
+      "very_noisy_senses": {
+        "right": 0.8657407407407408,
+        "used_tool": 0.0,
+        "score": 0.8657407407407408
+      },
+      "odd_and_asked_about_senses": {
+        "right": 0.9027777777777778,
+        "used_tool": 0.0,
+        "score": 0.9027777777777778
+      },
+      "odd_otherwise_senses": {
+        "right": 0.9548611111111108,
+        "used_tool": 0.0,
+        "score": 0.9548611111111108
+      },
+      "nothing_odd_senses": {
+        "right": 0.9652777777777778,
+        "used_tool": 0.0,
+        "score": 0.9652777777777778
+      },
+      "looking_senses": {
+        "right": 0.9583333333333334,
+        "used_tool": 0.0,
+        "score": 0.9583333333333334
+      },
+      "very_noisy_odd_senses": {
+        "right": 0.75,
+        "used_tool": 0.0,
+        "score": 0.75
+      },
+      "talk_senses": {
+        "hotter_right": 0.85,
+        "it_understood": 1.0,
+        "described_right": 0.9333333333333333,
+        "tool_to_compare": 0.0,
+        "tool_to_describe": 0.0,
+        "says_the_same_again": 1.0,
+        "fetches_again": 0.0
+      },
+      "all_rule": {
+        "right": 0.9544753086419754,
+        "used_tool": 0.6404320987654321,
+        "score": 0.8904320987654316
+      },
+      "clear_rule": {
+        "right": 1.0,
+        "used_tool": 0.6666666666666666,
+        "score": 0.9333333333333328
+      },
+      "noisy_rule": {
+        "right": 0.9745370370370369,
+        "used_tool": 0.6527777777777778,
+        "score": 0.9092592592592587
+      },
+      "very_noisy_rule": {
+        "right": 0.8888888888888888,
+        "used_tool": 0.6018518518518517,
+        "score": 0.8287037037037033
+      },
+      "odd_and_asked_about_rule": {
+        "right": 0.9548611111111112,
+        "used_tool": 0.9583333333333334,
+        "score": 0.8590277777777771
+      },
+      "odd_otherwise_rule": {
+        "right": 0.9496527777777777,
+        "used_tool": 0.4791666666666667,
+        "score": 0.9017361111111106
+      },
+      "nothing_odd_rule": {
+        "right": 0.960648148148148,
+        "used_tool": 0.6435185185185185,
+        "score": 0.8962962962962957
+      },
+      "looking_rule": {
+        "right": 0.9583333333333334,
+        "used_tool": 0.0,
+        "score": 0.9583333333333334
+      },
+      "very_noisy_odd_rule": {
+        "right": 0.8958333333333333,
+        "used_tool": 0.8958333333333333,
+        "score": 0.8062499999999992
+      },
+      "talk_rule": {
+        "hotter_right": 0.9333333333333333,
+        "it_understood": 1.0,
+        "described_right": 0.9333333333333333,
+        "tool_to_compare": 0.5166666666666667,
+        "tool_to_describe": 0.95,
+        "says_the_same_again": 1.0,
+        "fetches_again": 0.0
+      },
+      "all_learned": {
+        "right": 0.9529320987654322,
+        "used_tool": 0.14506172839506173,
+        "score": 0.9384259259259259
+      },
+      "clear_learned": {
+        "right": 1.0,
+        "used_tool": 0.11574074074074076,
+        "score": 0.988425925925926
+      },
+      "noisy_learned": {
+        "right": 0.9768518518518517,
+        "used_tool": 0.0787037037037037,
+        "score": 0.9689814814814814
+      },
+      "very_noisy_learned": {
+        "right": 0.8819444444444444,
+        "used_tool": 0.24074074074074073,
+        "score": 0.8578703703703702
+      },
+      "odd_and_asked_about_learned": {
+        "right": 0.9375,
+        "used_tool": 0.13541666666666669,
+        "score": 0.9239583333333333
+      },
+      "odd_otherwise_learned": {
+        "right": 0.9531249999999999,
+        "used_tool": 0.13194444444444442,
+        "score": 0.9399305555555554
+      },
+      "nothing_odd_learned": {
+        "right": 0.9629629629629629,
+        "used_tool": 0.1689814814814815,
+        "score": 0.9460648148148147
+      },
+      "looking_learned": {
+        "right": 0.9583333333333334,
+        "used_tool": 0.05787037037037038,
+        "score": 0.9525462962962963
+      },
+      "very_noisy_odd_learned": {
+        "right": 0.84375,
+        "used_tool": 0.20833333333333334,
+        "score": 0.8229166666666666
+      },
+      "talk_learned": {
+        "hotter_right": 0.9333333333333333,
+        "it_understood": 1.0,
+        "described_right": 0.9333333333333333,
+        "tool_to_compare": 0.5166666666666667,
+        "tool_to_describe": 0.16666666666666666,
+        "says_the_same_again": 0.9833333333333333,
+        "fetches_again": 0.03333333333333333
+      },
+      "asks_what_it_is_clear": {
+        "new": 1.0,
+        "new_without_tool_talk": 1.0,
+        "familiar": 0.0,
+        "familiar_without_tool_talk": 0.0,
+        "familiar_but_odd": 0.0,
+        "familiar_but_odd_without_tool_talk": 1.0
+      },
+      "asks_what_it_is_noisy": {
+        "new": 0.6,
+        "new_without_tool_talk": 0.775,
+        "familiar": 0.05,
+        "familiar_without_tool_talk": 0.05,
+        "familiar_but_odd": 0.1,
+        "familiar_but_odd_without_tool_talk": 0.525
+      }
+    }
+  ]
+}

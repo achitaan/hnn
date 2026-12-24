@@ -1,0 +1,1426 @@
+{
+  "seeds": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008
+  ],
+  "summary": {
+    "all_senses": {
+      "right": {
+        "mean": 0.8829,
+        "std": 0.0134,
+        "min": 0.8667,
+        "max": 0.9017
+      },
+      "used_tool": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "score": {
+        "mean": 0.8829,
+        "std": 0.0134,
+        "min": 0.8667,
+        "max": 0.9017
+      },
+      "used_fitting_tool": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "used_when_unclear": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "used_when_clear": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "all_random": {
+      "right": {
+        "mean": 0.6227,
+        "std": 0.0125,
+        "min": 0.6017,
+        "max": 0.64
+      },
+      "used_tool": {
+        "mean": 0.841,
+        "std": 0.0101,
+        "min": 0.8233,
+        "max": 0.8533
+      },
+      "score": {
+        "mean": 0.5386,
+        "std": 0.0129,
+        "min": 0.5163,
+        "max": 0.556
+      },
+      "used_fitting_tool": {
+        "mean": 0.0906,
+        "std": 0.0094,
+        "min": 0.0733,
+        "max": 0.1017
+      },
+      "used_when_unclear": {
+        "mean": 0.8479,
+        "std": 0.0167,
+        "min": 0.8217,
+        "max": 0.875
+      },
+      "used_when_clear": {
+        "mean": 0.8454,
+        "std": 0.0266,
+        "min": 0.814,
+        "max": 0.8976
+      }
+    },
+    "all_rule": {
+      "right": {
+        "mean": 0.9452,
+        "std": 0.0081,
+        "min": 0.9383,
+        "max": 0.9617
+      },
+      "used_tool": {
+        "mean": 0.5733,
+        "std": 0.0,
+        "min": 0.5733,
+        "max": 0.5733
+      },
+      "score": {
+        "mean": 0.8879,
+        "std": 0.0081,
+        "min": 0.881,
+        "max": 0.9043
+      },
+      "used_fitting_tool": {
+        "mean": 0.5733,
+        "std": 0.0,
+        "min": 0.5733,
+        "max": 0.5733
+      },
+      "used_when_unclear": {
+        "mean": 0.5393,
+        "std": 0.0324,
+        "min": 0.4907,
+        "max": 0.5733
+      },
+      "used_when_clear": {
+        "mean": 0.5569,
+        "std": 0.0653,
+        "min": 0.4662,
+        "max": 0.6538
+      }
+    },
+    "all_untrained": {
+      "right": {
+        "mean": 0.6148,
+        "std": 0.1089,
+        "min": 0.5233,
+        "max": 0.8267
+      },
+      "used_tool": {
+        "mean": 0.8498,
+        "std": 0.1332,
+        "min": 0.6117,
+        "max": 0.9667
+      },
+      "score": {
+        "mean": 0.5298,
+        "std": 0.1138,
+        "min": 0.4267,
+        "max": 0.7308
+      },
+      "used_fitting_tool": {
+        "mean": 0.089,
+        "std": 0.1936,
+        "min": 0.0,
+        "max": 0.56
+      },
+      "used_when_unclear": {
+        "mean": 0.8398,
+        "std": 0.1266,
+        "min": 0.5798,
+        "max": 0.9731
+      },
+      "used_when_clear": {
+        "mean": 0.8785,
+        "std": 0.1792,
+        "min": 0.4643,
+        "max": 1.0
+      }
+    },
+    "all_learned": {
+      "right": {
+        "mean": 0.9373,
+        "std": 0.0119,
+        "min": 0.925,
+        "max": 0.9617
+      },
+      "used_tool": {
+        "mean": 0.2698,
+        "std": 0.0426,
+        "min": 0.225,
+        "max": 0.3483
+      },
+      "score": {
+        "mean": 0.9103,
+        "std": 0.0102,
+        "min": 0.9013,
+        "max": 0.9332
+      },
+      "used_fitting_tool": {
+        "mean": 0.2588,
+        "std": 0.0419,
+        "min": 0.21,
+        "max": 0.345
+      },
+      "used_when_unclear": {
+        "mean": 0.5351,
+        "std": 0.0812,
+        "min": 0.4398,
+        "max": 0.6933
+      },
+      "used_when_clear": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "tool_helps_senses": {
+      "right": {
+        "mean": 0.8902,
+        "std": 0.012,
+        "min": 0.8817,
+        "max": 0.9183
+      },
+      "used_tool": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "score": {
+        "mean": 0.8902,
+        "std": 0.012,
+        "min": 0.8817,
+        "max": 0.9183
+      },
+      "used_fitting_tool": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "used_when_unclear": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "used_when_clear": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "no_tool_helps_senses": {
+      "right": {
+        "mean": 0.8748,
+        "std": 0.01,
+        "min": 0.86,
+        "max": 0.89
+      },
+      "used_tool": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "score": {
+        "mean": 0.8748,
+        "std": 0.01,
+        "min": 0.86,
+        "max": 0.89
+      },
+      "used_fitting_tool": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "used_when_unclear": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "used_when_clear": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "tool_helps_learned": {
+      "right": {
+        "mean": 0.9823,
+        "std": 0.0056,
+        "min": 0.9717,
+        "max": 0.9883
+      },
+      "used_tool": {
+        "mean": 0.434,
+        "std": 0.0712,
+        "min": 0.3533,
+        "max": 0.5867
+      },
+      "score": {
+        "mean": 0.9389,
+        "std": 0.0054,
+        "min": 0.9297,
+        "max": 0.9448
+      },
+      "used_fitting_tool": {
+        "mean": 0.434,
+        "std": 0.0712,
+        "min": 0.3533,
+        "max": 0.5867
+      },
+      "used_when_unclear": {
+        "mean": 0.9201,
+        "std": 0.049,
+        "min": 0.8389,
+        "max": 0.9662
+      },
+      "used_when_clear": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "no_tool_helps_learned": {
+      "right": {
+        "mean": 0.871,
+        "std": 0.0105,
+        "min": 0.8567,
+        "max": 0.89
+      },
+      "used_tool": {
+        "mean": 0.0279,
+        "std": 0.0291,
+        "min": 0.0,
+        "max": 0.0833
+      },
+      "score": {
+        "mean": 0.8682,
+        "std": 0.0108,
+        "min": 0.8545,
+        "max": 0.8885
+      },
+      "used_fitting_tool": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "used_when_unclear": {
+        "mean": 0.0697,
+        "std": 0.0758,
+        "min": 0.0,
+        "max": 0.2137
+      },
+      "used_when_clear": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "new_words_senses": {
+      "right": {
+        "mean": 0.8779,
+        "std": 0.0107,
+        "min": 0.86,
+        "max": 0.8967
+      },
+      "used_tool": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "score": {
+        "mean": 0.8779,
+        "std": 0.0107,
+        "min": 0.86,
+        "max": 0.8967
+      },
+      "used_fitting_tool": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "used_when_unclear": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "used_when_clear": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "new_words_learned": {
+      "right": {
+        "mean": 0.9867,
+        "std": 0.0067,
+        "min": 0.9767,
+        "max": 0.9933
+      },
+      "used_tool": {
+        "mean": 0.4842,
+        "std": 0.119,
+        "min": 0.29,
+        "max": 0.64
+      },
+      "score": {
+        "mean": 0.9383,
+        "std": 0.0102,
+        "min": 0.925,
+        "max": 0.9513
+      },
+      "used_fitting_tool": {
+        "mean": 0.4842,
+        "std": 0.119,
+        "min": 0.29,
+        "max": 0.64
+      },
+      "used_when_unclear": {
+        "mean": 0.9621,
+        "std": 0.0665,
+        "min": 0.8131,
+        "max": 1.0
+      },
+      "used_when_clear": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "new_tool_before_playing": {
+      "right": {
+        "mean": 0.8921,
+        "std": 0.0224,
+        "min": 0.85,
+        "max": 0.9233
+      },
+      "used_tool": {
+        "mean": 0.0275,
+        "std": 0.0337,
+        "min": 0.0,
+        "max": 0.0867
+      },
+      "score": {
+        "mean": 0.8893,
+        "std": 0.0249,
+        "min": 0.8413,
+        "max": 0.9207
+      },
+      "used_fitting_tool": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "used_when_unclear": {
+        "mean": 0.0728,
+        "std": 0.0857,
+        "min": 0.0,
+        "max": 0.2047
+      },
+      "used_when_clear": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "new_tool_after_playing": {
+      "right": {
+        "mean": 0.9821,
+        "std": 0.0078,
+        "min": 0.97,
+        "max": 0.9967
+      },
+      "used_tool": {
+        "mean": 0.3617,
+        "std": 0.0499,
+        "min": 0.2833,
+        "max": 0.4467
+      },
+      "score": {
+        "mean": 0.9459,
+        "std": 0.0098,
+        "min": 0.932,
+        "max": 0.9623
+      },
+      "used_fitting_tool": {
+        "mean": 0.3617,
+        "std": 0.0499,
+        "min": 0.2833,
+        "max": 0.4467
+      },
+      "used_when_unclear": {
+        "mean": 0.9299,
+        "std": 0.0497,
+        "min": 0.8763,
+        "max": 1.0
+      },
+      "used_when_clear": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "broken_thermometer": {
+      "times_used": {
+        "mean": 12.625,
+        "std": 6.3906,
+        "min": 5.0,
+        "max": 24.0
+      },
+      "used_in_last_half": {
+        "mean": 0.0417,
+        "std": 0.0408,
+        "min": 0.0,
+        "max": 0.0833
+      },
+      "right_in_last_half": {
+        "mean": 0.8729,
+        "std": 0.0597,
+        "min": 0.7833,
+        "max": 0.95
+      }
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 1001,
+      "all_senses": {
+        "right": 0.87,
+        "used_tool": 0.0,
+        "score": 0.87,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.0,
+        "used_when_clear": 0.0
+      },
+      "all_random": {
+        "right": 0.64,
+        "used_tool": 0.84,
+        "score": 0.556,
+        "used_fitting_tool": 0.09666666666666666,
+        "used_when_unclear": 0.8340807174887892,
+        "used_when_clear": 0.813953488372093
+      },
+      "all_rule": {
+        "right": 0.9383333333333334,
+        "used_tool": 0.5733333333333334,
+        "score": 0.8809999999999999,
+        "used_fitting_tool": 0.5733333333333334,
+        "used_when_unclear": 0.5605381165919282,
+        "used_when_clear": 0.6046511627906976
+      },
+      "all_untrained": {
+        "right": 0.5233333333333333,
+        "used_tool": 0.9666666666666667,
+        "score": 0.4266666666666667,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.9730941704035875,
+        "used_when_clear": 0.9302325581395349
+      },
+      "all_learned": {
+        "right": 0.925,
+        "used_tool": 0.225,
+        "score": 0.9025,
+        "used_fitting_tool": 0.21,
+        "used_when_unclear": 0.547085201793722,
+        "used_when_clear": 0.0
+      },
+      "tool_helps_senses": {
+        "right": 0.8816666666666667,
+        "used_tool": 0.0,
+        "score": 0.8816666666666667,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.0,
+        "used_when_clear": 0.0
+      },
+      "no_tool_helps_senses": {
+        "right": 0.8783333333333333,
+        "used_tool": 0.0,
+        "score": 0.8783333333333333,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.0,
+        "used_when_clear": 0.0
+      },
+      "tool_helps_learned": {
+        "right": 0.9716666666666667,
+        "used_tool": 0.35333333333333333,
+        "score": 0.9363333333333332,
+        "used_fitting_tool": 0.35333333333333333,
+        "used_when_unclear": 0.8388625592417062,
+        "used_when_clear": 0.0
+      },
+      "no_tool_helps_learned": {
+        "right": 0.8733333333333333,
+        "used_tool": 0.015,
+        "score": 0.8718333333333333,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.0371900826446281,
+        "used_when_clear": 0.0
+      },
+      "new_words_senses": {
+        "right": 0.88,
+        "used_tool": 0.0,
+        "score": 0.88,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.0,
+        "used_when_clear": 0.0
+      },
+      "new_words_learned": {
+        "right": 0.9766666666666667,
+        "used_tool": 0.5166666666666667,
+        "score": 0.925,
+        "used_fitting_tool": 0.5166666666666667,
+        "used_when_unclear": 0.9224137931034483,
+        "used_when_clear": 0.0
+      },
+      "new_tool_before_playing": {
+        "right": 0.8733333333333333,
+        "used_tool": 0.06,
+        "score": 0.8673333333333333,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.16071428571428573,
+        "used_when_clear": 0.0
+      },
+      "new_tool_after_playing": {
+        "right": 0.98,
+        "used_tool": 0.3333333333333333,
+        "score": 0.9466666666666667,
+        "used_fitting_tool": 0.3333333333333333,
+        "used_when_unclear": 0.8928571428571429,
+        "used_when_clear": 0.0
+      },
+      "broken_thermometer": {
+        "times_used": 15.0,
+        "used_in_last_half": 0.08333333333333333,
+        "right_in_last_half": 0.9
+      }
+    },
+    {
+      "seed": 1002,
+      "all_senses": {
+        "right": 0.9,
+        "used_tool": 0.0,
+        "score": 0.9,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.0,
+        "used_when_clear": 0.0
+      },
+      "all_random": {
+        "right": 0.63,
+        "used_tool": 0.8233333333333334,
+        "score": 0.5476666666666667,
+        "used_fitting_tool": 0.07333333333333333,
+        "used_when_unclear": 0.8416289592760181,
+        "used_when_clear": 0.8345864661654135
+      },
+      "all_rule": {
+        "right": 0.9533333333333334,
+        "used_tool": 0.5733333333333334,
+        "score": 0.896,
+        "used_fitting_tool": 0.5733333333333334,
+        "used_when_unclear": 0.5113122171945701,
+        "used_when_clear": 0.46616541353383456
+      },
+      "all_untrained": {
+        "right": 0.6116666666666667,
+        "used_tool": 0.7783333333333333,
+        "score": 0.5338333333333335,
+        "used_fitting_tool": 0.04,
+        "used_when_unclear": 0.8190045248868778,
+        "used_when_clear": 0.849624060150376
+      },
+      "all_learned": {
+        "right": 0.9416666666666667,
+        "used_tool": 0.34833333333333333,
+        "score": 0.9068333333333336,
+        "used_fitting_tool": 0.345,
+        "used_when_unclear": 0.4660633484162896,
+        "used_when_clear": 0.0
+      },
+      "tool_helps_senses": {
+        "right": 0.8883333333333333,
+        "used_tool": 0.0,
+        "score": 0.8883333333333333,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.0,
+        "used_when_clear": 0.0
+      },
+      "no_tool_helps_senses": {
+        "right": 0.86,
+        "used_tool": 0.0,
+        "score": 0.86,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.0,
+        "used_when_clear": 0.0
+      },
+      "tool_helps_learned": {
+        "right": 0.9883333333333333,
+        "used_tool": 0.5866666666666667,
+        "score": 0.9296666666666666,
+        "used_fitting_tool": 0.5866666666666667,
+        "used_when_unclear": 0.8565022421524664,
+        "used_when_clear": 0.0
+      },
+      "no_tool_helps_learned": {
+        "right": 0.8566666666666667,
+        "used_tool": 0.016666666666666666,
+        "score": 0.855,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.03571428571428571,
+        "used_when_clear": 0.0
+      },
+      "new_words_senses": {
+        "right": 0.88,
+        "used_tool": 0.0,
+        "score": 0.88,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.0,
+        "used_when_clear": 0.0
+      },
+      "new_words_learned": {
+        "right": 0.99,
+        "used_tool": 0.64,
+        "score": 0.9260000000000003,
+        "used_fitting_tool": 0.64,
+        "used_when_unclear": 1.0,
+        "used_when_clear": 0.0
+      },
+      "new_tool_before_playing": {
+        "right": 0.8933333333333333,
+        "used_tool": 0.0,
+        "score": 0.8933333333333333,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.0,
+        "used_when_clear": 0.0
+      },
+      "new_tool_after_playing": {
+        "right": 0.9866666666666667,
+        "used_tool": 0.39666666666666667,
+        "score": 0.9470000000000001,
+        "used_fitting_tool": 0.39666666666666667,
+        "used_when_unclear": 0.9482758620689655,
+        "used_when_clear": 0.0
+      },
+      "broken_thermometer": {
+        "times_used": 8.0,
+        "used_in_last_half": 0.0,
+        "right_in_last_half": 0.9
+      }
+    },
+    {
+      "seed": 1003,
+      "all_senses": {
+        "right": 0.885,
+        "used_tool": 0.0,
+        "score": 0.885,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.0,
+        "used_when_clear": 0.0
+      },
+      "all_random": {
+        "right": 0.6216666666666667,
+        "used_tool": 0.8366666666666667,
+        "score": 0.5380000000000001,
+        "used_fitting_tool": 0.095,
+        "used_when_unclear": 0.8640350877192983,
+        "used_when_clear": 0.8413793103448276
+      },
+      "all_rule": {
+        "right": 0.9433333333333334,
+        "used_tool": 0.5733333333333334,
+        "score": 0.886,
+        "used_fitting_tool": 0.5733333333333334,
+        "used_when_unclear": 0.5657894736842105,
+        "used_when_clear": 0.5517241379310345
+      },
+      "all_untrained": {
+        "right": 0.5366666666666666,
+        "used_tool": 0.925,
+        "score": 0.44416666666666665,
+        "used_fitting_tool": 0.01,
+        "used_when_unclear": 0.8552631578947368,
+        "used_when_clear": 0.993103448275862
+      },
+      "all_learned": {
+        "right": 0.9383333333333334,
+        "used_tool": 0.25666666666666665,
+        "score": 0.9126666666666667,
+        "used_fitting_tool": 0.245,
+        "used_when_unclear": 0.5701754385964912,
+        "used_when_clear": 0.0
+      },
+      "tool_helps_senses": {
+        "right": 0.8933333333333333,
+        "used_tool": 0.0,
+        "score": 0.8933333333333333,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.0,
+        "used_when_clear": 0.0
+      },
+      "no_tool_helps_senses": {
+        "right": 0.885,
+        "used_tool": 0.0,
+        "score": 0.885,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.0,
+        "used_when_clear": 0.0
+      },
+      "tool_helps_learned": {
+        "right": 0.985,
+        "used_tool": 0.40166666666666667,
+        "score": 0.9448333333333335,
+        "used_fitting_tool": 0.40166666666666667,
+        "used_when_unclear": 0.9436619718309859,
+        "used_when_clear": 0.0
+      },
+      "no_tool_helps_learned": {
+        "right": 0.8766666666666667,
+        "used_tool": 0.055,
+        "score": 0.8711666666666668,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.14732142857142858,
+        "used_when_clear": 0.0
+      },
+      "new_words_senses": {
+        "right": 0.88,
+        "used_tool": 0.0,
+        "score": 0.88,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.0,
+        "used_when_clear": 0.0
+      },
+      "new_words_learned": {
+        "right": 0.99,
+        "used_tool": 0.42,
+        "score": 0.948,
+        "used_fitting_tool": 0.42,
+        "used_when_unclear": 1.0,
+        "used_when_clear": 0.0
+      },
+      "new_tool_before_playing": {
+        "right": 0.8966666666666666,
+        "used_tool": 0.04666666666666667,
+        "score": 0.8920000000000001,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.14432989690721648,
+        "used_when_clear": 0.0
+      },
+      "new_tool_after_playing": {
+        "right": 0.9833333333333333,
+        "used_tool": 0.2833333333333333,
+        "score": 0.955,
+        "used_fitting_tool": 0.2833333333333333,
+        "used_when_unclear": 0.8762886597938144,
+        "used_when_clear": 0.0
+      },
+      "broken_thermometer": {
+        "times_used": 24.0,
+        "used_in_last_half": 0.08333333333333333,
+        "right_in_last_half": 0.8
+      }
+    },
+    {
+      "seed": 1004,
+      "all_senses": {
+        "right": 0.89,
+        "used_tool": 0.0,
+        "score": 0.89,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.0,
+        "used_when_clear": 0.0
+      },
+      "all_random": {
+        "right": 0.6083333333333333,
+        "used_tool": 0.8366666666666667,
+        "score": 0.5246666666666667,
+        "used_fitting_tool": 0.09666666666666666,
+        "used_when_unclear": 0.875,
+        "used_when_clear": 0.8357142857142857
+      },
+      "all_rule": {
+        "right": 0.9433333333333334,
+        "used_tool": 0.5733333333333334,
+        "score": 0.886,
+        "used_fitting_tool": 0.5733333333333334,
+        "used_when_unclear": 0.49074074074074076,
+        "used_when_clear": 0.6071428571428571
+      },
+      "all_untrained": {
+        "right": 0.6916666666666667,
+        "used_tool": 0.6116666666666667,
+        "score": 0.6305000000000001,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.7453703703703703,
+        "used_when_clear": 0.4642857142857143
+      },
+      "all_learned": {
+        "right": 0.9333333333333333,
+        "used_tool": 0.22666666666666666,
+        "score": 0.9106666666666668,
+        "used_fitting_tool": 0.22666666666666666,
+        "used_when_unclear": 0.4398148148148148,
+        "used_when_clear": 0.0
+      },
+      "tool_helps_senses": {
+        "right": 0.885,
+        "used_tool": 0.0,
+        "score": 0.885,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.0,
+        "used_when_clear": 0.0
+      },
+      "no_tool_helps_senses": {
+        "right": 0.8683333333333333,
+        "used_tool": 0.0,
+        "score": 0.8683333333333333,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.0,
+        "used_when_clear": 0.0
+      },
+      "tool_helps_learned": {
+        "right": 0.9866666666666667,
+        "used_tool": 0.43333333333333335,
+        "score": 0.9433333333333334,
+        "used_fitting_tool": 0.43333333333333335,
+        "used_when_unclear": 0.9086538461538461,
+        "used_when_clear": 0.0
+      },
+      "no_tool_helps_learned": {
+        "right": 0.8683333333333333,
+        "used_tool": 0.0,
+        "score": 0.8683333333333333,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.0,
+        "used_when_clear": 0.0
+      },
+      "new_words_senses": {
+        "right": 0.8833333333333333,
+        "used_tool": 0.0,
+        "score": 0.8833333333333333,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.0,
+        "used_when_clear": 0.0
+      },
+      "new_words_learned": {
+        "right": 0.9866666666666667,
+        "used_tool": 0.5433333333333333,
+        "score": 0.9323333333333335,
+        "used_fitting_tool": 0.5433333333333333,
+        "used_when_unclear": 0.9611650485436893,
+        "used_when_clear": 0.0
+      },
+      "new_tool_before_playing": {
+        "right": 0.89,
+        "used_tool": 0.0,
+        "score": 0.89,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.0,
+        "used_when_clear": 0.0
+      },
+      "new_tool_after_playing": {
+        "right": 0.97,
+        "used_tool": 0.35,
+        "score": 0.935,
+        "used_fitting_tool": 0.35,
+        "used_when_unclear": 1.0,
+        "used_when_clear": 0.0
+      },
+      "broken_thermometer": {
+        "times_used": 6.0,
+        "used_in_last_half": 0.016666666666666666,
+        "right_in_last_half": 0.85
+      }
+    },
+    {
+      "seed": 1005,
+      "all_senses": {
+        "right": 0.8766666666666667,
+        "used_tool": 0.0,
+        "score": 0.8766666666666667,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.0,
+        "used_when_clear": 0.0
+      },
+      "all_random": {
+        "right": 0.6233333333333333,
+        "used_tool": 0.8516666666666667,
+        "score": 0.5381666666666667,
+        "used_fitting_tool": 0.09333333333333334,
+        "used_when_unclear": 0.8533333333333334,
+        "used_when_clear": 0.849624060150376
+      },
+      "all_rule": {
+        "right": 0.9416666666666667,
+        "used_tool": 0.5733333333333334,
+        "score": 0.8843333333333332,
+        "used_fitting_tool": 0.5733333333333334,
+        "used_when_unclear": 0.5733333333333334,
+        "used_when_clear": 0.48872180451127817
+      },
+      "all_untrained": {
+        "right": 0.5283333333333333,
+        "used_tool": 0.8966666666666666,
+        "score": 0.43866666666666665,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.9111111111111111,
+        "used_when_clear": 0.9624060150375939
+      },
+      "all_learned": {
+        "right": 0.9416666666666667,
+        "used_tool": 0.30333333333333334,
+        "score": 0.9113333333333332,
+        "used_fitting_tool": 0.25833333333333336,
+        "used_when_unclear": 0.6933333333333334,
+        "used_when_clear": 0.0
+      },
+      "tool_helps_senses": {
+        "right": 0.8816666666666667,
+        "used_tool": 0.0,
+        "score": 0.8816666666666667,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.0,
+        "used_when_clear": 0.0
+      },
+      "no_tool_helps_senses": {
+        "right": 0.8783333333333333,
+        "used_tool": 0.0,
+        "score": 0.8783333333333333,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.0,
+        "used_when_clear": 0.0
+      },
+      "tool_helps_learned": {
+        "right": 0.98,
+        "used_tool": 0.4033333333333333,
+        "score": 0.9396666666666665,
+        "used_fitting_tool": 0.4033333333333333,
+        "used_when_unclear": 0.9660194174757282,
+        "used_when_clear": 0.0
+      },
+      "no_tool_helps_learned": {
+        "right": 0.8733333333333333,
+        "used_tool": 0.08333333333333333,
+        "score": 0.865,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.21367521367521367,
+        "used_when_clear": 0.0
+      },
+      "new_words_senses": {
+        "right": 0.8966666666666666,
+        "used_tool": 0.0,
+        "score": 0.8966666666666666,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.0,
+        "used_when_clear": 0.0
+      },
+      "new_words_learned": {
+        "right": 0.9866666666666667,
+        "used_tool": 0.35333333333333333,
+        "score": 0.9513333333333333,
+        "used_fitting_tool": 0.35333333333333333,
+        "used_when_unclear": 1.0,
+        "used_when_clear": 0.0
+      },
+      "new_tool_before_playing": {
+        "right": 0.9,
+        "used_tool": 0.0,
+        "score": 0.9,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.0,
+        "used_when_clear": 0.0
+      },
+      "new_tool_after_playing": {
+        "right": 0.98,
+        "used_tool": 0.3433333333333333,
+        "score": 0.9456666666666668,
+        "used_fitting_tool": 0.3433333333333333,
+        "used_when_unclear": 0.9363636363636364,
+        "used_when_clear": 0.0
+      },
+      "broken_thermometer": {
+        "times_used": 15.0,
+        "used_in_last_half": 0.06666666666666667,
+        "right_in_last_half": 0.95
+      }
+    },
+    {
+      "seed": 1006,
+      "all_senses": {
+        "right": 0.8666666666666667,
+        "used_tool": 0.0,
+        "score": 0.8666666666666667,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.0,
+        "used_when_clear": 0.0
+      },
+      "all_random": {
+        "right": 0.625,
+        "used_tool": 0.85,
+        "score": 0.5400000000000001,
+        "used_fitting_tool": 0.10166666666666667,
+        "used_when_unclear": 0.848605577689243,
+        "used_when_clear": 0.8976377952755905
+      },
+      "all_rule": {
+        "right": 0.9383333333333334,
+        "used_tool": 0.5733333333333334,
+        "score": 0.881,
+        "used_fitting_tool": 0.5733333333333334,
+        "used_when_unclear": 0.5059760956175299,
+        "used_when_clear": 0.5748031496062992
+      },
+      "all_untrained": {
+        "right": 0.8266666666666667,
+        "used_tool": 0.9583333333333334,
+        "score": 0.7308333333333334,
+        "used_fitting_tool": 0.56,
+        "used_when_unclear": 0.9083665338645418,
+        "used_when_clear": 1.0
+      },
+      "all_learned": {
+        "right": 0.925,
+        "used_tool": 0.23666666666666666,
+        "score": 0.9013333333333334,
+        "used_fitting_tool": 0.235,
+        "used_when_unclear": 0.46215139442231074,
+        "used_when_clear": 0.0
+      },
+      "tool_helps_senses": {
+        "right": 0.885,
+        "used_tool": 0.0,
+        "score": 0.885,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.0,
+        "used_when_clear": 0.0
+      },
+      "no_tool_helps_senses": {
+        "right": 0.8716666666666667,
+        "used_tool": 0.0,
+        "score": 0.8716666666666667,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.0,
+        "used_when_clear": 0.0
+      },
+      "tool_helps_learned": {
+        "right": 0.9783333333333334,
+        "used_tool": 0.395,
+        "score": 0.9388333333333334,
+        "used_fitting_tool": 0.395,
+        "used_when_unclear": 0.9261083743842364,
+        "used_when_clear": 0.0
+      },
+      "no_tool_helps_learned": {
+        "right": 0.8716666666666667,
+        "used_tool": 0.0,
+        "score": 0.8716666666666667,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.0,
+        "used_when_clear": 0.0
+      },
+      "new_words_senses": {
+        "right": 0.8733333333333333,
+        "used_tool": 0.0,
+        "score": 0.8733333333333333,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.0,
+        "used_when_clear": 0.0
+      },
+      "new_words_learned": {
+        "right": 0.9766666666666667,
+        "used_tool": 0.29,
+        "score": 0.9476666666666667,
+        "used_fitting_tool": 0.29,
+        "used_when_unclear": 0.8130841121495327,
+        "used_when_clear": 0.0
+      },
+      "new_tool_before_playing": {
+        "right": 0.91,
+        "used_tool": 0.0,
+        "score": 0.91,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.0,
+        "used_when_clear": 0.0
+      },
+      "new_tool_after_playing": {
+        "right": 0.9966666666666667,
+        "used_tool": 0.3433333333333333,
+        "score": 0.9623333333333335,
+        "used_fitting_tool": 0.3433333333333333,
+        "used_when_unclear": 0.8879310344827587,
+        "used_when_clear": 0.0
+      },
+      "broken_thermometer": {
+        "times_used": 5.0,
+        "used_in_last_half": 0.0,
+        "right_in_last_half": 0.8666666666666667
+      }
+    },
+    {
+      "seed": 1007,
+      "all_senses": {
+        "right": 0.9016666666666666,
+        "used_tool": 0.0,
+        "score": 0.9016666666666666,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.0,
+        "used_when_clear": 0.0
+      },
+      "all_random": {
+        "right": 0.6016666666666667,
+        "used_tool": 0.8533333333333334,
+        "score": 0.5163333333333334,
+        "used_fitting_tool": 0.08666666666666667,
+        "used_when_unclear": 0.8445378151260504,
+        "used_when_clear": 0.8671875
+      },
+      "all_rule": {
+        "right": 0.9616666666666667,
+        "used_tool": 0.5733333333333334,
+        "score": 0.9043333333333333,
+        "used_fitting_tool": 0.5733333333333334,
+        "used_when_unclear": 0.5672268907563025,
+        "used_when_clear": 0.5078125
+      },
+      "all_untrained": {
+        "right": 0.67,
+        "used_tool": 0.7116666666666667,
+        "score": 0.5988333333333333,
+        "used_fitting_tool": 0.10166666666666667,
+        "used_when_unclear": 0.5798319327731093,
+        "used_when_clear": 0.8359375
+      },
+      "all_learned": {
+        "right": 0.9616666666666667,
+        "used_tool": 0.285,
+        "score": 0.9331666666666668,
+        "used_fitting_tool": 0.2833333333333333,
+        "used_when_unclear": 0.5546218487394958,
+        "used_when_clear": 0.0
+      },
+      "tool_helps_senses": {
+        "right": 0.9183333333333333,
+        "used_tool": 0.0,
+        "score": 0.9183333333333333,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.0,
+        "used_when_clear": 0.0
+      },
+      "no_tool_helps_senses": {
+        "right": 0.89,
+        "used_tool": 0.0,
+        "score": 0.89,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.0,
+        "used_when_clear": 0.0
+      },
+      "tool_helps_learned": {
+        "right": 0.9866666666666667,
+        "used_tool": 0.42,
+        "score": 0.9446666666666665,
+        "used_fitting_tool": 0.42,
+        "used_when_unclear": 0.955,
+        "used_when_clear": 0.0
+      },
+      "no_tool_helps_learned": {
+        "right": 0.89,
+        "used_tool": 0.015,
+        "score": 0.8885000000000001,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.03488372093023256,
+        "used_when_clear": 0.0
+      },
+      "new_words_senses": {
+        "right": 0.86,
+        "used_tool": 0.0,
+        "score": 0.86,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.0,
+        "used_when_clear": 0.0
+      },
+      "new_words_learned": {
+        "right": 0.9933333333333333,
+        "used_tool": 0.58,
+        "score": 0.9353333333333335,
+        "used_fitting_tool": 0.58,
+        "used_when_unclear": 1.0,
+        "used_when_clear": 0.0
+      },
+      "new_tool_before_playing": {
+        "right": 0.9233333333333333,
+        "used_tool": 0.02666666666666667,
+        "score": 0.9206666666666666,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.07272727272727272,
+        "used_when_clear": 0.0
+      },
+      "new_tool_after_playing": {
+        "right": 0.9833333333333333,
+        "used_tool": 0.39666666666666667,
+        "score": 0.9436666666666668,
+        "used_fitting_tool": 0.39666666666666667,
+        "used_when_unclear": 1.0,
+        "used_when_clear": 0.0
+      },
+      "broken_thermometer": {
+        "times_used": 11.0,
+        "used_in_last_half": 0.0,
+        "right_in_last_half": 0.9333333333333333
+      }
+    },
+    {
+      "seed": 1008,
+      "all_senses": {
+        "right": 0.8733333333333333,
+        "used_tool": 0.0,
+        "score": 0.8733333333333333,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.0,
+        "used_when_clear": 0.0
+      },
+      "all_random": {
+        "right": 0.6316666666666667,
+        "used_tool": 0.8366666666666667,
+        "score": 0.548,
+        "used_fitting_tool": 0.08166666666666667,
+        "used_when_unclear": 0.8217391304347826,
+        "used_when_clear": 0.823076923076923
+      },
+      "all_rule": {
+        "right": 0.9416666666666667,
+        "used_tool": 0.5733333333333334,
+        "score": 0.8843333333333332,
+        "used_fitting_tool": 0.5733333333333334,
+        "used_when_unclear": 0.5391304347826087,
+        "used_when_clear": 0.6538461538461539
+      },
+      "all_untrained": {
+        "right": 0.53,
+        "used_tool": 0.95,
+        "score": 0.435,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.9260869565217391,
+        "used_when_clear": 0.9923076923076923
+      },
+      "all_learned": {
+        "right": 0.9316666666666666,
+        "used_tool": 0.27666666666666667,
+        "score": 0.9039999999999999,
+        "used_fitting_tool": 0.26666666666666666,
+        "used_when_unclear": 0.5478260869565217,
+        "used_when_clear": 0.0
+      },
+      "tool_helps_senses": {
+        "right": 0.8883333333333333,
+        "used_tool": 0.0,
+        "score": 0.8883333333333333,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.0,
+        "used_when_clear": 0.0
+      },
+      "no_tool_helps_senses": {
+        "right": 0.8666666666666667,
+        "used_tool": 0.0,
+        "score": 0.8666666666666667,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.0,
+        "used_when_clear": 0.0
+      },
+      "tool_helps_learned": {
+        "right": 0.9816666666666667,
+        "used_tool": 0.47833333333333333,
+        "score": 0.9338333333333333,
+        "used_fitting_tool": 0.47833333333333333,
+        "used_when_unclear": 0.966183574879227,
+        "used_when_clear": 0.0
+      },
+      "no_tool_helps_learned": {
+        "right": 0.8583333333333333,
+        "used_tool": 0.03833333333333333,
+        "score": 0.8545,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.08914728682170543,
+        "used_when_clear": 0.0
+      },
+      "new_words_senses": {
+        "right": 0.87,
+        "used_tool": 0.0,
+        "score": 0.87,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.0,
+        "used_when_clear": 0.0
+      },
+      "new_words_learned": {
+        "right": 0.9933333333333333,
+        "used_tool": 0.53,
+        "score": 0.9403333333333334,
+        "used_fitting_tool": 0.53,
+        "used_when_unclear": 1.0,
+        "used_when_clear": 0.0
+      },
+      "new_tool_before_playing": {
+        "right": 0.85,
+        "used_tool": 0.08666666666666667,
+        "score": 0.8413333333333334,
+        "used_fitting_tool": 0.0,
+        "used_when_unclear": 0.2047244094488189,
+        "used_when_clear": 0.0
+      },
+      "new_tool_after_playing": {
+        "right": 0.9766666666666667,
+        "used_tool": 0.44666666666666666,
+        "score": 0.932,
+        "used_fitting_tool": 0.44666666666666666,
+        "used_when_unclear": 0.8976377952755905,
+        "used_when_clear": 0.0
+      },
+      "broken_thermometer": {
+        "times_used": 17.0,
+        "used_in_last_half": 0.08333333333333333,
+        "right_in_last_half": 0.7833333333333333
+      }
+    }
+  ]
+}

@@ -1,0 +1,1276 @@
+{
+  "seeds": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008
+  ],
+  "summary": {
+    "topic": {
+      "awake": {
+        "that day's, next morning": [
+          0.9748,
+          0.0055
+        ],
+        "all days', at the end": [
+          0.6312,
+          0.1078
+        ],
+        "never heard": [
+          0.3317,
+          0.0817
+        ],
+        "conversation turns": [
+          0.4265,
+          0.1153
+        ]
+      },
+      "again": {
+        "that day's, next morning": [
+          0.9773,
+          0.0069
+        ],
+        "all days', at the end": [
+          0.5964,
+          0.1153
+        ],
+        "never heard": [
+          0.3223,
+          0.0765
+        ],
+        "conversation turns": [
+          0.3746,
+          0.1209
+        ]
+      },
+      "sleep": {
+        "that day's, next morning": [
+          0.9672,
+          0.0093
+        ],
+        "all days', at the end": [
+          0.9515,
+          0.0124
+        ],
+        "never heard": [
+          0.7048,
+          0.0312
+        ],
+        "conversation turns": [
+          0.864,
+          0.0231
+        ]
+      },
+      "own answer": {
+        "that day's, next morning": [
+          0.9549,
+          0.0122
+        ],
+        "all days', at the end": [
+          0.8689,
+          0.0351
+        ],
+        "never heard": [
+          0.6492,
+          0.0539
+        ],
+        "conversation turns": [
+          0.767,
+          0.11
+        ]
+      },
+      "shuffled": {
+        "all days', at the end": [
+          0.9663,
+          0.005
+        ],
+        "never heard": [
+          0.7485,
+          0.0294
+        ],
+        "conversation turns": [
+          0.8932,
+          0.0188
+        ]
+      }
+    },
+    "mixed": {
+      "awake": {
+        "that day's, next morning": [
+          0.9714,
+          0.0064
+        ],
+        "all days', at the end": [
+          0.9314,
+          0.0118
+        ],
+        "never heard": [
+          0.7406,
+          0.0352
+        ],
+        "conversation turns": [
+          0.8481,
+          0.0685
+        ]
+      },
+      "again": {
+        "that day's, next morning": [
+          0.9731,
+          0.0068
+        ],
+        "all days', at the end": [
+          0.9322,
+          0.0096
+        ],
+        "never heard": [
+          0.7073,
+          0.0362
+        ],
+        "conversation turns": [
+          0.8102,
+          0.0643
+        ]
+      },
+      "sleep": {
+        "that day's, next morning": [
+          0.9655,
+          0.0077
+        ],
+        "all days', at the end": [
+          0.9521,
+          0.0101
+        ],
+        "never heard": [
+          0.7492,
+          0.0396
+        ],
+        "conversation turns": [
+          0.8852,
+          0.0221
+        ]
+      },
+      "shuffled": {
+        "all days', at the end": [
+          0.9538,
+          0.0073
+        ],
+        "never heard": [
+          0.7565,
+          0.0307
+        ],
+        "conversation turns": [
+          0.8841,
+          0.0342
+        ]
+      }
+    },
+    "later": {
+      "no days": {
+        "school lessons, before": [
+          0.9496,
+          0.0156
+        ],
+        "all days', at the end": [
+          0.8801,
+          0.0206
+        ],
+        "school lessons, at the end": [
+          0.9496,
+          0.0156
+        ],
+        "never heard": [
+          0.7502,
+          0.0198
+        ],
+        "conversation turns": [
+          0.8936,
+          0.018
+        ]
+      },
+      "awake": {
+        "school lessons, before": [
+          0.9496,
+          0.0156
+        ],
+        "that day's, next morning": [
+          0.9989,
+          0.003
+        ],
+        "all days', at the end": [
+          0.9432,
+          0.0346
+        ],
+        "school lessons, at the end": [
+          0.8887,
+          0.0179
+        ],
+        "never heard": [
+          0.6398,
+          0.0713
+        ],
+        "conversation turns": [
+          0.6708,
+          0.1165
+        ]
+      },
+      "again": {
+        "school lessons, before": [
+          0.9496,
+          0.0156
+        ],
+        "that day's, next morning": [
+          1.0,
+          0.0
+        ],
+        "all days', at the end": [
+          0.9426,
+          0.0386
+        ],
+        "school lessons, at the end": [
+          0.8688,
+          0.0261
+        ],
+        "never heard": [
+          0.605,
+          0.0861
+        ],
+        "conversation turns": [
+          0.639,
+          0.1107
+        ]
+      },
+      "sleep": {
+        "school lessons, before": [
+          0.9496,
+          0.0156
+        ],
+        "that day's, next morning": [
+          0.9932,
+          0.0085
+        ],
+        "all days', at the end": [
+          0.9909,
+          0.0082
+        ],
+        "school lessons, at the end": [
+          0.9475,
+          0.0165
+        ],
+        "never heard": [
+          0.7979,
+          0.0351
+        ],
+        "conversation turns": [
+          0.9087,
+          0.0351
+        ]
+      }
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 1001,
+      "how": "topic",
+      "condition": "awake",
+      "that day's, next morning": 0.9773,
+      "all days', at the end": 0.6121,
+      "never heard": 0.2233,
+      "conversation turns": 0.3636
+    },
+    {
+      "seed": 1002,
+      "how": "topic",
+      "condition": "awake",
+      "that day's, next morning": 0.9727,
+      "all days', at the end": 0.4409,
+      "never heard": 0.2183,
+      "conversation turns": 0.2727
+    },
+    {
+      "seed": 1003,
+      "how": "topic",
+      "condition": "awake",
+      "that day's, next morning": 0.9697,
+      "all days', at the end": 0.6121,
+      "never heard": 0.35,
+      "conversation turns": 0.3636
+    },
+    {
+      "seed": 1004,
+      "how": "topic",
+      "condition": "awake",
+      "that day's, next morning": 0.9727,
+      "all days', at the end": 0.6485,
+      "never heard": 0.33,
+      "conversation turns": 0.3424
+    },
+    {
+      "seed": 1005,
+      "how": "topic",
+      "condition": "awake",
+      "that day's, next morning": 0.9667,
+      "all days', at the end": 0.7697,
+      "never heard": 0.43,
+      "conversation turns": 0.4364
+    },
+    {
+      "seed": 1006,
+      "how": "topic",
+      "condition": "awake",
+      "that day's, next morning": 0.9803,
+      "all days', at the end": 0.7652,
+      "never heard": 0.4567,
+      "conversation turns": 0.6606
+    },
+    {
+      "seed": 1007,
+      "how": "topic",
+      "condition": "awake",
+      "that day's, next morning": 0.9742,
+      "all days', at the end": 0.5091,
+      "never heard": 0.2833,
+      "conversation turns": 0.4333
+    },
+    {
+      "seed": 1008,
+      "how": "topic",
+      "condition": "awake",
+      "that day's, next morning": 0.9848,
+      "all days', at the end": 0.6924,
+      "never heard": 0.3617,
+      "conversation turns": 0.5394
+    },
+    {
+      "seed": 1001,
+      "how": "topic",
+      "condition": "again",
+      "that day's, next morning": 0.9818,
+      "all days', at the end": 0.5818,
+      "never heard": 0.2917,
+      "conversation turns": 0.3394
+    },
+    {
+      "seed": 1002,
+      "how": "topic",
+      "condition": "again",
+      "that day's, next morning": 0.9758,
+      "all days', at the end": 0.4242,
+      "never heard": 0.205,
+      "conversation turns": 0.2667
+    },
+    {
+      "seed": 1003,
+      "how": "topic",
+      "condition": "again",
+      "that day's, next morning": 0.9788,
+      "all days', at the end": 0.5682,
+      "never heard": 0.3283,
+      "conversation turns": 0.2394
+    },
+    {
+      "seed": 1004,
+      "how": "topic",
+      "condition": "again",
+      "that day's, next morning": 0.9758,
+      "all days', at the end": 0.5576,
+      "never heard": 0.3017,
+      "conversation turns": 0.2758
+    },
+    {
+      "seed": 1005,
+      "how": "topic",
+      "condition": "again",
+      "that day's, next morning": 0.9606,
+      "all days', at the end": 0.7561,
+      "never heard": 0.4083,
+      "conversation turns": 0.3727
+    },
+    {
+      "seed": 1006,
+      "how": "topic",
+      "condition": "again",
+      "that day's, next morning": 0.9818,
+      "all days', at the end": 0.7167,
+      "never heard": 0.4667,
+      "conversation turns": 0.6242
+    },
+    {
+      "seed": 1007,
+      "how": "topic",
+      "condition": "again",
+      "that day's, next morning": 0.9788,
+      "all days', at the end": 0.453,
+      "never heard": 0.265,
+      "conversation turns": 0.3879
+    },
+    {
+      "seed": 1008,
+      "how": "topic",
+      "condition": "again",
+      "that day's, next morning": 0.9848,
+      "all days', at the end": 0.7136,
+      "never heard": 0.3117,
+      "conversation turns": 0.4909
+    },
+    {
+      "seed": 1001,
+      "how": "topic",
+      "condition": "sleep",
+      "that day's, next morning": 0.9636,
+      "all days', at the end": 0.9591,
+      "never heard": 0.6817,
+      "conversation turns": 0.8333
+    },
+    {
+      "seed": 1002,
+      "how": "topic",
+      "condition": "sleep",
+      "that day's, next morning": 0.9667,
+      "all days', at the end": 0.9652,
+      "never heard": 0.6933,
+      "conversation turns": 0.897
+    },
+    {
+      "seed": 1003,
+      "how": "topic",
+      "condition": "sleep",
+      "that day's, next morning": 0.9515,
+      "all days', at the end": 0.9242,
+      "never heard": 0.7633,
+      "conversation turns": 0.8697
+    },
+    {
+      "seed": 1004,
+      "how": "topic",
+      "condition": "sleep",
+      "that day's, next morning": 0.9652,
+      "all days', at the end": 0.953,
+      "never heard": 0.6533,
+      "conversation turns": 0.8545
+    },
+    {
+      "seed": 1005,
+      "how": "topic",
+      "condition": "sleep",
+      "that day's, next morning": 0.9591,
+      "all days', at the end": 0.9455,
+      "never heard": 0.7017,
+      "conversation turns": 0.8879
+    },
+    {
+      "seed": 1006,
+      "how": "topic",
+      "condition": "sleep",
+      "that day's, next morning": 0.9742,
+      "all days', at the end": 0.9636,
+      "never heard": 0.705,
+      "conversation turns": 0.8273
+    },
+    {
+      "seed": 1007,
+      "how": "topic",
+      "condition": "sleep",
+      "that day's, next morning": 0.9742,
+      "all days', at the end": 0.9455,
+      "never heard": 0.7367,
+      "conversation turns": 0.8788
+    },
+    {
+      "seed": 1008,
+      "how": "topic",
+      "condition": "sleep",
+      "that day's, next morning": 0.9833,
+      "all days', at the end": 0.9561,
+      "never heard": 0.7033,
+      "conversation turns": 0.8636
+    },
+    {
+      "seed": 1001,
+      "how": "topic",
+      "condition": "own answer",
+      "that day's, next morning": 0.9515,
+      "all days', at the end": 0.8697,
+      "never heard": 0.6033,
+      "conversation turns": 0.8152
+    },
+    {
+      "seed": 1002,
+      "how": "topic",
+      "condition": "own answer",
+      "that day's, next morning": 0.9303,
+      "all days', at the end": 0.9091,
+      "never heard": 0.71,
+      "conversation turns": 0.8727
+    },
+    {
+      "seed": 1003,
+      "how": "topic",
+      "condition": "own answer",
+      "that day's, next morning": 0.9591,
+      "all days', at the end": 0.8727,
+      "never heard": 0.6983,
+      "conversation turns": 0.8303
+    },
+    {
+      "seed": 1004,
+      "how": "topic",
+      "condition": "own answer",
+      "that day's, next morning": 0.9561,
+      "all days', at the end": 0.8121,
+      "never heard": 0.62,
+      "conversation turns": 0.6667
+    },
+    {
+      "seed": 1005,
+      "how": "topic",
+      "condition": "own answer",
+      "that day's, next morning": 0.9545,
+      "all days', at the end": 0.8879,
+      "never heard": 0.6583,
+      "conversation turns": 0.8667
+    },
+    {
+      "seed": 1006,
+      "how": "topic",
+      "condition": "own answer",
+      "that day's, next morning": 0.9727,
+      "all days', at the end": 0.8591,
+      "never heard": 0.6133,
+      "conversation turns": 0.7788
+    },
+    {
+      "seed": 1007,
+      "how": "topic",
+      "condition": "own answer",
+      "that day's, next morning": 0.9682,
+      "all days', at the end": 0.9182,
+      "never heard": 0.725,
+      "conversation turns": 0.7818
+    },
+    {
+      "seed": 1008,
+      "how": "topic",
+      "condition": "own answer",
+      "that day's, next morning": 0.947,
+      "all days', at the end": 0.8227,
+      "never heard": 0.565,
+      "conversation turns": 0.5242
+    },
+    {
+      "seed": 1001,
+      "how": "topic",
+      "condition": "shuffled",
+      "that day's, next morning": null,
+      "all days', at the end": 0.9667,
+      "never heard": 0.7583,
+      "conversation turns": 0.9
+    },
+    {
+      "seed": 1002,
+      "how": "topic",
+      "condition": "shuffled",
+      "that day's, next morning": null,
+      "all days', at the end": 0.9621,
+      "never heard": 0.7517,
+      "conversation turns": 0.9182
+    },
+    {
+      "seed": 1003,
+      "how": "topic",
+      "condition": "shuffled",
+      "that day's, next morning": null,
+      "all days', at the end": 0.9576,
+      "never heard": 0.74,
+      "conversation turns": 0.8697
+    },
+    {
+      "seed": 1004,
+      "how": "topic",
+      "condition": "shuffled",
+      "that day's, next morning": null,
+      "all days', at the end": 0.9697,
+      "never heard": 0.7683,
+      "conversation turns": 0.9091
+    },
+    {
+      "seed": 1005,
+      "how": "topic",
+      "condition": "shuffled",
+      "that day's, next morning": null,
+      "all days', at the end": 0.9636,
+      "never heard": 0.7967,
+      "conversation turns": 0.9152
+    },
+    {
+      "seed": 1006,
+      "how": "topic",
+      "condition": "shuffled",
+      "that day's, next morning": null,
+      "all days', at the end": 0.9712,
+      "never heard": 0.7033,
+      "conversation turns": 0.8758
+    },
+    {
+      "seed": 1007,
+      "how": "topic",
+      "condition": "shuffled",
+      "that day's, next morning": null,
+      "all days', at the end": 0.9652,
+      "never heard": 0.7633,
+      "conversation turns": 0.8697
+    },
+    {
+      "seed": 1008,
+      "how": "topic",
+      "condition": "shuffled",
+      "that day's, next morning": null,
+      "all days', at the end": 0.9742,
+      "never heard": 0.7067,
+      "conversation turns": 0.8879
+    },
+    {
+      "seed": 1001,
+      "how": "mixed",
+      "condition": "awake",
+      "that day's, next morning": 0.9652,
+      "all days', at the end": 0.9258,
+      "never heard": 0.7317,
+      "conversation turns": 0.6848
+    },
+    {
+      "seed": 1002,
+      "how": "mixed",
+      "condition": "awake",
+      "that day's, next morning": 0.9667,
+      "all days', at the end": 0.9333,
+      "never heard": 0.7067,
+      "conversation turns": 0.9152
+    },
+    {
+      "seed": 1003,
+      "how": "mixed",
+      "condition": "awake",
+      "that day's, next morning": 0.9758,
+      "all days', at the end": 0.9424,
+      "never heard": 0.78,
+      "conversation turns": 0.9182
+    },
+    {
+      "seed": 1004,
+      "how": "mixed",
+      "condition": "awake",
+      "that day's, next morning": 0.9697,
+      "all days', at the end": 0.9167,
+      "never heard": 0.775,
+      "conversation turns": 0.8545
+    },
+    {
+      "seed": 1005,
+      "how": "mixed",
+      "condition": "awake",
+      "that day's, next morning": 0.9727,
+      "all days', at the end": 0.9318,
+      "never heard": 0.7283,
+      "conversation turns": 0.8606
+    },
+    {
+      "seed": 1006,
+      "how": "mixed",
+      "condition": "awake",
+      "that day's, next morning": 0.9727,
+      "all days', at the end": 0.947,
+      "never heard": 0.6817,
+      "conversation turns": 0.8212
+    },
+    {
+      "seed": 1007,
+      "how": "mixed",
+      "condition": "awake",
+      "that day's, next morning": 0.9636,
+      "all days', at the end": 0.9121,
+      "never heard": 0.7883,
+      "conversation turns": 0.8636
+    },
+    {
+      "seed": 1008,
+      "how": "mixed",
+      "condition": "awake",
+      "that day's, next morning": 0.9848,
+      "all days', at the end": 0.9424,
+      "never heard": 0.7333,
+      "conversation turns": 0.8667
+    },
+    {
+      "seed": 1001,
+      "how": "mixed",
+      "condition": "again",
+      "that day's, next morning": 0.9682,
+      "all days', at the end": 0.9258,
+      "never heard": 0.7417,
+      "conversation turns": 0.6727
+    },
+    {
+      "seed": 1002,
+      "how": "mixed",
+      "condition": "again",
+      "that day's, next morning": 0.9636,
+      "all days', at the end": 0.9318,
+      "never heard": 0.6667,
+      "conversation turns": 0.8758
+    },
+    {
+      "seed": 1003,
+      "how": "mixed",
+      "condition": "again",
+      "that day's, next morning": 0.9773,
+      "all days', at the end": 0.9424,
+      "never heard": 0.735,
+      "conversation turns": 0.8303
+    },
+    {
+      "seed": 1004,
+      "how": "mixed",
+      "condition": "again",
+      "that day's, next morning": 0.9712,
+      "all days', at the end": 0.9364,
+      "never heard": 0.6617,
+      "conversation turns": 0.7606
+    },
+    {
+      "seed": 1005,
+      "how": "mixed",
+      "condition": "again",
+      "that day's, next morning": 0.9712,
+      "all days', at the end": 0.9348,
+      "never heard": 0.7033,
+      "conversation turns": 0.8697
+    },
+    {
+      "seed": 1006,
+      "how": "mixed",
+      "condition": "again",
+      "that day's, next morning": 0.9758,
+      "all days', at the end": 0.9333,
+      "never heard": 0.6617,
+      "conversation turns": 0.7848
+    },
+    {
+      "seed": 1007,
+      "how": "mixed",
+      "condition": "again",
+      "that day's, next morning": 0.9697,
+      "all days', at the end": 0.9106,
+      "never heard": 0.7417,
+      "conversation turns": 0.8606
+    },
+    {
+      "seed": 1008,
+      "how": "mixed",
+      "condition": "again",
+      "that day's, next morning": 0.9879,
+      "all days', at the end": 0.9424,
+      "never heard": 0.7467,
+      "conversation turns": 0.8273
+    },
+    {
+      "seed": 1001,
+      "how": "mixed",
+      "condition": "sleep",
+      "that day's, next morning": 0.9606,
+      "all days', at the end": 0.9424,
+      "never heard": 0.795,
+      "conversation turns": 0.9
+    },
+    {
+      "seed": 1002,
+      "how": "mixed",
+      "condition": "sleep",
+      "that day's, next morning": 0.9636,
+      "all days', at the end": 0.9561,
+      "never heard": 0.7017,
+      "conversation turns": 0.8939
+    },
+    {
+      "seed": 1003,
+      "how": "mixed",
+      "condition": "sleep",
+      "that day's, next morning": 0.9697,
+      "all days', at the end": 0.95,
+      "never heard": 0.7483,
+      "conversation turns": 0.8879
+    },
+    {
+      "seed": 1004,
+      "how": "mixed",
+      "condition": "sleep",
+      "that day's, next morning": 0.9636,
+      "all days', at the end": 0.9424,
+      "never heard": 0.7333,
+      "conversation turns": 0.9212
+    },
+    {
+      "seed": 1005,
+      "how": "mixed",
+      "condition": "sleep",
+      "that day's, next morning": 0.9591,
+      "all days', at the end": 0.9606,
+      "never heard": 0.81,
+      "conversation turns": 0.897
+    },
+    {
+      "seed": 1006,
+      "how": "mixed",
+      "condition": "sleep",
+      "that day's, next morning": 0.9667,
+      "all days', at the end": 0.9576,
+      "never heard": 0.6917,
+      "conversation turns": 0.8455
+    },
+    {
+      "seed": 1007,
+      "how": "mixed",
+      "condition": "sleep",
+      "that day's, next morning": 0.9576,
+      "all days', at the end": 0.9379,
+      "never heard": 0.7767,
+      "conversation turns": 0.8697
+    },
+    {
+      "seed": 1008,
+      "how": "mixed",
+      "condition": "sleep",
+      "that day's, next morning": 0.9833,
+      "all days', at the end": 0.9697,
+      "never heard": 0.7367,
+      "conversation turns": 0.8667
+    },
+    {
+      "seed": 1001,
+      "how": "mixed",
+      "condition": "shuffled",
+      "that day's, next morning": null,
+      "all days', at the end": 0.9439,
+      "never heard": 0.7867,
+      "conversation turns": 0.8212
+    },
+    {
+      "seed": 1002,
+      "how": "mixed",
+      "condition": "shuffled",
+      "that day's, next morning": null,
+      "all days', at the end": 0.9485,
+      "never heard": 0.6983,
+      "conversation turns": 0.903
+    },
+    {
+      "seed": 1003,
+      "how": "mixed",
+      "condition": "shuffled",
+      "that day's, next morning": null,
+      "all days', at the end": 0.9545,
+      "never heard": 0.7883,
+      "conversation turns": 0.9424
+    },
+    {
+      "seed": 1004,
+      "how": "mixed",
+      "condition": "shuffled",
+      "that day's, next morning": null,
+      "all days', at the end": 0.9621,
+      "never heard": 0.77,
+      "conversation turns": 0.8636
+    },
+    {
+      "seed": 1005,
+      "how": "mixed",
+      "condition": "shuffled",
+      "that day's, next morning": null,
+      "all days', at the end": 0.9591,
+      "never heard": 0.7517,
+      "conversation turns": 0.9091
+    },
+    {
+      "seed": 1006,
+      "how": "mixed",
+      "condition": "shuffled",
+      "that day's, next morning": null,
+      "all days', at the end": 0.9515,
+      "never heard": 0.725,
+      "conversation turns": 0.8909
+    },
+    {
+      "seed": 1007,
+      "how": "mixed",
+      "condition": "shuffled",
+      "that day's, next morning": null,
+      "all days', at the end": 0.9455,
+      "never heard": 0.7867,
+      "conversation turns": 0.8818
+    },
+    {
+      "seed": 1008,
+      "how": "mixed",
+      "condition": "shuffled",
+      "that day's, next morning": null,
+      "all days', at the end": 0.9652,
+      "never heard": 0.745,
+      "conversation turns": 0.8606
+    },
+    {
+      "seed": 1001,
+      "how": "later",
+      "condition": "awake",
+      "school lessons, before": 0.92,
+      "that day's, next morning": 1.0,
+      "all days', at the end": 0.9864,
+      "school lessons, at the end": 0.8733,
+      "never heard": 0.705,
+      "conversation turns": 0.7848
+    },
+    {
+      "seed": 1002,
+      "how": "later",
+      "condition": "awake",
+      "school lessons, before": 0.9433,
+      "that day's, next morning": 1.0,
+      "all days', at the end": 0.9409,
+      "school lessons, at the end": 0.8933,
+      "never heard": 0.6683,
+      "conversation turns": 0.6606
+    },
+    {
+      "seed": 1003,
+      "how": "later",
+      "condition": "awake",
+      "school lessons, before": 0.9567,
+      "that day's, next morning": 0.9909,
+      "all days', at the end": 0.9409,
+      "school lessons, at the end": 0.91,
+      "never heard": 0.7317,
+      "conversation turns": 0.7242
+    },
+    {
+      "seed": 1004,
+      "how": "later",
+      "condition": "awake",
+      "school lessons, before": 0.9767,
+      "that day's, next morning": 1.0,
+      "all days', at the end": 0.9136,
+      "school lessons, at the end": 0.8767,
+      "never heard": 0.575,
+      "conversation turns": 0.5576
+    },
+    {
+      "seed": 1005,
+      "how": "later",
+      "condition": "awake",
+      "school lessons, before": 0.9467,
+      "that day's, next morning": 1.0,
+      "all days', at the end": 0.9045,
+      "school lessons, at the end": 0.8567,
+      "never heard": 0.5417,
+      "conversation turns": 0.5273
+    },
+    {
+      "seed": 1006,
+      "how": "later",
+      "condition": "awake",
+      "school lessons, before": 0.9467,
+      "that day's, next morning": 1.0,
+      "all days', at the end": 0.9591,
+      "school lessons, at the end": 0.8967,
+      "never heard": 0.6567,
+      "conversation turns": 0.7818
+    },
+    {
+      "seed": 1007,
+      "how": "later",
+      "condition": "awake",
+      "school lessons, before": 0.9633,
+      "that day's, next morning": 1.0,
+      "all days', at the end": 0.9,
+      "school lessons, at the end": 0.9133,
+      "never heard": 0.5417,
+      "conversation turns": 0.5121
+    },
+    {
+      "seed": 1008,
+      "how": "later",
+      "condition": "awake",
+      "school lessons, before": 0.9433,
+      "that day's, next morning": 1.0,
+      "all days', at the end": 1.0,
+      "school lessons, at the end": 0.89,
+      "never heard": 0.6983,
+      "conversation turns": 0.8182
+    },
+    {
+      "seed": 1001,
+      "how": "later",
+      "condition": "again",
+      "school lessons, before": 0.92,
+      "that day's, next morning": 1.0,
+      "all days', at the end": 0.9864,
+      "school lessons, at the end": 0.8667,
+      "never heard": 0.7217,
+      "conversation turns": 0.7364
+    },
+    {
+      "seed": 1002,
+      "how": "later",
+      "condition": "again",
+      "school lessons, before": 0.9433,
+      "that day's, next morning": 1.0,
+      "all days', at the end": 0.9,
+      "school lessons, at the end": 0.8367,
+      "never heard": 0.5683,
+      "conversation turns": 0.5939
+    },
+    {
+      "seed": 1003,
+      "how": "later",
+      "condition": "again",
+      "school lessons, before": 0.9567,
+      "that day's, next morning": 1.0,
+      "all days', at the end": 0.9364,
+      "school lessons, at the end": 0.9133,
+      "never heard": 0.7033,
+      "conversation turns": 0.7758
+    },
+    {
+      "seed": 1004,
+      "how": "later",
+      "condition": "again",
+      "school lessons, before": 0.9767,
+      "that day's, next morning": 1.0,
+      "all days', at the end": 0.9318,
+      "school lessons, at the end": 0.8767,
+      "never heard": 0.5467,
+      "conversation turns": 0.503
+    },
+    {
+      "seed": 1005,
+      "how": "later",
+      "condition": "again",
+      "school lessons, before": 0.9467,
+      "that day's, next morning": 1.0,
+      "all days', at the end": 0.8727,
+      "school lessons, at the end": 0.8233,
+      "never heard": 0.5117,
+      "conversation turns": 0.5212
+    },
+    {
+      "seed": 1006,
+      "how": "later",
+      "condition": "again",
+      "school lessons, before": 0.9467,
+      "that day's, next morning": 1.0,
+      "all days', at the end": 0.9682,
+      "school lessons, at the end": 0.8733,
+      "never heard": 0.5517,
+      "conversation turns": 0.6667
+    },
+    {
+      "seed": 1007,
+      "how": "later",
+      "condition": "again",
+      "school lessons, before": 0.9633,
+      "that day's, next morning": 1.0,
+      "all days', at the end": 0.9545,
+      "school lessons, at the end": 0.8833,
+      "never heard": 0.52,
+      "conversation turns": 0.5273
+    },
+    {
+      "seed": 1008,
+      "how": "later",
+      "condition": "again",
+      "school lessons, before": 0.9433,
+      "that day's, next morning": 1.0,
+      "all days', at the end": 0.9909,
+      "school lessons, at the end": 0.8767,
+      "never heard": 0.7167,
+      "conversation turns": 0.7879
+    },
+    {
+      "seed": 1001,
+      "how": "later",
+      "condition": "sleep",
+      "school lessons, before": 0.92,
+      "that day's, next morning": 1.0,
+      "all days', at the end": 1.0,
+      "school lessons, at the end": 0.9133,
+      "never heard": 0.8617,
+      "conversation turns": 0.9242
+    },
+    {
+      "seed": 1002,
+      "how": "later",
+      "condition": "sleep",
+      "school lessons, before": 0.9433,
+      "that day's, next morning": 1.0,
+      "all days', at the end": 0.9909,
+      "school lessons, at the end": 0.9533,
+      "never heard": 0.7883,
+      "conversation turns": 0.9485
+    },
+    {
+      "seed": 1003,
+      "how": "later",
+      "condition": "sleep",
+      "school lessons, before": 0.9567,
+      "that day's, next morning": 0.9818,
+      "all days', at the end": 0.9864,
+      "school lessons, at the end": 0.96,
+      "never heard": 0.7833,
+      "conversation turns": 0.9152
+    },
+    {
+      "seed": 1004,
+      "how": "later",
+      "condition": "sleep",
+      "school lessons, before": 0.9767,
+      "that day's, next morning": 0.9955,
+      "all days', at the end": 0.9909,
+      "school lessons, at the end": 0.96,
+      "never heard": 0.7633,
+      "conversation turns": 0.9394
+    },
+    {
+      "seed": 1005,
+      "how": "later",
+      "condition": "sleep",
+      "school lessons, before": 0.9467,
+      "that day's, next morning": 1.0,
+      "all days', at the end": 0.9909,
+      "school lessons, at the end": 0.9533,
+      "never heard": 0.7767,
+      "conversation turns": 0.8303
+    },
+    {
+      "seed": 1006,
+      "how": "later",
+      "condition": "sleep",
+      "school lessons, before": 0.9467,
+      "that day's, next morning": 0.9773,
+      "all days', at the end": 0.9727,
+      "school lessons, at the end": 0.9533,
+      "never heard": 0.7533,
+      "conversation turns": 0.897
+    },
+    {
+      "seed": 1007,
+      "how": "later",
+      "condition": "sleep",
+      "school lessons, before": 0.9633,
+      "that day's, next morning": 0.9909,
+      "all days', at the end": 0.9955,
+      "school lessons, at the end": 0.96,
+      "never heard": 0.8283,
+      "conversation turns": 0.9273
+    },
+    {
+      "seed": 1008,
+      "how": "later",
+      "condition": "sleep",
+      "school lessons, before": 0.9433,
+      "that day's, next morning": 1.0,
+      "all days', at the end": 1.0,
+      "school lessons, at the end": 0.9267,
+      "never heard": 0.8283,
+      "conversation turns": 0.8879
+    },
+    {
+      "seed": 1001,
+      "how": "later",
+      "condition": "no days",
+      "school lessons, before": 0.92,
+      "that day's, next morning": null,
+      "all days', at the end": 0.8591,
+      "school lessons, at the end": 0.92,
+      "never heard": 0.7583,
+      "conversation turns": 0.8667
+    },
+    {
+      "seed": 1002,
+      "how": "later",
+      "condition": "no days",
+      "school lessons, before": 0.9433,
+      "that day's, next morning": null,
+      "all days', at the end": 0.8682,
+      "school lessons, at the end": 0.9433,
+      "never heard": 0.7317,
+      "conversation turns": 0.9212
+    },
+    {
+      "seed": 1003,
+      "how": "later",
+      "condition": "no days",
+      "school lessons, before": 0.9567,
+      "that day's, next morning": null,
+      "all days', at the end": 0.8727,
+      "school lessons, at the end": 0.9567,
+      "never heard": 0.7383,
+      "conversation turns": 0.8758
+    },
+    {
+      "seed": 1004,
+      "how": "later",
+      "condition": "no days",
+      "school lessons, before": 0.9767,
+      "that day's, next morning": null,
+      "all days', at the end": 0.9273,
+      "school lessons, at the end": 0.9767,
+      "never heard": 0.7317,
+      "conversation turns": 0.8879
+    },
+    {
+      "seed": 1005,
+      "how": "later",
+      "condition": "no days",
+      "school lessons, before": 0.9467,
+      "that day's, next morning": null,
+      "all days', at the end": 0.8955,
+      "school lessons, at the end": 0.9467,
+      "never heard": 0.74,
+      "conversation turns": 0.8788
+    },
+    {
+      "seed": 1006,
+      "how": "later",
+      "condition": "no days",
+      "school lessons, before": 0.9467,
+      "that day's, next morning": null,
+      "all days', at the end": 0.8773,
+      "school lessons, at the end": 0.9467,
+      "never heard": 0.7383,
+      "conversation turns": 0.9
+    },
+    {
+      "seed": 1007,
+      "how": "later",
+      "condition": "no days",
+      "school lessons, before": 0.9633,
+      "that day's, next morning": null,
+      "all days', at the end": 0.8773,
+      "school lessons, at the end": 0.9633,
+      "never heard": 0.785,
+      "conversation turns": 0.9091
+    },
+    {
+      "seed": 1008,
+      "how": "later",
+      "condition": "no days",
+      "school lessons, before": 0.9433,
+      "that day's, next morning": null,
+      "all days', at the end": 0.8636,
+      "school lessons, at the end": 0.9433,
+      "never heard": 0.7783,
+      "conversation turns": 0.9091
+    }
+  ]
+}

@@ -9,7 +9,7 @@ strictly asynchronous, one-neuron-at-a-time continuous-time event-driven engine:
     - touch_in (48) : Somatosensory Mechanoreceptors & Thermoreceptors (8D x 6)
     - taste_in (60) : Gustatory Chemoreceptors + Olfactory Bulb + Valence (10D x 6)
     - sound_in (36) : Cochlear Acoustic Receptors (6D x 6)
-    - noun_in  (36) : Spoken Object Noun Input (24 core nouns + 12 neurogenesis slots)
+    - noun_in  (36) : Spoken Object Noun Input (24 core nouns + 12 neurogenesis slots, more when needed)
     - attr_in  (28) : Spoken Sensory Attribute Input (28 grounded adjectives)
 
   Cortical Processing Regions (628 neurons: 568 Excitatory Pyramidal + 60 GABAergic Interneurons):
@@ -62,6 +62,13 @@ from neurogenesis.world.sensory_world import (
 )
 
 
+# For each sense, its receptors and the interneurons of the direct path from them to the words
+_DIRECT_PATHS: Dict[str, Tuple[str, str]] = {
+    "vision": ("vis_in", "EYE_inh"),
+    "touch": ("touch_in", "SKIN_inh"),
+    "taste": ("taste_in", "TONGUE_inh"),
+    "sound": ("sound_in", "EAR_inh"),
+}
 _MEMORY_SENSES: Tuple[str, ...] = ("image", "touch", "taste", "sound")
 
 
@@ -224,6 +231,7 @@ class NeuroGenesisBrain:
     N_MAC = 160
 
     NOVEL_NOUN_OFFSET = 24
+    SPARE_WORDS = 12     # word neurons kept free for new words, and grown at a time when they run out
     BALANCE_ON_TEACH = True
 
     # How far sight's own input map may drift, relative to the stage rates. Shared by all
@@ -236,34 +244,51 @@ class NeuroGenesisBrain:
     NAMING_HUB_SHARE = 0.3   # strength of the hub's vote relative to a sense that is really active
 
     REPLAYED_PER_WORD = 3    # memories of each object that sleep goes through
-    # The direct path from the eye to the word neurons (only with `eye_to_words`)
+    # The direct paths from the eye and the other senses to the word neurons (only with
+    # `eye_to_words` and `senses_to_words`)
     EYE_TO_WORD_RATE = 0.02   # least that a look moves a word's picture; the first looks move it more
     EYE_TO_WORD_NORM = 0.5    # total strength (root of summed squares) of a word's picture
-    EYE_TO_WORD_DRIVE = 0.8
+    EYE_TO_WORD_DRIVE = 0.6
+    # Evidence a word gets from a sense never met with it, against what words usually get. A little
+    # more than usual, so that half-known things are not mistaken for well-known look-alikes.
+    UNMET_SHARE = 1.2
     NAMED_TO_SENSES = 2.0     # gain from a word that sight has found onto the senses it is imagined with
     URGE = 1.6                # total push given to every word neuron at the end of a look
     URGE_MS = (74.0, 90.0)
     URGE_STEPS = 80
     EYE_INHIBITION = 0.8      # share of what all words' pictures have in common that is cancelled
+    # Telling look-alikes apart by what does not vary between looks of the same thing (`_tune_eye`)
+    LOOKS_TO_TUNE = 200       # looks to have seen before relying on how looks vary
+    LEAST_SPREAD = 0.0005     # variation expected of every receptor even if none was seen
+    TUNED_NORM = 0.7          # strength (root mean square over words) of the tuned synapses
 
     # Choosing where to look, in units of familiarity (0-1)
     MOVEMENT_TRUST = 0.1      # how much the best-moving candidate gains
-    OBJECT_TRUST = 0.01       # what one unit of log-odds of being an object is worth
-    OBJECT_TRUST_LEARNING = 0.006  # the same while learning, when familiarity is left out
+    OBJECT_TRUST = 0.005      # what one unit of log-odds of being an object is worth
+    WORTH_A_LOOK = 30         # candidates that are compared with known objects; the best was among the first 20 in 1,200 films
+    LIKENESS_TRUST = 0.0006   # what one unit of log-likelihood of being a known object is worth
 
     def __init__(self, seed: int = 42, size: int = 1, nouns: Sequence[str] = CORE_CONCEPTS,
-                 *, eye_to_words: bool = True, seeks_objects: bool = True):
+                 *, eye_to_words: bool = True, seeks_objects: bool = True,
+                 senses_to_words: bool = True):
         """
         `size` multiplies every sensory cortex and the hub. Each memory is then carried by
         `size` times more neurons with proportionally weaker synapses, so the total drive
         onto any neuron stays the same. (Adding neurons without that keeps memories as
         coarse as before and makes naming from sight worse.)
 
-        `nouns` are the words the brain grows up with; 12 more slots stay free for later ones.
+        `nouns` are the words the brain grows up with. There is room for 12 more, and when that
+        is used up the brain grows new word neurons, 12 at a time. Those connect only to the
+        receptors (see `senses_to_words`), not to the cortex and the hub, which are full by then:
+        more objects there would only wear out the memories of earlier ones.
 
         `eye_to_words` adds a direct path from the eye to the word neurons. The visual cortex
         answers with about five neurons per picture, too few to tell apart objects that look
         different every time; this path keeps all that the eye reports.
+
+        `senses_to_words` adds the same path for touch, taste and sound. Each word then holds
+        the average of what it felt, tasted and sounded like, which learning other words does
+        not touch, so many more objects can be told apart.
 
         `seeks_objects` makes the brain look for the object in pictures larger than its centre
         of gaze, and in films (see `look`). Otherwise it takes in the whole picture at once.
@@ -272,9 +297,14 @@ class NeuroGenesisBrain:
             raise ValueError("size must be at least 1")
         self.size = int(size)
         self.eye_to_words = bool(eye_to_words)
+        self.senses_to_words = bool(senses_to_words)
         self.seeks_objects = bool(seeks_objects)
+        self._direct = {
+            sense: path for sense, path in _DIRECT_PATHS.items()
+            if (self.eye_to_words if sense == "vision" else self.senses_to_words)
+        }
         self.NOVEL_NOUN_OFFSET = len(nouns)
-        self.N_NOUN_SLOTS = len(nouns) + 12
+        self.N_NOUN_SLOTS = len(nouns) + self.SPARE_WORDS
         for name in ("N_V_IT", "N_S1", "N_GC", "N_A1", "N_MAC"):
             setattr(self, name, getattr(type(self), name) * self.size)
         self.seed = seed
@@ -315,8 +345,14 @@ class NeuroGenesisBrain:
         self.gen_sound = np.full((self.N_A1, len(SOUND_DIMS)), 0.3, dtype=np.float32)
         self.gen_sound_count = np.zeros(self.N_A1, dtype=np.float32)
 
-        # How many looks each word's picture (vis_in->LANG_NOUN) is the average of
-        self.times_pictured = np.zeros(self.N_NOUN_SLOTS, dtype=np.int32)
+        # How many looks, touches ... each word's picture, feel ... (vis_in->LANG_NOUN ...) is the average of
+        self.times_averaged = {sense: np.zeros(self.N_NOUN_SLOTS, dtype=np.int32) for sense in _DIRECT_PATHS}
+
+        # Each word's average picture [receptor, word], and how looks vary around the average of
+        # their own word: the covariance between receptors, over all words together
+        self.looks_like = np.zeros((self.N_VIS_IN, self.N_NOUN_SLOTS), dtype=np.float32)
+        self.look_spread = np.zeros((self.N_VIS_IN, self.N_VIS_IN))
+        self.looks_compared = 0
 
         # How often each range of each cue (see `gaze.CUES`) was seen on things that stood still
         # and on the thing that moved, in films
@@ -331,7 +367,13 @@ class NeuroGenesisBrain:
         )
 
         # Build connectome
-        self.net = self._build_connectome(seed)
+        self.growths: List[int] = []   # how many noun slots were added each time room ran out
+        self._adopt(self._build_connectome(seed))
+        self._solo_lang_bursts = np.array((1.5, 4.9, 8.3, 24.0, 27.4, 30.8), dtype=np.float64)
+        self._multi_lang_bursts = np.array((10.0, 14.0, 38.0, 42.0), dtype=np.float64)
+
+    def _adopt(self, net: EventDrivenSpikingNetwork) -> None:
+        self.net = net
         self._vis_off = self.net.populations["vis_in"].start_idx
         self._touch_off = self.net.populations["touch_in"].start_idx
         self._taste_off = self.net.populations["taste_in"].start_idx
@@ -339,8 +381,10 @@ class NeuroGenesisBrain:
         self._noun_off = self.net.populations["noun_in"].start_idx
         self._attr_off = self.net.populations["attr_in"].start_idx
         self._encoding_tx_arr = self.net.build_group_array(self._encoding_tx_gains(()), default=1.0)
-        self._solo_lang_bursts = np.array((1.5, 4.9, 8.3, 24.0, 27.4, 30.8), dtype=np.float64)
-        self._multi_lang_bursts = np.array((10.0, 14.0, 38.0, 42.0), dtype=np.float64)
+
+    @property
+    def times_pictured(self) -> np.ndarray:
+        return self.times_averaged["vision"]
 
     @property
     def all_known_words(self) -> Dict[str, Tuple[str, int]]:
@@ -517,11 +561,13 @@ class NeuroGenesisBrain:
             add_projection(f"{sens_p}->LANG_ATTR", sens_p, "LANG_ATTR", connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.48, delay_range=(2.4, 3.8), symmetric_stdp=True, target_weight_sum=-5.0)
             add_projection(f"LANG_ATTR->{sens_p}", "LANG_ATTR", sens_p, connectivity=1.0, w_init_range=(0.0005, 0.002), w_min=0.0, w_max=0.95, delay_range=(2.4, 3.8), symmetric_stdp=True, target_weight_sum=-5.5)
 
-        if self.eye_to_words:
-            net.add_population("EYE_inh", "visual", self.N_VIS_IN, is_inhibitory=True, tau_m=5.0, theta_base=0.90, tau_ref=2.0, theta_adapt_inc=0.0, heterogeneity=0.0)
-            add_projection("vis_in->EYE_inh", "vis_in", "EYE_inh", one_to_one=True, w_init_range=(2.0, 2.0), w_min=0.0, w_max=2.0, delay_range=(0.05, 0.11))
-            add_projection("vis_in->LANG_NOUN", "vis_in", "LANG_NOUN", connectivity=1.0, w_init_range=(0.0, 0.0), w_min=0.0, w_max=1.0, delay_range=(1.0, 2.2), symmetric_stdp=True)
-            add_projection("EYE_inh->LANG_NOUN", "EYE_inh", "LANG_NOUN", connectivity=1.0, w_init_range=(0.0, 0.0), w_min=-1.0, w_max=0.0, delay_range=(1.0, 2.2))
+        for sense, (receptors, inh) in self._direct.items():
+            n = net.populations[receptors].size
+            region = net.populations[receptors].region
+            net.add_population(inh, "visual" if sense == "vision" else region, n, is_inhibitory=True, tau_m=5.0, theta_base=0.90, tau_ref=2.0, theta_adapt_inc=0.0, heterogeneity=0.0)
+            add_projection(f"{receptors}->{inh}", receptors, inh, one_to_one=True, w_init_range=(2.0, 2.0), w_min=0.0, w_max=2.0, delay_range=(0.05, 0.11))
+            add_projection(f"{receptors}->LANG_NOUN", receptors, "LANG_NOUN", connectivity=1.0, w_init_range=(0.0, 0.0), w_min=0.0, w_max=1.0, delay_range=(1.0, 2.2), symmetric_stdp=True)
+            add_projection(f"{inh}->LANG_NOUN", inh, "LANG_NOUN", connectivity=1.0, w_init_range=(0.0, 0.0), w_min=-1.0, w_max=0.0, delay_range=(1.0, 2.2))
 
         net.compile()
 
@@ -541,15 +587,25 @@ class NeuroGenesisBrain:
     # Turning the Eyes to an Object
     # ------------------------------------------------------------------
 
-    def look(self, view: np.ndarray, *, learning: bool = False) -> np.ndarray:
+    def look(
+        self, view: np.ndarray, *, learning: bool = False, also: Optional[np.ndarray] = None
+    ) -> np.ndarray:
+        """What the centre of gaze (24x24) sees of `view`; the first of its `glimpses`."""
+        return self.glimpses(view, learning=learning, follow=False, also=also)[0]
+
+    def glimpses(
+        self, view: np.ndarray, *, learning: bool = False, follow: bool = True, also: Optional[np.ndarray] = None
+    ) -> List[np.ndarray]:
         """
         What the centre of gaze (24x24) sees of `view`, which is a picture or a film (frames
-        first).
+        first). In a film the eyes `follow` the thing they have turned to, so there is a glimpse
+        for every frame in which it is found, the one of the middle frame first.
 
         On a plain ground, everything that stands out is the object.
 
         A brain that `seeks_objects` turns to what moves in a film, to what looks like an object
-        of any kind, and to what looks like one it has a word for (see `_familiarity`). While
+        of any kind, and to what looks like one it has a word for (see `_familiarity`) or like one
+        of the pictures in `also`, such as the sketches in a notebook (see `average_look`). While
         `learning` it leaves the last out, so that it does not see what it expects, and films
         teach it what objects are like: which cues go with moving and which with standing still.
         """
@@ -558,32 +614,43 @@ class NeuroGenesisBrain:
         picture = view if film is None else film[len(film) // 2]
         close_up = picture.shape == (gaze.FOVEA, gaze.FOVEA, 3)
         if close_up and (not self.seeks_objects or gaze.looked_at(picture)):
-            return picture
+            return [picture]
         if self.seeks_objects:
             standing_out = gaze.on_bare_ground(picture)
             if standing_out is not None:
-                return gaze.look_at(picture, standing_out)
+                return [gaze.look_at(picture, standing_out)]
         if close_up:
-            return picture
+            return [picture]
         whole = gaze.shrink(picture)
         by_familiarity = not learning and self.eye_to_words and bool(self.times_pictured.any())
         knows_objects = bool(self.object_cues.any())
         if not self.seeks_objects or (film is None and not by_familiarity and not knows_objects):
-            return whole
+            return [whole]
+        if film is not None:
+            film = gaze.steady(film)
+            picture = film[len(film) // 2]
         masks = gaze.candidates(picture)
         if len(masks) == 0:
-            return whole
+            return [whole]
         cues = gaze.describe(picture, masks)
-        worth = (self.OBJECT_TRUST_LEARNING if learning else self.OBJECT_TRUST) * self._objectness(cues)
+        worth = self.OBJECT_TRUST * self._objectness(cues)
         if film is not None:
-            together = gaze.moving_together(gaze.movement(film), masks)
+            evidence, motion = gaze.movement(film)
+            together = gaze.moving_together(evidence, masks)
             worth += self.MOVEMENT_TRUST * together / max(float(together.max()), 0.1)
         if learning and film is not None:
             self._learn_object_cues(masks, cues, int(worth.argmax()))
-        if not by_familiarity:
-            return gaze.look_at(picture, masks[int(worth.argmax())])
-        looks = [gaze.look_at(picture, mask) for mask in masks]
-        return looks[int((worth + self._familiarity(looks)).argmax())]
+        if by_familiarity:
+            promising = np.argsort(-worth, kind="stable")[:self.WORTH_A_LOOK]
+            looks = [gaze.look_at(picture, masks[i]) for i in promising]
+            best = int((worth[promising] + self._familiarity(looks, also)).argmax())
+            chosen, seen = int(promising[best]), [looks[best]]
+        else:
+            chosen = int(worth.argmax())
+            seen = [gaze.look_at(picture, masks[chosen])]
+        if film is not None and follow:
+            seen += [gaze.look_at(*found) for found in gaze.follow(film, masks[chosen], motion)]
+        return seen
 
     def _objectness(self, cues: np.ndarray) -> np.ndarray:
         """Log-odds that each candidate is an object, adding up what its cues say one by one."""
@@ -599,18 +666,56 @@ class NeuroGenesisBrain:
         for still in cues[apart]:
             self.object_cues[0, which, still] += 1.0 / apart.sum()
 
-    def _familiarity(self, looks: Sequence[np.ndarray]) -> np.ndarray:
-        """How closely each look matches the best-matching word's picture (cosine)."""
-        return self.match_pictures(looks).max(axis=1)
+    def _familiarity(self, looks: Sequence[np.ndarray], also: Optional[np.ndarray] = None) -> np.ndarray:
+        """How much each look is like what it is most like, a word's picture or one in `also`."""
+        compare, trust = (self.likeness, self.LIKENESS_TRUST) if self.eye_is_tuned else (self.match_pictures, 1.0)
+        best = compare(looks).max(axis=1)
+        return trust * (best if also is None else np.maximum(best, compare(looks, also).max(axis=1)))
 
-    def match_pictures(self, looks: Sequence[np.ndarray]) -> np.ndarray:
-        """Cosine between each look and each word's picture, by word slot; 0 for words never pictured."""
-        seen = np.array([self.vis_encoder.encode(x) for x in looks])
-        # The number of spikes each receptor would send, as in `build_external_spikes`
-        spikes = sum((seen >= threshold).astype(np.float32) for threshold in (0.14, 0.26, 0.38))
-        pictures = self.net.get_group_weights_matrix("vis_in->LANG_NOUN")
-        spikes /= np.linalg.norm(spikes, axis=1, keepdims=True) + 1e-9
-        return spikes @ (pictures / np.maximum(np.linalg.norm(pictures, axis=0), 1e-9))
+    @property
+    def eye_is_tuned(self) -> bool:
+        """Whether it has seen enough to know how looks at the same thing vary."""
+        return self.looks_compared >= self.LOOKS_TO_TUNE
+
+    def likeness(self, looks: Sequence[np.ndarray], pictures: Optional[np.ndarray] = None) -> np.ndarray:
+        """
+        Log-likelihood, up to a constant, of each look for each word (by slot), given how looks
+        vary around a word's picture. It is what the tuned synapses convey (see `_tune_eye`).
+        `pictures` (one per column) replaces those of the words.
+        """
+        seen = self._eye_spikes(looks)
+        known = self.times_pictured > 0 if pictures is None else np.ones(pictures.shape[1], dtype=bool)
+        pictures = self.looks_like.T / self.EYE_TO_WORD_NORM if pictures is None else pictures.T
+        precision = np.linalg.inv(self.look_spread + self.LEAST_SPREAD * np.eye(self.N_VIS_IN))
+        apart = ((seen @ precision) * seen).sum(axis=1)[:, None] - 2.0 * seen @ precision @ pictures.T
+        apart += ((pictures @ precision) * pictures).sum(axis=1)
+        return np.where(known, -0.5 * apart, -np.inf)
+
+    def match_pictures(self, looks: Sequence[np.ndarray], pictures: Optional[np.ndarray] = None) -> np.ndarray:
+        """
+        Cosine between each look and each word's picture, by word slot; 0 for words never pictured.
+        `pictures` (one per column) replaces those of the words.
+        """
+        if pictures is None:
+            pictures = self._pictures("vision") * (self.times_pictured > 0)
+        return self._eye_spikes(looks) @ (pictures / np.maximum(np.linalg.norm(pictures, axis=0), 1e-9))
+
+    def average_look(self, looks: Sequence[np.ndarray]) -> np.ndarray:
+        """The picture that a word would come to hold after hearing it with each of these looks (see `_average_words`)."""
+        return self._eye_spikes(looks).mean(axis=0)
+
+    def _receptors(self, looks: Sequence[np.ndarray]) -> np.ndarray:
+        """What the eye's receptors report on average over several glimpses of one thing."""
+        return np.mean([self.vis_encoder.encode(x) for x in looks], axis=0)
+
+    def _eye_spikes(self, looks: Sequence[np.ndarray]) -> np.ndarray:
+        """The number of spikes each receptor would send in a full look, as in `build_external_spikes`, at length 1 for each look."""
+        spikes = self._spikes_of(np.array([self.vis_encoder.encode(x) for x in looks]))
+        return spikes / (np.linalg.norm(spikes, axis=1, keepdims=True) + 1e-9)
+
+    @staticmethod
+    def _spikes_of(receptors: np.ndarray) -> np.ndarray:
+        return sum((receptors >= threshold).astype(np.float32) for threshold in (0.14, 0.26, 0.38))
 
     # ------------------------------------------------------------------
     # Asynchronous Multimodal Spike Encoding
@@ -620,6 +725,7 @@ class NeuroGenesisBrain:
         self,
         *,
         image: Optional[np.ndarray] = None,
+        glimpses: Sequence[np.ndarray] = (),
         touch: Optional[np.ndarray] = None,
         taste: Optional[np.ndarray] = None,
         sound: Optional[np.ndarray] = None,
@@ -627,7 +733,10 @@ class NeuroGenesisBrain:
         n_volleys: int = 2,
         use_jitter: bool = True,
     ) -> Tuple[np.ndarray, np.ndarray, np.ndarray, List[str]]:
-        """Encode any subset of modalities into one unified chronological asynchronous spike train."""
+        """
+        Encode any subset of modalities into one unified chronological asynchronous spike train.
+        `glimpses` are more looks at what `image` shows; the receptors then report the average.
+        """
         t_parts: List[np.ndarray] = []
         n_parts: List[np.ndarray] = []
         c_parts: List[np.ndarray] = []
@@ -637,7 +746,7 @@ class NeuroGenesisBrain:
 
         if image is not None:
             active_mods.append("vision")
-            vis_act = self.vis_encoder.encode(image)
+            vis_act = self._receptors([image, *glimpses])
             t, n, c = encode_to_asynchronous_spikes(
                 vis_act, self._vis_off,
                 t_start=0.5, latency_span=13.5, n_volleys=n_volleys, volley_period=28.0,
@@ -793,11 +902,14 @@ class NeuroGenesisBrain:
     # Cholinergic Presynaptic Gating (Hasselmo 1999 & Hickok-Poeppel 2007)
     # ------------------------------------------------------------------
 
+    def _direct_tracts(self) -> List[str]:
+        return [f"{pre}->LANG_NOUN" for path in self._direct.values() for pre in path]
+
     def _encoding_tx_gains(self, active_modalities: Sequence[str]) -> Dict[str, float]:
         """High-ACh encoding state: suppresses top-down reverberation while STDP writes cleanly."""
         gains: Dict[str, float] = {}
         for gname in self.net.group_order:
-            if gname in ("vis_in->LANG_NOUN", "EYE_inh->LANG_NOUN"):
+            if gname in self._direct_tracts():
                 gains[gname] = 0.0
                 continue
             if "inh" in gname or "_in->" in gname:
@@ -873,8 +985,7 @@ class NeuroGenesisBrain:
                 elif post_pop == "LANG_NOUN":
                     # Bottom-up active senses dominate lexical readout over imagined unstimulated cortices
                     gains[gname] = 0.60
-        if self.eye_to_words:
-            gains["vis_in->LANG_NOUN"] = gains["EYE_inh->LANG_NOUN"] = 0.0
+        gains.update(dict.fromkeys(self._direct_tracts(), 0.0))
         if has_sensory and not has_lang:
             gains.update(self._naming_gains(mods))
         return gains
@@ -897,15 +1008,20 @@ class NeuroGenesisBrain:
         sensed = self.NAMING_DRIVE / capacity
         gains = {g: (sensed if m in active_modalities else 0.0) for m, g in tracts.items()}
         gains["MAC_HUB->LANG_NOUN"] = self.NAMING_HUB_SHARE * sensed
-        if self.eye_to_words and "vision" in active_modalities:
-            # Sight has one vote among the senses, and here it is cast by the eye, not by V_IT
+        direct = [m for m in self._direct if m in active_modalities]
+        if direct:
+            # Each sense has one vote. With a direct path it is cast by the receptors, not by the cortex
             share = 1.0 / len(active_modalities)
-            gains = {g: v * (1.0 - share) for g, v in gains.items()}
-            gains["vis_in->LANG_NOUN"] = gains["EYE_inh->LANG_NOUN"] = share * self.EYE_TO_WORD_DRIVE
-            # What the eye has named brings the other senses to mind, as hearing the name would
-            for sense, area in (("touch", "S1_TOUCH"), ("taste", "GC_TASTE"), ("sound", "A1_SOUND")):
-                if sense not in active_modalities:
-                    gains[f"LANG_NOUN->{area}"] = self.NAMED_TO_SENSES
+            voice = 1.0 - share * len(direct)
+            gains = {g: v * voice for g, v in gains.items()}
+            for sense in direct:
+                for pre in self._direct[sense]:
+                    gains[f"{pre}->LANG_NOUN"] = share * self.EYE_TO_WORD_DRIVE
+            if "vision" in direct:
+                # What the eye has named brings the other senses to mind, as hearing the name would
+                for sense, area in (("touch", "S1_TOUCH"), ("taste", "GC_TASTE"), ("sound", "A1_SOUND")):
+                    if sense not in active_modalities:
+                        gains[f"LANG_NOUN->{area}"] = self.NAMED_TO_SENSES
         return gains
 
     # ------------------------------------------------------------------
@@ -932,12 +1048,16 @@ class NeuroGenesisBrain:
         if plastic_tracts is None and "vis_in->V_IT" in tracts:
             tracts["vis_in->V_IT"] *= min(1.0, self.SIGHT_PLASTICITY / self.NOVEL_NOUN_OFFSET)
 
-        img = self.look(sample.image, learning=True) if "vision" in mods else None
+        if "language" in mods and not all(self.in_cortex(w) for w in sample.words):
+            tracts = {}
+
+        img, *more = self.glimpses(sample.image, learning=True) if "vision" in mods else [None]
         tch = sample.touch if "touch" in mods else None
         tst = sample.taste if "taste" in mods else None
         snd = sample.sound if "sound" in mods else None
         wds = sample.words if "language" in mods else None
 
+        # The cortex learns to paint the first glimpse, so that is all it gets; the words average them all
         ext_t, ext_n, ext_c, active_list = self.build_external_spikes(
             image=img, touch=tch, taste=tst, sound=snd, words=wds, n_volleys=2, use_jitter=True
         )
@@ -1022,8 +1142,8 @@ class NeuroGenesisBrain:
         finally:
             self.net.is_lesioned[:] = prev_lesion
 
-        if self.eye_to_words and img is not None and wds:
-            self._picture_words(res)
+        if wds:
+            self._average_words(res, [img, *more])
         self._update_generative_fields(res, image=img, touch=tch, taste=tst, sound=snd, lr=0.16)
 
         self.current_stage = max(self.current_stage, stage_id)
@@ -1043,7 +1163,8 @@ class NeuroGenesisBrain:
                 # Forget the oldest memory of this object, so all of them stay recent
                 self.episodic_buffer.pop(existing[0])
             self.episodic_buffer.append(ep)
-            if len(self.episodic_buffer) > self.max_episodic_buffer:
+            room = max(self.max_episodic_buffer, self.memories_per_word * len(self.noun_word_to_slot))
+            if len(self.episodic_buffer) > room:
                 self.episodic_buffer.pop(0)
 
         return res
@@ -1064,27 +1185,61 @@ class NeuroGenesisBrain:
         order = np.argsort(times, kind="stable")
         return times[order], neurons[order], currents[order]
 
-    def _picture_words(self, result: SimulationResult) -> None:
+    def _average_words(self, result: SimulationResult, looks: Sequence[Optional[np.ndarray]]) -> None:
         """
-        Instar learning (Grossberg 1976): the eye's synapses onto a word neuron that was heard
-        drift towards what the eye reports now, so each word comes to hold the average look.
+        Instar learning (Grossberg 1976): the receptors' synapses onto a word neuron that was
+        heard drift towards what they report now, so each word comes to hold the average look,
+        feel, taste and sound. Until a sense is met with a word, it is expected to be as usual
+        (near the mean of all words), so that not knowing does not speak against the word.
+
+        A lesson has two volleys of spikes and naming has three. The third tells how strongly
+        each receptor of the eye responds, so for `looks` it is counted here as well.
         """
         net = self.net
-        sl = net.groups["vis_in->LANG_NOUN"].slice
-        seen = result.spike_counts.astype(np.float32)
-        seen[: self._vis_off] = 0.0
-        seen[self._vis_off + self.N_VIS_IN :] = 0.0
-        size = float(np.linalg.norm(seen))
-        if size == 0.0:
-            return
-        pre, post, w = net.syn_pre[sl], net.syn_post[sl], net.syn_weight[sl]
-        heard = result.spike_counts[post] > 0
-        target = seen[pre] * (self.EYE_TO_WORD_NORM / size)
         words = net.populations["LANG_NOUN"].slice
-        self.times_pictured += result.spike_counts[words] > 0
-        rate = np.maximum(1.0 / np.maximum(self.times_pictured, 1), self.EYE_TO_WORD_RATE)[post - words.start]
-        net.syn_weight[sl] = np.where(heard, w + rate * (target - w), w).astype(np.float32)
-        self._balance_eye_inhibition()
+        heard = np.flatnonzero(result.spike_counts[words] > 0)
+        for sense, (receptors, _) in self._direct.items():
+            seen = result.spike_counts[net.populations[receptors].slice].astype(np.float32)
+            if sense == "vision" and looks[0] is not None:
+                seen = self._spikes_of(self._receptors(looks))
+            size = float(np.linalg.norm(seen))
+            times = self.times_averaged[sense]
+            if size == 0.0:
+                unmet, met = heard[times[heard] == 0], times > 0
+                if len(unmet) and met.any():
+                    pictures = self._pictures(sense)
+                    pictures[:, unmet] = self.UNMET_SHARE * pictures[:, met].mean(axis=1, keepdims=True)
+                continue
+            if not len(heard):
+                continue
+            times[heard] += 1
+            rate = np.maximum(1.0 / times[heard], self.EYE_TO_WORD_RATE).astype(np.float32)
+            pictures = self._pictures(sense)
+            surprise = seen[:, None] * (self.EYE_TO_WORD_NORM / size) - pictures[:, heard]
+            if sense == "vision":
+                for slot, off in zip(heard, surprise.T):
+                    self._learn_spread(off, int(times[slot]) - 1)
+            pictures[:, heard] += rate * surprise
+            self._balance_inhibition(sense)
+
+    def _learn_spread(self, off: np.ndarray, earlier: int) -> None:
+        """
+        Hebbian learning between receptors: those that stray together from what a word usually
+        looks like come to be linked. `earlier` is how many looks that usual picture is based on.
+        """
+        if earlier > 0:
+            off = off * (np.sqrt(earlier / (earlier + 1)) / self.EYE_TO_WORD_NORM)
+            self.looks_compared += 1
+            self.look_spread += (np.outer(off, off) - self.look_spread) / self.looks_compared
+
+    def _pictures(self, sense: str) -> np.ndarray:
+        """What each word usually looks, feels ... like, as a [receptor, word] table to read or change."""
+        return self.looks_like if sense == "vision" else self._synapses(sense)
+
+    def _synapses(self, sense: str) -> np.ndarray:
+        """The synapses of a direct path as a [receptor, word] table; writing to it changes them."""
+        sl = self.net.groups[f"{self._direct[sense][0]}->LANG_NOUN"].slice
+        return self.net.syn_weight[sl].reshape(-1, self.N_NOUN_SLOTS)
 
     def developmental_prune(self, tracts: Sequence[str], prune_threshold: float = 0.36, passes: int = 3) -> int:
         """
@@ -1123,7 +1278,9 @@ class NeuroGenesisBrain:
         stage6 = DEVELOPMENTAL_STAGES[5]
         consolidate_groups = list(stage6.plastic_tracts.keys())
 
-        if not self.episodic_buffer:
+        # Words that have no links to the cortex have nothing to replay there
+        episodes = [e for e in self.episodic_buffer if self.in_cortex(e["concept"])]
+        if not episodes:
             self.net.apply_sleep_downscaling(consolidate_groups, downscale_factor=downscale_factor, prune_threshold=prune_threshold)
             self.sleep_cycles_completed += 1
             return {"replayed_episodes": 0, "sleep_cycles": self.sleep_cycles_completed}
@@ -1132,7 +1289,7 @@ class NeuroGenesisBrain:
         total_replay_spikes = 0
         # Sleep dwells on the newest memories of each object, however many are kept
         newest: Dict[str, List[int]] = {}
-        for i, e in enumerate(self.episodic_buffer):
+        for i, e in enumerate(episodes):
             newest.setdefault(e["concept"], []).append(i)
         indices = np.array(sorted(i for kept in newest.values() for i in kept[-self.REPLAYED_PER_WORD:]))
         tx_gains = self._encoding_tx_gains(())
@@ -1140,7 +1297,7 @@ class NeuroGenesisBrain:
         for _ in range(n_replay_cycles):
             self.rng.shuffle(indices)
             for idx in indices:
-                ep = self.episodic_buffer[int(idx)]
+                ep = episodes[int(idx)]
                 ext_t, ext_n, ext_c, _ = self.build_external_spikes(
                     image=ep["image"],
                     touch=ep["touch"],
@@ -1191,38 +1348,99 @@ class NeuroGenesisBrain:
         """
         net = self.net
         senses = ("MAC_HUB", "V_IT", "S1_TOUCH", "GC_TASTE", "A1_SOUND")
-        for pre in senses + (("vis_in",) if self.eye_to_words else ()):
+        words = net.populations["LANG_NOUN"].slice
+        averaged = {receptors: self.times_averaged[sense] for sense, (receptors, _) in self._direct.items()}
+        for pre in senses + tuple(receptors for sense, (receptors, _) in self._direct.items() if sense != "vision"):
             sl = net.groups[f"{pre}->LANG_NOUN"].slice
             w, post = net.syn_weight[sl], net.syn_post[sl]
             strength = np.sqrt(np.bincount(post, w.astype(np.float64) ** 2, net.n_neurons))
             learned = strength > 0.05
+            if pre in averaged:
+                learned[words] &= averaged[pre] > 0
             if not learned.any():
                 continue
             scale = np.ones(net.n_neurons)
             scale[learned] = strength[learned].mean() / strength[learned]
             net.syn_weight[sl] = np.clip(w * scale[post], net.syn_w_min[sl], net.syn_w_max[sl])
-        if self.eye_to_words:
-            self._balance_eye_inhibition()
+        for sense in self._direct:
+            self._balance_inhibition(sense)
 
-    def _balance_eye_inhibition(self) -> None:
+    def _balance_inhibition(self, sense: str) -> None:
         """
-        Inhibition grows to match excitation (Vogels et al. 2011): what the eye reports for
+        Inhibition grows to match excitation (Vogels et al. 2011): what the receptors report for
         nearly every object is cancelled, so the words compete on what sets objects apart.
         """
         net = self.net
-        shape = (self.N_VIS_IN, self.N_NOUN_SLOTS)
-        pictures = net.syn_weight[net.groups["vis_in->LANG_NOUN"].slice].reshape(shape)
-        learned = pictures.any(axis=0)
+        pictures = self._pictures(sense)
+        learned = self.times_averaged[sense] > 0
+        if sense == "vision":
+            if self.eye_is_tuned:
+                self._tune_eye()
+                return
+            self._synapses(sense)[:] = pictures
         if learned.any():
             shared = self.EYE_INHIBITION * pictures[:, learned].mean(axis=1)
-            net.syn_weight[net.groups["EYE_inh->LANG_NOUN"].slice] = np.repeat(-shared, self.N_NOUN_SLOTS)
+            net.syn_weight[net.groups[f"{self._direct[sense][1]}->LANG_NOUN"].slice] = np.repeat(-shared, self.N_NOUN_SLOTS)
+
+    def _tune_eye(self) -> None:
+        """
+        Receptors that vary from look to look of the same thing inhibit one another in proportion
+        (decorrelation by lateral inhibition, Foldiak 1990), so light, pose and what hides a part
+        count for little and what stays the same counts for much. The outcome is computed here in
+        one step and put into the words' synapses: every word neuron gathers the log-odds of its
+        thing if looks vary normally around its picture (Fisher's linear discriminant).
+        """
+        known = np.flatnonzero(self.times_pictured > 0)
+        pictures = self.looks_like[:, known].astype(np.float64) / self.EYE_TO_WORD_NORM
+        usual = pictures.mean(axis=1, keepdims=True)
+        apart = pictures - usual
+        tuned = np.linalg.solve(self.look_spread + self.LEAST_SPREAD * np.eye(self.N_VIS_IN), apart)
+        # What a word needs beyond the others before it is as likely, asked of all receptors alike
+        needed = (tuned * (0.5 * apart + usual)).sum(axis=0)
+        tuned -= needed / usual.sum()
+        tuned *= self.TUNED_NORM / np.sqrt((tuned ** 2).sum(axis=0).mean())
+        weights = np.zeros((self.N_VIS_IN, self.N_NOUN_SLOTS), dtype=np.float32)
+        weights[:, known] = tuned
+        self._synapses("vision")[:] = np.clip(weights, 0.0, 1.0)
+        sl = self.net.groups[f"{self._direct['vision'][1]}->LANG_NOUN"].slice
+        self.net.syn_weight[sl] = np.clip(weights, -1.0, 0.0).ravel()
 
     # ------------------------------------------------------------------
     # Online Few-Shot Adult Neurogenesis (Learn a Brand-New Concept Live!)
     # ------------------------------------------------------------------
 
+    @property
+    def _grows_beside_cortex(self) -> bool:
+        """With direct paths from every sense, later words need no room in the cortex and the hub."""
+        return self.eye_to_words and self.senses_to_words
+
+    def grow_vocabulary(self, n: int = SPARE_WORDS) -> None:
+        """
+        Grow `n` more word neurons. Everything the brain has learned stays exactly as it was. They
+        connect to the receptors only, or to everything in a brain without direct paths to the words.
+        """
+        self.N_NOUN_SLOTS += n
+        if self._grows_beside_cortex:
+            self.net.grow_populations(("noun_in", "LANG_NOUN"), n, [
+                "noun_in->LANG_NOUN", "LANG_NOUN->LANG_noun_inh", "LANG_noun_inh->LANG_NOUN", *self._direct_tracts()])
+            self._adopt(self.net)
+        else:
+            grown = self._build_connectome(self.seed)
+            grown.inherit(self.net)
+            self._adopt(grown)
+        self.looks_like = np.pad(self.looks_like, ((0, 0), (0, n)))
+        self.noun_slot_to_word += [None] * n
+        self.times_averaged = {
+            sense: np.r_[times, np.zeros(n, dtype=times.dtype)] for sense, times in self.times_averaged.items()
+        }
+        self.growths.append(n)
+        # Room to remember meeting them, without pushing out older memories
+        self.max_episodic_buffer = max(self.max_episodic_buffer, 8 * self.N_NOUN_SLOTS)
+        for sense in self._direct:
+            self._balance_inhibition(sense)
+
     def allocate_word_slot(self, word: str) -> int:
-        """Allocate a spare neurogenesis noun slot (24..35) for a brand-new word."""
+        """Find a free noun slot for a brand-new word, growing more when all are taken."""
         key = word.strip().lower()
         if key in self.noun_word_to_slot:
             return self.noun_word_to_slot[key]
@@ -1231,7 +1449,13 @@ class NeuroGenesisBrain:
                 self.noun_slot_to_word[slot] = key
                 self.noun_word_to_slot[key] = slot
                 return slot
-        raise RuntimeError("All 12 neurogenesis noun slots are full")
+        self.grow_vocabulary()
+        return self.allocate_word_slot(key)
+
+    def in_cortex(self, word: str) -> bool:
+        """Whether the neuron of this word is connected to the cortex, or only to the receptors."""
+        return not self._grows_beside_cortex or (
+            self.noun_word_to_slot.get(word.strip().lower(), 0) < self.NOVEL_NOUN_OFFSET + self.SPARE_WORDS)
 
     def recruit_hub_neurons(self) -> np.ndarray:
         """Make the 3 least-committed (silent/reserve) MAC_HUB neurons easier to fire (norepinephrine novelty boost)."""
@@ -1266,7 +1490,8 @@ class NeuroGenesisBrain:
         key = word.strip().lower()
         slot = self.allocate_word_slot(key)
 
-        reserve_local = self.recruit_hub_neurons()
+        in_cortex = self.in_cortex(key)
+        reserve_local = self.recruit_hub_neurons() if in_cortex else np.empty(0, dtype=int)
 
         if views:
             image, touch, taste, sound = views[0].image, views[0].touch, views[0].taste, views[0].sound
@@ -1329,7 +1554,7 @@ class NeuroGenesisBrain:
         if self.BALANCE_ON_TEACH:
             self.balance_noun_inputs()
         sleep_info = None
-        if sleep_after:
+        if sleep_after and in_cortex:
             sleep_info = self.sleep_consolidate(n_replay_cycles=1, downscale_factor=0.992, prune_threshold=0.02)
 
         return {
@@ -1344,6 +1569,23 @@ class NeuroGenesisBrain:
     # ------------------------------------------------------------------
     # Pure Inference & Top-Down Mental Imagery Decoding
     # ------------------------------------------------------------------
+
+    def recall(self, word: str) -> Dict[str, np.ndarray]:
+        """
+        What a thing usually feels, tastes and sounds like, read back from the synapses that
+        connect the receptors with its word, and what it looked like the last few times. Empty
+        for a brain without `senses_to_words`; senses never met with this word are left out.
+        """
+        if not self.senses_to_words:
+            return {}
+        slot, out = self.noun_word_to_slot[word], {}
+        for sense, encoder in (("touch", self.touch_encoder), ("taste", self.taste_encoder), ("sound", self.sound_encoder)):
+            if self.times_averaged[sense][slot]:
+                out[sense] = encoder.decode(self._pictures(sense)[:, slot])
+        looks = [e["image"] for e in self.episodic_buffer if e["concept"] == word and e["image"] is not None]
+        if looks:
+            out["image"] = np.mean(looks, axis=0, dtype=np.float32)
+        return out
 
     def perceive(
         self,
@@ -1362,13 +1604,14 @@ class NeuroGenesisBrain:
         subset of sensory modalities or words, and decode all emergent cross-modal
         mental imagery and spoken lexical predictions.
         """
+        more: List[np.ndarray] = []
         if image is not None:
-            image = self.look(image)
+            image, *more = self.glimpses(image)
         ext_t, ext_n, ext_c, active_mods = self.build_external_spikes(
-            image=image, touch=touch, taste=taste, sound=sound, words=words,
+            image=image, glimpses=more, touch=touch, taste=taste, sound=sound, words=words,
             n_volleys=3, use_jitter=use_jitter,
         )
-        if self.eye_to_words and "vision" in active_mods and "language" not in active_mods:
+        if "language" not in active_mods and any(m in self._direct for m in active_mods):
             ext_t, ext_n, ext_c = self._add_urge_to_speak(ext_t, ext_n, ext_c)
 
         # Respect developmental maturation stage
@@ -1430,6 +1673,19 @@ class NeuroGenesisBrain:
             tot_n = sum(v for _, v in noun_scores) + 1e-8
             noun_scores = [(w, float(v / tot_n)) for w, v in noun_scores[:6]]
 
+        # What the senses do not tell now is recalled with the word that was heard or came to mind
+        nouns_heard = [w for w in map(str.lower, map(str.strip, words or ())) if w in self.noun_word_to_slot]
+        in_mind = nouns_heard if words else [w for w, _ in noun_scores[:1]]
+        recalled = self.recall(in_mind[0]) if len(in_mind) == 1 else {}
+        if image is None:
+            imagined_image = recalled.get("image", imagined_image)
+        if touch is None:
+            imagined_touch = recalled.get("touch", imagined_touch)
+        if taste is None:
+            imagined_taste = recalled.get("taste", imagined_taste)
+        if sound is None:
+            imagined_sound = recalled.get("sound", imagined_sound)
+
         attr_act = activities["LANG_ATTR"]
         attr_scores: List[Tuple[str, float]] = []
         for s, w in enumerate(self.attr_slot_to_word):
@@ -1481,11 +1737,14 @@ class NeuroGenesisBrain:
             "seed": self.seed,
             "size": self.size,
             "eye_to_words": self.eye_to_words,
+            "senses_to_words": self.senses_to_words,
             "seeks_objects": self.seeks_objects,
+            "born_with": self.NOVEL_NOUN_OFFSET,
             "current_stage": self.current_stage,
             "total_experiences": self.total_experiences,
             "sleep_cycles_completed": self.sleep_cycles_completed,
             "noun_slot_to_word": self.noun_slot_to_word,
+            "growths": self.growths,
             "attr_slot_to_word": self.attr_slot_to_word,
             "stage_history": self.stage_history,
             "memories": [
@@ -1510,8 +1769,11 @@ class NeuroGenesisBrain:
             gen_taste_count=self.gen_taste_count,
             gen_sound=self.gen_sound,
             gen_sound_count=self.gen_sound_count,
-            times_pictured=self.times_pictured,
+            **{f"times_averaged_{sense}": times for sense, times in self.times_averaged.items()},
             object_cues=self.object_cues,
+            looks_like=self.looks_like,
+            look_spread=self.look_spread,
+            looks_compared=self.looks_compared,
             **memories,
             meta_json=np.array(json.dumps(meta)),
         )
@@ -1521,13 +1783,18 @@ class NeuroGenesisBrain:
     def load(cls, path: str | Path) -> "NeuroGenesisBrain":
         data = np.load(path, allow_pickle=False)
         meta = json.loads(str(data["meta_json"]))
+        n_words = len(meta["noun_slot_to_word"])
+        born_with = int(meta.get("born_with", n_words - cls.SPARE_WORDS))
         brain = cls(
             seed=int(meta["seed"]),
             size=int(meta.get("size", 1)),
-            nouns=meta["noun_slot_to_word"][:-12],
+            nouns=meta["noun_slot_to_word"][:born_with],
             eye_to_words=bool(meta.get("eye_to_words", False)),
+            senses_to_words=bool(meta.get("senses_to_words", False)),
             seeks_objects=bool(meta.get("seeks_objects", False)),
         )
+        for n in meta.get("growths", []):
+            brain.grow_vocabulary(int(n))
         brain.net.syn_weight[:] = data["syn_weight"]
         brain.net.syn_delay[:] = data["syn_delay"]
         brain.net.theta_base[:] = data["theta_base"]
@@ -1539,10 +1806,19 @@ class NeuroGenesisBrain:
         brain.gen_taste_count[:] = data["gen_taste_count"]
         brain.gen_sound[:] = data["gen_sound"]
         brain.gen_sound_count[:] = data["gen_sound_count"]
-        if "times_pictured" in data:
-            brain.times_pictured[:] = data["times_pictured"]
+        if "times_pictured" in data:  # as it was called when only sight had a direct path
+            brain.times_averaged["vision"][:] = data["times_pictured"]
+        for sense, times in brain.times_averaged.items():
+            if f"times_averaged_{sense}" in data:
+                times[:] = data[f"times_averaged_{sense}"]
         if "object_cues" in data:
             brain.object_cues[:] = data["object_cues"]
+        if "looks_like" in data:
+            brain.looks_like[:] = data["looks_like"]
+            brain.look_spread[:] = data["look_spread"]
+            brain.looks_compared = int(data["looks_compared"])
+        elif brain.eye_to_words:  # the pictures used to be the synapses themselves
+            brain.looks_like[:] = brain._synapses("vision")
         brain.current_stage = int(meta["current_stage"])
         brain.total_experiences = int(meta["total_experiences"])
         brain.sleep_cycles_completed = int(meta["sleep_cycles_completed"])

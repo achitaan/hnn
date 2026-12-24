@@ -200,6 +200,21 @@ def cmd_export_web(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_gpt_play(args: argparse.Namespace) -> int:
+    from neurogenesis.transformer.reasoning import play_with_things, things_played_with
+    from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
+
+    ckpt = Path(args.checkpoint_dir) / "gpt_latest.npz"
+    if not ckpt.exists():
+        print(f"Spiking GPT checkpoint not found at {ckpt}. Run `python -m neurogenesis gpt-train` first.", file=sys.stderr)
+        return 1
+    gpt = SpikingCorticalTransformer.load_checkpoint(ckpt)
+    lived = play_with_things(gpt, gpt.seed)
+    gpt.save_checkpoint(ckpt)
+    print(f"Watched {len(lived)} events happen to: {', '.join(things_played_with(gpt.seed))}")
+    return 0
+
+
 def cmd_gpt_train(args: argparse.Namespace) -> int:
     from neurogenesis.transformer.curriculum import everything_on, pretrain_neurogenesis_gpt
 
@@ -249,6 +264,7 @@ def cmd_gpt_benchmark(args: argparse.Namespace) -> int:
 
 
 def cmd_gpt_think(args: argparse.Namespace) -> int:
+    from neurogenesis.brain.notebook import Notebook
     from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
 
     ckpt = Path(args.checkpoint_dir) / "gpt_latest.npz"
@@ -256,6 +272,8 @@ def cmd_gpt_think(args: argparse.Namespace) -> int:
         print(f"Spiking GPT checkpoint not found at {ckpt}. Run `python -m neurogenesis gpt-train` first.", file=sys.stderr)
         return 1
     gpt = SpikingCorticalTransformer.load_checkpoint(ckpt)
+    if args.notebook:
+        gpt.notebook = Notebook(args.notebook)
     res = gpt.think_and_generate(args.prompt)
     print(f"=== NeuroGenesis-GPT Human-Thinking Cascade ({gpt.total_neurons} neurons, Stage {res.developmental_stage}) ===")
     print(f"Prompt:              {res.prompt}")
@@ -284,6 +302,151 @@ def cmd_gpt_teach(args: argparse.Namespace) -> int:
     if args.prompt:
         res = gpt.think_and_generate(args.prompt)
         print(f"\nZero-Shot Multi-Step Reasoning Test:\n  Prompt:    {res.prompt}\n  Attended:  {res.attended_entity} (attn={res.slot_attention})\n  Generated: \"{res.generated_text}\"")
+    return 0
+
+
+def cmd_words(args: argparse.Namespace) -> int:
+    from neurogenesis.language.word_store import WordStore, real_words
+
+    lexicon, store = real_words()[: args.known], WordStore()
+    for i in range(0, len(lexicon), 100):
+        store.learn(lexicon[i:i + 100])
+    print(f"{len(store.words)} words heard, {len(lexicon)} of them explained; {store.n_neurons} neurons, {store.n_synapses} synapses")
+    for text in args.lookup:
+        words = "".join(c if "a" <= c <= "z" else " " for c in text.lower()).split()
+        if len(words) > 1:
+            print(f"{text}: {store.name([words])[0] or 'nothing comes to mind'}")
+            continue
+        if not words:
+            print(f"{text}: not a word")
+            continue
+        heard = store.hear(words)[0]
+        if heard is None:
+            guess = store.hear(words, certain_only=False)[0]
+            print(f"{text}: new to me" + (f", did you mean {guess}?" if guess else ""))
+        else:
+            print(f"{text}: " + (", ".join(sorted(store.describe([heard])[0])) or "heard, but never explained"))
+    return 0
+
+
+def cmd_gpt_speak(args: argparse.Namespace) -> int:
+    import numpy as np
+
+    from neurogenesis.speaking.lessons import ACTS
+    from neurogenesis.speaking.narrator import Narrator, learn_to_speak
+    from neurogenesis.transformer.noisy_senses_benchmark import CONDITIONS, sense_object
+    from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
+    from neurogenesis.world.sensory_world import CORE_CONCEPTS, EmbodiedWorld
+
+    ckpt = Path(args.checkpoint_dir) / "gpt_latest.npz"
+    if not ckpt.exists():
+        print(f"Spiking GPT checkpoint not found at {ckpt}. Run `python -m neurogenesis gpt-train --everything` first.", file=sys.stderr)
+        return 1
+    rng = np.random.default_rng(args.seed or None)
+    things = [(w, int(n or 1)) for w, _, n in (t.partition("*") for t in args.things[:4])] or [
+        (str(w), 1) for w in rng.choice(CORE_CONCEPTS, 3, replace=False)]
+    unknown = [w for w, _ in things if w not in CORE_CONCEPTS]
+    if unknown:
+        print(f"It has never met {', '.join(unknown)}. It knows {', '.join(CORE_CONCEPTS)}.", file=sys.stderr)
+        return 1
+    model = SpikingCorticalTransformer.load_checkpoint(ckpt)
+    print("Learning to build sentences (about a minute) ...")
+    narrator = Narrator(model, learn_to_speak(model))
+    world = EmbodiedWorld(seed=int(rng.integers(1 << 30)))
+    narrator.look_around([{**sense_object(world, w, CONDITIONS["clear"], rng), "count": n} for w, n in things])
+    for sentence in narrator.tell([(str(rng.choice(ACTS)), i, bool(rng.random() < 0.5)) for i in range(len(things))]):
+        print(sentence)
+    return 0
+
+
+def cmd_gpt_talk(args: argparse.Namespace) -> int:
+    from neurogenesis.brain.notebook import Notebook
+    from neurogenesis.conversation.conversation import Conversation, learn_to_converse
+    from neurogenesis.language.listening import Listening
+    from neurogenesis.mind.mind import Mind, learn_everything
+    from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
+    from neurogenesis.world.home_world import HomeWorld
+
+    ckpt = Path(args.checkpoint_dir) / "gpt_latest.npz"
+    saved = Path(args.memory)
+    listening, home = None, HomeWorld.large(0).copy(7) if args.every_skill else None
+    if not args.no_listen and (saved.exists() or ckpt.exists()) and not saved.with_suffix(".together.npz").exists():
+        listening = Listening()
+        if not listening.done:
+            print("Meanwhile it listens to 4.3 million words of real speech to children (only this once: a download of 29 MB, then about two and a half minutes).")
+    if saved.exists():
+        talk = Mind.load(saved, home=home) if args.every_skill else Conversation.load(saved)
+    elif ckpt.exists() and args.every_skill:
+        print("Learning to talk, wish, foresee, use tools and find its way about a home (a few minutes) ...")
+        talk = learn_everything(SpikingCorticalTransformer.load_checkpoint(ckpt))
+    elif ckpt.exists():
+        print("Learning to hold conversations (about three minutes, or half of that with --set-phrases) ...")
+        talk = learn_to_converse(SpikingCorticalTransformer.load_checkpoint(ckpt), own_sentences=not args.set_phrases)
+    else:
+        print(f"Spiking GPT checkpoint not found at {ckpt}. Run `python -m neurogenesis gpt-train --everything` first.", file=sys.stderr)
+        return 1
+    if talk.words is None and args.words:
+        from neurogenesis.language.word_store import taught_store
+
+        kept = saved.with_name(f"words_{args.words}.npz")
+        if not kept.exists():
+            print(f"Learning {args.words} real words, only this once (about a minute for 10000) ...")
+        talk.words = taught_store(kept, args.words)
+    if args.notebook:
+        talk.model.notebook = Notebook(args.notebook)
+    if args.every_skill:
+        print('It can also do this: "i soak the pillow .", "why is it wet ?", "i want to drink something cold ."')
+    print('Say something, such as "there is a bell and a pillow .", then "which one is loud ?".')
+    print('If it gets you wrong, say it again: "in other words , ...". "good night" lets it sleep and starts a new day; an empty line stops.')
+    while True:
+        try:
+            line = input("> ").strip()
+        except EOFError:
+            break
+        if not line:
+            break
+        if listening is not None:
+            waited = not listening.done
+            kinds, together = listening.heard()
+            if kinds is not None:
+                talk.listener.word_kinds, talk.together = kinds, together
+            if listening.failed is not None:
+                print(f"(It could not listen to real speech: {listening.failed}. It goes on without.)", file=sys.stderr)
+            elif waited and listening.done:
+                print("(It has finished listening to real speech.)")
+            if listening.done:
+                listening = None
+        if line.lower().strip(" .!") == "good night":
+            talk.sleep()
+            print("good morning .")
+        else:
+            print(talk.say(line).text)
+    if listening is not None and listening.still():
+        print("It goes on listening to real speech, and will be ready next time.")
+    if args.save:
+        talk.sleep()
+        talk.save(saved)
+        print(f"What it learned is kept in {saved}")
+    return 0
+
+
+def cmd_grammar(args: argparse.Namespace) -> int:
+    from neurogenesis.language.listener import raise_listener
+    from neurogenesis.language_test.models import words_of
+
+    print(f"Listening to {args.heard} real sentences said to children (about {max(1, args.heard // 3500)} min, after a download of 21 MB) ...")
+    circuit = raise_listener(args.seed, args.heard)
+    print('Type a sentence, such as "the dogs that i like is big ." Higher numbers sound more wrong. Empty line to stop.')
+    while True:
+        try:
+            line = input("> ").strip()
+        except EOFError:
+            break
+        if not line:
+            break
+        heard = circuit.word_by_word(tuple(words_of(line)))
+        print("  ".join(f"{w} {'?' if s is None else format(s, '.1f')}" for w, s in heard))
+        print(f"sounds wrong by {sum(s for _, s in heard if s is not None):.1f}")
     return 0
 
 
@@ -350,7 +513,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_gk = sub.add_parser("gpt-think", help="Run multi-step sensory thinking & autoregressive generation on a prompt")
     p_gk.add_argument("--prompt", type=str, required=True, help="Natural-language scene & query prompt")
+    p_gk.add_argument("--notebook", default=None, help="JSON notebook to look things up in when unsure")
     p_gk.set_defaults(func=cmd_gpt_think)
+
+    p_gplay = sub.add_parser("gpt-play", help="Let the saved brain find out what heating, cooling, soaking and dropping do (10 s)")
+    p_gplay.set_defaults(func=cmd_gpt_play)
 
     p_gteach = sub.add_parser("gpt-teach", help="Teach a novel unseen concept to NeuroGenesis-GPT online (zero retraining)")
     p_gteach.add_argument("--word", type=str, required=True, help="Novel concept word (e.g. orange, soup, glass)")
@@ -359,6 +526,31 @@ def build_parser() -> argparse.ArgumentParser:
     p_gteach.add_argument("--save", action="store_true")
     p_gteach.add_argument("--prompt", type=str, default=None, help="Optional zero-shot reasoning prompt to test immediately")
     p_gteach.set_defaults(func=cmd_gpt_teach)
+
+    p_words = sub.add_parser("words", help="Teach a fresh word store common English words, then look some up")
+    p_words.add_argument("lookup", nargs="+", help="A word to describe, or several in quotes to be named, e.g. lemon 'yellow citrus fruit'")
+    p_words.add_argument("--known", type=int, default=5000, help="How many words to teach it first")
+    p_words.set_defaults(func=cmd_words)
+
+    p_speak = sub.add_parser("gpt-speak", help="Let the brain tell in its own sentences what it senses and does")
+    p_speak.add_argument("things", nargs="*", help="What is there, such as: apple coffee*1 bell*3 (default: a random scene)")
+    p_speak.add_argument("--seed", type=int, default=0)
+    p_speak.set_defaults(func=cmd_gpt_speak)
+
+    p_talk = sub.add_parser("gpt-talk", help="Hold a conversation with a brain raised by gpt-train --everything")
+    p_talk.add_argument("--every-skill", action="store_true", help="One brain with every skill (keep it in another --memory)")
+    p_talk.add_argument("--notebook", default=None, help="JSON notebook to write in, and to look things up in when unsure")
+    p_talk.add_argument("--save", action="store_true", help="Keep the words and things it learned for next time")
+    p_talk.add_argument("--no-listen", action="store_true", help="Do without real speech, which tells it how words are used that no lesson had")
+    p_talk.add_argument("--memory", default="talks/latest.npz", help="Where they are kept")
+    p_talk.add_argument("--words", type=int, default=10000, help="How many real words it knows from descriptions (0 for none)")
+    p_talk.add_argument("--set-phrases", action="store_true", help="Answer in the few sentences it learned whole, instead of building its own")
+    p_talk.set_defaults(func=cmd_gpt_talk)
+
+    p_grammar = sub.add_parser("grammar", help="Raise a brain on real sentences and hear how wrong a sentence sounds to it")
+    p_grammar.add_argument("--heard", type=int, default=20000, help="Sentences it hears first")
+    p_grammar.add_argument("--seed", type=int, default=0)
+    p_grammar.set_defaults(func=cmd_grammar)
 
     return p
 

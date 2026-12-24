@@ -1,0 +1,634 @@
+{
+ "seeds": [
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008
+ ],
+ "summary": {
+  "none": {
+   "conversations, final": {
+    "every turn": [
+     0.9451,
+     0.0093
+    ],
+    "flawless conversations": [
+     0.5875,
+     0.0881
+    ],
+    "ask about new thing": [
+     0.9505,
+     0.0684
+    ],
+    "describe": [
+     0.9146,
+     0.0443
+    ],
+    "new thing described": [
+     1.0,
+     0.0
+    ],
+    "new word used": [
+     0.9583,
+     0.1102
+    ],
+    "same question, other thing": [
+     0.6246,
+     0.1494
+    ],
+    "scene": [
+     1.0,
+     0.0
+    ],
+    "thing arrives": [
+     1.0,
+     0.0
+    ],
+    "thing changes": [
+     1.0,
+     0.0
+    ],
+    "thing leaves": [
+     0.878,
+     0.0824
+    ],
+    "unknown word": [
+     0.9374,
+     0.0436
+    ],
+    "which one": [
+     0.9487,
+     0.0407
+    ],
+    "word explained": [
+     0.9672,
+     0.0664
+    ],
+    "yes or no": [
+     0.9233,
+     0.0424
+    ]
+   },
+   "conversations, final_2": {
+    "every turn": [
+     0.8996,
+     0.0166
+    ],
+    "flawless conversations": [
+     0.3917,
+     0.0795
+    ],
+    "ask about new thing": [
+     1.0,
+     0.0
+    ],
+    "describe": [
+     0.871,
+     0.0576
+    ],
+    "new thing described": [
+     1.0,
+     0.0
+    ],
+    "new word used": [
+     0.6457,
+     0.1988
+    ],
+    "same question, other thing": [
+     0.5777,
+     0.1922
+    ],
+    "scene": [
+     1.0,
+     0.0
+    ],
+    "thing arrives": [
+     1.0,
+     0.0
+    ],
+    "thing changes": [
+     0.9206,
+     0.072
+    ],
+    "thing leaves": [
+     0.8247,
+     0.1236
+    ],
+    "unknown word": [
+     0.9825,
+     0.0304
+    ],
+    "which one": [
+     0.843,
+     0.0784
+    ],
+    "word explained": [
+     0.8804,
+     0.1014
+    ],
+    "yes or no": [
+     0.9226,
+     0.0243
+    ]
+   },
+   "word forms": {
+    "every turn": [
+     0.9326,
+     0.0334
+    ],
+    "scene": [
+     1.0,
+     0.0
+    ],
+    "plural": [
+     0.7917,
+     0.101
+    ],
+    "touch_feel": [
+     0.9625,
+     0.0309
+    ],
+    "taste_bite": [
+     1.0,
+     0.0
+    ],
+    "most": [
+     0.9232,
+     0.0458
+    ]
+   },
+   "events": {
+    "every question": [
+     0.86,
+     0.075
+    ],
+    "active, doer": [
+     0.8594,
+     0.0883
+    ],
+    "two": [
+     0.8531,
+     0.0922
+    ],
+    "passive, doer": [
+     0.8656,
+     0.1125
+    ],
+    "active, done to": [
+     0.8781,
+     0.0592
+    ],
+    "passive, done to": [
+     0.8438,
+     0.0817
+    ]
+   }
+  }
+ },
+ "per_seed": [
+  {
+   "seed": 1001,
+   "none": {
+    "conversations, final": {
+     "every turn": 0.9272727272727272,
+     "flawless conversations": 0.43333333333333335,
+     "ask about new thing": 0.9333333333333333,
+     "describe": 0.9,
+     "new thing described": 1.0,
+     "new word used": 1.0,
+     "same question, other thing": 0.5833333333333334,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 1.0,
+     "thing leaves": 0.8181818181818182,
+     "unknown word": 0.875,
+     "which one": 0.9411764705882353,
+     "word explained": 1.0,
+     "yes or no": 0.8863636363636364
+    },
+    "conversations, final_2": {
+     "every turn": 0.9212121212121213,
+     "flawless conversations": 0.5,
+     "ask about new thing": 1.0,
+     "describe": 0.875,
+     "new thing described": 1.0,
+     "new word used": 0.5,
+     "same question, other thing": 0.75,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 1.0,
+     "thing leaves": 0.9090909090909091,
+     "unknown word": 1.0,
+     "which one": 0.8382352941176471,
+     "word explained": 0.9285714285714286,
+     "yes or no": 0.9318181818181818
+    },
+    "word forms": {
+     "every turn": 0.9448275862068966,
+     "scene": 1.0,
+     "plural": 0.8333333333333334,
+     "touch_feel": 1.0,
+     "taste_bite": 1.0,
+     "most": 0.896551724137931
+    },
+    "events": {
+     "every question": 0.95,
+     "active, doer": 1.0,
+     "two": 0.925,
+     "passive, doer": 0.975,
+     "active, done to": 0.975,
+     "passive, done to": 0.875
+    }
+   }
+  },
+  {
+   "seed": 1002,
+   "none": {
+    "conversations, final": {
+     "every turn": 0.9424242424242424,
+     "flawless conversations": 0.6333333333333333,
+     "ask about new thing": 0.7857142857142857,
+     "describe": 0.9347826086956522,
+     "new thing described": 1.0,
+     "new word used": 1.0,
+     "same question, other thing": 0.7333333333333333,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 1.0,
+     "thing leaves": 0.9,
+     "unknown word": 1.0,
+     "which one": 0.9655172413793104,
+     "word explained": 1.0,
+     "yes or no": 0.8695652173913043
+    },
+    "conversations, final_2": {
+     "every turn": 0.9,
+     "flawless conversations": 0.3,
+     "ask about new thing": 1.0,
+     "describe": 0.9347826086956522,
+     "new thing described": 1.0,
+     "new word used": 1.0,
+     "same question, other thing": 0.7333333333333333,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 0.868421052631579,
+     "thing leaves": 1.0,
+     "unknown word": 1.0,
+     "which one": 0.7241379310344828,
+     "word explained": 1.0,
+     "yes or no": 0.8913043478260869
+    },
+    "word forms": {
+     "every turn": 0.8865248226950354,
+     "scene": 1.0,
+     "plural": 0.6333333333333333,
+     "touch_feel": 0.9333333333333333,
+     "taste_bite": 1.0,
+     "most": 0.8928571428571429
+    },
+    "events": {
+     "every question": 0.84,
+     "active, doer": 0.85,
+     "two": 0.85,
+     "passive, doer": 0.825,
+     "active, done to": 0.825,
+     "passive, done to": 0.85
+    }
+   }
+  },
+  {
+   "seed": 1003,
+   "none": {
+    "conversations, final": {
+     "every turn": 0.9575757575757575,
+     "flawless conversations": 0.7,
+     "ask about new thing": 1.0,
+     "describe": 0.9705882352941176,
+     "new thing described": 1.0,
+     "new word used": 1.0,
+     "same question, other thing": 0.75,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 1.0,
+     "thing leaves": 0.75,
+     "unknown word": 1.0,
+     "which one": 0.9242424242424242,
+     "word explained": 1.0,
+     "yes or no": 0.9347826086956522
+    },
+    "conversations, final_2": {
+     "every turn": 0.8848484848484849,
+     "flawless conversations": 0.36666666666666664,
+     "ask about new thing": 1.0,
+     "describe": 0.8823529411764706,
+     "new thing described": 1.0,
+     "new word used": 0.8,
+     "same question, other thing": 0.5833333333333334,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 1.0,
+     "thing leaves": 0.75,
+     "unknown word": 1.0,
+     "which one": 0.7272727272727273,
+     "word explained": 0.75,
+     "yes or no": 0.9130434782608695
+    },
+    "word forms": {
+     "every turn": 1.0,
+     "scene": 1.0,
+     "plural": 1.0,
+     "touch_feel": 1.0,
+     "taste_bite": 1.0,
+     "most": 1.0
+    },
+    "events": {
+     "every question": 0.78,
+     "active, doer": 0.725,
+     "two": 0.75,
+     "passive, doer": 0.875,
+     "active, done to": 0.875,
+     "passive, done to": 0.675
+    }
+   }
+  },
+  {
+   "seed": 1004,
+   "none": {
+    "conversations, final": {
+     "every turn": 0.9393939393939394,
+     "flawless conversations": 0.4666666666666667,
+     "ask about new thing": 1.0,
+     "describe": 0.9534883720930233,
+     "new thing described": 1.0,
+     "new word used": 1.0,
+     "same question, other thing": 0.5454545454545454,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 1.0,
+     "thing leaves": 0.8333333333333334,
+     "unknown word": 0.9545454545454546,
+     "which one": 0.859375,
+     "word explained": 0.9375,
+     "yes or no": 0.9791666666666666
+    },
+    "conversations, final_2": {
+     "every turn": 0.9272727272727272,
+     "flawless conversations": 0.5,
+     "ask about new thing": 1.0,
+     "describe": 0.9302325581395349,
+     "new thing described": 1.0,
+     "new word used": 0.7142857142857143,
+     "same question, other thing": 0.6363636363636364,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 1.0,
+     "thing leaves": 0.8333333333333334,
+     "unknown word": 1.0,
+     "which one": 0.890625,
+     "word explained": 0.8125,
+     "yes or no": 0.9166666666666666
+    },
+    "word forms": {
+     "every turn": 0.9361702127659575,
+     "scene": 1.0,
+     "plural": 0.8333333333333334,
+     "touch_feel": 0.9333333333333333,
+     "taste_bite": 1.0,
+     "most": 0.9259259259259259
+    },
+    "events": {
+     "every question": 0.775,
+     "active, doer": 0.775,
+     "two": 0.725,
+     "passive, doer": 0.675,
+     "active, done to": 0.875,
+     "passive, done to": 0.825
+    }
+   }
+  },
+  {
+   "seed": 1005,
+   "none": {
+    "conversations, final": {
+     "every turn": 0.9484848484848485,
+     "flawless conversations": 0.6,
+     "ask about new thing": 0.9473684210526315,
+     "describe": 0.8928571428571429,
+     "new thing described": 1.0,
+     "new word used": 1.0,
+     "same question, other thing": 0.3333333333333333,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 1.0,
+     "thing leaves": 1.0,
+     "unknown word": 0.9285714285714286,
+     "which one": 0.984375,
+     "word explained": 1.0,
+     "yes or no": 0.9
+    },
+    "conversations, final_2": {
+     "every turn": 0.8909090909090909,
+     "flawless conversations": 0.36666666666666664,
+     "ask about new thing": 1.0,
+     "describe": 0.9285714285714286,
+     "new thing described": 1.0,
+     "new word used": 0.6363636363636364,
+     "same question, other thing": 0.1111111111111111,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 0.8043478260869565,
+     "thing leaves": 0.6,
+     "unknown word": 0.9285714285714286,
+     "which one": 0.921875,
+     "word explained": 1.0,
+     "yes or no": 0.9
+    },
+    "word forms": {
+     "every turn": 0.900709219858156,
+     "scene": 1.0,
+     "plural": 0.7,
+     "touch_feel": 0.9333333333333333,
+     "most": 0.8928571428571429,
+     "taste_bite": 1.0
+    },
+    "events": {
+     "every question": 0.95,
+     "active, doer": 0.9,
+     "two": 0.975,
+     "passive, doer": 1.0,
+     "active, done to": 0.925,
+     "passive, done to": 0.95
+    }
+   }
+  },
+  {
+   "seed": 1006,
+   "none": {
+    "conversations, final": {
+     "every turn": 0.9515151515151515,
+     "flawless conversations": 0.6333333333333333,
+     "ask about new thing": 1.0,
+     "describe": 0.9565217391304348,
+     "new thing described": 1.0,
+     "new word used": 0.6666666666666666,
+     "same question, other thing": 0.8461538461538461,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 1.0,
+     "thing leaves": 0.8888888888888888,
+     "unknown word": 0.896551724137931,
+     "which one": 0.9692307692307692,
+     "word explained": 0.8,
+     "yes or no": 1.0
+    },
+    "conversations, final_2": {
+     "every turn": 0.8757575757575757,
+     "flawless conversations": 0.26666666666666666,
+     "ask about new thing": 1.0,
+     "describe": 0.8478260869565217,
+     "new thing described": 1.0,
+     "new word used": 0.3333333333333333,
+     "same question, other thing": 0.6153846153846154,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 0.9032258064516129,
+     "thing leaves": 0.8888888888888888,
+     "unknown word": 0.9310344827586207,
+     "which one": 0.8153846153846154,
+     "word explained": 0.8666666666666667,
+     "yes or no": 0.925
+    },
+    "word forms": {
+     "every turn": 0.9202898550724637,
+     "scene": 1.0,
+     "plural": 0.7666666666666667,
+     "touch_feel": 0.9666666666666667,
+     "taste_bite": 1.0,
+     "most": 0.8846153846153846
+    },
+    "events": {
+     "every question": 0.825,
+     "active, doer": 0.825,
+     "two": 0.85,
+     "passive, doer": 0.825,
+     "active, done to": 0.85,
+     "passive, done to": 0.775
+    }
+   }
+  },
+  {
+   "seed": 1007,
+   "none": {
+    "conversations, final": {
+     "every turn": 0.9393939393939394,
+     "flawless conversations": 0.5666666666666667,
+     "ask about new thing": 0.9375,
+     "describe": 0.8333333333333334,
+     "new thing described": 1.0,
+     "new word used": 1.0,
+     "same question, other thing": 0.6666666666666666,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 1.0,
+     "thing leaves": 0.8333333333333334,
+     "unknown word": 0.9444444444444444,
+     "which one": 0.9459459459459459,
+     "word explained": 1.0,
+     "yes or no": 0.9090909090909091
+    },
+    "conversations, final_2": {
+     "every turn": 0.8909090909090909,
+     "flawless conversations": 0.4,
+     "ask about new thing": 1.0,
+     "describe": 0.7777777777777778,
+     "new thing described": 1.0,
+     "new word used": 0.45454545454545453,
+     "same question, other thing": 0.5,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 0.9428571428571428,
+     "thing leaves": 0.9166666666666666,
+     "unknown word": 1.0,
+     "which one": 0.8783783783783784,
+     "word explained": 0.7272727272727273,
+     "yes or no": 0.9772727272727273
+    },
+    "word forms": {
+     "every turn": 0.9571428571428572,
+     "scene": 1.0,
+     "plural": 0.8,
+     "touch_feel": 1.0,
+     "taste_bite": 1.0,
+     "most": 1.0
+    },
+    "events": {
+     "every question": 0.8,
+     "active, doer": 0.825,
+     "two": 0.775,
+     "passive, doer": 0.75,
+     "active, done to": 0.775,
+     "passive, done to": 0.875
+    }
+   }
+  },
+  {
+   "seed": 1008,
+   "none": {
+    "conversations, final": {
+     "every turn": 0.9545454545454546,
+     "flawless conversations": 0.6666666666666666,
+     "ask about new thing": 1.0,
+     "describe": 0.875,
+     "new thing described": 1.0,
+     "new word used": 1.0,
+     "same question, other thing": 0.5384615384615384,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 1.0,
+     "thing leaves": 1.0,
+     "unknown word": 0.9,
+     "which one": 1.0,
+     "word explained": 1.0,
+     "yes or no": 0.9074074074074074
+    },
+    "conversations, final_2": {
+     "every turn": 0.906060606060606,
+     "flawless conversations": 0.43333333333333335,
+     "ask about new thing": 1.0,
+     "describe": 0.7916666666666666,
+     "new thing described": 1.0,
+     "new word used": 0.7272727272727273,
+     "same question, other thing": 0.6923076923076923,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 0.8461538461538461,
+     "thing leaves": 0.7,
+     "unknown word": 1.0,
+     "which one": 0.9482758620689655,
+     "word explained": 0.9583333333333334,
+     "yes or no": 0.9259259259259259
+    },
+    "word forms": {
+     "every turn": 0.9148936170212766,
+     "scene": 1.0,
+     "plural": 0.7666666666666667,
+     "touch_feel": 0.9333333333333333,
+     "taste_bite": 1.0,
+     "most": 0.8928571428571429
+    },
+    "events": {
+     "every question": 0.96,
+     "active, doer": 0.975,
+     "two": 0.975,
+     "passive, doer": 1.0,
+     "active, done to": 0.925,
+     "passive, done to": 0.925
+    }
+   }
+  }
+ ]
+}

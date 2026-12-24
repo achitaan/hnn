@@ -72,6 +72,24 @@ python -m neurogenesis gpt-benchmark --seed 42
 python -m neurogenesis gpt-think --prompt "I see a red apple next to hot coffee. I bite the cold one."
 python -m neurogenesis gpt-think --prompt "I see a cactus next to a pillow. I touch the sharp one."
 
+# Hold a conversation: it follows what is around, counts, knows who did what to whom, understands "are the
+# apples cold ?", works out words from a dictionary, answers in its own sentences, and learns from
+# "in other words , ..." and overnight ("good night")
+python -m neurogenesis gpt-talk
+# The first time it also listens to real speech to children in the background, to find out how words are used (29 MB, 2.5 minutes; --no-listen skips it)
+
+# Type a sentence and hear how wrong each word sounds to a brain that listened to real speech (6 minutes of listening first)
+python -m neurogenesis grammar
+
+# Teach a fresh word store 5,000 real words, then look some up
+python -m neurogenesis words lemon elefant "yellow citrus fruit"
+
+# Hear it tell, in sentences it builds itself, what it senses and does
+python -m neurogenesis gpt-speak apple*2 coffee bell
+
+# The same brain with every skill: it also foresees events, gives reasons, uses tools, fetches things and keeps a notebook
+python -m neurogenesis gpt-talk --every-skill --memory talks/every_skill.npz --notebook talks/notes.json --save
+
 # 4. Stage 8 Online Continual Teaching + Zero-Shot Reasoning (no Transformer retraining!)
 python -m neurogenesis gpt-teach --word soup --exposures 6 --prompt "I see soup next to ice. I taste the hot one."
 

@@ -1,0 +1,1431 @@
+{
+  "seeds": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008
+  ],
+  "final": true,
+  "summary": {
+    "joined": {
+      "one_talk: small talk": {
+        "every turn": {
+          "mean": 0.8949,
+          "std": 0.0148
+        },
+        "flawless conversations": {
+          "mean": 0.3406,
+          "std": 0.0944
+        },
+        "ask about new thing": {
+          "mean": 0.9067,
+          "std": 0.0788
+        },
+        "describe": {
+          "mean": 0.9376,
+          "std": 0.0248
+        },
+        "new thing described": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "new word used": {
+          "mean": 0.4771,
+          "std": 0.1982
+        },
+        "same question, other thing": {
+          "mean": 0.6896,
+          "std": 0.0983
+        },
+        "scene": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "thing arrives": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "thing changes": {
+          "mean": 0.8307,
+          "std": 0.0766
+        },
+        "thing leaves": {
+          "mean": 0.8326,
+          "std": 0.0821
+        },
+        "unknown word": {
+          "mean": 0.9083,
+          "std": 0.1026
+        },
+        "which one": {
+          "mean": 0.9287,
+          "std": 0.0565
+        },
+        "word explained": {
+          "mean": 0.717,
+          "std": 0.1291
+        },
+        "yes or no": {
+          "mean": 0.9029,
+          "std": 0.0395
+        }
+      },
+      "one_talk: right skill": {
+        "after events, changed": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "after events, unchanged": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "compare": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "happen": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "how": {
+          "mean": 0.7313,
+          "std": 0.0717
+        },
+        "is it hot or loud": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "make": {
+          "mean": 0.7094,
+          "std": 0.099
+        },
+        "mixed: asks what a new thing is": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "mixed: fetched, then asked": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "mixed: fetched, then happens": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "mixed: just named, compare": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "mixed: just named, is it hot or loud": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "mixed: just named, then happens": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "mixed: sensed, then happens": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "mixed: told, then happens, changed": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "the thing nothing happened to": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "why": {
+          "mean": 0.61,
+          "std": 0.1922
+        },
+        "wish": {
+          "mean": 0.8906,
+          "std": 0.0462
+        }
+      },
+      "one_talk: right answer": {
+        "after events, changed": {
+          "mean": 0.9362,
+          "std": 0.048
+        },
+        "after events, unchanged": {
+          "mean": 0.925,
+          "std": 0.0886
+        },
+        "compare": {
+          "mean": 0.9551,
+          "std": 0.0329
+        },
+        "happen": {
+          "mean": 0.9298,
+          "std": 0.0508
+        },
+        "how": {
+          "mean": 0.7406,
+          "std": 0.0667
+        },
+        "is it hot or loud": {
+          "mean": 0.984,
+          "std": 0.0118
+        },
+        "make": {
+          "mean": 0.7437,
+          "std": 0.0998
+        },
+        "mixed: asks what a new thing is": {
+          "mean": 0.9896,
+          "std": 0.0295
+        },
+        "mixed: fetched, then asked": {
+          "mean": 0.9766,
+          "std": 0.0195
+        },
+        "mixed: fetched, then happens": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "mixed: just named, compare": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "mixed: just named, is it hot or loud": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "mixed: just named, then happens": {
+          "mean": 0.8487,
+          "std": 0.1515
+        },
+        "mixed: sensed, then happens": {
+          "mean": 0.9204,
+          "std": 0.0651
+        },
+        "mixed: told, then happens, changed": {
+          "mean": 0.7968,
+          "std": 0.061
+        },
+        "the thing nothing happened to": {
+          "mean": 0.9844,
+          "std": 0.0198
+        },
+        "why": {
+          "mean": 0.5517,
+          "std": 0.1381
+        },
+        "wish": {
+          "mean": 0.7844,
+          "std": 0.0626
+        }
+      }
+    },
+    "later": {
+      "one_talk: small talk": {
+        "every turn": {
+          "mean": 0.894,
+          "std": 0.0144
+        },
+        "flawless conversations": {
+          "mean": 0.3406,
+          "std": 0.0916
+        },
+        "ask about new thing": {
+          "mean": 0.9067,
+          "std": 0.0788
+        },
+        "describe": {
+          "mean": 0.9352,
+          "std": 0.0273
+        },
+        "new thing described": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "new word used": {
+          "mean": 0.4771,
+          "std": 0.1982
+        },
+        "same question, other thing": {
+          "mean": 0.6896,
+          "std": 0.0983
+        },
+        "scene": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "thing arrives": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "thing changes": {
+          "mean": 0.8307,
+          "std": 0.0766
+        },
+        "thing leaves": {
+          "mean": 0.8326,
+          "std": 0.0821
+        },
+        "unknown word": {
+          "mean": 0.9083,
+          "std": 0.1026
+        },
+        "which one": {
+          "mean": 0.9272,
+          "std": 0.0513
+        },
+        "word explained": {
+          "mean": 0.717,
+          "std": 0.1291
+        },
+        "yes or no": {
+          "mean": 0.9005,
+          "std": 0.05
+        }
+      },
+      "one_talk: right skill": {
+        "after events, changed": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "after events, unchanged": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "compare": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "happen": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "how": {
+          "mean": 0.7344,
+          "std": 0.0767
+        },
+        "is it hot or loud": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "make": {
+          "mean": 0.7406,
+          "std": 0.1187
+        },
+        "mixed: asks what a new thing is": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "mixed: fetched, then asked": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "mixed: fetched, then happens": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "mixed: just named, compare": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "mixed: just named, is it hot or loud": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "mixed: just named, then happens": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "mixed: sensed, then happens": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "mixed: told, then happens, changed": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "the thing nothing happened to": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "why": {
+          "mean": 0.6363,
+          "std": 0.2075
+        },
+        "wish": {
+          "mean": 0.8906,
+          "std": 0.0462
+        }
+      },
+      "one_talk: right answer": {
+        "after events, changed": {
+          "mean": 0.9171,
+          "std": 0.0684
+        },
+        "after events, unchanged": {
+          "mean": 0.9219,
+          "std": 0.0647
+        },
+        "compare": {
+          "mean": 0.9562,
+          "std": 0.0323
+        },
+        "happen": {
+          "mean": 0.9288,
+          "std": 0.05
+        },
+        "how": {
+          "mean": 0.7219,
+          "std": 0.0818
+        },
+        "is it hot or loud": {
+          "mean": 0.9845,
+          "std": 0.0146
+        },
+        "make": {
+          "mean": 0.7656,
+          "std": 0.1202
+        },
+        "mixed: asks what a new thing is": {
+          "mean": 0.9896,
+          "std": 0.0295
+        },
+        "mixed: fetched, then asked": {
+          "mean": 0.9677,
+          "std": 0.0418
+        },
+        "mixed: fetched, then happens": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "mixed: just named, compare": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "mixed: just named, is it hot or loud": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "mixed: just named, then happens": {
+          "mean": 0.8423,
+          "std": 0.1415
+        },
+        "mixed: sensed, then happens": {
+          "mean": 0.9225,
+          "std": 0.0643
+        },
+        "mixed: told, then happens, changed": {
+          "mean": 0.7519,
+          "std": 0.0916
+        },
+        "the thing nothing happened to": {
+          "mean": 0.9844,
+          "std": 0.016
+        },
+        "why": {
+          "mean": 0.5785,
+          "std": 0.1428
+        },
+        "wish": {
+          "mean": 0.7812,
+          "std": 0.0665
+        }
+      }
+    }
+  },
+  "per_seed": {
+    "alone": [
+      {
+        "seed": 1001
+      },
+      {
+        "seed": 1002
+      },
+      {
+        "seed": 1003
+      },
+      {
+        "seed": 1004
+      },
+      {
+        "seed": 1005
+      },
+      {
+        "seed": 1006
+      },
+      {
+        "seed": 1007
+      },
+      {
+        "seed": 1008
+      }
+    ],
+    "joined": [
+      {
+        "seed": 1001,
+        "one_talk: small talk": {
+          "every turn": 0.8977272727272727,
+          "flawless conversations": 0.325,
+          "ask about new thing": 1.0,
+          "describe": 0.9591836734693877,
+          "new thing described": 1.0,
+          "new word used": 0.4,
+          "same question, other thing": 0.5714285714285714,
+          "scene": 1.0,
+          "thing arrives": 1.0,
+          "thing changes": 0.7916666666666666,
+          "thing leaves": 0.8461538461538461,
+          "unknown word": 0.9310344827586207,
+          "which one": 0.9130434782608695,
+          "word explained": 0.6666666666666666,
+          "yes or no": 0.9076923076923077
+        },
+        "one_talk: right skill": {
+          "after events, changed": 1.0,
+          "after events, unchanged": 1.0,
+          "compare": 1.0,
+          "happen": 1.0,
+          "how": 0.8,
+          "is it hot or loud": 1.0,
+          "make": 0.825,
+          "mixed: asks what a new thing is": 1.0,
+          "mixed: fetched, then asked": 1.0,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 1.0,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 1.0,
+          "mixed: sensed, then happens": 1.0,
+          "mixed: told, then happens, changed": 1.0,
+          "the thing nothing happened to": 1.0,
+          "why": 0.8,
+          "wish": 0.85
+        },
+        "one_talk: right answer": {
+          "after events, changed": 0.9375,
+          "after events, unchanged": 0.9,
+          "compare": 1.0,
+          "happen": 0.9603960396039604,
+          "how": 0.8,
+          "is it hot or loud": 0.9830508474576272,
+          "make": 0.75,
+          "mixed: asks what a new thing is": 1.0,
+          "mixed: fetched, then asked": 0.9629629629629629,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 1.0,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 1.0,
+          "mixed: sensed, then happens": 0.9411764705882353,
+          "mixed: told, then happens, changed": 0.75,
+          "the thing nothing happened to": 1.0,
+          "why": 0.75,
+          "wish": 0.825
+        }
+      },
+      {
+        "seed": 1002,
+        "one_talk: small talk": {
+          "every turn": 0.9022727272727272,
+          "flawless conversations": 0.3,
+          "ask about new thing": 0.9444444444444444,
+          "describe": 0.9245283018867925,
+          "new thing described": 1.0,
+          "new word used": 0.25,
+          "same question, other thing": 0.7777777777777778,
+          "scene": 1.0,
+          "thing arrives": 1.0,
+          "thing changes": 0.7962962962962963,
+          "thing leaves": 0.7857142857142857,
+          "unknown word": 1.0,
+          "which one": 0.963855421686747,
+          "word explained": 0.72,
+          "yes or no": 0.8923076923076924
+        },
+        "one_talk: right skill": {
+          "after events, changed": 1.0,
+          "after events, unchanged": 1.0,
+          "compare": 1.0,
+          "happen": 1.0,
+          "how": 0.675,
+          "is it hot or loud": 1.0,
+          "make": 0.575,
+          "mixed: asks what a new thing is": 1.0,
+          "mixed: fetched, then asked": 1.0,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 1.0,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 1.0,
+          "mixed: sensed, then happens": 1.0,
+          "mixed: told, then happens, changed": 1.0,
+          "the thing nothing happened to": 1.0,
+          "why": 0.5294117647058824,
+          "wish": 0.85
+        },
+        "one_talk: right answer": {
+          "after events, changed": 0.9696969696969697,
+          "after events, unchanged": 0.95,
+          "compare": 0.9444444444444444,
+          "happen": 0.90625,
+          "how": 0.725,
+          "is it hot or loud": 1.0,
+          "make": 0.525,
+          "mixed: asks what a new thing is": 0.9166666666666666,
+          "mixed: fetched, then asked": 1.0,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 1.0,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 0.7777777777777778,
+          "mixed: sensed, then happens": 0.9,
+          "mixed: told, then happens, changed": 0.7692307692307693,
+          "the thing nothing happened to": 0.95,
+          "why": 0.47058823529411764,
+          "wish": 0.675
+        }
+      },
+      {
+        "seed": 1003,
+        "one_talk: small talk": {
+          "every turn": 0.8772727272727273,
+          "flawless conversations": 0.25,
+          "ask about new thing": 0.7894736842105263,
+          "describe": 0.8936170212765957,
+          "new thing described": 1.0,
+          "new word used": 0.3,
+          "same question, other thing": 0.6470588235294118,
+          "scene": 1.0,
+          "thing arrives": 1.0,
+          "thing changes": 0.7021276595744681,
+          "thing leaves": 1.0,
+          "unknown word": 0.9666666666666667,
+          "which one": 0.9425287356321839,
+          "word explained": 0.782608695652174,
+          "yes or no": 0.890625
+        },
+        "one_talk: right skill": {
+          "after events, changed": 1.0,
+          "after events, unchanged": 1.0,
+          "compare": 1.0,
+          "happen": 1.0,
+          "how": 0.825,
+          "is it hot or loud": 1.0,
+          "make": 0.7,
+          "mixed: asks what a new thing is": 1.0,
+          "mixed: fetched, then asked": 1.0,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 1.0,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 1.0,
+          "mixed: sensed, then happens": 1.0,
+          "mixed: told, then happens, changed": 1.0,
+          "the thing nothing happened to": 1.0,
+          "why": 0.4,
+          "wish": 0.95
+        },
+        "one_talk: right answer": {
+          "after events, changed": 1.0,
+          "after events, unchanged": 0.925,
+          "compare": 0.9428571428571428,
+          "happen": 1.0,
+          "how": 0.825,
+          "is it hot or loud": 0.9841269841269841,
+          "make": 0.775,
+          "mixed: asks what a new thing is": 1.0,
+          "mixed: fetched, then asked": 0.9666666666666667,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 1.0,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 0.8333333333333334,
+          "mixed: sensed, then happens": 0.9565217391304348,
+          "mixed: told, then happens, changed": 0.8285714285714286,
+          "the thing nothing happened to": 1.0,
+          "why": 0.4,
+          "wish": 0.85
+        }
+      },
+      {
+        "seed": 1004,
+        "one_talk: small talk": {
+          "every turn": 0.8818181818181818,
+          "flawless conversations": 0.2,
+          "ask about new thing": 0.8235294117647058,
+          "describe": 0.95,
+          "new thing described": 1.0,
+          "new word used": 0.5714285714285714,
+          "same question, other thing": 0.7333333333333333,
+          "scene": 1.0,
+          "thing arrives": 1.0,
+          "thing changes": 0.88,
+          "thing leaves": 0.8,
+          "unknown word": 0.75,
+          "which one": 0.8461538461538461,
+          "word explained": 0.75,
+          "yes or no": 0.9137931034482759
+        },
+        "one_talk: right skill": {
+          "after events, changed": 1.0,
+          "after events, unchanged": 1.0,
+          "compare": 1.0,
+          "happen": 1.0,
+          "how": 0.775,
+          "is it hot or loud": 1.0,
+          "make": 0.725,
+          "mixed: asks what a new thing is": 1.0,
+          "mixed: fetched, then asked": 1.0,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 1.0,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 1.0,
+          "mixed: sensed, then happens": 1.0,
+          "mixed: told, then happens, changed": 1.0,
+          "the thing nothing happened to": 1.0,
+          "why": 0.9375,
+          "wish": 0.95
+        },
+        "one_talk: right answer": {
+          "after events, changed": 0.9032258064516129,
+          "after events, unchanged": 0.925,
+          "compare": 0.9090909090909091,
+          "happen": 0.8571428571428571,
+          "how": 0.775,
+          "is it hot or loud": 0.9841269841269841,
+          "make": 0.725,
+          "mixed: asks what a new thing is": 1.0,
+          "mixed: fetched, then asked": 1.0,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 1.0,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 0.75,
+          "mixed: sensed, then happens": 0.7777777777777778,
+          "mixed: told, then happens, changed": 0.8181818181818182,
+          "the thing nothing happened to": 0.9625,
+          "why": 0.75,
+          "wish": 0.85
+        }
+      },
+      {
+        "seed": 1005,
+        "one_talk: small talk": {
+          "every turn": 0.8931818181818182,
+          "flawless conversations": 0.4,
+          "ask about new thing": 0.8571428571428571,
+          "describe": 0.9722222222222222,
+          "new thing described": 1.0,
+          "new word used": 0.8181818181818182,
+          "same question, other thing": 0.6153846153846154,
+          "scene": 1.0,
+          "thing arrives": 1.0,
+          "thing changes": 0.8253968253968254,
+          "thing leaves": 0.8333333333333334,
+          "unknown word": 0.8095238095238095,
+          "which one": 0.8571428571428571,
+          "word explained": 0.8888888888888888,
+          "yes or no": 0.9516129032258065
+        },
+        "one_talk: right skill": {
+          "after events, changed": 1.0,
+          "after events, unchanged": 1.0,
+          "compare": 1.0,
+          "happen": 1.0,
+          "how": 0.775,
+          "is it hot or loud": 1.0,
+          "make": 0.55,
+          "mixed: asks what a new thing is": 1.0,
+          "mixed: fetched, then asked": 1.0,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 1.0,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 1.0,
+          "mixed: sensed, then happens": 1.0,
+          "mixed: told, then happens, changed": 1.0,
+          "the thing nothing happened to": 1.0,
+          "why": 0.47368421052631576,
+          "wish": 0.85
+        },
+        "one_talk: right answer": {
+          "after events, changed": 0.875,
+          "after events, unchanged": 1.0,
+          "compare": 0.9393939393939394,
+          "happen": 0.8958333333333334,
+          "how": 0.725,
+          "is it hot or loud": 0.9836065573770492,
+          "make": 0.75,
+          "mixed: asks what a new thing is": 1.0,
+          "mixed: fetched, then asked": 1.0,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 1.0,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 0.5714285714285714,
+          "mixed: sensed, then happens": 0.9411764705882353,
+          "mixed: told, then happens, changed": 0.8378378378378378,
+          "the thing nothing happened to": 1.0,
+          "why": 0.47368421052631576,
+          "wish": 0.725
+        }
+      },
+      {
+        "seed": 1006,
+        "one_talk: small talk": {
+          "every turn": 0.9181818181818182,
+          "flawless conversations": 0.5,
+          "ask about new thing": 0.9444444444444444,
+          "describe": 0.9298245614035088,
+          "new thing described": 1.0,
+          "new word used": 0.4,
+          "same question, other thing": 0.6,
+          "scene": 1.0,
+          "thing arrives": 1.0,
+          "thing changes": 0.8260869565217391,
+          "thing leaves": 0.7272727272727273,
+          "unknown word": 1.0,
+          "which one": 0.9885057471264368,
+          "word explained": 0.8181818181818182,
+          "yes or no": 0.9473684210526315
+        },
+        "one_talk: right skill": {
+          "after events, changed": 1.0,
+          "after events, unchanged": 1.0,
+          "compare": 1.0,
+          "happen": 1.0,
+          "how": 0.675,
+          "is it hot or loud": 1.0,
+          "make": 0.75,
+          "mixed: asks what a new thing is": 1.0,
+          "mixed: fetched, then asked": 1.0,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 1.0,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 1.0,
+          "mixed: sensed, then happens": 1.0,
+          "mixed: told, then happens, changed": 1.0,
+          "the thing nothing happened to": 1.0,
+          "why": 0.42857142857142855,
+          "wish": 0.85
+        },
+        "one_talk: right answer": {
+          "after events, changed": 0.967741935483871,
+          "after events, unchanged": 0.725,
+          "compare": 0.9736842105263158,
+          "happen": 0.8823529411764706,
+          "how": 0.775,
+          "is it hot or loud": 0.9692307692307692,
+          "make": 0.875,
+          "mixed: asks what a new thing is": 1.0,
+          "mixed: fetched, then asked": 0.9615384615384616,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 1.0,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 1.0,
+          "mixed: sensed, then happens": 1.0,
+          "mixed: told, then happens, changed": 0.8333333333333334,
+          "the thing nothing happened to": 1.0,
+          "why": 0.42857142857142855,
+          "wish": 0.75
+        }
+      },
+      {
+        "seed": 1007,
+        "one_talk: small talk": {
+          "every turn": 0.8795454545454545,
+          "flawless conversations": 0.35,
+          "ask about new thing": 0.8947368421052632,
+          "describe": 0.9230769230769231,
+          "new thing described": 1.0,
+          "new word used": 0.38461538461538464,
+          "same question, other thing": 0.8571428571428571,
+          "scene": 1.0,
+          "thing arrives": 1.0,
+          "thing changes": 0.8571428571428571,
+          "thing leaves": 0.8823529411764706,
+          "unknown word": 0.8095238095238095,
+          "which one": 1.0,
+          "word explained": 0.4642857142857143,
+          "yes or no": 0.8245614035087719
+        },
+        "one_talk: right skill": {
+          "after events, changed": 1.0,
+          "after events, unchanged": 1.0,
+          "compare": 1.0,
+          "happen": 1.0,
+          "how": 0.625,
+          "is it hot or loud": 1.0,
+          "make": 0.75,
+          "mixed: asks what a new thing is": 1.0,
+          "mixed: fetched, then asked": 1.0,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 1.0,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 1.0,
+          "mixed: sensed, then happens": 1.0,
+          "mixed: told, then happens, changed": 1.0,
+          "the thing nothing happened to": 1.0,
+          "why": 0.7222222222222222,
+          "wish": 0.925
+        },
+        "one_talk: right answer": {
+          "after events, changed": 0.8709677419354839,
+          "after events, unchanged": 1.0,
+          "compare": 0.9310344827586207,
+          "happen": 0.967741935483871,
+          "how": 0.625,
+          "is it hot or loud": 1.0,
+          "make": 0.75,
+          "mixed: asks what a new thing is": 1.0,
+          "mixed: fetched, then asked": 0.96,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 1.0,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 0.8571428571428571,
+          "mixed: sensed, then happens": 0.9375,
+          "mixed: told, then happens, changed": 0.6764705882352942,
+          "the thing nothing happened to": 0.9875,
+          "why": 0.6111111111111112,
+          "wish": 0.8
+        }
+      },
+      {
+        "seed": 1008,
+        "one_talk: small talk": {
+          "every turn": 0.9090909090909091,
+          "flawless conversations": 0.4,
+          "ask about new thing": 1.0,
+          "describe": 0.9487179487179487,
+          "new thing described": 1.0,
+          "new word used": 0.6923076923076923,
+          "same question, other thing": 0.7142857142857143,
+          "scene": 1.0,
+          "thing arrives": 1.0,
+          "thing changes": 0.9672131147540983,
+          "thing leaves": 0.7857142857142857,
+          "unknown word": 1.0,
+          "which one": 0.9186046511627907,
+          "word explained": 0.6451612903225806,
+          "yes or no": 0.8955223880597015
+        },
+        "one_talk: right skill": {
+          "after events, changed": 1.0,
+          "after events, unchanged": 1.0,
+          "compare": 1.0,
+          "happen": 1.0,
+          "how": 0.7,
+          "is it hot or loud": 1.0,
+          "make": 0.8,
+          "mixed: asks what a new thing is": 1.0,
+          "mixed: fetched, then asked": 1.0,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 1.0,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 1.0,
+          "mixed: sensed, then happens": 1.0,
+          "mixed: told, then happens, changed": 1.0,
+          "the thing nothing happened to": 1.0,
+          "why": 0.5882352941176471,
+          "wish": 0.9
+        },
+        "one_talk: right answer": {
+          "after events, changed": 0.9655172413793104,
+          "after events, unchanged": 0.975,
+          "compare": 1.0,
+          "happen": 0.96875,
+          "how": 0.675,
+          "is it hot or loud": 0.9682539682539683,
+          "make": 0.8,
+          "mixed: asks what a new thing is": 1.0,
+          "mixed: fetched, then asked": 0.9615384615384616,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 1.0,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 1.0,
+          "mixed: sensed, then happens": 0.9090909090909091,
+          "mixed: told, then happens, changed": 0.8611111111111112,
+          "the thing nothing happened to": 0.975,
+          "why": 0.5294117647058824,
+          "wish": 0.8
+        }
+      }
+    ],
+    "later": [
+      {
+        "seed": 1001,
+        "one_talk: small talk": {
+          "every turn": 0.8977272727272727,
+          "flawless conversations": 0.325,
+          "ask about new thing": 1.0,
+          "describe": 0.9591836734693877,
+          "new thing described": 1.0,
+          "new word used": 0.4,
+          "same question, other thing": 0.5714285714285714,
+          "scene": 1.0,
+          "thing arrives": 1.0,
+          "thing changes": 0.7916666666666666,
+          "thing leaves": 0.8461538461538461,
+          "unknown word": 0.9310344827586207,
+          "which one": 0.9130434782608695,
+          "word explained": 0.6666666666666666,
+          "yes or no": 0.9076923076923077
+        },
+        "one_talk: right skill": {
+          "after events, changed": 1.0,
+          "after events, unchanged": 1.0,
+          "compare": 1.0,
+          "happen": 1.0,
+          "how": 0.8,
+          "is it hot or loud": 1.0,
+          "make": 0.825,
+          "mixed: asks what a new thing is": 1.0,
+          "mixed: fetched, then asked": 1.0,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 1.0,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 1.0,
+          "mixed: sensed, then happens": 1.0,
+          "mixed: told, then happens, changed": 1.0,
+          "the thing nothing happened to": 1.0,
+          "why": 0.8,
+          "wish": 0.85
+        },
+        "one_talk: right answer": {
+          "after events, changed": 0.9375,
+          "after events, unchanged": 0.925,
+          "compare": 1.0,
+          "happen": 0.9603960396039604,
+          "how": 0.8,
+          "is it hot or loud": 1.0,
+          "make": 0.7,
+          "mixed: asks what a new thing is": 1.0,
+          "mixed: fetched, then asked": 0.9629629629629629,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 1.0,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 0.875,
+          "mixed: sensed, then happens": 0.9411764705882353,
+          "mixed: told, then happens, changed": 0.8125,
+          "the thing nothing happened to": 0.9875,
+          "why": 0.75,
+          "wish": 0.825
+        }
+      },
+      {
+        "seed": 1002,
+        "one_talk: small talk": {
+          "every turn": 0.9022727272727272,
+          "flawless conversations": 0.3,
+          "ask about new thing": 0.9444444444444444,
+          "describe": 0.9245283018867925,
+          "new thing described": 1.0,
+          "new word used": 0.25,
+          "same question, other thing": 0.7777777777777778,
+          "scene": 1.0,
+          "thing arrives": 1.0,
+          "thing changes": 0.7962962962962963,
+          "thing leaves": 0.7857142857142857,
+          "unknown word": 1.0,
+          "which one": 0.963855421686747,
+          "word explained": 0.72,
+          "yes or no": 0.8923076923076924
+        },
+        "one_talk: right skill": {
+          "after events, changed": 1.0,
+          "after events, unchanged": 1.0,
+          "compare": 1.0,
+          "happen": 1.0,
+          "how": 0.675,
+          "is it hot or loud": 1.0,
+          "make": 0.575,
+          "mixed: asks what a new thing is": 1.0,
+          "mixed: fetched, then asked": 1.0,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 1.0,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 1.0,
+          "mixed: sensed, then happens": 1.0,
+          "mixed: told, then happens, changed": 1.0,
+          "the thing nothing happened to": 1.0,
+          "why": 0.5294117647058824,
+          "wish": 0.85
+        },
+        "one_talk: right answer": {
+          "after events, changed": 1.0,
+          "after events, unchanged": 0.925,
+          "compare": 0.9444444444444444,
+          "happen": 0.90625,
+          "how": 0.725,
+          "is it hot or loud": 1.0,
+          "make": 0.525,
+          "mixed: asks what a new thing is": 0.9166666666666666,
+          "mixed: fetched, then asked": 1.0,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 1.0,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 0.7777777777777778,
+          "mixed: sensed, then happens": 0.95,
+          "mixed: told, then happens, changed": 0.7692307692307693,
+          "the thing nothing happened to": 0.9875,
+          "why": 0.47058823529411764,
+          "wish": 0.675
+        }
+      },
+      {
+        "seed": 1003,
+        "one_talk: small talk": {
+          "every turn": 0.8795454545454545,
+          "flawless conversations": 0.275,
+          "ask about new thing": 0.7894736842105263,
+          "describe": 0.8936170212765957,
+          "new thing described": 1.0,
+          "new word used": 0.3,
+          "same question, other thing": 0.6470588235294118,
+          "scene": 1.0,
+          "thing arrives": 1.0,
+          "thing changes": 0.7021276595744681,
+          "thing leaves": 1.0,
+          "unknown word": 0.9666666666666667,
+          "which one": 0.9425287356321839,
+          "word explained": 0.782608695652174,
+          "yes or no": 0.90625
+        },
+        "one_talk: right skill": {
+          "after events, changed": 1.0,
+          "after events, unchanged": 1.0,
+          "compare": 1.0,
+          "happen": 1.0,
+          "how": 0.85,
+          "is it hot or loud": 1.0,
+          "make": 0.85,
+          "mixed: asks what a new thing is": 1.0,
+          "mixed: fetched, then asked": 1.0,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 1.0,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 1.0,
+          "mixed: sensed, then happens": 1.0,
+          "mixed: told, then happens, changed": 1.0,
+          "the thing nothing happened to": 1.0,
+          "why": 0.4444444444444444,
+          "wish": 0.95
+        },
+        "one_talk: right answer": {
+          "after events, changed": 0.90625,
+          "after events, unchanged": 0.925,
+          "compare": 0.9473684210526315,
+          "happen": 1.0,
+          "how": 0.8,
+          "is it hot or loud": 0.9863013698630136,
+          "make": 0.875,
+          "mixed: asks what a new thing is": 1.0,
+          "mixed: fetched, then asked": 0.9354838709677419,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 1.0,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 0.875,
+          "mixed: sensed, then happens": 0.92,
+          "mixed: told, then happens, changed": 0.8181818181818182,
+          "the thing nothing happened to": 1.0,
+          "why": 0.4444444444444444,
+          "wish": 0.85
+        }
+      },
+      {
+        "seed": 1004,
+        "one_talk: small talk": {
+          "every turn": 0.884090909090909,
+          "flawless conversations": 0.2,
+          "ask about new thing": 0.8235294117647058,
+          "describe": 0.95,
+          "new thing described": 1.0,
+          "new word used": 0.5714285714285714,
+          "same question, other thing": 0.7333333333333333,
+          "scene": 1.0,
+          "thing arrives": 1.0,
+          "thing changes": 0.88,
+          "thing leaves": 0.8,
+          "unknown word": 0.75,
+          "which one": 0.8571428571428571,
+          "word explained": 0.75,
+          "yes or no": 0.9137931034482759
+        },
+        "one_talk: right skill": {
+          "after events, changed": 1.0,
+          "after events, unchanged": 1.0,
+          "compare": 1.0,
+          "happen": 1.0,
+          "how": 0.775,
+          "is it hot or loud": 1.0,
+          "make": 0.725,
+          "mixed: asks what a new thing is": 1.0,
+          "mixed: fetched, then asked": 1.0,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 1.0,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 1.0,
+          "mixed: sensed, then happens": 1.0,
+          "mixed: told, then happens, changed": 1.0,
+          "the thing nothing happened to": 1.0,
+          "why": 0.9375,
+          "wish": 0.95
+        },
+        "one_talk: right answer": {
+          "after events, changed": 0.9032258064516129,
+          "after events, unchanged": 0.95,
+          "compare": 0.9090909090909091,
+          "happen": 0.8571428571428571,
+          "how": 0.775,
+          "is it hot or loud": 0.9682539682539683,
+          "make": 0.725,
+          "mixed: asks what a new thing is": 1.0,
+          "mixed: fetched, then asked": 1.0,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 1.0,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 0.75,
+          "mixed: sensed, then happens": 0.7777777777777778,
+          "mixed: told, then happens, changed": 0.7878787878787878,
+          "the thing nothing happened to": 0.9625,
+          "why": 0.75,
+          "wish": 0.85
+        }
+      },
+      {
+        "seed": 1005,
+        "one_talk: small talk": {
+          "every turn": 0.8931818181818182,
+          "flawless conversations": 0.4,
+          "ask about new thing": 0.8571428571428571,
+          "describe": 0.9722222222222222,
+          "new thing described": 1.0,
+          "new word used": 0.8181818181818182,
+          "same question, other thing": 0.6153846153846154,
+          "scene": 1.0,
+          "thing arrives": 1.0,
+          "thing changes": 0.8253968253968254,
+          "thing leaves": 0.8333333333333334,
+          "unknown word": 0.8095238095238095,
+          "which one": 0.8571428571428571,
+          "word explained": 0.8888888888888888,
+          "yes or no": 0.9516129032258065
+        },
+        "one_talk: right skill": {
+          "after events, changed": 1.0,
+          "after events, unchanged": 1.0,
+          "compare": 1.0,
+          "happen": 1.0,
+          "how": 0.775,
+          "is it hot or loud": 1.0,
+          "make": 0.55,
+          "mixed: asks what a new thing is": 1.0,
+          "mixed: fetched, then asked": 1.0,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 1.0,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 1.0,
+          "mixed: sensed, then happens": 1.0,
+          "mixed: told, then happens, changed": 1.0,
+          "the thing nothing happened to": 1.0,
+          "why": 0.47368421052631576,
+          "wish": 0.85
+        },
+        "one_talk: right answer": {
+          "after events, changed": 0.875,
+          "after events, unchanged": 1.0,
+          "compare": 0.9393939393939394,
+          "happen": 0.8958333333333334,
+          "how": 0.725,
+          "is it hot or loud": 0.9836065573770492,
+          "make": 0.75,
+          "mixed: asks what a new thing is": 1.0,
+          "mixed: fetched, then asked": 1.0,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 1.0,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 0.5714285714285714,
+          "mixed: sensed, then happens": 0.9411764705882353,
+          "mixed: told, then happens, changed": 0.6216216216216216,
+          "the thing nothing happened to": 1.0,
+          "why": 0.47368421052631576,
+          "wish": 0.7
+        }
+      },
+      {
+        "seed": 1006,
+        "one_talk: small talk": {
+          "every turn": 0.9136363636363637,
+          "flawless conversations": 0.5,
+          "ask about new thing": 0.9444444444444444,
+          "describe": 0.9298245614035088,
+          "new thing described": 1.0,
+          "new word used": 0.4,
+          "same question, other thing": 0.6,
+          "scene": 1.0,
+          "thing arrives": 1.0,
+          "thing changes": 0.8260869565217391,
+          "thing leaves": 0.7272727272727273,
+          "unknown word": 1.0,
+          "which one": 0.9655172413793104,
+          "word explained": 0.8181818181818182,
+          "yes or no": 0.9473684210526315
+        },
+        "one_talk: right skill": {
+          "after events, changed": 1.0,
+          "after events, unchanged": 1.0,
+          "compare": 1.0,
+          "happen": 1.0,
+          "how": 0.675,
+          "is it hot or loud": 1.0,
+          "make": 0.75,
+          "mixed: asks what a new thing is": 1.0,
+          "mixed: fetched, then asked": 1.0,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 1.0,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 1.0,
+          "mixed: sensed, then happens": 1.0,
+          "mixed: told, then happens, changed": 1.0,
+          "the thing nothing happened to": 1.0,
+          "why": 0.42857142857142855,
+          "wish": 0.85
+        },
+        "one_talk: right answer": {
+          "after events, changed": 0.967741935483871,
+          "after events, unchanged": 0.775,
+          "compare": 0.9736842105263158,
+          "happen": 0.8823529411764706,
+          "how": 0.725,
+          "is it hot or loud": 0.9692307692307692,
+          "make": 0.875,
+          "mixed: asks what a new thing is": 1.0,
+          "mixed: fetched, then asked": 1.0,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 1.0,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 1.0,
+          "mixed: sensed, then happens": 1.0,
+          "mixed: told, then happens, changed": 0.7777777777777778,
+          "the thing nothing happened to": 1.0,
+          "why": 0.42857142857142855,
+          "wish": 0.75
+        }
+      },
+      {
+        "seed": 1007,
+        "one_talk: small talk": {
+          "every turn": 0.8727272727272727,
+          "flawless conversations": 0.325,
+          "ask about new thing": 0.8947368421052632,
+          "describe": 0.9038461538461539,
+          "new thing described": 1.0,
+          "new word used": 0.38461538461538464,
+          "same question, other thing": 0.8571428571428571,
+          "scene": 1.0,
+          "thing arrives": 1.0,
+          "thing changes": 0.8571428571428571,
+          "thing leaves": 0.8823529411764706,
+          "unknown word": 0.8095238095238095,
+          "which one": 1.0,
+          "word explained": 0.4642857142857143,
+          "yes or no": 0.7894736842105263
+        },
+        "one_talk: right skill": {
+          "after events, changed": 1.0,
+          "after events, unchanged": 1.0,
+          "compare": 1.0,
+          "happen": 1.0,
+          "how": 0.625,
+          "is it hot or loud": 1.0,
+          "make": 0.85,
+          "mixed: asks what a new thing is": 1.0,
+          "mixed: fetched, then asked": 1.0,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 1.0,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 1.0,
+          "mixed: sensed, then happens": 1.0,
+          "mixed: told, then happens, changed": 1.0,
+          "the thing nothing happened to": 1.0,
+          "why": 0.8888888888888888,
+          "wish": 0.925
+        },
+        "one_talk: right answer": {
+          "after events, changed": 0.78125,
+          "after events, unchanged": 0.925,
+          "compare": 0.9354838709677419,
+          "happen": 0.9595959595959596,
+          "how": 0.55,
+          "is it hot or loud": 1.0,
+          "make": 0.875,
+          "mixed: asks what a new thing is": 1.0,
+          "mixed: fetched, then asked": 0.8846153846153846,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 1.0,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 0.8888888888888888,
+          "mixed: sensed, then happens": 0.9411764705882353,
+          "mixed: told, then happens, changed": 0.5945945945945946,
+          "the thing nothing happened to": 0.9625,
+          "why": 0.7222222222222222,
+          "wish": 0.8
+        }
+      },
+      {
+        "seed": 1008,
+        "one_talk: small talk": {
+          "every turn": 0.9090909090909091,
+          "flawless conversations": 0.4,
+          "ask about new thing": 1.0,
+          "describe": 0.9487179487179487,
+          "new thing described": 1.0,
+          "new word used": 0.6923076923076923,
+          "same question, other thing": 0.7142857142857143,
+          "scene": 1.0,
+          "thing arrives": 1.0,
+          "thing changes": 0.9672131147540983,
+          "thing leaves": 0.7857142857142857,
+          "unknown word": 1.0,
+          "which one": 0.9186046511627907,
+          "word explained": 0.6451612903225806,
+          "yes or no": 0.8955223880597015
+        },
+        "one_talk: right skill": {
+          "after events, changed": 1.0,
+          "after events, unchanged": 1.0,
+          "compare": 1.0,
+          "happen": 1.0,
+          "how": 0.7,
+          "is it hot or loud": 1.0,
+          "make": 0.8,
+          "mixed: asks what a new thing is": 1.0,
+          "mixed: fetched, then asked": 1.0,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 1.0,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 1.0,
+          "mixed: sensed, then happens": 1.0,
+          "mixed: told, then happens, changed": 1.0,
+          "the thing nothing happened to": 1.0,
+          "why": 0.5882352941176471,
+          "wish": 0.9
+        },
+        "one_talk: right answer": {
+          "after events, changed": 0.9655172413793104,
+          "after events, unchanged": 0.95,
+          "compare": 1.0,
+          "happen": 0.96875,
+          "how": 0.675,
+          "is it hot or loud": 0.9682539682539683,
+          "make": 0.8,
+          "mixed: asks what a new thing is": 1.0,
+          "mixed: fetched, then asked": 0.9583333333333334,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 1.0,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 1.0,
+          "mixed: sensed, then happens": 0.9090909090909091,
+          "mixed: told, then happens, changed": 0.8333333333333334,
+          "the thing nothing happened to": 0.975,
+          "why": 0.5882352941176471,
+          "wish": 0.8
+        }
+      }
+    ]
+  }
+}

@@ -35,6 +35,14 @@ _C_F64_P = ctypes.POINTER(ctypes.c_double)
 _C_I64_P = ctypes.POINTER(ctypes.c_int64)
 
 
+_NEURON_ARRAYS = (
+    "is_lesioned", "tau_m", "tau_theta", "tau_ref", "v_rest", "v_reset", "theta_base", "theta_adapt_inc",
+    "tau_trace_pre", "tau_trace_post", "neuron_target_rate",
+    "inv_tau_m", "inv_tau_theta", "inv_tau_trace_pre", "inv_tau_trace_post",
+)
+_SYNAPSE_ARRAYS = ("syn_pre", "syn_post", "syn_weight", "syn_delay", "syn_group", "syn_w_min", "syn_w_max")
+
+
 def _load_cpp_kernel() -> Optional[ctypes.CDLL]:
     """Compile (if needed) and load the C++17 continuous-time spiking kernel."""
     global _LIB_CACHE
@@ -140,6 +148,10 @@ class SynapseGroup:
     w_min: float = 0.0
     w_max: float = 1.0
     is_inhibitory: bool = False
+    # How the synapses were made, so that more can be made when a population grows
+    one_to_one: bool = False
+    w_init_range: Optional[Tuple[float, float]] = None   # None if made from a given matrix
+    delay_range: Tuple[float, float] = (1.0, 2.5)
 
     @property
     def slice(self) -> slice:
@@ -393,8 +405,12 @@ class EventDrivenSpikingNetwork:
         symmetric_stdp: bool = False,
         target_weight_sum: float = 0.0,
         weights_matrix: Optional[np.ndarray] = None,
+        pairs: Optional[Tuple[np.ndarray, np.ndarray]] = None,
     ) -> SynapseGroup:
-        """Connect two populations with individualized axonal conduction delays."""
+        """
+        Connect two populations with individualized axonal conduction delays. `pairs` lists the
+        connected neurons, for projections too sparse for a matrix.
+        """
         assert not self.compiled, "Cannot add projections after compile()"
         assert name not in self.groups, f"Projection {name} already exists"
 
@@ -425,7 +441,11 @@ class EventDrivenSpikingNetwork:
         post_list: List[int] = []
         w_list: List[float] = []
 
-        if one_to_one:
+        if pairs is not None:
+            pre_idx = (np.asarray(pairs[0]) + p_pre.start_idx).astype(np.int32)
+            post_idx = (np.asarray(pairs[1]) + p_post.start_idx).astype(np.int32)
+            weights = self.rng.uniform(w_init_range[0], w_init_range[1], size=len(pre_idx)).astype(np.float32)
+        elif one_to_one:
             assert p_pre.size == p_post.size, f"one_to_one requires equal sizes ({p_pre.size} vs {p_post.size})"
             pre_idx = np.arange(p_pre.start_idx, p_pre.end_idx, dtype=np.int32)
             post_idx = np.arange(p_post.start_idx, p_post.end_idx, dtype=np.int32)
@@ -444,7 +464,9 @@ class EventDrivenSpikingNetwork:
             post_idx = (nz_j + p_post.start_idx).astype(np.int32)
             weights = mat[nz_i, nz_j].astype(np.float32)
         else:
-            if connectivity >= 0.999:
+            if connectivity <= 0.0:   # no synapses yet; they are sprouted later (see `sprout`)
+                ii = jj = np.empty(0, dtype=np.int32)
+            elif connectivity >= 0.999:
                 ii, jj = np.meshgrid(
                     np.arange(p_pre.size, dtype=np.int32),
                     np.arange(p_post.size, dtype=np.int32),
@@ -486,6 +508,9 @@ class EventDrivenSpikingNetwork:
             w_min=w_min,
             w_max=w_max,
             is_inhibitory=p_pre.is_inhibitory,
+            one_to_one=one_to_one,
+            w_init_range=w_init_range if weights_matrix is None and (one_to_one or connectivity >= 0.999) else None,
+            delay_range=delay_range,
         )
         self.groups[name] = grp
         self.group_order.append(name)
@@ -588,6 +613,82 @@ class EventDrivenSpikingNetwork:
         self._ensure_group_scratch()
         self.rebuild_csr()
 
+    def grow_populations(self, names: Sequence[str], extra: int, tracts: Sequence[str]) -> None:
+        """
+        Add `extra` neurons to each population in `names`, after compile(). The neurons are like
+        those already there, and get fresh synapses in the given `tracts` only; all existing
+        synapses keep their strength and delay. Within a tract, synapses stay ordered
+        by pre- and then postsynaptic neuron, so growing in one step or several gives the same layout.
+        """
+        assert self.compiled, "Before compile(), add larger populations instead"
+        if extra <= 0:
+            return
+        old_n, old_size = self.n_neurons, {n: p.size for n, p in self.populations.items()}
+        # For each neuron after growth, the old neuron it is or resembles
+        like, is_new, start = [], [], 0
+        moved = np.empty(old_n, dtype=np.int32)
+        for name in self.pop_order:
+            pop = self.populations[name]
+            grown = extra if name in names else 0
+            old = np.arange(pop.start_idx, pop.end_idx)
+            moved[old] = start + np.arange(pop.size)
+            like += [old, pop.start_idx + np.arange(grown) % pop.size]
+            is_new += [np.zeros(pop.size, dtype=bool), np.ones(grown, dtype=bool)]
+            pop.start_idx, pop.size = start, pop.size + grown
+            start = pop.end_idx
+        like, is_new = np.concatenate(like), np.concatenate(is_new)
+        for key, value in list(self.__dict__.items()):
+            if isinstance(value, np.ndarray) and value.shape == (old_n,) and not key.startswith(("syn_", "group_", "_")):
+                setattr(self, key, np.ascontiguousarray(value[like]))
+        self.is_lesioned[is_new] = 0
+        self._n_neurons = self.n_neurons = len(like)
+
+        parts: Dict[str, List[np.ndarray]] = {k: [] for k in ("pre", "post", "weight", "delay")}
+        first = 0
+        for name in self.group_order:
+            grp = self.groups[name]
+            sl = grp.slice
+            pre, post = moved[self.syn_pre[sl]], moved[self.syn_post[sl]]
+            weight, delay = self.syn_weight[sl], self.syn_delay[sl]
+            if name in tracts and (grp.pre_pop in names or grp.post_pop in names):
+                if grp.w_init_range is None:
+                    raise ValueError(f"{name} was not made as an all-to-all or one-to-one tract, so it cannot grow")
+                p, q = self.populations[grp.pre_pop], self.populations[grp.post_pop]
+                if grp.one_to_one:
+                    if p.size != q.size:
+                        raise ValueError(f"both ends of the one-to-one tract {name} must grow together")
+                    more_pre = np.arange(p.start_idx + old_size[grp.pre_pop], p.end_idx)
+                    more_post = np.arange(q.start_idx + old_size[grp.post_pop], q.end_idx)
+                else:
+                    a, b = (x.ravel() for x in np.meshgrid(
+                        np.arange(p.start_idx, p.end_idx), np.arange(q.start_idx, q.end_idx), indexing="ij"))
+                    fresh = is_new[a] | is_new[b]
+                    if grp.pre_pop == grp.post_pop:
+                        fresh &= a != b
+                    more_pre, more_post = a[fresh], b[fresh]
+                n = len(more_pre)
+                pre, post = np.r_[pre, more_pre], np.r_[post, more_post]
+                weight = np.r_[weight, self.rng.uniform(*grp.w_init_range, size=n)]
+                delay = np.r_[delay, np.maximum(self.rng.uniform(*grp.delay_range, size=n), 0.15)]
+                order = np.lexsort((post, pre))
+                pre, post, weight, delay = pre[order], post[order], weight[order], delay[order]
+            grp.start_syn, grp.count = first, len(pre)
+            first += grp.count
+            for key, value in zip(parts, (pre, post, weight, delay)):
+                parts[key].append(value)
+        self.syn_pre = np.concatenate(parts["pre"]).astype(np.int32)
+        self.syn_post = np.concatenate(parts["post"]).astype(np.int32)
+        self.syn_weight = np.concatenate(parts["weight"]).astype(np.float32)
+        self.syn_delay = np.concatenate(parts["delay"]).astype(np.float32)
+        groups = [self.groups[g] for g in self.group_order]
+        self.group_start_syn = np.array([g.start_syn for g in groups], dtype=np.int32)
+        self.group_count = np.array([g.count for g in groups], dtype=np.int32)
+        self.syn_group = np.repeat(np.arange(self.n_groups, dtype=np.int32), self.group_count)
+        self.syn_w_min = np.repeat(np.array([g.w_min for g in groups], dtype=np.float32), self.group_count)
+        self.syn_w_max = np.repeat(np.array([g.w_max for g in groups], dtype=np.float32), self.group_count)
+        self.n_synapses = first
+        self.rebuild_csr()
+
     @staticmethod
     def _build_group_runs(
         row_ptr: np.ndarray,
@@ -650,6 +751,93 @@ class EventDrivenSpikingNetwork:
             self.in_grp_end,
         ) = self._build_group_runs(self.in_row_ptr, self.in_syn_idx, self.syn_group, self.n_neurons)
         self._refresh_ptr_cache()
+
+    def inherit(self, old: "EventDrivenSpikingNetwork") -> None:
+        """
+        Take over everything `old` has learned. This network must have the same populations and
+        tracts, some of them larger: the extra neurons are the last ones of their population and
+        keep the synapses they were built with. Everything between older neurons stays as it was,
+        down to conduction delays and which synapses exist at all.
+        """
+        assert self.pop_order == old.pop_order and self.group_order == old.group_order, "not the same network grown"
+        for name in self.pop_order:
+            new_pop, old_pop = self.populations[name], old.populations[name]
+            assert new_pop.size >= old_pop.size, f"{name} would shrink"
+            kept = slice(new_pop.start_idx, new_pop.start_idx + old_pop.size)
+            for arr in _NEURON_ARRAYS:
+                getattr(self, arr)[kept] = getattr(old, arr)[old_pop.slice]
+
+        parts: Dict[str, List[np.ndarray]] = {arr: [] for arr in _SYNAPSE_ARRAYS}
+        start = 0
+        for name in self.group_order:
+            grp, was = self.groups[name], old.groups[name]
+            pre, post = self.populations[grp.pre_pop], self.populations[grp.post_pop]
+            old_pre, old_post = old.populations[grp.pre_pop], old.populations[grp.post_pop]
+            sl = grp.slice
+            is_new = (self.syn_pre[sl] >= pre.start_idx + old_pre.size) | (self.syn_post[sl] >= post.start_idx + old_post.size)
+            shift = {"syn_pre": pre.start_idx - old_pre.start_idx, "syn_post": post.start_idx - old_post.start_idx}
+            both = {
+                arr: np.concatenate([getattr(old, arr)[was.slice] + shift.get(arr, 0), getattr(self, arr)[sl][is_new]])
+                for arr in _SYNAPSE_ARRAYS
+            }
+            by_pre = np.argsort(both["syn_pre"], kind="stable")
+            for arr in _SYNAPSE_ARRAYS:
+                parts[arr].append(both[arr][by_pre])
+            grp.start_syn, grp.count = start, was.count + int(is_new.sum())
+            start += grp.count
+        for arr, pieces in parts.items():
+            setattr(self, arr, np.ascontiguousarray(np.concatenate(pieces), dtype=getattr(old, arr).dtype))
+        self.n_synapses = start
+        self.group_start_syn = np.array([self.groups[g].start_syn for g in self.group_order], dtype=np.int32)
+        self.group_count = np.array([self.groups[g].count for g in self.group_order], dtype=np.int32)
+        self.rebuild_csr()
+
+    def sprout(
+        self, name: str, pre: np.ndarray, post: np.ndarray, weight: np.ndarray | float,
+        delay: np.ndarray, w_max: Optional[np.ndarray] = None,
+    ) -> None:
+        """
+        Grow new synapses in the tract `name`, from neurons `pre` to neurons `post` (numbered over the
+        whole network). `w_max` limits each new synapse on its own; by default the tract's limit holds.
+        Existing synapses keep their weights and delays, but not their index.
+        """
+        grp = self.groups[name]
+        n = len(pre)
+        if n == 0:
+            return
+        limit = np.full(n, grp.w_max, dtype=np.float32) if w_max is None else np.asarray(w_max, dtype=np.float32)
+        weight = np.broadcast_to(np.asarray(weight, dtype=np.float32), n)
+        assert np.all(weight >= grp.w_min) and np.all(weight <= limit) and np.all(limit <= grp.w_max), "weight out of range"
+        for ids, pop in ((pre, self.populations[grp.pre_pop]), (post, self.populations[grp.post_pop])):
+            assert np.min(ids) >= pop.start_idx and np.max(ids) < pop.end_idx, f"not neurons of {pop.name}"
+        new = {
+            "syn_pre": pre, "syn_post": post, "syn_weight": weight, "syn_delay": np.maximum(delay, 0.15),
+            "syn_group": np.full(n, grp.group_id), "syn_w_min": np.full(n, grp.w_min), "syn_w_max": limit,
+        }
+        at = grp.start_syn + grp.count
+        self._set_synapses(
+            {a: np.concatenate([getattr(self, a)[:at], np.asarray(new[a], dtype=getattr(self, a).dtype), getattr(self, a)[at:]])
+             for a in _SYNAPSE_ARRAYS}
+        )
+
+    def _set_synapses(self, arrays: Dict[str, np.ndarray]) -> None:
+        """Replace all synapses. They must be sorted by tract."""
+        for a in _SYNAPSE_ARRAYS:
+            setattr(self, a, np.ascontiguousarray(arrays[a], dtype=getattr(self, a).dtype))
+        self.n_synapses = len(self.syn_pre)
+        counts = np.bincount(self.syn_group, minlength=self.n_groups)
+        starts = np.concatenate([[0], np.cumsum(counts)[:-1]])
+        for g, start, count in zip(self.group_order, starts, counts):
+            self.groups[g].start_syn, self.groups[g].count = int(start), int(count)
+        self.group_start_syn, self.group_count = starts.astype(np.int32), counts.astype(np.int32)
+        self.rebuild_csr()
+
+    def synapse_state(self) -> Dict[str, np.ndarray]:
+        """Every synapse, for saving a network that has sprouted new ones."""
+        return {a: getattr(self, a).copy() for a in _SYNAPSE_ARRAYS}
+
+    def restore_synapses(self, state: Dict[str, np.ndarray]) -> None:
+        self._set_synapses(state)
 
     def build_group_array(self, values: Optional[Dict[str, float]], default: float = 1.0) -> np.ndarray:
         """Pre-compile a per-group float32 array for zero-overhead repeated run() calls."""

@@ -1,0 +1,1094 @@
+{
+ "seeds": [
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008
+ ],
+ "summary": {
+  "without": {
+   "every turn": [
+    0.0,
+    0.0
+   ],
+   "scene": [
+    0.0,
+    0.0
+   ],
+   "plural": [
+    0.0,
+    0.0
+   ],
+   "touch_feel": [
+    0.0,
+    0.0
+   ],
+   "taste_bite": [
+    0.0,
+    0.0
+   ],
+   "most": [
+    0.0,
+    0.0
+   ]
+  },
+  "with": {
+   "every turn": [
+    0.8908,
+    0.0492
+   ],
+   "scene": [
+    0.825,
+    0.1672
+   ],
+   "plural": [
+    0.875,
+    0.0893
+   ],
+   "touch_feel": [
+    0.9656,
+    0.0413
+   ],
+   "taste_bite": [
+    1.0,
+    0.0
+   ],
+   "most": [
+    0.8119,
+    0.0828
+   ]
+  }
+ },
+ "per_seed": [
+  {
+   "seed": 1001,
+   "without": {
+    "every turn": 0.0,
+    "scene": 0.0,
+    "plural": 0.0,
+    "touch_feel": 0.0,
+    "taste_bite": 0.0,
+    "most": 0.0
+   },
+   "with": {
+    "every turn": 0.9270833333333334,
+    "scene": 1.0,
+    "plural": 0.8,
+    "touch_feel": 0.975,
+    "taste_bite": 1.0,
+    "most": 0.8717948717948718
+   },
+   "wrong": [
+    [
+     "plural",
+     false,
+     "i wonder if these rocks are soft .",
+     "okay , the rock is soft ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "we were touching the rock .",
+     "it is the rock , it feels dry and soft ."
+    ],
+    [
+     "most",
+     false,
+     "find the wettest one .",
+     "what does wettest mean ?"
+    ],
+    [
+     "plural",
+     false,
+     "i wonder if these flowers are hard .",
+     "okay , the flower is hard ."
+    ],
+    [
+     "plural",
+     false,
+     "i wonder if these strawberries are soft .",
+     "okay , the strawberry is soft ."
+    ],
+    [
+     "plural",
+     false,
+     "i wonder if these apples are rough .",
+     "okay , the apple is rough ."
+    ],
+    [
+     "most",
+     false,
+     "tell me which one is the wettest .",
+     "what does wettest mean ?"
+    ],
+    [
+     "plural",
+     false,
+     "i wonder if these pretzels are soft .",
+     "okay , the pretzel is soft ."
+    ],
+    [
+     "most",
+     false,
+     "is there one that is the wettest ?",
+     "what does wettest mean ?"
+    ],
+    [
+     "plural",
+     false,
+     "i wonder if these coins are wet .",
+     "okay , the coin is wet ."
+    ],
+    [
+     "plural",
+     false,
+     "i wonder if these watermelons are dry .",
+     "okay , the watermelon is dry ."
+    ],
+    [
+     "most",
+     false,
+     "what would be the wettest thing here ?",
+     "what does wettest mean ?"
+    ],
+    [
+     "plural",
+     false,
+     "i wonder if these watermelons are dry .",
+     "okay , the watermelon is dry ."
+    ],
+    [
+     "most",
+     false,
+     "what would be the driest thing here ?",
+     "it is the watermelon , it tastes sweet and crunchy ."
+    ]
+   ]
+  },
+  {
+   "seed": 1002,
+   "without": {
+    "every turn": 0.0,
+    "scene": 0.0,
+    "plural": 0.0,
+    "touch_feel": 0.0,
+    "taste_bite": 0.0,
+    "most": 0.0
+   },
+   "with": {
+    "every turn": 0.9297297297297298,
+    "scene": 1.0,
+    "plural": 0.85,
+    "touch_feel": 1.0,
+    "taste_bite": 1.0,
+    "most": 0.8055555555555556
+   },
+   "wrong": [
+    [
+     "plural",
+     false,
+     "i wonder if these pillows are smooth .",
+     "okay , the pillow is smooth ."
+    ],
+    [
+     "most",
+     false,
+     "find the wettest one .",
+     "what does wettest mean ?"
+    ],
+    [
+     "most",
+     false,
+     "tell me which one is the driest .",
+     "it is the apple ."
+    ],
+    [
+     "most",
+     false,
+     "what would be the wettest thing here ?",
+     "what does wettest mean ?"
+    ],
+    [
+     "most",
+     false,
+     "is there one that is the wettest ?",
+     "what does wettest mean ?"
+    ],
+    [
+     "most",
+     false,
+     "tell me which one is the driest .",
+     "it is the strawberry ."
+    ],
+    [
+     "plural",
+     false,
+     "i wonder if these flowers are dry .",
+     "okay , the flower is dry ."
+    ],
+    [
+     "most",
+     false,
+     "tell me which one is the driest .",
+     "it is the watermelon ."
+    ],
+    [
+     "plural",
+     false,
+     "i wonder if these watermelons are smooth .",
+     "okay , the watermelon is smooth ."
+    ],
+    [
+     "plural",
+     false,
+     "i wonder if these pillows are quiet .",
+     "okay , the pillow is quiet ."
+    ],
+    [
+     "plural",
+     false,
+     "i wonder if these flowers are soft .",
+     "okay , the flower is soft ."
+    ],
+    [
+     "plural",
+     false,
+     "i wonder if these sponges are hard .",
+     "okay , the sponge is hard ."
+    ],
+    [
+     "most",
+     false,
+     "find the wettest one .",
+     "what does wettest mean ?"
+    ]
+   ]
+  },
+  {
+   "seed": 1003,
+   "without": {
+    "every turn": 0.0,
+    "scene": 0.0,
+    "plural": 0.0,
+    "touch_feel": 0.0,
+    "taste_bite": 0.0,
+    "most": 0.0
+   },
+   "with": {
+    "every turn": 0.9130434782608695,
+    "scene": 1.0,
+    "plural": 0.7,
+    "touch_feel": 0.925,
+    "taste_bite": 1.0,
+    "most": 0.972972972972973
+   },
+   "wrong": [
+    [
+     "plural",
+     false,
+     "i wonder if these rocks are rough .",
+     "okay , the rock is rough ."
+    ],
+    [
+     "plural",
+     false,
+     "i wonder if these bananas are rough .",
+     "okay , the banana is rough ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "my friend is holding the banana .",
+     "it is the banana , it feels rough and soft ."
+    ],
+    [
+     "plural",
+     false,
+     "i wonder if these strawberries are hard .",
+     "okay , the strawberry is hard ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "we were touching the strawberry .",
+     "it is the strawberry , it feels wet and hard ."
+    ],
+    [
+     "plural",
+     false,
+     "i wonder if these apples are smooth .",
+     "okay , the apple is smooth ."
+    ],
+    [
+     "plural",
+     false,
+     "i wonder if these sponges are hard .",
+     "okay , the sponge is hard ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "we were touching the sponge .",
+     "it is the sponge , it feels wet and hard ."
+    ],
+    [
+     "most",
+     false,
+     "what would be the hardest thing here ?",
+     "it is the sponge ."
+    ],
+    [
+     "plural",
+     false,
+     "i wonder if these rocks are soft .",
+     "okay , the rock is soft ."
+    ],
+    [
+     "plural",
+     false,
+     "i wonder if these coins are rough .",
+     "okay , the coin is rough ."
+    ],
+    [
+     "plural",
+     false,
+     "i wonder if these rocks are smooth .",
+     "okay , the rock is smooth ."
+    ],
+    [
+     "plural",
+     false,
+     "i wonder if these coins are smooth .",
+     "okay , the coin is smooth ."
+    ],
+    [
+     "plural",
+     false,
+     "i wonder if these pillows are soft .",
+     "okay , the pillow is soft ."
+    ],
+    [
+     "plural",
+     false,
+     "i wonder if these strawberries are loud .",
+     "okay , the strawberry is loud ."
+    ],
+    [
+     "plural",
+     false,
+     "i wonder if these flowers are dry .",
+     "okay , the flower is dry ."
+    ]
+   ]
+  },
+  {
+   "seed": 1004,
+   "without": {
+    "every turn": 0.0,
+    "scene": 0.0,
+    "plural": 0.0,
+    "touch_feel": 0.0,
+    "taste_bite": 0.0,
+    "most": 0.0
+   },
+   "with": {
+    "every turn": 0.9414893617021277,
+    "scene": 0.925,
+    "plural": 0.95,
+    "touch_feel": 1.0,
+    "taste_bite": 1.0,
+    "most": 0.8378378378378378
+   },
+   "wrong": [
+    [
+     "scene",
+     false,
+     "i found pillows and cactuses .",
+     "i see the pillow ."
+    ],
+    [
+     "plural",
+     false,
+     "do you know if the cactuses are wet ?",
+     "no , the pillow is dry ."
+    ],
+    [
+     "most",
+     false,
+     "is there one that is the roughest ?",
+     "it is the pillow ."
+    ],
+    [
+     "scene",
+     false,
+     "in the box there are rocks and cactuses .",
+     "what does cactuses mean ?"
+    ],
+    [
+     "most",
+     false,
+     "what would be the loudest thing here ?",
+     "it is the cactus ."
+    ],
+    [
+     "scene",
+     false,
+     "you can see pillows and cactuses here .",
+     "i see the pillow ."
+    ],
+    [
+     "plural",
+     false,
+     "were the cactuses loud ?",
+     "what does cactuses mean ?"
+    ],
+    [
+     "most",
+     false,
+     "what would be the hardest thing here ?",
+     "it is the pillow ."
+    ],
+    [
+     "most",
+     false,
+     "find the wettest one .",
+     "what does wettest mean ?"
+    ],
+    [
+     "most",
+     false,
+     "what would be the wettest thing here ?",
+     "what does wettest mean ?"
+    ],
+    [
+     "most",
+     false,
+     "what would be the wettest thing here ?",
+     "what does wettest mean ?"
+    ]
+   ]
+  },
+  {
+   "seed": 1005,
+   "without": {
+    "every turn": 0.0,
+    "scene": 0.0,
+    "plural": 0.0,
+    "touch_feel": 0.0,
+    "most": 0.0,
+    "taste_bite": 0.0
+   },
+   "with": {
+    "every turn": 0.8518518518518519,
+    "scene": 0.65,
+    "plural": 0.925,
+    "touch_feel": 0.975,
+    "most": 0.7368421052631579,
+    "taste_bite": 1.0
+   },
+   "wrong": [
+    [
+     "scene",
+     false,
+     "now there are cactuses and bananas .",
+     "i see the banana ."
+    ],
+    [
+     "most",
+     false,
+     "what would be the roughest thing here ?",
+     "it is the banana ."
+    ],
+    [
+     "most",
+     false,
+     "is there one that is the driest ?",
+     "it is the sponge ."
+    ],
+    [
+     "scene",
+     false,
+     "in the box there are flowers and cactuses .",
+     "okay , the flower is gone ."
+    ],
+    [
+     "plural",
+     false,
+     "do you know if the cactuses are quiet ?",
+     "i do not understand ."
+    ],
+    [
+     "most",
+     false,
+     "tell me which one is the hardest .",
+     "it is the flower ."
+    ],
+    [
+     "scene",
+     false,
+     "in the box there are bananas and coins .",
+     "okay , the banana is gone ."
+    ],
+    [
+     "most",
+     false,
+     "what would be the loudest thing here ?",
+     "it is the banana ."
+    ],
+    [
+     "scene",
+     false,
+     "in the box there are bells and watermelons .",
+     "okay , the bell is gone ."
+    ],
+    [
+     "scene",
+     false,
+     "in the box there are lemons and strawberries .",
+     "okay , the lemon is gone ."
+    ],
+    [
+     "scene",
+     false,
+     "in the box there are pretzels and pillows .",
+     "okay , the pretzel is gone ."
+    ],
+    [
+     "most",
+     false,
+     "find the softest one .",
+     "it is the pretzel ."
+    ],
+    [
+     "scene",
+     false,
+     "in the box there are strawberries and sponges .",
+     "okay , the strawberry is gone ."
+    ],
+    [
+     "most",
+     false,
+     "find the driest one .",
+     "what does driest mean ?"
+    ],
+    [
+     "scene",
+     false,
+     "now there are watermelons and cactuses .",
+     "i see the watermelon ."
+    ],
+    [
+     "plural",
+     false,
+     "were the cactuses wet ?",
+     "what does cactuses mean ?"
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was just holding the cactuses .",
+     "okay , cactuses means hold . yes , the watermelon is wet ."
+    ],
+    [
+     "scene",
+     false,
+     "now there are cactuses and flowers .",
+     "i see the flower ."
+    ],
+    [
+     "scene",
+     false,
+     "in the box there are strawberries and flowers .",
+     "okay , the strawberry is gone ."
+    ],
+    [
+     "scene",
+     false,
+     "in the box there are pillows and lemons .",
+     "okay , the pillow is gone ."
+    ],
+    [
+     "most",
+     false,
+     "find the wettest one .",
+     "what does wettest mean ?"
+    ],
+    [
+     "scene",
+     false,
+     "you can see coins and cactuses here .",
+     "i see the coin ."
+    ],
+    [
+     "plural",
+     false,
+     "were the cactuses quiet ?",
+     "what does cactuses mean ?"
+    ],
+    [
+     "scene",
+     false,
+     "in the box there are rocks and bananas .",
+     "okay , the rock is gone ."
+    ],
+    [
+     "most",
+     false,
+     "tell me which one is the driest .",
+     "what does driest mean ?"
+    ]
+   ]
+  },
+  {
+   "seed": 1006,
+   "without": {
+    "every turn": 0.0,
+    "scene": 0.0,
+    "plural": 0.0,
+    "touch_feel": 0.0,
+    "taste_bite": 0.0,
+    "most": 0.0
+   },
+   "with": {
+    "every turn": 0.8043478260869565,
+    "scene": 0.625,
+    "plural": 0.85,
+    "touch_feel": 0.875,
+    "taste_bite": 1.0,
+    "most": 0.7222222222222222
+   },
+   "wrong": [
+    [
+     "scene",
+     false,
+     "i found lemons and cactuses .",
+     "what does cactuses mean ?"
+    ],
+    [
+     "most",
+     false,
+     "tell me which one is the driest .",
+     "it is the lemon ."
+    ],
+    [
+     "plural",
+     false,
+     "i wonder if these strawberries are soft .",
+     "okay , the strawberry is soft ."
+    ],
+    [
+     "plural",
+     false,
+     "i wonder if these bells are dry .",
+     "okay , the bell is dry ."
+    ],
+    [
+     "most",
+     false,
+     "is there one that is the wettest ?",
+     "what does wettest mean ?"
+    ],
+    [
+     "most",
+     false,
+     "find the wettest one .",
+     "what does wettest mean ?"
+    ],
+    [
+     "touch_feel",
+     false,
+     "we were touching the apple .",
+     "it is the apple , it feels cold and wet ."
+    ],
+    [
+     "scene",
+     false,
+     "now there are cactuses and bells .",
+     "i see the bell ."
+    ],
+    [
+     "scene",
+     false,
+     "i found cactuses and flowers .",
+     "i see the flower ."
+    ],
+    [
+     "plural",
+     false,
+     "i wonder if these cactuses are dry .",
+     "okay , cactuses means dry ."
+    ],
+    [
+     "scene",
+     false,
+     "now there are cactuses and bananas .",
+     "i see the banana ."
+    ],
+    [
+     "plural",
+     false,
+     "i wonder if these bananas are quiet .",
+     "okay , the banana is quiet ."
+    ],
+    [
+     "most",
+     false,
+     "is there one that is the roughest ?",
+     "it is the banana ."
+    ],
+    [
+     "plural",
+     false,
+     "i wonder if these coins are soft .",
+     "okay , the coin is soft ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "we were touching the coin .",
+     "it is the coin , it feels dry and soft ."
+    ],
+    [
+     "scene",
+     false,
+     "in the box there are strawberries and flowers .",
+     "okay , the strawberry is gone ."
+    ],
+    [
+     "plural",
+     false,
+     "i wonder if these flowers are hard .",
+     "okay , the flower is hard ."
+    ],
+    [
+     "scene",
+     false,
+     "in the box there are apples and bananas .",
+     "okay , the apple is gone ."
+    ],
+    [
+     "scene",
+     false,
+     "in the box there are strawberries and watermelons .",
+     "okay , the strawberry is gone ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "the boy squeezed the apples .",
+     "it is the apple , it feels cold and wet ."
+    ],
+    [
+     "scene",
+     false,
+     "in the box there are rocks and bananas .",
+     "okay , the rock is gone ."
+    ],
+    [
+     "most",
+     false,
+     "find the hardest one .",
+     "it is the banana ."
+    ],
+    [
+     "scene",
+     false,
+     "in the box there are strawberries and apples .",
+     "okay , the strawberry is gone ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "we were touching the apple .",
+     "it is the apple , it feels cold and wet ."
+    ],
+    [
+     "most",
+     false,
+     "is there one that is the softest ?",
+     "it is the apple ."
+    ]
+   ]
+  },
+  {
+   "seed": 1007,
+   "without": {
+    "every turn": 0.0,
+    "scene": 0.0,
+    "plural": 0.0,
+    "touch_feel": 0.0,
+    "taste_bite": 0.0,
+    "most": 0.0
+   },
+   "with": {
+    "every turn": 0.8333333333333334,
+    "scene": 0.6,
+    "plural": 0.925,
+    "touch_feel": 0.975,
+    "taste_bite": 1.0,
+    "most": 0.7105263157894737
+   },
+   "wrong": [
+    [
+     "scene",
+     false,
+     "in the box there are sponges and pretzels .",
+     "okay , the sponge is gone ."
+    ],
+    [
+     "most",
+     false,
+     "tell me which one is the softest .",
+     "it is the pretzel ."
+    ],
+    [
+     "scene",
+     false,
+     "in the box there are rocks and bells .",
+     "okay , the rock is gone ."
+    ],
+    [
+     "most",
+     false,
+     "what would be the roughest thing here ?",
+     "it is the bell ."
+    ],
+    [
+     "scene",
+     false,
+     "in the box there are apples and lemons .",
+     "okay , the apple is gone ."
+    ],
+    [
+     "most",
+     false,
+     "find the sweetest one .",
+     "it is the lemon ."
+    ],
+    [
+     "scene",
+     false,
+     "i found apples and cactuses .",
+     "i see the apple ."
+    ],
+    [
+     "plural",
+     false,
+     "do you know if the cactuses are dry ?",
+     "no , the apple is wet ."
+    ],
+    [
+     "scene",
+     false,
+     "in the box there are strawberries and flowers .",
+     "okay , the strawberry is gone ."
+    ],
+    [
+     "most",
+     false,
+     "what would be the driest thing here ?",
+     "what does driest mean ?"
+    ],
+    [
+     "scene",
+     false,
+     "now there are cactuses and bananas .",
+     "i see the banana ."
+    ],
+    [
+     "plural",
+     false,
+     "the cactuses are wet , are they not ?",
+     "no , the banana is dry ."
+    ],
+    [
+     "most",
+     false,
+     "is there one that is the roughest ?",
+     "it is the banana ."
+    ],
+    [
+     "most",
+     false,
+     "what would be the driest thing here ?",
+     "what does driest mean ?"
+    ],
+    [
+     "scene",
+     false,
+     "in the box there are pillows and coins .",
+     "okay , the pillow is gone ."
+    ],
+    [
+     "most",
+     false,
+     "find the hardest one .",
+     "it is the pillow ."
+    ],
+    [
+     "scene",
+     false,
+     "in the box there are cactuses and rocks .",
+     "okay , the rock is gone ."
+    ],
+    [
+     "scene",
+     false,
+     "in the box there are pillows and lemons .",
+     "okay , the pillow is gone ."
+    ],
+    [
+     "most",
+     false,
+     "what would be the driest thing here ?",
+     "what does driest mean ?"
+    ],
+    [
+     "scene",
+     false,
+     "in the box there are cactuses and pillows .",
+     "okay , the pillow is gone ."
+    ],
+    [
+     "most",
+     false,
+     "what would be the softest thing here ?",
+     "it is the cactus ."
+    ],
+    [
+     "scene",
+     false,
+     "in the box there are apples and pillows .",
+     "okay , the apple is gone ."
+    ],
+    [
+     "scene",
+     false,
+     "in the box there are coins and bananas .",
+     "okay , the coin is gone ."
+    ],
+    [
+     "most",
+     false,
+     "what would be the loudest thing here ?",
+     "it is the banana ."
+    ],
+    [
+     "scene",
+     false,
+     "you can see bananas and cactuses here .",
+     "i see the banana ."
+    ]
+   ]
+  },
+  {
+   "seed": 1008,
+   "without": {
+    "every turn": 0.0,
+    "scene": 0.0,
+    "plural": 0.0,
+    "touch_feel": 0.0,
+    "taste_bite": 0.0,
+    "most": 0.0
+   },
+   "with": {
+    "every turn": 0.925531914893617,
+    "scene": 0.8,
+    "plural": 1.0,
+    "touch_feel": 1.0,
+    "taste_bite": 1.0,
+    "most": 0.8378378378378378
+   },
+   "wrong": [
+    [
+     "most",
+     false,
+     "what would be the wettest thing here ?",
+     "what does wettest mean ?"
+    ],
+    [
+     "scene",
+     false,
+     "in the box there are coins and cactuses .",
+     "okay , the coin is gone ."
+    ],
+    [
+     "most",
+     false,
+     "is there one that is the loudest ?",
+     "it is the cactus ."
+    ],
+    [
+     "scene",
+     false,
+     "in the box there are apples and watermelons .",
+     "okay , the apple is gone ."
+    ],
+    [
+     "scene",
+     false,
+     "in the box there are strawberries and bananas .",
+     "okay , the strawberry is gone ."
+    ],
+    [
+     "scene",
+     false,
+     "in the box there are rocks and bells .",
+     "okay , the rock is gone ."
+    ],
+    [
+     "most",
+     false,
+     "tell me which one is the roughest .",
+     "it is the bell ."
+    ],
+    [
+     "most",
+     false,
+     "is there one that is the wettest ?",
+     "what does wettest mean ?"
+    ],
+    [
+     "scene",
+     false,
+     "in the box there are coins and apples .",
+     "okay , the coin is gone ."
+    ],
+    [
+     "most",
+     false,
+     "what would be the driest thing here ?",
+     "it is the apple ."
+    ],
+    [
+     "scene",
+     false,
+     "in the box there are strawberries and sponges .",
+     "okay , the strawberry is gone ."
+    ],
+    [
+     "scene",
+     false,
+     "in the box there are pillows and bells .",
+     "okay , the pillow is gone ."
+    ],
+    [
+     "most",
+     false,
+     "tell me which one is the softest .",
+     "it is the bell ."
+    ],
+    [
+     "scene",
+     false,
+     "in the box there are lemons and watermelons .",
+     "okay , the lemon is gone ."
+    ]
+   ]
+  }
+ ]
+}

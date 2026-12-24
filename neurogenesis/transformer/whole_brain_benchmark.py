@@ -47,7 +47,7 @@ from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransfor
 from neurogenesis.world.room_world import RoomWorld
 from neurogenesis.world.sensory_world import CORE_CONCEPTS, NOVEL_CONCEPTS, EmbodiedWorld
 
-OLD_SIGHT = {"eye_to_words": False, "seeks_objects": False}
+OLD_SIGHT = {"eye_to_words": False, "senses_to_words": False, "seeks_objects": False}
 BRAINS: Dict[str, Dict[str, Any]] = {
     "separate": {"brain_options": OLD_SIGHT},
     "sight": {"films": True},

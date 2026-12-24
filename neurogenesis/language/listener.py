@@ -1,0 +1,83 @@
+"""
+Raising a brain that knows how English sentences go, and letting it take the language test.
+
+    heard = real sentences said to children (never a test sentence)
+    kinds = words sorted into kinds from the company they keep   (`kinds.WordKinds`, or `word_kinds.WordKinds`)
+    order = what kind of word, or which common word, to expect next (`grammar.SentenceCircuit`)
+
+`GrammarEar` judges sentences only. `TalkerWithEar` is the talking brain of PR 14 with this ear
+added: it answers as before, and can now also say which of two sentences sounds right.
+"""
+
+from __future__ import annotations
+
+from collections import Counter
+from typing import Any, List, Optional, Sequence
+
+from neurogenesis.language import corpus
+from neurogenesis.language.grammar import SentenceCircuit, common_words
+from neurogenesis.language_test.models import Model, Talker, words_of
+
+HEARD = 100_000      # sentences whose word order a brain learns from; about 20 minutes on one core
+HEARD_FOR_KINDS = 400_000   # sentences it sorts words by, these included; that takes a minute
+
+
+def find_kinds(heard: Sequence[Sequence[str]], seed: int, how: str = "company"):
+    """Kinds of the words heard, a way to guess the kind of a word never heard (or None), and the circuit that guesses."""
+    freq = Counter(w for s in heard for w in s)
+    if how == "company":     # one competitive layer over typical neighbours and word endings, 48 kinds
+        from neurogenesis.language.kinds import WordKinds, company
+
+        vocab = [w for w, n in freq.items() if n >= 5]
+        kinds = WordKinds(48, seed=seed)
+        kinds.learn(company(heard, vocab), {w: freq[w] ** 0.5 for w in vocab})
+        return dict(kinds.kind_of), kinds.guess, kinds
+    if how == "usage":       # the kinds of `word_kinds`, 100 of them, with guesses for words rarely heard
+        from neurogenesis.language.word_kinds import WordKinds as ByUsage
+
+        kinds = ByUsage(seed)
+        kinds.listen(heard)
+        kind_of = {w: kinds.kind(w) for w in freq}
+        return {w: k for w, k in kind_of.items() if k is not None}, None, None
+    raise ValueError(how)
+
+
+def raise_listener(seed: int, n_heard: int = HEARD, kinds: str = "company", use: Optional[Sequence[str]] = None,
+                   save: Optional[str] = None) -> SentenceCircuit:
+    """A new brain that sorts the words it hears into kinds and then learns what to expect. With `save`, it is kept in that .npz file."""
+    more, _ = corpus.split_childes(seed, max(n_heard, HEARD_FOR_KINDS))
+    heard = more[:n_heard]
+    kind_of, guess, sorter = find_kinds(more, seed, kinds)
+    circuit = SentenceCircuit(kind_of, common_words(more), seed, use, guess)
+    circuit.listen(heard)
+    if save is not None:
+        circuit.save(save, sorter)
+    return circuit
+
+
+class GrammarEar(Model):
+    """Judges how right a sentence sounds; says nothing itself."""
+    name = "word_order"
+
+    def __init__(self, circuit: SentenceCircuit):
+        self.circuit = circuit
+
+    def judge(self, sentences: Sequence[str]) -> List[float]:
+        return [-float(x) for x in self.circuit.wrongness([tuple(words_of(s)) for s in sentences])]
+
+    def choose(self, item: Any) -> Optional[int]:
+        return None
+
+    def speak(self, item: Any) -> str:
+        return ""
+
+
+class TalkerWithEar(Talker):
+    """The talking brain of PR 14, which now also hears whether a sentence is well formed."""
+    name = "pr14_word_order"
+
+    def __init__(self, conversation: Any, circuit: SentenceCircuit):
+        super().__init__(conversation)
+        self.circuit = circuit
+
+    judge = GrammarEar.judge

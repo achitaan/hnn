@@ -1,0 +1,902 @@
+{
+  "busy": false,
+  "days_per_goal": 3,
+  "play": 800,
+  "practice_days": 24,
+  "seeds": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008
+  ],
+  "summary": {
+    "random_actions: unpractised": {
+      "reached": {
+        "mean": 0.13734567901234568,
+        "std": 0.03233383771567432
+      },
+      "reached_any_temperature": {
+        "mean": 0.2723695286195286,
+        "std": 0.07685127274260808
+      },
+      "reached_hot_or_cold": {
+        "mean": 0.05403730936819172,
+        "std": 0.035379854428835886
+      },
+      "steps_when_reached": {
+        "mean": 17.394009115884113,
+        "std": 3.692403858171993
+      }
+    },
+    "written_plan: unpractised": {
+      "reached": {
+        "mean": 0.9953703703703703,
+        "std": 0.005976826151554682
+      },
+      "reached_any_temperature": {
+        "mean": 0.9912037037037037,
+        "std": 0.015263742149846804
+      },
+      "reached_hot_or_cold": {
+        "mean": 0.9973958333333333,
+        "std": 0.00688997737256405
+      },
+      "steps_when_reached": {
+        "mean": 7.060378086419753,
+        "std": 0.778454382142998
+      }
+    },
+    "written_plan: practised": {
+      "reached": {
+        "mean": 0.9938271604938271,
+        "std": 0.010691671651659736
+      },
+      "reached_any_temperature": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "reached_hot_or_cold": {
+        "mean": 0.9904684095860566,
+        "std": 0.016518181028453982
+      },
+      "steps_when_reached": {
+        "mean": 7.1552781684638225,
+        "std": 0.6326594266227953
+      }
+    },
+    "brain: unpractised": {
+      "reached": {
+        "mean": 0.9984567901234568,
+        "std": 0.00408294955411204
+      },
+      "reached_any_temperature": {
+        "mean": 0.9958333333333333,
+        "std": 0.011023963796102458
+      },
+      "reached_hot_or_cold": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "steps_when_reached": {
+        "mean": 7.64164737654321,
+        "std": 0.5557088182236755
+      }
+    },
+    "brain: practised": {
+      "reached": {
+        "mean": 0.9876543209876543,
+        "std": 0.01633179821644809
+      },
+      "reached_any_temperature": {
+        "mean": 0.9947916666666667,
+        "std": 0.013779954745128064
+      },
+      "reached_hot_or_cold": {
+        "mean": 0.9836457975002867,
+        "std": 0.025477799149669668
+      },
+      "steps_when_reached": {
+        "mean": 7.7756266610499205,
+        "std": 0.8813330477892497
+      }
+    },
+    "only_lived: unpractised": {
+      "reached": {
+        "mean": 0.8503086419753085,
+        "std": 0.09690325886691112
+      },
+      "reached_any_temperature": {
+        "mean": 0.8863455988455988,
+        "std": 0.061837039495389004
+      },
+      "reached_hot_or_cold": {
+        "mean": 0.8266339869281045,
+        "std": 0.14720862014884714
+      },
+      "steps_when_reached": {
+        "mean": 7.918647399449638,
+        "std": 0.7357038103070122
+      }
+    },
+    "only_lived: practised": {
+      "reached": {
+        "mean": 0.8302469135802469,
+        "std": 0.16969696041841079
+      },
+      "reached_any_temperature": {
+        "mean": 0.8628342722092721,
+        "std": 0.11081473618276913
+      },
+      "reached_hot_or_cold": {
+        "mean": 0.8177654102576704,
+        "std": 0.1974598315888704
+      },
+      "steps_when_reached": {
+        "mean": 8.613115797950492,
+        "std": 0.844563538543945
+      }
+    },
+    "random_play: unpractised": {
+      "reached": {
+        "mean": 0.9274691358024691,
+        "std": 0.10610058911196972
+      },
+      "reached_any_temperature": {
+        "mean": 0.9826388888888888,
+        "std": 0.03658213108629425
+      },
+      "reached_hot_or_cold": {
+        "mean": 0.8996527777777779,
+        "std": 0.14464754351227607
+      },
+      "steps_when_reached": {
+        "mean": 7.79625310487334,
+        "std": 0.6463857686571116
+      }
+    },
+    "brain_after_0: unpractised": {
+      "reached": {
+        "mean": 0.13425925925925924,
+        "std": 0.025026658549732798
+      },
+      "reached_any_temperature": {
+        "mean": 0.2327651515151515,
+        "std": 0.05641633288157349
+      },
+      "reached_hot_or_cold": {
+        "mean": 0.07716843681917211,
+        "std": 0.040018801267405514
+      },
+      "steps_when_reached": {
+        "mean": 18.666592782217784,
+        "std": 3.8180864168204374
+      }
+    },
+    "brain_after_100: unpractised": {
+      "reached": {
+        "mean": 0.8842592592592592,
+        "std": 0.11246390130248177
+      },
+      "reached_any_temperature": {
+        "mean": 0.9621001683501684,
+        "std": 0.028473139858943806
+      },
+      "reached_hot_or_cold": {
+        "mean": 0.8476851851851852,
+        "std": 0.1585283142633594
+      },
+      "steps_when_reached": {
+        "mean": 8.127548662529374,
+        "std": 1.802760021715658
+      }
+    },
+    "brain_after_200: unpractised": {
+      "reached": {
+        "mean": 0.8765432098765431,
+        "std": 0.09642283550502041
+      },
+      "reached_any_temperature": {
+        "mean": 0.9912037037037037,
+        "std": 0.015263742149846804
+      },
+      "reached_hot_or_cold": {
+        "mean": 0.8046602668845315,
+        "std": 0.15255948957677887
+      },
+      "steps_when_reached": {
+        "mean": 8.461340329039128,
+        "std": 0.9217336957344049
+      }
+    },
+    "brain_after_400: unpractised": {
+      "reached": {
+        "mean": 0.970679012345679,
+        "std": 0.05982799992277819
+      },
+      "reached_any_temperature": {
+        "mean": 0.9953703703703703,
+        "std": 0.012248848662336085
+      },
+      "reached_hot_or_cold": {
+        "mean": 0.9582175925925926,
+        "std": 0.08373800599474937
+      },
+      "steps_when_reached": {
+        "mean": 7.922541164102345,
+        "std": 1.030885118133332
+      }
+    },
+    "brain_after_1600: unpractised": {
+      "reached": {
+        "mean": 0.9444444444444444,
+        "std": 0.07880953910372657
+      },
+      "reached_any_temperature": {
+        "mean": 0.9920454545454546,
+        "std": 0.013798489090974982
+      },
+      "reached_hot_or_cold": {
+        "mean": 0.9139842047930283,
+        "std": 0.1326974672705168
+      },
+      "steps_when_reached": {
+        "mean": 7.1665126274237565,
+        "std": 0.7110349186937898
+      }
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 1001,
+      "random_actions: unpractised": {
+        "reached": 0.12345679012345678,
+        "reached_any_temperature": 0.2727272727272727,
+        "reached_hot_or_cold": 0.020833333333333332,
+        "steps_when_reached": 14.0
+      },
+      "written_plan: unpractised": {
+        "reached": 1.0,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 1.0,
+        "steps_when_reached": 6.2592592592592595
+      },
+      "written_plan: practised": {
+        "reached": 1.0,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 1.0,
+        "steps_when_reached": 6.345679012345679
+      },
+      "brain: unpractised": {
+        "reached": 1.0,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 1.0,
+        "steps_when_reached": 6.962962962962963
+      },
+      "brain: practised": {
+        "reached": 1.0,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 1.0,
+        "steps_when_reached": 6.654320987654321
+      },
+      "only_lived: unpractised": {
+        "reached": 0.9506172839506173,
+        "reached_any_temperature": 0.8787878787878788,
+        "reached_hot_or_cold": 1.0,
+        "steps_when_reached": 8.0
+      },
+      "only_lived: practised": {
+        "reached": 0.9012345679012346,
+        "reached_any_temperature": 0.8888888888888888,
+        "reached_hot_or_cold": 0.9074074074074074,
+        "steps_when_reached": 7.616438356164384
+      },
+      "random_play: unpractised": {
+        "reached": 1.0,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 1.0,
+        "steps_when_reached": 7.185185185185185
+      },
+      "brain_after_0: unpractised": {
+        "reached": 0.14814814814814814,
+        "reached_any_temperature": 0.30303030303030304,
+        "reached_hot_or_cold": 0.041666666666666664,
+        "steps_when_reached": 15.5
+      },
+      "brain_after_100: unpractised": {
+        "reached": 0.9876543209876543,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 0.9791666666666666,
+        "steps_when_reached": 7.0
+      },
+      "brain_after_200: unpractised": {
+        "reached": 0.9876543209876543,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 0.9791666666666666,
+        "steps_when_reached": 7.7
+      },
+      "brain_after_400: unpractised": {
+        "reached": 1.0,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 1.0,
+        "steps_when_reached": 7.580246913580247
+      },
+      "brain_after_1600: unpractised": {
+        "reached": 0.9876543209876543,
+        "reached_any_temperature": 0.9696969696969697,
+        "reached_hot_or_cold": 1.0,
+        "steps_when_reached": 6.5375
+      }
+    },
+    {
+      "seed": 1002,
+      "random_actions: unpractised": {
+        "reached": 0.16049382716049382,
+        "reached_any_temperature": 0.36363636363636365,
+        "reached_hot_or_cold": 0.020833333333333332,
+        "steps_when_reached": 14.615384615384615
+      },
+      "written_plan: unpractised": {
+        "reached": 0.9876543209876543,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 0.9791666666666666,
+        "steps_when_reached": 7.3
+      },
+      "written_plan: practised": {
+        "reached": 0.9753086419753086,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 0.9629629629629629,
+        "steps_when_reached": 8.658227848101266
+      },
+      "brain: unpractised": {
+        "reached": 1.0,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 1.0,
+        "steps_when_reached": 7.345679012345679
+      },
+      "brain: practised": {
+        "reached": 0.9506172839506173,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 0.9259259259259259,
+        "steps_when_reached": 8.558441558441558
+      },
+      "only_lived: unpractised": {
+        "reached": 0.7407407407407407,
+        "reached_any_temperature": 0.8484848484848485,
+        "reached_hot_or_cold": 0.6666666666666666,
+        "steps_when_reached": 8.616666666666667
+      },
+      "only_lived: practised": {
+        "reached": 0.654320987654321,
+        "reached_any_temperature": 0.7037037037037037,
+        "reached_hot_or_cold": 0.6296296296296297,
+        "steps_when_reached": 9.773584905660377
+      },
+      "random_play: unpractised": {
+        "reached": 0.9753086419753086,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 0.9583333333333334,
+        "steps_when_reached": 8.455696202531646
+      },
+      "brain_after_0: unpractised": {
+        "reached": 0.13580246913580246,
+        "reached_any_temperature": 0.24242424242424243,
+        "reached_hot_or_cold": 0.0625,
+        "steps_when_reached": 21.0
+      },
+      "brain_after_100: unpractised": {
+        "reached": 0.9382716049382716,
+        "reached_any_temperature": 0.9393939393939394,
+        "reached_hot_or_cold": 0.9375,
+        "steps_when_reached": 7.105263157894737
+      },
+      "brain_after_200: unpractised": {
+        "reached": 0.7777777777777778,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 0.625,
+        "steps_when_reached": 8.873015873015873
+      },
+      "brain_after_400: unpractised": {
+        "reached": 0.9753086419753086,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 0.9583333333333334,
+        "steps_when_reached": 10.025316455696203
+      },
+      "brain_after_1600: unpractised": {
+        "reached": 1.0,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 1.0,
+        "steps_when_reached": 7.814814814814815
+      }
+    },
+    {
+      "seed": 1003,
+      "random_actions: unpractised": {
+        "reached": 0.18518518518518517,
+        "reached_any_temperature": 0.37037037037037035,
+        "reached_hot_or_cold": 0.09259259259259259,
+        "steps_when_reached": 15.6
+      },
+      "written_plan: unpractised": {
+        "reached": 0.9876543209876543,
+        "reached_any_temperature": 0.9629629629629629,
+        "reached_hot_or_cold": 1.0,
+        "steps_when_reached": 6.975
+      },
+      "written_plan: practised": {
+        "reached": 1.0,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 1.0,
+        "steps_when_reached": 6.777777777777778
+      },
+      "brain: unpractised": {
+        "reached": 1.0,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 1.0,
+        "steps_when_reached": 8.469135802469136
+      },
+      "brain: practised": {
+        "reached": 1.0,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 1.0,
+        "steps_when_reached": 8.037037037037036
+      },
+      "only_lived: unpractised": {
+        "reached": 0.9629629629629629,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 0.9444444444444444,
+        "steps_when_reached": 6.846153846153846
+      },
+      "only_lived: practised": {
+        "reached": 0.9876543209876543,
+        "reached_any_temperature": 0.9696969696969697,
+        "reached_hot_or_cold": 1.0,
+        "steps_when_reached": 7.95
+      },
+      "random_play: unpractised": {
+        "reached": 1.0,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 1.0,
+        "steps_when_reached": 8.62962962962963
+      },
+      "brain_after_0: unpractised": {
+        "reached": 0.09876543209876543,
+        "reached_any_temperature": 0.2222222222222222,
+        "reached_hot_or_cold": 0.037037037037037035,
+        "steps_when_reached": 10.75
+      },
+      "brain_after_100: unpractised": {
+        "reached": 0.9382716049382716,
+        "reached_any_temperature": 0.9629629629629629,
+        "reached_hot_or_cold": 0.9259259259259259,
+        "steps_when_reached": 8.460526315789474
+      },
+      "brain_after_200: unpractised": {
+        "reached": 0.9382716049382716,
+        "reached_any_temperature": 0.9629629629629629,
+        "reached_hot_or_cold": 0.9259259259259259,
+        "steps_when_reached": 7.815789473684211
+      },
+      "brain_after_400: unpractised": {
+        "reached": 0.8148148148148148,
+        "reached_any_temperature": 0.9629629629629629,
+        "reached_hot_or_cold": 0.7407407407407407,
+        "steps_when_reached": 6.424242424242424
+      },
+      "brain_after_1600: unpractised": {
+        "reached": 0.8024691358024691,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 0.7037037037037037,
+        "steps_when_reached": 5.6923076923076925
+      }
+    },
+    {
+      "seed": 1004,
+      "random_actions: unpractised": {
+        "reached": 0.09876543209876543,
+        "reached_any_temperature": 0.2222222222222222,
+        "reached_hot_or_cold": 0.0,
+        "steps_when_reached": 20.125
+      },
+      "written_plan: unpractised": {
+        "reached": 1.0,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 1.0,
+        "steps_when_reached": 6.382716049382716
+      },
+      "written_plan: practised": {
+        "reached": 1.0,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 1.0,
+        "steps_when_reached": 6.925925925925926
+      },
+      "brain: unpractised": {
+        "reached": 1.0,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 1.0,
+        "steps_when_reached": 7.2592592592592595
+      },
+      "brain: practised": {
+        "reached": 0.9876543209876543,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 0.9824561403508771,
+        "steps_when_reached": 8.575
+      },
+      "only_lived: unpractised": {
+        "reached": 0.6666666666666666,
+        "reached_any_temperature": 0.8333333333333334,
+        "reached_hot_or_cold": 0.5333333333333333,
+        "steps_when_reached": 7.555555555555555
+      },
+      "only_lived: practised": {
+        "reached": 0.48148148148148145,
+        "reached_any_temperature": 0.6666666666666666,
+        "reached_hot_or_cold": 0.40350877192982454,
+        "steps_when_reached": 9.0
+      },
+      "random_play: unpractised": {
+        "reached": 0.9876543209876543,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 0.9777777777777777,
+        "steps_when_reached": 7.525
+      },
+      "brain_after_0: unpractised": {
+        "reached": 0.16049382716049382,
+        "reached_any_temperature": 0.19444444444444445,
+        "reached_hot_or_cold": 0.13333333333333333,
+        "steps_when_reached": 17.153846153846153
+      },
+      "brain_after_100: unpractised": {
+        "reached": 0.9135802469135802,
+        "reached_any_temperature": 0.9166666666666666,
+        "reached_hot_or_cold": 0.9111111111111111,
+        "steps_when_reached": 6.824324324324325
+      },
+      "brain_after_200: unpractised": {
+        "reached": 0.9506172839506173,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 0.9111111111111111,
+        "steps_when_reached": 8.818181818181818
+      },
+      "brain_after_400: unpractised": {
+        "reached": 1.0,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 1.0,
+        "steps_when_reached": 7.172839506172839
+      },
+      "brain_after_1600: unpractised": {
+        "reached": 0.9876543209876543,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 0.9777777777777777,
+        "steps_when_reached": 7.8875
+      }
+    },
+    {
+      "seed": 1005,
+      "random_actions: unpractised": {
+        "reached": 0.13580246913580246,
+        "reached_any_temperature": 0.2,
+        "reached_hot_or_cold": 0.09803921568627451,
+        "steps_when_reached": 21.363636363636363
+      },
+      "written_plan: unpractised": {
+        "reached": 0.9876543209876543,
+        "reached_any_temperature": 0.9666666666666667,
+        "reached_hot_or_cold": 1.0,
+        "steps_when_reached": 8.85
+      },
+      "written_plan: practised": {
+        "reached": 0.9753086419753086,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 0.9607843137254902,
+        "steps_when_reached": 7.151898734177215
+      },
+      "brain: unpractised": {
+        "reached": 0.9876543209876543,
+        "reached_any_temperature": 0.9666666666666667,
+        "reached_hot_or_cold": 1.0,
+        "steps_when_reached": 7.7875
+      },
+      "brain: practised": {
+        "reached": 0.9753086419753086,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 0.9607843137254902,
+        "steps_when_reached": 6.3924050632911396
+      },
+      "only_lived: unpractised": {
+        "reached": 0.8641975308641975,
+        "reached_any_temperature": 0.8,
+        "reached_hot_or_cold": 0.9019607843137255,
+        "steps_when_reached": 8.3
+      },
+      "only_lived: practised": {
+        "reached": 0.9382716049382716,
+        "reached_any_temperature": 0.9333333333333333,
+        "reached_hot_or_cold": 0.9411764705882353,
+        "steps_when_reached": 8.210526315789474
+      },
+      "random_play: unpractised": {
+        "reached": 1.0,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 1.0,
+        "steps_when_reached": 8.320987654320987
+      },
+      "brain_after_0: unpractised": {
+        "reached": 0.1728395061728395,
+        "reached_any_temperature": 0.23333333333333334,
+        "reached_hot_or_cold": 0.13725490196078433,
+        "steps_when_reached": 22.785714285714285
+      },
+      "brain_after_100: unpractised": {
+        "reached": 0.7654320987654321,
+        "reached_any_temperature": 0.9333333333333333,
+        "reached_hot_or_cold": 0.6666666666666666,
+        "steps_when_reached": 12.516129032258064
+      },
+      "brain_after_200: unpractised": {
+        "reached": 0.691358024691358,
+        "reached_any_temperature": 0.9666666666666667,
+        "reached_hot_or_cold": 0.5294117647058824,
+        "steps_when_reached": 8.410714285714286
+      },
+      "brain_after_400: unpractised": {
+        "reached": 1.0,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 1.0,
+        "steps_when_reached": 8.666666666666666
+      },
+      "brain_after_1600: unpractised": {
+        "reached": 0.9753086419753086,
+        "reached_any_temperature": 0.9666666666666667,
+        "reached_hot_or_cold": 0.9803921568627451,
+        "steps_when_reached": 7.430379746835443
+      }
+    },
+    {
+      "seed": 1006,
+      "random_actions: unpractised": {
+        "reached": 0.08641975308641975,
+        "reached_any_temperature": 0.1388888888888889,
+        "reached_hot_or_cold": 0.044444444444444446,
+        "steps_when_reached": 18.428571428571427
+      },
+      "written_plan: unpractised": {
+        "reached": 1.0,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 1.0,
+        "steps_when_reached": 7.395061728395062
+      },
+      "written_plan: practised": {
+        "reached": 1.0,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 1.0,
+        "steps_when_reached": 7.296296296296297
+      },
+      "brain: unpractised": {
+        "reached": 1.0,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 1.0,
+        "steps_when_reached": 7.407407407407407
+      },
+      "brain: practised": {
+        "reached": 1.0,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 1.0,
+        "steps_when_reached": 7.37037037037037
+      },
+      "only_lived: unpractised": {
+        "reached": 0.9259259259259259,
+        "reached_any_temperature": 0.9166666666666666,
+        "reached_hot_or_cold": 0.9333333333333333,
+        "steps_when_reached": 9.186666666666667
+      },
+      "only_lived: practised": {
+        "reached": 0.9506172839506173,
+        "reached_any_temperature": 0.9583333333333334,
+        "reached_hot_or_cold": 0.9473684210526315,
+        "steps_when_reached": 9.415584415584416
+      },
+      "random_play: unpractised": {
+        "reached": 0.9629629629629629,
+        "reached_any_temperature": 0.9722222222222222,
+        "reached_hot_or_cold": 0.9555555555555556,
+        "steps_when_reached": 7.717948717948718
+      },
+      "brain_after_0: unpractised": {
+        "reached": 0.09876543209876543,
+        "reached_any_temperature": 0.16666666666666666,
+        "reached_hot_or_cold": 0.044444444444444446,
+        "steps_when_reached": 19.625
+      },
+      "brain_after_100: unpractised": {
+        "reached": 0.9876543209876543,
+        "reached_any_temperature": 0.9722222222222222,
+        "reached_hot_or_cold": 1.0,
+        "steps_when_reached": 8.425
+      },
+      "brain_after_200: unpractised": {
+        "reached": 0.8518518518518519,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 0.7333333333333333,
+        "steps_when_reached": 10.44927536231884
+      },
+      "brain_after_400: unpractised": {
+        "reached": 1.0,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 1.0,
+        "steps_when_reached": 8.432098765432098
+      },
+      "brain_after_1600: unpractised": {
+        "reached": 0.8148148148148148,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 0.6666666666666666,
+        "steps_when_reached": 7.833333333333333
+      }
+    },
+    {
+      "seed": 1007,
+      "random_actions: unpractised": {
+        "reached": 0.13580246913580246,
+        "reached_any_temperature": 0.3333333333333333,
+        "reached_hot_or_cold": 0.06666666666666667,
+        "steps_when_reached": 23.09090909090909
+      },
+      "written_plan: unpractised": {
+        "reached": 1.0,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 1.0,
+        "steps_when_reached": 6.814814814814815
+      },
+      "written_plan: practised": {
+        "reached": 1.0,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 1.0,
+        "steps_when_reached": 7.197530864197531
+      },
+      "brain: unpractised": {
+        "reached": 1.0,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 1.0,
+        "steps_when_reached": 8.592592592592593
+      },
+      "brain: practised": {
+        "reached": 1.0,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 1.0,
+        "steps_when_reached": 7.604938271604938
+      },
+      "only_lived: unpractised": {
+        "reached": 0.8641975308641975,
+        "reached_any_temperature": 0.9523809523809523,
+        "reached_hot_or_cold": 0.8333333333333334,
+        "steps_when_reached": 7.814285714285714
+      },
+      "only_lived: practised": {
+        "reached": 0.9629629629629629,
+        "reached_any_temperature": 0.9487179487179487,
+        "reached_hot_or_cold": 0.9761904761904762,
+        "steps_when_reached": 7.487179487179487
+      },
+      "random_play: unpractised": {
+        "reached": 0.7160493827160493,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 0.6166666666666667,
+        "steps_when_reached": 7.948275862068965
+      },
+      "brain_after_0: unpractised": {
+        "reached": 0.12345679012345678,
+        "reached_any_temperature": 0.3333333333333333,
+        "reached_hot_or_cold": 0.05,
+        "steps_when_reached": 19.7
+      },
+      "brain_after_100: unpractised": {
+        "reached": 0.6419753086419753,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 0.5166666666666667,
+        "steps_when_reached": 6.538461538461538
+      },
+      "brain_after_200: unpractised": {
+        "reached": 0.8518518518518519,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 0.8,
+        "steps_when_reached": 8.405797101449275
+      },
+      "brain_after_400: unpractised": {
+        "reached": 0.9753086419753086,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 0.9666666666666667,
+        "steps_when_reached": 7.69620253164557
+      },
+      "brain_after_1600: unpractised": {
+        "reached": 0.9876543209876543,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 0.9833333333333333,
+        "steps_when_reached": 7.0375
+      }
+    },
+    {
+      "seed": 1008,
+      "random_actions: unpractised": {
+        "reached": 0.1728395061728395,
+        "reached_any_temperature": 0.2777777777777778,
+        "reached_hot_or_cold": 0.08888888888888889,
+        "steps_when_reached": 11.928571428571429
+      },
+      "written_plan: unpractised": {
+        "reached": 1.0,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 1.0,
+        "steps_when_reached": 6.506172839506172
+      },
+      "written_plan: practised": {
+        "reached": 1.0,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 1.0,
+        "steps_when_reached": 6.888888888888889
+      },
+      "brain: unpractised": {
+        "reached": 1.0,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 1.0,
+        "steps_when_reached": 7.308641975308642
+      },
+      "brain: practised": {
+        "reached": 0.9876543209876543,
+        "reached_any_temperature": 0.9583333333333334,
+        "reached_hot_or_cold": 1.0,
+        "steps_when_reached": 9.0125
+      },
+      "only_lived: unpractised": {
+        "reached": 0.8271604938271605,
+        "reached_any_temperature": 0.8611111111111112,
+        "reached_hot_or_cold": 0.8,
+        "steps_when_reached": 7.029850746268656
+      },
+      "only_lived: practised": {
+        "reached": 0.7654320987654321,
+        "reached_any_temperature": 0.8333333333333334,
+        "reached_hot_or_cold": 0.7368421052631579,
+        "steps_when_reached": 9.451612903225806
+      },
+      "random_play: unpractised": {
+        "reached": 0.7777777777777778,
+        "reached_any_temperature": 0.8888888888888888,
+        "reached_hot_or_cold": 0.6888888888888889,
+        "steps_when_reached": 6.587301587301587
+      },
+      "brain_after_0: unpractised": {
+        "reached": 0.13580246913580246,
+        "reached_any_temperature": 0.16666666666666666,
+        "reached_hot_or_cold": 0.1111111111111111,
+        "steps_when_reached": 22.818181818181817
+      },
+      "brain_after_100: unpractised": {
+        "reached": 0.9012345679012346,
+        "reached_any_temperature": 0.9722222222222222,
+        "reached_hot_or_cold": 0.8444444444444444,
+        "steps_when_reached": 8.150684931506849
+      },
+      "brain_after_200: unpractised": {
+        "reached": 0.9629629629629629,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 0.9333333333333333,
+        "steps_when_reached": 7.217948717948718
+      },
+      "brain_after_400: unpractised": {
+        "reached": 1.0,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 1.0,
+        "steps_when_reached": 7.382716049382716
+      },
+      "brain_after_1600: unpractised": {
+        "reached": 1.0,
+        "reached_any_temperature": 1.0,
+        "reached_hot_or_cold": 1.0,
+        "steps_when_reached": 7.098765432098766
+      }
+    }
+  ]
+}

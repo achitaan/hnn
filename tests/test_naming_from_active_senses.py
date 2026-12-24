@@ -17,7 +17,7 @@ NOUN_TRACTS = {
 
 @pytest.mark.parametrize("active", [("vision",), ("touch", "taste"), tuple(NOUN_TRACTS)])
 def test_only_active_senses_vote_and_total_evidence_is_fixed(active):
-    brain = NeuroGenesisBrain(seed=3, eye_to_words=False)
+    brain = NeuroGenesisBrain(seed=3, eye_to_words=False, senses_to_words=False)
     gains = brain._retrieval_tx_gains(active)
     total = 0.0
     for sense, tract in NOUN_TRACTS.items():
@@ -29,13 +29,21 @@ def test_only_active_senses_vote_and_total_evidence_is_fixed(active):
 
 
 def test_sight_votes_through_the_eye_and_the_other_senses_keep_their_share():
-    old = NeuroGenesisBrain(seed=3, eye_to_words=False)._retrieval_tx_gains(tuple(NOUN_TRACTS))
-    new = NeuroGenesisBrain(seed=3)._retrieval_tx_gains(tuple(NOUN_TRACTS))
+    old = NeuroGenesisBrain(seed=3, eye_to_words=False, senses_to_words=False)._retrieval_tx_gains(tuple(NOUN_TRACTS))
+    new = NeuroGenesisBrain(seed=3, senses_to_words=False)._retrieval_tx_gains(tuple(NOUN_TRACTS))
     for tract in NOUN_TRACTS.values():
         assert new[tract] == pytest.approx(0.75 * old[tract])
     assert new["vis_in->LANG_NOUN"] > 0.0
     only_sight = NeuroGenesisBrain(seed=3)._retrieval_tx_gains(("vision",))
     assert all(only_sight[tract] == 0.0 for tract in NOUN_TRACTS.values())
+
+
+def test_with_all_direct_paths_every_sense_has_one_equal_vote_and_the_cortex_none():
+    brain = NeuroGenesisBrain(seed=3)
+    gains = brain._retrieval_tx_gains(("touch", "taste"))
+    assert all(gains[tract] == 0.0 for tract in (*NOUN_TRACTS.values(), "MAC_HUB->LANG_NOUN"))
+    votes = {pre: gains[f"{pre}->LANG_NOUN"] for pre in ("vis_in", "touch_in", "taste_in", "sound_in")}
+    assert votes == {"vis_in": 0.0, "touch_in": brain.EYE_TO_WORD_DRIVE / 2, "taste_in": brain.EYE_TO_WORD_DRIVE / 2, "sound_in": 0.0}
 
 
 def test_hearing_a_word_is_not_affected_by_naming_gains():
