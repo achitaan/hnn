@@ -28,7 +28,7 @@ Take = Mapping[str, np.ndarray]
 class Explorer:
     NEW_ABOVE = 1.5         # times the expected mismatch at which a thing counts as new
     BLUR = 1.0              # pixels; graininess would otherwise swamp the edge detectors
-    MEMORIES_PER_WORD = 4   # room for one memory of each sense
+    MEMORIES_PER_WORD = 8   # room for two memories of each sense, enough to know how much it varies
 
     def __init__(self, brain: NeuroGenesisBrain, rng: Optional[np.random.Generator] = None):
         self.brain = brain
@@ -56,8 +56,7 @@ class Explorer:
 
     def _code(self, episode: Dict[str, Any]) -> Dict[str, np.ndarray]:
         cached = self._codes.get(id(episode))
-        if cached is None:
-            # Keeping the episode alongside its code stops its id from being reused
+        if cached is None or cached[0] is not episode:  # ids change when a brain is copied
             cached = (episode, {s: self._encode(s, episode[s]) for s in SENSES if episode[s] is not None})
             self._codes[id(episode)] = cached
         return cached[1]
@@ -82,7 +81,7 @@ class Explorer:
         if missing:
             raise ValueError(
                 f"recognising needs several memories of the same objects, none for {missing}; "
-                "saved checkpoints do not contain memories"
+                "checkpoints saved before memories were kept have none"
             )
         return {s: max(float(np.mean(v)), 1e-3) for s, v in found.items()}
 
@@ -116,6 +115,14 @@ class Explorer:
 
     def is_new(self, takes: Sequence[Take]) -> bool:
         return self.recognise(takes)[1] > self.NEW_ABOVE
+
+    def name(self, takes: Sequence[Take]) -> Optional[str]:
+        """
+        What the thing is called, from memories of having met it, or None if it is new. Unlike
+        the word neurons, which get crowded, this does not get worse as more objects are learned.
+        """
+        word, strangeness = self.recognise(takes)
+        return None if strangeness > self.NEW_ABOVE else word
 
     # -- Curiosity ----------------------------------------------------------
 
@@ -156,17 +163,24 @@ class Explorer:
                 f"{area}->MAC_HUB": 0.14, f"MAC_HUB->{area}": 0.16,
                 f"{area}->LANG_NOUN": 0.14, f"LANG_NOUN->{area}": 0.18,
             })
+        net = brain.net
+        word_neuron = net.populations["LANG_NOUN"].start_idx + brain.noun_word_to_slot[word]
+        naming = [net.groups[f"{area}->LANG_NOUN"].slice for area in ("MAC_HUB", *_CORTEX.values())]
+        before = [net.syn_weight[sl].copy() for sl in naming]
         result = brain.experience(
             sample, stage_id=5, plastic_tracts=tracts,
             active_modalities=["language"] + [_MODALITY[s] for s in used], record_episode=False,
         )
+        # Only the word that was heard learns; the others keep their links to the senses
+        for sl, old in zip(naming, before):
+            net.syn_weight[sl] = np.where(net.syn_post[sl] == word_neuron, net.syn_weight[sl], old)
         brain.balance_noun_inputs()
         self.times_sensed.update((word, s) for s in used)
         self._store(sample, used)
         return result
 
     def _store(self, sample: SensorySample, used: Sequence[str]) -> None:
-        """Keep the experience, forgetting the oldest one whose senses other memories also cover."""
+        """Keep the experience, forgetting the oldest one whose senses two other memories also cover."""
         buffer = self.brain.episodic_buffer
         buffer.append({
             "concept": sample.concept, "words": tuple(sample.words),
@@ -175,7 +189,7 @@ class Explorer:
         mine = [e for e in buffer if e["concept"] == sample.concept]
         if len(mine) > self.MEMORIES_PER_WORD:
             held = Counter(s for e in mine for s in SENSES if e[s] is not None)
-            spare = [e for e in mine if all(held[s] > 1 for s in SENSES if e[s] is not None)]
+            spare = [e for e in mine if all(held[s] > 2 for s in SENSES if e[s] is not None)]
             gone = (spare or mine)[0]
             buffer[:] = [e for e in buffer if e is not gone]
             self._codes.pop(id(gone), None)

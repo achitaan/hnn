@@ -59,7 +59,7 @@ def test_exploring_uses_only_the_chosen_sense_and_forgets_no_sense(grown):
     brain, world, known, new = grown
     brain = copy.deepcopy(brain)
     explorer = Explorer(brain, np.random.default_rng(5))
-    for sense in ("taste", "touch", "sound", "image", "image", "image", "image"):
+    for sense in ("taste", "touch", "sound", *["image"] * 7):
         result = explorer.explore(world.sample(new[0]), sense)
         assert result.simultaneous_count == 0
         memory = brain.episodic_buffer[-1]
@@ -69,6 +69,23 @@ def test_exploring_uses_only_the_chosen_sense_and_forgets_no_sense(grown):
     assert all(any(m[s] is not None for m in mine) for s in SENSES)
     assert Counter(m["concept"] for m in brain.episodic_buffer)[known[0]] == 3
     assert brain.net.verify_dales_law()
+
+
+def test_a_much_explored_brain_can_still_judge_what_is_new(grown):
+    """Every object has been sensed one sense at a time, many times over."""
+    brain, world, known, new = grown
+    brain = copy.deepcopy(brain)
+    explorer = Explorer(brain, np.random.default_rng(5))
+    for name in known:
+        for sense in SENSES * 4:
+            explorer._store(world.sample(name), {"image", sense})
+    for name in known:
+        mine = [m for m in brain.episodic_buffer if m["concept"] == name]
+        assert len(mine) == explorer.MEMORIES_PER_WORD
+        assert all(sum(m[s] is not None for m in mine) >= 2 for s in SENSES)
+    fresh = Explorer(brain, np.random.default_rng(6))
+    assert fresh.name(takes(world, known[0], fresh.rng)) == known[0]
+    assert fresh.name(takes(world, new[0], fresh.rng)) is None
 
 
 def test_choosing_for_itself_teaches_more_than_random_experiences(grown):

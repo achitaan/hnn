@@ -61,6 +61,9 @@ from neurogenesis.world.sensory_world import (
 )
 
 
+_MEMORY_SENSES: Tuple[str, ...] = ("image", "touch", "taste", "sound")
+
+
 @dataclass(frozen=True)
 class DevelopmentalStage:
     stage_id: int
@@ -1286,6 +1289,14 @@ class NeuroGenesisBrain:
             "noun_slot_to_word": self.noun_slot_to_word,
             "attr_slot_to_word": self.attr_slot_to_word,
             "stage_history": self.stage_history,
+            "memories": [
+                {"concept": e["concept"], "words": e["words"], "senses": [k for k in _MEMORY_SENSES if e[k] is not None]}
+                for e in self.episodic_buffer
+            ],
+        }
+        memories = {
+            f"memory_{k}": np.stack(lived) for k in _MEMORY_SENSES
+            if (lived := [e[k] for e in self.episodic_buffer if e[k] is not None])
         }
         np.savez_compressed(
             p,
@@ -1300,6 +1311,7 @@ class NeuroGenesisBrain:
             gen_taste_count=self.gen_taste_count,
             gen_sound=self.gen_sound,
             gen_sound_count=self.gen_sound_count,
+            **memories,
             meta_json=np.array(json.dumps(meta)),
         )
         return p
@@ -1332,6 +1344,14 @@ class NeuroGenesisBrain:
         brain.noun_word_to_slot = {w: i for i, w in enumerate(brain.noun_slot_to_word) if w is not None}
         brain.attr_slot_to_word = list(meta["attr_slot_to_word"])
         brain.attr_word_to_slot = {w: i for i, w in enumerate(brain.attr_slot_to_word)}
+        # Checkpoints saved before memories were kept load without any
+        lived = {k: iter(data[f"memory_{k}"]) for k in _MEMORY_SENSES if f"memory_{k}" in data}
+        for m in meta.get("memories", []):
+            brain.episodic_buffer.append({
+                "concept": m["concept"], "words": None if m["words"] is None else tuple(m["words"]),
+                **{k: next(lived[k]).copy() if k in m["senses"] else None for k in _MEMORY_SENSES},
+            })
+        brain.max_episodic_buffer = max(brain.max_episodic_buffer, len(brain.episodic_buffer))
         return brain
 
     def summary(self) -> Dict[str, Any]:

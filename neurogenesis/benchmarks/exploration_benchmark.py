@@ -11,7 +11,8 @@ and hearing its name. Every policy gets the same number of experiences:
   object_by_object a fixed lesson plan: all four senses of one object, then the next object
   random_new_only  random, but a teacher takes away everything already known
 
-Afterwards it names the new and old objects from fresh sensations. The "noticing" section
+Afterwards it names the new and old objects from fresh sensations, with its word neurons and,
+for `sight_memory`, by remembering what they looked like (two glances). The "noticing" section
 measures how often new objects are noticed, and known ones wrongly taken for new.
 
 Seeds follow `fair_benchmark`: tune on DEV_SEEDS, report on FINAL_SEEDS.
@@ -88,6 +89,16 @@ def play(brain: NeuroGenesisBrain, world: EmbodiedWorld, known: Sequence[str], n
     return on_new / steps
 
 
+def naming_from_memory(brain: NeuroGenesisBrain, world: EmbodiedWorld, names: Sequence[str], seed: int, tries: int) -> float:
+    """Share named from two glances by recalling what each object looked like; "that is new" counts as wrong."""
+    rng = np.random.default_rng(seed + 96_000)
+    explorer = Explorer(brain, rng)
+    return float(np.mean([
+        explorer.name([{"image": world.sample(n, rng=rng).image} for _ in range(2)]) == n
+        for n in names for _ in range(tries)
+    ]))
+
+
 def naming(brain: NeuroGenesisBrain, world: EmbodiedWorld, names: Sequence[str], seed: int, tries: int) -> Dict[str, float]:
     rng = np.random.default_rng(seed + 95_000)
     samples = [world.sample(n, rng=rng) for n in names for _ in range(tries)]
@@ -124,7 +135,10 @@ def run_seed(seed: int, kind: str, policies: Sequence[str] = POLICIES) -> Dict[s
     grown = NeuroGenesisBrain(seed=seed, nouns=known)
     train_developmental_curriculum(grown, world, seed=seed, verbose=False)
     out: Dict[str, Any] = {"seed": seed, **noticing(grown, world, known, new, seed)}
-    out["before"] = {f"old_{k}": v for k, v in naming(grown, world, known, seed, 3).items()}
+    out["before"] = {
+        **{f"old_{k}": v for k, v in naming(grown, world, known, seed, 3).items()},
+        "old_sight_memory": naming_from_memory(grown, world, known, seed, 3),
+    }
     for policy in policies:
         for per_object in (3, 6, 12):
             brain = copy.deepcopy(grown)
@@ -132,6 +146,8 @@ def run_seed(seed: int, kind: str, policies: Sequence[str] = POLICIES) -> Dict[s
             out[f"{policy}_{per_object}x"] = {
                 **{f"new_{k}": v for k, v in naming(brain, world, new, seed, 6).items()},
                 **{f"old_{k}": v for k, v in naming(brain, world, known, seed, 3).items()},
+                "new_sight_memory": naming_from_memory(brain, world, new, seed, 6),
+                "old_sight_memory": naming_from_memory(brain, world, known, seed, 3),
                 "time_on_new": share,
             }
     return out

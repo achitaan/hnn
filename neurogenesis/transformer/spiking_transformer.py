@@ -40,6 +40,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Dict, FrozenSet, List, Optional, Sequence, Tuple
@@ -47,6 +48,7 @@ from typing import Any, Dict, FrozenSet, List, Optional, Sequence, Tuple
 import numpy as np
 
 from neurogenesis.brain.connectome import BrainPerception, NeuroGenesisBrain
+from neurogenesis.brain.exploration import Explorer
 from neurogenesis.engine.network import EventDrivenSpikingNetwork, SimulationResult
 from neurogenesis.transformer.episodes import (
     ACTION_MODES,
@@ -64,6 +66,7 @@ from neurogenesis.world.sensory_world import (
     ATTRIBUTE_WORDS,
     CONCEPT_SPECS,
     EmbodiedWorld,
+    SensorySample,
 )
 
 
@@ -106,6 +109,8 @@ class WorkingMemorySlotState:
     encoding_sops: int
     felt_now: bool = False             # what is felt live overrules what was told (see `_recall_told_words`)
     stated_attrs: Tuple[str, ...] = () # adjectives the prompt gave this object
+    unfamiliar: bool = False           # unlike anything met before (needs a second take, see `ask`)
+    takes: Tuple[Dict[str, np.ndarray], ...] = ()  # what an unfamiliar object felt like
 
 
 @dataclass
@@ -141,6 +146,8 @@ class ThoughtGenerationResult:
     generation_steps: List[Dict[str, Any]]
     # True when the words came from memory of being told, False when read off the senses
     description_recalled: bool = False
+    # True when the object is unfamiliar and the brain asked what it is (see `hear_answer`)
+    asked: bool = False
 
 
 _OPPONENT_PAIRS: Tuple[Tuple[int, int], ...] = (
@@ -154,6 +161,8 @@ _OPPONENT_PAIRS: Tuple[Tuple[int, int], ...] = (
 
 _ATTR_TO_IDX: Dict[str, int] = {w: i for i, w in enumerate(ATTRIBUTE_WORDS)}
 _ATTR_SET = frozenset(ATTRIBUTE_WORDS)
+QUESTION = "i do not know this . what is it ?"
+_NAMING_WORDS = frozenset({"is", "called", "a", "an", "the"})
 _DESCRIBING_WORDS: Dict[str, str] = {
     "tastes": "taste_bite", "feels": "touch_feel", "looks": "look_see", "sounds": "listen_hear",
     "safe": "safety_check", "warning": "safety_check",
@@ -485,6 +494,8 @@ class SpikingCorticalTransformer:
         self._wm_turn_count: int = 0
         self._wm_last_attended_slot: Optional[int] = None
         self._wm_last_attended_entity: Optional[str] = None
+        self._novelty: Optional[Explorer] = None
+        self._asked_about: Optional[WorkingMemorySlotState] = None
 
         # Build the multi-column Spiking Transformer cortex
         self.cortex = EventDrivenSpikingNetwork(seed=seed + 500)
@@ -1401,6 +1412,15 @@ class SpikingCorticalTransformer:
             "taste": br.taste_encoder, "sound": br.sound_encoder,
         }[sense]
 
+    def _explorer(self) -> Optional[Explorer]:
+        """The brain's sense of what is new, or None if it has no memories to compare with."""
+        if self._novelty is None or self._novelty.brain is not self.sensory_brain:
+            try:
+                self._novelty = Explorer(self.sensory_brain)
+            except ValueError:
+                return None
+        return self._novelty
+
     def _recognise(self, felt: Dict[str, np.ndarray], trace: BrainPerception) -> str:
         """
         Recognition by imagination: picture every known object in turn and keep the one
@@ -1477,6 +1497,7 @@ class SpikingCorticalTransformer:
             ea_list = explicit_attrs.get(s_idx, ())
             noun_slot = noun_map.get(ent_key, -1)
             felt_now = stim is not None
+            takes: Tuple[Dict[str, np.ndarray], ...] = ()
 
             if stim is not None:
                 trace = self.sensory_brain.perceive(
@@ -1489,7 +1510,17 @@ class SpikingCorticalTransformer:
                 felt = {
                     k: np.asarray(stim[k], dtype=np.float32) for k in _SENSES if stim.get(k) is not None
                 }
-                if felt and self.sensory_first_grounded and ent_key not in noun_map:
+                if felt and ent_key not in noun_map and stim.get("again"):
+                    again = {k: np.asarray(v, dtype=np.float32) for k, v in stim["again"].items() if k in felt}
+                    explorer = self._explorer()
+                    if again and explorer is not None and explorer.is_new([felt, again]):
+                        takes = (felt, again)
+                if takes:
+                    # Nothing remembered fits, so perceive it as it is
+                    trace = replace(trace, **{
+                        f"imagined_{k}": np.mean([t[k] for t in takes], axis=0) for k in takes[1]
+                    })
+                elif felt and self.sensory_first_grounded and ent_key not in noun_map:
                     recognised, percept, felt_now = self._perceive_with_memory(felt, trace)
                     noun_slot = noun_map[recognised]
                     trace = replace(percept, sim=trace.sim)
@@ -1538,6 +1569,8 @@ class SpikingCorticalTransformer:
                     encoding_sops=trace.sim.synaptic_ops,
                     felt_now=felt_now,
                     stated_attrs=tuple(ea_list),
+                    unfamiliar=bool(takes),
+                    takes=takes,
                 )
             )
 
@@ -1965,16 +1998,19 @@ class SpikingCorticalTransformer:
         run_sleep: bool = False,
         several_views: bool = False,
         descriptions: Sequence[str] = (),
+        views: Optional[Sequence[SensorySample]] = None,
     ) -> Dict[str, Any]:
         """
         Meet a new object. With `several_views`, a known object of the world is shown from
         `n_exposures` different angles instead of the same perfect look every time.
         `descriptions` are sentences said about it meanwhile, such as "it feels cold and hard";
-        whatever is left unsaid is described from the senses.
+        whatever is left unsaid is described from the senses. `views` are sensations to learn
+        from instead of the world's own, such as those of the object it just asked about.
         """
         key = word.strip().lower()
-        views = None
-        if several_views:
+        if views is not None:
+            pass
+        elif several_views:
             if key not in CONCEPT_SPECS:
                 raise ValueError(f"the world has no object called {key!r} to look at")
             views = [self.world.sample(key, variation=0.85, sensory_noise=0.035) for _ in range(n_exposures)]
@@ -2034,6 +2070,34 @@ class SpikingCorticalTransformer:
             "transformer_vocab_id": self.tok2id.get(key, -1),
             "ready_for_zero_shot_reasoning": True,
         }
+
+    def hear_answer(self, answer: str, n_exposures: int = 6) -> Dict[str, Any]:
+        """
+        Learn what the object it just asked about is, from an answer such as
+        "it is a soup . it feels hot and wet ." and from what it sensed. The name is the first
+        word after "is" or "called". It can be a known word: then this is another example of it.
+        """
+        slot = self._asked_about
+        if slot is None:
+            raise ValueError("the brain has not asked about anything")
+        sentences = [s.split() for s in re.split(r"[.!?;]", answer.lower()) if s.strip()]
+        first = sentences[0] if sentences else []
+        start = next((i for i, w in enumerate(first) if w in ("is", "called")), len(first))
+        name = next((w for w in first[start:] if w not in _NAMING_WORDS), None)
+        if name is None or name in _ATTR_SET or name == "not":
+            raise ValueError(f"no name in {answer!r}; say for example 'it is a soup .'")
+        if name not in self.tok2id and not any(t.startswith("<NEW_") for t in self.tok2id):
+            raise ValueError(f"no room left to learn to say {name!r}")
+        described = [" ".join(s) for s in sentences if any(w in _DESCRIBING_WORDS for w in s)]
+        views = [
+            SensorySample(concept=name, words=(name,), **{s: t.get(s) for s in _SENSES}) for t in slot.takes
+        ]
+        out = self.teach_concept_online(name, views=views, n_exposures=n_exposures, descriptions=described)
+        # The object still in mind now has a name, so "is it safe ?" can follow
+        slot.entity_name, slot.noun_slot = name, self.sensory_brain.noun_word_to_slot[name]
+        slot.unfamiliar, slot.felt_now, slot.takes = False, False, ()
+        self._asked_about = None
+        return out
 
     # -----------------------------------------------------------------------
     # Multi-Turn Persistent Prefrontal Working Memory API
@@ -2156,6 +2220,11 @@ class SpikingCorticalTransformer:
         raw_stimuli: Optional[Dict[int, Dict[str, Any]]] = None,
         max_gen_tokens: int = 13,
     ) -> ThoughtGenerationResult:
+        """
+        Think about one prompt. `raw_stimuli` maps an object's place in the scene to what is
+        sensed (`image`, `touch`, `taste`, `sound`). With a second take of the same object under
+        `again`, the brain can tell that it is unfamiliar, and then asks what it is.
+        """
         known = list(self.sensory_brain.noun_word_to_slot.keys())
         parsed = parse_prompt(prompt, known_nouns=known)
         if self.learned_attention:
@@ -2617,6 +2686,12 @@ class SpikingCorticalTransformer:
             prev_tok_str = next_tok
 
         gen_text = decode_tokens([self.tok2id.get(t, 0) for t in gen_toks])
+        asked = wm_slots[attended_slot].unfamiliar
+        self._asked_about = wm_slots[attended_slot] if asked else None
+        if asked:
+            # A set phrase in place of the sentence, which would have named the closest known object
+            gen_toks, gen_text = QUESTION.split(), QUESTION
+            attended_entity = wm_slots[attended_slot].entity_name
 
         enc_spikes = 0 if wm_reused else sum(s.encoding_spikes for s in wm_slots)
         enc_sops = 0 if wm_reused else sum(s.encoding_sops for s in wm_slots)
@@ -2703,7 +2778,8 @@ class SpikingCorticalTransformer:
             synaptic_ops=int(total_sops),
             attention_trace=attn_trace,
             generation_steps=gen_step_logs,
-            description_recalled=bool(told_words),
+            description_recalled=bool(told_words) and not asked,
+            asked=asked,
         )
 
     def _rebuild_cortex_csr(self) -> None:
