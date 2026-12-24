@@ -1,0 +1,1322 @@
+{
+ "seeds": [
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008
+ ],
+ "summary": {
+  "without": {
+   "every turn": [
+    0.0,
+    0.0
+   ],
+   "scene": [
+    0.0,
+    0.0
+   ],
+   "plural": [
+    0.0,
+    0.0
+   ],
+   "touch_feel": [
+    0.0,
+    0.0
+   ],
+   "taste_bite": [
+    0.0,
+    0.0
+   ],
+   "most": [
+    0.0,
+    0.0
+   ]
+  },
+  "with": {
+   "every turn": [
+    0.8427,
+    0.0778
+   ],
+   "scene": [
+    0.9031,
+    0.0922
+   ],
+   "plural": [
+    0.9469,
+    0.0507
+   ],
+   "touch_feel": [
+    0.6875,
+    0.1068
+   ],
+   "taste_bite": [
+    0.9676,
+    0.0857
+   ],
+   "most": [
+    0.7318,
+    0.1263
+   ]
+  }
+ },
+ "per_seed": [
+  {
+   "seed": 1001,
+   "without": {
+    "every turn": 0.0,
+    "scene": 0.0,
+    "plural": 0.0,
+    "touch_feel": 0.0,
+    "taste_bite": 0.0,
+    "most": 0.0
+   },
+   "with": {
+    "every turn": 0.875,
+    "scene": 1.0,
+    "plural": 1.0,
+    "touch_feel": 0.625,
+    "taste_bite": 1.0,
+    "most": 0.7692307692307693
+   },
+   "wrong": [
+    [
+     "touch_feel",
+     false,
+     "i was holding the apple .",
+     "okay , the apple is gone ."
+    ],
+    [
+     "most",
+     false,
+     "which of them is the wettest ?",
+     "it is the coin ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the apple .",
+     "okay , the apple is gone ."
+    ],
+    [
+     "most",
+     false,
+     "which of them is the sweetest ?",
+     "it is the flower ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the bell .",
+     "okay , the bell is gone ."
+    ],
+    [
+     "most",
+     false,
+     "name the driest one .",
+     "it is the watermelon ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the strawberry .",
+     "okay , the strawberry is gone ."
+    ],
+    [
+     "most",
+     false,
+     "which of them is the sweetest ?",
+     "it is the bell ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the rock .",
+     "okay , the rock is gone ."
+    ],
+    [
+     "most",
+     false,
+     "which of them is the loudest ?",
+     "it is the cactus ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the sponge .",
+     "okay , the sponge is gone ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the cactus .",
+     "okay , the cactus is gone ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the lemon .",
+     "okay , the lemon is gone ."
+    ],
+    [
+     "most",
+     false,
+     "name the hardest one .",
+     "it is the sponge ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the lemon .",
+     "okay , the lemon is gone ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the apple .",
+     "okay , the apple is gone ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the apple .",
+     "okay , the apple is gone ."
+    ],
+    [
+     "most",
+     false,
+     "i want the sweetest one .",
+     "it is the sponge ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the cactus .",
+     "okay , the cactus is gone ."
+    ],
+    [
+     "most",
+     false,
+     "which of them is the driest ?",
+     "it is the watermelon ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the cactus .",
+     "okay , the cactus is gone ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the banana .",
+     "okay , the banana is gone ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the banana .",
+     "okay , the banana is gone ."
+    ],
+    [
+     "most",
+     false,
+     "i want the smoothest one .",
+     "it is the cactus ."
+    ]
+   ]
+  },
+  {
+   "seed": 1002,
+   "without": {
+    "every turn": 0.0,
+    "scene": 0.0,
+    "plural": 0.0,
+    "touch_feel": 0.0,
+    "taste_bite": 0.0,
+    "most": 0.0
+   },
+   "with": {
+    "every turn": 0.8756756756756757,
+    "scene": 0.825,
+    "plural": 0.9,
+    "touch_feel": 0.85,
+    "taste_bite": 1.0,
+    "most": 0.8333333333333334
+   },
+   "wrong": [
+    [
+     "scene",
+     false,
+     "we have pillows and cactuses .",
+     "what does cactuses mean ?"
+    ],
+    [
+     "plural",
+     false,
+     "can the cactuses be rough ?",
+     "okay , cactuses means rough . okay , the pillow is rough ."
+    ],
+    [
+     "most",
+     false,
+     "which of them is the hardest ?",
+     "it is the pillow ."
+    ],
+    [
+     "scene",
+     false,
+     "here are coins and cactuses .",
+     "i see the coin ."
+    ],
+    [
+     "scene",
+     false,
+     "i can see coins next to cactuses .",
+     "i see the coin ."
+    ],
+    [
+     "plural",
+     false,
+     "can the cactuses be smooth ?",
+     "what does cactuses mean ?"
+    ],
+    [
+     "scene",
+     false,
+     "i can see cactuses next to strawberries .",
+     "i see the strawberry ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the strawberry .",
+     "okay , the strawberry is gone ."
+    ],
+    [
+     "most",
+     false,
+     "name the driest one .",
+     "it is the strawberry ."
+    ],
+    [
+     "scene",
+     false,
+     "we have cactuses and watermelons .",
+     "i see the watermelon ."
+    ],
+    [
+     "plural",
+     false,
+     "tell me , are the cactuses quiet ?",
+     "what does cactuses mean ?"
+    ],
+    [
+     "most",
+     false,
+     "name the roughest one .",
+     "it is the watermelon ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the lemon .",
+     "okay , the lemon is gone ."
+    ],
+    [
+     "most",
+     false,
+     "name the hardest one .",
+     "it is the pillow ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the watermelon .",
+     "okay , the watermelon is gone ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the pillow .",
+     "okay , the pillow is gone ."
+    ],
+    [
+     "most",
+     false,
+     "name the softest one .",
+     "it is the apple ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the lemon .",
+     "okay , the lemon is gone ."
+    ],
+    [
+     "scene",
+     false,
+     "i can see pillows next to cactuses .",
+     "i see the pillow ."
+    ],
+    [
+     "most",
+     false,
+     "i want the roughest one .",
+     "it is the pillow ."
+    ],
+    [
+     "scene",
+     false,
+     "here are apples and cactuses .",
+     "i see the apple ."
+    ],
+    [
+     "plural",
+     false,
+     "can the cactuses be dry ?",
+     "what does cactuses mean ?"
+    ],
+    [
+     "touch_feel",
+     false,
+     "then i touched the cactuses .",
+     "okay , cactuses means touch . no , the apple is wet ."
+    ]
+   ]
+  },
+  {
+   "seed": 1003,
+   "without": {
+    "every turn": 0.0,
+    "scene": 0.0,
+    "plural": 0.0,
+    "touch_feel": 0.0,
+    "taste_bite": 0.0,
+    "most": 0.0
+   },
+   "with": {
+    "every turn": 0.6521739130434783,
+    "scene": 0.725,
+    "plural": 0.85,
+    "touch_feel": 0.525,
+    "taste_bite": 0.7407407407407407,
+    "most": 0.43243243243243246
+   },
+   "wrong": [
+    [
+     "touch_feel",
+     false,
+     "he is touching the lemon .",
+     "okay , the lemon is gone ."
+    ],
+    [
+     "most",
+     false,
+     "name the wettest one .",
+     "what does wettest mean ?"
+    ],
+    [
+     "scene",
+     false,
+     "we have watermelons and cactuses .",
+     "i see the watermelon ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "he is touching the cactus .",
+     "okay , the cactus is gone ."
+    ],
+    [
+     "most",
+     false,
+     "name the driest one .",
+     "it is the watermelon ."
+    ],
+    [
+     "taste_bite",
+     false,
+     "he is tasting the banana .",
+     "okay , the banana is gone ."
+    ],
+    [
+     "most",
+     false,
+     "name the sweetest one .",
+     "it is the sponge ."
+    ],
+    [
+     "scene",
+     false,
+     "here are sponges and cactuses .",
+     "i see the sponge ."
+    ],
+    [
+     "plural",
+     false,
+     "can the cactuses be loud ?",
+     "what does cactuses mean ?"
+    ],
+    [
+     "touch_feel",
+     false,
+     "he is touching the sponge .",
+     "okay , the sponge is gone ."
+    ],
+    [
+     "most",
+     false,
+     "i want the softest one .",
+     "i do not understand ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "he is touching the rock .",
+     "okay , the rock is gone ."
+    ],
+    [
+     "taste_bite",
+     false,
+     "he is tasting the strawberry .",
+     "okay , the strawberry is gone ."
+    ],
+    [
+     "most",
+     false,
+     "name the loudest one .",
+     "i do not understand ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "he is touching the pillow .",
+     "okay , the pillow is gone ."
+    ],
+    [
+     "scene",
+     false,
+     "we have sponges and cactuses .",
+     "i see the sponge ."
+    ],
+    [
+     "plural",
+     false,
+     "so are the cactuses rough ?",
+     "yes , the sponge is rough ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "he is touching the sponge .",
+     "okay , the sponge is gone ."
+    ],
+    [
+     "most",
+     false,
+     "name the hardest one .",
+     "i do not understand ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "he is touching the banana .",
+     "okay , the banana is gone ."
+    ],
+    [
+     "most",
+     false,
+     "which of them is the sweetest ?",
+     "it is the flower ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "he is touching the banana .",
+     "okay , the banana is gone ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "he is touching the pretzel .",
+     "okay , the pretzel is gone ."
+    ],
+    [
+     "taste_bite",
+     false,
+     "he is tasting the pretzel .",
+     "okay , the pretzel is gone ."
+    ],
+    [
+     "scene",
+     false,
+     "i can see flowers next to cactuses .",
+     "i see the flower ."
+    ]
+   ]
+  },
+  {
+   "seed": 1004,
+   "without": {
+    "every turn": 0.0,
+    "scene": 0.0,
+    "plural": 0.0,
+    "touch_feel": 0.0,
+    "taste_bite": 0.0,
+    "most": 0.0
+   },
+   "with": {
+    "every turn": 0.8351063829787234,
+    "scene": 0.925,
+    "plural": 0.95,
+    "touch_feel": 0.625,
+    "taste_bite": 1.0,
+    "most": 0.7027027027027027
+   },
+   "wrong": [
+    [
+     "touch_feel",
+     false,
+     "i was holding the apple .",
+     "okay , the apple is gone ."
+    ],
+    [
+     "most",
+     false,
+     "i want the sweetest one .",
+     "it is the pretzel ."
+    ],
+    [
+     "scene",
+     false,
+     "we have pillows and cactuses .",
+     "what does cactuses mean ?"
+    ],
+    [
+     "plural",
+     false,
+     "so are the cactuses wet ?",
+     "okay , cactuses means wet . okay , the pillow is wet ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "he is touching the pillow .",
+     "it is the pillow , it feels wet and soft ."
+    ],
+    [
+     "most",
+     false,
+     "i want the roughest one .",
+     "it is the pillow ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the bell .",
+     "okay , the bell is gone ."
+    ],
+    [
+     "scene",
+     false,
+     "here are cactuses and rocks .",
+     "i see the rock ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "then i touched the cactuses .",
+     "what does cactuses mean ?"
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the rock .",
+     "okay , the rock is gone ."
+    ],
+    [
+     "most",
+     false,
+     "name the driest one .",
+     "it is the sponge ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the strawberry .",
+     "okay , the strawberry is gone ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the apple .",
+     "okay , the apple is gone ."
+    ],
+    [
+     "most",
+     false,
+     "name the sweetest one .",
+     "it is the lemon ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the coin .",
+     "okay , the coin is gone ."
+    ],
+    [
+     "most",
+     false,
+     "i want the driest one .",
+     "it is the strawberry ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the flower .",
+     "okay , the flower is gone ."
+    ],
+    [
+     "most",
+     false,
+     "name the softest one .",
+     "it is the lemon ."
+    ],
+    [
+     "scene",
+     false,
+     "we have pillows and cactuses .",
+     "what does cactuses mean ?"
+    ],
+    [
+     "plural",
+     false,
+     "so are the cactuses loud ?",
+     "okay , cactuses means loud . okay , the pillow is loud ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the cactus .",
+     "okay , the cactus is gone ."
+    ],
+    [
+     "most",
+     false,
+     "which of them is the hardest ?",
+     "i do not understand ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the apple .",
+     "okay , the apple is gone ."
+    ],
+    [
+     "most",
+     false,
+     "i want the wettest one .",
+     "what does wettest mean ?"
+    ],
+    [
+     "most",
+     false,
+     "name the wettest one .",
+     "what does wettest mean ?"
+    ]
+   ]
+  },
+  {
+   "seed": 1005,
+   "without": {
+    "every turn": 0.0,
+    "scene": 0.0,
+    "plural": 0.0,
+    "touch_feel": 0.0,
+    "most": 0.0,
+    "taste_bite": 0.0
+   },
+   "with": {
+    "every turn": 0.8201058201058201,
+    "scene": 0.875,
+    "plural": 0.925,
+    "touch_feel": 0.65,
+    "most": 0.6842105263157895,
+    "taste_bite": 1.0
+   },
+   "wrong": [
+    [
+     "touch_feel",
+     false,
+     "i was holding the coin .",
+     "okay , the coin is gone ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the sponge .",
+     "okay , the sponge is gone ."
+    ],
+    [
+     "most",
+     false,
+     "i want the softest one .",
+     "it is the lemon ."
+    ],
+    [
+     "scene",
+     false,
+     "i can see bananas next to cactuses .",
+     "i see the banana ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the banana .",
+     "okay , the banana is gone ."
+    ],
+    [
+     "most",
+     false,
+     "which of them is the roughest ?",
+     "it is the banana ."
+    ],
+    [
+     "scene",
+     false,
+     "i can see flowers next to cactuses .",
+     "i see the flower ."
+    ],
+    [
+     "plural",
+     false,
+     "so are the cactuses quiet ?",
+     "what does cactuses mean ?"
+    ],
+    [
+     "most",
+     false,
+     "name the hardest one .",
+     "it is the flower ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the lemon .",
+     "okay , the lemon is gone ."
+    ],
+    [
+     "most",
+     false,
+     "i want the wettest one .",
+     "what does wettest mean ?"
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the bell .",
+     "okay , the bell is gone ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the apple .",
+     "okay , the apple is gone ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the watermelon .",
+     "okay , the watermelon is gone ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the strawberry .",
+     "okay , the strawberry is gone ."
+    ],
+    [
+     "most",
+     false,
+     "name the sweetest one .",
+     "it is the sponge ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the pretzel .",
+     "okay , the pretzel is gone ."
+    ],
+    [
+     "most",
+     false,
+     "which of them is the driest ?",
+     "it is the sponge ."
+    ],
+    [
+     "scene",
+     false,
+     "i can see cactuses next to watermelons .",
+     "i see the watermelon ."
+    ],
+    [
+     "plural",
+     false,
+     "so are the cactuses wet ?",
+     "what does cactuses mean ?"
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the cactus .",
+     "okay , the cactus is gone ."
+    ],
+    [
+     "most",
+     false,
+     "i want the wettest one .",
+     "what does wettest mean ?"
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the sponge .",
+     "okay , the sponge is gone ."
+    ],
+    [
+     "scene",
+     false,
+     "i can see flowers next to cactuses .",
+     "i see the flower ."
+    ],
+    [
+     "most",
+     false,
+     "i want the wettest one .",
+     "what does wettest mean ?"
+    ]
+   ]
+  },
+  {
+   "seed": 1006,
+   "without": {
+    "every turn": 0.0,
+    "scene": 0.0,
+    "plural": 0.0,
+    "touch_feel": 0.0,
+    "taste_bite": 0.0,
+    "most": 0.0
+   },
+   "with": {
+    "every turn": 0.9239130434782609,
+    "scene": 1.0,
+    "plural": 1.0,
+    "touch_feel": 0.8,
+    "taste_bite": 1.0,
+    "most": 0.8333333333333334
+   },
+   "wrong": [
+    [
+     "touch_feel",
+     false,
+     "i was holding the lemon .",
+     "okay , the lemon is gone ."
+    ],
+    [
+     "most",
+     false,
+     "i want the wettest one .",
+     "what does wettest mean ?"
+    ],
+    [
+     "most",
+     false,
+     "which of them is the wettest ?",
+     "what does wettest mean ?"
+    ],
+    [
+     "touch_feel",
+     false,
+     "she squeezed the apple .",
+     "it is the apple , it feels cold and wet ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the sponge .",
+     "okay , the sponge is gone ."
+    ],
+    [
+     "most",
+     false,
+     "i want the roughest one .",
+     "it is the apple ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the watermelon .",
+     "okay , the watermelon is gone ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "he is touching the apple .",
+     "it is the apple , it feels cold and wet ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "she squeezed the apple .",
+     "it is the apple , it feels cold and wet ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the sponge .",
+     "okay , the sponge is gone ."
+    ],
+    [
+     "most",
+     false,
+     "which of them is the wettest ?",
+     "what does wettest mean ?"
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the pretzel .",
+     "okay , the pretzel is gone ."
+    ],
+    [
+     "most",
+     false,
+     "which of them is the hardest ?",
+     "it is the pillow ."
+    ],
+    [
+     "most",
+     false,
+     "which of them is the wettest ?",
+     "what does wettest mean ?"
+    ]
+   ]
+  },
+  {
+   "seed": 1007,
+   "without": {
+    "every turn": 0.0,
+    "scene": 0.0,
+    "plural": 0.0,
+    "touch_feel": 0.0,
+    "taste_bite": 0.0,
+    "most": 0.0
+   },
+   "with": {
+    "every turn": 0.8870967741935484,
+    "scene": 1.0,
+    "plural": 1.0,
+    "touch_feel": 0.625,
+    "taste_bite": 1.0,
+    "most": 0.8421052631578947
+   },
+   "wrong": [
+    [
+     "touch_feel",
+     false,
+     "i was holding the bell .",
+     "okay , the bell is gone ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the cactus .",
+     "okay , the cactus is gone ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the lemon .",
+     "okay , the lemon is gone ."
+    ],
+    [
+     "most",
+     false,
+     "name the hardest one .",
+     "it is the pillow ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the apple .",
+     "okay , the apple is gone ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the coin .",
+     "okay , the coin is gone ."
+    ],
+    [
+     "most",
+     false,
+     "which of them is the driest ?",
+     "it is the apple ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the strawberry .",
+     "okay , the strawberry is gone ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the pillow .",
+     "okay , the pillow is gone ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the rock .",
+     "okay , the rock is gone ."
+    ],
+    [
+     "most",
+     false,
+     "name the loudest one .",
+     "it is the cactus ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the lemon .",
+     "okay , the lemon is gone ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the apple .",
+     "okay , the apple is gone ."
+    ],
+    [
+     "most",
+     false,
+     "i want the hardest one .",
+     "it is the pillow ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the lemon .",
+     "okay , the lemon is gone ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the coin .",
+     "okay , the coin is gone ."
+    ],
+    [
+     "most",
+     false,
+     "name the loudest one .",
+     "it is the banana ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the rock .",
+     "okay , the rock is gone ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the flower .",
+     "okay , the flower is gone ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the pretzel .",
+     "okay , the pretzel is gone ."
+    ],
+    [
+     "most",
+     false,
+     "which of them is the loudest ?",
+     "it is the strawberry ."
+    ]
+   ]
+  },
+  {
+   "seed": 1008,
+   "without": {
+    "every turn": 0.0,
+    "scene": 0.0,
+    "plural": 0.0,
+    "touch_feel": 0.0,
+    "taste_bite": 0.0,
+    "most": 0.0
+   },
+   "with": {
+    "every turn": 0.8723404255319149,
+    "scene": 0.875,
+    "plural": 0.95,
+    "touch_feel": 0.8,
+    "taste_bite": 1.0,
+    "most": 0.7567567567567568
+   },
+   "wrong": [
+    [
+     "scene",
+     false,
+     "we have cactuses and apples .",
+     "i see the apple ."
+    ],
+    [
+     "most",
+     false,
+     "which of them is the roughest ?",
+     "it is the apple ."
+    ],
+    [
+     "most",
+     false,
+     "which of them is the wettest ?",
+     "what does wettest mean ?"
+    ],
+    [
+     "scene",
+     false,
+     "here are cactuses and coins .",
+     "i see the coin ."
+    ],
+    [
+     "plural",
+     false,
+     "can the cactuses be wet ?",
+     "what does cactuses mean ?"
+    ],
+    [
+     "scene",
+     false,
+     "here are cactuses and coins .",
+     "i see the coin ."
+    ],
+    [
+     "scene",
+     false,
+     "i can see flowers next to cactuses .",
+     "i see the flower ."
+    ],
+    [
+     "plural",
+     false,
+     "are those cactuses loud ?",
+     "it is the flower ."
+    ],
+    [
+     "most",
+     false,
+     "i want the roughest one .",
+     "it is the flower ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the strawberry .",
+     "okay , the strawberry is gone ."
+    ],
+    [
+     "most",
+     false,
+     "which of them is the sweetest ?",
+     "it is the pillow ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the apple .",
+     "okay , the apple is gone ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the watermelon .",
+     "okay , the watermelon is gone ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the pillow .",
+     "okay , the pillow is gone ."
+    ],
+    [
+     "scene",
+     false,
+     "we have cactuses and pretzels .",
+     "i see the pretzel ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the apple .",
+     "okay , the apple is gone ."
+    ],
+    [
+     "most",
+     false,
+     "i want the wettest one .",
+     "what does wettest mean ?"
+    ],
+    [
+     "most",
+     false,
+     "name the wettest one .",
+     "what does wettest mean ?"
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the strawberry .",
+     "okay , the strawberry is gone ."
+    ],
+    [
+     "most",
+     false,
+     "which of them is the sweetest ?",
+     "it is the sponge ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the banana .",
+     "okay , the banana is gone ."
+    ],
+    [
+     "most",
+     false,
+     "which of them is the sweetest ?",
+     "it is the pillow ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "i was holding the watermelon .",
+     "okay , the watermelon is gone ."
+    ],
+    [
+     "most",
+     false,
+     "name the sweetest one .",
+     "it is the lemon ."
+    ]
+   ]
+  }
+ ]
+}

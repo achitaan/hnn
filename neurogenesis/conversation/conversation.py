@@ -29,6 +29,8 @@ from neurogenesis.transformer.spiking_transformer import (
     _ATTR_TO_IDX, _HEAD_OF, _OPP_MAP, MAX_WM_SLOTS, N_PLANS, POS_KEYS, REL_KEYS, SpikingCorticalTransformer,
 )
 from neurogenesis.transformer.word_learning import NOT, build_word_lessons
+from neurogenesis.word_forms.lessons import AGREEMENT, learn_word_forms
+from neurogenesis.word_forms.word_forms import WordForms
 from neurogenesis.world.sensory_world import ATTRIBUTE_WORDS
 
 REPLIES: Dict[str, str] = {
@@ -46,6 +48,7 @@ _SENSED_BY = {"visual": "look_see", "tactile": "touch_feel", "taste": "taste_bit
 _STOPS = frozenset(".?!;")
 _CLASS = {THING: "<thing>", "quality": "<quality>", "act": "<act>", "place": "<place>", "relation": "<relation>"}
 NEW = "<new>"
+_ONE = tuple(e.base for e, _ in AGREEMENT)
 
 
 class Listener:
@@ -65,6 +68,7 @@ class Listener:
         self.plays = Sorter(PARTS, seed + 2, n_cues=2048, use_cpp=backend)
         self.little: Set[str] = set()     # words that so far were only ever little ones
         self._meanings: Dict[str, Optional[str]] = {}
+        self.forms: Optional[WordForms] = None     # how words change ("apples", "touched"), if it learned that
 
     def meaning(self, word: str) -> Optional[str]:
         """
@@ -98,6 +102,26 @@ class Listener:
         if meaning in REL_KEYS:
             return "relation"
         return None if meaning is not None or word in self.model.heard_words or not word.isalnum() else NEW
+
+    def plain(self, words: Sequence[str]) -> List[str]:
+        """
+        The words, with unheard ones that are only another form of a word it knows ("apples", "touched",
+        "softest") put back into that word. Where there are many of something, so are "are" and "were".
+        """
+        if self.forms is None or not any(self.sort_of(w) == NEW for w in words):
+            return list(words)
+        model = self.model
+        known = {(w, "many") for w in [*model.sensory_brain.noun_word_to_slot, *_ONE]}
+        for w in {*model.heard_words, *_ATTR_TO_IDX}:
+            sort = self.sort_of(w)
+            if sort == "act":
+                known |= {(w, m) for m in ("now", "before", "going on")}
+            elif sort == "quality":
+                known.add((w, "most"))     # not "hotter": that compares, which it cannot do
+        found = [self.forms.recognise(w, known) for w in words]
+        found = [x if x is not None and (x[0] in _ONE or self.sort_of(w) == NEW) else None for w, x in zip(words, found)]
+        several = any(x is not None and x[1] == "many" and x[0] not in _ONE for x in found)
+        return [w if x is None or (x[0] in _ONE and not several) else x[0] for w, x in zip(words, found)]
 
     _MAY_BE: Dict[Optional[str], FrozenSet[str]] = {
         THING: frozenset({THING}), "quality": frozenset({PICKS, SAID, MEANS, DEFINED}), "act": frozenset({ACT, MEANS, DEFINED, LITTLE}),
@@ -269,6 +293,7 @@ class Conversation:
                 sentences.append([])
         said, kind = [], DESCRIBE
         sentences = [words for words in sentences if any(w not in _STOPS for w in words)]
+        sentences = [self.listener.plain(words) for words in sentences]
         for i, words in enumerate(sentences):
             word = self._word_explained_next(*sentences[i:i + 2]) if i + 1 < len(sentences) else None
             if word is not None:
@@ -487,10 +512,12 @@ class Conversation:
         path = Path(path)
         self.model.save_checkpoint(path)
         ear = self.listener
+        forms = {"forms": ear.forms.sorter.net.syn_weight} if ear.forms is not None else {}
         np.savez_compressed(
-            path.with_suffix(".talk.npz"), wants=ear.wants.net.syn_weight, plays=ear.plays.net.syn_weight,
+            path.with_suffix(".talk.npz"), wants=ear.wants.net.syn_weight, plays=ear.plays.net.syn_weight, **forms,
             meta_json=json.dumps({
                 "seed": ear.wants.seed - 1, "wants": ear.wants.state(), "plays": ear.plays.state(), "little": sorted(ear.little),
+                "forms": ear.forms.state() if ear.forms is not None else None,
             }),
         )
 
@@ -504,6 +531,8 @@ class Conversation:
         ear.wants.restore(meta["wants"], data["wants"])
         ear.plays.restore(meta["plays"], data["plays"])
         ear.little = set(meta["little"])
+        if meta.get("forms"):
+            ear.forms = WordForms.restore(meta["forms"], data["forms"], use_cpp=use_cpp)
         return cls(model, ear)
 
 
@@ -538,6 +567,7 @@ def learn_to_converse(model: SpikingCorticalTransformer, seed: int = 0, n_lesson
     revisit_relations(model, seed)
     listener = Listener(model, seed)
     listener.learn(build_lessons(n_lessons, seed))
+    listener.forms = learn_word_forms(seed, use_cpp=model.backend == "cpp")
     for name, sentence in REPLIES.items():
         model.learn_reply(sentence, PLAN[name])
     return Conversation(model, listener)
