@@ -40,6 +40,7 @@ from neurogenesis.world.sensory_world import SensorySample
 WAYS = ("north", "south", "east", "west")
 TRIES = 3                  # an act may slip
 KEY = "coin"               # what it learned to open locked cupboards with (see `brain.acting`)
+STRANGERS = 4              # unknown things it shows to the person before it gives one of them
 SURE = 0.1                 # how clearly a thing must be as wanted before it is given
 
 
@@ -68,6 +69,7 @@ class Housekeeper:
         self.person: Optional[int] = None
         self.names: Counter = Counter()              # how often the person has said them
         self.taught: Set[str] = set()                # those that it has learned here
+        self.insists = False                         # for comparison: always take the fitting tool, sure or not
         self._wake()
 
     # -- Sensing -----------------------------------------------------------------
@@ -445,7 +447,8 @@ class Housekeeper:
                 continue
             pair = best, i
             bench = {name: (lambda k, tool=tool: self._read(tool, pair[k])) for name, tool in tools.items()}
-            best = pair[user.answer(words, takes[best], takes[i], bench).answer]
+            only = [user.tool_for(words, bench)] if self.insists and bench else None
+            best = pair[user.answer(words, takes[best], takes[i], bench, only=only).answer]
         if best is not None:
             self._give(best)
 
@@ -515,9 +518,17 @@ class Housekeeper:
             self._give(i)
 
     def _ask_about_strangers(self, name: str) -> None:
-        """Bring one unknown thing after another to the person; give the one that is called so, or any if nobody answers."""
-        for i in self._strangest():
-            if self._go(self.person_at) and self._get(i) and self._go(self.person_at):
+        """
+        Bring the least familiar things to the person, one after another. Give the one that is called so; if
+        nobody answers, or none is, one that even the person does not know.
+        """
+        nameless = []
+        for i in self._strangest()[:STRANGERS]:
+            if self._get(i) and self._go(self.person_at):
                 heard = self.home.ask("what is this ?", i).heard
                 if not heard or name in heard:
                     self._give(i)
+                if "know" in heard:
+                    nameless.append(i)
+        for i in nameless or self._strangest():
+            self._give(i)

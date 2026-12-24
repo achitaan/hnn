@@ -2,13 +2,15 @@
 Help score: how much better does a brain do its tasks when there are things and people to help it?
 
 A brain moves into the living home (`world.living_home`) with everything at hand, and then does the
-same tasks six times over, each time starting as it was when it had moved in:
+same tasks again and again, each time starting as it was when it had moved in:
 
   all            tools, notebook and person
   none           without any of them; somebody still takes what is brought
   no_tools, no_notebook, no_person      without one of them
   broken_tools   the dials show anything at all
   wrong_person   a quarter of the person's answers are false
+  always_tool    as `all`, but it has to take the fitting tool for every comparison, however sure it is
+                 (only for players with `insists`): what there would be to gain by choosing better
 
   help score = tasks done with `all` minus tasks done with `none`
 
@@ -49,7 +51,7 @@ from neurogenesis.world.living_home import HOME_TOOLS, KINDS, KnowsAll, LivingHo
 CONDITIONS: Dict[str, Dict[str, Any]] = {
     "all": {}, "none": dict(tools=False, person=False, notebook=False),
     "no_tools": dict(tools=False), "no_notebook": dict(notebook=False), "no_person": dict(person=False),
-    "broken_tools": dict(broken=HOME_TOOLS), "wrong_person": dict(wrong=0.25),
+    "broken_tools": dict(broken=HOME_TOOLS), "wrong_person": dict(wrong=0.25), "always_tool": {},
 }
 TASKS = 25                 # of each kind
 # (bad help, what it must not fall below)
@@ -98,6 +100,8 @@ def run_job(job: Tuple[int, str, str], player: str, folder: Path, tasks: int) ->
     if who == "brain":
         moved_in = getattr(importlib.import_module(module), function)(seed, folder)
         moved_in.home = moved_in.home.with_help(**CONDITIONS[condition])
+        if hasattr(moved_in, "insists"):
+            moved_in.insists = condition == "always_tool"
     else:
         moved_in = _Limit(LivingHome(seed).with_help(**CONDITIONS[condition]), who == "plan")
     return {"seed": seed, "who": who, "condition": condition, "kinds": play(moved_in, tasks, np.random.default_rng(seed + 230_000))}
@@ -119,6 +123,7 @@ def judge(rows: Sequence[Dict[str, Any]], seeds: Sequence[int]) -> Dict[str, Any
         out["help_score"] = paired(scores("brain", "all"), scores("brain", "none"))
         out["help_score_by_kind"] = {k: paired(scores("brain", "all", k), scores("brain", "none", k)) for k in KINDS}
         out["one_help"] = {c: paired(scores("brain", "all"), scores("brain", c)) for c in ("no_tools", "no_notebook", "no_person")}
+        out["better_choice_would_add"] = {"measure": paired(scores("brain", "always_tool", "measure"), scores("brain", "all", "measure"))}
         out["falls_back"] = {name: paired(scores("brain", bad), scores("brain", without)) for name, (bad, without) in FALLS_BACK.items()}
     return out
 
@@ -136,7 +141,7 @@ def _show(found: Dict[str, Any]) -> None:
         print(f"{name:20s}" + "".join(f"{100 * row[k]:12.1f}" for k in (*KINDS, "mean")))
     if "help_score" in found:
         print(f"\nhelp score {pc(found['help_score'])}")
-        for group in ("help_score_by_kind", "one_help", "falls_back"):
+        for group in ("help_score_by_kind", "one_help", "falls_back", "better_choice_would_add"):
             print(group.replace("_", " ") + ": " + ", ".join(f"{k} {pc(d)}" for k, d in found[group].items()))
 
 
