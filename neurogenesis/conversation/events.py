@@ -277,7 +277,7 @@ class EventListener:
         """
         named = {w for w in words if w in self.nouns}
         could = {ASKS_DOER, ASKS_DONE_TO} | ({EVENT} if len(named) > 1 else set())
-        if not self._reminds(words, told):
+        if not self.reminds(words, told):
             could.add(OTHER)
         wants = self.wants.sort([self._sentence_cues(self._shape(words))], [frozenset(could)])[0][0] or OTHER
         if wants in (ASKS_DOER, ASKS_DONE_TO) and len(named) == 1:
@@ -290,7 +290,7 @@ class EventListener:
             wants = {DOER: ASKS_DOER, DONE_TO: ASKS_DONE_TO}.get(part, wants)
         return wants
 
-    def _reminds(self, words: Sequence[str], told: Sequence[Told]) -> bool:
+    def reminds(self, words: Sequence[str], told: Sequence[Told]) -> bool:
         return any(self._alike(w, x) for event in told for x in self.content(event.words) for w in self.content(words))
 
     def understand(self, words: Sequence[str]) -> Optional[Told]:
@@ -342,5 +342,6 @@ class EventListener:
 
 def learn_events(nouns: Sequence[str], seed: int = 0, n: int = 3000, verbs: Sequence[str] = tuple(DOABLE), use_cpp: bool = True) -> EventListener:
     ear = EventListener(nouns, seed, use_cpp)
-    ear.learn(build_event_lessons(n, seed, verbs), [x.words for x in build_lessons(n, seed + 500)])
+    # Enough other sentences that the little words in them ("just", "idea") get familiar
+    ear.learn(build_event_lessons(n, seed, verbs), [x.words for x in build_lessons(4 * n, seed + 500)])
     return ear

@@ -95,6 +95,12 @@ from the scores of the first): overall 77.8, vocabulary 73.7, grammar (50), unde
 With leaving, mentioning and describing told apart (`results/language_test_final_leaving.json`, a third run): overall 78.2,
 vocabulary 73.7, grammar (50), understanding 90.3, speaking 98.7. This version knows the words of `data/child_words.txt` by sight.
 
+**Every language skill in one brain** (`joined`, `results/language_test_final_joined.json`, 8 final seeds, one run):
+overall 88.9, vocabulary 89.2 (its world 92.8, real words 85.5), grammar 72.0 (its world 86.1, Zorro 67.2, BLiMP 62.7),
+understanding 98.0, speaking 96.2. It learned from its senses and lessons, 5 million words said to children, and a
+dictionary. The skills in it were developed in other branches, some of which had used the final items before (see
+`results/language_test_final_uses.jsonl`), so this is not a first look at them.
+
 Practice items, 4 tuning seeds for the brains (`results/language_test_practice_*.json`):
 
 | | Chance | Trigram | Small transformer | PR 12 brain | PR 14 brain |
