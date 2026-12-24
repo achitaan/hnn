@@ -148,3 +148,12 @@ def test_words_rule_out_some_readings():
     may = Listener._may_want
     assert not {"tell", "remove", "add", "define"} & may([None, None, "quality"], False)
     assert "define" in may([None, None, "quality"], True) and "define" in may(["<new>", None, "quality"], False)
+
+
+def test_a_long_sentence_does_not_bring_up_a_kind_that_is_ruled_out():
+    sorter = Sorter(("one", "other"), 1)
+    long = [f"cue {i}" for i in range(80)]
+    for _ in range(4):
+        sorter.practise([long], ["one"], 0.5)
+    assert sorter.sort([long])[0][0] == "one"
+    assert sorter.sort([long], [frozenset({"other"})])[0][0] == "other"
