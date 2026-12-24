@@ -222,6 +222,10 @@ class NeuroGenesisBrain:
     NOVEL_NOUN_OFFSET = 24
     BALANCE_ON_TEACH = True
 
+    # How far sight's own input map may drift, relative to the stage rates. Shared by all
+    # known objects, so a richer world changes the map less per look.
+    SIGHT_PLASTICITY = 4.8
+
     # Naming an object from the senses (see `_naming_gains`)
     NAMING_TAU_M = 80.0      # ms over which a word neuron adds up evidence before it speaks
     NAMING_DRIVE = 2.7       # total evidence the active senses may send to one word neuron
@@ -789,6 +793,8 @@ class NeuroGenesisBrain:
         stage_spec = DEVELOPMENTAL_STAGES[stage_id - 1]
         mods = set(active_modalities if active_modalities is not None else stage_spec.active_modalities)
         tracts = dict(plastic_tracts if plastic_tracts is not None else stage_spec.plastic_tracts)
+        if plastic_tracts is None and "vis_in->V_IT" in tracts:
+            tracts["vis_in->V_IT"] *= min(1.0, self.SIGHT_PLASTICITY / self.NOVEL_NOUN_OFFSET)
 
         img = sample.image if "vision" in mods else None
         tch = sample.touch if "touch" in mods else None
