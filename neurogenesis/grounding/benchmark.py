@@ -10,7 +10,8 @@ four choices that differ in one respect, in random order, so guessing gives 25%.
   no order   the new questions again, by a brain that ignores the order of the words
 
 Then commands ("put the cat in the box") with four things around, and new nouns after one and
-after five looks. Seeds follow `fair_benchmark`: tune on DEV_SEEDS, report on FINAL_SEEDS.
+after five looks. "New nouns in sentences" says little about the noun itself: the other words of
+those sentences are often enough to rule out the wrong choices. Go by the naming rows. Seeds follow `fair_benchmark`: tune on DEV_SEEDS, report on FINAL_SEEDS.
 
     python -m neurogenesis.grounding.benchmark [--final] [--out results/grounding_final.json]
 """

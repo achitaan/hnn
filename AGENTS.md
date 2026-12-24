@@ -51,10 +51,16 @@ Every change **must** preserve these invariants:
   - `lessons.py` — sentences with what they want and the part each word plays. `held_out_wordings.py` — test wordings: DEV for tuning, FINAL only for reporting. Never copy either into the lessons.
   - `conversation.py` — `Listener` (learned: what is wanted, which word does what) and `Conversation` (fixed rules: what to do about it).
   - `benchmark.py` — ten-turn conversations in unheard wordings. Same seeds as `fair_benchmark`.
+- `neurogenesis/grounding/` — Real English words tied to what is sensed and done (its own brain, not joined to the speaking one):
+  - `senses.py` — receptors for things (the sensory brain's own encoders), for where they are and for what happens. `meaning.py` — `Meanings`, `Lexicon`: what each word has come to mean to each sense.
+  - `judging.py` — spiking networks that weigh a sentence against what there is to see. `brain.py` — `GroundedBrain`: grows up, understands, obeys.
+  - `sentences.py` — `Teacher` (lessons), `Examiner` (tests), and which pairs of words are `withheld` from lessons. DEV_FORMS for tuning, FINAL_FORMS only for reporting.
+  - `benchmark.py` — new combinations, new wordings, commands, new nouns. Same seeds as `fair_benchmark`.
+- `neurogenesis/world/everyday_world.py`, `everyday_things.py` — 179 drawn things with changeable qualities, and short films of places and events.
 - `neurogenesis/world/` — Synthetic multi-sensory concept stimuli.
 - `neurogenesis/training/` — Developmental & GPT training pipelines.
 - `neurogenesis/server/` & `web/` — FastAPI server and interactive Brain / Spiking GPT Studio UI.
-- `tests/` — Pytest suite (`test_engine.py`, `test_brain.py`, `test_transformer.py`, `test_api.py`, `test_stress_benchmark.py`, `test_relational_and_multiturn.py`, `test_told_descriptions.py`, `test_combined_brain.py`, `test_conversation.py`).
+- `tests/` — Pytest suite (`test_engine.py`, `test_brain.py`, `test_transformer.py`, `test_api.py`, `test_stress_benchmark.py`, `test_relational_and_multiturn.py`, `test_told_descriptions.py`, `test_combined_brain.py`, `test_conversation.py`, `test_grounding.py`).
 - `checkpoints/` — Trained `.npz` weights and training history JSONs (committed on `main` only).
 - `results/` — Benchmark JSONs and PNG plots (committed on `main` only).
 - `OPTIMIZATION_LOG.md` & `HANDOFF.md` — Campaign progression ledger and resume notes.
@@ -96,6 +102,7 @@ python3 -m neurogenesis.transformer.noisy_senses_benchmark
 python3 -m neurogenesis.benchmarks.exploration_benchmark --world big   # or original
 python3 -m neurogenesis.transformer.asking_benchmark
 python3 -m neurogenesis.benchmarks.sight_benchmark           # about 15 min on 4 cores
+python3 -m neurogenesis.grounding.benchmark                  # about 1 min per brain, 4 at a time
 python3 -m neurogenesis.conversation.benchmark               # raises brains first (3 min each, kept in /tmp), then about 1 min
 python3 -m neurogenesis.transformer.whole_brain_benchmark    # one brain, every skill; about 25 min on 4 cores
 ```
@@ -152,6 +159,9 @@ As of Wave 2 (`main` commit `591e962`):
 - **What is learned and what is fixed there**: what a sentence wants, which word does what, word meanings and the reply sentences are learned by local plasticity, from lessons that state the kind of sentence and the part of each word. Fixed are what to do for each kind, how yes and no are decided, that a yes-or-no question has exactly one quality in question, and the phrases `what does X mean ?`, `okay , X means Y .` and `i do not understand .`.
 - **Vocabulary without a limit**: `NeuroGenesisBrain.grow_vocabulary` and `SpikingCorticalTransformer.grow` add word neurons when all are taken. `EventDrivenSpikingNetwork.inherit` keeps every older neuron, synapse and delay, so old answers are identical. Networks are rebuilt in the same steps on loading (`growths`), since new random synapses depend on the sizes. After 40 new names the brain says all 40 (invented objects, all senses) and still picks the right old object `97.1%` of the time (before: `97.8%`).
 - **What limits hard pictures**: splitting a picture into patches, pairing them, and the list of cues are fixed rules (`gaze.py`), computed on the picture rather than by spiking neurons, and assume objects of one or two flat colours.
+- **Real words tied to the world (8 final seeds, `results/grounding_final.json`)**: `GroundedBrain` hears about 20,000 sentences while things are pointed at and short films are watched, and ties 290 everyday words (179 nouns, 42 adjectives, 45 verbs in several forms, 24 words and phrases for places and directions) to what it senses. Nobody tells it which word is a noun or a verb. Sentences whose pairs of words were all withheld from the lessons: `92.9%` right out of four choices that differ in one respect (guessing `25%`), as good as pairs it may have heard (`92.3%`); in wordings no lesson uses `91.6%`; ignoring word order `55.5%`. Commands about new pairs carried out right: `90.6%` ("put the cat in the box") and `89.5%` ("wash the red car"). Names `98.4%` of known things among all nouns, new nouns after one look only `15.6%`, after five `91.6%`.
+- **What to know about it**: each word is learned by itself and a sentence is the sum of its words, so new combinations cost nothing by construction; what they test is telling who does what to whom. Two mistakes to avoid when measuring: always shuffle the choices (with the right one first, ties counted as right and gave 93% instead of 87%), and let cells that usually fire together share their say (`Cells.share`; this took tuning seeds from `88.0%` to `90.9%`, and capping how clear a word may be, `CLEAREST`, to `93.0%`). None of the 8 brains learned "hard" and "clean", 6 missed "spotted", 4 "smooth", 3 "warm" and "dirty", 2 "wet", 1 "soft".
+- **What is fixed or computed there**: films are numbers (place, turn, size, warmth of each thing), not pictures, and what the brain notices about them is a fixed list (`senses.where`, `senses.move`). Which thing a sentence is about is pointed at in lessons, never in tests. Learning the synapses, recognising a thing's kind to feel whether it is large for its kind, and `name` are computed directly; roles (`Sorter`), word cells and the choice run on spiking neurons. This brain is separate from the one that speaks and holds conversations, and cannot be saved yet.
 - **High-priority next targets** (see `HANDOFF.md` for full details):
   1. **Sensory recovery & metaplasticity**: Raise `touch_taste_naming_top1` back to `>=97%` (from `92.5%`), `word_to_vision_cos >= 0.90`, and add synaptic-tagging consolidation in `NeuroGenesisBrain.teach_concept` so old-24 retention on `stress_benchmark` reaches `>=92%`.
   2. **Exact-match & multi-seed stability**: Push `exact_match_acc` toward `>=85%` and verify 5-seed stability (`[42, 7, 101, 202, 999]`).
