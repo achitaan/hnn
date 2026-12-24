@@ -17,7 +17,7 @@ def overlap(a, b):
 @pytest.fixture(scope="module")
 def grown():
     world = SceneWorld(8, seed=3, films=True)
-    brain = NeuroGenesisBrain(seed=3, nouns=world.core_concepts, eye_to_words=True, seeks_objects=True)
+    brain = NeuroGenesisBrain(seed=3, nouns=world.core_concepts)
     train_developmental_curriculum(
         brain, world, seed=3, verbose=False, epochs_per_stage={1: 3, 2: 3, 3: 3, 4: 3, 5: 14})
     return brain, world
@@ -59,6 +59,35 @@ def test_movement_picks_out_the_object():
     assert np.mean(found) > 0.6
 
 
+def test_movement_is_seen_on_a_bare_ground():
+    # Nothing but the object can tell how the eye trembled; following it would hide its movement
+    rng = np.random.default_rng(1)
+    world = SceneWorld(20, seed=2, hard=())
+    found = []
+    for name in world.all_concepts:
+        film, shown = world.film(name, rng)
+        masks = gaze.candidates(film[2])
+        found.append(overlap(masks[gaze.moving_together(gaze.movement(film), masks).argmax()], shown[2]))
+    assert np.mean(found) > 0.8
+
+
+def test_films_teach_what_objects_of_any_kind_look_like(grown):
+    brain, _ = grown
+    rng = np.random.default_rng(2)
+    strangers = SceneWorld(20, seed=9)  # objects and rooms it never saw
+    rank = []
+    before = brain.object_cues.copy()
+    for name in strangers.all_concepts:
+        film, shown = strangers.film(name, rng)
+        masks = gaze.candidates(film[2])
+        best = np.argmax([overlap(m, shown[2]) for m in masks])
+        odds = brain._objectness(gaze.describe(film[2], masks))
+        rank.append(np.mean(odds < odds[best]))
+        brain.look(film)
+    assert np.mean(rank) > 0.75   # chance is 0.5
+    assert np.array_equal(brain.object_cues, before), "only learning may change what it knows"
+
+
 def test_looking_undoes_place_size_and_turn():
     yy, xx = np.mgrid[0:48, 0:48]
 
@@ -75,8 +104,8 @@ def test_looking_undoes_place_size_and_turn():
     assert np.abs(scene(15, 14, 8, False) - scene(30, 29, 14, True)).mean() < 0.05
 
 
-def test_default_brain_is_unchanged_and_sees_the_whole_picture():
-    brain = NeuroGenesisBrain(seed=1)
+def test_brain_with_the_old_sight_sees_the_whole_picture():
+    brain = NeuroGenesisBrain(seed=1, eye_to_words=False, seeks_objects=False)
     assert "EYE_inh" not in brain.net.populations and "vis_in->LANG_NOUN" not in brain.net.groups
     small = np.random.default_rng(0).random((24, 24, 3)).astype(np.float32)
     assert np.array_equal(brain.look(small), small)
@@ -107,6 +136,7 @@ def test_saved_brain_sees_the_same(grown, tmp_path):
     loaded = NeuroGenesisBrain.load(brain.save(tmp_path / "b.npz"))
     assert loaded.eye_to_words and loaded.seeks_objects
     assert np.array_equal(loaded.times_pictured, brain.times_pictured)
+    assert np.array_equal(loaded.object_cues, brain.object_cues)
     rng = np.random.default_rng(5)
     for name in world.core_concepts:
         picture = world.sample(name, rng=rng).image

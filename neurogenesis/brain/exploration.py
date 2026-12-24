@@ -164,7 +164,7 @@ class Explorer:
         if word not in brain.noun_word_to_slot:
             brain.allocate_word_slot(word)
             brain.recruit_hub_neurons()
-        sample = replace(sample, image=brain.look(sample.image, by_familiarity=False))
+        sample = replace(sample, image=brain.look(sample.image, learning=True))
         used = ("image",) if sense == "image" else ("image", sense)
         tracts = {"MAC_HUB->LANG_NOUN": 0.24, "LANG_NOUN->MAC_HUB": 0.28}
         for s in used:
