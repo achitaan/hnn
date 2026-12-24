@@ -41,7 +41,7 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 
 import numpy as np
 
@@ -219,6 +219,11 @@ class NeuroGenesisBrain:
 
     NOVEL_NOUN_OFFSET = 24
 
+    # Naming an object from the senses (see `_naming_gains`)
+    NAMING_TAU_M = 80.0      # ms over which a word neuron adds up evidence before it speaks
+    NAMING_DRIVE = 2.7       # total evidence the active senses may send to one word neuron
+    NAMING_HUB_SHARE = 0.3   # strength of the hub's vote relative to a sense that is really active
+
     def __init__(self, seed: int = 42, size: int = 1):
         """
         `size` multiplies every sensory cortex and the hub. Each memory is then carried by
@@ -353,7 +358,7 @@ class NeuroGenesisBrain:
         net.add_population("MAC_inh", "association", 16, is_inhibitory=True, tau_m=14.0, tau_theta=10.0, tau_ref=6.0, theta_base=0.90, theta_adapt_inc=0.10, heterogeneity=0.0)
 
         # Dual-Stream Language Cortex (LANG_NOUN + LANG_ATTR)
-        net.add_population("LANG_NOUN", "language", self.N_NOUN_SLOTS, tau_m=13.5, tau_theta=10.0, tau_ref=2.8, theta_base=1.55, theta_adapt_inc=0.45, target_rate=0.0, heterogeneity=0.004)
+        net.add_population("LANG_NOUN", "language", self.N_NOUN_SLOTS, tau_m=self.NAMING_TAU_M, tau_theta=10.0, tau_ref=2.8, theta_base=1.55, theta_adapt_inc=0.45, target_rate=0.0, heterogeneity=0.004)
         net.add_population("LANG_noun_inh", "language", 6, is_inhibitory=True, tau_m=5.5, tau_theta=8.0, tau_ref=2.2, theta_base=0.52, theta_adapt_inc=0.08, heterogeneity=0.0)
 
         net.add_population("LANG_ATTR", "language", self.N_ATTR_SLOTS, tau_m=14.0, tau_theta=10.0, tau_ref=3.0, theta_base=1.22, theta_adapt_inc=0.45, target_rate=0.0, heterogeneity=0.004)
@@ -732,6 +737,28 @@ class NeuroGenesisBrain:
                 elif post_pop == "LANG_NOUN":
                     # Bottom-up active senses dominate lexical readout over imagined unstimulated cortices
                     gains[gname] = 0.60
+        if has_sensory and not has_lang:
+            gains.update(self._naming_gains(mods))
+        return gains
+
+    def _naming_gains(self, active_modalities: Set[str]) -> Dict[str, float]:
+        """
+        Gains onto the word neurons when naming an object from the senses:
+          - Senses that are only imagined do not vote. They echo what the active senses
+            already said, and often echo it wrong.
+          - Divisive normalisation: the active senses share a fixed amount of drive, so a
+            word neuron hears them all out instead of firing on the first few spikes.
+        """
+        tracts = {
+            "vision": "V_IT->LANG_NOUN",
+            "touch": "S1_TOUCH->LANG_NOUN",
+            "taste": "GC_TASTE->LANG_NOUN",
+            "sound": "A1_SOUND->LANG_NOUN",
+        }
+        capacity = sum(abs(self.net.groups[g].target_weight_sum) for m, g in tracts.items() if m in active_modalities)
+        sensed = self.NAMING_DRIVE / capacity
+        gains = {g: (sensed if m in active_modalities else 0.0) for m, g in tracts.items()}
+        gains["MAC_HUB->LANG_NOUN"] = self.NAMING_HUB_SHARE * sensed
         return gains
 
     # ------------------------------------------------------------------
@@ -862,11 +889,11 @@ class NeuroGenesisBrain:
             }
             existing = [i for i, e in enumerate(self.episodic_buffer) if e["concept"] == sample.concept]
             if len(existing) >= 3:
-                self.episodic_buffer[existing[0]] = ep
-            else:
-                self.episodic_buffer.append(ep)
-                if len(self.episodic_buffer) > self.max_episodic_buffer:
-                    self.episodic_buffer.pop(0)
+                # Forget the oldest memory of this object, so all three stay recent
+                self.episodic_buffer.pop(existing[0])
+            self.episodic_buffer.append(ep)
+            if len(self.episodic_buffer) > self.max_episodic_buffer:
+                self.episodic_buffer.pop(0)
 
         return res
 
