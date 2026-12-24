@@ -321,7 +321,7 @@ TALK: Wordings = {
     ),
     "describe": (
         "go ahead and {v} {r} .", "nobody dares to {v} {r} .", "what was it like to {v} {r} ?", "i can never remember how {r} {s}s .",
-        "tell the class how {r} {s}s .", "is it nice to {v} {r} ?", "quickly , {v} {r} !", "how badly does {r} {s} ?",
+        "tell the class how {r} {s}s .", "quickly , {v} {r} !", "how badly does {r} {s} ?",
         "grandpa used to {v} {r} .", "were i to {v} {r} , then what ?", "enough talk , {v} {r} .", "it is said that you should {v} {r} .",
     ),
     "safe": (
@@ -329,7 +329,7 @@ TALK: Wordings = {
     ),
     "confirm": (
         "are you telling me {r} is {q} ?", "say , is {r} {q} ?", "or is {r} {q} after all ?", "everyone thinks {r} is {q} , true or false ?",
-        "since when is {r} {q} ?", "how come {r} is {q} ?", "no way , {r} is {q} ?", "in your opinion is {r} {q} ?",
+        "how come {r} is {q} ?", "no way , {r} is {q} ?", "in your opinion is {r} {q} ?",
         "{r} , {q} or not ?", "{r} cannot be {q} , or can it ?",
     ),
     "identify": (
@@ -342,11 +342,11 @@ TALK: Wordings = {
         "that was the wrong one , take {r} .", "it applies to {r} too ?", "once more with {r} .",
     ),
     "add": (
-        "hooray , a {n} !", "a {n} joins the party .", "dad hands over a {n} .", "out of nowhere came a {n} .", "please welcome a {n} .",
+        "hooray , a {n} !", "a {n} joins the party .", "dad hands over a {n} .", "out of nowhere came a {n} .",
         "i drew a {n} from the bag .", "there goes a {n} onto the table .", "they delivered a {n} .",
     ),
     "remove": (
-        "the {n} slipped away .", "dad packed up the {n} .", "a fox grabbed the {n} .", "i mailed the {n} to a friend .", "so long , {n} .",
+        "dad packed up the {n} .", "a fox grabbed the {n} .", "i mailed the {n} to a friend .", "so long , {n} .",
         "nobody can find the {n} .", "the {n} drowned .", "we traded the {n} .",
     ),
     "tell": (
@@ -358,7 +358,7 @@ TALK: Wordings = {
         "note this , {w} means {m} .", "to me {w} sounds like {m} .", "{w} is our word for {m} .",
     ),
     "new_thing": (
-        "a real {w} is {q} and {q2} .", "i dreamed of a {w} , {q} and {q2} .", "you will like a {w} , it is {q} and {q2} .", "a {w} was {q} and {q2} .",
+        "i dreamed of a {w} , {q} and {q2} .", "you will like a {w} , it is {q} and {q2} .", "a {w} was {q} and {q2} .",
     ),
 }
 

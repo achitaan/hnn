@@ -287,7 +287,8 @@ WORDINGS: Dict[str, Tuple[Wordings, Wordings]] = {
     # For `talk_days_benchmark`: what people say on those days, with the lessons' ways of pointing things out
     "talk_said": ({k: v[::2] for k, v in held_out.TALK.items()}, _POINTING),
     "talk_rest": ({k: v[1::2] for k, v in held_out.TALK.items()}, _POINTING),
-    "nights_said": (held_out.NIGHTS, _POINTING),
+    # Chance put a few wordings into NIGHTS and FINAL alike; what FINAL tests is not said
+    "nights_said": ({k: tuple(t for t in v if t not in held_out.FINAL.get(k, ())) for k, v in held_out.NIGHTS.items()}, _POINTING),
     "everyday": (held_out.EVERYDAY, held_out.EVERYDAY_REFERENCES),
 }
 
