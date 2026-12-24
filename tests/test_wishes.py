@@ -1,0 +1,87 @@
+"""Wishes in plain sentences, and the larger home with locked cupboards and moving furniture."""
+
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from neurogenesis.brain.acting import Actor, ConsequenceNet, Situation
+from neurogenesis.conversation.conversation import learn_to_converse
+from neurogenesis.conversation.goals import GoalListener
+from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
+from neurogenesis.world.home_world import COIN, Goal, HomeWorld, all_wishes, split_wishes
+
+CHECKPOINT = Path(__file__).resolve().parents[1] / "checkpoints" / "gpt_latest.npz"
+
+
+@pytest.fixture(scope="module")
+def model():
+    return SpikingCorticalTransformer.load_checkpoint(CHECKPOINT)
+
+
+@pytest.fixture(scope="module")
+def listener(model):
+    ear = GoalListener(learn_to_converse(model, 0).listener, 0)
+    ear.learn(split_wishes(0)[0])
+    return ear
+
+
+@pytest.mark.parametrize("sentence, goal", [
+    ("i really want to drink something cold and wet .", Goal("taste", ("wet",), "cold")),
+    ("find something sweet to eat , but not hot .", Goal("taste", ("sweet",), avoid="hot")),
+    ("please hold the bread when it is cold .", Goal("touch", (), "cold", thing="bread")),
+    ("i need something loud .", Goal("listen", ("loud",))),
+    ("hello there .", None),
+])
+def test_understands_wishes(listener, sentence, goal):
+    assert listener.understand(sentence) == goal
+
+
+def test_understands_a_word_it_was_just_told(listener):
+    listener.listener.told("blicky", "cold")
+    assert listener.understand("i want to touch something blicky and hard .") == Goal("touch", ("hard",), "cold")
+
+
+def test_only_a_coin_opens_a_locked_cupboard():
+    home = HomeWorld.large(1)
+    home.SLIP = 0.0
+    home.place = next(iter(home.locked_cupboards))
+    for name, lid in (("water", "locked"), (COIN, "open")):
+        home.things[0], home.held, home.where[0] = name, 0, None
+        home.act("open")
+        assert home.cupboard_here() == lid
+    moved = home.rearranged(5)
+    assert moved.doors == home.doors and moved.stove != home.stove
+
+
+def test_learns_two_ways_to_the_same_change():
+    """A shut cupboard opens for anyone, a locked one only with a coin in the hand."""
+    net, rng = ConsequenceNet(0), np.random.default_rng(0)
+
+    def at(place, lid, holding):
+        return Situation(place, place, "full" if holding else "free", "mild", lid, False, holding).facts()
+    for _ in range(300):
+        lid = str(rng.choice(["shut", "locked"]))
+        holding = [None, "coin", "water", "bread"][rng.integers(4)]
+        works = lid == "shut" or holding == "coin"
+        net.learn(at(int(rng.integers(12)), lid, holding), "open", [("lid", "open")] if works else [])
+    for place in range(12):
+        assert net.predict(at(place, "shut", None), "open") == (("lid", "open"),)
+        assert net.predict(at(place, "locked", "coin"), "open") == (("lid", "open"),)
+        assert net.predict(at(place, "locked", "water"), "open") == ()
+
+
+def test_copes_when_the_furniture_has_moved(model):
+    home = HomeWorld.large(3)
+    actor = Actor(model, home.copy(0), 3)
+    actor.play(3000)
+    warm = [g for g in all_wishes() if g.temperature]
+    moved, rng, reached = home.rearranged(4), np.random.default_rng(0), []
+    for i in range(50):
+        goal = warm[rng.integers(len(warm))]
+        world = moved.copy(i)
+        world.new_day(goal)
+        actor.move_to(world)
+        reached.append(actor.pursue(goal, 80) is not None)
+    assert np.mean(reached[25:]) >= 0.8
+    assert actor.consequences.net.verify_dales_law()
