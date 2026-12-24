@@ -70,6 +70,7 @@ REPLIES: Dict[str, str] = {
 PLAN: Dict[str, int] = {name: N_PLANS + i for i, name in enumerate(REPLIES)}
 _ACROSS = {"rel_left": "rel_right", "rel_right": "rel_left"}
 LOST = "i do not understand ."
+AGAIN = ("in", "other", "words")   # how a person says once more, differently, what was not understood
 _SENSED_BY = {"visual": "look_see", "tactile": "touch_feel", "taste": "taste_bite", "acoustic": "listen_hear"}
 _STOPS = frozenset(".?!;")
 _CLASS = {THING: "<thing>", "quality": "<quality>", "act": "<act>", "place": "<place>", "relation": "<relation>", "side": "<side>", "not": "not"}
@@ -94,6 +95,9 @@ class Listener:
     ROOM = 300             # sentences it can keep in mind for the nights
     ALIKE = 0.5            # how alike an unfamiliar word must be used to a familiar one to be heard as that
     HEARD = 10             # and in how many uses, since a few say little about a word
+    MISTAKEN_ROOM = 100    # and more for those it got wrong in a conversation, which are rare
+    MISTAKEN_LR = 0.05
+    MISTAKEN_TIMES = 5     # how often it goes over such a sentence at once
     INTERRUPTED = 0.3      # how often unknown little words come before a sentence, and half as often after it
 
     def __init__(self, model: SpikingCorticalTransformer, seed: int = 0, word_kinds: Optional[WordKinds] = None):
@@ -109,6 +113,7 @@ class Listener:
         self.content: Set[str] = set()    # words that ever were anything else
         self.memories: List[Lesson] = []  # sentences to dream of, an even sample of all it ever heard
         self.heard = 0                    # how many that were
+        self.mistaken: List[Lesson] = []  # the latest it got wrong in a conversation
         self._nights = np.random.default_rng(seed + 4)
         self._meanings: Dict[str, Optional[str]] = {}
         self.forms: Optional[WordForms] = None     # how words change ("apples", "touched"), if it learned that
@@ -142,10 +147,10 @@ class Listener:
 
     def _sort(self, word: str) -> Optional[str]:
         """The same for the word as it is, whatever other word it may be used like."""
+        if word in self.little:    # also where it was once taken for a name, before it was corrected
+            return None
         if word in self.model.sensory_brain.noun_word_to_slot:
             return THING
-        if word in self.little:
-            return None
         meaning = self.meaning(word)
         if meaning in _ATTR_TO_IDX:
             return "quality"
@@ -197,6 +202,7 @@ class Listener:
         return replace(lesson, words=tuple(
             x[0] if x is not None and (x[1] == "going on" or x[1] == "before" and p == ACT) else w for w, p, x in zip(lesson.words, lesson.parts, found)
         ))
+
     def heard_as(self, word: str) -> str:
         """
         The word itself if it was in a lesson or has a meaning, or if nothing is known about how it
@@ -278,7 +284,7 @@ class Listener:
 
     def learn(self, lessons: Sequence[Lesson]) -> None:
         """Grow better at both from sentences, with what the grown-up shows about them (see `lessons`)."""
-        self.little, self.content, self.memories, self.heard = set(), set(), [], 0
+        self.little, self.content, self.memories, self.mistaken, self.heard = set(), set(), [], [], 0
         lessons = [self._plain_lesson(lesson) for lesson in lessons]
         self.notice(lessons)
         for lesson, lr in zip(lessons, np.geomspace(*self.LR, len(lessons))):
@@ -302,14 +308,50 @@ class Listener:
         elif (i := int(self._nights.integers(self.heard))) < self.ROOM:
             self.memories[i] = lesson
 
-    def sleep(self, n: int = 200) -> int:
+    def sleep(self, n: int = 200, lr: float = DAY_LR) -> int:
         """
         A night: `n` remembered sentences from any day come back in random order and are worked out
         again, with what the grown-up showed about them then. Returns the mistakes made in the dreams.
         """
-        if not self.memories:
+        memories = [*self.memories, *self.mistaken]
+        if not memories:
             return 0
-        return sum(self.practise(self.memories[i], self.DAY_LR) for i in self._nights.integers(len(self.memories), size=n))
+        return sum(self.practise(memories[i], lr) for i in self._nights.integers(len(memories), size=n))
+
+    def compare(self, words: Sequence[str], again: Sequence[str]) -> Optional[Lesson]:
+        """
+        Learn from hearing the same thing twice, first in words that were not understood, then in others.
+        It takes the first to have wanted the same, and every word in both to play the same part. The rest
+        are little words, unless exactly one unknown word stands where the second has another: then
+        that is what it means. None if the second leaves nothing to go by, or if the first was understood
+        just so: then it was the answer that was wrong, not the listening.
+        """
+        kind, parts, sorts = self.understand(again)
+        roles = {w: p for w, p in zip(again, parts) if p != LITTLE}
+        if not roles:
+            return None
+        took, played, old = self.understand(words)
+        shape = self._shape(words, old)
+        small = [p if p in (LITTLE, PHRASE) else LITTLE for p in self._parts(shape, old, kind)]
+        missing = [(w, p) for w, p, s in zip(again, parts, sorts) if s in ("quality", "act") and p != LITTLE and w not in words]
+        spare = [i for i, (w, s) in enumerate(zip(words, old)) if w not in roles and s in ("quality", "act")]
+        unknown = [i for i, s in enumerate(old) if s == NEW and words[i] not in roles]
+        found = {i: roles[w] for i, w in enumerate(words) if w in roles}
+        if len(missing) == 1:
+            word, part = missing[0]
+            if len(spare) == 1:
+                found[spare[0]] = part
+            elif not spare and len(unknown) == 1:
+                found[unknown[0]] = part
+                self.told(words[unknown[0]], self.meaning(word) or word)
+        lesson = Lesson(kind, tuple(words), tuple(found.get(i, p) for i, p in enumerate(small)))
+        if took == kind and all(a == b or b == PHRASE for a, b in zip(played, lesson.parts)):
+            return None
+        self.little |= {w for w, p in zip(words, lesson.parts) if p in (LITTLE, PHRASE)} - self.content
+        for _ in range(self.MISTAKEN_TIMES):
+            self.practise(lesson, self.MISTAKEN_LR)
+        self.mistaken = [*self.mistaken, lesson][-self.MISTAKEN_ROOM:]
+        return lesson
 
     def notice(self, lessons: Sequence[Lesson]) -> None:
         """Take in which of these words are little ones, and what the others for acts mean."""
@@ -414,6 +456,8 @@ class _Question:
 class Conversation:
     """Talk to a trained brain, one utterance at a time: `Conversation(model).say("is it hot ?")`."""
 
+    NIGHT_LR = 0.01        # gentler than after days of lessons, since a talk teaches little that could push other things out
+
     def __init__(
         self, model: SpikingCorticalTransformer, listener: Listener, events: Optional[EventListener] = None,
         words: Optional[WordStore] = None, speaker: Optional[Speaker] = None, together: Optional[Togetherness] = None,
@@ -452,14 +496,32 @@ class Conversation:
         self._as_said: Dict[Tuple[str, ...], List[str]] = {}    # sentences of this utterance before `Listener.plain`
         self._slots: Dict[Tuple[Any, ...], Any] = {}
         self._ties = 0
+        self._before: Optional[Tuple[List[str], Dict[str, Any]]] = None   # the last sentence, and how things stood before it
+
+    def sleep(self) -> None:
+        """The day is over: what was in view is gone, and what was learned from it settles."""
+        self.start_over()
+        self.listener.sleep(lr=self.NIGHT_LR)
 
     # -- One utterance -------------------------------------------------------
     def say(self, text: str) -> Reply:
+        """
+        Answer. If the person says the last sentence again "in other words", it learns from the
+        difference what the last one meant, and answers as if only the second had been said.
+        """
         self._ties = 0
+        words = [self.listener.own_name(w) for w in tokenize_text(text.replace("!", "."))]
+        if tuple(words[:len(AGAIN)]) == AGAIN and self._before is not None:
+            words = words[len(AGAIN) + (words[len(AGAIN):][:1] == [","]):]
+            unclear, stood = self._before
+            if any(w not in _STOPS for w in words):
+                self.__dict__.update(copy.deepcopy(stood))
+                self.listener.compare(self.listener.plain(unclear), self.listener.plain(words))
+        self._before = (words, {k: copy.deepcopy(self.__dict__[k]) for k in ("scene", "changed", "lacks", "where", "last", "question", "puzzle", "happened")})
         sentences: List[List[str]] = [[]]
-        for token in tokenize_text(text.replace("!", ".")):
-            sentences[-1].append(self.listener.own_name(token))
-            if token in _STOPS:
+        for word in words:
+            sentences[-1].append(word)
+            if word in _STOPS:
                 sentences.append([])
         said, kind = [], DESCRIBE
         sentences = [words for words in sentences if any(w not in _STOPS for w in words)]
@@ -888,7 +950,7 @@ class Conversation:
             meta_json=json.dumps({
                 "seed": ear.wants.seed - 1, "wants": ear.wants.state(), "plays": ear.plays.state(), "little": sorted(ear.little),
                 "content": sorted(ear.content), "heard": ear.heard,
-                "memories": [[x.kind, x.words, x.parts, x.act, x.known] for x in ear.memories],
+                **{k: [[x.kind, x.words, x.parts, x.act, x.known] for x in kept] for k, kept in (("memories", ear.memories), ("mistaken", ear.mistaken))},
                 "forms": ear.forms.state() if ear.forms is not None else None,
                 "events": self.events.state() if self.events is not None else None,
                 "other_names": ear.other_names, "worked_out": self.worked_out,
@@ -913,14 +975,17 @@ class Conversation:
         ear.wants.restore(meta["wants"], data["wants"])
         ear.plays.restore(meta["plays"], data["plays"])
         ear.little, ear.content = set(meta["little"]), set(meta.get("content", ()))
-        ear.heard = meta.get("heard", 0)
-        ear.memories = [Lesson(k, tuple(w), tuple(p), *rest) for k, w, p, *rest in meta.get("memories", ())]
         kinds = path.with_suffix(".kinds.npz")
         if kinds.exists():
             ear.word_kinds = WordKinds.load(kinds, use_cpp)
         ear.other_names = dict(meta.get("other_names", {}))
         if meta.get("forms"):
             ear.forms = WordForms.restore(meta["forms"], data["forms"], use_cpp=use_cpp)
+        kept = {k: [Lesson(kind, tuple(w), tuple(p), *rest) for kind, w, p, *rest in meta.get(k, ())] for k in ("memories", "mistaken")}
+        # Those saved before there were nights had much the same lessons, but did not keep any of them
+        ear.heard = meta.get("heard", 6000)
+        ear.memories = kept["memories"] or [ear._plain_lesson(x) for x in build_lessons(ear.ROOM, meta["seed"])]
+        ear.mistaken = kept["mistaken"]
         events = None
         if meta.get("events"):         # not in brains saved before they learned about events
             events = EventListener(model.sensory_brain.noun_word_to_slot, meta["events"]["seed"], use_cpp)

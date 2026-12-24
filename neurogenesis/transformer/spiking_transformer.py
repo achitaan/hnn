@@ -436,6 +436,9 @@ def _unit(v: np.ndarray) -> np.ndarray:
     return v / (float(np.linalg.norm(v)) + 1e-9)
 
 
+_VERB_OF: Dict[str, str] = {"visual": "looks", "tactile": "feels", "taste": "tastes", "acoustic": "sounds"}
+
+
 class SpikingCorticalTransformer:
     """
     NeuroGenesis-GPT: Multi-Column, 6-Head Event-Driven Spiking Cortical Transformer.
@@ -2178,7 +2181,8 @@ class SpikingCorticalTransformer:
     def learn_from_description(self, word: str, qualities: Sequence[str]) -> Dict[str, Any]:
         """
         Learn about a thing that was only talked about, such as "a blick is cold and hard". The
-        described qualities bring sensations to mind, and the word is linked to those.
+        described qualities bring sensations to mind, and the word is linked to those. Imagined
+        sensations are blurry, so the words themselves are remembered too, up to two for each sense.
         """
         known = [q for q in qualities if q in _ATTR_SET]
         if not known:
@@ -2187,6 +2191,7 @@ class SpikingCorticalTransformer:
         return self.teach_concept_online(
             word, attributes=known, n_exposures=6,
             image=imagined.imagined_image, touch=imagined.imagined_touch, taste=imagined.imagined_taste, sound=imagined.imagined_sound,
+            descriptions=[f"it {verb} {' and '.join(qs[:2])}" for sense, verb in _VERB_OF.items() if (qs := [q for q in known if _HEAD_OF[q] == sense])],
         )
 
     def _can_say(self, key: str, slot: int) -> bool:

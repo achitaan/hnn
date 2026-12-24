@@ -140,6 +140,7 @@ def test_test_wordings_are_not_lessons():
         "lessons": forms(LESSONS, REFERENCES), "dev": forms(held_out.DEV, held_out.DEV_REFERENCES),
         "second": forms(held_out.SECOND, held_out.SECOND_REFERENCES), "final": forms(held_out.FINAL, held_out.FINAL_REFERENCES),
         "nights": forms(held_out.NIGHTS, held_out.NIGHTS_REFERENCES),
+        "talk": forms(held_out.TALK),
     }
     for (a, first), (b, second) in combinations(sets.items(), 2):
         assert not first & second, (a, b)
@@ -274,3 +275,33 @@ def test_it_works_out_what_a_new_word_means_and_can_be_corrected(talk, tmp_path)
     assert again.say("scarlet means yellow .").text == "okay , scarlet means yellow ."
     again.say("i see a apple and a banana .")
     assert again.say("is the banana scarlet ?").text == "yes , the banana is yellow ."
+
+
+def test_what_is_told_of_a_new_thing_outlasts_the_talk(talk):
+    talk.say("a blick is loud and soft .")
+    talk.start_over()
+    assert talk.say("is the blick hard ?").text == "no , the blick is soft ."
+    assert talk.say("is the blick loud ?").text == "yes , the blick is loud ."
+
+
+def test_it_learns_from_hearing_the_same_in_other_words(talk):
+    talk.say("i see a apple and a bell .")
+    assert talk.say("a real zadile is loud and wet .").text == "okay , the real is loud ."   # takes "real" for its name
+    assert talk.say("in other words , the zadile is loud and wet .").text == "okay , the zadile is loud ."
+    talk.sleep()
+    assert talk.say("a real wozupi is hot and dry .").text == "okay , the wozupi is hot ."
+
+
+def test_the_unknown_word_in_the_first_wording_is_explained_by_the_second(talk):
+    talk.say("i see a coffee and a ice .")
+    assert talk.say("is the coffee warmish ?").text == "what does warmish mean ?"
+    assert talk.say("in other words , is the coffee hot ?").text == "yes , the coffee is hot ."
+    assert talk.say("which one is warmish ?").text == "it is the coffee ."
+
+
+def test_an_answer_that_was_wrong_for_other_reasons_teaches_no_wording(talk):
+    talk.say("i see a apple and a bell .")
+    talk.say("is the apple hot ?")
+    talk.say("in other words , is the apple hot ?")
+    assert not talk.listener.mistaken
+    assert talk.say("in other words").text is not None and talk.say("in other words , .").text is not None
