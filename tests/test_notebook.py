@@ -164,3 +164,45 @@ def test_known_objects_are_answered_the_same_with_an_empty_notebook(model, saved
     for name in CORE_CONCEPTS[:6]:
         a, b = (m.think_and_generate("i touch it .", raw_stimuli={0: twice(name, world=world)}) for m in (model, saved))
         assert a.generated_text == b.generated_text and not a.looked_up
+
+
+def sight(name, seed=6, world=WORLD):
+    view = twice(name, seed, world)
+    return {"image": view["image"], "again": {"image": view["again"]["image"]}}
+
+
+def test_things_known_only_from_paper_are_recognised_by_sight(model):
+    world, brain = InventedWorld(100, seed=3), model.sensory_brain
+    for name in world.all_concepts:
+        first = twice(name, 5, world)
+        model.notebook.write(name, [{**v, "image": brain.look(v["image"])} for v in (first, first["again"])])
+    named = [
+        model.encode_scene_to_working_memory(["object"], raw_stimuli={0: sight(name, world=world)})[0].entity_name
+        for name in world.all_concepts
+    ]
+    assert np.mean([a == b for a, b in zip(named, world.all_concepts)]) >= 0.85
+
+
+def test_what_is_not_sensed_now_comes_from_the_sketches(model):
+    for name in WORLD.all_concepts[:7]:
+        meet(model, name)
+    name = WORLD.all_concepts[6]
+    felt, seen = (
+        model.encode_scene_to_working_memory(["object"], raw_stimuli={0: view})[0] for view in (twice(name, 6), sight(name))
+    )
+    assert felt.entity_name == seen.entity_name == name
+    assert np.allclose(seen.imagined_touch, felt.imagined_touch, atol=0.15)
+
+
+def test_the_eyes_turn_to_what_looks_like_a_sketch(model):
+    from neurogenesis.transformer.notebook_benchmark import InventedRooms
+
+    brain, rooms = model.sensory_brain, InventedRooms(12, seed=3)
+    name, rng = WORLD.all_concepts[0], np.random.default_rng(4)
+    look = brain.look(WORLD.sample(name, rng=rng).image)
+    also = brain.average_look([look])[:, None]
+    assert np.allclose(brain.match_pictures([look], also), 1.0, atol=1e-5)
+    pictures = [rooms.sample(name, rng=rng).image for _ in range(8)]
+    plainly = [brain.match_pictures([brain.look(p)], also)[0, 0] for p in pictures]
+    guided = [brain.match_pictures([brain.look(p, also=also)], also)[0, 0] for p in pictures]
+    assert np.mean(guided) >= np.mean(plainly) and guided != plainly

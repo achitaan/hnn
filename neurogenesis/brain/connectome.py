@@ -576,7 +576,9 @@ class NeuroGenesisBrain:
     # Turning the Eyes to an Object
     # ------------------------------------------------------------------
 
-    def look(self, view: np.ndarray, *, learning: bool = False) -> np.ndarray:
+    def look(
+        self, view: np.ndarray, *, learning: bool = False, also: Optional[np.ndarray] = None
+    ) -> np.ndarray:
         """
         What the centre of gaze (24x24) sees of `view`, which is a picture or a film (frames
         first).
@@ -584,7 +586,8 @@ class NeuroGenesisBrain:
         On a plain ground, everything that stands out is the object.
 
         A brain that `seeks_objects` turns to what moves in a film, to what looks like an object
-        of any kind, and to what looks like one it has a word for (see `_familiarity`). While
+        of any kind, and to what looks like one it has a word for (see `_familiarity`) or like one
+        of the pictures in `also`, such as the sketches in a notebook (see `average_look`). While
         `learning` it leaves the last out, so that it does not see what it expects, and films
         teach it what objects are like: which cues go with moving and which with standing still.
         """
@@ -618,7 +621,7 @@ class NeuroGenesisBrain:
         if not by_familiarity:
             return gaze.look_at(picture, masks[int(worth.argmax())])
         looks = [gaze.look_at(picture, mask) for mask in masks]
-        return looks[int((worth + self._familiarity(looks)).argmax())]
+        return looks[int((worth + self._familiarity(looks, also)).argmax())]
 
     def _objectness(self, cues: np.ndarray) -> np.ndarray:
         """Log-odds that each candidate is an object, adding up what its cues say one by one."""
@@ -634,18 +637,29 @@ class NeuroGenesisBrain:
         for still in cues[apart]:
             self.object_cues[0, which, still] += 1.0 / apart.sum()
 
-    def _familiarity(self, looks: Sequence[np.ndarray]) -> np.ndarray:
-        """How closely each look matches the best-matching word's picture (cosine)."""
-        return self.match_pictures(looks).max(axis=1)
+    def _familiarity(self, looks: Sequence[np.ndarray], also: Optional[np.ndarray] = None) -> np.ndarray:
+        """How closely each look matches the best-matching picture (cosine), a word's or one in `also`."""
+        best = self.match_pictures(looks).max(axis=1)
+        return best if also is None else np.maximum(best, self.match_pictures(looks, also).max(axis=1))
 
-    def match_pictures(self, looks: Sequence[np.ndarray]) -> np.ndarray:
-        """Cosine between each look and each word's picture, by word slot; 0 for words never pictured."""
+    def match_pictures(self, looks: Sequence[np.ndarray], pictures: Optional[np.ndarray] = None) -> np.ndarray:
+        """
+        Cosine between each look and each word's picture, by word slot; 0 for words never pictured.
+        `pictures` (one per column) replaces those of the words.
+        """
+        if pictures is None:
+            pictures = self._pictures("vision") * (self.times_pictured > 0)
+        return self._eye_spikes(looks) @ (pictures / np.maximum(np.linalg.norm(pictures, axis=0), 1e-9))
+
+    def average_look(self, looks: Sequence[np.ndarray]) -> np.ndarray:
+        """The picture that a word would come to hold after hearing it with each of these looks (see `_average_words`)."""
+        return self._eye_spikes(looks).mean(axis=0)
+
+    def _eye_spikes(self, looks: Sequence[np.ndarray]) -> np.ndarray:
+        """The number of spikes each receptor would send, as in `build_external_spikes`, at length 1 for each look."""
         seen = np.array([self.vis_encoder.encode(x) for x in looks])
-        # The number of spikes each receptor would send, as in `build_external_spikes`
         spikes = sum((seen >= threshold).astype(np.float32) for threshold in (0.14, 0.26, 0.38))
-        pictures = self._pictures("vision") * (self.times_pictured > 0)
-        spikes /= np.linalg.norm(spikes, axis=1, keepdims=True) + 1e-9
-        return spikes @ (pictures / np.maximum(np.linalg.norm(pictures, axis=0), 1e-9))
+        return spikes / (np.linalg.norm(spikes, axis=1, keepdims=True) + 1e-9)
 
     # ------------------------------------------------------------------
     # Asynchronous Multimodal Spike Encoding

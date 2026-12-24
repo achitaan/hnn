@@ -1639,6 +1639,7 @@ class SpikingCorticalTransformer:
     # -----------------------------------------------------------------------
     LOOKS_UP_WHEN_SURE = False  # True: the notebook always goes before its own memory
     CHECKS_NOTES = True         # False: believes whatever it reads
+    PAGE_MARGIN = 0.1           # by how much less strange a page must make a thing than any memory does
 
     def _known_names(self) -> List[str]:
         """Names it has a word neuron for, then names it can look up."""
@@ -1655,10 +1656,14 @@ class SpikingCorticalTransformer:
         memory does, and else the name on a page that fits but cannot be right: the brain knows
         what that word stands for, and this is not it.
         """
-        if self.notebook is None or (strangeness <= explorer.CURIOUS_ABOVE and not self.LOOKS_UP_WHEN_SURE):
+        # One sense alone is too little to be sure by
+        sure = strangeness <= explorer.CURIOUS_ABOVE and len(takes[0]) > 1
+        if self.notebook is None or (sure and not self.LOOKS_UP_WHEN_SURE):
             return None, None
         name, unlike = explorer.closest(takes, among={p.name: p.sketches for p in self.notebook.pages.values()})
-        if not name or unlike > explorer.NEW_ABOVE or (unlike >= strangeness and not self.LOOKS_UP_WHEN_SURE):
+        if not name or unlike > explorer.NEW_ABOVE or (
+            unlike + self.PAGE_MARGIN >= strangeness and not self.LOOKS_UP_WHEN_SURE
+        ):
             return None, None
         if self.CHECKS_NOTES and name in self.sensory_brain.noun_word_to_slot:
             own = [e for e in self.sensory_brain.episodic_buffer if e["concept"] == name]
@@ -1779,10 +1784,18 @@ class SpikingCorticalTransformer:
             return None
         out = dict(stim)
         if out.get("image") is not None:
-            out["image"] = self.sensory_brain.look(out["image"])
+            out["image"] = self.sensory_brain.look(out["image"], also=self._sketched_looks())
         if out.get("again"):
             out["again"] = self._look_at(out["again"])
         return out
+
+    def _sketched_looks(self) -> Optional[np.ndarray]:
+        """How the things look that it knows only from paper, one per column, for the eyes to turn to."""
+        known = self.sensory_brain.noun_word_to_slot
+        pages = [] if self.notebook is None else [p for p in self.notebook.pages.values() if p.name not in known]
+        explorer = self._explorer() if pages else None
+        looks = explorer.average_looks({p.name: p.sketches for p in pages}) if explorer is not None else {}
+        return np.stack(list(looks.values()), axis=1) if looks else None
 
     def encode_scene_to_working_memory(
         self,
@@ -1839,6 +1852,12 @@ class SpikingCorticalTransformer:
                     ent_key = page.name
                 if new:
                     takes = (felt, again)
+                if only_on_paper:
+                    # What it does not sense now, it takes from the sketches
+                    for k in (k for k in _SENSES if k not in felt):
+                        noted = [s[k] for s in page.sketches if s[k] is not None]
+                        if noted:
+                            felt[k] = np.mean(noted, axis=0)
                 if new or only_on_paper:
                     # Nothing remembered fits, so perceive it as it is
                     trace = replace(trace, **{
