@@ -1,0 +1,566 @@
+{
+ "seeds": [
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008
+ ],
+ "per_brain": [
+  {
+   "seed": 1001,
+   "game": "told",
+   "curve": {
+    "10": {
+     "named right": 0.4,
+     "named wrong": 0.3125
+    },
+    "20": {
+     "named right": 0.625,
+     "named wrong": 0.225
+    },
+    "40": {
+     "named right": 0.7875,
+     "named wrong": 0.1125
+    },
+    "80": {
+     "named right": 0.9375,
+     "named wrong": 0.025
+    }
+   },
+   "right guesses while playing": 0.0
+  },
+  {
+   "seed": 1001,
+   "game": "guesses",
+   "curve": {
+    "10": {
+     "named right": 0.2875,
+     "named wrong": 0.35
+    },
+    "20": {
+     "named right": 0.5125,
+     "named wrong": 0.225
+    },
+    "40": {
+     "named right": 0.8125,
+     "named wrong": 0.15
+    },
+    "80": {
+     "named right": 1.0,
+     "named wrong": 0.0
+    }
+   },
+   "right guesses while playing": 0.7375
+  },
+  {
+   "seed": 1001,
+   "game": "asks",
+   "curve": {
+    "10": {
+     "named right": 0.475,
+     "named wrong": 0.3875
+    },
+    "20": {
+     "named right": 0.75,
+     "named wrong": 0.2
+    },
+    "40": {
+     "named right": 0.9,
+     "named wrong": 0.1
+    },
+    "80": {
+     "named right": 0.975,
+     "named wrong": 0.025
+    }
+   },
+   "right guesses while playing": 0.6875
+  },
+  {
+   "seed": 1002,
+   "game": "told",
+   "curve": {
+    "10": {
+     "named right": 0.2875,
+     "named wrong": 0.4125
+    },
+    "20": {
+     "named right": 0.625,
+     "named wrong": 0.3125
+    },
+    "40": {
+     "named right": 0.675,
+     "named wrong": 0.2625
+    },
+    "80": {
+     "named right": 0.8125,
+     "named wrong": 0.1625
+    }
+   },
+   "right guesses while playing": 0.0
+  },
+  {
+   "seed": 1002,
+   "game": "guesses",
+   "curve": {
+    "10": {
+     "named right": 0.2625,
+     "named wrong": 0.35
+    },
+    "20": {
+     "named right": 0.425,
+     "named wrong": 0.225
+    },
+    "40": {
+     "named right": 0.8125,
+     "named wrong": 0.0625
+    },
+    "80": {
+     "named right": 0.9625,
+     "named wrong": 0.0125
+    }
+   },
+   "right guesses while playing": 0.675
+  },
+  {
+   "seed": 1002,
+   "game": "asks",
+   "curve": {
+    "10": {
+     "named right": 0.3875,
+     "named wrong": 0.3875
+    },
+    "20": {
+     "named right": 0.6375,
+     "named wrong": 0.2375
+    },
+    "40": {
+     "named right": 0.95,
+     "named wrong": 0.05
+    },
+    "80": {
+     "named right": 0.9875,
+     "named wrong": 0.0125
+    }
+   },
+   "right guesses while playing": 0.6125
+  },
+  {
+   "seed": 1003,
+   "game": "told",
+   "curve": {
+    "10": {
+     "named right": 0.3,
+     "named wrong": 0.1875
+    },
+    "20": {
+     "named right": 0.6,
+     "named wrong": 0.1
+    },
+    "40": {
+     "named right": 0.8,
+     "named wrong": 0.0
+    },
+    "80": {
+     "named right": 0.85,
+     "named wrong": 0.0
+    }
+   },
+   "right guesses while playing": 0.0
+  },
+  {
+   "seed": 1003,
+   "game": "guesses",
+   "curve": {
+    "10": {
+     "named right": 0.35,
+     "named wrong": 0.2625
+    },
+    "20": {
+     "named right": 0.6,
+     "named wrong": 0.1875
+    },
+    "40": {
+     "named right": 0.85,
+     "named wrong": 0.1
+    },
+    "80": {
+     "named right": 0.95,
+     "named wrong": 0.0
+    }
+   },
+   "right guesses while playing": 0.7625
+  },
+  {
+   "seed": 1003,
+   "game": "asks",
+   "curve": {
+    "10": {
+     "named right": 0.5,
+     "named wrong": 0.2625
+    },
+    "20": {
+     "named right": 0.7,
+     "named wrong": 0.2125
+    },
+    "40": {
+     "named right": 1.0,
+     "named wrong": 0.0
+    },
+    "80": {
+     "named right": 1.0,
+     "named wrong": 0.0
+    }
+   },
+   "right guesses while playing": 0.75
+  },
+  {
+   "seed": 1004,
+   "game": "told",
+   "curve": {
+    "10": {
+     "named right": 0.45,
+     "named wrong": 0.35
+    },
+    "20": {
+     "named right": 0.5875,
+     "named wrong": 0.2875
+    },
+    "40": {
+     "named right": 0.7,
+     "named wrong": 0.225
+    },
+    "80": {
+     "named right": 0.9,
+     "named wrong": 0.1
+    }
+   },
+   "right guesses while playing": 0.0
+  },
+  {
+   "seed": 1004,
+   "game": "guesses",
+   "curve": {
+    "10": {
+     "named right": 0.45,
+     "named wrong": 0.3875
+    },
+    "20": {
+     "named right": 0.8,
+     "named wrong": 0.175
+    },
+    "40": {
+     "named right": 0.8625,
+     "named wrong": 0.1375
+    },
+    "80": {
+     "named right": 0.975,
+     "named wrong": 0.0
+    }
+   },
+   "right guesses while playing": 0.75
+  },
+  {
+   "seed": 1004,
+   "game": "asks",
+   "curve": {
+    "10": {
+     "named right": 0.5,
+     "named wrong": 0.4625
+    },
+    "20": {
+     "named right": 0.8,
+     "named wrong": 0.1875
+    },
+    "40": {
+     "named right": 1.0,
+     "named wrong": 0.0
+    },
+    "80": {
+     "named right": 1.0,
+     "named wrong": 0.0
+    }
+   },
+   "right guesses while playing": 0.75
+  },
+  {
+   "seed": 1005,
+   "game": "told",
+   "curve": {
+    "10": {
+     "named right": 0.3625,
+     "named wrong": 0.5125
+    },
+    "20": {
+     "named right": 0.5625,
+     "named wrong": 0.375
+    },
+    "40": {
+     "named right": 0.6875,
+     "named wrong": 0.25
+    },
+    "80": {
+     "named right": 0.875,
+     "named wrong": 0.1125
+    }
+   },
+   "right guesses while playing": 0.0
+  },
+  {
+   "seed": 1005,
+   "game": "guesses",
+   "curve": {
+    "10": {
+     "named right": 0.3,
+     "named wrong": 0.5375
+    },
+    "20": {
+     "named right": 0.525,
+     "named wrong": 0.3375
+    },
+    "40": {
+     "named right": 0.675,
+     "named wrong": 0.225
+    },
+    "80": {
+     "named right": 0.975,
+     "named wrong": 0.0
+    }
+   },
+   "right guesses while playing": 0.725
+  },
+  {
+   "seed": 1005,
+   "game": "asks",
+   "curve": {
+    "10": {
+     "named right": 0.4625,
+     "named wrong": 0.45
+    },
+    "20": {
+     "named right": 0.7375,
+     "named wrong": 0.2625
+    },
+    "40": {
+     "named right": 0.95,
+     "named wrong": 0.05
+    },
+    "80": {
+     "named right": 0.9625,
+     "named wrong": 0.025
+    }
+   },
+   "right guesses while playing": 0.675
+  },
+  {
+   "seed": 1006,
+   "game": "told",
+   "curve": {
+    "10": {
+     "named right": 0.3625,
+     "named wrong": 0.4375
+    },
+    "20": {
+     "named right": 0.475,
+     "named wrong": 0.375
+    },
+    "40": {
+     "named right": 0.7375,
+     "named wrong": 0.175
+    },
+    "80": {
+     "named right": 0.9,
+     "named wrong": 0.075
+    }
+   },
+   "right guesses while playing": 0.0
+  },
+  {
+   "seed": 1006,
+   "game": "guesses",
+   "curve": {
+    "10": {
+     "named right": 0.4125,
+     "named wrong": 0.3625
+    },
+    "20": {
+     "named right": 0.6375,
+     "named wrong": 0.225
+    },
+    "40": {
+     "named right": 0.8375,
+     "named wrong": 0.125
+    },
+    "80": {
+     "named right": 0.95,
+     "named wrong": 0.0125
+    }
+   },
+   "right guesses while playing": 0.7375
+  },
+  {
+   "seed": 1006,
+   "game": "asks",
+   "curve": {
+    "10": {
+     "named right": 0.5,
+     "named wrong": 0.3875
+    },
+    "20": {
+     "named right": 0.7875,
+     "named wrong": 0.2125
+    },
+    "40": {
+     "named right": 0.925,
+     "named wrong": 0.075
+    },
+    "80": {
+     "named right": 0.975,
+     "named wrong": 0.025
+    }
+   },
+   "right guesses while playing": 0.65
+  },
+  {
+   "seed": 1007,
+   "game": "told",
+   "curve": {
+    "10": {
+     "named right": 0.25,
+     "named wrong": 0.5875
+    },
+    "20": {
+     "named right": 0.55,
+     "named wrong": 0.3375
+    },
+    "40": {
+     "named right": 0.875,
+     "named wrong": 0.0625
+    },
+    "80": {
+     "named right": 0.925,
+     "named wrong": 0.025
+    }
+   },
+   "right guesses while playing": 0.0
+  },
+  {
+   "seed": 1007,
+   "game": "guesses",
+   "curve": {
+    "10": {
+     "named right": 0.3,
+     "named wrong": 0.5625
+    },
+    "20": {
+     "named right": 0.55,
+     "named wrong": 0.3875
+    },
+    "40": {
+     "named right": 0.75,
+     "named wrong": 0.1875
+    },
+    "80": {
+     "named right": 0.9625,
+     "named wrong": 0.0375
+    }
+   },
+   "right guesses while playing": 0.725
+  },
+  {
+   "seed": 1007,
+   "game": "asks",
+   "curve": {
+    "10": {
+     "named right": 0.45,
+     "named wrong": 0.4375
+    },
+    "20": {
+     "named right": 0.825,
+     "named wrong": 0.1625
+    },
+    "40": {
+     "named right": 1.0,
+     "named wrong": 0.0
+    },
+    "80": {
+     "named right": 1.0,
+     "named wrong": 0.0
+    }
+   },
+   "right guesses while playing": 0.7125
+  },
+  {
+   "seed": 1008,
+   "game": "told",
+   "curve": {
+    "10": {
+     "named right": 0.4,
+     "named wrong": 0.275
+    },
+    "20": {
+     "named right": 0.5625,
+     "named wrong": 0.25
+    },
+    "40": {
+     "named right": 0.8125,
+     "named wrong": 0.15
+    },
+    "80": {
+     "named right": 0.9875,
+     "named wrong": 0.0
+    }
+   },
+   "right guesses while playing": 0.0
+  },
+  {
+   "seed": 1008,
+   "game": "guesses",
+   "curve": {
+    "10": {
+     "named right": 0.3375,
+     "named wrong": 0.4
+    },
+    "20": {
+     "named right": 0.65,
+     "named wrong": 0.225
+    },
+    "40": {
+     "named right": 0.8,
+     "named wrong": 0.1375
+    },
+    "80": {
+     "named right": 0.9875,
+     "named wrong": 0.0
+    }
+   },
+   "right guesses while playing": 0.7125
+  },
+  {
+   "seed": 1008,
+   "game": "asks",
+   "curve": {
+    "10": {
+     "named right": 0.475,
+     "named wrong": 0.3625
+    },
+    "20": {
+     "named right": 0.7875,
+     "named wrong": 0.1875
+    },
+    "40": {
+     "named right": 0.9875,
+     "named wrong": 0.0
+    },
+    "80": {
+     "named right": 1.0,
+     "named wrong": 0.0
+    }
+   },
+   "right guesses while playing": 0.7125
+  }
+ ]
+}
