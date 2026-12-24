@@ -55,6 +55,8 @@ class Listener:
     UNKNOWN = 0.2          # how often a content word is treated as unknown, to practise on what is around it
     MISSED = 0.1           # the same for little words
     EXPLAINED = 0.8        # and for words being explained, which usually are unknown
+    DAY_LR = 0.05          # for lessons spread over days, when nobody knows how many are still to come
+    ROOM = 300             # sentences it can keep in mind for the nights
     INTERRUPTED = 0.3      # how often unknown little words come before a sentence, and half as often after it
 
     def __init__(self, model: SpikingCorticalTransformer, seed: int = 0):
@@ -64,6 +66,10 @@ class Listener:
         self.wants = Sorter(KINDS, seed + 1, n_cues=1024, use_cpp=backend)
         self.plays = Sorter(PARTS, seed + 2, n_cues=2048, use_cpp=backend)
         self.little: Set[str] = set()     # words that so far were only ever little ones
+        self.content: Set[str] = set()    # words that ever were anything else
+        self.memories: List[Lesson] = []  # sentences to dream of, an even sample of all it ever heard
+        self.heard = 0                    # how many that were
+        self._nights = np.random.default_rng(seed + 4)
         self._meanings: Dict[str, Optional[str]] = {}
 
     def meaning(self, word: str) -> Optional[str]:
@@ -159,31 +165,68 @@ class Listener:
 
     def learn(self, lessons: Sequence[Lesson]) -> None:
         """Grow better at both from sentences, with what the grown-up shows about them (see `lessons`)."""
+        self.little, self.content, self.memories, self.heard = set(), set(), [], 0
+        self.notice(lessons)
+        for lesson, lr in zip(lessons, np.geomspace(*self.LR, len(lessons))):
+            self.practise(lesson, lr)
+            self._remember(lesson)
+
+    def spend_day(self, lessons: Sequence[Lesson]) -> None:
+        """Learn from one day's sentences, on top of everything before. Without a `sleep` after it, a day about
+        one kind of sentence pushes out the others: they share the synapses of the words they have in common."""
+        self.notice(lessons)
+        for lesson in lessons:
+            self.practise(lesson, self.DAY_LR)
+            self._remember(lesson)
+
+    def _remember(self, lesson: Lesson) -> None:
+        """Keep the sentence if there is room; else it takes the place of a random other, ever more rarely."""
+        self.heard += 1
+        if len(self.memories) < self.ROOM:
+            self.memories.append(lesson)
+        elif (i := int(self._nights.integers(self.heard))) < self.ROOM:
+            self.memories[i] = lesson
+
+    def sleep(self, n: int = 200) -> int:
+        """
+        A night: `n` remembered sentences from any day come back in random order and are worked out
+        again, with what the grown-up showed about them then. Returns the mistakes made in the dreams.
+        """
+        if not self.memories:
+            return 0
+        return sum(self.practise(self.memories[i], self.DAY_LR) for i in self._nights.integers(len(self.memories), size=n))
+
+    def notice(self, lessons: Sequence[Lesson]) -> None:
+        """Take in which of these words are little ones, and what the others for acts mean."""
         small = (LITTLE, PHRASE)
         heard = [(w, p, lesson) for lesson in lessons for w, p in zip(lesson.words, lesson.parts)]
-        self.little = {w for w, p, _ in heard if p in small} - {w for w, p, _ in heard if p not in small}
+        self.content |= {w for w, p, _ in heard if p not in small}
+        self.little = (self.little | {w for w, p, _ in heard if p in small}) - self.content
         # Words for what is seen being done, where pointing left them without a meaning or with a wrong one
         for w, act in {w: lesson.act for w, p, lesson in heard if p == ACT}.items():
             if self.meaning(w) != act:
                 self.told(w, act)
-        for lesson, lr in zip(lessons, np.geomspace(*self.LR, len(lessons))):
-            lesson = self._interrupted(lesson)
-            sorts = [self.sort_of(w) for w in lesson.words]
-            chance = {LITTLE: self.MISSED, PHRASE: self.MISSED, DEFINED: self.EXPLAINED}
-            new_thing = lesson.kind == TELL and lesson.words.count("and") == 1
-            sorts = [
-                NEW if w.isalnum() and self.rng.random() < (self.EXPLAINED if new_thing and p == THING else chance.get(p, self.UNKNOWN)) else s
-                for w, s, p in zip(lesson.words, sorts, lesson.parts)
-            ]
-            shape = self._shape(lesson.words, sorts)
-            open_ = [i for i, p in enumerate(lesson.parts) if p in self._MAY_BE[sorts[i]]]
-            for kind in ("?", lesson.kind):   # at first glance, and knowing what the sentence wants
-                self.plays.practise(
-                    [self._word_cues(shape, i, kind) for i in open_], [lesson.parts[i] for i in open_], lr,
-                    [self._MAY_BE[sorts[i]] for i in open_],
-                )
-            short = self._in_short(shape, self._parts(shape, sorts, "?"))
-            self.wants.practise([self._sentence_cues(shape, short)], [lesson.kind], lr, [self._may_want(sorts, True) | {lesson.kind}])
+
+    def practise(self, lesson: Lesson, lr: float) -> int:
+        """Work out one sentence, and learn from what was wrong or uncertain. Returns the mistakes."""
+        lesson = self._interrupted(lesson)
+        sorts = [self.sort_of(w) for w in lesson.words]
+        chance = {LITTLE: self.MISSED, PHRASE: self.MISSED, DEFINED: self.EXPLAINED}
+        new_thing = lesson.kind == TELL and lesson.words.count("and") == 1
+        sorts = [
+            NEW if w.isalnum() and self.rng.random() < (self.EXPLAINED if new_thing and p == THING else chance.get(p, self.UNKNOWN)) else s
+            for w, s, p in zip(lesson.words, sorts, lesson.parts)
+        ]
+        shape = self._shape(lesson.words, sorts)
+        open_ = [i for i, p in enumerate(lesson.parts) if p in self._MAY_BE[sorts[i]]]
+        wrong = 0
+        for kind in ("?", lesson.kind):   # at first glance, and knowing what the sentence wants
+            wrong += self.plays.practise(
+                [self._word_cues(shape, i, kind) for i in open_], [lesson.parts[i] for i in open_], lr,
+                [self._MAY_BE[sorts[i]] for i in open_],
+            )
+        short = self._in_short(shape, self._parts(shape, sorts, "?"))
+        return wrong + self.wants.practise([self._sentence_cues(shape, short)], [lesson.kind], lr, [self._may_want(sorts, True) | {lesson.kind}])
 
     def _interrupted(self, lesson: Lesson) -> Lesson:
         """People also say things that do not matter."""
@@ -491,6 +534,8 @@ class Conversation:
             path.with_suffix(".talk.npz"), wants=ear.wants.net.syn_weight, plays=ear.plays.net.syn_weight,
             meta_json=json.dumps({
                 "seed": ear.wants.seed - 1, "wants": ear.wants.state(), "plays": ear.plays.state(), "little": sorted(ear.little),
+                "content": sorted(ear.content), "heard": ear.heard,
+                "memories": [[x.kind, x.words, x.parts, x.act] for x in ear.memories],
             }),
         )
 
@@ -503,7 +548,9 @@ class Conversation:
         ear = Listener(model, meta["seed"])
         ear.wants.restore(meta["wants"], data["wants"])
         ear.plays.restore(meta["plays"], data["plays"])
-        ear.little = set(meta["little"])
+        ear.little, ear.content = set(meta["little"]), set(meta.get("content", ()))
+        ear.heard = meta.get("heard", 0)
+        ear.memories = [Lesson(k, tuple(w), tuple(p), act) for k, w, p, act in meta.get("memories", ())]
         return cls(model, ear)
 
 

@@ -9,7 +9,8 @@ import pytest
 from neurogenesis.conversation import held_out_wordings as held_out
 from neurogenesis.conversation.benchmark import make_up
 from neurogenesis.conversation.conversation import Conversation, Listener, learn_to_converse
-from neurogenesis.conversation.lessons import LESSONS, REFERENCES
+from neurogenesis.conversation.lessons import LESSONS, REFERENCES, build_lessons
+from neurogenesis.conversation.nights_benchmark import understood
 from neurogenesis.conversation.sorting import Sorter
 from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
 from neurogenesis.world.big_world import BigWorld
@@ -122,6 +123,7 @@ def test_test_wordings_are_not_lessons():
     sets = {
         "lessons": forms(LESSONS, REFERENCES), "dev": forms(held_out.DEV, held_out.DEV_REFERENCES),
         "second": forms(held_out.SECOND, held_out.SECOND_REFERENCES), "final": forms(held_out.FINAL, held_out.FINAL_REFERENCES),
+        "nights": forms(held_out.NIGHTS, held_out.NIGHTS_REFERENCES),
     }
     for (a, first), (b, second) in combinations(sets.items(), 2):
         assert not first & second, (a, b)
@@ -148,3 +150,26 @@ def test_words_rule_out_some_readings():
     may = Listener._may_want
     assert not {"tell", "remove", "add", "define"} & may([None, None, "quality"], False)
     assert "define" in may([None, None, "quality"], True) and "define" in may(["<new>", None, "quality"], False)
+
+
+def test_nights_keep_what_earlier_days_taught(trained):
+    model = copy.deepcopy(trained)
+    days = [build_lessons(120, i, {g: LESSONS[g]}, {"name": REFERENCES["name"]}) for i, g in enumerate(("describe", "remove", "tell", "add"))]
+    kept = {}
+    for nights in (False, True):
+        ear = Listener(model, seed=1)
+        for day in days:
+            ear.spend_day(day)
+            if nights:
+                ear.sleep(120)
+        kept[nights] = understood(ear, days[0])
+        assert len(ear.memories) == ear.ROOM and ear.heard == 480   # dreams are not new memories
+        assert ear.wants.net.verify_dales_law() and ear.plays.net.verify_dales_law()
+    assert kept[True] > 0.8 and kept[True] > kept[False] + 0.3
+
+
+def test_memories_for_the_night_survive_saving(talk, tmp_path):
+    talk.save(tmp_path / "talk.npz")
+    loaded = Conversation.load(tmp_path / "talk.npz").listener
+    ear = talk.listener
+    assert (loaded.memories, loaded.heard, loaded.content) == (ear.memories, ear.heard, ear.content) and ear.memories
