@@ -209,7 +209,8 @@ class Meanings:
         understood = [w for w in dict.fromkeys(words) if self.strength(w) >= self.UNDERSTOOD]
         counts = {w: self.strength(w) * self._trusted(w, {*understood, *unknown}) for w in understood}
         word = max(counts, key=counts.get, default=None)
-        return word if word is not None and counts[word] >= self.UNDERSTOOD else None
+        # One that compares by itself, as "more" does, may be out of place next to others; a word for a quality is not
+        return word if word is not None and (word not in self.compares or counts[word] >= self.UNDERSTOOD) else None
 
     def like(self, word: str, among: Collection[str]) -> Optional[str]:
         """The word `among` those it knows that means the same, if there is one."""

@@ -108,3 +108,10 @@ def test_a_change_felt_only_in_part_still_teaches_a_word_for_what_is_done():
     after[HOT] = 0.95
     words.hear(("i", "zorf", "it"), Moment(before), Moment(after), doing=True)
     assert np.isfinite(words.deeds["zorf"]).all() and int(np.argmax(words.deeds["zorf"][:N_FELT])) == HOT
+
+
+def test_a_quality_word_decides_even_when_it_fits_only_most_of_the_time():
+    words, _ = taught()
+    words.told("plomy", "hot")
+    words.trust["plomy"] = (0.35, 15)
+    assert words.decides("which one is more plomy ?".split()) == "plomy"
