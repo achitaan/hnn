@@ -37,8 +37,9 @@ Every change **must** preserve these invariants:
 - `neurogenesis/transformer/whole_brain_benchmark.py` — One brain with every improvement, tested on every skill, in plain pictures and busy rooms. Same seeds as `fair_benchmark`.
 - `neurogenesis/world/room_world.py` — `RoomWorld`: the everyday objects in the hard pictures of `SceneWorld`.
 - `neurogenesis/brain/acting.py` — `Actor`: learns by trying what actions do (`ConsequenceNet`), imagines chains of them (`SituationMap`) and reaches goals. Uses the senses and memories of a `SpikingCorticalTransformer` unchanged.
-- `neurogenesis/world/home_world.py` — `HomeWorld`: six rooms with a stove, a freezer and two cupboards, everyday objects that move every day, and goals such as "taste something cold and wet".
+- `neurogenesis/world/home_world.py` — `HomeWorld`: six rooms with a stove, a freezer and two cupboards, everyday objects that move every day, and goals such as "taste something cold and wet". `HomeWorld.large`: twelve rooms and four cupboards, two of which open only with a coin in the hand; `rearranged` moves all furniture.
 - `neurogenesis/benchmarks/acting_benchmark.py` — Goals never practised, against random actions and a hand-written plan. Same seeds as `fair_benchmark`.
+- `neurogenesis/benchmarks/wishes_benchmark.py` — Wishes in plain sentences, fetched in the large home, and homes whose furniture is moved. Same seeds as `fair_benchmark`.
 - `neurogenesis/transformer/asking_benchmark.py` — Does the brain ask about objects it was never taught, and learn the answer? Same seeds as `fair_benchmark`.
 - `neurogenesis/benchmarks/exploration_benchmark.py` — Curious choice against random experiences and fixed lesson plans, with equal numbers of experiences. Same seeds as `fair_benchmark`.
 - `neurogenesis/transformer/` —
@@ -53,11 +54,12 @@ Every change **must** preserve these invariants:
   - `sorting.py` — `Sorter`, a separate spiking circuit that sorts any number of cues into a few kinds and learns only from mistakes.
   - `lessons.py` — sentences with what they want and the part each word plays. `held_out_wordings.py` — test wordings: DEV for tuning, FINAL only for reporting. Never copy either into the lessons.
   - `conversation.py` — `Listener` (learned: what is wanted, which word does what) and `Conversation` (fixed rules: what to do about it).
+  - `goals.py` — `GoalListener`: learns which part each word plays in a wish, and turns the sentence into a `Goal` for the `Actor`. `held_out_goals.py` — test wordings: DEV for tuning, FINAL only for reporting (used once so far; unchanged code measured again after a merge). Never copy either into the lessons.
   - `benchmark.py` — ten-turn conversations in unheard wordings. Same seeds as `fair_benchmark`.
 - `neurogenesis/world/` — Synthetic multi-sensory concept stimuli.
 - `neurogenesis/training/` — Developmental & GPT training pipelines.
 - `neurogenesis/server/` & `web/` — FastAPI server and interactive Brain / Spiking GPT Studio UI.
-- `tests/` — Pytest suite (`test_engine.py`, `test_brain.py`, `test_transformer.py`, `test_api.py`, `test_stress_benchmark.py`, `test_relational_and_multiturn.py`, `test_told_descriptions.py`, `test_combined_brain.py`, `test_conversation.py`).
+- `tests/` — Pytest suite (`test_engine.py`, `test_brain.py`, `test_transformer.py`, `test_api.py`, `test_stress_benchmark.py`, `test_relational_and_multiturn.py`, `test_told_descriptions.py`, `test_combined_brain.py`, `test_conversation.py`, `test_acting.py`, `test_wishes.py`).
 - `checkpoints/` — Trained `.npz` weights and training history JSONs (committed on `main` only).
 - `results/` — Benchmark JSONs and PNG plots (committed on `main` only).
 - `OPTIMIZATION_LOG.md` & `HANDOFF.md` — Campaign progression ledger and resume notes.
@@ -99,6 +101,7 @@ python3 -m neurogenesis.transformer.noisy_senses_benchmark
 python3 -m neurogenesis.benchmarks.exploration_benchmark --world big   # or original
 python3 -m neurogenesis.transformer.asking_benchmark
 python3 -m neurogenesis.benchmarks.acting_benchmark --brains-dir /tmp/brains   # raising brains takes about 3 min each, the rest 1 min
+python3 -m neurogenesis.benchmarks.wishes_benchmark --brains-dir /tmp/brains   # raising brains as above, the rest about 2 min (final seeds 5 min)
 python3 -m neurogenesis.benchmarks.sight_benchmark           # about 15 min on 4 cores
 python3 -m neurogenesis.conversation.benchmark               # raises brains first (3 min each, kept in /tmp), then about 1 min
 python3 -m neurogenesis.transformer.whole_brain_benchmark    # one brain, every skill; about 25 min on 4 cores
@@ -158,6 +161,11 @@ As of Wave 2 (`main` commit `591e962`):
 - **What limits hard pictures**: splitting a picture into patches, pairing them, and the list of cues are fixed rules (`gaze.py`), computed on the picture rather than by spiking neurons, and assume objects of one or two flat colours.
 - **Acting towards goals (8 final seeds, each another home and another brain, `results/acting_final.json`)**: after 800 steps of play without a goal and 24 days of practising half of the goals, the brain reaches `99.8%` of the goals it never practised within 40 actions, in `7.6` steps on average. Random actions reach `13.7%`, a hand-written plan that is given the floor plan and the effects of every action `99.5%` in `7.1` steps. The same brain that can only retrace steps it has really taken reaches `85.0%`. Lives differ: with 400 and 1600 steps of play it reaches `97.1%` and `94.4%`, so read these as about 95-100%. **Choosing untried actions is not clearly better than random play** (`92.7±10.6%`; on dev seeds random play did as well or better). With things shown in busy pictures (`results/acting_final_busy.json`): `95.4%`, written plan `94.4%`, random `15.7%`.
 - **What acting takes for granted**: which room it is in, that things stay where they were put, which facts can matter (room, thing held or here, hand, warmth, lid, harm), and a goal given as a sense and qualities rather than as a sentence. Consequences and the wave that finds the way are spiking; learning strengths, the list of imagined situations and the order in which options are considered (`Actor.decide`) are computed directly.
+- **Wishes in plain sentences, in a larger home (8 final seeds, wordings no lesson uses, 80 actions, `results/wishes_final.json`)**: the brain hears 3000 wishes, plays 3000 steps, then gets `92.3±5.7%` of what it is asked for in sentences like "i want to drink something cold , but not sweet", and `97.3±3.9%` when given the goal itself. Taking every quality in the sentence as wanted (word spotting) reaches `88.9%`, random actions `15.2%`. **A hand-written plan with the goal, the floor plan and all rules still does as well or better (`98.9%`)**: the larger home alone does not separate them.
+- **When the furniture moves**: a brain that goes on learning reaches `78.8%` of hot and cold goals in the first 20 days and `96.2%` by days 41-60; the written plan with the old places reaches `16.9-35.0%`, and `94.4-98.1%` once someone rewrites it. A plan that cannot learn is bound to lose here, so this shows that the brain adapts, not that it plans better.
+- **What wishes get wrong**: `87.8%` of sentences are understood exactly, but only `46.1%` of those with something unwanted ("not sweet") in unfamiliar wordings (100% on the DEV wordings). With 1000 steps of play instead of 3000 the brain reaches `84.5±11.5%`; with random instead of curious play `89.8±2.4%`.
+- **What wishes take for granted**: the lessons say which part each word plays, and how the parts make up a goal is written by hand (`goals.py`), as is trying things in the hand on a locked cupboard (`Actor._puzzle`). In this mode every sentence is taken as a wish; it is not yet mixed into a conversation. What the `Actor` learns is not saved with the brain.
+- **Several neurons per kind of change** (`ConsequenceNet._recruit`): one specific and one shared neuron are recruited on an unlike occasion, since one neuron per change cannot learn "opens if shut, or if locked and holding a coin". In the small home this is about as good as before (`99.7%`, `results/acting_final_after_wishes.json`; the busy-picture figure above was not measured again).
 - **High-priority next targets** (see `HANDOFF.md` for full details):
   1. **Sensory recovery & metaplasticity**: Raise `touch_taste_naming_top1` back to `>=97%` (from `92.5%`), `word_to_vision_cos >= 0.90`, and add synaptic-tagging consolidation in `NeuroGenesisBrain.teach_concept` so old-24 retention on `stress_benchmark` reaches `>=92%`.
   2. **Exact-match & multi-seed stability**: Push `exact_match_acc` toward `>=85%` and verify 5-seed stability (`[42, 7, 101, 202, 999]`).
