@@ -64,8 +64,9 @@ class Plan:
 class Planner:
     TIMES = 16           # how often each plan is lived through
     WOBBLE = 0.10        # how much a feeling differs from one time to the next
-    FEW = 5              # with more steps than this to choose from, most plans of several steps are lived through only once ...
-    KEPT = 12            # ... and only so many, that came out right or nearly so, as often as all others
+    FEW = 5              # with more steps than this to choose from ...
+    GLANCES = 3          # ... most plans of several steps are lived through only so often ...
+    KEPT = 12            # ... and only so many, that did best until then, as often as all others
     HOPELESS = 0.15      # with no plan trusted more than this, it is better to say that there is no way
 
     def __init__(self, outcomes: Foresees, steps: Sequence[Step], seed: int = 0, times: int = TIMES) -> None:
@@ -97,8 +98,8 @@ class Planner:
                     if length < max_steps:
                         further[plan] = (after if time == 0 else self._disturbed(after, rng), sure * how_sure)
                 reached = further
-            if time == 0 and len(self.steps) > self.FEW and max_steps > 1:
-                long = sorted((p for p in right if len(p) > 1), key=lambda p: -fit[p])[:self.KEPT]
+            if time == self.GLANCES - 1 and len(self.steps) > self.FEW and max_steps > 1:
+                long = sorted((p for p in right if len(p) > 1), key=lambda p: (-right[p], -fit[p]))[:self.KEPT]
                 kept = {(step,) for step in self.steps} | {p[:n] for p in long for n in range(1, len(p) + 1)}
         plans = [Plan(p, right[p] / self.times, fit[p] / self.times) for p in (right if kept is None else kept)]
         return sorted(plans, key=lambda p: (-round(p.trust, 6), len(p.steps), -p.margin))

@@ -30,7 +30,6 @@ import numpy as np
 
 from neurogenesis.brain.acting import Actor
 from neurogenesis.brain.consequences import FELT, Consequences, State, Step
-from neurogenesis.brain.planning import Planner
 from neurogenesis.brain.tool_use import NotUnderstood, ToolUser
 from neurogenesis.conversation.conversation import FELT_QUALITIES, LOST, NEW, REPLIES, Conversation, Listener, Reply, _Question, learn_to_converse
 from neurogenesis.conversation.events import build_event_lessons
@@ -172,7 +171,7 @@ class Switchboard:
 class Mind(Conversation):
     """`tools`, `wishes`, `actor` and `workshop` may be missing; the brain then does without that skill."""
 
-    SURE_ENOUGH = Planner.HOPELESS      # a plan has to be trusted more than this to be told to somebody
+    SURE_ENOUGH = 0.5        # a plan has to come out right in its head more often than this to be told to somebody
 
     def __init__(
         self, model: SpikingCorticalTransformer, listener: Listener, switch: Optional[Switchboard] = None,
@@ -916,9 +915,16 @@ def learn_everything(
     """Teach one brain that knows words and objects to converse, and then every other skill, one after
     another. `language`: what else to give `learn_to_converse`."""
     mind = Mind.of(learn_to_converse(model, seed, **language), workshop=workshop)
-    for skill in SKILLS:
+    learn_skills(mind, seed, SKILLS, home, play, talks)
+    return mind
+
+
+def learn_skills(mind: Mind, seed: int, skills: Sequence[str] = SKILLS, home: Optional[HomeWorld] = None,
+                 play: int = 3000, talks: int = 800) -> None:
+    """Teach a brain that can converse these skills, and then what they have in common. It goes on learning at home."""
+    for skill in skills:
         learn_skill(mind, skill, seed, home, play, talks, go_on=True)
-    mind.learn_from_diary()
+    if "acting" in skills:
+        mind.learn_from_diary()
     learn_shared_meanings(mind, seed)
     learn_what_is_called_for(mind, seed)
-    return mind

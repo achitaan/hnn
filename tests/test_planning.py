@@ -82,3 +82,12 @@ def test_plans_from_what_the_brain_has_learned(monkeypatch):
     from neurogenesis.transformer.reasoning_benchmark import real_state
     plans = plans_for(known, real_state("pillow"), lambda s: float(s["touch"][1]) - 0.62)
     assert plans[0].names == ("soak", "cool") and plans[0].trust > 0.5
+
+
+def test_with_much_to_choose_from_most_long_plans_are_soon_left_out(now):
+    many = [*STEPS[:2], *((f"useless {i}", None) for i in range(8))]
+    planner, lived = Planner(Stub(), many), []
+    foresee = planner.outcomes.foresee
+    planner.outcomes.foresee = lambda *what: lived.append(what) or foresee(*what)
+    assert planner.best(now, hot).names == ("steady", "steady")
+    assert len(lived) < 0.5 * planner.times * len(many) * (1 + len(many))

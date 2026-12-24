@@ -5,10 +5,12 @@ import copy
 import numpy as np
 import pytest
 
+from neurogenesis.benchmarks.carry_over_benchmark import chat_about, invent_words
 from neurogenesis.brain.notebook import Notebook
 from neurogenesis.conversation.conversation import Conversation
+from neurogenesis.family.talk import Talk, raise_speaker
 from neurogenesis.mind import held_out_wordings
-from neurogenesis.mind.benchmark import workshop
+from neurogenesis.mind.benchmark import what_happens, workshop
 from neurogenesis.mind.lessons import COMPARE, HAPPEN, HOW, LESSONS, MAKE, TALK, WHY, WISH
 from neurogenesis.mind.mind import WHAT_IS_IT, Mind, learn_everything
 from neurogenesis.training.tool_practice import CLEAR, bench_with, two_takes, two_that_differ
@@ -190,3 +192,57 @@ def test_a_word_hardly_heard_in_talk_rules_talk_out(mind):
     mind.say("the pillow is not wet , so please make it wet .")
     assert mind.calls == [MAKE]
     assert mind.say("why , is the pillow big ?").text and mind.calls == [TALK]      # nothing it could give a reason for
+
+
+def test_picks_up_a_word_that_somebody_says_in_passing(mind):
+    new, _ = invent_words(SEED)
+    chat_about({q: new[q] for q in ("hot", "cold", "wet", "dry")}, SEED, mind, "against", times=12)
+    assert not any(w in mind.model.heard_words for w in new.values())          # nobody explained them
+    for thing, answer in (("fire", "yes"), ("ice", "no")):
+        mind.start_over()
+        mind.say(f"i see a {thing} .")
+        assert mind.say(f"is it {new['hot']} ?").text.split()[0] == answer
+
+
+def test_a_name_is_no_quality(mind):
+    come_upon(mind, ("bread", "cotton"))
+    mind.say("the first one is a dax .")
+    mind.start_over()
+    mind.say("the zup one is blick .")          # nothing is there
+    assert not {"dax", "blick", "zup"} & set(mind.meanings.links)
+
+
+def test_can_be_corrected_and_still_has_every_skill(mind):
+    talk = Talk(mind, raise_speaker(SEED, 400))
+    assert "girl" in talk.say("the girl found a coin yesterday .").text and "girl" in talk.say("who found a coin ?").text
+    talk.start_over()
+    talk.say("i see a pillow .")
+    talk.say("i soak it .")
+    assert mind.calls == [HAPPEN] and talk.say("is it wet ?").text.startswith("yes")
+    talk.say("how do i make it hard ?")
+    assert mind.calls == [HOW]
+    talk.say("i want to drink something cold .")
+    assert mind.calls == [WISH]
+    for sentence, story in (("i soak the pillow .", False), ("the girl opened the door .", True)):
+        assert talk._about_events(tuple(sentence.split())) is None or story
+
+
+def test_says_where_to_do_what_it_only_did_at_home(mind):
+    known = mind.model.consequences
+    known.events = {e: i for e, i in known.events.items() if e in known.doings}       # there never was a workbench
+    mind.say("i see a pillow .")
+    mind.say("the pillow is cold now .")
+    assert what_happens(mind.say("how do i make it hot ?").text, HomeWorld.large(SEED)) == ["heat"]
+
+
+def test_learns_from_the_day_while_it_sleeps(mind):
+    mind.sleep()
+    assert mind._learned_from == len(mind.diary)
+    world = HomeWorld.large(SEED).copy(6)
+    world.new_day(Goal("touch", (), "hot"))
+    mind.actor.move_to(world)
+    mind.say("i want something hot .")
+    assert mind._learned_from < len(mind.diary)
+    lived = mind.actor.consequences.lived
+    mind.sleep()
+    assert mind._learned_from == len(mind.diary) and mind.actor.consequences.lived > lived
