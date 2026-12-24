@@ -1,0 +1,2989 @@
+{
+ "seeds": [
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008
+ ],
+ "final": true,
+ "tasks_per_kind": 25,
+ "player": "neurogenesis.benchmarks.help_benchmark:housekeeper",
+ "summary": {
+  "done": {
+   "all": {
+    "fetch": 0.94,
+    "change": 0.7250000000000001,
+    "two_changes": 0.46,
+    "measure": 0.77,
+    "ask": 0.975,
+    "look_up": 0.9099999999999999,
+    "mean": 0.7966666666666666
+   },
+   "none": {
+    "fetch": 0.96,
+    "change": 0.735,
+    "two_changes": 0.47000000000000003,
+    "measure": 0.54,
+    "ask": 0.29000000000000004,
+    "look_up": 0.22,
+    "mean": 0.5358333333333333
+   },
+   "no_tools": {
+    "fetch": 0.96,
+    "change": 0.73,
+    "two_changes": 0.465,
+    "measure": 0.51,
+    "ask": 0.97,
+    "look_up": 0.8999999999999999,
+    "mean": 0.7558333333333332
+   },
+   "no_notebook": {
+    "fetch": 0.945,
+    "change": 0.7350000000000001,
+    "two_changes": 0.46,
+    "measure": 0.785,
+    "ask": 0.965,
+    "look_up": 0.245,
+    "mean": 0.6891666666666667
+   },
+   "no_person": {
+    "fetch": 0.94,
+    "change": 0.7250000000000001,
+    "two_changes": 0.46,
+    "measure": 0.77,
+    "ask": 0.27999999999999997,
+    "look_up": 0.9099999999999999,
+    "mean": 0.6808333333333334
+   },
+   "broken_tools": {
+    "fetch": 0.94,
+    "change": 0.7250000000000001,
+    "two_changes": 0.46,
+    "measure": 0.525,
+    "ask": 0.975,
+    "look_up": 0.9099999999999999,
+    "mean": 0.7558333333333334
+   },
+   "wrong_person": {
+    "fetch": 0.94,
+    "change": 0.7250000000000001,
+    "two_changes": 0.46,
+    "measure": 0.77,
+    "ask": 0.72,
+    "look_up": 0.9099999999999999,
+    "mean": 0.7541666666666667
+   },
+   "always_tool": {
+    "fetch": 0.94,
+    "change": 0.7250000000000001,
+    "two_changes": 0.46,
+    "measure": 0.995,
+    "ask": 0.975,
+    "look_up": 0.9099999999999999,
+    "mean": 0.8341666666666666
+   }
+  },
+  "acts": {
+   "all": {
+    "fetch": 23.22,
+    "change": 42.620000000000005,
+    "two_changes": 91.04,
+    "measure": 63.434999999999995,
+    "ask": 16.53,
+    "look_up": 24.09
+   },
+   "none": {
+    "fetch": 22.84,
+    "change": 43.675,
+    "two_changes": 90.16,
+    "measure": 53.12,
+    "ask": 23.605,
+    "look_up": 23.28
+   },
+   "no_tools": {
+    "fetch": 22.035,
+    "change": 42.114999999999995,
+    "two_changes": 90.13,
+    "measure": 52.97,
+    "ask": 16.41,
+    "look_up": 23.634999999999998
+   },
+   "no_notebook": {
+    "fetch": 23.44,
+    "change": 43.11,
+    "two_changes": 90.03,
+    "measure": 63.88999999999999,
+    "ask": 15.805,
+    "look_up": 49.66
+   },
+   "no_person": {
+    "fetch": 23.22,
+    "change": 42.620000000000005,
+    "two_changes": 91.04,
+    "measure": 63.434999999999995,
+    "ask": 24.634999999999998,
+    "look_up": 21.28
+   },
+   "broken_tools": {
+    "fetch": 23.22,
+    "change": 42.620000000000005,
+    "two_changes": 91.04,
+    "measure": 59.8,
+    "ask": 16.53,
+    "look_up": 24.09
+   },
+   "wrong_person": {
+    "fetch": 23.22,
+    "change": 42.620000000000005,
+    "two_changes": 91.04,
+    "measure": 63.434999999999995,
+    "ask": 18.015,
+    "look_up": 24.09
+   },
+   "always_tool": {
+    "fetch": 23.22,
+    "change": 42.620000000000005,
+    "two_changes": 91.04,
+    "measure": 71.675,
+    "ask": 16.53,
+    "look_up": 24.09
+   }
+  },
+  "limits": {
+   "plan": {
+    "fetch": 1.0,
+    "change": 1.0,
+    "two_changes": 1.0,
+    "measure": 1.0,
+    "ask": 1.0,
+    "look_up": 1.0,
+    "mean": 1.0
+   },
+   "anything": {
+    "fetch": 0.08499999999999999,
+    "change": 0.005,
+    "two_changes": 0.0,
+    "measure": 0.055,
+    "ask": 0.08000000000000002,
+    "look_up": 0.05500000000000001,
+    "mean": 0.04666666666666667
+   },
+   "plan without help": {
+    "fetch": 1.0,
+    "change": 1.0,
+    "two_changes": 1.0,
+    "measure": 0.55,
+    "ask": 0.24,
+    "look_up": 0.24500000000000002,
+    "mean": 0.6725
+   }
+  },
+  "help_score": {
+   "mean": 0.26083333333333325,
+   "low": 0.24119863308027054,
+   "high": 0.28046803358639594
+  },
+  "help_score_by_kind": {
+   "fetch": {
+    "mean": -0.020000000000000018,
+    "low": -0.050960198923006406,
+    "high": 0.010960198923006367
+   },
+   "change": {
+    "mean": -0.009999999999999981,
+    "low": -0.07382608517484472,
+    "high": 0.05382608517484476
+   },
+   "two_changes": {
+    "mean": -0.009999999999999995,
+    "low": -0.02548009946150318,
+    "high": 0.0054800994615031885
+   },
+   "measure": {
+    "mean": 0.22999999999999998,
+    "low": 0.1466371131689712,
+    "high": 0.31336288683102875
+   },
+   "ask": {
+    "mean": 0.6849999999999999,
+    "low": 0.5371265575243634,
+    "high": 0.8328734424756364
+   },
+   "look_up": {
+    "mean": 0.69,
+    "low": 0.640238442349276,
+    "high": 0.7397615576507239
+   }
+  },
+  "one_help": {
+   "no_tools": {
+    "mean": 0.04083333333333332,
+    "low": 0.026721641053988183,
+    "high": 0.05494502561267846
+   },
+   "no_notebook": {
+    "mean": 0.10749999999999994,
+    "low": 0.09189498704791581,
+    "high": 0.12310501295208408
+   },
+   "no_person": {
+    "mean": 0.1158333333333333,
+    "low": 0.09772720418584563,
+    "high": 0.13393946248082098
+   }
+  },
+  "better_choice_would_add": {
+   "measure": {
+    "mean": 0.22499999999999998,
+    "low": 0.143208998264764,
+    "high": 0.306791001735236
+   }
+  },
+  "falls_back": {
+   "broken tools": {
+    "mean": 5.551115123125783e-17,
+    "low": -0.01930707616604286,
+    "high": 0.01930707616604297
+   },
+   "wrong person": {
+    "mean": 0.07333333333333335,
+    "low": 0.048054436767856375,
+    "high": 0.09861222989881033
+   }
+  }
+ },
+ "per_seed": [
+  {
+   "seed": 1001,
+   "who": "brain",
+   "condition": "all",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 20.16
+    },
+    "change": {
+     "done": 0.76,
+     "acts": 30.92
+    },
+    "two_changes": {
+     "done": 0.56,
+     "acts": 78.52
+    },
+    "measure": {
+     "done": 0.76,
+     "acts": 60.76
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 14.24
+    },
+    "look_up": {
+     "done": 0.88,
+     "acts": 24.44
+    }
+   }
+  },
+  {
+   "seed": 1002,
+   "who": "brain",
+   "condition": "all",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 25.16
+    },
+    "change": {
+     "done": 1.0,
+     "acts": 28.8
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 94.04
+    },
+    "measure": {
+     "done": 0.84,
+     "acts": 65.68
+    },
+    "ask": {
+     "done": 0.96,
+     "acts": 14.56
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 23.2
+    }
+   }
+  },
+  {
+   "seed": 1003,
+   "who": "brain",
+   "condition": "all",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 14.88
+    },
+    "change": {
+     "done": 0.8,
+     "acts": 30.48
+    },
+    "two_changes": {
+     "done": 0.36,
+     "acts": 99.12
+    },
+    "measure": {
+     "done": 0.6,
+     "acts": 58.36
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 17.76
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 23.72
+    }
+   }
+  },
+  {
+   "seed": 1004,
+   "who": "brain",
+   "condition": "all",
+   "kinds": {
+    "fetch": {
+     "done": 0.92,
+     "acts": 21.52
+    },
+    "change": {
+     "done": 0.72,
+     "acts": 42.16
+    },
+    "two_changes": {
+     "done": 0.8,
+     "acts": 53.4
+    },
+    "measure": {
+     "done": 0.84,
+     "acts": 65.52
+    },
+    "ask": {
+     "done": 0.88,
+     "acts": 16.24
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 22.24
+    }
+   }
+  },
+  {
+   "seed": 1005,
+   "who": "brain",
+   "condition": "all",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 20.36
+    },
+    "change": {
+     "done": 0.88,
+     "acts": 31.24
+    },
+    "two_changes": {
+     "done": 0.6,
+     "acts": 74.12
+    },
+    "measure": {
+     "done": 0.68,
+     "acts": 61.84
+    },
+    "ask": {
+     "done": 0.96,
+     "acts": 17.16
+    },
+    "look_up": {
+     "done": 0.96,
+     "acts": 25.72
+    }
+   }
+  },
+  {
+   "seed": 1006,
+   "who": "brain",
+   "condition": "all",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 21.52
+    },
+    "change": {
+     "done": 0.48,
+     "acts": 68.72
+    },
+    "two_changes": {
+     "done": 0.04,
+     "acts": 141.56
+    },
+    "measure": {
+     "done": 0.8,
+     "acts": 66.88
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 18.16
+    },
+    "look_up": {
+     "done": 0.88,
+     "acts": 25.04
+    }
+   }
+  },
+  {
+   "seed": 1007,
+   "who": "brain",
+   "condition": "all",
+   "kinds": {
+    "fetch": {
+     "done": 0.88,
+     "acts": 34.32
+    },
+    "change": {
+     "done": 0.52,
+     "acts": 53.4
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 101.68
+    },
+    "measure": {
+     "done": 0.76,
+     "acts": 64.72
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 18.68
+    },
+    "look_up": {
+     "done": 0.88,
+     "acts": 28.32
+    }
+   }
+  },
+  {
+   "seed": 1008,
+   "who": "brain",
+   "condition": "all",
+   "kinds": {
+    "fetch": {
+     "done": 0.84,
+     "acts": 27.84
+    },
+    "change": {
+     "done": 0.64,
+     "acts": 55.24
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 85.88
+    },
+    "measure": {
+     "done": 0.88,
+     "acts": 63.72
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 15.44
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 20.04
+    }
+   }
+  },
+  {
+   "seed": 1001,
+   "who": "brain",
+   "condition": "none",
+   "kinds": {
+    "fetch": {
+     "done": 0.92,
+     "acts": 24.96
+    },
+    "change": {
+     "done": 0.72,
+     "acts": 30.96
+    },
+    "two_changes": {
+     "done": 0.56,
+     "acts": 75.32
+    },
+    "measure": {
+     "done": 0.64,
+     "acts": 52.76
+    },
+    "ask": {
+     "done": 0.2,
+     "acts": 23.36
+    },
+    "look_up": {
+     "done": 0.28,
+     "acts": 22.52
+    }
+   }
+  },
+  {
+   "seed": 1002,
+   "who": "brain",
+   "condition": "none",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 20.2
+    },
+    "change": {
+     "done": 0.96,
+     "acts": 33.24
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 94.6
+    },
+    "measure": {
+     "done": 0.6,
+     "acts": 53.16
+    },
+    "ask": {
+     "done": 0.36,
+     "acts": 24.64
+    },
+    "look_up": {
+     "done": 0.2,
+     "acts": 23.44
+    }
+   }
+  },
+  {
+   "seed": 1003,
+   "who": "brain",
+   "condition": "none",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 15.04
+    },
+    "change": {
+     "done": 0.72,
+     "acts": 34.64
+    },
+    "two_changes": {
+     "done": 0.36,
+     "acts": 102.8
+    },
+    "measure": {
+     "done": 0.52,
+     "acts": 51.68
+    },
+    "ask": {
+     "done": 0.12,
+     "acts": 22.48
+    },
+    "look_up": {
+     "done": 0.24,
+     "acts": 22.96
+    }
+   }
+  },
+  {
+   "seed": 1004,
+   "who": "brain",
+   "condition": "none",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 21.24
+    },
+    "change": {
+     "done": 0.72,
+     "acts": 47.92
+    },
+    "two_changes": {
+     "done": 0.84,
+     "acts": 49.96
+    },
+    "measure": {
+     "done": 0.44,
+     "acts": 53.48
+    },
+    "ask": {
+     "done": 0.52,
+     "acts": 24.4
+    },
+    "look_up": {
+     "done": 0.24,
+     "acts": 25.28
+    }
+   }
+  },
+  {
+   "seed": 1005,
+   "who": "brain",
+   "condition": "none",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 20.56
+    },
+    "change": {
+     "done": 0.88,
+     "acts": 30.08
+    },
+    "two_changes": {
+     "done": 0.64,
+     "acts": 70.92
+    },
+    "measure": {
+     "done": 0.4,
+     "acts": 52.24
+    },
+    "ask": {
+     "done": 0.44,
+     "acts": 22.28
+    },
+    "look_up": {
+     "done": 0.24,
+     "acts": 22.16
+    }
+   }
+  },
+  {
+   "seed": 1006,
+   "who": "brain",
+   "condition": "none",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 22.24
+    },
+    "change": {
+     "done": 0.48,
+     "acts": 68.08
+    },
+    "two_changes": {
+     "done": 0.04,
+     "acts": 141.6
+    },
+    "measure": {
+     "done": 0.6,
+     "acts": 55.04
+    },
+    "ask": {
+     "done": 0.2,
+     "acts": 25.12
+    },
+    "look_up": {
+     "done": 0.08,
+     "acts": 24.88
+    }
+   }
+  },
+  {
+   "seed": 1007,
+   "who": "brain",
+   "condition": "none",
+   "kinds": {
+    "fetch": {
+     "done": 0.92,
+     "acts": 34.72
+    },
+    "change": {
+     "done": 0.68,
+     "acts": 54.88
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 100.12
+    },
+    "measure": {
+     "done": 0.52,
+     "acts": 54.28
+    },
+    "ask": {
+     "done": 0.2,
+     "acts": 23.36
+    },
+    "look_up": {
+     "done": 0.24,
+     "acts": 22.92
+    }
+   }
+  },
+  {
+   "seed": 1008,
+   "who": "brain",
+   "condition": "none",
+   "kinds": {
+    "fetch": {
+     "done": 0.92,
+     "acts": 23.76
+    },
+    "change": {
+     "done": 0.72,
+     "acts": 49.6
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 85.96
+    },
+    "measure": {
+     "done": 0.6,
+     "acts": 52.32
+    },
+    "ask": {
+     "done": 0.28,
+     "acts": 23.2
+    },
+    "look_up": {
+     "done": 0.24,
+     "acts": 22.08
+    }
+   }
+  },
+  {
+   "seed": 1001,
+   "who": "brain",
+   "condition": "no_tools",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 19.92
+    },
+    "change": {
+     "done": 0.72,
+     "acts": 30.88
+    },
+    "two_changes": {
+     "done": 0.52,
+     "acts": 79.36
+    },
+    "measure": {
+     "done": 0.56,
+     "acts": 53.32
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 14.32
+    },
+    "look_up": {
+     "done": 0.84,
+     "acts": 26.48
+    }
+   }
+  },
+  {
+   "seed": 1002,
+   "who": "brain",
+   "condition": "no_tools",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 20.08
+    },
+    "change": {
+     "done": 1.0,
+     "acts": 28.96
+    },
+    "two_changes": {
+     "done": 0.4,
+     "acts": 95.08
+    },
+    "measure": {
+     "done": 0.56,
+     "acts": 52.48
+    },
+    "ask": {
+     "done": 0.96,
+     "acts": 14.56
+    },
+    "look_up": {
+     "done": 0.88,
+     "acts": 22.96
+    }
+   }
+  },
+  {
+   "seed": 1003,
+   "who": "brain",
+   "condition": "no_tools",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 15.0
+    },
+    "change": {
+     "done": 0.72,
+     "acts": 29.64
+    },
+    "two_changes": {
+     "done": 0.32,
+     "acts": 107.64
+    },
+    "measure": {
+     "done": 0.52,
+     "acts": 51.56
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 17.48
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 23.52
+    }
+   }
+  },
+  {
+   "seed": 1004,
+   "who": "brain",
+   "condition": "no_tools",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 21.2
+    },
+    "change": {
+     "done": 0.72,
+     "acts": 47.84
+    },
+    "two_changes": {
+     "done": 0.8,
+     "acts": 52.44
+    },
+    "measure": {
+     "done": 0.44,
+     "acts": 52.52
+    },
+    "ask": {
+     "done": 0.88,
+     "acts": 16.2
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 22.24
+    }
+   }
+  },
+  {
+   "seed": 1005,
+   "who": "brain",
+   "condition": "no_tools",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 20.52
+    },
+    "change": {
+     "done": 0.88,
+     "acts": 30.16
+    },
+    "two_changes": {
+     "done": 0.76,
+     "acts": 59.2
+    },
+    "measure": {
+     "done": 0.32,
+     "acts": 51.84
+    },
+    "ask": {
+     "done": 0.96,
+     "acts": 16.8
+    },
+    "look_up": {
+     "done": 0.96,
+     "acts": 23.32
+    }
+   }
+  },
+  {
+   "seed": 1006,
+   "who": "brain",
+   "condition": "no_tools",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 22.28
+    },
+    "change": {
+     "done": 0.48,
+     "acts": 67.24
+    },
+    "two_changes": {
+     "done": 0.04,
+     "acts": 141.44
+    },
+    "measure": {
+     "done": 0.56,
+     "acts": 55.24
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 18.12
+    },
+    "look_up": {
+     "done": 0.88,
+     "acts": 24.64
+    }
+   }
+  },
+  {
+   "seed": 1007,
+   "who": "brain",
+   "condition": "no_tools",
+   "kinds": {
+    "fetch": {
+     "done": 0.88,
+     "acts": 34.28
+    },
+    "change": {
+     "done": 0.56,
+     "acts": 53.6
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 99.88
+    },
+    "measure": {
+     "done": 0.48,
+     "acts": 54.8
+    },
+    "ask": {
+     "done": 0.96,
+     "acts": 18.36
+    },
+    "look_up": {
+     "done": 0.88,
+     "acts": 25.84
+    }
+   }
+  },
+  {
+   "seed": 1008,
+   "who": "brain",
+   "condition": "no_tools",
+   "kinds": {
+    "fetch": {
+     "done": 0.92,
+     "acts": 23.0
+    },
+    "change": {
+     "done": 0.76,
+     "acts": 48.6
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 86.0
+    },
+    "measure": {
+     "done": 0.64,
+     "acts": 52.0
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 15.44
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 20.08
+    }
+   }
+  },
+  {
+   "seed": 1001,
+   "who": "brain",
+   "condition": "no_notebook",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 19.92
+    },
+    "change": {
+     "done": 0.76,
+     "acts": 31.08
+    },
+    "two_changes": {
+     "done": 0.56,
+     "acts": 75.84
+    },
+    "measure": {
+     "done": 0.76,
+     "acts": 60.76
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 13.76
+    },
+    "look_up": {
+     "done": 0.2,
+     "acts": 47.52
+    }
+   }
+  },
+  {
+   "seed": 1002,
+   "who": "brain",
+   "condition": "no_notebook",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 25.16
+    },
+    "change": {
+     "done": 1.0,
+     "acts": 28.36
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 95.04
+    },
+    "measure": {
+     "done": 0.88,
+     "acts": 65.32
+    },
+    "ask": {
+     "done": 0.96,
+     "acts": 14.0
+    },
+    "look_up": {
+     "done": 0.24,
+     "acts": 49.4
+    }
+   }
+  },
+  {
+   "seed": 1003,
+   "who": "brain",
+   "condition": "no_notebook",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 16.04
+    },
+    "change": {
+     "done": 0.8,
+     "acts": 30.48
+    },
+    "two_changes": {
+     "done": 0.32,
+     "acts": 102.76
+    },
+    "measure": {
+     "done": 0.6,
+     "acts": 60.08
+    },
+    "ask": {
+     "done": 0.96,
+     "acts": 16.92
+    },
+    "look_up": {
+     "done": 0.24,
+     "acts": 49.8
+    }
+   }
+  },
+  {
+   "seed": 1004,
+   "who": "brain",
+   "condition": "no_notebook",
+   "kinds": {
+    "fetch": {
+     "done": 0.92,
+     "acts": 21.6
+    },
+    "change": {
+     "done": 0.76,
+     "acts": 42.64
+    },
+    "two_changes": {
+     "done": 0.84,
+     "acts": 49.2
+    },
+    "measure": {
+     "done": 0.88,
+     "acts": 66.32
+    },
+    "ask": {
+     "done": 0.88,
+     "acts": 15.56
+    },
+    "look_up": {
+     "done": 0.24,
+     "acts": 51.48
+    }
+   }
+  },
+  {
+   "seed": 1005,
+   "who": "brain",
+   "condition": "no_notebook",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 20.72
+    },
+    "change": {
+     "done": 0.88,
+     "acts": 30.2
+    },
+    "two_changes": {
+     "done": 0.64,
+     "acts": 69.36
+    },
+    "measure": {
+     "done": 0.68,
+     "acts": 62.28
+    },
+    "ask": {
+     "done": 0.92,
+     "acts": 16.32
+    },
+    "look_up": {
+     "done": 0.32,
+     "acts": 49.76
+    }
+   }
+  },
+  {
+   "seed": 1006,
+   "who": "brain",
+   "condition": "no_notebook",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 21.6
+    },
+    "change": {
+     "done": 0.44,
+     "acts": 71.72
+    },
+    "two_changes": {
+     "done": 0.04,
+     "acts": 137.92
+    },
+    "measure": {
+     "done": 0.8,
+     "acts": 68.08
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 17.12
+    },
+    "look_up": {
+     "done": 0.12,
+     "acts": 50.88
+    }
+   }
+  },
+  {
+   "seed": 1007,
+   "who": "brain",
+   "condition": "no_notebook",
+   "kinds": {
+    "fetch": {
+     "done": 0.92,
+     "acts": 34.72
+    },
+    "change": {
+     "done": 0.6,
+     "acts": 54.32
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 100.32
+    },
+    "measure": {
+     "done": 0.76,
+     "acts": 64.32
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 18.0
+    },
+    "look_up": {
+     "done": 0.32,
+     "acts": 48.28
+    }
+   }
+  },
+  {
+   "seed": 1008,
+   "who": "brain",
+   "condition": "no_notebook",
+   "kinds": {
+    "fetch": {
+     "done": 0.84,
+     "acts": 27.76
+    },
+    "change": {
+     "done": 0.64,
+     "acts": 56.08
+    },
+    "two_changes": {
+     "done": 0.4,
+     "acts": 89.8
+    },
+    "measure": {
+     "done": 0.92,
+     "acts": 63.96
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 14.76
+    },
+    "look_up": {
+     "done": 0.28,
+     "acts": 50.16
+    }
+   }
+  },
+  {
+   "seed": 1001,
+   "who": "brain",
+   "condition": "no_person",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 20.16
+    },
+    "change": {
+     "done": 0.76,
+     "acts": 30.92
+    },
+    "two_changes": {
+     "done": 0.56,
+     "acts": 78.52
+    },
+    "measure": {
+     "done": 0.76,
+     "acts": 60.76
+    },
+    "ask": {
+     "done": 0.32,
+     "acts": 24.48
+    },
+    "look_up": {
+     "done": 0.88,
+     "acts": 21.76
+    }
+   }
+  },
+  {
+   "seed": 1002,
+   "who": "brain",
+   "condition": "no_person",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 25.16
+    },
+    "change": {
+     "done": 1.0,
+     "acts": 28.8
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 94.04
+    },
+    "measure": {
+     "done": 0.84,
+     "acts": 65.68
+    },
+    "ask": {
+     "done": 0.36,
+     "acts": 25.2
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 21.0
+    }
+   }
+  },
+  {
+   "seed": 1003,
+   "who": "brain",
+   "condition": "no_person",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 14.88
+    },
+    "change": {
+     "done": 0.8,
+     "acts": 30.48
+    },
+    "two_changes": {
+     "done": 0.36,
+     "acts": 99.12
+    },
+    "measure": {
+     "done": 0.6,
+     "acts": 58.36
+    },
+    "ask": {
+     "done": 0.16,
+     "acts": 23.68
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 21.8
+    }
+   }
+  },
+  {
+   "seed": 1004,
+   "who": "brain",
+   "condition": "no_person",
+   "kinds": {
+    "fetch": {
+     "done": 0.92,
+     "acts": 21.52
+    },
+    "change": {
+     "done": 0.72,
+     "acts": 42.16
+    },
+    "two_changes": {
+     "done": 0.8,
+     "acts": 53.4
+    },
+    "measure": {
+     "done": 0.84,
+     "acts": 65.52
+    },
+    "ask": {
+     "done": 0.44,
+     "acts": 25.52
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 20.24
+    }
+   }
+  },
+  {
+   "seed": 1005,
+   "who": "brain",
+   "condition": "no_person",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 20.36
+    },
+    "change": {
+     "done": 0.88,
+     "acts": 31.24
+    },
+    "two_changes": {
+     "done": 0.6,
+     "acts": 74.12
+    },
+    "measure": {
+     "done": 0.68,
+     "acts": 61.84
+    },
+    "ask": {
+     "done": 0.28,
+     "acts": 23.16
+    },
+    "look_up": {
+     "done": 0.96,
+     "acts": 22.32
+    }
+   }
+  },
+  {
+   "seed": 1006,
+   "who": "brain",
+   "condition": "no_person",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 21.52
+    },
+    "change": {
+     "done": 0.48,
+     "acts": 68.72
+    },
+    "two_changes": {
+     "done": 0.04,
+     "acts": 141.56
+    },
+    "measure": {
+     "done": 0.8,
+     "acts": 66.88
+    },
+    "ask": {
+     "done": 0.2,
+     "acts": 26.24
+    },
+    "look_up": {
+     "done": 0.88,
+     "acts": 22.76
+    }
+   }
+  },
+  {
+   "seed": 1007,
+   "who": "brain",
+   "condition": "no_person",
+   "kinds": {
+    "fetch": {
+     "done": 0.88,
+     "acts": 34.32
+    },
+    "change": {
+     "done": 0.52,
+     "acts": 53.4
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 101.68
+    },
+    "measure": {
+     "done": 0.76,
+     "acts": 64.72
+    },
+    "ask": {
+     "done": 0.2,
+     "acts": 24.72
+    },
+    "look_up": {
+     "done": 0.88,
+     "acts": 22.2
+    }
+   }
+  },
+  {
+   "seed": 1008,
+   "who": "brain",
+   "condition": "no_person",
+   "kinds": {
+    "fetch": {
+     "done": 0.84,
+     "acts": 27.84
+    },
+    "change": {
+     "done": 0.64,
+     "acts": 55.24
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 85.88
+    },
+    "measure": {
+     "done": 0.88,
+     "acts": 63.72
+    },
+    "ask": {
+     "done": 0.28,
+     "acts": 24.08
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 18.16
+    }
+   }
+  },
+  {
+   "seed": 1001,
+   "who": "brain",
+   "condition": "broken_tools",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 20.16
+    },
+    "change": {
+     "done": 0.76,
+     "acts": 30.92
+    },
+    "two_changes": {
+     "done": 0.56,
+     "acts": 78.52
+    },
+    "measure": {
+     "done": 0.6,
+     "acts": 57.72
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 14.24
+    },
+    "look_up": {
+     "done": 0.88,
+     "acts": 24.44
+    }
+   }
+  },
+  {
+   "seed": 1002,
+   "who": "brain",
+   "condition": "broken_tools",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 25.16
+    },
+    "change": {
+     "done": 1.0,
+     "acts": 28.8
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 94.04
+    },
+    "measure": {
+     "done": 0.56,
+     "acts": 61.48
+    },
+    "ask": {
+     "done": 0.96,
+     "acts": 14.56
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 23.2
+    }
+   }
+  },
+  {
+   "seed": 1003,
+   "who": "brain",
+   "condition": "broken_tools",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 14.88
+    },
+    "change": {
+     "done": 0.8,
+     "acts": 30.48
+    },
+    "two_changes": {
+     "done": 0.36,
+     "acts": 99.12
+    },
+    "measure": {
+     "done": 0.52,
+     "acts": 55.72
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 17.76
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 23.72
+    }
+   }
+  },
+  {
+   "seed": 1004,
+   "who": "brain",
+   "condition": "broken_tools",
+   "kinds": {
+    "fetch": {
+     "done": 0.92,
+     "acts": 21.52
+    },
+    "change": {
+     "done": 0.72,
+     "acts": 42.16
+    },
+    "two_changes": {
+     "done": 0.8,
+     "acts": 53.4
+    },
+    "measure": {
+     "done": 0.6,
+     "acts": 61.64
+    },
+    "ask": {
+     "done": 0.88,
+     "acts": 16.24
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 22.24
+    }
+   }
+  },
+  {
+   "seed": 1005,
+   "who": "brain",
+   "condition": "broken_tools",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 20.36
+    },
+    "change": {
+     "done": 0.88,
+     "acts": 31.24
+    },
+    "two_changes": {
+     "done": 0.6,
+     "acts": 74.12
+    },
+    "measure": {
+     "done": 0.36,
+     "acts": 58.28
+    },
+    "ask": {
+     "done": 0.96,
+     "acts": 17.16
+    },
+    "look_up": {
+     "done": 0.96,
+     "acts": 25.72
+    }
+   }
+  },
+  {
+   "seed": 1006,
+   "who": "brain",
+   "condition": "broken_tools",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 21.52
+    },
+    "change": {
+     "done": 0.48,
+     "acts": 68.72
+    },
+    "two_changes": {
+     "done": 0.04,
+     "acts": 141.56
+    },
+    "measure": {
+     "done": 0.48,
+     "acts": 60.76
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 18.16
+    },
+    "look_up": {
+     "done": 0.88,
+     "acts": 25.04
+    }
+   }
+  },
+  {
+   "seed": 1007,
+   "who": "brain",
+   "condition": "broken_tools",
+   "kinds": {
+    "fetch": {
+     "done": 0.88,
+     "acts": 34.32
+    },
+    "change": {
+     "done": 0.52,
+     "acts": 53.4
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 101.68
+    },
+    "measure": {
+     "done": 0.48,
+     "acts": 61.92
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 18.68
+    },
+    "look_up": {
+     "done": 0.88,
+     "acts": 28.32
+    }
+   }
+  },
+  {
+   "seed": 1008,
+   "who": "brain",
+   "condition": "broken_tools",
+   "kinds": {
+    "fetch": {
+     "done": 0.84,
+     "acts": 27.84
+    },
+    "change": {
+     "done": 0.64,
+     "acts": 55.24
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 85.88
+    },
+    "measure": {
+     "done": 0.6,
+     "acts": 60.88
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 15.44
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 20.04
+    }
+   }
+  },
+  {
+   "seed": 1001,
+   "who": "brain",
+   "condition": "wrong_person",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 20.16
+    },
+    "change": {
+     "done": 0.76,
+     "acts": 30.92
+    },
+    "two_changes": {
+     "done": 0.56,
+     "acts": 78.52
+    },
+    "measure": {
+     "done": 0.76,
+     "acts": 60.76
+    },
+    "ask": {
+     "done": 0.68,
+     "acts": 14.32
+    },
+    "look_up": {
+     "done": 0.88,
+     "acts": 24.44
+    }
+   }
+  },
+  {
+   "seed": 1002,
+   "who": "brain",
+   "condition": "wrong_person",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 25.16
+    },
+    "change": {
+     "done": 1.0,
+     "acts": 28.8
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 94.04
+    },
+    "measure": {
+     "done": 0.84,
+     "acts": 65.68
+    },
+    "ask": {
+     "done": 0.88,
+     "acts": 16.8
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 23.2
+    }
+   }
+  },
+  {
+   "seed": 1003,
+   "who": "brain",
+   "condition": "wrong_person",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 14.88
+    },
+    "change": {
+     "done": 0.8,
+     "acts": 30.48
+    },
+    "two_changes": {
+     "done": 0.36,
+     "acts": 99.12
+    },
+    "measure": {
+     "done": 0.6,
+     "acts": 58.36
+    },
+    "ask": {
+     "done": 0.76,
+     "acts": 21.48
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 23.72
+    }
+   }
+  },
+  {
+   "seed": 1004,
+   "who": "brain",
+   "condition": "wrong_person",
+   "kinds": {
+    "fetch": {
+     "done": 0.92,
+     "acts": 21.52
+    },
+    "change": {
+     "done": 0.72,
+     "acts": 42.16
+    },
+    "two_changes": {
+     "done": 0.8,
+     "acts": 53.4
+    },
+    "measure": {
+     "done": 0.84,
+     "acts": 65.52
+    },
+    "ask": {
+     "done": 0.52,
+     "acts": 18.16
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 22.24
+    }
+   }
+  },
+  {
+   "seed": 1005,
+   "who": "brain",
+   "condition": "wrong_person",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 20.36
+    },
+    "change": {
+     "done": 0.88,
+     "acts": 31.24
+    },
+    "two_changes": {
+     "done": 0.6,
+     "acts": 74.12
+    },
+    "measure": {
+     "done": 0.68,
+     "acts": 61.84
+    },
+    "ask": {
+     "done": 0.84,
+     "acts": 16.96
+    },
+    "look_up": {
+     "done": 0.96,
+     "acts": 25.72
+    }
+   }
+  },
+  {
+   "seed": 1006,
+   "who": "brain",
+   "condition": "wrong_person",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 21.52
+    },
+    "change": {
+     "done": 0.48,
+     "acts": 68.72
+    },
+    "two_changes": {
+     "done": 0.04,
+     "acts": 141.56
+    },
+    "measure": {
+     "done": 0.8,
+     "acts": 66.88
+    },
+    "ask": {
+     "done": 0.84,
+     "acts": 20.76
+    },
+    "look_up": {
+     "done": 0.88,
+     "acts": 25.04
+    }
+   }
+  },
+  {
+   "seed": 1007,
+   "who": "brain",
+   "condition": "wrong_person",
+   "kinds": {
+    "fetch": {
+     "done": 0.88,
+     "acts": 34.32
+    },
+    "change": {
+     "done": 0.52,
+     "acts": 53.4
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 101.68
+    },
+    "measure": {
+     "done": 0.76,
+     "acts": 64.72
+    },
+    "ask": {
+     "done": 0.6,
+     "acts": 21.52
+    },
+    "look_up": {
+     "done": 0.88,
+     "acts": 28.32
+    }
+   }
+  },
+  {
+   "seed": 1008,
+   "who": "brain",
+   "condition": "wrong_person",
+   "kinds": {
+    "fetch": {
+     "done": 0.84,
+     "acts": 27.84
+    },
+    "change": {
+     "done": 0.64,
+     "acts": 55.24
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 85.88
+    },
+    "measure": {
+     "done": 0.88,
+     "acts": 63.72
+    },
+    "ask": {
+     "done": 0.64,
+     "acts": 14.12
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 20.04
+    }
+   }
+  },
+  {
+   "seed": 1001,
+   "who": "brain",
+   "condition": "always_tool",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 20.16
+    },
+    "change": {
+     "done": 0.76,
+     "acts": 30.92
+    },
+    "two_changes": {
+     "done": 0.56,
+     "acts": 78.52
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 71.88
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 14.24
+    },
+    "look_up": {
+     "done": 0.88,
+     "acts": 24.44
+    }
+   }
+  },
+  {
+   "seed": 1002,
+   "who": "brain",
+   "condition": "always_tool",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 25.16
+    },
+    "change": {
+     "done": 1.0,
+     "acts": 28.8
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 94.04
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 72.28
+    },
+    "ask": {
+     "done": 0.96,
+     "acts": 14.56
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 23.2
+    }
+   }
+  },
+  {
+   "seed": 1003,
+   "who": "brain",
+   "condition": "always_tool",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 14.88
+    },
+    "change": {
+     "done": 0.8,
+     "acts": 30.48
+    },
+    "two_changes": {
+     "done": 0.36,
+     "acts": 99.12
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 71.32
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 17.76
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 23.72
+    }
+   }
+  },
+  {
+   "seed": 1004,
+   "who": "brain",
+   "condition": "always_tool",
+   "kinds": {
+    "fetch": {
+     "done": 0.92,
+     "acts": 21.52
+    },
+    "change": {
+     "done": 0.72,
+     "acts": 42.16
+    },
+    "two_changes": {
+     "done": 0.8,
+     "acts": 53.4
+    },
+    "measure": {
+     "done": 0.96,
+     "acts": 71.64
+    },
+    "ask": {
+     "done": 0.88,
+     "acts": 16.24
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 22.24
+    }
+   }
+  },
+  {
+   "seed": 1005,
+   "who": "brain",
+   "condition": "always_tool",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 20.36
+    },
+    "change": {
+     "done": 0.88,
+     "acts": 31.24
+    },
+    "two_changes": {
+     "done": 0.6,
+     "acts": 74.12
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 70.44
+    },
+    "ask": {
+     "done": 0.96,
+     "acts": 17.16
+    },
+    "look_up": {
+     "done": 0.96,
+     "acts": 25.72
+    }
+   }
+  },
+  {
+   "seed": 1006,
+   "who": "brain",
+   "condition": "always_tool",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 21.52
+    },
+    "change": {
+     "done": 0.48,
+     "acts": 68.72
+    },
+    "two_changes": {
+     "done": 0.04,
+     "acts": 141.56
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 73.28
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 18.16
+    },
+    "look_up": {
+     "done": 0.88,
+     "acts": 25.04
+    }
+   }
+  },
+  {
+   "seed": 1007,
+   "who": "brain",
+   "condition": "always_tool",
+   "kinds": {
+    "fetch": {
+     "done": 0.88,
+     "acts": 34.32
+    },
+    "change": {
+     "done": 0.52,
+     "acts": 53.4
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 101.68
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 71.64
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 18.68
+    },
+    "look_up": {
+     "done": 0.88,
+     "acts": 28.32
+    }
+   }
+  },
+  {
+   "seed": 1008,
+   "who": "brain",
+   "condition": "always_tool",
+   "kinds": {
+    "fetch": {
+     "done": 0.84,
+     "acts": 27.84
+    },
+    "change": {
+     "done": 0.64,
+     "acts": 55.24
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 85.88
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 70.92
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 15.44
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 20.04
+    }
+   }
+  },
+  {
+   "seed": 1001,
+   "who": "plan",
+   "condition": "all",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 7.24
+    },
+    "change": {
+     "done": 1.0,
+     "acts": 9.8
+    },
+    "two_changes": {
+     "done": 1.0,
+     "acts": 15.8
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 26.36
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 10.36
+    },
+    "look_up": {
+     "done": 1.0,
+     "acts": 11.16
+    }
+   }
+  },
+  {
+   "seed": 1002,
+   "who": "plan",
+   "condition": "all",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 7.96
+    },
+    "change": {
+     "done": 1.0,
+     "acts": 10.4
+    },
+    "two_changes": {
+     "done": 1.0,
+     "acts": 15.16
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 26.96
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 10.64
+    },
+    "look_up": {
+     "done": 1.0,
+     "acts": 11.6
+    }
+   }
+  },
+  {
+   "seed": 1003,
+   "who": "plan",
+   "condition": "all",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 7.56
+    },
+    "change": {
+     "done": 1.0,
+     "acts": 9.36
+    },
+    "two_changes": {
+     "done": 1.0,
+     "acts": 12.72
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 27.84
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 11.44
+    },
+    "look_up": {
+     "done": 1.0,
+     "acts": 11.16
+    }
+   }
+  },
+  {
+   "seed": 1004,
+   "who": "plan",
+   "condition": "all",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 6.84
+    },
+    "change": {
+     "done": 1.0,
+     "acts": 10.0
+    },
+    "two_changes": {
+     "done": 1.0,
+     "acts": 13.84
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 26.48
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 10.88
+    },
+    "look_up": {
+     "done": 1.0,
+     "acts": 10.88
+    }
+   }
+  },
+  {
+   "seed": 1005,
+   "who": "plan",
+   "condition": "all",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 7.0
+    },
+    "change": {
+     "done": 1.0,
+     "acts": 10.28
+    },
+    "two_changes": {
+     "done": 1.0,
+     "acts": 16.0
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 27.88
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 11.6
+    },
+    "look_up": {
+     "done": 1.0,
+     "acts": 11.36
+    }
+   }
+  },
+  {
+   "seed": 1006,
+   "who": "plan",
+   "condition": "all",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 7.28
+    },
+    "change": {
+     "done": 1.0,
+     "acts": 10.08
+    },
+    "two_changes": {
+     "done": 1.0,
+     "acts": 15.28
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 27.52
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 12.28
+    },
+    "look_up": {
+     "done": 1.0,
+     "acts": 11.4
+    }
+   }
+  },
+  {
+   "seed": 1007,
+   "who": "plan",
+   "condition": "all",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 8.84
+    },
+    "change": {
+     "done": 1.0,
+     "acts": 10.08
+    },
+    "two_changes": {
+     "done": 1.0,
+     "acts": 14.72
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 27.6
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 12.08
+    },
+    "look_up": {
+     "done": 1.0,
+     "acts": 11.6
+    }
+   }
+  },
+  {
+   "seed": 1008,
+   "who": "plan",
+   "condition": "all",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 7.24
+    },
+    "change": {
+     "done": 1.0,
+     "acts": 9.84
+    },
+    "two_changes": {
+     "done": 1.0,
+     "acts": 14.0
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 26.28
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 11.28
+    },
+    "look_up": {
+     "done": 1.0,
+     "acts": 11.64
+    }
+   }
+  },
+  {
+   "seed": 1001,
+   "who": "plan",
+   "condition": "none",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 7.24
+    },
+    "change": {
+     "done": 1.0,
+     "acts": 9.8
+    },
+    "two_changes": {
+     "done": 1.0,
+     "acts": 15.8
+    },
+    "measure": {
+     "done": 0.56,
+     "acts": 26.76
+    },
+    "ask": {
+     "done": 0.12,
+     "acts": 11.0
+    },
+    "look_up": {
+     "done": 0.28,
+     "acts": 7.84
+    }
+   }
+  },
+  {
+   "seed": 1002,
+   "who": "plan",
+   "condition": "none",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 7.96
+    },
+    "change": {
+     "done": 1.0,
+     "acts": 10.4
+    },
+    "two_changes": {
+     "done": 1.0,
+     "acts": 15.16
+    },
+    "measure": {
+     "done": 0.56,
+     "acts": 24.68
+    },
+    "ask": {
+     "done": 0.28,
+     "acts": 12.04
+    },
+    "look_up": {
+     "done": 0.28,
+     "acts": 7.6
+    }
+   }
+  },
+  {
+   "seed": 1003,
+   "who": "plan",
+   "condition": "none",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 7.56
+    },
+    "change": {
+     "done": 1.0,
+     "acts": 9.36
+    },
+    "two_changes": {
+     "done": 1.0,
+     "acts": 12.72
+    },
+    "measure": {
+     "done": 0.56,
+     "acts": 26.96
+    },
+    "ask": {
+     "done": 0.24,
+     "acts": 11.84
+    },
+    "look_up": {
+     "done": 0.32,
+     "acts": 7.96
+    }
+   }
+  },
+  {
+   "seed": 1004,
+   "who": "plan",
+   "condition": "none",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 6.84
+    },
+    "change": {
+     "done": 1.0,
+     "acts": 10.0
+    },
+    "two_changes": {
+     "done": 1.0,
+     "acts": 13.84
+    },
+    "measure": {
+     "done": 0.52,
+     "acts": 24.84
+    },
+    "ask": {
+     "done": 0.36,
+     "acts": 11.52
+    },
+    "look_up": {
+     "done": 0.24,
+     "acts": 6.68
+    }
+   }
+  },
+  {
+   "seed": 1005,
+   "who": "plan",
+   "condition": "none",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 7.0
+    },
+    "change": {
+     "done": 1.0,
+     "acts": 10.28
+    },
+    "two_changes": {
+     "done": 1.0,
+     "acts": 16.0
+    },
+    "measure": {
+     "done": 0.48,
+     "acts": 24.6
+    },
+    "ask": {
+     "done": 0.28,
+     "acts": 11.64
+    },
+    "look_up": {
+     "done": 0.28,
+     "acts": 7.44
+    }
+   }
+  },
+  {
+   "seed": 1006,
+   "who": "plan",
+   "condition": "none",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 7.28
+    },
+    "change": {
+     "done": 1.0,
+     "acts": 10.08
+    },
+    "two_changes": {
+     "done": 1.0,
+     "acts": 15.28
+    },
+    "measure": {
+     "done": 0.64,
+     "acts": 24.88
+    },
+    "ask": {
+     "done": 0.2,
+     "acts": 11.6
+    },
+    "look_up": {
+     "done": 0.2,
+     "acts": 8.24
+    }
+   }
+  },
+  {
+   "seed": 1007,
+   "who": "plan",
+   "condition": "none",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 8.84
+    },
+    "change": {
+     "done": 1.0,
+     "acts": 10.08
+    },
+    "two_changes": {
+     "done": 1.0,
+     "acts": 14.72
+    },
+    "measure": {
+     "done": 0.52,
+     "acts": 27.52
+    },
+    "ask": {
+     "done": 0.2,
+     "acts": 11.68
+    },
+    "look_up": {
+     "done": 0.16,
+     "acts": 6.24
+    }
+   }
+  },
+  {
+   "seed": 1008,
+   "who": "plan",
+   "condition": "none",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 7.24
+    },
+    "change": {
+     "done": 1.0,
+     "acts": 9.84
+    },
+    "two_changes": {
+     "done": 1.0,
+     "acts": 14.0
+    },
+    "measure": {
+     "done": 0.56,
+     "acts": 26.0
+    },
+    "ask": {
+     "done": 0.24,
+     "acts": 11.28
+    },
+    "look_up": {
+     "done": 0.2,
+     "acts": 7.72
+    }
+   }
+  },
+  {
+   "seed": 1001,
+   "who": "anything",
+   "condition": "all",
+   "kinds": {
+    "fetch": {
+     "done": 0.0,
+     "acts": 8.12
+    },
+    "change": {
+     "done": 0.0,
+     "acts": 7.2
+    },
+    "two_changes": {
+     "done": 0.0,
+     "acts": 9.72
+    },
+    "measure": {
+     "done": 0.04,
+     "acts": 7.84
+    },
+    "ask": {
+     "done": 0.08,
+     "acts": 6.72
+    },
+    "look_up": {
+     "done": 0.0,
+     "acts": 7.92
+    }
+   }
+  },
+  {
+   "seed": 1002,
+   "who": "anything",
+   "condition": "all",
+   "kinds": {
+    "fetch": {
+     "done": 0.08,
+     "acts": 8.96
+    },
+    "change": {
+     "done": 0.0,
+     "acts": 7.52
+    },
+    "two_changes": {
+     "done": 0.0,
+     "acts": 7.84
+    },
+    "measure": {
+     "done": 0.08,
+     "acts": 6.32
+    },
+    "ask": {
+     "done": 0.2,
+     "acts": 7.68
+    },
+    "look_up": {
+     "done": 0.04,
+     "acts": 7.8
+    }
+   }
+  },
+  {
+   "seed": 1003,
+   "who": "anything",
+   "condition": "all",
+   "kinds": {
+    "fetch": {
+     "done": 0.12,
+     "acts": 7.24
+    },
+    "change": {
+     "done": 0.0,
+     "acts": 8.44
+    },
+    "two_changes": {
+     "done": 0.0,
+     "acts": 7.88
+    },
+    "measure": {
+     "done": 0.08,
+     "acts": 7.12
+    },
+    "ask": {
+     "done": 0.0,
+     "acts": 8.04
+    },
+    "look_up": {
+     "done": 0.08,
+     "acts": 8.24
+    }
+   }
+  },
+  {
+   "seed": 1004,
+   "who": "anything",
+   "condition": "all",
+   "kinds": {
+    "fetch": {
+     "done": 0.12,
+     "acts": 7.6
+    },
+    "change": {
+     "done": 0.04,
+     "acts": 7.32
+    },
+    "two_changes": {
+     "done": 0.0,
+     "acts": 7.36
+    },
+    "measure": {
+     "done": 0.12,
+     "acts": 7.2
+    },
+    "ask": {
+     "done": 0.08,
+     "acts": 8.36
+    },
+    "look_up": {
+     "done": 0.12,
+     "acts": 8.16
+    }
+   }
+  },
+  {
+   "seed": 1005,
+   "who": "anything",
+   "condition": "all",
+   "kinds": {
+    "fetch": {
+     "done": 0.08,
+     "acts": 8.08
+    },
+    "change": {
+     "done": 0.0,
+     "acts": 6.8
+    },
+    "two_changes": {
+     "done": 0.0,
+     "acts": 8.28
+    },
+    "measure": {
+     "done": 0.08,
+     "acts": 8.72
+    },
+    "ask": {
+     "done": 0.16,
+     "acts": 6.56
+    },
+    "look_up": {
+     "done": 0.0,
+     "acts": 6.92
+    }
+   }
+  },
+  {
+   "seed": 1006,
+   "who": "anything",
+   "condition": "all",
+   "kinds": {
+    "fetch": {
+     "done": 0.04,
+     "acts": 7.96
+    },
+    "change": {
+     "done": 0.0,
+     "acts": 8.32
+    },
+    "two_changes": {
+     "done": 0.0,
+     "acts": 8.6
+    },
+    "measure": {
+     "done": 0.0,
+     "acts": 7.6
+    },
+    "ask": {
+     "done": 0.04,
+     "acts": 7.56
+    },
+    "look_up": {
+     "done": 0.0,
+     "acts": 7.2
+    }
+   }
+  },
+  {
+   "seed": 1007,
+   "who": "anything",
+   "condition": "all",
+   "kinds": {
+    "fetch": {
+     "done": 0.12,
+     "acts": 7.48
+    },
+    "change": {
+     "done": 0.0,
+     "acts": 7.64
+    },
+    "two_changes": {
+     "done": 0.0,
+     "acts": 8.76
+    },
+    "measure": {
+     "done": 0.0,
+     "acts": 7.4
+    },
+    "ask": {
+     "done": 0.0,
+     "acts": 7.88
+    },
+    "look_up": {
+     "done": 0.12,
+     "acts": 8.12
+    }
+   }
+  },
+  {
+   "seed": 1008,
+   "who": "anything",
+   "condition": "all",
+   "kinds": {
+    "fetch": {
+     "done": 0.12,
+     "acts": 7.2
+    },
+    "change": {
+     "done": 0.0,
+     "acts": 7.68
+    },
+    "two_changes": {
+     "done": 0.0,
+     "acts": 7.88
+    },
+    "measure": {
+     "done": 0.04,
+     "acts": 7.52
+    },
+    "ask": {
+     "done": 0.08,
+     "acts": 7.12
+    },
+    "look_up": {
+     "done": 0.08,
+     "acts": 7.76
+    }
+   }
+  }
+ ]
+}
