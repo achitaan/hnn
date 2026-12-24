@@ -12,7 +12,7 @@ added: it answers as before, and can now also say which of two sentences sounds 
 from __future__ import annotations
 
 from collections import Counter
-from typing import Any, Dict, List, Optional, Sequence
+from typing import Any, List, Optional, Sequence
 
 from neurogenesis.language import corpus
 from neurogenesis.language.grammar import SentenceCircuit, common_words
