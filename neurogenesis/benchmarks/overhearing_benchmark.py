@@ -178,25 +178,30 @@ def _prf(hits: int, found: int, wanted: int) -> Tuple[float, float, float]:
     return tuple(round(float(x), 3) for x in (hits / max(found, 1), hits / wanted, 2 * hits / max(found + wanted, 1)))
 
 
+def real_scenes(folder: str | Path) -> Tuple[List[Tuple[List[str], List[int]]], List[Set[int]], Set[Tuple[str, int]]]:
+    """Per utterance its words and the things in view, which of those it is about, and the right (word, thing) pairs."""
+    from scipy.io import loadmat
+    data = next(Path(folder).glob("**/clean_paper_model/data"))
+    load = lambda name: loadmat(data / f"{name}.mat", simplify_cells=True)
+    ids = lambda x: [int(v) - 1 for v in np.atleast_1d(x).ravel() if not isinstance(v, str)]
+    words = [str(w) for w in load("world")["world"]["words_key"]]
+    talk = [([words[w] for w in ids(u["words"])], ids(u["objects"])) for u in load("corpus")["corpus"]]
+    gold = {(words[w - 1], int(o) - 1) for w, o in load("gold_standard")["gold_standard"]["map"].T}
+    return talk, [set(ids(x)) for x in load("coded_intents")["intents"]], gold
+
+
 def written_down(folder: str | Path) -> Dict[str, Any]:
     """
     The same learner where each kind of thing has one receptor. As in the published comparison, the
     number of words it is taken to have learned is the one with the best F for each model.
     """
-    from scipy.io import loadmat
-    data = next(Path(folder).glob("**/clean_paper_model/data"))
-    load = lambda name: loadmat(data / f"{name}.mat", simplify_cells=True)
-    ids = lambda x: [int(v) - 1 for v in np.atleast_1d(x).ravel() if not isinstance(v, str)]
-    talk = [(ids(u["words"]), ids(u["objects"])) for u in load("corpus")["corpus"]]
-    about = [set(ids(x)) for x in load("coded_intents")["intents"]]       # places in the list of objects
-    words = [str(w) for w in load("world")["world"]["words_key"]]
-    n_objects = int(load("world")["world"]["num_objects"])
-    gold = {(words[w - 1], int(o) - 1) for w, o in load("gold_standard")["gold_standard"]["map"].T}
+    talk, about, gold = real_scenes(folder)
+    n_objects = 1 + max(o for _, there in talk for o in there)
 
     def learn(make: type) -> Dict[str, Any]:
         ear = make({"seen": n_objects}, familiar=1)
         for said, there in talk:
-            ear.overhear([words[w] for w in said], [{"seen": np.eye(n_objects)[o]} for o in there])
+            ear.overhear(said, [{"seen": np.eye(n_objects)[o]} for o in there])
         meanings, forms = ear.meanings(), list(ear.words)
         best: Dict[str, Any] = {"words": (0.0, 0.0, 0.0)}
         for least in np.unique(meanings[meanings > 0]):
@@ -205,7 +210,7 @@ def written_down(folder: str | Path) -> Dict[str, Any]:
             if score[2] > best["words"][2]:
                 best = {"words": score, "links": links}
         links = best.pop("links")
-        found = [{k for k, o in enumerate(there) if any((words[w], o) in links for w in said)} for said, there in talk]
+        found = [{k for k, o in enumerate(there) if any((w, o) in links for w in said)} for said, there in talk]
         best["about"] = _prf(sum(len(a & b) for a, b in zip(found, about)), sum(map(len, found)), sum(map(len, about)))
         best["learned"] = sorted(f"{w}={sorted(ow for ow, oo in gold if oo == o)[0]}" + ("" if (w, o) in gold else " (wrong)") for w, o in links if any(oo == o for _, oo in gold))
         return best

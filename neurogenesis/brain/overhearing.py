@@ -22,8 +22,9 @@ receptors' spike counts, not from spike times.
 from __future__ import annotations
 
 import json
+from collections import Counter
 from pathlib import Path
-from typing import Dict, List, Mapping, Optional, Sequence, Tuple
+from typing import Dict, Iterable, List, Mapping, Optional, Sequence, Set, Tuple
 
 import numpy as np
 
@@ -233,3 +234,66 @@ class Overhearer:
         for name in ("usual", "usual_thing", "usual_square", "usual_times"):
             setattr(out, name, data[name])
         return out
+
+
+class NameFinder:
+    """
+    Finds other people's names for things the brain knows, such as "penny" for its coin.
+
+    A name is said when the thing is around, but so is "cream" when there is ice. What gives "cream"
+    away is that the ice was just called by its name: a thing that has been named needs no second
+    name (mutual exclusivity, Markman & Wachtel 1988). So a word is only linked to things around
+    whose name was not heard in this stretch of talk. A guess has to hold on two days in a row, and
+    on the second the first day's guesses count as names as well.
+
+    What is around is what the brain recognises. The links are kept as counts, not by spiking cells.
+    """
+
+    SURE = 0.5        # how much more often than usual the thing must be around, unnamed, when the word is said
+    DOUBT = 5.0       # hearings after which a word is trusted half
+    FAMILIAR = 5
+
+    def __init__(self, own_names: Iterable[str] = ()):
+        self.own_names = frozenset(own_names)
+        self.guesses: Dict[str, str] = {}
+        self.found: Dict[str, str] = {}
+        self._new_day()
+
+    def _new_day(self) -> None:
+        self.heard: Counter = Counter()
+        self.with_thing: Counter = Counter()
+        self.usual: Counter = Counter()
+        self.utterances = 0
+
+    def overhear(self, talk: Sequence[Sequence[str]], things: Iterable[Optional[str]]) -> None:
+        """One stretch of talk, utterance by utterance, and the things recognised around (None for unknown ones)."""
+        around = {t for t in things if t is not None}
+        said: Set[str] = set()
+        for words in map(set, talk):
+            said |= words
+            self.utterances += 1
+            self.usual.update(around)
+            for word in words - self.own_names:
+                self.heard[word] += 1
+                self.with_thing.update((word, t) for t in around - self.named(word, words, said))
+
+    def named(self, word: str, now: Set[str], lately: Set[str]) -> Set[str]:
+        """
+        Things called by a name other than `word`. For a word that is itself taken for a name, only in the
+        same breath: people do say "a penny" and then "that coin".
+        """
+        return {self.guesses.get(w, w) for w in (now if word in self.guesses else lately) if w != word}
+
+    def sleep(self) -> Dict[str, str]:
+        """End the day: keep what held twice, and take the day's best guesses along. Returns the names found so far."""
+        best: Dict[str, Tuple[float, str]] = {}
+        for (word, thing), n in self.with_thing.items():
+            times = self.heard[word]
+            more = (n / times - self.usual[thing] / self.utterances) * times / (times + self.DOUBT)
+            if times >= self.FAMILIAR and more >= max(self.SURE, best.get(word, (0.0, ""))[0]):
+                best[word] = (more, thing)
+        today = {word: thing for word, (_, thing) in best.items()}
+        self.found.update({w: t for w, t in today.items() if self.guesses.get(w) == t})
+        self.guesses = {**today, **self.found}
+        self._new_day()
+        return self.found

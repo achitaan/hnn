@@ -64,7 +64,12 @@ class Listener:
         self.wants = Sorter(KINDS, seed + 1, n_cues=1024, use_cpp=backend)
         self.plays = Sorter(PARTS, seed + 2, n_cues=2048, use_cpp=backend)
         self.little: Set[str] = set()     # words that so far were only ever little ones
+        self.other_names: Dict[str, str] = {}   # other people's names for things it knows (see `NameFinder`)
         self._meanings: Dict[str, Optional[str]] = {}
+
+    def own_name(self, word: str) -> str:
+        """The brain's own name for the thing, for a word that it knows only from overhearing others use it."""
+        return self.other_names[word] if word in self.other_names and self.sort_of(word) == NEW else word
 
     def meaning(self, word: str) -> Optional[str]:
         """
@@ -264,7 +269,7 @@ class Conversation:
         self._ties = 0
         sentences: List[List[str]] = [[]]
         for token in tokenize_text(text.replace("!", ".")):
-            sentences[-1].append(token)
+            sentences[-1].append(self.listener.own_name(token))
             if token in _STOPS:
                 sentences.append([])
         said, kind = [], DESCRIBE
@@ -491,6 +496,7 @@ class Conversation:
             path.with_suffix(".talk.npz"), wants=ear.wants.net.syn_weight, plays=ear.plays.net.syn_weight,
             meta_json=json.dumps({
                 "seed": ear.wants.seed - 1, "wants": ear.wants.state(), "plays": ear.plays.state(), "little": sorted(ear.little),
+                "other_names": ear.other_names,
             }),
         )
 
@@ -504,6 +510,7 @@ class Conversation:
         ear.wants.restore(meta["wants"], data["wants"])
         ear.plays.restore(meta["plays"], data["plays"])
         ear.little = set(meta["little"])
+        ear.other_names = dict(meta.get("other_names", {}))
         return cls(model, ear)
 
 

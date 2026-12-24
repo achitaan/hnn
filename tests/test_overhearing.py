@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 
 from neurogenesis.brain.connectome import NeuroGenesisBrain
-from neurogenesis.brain.overhearing import Overhearer, receptor_spikes
+from neurogenesis.brain.overhearing import NameFinder, Overhearer, receptor_spikes
 from neurogenesis.world.overheard_talk import FINAL_FAMILIES, make_scene, moments, read_talk
 from neurogenesis.world.sensory_world import CONCEPT_SPECS, EmbodiedWorld
 
@@ -62,6 +62,20 @@ def test_saved_and_loaded_and_both_engines_agree(looks, tmp_path):
         for c in THINGS[:2]:
             assert loaded.names(looks[c][8], 3) == ear.names(looks[c][8], 3)
     loaded.overhear(("look", "here"), [looks["bell"][0]])
+
+
+def test_tells_names_from_words_said_along():
+    finder = NameFinder(["coin", "ice", "bell"])
+    for _ in range(2):
+        for _ in range(20):
+            finder.overhear([["a", "penny"]], ["coin", None])
+            finder.overhear([["some", "ice", "cream"]], ["ice"])
+            finder.overhear([["look", "a", "bell"]], ["bell"])
+            finder.overhear([["the", "soup"]], [None])       # a thing it does not know
+        first, found = finder.found == {}, finder.sleep()
+        assert first                                        # one day is not enough
+    assert found is finder.found
+    assert finder.found == {"penny": "coin"}
 
 
 ROWS = """transcript_id,speaker_role,gloss,part_of_speech
