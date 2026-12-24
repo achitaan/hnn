@@ -78,14 +78,27 @@ DIRECTIONS: Dict[str, Tuple[str, str, Tuple[str, ...]]] = {
 }
 DIRECT = {"talk": "told", "plan": "told", "wish": "told", "compare": "compared", "happen": "known"}
 
-# The first of each while tuning, the others for the final report
-WORDINGS: Dict[str, Tuple[str, ...]] = {
-    "talk": ("is it {w} ?", "is the {n} {w} ?", "tell me , is the {n} {w} ?", "so , is it {w} now ?"),
-    "compare": ("which one is more {w} ?", "and which of them is more {w} ?", "say , which one is more {w} ?", "which of these two is more {w} ?"),
-    "plan": ("how do i make it {w} ?", "how can i get it {w} ?", "do you know how i make the {n} {w} ?", "how would i make it {w} ?"),
-    "wish": ("i want something {w} .", "i want to have something {w} .", "get me something {w} .", "please find something {w} ."),
-    "happen": ("i {w} it .", "now we {w} the {n} .", "look , i {w} it .", "and then i {w} the {n} ."),
+# FIRST and SECOND while tuning. SECOND was the final set of the first report (`results/word_meanings_final_first.json`).
+FIRST: Dict[str, Tuple[str, ...]] = {
+    "talk": ("is it {w} ?",), "compare": ("which one is more {w} ?",), "plan": ("how do i make it {w} ?",),
+    "wish": ("i want something {w} .",), "happen": ("i {w} it .",),
 }
+SECOND: Dict[str, Tuple[str, ...]] = {
+    "talk": ("is the {n} {w} ?", "tell me , is the {n} {w} ?", "so , is it {w} now ?"),
+    "compare": ("and which of them is more {w} ?", "say , which one is more {w} ?", "which of these two is more {w} ?"),
+    "plan": ("how can i get it {w} ?", "do you know how i make the {n} {w} ?", "how would i make it {w} ?"),
+    "wish": ("i want to have something {w} .", "get me something {w} .", "please find something {w} ."),
+    "happen": ("now we {w} the {n} .", "look , i {w} it .", "and then i {w} the {n} ."),
+}
+FINAL: Dict[str, Tuple[str, ...]] = {
+    "talk": ("do you think the {n} is {w} ?", "would you say it is {w} ?", "well , is the {n} {w} ?"),
+    "compare": ("i would like to know which one is more {w} .", "out of the two , which is more {w} ?", "which thing here is more {w} ?"),
+    "plan": ("what could i do to make it {w} ?", "how do you get the {n} {w} ?", "please say how i can make it {w} ."),
+    "wish": ("could you get me something {w} ?", "i am looking for something {w} .", "go and find something {w} ."),
+    "happen": ("today i {w} the {n} .", "see , we {w} it .", "for fun i {w} the {n} ."),
+}
+
+WORDINGS = {"first": FIRST, "second": SECOND, "final": FINAL}
 
 
 def invented(n: int, rng: np.random.Generator) -> List[str]:
@@ -107,8 +120,8 @@ def _really(state: Dict[str, np.ndarray], quality: str) -> Optional[bool]:
 
 
 class Pupil:
-    def __init__(self, mind: Mind, seed: int, final: bool):
-        self.start, self.seed, self.final = mind, seed, final
+    def __init__(self, mind: Mind, seed: int, wordings: Dict[str, Tuple[str, ...]]):
+        self.start, self.seed, self.wordings = mind, seed, wordings
         self.bench, self.world = Workbench(seed), EmbodiedWorld(seed=seed)
         rng, things = np.random.default_rng(seed + 220_000), []
         while not all(any(_really(real_state(c), q) is yes for c in half) for half in (things[:12], things[12:]) for q in ALL for yes in (True, False)):
@@ -154,7 +167,7 @@ class Pupil:
 
     # -- Testing ---------------------------------------------------------------------
     def _say(self, use: str, rng: np.random.Generator, word: str, thing: str = "") -> str:
-        options = WORDINGS[use][1:] if self.final else WORDINGS[use][:1]
+        options = self.wordings[use]
         return options[rng.integers(len(options))].format(w=word, n=thing)
 
     def test(self, mind: Mind, use: str, names: Dict[str, str]) -> float:
@@ -261,10 +274,10 @@ class Pupil:
         return out
 
 
-def run_job(job: Tuple[int, str], folder: Path, final: bool) -> Tuple[int, str, Dict[str, float]]:
+def run_job(job: Tuple[int, str], folder: Path, wordings: str) -> Tuple[int, str, Dict[str, float]]:
     seed, direction = job
     mind = Mind.load(folder / "minds" / f"{seed}-all.npz", home=HomeWorld.large(seed).copy(seed + 7))
-    return seed, direction, Pupil(mind, seed, final).score(direction)
+    return seed, direction, Pupil(mind, seed, WORDINGS[wordings]).score(direction)
 
 
 def main(argv: Optional[List[str]] = None) -> int:
@@ -273,12 +286,13 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--dir", type=Path, default=Path("/tmp/brains"))
     ap.add_argument("--seeds", nargs="+", type=int)
     ap.add_argument("--directions", nargs="+", default=list(DIRECTIONS), choices=list(DIRECTIONS))
+    ap.add_argument("--wordings", choices=("first", "second"), default="second")
     ap.add_argument("--workers", type=int)
     ap.add_argument("--out", type=Path)
     args = ap.parse_args(argv)
     seeds: Sequence[int] = args.seeds or (FINAL_SEEDS if args.final else DEV_SEEDS)
     with ProcessPoolExecutor(args.workers or os.cpu_count() or 1) as pool:
-        rows = list(pool.map(partial(run_job, folder=args.dir, final=args.final), [(s, d) for d in args.directions for s in seeds]))
+        rows = list(pool.map(partial(run_job, folder=args.dir, wordings="final" if args.final else args.wordings), [(s, d) for d in args.directions for s in seeds]))
     result: Dict[str, Any] = {}
     print(f"{'':30s}" + "".join(f"{c:>11s}" for c in CONDITIONS))
     for d in args.directions:

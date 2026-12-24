@@ -200,6 +200,10 @@ class Meanings:
             return 1.0
         return float(np.clip(self.trust[word][0], 0.0, 1.0))
 
+    def leans(self, word: str) -> bool:
+        """Whether it has turned out not to count next to other words, as "more" does not in "more sweet"."""
+        return word in self.trust and self._trusted(word, {""}) < self.UNDERSTOOD
+
     def decides(self, words: Sequence[str], unknown: Collection[str] = ()) -> Optional[str]:
         """The word that tells what a sentence is about. `unknown` are words in it that may matter, but were never explained."""
         understood = [w for w in dict.fromkeys(words) if self.strength(w) >= self.UNDERSTOOD]

@@ -75,6 +75,10 @@ class Switchboard:
             "<event>" if w in self.events else "<compares>" if w in self.comparing else s
             for w, s in zip(words, self.ear._shape(words, sorts))
         ]
+        # "more", where it leaves the meaning to the quality after it, is one piece with it: "more sweet" is like "sweeter"
+        shape = [
+            s for i, s in enumerate(shape)
+            if not (i and s == "<quality>" and shape[i - 1] == "<compares>" and self.ear.meanings.leans(words[i - 1]))]
         # "i would like something soft" is about what is there, if something is. With nothing there, or
         # nothing soft, it is a wish. That changes what each of the words says.
         view = "in view" if in_view else "not in view"
