@@ -36,6 +36,9 @@ Every change **must** preserve these invariants:
 - `neurogenesis/benchmarks/sight_benchmark.py` — Naming from hard pictures (`SceneWorld`): moved, resized, turned, half covered, busy background. Same seeds as `fair_benchmark`.
 - `neurogenesis/transformer/whole_brain_benchmark.py` — One brain with every improvement, tested on every skill, in plain pictures and busy rooms. Same seeds as `fair_benchmark`.
 - `neurogenesis/world/room_world.py` — `RoomWorld`: the everyday objects in the hard pictures of `SceneWorld`.
+- `neurogenesis/brain/acting.py` — `Actor`: learns by trying what actions do (`ConsequenceNet`), imagines chains of them (`SituationMap`) and reaches goals. Uses the senses and memories of a `SpikingCorticalTransformer` unchanged.
+- `neurogenesis/world/home_world.py` — `HomeWorld`: six rooms with a stove, a freezer and two cupboards, everyday objects that move every day, and goals such as "taste something cold and wet".
+- `neurogenesis/benchmarks/acting_benchmark.py` — Goals never practised, against random actions and a hand-written plan. Same seeds as `fair_benchmark`.
 - `neurogenesis/transformer/asking_benchmark.py` — Does the brain ask about objects it was never taught, and learn the answer? Same seeds as `fair_benchmark`.
 - `neurogenesis/benchmarks/exploration_benchmark.py` — Curious choice against random experiences and fixed lesson plans, with equal numbers of experiences. Same seeds as `fair_benchmark`.
 - `neurogenesis/transformer/` —
@@ -90,6 +93,7 @@ python3 -m neurogenesis.transformer.fair_benchmark --size 2  # sensory brain gro
 python3 -m neurogenesis.transformer.noisy_senses_benchmark
 python3 -m neurogenesis.benchmarks.exploration_benchmark --world big   # or original
 python3 -m neurogenesis.transformer.asking_benchmark
+python3 -m neurogenesis.benchmarks.acting_benchmark --brains-dir /tmp/brains   # raising brains takes about 3 min each, the rest 1 min
 python3 -m neurogenesis.benchmarks.sight_benchmark           # about 15 min on 4 cores
 python3 -m neurogenesis.transformer.whole_brain_benchmark    # one brain, every skill; about 25 min on 4 cores
 ```
@@ -142,6 +146,8 @@ As of Wave 2 (`main` commit `591e962`):
 - **One way of looking**: close-ups (24x24) are now cut out, centred and turned upright like everything else (`gaze.on_bare_ground`), and speech looks at each thing once (`_look_at`). Without this, a brain raised in busy rooms named `54%` of close-ups (one dev seed). Raised on `BigWorld`'s centred pictures (`results/sight_final_one_look.json`, before: `sight_final_learned.json`): grainy ones `26.7%` to `94.6%`, clear ones `98.0%` to `95.4%`, new objects `95.4%` to `91.7%`; which way up a thing stands no longer helps to tell it apart.
 - **One way of recognising**: `Explorer.closest` weighs a word's average picture (`PICTURE_SHARE`) against single memories, for speech, asking and curiosity alike. Curiosity has its own, lower threshold (`CURIOUS_ABOVE`): lower still meets every new object but spreads practice too thin for the word neurons.
 - **What limits hard pictures**: splitting a picture into patches, pairing them, and the list of cues are fixed rules (`gaze.py`), computed on the picture rather than by spiking neurons, and assume objects of one or two flat colours.
+- **Acting towards goals (8 final seeds, each another home and another brain, `results/acting_final.json`)**: after 800 steps of play without a goal and 24 days of practising half of the goals, the brain reaches `99.8%` of the goals it never practised within 40 actions, in `7.6` steps on average. Random actions reach `13.7%`, a hand-written plan that is given the floor plan and the effects of every action `99.5%` in `7.1` steps. The same brain that can only retrace steps it has really taken reaches `85.0%`. Lives differ: with 400 and 1600 steps of play it reaches `97.1%` and `94.4%`, so read these as about 95-100%. **Choosing untried actions is not clearly better than random play** (`92.7±10.6%`; on dev seeds random play did as well or better). With things shown in busy pictures (`results/acting_final_busy.json`): `95.4%`, written plan `94.4%`, random `15.7%`.
+- **What acting takes for granted**: which room it is in, that things stay where they were put, which facts can matter (room, thing held or here, hand, warmth, lid, harm), and a goal given as a sense and qualities rather than as a sentence. Consequences and the wave that finds the way are spiking; learning strengths, the list of imagined situations and the order in which options are considered (`Actor.decide`) are computed directly.
 - **High-priority next targets** (see `HANDOFF.md` for full details):
   1. **Sensory recovery & metaplasticity**: Raise `touch_taste_naming_top1` back to `>=97%` (from `92.5%`), `word_to_vision_cos >= 0.90`, and add synaptic-tagging consolidation in `NeuroGenesisBrain.teach_concept` so old-24 retention on `stress_benchmark` reaches `>=92%`.
   2. **Exact-match & multi-seed stability**: Push `exact_match_acc` toward `>=85%` and verify 5-seed stability (`[42, 7, 101, 202, 999]`).
