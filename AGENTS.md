@@ -49,6 +49,7 @@ Every change **must** preserve these invariants:
 - `neurogenesis/transformer/reasoning_benchmark.py` — Questions whose answers were never told but follow from the senses and events. Same seeds as `fair_benchmark`.
 - `neurogenesis/shared/` — What all skills share, so that what one learns can help the others:
   - `experience.py` — `Diary` of `Episode`s: what was sensed before and after something was done, in one form for every skill. Never put in it what only the world knows.
+  - `words.py` — `Meanings` (`mind.meanings`): one row of links per word, from the word to the 24 sensations and number, used by talk, comparing and events. Learned from words said of one thing, of one of two, or of a change, and from going over memories (`mind.learn_shared_meanings`). Colours, places, things and verbs of movement are not in it.
   - `interfaces.py` — what the parts can ask of each other (`Outcomes`, `WordMeanings`, `Home`).
   - `scoring.py` — `paired` differences between brains and `carried_over`, the test of whether a lesson in one skill helps another, with its controls. Use these instead of comparing averages.
 - `neurogenesis/world/room_world.py` — `RoomWorld`: the everyday objects in the hard pictures of `SceneWorld`.
@@ -133,6 +134,7 @@ python3 -m neurogenesis.transformer.tool_benchmark           # about 1 min; --sp
 python3 -m neurogenesis.transformer.tool_talk_benchmark      # about 20 min on 4 cores with saved brains (--brains)
 python3 -m neurogenesis.benchmarks.scaling_benchmark          # 24 to 300 objects; about 6 min on 4 cores
 python3 -m neurogenesis.mind.benchmark --dir /tmp/brains     # one brain with all skills; the first time it raises brains and teaches them, about 12 min per 4 seeds
+python3 -m neurogenesis.benchmarks.word_meanings_benchmark --dir /tmp/brains   # is a word heard in one skill understood in another; needs the minds of mind.benchmark; about 5 min (final seeds 10 min)
 python3 -m neurogenesis.transformer.whole_brain_benchmark    # one brain, every skill; about 25 min on 4 cores
 ```
 

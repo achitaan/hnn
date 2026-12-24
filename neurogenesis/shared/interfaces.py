@@ -37,8 +37,8 @@ class Outcomes(Protocol):
 class WordMeanings(Protocol):
     """Knows what words for qualities, for comparing and for changes mean. Everything else stays where it is."""
 
-    def hear(self, words: Sequence[str], before: Moment, after: Optional[Moment] = None) -> None:
-        """Words said about a thing (`before` alone), about two things, or about a change."""
+    def hear(self, words: Sequence[str], before: Moment, after: Optional[Moment] = None, *, doing: bool = False) -> None:
+        """Words said about a thing (`before` alone), about two things, or about a change; with `doing`, about what is done."""
 
     def told(self, word: str, means: str) -> None: ...
 

@@ -484,7 +484,8 @@ class Mind(Conversation):
         takes = [[self.sensed[t], self.sensed[t]["again"]] for t in pair]
         bench = {tool: (lambda i, use=use: use(self.places[pair[i]])) for tool, use in self.reach.items()}
         try:
-            unknown = [w for w in words if self.listener.sort_of(w) == NEW]
+            sorts = [self.listener.sort_of(w) for w in words]      # what "red" has to do with sensations it does not know either
+            unknown = [w for w, s in zip(words, sorts) if s == NEW or s == "quality" and not self.meanings.sure(w)]
             choice = self.tools.tools.answer(" ".join(words), *takes, bench, unknown=unknown)
         except NotUnderstood:
             return None

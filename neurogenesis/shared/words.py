@@ -51,7 +51,7 @@ class Meanings:
     UNDERSTOOD = 0.4      # link strength from which a word means something
     MIN_RATE = 0.02       # links never settle completely
     TRUST_RATE = 0.1      # nor does trust
-    SURE = 3.0            # link strength times the root of how often it was heard, beyond what chance would bring
+    SURE = 2.5            # link strength times the root of how often it was heard, beyond what chance would bring
     SETTLED = 10          # heard so often without meaning anything, a word is taken for a little one
     SHARP = 5.0           # how much the strongest links count when words are compared
     ALIKE = 0.45          # from here on two words mean the same
@@ -193,7 +193,7 @@ class Meanings:
 
     def comparing(self) -> List[str]:
         """Words that by themselves tell two things apart, such as "hotter"."""
-        return [w for w in self.links if self.compares.get(w) and self.sure(w)]
+        return [w for w in self.links if self.compares.get(w) and self.strength(w) >= self.UNDERSTOOD]
 
     def _trusted(self, word: str, company: Collection[str]) -> float:
         if word not in self.trust or not set(company) - {word}:
