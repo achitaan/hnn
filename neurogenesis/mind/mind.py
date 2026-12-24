@@ -720,7 +720,8 @@ def learn_shared_meanings(mind: Mind, seed: int) -> None:
     mind.meanings.recall([
         (tuple(w for w in e["words"] if w in FELT_QUALITIES), join(e)) for e in brain.episodic_buffer], seed)
     if known is not None:
-        for before, event, after in known.lived:
+        words = getattr(known, "words", known.events)     # with a diary there are also deeds that no single word names
+        for before, event, after in (e for e in known.lived if e[1] in words):
             mind.meanings.hear((event,), Moment(join(before)), Moment(join(after)), doing=True)
     if mind.tools is not None:
         hear_more(mind.tools.tools, Workbench(seed), np.random.default_rng(seed + 97_000))

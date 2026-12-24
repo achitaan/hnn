@@ -99,3 +99,12 @@ def test_words_for_what_is_done_are_told_apart():
             words.hear(("i", name, "it"), Moment(before), Moment(after), doing=True)
     assert words.deed_like("zorf", ("heat", "soak")) == "soak"
     assert words.strength("zorf") == 0        # what is done is not how something is
+
+
+def test_a_change_felt_only_in_part_still_teaches_a_word_for_what_is_done():
+    words, rng = taught()
+    before = thing(rng, hot=0.2)
+    after = np.where(np.arange(N_FELT) < 8, before, np.nan)
+    after[HOT] = 0.95
+    words.hear(("i", "zorf", "it"), Moment(before), Moment(after), doing=True)
+    assert np.isfinite(words.deeds["zorf"]).all() and int(np.argmax(words.deeds["zorf"][:N_FELT])) == HOT
