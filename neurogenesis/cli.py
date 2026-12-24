@@ -296,7 +296,7 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
     if saved.exists():
         talk = Conversation.load(saved)
     elif ckpt.exists():
-        print("Learning to hold conversations (about 10 seconds) ...")
+        print("Learning to hold conversations (about half a minute) ...")
         talk = learn_to_converse(SpikingCorticalTransformer.load_checkpoint(ckpt))
     else:
         print(f"Spiking GPT checkpoint not found at {ckpt}. Run `python -m neurogenesis gpt-train --everything` first.", file=sys.stderr)
