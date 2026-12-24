@@ -563,9 +563,9 @@ class Mind(Conversation):
 
     @staticmethod
     def _put(step: Step) -> str:
-        """One step in words. The rooms have no names, only the numbers by which it knows them."""
+        """One step in words. Rooms and furniture have no names, only the numbers by which it knows them."""
         place = dict(step.needs).get("place")
-        act = f"{step.action} {'it' if step.using is None else f'the {step.using}'}"
+        act = f"{step.action} it{'' if step.using is None else f' with {step.using}'}"
         return act if place is None else f"take it to room {place} and {act} there"
 
     def _why(self, words: List[str]) -> Optional[str]:
