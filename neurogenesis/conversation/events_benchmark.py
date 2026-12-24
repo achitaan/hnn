@@ -80,8 +80,15 @@ FINAL: Wordings = {
     DOER: ("remind me who {past} .", "of those two , which one was {ing} ?", "what in the world {past} the {b} ?", "somebody was {ing} , but who ?", "try to say which one {s} ."),
     DONE_TO: ("remind me who was {done} .", "of those two , which one got {done} ?", "what in the world did the {a} {plain} ?", "somebody was {done} , but who ?", "try to say which one the {a} {s} ."),
 }
+# Written before the brain with every skill learned to tell these sentences from wishes (`mind.benchmark`)
+FINAL_2: Wordings = {
+    ACTIVE: ("near the window the {a} {past} the {b} .", "what a day , the {a} {past} the {b} .", "some say the {a} {s} the {b} at night .", "all of a sudden a {a} {past} my {b} ."),
+    PASSIVE: ("near the window the {b} was {done} by the {a} .", "what a day , the {b} was {done} by the {a} .", "some say the {b} is {done} by the {a} at night .", "all of a sudden my {b} was {done} by a {a} ."),
+    DOER: ("i want to know who {past} the {b} .", "find out what {past} the {b} .", "can you find the one that was {ing} ?", "did you see what {past} the {b} ?", "please say who was {ing} ."),
+    DONE_TO: ("i want to know who was {done} .", "find out what the {a} {past} .", "can you find the one that was {done} ?", "did you see what was {done} ?", "please say what got {done} ."),
+}
 ORDINARY = ("is the {n} loud ?", "is the {n} sweet ?", "what does the {n} feel like ?", "which one is red ?", "what is next to the {n} ?")
-WORDINGS: Dict[str, Wordings] = {"dev": DEV, "second": SECOND, "third": THIRD, "fourth": FOURTH, "fifth": FIFTH, "final": FINAL}
+WORDINGS: Dict[str, Wordings] = {"dev": DEV, "second": SECOND, "third": THIRD, "fourth": FOURTH, "fifth": FIFTH, "final": FINAL, "final_2": FINAL_2}
 N = 160
 
 

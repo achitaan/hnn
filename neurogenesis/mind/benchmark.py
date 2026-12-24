@@ -14,7 +14,9 @@ before (`alone`) and after learning everything else (`joined`).
 
 Then the joined brain is talked to. Nobody says which skill a sentence needs (`Mind.say`), and no
 lesson uses these wordings. "one_talk" gives how often the right skill was used and how often the
-answer was right; "mixed" are questions that need two skills at once.
+answer was right; "mixed" are questions that need two skills at once. The "language" tests (word
+forms, who did what to whom, ...) are taken in the same way: `alone` the brain can only talk,
+`joined` it has to find out that no other skill is meant.
 
 Seeds follow `fair_benchmark`: tune on DEV_SEEDS with the SECOND wordings, report on FINAL_SEEDS with FINAL.
 
@@ -39,9 +41,9 @@ from neurogenesis.benchmarks.acting_benchmark import get_brain
 from neurogenesis.benchmarks.wishes_benchmark import same, wishes_in_words
 from neurogenesis.brain.notebook import Notebook
 from neurogenesis.conversation import held_out_goals
-from neurogenesis.conversation import events_benchmark
 from neurogenesis.conversation.benchmark import OPPOSITE, evaluate, joined_brain
 from neurogenesis.conversation.conversation import Conversation
+from neurogenesis.conversation.joined_benchmark import who_did_what
 from neurogenesis.mind import held_out_wordings
 from neurogenesis.mind.lessons import COMPARE, HAPPEN, HOW, MAKE, TALK, WHY, WISH
 from neurogenesis.mind.mind import Mind, learn_skill, learn_what_is_called_for
@@ -60,6 +62,7 @@ from neurogenesis.transformer.tool_benchmark import quiz
 from neurogenesis.transformer.tool_talk_benchmark import a_scene, talk_about
 from neurogenesis.transformer.trying_benchmark import RealThing, attempt, two_step_goals
 from neurogenesis.transformer.whole_brain_benchmark import in_busy_rooms
+from neurogenesis.word_forms import talk_benchmark as word_forms
 from neurogenesis.world.events import EVENTS, happen_in_turn
 from neurogenesis.world.home_world import HomeWorld, split_wishes
 from neurogenesis.world.sensory_world import CONCEPT_SPECS, CORE_CONCEPTS, NOVEL_CONCEPTS, EmbodiedWorld
@@ -164,9 +167,24 @@ def talker(talk: Conversation) -> Callable[[], Callable[[str], str]]:
     return start
 
 
+def only_talk(mind: Mind) -> Conversation:
+    """The same brain when it can do nothing but talk, so that nothing can be taken for another skill."""
+    talk = Conversation(mind.model, mind.listener, mind.events, mind.words, mind.speaker, mind.together, mind.order)
+    talk.worked_out = mind.worked_out
+    return talk
+
+
 def test_talk(mind: Mind, seed: int, final: bool) -> Dict[str, Section]:
-    only = Conversation(mind.model, mind.listener)
-    return {"talk": evaluate(talker(only), seed, "final" if final else "second", 40)}
+    return {"talk": evaluate(talker(only_talk(mind)), seed, "final" if final else "second", 40)}
+
+
+def test_language(talk: Conversation, seed: int, final: bool) -> Dict[str, Section]:
+    """The tests that the language skills were built with, answered by `talk.say`."""
+    out = {f"language: conversations, {k}": evaluate(talker(talk), seed, k, 30) for k in (("final_2",) if final else ("third", "talk"))}
+    out["language: word forms"] = word_forms.ask(talk, seed, word_forms.FINAL if final else word_forms.THIRD, 30)
+    for k in ("final", "final_2") if final else ("fourth", "fifth"):
+        out[f"language: who did what, {k}"] = who_did_what(copy.deepcopy(talk), seed, k)
+    return out
 
 
 def test_events(mind: Mind, seed: int, final: bool) -> Dict[str, Section]:
@@ -427,6 +445,9 @@ def run_job(job: Tuple[int, str, str], folder: Path, final: bool) -> Dict[str, A
     learned = LATER if which == "later" else JOINED
     if part == "first skills":
         out = test_first_skills(get_brain(seed, folder) if which == "alone" else get(learned).model, seed)
+    elif part == "language":
+        mind = get("talk" if which == "alone" else learned)
+        out = test_language(only_talk(mind) if which == "alone" else mind, seed, final)
     elif part == "one talk":
         out = test_one_talk(get(learned), seed, final)
     elif part == "new things":
@@ -440,7 +461,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--final", action="store_true", help="report on the reserved final seeds and wordings")
     ap.add_argument("--dir", type=Path, default=Path("/tmp/brains"), help="where raised brains are kept")
-    ap.add_argument("--parts", nargs="+", default=["first skills", *OWN_TEST, "new things", "one talk"])
+    ap.add_argument("--parts", nargs="+", default=["first skills", *OWN_TEST, "language", "new things", "one talk"])
     ap.add_argument("--conditions", nargs="+", default=CONDITIONS, choices=CONDITIONS)
     ap.add_argument("--workers", type=int)
     ap.add_argument("--out", type=Path)

@@ -6,7 +6,8 @@ Take the language test.
     python3 -m neurogenesis.language_test.run pr14 --final --note "finished: plural endings" --out results/x.json
 
 Models: chance, trigram, transformer, pr12 (the brain as raised), pr14 (after conversation lessons),
-pr14_probe (the same, with a guess at grammar), joined (the brain with every language skill). Brains are raised first (3 minutes each, kept in
+pr14_probe (the same, with a guess at grammar), joined (the brain with every language skill), every_skill
+(that brain with tools, wishes, events and acting as well). Brains are raised first (3 minutes each, kept in
 /tmp/neurogenesis_brains). To test your own model, give `take_test` anything that follows
 `models.Model`:
 
@@ -54,6 +55,19 @@ def _joined(seed: int) -> Any:
     return joined_brain(seed, Path(os.environ.get("NEUROGENESIS_BRAINS", BRAINS)))
 
 
+def _every_skill(seed: int) -> Any:
+    """Raised by `mind.benchmark`, or raised now, which takes about half an hour."""
+    from neurogenesis.mind.benchmark import JOINED, get_mind, raise_minds
+
+    folder = Path(os.environ.get("NEUROGENESIS_BRAINS", BRAINS))
+    raise_minds(seed, folder)
+    return get_mind(seed, JOINED, folder)
+
+
+class EverySkill(Joined):
+    name = "every_skill"
+
+
 def _trigram(seed: int) -> Model:
     from neurogenesis.language_test.baselines import NGram, reading_matter
 
@@ -78,7 +92,8 @@ def _transformer(seed: int) -> Model:
 MODELS: Dict[str, Callable[[int], Model]] = {
     "chance": Chance, "trigram": _trigram, "transformer": _transformer,
     "pr12": lambda seed: Describer(_brain(seed)), "pr14": lambda seed: Talker(_talking(seed)),
-    "joined": lambda seed: Joined(_joined(seed)), "pr14_probe": lambda seed: TalkerProbe(_talking(seed)),
+    "joined": lambda seed: Joined(_joined(seed)), "every_skill": lambda seed: EverySkill(_every_skill(seed)),
+    "pr14_probe": lambda seed: TalkerProbe(_talking(seed)),
 }
 # The text baselines are not tuned on anything here, so they keep their own seeds for both tests
 _OWN_SEEDS: Dict[str, Tuple[int, ...]] = {"trigram": (0,), "transformer": (0, 1)}

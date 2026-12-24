@@ -53,7 +53,7 @@ def without(talk: Conversation, skill: str) -> Conversation:
     return talk
 
 
-def _events(talk: Conversation, seed: int, which: str) -> Dict[str, float]:
+def who_did_what(talk: Conversation, seed: int, which: str) -> Dict[str, float]:
     right: Dict[str, List[bool]] = {}
     for c in events_benchmark.conversations(seed, events_benchmark.WORDINGS[which]):
         if c["kind"] == "ordinary":
@@ -73,7 +73,7 @@ def measure(talk: Conversation, seed: int, final: bool, n: int) -> Dict[str, Dic
         out[f"conversations, {wordings}"] = hold_conversations(talker(talk), seed, wordings, n)
     forms = forms_benchmark
     out["word forms"] = forms.ask(talk, seed, forms.FINAL if final else {k: forms.DEV[k] + forms.SECOND[k] + forms.THIRD[k] for k in forms.DEV}, n)
-    out["events"] = _events(copy.deepcopy(talk), seed, "final" if final else "dev")
+    out["events"] = who_did_what(copy.deepcopy(talk), seed, "final" if final else "dev")
     return out
 
 
