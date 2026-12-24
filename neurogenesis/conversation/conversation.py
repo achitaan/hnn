@@ -68,6 +68,7 @@ class Listener:
     def __init__(self, model: SpikingCorticalTransformer, seed: int = 0, word_kinds: Optional[WordKinds] = None):
         self.model = model
         self.word_kinds = word_kinds
+        self.literally = False      # whether to take every word as itself
         self._stand_ins: Dict[str, str] = {}
         self.rng = np.random.default_rng(seed + 3)
         backend = model.backend == "cpp"
@@ -118,7 +119,7 @@ class Listener:
         used even more like it: then it probably has a meaning too, which is worth asking about. So does
         a word that is used unlike any it knows: "all" is no "mine" and no "called".
         """
-        if self.word_kinds is None or not word.isalnum() or word in self.little or word in self.model.sensory_brain.noun_word_to_slot:
+        if self.word_kinds is None or self.literally or not word.isalnum() or word in self.little or word in self.model.sensory_brain.noun_word_to_slot:
             return word
         if word not in self._stand_ins:
             alike = None
@@ -309,6 +310,19 @@ class Conversation:
         return Reply(" ".join(said), kind, self.last, self._ties)
 
     def _respond(self, words: List[str]) -> Tuple[str, str]:
+        """What it says, and what it took the sentence to want."""
+        puzzle = self.puzzle
+        reply = self._react(words)
+        if reply[0] == LOST and any(self.listener.heard_as(w) != w for w in words):
+            # Hearing an unfamiliar word as one it knows led nowhere, so take it as the unknown word it is
+            self.puzzle, self.listener.literally = puzzle, True
+            try:
+                reply = self._react(words)
+            finally:
+                self.listener.literally = False
+        return reply
+
+    def _react(self, words: List[str]) -> Tuple[str, str]:
         kind, parts, sorts = self.listener.understand(words, self.puzzle is not None)
         things = [w for w, p in zip(words, parts) if p == THING]
         said = [w for w, p in zip(words, parts) if p == SAID]

@@ -18,7 +18,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from typing import Any, List, Optional
+from typing import List, Optional
 
 from neurogenesis.benchmarks.evaluate import run_full_benchmark_suite
 from neurogenesis.brain.connectome import DEVELOPMENTAL_STAGES, NeuroGenesisBrain
@@ -287,32 +287,18 @@ def cmd_gpt_teach(args: argparse.Namespace) -> int:
     return 0
 
 
-def _kinds_heard() -> Any:
-    """How words are used in real speech; listened to once, and then kept next to the downloaded speech."""
-    from neurogenesis.language.childes import FOLDER, heard_speech
-    from neurogenesis.language.word_kinds import WordKinds
-
-    path = FOLDER / "word_kinds.npz"
-    if path.exists():
-        return WordKinds.load(path)
-    print("Listening to 4.3 million words of real speech to children (once, about two minutes, after a download of 47 MB) ...")
-    try:
-        speech = heard_speech()
-    except OSError as error:
-        print(f"Could not get the speech ({error}); going on without it.", file=sys.stderr)
-        return None
-    kinds = WordKinds(seed=0)
-    kinds.listen(speech)
-    kinds.save(path)
-    return kinds
-
-
 def cmd_gpt_talk(args: argparse.Namespace) -> int:
     from neurogenesis.conversation.conversation import Conversation, learn_to_converse
+    from neurogenesis.language.listening import Listening
     from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
 
     ckpt = Path(args.checkpoint_dir) / "gpt_latest.npz"
     saved = Path(args.memory)
+    listening = None
+    if not args.no_listen and (saved.exists() or ckpt.exists()) and not saved.with_suffix(".kinds.npz").exists():
+        listening = Listening()
+        if not listening.done:
+            print("Meanwhile it listens to 4.3 million words of real speech to children (only this once: a download of 29 MB, then about two and a half minutes).")
     if saved.exists():
         talk = Conversation.load(saved)
     elif ckpt.exists():
@@ -321,8 +307,6 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
     else:
         print(f"Spiking GPT checkpoint not found at {ckpt}. Run `python -m neurogenesis gpt-train --everything` first.", file=sys.stderr)
         return 1
-    if not args.no_listen and talk.listener.word_kinds is None:
-        talk.listener.word_kinds = _kinds_heard()
     print('Say something, such as "there is a bell and a pillow .", then "which one is loud ?". Empty line to stop.')
     while True:
         try:
@@ -331,7 +315,18 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
             break
         if not line:
             break
+        if listening is not None:
+            waited = not listening.done
+            talk.listener.word_kinds = listening.heard()
+            if listening.failed is not None:
+                print(f"(It could not listen to real speech: {listening.failed}. It goes on without.)", file=sys.stderr)
+            elif waited and listening.done:
+                print("(It has finished listening to real speech.)")
+            if listening.done:
+                listening = None
         print(talk.say(line).text)
+    if listening is not None and listening.still():
+        print("It goes on listening to real speech, and will be ready next time.")
     if args.save:
         talk.save(saved)
         print(f"What it learned is kept in {saved}")

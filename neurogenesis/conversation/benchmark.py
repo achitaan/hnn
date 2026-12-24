@@ -267,6 +267,7 @@ WORDINGS: Dict[str, Tuple[Wordings, Wordings]] = {
     "second": (held_out.SECOND, held_out.SECOND_REFERENCES),
     "final": (held_out.FINAL, held_out.FINAL_REFERENCES),
     "fresh": (held_out.FRESH, held_out.FRESH_REFERENCES),
+    "everyday": (held_out.EVERYDAY, held_out.EVERYDAY_REFERENCES),
 }
 
 
@@ -396,7 +397,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--final", action="store_true", help="report on the reserved final seeds and wordings")
     ap.add_argument("--conversations", type=int, default=60, help="per brain and column")
     ap.add_argument("--brains", default="/tmp/neurogenesis_brains", help="where raised brains are kept")
-    ap.add_argument("--wordings", choices=("dev", "second", "final", "fresh"), help="use these instead of the usual ones")
+    ap.add_argument("--wordings", choices=("dev", "second", "final", "fresh", "everyday"), help="use these instead of the usual ones")
     ap.add_argument("--usage", action="store_true", help="only compare with and without kinds of words found in real speech")
     ap.add_argument("--workers", type=int)
     ap.add_argument("--out", type=Path)
