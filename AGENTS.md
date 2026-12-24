@@ -56,6 +56,9 @@ Every change **must** preserve these invariants:
 - `neurogenesis/world/home_world.py` — `HomeWorld`: six rooms with a stove, a freezer and two cupboards, everyday objects that move every day, and goals such as "taste something cold and wet". `HomeWorld.large`: twelve rooms and four cupboards, two of which open only with a coin in the hand; `rearranged` moves all furniture.
 - `neurogenesis/world/living_home.py` — `LivingHome`: a home that fulfils `shared.interfaces.Home`. Things with all 24 sensations that change as `world.events.happen` says; stove, freezer, sink, tools and a notebook that are things too; a person who names things and answers set questions, and can be wrong. `begin(kind, seed)` sets one of six kinds of tasks, `with_help` takes help away. `KnowsAll` is the upper limit. `things`, `state_of`, `wanted` and `dials` are the truth: never for the brain.
 - `neurogenesis/benchmarks/acting_benchmark.py` — Goals never practised, against random actions and a hand-written plan. Same seeds as `fair_benchmark`.
+- `neurogenesis/benchmarks/help_benchmark.py` — The help score: tasks done in `LivingHome` with tools, notebook and person, minus the same brain without them; also with broken tools and a person who is sometimes wrong. Same seeds as `fair_benchmark`.
+- `neurogenesis/benchmarks/home_player.py` — `Housekeeper`: lets a `Mind` do tasks in `LivingHome`. Where to go and in which order is written by hand; what it knows comes from the brain. A stand-in until a brain chooses for itself; `--player` tests another.
+- `neurogenesis/benchmarks/carry_over_benchmark.py` — What is taught in one skill, tested in another, with controls. Each direction is labelled "works today", "wiring" (joined by hand) or "learned". Same seeds as `fair_benchmark`.
 - `neurogenesis/benchmarks/wishes_benchmark.py` — Wishes in plain sentences, fetched in the large home, and homes whose furniture is moved. Same seeds as `fair_benchmark`.
 - `neurogenesis/transformer/asking_benchmark.py` — Does the brain ask about objects it was never taught, and learn the answer? Same seeds as `fair_benchmark`.
 - `neurogenesis/benchmarks/exploration_benchmark.py` — Curious choice against random experiences and fixed lesson plans, with equal numbers of experiences. Same seeds as `fair_benchmark`.
@@ -80,7 +83,7 @@ Every change **must** preserve these invariants:
 - `neurogenesis/world/` — Synthetic multi-sensory concept stimuli.
 - `neurogenesis/training/` — Developmental & GPT training pipelines.
 - `neurogenesis/server/` & `web/` — FastAPI server and interactive Brain / Spiking GPT Studio UI.
-- `tests/` — Pytest suite (`test_engine.py`, `test_brain.py`, `test_transformer.py`, `test_api.py`, `test_stress_benchmark.py`, `test_relational_and_multiturn.py`, `test_told_descriptions.py`, `test_combined_brain.py`, `test_conversation.py`, `test_acting.py`, `test_wishes.py`, `test_mind.py`).
+- `tests/` — Pytest suite (`test_engine.py`, `test_brain.py`, `test_transformer.py`, `test_api.py`, `test_stress_benchmark.py`, `test_relational_and_multiturn.py`, `test_told_descriptions.py`, `test_combined_brain.py`, `test_conversation.py`, `test_acting.py`, `test_wishes.py`, `test_mind.py`, `test_living_home.py`, `test_what_helps.py`).
 - `checkpoints/` — Trained `.npz` weights and training history JSONs (committed on `main` only).
 - `results/` — Benchmark JSONs and PNG plots (committed on `main` only).
 - `OPTIMIZATION_LOG.md` & `HANDOFF.md` — Campaign progression ledger and resume notes.
@@ -126,6 +129,8 @@ python3 -m neurogenesis.transformer.asking_benchmark
 python3 -m neurogenesis.world.living_home                    # upper and lower limits for tasks in the living home; 10 s
 python3 -m neurogenesis.benchmarks.acting_benchmark --brains-dir /tmp/brains   # raising brains takes about 3 min each, the rest 1 min
 python3 -m neurogenesis.benchmarks.wishes_benchmark --brains-dir /tmp/brains   # raising brains as above, the rest about 2 min (final seeds 5 min)
+python3 -m neurogenesis.benchmarks.help_benchmark --dir /tmp/brains          # with raised minds (10 min each, shared with mind.benchmark)
+python3 -m neurogenesis.benchmarks.carry_over_benchmark --dir /tmp/brains    # the same; --only picks directions
 python3 -m neurogenesis.benchmarks.sight_benchmark           # about 15 min on 4 cores
 python3 -m neurogenesis.transformer.notebook_benchmark       # about 45 min on 4 cores; --brains DIR keeps the raised brains, --parts picks tests
 python3 -m neurogenesis.conversation.benchmark               # raises brains first (3 min each, kept in /tmp), then about 1 min

@@ -78,7 +78,7 @@ Lesson = Callable[[Mind], None]
 Test = Callable[[Mind], float]
 
 
-def tested_things(seed: int) -> List[str]:
+def things_asked_about(seed: int) -> List[str]:
     """No lesson here is about these."""
     return [c for c in CORE_CONCEPTS if c not in things_played_with(seed)]
 
@@ -189,7 +189,7 @@ class Examiner:
         rng, marks = np.random.default_rng(self.seed + 223_000), []
         for quality, word in words.items():
             for yes in (True, False):
-                things = [c for c in rng.permutation(tested_things(self.seed)) if has(real_state(c), quality) is yes][:per_answer]
+                things = [c for c in rng.permutation(things_asked_about(self.seed)) if has(real_state(c), quality) is yes][:per_answer]
                 right = []
                 for c in things:
                     mind.start_over()
@@ -206,7 +206,7 @@ class Examiner:
             sense, i, direction = FELT_AS[quality]
             for _ in range(n):
                 while True:
-                    things, sensed = a_scene(world, rng, "clear", [None, None], tested_things(self.seed))
+                    things, sensed = a_scene(world, rng, "clear", [None, None], things_asked_about(self.seed))
                     real = [direction * t.really(sense, i) for t in things]
                     if abs(real[0] - real[1]) >= 0.1:
                         break
@@ -219,7 +219,7 @@ class Examiner:
         """"How do i make it hot ?": the answer is carried out on the real thing, whatever words name the act."""
         home, right = mind.actor.world if mind.actor is not None else HomeWorld.large(self.seed), []
         for quality in among:
-            for c in tested_things(self.seed):
+            for c in things_asked_about(self.seed):
                 state = real_state(c)
                 if has(state, quality) is not False or not any(has(happen(state, e), quality) for e in EVENTS):
                     continue
@@ -246,7 +246,7 @@ class Examiner:
 
     def goals(self, mind: Mind, n: int = 32) -> float:
         """Goals that ask for something hot or cold, given directly, with things that no lesson was about."""
-        kinds = tested_things(self.seed)
+        kinds = things_asked_about(self.seed)
         goals = [g for g in all_goals() if g.temperature and any(has_qualities(k, g) and not is_harmful(k) for k in kinds if k in LOOSE_THINGS)]
         order, reached = np.random.default_rng(self.seed + 225_000).permutation(len(goals)), []
         actor = copy.deepcopy(mind.actor, {id(mind.model): mind.model})
