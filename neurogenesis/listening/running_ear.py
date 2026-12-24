@@ -154,15 +154,20 @@ class RunningEar:
             if r < rounds - 1:
                 sounds = [self._weigh(u, best_only=True)[0] // 3 for u in heard]
 
-    def _weigh(self, heard: np.ndarray, best_only: bool = False) -> Tuple[np.ndarray, Optional[np.ndarray]]:
-        """The best path through the thirds of sounds, and how likely each sound is at every moment."""
-        n = len(self.follows)
+    def fits(self, heard: np.ndarray) -> np.ndarray:
+        """How well each third of each sound fits every moment (logarithm, up to a constant for each moment)."""
         seen = heard @ self.view
-        fit = np.full((len(seen), n), -1e3)
+        fit = np.full((len(seen), len(self.follows)), -1e3)
         for centres, share, c in zip(self.remembered, self.share, self.belongs):
             d = share + seen @ centres.T - 0.5 * (centres ** 2).sum(axis=1)
             top = d.max(axis=1)
-            fit[:, c] = self.TRUST * (top + np.log(np.exp(d - top[:, None]).sum(axis=1)))
+            fit[:, c] = top + np.log(np.exp(d - top[:, None]).sum(axis=1))
+        return fit
+
+    def _weigh(self, heard: np.ndarray, best_only: bool = False) -> Tuple[np.ndarray, Optional[np.ndarray]]:
+        """The best path through the thirds of sounds, and how likely each sound is at every moment."""
+        n = len(self.follows)
+        fit = self.TRUST * self.fits(heard)
         came = np.zeros((len(fit), n), dtype=np.int16)
         v, every, turned = fit[0], np.arange(n), self.follows.T.copy()
         for t in range(1, len(fit)):

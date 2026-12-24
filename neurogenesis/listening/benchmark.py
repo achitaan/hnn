@@ -21,8 +21,9 @@ from typing import Callable, Dict, List, Sequence, Set, Tuple
 
 import numpy as np
 
-from neurogenesis.listening.speech import FINAL_FROM, TUNING_FROM, Heard, misheard, read_aloud, readers, said_to_babies
+from neurogenesis.listening.speech import FINAL_FROM, TUNING_FROM, Heard, misheard, named_like_readers, read_aloud, readers, said_to_babies
 from neurogenesis.listening.word_finder import WordFinder, settle
+from neurogenesis.listening.word_memory import VOWELS, WordMemory
 from neurogenesis.transformer.fair_benchmark import DEV_SEEDS, FINAL_SEEDS
 
 HEAD_START = {"syllables to babies": 4.0, "sounds to babies": 2.3, "sounds read aloud": 3.6}   # set on tuning speech
@@ -31,6 +32,7 @@ WITHOUT = {   # the brain with one part taken away, each with the head starts th
     "without expectation": (dict(expectation=False), {"syllables to babies": 2.2, "sounds to babies": 2.3, "sounds read aloud": 3.5}),
     "without own breaks": (dict(own_breaks=False), {"syllables to babies": 12.0, "sounds to babies": 6.5, "sounds read aloud": 8.0}),
 }
+COMPETE = {"then its words compete": VOWELS, "then its words compete, any sound may be a word": None}   # single sounds only
 Breaks = List[List[bool]]
 
 
@@ -180,6 +182,15 @@ def _one(job) -> Tuple[str, str, int, Dict[str, float]]:
         return setting, what, seed, {name: score(test, f) for name, f in found.items()}
     if share:
         learn, test = misheard(learn, share, seed), misheard(test, share, seed + 1)
+    if what in COMPETE:
+        if setting == "sounds to babies":
+            learn, test = named_like_readers(learn), named_like_readers(test)
+        heard = [h.sounds for h in learn]
+        brain = WordFinder(seed=seed, head_start=head_start)
+        brain.listen(heard)
+        memory = WordMemory(COMPETE[what])
+        memory.listen(heard, brain.breaks(heard))
+        return setting, what, seed, {what: score(test, memory.breaks([h.sounds for h in test]))}
     if head_start is None:
         brain = settle([h.sounds for h in learn], seed=seed)
     else:
@@ -192,7 +203,7 @@ def _one(job) -> Tuple[str, str, int, Dict[str, float]]:
     return setting, what, seed, {what: result}
 
 
-def run(seeds: Sequence[int], final: bool, settings: Sequence[str], processes: int = 4) -> Dict[str, Dict]:
+def run(seeds: Sequence[int], final: bool, settings: Sequence[str], processes: int = 4, only: Sequence[str] = ()) -> Dict[str, Dict]:
     jobs = []
     for setting in settings:
         h = HEAD_START[setting]
@@ -201,8 +212,12 @@ def run(seeds: Sequence[int], final: bool, settings: Sequence[str], processes: i
             jobs.append((setting, "brain", seed, final, h, {}, 0.0))
             jobs += [(setting, "brain " + k, seed, final, starts[setting], parts, 0.0) for k, (parts, starts) in WITHOUT.items()]
             jobs.append((setting, "brain, settled by itself", seed, final, None, {}, 0.0))
+            if not setting.startswith("syllables"):
+                jobs += [(setting, what, seed, final, h, {}, 0.0) for what in COMPETE]
             if setting == "sounds read aloud":
                 jobs += [(setting, f"brain, {s:.0%} of sounds misheard", seed, final, h, {}, s) for s in MISHEARD]
+    if only:
+        jobs = [j for j in jobs if j[1] in only]
     out: Dict[str, Dict] = {s: {} for s in settings}
     with Pool(processes) as pool:
         for setting, _, seed, results in pool.imap_unordered(_one, jobs):
@@ -228,13 +243,15 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--final", action="store_true")
     ap.add_argument("--settings", nargs="*", default=list(HEAD_START))
+    ap.add_argument("--only", nargs="*", default=[], help="some ways only, by name")
     ap.add_argument("--processes", type=int, default=4)
     ap.add_argument("--out")
     args = ap.parse_args()
-    result = run(FINAL_SEEDS if args.final else DEV_SEEDS, args.final, args.settings, args.processes)
+    result = run(FINAL_SEEDS if args.final else DEV_SEEDS, args.final, args.settings, args.processes, args.only)
     show(result)
-    result["two minutes without pauses"] = infants(FINAL_SEEDS if args.final else DEV_SEEDS)
-    print("\nwords right after two minutes of four made-up words without pauses:", result["two minutes without pauses"])
+    if not args.only:
+        result["two minutes without pauses"] = infants(FINAL_SEEDS if args.final else DEV_SEEDS)
+        print("\nwords right after two minutes of four made-up words without pauses:", result["two minutes without pauses"])
     if args.out:
         with open(args.out, "w") as f:
             json.dump(result, f, indent=1)

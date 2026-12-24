@@ -7,6 +7,10 @@ Real speech without spaces, for finding words in it. Nothing of it is stored in 
   always pronounced the same way.
 - LibriSpeech test-clean (40 people reading books aloud), as the sounds that a forced aligner heard in the
   recordings. An utterance ends wherever the reader was silent for a tenth of a second.
+- Stories (Project Gutenberg), as sounds from a pronouncing dictionary (`pip install cmudict`), with a pause at
+  every punctuation mark. Books that share more than a sentence or two with what the readers read are left out.
+- The free sample of TIMIT (16 people from all over the United States, 10 sentences each), with the ends of words
+  marked by hand. Nothing learns from it.
 """
 
 from __future__ import annotations
@@ -15,6 +19,8 @@ import os
 import random
 import re
 import subprocess
+import urllib.request
+import zipfile
 from pathlib import Path
 from typing import Dict, List, NamedTuple, Tuple
 
@@ -25,6 +31,10 @@ SOURCES = {   # repository, commit, folder
     "recordings": ("https://github.com/MontrealCorpusTools/aligned-librispeech", "5143690d1a6ebcd37b7f4d1b0f9fa8c83944aba5", "librispeech_test_clean"),
 }
 SILENT = ("sil", "sp", "")
+# Alice in Wonderland, Andersen, Great Expectations, David Copperfield and 20,000 Leagues overlap with the readers' books
+STORIES = (12, 16, 45, 55, 74, 76, 120, 113, 146, 236, 271, 289, 500, 514, 98, 1342, 1260, 1661, 345, 35, 36, 43,
+           1874, 778, 2591, 158, 161, 730, 2852, 1155, 244, 103, 768, 174, 60)
+STRANGERS = "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/timit.zip"
 TUNING_FROM, FINAL_FROM = 20000, 24000   # utterances to babies: learn from those before, test on those after
 
 
@@ -127,6 +137,46 @@ _NAMES = dict(zip("iIEe@acoUuRx^YWOptkbdgCJsSzZfTvDhnmGlrwyj", (
 def named_like_readers(heard: List[Heard]) -> List[Heard]:
     """Speech to babies in the readers' names for sounds."""
     return [Heard(tuple(_NAMES[x] for x in h.sounds), h.ends) for h in heard]
+
+
+def stories(seed: int, n: int) -> List[List[str]]:
+    """n phrases from stories, as sounds. Runs of 200 phrases stay together; their order depends on the seed."""
+    import cmudict
+    said = {w: [re.sub(r"\d", "", x) for x in ways[0]] for w, ways in cmudict.dict().items()}
+    folder = ROOT / "stories"
+    folder.mkdir(parents=True, exist_ok=True)
+    runs = []
+    for book in STORIES:
+        path = folder / f"{book}.txt"
+        if not path.exists():
+            with urllib.request.urlopen(f"https://www.gutenberg.org/cache/epub/{book}/pg{book}.txt", timeout=120) as page:
+                path.write_bytes(page.read())
+        text = path.read_text(encoding="utf8", errors="ignore").replace("\u2019", "'").replace("\r", "")
+        text = re.search(r"\*\*\* ?START OF.*?\*\*\*(.*)\*\*\* ?END OF", text, re.S).group(1).lower()
+        phrases = []
+        for phrase in re.split(r'[.,;:!?()"\u201c\u201d\[\]_\u2014*]|--|\n\s*\n', text):
+            words = [w for w in (x.strip("'") for x in re.findall(r"[a-z']+", phrase)) if w]
+            if 0 < len(words) <= 25 and all(w in said for w in words):
+                phrases.append([x for w in words for x in said[w]])
+        runs += [phrases[i:i + 200] for i in range(0, len(phrases), 200)]
+    random.Random(seed).shuffle(runs)
+    return [p for run in runs for p in run][:n]
+
+
+def strangers() -> Dict[str, List[Recording]]:
+    """The TIMIT sample. Sounds are not given, since nothing may learn from it."""
+    folder = ROOT / "strangers"
+    if not (folder / "timit").exists():
+        folder.mkdir(parents=True, exist_ok=True)
+        urllib.request.urlretrieve(STRANGERS, folder / "timit.zip")
+        with zipfile.ZipFile(folder / "timit.zip") as z:
+            z.extractall(folder)
+    out: Dict[str, List[Recording]] = {}
+    for path in sorted((folder / "timit").glob("dr*/*.wrd")):
+        times = [[int(x) / 16000 for x in line.split()[:2]] for line in path.read_text().splitlines() if line.strip()]
+        ends = [t for (_, b), (a, _) in zip(times, times[1:]) for t in ([b, a] if a - b >= 0.03 else [b])]
+        out.setdefault(path.parent.name, []).append(Recording(path.with_suffix(".wav"), ends, []))
+    return out
 
 
 def misheard(heard: List[Heard], share: float, seed: int) -> List[Heard]:
