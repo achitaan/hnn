@@ -7,7 +7,8 @@ working memory, finds what is talked about with the brain's own attention, answe
 the brain has learned to say, remembers what was said before, and asks about words it lacks.
 
 What to do for each kind of sentence is a fixed list (`Conversation._respond`). So is how it gets to
-yes or no: from the words that come to mind about the thing, else from how strong the quality is.
+yes or no: from the words that come to mind about the thing, else from how strong the quality is. To
+count, it judges the things in view one after the other; the tally itself is kept by plain code.
 """
 
 from __future__ import annotations
@@ -20,8 +21,8 @@ from typing import Any, Dict, FrozenSet, List, Optional, Sequence, Set, Tuple
 import numpy as np
 
 from neurogenesis.conversation.lessons import (
-    ACT, ADD, CONFIRM, DEFINE, DEFINED, DESCRIBE, IDENTIFY, KINDS, LITTLE, MEANS, PARTS, PHRASE, PICKS, REMOVE, SAID,
-    SAME, TELL, THING, Lesson, build_lessons,
+    ACT, ADD, ALL, CONFIRM, COUNT, DEFINE, DEFINED, DESCRIBE, IDENTIFY, KINDS, LITTLE, MEANS, PARTS, PHRASE, PICKS, PUT,
+    REMOVE, SAID, SAME, SIDE, TELL, THING, TURNS, WHERE, Lesson, build_lessons,
 )
 from neurogenesis.conversation.sorting import Sorter
 from neurogenesis.transformer.episodes import ACTION_MODES, ParsedPrompt, build_reasoning_datasets, tokenize_text
@@ -39,12 +40,24 @@ REPLIES: Dict[str, str] = {
     "see": "i see the {n} .",
     "noted": "okay , the {n} is {q} .",
     "gone": "okay , the {n} is gone .",
+    "yes_not": "yes , the {n} is not {q} .",
+    "noted_not": "okay , the {n} is not {q} .",
+    "count_0": "none of them are {q} .",
+    "count_1": "one of them is {q} .",
+    "count_2": "two of them are {q} .",
+    "count_3": "three of them are {q} .",
+    "count_4": "four of them are {q} .",
+    "all": "yes , all of them are {q} .",
+    "not_all": "no , not all of them are {q} .",
+    "on_left": "the {n} is on the left .",
+    "on_right": "the {n} is on the right .",
 }
 PLAN: Dict[str, int] = {name: N_PLANS + i for i, name in enumerate(REPLIES)}
+_ACROSS = {"rel_left": "rel_right", "rel_right": "rel_left"}
 LOST = "i do not understand ."
 _SENSED_BY = {"visual": "look_see", "tactile": "touch_feel", "taste": "taste_bite", "acoustic": "listen_hear"}
 _STOPS = frozenset(".?!;")
-_CLASS = {THING: "<thing>", "quality": "<quality>", "act": "<act>", "place": "<place>", "relation": "<relation>"}
+_CLASS = {THING: "<thing>", "quality": "<quality>", "act": "<act>", "place": "<place>", "relation": "<relation>", "side": "<side>", "not": "not"}
 NEW = "<new>"
 
 
@@ -83,7 +96,7 @@ class Listener:
         self.little.discard(word)
 
     def sort_of(self, word: str) -> Optional[str]:
-        """Thing, quality, act, place or relation; None for little words, `NEW` for unheard ones."""
+        """Thing, quality, act, place, side, relation or "not"; None for little words, `NEW` for unheard ones."""
         if word in self.model.sensory_brain.noun_word_to_slot:
             return THING
         if word in self.little:
@@ -95,31 +108,37 @@ class Listener:
             return "act"
         if meaning in POS_KEYS:
             return "place"
+        if meaning in _ACROSS:
+            return "side"
         if meaning in REL_KEYS:
             return "relation"
+        if meaning == NOT:
+            return "not"
         return None if meaning is not None or word in self.model.heard_words or not word.isalnum() else NEW
 
     _MAY_BE: Dict[Optional[str], FrozenSet[str]] = {
         THING: frozenset({THING}), "quality": frozenset({PICKS, SAID, MEANS, DEFINED}), "act": frozenset({ACT, MEANS, DEFINED, LITTLE}),
         "place": frozenset({PICKS, LITTLE, PHRASE}), "relation": frozenset({PICKS, LITTLE, PHRASE}),
+        "side": frozenset({SIDE, LITTLE}), "not": frozenset({PICKS, TURNS, LITTLE}),
         None: frozenset({LITTLE, PHRASE, PICKS}), NEW: frozenset({THING, PICKS, SAID, ACT, DEFINED, PHRASE, LITTLE}),
     }
 
     # The part that this kind of sentence needs exactly once, and what others that seemed to have it are instead
-    _NEEDS = {DESCRIBE: (ACT, LITTLE), CONFIRM: (SAID, PICKS), DEFINE: (DEFINED, LITTLE), TELL: (THING, THING)}
+    _NEEDS = {DESCRIBE: (ACT, LITTLE), CONFIRM: (SAID, PICKS), DEFINE: (DEFINED, LITTLE), TELL: (THING, THING), COUNT: (SAID, LITTLE), ALL: (SAID, LITTLE)}
 
     @staticmethod
-    def _may_want(sorts: Sequence[Optional[str]], puzzled: bool) -> FrozenSet[str]:
+    def _may_want(sorts: Sequence[Optional[str]], puzzled: bool, asks: bool = False) -> FrozenSet[str]:
         """
         The kinds of sentences these words could make. Without a thing in it nothing is said to have
-        left, and nothing is explained unless there is a word to explain, or it was just asked about.
+        left, nothing is explained unless there is a word to explain, or it was just asked about, and a
+        question does not say where things are.
         """
         new = NEW in sorts
         thing, quality = new or THING in sorts, new or "quality" in sorts
         meanings = sum(s in ("quality", "act") for s in sorts)
         possible = {
-            ADD: thing, REMOVE: thing, TELL: thing and quality, CONFIRM: quality,
-            DEFINE: meanings > 1 or meanings == 1 and (new or puzzled),
+            ADD: thing, REMOVE: thing, TELL: thing and quality, CONFIRM: quality, COUNT: quality, ALL: quality,
+            PUT: thing and "side" in sorts and not asks, DEFINE: meanings > 1 or meanings == 1 and (new or puzzled),
         }
         return frozenset(k for k in KINDS if possible.get(k, True))
 
@@ -155,6 +174,8 @@ class Listener:
             ("before", b1), ("after", a1), ("around", b1, a1), ("before2", b2, b1), ("after2", a1, a2),
             ("kind", kind), ("kind_before", kind, b1), ("kind_after", kind, a1), ("nth", kind, str(sum(w.startswith("<") for w in shape[:i]))),
         ]
+        if me == "not":    # "it is not hot , right ?" and "it is not hot , is it ?" ask opposite things
+            cues += [("not_ends", *shape[-3:]), ("not_ends_kind", kind, *shape[-3:])]
         return cues + [("me", me), ("me_kind", me, kind), ("me_before", me, b1), ("me_after", me, a1)]
 
     def learn(self, lessons: Sequence[Lesson]) -> None:
@@ -183,7 +204,7 @@ class Listener:
                     [self._MAY_BE[sorts[i]] for i in open_],
                 )
             short = self._in_short(shape, self._parts(shape, sorts, "?"))
-            self.wants.practise([self._sentence_cues(shape, short)], [lesson.kind], lr, [self._may_want(sorts, True) | {lesson.kind}])
+            self.wants.practise([self._sentence_cues(shape, short)], [lesson.kind], lr, [self._may_want(sorts, True, lesson.words[-1] == "?") | {lesson.kind}])
 
     def _interrupted(self, lesson: Lesson) -> Lesson:
         """People also say things that do not matter."""
@@ -210,7 +231,7 @@ class Listener:
         sorts = [self.sort_of(w) for w in words]
         shape = self._shape(words, sorts)
         short = self._in_short(shape, self._parts(shape, sorts, "?"))
-        kind = self.wants.sort([self._sentence_cues(shape, short)], [self._may_want(sorts, puzzled)])[0][0] or DESCRIBE
+        kind = self.wants.sort([self._sentence_cues(shape, short)], [self._may_want(sorts, puzzled, words[-1] == "?")])[0][0] or DESCRIBE
         parts = [LITTLE if p == PHRASE else p for p in self._parts(shape, sorts, kind)]
 
         # Some sentences make no sense without a certain part. Where none or several were found, the
@@ -225,6 +246,13 @@ class Listener:
                 early = self.plays.sort([self._word_cues(shape, i, kind) for i in could], [frozenset({part})] * len(could))
                 best = could[int(np.argmax([e for _, e in early]))]
                 parts = [part if i == best else instead if i in found else p for i, p in enumerate(parts)]
+        if kind == PUT:
+            parts = [SIDE if s == "side" else p for p, s in zip(parts, sorts)]
+        if kind == IDENTIFY and not {PICKS, THING, SIDE} & {*parts}:     # something has to say which one
+            could = [i for i, s in enumerate(sorts) if s in ("quality", "place", "relation")]
+            if could:
+                early = self.plays.sort([self._word_cues(shape, i, kind) for i in could], [frozenset({PICKS})] * len(could))
+                parts[could[int(np.argmax([e for _, e in early]))]] = PICKS
         return kind, parts, sorts
 
 
@@ -241,6 +269,7 @@ class _Question:
     kind: str                       # DESCRIBE, CONFIRM or IDENTIFY
     act: Optional[str] = None
     quality: Optional[str] = None
+    turned: bool = False            # asked whether it is not so
 
 
 class Conversation:
@@ -253,6 +282,8 @@ class Conversation:
     def start_over(self) -> None:
         self.scene: List[str] = []                       # things in view, in the order they came up
         self.changed: Dict[str, List[str]] = {}          # what was said to be different about each
+        self.lacks: Dict[str, Set[str]] = {}             # what was said not to be so of each
+        self.where: Dict[str, str] = {}                  # which thing was said to be on each side
         self.last: Optional[str] = None                  # what "it" is
         self.question: Optional[_Question] = None        # what was asked last ("and the other one ?")
         self.puzzle: Optional[Tuple[str, List[str]]] = None   # a word it asked about, and the sentence it was in
@@ -293,7 +324,17 @@ class Conversation:
         if kind == TELL and things and said:
             if all(self.listener.meaning(w) is None for w in said):
                 return self._ask(said[0], words), kind
-            return self._note(things[0], [self.listener.meaning(w) for w in said]), kind
+            has, lacks, turned = [], [], False
+            for w, p in zip(words, parts):
+                if p == TURNS:
+                    turned = True
+                elif p == SAID:
+                    (lacks if turned else has).append(self.listener.meaning(w))
+                    turned = False
+            return self._note(things[0], has, lacks), kind
+        sides = [self.listener.meaning(w) for w, p in zip(words, parts) if p == SIDE]
+        if kind == PUT and things and sides:
+            return self._put(words, things, sides), kind
         if kind == ADD and things:
             known = [t for t in things if t in self._nouns]
             if known:
@@ -303,7 +344,7 @@ class Conversation:
             return self._remove(min(things, key=lambda t: (t not in self.scene, t not in self._nouns))), kind
         act = next((m for m in self._meanings(words, parts, ACT) if m in ACTION_MODES), None)
         quality = next((m for m in self._meanings(words, parts, SAID) if m in _ATTR_TO_IDX), None)
-        lacking = {CONFIRM: quality is None, DESCRIBE: act is None}.get(kind, False)
+        lacking = {CONFIRM: quality is None, COUNT: quality is None, ALL: quality is None, DESCRIBE: act is None}.get(kind, False)
         if kind in (SAME, IDENTIFY) and things:   # "is the apple blicky ?" can pass for either
             lacking = any(parts[words.index(w)] != THING for w in unknown)
             if kind == IDENTIFY and not lacking and PICKS not in parts:
@@ -311,23 +352,34 @@ class Conversation:
                 unknown = [w for w, s in zip(words, sorts) if s == NEW][-1:]
                 lacking = bool(unknown)
         if unknown and (lacking or not self._points(words, parts)):
-            wanted = {CONFIRM: SAID, DESCRIBE: ACT}.get(kind, PICKS) if lacking else PICKS
+            wanted = {CONFIRM: SAID, COUNT: SAID, ALL: SAID, DESCRIBE: ACT}.get(kind, PICKS) if lacking else PICKS
             return self._ask(next((w for w in unknown if parts[words.index(w)] == wanted), unknown[0]), words), kind
-        if kind == IDENTIFY and things and PICKS not in parts and self.question is not None:
+        if kind in (COUNT, ALL) and quality is not None:
+            return self._count(quality, kind), kind
+        if kind == IDENTIFY and sides:
+            thing = self._on_side(sides[0], things)
+            if thing is not None:
+                self.last, self.question = thing, _Question(IDENTIFY)
+                return self._speak("name", thing), kind
+        if kind == IDENTIFY and things and not sides and PICKS not in parts and self.question is not None:
             kind = SAME     # nobody asks which one the apple is: it is about the last question again
         if kind == SAME and self.question is not None:
             question = self.question
         elif kind == CONFIRM and quality is not None:
-            question = _Question(CONFIRM, quality=quality)
-        elif kind == IDENTIFY:
+            question = _Question(CONFIRM, quality=quality, turned=TURNS in parts)
+        elif kind in (IDENTIFY, WHERE):
             question = _Question(IDENTIFY)
         elif act is not None:
             question = _Question(DESCRIBE, act=act)
-        elif kind in (ADD, REMOVE, TELL, DEFINE):
+        elif kind in (ADD, REMOVE, TELL, DEFINE, COUNT, ALL, PUT):
             return LOST, kind
         else:
             question = _Question(DESCRIBE, act="look_see")
-        return self._answer(question, words, parts), kind
+        answer = self._answer(question, words, parts)
+        side = next((s for s, t in self.where.items() if t == self.last), None)
+        if kind == WHERE and side is not None:
+            answer = self._speak("on_left" if side == "rel_left" else "on_right", self.where[side])
+        return answer, kind
 
     def _points(self, words: Sequence[str], parts: Sequence[str]) -> bool:
         """Whether something in the sentence picks out what it is about."""
@@ -349,10 +401,48 @@ class Conversation:
             return LOST
         self.scene = [t for t in self.scene if t != thing]
         self.changed.pop(thing, None)
+        self.lacks.pop(thing, None)
+        self.where = {side: t for side, t in self.where.items() if t != thing}
         self.last = None
         return self._speak("gone", thing)
 
-    def _note(self, thing: str, qualities: Sequence[Optional[str]]) -> str:
+    def _put(self, words: Sequence[str], things: Sequence[str], sides: Sequence[str]) -> str:
+        """Remember what is on which side. "The bell is left of the coin" also says where the coin is."""
+        things = [t for t in dict.fromkeys(things) if t in self._nouns]
+        if not things:
+            return LOST
+        if len(things) > 1 and len(sides) == 1:
+            sides = [sides[0], _ACROSS[sides[0]]]
+            if words[max(0, words.index(things[0]) - 2)] == "of":     # "to the left of the coin is the bell"
+                sides.reverse()
+        for thing, side in zip(things, sides):
+            self.where = {s: t for s, t in self.where.items() if t != thing}
+            self.where[side] = thing
+        said = []
+        for thing, side in zip(things, sides):
+            if thing not in self.scene:
+                self._add(thing)
+            said.append(self._speak("on_left" if side == "rel_left" else "on_right", thing))
+        self.last = things[0]
+        return " ".join(said)
+
+    def _on_side(self, side: str, named: Sequence[str]) -> Optional[str]:
+        """What was said to be there; of a thing that is named, what is on that side of it."""
+        thing = self.where.get(side)
+        return None if thing in named else thing
+
+    def _note(self, thing: str, qualities: Sequence[Optional[str]], lacks: Sequence[Optional[str]] = ()) -> str:
+        lacks = [q for q in lacks if q in _ATTR_TO_IDX]
+        if lacks:
+            if thing not in self._nouns:
+                return LOST
+            opposites = [ATTRIBUTE_WORDS[_OPP_MAP[_ATTR_TO_IDX[q]]] for q in lacks if _ATTR_TO_IDX[q] in _OPP_MAP]
+            if opposites or any(qualities):
+                self._note(thing, [*opposites, *(q for q in qualities if q not in opposites)])
+            self.changed[thing] = [q for q in self.changed.get(thing, []) if q not in lacks]
+            self.lacks.setdefault(thing, set()).update(lacks)
+            self.last = thing
+            return self._speak("noted_not", thing, lacks[0])
         qualities = [q for q in qualities if q in _ATTR_TO_IDX]
         if not qualities:
             return LOST
@@ -361,6 +451,7 @@ class Conversation:
         opposites = {ATTRIBUTE_WORDS[_OPP_MAP[i]] for q in qualities if (i := _ATTR_TO_IDX[q]) in _OPP_MAP}
         kept = [q for q in self.changed.get(thing, []) if q not in opposites and q not in qualities]
         self.changed[thing] = [*kept, *qualities]
+        self.lacks[thing] = self.lacks.get(thing, set()) - {*qualities}
         self.last = thing
         return self._speak("noted", thing, qualities[0])
 
@@ -459,21 +550,51 @@ class Conversation:
             return " ".join(res.generated_tokens)
         if question.kind == IDENTIFY:
             return self._speak("name", thing)
-        # What comes to mind when sensing it that way decides; failing that, how strong the quality is
-        q = _ATTR_TO_IDX[question.quality]
-        opposite = ATTRIBUTE_WORDS[_OPP_MAP[q]] if q in _OPP_MAP else None
+        quality = question.quality
+        if self._has(thing, quality, res, res.wm_slots[res.attended_slot]):
+            return self._speak("no_but" if question.turned else "yes", thing, quality)
+        if question.turned:
+            return self._speak("yes_not", thing, quality)
+        opposite = self._opposite(quality)
+        return self._speak("no_but", thing, opposite) if opposite is not None else self._speak("no", thing, quality)
+
+    @staticmethod
+    def _opposite(quality: str) -> Optional[str]:
+        q = _ATTR_TO_IDX[quality]
+        return ATTRIBUTE_WORDS[_OPP_MAP[q]] if q in _OPP_MAP else None
+
+    def _has(self, thing: str, quality: str, res: Any, slot: Any) -> bool:
+        """What comes to mind when sensing it that way decides; failing that, how strong the quality is."""
+        if quality in self.lacks.get(thing, ()):
+            return False
+        opposite = self._opposite(quality)
         changed = {*self.changed.get(thing, ())}
-        thought = changed if changed & {question.quality, opposite} else {*res.thought_attributes}
-        felt = res.wm_slots[res.attended_slot].sensory_profile
-        if question.quality in thought:
-            yes = True
-        elif opposite is not None:
-            yes = opposite not in thought and bool(felt[q] > felt[_ATTR_TO_IDX[opposite]])
-        else:
-            yes = bool(felt[q] > 0.5)
-        if yes:
-            return self._speak("yes", thing, question.quality)
-        return self._speak("no_but", thing, opposite) if opposite is not None else self._speak("no", thing, question.quality)
+        thought = changed if changed & {quality, opposite} else {*res.thought_attributes}
+        felt = slot.sensory_profile
+        if quality in thought:
+            return True
+        if opposite is not None:
+            return opposite not in thought and bool(felt[_ATTR_TO_IDX[quality]] > felt[_ATTR_TO_IDX[opposite]])
+        return bool(felt[_ATTR_TO_IDX[quality]] > 0.5)
+
+    def _count(self, quality: str, kind: str) -> str:
+        """Turn to each thing in view, judge it, and keep the tally."""
+        if not self.scene:
+            return LOST
+        having = []
+        for thing in self.scene:
+            parsed = ParsedPrompt(
+                raw_text=thing, tokens=[thing], scene_entities=[thing], entity_explicit_attrs={}, query_cues=[],
+                position_cue="pos_0", action_mode=_SENSED_BY[_HEAD_OF[quality]], action_word="", negated_cues=[],
+                relation_cue=None, query_tokens=[thing],
+            )
+            res = self.model._think_and_generate_with_slots(thing, parsed, self._in_mind([thing]), max_gen_tokens=0)
+            self._ties += res.simultaneous_count
+            if self._has(thing, quality, res, res.wm_slots[0]):
+                having.append(thing)
+        if kind == ALL:
+            return self._speak("all" if len(having) == len(self.scene) else "not_all", self.scene[0], quality)
+        return self._speak(f"count_{len(having)}", self.scene[0], quality)
 
     def _speak(self, reply: str, thing: str, quality: Optional[str] = None) -> str:
         q = _ATTR_TO_IDX[quality] if quality else 0
@@ -518,7 +639,7 @@ def revisit_relations(model: SpikingCorticalTransformer, seed: int, n: int = 160
         x for x in build_word_lessons(train, 12 * n, seed + 7, ("relation",)) if len(x.scene) >= 3
     ]
     again = []
-    for word in ("next", "beside"):
+    for word in ("next", "beside", "left", "right"):
         about = [x for x in lessons if word in tokenize_text(x.question)][:n]
         right = 0
         for x in about[:20]:
@@ -533,7 +654,7 @@ def revisit_relations(model: SpikingCorticalTransformer, seed: int, n: int = 160
     return again
 
 
-def learn_to_converse(model: SpikingCorticalTransformer, seed: int = 0, n_lessons: int = 6000) -> Conversation:
+def learn_to_converse(model: SpikingCorticalTransformer, seed: int = 0, n_lessons: int = 12000) -> Conversation:
     """Teach a brain that already knows words and objects to hold a conversation."""
     revisit_relations(model, seed)
     listener = Listener(model, seed)

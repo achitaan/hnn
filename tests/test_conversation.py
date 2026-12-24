@@ -148,3 +148,46 @@ def test_words_rule_out_some_readings():
     may = Listener._may_want
     assert not {"tell", "remove", "add", "define"} & may([None, None, "quality"], False)
     assert "define" in may([None, None, "quality"], True) and "define" in may(["<new>", None, "quality"], False)
+
+
+@pytest.mark.parametrize("said, answer", [
+    ("which one is not hot ?", "it is the apple ."),
+    ("is it true that the coffee is not hot ?", "no , the coffee is hot ."),
+    ("is it true that the apple is not hot ?", "yes , the apple is not hot ."),
+    ("the apple is not hot , is it ?", "no , the apple is cold ."),
+])
+def test_not(talk, said, answer):
+    talk.say("i see a apple and a coffee .")
+    assert talk.say(said).text == answer
+
+
+def test_it_counts_what_is_there(talk):
+    talk.say("i see a apple , a coffee and a snow .")
+    assert talk.say("how many things are hot ?").text == "one of them is hot ."
+    assert talk.say("how many things are cold ?").text == "two of them are cold ."
+    assert talk.say("are all these things cold ?").text == "no , not all of them are cold ."
+    talk.say("the coffee is gone .")
+    assert talk.say("are all these things cold ?").text == "yes , all of them are cold ."
+    assert talk.say("how many things are hot ?").text == "none of them are hot ."
+
+
+def test_it_remembers_where_things_were_put(talk):
+    talk.say("i see a bell and a coin .")
+    talk.say("the coin is on the left and the bell is on the right .")
+    assert talk.say("which one is on the left side ?").text == "it is the coin ."
+    assert talk.say("where is the bell ?").text == "the bell is on the right ."
+    talk.say("the bell is to the left of the coin .")     # moved
+    assert talk.say("which one is on the left side ?").text == "it is the bell ."
+    assert talk.say("where is the coin ?").text == "the coin is on the right ."
+    talk.say("the bell is gone .")
+    assert talk.where == {"rel_right": "coin"}
+
+
+def test_being_told_that_something_is_not_so(talk):
+    talk.say("i see a apple and a coffee .")
+    assert talk.say("the coffee is not hot now .").text == "okay , the coffee is not hot ."
+    assert talk.say("is the coffee hot ?").text == "no , the coffee is cold ."
+    talk.say("now the coffee is hot .")
+    assert talk.say("is the coffee hot ?").text == "yes , the coffee is hot ."
+    assert talk.say("the apple is not red .").text == "okay , the apple is not red ."
+    assert talk.say("is the apple red ?").text == "no , the apple is not red ."
