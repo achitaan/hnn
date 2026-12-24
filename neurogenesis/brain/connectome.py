@@ -266,6 +266,7 @@ class NeuroGenesisBrain:
     # Choosing where to look, in units of familiarity (0-1)
     MOVEMENT_TRUST = 0.1      # how much the best-moving candidate gains
     OBJECT_TRUST = 0.005      # what one unit of log-odds of being an object is worth
+    WORTH_A_LOOK = 30         # candidates that are compared with known objects; the best was among the first 20 in 1,200 films
     LIKENESS_TRUST = 0.0006   # what one unit of log-likelihood of being a known object is worth
 
     def __init__(self, seed: int = 42, size: int = 1, nouns: Sequence[str] = CORE_CONCEPTS,
@@ -635,9 +636,10 @@ class NeuroGenesisBrain:
         if learning and film is not None:
             self._learn_object_cues(masks, cues, int(worth.argmax()))
         if by_familiarity:
-            looks = [gaze.look_at(picture, mask) for mask in masks]
-            chosen = int((worth + self._familiarity(looks)).argmax())
-            seen = [looks[chosen]]
+            promising = np.argsort(-worth, kind="stable")[:self.WORTH_A_LOOK]
+            looks = [gaze.look_at(picture, masks[i]) for i in promising]
+            best = int((worth[promising] + self._familiarity(looks)).argmax())
+            chosen, seen = int(promising[best]), [looks[best]]
         else:
             chosen = int(worth.argmax())
             seen = [gaze.look_at(picture, masks[chosen])]
