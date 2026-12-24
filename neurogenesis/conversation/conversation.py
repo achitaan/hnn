@@ -18,7 +18,7 @@ import json
 import re
 from dataclasses import dataclass, replace
 from pathlib import Path
-from typing import Any, Dict, FrozenSet, List, Optional, Sequence, Set, Tuple
+from typing import Any, Container, Dict, FrozenSet, List, Optional, Sequence, Set, Tuple
 
 import numpy as np
 
@@ -108,6 +108,8 @@ class Listener:
     MISSED_NAMING = 0.25   # and for those in phrases for things ("our apple", "the salty object")
     EXPLAINED = 0.8        # and for words being explained, which usually are unknown
     DAY_LR = 0.05          # for lessons spread over days, when nobody knows how many are still to come
+    # Right after a question, by how much each of these has to be more likely than the same question about another thing
+    EXPECTS: Dict[str, float] = {ADD: 2.0, WHERE: 2.0, COUNT: 2.0, DESCRIBE: 1.5, IDENTIFY: 1.0}
     ROOM = 300             # sentences it can keep in mind for the nights
     ALIKE = 0.5            # how alike an unfamiliar word must be used to a familiar one to be heard as that
     HEARD = 10             # and in how many uses, since a few say little about a word
@@ -471,10 +473,27 @@ class Listener:
         allowed = [self._MAY_BE[s] - ({SAID} if kind == IDENTIFY else set()) for s in sorts]
         return [p or LITTLE for p, _ in self.plays.sort([self._word_cues(shape, i, kind) for i in range(len(shape))], allowed)]
 
-    def understand(self, words: Sequence[str], puzzled: bool = True) -> Tuple[str, List[str], List[Optional[str]]]:
+    def _could_ask_again(self, words: Sequence[str], sorts: Sequence[Optional[str]], kind: str, here: Container[str]) -> bool:
+        """Whether it speaks of nothing but things in view. With a word for sensing in it, it is a question of its own."""
+        if kind == DESCRIBE and "act" in sorts or any(s == THING and w not in here for w, s in zip(words, sorts)):
+            return False
+        if kind != ADD or THING not in sorts or self.outcomes is None:
+            return True
+        verb = self.outcomes.find_verb(words, {*self.model.sensory_brain.noun_word_to_slot})     # "the wolf devoured the mint ."
+        return verb is None or self.outcomes.after(verb) is None and self._sort(verb) != NEW
+
+    def _expected(self, kind: str, cues: Sequence[Tuple[str, ...]]) -> str:
+        """After a question the same about another thing is likely, so less evidence for that will do."""
+        (_, other), (_, same) = self.wants.sort([cues, cues], [frozenset({kind}), frozenset({SAME})])
+        steps = int(np.ceil((1.1 * (len(cues) + 1) + self.wants.MARGIN) / self.wants.PUSH))
+        return SAME if (other - same) * steps * self.wants.PUSH < self.EXPECTS.get(kind, 0.0) else kind
+
+    def understand(self, words: Sequence[str], puzzled: bool = True, here: Optional[Container[str]] = None) -> Tuple[str, List[str], List[Optional[str]]]:
         """
         (what the sentence wants, the part of each word, the sort of each word). `puzzled`: whether
         the meaning of some word was just asked for, so that the answer may leave the word out.
+        `here`: the things in view, if a question was just answered, so that the next may be the same
+        about another of them.
         """
         heard, words = words, [self.heard_as(w) for w in words]
         sorts = self.sorts_of(words)
@@ -482,6 +501,8 @@ class Listener:
         parts = self._parts(shape, sorts, "?")
         cues = self._sentence_cues(shape, self._in_short(shape, parts)) + self._doing_cues(heard, shape, parts)
         kind = self.wants.sort([cues], [self._may_want(sorts, puzzled, words[-1] == "?", "it" in words, self._does(words, sorts))])[0][0] or DESCRIBE
+        if here is not None and kind in self.EXPECTS and self._could_ask_again(words, sorts, kind, here):
+            kind = self._expected(kind, cues)
         parts = [LITTLE if p == PHRASE else p for p in self._parts(shape, sorts, kind)]
 
         # Some sentences make no sense without a certain part. Where none or several were found, the
@@ -571,6 +592,7 @@ class Conversation:
         self.newcomer: Optional[str] = None              # a thing it was shown but does not know
         self.claim: Optional[_Claim] = None              # what was just said to be so
         self.last: Optional[str] = None                  # what "it" is
+        self.just_asked = False                          # whether that was the last thing said
         self.question: Optional[_Question] = None        # what was asked last ("and the other one ?")
         self.wondering: Optional[Tuple[str, str]] = None      # a thing of which it asked whether it is gone, and the verb it did not know
         self.puzzle: Optional[Tuple[str, List[str]]] = None   # a word it asked about, and the sentence it was in
@@ -586,7 +608,7 @@ class Conversation:
         self.listener.sleep(lr=self.NIGHT_LR)
 
     # -- One utterance -------------------------------------------------------
-    _STANDING = ("scene", "changed", "lacks", "where", "last", "question", "puzzle", "happened", "claim", "newcomer", "wondering")     # what a correction takes back
+    _STANDING = ("scene", "changed", "lacks", "where", "last", "question", "puzzle", "happened", "claim", "newcomer", "wondering", "just_asked")     # what a correction takes back
 
     def say(self, text: str) -> Reply:
         """
@@ -638,7 +660,8 @@ class Conversation:
         return reply
 
     def _react(self, words: List[str]) -> Tuple[str, str]:
-        kind, parts, sorts = self.listener.understand(words, self.puzzle is not None)
+        asked, self.just_asked = self.just_asked, False
+        kind, parts, sorts = self.listener.understand(words, self.puzzle is not None, self.scene if asked else None)
         things = [w for w, p in zip(words, parts) if p == THING]
         said = [w for w, p in zip(words, parts) if p == SAID]
         wondering, self.wondering = self.wondering, None
@@ -720,6 +743,8 @@ class Conversation:
         act = next((m for m in self._meanings(words, parts, ACT) if m in ACTION_MODES), None)
         quality = next((m for m in self._meanings(words, parts, SAID) if m in _ATTR_TO_IDX), None)
         lacking = {CONFIRM: quality is None, EITHER: quality is None, COUNT: quality is None, ALL: quality is None, DESCRIBE: act is None}.get(kind, False)
+        if kind == SAME:     # "how does the coin compare ?" is clear enough without knowing what comparing is
+            unknown = [w for w in unknown if not self.listener.familiar(w)]
         if kind in (SAME, IDENTIFY) and things:   # "is the apple blicky ?" can pass for either
             lacking = any(parts[words.index(w)] != THING for w in unknown)
             if kind == IDENTIFY and not lacking and PICKS not in parts:
@@ -1019,7 +1044,7 @@ class Conversation:
         scene, parsed = pointed
         res = self._think(scene, parsed, 13 if question.kind == DESCRIBE and self.speaker is None else 0)
         thing = self.last = scene[res.attended_slot]
-        self.question = question
+        self.question, self.just_asked = question, question.kind != IDENTIFY
         if question.kind == DESCRIBE:
             if self.speaker is not None and res.thought_attributes:
                 # The qualities belong to the thing whose name came to mind, now and then not the one in that place

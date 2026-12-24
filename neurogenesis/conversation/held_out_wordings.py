@@ -10,7 +10,7 @@ FINAL_3 was written before the brain learned what verbs do to things (`outcomes`
 reporting that. FINAL_2 was looked at while tuning that, so with `outcomes` it is no longer unseen.
 FINAL_4 was written before the brain could ask whether a thing is gone, and used twice for reporting that. Since then it
 is for tuning. FINAL_5 was written before looking for the turns that the knowledge of verbs had cost, and has been used
-once, for reporting that.
+twice, for reporting that and follow-ups.
 
 GONE and STILL_THERE are sentences in which something happens to a thing. After the first it is out of
 reach, after the others it is not. GONE_FINAL and STILL_THERE_FINAL are only for reporting, and have been used
@@ -774,6 +774,21 @@ FINAL_5_REFERENCES: Wordings = {
     "it": ("it",),
     "other": ("the other lump", "the other fellow"),
 }
+# Follow-ups: the last question again, about another thing. The first set is for tuning, the second only for reporting, used once
+SAME_AGAIN: Tuple[str, ...] = (
+    "alright , and {r} ?", "how is {r} in that respect ?", "and if you look at {r} instead ?", "let me hear it for {r} .", "and {r} , what of that ?",
+    "now , {r} , is it the same ?", "over to {r} .", "make that {r} .", "forget it , {r} .", "and {r} , please ?", "hey , what of {r} ?",
+    "swap it for {r} .", "oh , and {r} .", "i also wonder about {r} .", "and then there is {r} .", "try {r} .", "can i ask that about {r} ?",
+    "how does {r} compare ?", "{r} , same question .", "wait , i wanted {r} .", "it was {r} i had in mind .", "fine , but how about {r} ?",
+    "what if i pick {r} ?", "repeat that with {r} .",
+)
+SAME_AGAIN_FINAL: Tuple[str, ...] = (
+    "great , and {r} ?", "and as far as {r} goes ?", "suppose we switch to {r} .", "the next one is {r} .", "and in your opinion {r} ?",
+    "is {r} any better ?", "hang on , {r} .", "replace it by {r} .", "no no , {r} was my question .", "aha , and {r} then ?", "well , what of {r} ?",
+    "change of plan , {r} .", "may i hear the answer for {r} ?", "and coming to {r} ?", "give {r} a go .", "could the same be said of {r} ?",
+    "i am curious about {r} as well .", "and {r} , by the way ?", "ask yourself that about {r} .", "what is the answer with {r} ?",
+    "my mistake , {r} .", "actually , make it {r} .", "or let us say {r} .", "how will it be with {r} ?",
+)
 # Two sentences with the same verb, which the brain has not watched. It may ask about the first
 GONE_TWICE: Tuple[Tuple[str, str], ...] = (
     ("the snake swallowed the {n} .", "yesterday a frog swallowed the {n} ."), ("a girl sold the {n} .", "my boss sold the {n} at noon ."),

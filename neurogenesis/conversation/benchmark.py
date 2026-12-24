@@ -327,6 +327,27 @@ def evaluate(start: Callable[[], Callable[[str], str]], seed: int, which: str, n
             **{k: float(np.mean(v)) for k, v in sorted(hits.items())}}
 
 
+def follow_ups(talk: Conversation, seed: int, final: bool = False, references: str = "lesson", n: int = 20) -> float:
+    """
+    How often it understands that a question is asked again about another thing: `n` conversations of
+    four questions as in the lessons, each followed by two of `SAME_AGAIN`. `references`: whose ways to point things out.
+    """
+    again = held_out.SAME_AGAIN_FINAL if final else held_out.SAME_AGAIN
+    right = []
+    for k in range(n):
+        book = _Bookkeeper(1000 * seed + k + 700_000, {**WORDINGS["lesson"][0], "same": again}, WORDINGS[references][1])
+        say = talker(talk)()
+        say(book.begin().text)
+        for _ in range(4):
+            question = next(t for t in iter(lambda: book.next("ask"), 0) if t is not None)
+            say(question.text)
+            for _ in range(2):
+                turn = next((t for t in (book.next("same") for _ in range(20)) if t is not None), None)
+                if turn is not None:
+                    right.append(turn.right(say(turn.text)))
+    return float(np.mean(right))
+
+
 def raised_brain(seed: int, folder: Path) -> SpikingCorticalTransformer:
     path = folder / str(seed) / "gpt_latest.npz"
     if not path.exists():

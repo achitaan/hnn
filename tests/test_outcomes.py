@@ -117,3 +117,21 @@ def test_it_always_remembers_what_it_was_told(outcomes):
         assert outcomes.after(word) == other
     outcomes.be_told(word, STILL_THERE if other == GONE else GONE)      # and can be told otherwise
     assert outcomes.after(word) not in (other, None)
+
+
+def test_after_a_question_it_expects_the_same_about_another_thing(asker):
+    talk = copy.deepcopy(asker)
+    talk.say("i see a apple and a coin .")
+    assert not talk.just_asked
+    assert talk.say("is the coin hard ?").text.startswith("yes") and talk.just_asked
+    before = list(talk.scene)
+    assert talk.say("wait , how about the apple ?").text.split()[0] in ("yes", "no")
+    assert talk.say("the wolf ate the apple .").text.split()[-2] == "gone"      # but it still hears what happens
+    assert before == ["apple", "coin"] and talk.scene == ["coin"] and not talk.just_asked
+
+
+def test_expecting_helps_with_follow_ups_in_unheard_wordings(asker):
+    from neurogenesis.conversation.benchmark import follow_ups
+    without = copy.deepcopy(asker)
+    without.listener.EXPECTS = {}
+    assert follow_ups(asker, 0, n=8) > follow_ups(without, 0, n=8)
