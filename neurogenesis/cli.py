@@ -249,6 +249,7 @@ def cmd_gpt_benchmark(args: argparse.Namespace) -> int:
 
 
 def cmd_gpt_think(args: argparse.Namespace) -> int:
+    from neurogenesis.brain.notebook import Notebook
     from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
 
     ckpt = Path(args.checkpoint_dir) / "gpt_latest.npz"
@@ -256,6 +257,8 @@ def cmd_gpt_think(args: argparse.Namespace) -> int:
         print(f"Spiking GPT checkpoint not found at {ckpt}. Run `python -m neurogenesis gpt-train` first.", file=sys.stderr)
         return 1
     gpt = SpikingCorticalTransformer.load_checkpoint(ckpt)
+    if args.notebook:
+        gpt.notebook = Notebook(args.notebook)
     res = gpt.think_and_generate(args.prompt)
     print(f"=== NeuroGenesis-GPT Human-Thinking Cascade ({gpt.total_neurons} neurons, Stage {res.developmental_stage}) ===")
     print(f"Prompt:              {res.prompt}")
@@ -350,6 +353,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_gk = sub.add_parser("gpt-think", help="Run multi-step sensory thinking & autoregressive generation on a prompt")
     p_gk.add_argument("--prompt", type=str, required=True, help="Natural-language scene & query prompt")
+    p_gk.add_argument("--notebook", default=None, help="JSON notebook to look things up in when unsure")
     p_gk.set_defaults(func=cmd_gpt_think)
 
     p_gteach = sub.add_parser("gpt-teach", help="Teach a novel unseen concept to NeuroGenesis-GPT online (zero retraining)")

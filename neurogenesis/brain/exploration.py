@@ -103,13 +103,18 @@ class Explorer:
             raise ValueError("sense the thing at least twice, to tell noise from novelty")
         return self.closest(takes)
 
-    def closest(self, takes: Sequence[Take]) -> Tuple[str, float]:
+    def closest(
+        self, takes: Sequence[Take], among: Optional[Mapping[str, Sequence[Dict[str, Any]]]] = None
+    ) -> Tuple[str, float]:
         """
         Like `recognise`, but one take is enough. The word is then still a good guess, while the
         strangeness says little: a single noisy take of a known thing looks as strange as a new one.
 
         A few memories say little about things that look different every time, so what is seen is
         also compared with the average picture that goes with each word, if the brain keeps those.
+
+        `among` replaces the brain's own memories by others to choose from, such as the sketches
+        in a notebook; those have no average pictures. The word is "" when nothing can be compared.
         """
         codes = {s: [self._encode(s, t[s]) for t in takes] for s in SENSES if all(s in t for t in takes)}
         if not codes:
@@ -120,9 +125,13 @@ class Explorer:
             wobble = np.mean(pairs) if pairs else 0.0
             usual = self.usual_mismatch[sense]
             expected[sense] = max(usual, (usual + wobble) / 2)
-        pictured = self._picture_mismatch([t["image"] for t in takes]) if "image" in codes else {}
+        pictured = self._picture_mismatch([t["image"] for t in takes]) if "image" in codes and among is None else {}
+        if among is None:
+            remembered = self._memories()
+        else:
+            remembered = {word: [self._code(m) for m in memories] for word, memories in among.items()}
         best_word, best = "", float("inf")
-        for word, memories in self._memories().items():
+        for word, memories in remembered.items():
             strangeness = []
             for sense, seen in codes.items():
                 known = [m[sense] for m in memories if sense in m]

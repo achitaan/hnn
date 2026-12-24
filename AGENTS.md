@@ -32,6 +32,8 @@ Every change **must** preserve these invariants:
   - `encoders.py` — `VisualRetinaEncoder` (96-receptor), asynchronous spike encoders, external spike builders.
 - `neurogenesis/brain/` — `connectome.py` (`NeuroGenesisBrain`, sensory modalities, developmental stages, sleep consolidation, `teach_concept`).
 - `neurogenesis/brain/exploration.py` — `Explorer`: notices unfamiliar objects by comparing two takes of a thing with remembered episodes, chooses what to sense next, and learns from that one experience.
+- `neurogenesis/brain/notebook.py` — `Notebook`: pages outside the brain (a name, sketches of what was sensed, what was said), kept in one JSON file. Looking things up, checking notes against the senses and losing trust are in `SpikingCorticalTransformer` (`_find_page`, `_read_note`).
+- `neurogenesis/transformer/notebook_benchmark.py` — What a notebook adds: up to 100 new objects, facts never told, and notebooks with false notes. Same seeds as `fair_benchmark`.
 - `neurogenesis/brain/gaze.py` — Finds the object in a large picture or film (patches of like colour, movement) and cuts out what the centre of gaze sees. Used by `NeuroGenesisBrain.look` when `seeks_objects=True`.
 - `neurogenesis/benchmarks/sight_benchmark.py` — Naming from hard pictures (`SceneWorld`): moved, resized, turned, half covered, busy background. Same seeds as `fair_benchmark`.
 - `neurogenesis/transformer/whole_brain_benchmark.py` — One brain with every improvement, tested on every skill, in plain pictures and busy rooms. Same seeds as `fair_benchmark`.
@@ -91,6 +93,7 @@ python3 -m neurogenesis.transformer.noisy_senses_benchmark
 python3 -m neurogenesis.benchmarks.exploration_benchmark --world big   # or original
 python3 -m neurogenesis.transformer.asking_benchmark
 python3 -m neurogenesis.benchmarks.sight_benchmark           # about 15 min on 4 cores
+python3 -m neurogenesis.transformer.notebook_benchmark       # about 12 min on 4 cores; --brains DIR keeps the raised brains
 python3 -m neurogenesis.transformer.whole_brain_benchmark    # one brain, every skill; about 25 min on 4 cores
 ```
 
