@@ -30,7 +30,7 @@ import os
 import tempfile
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
+from typing import Any, Callable, Dict, Iterator, List, Optional, Sequence, Set, Tuple
 
 import numpy as np
 
@@ -239,16 +239,16 @@ def evaluate_forgetting(
     return out
 
 
-def describe_untold(model: SpikingCorticalTransformer, seed: int, folds: int = 4) -> Dict[str, Any]:
+def untold_learners(
+    model: SpikingCorticalTransformer, seed: int, folds: int = 4
+) -> Iterator[Tuple[SpikingCorticalTransformer, Set[Tuple[str, str]]]]:
     """
-    Descriptions of object/action combinations the brain was never told about. The speaking
-    cortex is retrained on the same senses once per fold, so each combination is withheld once.
+    Brains with the same senses whose speaking cortex was never told about some object/action
+    combinations, which are returned with each; over all folds each combination is withheld once.
     """
     episodes = build_reasoning_datasets(seed=seed)["train"]
-    questions = build_fair_questions(seed, CORE_CONCEPTS, CORE_CONCEPTS)
     combos = [(c, a) for c in CORE_CONCEPTS for a in _actions_for(c)]
     order = np.random.default_rng(seed + 80_000).permutation(len(combos))
-    parts = []
     for fold in range(folds):
         withheld = {combos[int(i)] for i in order[fold::folds]}
         told = [ep for ep in episodes if (ep.target_noun, ep.action_mode) not in withheld]
@@ -262,7 +262,22 @@ def describe_untold(model: SpikingCorticalTransformer, seed: int, folds: int = 4
             learner.heard_words = dict(model.heard_words)
         hear_episodes(learner, told)
         learner.consolidate_sleep(told, n_replay=36)
-        parts.append(ask(learner, [q for q in questions if (q.target_noun, q.action_mode) in withheld]))
+        yield learner, withheld
+
+
+def describe_untold(
+    model: SpikingCorticalTransformer, seed: int, folds: int = 4,
+    score: Optional[Callable[[SpikingCorticalTransformer, Sequence[ReasoningEpisode]], Dict[str, Any]]] = None,
+) -> Dict[str, Any]:
+    """
+    Descriptions of object/action combinations the brain was never told about.
+    `score` asks the questions and marks the answers (by default `ask`).
+    """
+    questions = build_fair_questions(seed, CORE_CONCEPTS, CORE_CONCEPTS)
+    parts = [
+        (score or ask)(learner, [q for q in questions if (q.target_noun, q.action_mode) in withheld])
+        for learner, withheld in untold_learners(model, seed, folds)
+    ]
     n = sum(p["n"] for p in parts)
     return {"n": n, **{k: sum(p[k] * p["n"] for p in parts) / n for k in parts[0] if k != "n"}}
 

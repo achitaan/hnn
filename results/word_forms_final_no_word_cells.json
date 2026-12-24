@@ -1,0 +1,10431 @@
+{
+ "seeds": [
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008
+ ],
+ "heard": 20000,
+ "summary": {
+  "brain": {
+   "held_out/many": [
+    0.9872,
+    0.0076
+   ],
+   "held_out/now": [
+    0.9936,
+    0.0091
+   ],
+   "held_out/before": [
+    0.9182,
+    0.0204
+   ],
+   "held_out/going on": [
+    0.9752,
+    0.0052
+   ],
+   "held_out/who does": [
+    0.7625,
+    0.082
+   ],
+   "held_out/more": [
+    0.9417,
+    0.022
+   ],
+   "held_out/most": [
+    0.675,
+    0.192
+   ],
+   "held_out": [
+    0.9596,
+    0.0074
+   ],
+   "held_out_exceptions": [
+    0.1696,
+    0.0497
+   ],
+   "made_up/many": [
+    0.95,
+    0.0264
+   ],
+   "made_up/now": [
+    0.9521,
+    0.0294
+   ],
+   "made_up/before": [
+    0.8667,
+    0.0656
+   ],
+   "made_up/going on": [
+    0.9833,
+    0.0167
+   ],
+   "made_up/who does": [
+    0.6833,
+    0.0773
+   ],
+   "made_up/more": [
+    0.8271,
+    0.039
+   ],
+   "made_up/most": [
+    0.7125,
+    0.0622
+   ],
+   "made_up": [
+    0.8536,
+    0.0192
+   ],
+   "berko": [
+    0.6974,
+    0.051
+   ]
+  },
+  "copying": {
+   "held_out/many": [
+    0.9936,
+    0.0023
+   ],
+   "held_out/now": [
+    0.9808,
+    0.0111
+   ],
+   "held_out/before": [
+    0.8302,
+    0.0082
+   ],
+   "held_out/going on": [
+    0.9289,
+    0.0128
+   ],
+   "held_out/who does": [
+    0.8438,
+    0.0464
+   ],
+   "held_out/more": [
+    0.9333,
+    0.0
+   ],
+   "held_out/most": [
+    1.0,
+    0.0
+   ],
+   "held_out": [
+    0.9458,
+    0.0021
+   ],
+   "held_out_exceptions": [
+    0.3839,
+    0.0346
+   ],
+   "made_up/many": [
+    0.9688,
+    0.0176
+   ],
+   "made_up/now": [
+    0.9688,
+    0.0194
+   ],
+   "made_up/before": [
+    0.8313,
+    0.042
+   ],
+   "made_up/going on": [
+    0.9104,
+    0.0424
+   ],
+   "made_up/who does": [
+    0.6792,
+    0.0538
+   ],
+   "made_up/more": [
+    0.8375,
+    0.0415
+   ],
+   "made_up/most": [
+    0.8229,
+    0.0399
+   ],
+   "made_up": [
+    0.8598,
+    0.0231
+   ],
+   "berko": [
+    0.7368,
+    0.0372
+   ]
+  },
+  "commonest": {
+   "held_out/many": [
+    0.9116,
+    0.0
+   ],
+   "held_out/now": [
+    0.8846,
+    0.0
+   ],
+   "held_out/before": [
+    0.4568,
+    0.0
+   ],
+   "held_out/going on": [
+    0.5,
+    0.0
+   ],
+   "held_out/who does": [
+    0.35,
+    0.0
+   ],
+   "held_out/more": [
+    0.4667,
+    0.0
+   ],
+   "held_out/most": [
+    0.4,
+    0.0
+   ],
+   "held_out": [
+    0.7065,
+    0.0
+   ],
+   "held_out_exceptions": [
+    0.0,
+    0.0
+   ],
+   "made_up/many": [
+    0.7333,
+    0.0786
+   ],
+   "made_up/now": [
+    0.7333,
+    0.0786
+   ],
+   "made_up/before": [
+    0.4979,
+    0.0358
+   ],
+   "made_up/going on": [
+    0.6312,
+    0.0598
+   ],
+   "made_up/who does": [
+    0.4979,
+    0.0358
+   ],
+   "made_up/more": [
+    0.4979,
+    0.0358
+   ],
+   "made_up/most": [
+    0.4979,
+    0.0358
+   ],
+   "made_up": [
+    0.5842,
+    0.0334
+   ],
+   "berko": [
+    0.5263,
+    0.0
+   ]
+  }
+ },
+ "path": [
+  {
+   "heard": 256.0,
+   "exceptions_met": 21.375,
+   "right": 0.5441,
+   "rule": 0.3513,
+   "other": 0.1046,
+   "rule_by_use": 0.298,
+   "held_out": 0.7979,
+   "changes": 33.5
+  },
+  {
+   "heard": 512.0,
+   "exceptions_met": 29.375,
+   "right": 0.5863,
+   "rule": 0.3188,
+   "other": 0.0948,
+   "rule_by_use": 0.2279,
+   "held_out": 0.8339,
+   "changes": 40.75
+  },
+  {
+   "heard": 1024.0,
+   "exceptions_met": 40.125,
+   "right": 0.5786,
+   "rule": 0.3454,
+   "other": 0.076,
+   "rule_by_use": 0.2991,
+   "held_out": 0.8603,
+   "changes": 47.75
+  },
+  {
+   "heard": 2048.0,
+   "exceptions_met": 48.25,
+   "right": 0.4774,
+   "rule": 0.4381,
+   "other": 0.0846,
+   "rule_by_use": 0.3699,
+   "held_out": 0.8876,
+   "changes": 52.375
+  },
+  {
+   "heard": 4032.0,
+   "exceptions_met": 57.875,
+   "right": 0.5092,
+   "rule": 0.4045,
+   "other": 0.0863,
+   "rule_by_use": 0.3478,
+   "held_out": 0.9096,
+   "changes": 57.625
+  },
+  {
+   "heard": 7040.0,
+   "exceptions_met": 64.875,
+   "right": 0.4692,
+   "rule": 0.4617,
+   "other": 0.0691,
+   "rule_by_use": 0.3917,
+   "held_out": 0.9346,
+   "changes": 60.875
+  },
+  {
+   "heard": 10048.0,
+   "exceptions_met": 69.25,
+   "right": 0.4715,
+   "rule": 0.4502,
+   "other": 0.0783,
+   "rule_by_use": 0.4039,
+   "held_out": 0.9423,
+   "changes": 62.5
+  },
+  {
+   "heard": 15040.0,
+   "exceptions_met": 74.75,
+   "right": 0.4794,
+   "rule": 0.4388,
+   "other": 0.0818,
+   "rule_by_use": 0.3364,
+   "held_out": 0.9491,
+   "changes": 64.75
+  },
+  {
+   "heard": 20000.0,
+   "exceptions_met": 78.0,
+   "right": 0.4475,
+   "rule": 0.4854,
+   "other": 0.067,
+   "rule_by_use": 0.3793,
+   "held_out": 0.9596,
+   "changes": 65.75
+  }
+ ],
+ "exceptions": {
+  "exceptions_learned": 34.875,
+  "rule_then_right": 0.5079,
+  "right_rule_right": 0.3353,
+  "kinds_met": 2070.625,
+  "before_heard": {
+   "right": 0.111,
+   "rule": 0.6467,
+   "other": 0.2422
+  }
+ },
+ "per_seed": [
+  {
+   "seed": 1001,
+   "path": [
+    {
+     "heard": 256,
+     "exceptions_met": 25,
+     "right": 0.72,
+     "rule": 0.2,
+     "other": 0.08,
+     "rule_by_use": 0.125,
+     "held_out": 0.7757009345794392,
+     "changes": 37
+    },
+    {
+     "heard": 512,
+     "exceptions_met": 31,
+     "right": 0.6774193548387096,
+     "rule": 0.25806451612903225,
+     "other": 0.06451612903225806,
+     "rule_by_use": 0.13846153846153847,
+     "held_out": 0.8242990654205608,
+     "changes": 42
+    },
+    {
+     "heard": 1024,
+     "exceptions_met": 46,
+     "right": 0.6956521739130435,
+     "rule": 0.15217391304347827,
+     "other": 0.15217391304347827,
+     "rule_by_use": 0.18867924528301888,
+     "held_out": 0.805607476635514,
+     "changes": 48
+    },
+    {
+     "heard": 2048,
+     "exceptions_met": 50,
+     "right": 0.48,
+     "rule": 0.4,
+     "other": 0.12,
+     "rule_by_use": 0.31451612903225806,
+     "held_out": 0.8934579439252337,
+     "changes": 52
+    },
+    {
+     "heard": 4032,
+     "exceptions_met": 58,
+     "right": 0.41379310344827586,
+     "rule": 0.5172413793103449,
+     "other": 0.06896551724137931,
+     "rule_by_use": 0.36853002070393376,
+     "held_out": 0.9121495327102803,
+     "changes": 55
+    },
+    {
+     "heard": 7040,
+     "exceptions_met": 64,
+     "right": 0.484375,
+     "rule": 0.484375,
+     "other": 0.03125,
+     "rule_by_use": 0.3866584311303274,
+     "held_out": 0.9252336448598131,
+     "changes": 60
+    },
+    {
+     "heard": 10048,
+     "exceptions_met": 67,
+     "right": 0.4626865671641791,
+     "rule": 0.4925373134328358,
+     "other": 0.04477611940298507,
+     "rule_by_use": 0.4266035299182092,
+     "held_out": 0.9383177570093458,
+     "changes": 61
+    },
+    {
+     "heard": 15040,
+     "exceptions_met": 71,
+     "right": 0.5070422535211268,
+     "rule": 0.4225352112676056,
+     "other": 0.07042253521126761,
+     "rule_by_use": 0.35312770250792735,
+     "held_out": 0.9364485981308411,
+     "changes": 62
+    },
+    {
+     "heard": 20000,
+     "exceptions_met": 75,
+     "right": 0.49333333333333335,
+     "rule": 0.4666666666666667,
+     "other": 0.04,
+     "rule_by_use": 0.3246894748311179,
+     "held_out": 0.9588785046728971,
+     "changes": 63
+    }
+   ],
+   "said_first": {
+    "go": [
+     [
+      64,
+      "went"
+     ],
+     [
+      128,
+      "gid"
+     ],
+     [
+      256,
+      "went"
+     ],
+     [
+      448,
+      "gid"
+     ],
+     [
+      576,
+      "went"
+     ]
+    ],
+    "teach": [],
+    "mouse": [
+     [
+      64,
+      "moused"
+     ],
+     [
+      128,
+      "mouses"
+     ]
+    ],
+    "child": [
+     [
+      64,
+      "childs"
+     ],
+     [
+      5056,
+      "children"
+     ],
+     [
+      5376,
+      "childs"
+     ],
+     [
+      13568,
+      "children"
+     ],
+     [
+      13952,
+      "childs"
+     ]
+    ],
+    "foot": [
+     [
+      64,
+      "foots"
+     ],
+     [
+      960,
+      "feet"
+     ],
+     [
+      1472,
+      "foots"
+     ],
+     [
+      2048,
+      "feet"
+     ],
+     [
+      2112,
+      "foots"
+     ],
+     [
+      2176,
+      "feet"
+     ],
+     [
+      2240,
+      "foots"
+     ],
+     [
+      2752,
+      "feet"
+     ],
+     [
+      2880,
+      "foots"
+     ],
+     [
+      3008,
+      "feet"
+     ],
+     [
+      3136,
+      "foots"
+     ],
+     [
+      4480,
+      "feet"
+     ],
+     [
+      4544,
+      "foots"
+     ],
+     [
+      4736,
+      "feet"
+     ]
+    ],
+    "run": [
+     [
+      64,
+      "running"
+     ],
+     [
+      128,
+      "runed"
+     ],
+     [
+      192,
+      "rund"
+     ],
+     [
+      256,
+      "runed"
+     ],
+     [
+      576,
+      "ran"
+     ],
+     [
+      1984,
+      "runned"
+     ],
+     [
+      2432,
+      "ran"
+     ],
+     [
+      2624,
+      "runned"
+     ],
+     [
+      2688,
+      "ran"
+     ],
+     [
+      14208,
+      "runed"
+     ],
+     [
+      14400,
+      "ran"
+     ]
+    ],
+    "eat": [
+     [
+      64,
+      "at"
+     ],
+     [
+      128,
+      "eatd"
+     ],
+     [
+      256,
+      "eated"
+     ],
+     [
+      512,
+      "ate"
+     ],
+     [
+      1920,
+      "eat"
+     ],
+     [
+      2240,
+      "ate"
+     ],
+     [
+      3136,
+      "eated"
+     ],
+     [
+      4288,
+      "ate"
+     ],
+     [
+      4544,
+      "eated"
+     ],
+     [
+      4736,
+      "ate"
+     ],
+     [
+      4800,
+      "eated"
+     ],
+     [
+      7488,
+      "eat"
+     ],
+     [
+      8896,
+      "eated"
+     ],
+     [
+      9472,
+      "ate"
+     ],
+     [
+      9536,
+      "eated"
+     ],
+     [
+      9984,
+      "ate"
+     ],
+     [
+      10176,
+      "eated"
+     ],
+     [
+      11776,
+      "eat"
+     ],
+     [
+      12736,
+      "eated"
+     ],
+     [
+      13312,
+      "eat"
+     ],
+     [
+      13824,
+      "eated"
+     ],
+     [
+      14400,
+      "ate"
+     ],
+     [
+      19328,
+      "eated"
+     ]
+    ],
+    "come": [
+     [
+      64,
+      "comt"
+     ],
+     [
+      128,
+      "coming"
+     ],
+     [
+      192,
+      "came"
+     ],
+     [
+      448,
+      "comed"
+     ],
+     [
+      512,
+      "came"
+     ],
+     [
+      1344,
+      "comed"
+     ],
+     [
+      1408,
+      "came"
+     ],
+     [
+      1984,
+      "comed"
+     ],
+     [
+      3840,
+      "came"
+     ],
+     [
+      4032,
+      "comed"
+     ]
+    ],
+    "bring": [],
+    "fall": [
+     [
+      64,
+      "falling"
+     ],
+     [
+      128,
+      "falld"
+     ],
+     [
+      256,
+      "falled"
+     ],
+     [
+      768,
+      "fell"
+     ],
+     [
+      832,
+      "falled"
+     ],
+     [
+      2240,
+      "fell"
+     ],
+     [
+      2944,
+      "falled"
+     ],
+     [
+      4288,
+      "fell"
+     ],
+     [
+      4352,
+      "falled"
+     ],
+     [
+      6720,
+      "fell"
+     ],
+     [
+      6912,
+      "falled"
+     ],
+     [
+      7296,
+      "fell"
+     ],
+     [
+      7552,
+      "falled"
+     ],
+     [
+      10112,
+      "fell"
+     ],
+     [
+      10304,
+      "falled"
+     ],
+     [
+      10496,
+      "fell"
+     ],
+     [
+      10688,
+      "falled"
+     ],
+     [
+      10944,
+      "fell"
+     ],
+     [
+      11200,
+      "falled"
+     ],
+     [
+      13760,
+      "fell"
+     ],
+     [
+      13888,
+      "falled"
+     ],
+     [
+      14848,
+      "fell"
+     ],
+     [
+      14912,
+      "falled"
+     ],
+     [
+      15168,
+      "fell"
+     ],
+     [
+      15232,
+      "falled"
+     ],
+     [
+      17728,
+      "fell"
+     ],
+     [
+      17856,
+      "falled"
+     ]
+    ]
+   },
+   "kinds_met": 2004,
+   "brain": {
+    "held_out/many": 0.9906976744186047,
+    "held_out/now": 1.0,
+    "held_out/before": 0.9135802469135802,
+    "held_out/going on": 0.9741379310344828,
+    "held_out/who does": 0.75,
+    "held_out/more": 0.9333333333333333,
+    "held_out/most": 0.6,
+    "held_out": 0.9588785046728971,
+    "held_out_exceptions": 0.14285714285714285,
+    "made_up/many": 0.9333333333333333,
+    "made_up/now": 0.9333333333333333,
+    "made_up/before": 0.9,
+    "made_up/going on": 0.9833333333333333,
+    "made_up/who does": 0.6333333333333333,
+    "made_up/more": 0.8333333333333334,
+    "made_up/most": 0.6666666666666666,
+    "made_up": 0.8404761904761905,
+    "berko": 0.6842105263157895
+   },
+   "berko_said": {
+    "wug (many)": "wugs",
+    "lun (many)": "luns",
+    "tor (many)": "tors",
+    "heaf (many)": "heafs",
+    "cra (many)": "cras",
+    "tass (many)": "tasses",
+    "gutch (many)": "gutches",
+    "kazh (many)": "kazhs",
+    "niz (many)": "nizs",
+    "spow (before)": "spew",
+    "rick (before)": "ricked",
+    "mot (before)": "mot",
+    "bod (before)": "bod",
+    "gling (before)": "glang",
+    "bing (before)": "bang",
+    "zib (going on)": "zibbing",
+    "zib (who does)": "zibber",
+    "naz (now)": "nazs",
+    "loodge (now)": "loodges"
+   },
+   "made_up_wrong": [
+    [
+     "gletch",
+     "who does",
+     "gletches"
+    ],
+    [
+     "frutch",
+     "who does",
+     "frutches"
+    ],
+    [
+     "snitch",
+     "who does",
+     "snitches"
+    ],
+    [
+     "slix",
+     "many",
+     "slixs"
+    ],
+    [
+     "slix",
+     "now",
+     "slixs"
+    ],
+    [
+     "strib",
+     "more",
+     "striber"
+    ],
+    [
+     "strib",
+     "most",
+     "stribest"
+    ],
+    [
+     "gritch",
+     "who does",
+     "gritches"
+    ],
+    [
+     "dat",
+     "before",
+     "dat"
+    ],
+    [
+     "dat",
+     "going on",
+     "dating"
+    ],
+    [
+     "dat",
+     "who does",
+     "dater"
+    ],
+    [
+     "dat",
+     "more",
+     "dater"
+    ],
+    [
+     "dat",
+     "most",
+     "datest"
+    ],
+    [
+     "jity",
+     "who does",
+     "jities"
+    ],
+    [
+     "jity",
+     "most",
+     "jities"
+    ],
+    [
+     "rody",
+     "who does",
+     "rodies"
+    ],
+    [
+     "rody",
+     "most",
+     "rodies"
+    ],
+    [
+     "vagy",
+     "who does",
+     "vagies"
+    ],
+    [
+     "vagy",
+     "most",
+     "vagyst"
+    ],
+    [
+     "pleb",
+     "more",
+     "pleber"
+    ],
+    [
+     "pleb",
+     "most",
+     "plebest"
+    ],
+    [
+     "pizz",
+     "many",
+     "pizzs"
+    ],
+    [
+     "pizz",
+     "now",
+     "pizzs"
+    ],
+    [
+     "klesty",
+     "who does",
+     "klestyr"
+    ],
+    [
+     "klesty",
+     "most",
+     "klesties"
+    ],
+    [
+     "gring",
+     "before",
+     "grang"
+    ],
+    [
+     "dim",
+     "before",
+     "dimed"
+    ],
+    [
+     "dim",
+     "who does",
+     "dimer"
+    ],
+    [
+     "dim",
+     "more",
+     "dimer"
+    ],
+    [
+     "dim",
+     "most",
+     "dimming"
+    ],
+    [
+     "skog",
+     "who does",
+     "skoger"
+    ],
+    [
+     "skog",
+     "more",
+     "skoger"
+    ],
+    [
+     "skog",
+     "most",
+     "skogest"
+    ],
+    [
+     "smeny",
+     "who does",
+     "smenies"
+    ],
+    [
+     "smeny",
+     "most",
+     "smenies"
+    ],
+    [
+     "splazz",
+     "many",
+     "splazzs"
+    ],
+    [
+     "splazz",
+     "now",
+     "splazzs"
+    ],
+    [
+     "titch",
+     "who does",
+     "titches"
+    ],
+    [
+     "sneg",
+     "who does",
+     "sneger"
+    ],
+    [
+     "sneg",
+     "more",
+     "sneger"
+    ]
+   ],
+   "held_out_wrong": [
+    [
+     "boot",
+     "many",
+     "boots",
+     "beet"
+    ],
+    [
+     "box",
+     "before",
+     "boxed",
+     "boxxed"
+    ],
+    [
+     "box",
+     "many",
+     "boxes",
+     "boxs"
+    ],
+    [
+     "execute",
+     "who does",
+     "executor",
+     "executer"
+    ],
+    [
+     "expel",
+     "before",
+     "expelled",
+     "expeled"
+    ],
+    [
+     "expel",
+     "going on",
+     "expelling",
+     "expeling"
+    ],
+    [
+     "fight",
+     "who does",
+     "fighter",
+     "fightor"
+    ],
+    [
+     "flat",
+     "more",
+     "flatter",
+     "flater"
+    ],
+    [
+     "holy",
+     "most",
+     "holiest",
+     "holyst"
+    ],
+    [
+     "indicate",
+     "who does",
+     "indicator",
+     "indicater"
+    ],
+    [
+     "lovely",
+     "most",
+     "loveliest",
+     "lovelyst"
+    ],
+    [
+     "nasty",
+     "most",
+     "nastiest",
+     "nasties"
+    ],
+    [
+     "occur",
+     "before",
+     "occurred",
+     "occured"
+    ],
+    [
+     "occur",
+     "going on",
+     "occurring",
+     "occuring"
+    ],
+    [
+     "sail",
+     "who does",
+     "sailor",
+     "sailer"
+    ],
+    [
+     "sow",
+     "before",
+     "sowed",
+     "sew"
+    ],
+    [
+     "stun",
+     "before",
+     "stunned",
+     "stan"
+    ],
+    [
+     "thaw",
+     "before",
+     "thawed",
+     "thew"
+    ],
+    [
+     "transmit",
+     "going on",
+     "transmitting",
+     "transmiting"
+    ],
+    [
+     "transmit",
+     "who does",
+     "transmitter",
+     "transmitor"
+    ],
+    [
+     "ugly",
+     "most",
+     "ugliest",
+     "uglied"
+    ],
+    [
+     "wind",
+     "before",
+     "winded",
+     "wound"
+    ]
+   ],
+   "exceptions_wrong": [
+    [
+     "abide",
+     "before",
+     "abode",
+     "abided",
+     1
+    ],
+    [
+     "beat",
+     "before",
+     "beat",
+     "beated",
+     8
+    ],
+    [
+     "begin",
+     "before",
+     "began",
+     "begined",
+     16
+    ],
+    [
+     "bleed",
+     "before",
+     "bled",
+     "bleeded",
+     1
+    ],
+    [
+     "break",
+     "before",
+     "broke",
+     "breaked",
+     40
+    ],
+    [
+     "build",
+     "before",
+     "built",
+     "builded",
+     11
+    ],
+    [
+     "burst",
+     "before",
+     "burst",
+     "bursted",
+     1
+    ],
+    [
+     "child",
+     "many",
+     "children",
+     "childs",
+     84
+    ],
+    [
+     "come",
+     "before",
+     "came",
+     "comed",
+     223
+    ],
+    [
+     "creep",
+     "before",
+     "crept",
+     "creeped",
+     1
+    ],
+    [
+     "dig",
+     "before",
+     "dug",
+     "digged",
+     1
+    ],
+    [
+     "eat",
+     "before",
+     "ate",
+     "eated",
+     11
+    ],
+    [
+     "fall",
+     "before",
+     "fell",
+     "falled",
+     46
+    ],
+    [
+     "flee",
+     "before",
+     "fled",
+     "fleed",
+     2
+    ],
+    [
+     "give",
+     "before",
+     "gave",
+     "gived",
+     96
+    ],
+    [
+     "have",
+     "before",
+     "had",
+     "haved",
+     613
+    ],
+    [
+     "hear",
+     "before",
+     "heard",
+     "heared",
+     61
+    ],
+    [
+     "hide",
+     "before",
+     "hid",
+     "hided",
+     5
+    ],
+    [
+     "hold",
+     "before",
+     "held",
+     "holded",
+     7
+    ],
+    [
+     "lead",
+     "before",
+     "led",
+     "leaded",
+     9
+    ],
+    [
+     "lose",
+     "before",
+     "lost",
+     "losed",
+     56
+    ],
+    [
+     "make",
+     "before",
+     "made",
+     "mook",
+     109
+    ],
+    [
+     "meet",
+     "before",
+     "met",
+     "meeted",
+     44
+    ],
+    [
+     "mouse",
+     "many",
+     "mice",
+     "mouses",
+     1
+    ],
+    [
+     "overthrow",
+     "before",
+     "overthrew",
+     "overthrowed",
+     1
+    ],
+    [
+     "read",
+     "before",
+     "read",
+     "readed",
+     22
+    ],
+    [
+     "ride",
+     "before",
+     "rode",
+     "rided",
+     3
+    ],
+    [
+     "rise",
+     "before",
+     "rose",
+     "rised",
+     14
+    ],
+    [
+     "send",
+     "before",
+     "sent",
+     "sended",
+     32
+    ],
+    [
+     "shoe",
+     "before",
+     "shod",
+     "shoed",
+     1
+    ],
+    [
+     "sit",
+     "before",
+     "sat",
+     "sit",
+     4
+    ],
+    [
+     "slide",
+     "before",
+     "slid",
+     "slided",
+     1
+    ],
+    [
+     "speak",
+     "before",
+     "spoke",
+     "speaked",
+     18
+    ],
+    [
+     "steal",
+     "before",
+     "stole",
+     "stealed",
+     14
+    ],
+    [
+     "strike",
+     "before",
+     "struck",
+     "striked",
+     3
+    ],
+    [
+     "swear",
+     "before",
+     "swore",
+     "sweared",
+     7
+    ],
+    [
+     "wake",
+     "before",
+     "woke",
+     "wook",
+     8
+    ],
+    [
+     "write",
+     "before",
+     "wrote",
+     "writed",
+     36
+    ]
+   ],
+   "copying": {
+    "held_out/many": 0.9906976744186047,
+    "held_out/now": 1.0,
+    "held_out/before": 0.8271604938271605,
+    "held_out/going on": 0.9137931034482759,
+    "held_out/who does": 0.85,
+    "held_out/more": 0.9333333333333333,
+    "held_out/most": 1.0,
+    "held_out": 0.9439252336448598,
+    "held_out_exceptions": 0.42857142857142855,
+    "made_up/many": 0.9333333333333333,
+    "made_up/now": 0.95,
+    "made_up/before": 0.8333333333333334,
+    "made_up/going on": 0.95,
+    "made_up/who does": 0.6333333333333333,
+    "made_up/more": 0.8333333333333334,
+    "made_up/most": 0.8166666666666667,
+    "made_up": 0.85,
+    "berko": 0.6842105263157895
+   },
+   "commonest": {
+    "held_out/many": 0.9116279069767442,
+    "held_out/now": 0.8846153846153846,
+    "held_out/before": 0.4567901234567901,
+    "held_out/going on": 0.5,
+    "held_out/who does": 0.35,
+    "held_out/more": 0.4666666666666667,
+    "held_out/most": 0.4,
+    "held_out": 0.7065420560747664,
+    "held_out_exceptions": 0.0,
+    "made_up/many": 0.6333333333333333,
+    "made_up/now": 0.6333333333333333,
+    "made_up/before": 0.48333333333333334,
+    "made_up/going on": 0.6333333333333333,
+    "made_up/who does": 0.48333333333333334,
+    "made_up/more": 0.48333333333333334,
+    "made_up/most": 0.48333333333333334,
+    "made_up": 0.5476190476190477,
+    "berko": 0.5263157894736842
+   },
+   "before_heard": {
+    "right": 0.1549636803874092,
+    "rule": 0.6271186440677966,
+    "other": 0.2179176755447942
+   },
+   "exceptions_learned": 37,
+   "rule_then_right": 0.4594594594594595,
+   "right_rule_right": 0.43243243243243246
+  },
+  {
+   "seed": 1002,
+   "path": [
+    {
+     "heard": 256,
+     "exceptions_met": 20,
+     "right": 0.65,
+     "rule": 0.2,
+     "other": 0.15,
+     "rule_by_use": 0.15,
+     "held_out": 0.805607476635514,
+     "changes": 34
+    },
+    {
+     "heard": 512,
+     "exceptions_met": 30,
+     "right": 0.5666666666666667,
+     "rule": 0.26666666666666666,
+     "other": 0.16666666666666666,
+     "rule_by_use": 0.13709677419354838,
+     "held_out": 0.8616822429906542,
+     "changes": 42
+    },
+    {
+     "heard": 1024,
+     "exceptions_met": 39,
+     "right": 0.6153846153846154,
+     "rule": 0.38461538461538464,
+     "other": 0.0,
+     "rule_by_use": 0.18340611353711792,
+     "held_out": 0.9009345794392524,
+     "changes": 48
+    },
+    {
+     "heard": 2048,
+     "exceptions_met": 45,
+     "right": 0.6,
+     "rule": 0.3333333333333333,
+     "other": 0.06666666666666667,
+     "rule_by_use": 0.37659574468085105,
+     "held_out": 0.9065420560747663,
+     "changes": 51
+    },
+    {
+     "heard": 4032,
+     "exceptions_met": 56,
+     "right": 0.6071428571428571,
+     "rule": 0.375,
+     "other": 0.017857142857142856,
+     "rule_by_use": 0.36504424778761063,
+     "held_out": 0.9158878504672897,
+     "changes": 56
+    },
+    {
+     "heard": 7040,
+     "exceptions_met": 63,
+     "right": 0.5079365079365079,
+     "rule": 0.3968253968253968,
+     "other": 0.09523809523809523,
+     "rule_by_use": 0.44930291508238274,
+     "held_out": 0.9327102803738317,
+     "changes": 56
+    },
+    {
+     "heard": 10048,
+     "exceptions_met": 71,
+     "right": 0.4788732394366197,
+     "rule": 0.4225352112676056,
+     "other": 0.09859154929577464,
+     "rule_by_use": 0.4188150158299412,
+     "held_out": 0.9514018691588785,
+     "changes": 61
+    },
+    {
+     "heard": 15040,
+     "exceptions_met": 75,
+     "right": 0.32,
+     "rule": 0.6133333333333333,
+     "other": 0.06666666666666667,
+     "rule_by_use": 0.2542122376588826,
+     "held_out": 0.9719626168224299,
+     "changes": 65
+    },
+    {
+     "heard": 20000,
+     "exceptions_met": 79,
+     "right": 0.31645569620253167,
+     "rule": 0.6329113924050633,
+     "other": 0.05063291139240506,
+     "rule_by_use": 0.46006247211066487,
+     "held_out": 0.9588785046728971,
+     "changes": 66
+    }
+   ],
+   "said_first": {
+    "go": [
+     [
+      64,
+      "gid"
+     ],
+     [
+      128,
+      "went"
+     ]
+    ],
+    "teach": [],
+    "mouse": [
+     [
+      64,
+      "mouses"
+     ]
+    ],
+    "child": [
+     [
+      64,
+      "childs"
+     ]
+    ],
+    "foot": [
+     [
+      64,
+      "foots"
+     ],
+     [
+      192,
+      "feet"
+     ],
+     [
+      384,
+      "foots"
+     ],
+     [
+      448,
+      "feet"
+     ],
+     [
+      512,
+      "foots"
+     ],
+     [
+      1792,
+      "feet"
+     ],
+     [
+      1856,
+      "foots"
+     ],
+     [
+      1984,
+      "feet"
+     ],
+     [
+      4288,
+      "foots"
+     ],
+     [
+      4352,
+      "feet"
+     ],
+     [
+      4480,
+      "foots"
+     ]
+    ],
+    "run": [
+     [
+      64,
+      "runs"
+     ],
+     [
+      128,
+      "runned"
+     ],
+     [
+      256,
+      "rund"
+     ],
+     [
+      320,
+      "run"
+     ],
+     [
+      448,
+      "running"
+     ],
+     [
+      512,
+      "runed"
+     ],
+     [
+      576,
+      "runned"
+     ],
+     [
+      704,
+      "run"
+     ],
+     [
+      768,
+      "runed"
+     ],
+     [
+      832,
+      "runned"
+     ],
+     [
+      896,
+      "run"
+     ],
+     [
+      1024,
+      "runed"
+     ],
+     [
+      1152,
+      "runned"
+     ],
+     [
+      1536,
+      "runed"
+     ],
+     [
+      1600,
+      "running"
+     ],
+     [
+      1664,
+      "runned"
+     ],
+     [
+      1920,
+      "runed"
+     ],
+     [
+      2112,
+      "run"
+     ],
+     [
+      2368,
+      "runed"
+     ],
+     [
+      2944,
+      "ran"
+     ],
+     [
+      3264,
+      "runed"
+     ],
+     [
+      3328,
+      "run"
+     ],
+     [
+      3392,
+      "runed"
+     ],
+     [
+      3648,
+      "ran"
+     ]
+    ],
+    "eat": [
+     [
+      64,
+      "eats"
+     ],
+     [
+      128,
+      "eatd"
+     ],
+     [
+      192,
+      "eating"
+     ],
+     [
+      320,
+      "eat"
+     ],
+     [
+      384,
+      "et"
+     ],
+     [
+      576,
+      "eated"
+     ],
+     [
+      704,
+      "at"
+     ],
+     [
+      832,
+      "eated"
+     ],
+     [
+      1216,
+      "eat"
+     ],
+     [
+      1280,
+      "eated"
+     ],
+     [
+      1344,
+      "eat"
+     ],
+     [
+      1408,
+      "eated"
+     ],
+     [
+      1664,
+      "ate"
+     ],
+     [
+      1792,
+      "eated"
+     ],
+     [
+      1920,
+      "eat"
+     ],
+     [
+      2048,
+      "eated"
+     ],
+     [
+      2112,
+      "eat"
+     ],
+     [
+      2560,
+      "eated"
+     ],
+     [
+      2624,
+      "eat"
+     ],
+     [
+      2816,
+      "eated"
+     ],
+     [
+      3008,
+      "ate"
+     ],
+     [
+      3520,
+      "eat"
+     ],
+     [
+      3712,
+      "eated"
+     ],
+     [
+      3840,
+      "ate"
+     ],
+     [
+      9280,
+      "eated"
+     ],
+     [
+      9408,
+      "ate"
+     ],
+     [
+      9536,
+      "eat"
+     ],
+     [
+      9664,
+      "ate"
+     ],
+     [
+      10112,
+      "eated"
+     ],
+     [
+      12224,
+      "eat"
+     ],
+     [
+      12672,
+      "eated"
+     ]
+    ],
+    "come": [
+     [
+      64,
+      "came"
+     ],
+     [
+      128,
+      "comed"
+     ],
+     [
+      320,
+      "comt"
+     ],
+     [
+      384,
+      "comed"
+     ],
+     [
+      640,
+      "came"
+     ],
+     [
+      832,
+      "comed"
+     ],
+     [
+      1024,
+      "came"
+     ],
+     [
+      1088,
+      "comed"
+     ],
+     [
+      1344,
+      "came"
+     ],
+     [
+      1600,
+      "comed"
+     ],
+     [
+      1728,
+      "came"
+     ],
+     [
+      1856,
+      "comed"
+     ],
+     [
+      2176,
+      "came"
+     ],
+     [
+      2240,
+      "comed"
+     ],
+     [
+      2304,
+      "came"
+     ],
+     [
+      2496,
+      "comed"
+     ],
+     [
+      3008,
+      "came"
+     ],
+     [
+      3968,
+      "comed"
+     ],
+     [
+      4288,
+      "came"
+     ],
+     [
+      4352,
+      "comed"
+     ],
+     [
+      4480,
+      "came"
+     ],
+     [
+      4608,
+      "comed"
+     ],
+     [
+      8384,
+      "came"
+     ],
+     [
+      8448,
+      "comed"
+     ],
+     [
+      8576,
+      "came"
+     ],
+     [
+      9216,
+      "comed"
+     ],
+     [
+      11392,
+      "came"
+     ],
+     [
+      11520,
+      "comed"
+     ],
+     [
+      14464,
+      "came"
+     ],
+     [
+      16512,
+      "comed"
+     ],
+     [
+      16640,
+      "came"
+     ],
+     [
+      17600,
+      "comed"
+     ],
+     [
+      17664,
+      "came"
+     ],
+     [
+      17792,
+      "comed"
+     ]
+    ],
+    "bring": [],
+    "fall": [
+     [
+      64,
+      "falling"
+     ],
+     [
+      128,
+      "fallled"
+     ],
+     [
+      192,
+      "falled"
+     ],
+     [
+      320,
+      "fell"
+     ],
+     [
+      448,
+      "falled"
+     ],
+     [
+      12608,
+      "fell"
+     ],
+     [
+      12672,
+      "falled"
+     ]
+    ]
+   },
+   "kinds_met": 2095,
+   "brain": {
+    "held_out/many": 0.9953488372093023,
+    "held_out/now": 1.0,
+    "held_out/before": 0.9135802469135802,
+    "held_out/going on": 0.9741379310344828,
+    "held_out/who does": 0.75,
+    "held_out/more": 0.9333333333333333,
+    "held_out/most": 0.5,
+    "held_out": 0.9588785046728971,
+    "held_out_exceptions": 0.14285714285714285,
+    "made_up/many": 0.9833333333333333,
+    "made_up/now": 0.9833333333333333,
+    "made_up/before": 0.95,
+    "made_up/going on": 1.0,
+    "made_up/who does": 0.6666666666666666,
+    "made_up/more": 0.9166666666666666,
+    "made_up/most": 0.6333333333333333,
+    "made_up": 0.8761904761904762,
+    "berko": 0.631578947368421
+   },
+   "berko_said": {
+    "wug (many)": "wugs",
+    "lun (many)": "luns",
+    "tor (many)": "tors",
+    "heaf (many)": "heafs",
+    "cra (many)": "cras",
+    "tass (many)": "tasses",
+    "gutch (many)": "gutches",
+    "kazh (many)": "kazhes",
+    "niz (many)": "nizs",
+    "spow (before)": "spowed",
+    "rick (before)": "ricked",
+    "mot (before)": "moted",
+    "bod (before)": "boded",
+    "gling (before)": "gloung",
+    "bing (before)": "boung",
+    "zib (going on)": "zibbing",
+    "zib (who does)": "ziber",
+    "naz (now)": "nazs",
+    "loodge (now)": "loodges"
+   },
+   "made_up_wrong": [
+    [
+     "snixy",
+     "who does",
+     "snixyr"
+    ],
+    [
+     "snixy",
+     "most",
+     "snixyst"
+    ],
+    [
+     "lutch",
+     "most",
+     "lutches"
+    ],
+    [
+     "mog",
+     "before",
+     "meg"
+    ],
+    [
+     "mog",
+     "who does",
+     "moger"
+    ],
+    [
+     "mog",
+     "more",
+     "moger"
+    ],
+    [
+     "mog",
+     "most",
+     "mogest"
+    ],
+    [
+     "tempy",
+     "who does",
+     "tempyr"
+    ],
+    [
+     "tempy",
+     "most",
+     "tempyest"
+    ],
+    [
+     "kam",
+     "who does",
+     "kamer"
+    ],
+    [
+     "kam",
+     "more",
+     "kamer"
+    ],
+    [
+     "kam",
+     "most",
+     "kamming"
+    ],
+    [
+     "prep",
+     "who does",
+     "preper"
+    ],
+    [
+     "prep",
+     "more",
+     "preper"
+    ],
+    [
+     "prep",
+     "most",
+     "prepping"
+    ],
+    [
+     "gofty",
+     "who does",
+     "goftyr"
+    ],
+    [
+     "gofty",
+     "most",
+     "goftyest"
+    ],
+    [
+     "din",
+     "before",
+     "dun"
+    ],
+    [
+     "din",
+     "who does",
+     "diner"
+    ],
+    [
+     "din",
+     "more",
+     "diner"
+    ],
+    [
+     "din",
+     "most",
+     "dinning"
+    ],
+    [
+     "glasty",
+     "who does",
+     "glastyr"
+    ],
+    [
+     "glasty",
+     "most",
+     "glastyest"
+    ],
+    [
+     "thizzy",
+     "who does",
+     "thizzyr"
+    ],
+    [
+     "thizzy",
+     "most",
+     "thizzyest"
+    ],
+    [
+     "glarmy",
+     "who does",
+     "glarmyr"
+    ],
+    [
+     "glarmy",
+     "most",
+     "glarmyest"
+    ],
+    [
+     "seny",
+     "who does",
+     "senyr"
+    ],
+    [
+     "seny",
+     "most",
+     "senyst"
+    ],
+    [
+     "pritchy",
+     "who does",
+     "pritchyr"
+    ],
+    [
+     "pritchy",
+     "most",
+     "pritchyest"
+    ],
+    [
+     "rirmy",
+     "who does",
+     "rirmyr"
+    ],
+    [
+     "rirmy",
+     "most",
+     "rirmyest"
+    ],
+    [
+     "plofty",
+     "who does",
+     "ploftyr"
+    ],
+    [
+     "plofty",
+     "most",
+     "ploftyest"
+    ],
+    [
+     "slampy",
+     "who does",
+     "slampyr"
+    ],
+    [
+     "slampy",
+     "most",
+     "slampyest"
+    ],
+    [
+     "smosty",
+     "who does",
+     "smostyr"
+    ],
+    [
+     "smosty",
+     "most",
+     "smostyest"
+    ],
+    [
+     "spifty",
+     "who does",
+     "spiftyr"
+    ]
+   ],
+   "held_out_wrong": [
+    [
+     "appear",
+     "before",
+     "appeared",
+     "appeard"
+    ],
+    [
+     "box",
+     "many",
+     "boxes",
+     "boxs"
+    ],
+    [
+     "execute",
+     "who does",
+     "executor",
+     "executer"
+    ],
+    [
+     "expel",
+     "before",
+     "expelled",
+     "expeled"
+    ],
+    [
+     "expel",
+     "going on",
+     "expelling",
+     "expeling"
+    ],
+    [
+     "flat",
+     "more",
+     "flatter",
+     "flater"
+    ],
+    [
+     "harsh",
+     "most",
+     "harshest",
+     "harshed"
+    ],
+    [
+     "holy",
+     "most",
+     "holiest",
+     "holyst"
+    ],
+    [
+     "indicate",
+     "who does",
+     "indicator",
+     "indicater"
+    ],
+    [
+     "lovely",
+     "most",
+     "loveliest",
+     "lovelyst"
+    ],
+    [
+     "nasty",
+     "most",
+     "nastiest",
+     "nastyest"
+    ],
+    [
+     "occur",
+     "before",
+     "occurred",
+     "occured"
+    ],
+    [
+     "occur",
+     "going on",
+     "occurring",
+     "occuring"
+    ],
+    [
+     "rear",
+     "before",
+     "reared",
+     "reard"
+    ],
+    [
+     "sail",
+     "who does",
+     "sailor",
+     "sailer"
+    ],
+    [
+     "solicit",
+     "who does",
+     "solicitor",
+     "soliciter"
+    ],
+    [
+     "stun",
+     "before",
+     "stunned",
+     "stan"
+    ],
+    [
+     "thaw",
+     "before",
+     "thawed",
+     "thew"
+    ],
+    [
+     "transmit",
+     "going on",
+     "transmitting",
+     "transmiting"
+    ],
+    [
+     "transmit",
+     "who does",
+     "transmitter",
+     "transmiter"
+    ],
+    [
+     "ugly",
+     "most",
+     "ugliest",
+     "uglyest"
+    ],
+    [
+     "wind",
+     "before",
+     "winded",
+     "wound"
+    ]
+   ],
+   "exceptions_wrong": [
+    [
+     "basis",
+     "many",
+     "bases",
+     "basiss",
+     1
+    ],
+    [
+     "beat",
+     "before",
+     "beat",
+     "beated",
+     4
+    ],
+    [
+     "bleed",
+     "before",
+     "bled",
+     "bleeded",
+     2
+    ],
+    [
+     "blow",
+     "before",
+     "blew",
+     "blowed",
+     9
+    ],
+    [
+     "burst",
+     "before",
+     "burst",
+     "bursted",
+     1
+    ],
+    [
+     "child",
+     "many",
+     "children",
+     "childs",
+     80
+    ],
+    [
+     "come",
+     "before",
+     "came",
+     "comed",
+     218
+    ],
+    [
+     "deal",
+     "before",
+     "dealt",
+     "dealed",
+     1
+    ],
+    [
+     "eat",
+     "before",
+     "ate",
+     "eated",
+     8
+    ],
+    [
+     "fall",
+     "before",
+     "fell",
+     "falled",
+     32
+    ],
+    [
+     "feel",
+     "before",
+     "felt",
+     "feeled",
+     38
+    ],
+    [
+     "flee",
+     "before",
+     "fled",
+     "fleed",
+     4
+    ],
+    [
+     "foot",
+     "many",
+     "feet",
+     "foots",
+     36
+    ],
+    [
+     "gentleman",
+     "many",
+     "gentlemen",
+     "gentlemans",
+     50
+    ],
+    [
+     "give",
+     "before",
+     "gave",
+     "gived",
+     103
+    ],
+    [
+     "grow",
+     "before",
+     "grew",
+     "growed",
+     15
+    ],
+    [
+     "hang",
+     "before",
+     "hung",
+     "hanged",
+     3
+    ],
+    [
+     "have",
+     "before",
+     "had",
+     "haved",
+     605
+    ],
+    [
+     "hide",
+     "before",
+     "hid",
+     "hided",
+     4
+    ],
+    [
+     "hold",
+     "before",
+     "held",
+     "holded",
+     9
+    ],
+    [
+     "lay",
+     "before",
+     "laid",
+     "layed",
+     3
+    ],
+    [
+     "lead",
+     "before",
+     "led",
+     "leaded",
+     11
+    ],
+    [
+     "lie",
+     "before",
+     "lay",
+     "lied",
+     1
+    ],
+    [
+     "life",
+     "many",
+     "lives",
+     "lifes",
+     57
+    ],
+    [
+     "lose",
+     "before",
+     "lost",
+     "losed",
+     45
+    ],
+    [
+     "make",
+     "before",
+     "made",
+     "maked",
+     122
+    ],
+    [
+     "man",
+     "many",
+     "men",
+     "mans",
+     135
+    ],
+    [
+     "meet",
+     "before",
+     "met",
+     "meeted",
+     41
+    ],
+    [
+     "mouse",
+     "many",
+     "mice",
+     "mouses",
+     2
+    ],
+    [
+     "overcome",
+     "before",
+     "overcame",
+     "overcomed",
+     2
+    ],
+    [
+     "overthrow",
+     "before",
+     "overthrew",
+     "overthrowed",
+     1
+    ],
+    [
+     "pay",
+     "before",
+     "paid",
+     "payed",
+     13
+    ],
+    [
+     "read",
+     "before",
+     "read",
+     "readed",
+     13
+    ],
+    [
+     "ride",
+     "before",
+     "rode",
+     "rided",
+     3
+    ],
+    [
+     "rise",
+     "before",
+     "rose",
+     "rised",
+     13
+    ],
+    [
+     "seek",
+     "before",
+     "sought",
+     "seeked",
+     2
+    ],
+    [
+     "send",
+     "before",
+     "sent",
+     "sended",
+     21
+    ],
+    [
+     "sink",
+     "before",
+     "sank",
+     "sought",
+     1
+    ],
+    [
+     "sit",
+     "before",
+     "sat",
+     "sited",
+     10
+    ],
+    [
+     "slay",
+     "before",
+     "slew",
+     "slayed",
+     1
+    ],
+    [
+     "slide",
+     "before",
+     "slid",
+     "slided",
+     1
+    ],
+    [
+     "speak",
+     "before",
+     "spoke",
+     "speaked",
+     20
+    ],
+    [
+     "speed",
+     "before",
+     "sped",
+     "speeded",
+     1
+    ],
+    [
+     "stand",
+     "before",
+     "stood",
+     "standed",
+     13
+    ],
+    [
+     "steal",
+     "before",
+     "stole",
+     "stealed",
+     32
+    ],
+    [
+     "stink",
+     "before",
+     "stank",
+     "stought",
+     1
+    ],
+    [
+     "strike",
+     "before",
+     "struck",
+     "striked",
+     2
+    ],
+    [
+     "string",
+     "before",
+     "strung",
+     "stroung",
+     1
+    ],
+    [
+     "swear",
+     "before",
+     "swore",
+     "sweard",
+     5
+    ],
+    [
+     "take",
+     "before",
+     "took",
+     "taked",
+     137
+    ],
+    [
+     "understand",
+     "before",
+     "understood",
+     "understanded",
+     4
+    ],
+    [
+     "wake",
+     "before",
+     "woke",
+     "waked",
+     9
+    ],
+    [
+     "woman",
+     "many",
+     "women",
+     "womans",
+     92
+    ],
+    [
+     "write",
+     "before",
+     "wrote",
+     "writed",
+     32
+    ]
+   ],
+   "copying": {
+    "held_out/many": 0.9953488372093023,
+    "held_out/now": 0.9743589743589743,
+    "held_out/before": 0.8148148148148148,
+    "held_out/going on": 0.9396551724137931,
+    "held_out/who does": 0.8,
+    "held_out/more": 0.9333333333333333,
+    "held_out/most": 1.0,
+    "held_out": 0.9439252336448598,
+    "held_out_exceptions": 0.35714285714285715,
+    "made_up/many": 0.9833333333333333,
+    "made_up/now": 0.9833333333333333,
+    "made_up/before": 0.9,
+    "made_up/going on": 0.9666666666666667,
+    "made_up/who does": 0.65,
+    "made_up/more": 0.9333333333333333,
+    "made_up/most": 0.9166666666666666,
+    "made_up": 0.9047619047619048,
+    "berko": 0.7368421052631579
+   },
+   "commonest": {
+    "held_out/many": 0.9116279069767442,
+    "held_out/now": 0.8846153846153846,
+    "held_out/before": 0.4567901234567901,
+    "held_out/going on": 0.5,
+    "held_out/who does": 0.35,
+    "held_out/more": 0.4666666666666667,
+    "held_out/most": 0.4,
+    "held_out": 0.7065420560747664,
+    "held_out_exceptions": 0.0,
+    "made_up/many": 0.6166666666666667,
+    "made_up/now": 0.6166666666666667,
+    "made_up/before": 0.5333333333333333,
+    "made_up/going on": 0.7833333333333333,
+    "made_up/who does": 0.5333333333333333,
+    "made_up/more": 0.5333333333333333,
+    "made_up/most": 0.5333333333333333,
+    "made_up": 0.5928571428571429,
+    "berko": 0.5263157894736842
+   },
+   "before_heard": {
+    "right": 0.10426540284360189,
+    "rule": 0.6350710900473934,
+    "other": 0.26066350710900477
+   },
+   "exceptions_learned": 25,
+   "rule_then_right": 0.44,
+   "right_rule_right": 0.28
+  },
+  {
+   "seed": 1003,
+   "path": [
+    {
+     "heard": 256,
+     "exceptions_met": 18,
+     "right": 0.3333333333333333,
+     "rule": 0.6666666666666666,
+     "other": 0.0,
+     "rule_by_use": 0.4827586206896552,
+     "held_out": 0.8411214953271028,
+     "changes": 31
+    },
+    {
+     "heard": 512,
+     "exceptions_met": 26,
+     "right": 0.6538461538461539,
+     "rule": 0.23076923076923078,
+     "other": 0.11538461538461539,
+     "rule_by_use": 0.08403361344537816,
+     "held_out": 0.8280373831775701,
+     "changes": 41
+    },
+    {
+     "heard": 1024,
+     "exceptions_met": 37,
+     "right": 0.5675675675675675,
+     "rule": 0.40540540540540543,
+     "other": 0.02702702702702703,
+     "rule_by_use": 0.2857142857142857,
+     "held_out": 0.8654205607476636,
+     "changes": 48
+    },
+    {
+     "heard": 2048,
+     "exceptions_met": 48,
+     "right": 0.6875,
+     "rule": 0.25,
+     "other": 0.0625,
+     "rule_by_use": 0.14439655172413793,
+     "held_out": 0.8878504672897196,
+     "changes": 51
+    },
+    {
+     "heard": 4032,
+     "exceptions_met": 56,
+     "right": 0.5,
+     "rule": 0.4107142857142857,
+     "other": 0.08928571428571429,
+     "rule_by_use": 0.273224043715847,
+     "held_out": 0.8654205607476636,
+     "changes": 57
+    },
+    {
+     "heard": 7040,
+     "exceptions_met": 68,
+     "right": 0.5,
+     "rule": 0.4117647058823529,
+     "other": 0.08823529411764706,
+     "rule_by_use": 0.36795440151994935,
+     "held_out": 0.9401869158878504,
+     "changes": 60
+    },
+    {
+     "heard": 10048,
+     "exceptions_met": 73,
+     "right": 0.4931506849315068,
+     "rule": 0.3698630136986301,
+     "other": 0.136986301369863,
+     "rule_by_use": 0.3496223900488672,
+     "held_out": 0.9383177570093458,
+     "changes": 62
+    },
+    {
+     "heard": 15040,
+     "exceptions_met": 76,
+     "right": 0.5131578947368421,
+     "rule": 0.3684210526315789,
+     "other": 0.11842105263157894,
+     "rule_by_use": 0.30402384500745155,
+     "held_out": 0.9514018691588785,
+     "changes": 65
+    },
+    {
+     "heard": 20000,
+     "exceptions_met": 79,
+     "right": 0.5189873417721519,
+     "rule": 0.4050632911392405,
+     "other": 0.0759493670886076,
+     "rule_by_use": 0.2957621477701353,
+     "held_out": 0.9514018691588785,
+     "changes": 66
+    }
+   ],
+   "said_first": {
+    "go": [
+     [
+      64,
+      "gid"
+     ],
+     [
+      128,
+      "went"
+     ],
+     [
+      192,
+      "gid"
+     ],
+     [
+      256,
+      "went"
+     ]
+    ],
+    "teach": [],
+    "mouse": [
+     [
+      64,
+      "mouses"
+     ]
+    ],
+    "child": [
+     [
+      64,
+      "childs"
+     ],
+     [
+      2560,
+      "children"
+     ],
+     [
+      2880,
+      "childs"
+     ],
+     [
+      3136,
+      "children"
+     ],
+     [
+      3200,
+      "childs"
+     ],
+     [
+      3264,
+      "children"
+     ],
+     [
+      3904,
+      "childs"
+     ],
+     [
+      6208,
+      "children"
+     ],
+     [
+      6336,
+      "childs"
+     ]
+    ],
+    "foot": [
+     [
+      64,
+      "foots"
+     ],
+     [
+      7552,
+      "feet"
+     ],
+     [
+      7680,
+      "foots"
+     ]
+    ],
+    "run": [
+     [
+      64,
+      "rund"
+     ],
+     [
+      128,
+      "ran"
+     ],
+     [
+      1088,
+      "runed"
+     ],
+     [
+      1920,
+      "ran"
+     ],
+     [
+      2368,
+      "runed"
+     ],
+     [
+      3456,
+      "ran"
+     ],
+     [
+      3712,
+      "runned"
+     ],
+     [
+      4544,
+      "ran"
+     ],
+     [
+      11520,
+      "runed"
+     ],
+     [
+      11648,
+      "ran"
+     ],
+     [
+      11776,
+      "runed"
+     ],
+     [
+      11968,
+      "runned"
+     ],
+     [
+      12160,
+      "ran"
+     ],
+     [
+      12224,
+      "runned"
+     ],
+     [
+      14016,
+      "ran"
+     ],
+     [
+      14592,
+      "runed"
+     ],
+     [
+      14976,
+      "ran"
+     ],
+     [
+      15360,
+      "runned"
+     ],
+     [
+      16256,
+      "ran"
+     ],
+     [
+      18560,
+      "runed"
+     ],
+     [
+      19200,
+      "ran"
+     ]
+    ],
+    "eat": [
+     [
+      64,
+      "eating"
+     ],
+     [
+      128,
+      "eatd"
+     ],
+     [
+      192,
+      "eated"
+     ],
+     [
+      256,
+      "eatted"
+     ],
+     [
+      384,
+      "eating"
+     ],
+     [
+      512,
+      "eated"
+     ],
+     [
+      768,
+      "eat"
+     ],
+     [
+      896,
+      "eated"
+     ],
+     [
+      960,
+      "eat"
+     ],
+     [
+      1152,
+      "eated"
+     ],
+     [
+      1216,
+      "at"
+     ],
+     [
+      1280,
+      "eated"
+     ],
+     [
+      1344,
+      "eatd"
+     ],
+     [
+      1408,
+      "eated"
+     ],
+     [
+      1728,
+      "eatd"
+     ],
+     [
+      2048,
+      "eat"
+     ],
+     [
+      2176,
+      "eatd"
+     ],
+     [
+      2560,
+      "eated"
+     ],
+     [
+      4224,
+      "eat"
+     ],
+     [
+      4608,
+      "eated"
+     ],
+     [
+      5824,
+      "eat"
+     ],
+     [
+      6080,
+      "eated"
+     ],
+     [
+      8384,
+      "ate"
+     ],
+     [
+      8576,
+      "eated"
+     ],
+     [
+      9856,
+      "ate"
+     ],
+     [
+      11456,
+      "eated"
+     ],
+     [
+      11648,
+      "ate"
+     ],
+     [
+      11776,
+      "eated"
+     ],
+     [
+      11968,
+      "eat"
+     ],
+     [
+      14528,
+      "ate"
+     ],
+     [
+      15808,
+      "eated"
+     ],
+     [
+      16128,
+      "ate"
+     ],
+     [
+      16256,
+      "eated"
+     ],
+     [
+      17344,
+      "ate"
+     ],
+     [
+      17408,
+      "eat"
+     ]
+    ],
+    "come": [
+     [
+      64,
+      "comed"
+     ],
+     [
+      128,
+      "came"
+     ],
+     [
+      192,
+      "comed"
+     ],
+     [
+      320,
+      "came"
+     ],
+     [
+      384,
+      "comed"
+     ],
+     [
+      448,
+      "comt"
+     ],
+     [
+      576,
+      "comed"
+     ],
+     [
+      832,
+      "came"
+     ],
+     [
+      896,
+      "comed"
+     ],
+     [
+      1472,
+      "came"
+     ],
+     [
+      1664,
+      "comed"
+     ],
+     [
+      1728,
+      "came"
+     ],
+     [
+      1856,
+      "comed"
+     ],
+     [
+      1920,
+      "came"
+     ],
+     [
+      1984,
+      "comed"
+     ],
+     [
+      2048,
+      "came"
+     ],
+     [
+      2112,
+      "comed"
+     ],
+     [
+      2176,
+      "came"
+     ],
+     [
+      2752,
+      "comed"
+     ],
+     [
+      2816,
+      "came"
+     ],
+     [
+      3456,
+      "comed"
+     ],
+     [
+      3648,
+      "came"
+     ],
+     [
+      3840,
+      "comed"
+     ],
+     [
+      3904,
+      "came"
+     ],
+     [
+      4992,
+      "comed"
+     ],
+     [
+      5248,
+      "came"
+     ],
+     [
+      5632,
+      "comed"
+     ],
+     [
+      8000,
+      "came"
+     ],
+     [
+      8064,
+      "comed"
+     ],
+     [
+      8320,
+      "came"
+     ],
+     [
+      8448,
+      "comed"
+     ],
+     [
+      19200,
+      "came"
+     ]
+    ],
+    "bring": [],
+    "fall": [
+     [
+      64,
+      "falld"
+     ],
+     [
+      128,
+      "falled"
+     ],
+     [
+      320,
+      "falls"
+     ],
+     [
+      384,
+      "fell"
+     ],
+     [
+      640,
+      "falled"
+     ],
+     [
+      960,
+      "fell"
+     ],
+     [
+      1152,
+      "falled"
+     ],
+     [
+      1216,
+      "fell"
+     ],
+     [
+      1344,
+      "falled"
+     ],
+     [
+      14080,
+      "fell"
+     ],
+     [
+      14144,
+      "falled"
+     ]
+    ]
+   },
+   "kinds_met": 2077,
+   "brain": {
+    "held_out/many": 0.9767441860465116,
+    "held_out/now": 0.9871794871794872,
+    "held_out/before": 0.9012345679012346,
+    "held_out/going on": 0.9827586206896551,
+    "held_out/who does": 0.75,
+    "held_out/more": 0.9333333333333333,
+    "held_out/most": 0.6,
+    "held_out": 0.9514018691588785,
+    "held_out_exceptions": 0.21428571428571427,
+    "made_up/many": 0.9166666666666666,
+    "made_up/now": 0.9166666666666666,
+    "made_up/before": 0.8333333333333334,
+    "made_up/going on": 1.0,
+    "made_up/who does": 0.7833333333333333,
+    "made_up/more": 0.8,
+    "made_up/most": 0.7,
+    "made_up": 0.85,
+    "berko": 0.7368421052631579
+   },
+   "berko_said": {
+    "wug (many)": "wugs",
+    "lun (many)": "luns",
+    "tor (many)": "tors",
+    "heaf (many)": "heafs",
+    "cra (many)": "cras",
+    "tass (many)": "tasses",
+    "gutch (many)": "gutches",
+    "kazh (many)": "kazhs",
+    "niz (many)": "nizs",
+    "spow (before)": "spowed",
+    "rick (before)": "ricked",
+    "mot (before)": "mot",
+    "bod (before)": "bod",
+    "gling (before)": "glinged",
+    "bing (before)": "binged",
+    "zib (going on)": "zibbing",
+    "zib (who does)": "zibber",
+    "naz (now)": "nazs",
+    "loodge (now)": "loodges"
+   },
+   "made_up_wrong": [
+    [
+     "noshy",
+     "who does",
+     "noshyr"
+    ],
+    [
+     "noshy",
+     "most",
+     "noshies"
+    ],
+    [
+     "thot",
+     "before",
+     "thot"
+    ],
+    [
+     "thot",
+     "more",
+     "thoter"
+    ],
+    [
+     "thot",
+     "most",
+     "thotest"
+    ],
+    [
+     "strim",
+     "who does",
+     "strimer"
+    ],
+    [
+     "strim",
+     "more",
+     "strimer"
+    ],
+    [
+     "strim",
+     "most",
+     "strimming"
+    ],
+    [
+     "grelpy",
+     "who does",
+     "grelpies"
+    ],
+    [
+     "grelpy",
+     "most",
+     "grelpies"
+    ],
+    [
+     "prax",
+     "many",
+     "praxs"
+    ],
+    [
+     "prax",
+     "now",
+     "praxs"
+    ],
+    [
+     "prax",
+     "before",
+     "prax"
+    ],
+    [
+     "freb",
+     "before",
+     "freb"
+    ],
+    [
+     "freb",
+     "more",
+     "freber"
+    ],
+    [
+     "freb",
+     "most",
+     "frebest"
+    ],
+    [
+     "skim",
+     "who does",
+     "skimer"
+    ],
+    [
+     "skim",
+     "more",
+     "skimer"
+    ],
+    [
+     "skim",
+     "most",
+     "skimming"
+    ],
+    [
+     "plag",
+     "who does",
+     "plager"
+    ],
+    [
+     "plag",
+     "more",
+     "plager"
+    ],
+    [
+     "plag",
+     "most",
+     "plagest"
+    ],
+    [
+     "smind",
+     "before",
+     "smound"
+    ],
+    [
+     "licky",
+     "who does",
+     "lickyr"
+    ],
+    [
+     "licky",
+     "most",
+     "lickies"
+    ],
+    [
+     "thizz",
+     "many",
+     "thizzs"
+    ],
+    [
+     "thizz",
+     "now",
+     "thizzs"
+    ],
+    [
+     "slon",
+     "before",
+     "sloned"
+    ],
+    [
+     "slon",
+     "more",
+     "sloner"
+    ],
+    [
+     "slon",
+     "most",
+     "slonest"
+    ],
+    [
+     "plin",
+     "before",
+     "plined"
+    ],
+    [
+     "plin",
+     "more",
+     "pliner"
+    ],
+    [
+     "plin",
+     "most",
+     "plinest"
+    ],
+    [
+     "prote",
+     "who does",
+     "protor"
+    ],
+    [
+     "chesh",
+     "many",
+     "cheshs"
+    ],
+    [
+     "chesh",
+     "now",
+     "cheshs"
+    ],
+    [
+     "pozz",
+     "many",
+     "pozzs"
+    ],
+    [
+     "pozz",
+     "now",
+     "pozzs"
+    ],
+    [
+     "smip",
+     "before",
+     "smiped"
+    ],
+    [
+     "smip",
+     "who does",
+     "smiper"
+    ]
+   ],
+   "held_out_wrong": [
+    [
+     "box",
+     "before",
+     "boxed",
+     "box"
+    ],
+    [
+     "box",
+     "many",
+     "boxes",
+     "boxs"
+    ],
+    [
+     "compose",
+     "who does",
+     "composer",
+     "composor"
+    ],
+    [
+     "couch",
+     "many",
+     "couches",
+     "couchs"
+    ],
+    [
+     "drop",
+     "before",
+     "dropped",
+     "droped"
+    ],
+    [
+     "examine",
+     "who does",
+     "examiner",
+     "examinor"
+    ],
+    [
+     "expel",
+     "before",
+     "expelled",
+     "expeled"
+    ],
+    [
+     "finish",
+     "many",
+     "finishes",
+     "finishs"
+    ],
+    [
+     "finish",
+     "now",
+     "finishes",
+     "finishs"
+    ],
+    [
+     "flat",
+     "more",
+     "flatter",
+     "flater"
+    ],
+    [
+     "head",
+     "before",
+     "headed",
+     "head"
+    ],
+    [
+     "holy",
+     "most",
+     "holiest",
+     "holies"
+    ],
+    [
+     "lovely",
+     "most",
+     "loveliest",
+     "lovelies"
+    ],
+    [
+     "nasty",
+     "most",
+     "nastiest",
+     "nasties"
+    ],
+    [
+     "occur",
+     "before",
+     "occurred",
+     "occured"
+    ],
+    [
+     "occur",
+     "going on",
+     "occurring",
+     "occuring"
+    ],
+    [
+     "sail",
+     "who does",
+     "sailor",
+     "sailer"
+    ],
+    [
+     "sandwich",
+     "many",
+     "sandwiches",
+     "sandwichs"
+    ],
+    [
+     "skyrocket",
+     "before",
+     "skyrocketed",
+     "skyrocket"
+    ],
+    [
+     "solicit",
+     "who does",
+     "solicitor",
+     "solicitter"
+    ],
+    [
+     "splash",
+     "many",
+     "splashes",
+     "splashs"
+    ],
+    [
+     "stun",
+     "before",
+     "stunned",
+     "stuned"
+    ],
+    [
+     "transmit",
+     "going on",
+     "transmitting",
+     "transmiting"
+    ],
+    [
+     "transmit",
+     "who does",
+     "transmitter",
+     "transmiter"
+    ],
+    [
+     "ugly",
+     "most",
+     "ugliest",
+     "uglies"
+    ],
+    [
+     "wind",
+     "before",
+     "winded",
+     "wound"
+    ]
+   ],
+   "exceptions_wrong": [
+    [
+     "begin",
+     "before",
+     "began",
+     "begined",
+     20
+    ],
+    [
+     "blow",
+     "before",
+     "blew",
+     "blowed",
+     11
+    ],
+    [
+     "child",
+     "many",
+     "children",
+     "childs",
+     78
+    ],
+    [
+     "deal",
+     "before",
+     "dealt",
+     "dealed",
+     1
+    ],
+    [
+     "draw",
+     "before",
+     "drew",
+     "drawed",
+     7
+    ],
+    [
+     "eat",
+     "before",
+     "ate",
+     "eat",
+     10
+    ],
+    [
+     "fall",
+     "before",
+     "fell",
+     "falled",
+     37
+    ],
+    [
+     "feel",
+     "before",
+     "felt",
+     "feeled",
+     32
+    ],
+    [
+     "flee",
+     "before",
+     "fled",
+     "fleed",
+     4
+    ],
+    [
+     "foot",
+     "many",
+     "feet",
+     "foots",
+     47
+    ],
+    [
+     "give",
+     "before",
+     "gave",
+     "gived",
+     103
+    ],
+    [
+     "grow",
+     "before",
+     "grew",
+     "growed",
+     18
+    ],
+    [
+     "half",
+     "many",
+     "halves",
+     "halfs",
+     2
+    ],
+    [
+     "hang",
+     "before",
+     "hung",
+     "hanged",
+     3
+    ],
+    [
+     "have",
+     "before",
+     "had",
+     "haved",
+     580
+    ],
+    [
+     "hide",
+     "before",
+     "hid",
+     "hided",
+     3
+    ],
+    [
+     "hold",
+     "before",
+     "held",
+     "holded",
+     2
+    ],
+    [
+     "know",
+     "before",
+     "knew",
+     "knowed",
+     145
+    ],
+    [
+     "lead",
+     "before",
+     "led",
+     "lead",
+     12
+    ],
+    [
+     "lie",
+     "before",
+     "lay",
+     "lied",
+     1
+    ],
+    [
+     "lose",
+     "before",
+     "lost",
+     "losed",
+     34
+    ],
+    [
+     "make",
+     "before",
+     "made",
+     "mook",
+     122
+    ],
+    [
+     "man",
+     "many",
+     "men",
+     "mans",
+     136
+    ],
+    [
+     "mouse",
+     "many",
+     "mice",
+     "mouses",
+     1
+    ],
+    [
+     "ride",
+     "before",
+     "rode",
+     "rided",
+     2
+    ],
+    [
+     "ring",
+     "before",
+     "rang",
+     "ringed",
+     5
+    ],
+    [
+     "rise",
+     "before",
+     "rose",
+     "rised",
+     13
+    ],
+    [
+     "send",
+     "before",
+     "sent",
+     "sended",
+     23
+    ],
+    [
+     "sit",
+     "before",
+     "sat",
+     "sit",
+     10
+    ],
+    [
+     "slay",
+     "before",
+     "slew",
+     "slaid",
+     1
+    ],
+    [
+     "slide",
+     "before",
+     "slid",
+     "slided",
+     3
+    ],
+    [
+     "spin",
+     "before",
+     "spun",
+     "spined",
+     1
+    ],
+    [
+     "strike",
+     "before",
+     "struck",
+     "striked",
+     2
+    ],
+    [
+     "swear",
+     "before",
+     "swore",
+     "sweared",
+     7
+    ],
+    [
+     "swim",
+     "before",
+     "swam",
+     "swimmed",
+     1
+    ],
+    [
+     "understand",
+     "before",
+     "understood",
+     "understanded",
+     10
+    ],
+    [
+     "wake",
+     "before",
+     "woke",
+     "wook",
+     7
+    ],
+    [
+     "withdraw",
+     "before",
+     "withdrew",
+     "withdrawed",
+     1
+    ]
+   ],
+   "copying": {
+    "held_out/many": 0.9953488372093023,
+    "held_out/now": 0.9743589743589743,
+    "held_out/before": 0.8271604938271605,
+    "held_out/going on": 0.9310344827586207,
+    "held_out/who does": 0.85,
+    "held_out/more": 0.9333333333333333,
+    "held_out/most": 1.0,
+    "held_out": 0.9457943925233645,
+    "held_out_exceptions": 0.42857142857142855,
+    "made_up/many": 0.9666666666666667,
+    "made_up/now": 0.95,
+    "made_up/before": 0.7833333333333333,
+    "made_up/going on": 0.8666666666666667,
+    "made_up/who does": 0.7166666666666667,
+    "made_up/more": 0.8333333333333334,
+    "made_up/most": 0.8,
+    "made_up": 0.8452380952380952,
+    "berko": 0.7894736842105263
+   },
+   "commonest": {
+    "held_out/many": 0.9116279069767442,
+    "held_out/now": 0.8846153846153846,
+    "held_out/before": 0.4567901234567901,
+    "held_out/going on": 0.5,
+    "held_out/who does": 0.35,
+    "held_out/more": 0.4666666666666667,
+    "held_out/most": 0.4,
+    "held_out": 0.7065420560747664,
+    "held_out_exceptions": 0.0,
+    "made_up/many": 0.7666666666666667,
+    "made_up/now": 0.7666666666666667,
+    "made_up/before": 0.5,
+    "made_up/going on": 0.6,
+    "made_up/who does": 0.5,
+    "made_up/more": 0.5,
+    "made_up/most": 0.5,
+    "made_up": 0.5904761904761905,
+    "berko": 0.5263157894736842
+   },
+   "before_heard": {
+    "right": 0.0954653937947494,
+    "rule": 0.7088305489260143,
+    "other": 0.1957040572792363
+   },
+   "exceptions_learned": 41,
+   "rule_then_right": 0.5609756097560976,
+   "right_rule_right": 0.36585365853658536
+  },
+  {
+   "seed": 1004,
+   "path": [
+    {
+     "heard": 256,
+     "exceptions_met": 23,
+     "right": 0.5217391304347826,
+     "rule": 0.30434782608695654,
+     "other": 0.17391304347826086,
+     "rule_by_use": 0.30303030303030304,
+     "held_out": 0.7962616822429907,
+     "changes": 35
+    },
+    {
+     "heard": 512,
+     "exceptions_met": 29,
+     "right": 0.5517241379310345,
+     "rule": 0.3793103448275862,
+     "other": 0.06896551724137931,
+     "rule_by_use": 0.3387096774193548,
+     "held_out": 0.8186915887850468,
+     "changes": 42
+    },
+    {
+     "heard": 1024,
+     "exceptions_met": 40,
+     "right": 0.6,
+     "rule": 0.35,
+     "other": 0.05,
+     "rule_by_use": 0.41568627450980394,
+     "held_out": 0.8822429906542056,
+     "changes": 49
+    },
+    {
+     "heard": 2048,
+     "exceptions_met": 50,
+     "right": 0.5,
+     "rule": 0.5,
+     "other": 0.0,
+     "rule_by_use": 0.38095238095238093,
+     "held_out": 0.8672897196261682,
+     "changes": 56
+    },
+    {
+     "heard": 4032,
+     "exceptions_met": 61,
+     "right": 0.5081967213114754,
+     "rule": 0.4098360655737705,
+     "other": 0.08196721311475409,
+     "rule_by_use": 0.36503067484662577,
+     "held_out": 0.8990654205607477,
+     "changes": 60
+    },
+    {
+     "heard": 7040,
+     "exceptions_met": 65,
+     "right": 0.46153846153846156,
+     "rule": 0.46153846153846156,
+     "other": 0.07692307692307693,
+     "rule_by_use": 0.3743251349730054,
+     "held_out": 0.9289719626168225,
+     "changes": 62
+    },
+    {
+     "heard": 10048,
+     "exceptions_met": 71,
+     "right": 0.5915492957746479,
+     "rule": 0.28169014084507044,
+     "other": 0.1267605633802817,
+     "rule_by_use": 0.33164770332911925,
+     "held_out": 0.9252336448598131,
+     "changes": 63
+    },
+    {
+     "heard": 15040,
+     "exceptions_met": 75,
+     "right": 0.52,
+     "rule": 0.4,
+     "other": 0.08,
+     "rule_by_use": 0.3182204590535562,
+     "held_out": 0.9345794392523364,
+     "changes": 65
+    },
+    {
+     "heard": 20000,
+     "exceptions_met": 79,
+     "right": 0.4810126582278481,
+     "rule": 0.4050632911392405,
+     "other": 0.11392405063291139,
+     "rule_by_use": 0.3465982028241335,
+     "held_out": 0.9532710280373832,
+     "changes": 67
+    }
+   ],
+   "said_first": {
+    "go": [
+     [
+      64,
+      "went"
+     ],
+     [
+      192,
+      "gid"
+     ],
+     [
+      320,
+      "went"
+     ]
+    ],
+    "teach": [],
+    "mouse": [
+     [
+      64,
+      "mouses"
+     ]
+    ],
+    "child": [
+     [
+      64,
+      "childs"
+     ],
+     [
+      256,
+      "childer"
+     ],
+     [
+      320,
+      "childs"
+     ]
+    ],
+    "foot": [
+     [
+      64,
+      "foots"
+     ],
+     [
+      832,
+      "feet"
+     ],
+     [
+      1344,
+      "foots"
+     ],
+     [
+      1600,
+      "feet"
+     ],
+     [
+      2112,
+      "foots"
+     ],
+     [
+      2240,
+      "feet"
+     ],
+     [
+      2496,
+      "foots"
+     ],
+     [
+      2688,
+      "feet"
+     ],
+     [
+      4096,
+      "foots"
+     ],
+     [
+      4288,
+      "feet"
+     ],
+     [
+      4352,
+      "foots"
+     ],
+     [
+      4864,
+      "feet"
+     ],
+     [
+      4992,
+      "foots"
+     ],
+     [
+      5248,
+      "feet"
+     ],
+     [
+      5440,
+      "foots"
+     ],
+     [
+      5504,
+      "feet"
+     ],
+     [
+      5632,
+      "foots"
+     ],
+     [
+      5760,
+      "feet"
+     ],
+     [
+      5888,
+      "foots"
+     ],
+     [
+      6208,
+      "feet"
+     ],
+     [
+      6272,
+      "foots"
+     ],
+     [
+      6400,
+      "feet"
+     ],
+     [
+      6592,
+      "foots"
+     ],
+     [
+      7680,
+      "feet"
+     ],
+     [
+      8256,
+      "foots"
+     ],
+     [
+      8704,
+      "feet"
+     ],
+     [
+      8832,
+      "foots"
+     ],
+     [
+      10112,
+      "feet"
+     ],
+     [
+      10176,
+      "foots"
+     ]
+    ],
+    "run": [
+     [
+      64,
+      "runed"
+     ],
+     [
+      256,
+      "ran"
+     ],
+     [
+      384,
+      "runed"
+     ],
+     [
+      512,
+      "ran"
+     ],
+     [
+      704,
+      "runed"
+     ],
+     [
+      768,
+      "ran"
+     ],
+     [
+      832,
+      "runed"
+     ],
+     [
+      896,
+      "ran"
+     ],
+     [
+      960,
+      "runed"
+     ],
+     [
+      1344,
+      "run"
+     ],
+     [
+      1408,
+      "runed"
+     ],
+     [
+      1472,
+      "run"
+     ],
+     [
+      1600,
+      "runed"
+     ],
+     [
+      1856,
+      "runned"
+     ],
+     [
+      2112,
+      "runed"
+     ],
+     [
+      2496,
+      "run"
+     ],
+     [
+      2560,
+      "runed"
+     ],
+     [
+      2624,
+      "run"
+     ],
+     [
+      2688,
+      "runed"
+     ],
+     [
+      3712,
+      "run"
+     ],
+     [
+      3776,
+      "runed"
+     ],
+     [
+      4160,
+      "ran"
+     ],
+     [
+      5312,
+      "runned"
+     ],
+     [
+      5376,
+      "ran"
+     ],
+     [
+      7488,
+      "runned"
+     ],
+     [
+      7616,
+      "ran"
+     ],
+     [
+      9024,
+      "runned"
+     ],
+     [
+      9152,
+      "ran"
+     ],
+     [
+      19904,
+      "runned"
+     ],
+     [
+      20000,
+      "run"
+     ]
+    ],
+    "eat": [
+     [
+      64,
+      "eated"
+     ],
+     [
+      192,
+      "eatd"
+     ],
+     [
+      256,
+      "eat"
+     ],
+     [
+      448,
+      "eated"
+     ],
+     [
+      640,
+      "eat"
+     ],
+     [
+      1664,
+      "eated"
+     ],
+     [
+      2304,
+      "et"
+     ],
+     [
+      2432,
+      "eated"
+     ],
+     [
+      2496,
+      "ate"
+     ],
+     [
+      2816,
+      "eat"
+     ],
+     [
+      3200,
+      "ate"
+     ],
+     [
+      3584,
+      "eat"
+     ],
+     [
+      4288,
+      "eated"
+     ],
+     [
+      4864,
+      "eat"
+     ],
+     [
+      4992,
+      "eated"
+     ],
+     [
+      5120,
+      "eat"
+     ],
+     [
+      5184,
+      "eated"
+     ],
+     [
+      5952,
+      "eat"
+     ],
+     [
+      6400,
+      "ate"
+     ],
+     [
+      6592,
+      "eated"
+     ],
+     [
+      6912,
+      "ate"
+     ],
+     [
+      8064,
+      "eated"
+     ],
+     [
+      8320,
+      "ate"
+     ],
+     [
+      12608,
+      "eat"
+     ],
+     [
+      13056,
+      "ate"
+     ],
+     [
+      13248,
+      "eat"
+     ],
+     [
+      15616,
+      "eated"
+     ],
+     [
+      16000,
+      "ate"
+     ],
+     [
+      17024,
+      "eat"
+     ],
+     [
+      17216,
+      "ate"
+     ],
+     [
+      18304,
+      "eated"
+     ],
+     [
+      19776,
+      "eat"
+     ]
+    ],
+    "come": [
+     [
+      64,
+      "comes"
+     ],
+     [
+      128,
+      "comed"
+     ],
+     [
+      192,
+      "came"
+     ],
+     [
+      704,
+      "comed"
+     ],
+     [
+      768,
+      "came"
+     ],
+     [
+      1216,
+      "comed"
+     ],
+     [
+      9984,
+      "came"
+     ],
+     [
+      10048,
+      "comed"
+     ],
+     [
+      14784,
+      "came"
+     ],
+     [
+      14848,
+      "comed"
+     ],
+     [
+      16064,
+      "came"
+     ],
+     [
+      16448,
+      "comed"
+     ]
+    ],
+    "bring": [],
+    "fall": [
+     [
+      64,
+      "falled"
+     ]
+    ]
+   },
+   "kinds_met": 2083,
+   "brain": {
+    "held_out/many": 0.9953488372093023,
+    "held_out/now": 1.0,
+    "held_out/before": 0.8888888888888888,
+    "held_out/going on": 0.9827586206896551,
+    "held_out/who does": 0.65,
+    "held_out/more": 0.9333333333333333,
+    "held_out/most": 0.5,
+    "held_out": 0.9532710280373832,
+    "held_out_exceptions": 0.14285714285714285,
+    "made_up/many": 0.9333333333333333,
+    "made_up/now": 0.9333333333333333,
+    "made_up/before": 0.7833333333333333,
+    "made_up/going on": 0.9833333333333333,
+    "made_up/who does": 0.6,
+    "made_up/more": 0.85,
+    "made_up/most": 0.7166666666666667,
+    "made_up": 0.8285714285714286,
+    "berko": 0.6842105263157895
+   },
+   "berko_said": {
+    "wug (many)": "wugs",
+    "lun (many)": "luns",
+    "tor (many)": "tors",
+    "heaf (many)": "heafs",
+    "cra (many)": "cras",
+    "tass (many)": "tasses",
+    "gutch (many)": "gutches",
+    "kazh (many)": "kazhs",
+    "niz (many)": "nizs",
+    "spow (before)": "spew",
+    "rick (before)": "ricked",
+    "mot (before)": "mot",
+    "bod (before)": "bod",
+    "gling (before)": "glinged",
+    "bing (before)": "binged",
+    "zib (going on)": "zibbing",
+    "zib (who does)": "zibber",
+    "naz (now)": "nazs",
+    "loodge (now)": "loodges"
+   },
+   "made_up_wrong": [
+    [
+     "prink",
+     "before",
+     "prought"
+    ],
+    [
+     "clozzy",
+     "who does",
+     "clozzyr"
+    ],
+    [
+     "clozzy",
+     "most",
+     "clozzies"
+    ],
+    [
+     "nake",
+     "before",
+     "nook"
+    ],
+    [
+     "nake",
+     "who does",
+     "nakor"
+    ],
+    [
+     "frake",
+     "before",
+     "frook"
+    ],
+    [
+     "frake",
+     "who does",
+     "frakor"
+    ],
+    [
+     "reze",
+     "who does",
+     "rezor"
+    ],
+    [
+     "trem",
+     "before",
+     "trem"
+    ],
+    [
+     "trem",
+     "more",
+     "tremer"
+    ],
+    [
+     "trem",
+     "most",
+     "tremest"
+    ],
+    [
+     "hene",
+     "who does",
+     "henor"
+    ],
+    [
+     "clig",
+     "before",
+     "clug"
+    ],
+    [
+     "clig",
+     "who does",
+     "cliger"
+    ],
+    [
+     "clig",
+     "more",
+     "cliger"
+    ],
+    [
+     "clig",
+     "most",
+     "cligest"
+    ],
+    [
+     "crub",
+     "before",
+     "crub"
+    ],
+    [
+     "crub",
+     "more",
+     "cruber"
+    ],
+    [
+     "crub",
+     "most",
+     "crubest"
+    ],
+    [
+     "ritch",
+     "most",
+     "ritches"
+    ],
+    [
+     "fune",
+     "who does",
+     "funor"
+    ],
+    [
+     "spifty",
+     "who does",
+     "spifties"
+    ],
+    [
+     "spifty",
+     "most",
+     "spifties"
+    ],
+    [
+     "tink",
+     "before",
+     "tought"
+    ],
+    [
+     "mit",
+     "before",
+     "mit"
+    ],
+    [
+     "mit",
+     "more",
+     "miter"
+    ],
+    [
+     "spab",
+     "before",
+     "spab"
+    ],
+    [
+     "spab",
+     "more",
+     "spaber"
+    ],
+    [
+     "spab",
+     "most",
+     "spabest"
+    ],
+    [
+     "foke",
+     "who does",
+     "fokor"
+    ],
+    [
+     "stene",
+     "who does",
+     "stenor"
+    ],
+    [
+     "choze",
+     "who does",
+     "chozor"
+    ],
+    [
+     "thampy",
+     "who does",
+     "thampies"
+    ],
+    [
+     "thampy",
+     "most",
+     "thampies"
+    ],
+    [
+     "flane",
+     "who does",
+     "flanor"
+    ],
+    [
+     "klut",
+     "before",
+     "klut"
+    ],
+    [
+     "klut",
+     "more",
+     "kluter"
+    ],
+    [
+     "klut",
+     "most",
+     "klutest"
+    ],
+    [
+     "hazz",
+     "many",
+     "hazzs"
+    ],
+    [
+     "hazz",
+     "now",
+     "hazzs"
+    ]
+   ],
+   "held_out_wrong": [
+    [
+     "box",
+     "before",
+     "boxed",
+     "box"
+    ],
+    [
+     "box",
+     "many",
+     "boxes",
+     "boxs"
+    ],
+    [
+     "cater",
+     "who does",
+     "caterer",
+     "caterrer"
+    ],
+    [
+     "compose",
+     "who does",
+     "composer",
+     "composor"
+    ],
+    [
+     "con",
+     "going on",
+     "conning",
+     "coning"
+    ],
+    [
+     "examine",
+     "who does",
+     "examiner",
+     "examinor"
+    ],
+    [
+     "expel",
+     "going on",
+     "expelling",
+     "expeling"
+    ],
+    [
+     "flat",
+     "more",
+     "flatter",
+     "flater"
+    ],
+    [
+     "harsh",
+     "most",
+     "harshest",
+     "harshes"
+    ],
+    [
+     "head",
+     "before",
+     "headed",
+     "head"
+    ],
+    [
+     "holy",
+     "most",
+     "holiest",
+     "holies"
+    ],
+    [
+     "invade",
+     "who does",
+     "invader",
+     "invador"
+    ],
+    [
+     "lovely",
+     "most",
+     "loveliest",
+     "lovelies"
+    ],
+    [
+     "nasty",
+     "most",
+     "nastiest",
+     "nasties"
+    ],
+    [
+     "occur",
+     "before",
+     "occurred",
+     "occured"
+    ],
+    [
+     "sail",
+     "who does",
+     "sailor",
+     "sailer"
+    ],
+    [
+     "save",
+     "who does",
+     "saver",
+     "savor"
+    ],
+    [
+     "skyrocket",
+     "before",
+     "skyrocketed",
+     "skyrocket"
+    ],
+    [
+     "solicit",
+     "who does",
+     "solicitor",
+     "solicitter"
+    ],
+    [
+     "sound",
+     "before",
+     "sounded",
+     "sount"
+    ],
+    [
+     "sow",
+     "before",
+     "sowed",
+     "sew"
+    ],
+    [
+     "stun",
+     "before",
+     "stunned",
+     "stun"
+    ],
+    [
+     "thaw",
+     "before",
+     "thawed",
+     "thaw"
+    ],
+    [
+     "ugly",
+     "most",
+     "ugliest",
+     "uglies"
+    ],
+    [
+     "wind",
+     "before",
+     "winded",
+     "wound"
+    ]
+   ],
+   "exceptions_wrong": [
+    [
+     "break",
+     "before",
+     "broke",
+     "breaked",
+     33
+    ],
+    [
+     "child",
+     "many",
+     "children",
+     "childs",
+     87
+    ],
+    [
+     "cling",
+     "before",
+     "clung",
+     "clinged",
+     1
+    ],
+    [
+     "come",
+     "before",
+     "came",
+     "comed",
+     230
+    ],
+    [
+     "deal",
+     "before",
+     "dealt",
+     "dealed",
+     1
+    ],
+    [
+     "eat",
+     "before",
+     "ate",
+     "eat",
+     9
+    ],
+    [
+     "fall",
+     "before",
+     "fell",
+     "falled",
+     40
+    ],
+    [
+     "flee",
+     "before",
+     "fled",
+     "fleed",
+     4
+    ],
+    [
+     "foot",
+     "many",
+     "feet",
+     "foots",
+     51
+    ],
+    [
+     "foresee",
+     "before",
+     "foresaw",
+     "foreseed",
+     1
+    ],
+    [
+     "give",
+     "before",
+     "gave",
+     "gived",
+     112
+    ],
+    [
+     "hang",
+     "before",
+     "hung",
+     "hanged",
+     3
+    ],
+    [
+     "have",
+     "before",
+     "had",
+     "haved",
+     574
+    ],
+    [
+     "hear",
+     "before",
+     "heard",
+     "heared",
+     67
+    ],
+    [
+     "hide",
+     "before",
+     "hid",
+     "hided",
+     3
+    ],
+    [
+     "lead",
+     "before",
+     "led",
+     "lead",
+     10
+    ],
+    [
+     "lie",
+     "before",
+     "lay",
+     "lied",
+     2
+    ],
+    [
+     "life",
+     "many",
+     "lives",
+     "lifes",
+     51
+    ],
+    [
+     "lose",
+     "before",
+     "lost",
+     "losed",
+     56
+    ],
+    [
+     "make",
+     "before",
+     "made",
+     "mook",
+     111
+    ],
+    [
+     "man",
+     "many",
+     "men",
+     "mans",
+     139
+    ],
+    [
+     "meet",
+     "before",
+     "met",
+     "meeted",
+     46
+    ],
+    [
+     "mouse",
+     "many",
+     "mice",
+     "mouses",
+     1
+    ],
+    [
+     "overcome",
+     "before",
+     "overcame",
+     "overcomed",
+     1
+    ],
+    [
+     "overthrow",
+     "before",
+     "overthrew",
+     "overthrowed",
+     1
+    ],
+    [
+     "ring",
+     "before",
+     "rang",
+     "ringed",
+     1
+    ],
+    [
+     "rise",
+     "before",
+     "rose",
+     "rised",
+     14
+    ],
+    [
+     "run",
+     "before",
+     "ran",
+     "run",
+     36
+    ],
+    [
+     "sink",
+     "before",
+     "sank",
+     "sought",
+     3
+    ],
+    [
+     "sit",
+     "before",
+     "sat",
+     "sit",
+     4
+    ],
+    [
+     "slay",
+     "before",
+     "slew",
+     "slaid",
+     1
+    ],
+    [
+     "slide",
+     "before",
+     "slid",
+     "slided",
+     1
+    ],
+    [
+     "speak",
+     "before",
+     "spoke",
+     "speaked",
+     26
+    ],
+    [
+     "speed",
+     "before",
+     "sped",
+     "speeded",
+     1
+    ],
+    [
+     "spin",
+     "before",
+     "spun",
+     "spin",
+     2
+    ],
+    [
+     "steal",
+     "before",
+     "stole",
+     "stealed",
+     30
+    ],
+    [
+     "strike",
+     "before",
+     "struck",
+     "striked",
+     3
+    ],
+    [
+     "string",
+     "before",
+     "strung",
+     "stringed",
+     4
+    ],
+    [
+     "swear",
+     "before",
+     "swore",
+     "sweared",
+     4
+    ],
+    [
+     "wake",
+     "before",
+     "woke",
+     "wook",
+     6
+    ],
+    [
+     "write",
+     "before",
+     "wrote",
+     "writed",
+     32
+    ]
+   ],
+   "copying": {
+    "held_out/many": 0.9953488372093023,
+    "held_out/now": 0.9743589743589743,
+    "held_out/before": 0.8395061728395061,
+    "held_out/going on": 0.9310344827586207,
+    "held_out/who does": 0.75,
+    "held_out/more": 0.9333333333333333,
+    "held_out/most": 1.0,
+    "held_out": 0.9439252336448598,
+    "held_out_exceptions": 0.35714285714285715,
+    "made_up/many": 0.95,
+    "made_up/now": 0.95,
+    "made_up/before": 0.9,
+    "made_up/going on": 0.9666666666666667,
+    "made_up/who does": 0.7666666666666667,
+    "made_up/more": 0.85,
+    "made_up/most": 0.85,
+    "made_up": 0.8904761904761904,
+    "berko": 0.6842105263157895
+   },
+   "commonest": {
+    "held_out/many": 0.9116279069767442,
+    "held_out/now": 0.8846153846153846,
+    "held_out/before": 0.4567901234567901,
+    "held_out/going on": 0.5,
+    "held_out/who does": 0.35,
+    "held_out/more": 0.4666666666666667,
+    "held_out/most": 0.4,
+    "held_out": 0.7065420560747664,
+    "held_out_exceptions": 0.0,
+    "made_up/many": 0.7166666666666667,
+    "made_up/now": 0.7166666666666667,
+    "made_up/before": 0.48333333333333334,
+    "made_up/going on": 0.6,
+    "made_up/who does": 0.48333333333333334,
+    "made_up/more": 0.48333333333333334,
+    "made_up/most": 0.48333333333333334,
+    "made_up": 0.5666666666666667,
+    "berko": 0.5263157894736842
+   },
+   "before_heard": {
+    "right": 0.12285012285012285,
+    "rule": 0.6142506142506142,
+    "other": 0.2628992628992629
+   },
+   "exceptions_learned": 38,
+   "rule_then_right": 0.39473684210526316,
+   "right_rule_right": 0.21052631578947367
+  },
+  {
+   "seed": 1005,
+   "path": [
+    {
+     "heard": 256,
+     "exceptions_met": 17,
+     "right": 0.4117647058823529,
+     "rule": 0.5294117647058824,
+     "other": 0.058823529411764705,
+     "rule_by_use": 0.5,
+     "held_out": 0.7981308411214953,
+     "changes": 35
+    },
+    {
+     "heard": 512,
+     "exceptions_met": 24,
+     "right": 0.7083333333333334,
+     "rule": 0.20833333333333334,
+     "other": 0.08333333333333333,
+     "rule_by_use": 0.15384615384615385,
+     "held_out": 0.8093457943925234,
+     "changes": 40
+    },
+    {
+     "heard": 1024,
+     "exceptions_met": 39,
+     "right": 0.5384615384615384,
+     "rule": 0.2564102564102564,
+     "other": 0.20512820512820512,
+     "rule_by_use": 0.1643835616438356,
+     "held_out": 0.8168224299065421,
+     "changes": 50
+    },
+    {
+     "heard": 2048,
+     "exceptions_met": 47,
+     "right": 0.425531914893617,
+     "rule": 0.44680851063829785,
+     "other": 0.1276595744680851,
+     "rule_by_use": 0.3534675615212528,
+     "held_out": 0.8654205607476636,
+     "changes": 53
+    },
+    {
+     "heard": 4032,
+     "exceptions_met": 55,
+     "right": 0.5454545454545454,
+     "rule": 0.3090909090909091,
+     "other": 0.14545454545454545,
+     "rule_by_use": 0.3734533183352081,
+     "held_out": 0.9177570093457944,
+     "changes": 58
+    },
+    {
+     "heard": 7040,
+     "exceptions_met": 62,
+     "right": 0.45161290322580644,
+     "rule": 0.5,
+     "other": 0.04838709677419355,
+     "rule_by_use": 0.43384223918575066,
+     "held_out": 0.9271028037383178,
+     "changes": 63
+    },
+    {
+     "heard": 10048,
+     "exceptions_met": 65,
+     "right": 0.4461538461538462,
+     "rule": 0.5230769230769231,
+     "other": 0.03076923076923077,
+     "rule_by_use": 0.4482911673324456,
+     "held_out": 0.9457943925233645,
+     "changes": 64
+    },
+    {
+     "heard": 15040,
+     "exceptions_met": 72,
+     "right": 0.625,
+     "rule": 0.2777777777777778,
+     "other": 0.09722222222222222,
+     "rule_by_use": 0.2601002654084341,
+     "held_out": 0.9476635514018692,
+     "changes": 65
+    },
+    {
+     "heard": 20000,
+     "exceptions_met": 75,
+     "right": 0.5466666666666666,
+     "rule": 0.36,
+     "other": 0.09333333333333334,
+     "rule_by_use": 0.35924276169265035,
+     "held_out": 0.9588785046728971,
+     "changes": 67
+    }
+   ],
+   "said_first": {
+    "go": [
+     [
+      64,
+      "going"
+     ],
+     [
+      128,
+      "gid"
+     ],
+     [
+      192,
+      "went"
+     ],
+     [
+      256,
+      "gid"
+     ],
+     [
+      448,
+      "went"
+     ],
+     [
+      2176,
+      "gid"
+     ],
+     [
+      11648,
+      "went"
+     ],
+     [
+      13056,
+      "gid"
+     ],
+     [
+      13120,
+      "went"
+     ]
+    ],
+    "teach": [],
+    "mouse": [
+     [
+      64,
+      "mouses"
+     ]
+    ],
+    "child": [
+     [
+      64,
+      "childs"
+     ],
+     [
+      9920,
+      "children"
+     ],
+     [
+      10176,
+      "childs"
+     ]
+    ],
+    "foot": [
+     [
+      64,
+      "foots"
+     ],
+     [
+      6400,
+      "feet"
+     ],
+     [
+      6464,
+      "foots"
+     ],
+     [
+      12416,
+      "feet"
+     ],
+     [
+      13824,
+      "foots"
+     ],
+     [
+      14144,
+      "feet"
+     ],
+     [
+      14208,
+      "foots"
+     ],
+     [
+      14272,
+      "feet"
+     ],
+     [
+      14400,
+      "foots"
+     ]
+    ],
+    "run": [
+     [
+      64,
+      "ran"
+     ],
+     [
+      256,
+      "runned"
+     ],
+     [
+      320,
+      "ran"
+     ],
+     [
+      704,
+      "runed"
+     ],
+     [
+      960,
+      "ran"
+     ],
+     [
+      1088,
+      "runed"
+     ],
+     [
+      1344,
+      "running"
+     ],
+     [
+      1408,
+      "ran"
+     ]
+    ],
+    "eat": [
+     [
+      64,
+      "eats"
+     ],
+     [
+      128,
+      "eat"
+     ],
+     [
+      192,
+      "eating"
+     ],
+     [
+      256,
+      "eatd"
+     ],
+     [
+      320,
+      "eated"
+     ],
+     [
+      384,
+      "eat"
+     ],
+     [
+      576,
+      "eated"
+     ],
+     [
+      640,
+      "eat"
+     ],
+     [
+      704,
+      "at"
+     ],
+     [
+      768,
+      "eating"
+     ],
+     [
+      832,
+      "eated"
+     ],
+     [
+      960,
+      "ate"
+     ],
+     [
+      4416,
+      "eated"
+     ],
+     [
+      5120,
+      "ate"
+     ],
+     [
+      7232,
+      "eated"
+     ],
+     [
+      7680,
+      "ate"
+     ],
+     [
+      9984,
+      "eated"
+     ],
+     [
+      13632,
+      "eat"
+     ],
+     [
+      15296,
+      "eated"
+     ],
+     [
+      17600,
+      "eat"
+     ],
+     [
+      19136,
+      "eated"
+     ],
+     [
+      19456,
+      "ate"
+     ]
+    ],
+    "come": [
+     [
+      64,
+      "came"
+     ],
+     [
+      256,
+      "comed"
+     ],
+     [
+      384,
+      "came"
+     ],
+     [
+      704,
+      "comed"
+     ],
+     [
+      896,
+      "came"
+     ],
+     [
+      960,
+      "comed"
+     ],
+     [
+      1024,
+      "came"
+     ],
+     [
+      1152,
+      "comed"
+     ],
+     [
+      1600,
+      "came"
+     ],
+     [
+      1984,
+      "comed"
+     ],
+     [
+      2112,
+      "came"
+     ],
+     [
+      2368,
+      "comed"
+     ],
+     [
+      3392,
+      "came"
+     ],
+     [
+      3456,
+      "comd"
+     ],
+     [
+      3776,
+      "comed"
+     ],
+     [
+      5184,
+      "came"
+     ],
+     [
+      6336,
+      "comed"
+     ],
+     [
+      7488,
+      "came"
+     ],
+     [
+      9600,
+      "comed"
+     ],
+     [
+      11328,
+      "came"
+     ],
+     [
+      12032,
+      "comed"
+     ],
+     [
+      12352,
+      "came"
+     ],
+     [
+      12416,
+      "comed"
+     ],
+     [
+      12736,
+      "came"
+     ],
+     [
+      12928,
+      "comed"
+     ],
+     [
+      14016,
+      "came"
+     ],
+     [
+      16896,
+      "comed"
+     ],
+     [
+      17024,
+      "came"
+     ],
+     [
+      17600,
+      "comed"
+     ],
+     [
+      18944,
+      "came"
+     ],
+     [
+      19392,
+      "comed"
+     ]
+    ],
+    "bring": [],
+    "fall": [
+     [
+      64,
+      "falled"
+     ],
+     [
+      256,
+      "fallled"
+     ],
+     [
+      320,
+      "falling"
+     ],
+     [
+      576,
+      "falled"
+     ],
+     [
+      640,
+      "fallled"
+     ],
+     [
+      704,
+      "falled"
+     ],
+     [
+      768,
+      "fell"
+     ],
+     [
+      832,
+      "falled"
+     ],
+     [
+      2176,
+      "fell"
+     ],
+     [
+      2496,
+      "falled"
+     ],
+     [
+      2816,
+      "fell"
+     ],
+     [
+      2880,
+      "falled"
+     ]
+    ]
+   },
+   "kinds_met": 2071,
+   "brain": {
+    "held_out/many": 0.986046511627907,
+    "held_out/now": 1.0,
+    "held_out/before": 0.9012345679012346,
+    "held_out/going on": 0.9741379310344828,
+    "held_out/who does": 0.65,
+    "held_out/more": 0.9333333333333333,
+    "held_out/most": 1.0,
+    "held_out": 0.9588785046728971,
+    "held_out_exceptions": 0.21428571428571427,
+    "made_up/many": 0.9833333333333333,
+    "made_up/now": 1.0,
+    "made_up/before": 0.8333333333333334,
+    "made_up/going on": 0.95,
+    "made_up/who does": 0.5666666666666667,
+    "made_up/more": 0.7833333333333333,
+    "made_up/most": 0.8166666666666667,
+    "made_up": 0.8476190476190476,
+    "berko": 0.631578947368421
+   },
+   "berko_said": {
+    "wug (many)": "wugs",
+    "lun (many)": "luns",
+    "tor (many)": "tors",
+    "heaf (many)": "heafs",
+    "cra (many)": "cras",
+    "tass (many)": "tasses",
+    "gutch (many)": "gutches",
+    "kazh (many)": "kazhs",
+    "niz (many)": "nizs",
+    "spow (before)": "spew",
+    "rick (before)": "ricked",
+    "mot (before)": "mot",
+    "bod (before)": "bed",
+    "gling (before)": "glang",
+    "bing (before)": "bang",
+    "zib (going on)": "zibbing",
+    "zib (who does)": "ziber",
+    "naz (now)": "nazs",
+    "loodge (now)": "loodges"
+   },
+   "made_up_wrong": [
+    [
+     "thady",
+     "who does",
+     "thadies"
+    ],
+    [
+     "blone",
+     "who does",
+     "blonor"
+    ],
+    [
+     "drote",
+     "who does",
+     "drotor"
+    ],
+    [
+     "hamy",
+     "who does",
+     "hamies"
+    ],
+    [
+     "mone",
+     "who does",
+     "monor"
+    ],
+    [
+     "gut",
+     "before",
+     "gut"
+    ],
+    [
+     "gut",
+     "more",
+     "guter"
+    ],
+    [
+     "splad",
+     "before",
+     "splad"
+    ],
+    [
+     "splad",
+     "going on",
+     "splading"
+    ],
+    [
+     "splad",
+     "who does",
+     "splader"
+    ],
+    [
+     "splad",
+     "more",
+     "splader"
+    ],
+    [
+     "splad",
+     "most",
+     "spladest"
+    ],
+    [
+     "mize",
+     "who does",
+     "mizor"
+    ],
+    [
+     "skoze",
+     "who does",
+     "skozor"
+    ],
+    [
+     "vene",
+     "who does",
+     "venor"
+    ],
+    [
+     "flud",
+     "before",
+     "flad"
+    ],
+    [
+     "flud",
+     "who does",
+     "fluder"
+    ],
+    [
+     "flud",
+     "more",
+     "fluder"
+    ],
+    [
+     "flud",
+     "most",
+     "fludest"
+    ],
+    [
+     "strod",
+     "before",
+     "stred"
+    ],
+    [
+     "strod",
+     "who does",
+     "stroder"
+    ],
+    [
+     "strod",
+     "more",
+     "stroder"
+    ],
+    [
+     "strod",
+     "most",
+     "strodest"
+    ],
+    [
+     "blun",
+     "before",
+     "blan"
+    ],
+    [
+     "blun",
+     "more",
+     "bluner"
+    ],
+    [
+     "blun",
+     "most",
+     "blunning"
+    ],
+    [
+     "vake",
+     "who does",
+     "vakor"
+    ],
+    [
+     "jid",
+     "before",
+     "jud"
+    ],
+    [
+     "jid",
+     "who does",
+     "jider"
+    ],
+    [
+     "jid",
+     "more",
+     "jider"
+    ],
+    [
+     "jid",
+     "most",
+     "jidest"
+    ],
+    [
+     "brate",
+     "who does",
+     "brator"
+    ],
+    [
+     "vust",
+     "who does",
+     "vustor"
+    ],
+    [
+     "bot",
+     "before",
+     "bot"
+    ],
+    [
+     "bot",
+     "more",
+     "boter"
+    ],
+    [
+     "lad",
+     "before",
+     "lad"
+    ],
+    [
+     "lad",
+     "going on",
+     "lading"
+    ],
+    [
+     "lad",
+     "who does",
+     "lader"
+    ],
+    [
+     "lad",
+     "more",
+     "lader"
+    ],
+    [
+     "lad",
+     "most",
+     "ladest"
+    ]
+   ],
+   "held_out_wrong": [
+    [
+     "box",
+     "many",
+     "boxes",
+     "boxs"
+    ],
+    [
+     "cater",
+     "who does",
+     "caterer",
+     "catered"
+    ],
+    [
+     "compose",
+     "who does",
+     "composer",
+     "composor"
+    ],
+    [
+     "drop",
+     "before",
+     "dropped",
+     "droped"
+    ],
+    [
+     "examine",
+     "who does",
+     "examiner",
+     "examinor"
+    ],
+    [
+     "expel",
+     "before",
+     "expelled",
+     "explt"
+    ],
+    [
+     "expel",
+     "going on",
+     "expelling",
+     "expeling"
+    ],
+    [
+     "finish",
+     "many",
+     "finishes",
+     "finishs"
+    ],
+    [
+     "flat",
+     "more",
+     "flatter",
+     "flater"
+    ],
+    [
+     "head",
+     "before",
+     "headed",
+     "hed"
+    ],
+    [
+     "invade",
+     "who does",
+     "invader",
+     "invador"
+    ],
+    [
+     "occur",
+     "before",
+     "occurred",
+     "occured"
+    ],
+    [
+     "occur",
+     "going on",
+     "occurring",
+     "occuring"
+    ],
+    [
+     "rear",
+     "before",
+     "reared",
+     "reard"
+    ],
+    [
+     "sail",
+     "who does",
+     "sailor",
+     "sailer"
+    ],
+    [
+     "sandwich",
+     "many",
+     "sandwiches",
+     "sandwichs"
+    ],
+    [
+     "save",
+     "who does",
+     "saver",
+     "savor"
+    ],
+    [
+     "solicit",
+     "who does",
+     "solicitor",
+     "solicitter"
+    ],
+    [
+     "sow",
+     "before",
+     "sowed",
+     "sew"
+    ],
+    [
+     "stun",
+     "before",
+     "stunned",
+     "stan"
+    ],
+    [
+     "thaw",
+     "before",
+     "thawed",
+     "thew"
+    ],
+    [
+     "transmit",
+     "going on",
+     "transmitting",
+     "transmiting"
+    ]
+   ],
+   "exceptions_wrong": [
+    [
+     "begin",
+     "before",
+     "began",
+     "begined",
+     9
+    ],
+    [
+     "child",
+     "many",
+     "children",
+     "childs",
+     101
+    ],
+    [
+     "come",
+     "before",
+     "came",
+     "comed",
+     206
+    ],
+    [
+     "creep",
+     "before",
+     "crept",
+     "creeped",
+     1
+    ],
+    [
+     "fall",
+     "before",
+     "fell",
+     "falled",
+     22
+    ],
+    [
+     "flee",
+     "before",
+     "fled",
+     "fleed",
+     4
+    ],
+    [
+     "foot",
+     "many",
+     "feet",
+     "foots",
+     56
+    ],
+    [
+     "forecast",
+     "before",
+     "forecast",
+     "forecasted",
+     2
+    ],
+    [
+     "gentleman",
+     "many",
+     "gentlemen",
+     "gentlemans",
+     37
+    ],
+    [
+     "give",
+     "before",
+     "gave",
+     "gived",
+     97
+    ],
+    [
+     "hang",
+     "before",
+     "hung",
+     "hanged",
+     7
+    ],
+    [
+     "have",
+     "before",
+     "had",
+     "haved",
+     591
+    ],
+    [
+     "hide",
+     "before",
+     "hid",
+     "hided",
+     4
+    ],
+    [
+     "lie",
+     "before",
+     "lay",
+     "lied",
+     3
+    ],
+    [
+     "lose",
+     "before",
+     "lost",
+     "losed",
+     50
+    ],
+    [
+     "make",
+     "before",
+     "made",
+     "maked",
+     114
+    ],
+    [
+     "mouse",
+     "many",
+     "mice",
+     "mouses",
+     3
+    ],
+    [
+     "overcome",
+     "before",
+     "overcame",
+     "overcomed",
+     1
+    ],
+    [
+     "read",
+     "before",
+     "read",
+     "red",
+     19
+    ],
+    [
+     "ride",
+     "before",
+     "rode",
+     "rided",
+     1
+    ],
+    [
+     "rise",
+     "before",
+     "rose",
+     "rised",
+     4
+    ],
+    [
+     "send",
+     "before",
+     "sent",
+     "sended",
+     21
+    ],
+    [
+     "sink",
+     "before",
+     "sank",
+     "sought",
+     3
+    ],
+    [
+     "sit",
+     "before",
+     "sat",
+     "sit",
+     9
+    ],
+    [
+     "slay",
+     "before",
+     "slew",
+     "slaid",
+     1
+    ],
+    [
+     "stink",
+     "before",
+     "stank",
+     "stought",
+     1
+    ],
+    [
+     "strike",
+     "before",
+     "struck",
+     "striked",
+     2
+    ],
+    [
+     "string",
+     "before",
+     "strung",
+     "strang",
+     1
+    ],
+    [
+     "swear",
+     "before",
+     "swore",
+     "sweard",
+     4
+    ],
+    [
+     "take",
+     "before",
+     "took",
+     "taked",
+     157
+    ],
+    [
+     "understand",
+     "before",
+     "understood",
+     "understanded",
+     5
+    ],
+    [
+     "wake",
+     "before",
+     "woke",
+     "waked",
+     6
+    ],
+    [
+     "woman",
+     "many",
+     "women",
+     "womans",
+     82
+    ],
+    [
+     "write",
+     "before",
+     "wrote",
+     "writed",
+     27
+    ]
+   ],
+   "copying": {
+    "held_out/many": 0.9906976744186047,
+    "held_out/now": 0.9743589743589743,
+    "held_out/before": 0.8271604938271605,
+    "held_out/going on": 0.9482758620689655,
+    "held_out/who does": 0.85,
+    "held_out/more": 0.9333333333333333,
+    "held_out/most": 1.0,
+    "held_out": 0.9476635514018692,
+    "held_out_exceptions": 0.42857142857142855,
+    "made_up/many": 0.9833333333333333,
+    "made_up/now": 1.0,
+    "made_up/before": 0.8,
+    "made_up/going on": 0.85,
+    "made_up/who does": 0.7333333333333333,
+    "made_up/more": 0.8,
+    "made_up/most": 0.7833333333333333,
+    "made_up": 0.85,
+    "berko": 0.7368421052631579
+   },
+   "commonest": {
+    "held_out/many": 0.9116279069767442,
+    "held_out/now": 0.8846153846153846,
+    "held_out/before": 0.4567901234567901,
+    "held_out/going on": 0.5,
+    "held_out/who does": 0.35,
+    "held_out/more": 0.4666666666666667,
+    "held_out/most": 0.4,
+    "held_out": 0.7065420560747664,
+    "held_out_exceptions": 0.0,
+    "made_up/many": 0.8666666666666667,
+    "made_up/now": 0.8666666666666667,
+    "made_up/before": 0.5333333333333333,
+    "made_up/going on": 0.5833333333333334,
+    "made_up/who does": 0.5333333333333333,
+    "made_up/more": 0.5333333333333333,
+    "made_up/most": 0.5333333333333333,
+    "made_up": 0.6357142857142857,
+    "berko": 0.5263157894736842
+   },
+   "before_heard": {
+    "right": 0.08558558558558559,
+    "rule": 0.6171171171171171,
+    "other": 0.2972972972972973
+   },
+   "exceptions_learned": 41,
+   "rule_then_right": 0.5365853658536586,
+   "right_rule_right": 0.3902439024390244
+  },
+  {
+   "seed": 1006,
+   "path": [
+    {
+     "heard": 256,
+     "exceptions_met": 27,
+     "right": 0.6296296296296297,
+     "rule": 0.18518518518518517,
+     "other": 0.18518518518518517,
+     "rule_by_use": 0.22033898305084745,
+     "held_out": 0.7401869158878505,
+     "changes": 33
+    },
+    {
+     "heard": 512,
+     "exceptions_met": 35,
+     "right": 0.42857142857142855,
+     "rule": 0.4857142857142857,
+     "other": 0.08571428571428572,
+     "rule_by_use": 0.452991452991453,
+     "held_out": 0.8093457943925234,
+     "changes": 38
+    },
+    {
+     "heard": 1024,
+     "exceptions_met": 43,
+     "right": 0.4186046511627907,
+     "rule": 0.5116279069767442,
+     "other": 0.06976744186046512,
+     "rule_by_use": 0.44144144144144143,
+     "held_out": 0.8616822429906542,
+     "changes": 45
+    },
+    {
+     "heard": 2048,
+     "exceptions_met": 53,
+     "right": 0.2641509433962264,
+     "rule": 0.5660377358490566,
+     "other": 0.16981132075471697,
+     "rule_by_use": 0.5054229934924078,
+     "held_out": 0.874766355140187,
+     "changes": 50
+    },
+    {
+     "heard": 4032,
+     "exceptions_met": 60,
+     "right": 0.38333333333333336,
+     "rule": 0.55,
+     "other": 0.06666666666666667,
+     "rule_by_use": 0.47844827586206895,
+     "held_out": 0.9271028037383178,
+     "changes": 57
+    },
+    {
+     "heard": 7040,
+     "exceptions_met": 64,
+     "right": 0.515625,
+     "rule": 0.421875,
+     "other": 0.0625,
+     "rule_by_use": 0.304755944931164,
+     "held_out": 0.9271028037383178,
+     "changes": 61
+    },
+    {
+     "heard": 10048,
+     "exceptions_met": 68,
+     "right": 0.4264705882352941,
+     "rule": 0.5441176470588235,
+     "other": 0.029411764705882353,
+     "rule_by_use": 0.3980794412920122,
+     "held_out": 0.9551401869158879,
+     "changes": 61
+    },
+    {
+     "heard": 15040,
+     "exceptions_met": 78,
+     "right": 0.46153846153846156,
+     "rule": 0.4230769230769231,
+     "other": 0.11538461538461539,
+     "rule_by_use": 0.42076184937481825,
+     "held_out": 0.9588785046728971,
+     "changes": 66
+    },
+    {
+     "heard": 20000,
+     "exceptions_met": 81,
+     "right": 0.48148148148148145,
+     "rule": 0.4074074074074074,
+     "other": 0.1111111111111111,
+     "rule_by_use": 0.33355364617757216,
+     "held_out": 0.9775700934579439,
+     "changes": 67
+    }
+   ],
+   "said_first": {
+    "go": [
+     [
+      64,
+      "gid"
+     ],
+     [
+      128,
+      "went"
+     ]
+    ],
+    "teach": [],
+    "mouse": [
+     [
+      64,
+      "mouses"
+     ]
+    ],
+    "child": [
+     [
+      64,
+      "children"
+     ],
+     [
+      128,
+      "chould"
+     ],
+     [
+      192,
+      "childs"
+     ]
+    ],
+    "foot": [
+     [
+      64,
+      "feet"
+     ],
+     [
+      192,
+      "foots"
+     ],
+     [
+      320,
+      "feet"
+     ],
+     [
+      13376,
+      "foots"
+     ],
+     [
+      14336,
+      "feet"
+     ],
+     [
+      14400,
+      "foots"
+     ],
+     [
+      15168,
+      "feet"
+     ],
+     [
+      15296,
+      "foots"
+     ],
+     [
+      15680,
+      "feet"
+     ],
+     [
+      15872,
+      "foots"
+     ],
+     [
+      15936,
+      "feet"
+     ],
+     [
+      16256,
+      "foots"
+     ],
+     [
+      17088,
+      "feet"
+     ],
+     [
+      18368,
+      "foots"
+     ],
+     [
+      18560,
+      "feet"
+     ],
+     [
+      19840,
+      "foots"
+     ]
+    ],
+    "run": [
+     [
+      64,
+      "run"
+     ],
+     [
+      128,
+      "ran"
+     ],
+     [
+      1664,
+      "runed"
+     ],
+     [
+      4160,
+      "runned"
+     ],
+     [
+      4224,
+      "runed"
+     ],
+     [
+      4352,
+      "runned"
+     ],
+     [
+      4480,
+      "runed"
+     ],
+     [
+      4608,
+      "ran"
+     ],
+     [
+      6976,
+      "runed"
+     ],
+     [
+      10496,
+      "ran"
+     ],
+     [
+      11648,
+      "runed"
+     ],
+     [
+      12480,
+      "ran"
+     ],
+     [
+      15872,
+      "runned"
+     ],
+     [
+      16768,
+      "ran"
+     ],
+     [
+      17024,
+      "runed"
+     ],
+     [
+      17216,
+      "ran"
+     ],
+     [
+      17856,
+      "runed"
+     ],
+     [
+      18048,
+      "ran"
+     ],
+     [
+      18112,
+      "runed"
+     ],
+     [
+      19072,
+      "ran"
+     ]
+    ],
+    "eat": [
+     [
+      64,
+      "eat"
+     ],
+     [
+      128,
+      "eet"
+     ],
+     [
+      192,
+      "eat"
+     ],
+     [
+      384,
+      "eated"
+     ],
+     [
+      1600,
+      "eat"
+     ],
+     [
+      1664,
+      "eated"
+     ],
+     [
+      1728,
+      "eat"
+     ],
+     [
+      1792,
+      "eated"
+     ],
+     [
+      1920,
+      "eat"
+     ],
+     [
+      1984,
+      "at"
+     ],
+     [
+      2240,
+      "ate"
+     ],
+     [
+      2880,
+      "eated"
+     ],
+     [
+      2944,
+      "ate"
+     ],
+     [
+      3264,
+      "eated"
+     ],
+     [
+      3328,
+      "ate"
+     ],
+     [
+      3904,
+      "eated"
+     ],
+     [
+      3968,
+      "ate"
+     ],
+     [
+      4096,
+      "eated"
+     ],
+     [
+      4160,
+      "ate"
+     ],
+     [
+      4480,
+      "eat"
+     ],
+     [
+      4800,
+      "eated"
+     ],
+     [
+      5184,
+      "eat"
+     ],
+     [
+      7040,
+      "eated"
+     ],
+     [
+      7296,
+      "eat"
+     ],
+     [
+      7808,
+      "eated"
+     ],
+     [
+      9664,
+      "ate"
+     ],
+     [
+      11392,
+      "eated"
+     ],
+     [
+      12800,
+      "ate"
+     ],
+     [
+      13376,
+      "eated"
+     ],
+     [
+      13568,
+      "ate"
+     ],
+     [
+      17088,
+      "eated"
+     ],
+     [
+      17216,
+      "ate"
+     ],
+     [
+      18112,
+      "eated"
+     ],
+     [
+      19072,
+      "ate"
+     ]
+    ],
+    "come": [
+     [
+      64,
+      "came"
+     ],
+     [
+      512,
+      "comed"
+     ],
+     [
+      576,
+      "comeer"
+     ],
+     [
+      640,
+      "comed"
+     ],
+     [
+      704,
+      "came"
+     ],
+     [
+      768,
+      "comed"
+     ],
+     [
+      1280,
+      "came"
+     ],
+     [
+      1472,
+      "comed"
+     ],
+     [
+      2240,
+      "came"
+     ],
+     [
+      2624,
+      "comed"
+     ],
+     [
+      3328,
+      "came"
+     ],
+     [
+      3392,
+      "comed"
+     ],
+     [
+      3904,
+      "came"
+     ],
+     [
+      3968,
+      "comed"
+     ],
+     [
+      4160,
+      "came"
+     ],
+     [
+      4224,
+      "comed"
+     ],
+     [
+      6272,
+      "came"
+     ],
+     [
+      6592,
+      "comed"
+     ],
+     [
+      6848,
+      "came"
+     ],
+     [
+      7168,
+      "comed"
+     ],
+     [
+      7488,
+      "came"
+     ],
+     [
+      7680,
+      "comed"
+     ],
+     [
+      10176,
+      "came"
+     ],
+     [
+      10240,
+      "comed"
+     ],
+     [
+      10368,
+      "came"
+     ],
+     [
+      10752,
+      "comed"
+     ],
+     [
+      12736,
+      "came"
+     ],
+     [
+      13504,
+      "comed"
+     ],
+     [
+      14272,
+      "came"
+     ],
+     [
+      14336,
+      "comed"
+     ]
+    ],
+    "bring": [],
+    "fall": [
+     [
+      64,
+      "falling"
+     ],
+     [
+      128,
+      "fell"
+     ],
+     [
+      640,
+      "falled"
+     ],
+     [
+      1152,
+      "fell"
+     ],
+     [
+      1344,
+      "falled"
+     ],
+     [
+      1472,
+      "fell"
+     ],
+     [
+      2112,
+      "falled"
+     ],
+     [
+      2304,
+      "fell"
+     ],
+     [
+      5120,
+      "falled"
+     ],
+     [
+      5312,
+      "fell"
+     ],
+     [
+      5824,
+      "falled"
+     ],
+     [
+      6208,
+      "fell"
+     ],
+     [
+      6400,
+      "falled"
+     ],
+     [
+      6528,
+      "fell"
+     ]
+    ]
+   },
+   "kinds_met": 2106,
+   "brain": {
+    "held_out/many": 0.9953488372093023,
+    "held_out/now": 1.0,
+    "held_out/before": 0.9382716049382716,
+    "held_out/going on": 0.9741379310344828,
+    "held_out/who does": 0.9,
+    "held_out/more": 0.9333333333333333,
+    "held_out/most": 1.0,
+    "held_out": 0.9775700934579439,
+    "held_out_exceptions": 0.21428571428571427,
+    "made_up/many": 0.9833333333333333,
+    "made_up/now": 0.9833333333333333,
+    "made_up/before": 0.8833333333333333,
+    "made_up/going on": 1.0,
+    "made_up/who does": 0.75,
+    "made_up/more": 0.8166666666666667,
+    "made_up/most": 0.8,
+    "made_up": 0.888095238095238,
+    "berko": 0.6842105263157895
+   },
+   "berko_said": {
+    "wug (many)": "wugs",
+    "lun (many)": "luns",
+    "tor (many)": "tors",
+    "heaf (many)": "heafs",
+    "cra (many)": "cras",
+    "tass (many)": "tasses",
+    "gutch (many)": "gutches",
+    "kazh (many)": "kazhs",
+    "niz (many)": "nizs",
+    "spow (before)": "spowed",
+    "rick (before)": "ricked",
+    "mot (before)": "moted",
+    "bod (before)": "bod",
+    "gling (before)": "glinged",
+    "bing (before)": "binged",
+    "zib (going on)": "zibbing",
+    "zib (who does)": "ziber",
+    "naz (now)": "nazs",
+    "loodge (now)": "loodges"
+   },
+   "made_up_wrong": [
+    [
+     "tarky",
+     "who does",
+     "tarkyr"
+    ],
+    [
+     "fup",
+     "who does",
+     "fuper"
+    ],
+    [
+     "fup",
+     "more",
+     "fuper"
+    ],
+    [
+     "fup",
+     "most",
+     "fupping"
+    ],
+    [
+     "strink",
+     "before",
+     "strought"
+    ],
+    [
+     "stitchy",
+     "who does",
+     "stitchyr"
+    ],
+    [
+     "kuzz",
+     "many",
+     "kuzzs"
+    ],
+    [
+     "kuzz",
+     "now",
+     "kuzzs"
+    ],
+    [
+     "trun",
+     "before",
+     "tran"
+    ],
+    [
+     "trun",
+     "most",
+     "trunning"
+    ],
+    [
+     "gran",
+     "more",
+     "graner"
+    ],
+    [
+     "gran",
+     "most",
+     "granning"
+    ],
+    [
+     "wib",
+     "before",
+     "wub"
+    ],
+    [
+     "wib",
+     "who does",
+     "wiber"
+    ],
+    [
+     "wib",
+     "more",
+     "wiber"
+    ],
+    [
+     "wib",
+     "most",
+     "wibbing"
+    ],
+    [
+     "londy",
+     "who does",
+     "londies"
+    ],
+    [
+     "zete",
+     "who does",
+     "zetor"
+    ],
+    [
+     "jan",
+     "more",
+     "janer"
+    ],
+    [
+     "jan",
+     "most",
+     "janning"
+    ],
+    [
+     "jorny",
+     "who does",
+     "jornies"
+    ],
+    [
+     "zengy",
+     "who does",
+     "zengyr"
+    ],
+    [
+     "snab",
+     "who does",
+     "snaber"
+    ],
+    [
+     "snab",
+     "more",
+     "snaber"
+    ],
+    [
+     "snab",
+     "most",
+     "snabbing"
+    ],
+    [
+     "kip",
+     "who does",
+     "kiper"
+    ],
+    [
+     "kip",
+     "more",
+     "kiper"
+    ],
+    [
+     "kip",
+     "most",
+     "kipping"
+    ],
+    [
+     "snat",
+     "before",
+     "snated"
+    ],
+    [
+     "snat",
+     "more",
+     "snater"
+    ],
+    [
+     "snat",
+     "most",
+     "snatest"
+    ],
+    [
+     "lig",
+     "before",
+     "lug"
+    ],
+    [
+     "lig",
+     "more",
+     "liger"
+    ],
+    [
+     "lig",
+     "most",
+     "ligest"
+    ],
+    [
+     "gad",
+     "before",
+     "gad"
+    ],
+    [
+     "gad",
+     "who does",
+     "gader"
+    ],
+    [
+     "gad",
+     "more",
+     "gader"
+    ],
+    [
+     "gad",
+     "most",
+     "gadest"
+    ],
+    [
+     "spirny",
+     "who does",
+     "spirnies"
+    ],
+    [
+     "fute",
+     "who does",
+     "futor"
+    ]
+   ],
+   "held_out_wrong": [
+    [
+     "box",
+     "before",
+     "boxed",
+     "box"
+    ],
+    [
+     "box",
+     "many",
+     "boxes",
+     "boxs"
+    ],
+    [
+     "expel",
+     "going on",
+     "expelling",
+     "expeling"
+    ],
+    [
+     "flat",
+     "more",
+     "flatter",
+     "flater"
+    ],
+    [
+     "head",
+     "before",
+     "headed",
+     "head"
+    ],
+    [
+     "occur",
+     "before",
+     "occurred",
+     "occured"
+    ],
+    [
+     "occur",
+     "going on",
+     "occurring",
+     "occuring"
+    ],
+    [
+     "sail",
+     "who does",
+     "sailor",
+     "sailer"
+    ],
+    [
+     "solicit",
+     "who does",
+     "solicitor",
+     "solicitter"
+    ],
+    [
+     "thaw",
+     "before",
+     "thawed",
+     "thew"
+    ],
+    [
+     "thaw",
+     "going on",
+     "thawing",
+     "thawwing"
+    ],
+    [
+     "wind",
+     "before",
+     "winded",
+     "wound"
+    ]
+   ],
+   "exceptions_wrong": [
+    [
+     "basis",
+     "many",
+     "bases",
+     "basiss",
+     1
+    ],
+    [
+     "beat",
+     "before",
+     "beat",
+     "bate",
+     7
+    ],
+    [
+     "begin",
+     "before",
+     "began",
+     "begined",
+     30
+    ],
+    [
+     "bid",
+     "before",
+     "bid",
+     "bud",
+     1
+    ],
+    [
+     "child",
+     "many",
+     "children",
+     "childs",
+     87
+    ],
+    [
+     "come",
+     "before",
+     "came",
+     "comed",
+     248
+    ],
+    [
+     "deal",
+     "before",
+     "dealt",
+     "dealed",
+     1
+    ],
+    [
+     "flee",
+     "before",
+     "fled",
+     "fleed",
+     5
+    ],
+    [
+     "foot",
+     "many",
+     "feet",
+     "foots",
+     43
+    ],
+    [
+     "forecast",
+     "before",
+     "forecast",
+     "forecasted",
+     1
+    ],
+    [
+     "give",
+     "before",
+     "gave",
+     "gived",
+     96
+    ],
+    [
+     "grow",
+     "before",
+     "grew",
+     "growed",
+     21
+    ],
+    [
+     "hang",
+     "before",
+     "hung",
+     "hanged",
+     4
+    ],
+    [
+     "have",
+     "before",
+     "had",
+     "haved",
+     589
+    ],
+    [
+     "hear",
+     "before",
+     "heard",
+     "heared",
+     74
+    ],
+    [
+     "hide",
+     "before",
+     "hid",
+     "hided",
+     6
+    ],
+    [
+     "lead",
+     "before",
+     "led",
+     "lead",
+     3
+    ],
+    [
+     "lie",
+     "before",
+     "lay",
+     "lied",
+     1
+    ],
+    [
+     "light",
+     "before",
+     "lit",
+     "lighted",
+     2
+    ],
+    [
+     "lose",
+     "before",
+     "lost",
+     "losed",
+     35
+    ],
+    [
+     "make",
+     "before",
+     "made",
+     "mook",
+     118
+    ],
+    [
+     "man",
+     "many",
+     "men",
+     "mans",
+     156
+    ],
+    [
+     "mouse",
+     "many",
+     "mice",
+     "mouses",
+     3
+    ],
+    [
+     "overcome",
+     "before",
+     "overcame",
+     "overcomed",
+     1
+    ],
+    [
+     "oversee",
+     "before",
+     "oversaw",
+     "overseed",
+     1
+    ],
+    [
+     "overtake",
+     "before",
+     "overtook",
+     "overtaked",
+     1
+    ],
+    [
+     "ride",
+     "before",
+     "rode",
+     "rided",
+     1
+    ],
+    [
+     "ring",
+     "before",
+     "rang",
+     "ringed",
+     1
+    ],
+    [
+     "rise",
+     "before",
+     "rose",
+     "rised",
+     18
+    ],
+    [
+     "send",
+     "before",
+     "sent",
+     "sended",
+     30
+    ],
+    [
+     "sink",
+     "before",
+     "sank",
+     "sought",
+     1
+    ],
+    [
+     "sit",
+     "before",
+     "sat",
+     "sit",
+     11
+    ],
+    [
+     "slide",
+     "before",
+     "slid",
+     "slided",
+     1
+    ],
+    [
+     "steal",
+     "before",
+     "stole",
+     "stealed",
+     25
+    ],
+    [
+     "stink",
+     "before",
+     "stank",
+     "stought",
+     1
+    ],
+    [
+     "stink",
+     "before",
+     "stunk",
+     "stought",
+     1
+    ],
+    [
+     "strike",
+     "before",
+     "struck",
+     "striked",
+     3
+    ],
+    [
+     "string",
+     "before",
+     "strung",
+     "stringed",
+     1
+    ],
+    [
+     "swear",
+     "before",
+     "swore",
+     "sweared",
+     2
+    ],
+    [
+     "swim",
+     "before",
+     "swam",
+     "swimmed",
+     1
+    ],
+    [
+     "wake",
+     "before",
+     "woke",
+     "wook",
+     11
+    ],
+    [
+     "write",
+     "before",
+     "wrote",
+     "writed",
+     25
+    ]
+   ],
+   "copying": {
+    "held_out/many": 0.9953488372093023,
+    "held_out/now": 1.0,
+    "held_out/before": 0.8395061728395061,
+    "held_out/going on": 0.9137931034482759,
+    "held_out/who does": 0.85,
+    "held_out/more": 0.9333333333333333,
+    "held_out/most": 1.0,
+    "held_out": 0.9476635514018692,
+    "held_out_exceptions": 0.35714285714285715,
+    "made_up/many": 0.9833333333333333,
+    "made_up/now": 0.9833333333333333,
+    "made_up/before": 0.8,
+    "made_up/going on": 0.9,
+    "made_up/who does": 0.6166666666666667,
+    "made_up/more": 0.8333333333333334,
+    "made_up/most": 0.8,
+    "made_up": 0.8452380952380952,
+    "berko": 0.7368421052631579
+   },
+   "commonest": {
+    "held_out/many": 0.9116279069767442,
+    "held_out/now": 0.8846153846153846,
+    "held_out/before": 0.4567901234567901,
+    "held_out/going on": 0.5,
+    "held_out/who does": 0.35,
+    "held_out/more": 0.4666666666666667,
+    "held_out/most": 0.4,
+    "held_out": 0.7065420560747664,
+    "held_out_exceptions": 0.0,
+    "made_up/many": 0.7666666666666667,
+    "made_up/now": 0.7666666666666667,
+    "made_up/before": 0.45,
+    "made_up/going on": 0.6166666666666667,
+    "made_up/who does": 0.45,
+    "made_up/more": 0.45,
+    "made_up/most": 0.45,
+    "made_up": 0.5642857142857143,
+    "berko": 0.5263157894736842
+   },
+   "before_heard": {
+    "right": 0.09207161125319693,
+    "rule": 0.5907928388746803,
+    "other": 0.3171355498721228
+   },
+   "exceptions_learned": 39,
+   "rule_then_right": 0.6666666666666666,
+   "right_rule_right": 0.46153846153846156
+  },
+  {
+   "seed": 1007,
+   "path": [
+    {
+     "heard": 256,
+     "exceptions_met": 19,
+     "right": 0.631578947368421,
+     "rule": 0.3157894736842105,
+     "other": 0.05263157894736842,
+     "rule_by_use": 0.2222222222222222,
+     "held_out": 0.7850467289719626,
+     "changes": 31
+    },
+    {
+     "heard": 512,
+     "exceptions_met": 26,
+     "right": 0.6923076923076923,
+     "rule": 0.19230769230769232,
+     "other": 0.11538461538461539,
+     "rule_by_use": 0.06956521739130435,
+     "held_out": 0.8654205607476636,
+     "changes": 38
+    },
+    {
+     "heard": 1024,
+     "exceptions_met": 39,
+     "right": 0.6666666666666666,
+     "rule": 0.28205128205128205,
+     "other": 0.05128205128205128,
+     "rule_by_use": 0.2857142857142857,
+     "held_out": 0.8691588785046729,
+     "changes": 47
+    },
+    {
+     "heard": 2048,
+     "exceptions_met": 47,
+     "right": 0.3617021276595745,
+     "rule": 0.6170212765957447,
+     "other": 0.02127659574468085,
+     "rule_by_use": 0.4989339019189765,
+     "held_out": 0.9102803738317757,
+     "changes": 53
+    },
+    {
+     "heard": 4032,
+     "exceptions_met": 61,
+     "right": 0.5081967213114754,
+     "rule": 0.36065573770491804,
+     "other": 0.13114754098360656,
+     "rule_by_use": 0.30561555075593955,
+     "held_out": 0.9214953271028037,
+     "changes": 59
+    },
+    {
+     "heard": 7040,
+     "exceptions_met": 69,
+     "right": 0.34782608695652173,
+     "rule": 0.5797101449275363,
+     "other": 0.07246376811594203,
+     "rule_by_use": 0.4002486016159105,
+     "held_out": 0.9495327102803738,
+     "changes": 63
+    },
+    {
+     "heard": 10048,
+     "exceptions_met": 73,
+     "right": 0.3424657534246575,
+     "rule": 0.589041095890411,
+     "other": 0.0684931506849315,
+     "rule_by_use": 0.457451403887689,
+     "held_out": 0.9439252336448598,
+     "changes": 65
+    },
+    {
+     "heard": 15040,
+     "exceptions_met": 76,
+     "right": 0.3815789473684211,
+     "rule": 0.5789473684210527,
+     "other": 0.039473684210526314,
+     "rule_by_use": 0.3656006914433881,
+     "held_out": 0.9495327102803738,
+     "changes": 65
+    },
+    {
+     "heard": 20000,
+     "exceptions_met": 77,
+     "right": 0.3246753246753247,
+     "rule": 0.6493506493506493,
+     "other": 0.025974025974025976,
+     "rule_by_use": 0.5053179943564141,
+     "held_out": 0.9588785046728971,
+     "changes": 65
+    }
+   ],
+   "said_first": {
+    "go": [
+     [
+      64,
+      "went"
+     ]
+    ],
+    "teach": [],
+    "mouse": [
+     [
+      64,
+      "mouses"
+     ]
+    ],
+    "child": [
+     [
+      64,
+      "childs"
+     ],
+     [
+      896,
+      "children"
+     ],
+     [
+      1024,
+      "childs"
+     ],
+     [
+      3456,
+      "children"
+     ],
+     [
+      4096,
+      "childs"
+     ],
+     [
+      4416,
+      "children"
+     ],
+     [
+      4480,
+      "childs"
+     ],
+     [
+      4864,
+      "children"
+     ],
+     [
+      5184,
+      "childs"
+     ],
+     [
+      5248,
+      "children"
+     ],
+     [
+      5504,
+      "childs"
+     ],
+     [
+      5632,
+      "children"
+     ],
+     [
+      6208,
+      "childs"
+     ],
+     [
+      7552,
+      "children"
+     ],
+     [
+      9280,
+      "childs"
+     ]
+    ],
+    "foot": [
+     [
+      64,
+      "foots"
+     ],
+     [
+      320,
+      "feet"
+     ],
+     [
+      384,
+      "foots"
+     ],
+     [
+      448,
+      "feet"
+     ],
+     [
+      576,
+      "foots"
+     ],
+     [
+      896,
+      "feet"
+     ],
+     [
+      1088,
+      "foots"
+     ]
+    ],
+    "run": [
+     [
+      64,
+      "runs"
+     ],
+     [
+      128,
+      "runed"
+     ],
+     [
+      832,
+      "run"
+     ],
+     [
+      896,
+      "runned"
+     ],
+     [
+      960,
+      "runed"
+     ],
+     [
+      1024,
+      "runned"
+     ],
+     [
+      1088,
+      "runed"
+     ],
+     [
+      1152,
+      "ran"
+     ],
+     [
+      5760,
+      "runed"
+     ],
+     [
+      5888,
+      "ran"
+     ]
+    ],
+    "eat": [
+     [
+      64,
+      "eats"
+     ],
+     [
+      128,
+      "eated"
+     ],
+     [
+      512,
+      "at"
+     ],
+     [
+      576,
+      "eated"
+     ],
+     [
+      704,
+      "eat"
+     ],
+     [
+      768,
+      "eated"
+     ],
+     [
+      832,
+      "eat"
+     ],
+     [
+      896,
+      "eated"
+     ],
+     [
+      1152,
+      "eat"
+     ],
+     [
+      1216,
+      "eated"
+     ],
+     [
+      1344,
+      "eat"
+     ],
+     [
+      1728,
+      "eated"
+     ],
+     [
+      2240,
+      "eat"
+     ],
+     [
+      2816,
+      "ate"
+     ],
+     [
+      2944,
+      "eat"
+     ],
+     [
+      3008,
+      "eated"
+     ],
+     [
+      3264,
+      "eat"
+     ],
+     [
+      3328,
+      "eated"
+     ],
+     [
+      3392,
+      "et"
+     ],
+     [
+      3520,
+      "eat"
+     ],
+     [
+      4096,
+      "eated"
+     ],
+     [
+      4160,
+      "eat"
+     ],
+     [
+      4416,
+      "eated"
+     ]
+    ],
+    "come": [
+     [
+      64,
+      "comes"
+     ],
+     [
+      128,
+      "came"
+     ],
+     [
+      640,
+      "comed"
+     ],
+     [
+      704,
+      "came"
+     ],
+     [
+      768,
+      "comed"
+     ]
+    ],
+    "bring": [],
+    "fall": [
+     [
+      64,
+      "falls"
+     ],
+     [
+      128,
+      "falled"
+     ],
+     [
+      576,
+      "fell"
+     ],
+     [
+      768,
+      "falled"
+     ],
+     [
+      832,
+      "fell"
+     ],
+     [
+      960,
+      "falled"
+     ],
+     [
+      1024,
+      "fell"
+     ],
+     [
+      1152,
+      "falled"
+     ],
+     [
+      5696,
+      "fell"
+     ],
+     [
+      6016,
+      "falled"
+     ]
+    ]
+   },
+   "kinds_met": 2050,
+   "brain": {
+    "held_out/many": 0.9767441860465116,
+    "held_out/now": 0.9743589743589743,
+    "held_out/before": 0.9506172839506173,
+    "held_out/going on": 0.9741379310344828,
+    "held_out/who does": 0.8,
+    "held_out/more": 1.0,
+    "held_out/most": 0.6,
+    "held_out": 0.9588785046728971,
+    "held_out_exceptions": 0.07142857142857142,
+    "made_up/many": 0.9333333333333333,
+    "made_up/now": 0.9333333333333333,
+    "made_up/before": 0.7833333333333333,
+    "made_up/going on": 0.9833333333333333,
+    "made_up/who does": 0.6833333333333333,
+    "made_up/more": 0.8166666666666667,
+    "made_up/most": 0.7166666666666667,
+    "made_up": 0.8357142857142857,
+    "berko": 0.7368421052631579
+   },
+   "berko_said": {
+    "wug (many)": "wugs",
+    "lun (many)": "luns",
+    "tor (many)": "tors",
+    "heaf (many)": "heafs",
+    "cra (many)": "cras",
+    "tass (many)": "tasses",
+    "gutch (many)": "gutches",
+    "kazh (many)": "kazhs",
+    "niz (many)": "nizs",
+    "spow (before)": "spowed",
+    "rick (before)": "ricked",
+    "mot (before)": "moted",
+    "bod (before)": "boded",
+    "gling (before)": "glinged",
+    "bing (before)": "binged",
+    "zib (going on)": "zibbing",
+    "zib (who does)": "zibber",
+    "naz (now)": "nazs",
+    "loodge (now)": "loodges"
+   },
+   "made_up_wrong": [
+    [
+     "grost",
+     "who does",
+     "grostor"
+    ],
+    [
+     "clip",
+     "before",
+     "cliped"
+    ],
+    [
+     "clip",
+     "who does",
+     "cliper"
+    ],
+    [
+     "clip",
+     "more",
+     "cliper"
+    ],
+    [
+     "clip",
+     "most",
+     "clipest"
+    ],
+    [
+     "spink",
+     "before",
+     "spank"
+    ],
+    [
+     "tempy",
+     "who does",
+     "tempyr"
+    ],
+    [
+     "tempy",
+     "most",
+     "tempies"
+    ],
+    [
+     "jod",
+     "before",
+     "joded"
+    ],
+    [
+     "jod",
+     "who does",
+     "joder"
+    ],
+    [
+     "jod",
+     "more",
+     "joder"
+    ],
+    [
+     "jod",
+     "most",
+     "jodest"
+    ],
+    [
+     "slash",
+     "many",
+     "slashs"
+    ],
+    [
+     "slash",
+     "now",
+     "slashs"
+    ],
+    [
+     "bup",
+     "before",
+     "buped"
+    ],
+    [
+     "bup",
+     "who does",
+     "buper"
+    ],
+    [
+     "bup",
+     "more",
+     "buper"
+    ],
+    [
+     "bup",
+     "most",
+     "bupest"
+    ],
+    [
+     "snip",
+     "before",
+     "sniped"
+    ],
+    [
+     "snip",
+     "who does",
+     "sniper"
+    ],
+    [
+     "snip",
+     "more",
+     "sniper"
+    ],
+    [
+     "snip",
+     "most",
+     "snipest"
+    ],
+    [
+     "parmy",
+     "who does",
+     "parmies"
+    ],
+    [
+     "parmy",
+     "most",
+     "parmies"
+    ],
+    [
+     "fliss",
+     "who does",
+     "flissed"
+    ],
+    [
+     "chuss",
+     "who does",
+     "chussed"
+    ],
+    [
+     "tumpy",
+     "who does",
+     "tumpyr"
+    ],
+    [
+     "tumpy",
+     "most",
+     "tumpies"
+    ],
+    [
+     "clob",
+     "before",
+     "clobed"
+    ],
+    [
+     "clob",
+     "more",
+     "clober"
+    ],
+    [
+     "clob",
+     "most",
+     "clobs"
+    ],
+    [
+     "brup",
+     "before",
+     "bruped"
+    ],
+    [
+     "brup",
+     "who does",
+     "bruper"
+    ],
+    [
+     "brup",
+     "more",
+     "bruper"
+    ],
+    [
+     "brup",
+     "most",
+     "brupest"
+    ],
+    [
+     "retchy",
+     "who does",
+     "retchies"
+    ],
+    [
+     "retchy",
+     "most",
+     "retchies"
+    ],
+    [
+     "smin",
+     "before",
+     "smined"
+    ],
+    [
+     "smin",
+     "more",
+     "sminer"
+    ],
+    [
+     "smin",
+     "most",
+     "smins"
+    ]
+   ],
+   "held_out_wrong": [
+    [
+     "box",
+     "many",
+     "boxes",
+     "boxs"
+    ],
+    [
+     "couch",
+     "many",
+     "couches",
+     "couchs"
+    ],
+    [
+     "drop",
+     "before",
+     "dropped",
+     "droped"
+    ],
+    [
+     "execute",
+     "who does",
+     "executor",
+     "executer"
+    ],
+    [
+     "expel",
+     "before",
+     "expelled",
+     "expeled"
+    ],
+    [
+     "expel",
+     "going on",
+     "expelling",
+     "expeling"
+    ],
+    [
+     "finish",
+     "many",
+     "finishes",
+     "finishs"
+    ],
+    [
+     "finish",
+     "now",
+     "finishes",
+     "finishs"
+    ],
+    [
+     "holy",
+     "most",
+     "holiest",
+     "holies"
+    ],
+    [
+     "indicate",
+     "who does",
+     "indicator",
+     "indicater"
+    ],
+    [
+     "lovely",
+     "most",
+     "loveliest",
+     "lovelies"
+    ],
+    [
+     "nasty",
+     "most",
+     "nastiest",
+     "nasties"
+    ],
+    [
+     "occur",
+     "before",
+     "occurred",
+     "occured"
+    ],
+    [
+     "occur",
+     "going on",
+     "occurring",
+     "occuring"
+    ],
+    [
+     "sail",
+     "who does",
+     "sailor",
+     "sailer"
+    ],
+    [
+     "sandwich",
+     "many",
+     "sandwiches",
+     "sandwichs"
+    ],
+    [
+     "solicit",
+     "who does",
+     "solicitor",
+     "solicitter"
+    ],
+    [
+     "splash",
+     "many",
+     "splashes",
+     "splashs"
+    ],
+    [
+     "stun",
+     "before",
+     "stunned",
+     "stuned"
+    ],
+    [
+     "teach",
+     "now",
+     "teaches",
+     "teachs"
+    ],
+    [
+     "transmit",
+     "going on",
+     "transmitting",
+     "transmiting"
+    ],
+    [
+     "ugly",
+     "most",
+     "ugliest",
+     "uglies"
+    ]
+   ],
+   "exceptions_wrong": [
+    [
+     "beat",
+     "before",
+     "beat",
+     "beated",
+     15
+    ],
+    [
+     "begin",
+     "before",
+     "began",
+     "begined",
+     18
+    ],
+    [
+     "bid",
+     "before",
+     "bid",
+     "bided",
+     1
+    ],
+    [
+     "burst",
+     "before",
+     "burst",
+     "bursted",
+     1
+    ],
+    [
+     "child",
+     "many",
+     "children",
+     "childs",
+     91
+    ],
+    [
+     "cling",
+     "before",
+     "clung",
+     "clinged",
+     1
+    ],
+    [
+     "come",
+     "before",
+     "came",
+     "comed",
+     220
+    ],
+    [
+     "deal",
+     "before",
+     "dealt",
+     "dealed",
+     2
+    ],
+    [
+     "dig",
+     "before",
+     "dug",
+     "diged",
+     8
+    ],
+    [
+     "draw",
+     "before",
+     "drew",
+     "drawed",
+     3
+    ],
+    [
+     "eat",
+     "before",
+     "ate",
+     "eated",
+     10
+    ],
+    [
+     "fall",
+     "before",
+     "fell",
+     "falled",
+     31
+    ],
+    [
+     "find",
+     "before",
+     "found",
+     "finded",
+     114
+    ],
+    [
+     "flee",
+     "before",
+     "fled",
+     "fleed",
+     3
+    ],
+    [
+     "foot",
+     "many",
+     "feet",
+     "foots",
+     57
+    ],
+    [
+     "forecast",
+     "before",
+     "forecast",
+     "forecasted",
+     2
+    ],
+    [
+     "give",
+     "before",
+     "gave",
+     "gived",
+     111
+    ],
+    [
+     "grow",
+     "before",
+     "grew",
+     "growed",
+     9
+    ],
+    [
+     "hang",
+     "before",
+     "hung",
+     "hanged",
+     3
+    ],
+    [
+     "have",
+     "before",
+     "had",
+     "haved",
+     579
+    ],
+    [
+     "hear",
+     "before",
+     "heard",
+     "heared",
+     77
+    ],
+    [
+     "hide",
+     "before",
+     "hid",
+     "hided",
+     6
+    ],
+    [
+     "hit",
+     "before",
+     "hit",
+     "hited",
+     14
+    ],
+    [
+     "lay",
+     "before",
+     "laid",
+     "layed",
+     4
+    ],
+    [
+     "lead",
+     "before",
+     "led",
+     "leaded",
+     11
+    ],
+    [
+     "lie",
+     "before",
+     "lay",
+     "lied",
+     1
+    ],
+    [
+     "light",
+     "before",
+     "lit",
+     "lighted",
+     4
+    ],
+    [
+     "lose",
+     "before",
+     "lost",
+     "losed",
+     45
+    ],
+    [
+     "make",
+     "before",
+     "made",
+     "maked",
+     133
+    ],
+    [
+     "man",
+     "many",
+     "men",
+     "mans",
+     141
+    ],
+    [
+     "meet",
+     "before",
+     "met",
+     "meeted",
+     44
+    ],
+    [
+     "mouse",
+     "many",
+     "mice",
+     "mouses",
+     3
+    ],
+    [
+     "overtake",
+     "before",
+     "overtook",
+     "overtaked",
+     1
+    ],
+    [
+     "pay",
+     "before",
+     "paid",
+     "payed",
+     23
+    ],
+    [
+     "read",
+     "before",
+     "read",
+     "readed",
+     16
+    ],
+    [
+     "ring",
+     "before",
+     "rang",
+     "ringed",
+     5
+    ],
+    [
+     "rise",
+     "before",
+     "rose",
+     "rised",
+     17
+    ],
+    [
+     "say",
+     "before",
+     "said",
+     "sayed",
+     380
+    ],
+    [
+     "send",
+     "before",
+     "sent",
+     "sended",
+     34
+    ],
+    [
+     "shoe",
+     "before",
+     "shod",
+     "shoed",
+     1
+    ],
+    [
+     "sit",
+     "before",
+     "sat",
+     "sited",
+     12
+    ],
+    [
+     "slit",
+     "before",
+     "slit",
+     "slited",
+     2
+    ],
+    [
+     "spin",
+     "before",
+     "spun",
+     "spined",
+     1
+    ],
+    [
+     "split",
+     "before",
+     "split",
+     "splited",
+     4
+    ],
+    [
+     "steal",
+     "before",
+     "stole",
+     "stealed",
+     22
+    ],
+    [
+     "strike",
+     "before",
+     "struck",
+     "striked",
+     5
+    ],
+    [
+     "string",
+     "before",
+     "strung",
+     "stringed",
+     2
+    ],
+    [
+     "swear",
+     "before",
+     "swore",
+     "sweared",
+     8
+    ],
+    [
+     "think",
+     "before",
+     "thought",
+     "thank",
+     246
+    ],
+    [
+     "understand",
+     "before",
+     "understood",
+     "understanded",
+     4
+    ],
+    [
+     "wake",
+     "before",
+     "woke",
+     "wook",
+     13
+    ],
+    [
+     "write",
+     "before",
+     "wrote",
+     "writed",
+     29
+    ]
+   ],
+   "copying": {
+    "held_out/many": 0.9906976744186047,
+    "held_out/now": 0.9743589743589743,
+    "held_out/before": 0.8395061728395061,
+    "held_out/going on": 0.9137931034482759,
+    "held_out/who does": 0.9,
+    "held_out/more": 0.9333333333333333,
+    "held_out/most": 1.0,
+    "held_out": 0.9439252336448598,
+    "held_out_exceptions": 0.35714285714285715,
+    "made_up/many": 0.9666666666666667,
+    "made_up/now": 0.9833333333333333,
+    "made_up/before": 0.8166666666666667,
+    "made_up/going on": 0.9,
+    "made_up/who does": 0.7,
+    "made_up/more": 0.8333333333333334,
+    "made_up/most": 0.8166666666666667,
+    "made_up": 0.8595238095238096,
+    "berko": 0.7894736842105263
+   },
+   "commonest": {
+    "held_out/many": 0.9116279069767442,
+    "held_out/now": 0.8846153846153846,
+    "held_out/before": 0.4567901234567901,
+    "held_out/going on": 0.5,
+    "held_out/who does": 0.35,
+    "held_out/more": 0.4666666666666667,
+    "held_out/most": 0.4,
+    "held_out": 0.7065420560747664,
+    "held_out_exceptions": 0.0,
+    "made_up/many": 0.8,
+    "made_up/now": 0.8,
+    "made_up/before": 0.55,
+    "made_up/going on": 0.6333333333333333,
+    "made_up/who does": 0.55,
+    "made_up/more": 0.55,
+    "made_up/most": 0.55,
+    "made_up": 0.6333333333333333,
+    "berko": 0.5263157894736842
+   },
+   "before_heard": {
+    "right": 0.12590799031476999,
+    "rule": 0.6949152542372882,
+    "other": 0.1791767554479419
+   },
+   "exceptions_learned": 25,
+   "rule_then_right": 0.52,
+   "right_rule_right": 0.36
+  },
+  {
+   "seed": 1008,
+   "path": [
+    {
+     "heard": 256,
+     "exceptions_met": 22,
+     "right": 0.45454545454545453,
+     "rule": 0.4090909090909091,
+     "other": 0.13636363636363635,
+     "rule_by_use": 0.38095238095238093,
+     "held_out": 0.8411214953271028,
+     "changes": 32
+    },
+    {
+     "heard": 512,
+     "exceptions_met": 34,
+     "right": 0.4117647058823529,
+     "rule": 0.5294117647058824,
+     "other": 0.058823529411764705,
+     "rule_by_use": 0.44881889763779526,
+     "held_out": 0.8542056074766355,
+     "changes": 43
+    },
+    {
+     "heard": 1024,
+     "exceptions_met": 38,
+     "right": 0.5263157894736842,
+     "rule": 0.42105263157894735,
+     "other": 0.05263157894736842,
+     "rule_by_use": 0.4279835390946502,
+     "held_out": 0.8803738317757009,
+     "changes": 47
+    },
+    {
+     "heard": 2048,
+     "exceptions_met": 46,
+     "right": 0.5,
+     "rule": 0.391304347826087,
+     "other": 0.10869565217391304,
+     "rule_by_use": 0.38526315789473686,
+     "held_out": 0.8953271028037383,
+     "changes": 53
+    },
+    {
+     "heard": 4032,
+     "exceptions_met": 56,
+     "right": 0.6071428571428571,
+     "rule": 0.30357142857142855,
+     "other": 0.08928571428571429,
+     "rule_by_use": 0.25323275862068967,
+     "held_out": 0.9177570093457944,
+     "changes": 59
+    },
+    {
+     "heard": 7040,
+     "exceptions_met": 64,
+     "right": 0.484375,
+     "rule": 0.4375,
+     "other": 0.078125,
+     "rule_by_use": 0.41646039603960394,
+     "held_out": 0.9457943925233645,
+     "changes": 62
+    },
+    {
+     "heard": 10048,
+     "exceptions_met": 66,
+     "right": 0.5303030303030303,
+     "rule": 0.3787878787878788,
+     "other": 0.09090909090909091,
+     "rule_by_use": 0.40044150110375276,
+     "held_out": 0.9401869158878504,
+     "changes": 63
+    },
+    {
+     "heard": 15040,
+     "exceptions_met": 75,
+     "right": 0.5066666666666667,
+     "rule": 0.4266666666666667,
+     "other": 0.06666666666666667,
+     "rule_by_use": 0.41506077675659653,
+     "held_out": 0.9420560747663551,
+     "changes": 65
+    },
+    {
+     "heard": 20000,
+     "exceptions_met": 79,
+     "right": 0.4177215189873418,
+     "rule": 0.5569620253164557,
+     "other": 0.02531645569620253,
+     "rule_by_use": 0.409342483949524,
+     "held_out": 0.9588785046728971,
+     "changes": 65
+    }
+   ],
+   "said_first": {
+    "go": [
+     [
+      64,
+      "went"
+     ],
+     [
+      256,
+      "gid"
+     ],
+     [
+      384,
+      "went"
+     ]
+    ],
+    "teach": [],
+    "mouse": [
+     [
+      64,
+      "mouses"
+     ]
+    ],
+    "child": [
+     [
+      64,
+      "childs"
+     ],
+     [
+      576,
+      "children"
+     ],
+     [
+      640,
+      "childs"
+     ],
+     [
+      960,
+      "children"
+     ],
+     [
+      1536,
+      "childs"
+     ],
+     [
+      1792,
+      "children"
+     ],
+     [
+      1856,
+      "childs"
+     ],
+     [
+      1920,
+      "children"
+     ],
+     [
+      2176,
+      "childs"
+     ],
+     [
+      2240,
+      "children"
+     ],
+     [
+      2368,
+      "childs"
+     ],
+     [
+      2496,
+      "children"
+     ],
+     [
+      3136,
+      "childs"
+     ],
+     [
+      3264,
+      "children"
+     ],
+     [
+      3328,
+      "childs"
+     ],
+     [
+      3584,
+      "children"
+     ],
+     [
+      4096,
+      "childs"
+     ],
+     [
+      4352,
+      "children"
+     ],
+     [
+      4416,
+      "childs"
+     ],
+     [
+      4480,
+      "children"
+     ],
+     [
+      4800,
+      "childs"
+     ],
+     [
+      9728,
+      "children"
+     ],
+     [
+      9920,
+      "childs"
+     ],
+     [
+      15808,
+      "children"
+     ]
+    ],
+    "foot": [
+     [
+      64,
+      "foots"
+     ],
+     [
+      320,
+      "feet"
+     ],
+     [
+      384,
+      "foots"
+     ],
+     [
+      960,
+      "feet"
+     ]
+    ],
+    "run": [
+     [
+      64,
+      "run"
+     ],
+     [
+      128,
+      "runed"
+     ],
+     [
+      320,
+      "runs"
+     ],
+     [
+      384,
+      "runed"
+     ],
+     [
+      576,
+      "rund"
+     ],
+     [
+      640,
+      "runed"
+     ],
+     [
+      704,
+      "runned"
+     ],
+     [
+      832,
+      "runner"
+     ],
+     [
+      896,
+      "runed"
+     ],
+     [
+      1600,
+      "ran"
+     ],
+     [
+      4224,
+      "runned"
+     ],
+     [
+      4608,
+      "ran"
+     ],
+     [
+      10816,
+      "runned"
+     ],
+     [
+      11840,
+      "ran"
+     ]
+    ],
+    "eat": [
+     [
+      64,
+      "eated"
+     ],
+     [
+      192,
+      "eater"
+     ],
+     [
+      320,
+      "at"
+     ],
+     [
+      384,
+      "eated"
+     ],
+     [
+      704,
+      "eatd"
+     ],
+     [
+      896,
+      "eated"
+     ],
+     [
+      1152,
+      "at"
+     ],
+     [
+      1472,
+      "eated"
+     ],
+     [
+      1600,
+      "eatd"
+     ],
+     [
+      1792,
+      "eated"
+     ],
+     [
+      2816,
+      "at"
+     ],
+     [
+      2880,
+      "eated"
+     ],
+     [
+      4672,
+      "eat"
+     ],
+     [
+      5056,
+      "eated"
+     ],
+     [
+      5440,
+      "at"
+     ],
+     [
+      5504,
+      "eated"
+     ],
+     [
+      5696,
+      "eat"
+     ],
+     [
+      5824,
+      "eated"
+     ],
+     [
+      6080,
+      "ate"
+     ],
+     [
+      8576,
+      "eated"
+     ],
+     [
+      9920,
+      "at"
+     ],
+     [
+      10176,
+      "eated"
+     ],
+     [
+      11648,
+      "at"
+     ],
+     [
+      13504,
+      "eated"
+     ],
+     [
+      13632,
+      "ate"
+     ],
+     [
+      13696,
+      "eated"
+     ],
+     [
+      15872,
+      "ate"
+     ],
+     [
+      16960,
+      "eated"
+     ]
+    ],
+    "come": [
+     [
+      64,
+      "comed"
+     ],
+     [
+      192,
+      "came"
+     ],
+     [
+      512,
+      "comed"
+     ],
+     [
+      576,
+      "came"
+     ],
+     [
+      768,
+      "comed"
+     ],
+     [
+      832,
+      "came"
+     ],
+     [
+      896,
+      "comed"
+     ],
+     [
+      2240,
+      "came"
+     ],
+     [
+      2304,
+      "comed"
+     ],
+     [
+      2432,
+      "came"
+     ],
+     [
+      2496,
+      "comed"
+     ],
+     [
+      2752,
+      "came"
+     ],
+     [
+      3200,
+      "comed"
+     ],
+     [
+      3584,
+      "came"
+     ],
+     [
+      4736,
+      "comed"
+     ],
+     [
+      5056,
+      "came"
+     ],
+     [
+      5120,
+      "comed"
+     ],
+     [
+      5184,
+      "came"
+     ],
+     [
+      5952,
+      "comed"
+     ],
+     [
+      7424,
+      "came"
+     ],
+     [
+      8384,
+      "comed"
+     ],
+     [
+      10560,
+      "came"
+     ],
+     [
+      11200,
+      "comed"
+     ]
+    ],
+    "bring": [],
+    "fall": [
+     [
+      64,
+      "falled"
+     ],
+     [
+      192,
+      "fell"
+     ],
+     [
+      256,
+      "falled"
+     ],
+     [
+      640,
+      "fell"
+     ],
+     [
+      1088,
+      "falled"
+     ],
+     [
+      1216,
+      "fell"
+     ],
+     [
+      5184,
+      "falled"
+     ],
+     [
+      5248,
+      "fell"
+     ],
+     [
+      5312,
+      "falled"
+     ],
+     [
+      5376,
+      "fell"
+     ],
+     [
+      8512,
+      "falled"
+     ],
+     [
+      8704,
+      "fell"
+     ],
+     [
+      8768,
+      "falled"
+     ],
+     [
+      9792,
+      "fell"
+     ],
+     [
+      13888,
+      "falled"
+     ],
+     [
+      14912,
+      "fell"
+     ],
+     [
+      16704,
+      "falled"
+     ],
+     [
+      19456,
+      "fell"
+     ]
+    ]
+   },
+   "kinds_met": 2079,
+   "brain": {
+    "held_out/many": 0.9813953488372092,
+    "held_out/now": 0.9871794871794872,
+    "held_out/before": 0.9382716049382716,
+    "held_out/going on": 0.9655172413793104,
+    "held_out/who does": 0.85,
+    "held_out/more": 0.9333333333333333,
+    "held_out/most": 0.6,
+    "held_out": 0.9588785046728971,
+    "held_out_exceptions": 0.21428571428571427,
+    "made_up/many": 0.9333333333333333,
+    "made_up/now": 0.9333333333333333,
+    "made_up/before": 0.9666666666666667,
+    "made_up/going on": 0.9666666666666667,
+    "made_up/who does": 0.7833333333333333,
+    "made_up/more": 0.8,
+    "made_up/most": 0.65,
+    "made_up": 0.861904761904762,
+    "berko": 0.7894736842105263
+   },
+   "berko_said": {
+    "wug (many)": "wugs",
+    "lun (many)": "luns",
+    "tor (many)": "tors",
+    "heaf (many)": "heafs",
+    "cra (many)": "cras",
+    "tass (many)": "tasses",
+    "gutch (many)": "gutches",
+    "kazh (many)": "kazhs",
+    "niz (many)": "nizs",
+    "spow (before)": "spew",
+    "rick (before)": "ricked",
+    "mot (before)": "motted",
+    "bod (before)": "bodded",
+    "gling (before)": "glang",
+    "bing (before)": "bang",
+    "zib (going on)": "zibbing",
+    "zib (who does)": "zibber",
+    "naz (now)": "nazs",
+    "loodge (now)": "loodges"
+   },
+   "made_up_wrong": [
+    [
+     "shezzy",
+     "who does",
+     "shezzyr"
+    ],
+    [
+     "nox",
+     "many",
+     "noxs"
+    ],
+    [
+     "nox",
+     "now",
+     "noxs"
+    ],
+    [
+     "nox",
+     "before",
+     "noxxed"
+    ],
+    [
+     "nox",
+     "going on",
+     "noxxing"
+    ],
+    [
+     "nox",
+     "who does",
+     "noxxer"
+    ],
+    [
+     "nox",
+     "most",
+     "noxes"
+    ],
+    [
+     "glog",
+     "more",
+     "gloger"
+    ],
+    [
+     "glog",
+     "most",
+     "glogest"
+    ],
+    [
+     "mud",
+     "who does",
+     "muder"
+    ],
+    [
+     "mud",
+     "more",
+     "muder"
+    ],
+    [
+     "mud",
+     "most",
+     "mudding"
+    ],
+    [
+     "chety",
+     "who does",
+     "cheties"
+    ],
+    [
+     "chety",
+     "most",
+     "cheties"
+    ],
+    [
+     "splon",
+     "more",
+     "sploner"
+    ],
+    [
+     "splon",
+     "most",
+     "splonning"
+    ],
+    [
+     "blum",
+     "more",
+     "blumer"
+    ],
+    [
+     "blum",
+     "most",
+     "blumming"
+    ],
+    [
+     "frad",
+     "more",
+     "frader"
+    ],
+    [
+     "frad",
+     "most",
+     "fradding"
+    ],
+    [
+     "brady",
+     "who does",
+     "bradied"
+    ],
+    [
+     "brady",
+     "most",
+     "bradyst"
+    ],
+    [
+     "sob",
+     "more",
+     "sober"
+    ],
+    [
+     "sob",
+     "most",
+     "sobbing"
+    ],
+    [
+     "plad",
+     "more",
+     "plader"
+    ],
+    [
+     "plad",
+     "most",
+     "pladding"
+    ],
+    [
+     "grash",
+     "many",
+     "grashs"
+    ],
+    [
+     "grash",
+     "now",
+     "grashs"
+    ],
+    [
+     "preby",
+     "who does",
+     "prebied"
+    ],
+    [
+     "preby",
+     "most",
+     "prebyst"
+    ],
+    [
+     "griffy",
+     "who does",
+     "griffyr"
+    ],
+    [
+     "griffy",
+     "most",
+     "griffies"
+    ],
+    [
+     "snozz",
+     "many",
+     "snozzs"
+    ],
+    [
+     "snozz",
+     "now",
+     "snozzs"
+    ],
+    [
+     "glep",
+     "who does",
+     "gleper"
+    ],
+    [
+     "glep",
+     "more",
+     "gleper"
+    ],
+    [
+     "glep",
+     "most",
+     "glepping"
+    ],
+    [
+     "grup",
+     "more",
+     "gruper"
+    ],
+    [
+     "grup",
+     "most",
+     "grupping"
+    ],
+    [
+     "flampy",
+     "who does",
+     "flampyr"
+    ]
+   ],
+   "held_out_wrong": [
+    [
+     "box",
+     "before",
+     "boxed",
+     "boxxed"
+    ],
+    [
+     "box",
+     "many",
+     "boxes",
+     "boxs"
+    ],
+    [
+     "cater",
+     "who does",
+     "caterer",
+     "caters"
+    ],
+    [
+     "chew",
+     "going on",
+     "chewing",
+     "chewwing"
+    ],
+    [
+     "couch",
+     "many",
+     "couches",
+     "couchs"
+    ],
+    [
+     "expel",
+     "going on",
+     "expelling",
+     "expeling"
+    ],
+    [
+     "flat",
+     "more",
+     "flatter",
+     "flater"
+    ],
+    [
+     "holy",
+     "most",
+     "holiest",
+     "holyst"
+    ],
+    [
+     "lovely",
+     "most",
+     "loveliest",
+     "lovelyst"
+    ],
+    [
+     "nasty",
+     "most",
+     "nastiest",
+     "nasties"
+    ],
+    [
+     "occur",
+     "before",
+     "occurred",
+     "occured"
+    ],
+    [
+     "occur",
+     "going on",
+     "occurring",
+     "occuring"
+    ],
+    [
+     "sail",
+     "who does",
+     "sailor",
+     "sailer"
+    ],
+    [
+     "sandwich",
+     "many",
+     "sandwiches",
+     "sandwichs"
+    ],
+    [
+     "solicit",
+     "who does",
+     "solicitor",
+     "solicitter"
+    ],
+    [
+     "sow",
+     "before",
+     "sowed",
+     "sew"
+    ],
+    [
+     "splash",
+     "many",
+     "splashes",
+     "splashs"
+    ],
+    [
+     "stun",
+     "before",
+     "stunned",
+     "stan"
+    ],
+    [
+     "teach",
+     "now",
+     "teaches",
+     "teachs"
+    ],
+    [
+     "thaw",
+     "before",
+     "thawed",
+     "thawwed"
+    ],
+    [
+     "transmit",
+     "going on",
+     "transmitting",
+     "transmiting"
+    ],
+    [
+     "ugly",
+     "most",
+     "ugliest",
+     "uglies"
+    ]
+   ],
+   "exceptions_wrong": [
+    [
+     "abide",
+     "before",
+     "abode",
+     "abided",
+     1
+    ],
+    [
+     "beat",
+     "before",
+     "beat",
+     "beated",
+     6
+    ],
+    [
+     "bid",
+     "before",
+     "bid",
+     "bidded",
+     1
+    ],
+    [
+     "bleed",
+     "before",
+     "bled",
+     "bleeded",
+     2
+    ],
+    [
+     "break",
+     "before",
+     "broke",
+     "breaked",
+     43
+    ],
+    [
+     "build",
+     "before",
+     "built",
+     "builded",
+     6
+    ],
+    [
+     "burst",
+     "before",
+     "burst",
+     "bursted",
+     1
+    ],
+    [
+     "cling",
+     "before",
+     "clung",
+     "clang",
+     1
+    ],
+    [
+     "come",
+     "before",
+     "came",
+     "comed",
+     218
+    ],
+    [
+     "deal",
+     "before",
+     "dealt",
+     "dealed",
+     2
+    ],
+    [
+     "dig",
+     "before",
+     "dug",
+     "digged",
+     4
+    ],
+    [
+     "draw",
+     "before",
+     "drew",
+     "drawwed",
+     2
+    ],
+    [
+     "eat",
+     "before",
+     "ate",
+     "eated",
+     8
+    ],
+    [
+     "gentleman",
+     "many",
+     "gentlemen",
+     "gentlemans",
+     51
+    ],
+    [
+     "give",
+     "before",
+     "gave",
+     "gived",
+     92
+    ],
+    [
+     "hang",
+     "before",
+     "hung",
+     "hanged",
+     8
+    ],
+    [
+     "have",
+     "before",
+     "had",
+     "haved",
+     641
+    ],
+    [
+     "hear",
+     "before",
+     "heard",
+     "heared",
+     55
+    ],
+    [
+     "hide",
+     "before",
+     "hid",
+     "hided",
+     3
+    ],
+    [
+     "lead",
+     "before",
+     "led",
+     "leaded",
+     8
+    ],
+    [
+     "lie",
+     "before",
+     "lay",
+     "lied",
+     1
+    ],
+    [
+     "lose",
+     "before",
+     "lost",
+     "losed",
+     34
+    ],
+    [
+     "make",
+     "before",
+     "made",
+     "maked",
+     97
+    ],
+    [
+     "man",
+     "many",
+     "men",
+     "mans",
+     150
+    ],
+    [
+     "money",
+     "many",
+     "monies",
+     "moneys",
+     2
+    ],
+    [
+     "mouse",
+     "many",
+     "mice",
+     "mouses",
+     5
+    ],
+    [
+     "overcome",
+     "before",
+     "overcame",
+     "overcomed",
+     1
+    ],
+    [
+     "read",
+     "before",
+     "read",
+     "readed",
+     19
+    ],
+    [
+     "rebuild",
+     "before",
+     "rebuilt",
+     "rebuilded",
+     2
+    ],
+    [
+     "ride",
+     "before",
+     "rode",
+     "rided",
+     1
+    ],
+    [
+     "rise",
+     "before",
+     "rose",
+     "rised",
+     5
+    ],
+    [
+     "send",
+     "before",
+     "sent",
+     "sended",
+     30
+    ],
+    [
+     "sink",
+     "before",
+     "sank",
+     "sought",
+     1
+    ],
+    [
+     "sit",
+     "before",
+     "sat",
+     "sitted",
+     8
+    ],
+    [
+     "slit",
+     "before",
+     "slit",
+     "slitted",
+     1
+    ],
+    [
+     "speak",
+     "before",
+     "spoke",
+     "speaked",
+     14
+    ],
+    [
+     "speed",
+     "before",
+     "sped",
+     "speeded",
+     1
+    ],
+    [
+     "split",
+     "before",
+     "split",
+     "splitted",
+     2
+    ],
+    [
+     "steal",
+     "before",
+     "stole",
+     "stealed",
+     23
+    ],
+    [
+     "strike",
+     "before",
+     "struck",
+     "striked",
+     3
+    ],
+    [
+     "swear",
+     "before",
+     "swore",
+     "sweared",
+     4
+    ],
+    [
+     "swim",
+     "before",
+     "swam",
+     "swimmed",
+     2
+    ],
+    [
+     "take",
+     "before",
+     "took",
+     "taked",
+     149
+    ],
+    [
+     "wake",
+     "before",
+     "woke",
+     "waked",
+     12
+    ],
+    [
+     "woman",
+     "many",
+     "women",
+     "womans",
+     103
+    ],
+    [
+     "write",
+     "before",
+     "wrote",
+     "writed",
+     28
+    ]
+   ],
+   "copying": {
+    "held_out/many": 0.9953488372093023,
+    "held_out/now": 0.9743589743589743,
+    "held_out/before": 0.8271604938271605,
+    "held_out/going on": 0.9396551724137931,
+    "held_out/who does": 0.9,
+    "held_out/more": 0.9333333333333333,
+    "held_out/most": 1.0,
+    "held_out": 0.9495327102803738,
+    "held_out_exceptions": 0.35714285714285715,
+    "made_up/many": 0.9833333333333333,
+    "made_up/now": 0.95,
+    "made_up/before": 0.8166666666666667,
+    "made_up/going on": 0.8833333333333333,
+    "made_up/who does": 0.6166666666666667,
+    "made_up/more": 0.7833333333333333,
+    "made_up/most": 0.8,
+    "made_up": 0.8333333333333334,
+    "berko": 0.7368421052631579
+   },
+   "commonest": {
+    "held_out/many": 0.9116279069767442,
+    "held_out/now": 0.8846153846153846,
+    "held_out/before": 0.4567901234567901,
+    "held_out/going on": 0.5,
+    "held_out/who does": 0.35,
+    "held_out/more": 0.4666666666666667,
+    "held_out/most": 0.4,
+    "held_out": 0.7065420560747664,
+    "held_out_exceptions": 0.0,
+    "made_up/many": 0.7,
+    "made_up/now": 0.7,
+    "made_up/before": 0.45,
+    "made_up/going on": 0.6,
+    "made_up/who does": 0.45,
+    "made_up/more": 0.45,
+    "made_up/most": 0.45,
+    "made_up": 0.5428571428571428,
+    "berko": 0.5263157894736842
+   },
+   "before_heard": {
+    "right": 0.10714285714285714,
+    "rule": 0.6857142857142857,
+    "other": 0.20714285714285716
+   },
+   "exceptions_learned": 33,
+   "rule_then_right": 0.48484848484848486,
+   "right_rule_right": 0.18181818181818182
+  }
+ ]
+}

@@ -1,0 +1,1840 @@
+{
+ "seeds": [
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008
+ ],
+ "summary": {
+  "with": {
+   "yes": {
+    "right": [
+     0.5234375,
+     0.009757809372497508
+    ],
+    "asked": [
+     0.425,
+     0.0
+    ],
+    "wrong": [
+     0.0515625,
+     0.009757809372497497
+    ]
+   },
+   "no": {
+    "right": [
+     0.546875,
+     0.010364452469860638
+    ],
+    "asked": [
+     0.425,
+     0.0
+    ],
+    "wrong": [
+     0.028125,
+     0.010364452469860624
+    ]
+   },
+   "which": {
+    "right": [
+     0.621875,
+     0.05144399260360728
+    ],
+    "asked": [
+     0.2265625,
+     0.05392323102105437
+    ],
+    "wrong": [
+     0.1515625,
+     0.019200321449132036
+    ]
+   },
+   "no quality": {
+    "right": [
+     0.13157894736842105,
+     0.03094445977853322
+    ],
+    "asked": [
+     0.7339181286549707,
+     0.04576747322367992
+    ],
+    "wrong": [
+     0.13450292397660818,
+     0.0208813696741019
+    ]
+   }
+  },
+  "without": {
+   "yes": {
+    "right": [
+     0.0,
+     0.0
+    ],
+    "asked": [
+     1.0,
+     0.0
+    ],
+    "wrong": [
+     0.0,
+     0.0
+    ]
+   },
+   "no": {
+    "right": [
+     0.0,
+     0.0
+    ],
+    "asked": [
+     1.0,
+     0.0
+    ],
+    "wrong": [
+     0.0,
+     0.0
+    ]
+   },
+   "which": {
+    "right": [
+     0.234375,
+     0.07774909565390456
+    ],
+    "asked": [
+     0.525,
+     0.1056970907830485
+    ],
+    "wrong": [
+     0.24062499999999998,
+     0.055463247966558896
+    ]
+   },
+   "no quality": {
+    "right": [
+     0.07017543859649122,
+     0.033973538124626466
+    ],
+    "asked": [
+     0.8552631578947368,
+     0.0482012909995162
+    ],
+    "wrong": [
+     0.07456140350877193,
+     0.017965213051819456
+    ]
+   }
+  },
+  "told": {
+   "yes": {
+    "right": [
+     0.996875,
+     0.008267972847076853
+    ],
+    "asked": [
+     0.0,
+     0.0
+    ],
+    "wrong": [
+     0.003125,
+     0.008267972847076846
+    ]
+   },
+   "no": {
+    "right": [
+     1.0,
+     0.0
+    ],
+    "asked": [
+     0.0,
+     0.0
+    ],
+    "wrong": [
+     0.0,
+     0.0
+    ]
+   },
+   "which": {
+    "right": [
+     0.98125,
+     0.013975424859373685
+    ],
+    "asked": [
+     0.0,
+     0.0
+    ],
+    "wrong": [
+     0.018750000000000003,
+     0.013975424859373685
+    ]
+   }
+  }
+ },
+ "per_seed": [
+  {
+   "seed": 1001,
+   "share": {
+    "with": {
+     "yes": {
+      "right": 0.5125,
+      "asked": 0.425,
+      "wrong": 0.0625
+     },
+     "no": {
+      "right": 0.5625,
+      "asked": 0.425,
+      "wrong": 0.0125
+     },
+     "which": {
+      "right": 0.55,
+      "asked": 0.3125,
+      "wrong": 0.1375
+     },
+     "no quality": {
+      "right": 0.12280701754385964,
+      "asked": 0.7426900584795322,
+      "wrong": 0.13450292397660818
+     }
+    },
+    "without": {
+     "yes": {
+      "right": 0.0,
+      "asked": 1.0,
+      "wrong": 0.0
+     },
+     "no": {
+      "right": 0.0,
+      "asked": 1.0,
+      "wrong": 0.0
+     },
+     "which": {
+      "right": 0.1375,
+      "asked": 0.6375,
+      "wrong": 0.225
+     },
+     "no quality": {
+      "right": 0.07017543859649122,
+      "asked": 0.8596491228070176,
+      "wrong": 0.07017543859649122
+     }
+    },
+    "told": {
+     "yes": {
+      "right": 1.0,
+      "asked": 0.0,
+      "wrong": 0.0
+     },
+     "no": {
+      "right": 1.0,
+      "asked": 0.0,
+      "wrong": 0.0
+     },
+     "which": {
+      "right": 0.9875,
+      "asked": 0.0,
+      "wrong": 0.0125
+     }
+    }
+   },
+   "taken_to_mean": {
+    "acrid": null,
+    "aqua": null,
+    "azure": "blue",
+    "bluish": null,
+    "indigo": "blue",
+    "turquoise": null,
+    "frigid": "cold",
+    "frosty": "cold",
+    "glacial": "cold",
+    "wintry": "cold",
+    "dried": null,
+    "dusty": "cold",
+    "greenish": null,
+    "leafy": null,
+    "lime": "green",
+    "verdant": null,
+    "rocky": "rough",
+    "steely": "hard",
+    "stiff": null,
+    "unyielding": "hard",
+    "blazing": "bright",
+    "heated": "hot",
+    "sizzling": "hot",
+    "torrid": null,
+    "blaring": "loud",
+    "booming": null,
+    "deafening": "loud",
+    "thundering": null,
+    "muted": null,
+    "soundless": null,
+    "cherry": "red",
+    "rosy": null,
+    "ruby": "red",
+    "ruddy": "red",
+    "abrasive": "rough",
+    "bumpy": "rough",
+    "coarse": "rough",
+    "jagged": "rough",
+    "rugged": "rough",
+    "scaly": "rough",
+    "scratchy": "rough",
+    "uneven": null,
+    "briny": "salty",
+    "barbed": null,
+    "keen": "sharp",
+    "pointed": "sharp",
+    "razor": null,
+    "thorny": "hard",
+    "creamy": null,
+    "silky": null,
+    "sleek": null,
+    "slick": null,
+    "cushy": "soft",
+    "downy": "soft",
+    "mushy": "soft",
+    "spongy": "soft",
+    "squishy": "soft",
+    "tender": null,
+    "velvety": null,
+    "lemony": "sour",
+    "tart": null,
+    "peppery": null,
+    "piquant": "salty",
+    "zesty": null,
+    "sugared": "sweet",
+    "sweetened": "sweet",
+    "dripping": null,
+    "humid": "wet",
+    "muddy": null,
+    "slimy": null,
+    "watery": "wet",
+    "ivory": null,
+    "milky": null,
+    "pearly": "white",
+    "snowy": "white",
+    "whitish": "white",
+    "amber": "yellow",
+    "blond": "blue",
+    "mustard": null,
+    "yellowish": null,
+    "ancient": null,
+    "angry": null,
+    "annual": null,
+    "automatic": null,
+    "beautiful": null,
+    "black": null,
+    "brave": null,
+    "broken": null,
+    "busy": null,
+    "clean": null,
+    "common": "green",
+    "daily": null,
+    "digital": null,
+    "dirty": "blue",
+    "empty": "white",
+    "expensive": null,
+    "fat": null,
+    "foreign": null,
+    "hairy": null,
+    "heavy": null,
+    "invisible": null,
+    "legal": null,
+    "lonely": null,
+    "magnetic": null,
+    "male": null,
+    "medical": null,
+    "metallic": null,
+    "military": null,
+    "modern": null,
+    "musical": null,
+    "narrow": null,
+    "new": "hot",
+    "official": null,
+    "old": "yellow",
+    "political": null,
+    "poor": null,
+    "popular": "hot",
+    "private": null,
+    "proud": null,
+    "public": null,
+    "purple": null,
+    "religious": null,
+    "rich": null,
+    "rude": null,
+    "shy": null,
+    "sleepy": null,
+    "smelly": null,
+    "spotted": null,
+    "sticky": "wet",
+    "strange": null,
+    "tall": "hard",
+    "thin": null,
+    "tiny": null,
+    "tired": null,
+    "transparent": null,
+    "triangular": null,
+    "young": null
+   },
+   "not_new": [
+    "possible"
+   ]
+  },
+  {
+   "seed": 1002,
+   "share": {
+    "with": {
+     "yes": {
+      "right": 0.5125,
+      "asked": 0.425,
+      "wrong": 0.0625
+     },
+     "no": {
+      "right": 0.55,
+      "asked": 0.425,
+      "wrong": 0.025
+     },
+     "which": {
+      "right": 0.675,
+      "asked": 0.175,
+      "wrong": 0.15
+     },
+     "no quality": {
+      "right": 0.15204678362573099,
+      "asked": 0.7251461988304093,
+      "wrong": 0.12280701754385964
+     }
+    },
+    "without": {
+     "yes": {
+      "right": 0.0,
+      "asked": 1.0,
+      "wrong": 0.0
+     },
+     "no": {
+      "right": 0.0,
+      "asked": 1.0,
+      "wrong": 0.0
+     },
+     "which": {
+      "right": 0.2625,
+      "asked": 0.5,
+      "wrong": 0.2375
+     },
+     "no quality": {
+      "right": 0.06432748538011696,
+      "asked": 0.8538011695906432,
+      "wrong": 0.08187134502923976
+     }
+    },
+    "told": {
+     "yes": {
+      "right": 1.0,
+      "asked": 0.0,
+      "wrong": 0.0
+     },
+     "no": {
+      "right": 1.0,
+      "asked": 0.0,
+      "wrong": 0.0
+     },
+     "which": {
+      "right": 0.975,
+      "asked": 0.0,
+      "wrong": 0.025
+     }
+    }
+   },
+   "taken_to_mean": {
+    "acrid": null,
+    "aqua": null,
+    "azure": "blue",
+    "bluish": null,
+    "indigo": "blue",
+    "turquoise": null,
+    "frigid": "cold",
+    "frosty": "cold",
+    "glacial": "cold",
+    "wintry": "cold",
+    "dried": null,
+    "dusty": "cold",
+    "greenish": null,
+    "leafy": null,
+    "lime": "green",
+    "verdant": null,
+    "rocky": "rough",
+    "steely": "hard",
+    "stiff": null,
+    "unyielding": "hard",
+    "blazing": "bright",
+    "heated": "hot",
+    "sizzling": "hot",
+    "torrid": null,
+    "blaring": "loud",
+    "booming": null,
+    "deafening": "loud",
+    "thundering": null,
+    "muted": null,
+    "soundless": null,
+    "cherry": "red",
+    "rosy": null,
+    "ruby": "red",
+    "ruddy": "red",
+    "abrasive": "rough",
+    "bumpy": "rough",
+    "coarse": "rough",
+    "jagged": "rough",
+    "rugged": "rough",
+    "scaly": "rough",
+    "scratchy": "rough",
+    "uneven": null,
+    "briny": "salty",
+    "barbed": null,
+    "keen": "sharp",
+    "pointed": "sharp",
+    "razor": null,
+    "thorny": "hard",
+    "creamy": null,
+    "silky": null,
+    "sleek": null,
+    "slick": null,
+    "cushy": "soft",
+    "downy": "soft",
+    "mushy": "soft",
+    "spongy": "soft",
+    "squishy": "soft",
+    "tender": null,
+    "velvety": null,
+    "lemony": "sour",
+    "tart": null,
+    "peppery": null,
+    "piquant": "salty",
+    "zesty": null,
+    "sugared": "sweet",
+    "sweetened": "sweet",
+    "dripping": null,
+    "humid": "wet",
+    "muddy": null,
+    "slimy": null,
+    "watery": "wet",
+    "ivory": null,
+    "milky": null,
+    "pearly": "white",
+    "snowy": "white",
+    "whitish": "white",
+    "amber": "yellow",
+    "blond": "blue",
+    "mustard": null,
+    "yellowish": null,
+    "ancient": null,
+    "angry": null,
+    "annual": null,
+    "automatic": null,
+    "beautiful": null,
+    "black": null,
+    "brave": null,
+    "broken": null,
+    "busy": null,
+    "clean": null,
+    "common": "green",
+    "daily": null,
+    "digital": null,
+    "dirty": "blue",
+    "empty": "white",
+    "expensive": null,
+    "fat": null,
+    "foreign": null,
+    "hairy": null,
+    "heavy": null,
+    "invisible": null,
+    "legal": null,
+    "lonely": null,
+    "magnetic": null,
+    "male": null,
+    "medical": null,
+    "metallic": null,
+    "military": null,
+    "modern": null,
+    "musical": null,
+    "narrow": null,
+    "new": "hot",
+    "official": null,
+    "old": "yellow",
+    "political": null,
+    "poor": null,
+    "popular": "hot",
+    "private": null,
+    "proud": null,
+    "public": null,
+    "purple": null,
+    "religious": null,
+    "rich": null,
+    "rude": null,
+    "shy": null,
+    "sleepy": null,
+    "smelly": null,
+    "spotted": null,
+    "sticky": "wet",
+    "strange": null,
+    "tall": "hard",
+    "thin": null,
+    "tiny": null,
+    "tired": null,
+    "transparent": null,
+    "triangular": null,
+    "young": null
+   },
+   "not_new": [
+    "possible"
+   ]
+  },
+  {
+   "seed": 1003,
+   "share": {
+    "with": {
+     "yes": {
+      "right": 0.5125,
+      "asked": 0.425,
+      "wrong": 0.0625
+     },
+     "no": {
+      "right": 0.5375,
+      "asked": 0.425,
+      "wrong": 0.0375
+     },
+     "which": {
+      "right": 0.575,
+      "asked": 0.275,
+      "wrong": 0.15
+     },
+     "no quality": {
+      "right": 0.11695906432748537,
+      "asked": 0.7777777777777778,
+      "wrong": 0.10526315789473684
+     }
+    },
+    "without": {
+     "yes": {
+      "right": 0.0,
+      "asked": 1.0,
+      "wrong": 0.0
+     },
+     "no": {
+      "right": 0.0,
+      "asked": 1.0,
+      "wrong": 0.0
+     },
+     "which": {
+      "right": 0.175,
+      "asked": 0.6,
+      "wrong": 0.225
+     },
+     "no quality": {
+      "right": 0.04678362573099415,
+      "asked": 0.9064327485380117,
+      "wrong": 0.04678362573099415
+     }
+    },
+    "told": {
+     "yes": {
+      "right": 1.0,
+      "asked": 0.0,
+      "wrong": 0.0
+     },
+     "no": {
+      "right": 1.0,
+      "asked": 0.0,
+      "wrong": 0.0
+     },
+     "which": {
+      "right": 1.0,
+      "asked": 0.0,
+      "wrong": 0.0
+     }
+    }
+   },
+   "taken_to_mean": {
+    "acrid": null,
+    "aqua": null,
+    "azure": "blue",
+    "bluish": null,
+    "indigo": "blue",
+    "turquoise": null,
+    "frigid": "cold",
+    "frosty": "cold",
+    "glacial": "cold",
+    "wintry": "cold",
+    "dried": null,
+    "dusty": "cold",
+    "greenish": null,
+    "leafy": null,
+    "lime": "green",
+    "verdant": null,
+    "rocky": "rough",
+    "steely": "hard",
+    "stiff": null,
+    "unyielding": "hard",
+    "blazing": "bright",
+    "heated": "hot",
+    "sizzling": "hot",
+    "torrid": null,
+    "blaring": "loud",
+    "booming": null,
+    "deafening": "loud",
+    "thundering": null,
+    "muted": null,
+    "soundless": null,
+    "cherry": "red",
+    "rosy": null,
+    "ruby": "red",
+    "ruddy": "red",
+    "abrasive": "rough",
+    "bumpy": "rough",
+    "coarse": "rough",
+    "jagged": "rough",
+    "rugged": "rough",
+    "scaly": "rough",
+    "scratchy": "rough",
+    "uneven": null,
+    "briny": "salty",
+    "barbed": null,
+    "keen": "sharp",
+    "pointed": "sharp",
+    "razor": null,
+    "thorny": "hard",
+    "creamy": null,
+    "silky": null,
+    "sleek": null,
+    "slick": null,
+    "cushy": "soft",
+    "downy": "soft",
+    "mushy": "soft",
+    "spongy": "soft",
+    "squishy": "soft",
+    "tender": null,
+    "velvety": null,
+    "lemony": "sour",
+    "tart": null,
+    "peppery": null,
+    "piquant": "salty",
+    "zesty": null,
+    "sugared": "sweet",
+    "sweetened": "sweet",
+    "dripping": null,
+    "humid": "wet",
+    "muddy": null,
+    "slimy": null,
+    "watery": "wet",
+    "ivory": null,
+    "milky": null,
+    "pearly": "white",
+    "snowy": "white",
+    "whitish": "white",
+    "amber": "yellow",
+    "blond": "blue",
+    "mustard": null,
+    "yellowish": null,
+    "ancient": null,
+    "angry": null,
+    "annual": null,
+    "automatic": null,
+    "beautiful": null,
+    "black": null,
+    "brave": null,
+    "broken": null,
+    "busy": null,
+    "clean": null,
+    "common": "green",
+    "daily": null,
+    "digital": null,
+    "dirty": "blue",
+    "empty": "white",
+    "expensive": null,
+    "fat": null,
+    "foreign": null,
+    "hairy": null,
+    "heavy": null,
+    "invisible": null,
+    "legal": null,
+    "lonely": null,
+    "magnetic": null,
+    "male": null,
+    "medical": null,
+    "metallic": null,
+    "military": null,
+    "modern": null,
+    "musical": null,
+    "narrow": null,
+    "new": "hot",
+    "official": null,
+    "old": "yellow",
+    "political": null,
+    "poor": null,
+    "popular": "hot",
+    "private": null,
+    "proud": null,
+    "public": null,
+    "purple": null,
+    "religious": null,
+    "rich": null,
+    "rude": null,
+    "shy": null,
+    "sleepy": null,
+    "smelly": null,
+    "spotted": null,
+    "sticky": "wet",
+    "strange": null,
+    "tall": "hard",
+    "thin": null,
+    "tiny": null,
+    "tired": null,
+    "transparent": null,
+    "triangular": null,
+    "young": null
+   },
+   "not_new": [
+    "possible"
+   ]
+  },
+  {
+   "seed": 1004,
+   "share": {
+    "with": {
+     "yes": {
+      "right": 0.5375,
+      "asked": 0.425,
+      "wrong": 0.0375
+     },
+     "no": {
+      "right": 0.5375,
+      "asked": 0.425,
+      "wrong": 0.0375
+     },
+     "which": {
+      "right": 0.6875,
+      "asked": 0.1375,
+      "wrong": 0.175
+     },
+     "no quality": {
+      "right": 0.16374269005847952,
+      "asked": 0.6666666666666666,
+      "wrong": 0.1695906432748538
+     }
+    },
+    "without": {
+     "yes": {
+      "right": 0.0,
+      "asked": 1.0,
+      "wrong": 0.0
+     },
+     "no": {
+      "right": 0.0,
+      "asked": 1.0,
+      "wrong": 0.0
+     },
+     "which": {
+      "right": 0.3625,
+      "asked": 0.3375,
+      "wrong": 0.3
+     },
+     "no quality": {
+      "right": 0.10526315789473684,
+      "asked": 0.783625730994152,
+      "wrong": 0.1111111111111111
+     }
+    },
+    "told": {
+     "yes": {
+      "right": 1.0,
+      "asked": 0.0,
+      "wrong": 0.0
+     },
+     "no": {
+      "right": 1.0,
+      "asked": 0.0,
+      "wrong": 0.0
+     },
+     "which": {
+      "right": 1.0,
+      "asked": 0.0,
+      "wrong": 0.0
+     }
+    }
+   },
+   "taken_to_mean": {
+    "acrid": null,
+    "aqua": null,
+    "azure": "blue",
+    "bluish": null,
+    "indigo": "blue",
+    "turquoise": null,
+    "frigid": "cold",
+    "frosty": "cold",
+    "glacial": "cold",
+    "wintry": "cold",
+    "dried": null,
+    "dusty": "cold",
+    "greenish": null,
+    "leafy": null,
+    "lime": "green",
+    "verdant": null,
+    "rocky": "rough",
+    "steely": "hard",
+    "stiff": null,
+    "unyielding": "hard",
+    "blazing": "bright",
+    "heated": "hot",
+    "sizzling": "hot",
+    "torrid": null,
+    "blaring": "loud",
+    "booming": null,
+    "deafening": "loud",
+    "thundering": null,
+    "muted": null,
+    "soundless": null,
+    "cherry": "red",
+    "rosy": null,
+    "ruby": "red",
+    "ruddy": "red",
+    "abrasive": "rough",
+    "bumpy": "rough",
+    "coarse": "rough",
+    "jagged": "rough",
+    "rugged": "rough",
+    "scaly": "rough",
+    "scratchy": "rough",
+    "uneven": null,
+    "briny": "salty",
+    "barbed": null,
+    "keen": "sharp",
+    "pointed": "sharp",
+    "razor": null,
+    "thorny": "hard",
+    "creamy": null,
+    "silky": null,
+    "sleek": null,
+    "slick": null,
+    "cushy": "soft",
+    "downy": "soft",
+    "mushy": "soft",
+    "spongy": "soft",
+    "squishy": "soft",
+    "tender": null,
+    "velvety": null,
+    "lemony": "sour",
+    "tart": null,
+    "peppery": null,
+    "piquant": "salty",
+    "zesty": null,
+    "sugared": "sweet",
+    "sweetened": "sweet",
+    "dripping": null,
+    "humid": "wet",
+    "muddy": null,
+    "slimy": null,
+    "watery": "wet",
+    "ivory": null,
+    "milky": null,
+    "pearly": "white",
+    "snowy": "white",
+    "whitish": "white",
+    "amber": "yellow",
+    "blond": "blue",
+    "mustard": null,
+    "yellowish": null,
+    "ancient": null,
+    "angry": null,
+    "annual": null,
+    "automatic": null,
+    "beautiful": null,
+    "black": null,
+    "brave": null,
+    "broken": null,
+    "busy": null,
+    "clean": null,
+    "common": "green",
+    "daily": null,
+    "digital": null,
+    "dirty": "blue",
+    "empty": "white",
+    "expensive": null,
+    "fat": null,
+    "foreign": null,
+    "hairy": null,
+    "heavy": null,
+    "invisible": null,
+    "legal": null,
+    "lonely": null,
+    "magnetic": null,
+    "male": null,
+    "medical": null,
+    "metallic": null,
+    "military": null,
+    "modern": null,
+    "musical": null,
+    "narrow": null,
+    "new": "hot",
+    "official": null,
+    "old": "yellow",
+    "political": null,
+    "poor": null,
+    "popular": "hot",
+    "private": null,
+    "proud": null,
+    "public": null,
+    "purple": null,
+    "religious": null,
+    "rich": null,
+    "rude": null,
+    "shy": null,
+    "sleepy": null,
+    "smelly": null,
+    "spotted": null,
+    "sticky": "wet",
+    "strange": null,
+    "tall": "hard",
+    "thin": null,
+    "tiny": null,
+    "tired": null,
+    "transparent": null,
+    "triangular": null,
+    "young": null
+   },
+   "not_new": [
+    "possible"
+   ]
+  },
+  {
+   "seed": 1005,
+   "share": {
+    "with": {
+     "yes": {
+      "right": 0.525,
+      "asked": 0.425,
+      "wrong": 0.05
+     },
+     "no": {
+      "right": 0.55,
+      "asked": 0.425,
+      "wrong": 0.025
+     },
+     "which": {
+      "right": 0.6125,
+      "asked": 0.2125,
+      "wrong": 0.175
+     },
+     "no quality": {
+      "right": 0.1871345029239766,
+      "asked": 0.6549707602339181,
+      "wrong": 0.15789473684210525
+     }
+    },
+    "without": {
+     "yes": {
+      "right": 0.0,
+      "asked": 1.0,
+      "wrong": 0.0
+     },
+     "no": {
+      "right": 0.0,
+      "asked": 1.0,
+      "wrong": 0.0
+     },
+     "which": {
+      "right": 0.25,
+      "asked": 0.4,
+      "wrong": 0.35
+     },
+     "no quality": {
+      "right": 0.14035087719298245,
+      "asked": 0.7719298245614035,
+      "wrong": 0.08771929824561403
+     }
+    },
+    "told": {
+     "yes": {
+      "right": 1.0,
+      "asked": 0.0,
+      "wrong": 0.0
+     },
+     "no": {
+      "right": 1.0,
+      "asked": 0.0,
+      "wrong": 0.0
+     },
+     "which": {
+      "right": 0.975,
+      "asked": 0.0,
+      "wrong": 0.025
+     }
+    }
+   },
+   "taken_to_mean": {
+    "acrid": null,
+    "aqua": null,
+    "azure": "blue",
+    "bluish": null,
+    "indigo": "blue",
+    "turquoise": null,
+    "frigid": "cold",
+    "frosty": "cold",
+    "glacial": "cold",
+    "wintry": "cold",
+    "dried": null,
+    "dusty": "cold",
+    "greenish": null,
+    "leafy": null,
+    "lime": "green",
+    "verdant": null,
+    "rocky": "rough",
+    "steely": "hard",
+    "stiff": null,
+    "unyielding": "hard",
+    "blazing": "bright",
+    "heated": "hot",
+    "sizzling": "hot",
+    "torrid": null,
+    "blaring": "loud",
+    "booming": null,
+    "deafening": "loud",
+    "thundering": null,
+    "muted": null,
+    "soundless": null,
+    "cherry": "red",
+    "rosy": null,
+    "ruby": "red",
+    "ruddy": "red",
+    "abrasive": "rough",
+    "bumpy": "rough",
+    "coarse": "rough",
+    "jagged": "rough",
+    "rugged": "rough",
+    "scaly": "rough",
+    "scratchy": "rough",
+    "uneven": null,
+    "briny": "salty",
+    "barbed": null,
+    "keen": "sharp",
+    "pointed": "sharp",
+    "razor": null,
+    "thorny": "hard",
+    "creamy": null,
+    "silky": null,
+    "sleek": null,
+    "slick": null,
+    "cushy": "soft",
+    "downy": "soft",
+    "mushy": "soft",
+    "spongy": "soft",
+    "squishy": "soft",
+    "tender": null,
+    "velvety": null,
+    "lemony": "sour",
+    "tart": null,
+    "peppery": null,
+    "piquant": "salty",
+    "zesty": null,
+    "sugared": "sweet",
+    "sweetened": "sweet",
+    "dripping": null,
+    "humid": "wet",
+    "muddy": null,
+    "slimy": null,
+    "watery": "wet",
+    "ivory": null,
+    "milky": null,
+    "pearly": "white",
+    "snowy": "white",
+    "whitish": "white",
+    "amber": "yellow",
+    "blond": "blue",
+    "mustard": null,
+    "yellowish": null,
+    "ancient": null,
+    "angry": null,
+    "annual": null,
+    "automatic": null,
+    "beautiful": null,
+    "black": null,
+    "brave": null,
+    "broken": null,
+    "busy": null,
+    "clean": null,
+    "common": "green",
+    "daily": null,
+    "digital": null,
+    "dirty": "blue",
+    "empty": "white",
+    "expensive": null,
+    "fat": null,
+    "foreign": null,
+    "hairy": null,
+    "heavy": null,
+    "invisible": null,
+    "legal": null,
+    "lonely": null,
+    "magnetic": null,
+    "male": null,
+    "medical": null,
+    "metallic": null,
+    "military": null,
+    "modern": null,
+    "musical": null,
+    "narrow": null,
+    "new": "hot",
+    "official": null,
+    "old": "yellow",
+    "political": null,
+    "poor": null,
+    "popular": "hot",
+    "private": null,
+    "proud": null,
+    "public": null,
+    "purple": null,
+    "religious": null,
+    "rich": null,
+    "rude": null,
+    "shy": null,
+    "sleepy": null,
+    "smelly": null,
+    "spotted": null,
+    "sticky": "wet",
+    "strange": null,
+    "tall": "hard",
+    "thin": null,
+    "tiny": null,
+    "tired": null,
+    "transparent": null,
+    "triangular": null,
+    "young": null
+   },
+   "not_new": [
+    "possible"
+   ]
+  },
+  {
+   "seed": 1006,
+   "share": {
+    "with": {
+     "yes": {
+      "right": 0.5375,
+      "asked": 0.425,
+      "wrong": 0.0375
+     },
+     "no": {
+      "right": 0.5625,
+      "asked": 0.425,
+      "wrong": 0.0125
+     },
+     "which": {
+      "right": 0.5625,
+      "asked": 0.275,
+      "wrong": 0.1625
+     },
+     "no quality": {
+      "right": 0.08771929824561403,
+      "asked": 0.7660818713450293,
+      "wrong": 0.14619883040935672
+     }
+    },
+    "without": {
+     "yes": {
+      "right": 0.0,
+      "asked": 1.0,
+      "wrong": 0.0
+     },
+     "no": {
+      "right": 0.0,
+      "asked": 1.0,
+      "wrong": 0.0
+     },
+     "which": {
+      "right": 0.1875,
+      "asked": 0.6375,
+      "wrong": 0.175
+     },
+     "no quality": {
+      "right": 0.03508771929824561,
+      "asked": 0.8947368421052632,
+      "wrong": 0.07017543859649122
+     }
+    },
+    "told": {
+     "yes": {
+      "right": 1.0,
+      "asked": 0.0,
+      "wrong": 0.0
+     },
+     "no": {
+      "right": 1.0,
+      "asked": 0.0,
+      "wrong": 0.0
+     },
+     "which": {
+      "right": 0.9625,
+      "asked": 0.0,
+      "wrong": 0.0375
+     }
+    }
+   },
+   "taken_to_mean": {
+    "acrid": null,
+    "aqua": null,
+    "azure": "blue",
+    "bluish": null,
+    "indigo": "blue",
+    "turquoise": null,
+    "frigid": "cold",
+    "frosty": "cold",
+    "glacial": "cold",
+    "wintry": "cold",
+    "dried": null,
+    "dusty": "cold",
+    "greenish": null,
+    "leafy": null,
+    "lime": "green",
+    "verdant": null,
+    "rocky": "rough",
+    "steely": "hard",
+    "stiff": null,
+    "unyielding": "hard",
+    "blazing": "bright",
+    "heated": "hot",
+    "sizzling": "hot",
+    "torrid": null,
+    "blaring": "loud",
+    "booming": null,
+    "deafening": "loud",
+    "thundering": null,
+    "muted": null,
+    "soundless": null,
+    "cherry": "red",
+    "rosy": null,
+    "ruby": "red",
+    "ruddy": "red",
+    "abrasive": "rough",
+    "bumpy": "rough",
+    "coarse": "rough",
+    "jagged": "rough",
+    "rugged": "rough",
+    "scaly": "rough",
+    "scratchy": "rough",
+    "uneven": null,
+    "briny": "salty",
+    "barbed": null,
+    "keen": "sharp",
+    "pointed": "sharp",
+    "razor": null,
+    "thorny": "hard",
+    "creamy": null,
+    "silky": null,
+    "sleek": null,
+    "slick": null,
+    "cushy": "soft",
+    "downy": "soft",
+    "mushy": "soft",
+    "spongy": "soft",
+    "squishy": "soft",
+    "tender": null,
+    "velvety": null,
+    "lemony": "sour",
+    "tart": null,
+    "peppery": null,
+    "piquant": "salty",
+    "zesty": null,
+    "sugared": "sweet",
+    "sweetened": "sweet",
+    "dripping": null,
+    "humid": "wet",
+    "muddy": null,
+    "slimy": null,
+    "watery": "wet",
+    "ivory": null,
+    "milky": null,
+    "pearly": "white",
+    "snowy": "white",
+    "whitish": "white",
+    "amber": "yellow",
+    "blond": "blue",
+    "mustard": null,
+    "yellowish": null,
+    "ancient": null,
+    "angry": null,
+    "annual": null,
+    "automatic": null,
+    "beautiful": null,
+    "black": null,
+    "brave": null,
+    "broken": null,
+    "busy": null,
+    "clean": null,
+    "common": "green",
+    "daily": null,
+    "digital": null,
+    "dirty": "blue",
+    "empty": "white",
+    "expensive": null,
+    "fat": null,
+    "foreign": null,
+    "hairy": null,
+    "heavy": null,
+    "invisible": null,
+    "legal": null,
+    "lonely": null,
+    "magnetic": null,
+    "male": null,
+    "medical": null,
+    "metallic": null,
+    "military": null,
+    "modern": null,
+    "musical": null,
+    "narrow": null,
+    "new": "hot",
+    "official": null,
+    "old": "yellow",
+    "political": null,
+    "poor": null,
+    "popular": "hot",
+    "private": null,
+    "proud": null,
+    "public": null,
+    "purple": null,
+    "religious": null,
+    "rich": null,
+    "rude": null,
+    "shy": null,
+    "sleepy": null,
+    "smelly": null,
+    "spotted": null,
+    "sticky": "wet",
+    "strange": null,
+    "tall": "hard",
+    "thin": null,
+    "tiny": null,
+    "tired": null,
+    "transparent": null,
+    "triangular": null,
+    "young": null
+   },
+   "not_new": [
+    "possible"
+   ]
+  },
+  {
+   "seed": 1007,
+   "share": {
+    "with": {
+     "yes": {
+      "right": 0.525,
+      "asked": 0.425,
+      "wrong": 0.05
+     },
+     "no": {
+      "right": 0.5375,
+      "asked": 0.425,
+      "wrong": 0.0375
+     },
+     "which": {
+      "right": 0.675,
+      "asked": 0.2125,
+      "wrong": 0.1125
+     },
+     "no quality": {
+      "right": 0.11695906432748537,
+      "asked": 0.7543859649122807,
+      "wrong": 0.1286549707602339
+     }
+    },
+    "without": {
+     "yes": {
+      "right": 0.0,
+      "asked": 1.0,
+      "wrong": 0.0
+     },
+     "no": {
+      "right": 0.0,
+      "asked": 1.0,
+      "wrong": 0.0
+     },
+     "which": {
+      "right": 0.3375,
+      "asked": 0.4875,
+      "wrong": 0.175
+     },
+     "no quality": {
+      "right": 0.06432748538011696,
+      "asked": 0.8713450292397661,
+      "wrong": 0.06432748538011696
+     }
+    },
+    "told": {
+     "yes": {
+      "right": 1.0,
+      "asked": 0.0,
+      "wrong": 0.0
+     },
+     "no": {
+      "right": 1.0,
+      "asked": 0.0,
+      "wrong": 0.0
+     },
+     "which": {
+      "right": 0.9625,
+      "asked": 0.0,
+      "wrong": 0.0375
+     }
+    }
+   },
+   "taken_to_mean": {
+    "acrid": null,
+    "aqua": null,
+    "azure": "blue",
+    "bluish": null,
+    "indigo": "blue",
+    "turquoise": null,
+    "frigid": "cold",
+    "frosty": "cold",
+    "glacial": "cold",
+    "wintry": "cold",
+    "dried": null,
+    "dusty": "cold",
+    "greenish": null,
+    "leafy": null,
+    "lime": "green",
+    "verdant": null,
+    "rocky": "rough",
+    "steely": "hard",
+    "stiff": null,
+    "unyielding": "hard",
+    "blazing": "bright",
+    "heated": "hot",
+    "sizzling": "hot",
+    "torrid": null,
+    "blaring": "loud",
+    "booming": null,
+    "deafening": "loud",
+    "thundering": null,
+    "muted": null,
+    "soundless": null,
+    "cherry": "red",
+    "rosy": null,
+    "ruby": "red",
+    "ruddy": "red",
+    "abrasive": "rough",
+    "bumpy": "rough",
+    "coarse": "rough",
+    "jagged": "rough",
+    "rugged": "rough",
+    "scaly": "rough",
+    "scratchy": "rough",
+    "uneven": null,
+    "briny": "salty",
+    "barbed": null,
+    "keen": "sharp",
+    "pointed": "sharp",
+    "razor": null,
+    "thorny": "hard",
+    "creamy": null,
+    "silky": null,
+    "sleek": null,
+    "slick": null,
+    "cushy": "soft",
+    "downy": "soft",
+    "mushy": "soft",
+    "spongy": "soft",
+    "squishy": "soft",
+    "tender": null,
+    "velvety": null,
+    "lemony": "sour",
+    "tart": null,
+    "peppery": null,
+    "piquant": "salty",
+    "zesty": null,
+    "sugared": "sweet",
+    "sweetened": "sweet",
+    "dripping": null,
+    "humid": "wet",
+    "muddy": null,
+    "slimy": null,
+    "watery": "wet",
+    "ivory": null,
+    "milky": null,
+    "pearly": "white",
+    "snowy": "white",
+    "whitish": "white",
+    "amber": "yellow",
+    "blond": "blue",
+    "mustard": null,
+    "yellowish": null,
+    "ancient": null,
+    "angry": null,
+    "annual": null,
+    "automatic": null,
+    "beautiful": null,
+    "black": null,
+    "brave": null,
+    "broken": null,
+    "busy": null,
+    "clean": null,
+    "common": "green",
+    "daily": null,
+    "digital": null,
+    "dirty": "blue",
+    "empty": "white",
+    "expensive": null,
+    "fat": null,
+    "foreign": null,
+    "hairy": null,
+    "heavy": null,
+    "invisible": null,
+    "legal": null,
+    "lonely": null,
+    "magnetic": null,
+    "male": null,
+    "medical": null,
+    "metallic": null,
+    "military": null,
+    "modern": null,
+    "musical": null,
+    "narrow": null,
+    "new": "hot",
+    "official": null,
+    "old": "yellow",
+    "political": null,
+    "poor": null,
+    "popular": "hot",
+    "private": null,
+    "proud": null,
+    "public": null,
+    "purple": null,
+    "religious": null,
+    "rich": null,
+    "rude": null,
+    "shy": null,
+    "sleepy": null,
+    "smelly": null,
+    "spotted": null,
+    "sticky": "wet",
+    "strange": null,
+    "tall": "hard",
+    "thin": null,
+    "tiny": null,
+    "tired": null,
+    "transparent": null,
+    "triangular": null,
+    "young": null
+   },
+   "not_new": [
+    "possible"
+   ]
+  },
+  {
+   "seed": 1008,
+   "share": {
+    "with": {
+     "yes": {
+      "right": 0.525,
+      "asked": 0.425,
+      "wrong": 0.05
+     },
+     "no": {
+      "right": 0.5375,
+      "asked": 0.425,
+      "wrong": 0.0375
+     },
+     "which": {
+      "right": 0.6375,
+      "asked": 0.2125,
+      "wrong": 0.15
+     },
+     "no quality": {
+      "right": 0.10526315789473684,
+      "asked": 0.783625730994152,
+      "wrong": 0.1111111111111111
+     }
+    },
+    "without": {
+     "yes": {
+      "right": 0.0,
+      "asked": 1.0,
+      "wrong": 0.0
+     },
+     "no": {
+      "right": 0.0,
+      "asked": 1.0,
+      "wrong": 0.0
+     },
+     "which": {
+      "right": 0.1625,
+      "asked": 0.6,
+      "wrong": 0.2375
+     },
+     "no quality": {
+      "right": 0.03508771929824561,
+      "asked": 0.9005847953216374,
+      "wrong": 0.06432748538011696
+     }
+    },
+    "told": {
+     "yes": {
+      "right": 0.975,
+      "asked": 0.0,
+      "wrong": 0.025
+     },
+     "no": {
+      "right": 1.0,
+      "asked": 0.0,
+      "wrong": 0.0
+     },
+     "which": {
+      "right": 0.9875,
+      "asked": 0.0,
+      "wrong": 0.0125
+     }
+    }
+   },
+   "taken_to_mean": {
+    "acrid": null,
+    "aqua": null,
+    "azure": "blue",
+    "bluish": null,
+    "indigo": "blue",
+    "turquoise": null,
+    "frigid": "cold",
+    "frosty": "cold",
+    "glacial": "cold",
+    "wintry": "cold",
+    "dried": null,
+    "dusty": "cold",
+    "greenish": null,
+    "leafy": null,
+    "lime": "green",
+    "verdant": null,
+    "rocky": "rough",
+    "steely": "hard",
+    "stiff": null,
+    "unyielding": "hard",
+    "blazing": "bright",
+    "heated": "hot",
+    "sizzling": "hot",
+    "torrid": null,
+    "blaring": "loud",
+    "booming": null,
+    "deafening": "loud",
+    "thundering": null,
+    "muted": null,
+    "soundless": null,
+    "cherry": "red",
+    "rosy": null,
+    "ruby": "red",
+    "ruddy": "red",
+    "abrasive": "rough",
+    "bumpy": "rough",
+    "coarse": "rough",
+    "jagged": "rough",
+    "rugged": "rough",
+    "scaly": "rough",
+    "scratchy": "rough",
+    "uneven": null,
+    "briny": "salty",
+    "barbed": null,
+    "keen": "sharp",
+    "pointed": "sharp",
+    "razor": null,
+    "thorny": "hard",
+    "creamy": null,
+    "silky": null,
+    "sleek": null,
+    "slick": null,
+    "cushy": "soft",
+    "downy": "soft",
+    "mushy": "soft",
+    "spongy": "soft",
+    "squishy": "soft",
+    "tender": null,
+    "velvety": null,
+    "lemony": "sour",
+    "tart": null,
+    "peppery": null,
+    "piquant": "salty",
+    "zesty": null,
+    "sugared": "sweet",
+    "sweetened": "sweet",
+    "dripping": null,
+    "humid": "wet",
+    "muddy": null,
+    "slimy": null,
+    "watery": "wet",
+    "ivory": null,
+    "milky": null,
+    "pearly": "white",
+    "snowy": "white",
+    "whitish": "white",
+    "amber": "yellow",
+    "blond": "blue",
+    "mustard": null,
+    "yellowish": null,
+    "ancient": null,
+    "angry": null,
+    "annual": null,
+    "automatic": null,
+    "beautiful": null,
+    "black": null,
+    "brave": null,
+    "broken": null,
+    "busy": null,
+    "clean": null,
+    "common": "green",
+    "daily": null,
+    "digital": null,
+    "dirty": "blue",
+    "empty": "white",
+    "expensive": null,
+    "fat": null,
+    "foreign": null,
+    "hairy": null,
+    "heavy": null,
+    "invisible": null,
+    "legal": null,
+    "lonely": null,
+    "magnetic": null,
+    "male": null,
+    "medical": null,
+    "metallic": null,
+    "military": null,
+    "modern": null,
+    "musical": null,
+    "narrow": null,
+    "new": "hot",
+    "official": null,
+    "old": "yellow",
+    "political": null,
+    "poor": null,
+    "popular": "hot",
+    "private": null,
+    "proud": null,
+    "public": null,
+    "purple": null,
+    "religious": null,
+    "rich": null,
+    "rude": null,
+    "shy": null,
+    "sleepy": null,
+    "smelly": null,
+    "spotted": null,
+    "sticky": "wet",
+    "strange": null,
+    "tall": "hard",
+    "thin": null,
+    "tiny": null,
+    "tired": null,
+    "transparent": null,
+    "triangular": null,
+    "young": null
+   },
+   "not_new": [
+    "possible"
+   ]
+  }
+ ]
+}

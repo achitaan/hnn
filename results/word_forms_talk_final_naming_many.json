@@ -1,0 +1,1036 @@
+{
+ "seeds": [
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008
+ ],
+ "summary": {
+  "without": {
+   "every turn": [
+    0.0,
+    0.0
+   ],
+   "scene": [
+    0.0,
+    0.0
+   ],
+   "plural": [
+    0.0,
+    0.0
+   ],
+   "touch_feel": [
+    0.0,
+    0.0
+   ],
+   "taste_bite": [
+    0.0,
+    0.0
+   ],
+   "most": [
+    0.0,
+    0.0
+   ]
+  },
+  "with": {
+   "every turn": [
+    0.9231,
+    0.0221
+   ],
+   "scene": [
+    1.0,
+    0.0
+   ],
+   "plural": [
+    0.7563,
+    0.0464
+   ],
+   "touch_feel": [
+    0.9625,
+    0.0331
+   ],
+   "taste_bite": [
+    1.0,
+    0.0
+   ],
+   "most": [
+    0.9161,
+    0.057
+   ]
+  }
+ },
+ "per_seed": [
+  {
+   "seed": 1001,
+   "without": {
+    "every turn": 0.0,
+    "scene": 0.0,
+    "plural": 0.0,
+    "touch_feel": 0.0,
+    "taste_bite": 0.0,
+    "most": 0.0
+   },
+   "with": {
+    "every turn": 0.9375,
+    "scene": 1.0,
+    "plural": 0.8,
+    "touch_feel": 1.0,
+    "taste_bite": 1.0,
+    "most": 0.8974358974358975
+   },
+   "wrong": [
+    [
+     "plural",
+     false,
+     "let me know whether the lemons are wet .",
+     "okay , the lemon is wet ."
+    ],
+    [
+     "most",
+     false,
+     "which one would you call the wettest ?",
+     "what does wettest mean ?"
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the watermelons are dry .",
+     "okay , the watermelon is dry ."
+    ],
+    [
+     "most",
+     false,
+     "say the name of the driest one .",
+     "it is the watermelon ."
+    ],
+    [
+     "most",
+     false,
+     "say the name of the wettest one .",
+     "what does wettest mean ?"
+    ],
+    [
+     "most",
+     false,
+     "pass me the wettest one .",
+     "what does wettest mean ?"
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the sponges are quiet .",
+     "okay , the sponge is quiet ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the lemons are quiet .",
+     "okay , the lemon is quiet ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the lemons are loud .",
+     "okay , the lemon is loud ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the apples are smooth .",
+     "okay , the apple is smooth ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the cactuses are rough .",
+     "okay , the cactus is rough ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the pretzels are hard .",
+     "okay , the pretzel is hard ."
+    ]
+   ]
+  },
+  {
+   "seed": 1002,
+   "without": {
+    "every turn": 0.0,
+    "scene": 0.0,
+    "plural": 0.0,
+    "touch_feel": 0.0,
+    "taste_bite": 0.0,
+    "most": 0.0
+   },
+   "with": {
+    "every turn": 0.8864864864864865,
+    "scene": 1.0,
+    "plural": 0.65,
+    "touch_feel": 0.925,
+    "taste_bite": 1.0,
+    "most": 0.8888888888888888
+   },
+   "wrong": [
+    [
+     "most",
+     false,
+     "which one would you call the wettest ?",
+     "what does wettest mean ?"
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the cactuses are rough .",
+     "okay , the cactus is rough ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the bells are wet .",
+     "okay , the bell is wet ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "grandpa held the bells .",
+     "it is the bell , it feels smooth and wet ."
+    ],
+    [
+     "most",
+     false,
+     "what among these is the wettest ?",
+     "what does wettest mean ?"
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the apples are rough .",
+     "okay , the apple is rough ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "the baby is holding the apple .",
+     "it is the apple , it feels rough and hard ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the rocks are wet .",
+     "okay , the rock is wet ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the watermelons are hot .",
+     "okay , the watermelon is hot ."
+    ],
+    [
+     "most",
+     false,
+     "pass me the wettest one .",
+     "what does wettest mean ?"
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the cactuses are quiet .",
+     "okay , the cactus is quiet ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the flowers are rough .",
+     "okay , the flower is rough ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the lemons are quiet .",
+     "okay , the lemon is quiet ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the strawberries are quiet .",
+     "okay , the strawberry is quiet ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the flowers are quiet .",
+     "okay , the flower is quiet ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the lemons are loud .",
+     "okay , the lemon is loud ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the bells are soft .",
+     "okay , the bell is soft ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "all of us were touching the bell .",
+     "it is the bell , it feels smooth and soft ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the flowers are rough .",
+     "okay , the flower is rough ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the coins are soft .",
+     "okay , the coin is soft ."
+    ],
+    [
+     "most",
+     false,
+     "which one would you call the wettest ?",
+     "what does wettest mean ?"
+    ]
+   ]
+  },
+  {
+   "seed": 1003,
+   "without": {
+    "every turn": 0.0,
+    "scene": 0.0,
+    "plural": 0.0,
+    "touch_feel": 0.0,
+    "taste_bite": 0.0,
+    "most": 0.0
+   },
+   "with": {
+    "every turn": 0.9510869565217391,
+    "scene": 1.0,
+    "plural": 0.775,
+    "touch_feel": 1.0,
+    "taste_bite": 1.0,
+    "most": 1.0
+   },
+   "wrong": [
+    [
+     "plural",
+     false,
+     "let me know whether the pillows are soft .",
+     "okay , the pillow is soft ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the apples are hard .",
+     "okay , the apple is hard ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the lemons are loud .",
+     "okay , the lemon is loud ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the sponges are soft .",
+     "okay , the sponge is soft ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the strawberries are wet .",
+     "okay , the strawberry is wet ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the watermelons are cold .",
+     "okay , the watermelon is cold ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the bells are smooth .",
+     "okay , the bell is smooth ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the cactuses are rough .",
+     "okay , the cactus is rough ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the bells are soft .",
+     "okay , the bell is soft ."
+    ]
+   ]
+  },
+  {
+   "seed": 1004,
+   "without": {
+    "every turn": 0.0,
+    "scene": 0.0,
+    "plural": 0.0,
+    "touch_feel": 0.0,
+    "taste_bite": 0.0,
+    "most": 0.0
+   },
+   "with": {
+    "every turn": 0.925531914893617,
+    "scene": 1.0,
+    "plural": 0.8,
+    "touch_feel": 0.925,
+    "taste_bite": 1.0,
+    "most": 0.918918918918919
+   },
+   "wrong": [
+    [
+     "plural",
+     false,
+     "let me know whether the apples are hard .",
+     "okay , the apple is hard ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the rocks are wet .",
+     "okay , the rock is wet ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "for a moment i was holding the rock .",
+     "it is the rock , it feels wet and hard ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the rocks are smooth .",
+     "okay , the rock is smooth ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the flowers are hard .",
+     "okay , the flower is hard ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "for a moment i was holding the flower .",
+     "it is the flower , it feels smooth and hard ."
+    ],
+    [
+     "most",
+     false,
+     "which one would you call the wettest ?",
+     "what does wettest mean ?"
+    ],
+    [
+     "most",
+     false,
+     "what among these is the wettest ?",
+     "what does wettest mean ?"
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the lemons are quiet .",
+     "okay , the lemon is quiet ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the sponges are wet .",
+     "okay , the sponge is wet ."
+    ],
+    [
+     "most",
+     false,
+     "what among these is the wettest ?",
+     "what does wettest mean ?"
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the bananas are loud .",
+     "okay , the banana is loud ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the strawberries are hard .",
+     "okay , the strawberry is hard ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "grandpa held the strawberries .",
+     "it is the strawberry , it feels wet and hard ."
+    ]
+   ]
+  },
+  {
+   "seed": 1005,
+   "without": {
+    "every turn": 0.0,
+    "scene": 0.0,
+    "plural": 0.0,
+    "touch_feel": 0.0,
+    "most": 0.0,
+    "taste_bite": 0.0
+   },
+   "with": {
+    "every turn": 0.8994708994708994,
+    "scene": 1.0,
+    "plural": 0.75,
+    "touch_feel": 0.95,
+    "most": 0.8157894736842105,
+    "taste_bite": 1.0
+   },
+   "wrong": [
+    [
+     "plural",
+     false,
+     "let me know whether the sponges are hard .",
+     "okay , the sponge is hard ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "then the girl squeezed the sponge .",
+     "it is the sponge , it feels wet and hard ."
+    ],
+    [
+     "most",
+     false,
+     "pass me the softest one .",
+     "it is the lemon ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the lemons are wet .",
+     "okay , the lemon is wet ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the watermelons are rough .",
+     "okay , the watermelon is rough ."
+    ],
+    [
+     "most",
+     false,
+     "pass me the wettest one .",
+     "what does wettest mean ?"
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the bells are quiet .",
+     "okay , the bell is quiet ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the apples are smooth .",
+     "okay , the apple is smooth ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the pretzels are hard .",
+     "okay , the pretzel is hard ."
+    ],
+    [
+     "most",
+     false,
+     "pass me the wettest one .",
+     "what does wettest mean ?"
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the coins are soft .",
+     "okay , the coin is soft ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "last night i touched the coins .",
+     "it is the coin , it feels dry and soft ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the rocks are smooth .",
+     "okay , the rock is smooth ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the flowers are dry .",
+     "okay , the flower is dry ."
+    ],
+    [
+     "most",
+     false,
+     "which one would you call the wettest ?",
+     "what does wettest mean ?"
+    ],
+    [
+     "most",
+     false,
+     "pass me the wettest one .",
+     "what does wettest mean ?"
+    ],
+    [
+     "most",
+     false,
+     "say the name of the wettest one .",
+     "what does wettest mean ?"
+    ],
+    [
+     "most",
+     false,
+     "say the name of the wettest one .",
+     "what does wettest mean ?"
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the watermelons are smooth .",
+     "okay , the watermelon is smooth ."
+    ]
+   ]
+  },
+  {
+   "seed": 1006,
+   "without": {
+    "every turn": 0.0,
+    "scene": 0.0,
+    "plural": 0.0,
+    "touch_feel": 0.0,
+    "taste_bite": 0.0,
+    "most": 0.0
+   },
+   "with": {
+    "every turn": 0.9239130434782609,
+    "scene": 1.0,
+    "plural": 0.775,
+    "touch_feel": 0.975,
+    "taste_bite": 1.0,
+    "most": 0.8888888888888888
+   },
+   "wrong": [
+    [
+     "plural",
+     false,
+     "let me know whether the lemons are loud .",
+     "okay , the lemon is loud ."
+    ],
+    [
+     "most",
+     false,
+     "pass me the wettest one .",
+     "what does wettest mean ?"
+    ],
+    [
+     "most",
+     false,
+     "which one would you call the wettest ?",
+     "what does wettest mean ?"
+    ],
+    [
+     "touch_feel",
+     false,
+     "all of us were touching the apple .",
+     "it is the apple , it feels cold and wet ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the flowers are rough .",
+     "okay , the flower is rough ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the pillows are quiet .",
+     "okay , the pillow is quiet ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the rocks are dry .",
+     "okay , the rock is dry ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the apples are hard .",
+     "okay , the apple is hard ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the apples are smooth .",
+     "okay , the apple is smooth ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the lemons are loud .",
+     "okay , the lemon is loud ."
+    ],
+    [
+     "most",
+     false,
+     "which one would you call the wettest ?",
+     "what does wettest mean ?"
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the bells are smooth .",
+     "okay , the bell is smooth ."
+    ],
+    [
+     "most",
+     false,
+     "which one would you call the wettest ?",
+     "what does wettest mean ?"
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the coins are hard .",
+     "okay , the coin is hard ."
+    ]
+   ]
+  },
+  {
+   "seed": 1007,
+   "without": {
+    "every turn": 0.0,
+    "scene": 0.0,
+    "plural": 0.0,
+    "touch_feel": 0.0,
+    "taste_bite": 0.0,
+    "most": 0.0
+   },
+   "with": {
+    "every turn": 0.9516129032258065,
+    "scene": 1.0,
+    "plural": 0.775,
+    "touch_feel": 1.0,
+    "taste_bite": 1.0,
+    "most": 1.0
+   },
+   "wrong": [
+    [
+     "plural",
+     false,
+     "let me know whether the rocks are dry .",
+     "okay , the rock is dry ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the bananas are quiet .",
+     "okay , the banana is quiet ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the coins are rough .",
+     "okay , the coin is rough ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the rocks are rough .",
+     "okay , the rock is rough ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the lemons are quiet .",
+     "okay , the lemon is quiet ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the apples are hard .",
+     "okay , the apple is hard ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the strawberries are wet .",
+     "okay , the strawberry is wet ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the flowers are dry .",
+     "okay , the flower is dry ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the strawberries are soft .",
+     "okay , the strawberry is soft ."
+    ]
+   ]
+  },
+  {
+   "seed": 1008,
+   "without": {
+    "every turn": 0.0,
+    "scene": 0.0,
+    "plural": 0.0,
+    "touch_feel": 0.0,
+    "taste_bite": 0.0,
+    "most": 0.0
+   },
+   "with": {
+    "every turn": 0.9095744680851063,
+    "scene": 1.0,
+    "plural": 0.725,
+    "touch_feel": 0.925,
+    "taste_bite": 1.0,
+    "most": 0.918918918918919
+   },
+   "wrong": [
+    [
+     "most",
+     false,
+     "what among these is the wettest ?",
+     "what does wettest mean ?"
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the bells are dry .",
+     "okay , the bell is dry ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the pretzels are soft .",
+     "okay , the pretzel is soft ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "all of us were touching the pretzel .",
+     "it is the pretzel , it feels dry and soft ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the apples are rough .",
+     "okay , the apple is rough ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the rocks are soft .",
+     "okay , the rock is soft ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the coins are dry .",
+     "okay , the coin is dry ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the pretzels are soft .",
+     "okay , the pretzel is soft ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "all of us were touching the pretzel .",
+     "it is the pretzel , it feels dry and soft ."
+    ],
+    [
+     "most",
+     false,
+     "pass me the wettest one .",
+     "what does wettest mean ?"
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the coins are rough .",
+     "okay , the coin is rough ."
+    ],
+    [
+     "most",
+     false,
+     "say the name of the wettest one .",
+     "what does wettest mean ?"
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the lemons are quiet .",
+     "okay , the lemon is quiet ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the bananas are rough .",
+     "okay , the banana is rough ."
+    ],
+    [
+     "touch_feel",
+     false,
+     "then the girl squeezed the banana .",
+     "it is the banana , it feels rough and soft ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the rocks are rough .",
+     "okay , the rock is rough ."
+    ],
+    [
+     "plural",
+     false,
+     "let me know whether the strawberries are wet .",
+     "okay , the strawberry is wet ."
+    ]
+   ]
+  }
+ ],
+ "earlier_versions_on_the_same_wordings": {
+  "first version (commit 0c04e3a)": {
+   "without": {
+    "every turn": [
+     0.002,
+     0.0053
+    ],
+    "scene": [
+     0.0,
+     0.0
+    ],
+    "plural": [
+     0.0,
+     0.0
+    ],
+    "touch_feel": [
+     0.0094,
+     0.0248
+    ],
+    "taste_bite": [
+     0.0,
+     0.0
+    ],
+    "most": [
+     0.0,
+     0.0
+    ]
+   },
+   "with": {
+    "every turn": [
+     0.7019,
+     0.0628
+    ],
+    "scene": [
+     0.6469,
+     0.1271
+    ],
+    "plural": [
+     0.7375,
+     0.0468
+    ],
+    "touch_feel": [
+     0.6281,
+     0.1189
+    ],
+    "taste_bite": [
+     0.8923,
+     0.1505
+    ],
+    "most": [
+     0.6436,
+     0.0935
+    ]
+   }
+  },
+  "second version (commit dac46b0)": {
+   "without": {
+    "every turn": [
+     0.0,
+     0.0
+    ],
+    "scene": [
+     0.0,
+     0.0
+    ],
+    "plural": [
+     0.0,
+     0.0
+    ],
+    "touch_feel": [
+     0.0,
+     0.0
+    ],
+    "taste_bite": [
+     0.0,
+     0.0
+    ],
+    "most": [
+     0.0,
+     0.0
+    ]
+   },
+   "with": {
+    "every turn": [
+     0.8021,
+     0.0159
+    ],
+    "scene": [
+     0.6469,
+     0.0537
+    ],
+    "plural": [
+     0.7281,
+     0.0475
+    ],
+    "touch_feel": [
+     0.95,
+     0.0415
+    ],
+    "taste_bite": [
+     1.0,
+     0.0
+    ],
+    "most": [
+     0.7316,
+     0.0615
+    ]
+   }
+  }
+ }
+}

@@ -32,6 +32,11 @@ class Explorer:
     CURIOUS_ABOVE_PICTURED = 0.8    # that for brains with pictures of words, to which known things look less strange
     BLUR = 1.0              # pixels; graininess would otherwise swamp the edge detectors
     PICTURE_SHARE = 2 / 3   # say of a word's average picture, against single memories, in what is seen
+    PICTURE_ERROR = 0.018   # mismatch always allowed for, so that a grainy look at a well-known thing is not strange
+    # The same once the brain knows how looks vary (then mismatch is in units of `NeuroGenesisBrain.likeness`)
+    TUNED_PICTURE_SHARE = 0.75
+    TUNED_PICTURE_ERROR = 10.0
+    CURIOUS_ABOVE_TUNED = 0.9
     UNKNOWN_SENSE = 3.0     # strangeness of a sense never met with a word, when choosing between words
     MEMORIES_PER_WORD = 8   # at least: room for two of each sense, enough to know how much it varies
 
@@ -39,12 +44,12 @@ class Explorer:
         self.brain = brain
         self.rng = rng if rng is not None else brain.rng
         self._codes: Dict[int, Tuple[Dict[str, Any], Dict[str, np.ndarray]]] = {}
-        # Several memories per word must fit without pushing out the objects learned first
         self.memories_per_word = max(self.MEMORIES_PER_WORD, brain.memories_per_word)
-        brain.max_episodic_buffer = max(
-            brain.max_episodic_buffer, self.memories_per_word * brain.N_NOUN_SLOTS
-        )
+        self._make_room()
         self.curious_above = self.CURIOUS_ABOVE_PICTURED if brain.eye_to_words else self.CURIOUS_ABOVE
+        self._averages: Dict[str, Tuple[List[Any], np.ndarray]] = {}   # of sketches in a notebook, by name
+        if brain.eye_is_tuned:
+            self.curious_above = self.CURIOUS_ABOVE_TUNED
         self.times_sensed: Counter = Counter(
             (e["concept"], sense) for e in brain.episodic_buffer for sense in SENSES if e[sense] is not None
         )
@@ -54,6 +59,13 @@ class Explorer:
             for e in brain.episodic_buffer if e["image"] is not None
         ]
         self.usual_picture_mismatch = max(float(np.mean([m for m in own if m is not None] or [1.0])), 1e-3)
+
+    def _make_room(self) -> None:
+        """Several memories per word must fit without pushing out the objects learned first."""
+        brain = self.brain
+        brain.max_episodic_buffer = max(
+            brain.max_episodic_buffer, self.memories_per_word * brain.N_NOUN_SLOTS
+        )
 
     # -- Recognition memory -------------------------------------------------
 
@@ -107,13 +119,18 @@ class Explorer:
             raise ValueError("sense the thing at least twice, to tell noise from novelty")
         return self.closest(takes)
 
-    def closest(self, takes: Sequence[Take]) -> Tuple[str, float]:
+    def closest(
+        self, takes: Sequence[Take], among: Optional[Mapping[str, Sequence[Dict[str, Any]]]] = None
+    ) -> Tuple[str, float]:
         """
         Like `recognise`, but one take is enough. The word is then still a good guess, while the
         strangeness says little: a single noisy take of a known thing looks as strange as a new one.
 
         A few memories say little about things that look different every time, so what is seen is
         also compared with the average picture that goes with each word, if the brain keeps those.
+
+        `among` replaces the brain's own memories by others to choose from, such as the sketches
+        in a notebook, whose average look then stands in for a word's picture. The word is "" when nothing can be compared.
         """
         codes = {s: [self._encode(s, t[s]) for t in takes] for s in SENSES if all(s in t for t in takes)}
         if not codes:
@@ -124,9 +141,18 @@ class Explorer:
             wobble = np.mean(pairs) if pairs else 0.0
             usual = self.usual_mismatch[sense]
             expected[sense] = max(usual, (usual + wobble) / 2)
-        pictured = self._picture_mismatch([t["image"] for t in takes]) if "image" in codes else {}
+        # With other senses to go by, two sketches tell more than an average look does
+        by_picture = "image" in codes and (among is None or len(codes) == 1)
+        pictured = self._picture_mismatch([t["image"] for t in takes], among) if by_picture else {}
+        if among is None:
+            remembered = self._memories()
+        else:
+            remembered = {word: [self._code(m) for m in memories] for word, memories in among.items()}
+        share, error = (self.PICTURE_SHARE, self.PICTURE_ERROR)
+        if self.brain.eye_is_tuned:
+            share, error = self.TUNED_PICTURE_SHARE, self.TUNED_PICTURE_ERROR
         best_word, best, least = "", float("inf"), float("inf")
-        for word, memories in self._memories().items():
+        for word, memories in remembered.items():
             strangeness = []
             for sense, seen in codes.items():
                 known = [m[sense] for m in memories if sense in m]
@@ -135,8 +161,9 @@ class Explorer:
                     strange = mismatch / expected[sense]
                     if sense == "image" and word in pictured:
                         # Senses noisier than usual blur the comparison with pictures just as much
-                        unlike = pictured[word] / self.usual_picture_mismatch * self.usual_mismatch[sense] / expected[sense]
-                        strange = (1.0 - self.PICTURE_SHARE) * strange + self.PICTURE_SHARE * unlike
+                        unlike = (pictured[word] + error) / (self.usual_picture_mismatch + error)
+                        unlike *= self.usual_mismatch[sense] / expected[sense]
+                        strange = (1.0 - share) * strange + share * unlike
                     strangeness.append(strange)
             if not strangeness:
                 continue
@@ -146,13 +173,48 @@ class Explorer:
                 best_word, best, least = word, float(np.mean(strangeness)), doubt
         return best_word, best
 
-    def _picture_mismatch(self, views: Sequence[np.ndarray]) -> Dict[str, float]:
-        """How unlike each word's average picture these views are; empty without such pictures."""
+    def average_looks(self, among: Mapping[str, Sequence[Dict[str, Any]]]) -> Dict[str, np.ndarray]:
+        """The average look of each thing in `among` that was seen; empty for a brain that keeps no such pictures."""
+        if not self.brain.eye_to_words:
+            return {}
+        out = {}
+        for name, memories in among.items():
+            looks = [m["image"] for m in memories if m.get("image") is not None]
+            if not looks:
+                continue
+            known = self._averages.get(name)
+            if known is None or len(known[0]) != len(looks) or any(a is not b for a, b in zip(known[0], looks)):
+                known = self._averages[name] = (looks, self.brain.average_look([self.brain.look(x) for x in looks]))
+            out[name] = known[1]
+        return out
+
+    def _picture_mismatch(
+        self, views: Sequence[np.ndarray], among: Optional[Mapping[str, Sequence[Dict[str, Any]]]] = None
+    ) -> Dict[str, float]:
+        """
+        How unlike each word's average picture, or the average look of each thing in `among`,
+        these views are; empty without such pictures.
+        """
         brain = self.brain
         if not brain.eye_to_words or not brain.times_pictured.any():
             return {}
-        match = brain.match_pictures([brain.look(v) for v in views]).mean(axis=0)
-        return {w: 1.0 - float(match[s]) for w, s in brain.noun_word_to_slot.items() if brain.times_pictured[s]}
+        looks = [brain.look(v) for v in views]
+        if among is None:
+            pictures, slots = None, {w: s for w, s in brain.noun_word_to_slot.items() if brain.times_pictured[s]}
+            times = np.maximum(brain.times_pictured, 1)
+        else:
+            averages = self.average_looks(among)
+            if not averages:
+                return {}
+            pictures, slots = np.stack(list(averages.values()), axis=1), {w: i for i, w in enumerate(averages)}
+            times = np.array([len(self._averages[w][0]) for w in averages])
+        if brain.eye_is_tuned:
+            # An average of few looks is itself uncertain, so being unlike it says less
+            mismatch = -brain.likeness(looks, pictures) * times / (times + 1.0)
+        else:
+            mismatch = 1.0 - brain.match_pictures(looks, pictures)
+        mismatch = mismatch.mean(axis=0)
+        return {w: float(mismatch[i]) for w, i in slots.items()}
 
     def is_new(self, takes: Sequence[Take]) -> bool:
         return self.recognise(takes)[1] > self.NEW_ABOVE
@@ -195,7 +257,9 @@ class Explorer:
         brain, word = self.brain, sample.concept
         if word not in brain.noun_word_to_slot:
             brain.allocate_word_slot(word)
-            brain.recruit_hub_neurons()
+            self._make_room()
+            if brain.in_cortex(word):
+                brain.recruit_hub_neurons()
         sample = replace(sample, image=brain.look(sample.image, learning=True))
         used = ("image",) if sense == "image" else ("image", sense)
         tracts = {"MAC_HUB->LANG_NOUN": 0.24, "LANG_NOUN->MAC_HUB": 0.28}

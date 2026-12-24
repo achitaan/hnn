@@ -1,0 +1,2007 @@
+{
+ "seeds": [
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008
+ ],
+ "summary": {
+  "told | heard, own | well formed": [
+   0.9805,
+   0.0093
+  ],
+  "told | heard, own | says what was meant": [
+   0.9755,
+   0.0127
+  ],
+  "told | heard, own | link-grammar": [
+   0.993,
+   0.0062
+  ],
+  "told | heard, copying | well formed": [
+   0.898,
+   0.0196
+  ],
+  "told | heard, copying | says what was meant": [
+   0.8045,
+   0.0266
+  ],
+  "told | unheard, own | well formed": [
+   0.887,
+   0.0528
+  ],
+  "told | unheard, own | says what was meant": [
+   0.7755,
+   0.077
+  ],
+  "told | unheard, own | link-grammar": [
+   0.96,
+   0.0196
+  ],
+  "told | unheard, copying | well formed": [
+   0.7975,
+   0.0586
+  ],
+  "told | unheard, copying | says what was meant": [
+   0.154,
+   0.0303
+  ],
+  "told | new words, own | well formed": [
+   0.92,
+   0.0323
+  ],
+  "told | new words, own | says what was meant": [
+   0.917,
+   0.0316
+  ],
+  "told | new words, own | link-grammar": [
+   0.9855,
+   0.0075
+  ],
+  "told | new words, copying | well formed": [
+   0.8815,
+   0.0332
+  ],
+  "told | new words, copying | says what was meant": [
+   0.738,
+   0.032
+  ],
+  "scenes | clear | own | well formed": [
+   0.9833,
+   0.0093
+  ],
+  "scenes | clear | own | true": [
+   0.9581,
+   0.0181
+  ],
+  "scenes | clear | own | true if well formed": [
+   0.9744,
+   0.0177
+  ],
+  "scenes | clear | own | says what was meant": [
+   0.981,
+   0.0119
+  ],
+  "scenes | clear | own | sentences": [
+   499.5,
+   40.8197
+  ],
+  "scenes | clear | own | different shapes": [
+   90.25,
+   6.9597
+  ],
+  "scenes | clear | own | link-grammar": [
+   0.9928,
+   0.0069
+  ],
+  "scenes | clear | set phrases | true": [
+   0.9303,
+   0.0287
+  ],
+  "scenes | clear | set phrases | sentences": [
+   73.125,
+   3.6891
+  ],
+  "scenes | clear | set phrases | different shapes": [
+   5.75,
+   0.8292
+  ],
+  "scenes | clear | set phrases | link-grammar": [
+   1.0,
+   0.0
+  ],
+  "scenes | very_noisy | own | well formed": [
+   0.9741,
+   0.0112
+  ],
+  "scenes | very_noisy | own | true": [
+   0.8917,
+   0.032
+  ],
+  "scenes | very_noisy | own | true if well formed": [
+   0.9155,
+   0.0329
+  ],
+  "scenes | very_noisy | own | says what was meant": [
+   0.9717,
+   0.0134
+  ],
+  "scenes | very_noisy | own | sentences": [
+   479.625,
+   39.6136
+  ],
+  "scenes | very_noisy | own | different shapes": [
+   91.125,
+   4.5121
+  ],
+  "scenes | very_noisy | own | link-grammar": [
+   0.9884,
+   0.0111
+  ],
+  "scenes | very_noisy | set phrases | true": [
+   0.8466,
+   0.0336
+  ],
+  "scenes | very_noisy | set phrases | sentences": [
+   71.0,
+   2.8284
+  ],
+  "scenes | very_noisy | set phrases | different shapes": [
+   5.625,
+   0.696
+  ],
+  "scenes | very_noisy | set phrases | link-grammar": [
+   1.0,
+   0.0
+  ],
+  "talk | set phrases | every turn": [
+   0.9072,
+   0.0104
+  ],
+  "talk | set phrases | flawless conversations": [
+   0.4042,
+   0.047
+  ],
+  "talk | set phrases | ask about new thing": [
+   0.9718,
+   0.0747
+  ],
+  "talk | set phrases | describe": [
+   0.9459,
+   0.0256
+  ],
+  "talk | set phrases | new thing described": [
+   1.0,
+   0.0
+  ],
+  "talk | set phrases | new word used": [
+   0.4725,
+   0.1666
+  ],
+  "talk | set phrases | same question, other thing": [
+   0.7542,
+   0.0603
+  ],
+  "talk | set phrases | scene": [
+   1.0,
+   0.0
+  ],
+  "talk | set phrases | thing arrives": [
+   1.0,
+   0.0
+  ],
+  "talk | set phrases | thing changes": [
+   0.8315,
+   0.0565
+  ],
+  "talk | set phrases | thing leaves": [
+   0.8529,
+   0.0589
+  ],
+  "talk | set phrases | unknown word": [
+   0.9355,
+   0.0707
+  ],
+  "talk | set phrases | which one": [
+   0.9233,
+   0.0332
+  ],
+  "talk | set phrases | word explained": [
+   0.7003,
+   0.1331
+  ],
+  "talk | set phrases | yes or no": [
+   0.9385,
+   0.0201
+  ],
+  "talk | own | every turn": [
+   0.9045,
+   0.0107
+  ],
+  "talk | own | flawless conversations": [
+   0.3937,
+   0.0471
+  ],
+  "talk | own | ask about new thing": [
+   0.9718,
+   0.0747
+  ],
+  "talk | own | describe": [
+   0.9245,
+   0.0304
+  ],
+  "talk | own | new thing described": [
+   1.0,
+   0.0
+  ],
+  "talk | own | new word used": [
+   0.4725,
+   0.1666
+  ],
+  "talk | own | same question, other thing": [
+   0.7498,
+   0.0591
+  ],
+  "talk | own | scene": [
+   1.0,
+   0.0
+  ],
+  "talk | own | thing arrives": [
+   1.0,
+   0.0
+  ],
+  "talk | own | thing changes": [
+   0.8315,
+   0.0565
+  ],
+  "talk | own | thing leaves": [
+   0.8529,
+   0.0589
+  ],
+  "talk | own | unknown word": [
+   0.9355,
+   0.0707
+  ],
+  "talk | own | which one": [
+   0.9233,
+   0.0332
+  ],
+  "talk | own | word explained": [
+   0.7003,
+   0.1331
+  ],
+  "talk | own | yes or no": [
+   0.9385,
+   0.0201
+  ]
+ },
+ "per_seed": [
+  {
+   "seed": 1001,
+   "told": {
+    "heard, own": {
+     "well formed": 0.984,
+     "says what was meant": 0.984,
+     "link-grammar": 0.984,
+     "_wrong": [
+      "there was some apple and it was cold .",
+      "it was savorier than the pillows .",
+      "the pretzel that i looked red .",
+      "the mints that i hold is not salty ."
+     ]
+    },
+    "heard, copying": {
+     "well formed": 0.868,
+     "says what was meant": 0.792
+    },
+    "unheard, own": {
+     "well formed": 0.864,
+     "says what was meant": 0.776,
+     "link-grammar": 0.976,
+     "_wrong": [
+      "when i bit the apples , they did not taste savory .",
+      "the coffee was .",
+      "the banana is bitterer than the rocks .",
+      "the pretzel is crunchy and the bell looks blue .",
+      "the wood is bitterer than the fires .",
+      "the water was .",
+      "the pretzel was not savorier than the bananas .",
+      "it does .",
+      "the chilis were .",
+      "the mints are not taste sweet .",
+      "the honey that i tasted sour and bitter .",
+      "i held the wood and it sounds quiet and crunchy ."
+     ]
+    },
+    "unheard, copying": {
+     "well formed": 0.668,
+     "says what was meant": 0.132
+    },
+    "new words, own": {
+     "well formed": 0.94,
+     "says what was meant": 0.94,
+     "link-grammar": 0.992,
+     "_wrong": [
+      "there was some ubavo .",
+      "there was some ember and it was rough .",
+      "there is some elipo .",
+      "i tasted some dax .",
+      "there is some blue imona .",
+      "there is some imona beside the wug .",
+      "there is some orange and it is edible .",
+      "there was some elipo .",
+      "i held some imona .",
+      "there is some elipo and it is white .",
+      "the wugs that i looked round and red .",
+      "there was some ubavo beside some orange ."
+     ]
+    },
+    "new words, copying": {
+     "well formed": 0.9,
+     "says what was meant": 0.788
+    }
+   },
+   "scenes": {
+    "clear": {
+     "own": {
+      "well formed": 0.9887892376681614,
+      "true": 0.9304932735426009,
+      "true if well formed": 0.9410430839002267,
+      "says what was meant": 0.984304932735426,
+      "sentences": 446,
+      "different shapes": 98,
+      "_wrong": [
+       "the water and the pretzel are loud .",
+       "i tasted the mint and it tasted bitter .",
+       "the chocolate is smooth but the mint is rough .",
+       "the chocolate is smooth but the mint is not .",
+       "the bananas are smooth but the mint is rough .",
+       "the bananas are smooth but the mint is not .",
+       "i bit the apple and it tasted sweet and sour .",
+       "i taste the strawberry and it does not tastes sweet .",
+       "the apple is smooth but the snow is rough .",
+       "the apple is smooth but the snow is not .",
+       "the lemon is quiet but the water is loud .",
+       "the lemon is quiet but the water is not ."
+      ],
+      "_said": [
+       "there is a pillow next to a strawberry .",
+       "there is a strawberry next to a fire .",
+       "there is a white pillow .",
+       "there is a strawberry and it is red .",
+       "the strawberry is not hot , so you can touch it .",
+       "there is a red fire .",
+       "do not touch the fire because it is dangerous .",
+       "i bite the pillow .",
+       "when i listened to the strawberry , it sounded quiet .",
+       "the fire that i touched felt dry and hot .",
+       "the pillow is smoother than the strawberry .",
+       "the pillow and the strawberry are quiet .",
+       "the pillow is quieter than the fire .",
+       "the pillow is quiet but the fire is loud ."
+      ],
+      "link-grammar": 0.9955156950672646
+     },
+     "set phrases": {
+      "true": 0.9285714285714286,
+      "sentences": 70,
+      "different shapes": 5,
+      "_said": [
+       "it is the pillow , it tastes hot .",
+       "it is the strawberry , it sounds quiet and soft .",
+       "it is the fire , it feels sharp and hazard .",
+       "it is the water , it feels wet and soft .",
+       "it is the pretzel , it feels dry and hard .",
+       "it is the bread , it looks brown and rough ."
+      ],
+      "link-grammar": 1.0
+     }
+    },
+    "very_noisy": {
+     "own": {
+      "well formed": 0.960352422907489,
+      "true": 0.8700440528634361,
+      "true if well formed": 0.9059633027522935,
+      "says what was meant": 0.9559471365638766,
+      "sentences": 454,
+      "different shapes": 96,
+      "_wrong": [
+       "i taste the strawberry and it does not tastes sweet .",
+       "i bite the strawberries and they taste sweet and bitter .",
+       "when i listened to the water , it sounded loud .",
+       "the water is smooth but the snow is rough .",
+       "the water is smooth but the snow is not .",
+       "there is some coffee beside a rock .",
+       "there is a rock .",
+       "the rock that i touched felt hard and dry .",
+       "the watermelon is wetter than the rock .",
+       "the watermelon is wet but the rock is dry .",
+       "the watermelon is wet but the rock is not .",
+       "the watermelon and the rock are cold ."
+      ],
+      "_said": [
+       "there is a pillow next to a strawberry .",
+       "there is a strawberry next to a fire .",
+       "there is a white pillow .",
+       "there is a strawberry and it is red .",
+       "there is a red fire .",
+       "do not touch the fire because it is dangerous .",
+       "i hold the pillow and it feels soft and dry .",
+       "i taste the strawberry and it does not tastes sweet .",
+       "the fire that i listen to sounds loud and crunchy .",
+       "the pillow is smoother than the strawberry .",
+       "the pillow and the strawberry are quiet .",
+       "the pillow is quieter than the fire .",
+       "the pillow is quiet but the fire is loud .",
+       "the pillow is quiet but the fire is not ."
+      ],
+      "link-grammar": 0.9955947136563876
+     },
+     "set phrases": {
+      "true": 0.8,
+      "sentences": 70,
+      "different shapes": 5,
+      "_said": [
+       "it is the pillow , it feels dry and soft .",
+       "it is the strawberry , it tastes sweet and hot .",
+       "it is the fire , it sounds crunchy and loud .",
+       "it is the watermelon , it tastes sweet and wet .",
+       "it is the sponge , it feels soft and rough .",
+       "it is the strawberry , it tastes sweet and bitter ."
+      ],
+      "link-grammar": 1.0
+     }
+    }
+   },
+   "talk": {
+    "set phrases": {
+     "every turn": 0.9106060606060606,
+     "flawless conversations": 0.36666666666666664,
+     "ask about new thing": 1.0,
+     "describe": 0.9873417721518988,
+     "new thing described": 1.0,
+     "new word used": 0.45454545454545453,
+     "same question, other thing": 0.7391304347826086,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 0.8208955223880597,
+     "thing leaves": 0.8823529411764706,
+     "unknown word": 0.9411764705882353,
+     "which one": 0.900709219858156,
+     "word explained": 0.65625,
+     "yes or no": 0.9456521739130435
+    },
+    "own": {
+     "every turn": 0.9090909090909091,
+     "flawless conversations": 0.35,
+     "ask about new thing": 1.0,
+     "describe": 0.9746835443037974,
+     "new thing described": 1.0,
+     "new word used": 0.45454545454545453,
+     "same question, other thing": 0.7391304347826086,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 0.8208955223880597,
+     "thing leaves": 0.8823529411764706,
+     "unknown word": 0.9411764705882353,
+     "which one": 0.900709219858156,
+     "word explained": 0.65625,
+     "yes or no": 0.9456521739130435
+    }
+   }
+  },
+  {
+   "seed": 1002,
+   "told": {
+    "heard, own": {
+     "well formed": 0.96,
+     "says what was meant": 0.952,
+     "link-grammar": 0.988,
+     "_wrong": [
+      "i looked at a chocolate .",
+      "the lemons that i touched did not taste sour .",
+      "the pretzels that i bite taste savory .",
+      "there was a chili next to some apple .",
+      "i bit some rock .",
+      "there is a cactus beside a bread .",
+      "the rock that i look at do not feel hard .",
+      "i looked at a wood .",
+      "there is some chocolate beside a bread .",
+      "i listened to some watermelon .",
+      "it was bitterer than the chili .",
+      "there was a chili next to some apple ."
+     ]
+    },
+    "heard, copying": {
+     "well formed": 0.872,
+     "says what was meant": 0.772
+    },
+    "unheard, own": {
+     "well formed": 0.944,
+     "says what was meant": 0.792,
+     "link-grammar": 0.988,
+     "_wrong": [
+      "i look at it .",
+      "i bite it .",
+      "i see it .",
+      "when i held the watermelons , they were crunchy .",
+      "the apples that i bit tasted salty and sour .",
+      "the bananas that i bit felt hard and cold .",
+      "the sponges are not bitterer than the chocolate .",
+      "the chocolate that .",
+      "the pillow does not look blue .",
+      "the flowers and the apple taste sweet .",
+      "i bite it .",
+      "when i listened to the flowers , they were yellow ."
+     ]
+    },
+    "unheard, copying": {
+     "well formed": 0.844,
+     "says what was meant": 0.152
+    },
+    "new words, own": {
+     "well formed": 0.928,
+     "says what was meant": 0.928,
+     "link-grammar": 0.992,
+     "_wrong": [
+      "there is a imona next to the oranges .",
+      "there is a ubavo next to some tove .",
+      "they were not savorier than the kiki .",
+      "there was a elipo next to some kiki .",
+      "i see some ember .",
+      "there is a ubavo next to the toves .",
+      "there was a ubavo next to some elipo .",
+      "there was a elipo beside four kikis .",
+      "there are three oranges next to some elipo .",
+      "it was bitterer than the dax .",
+      "i see some elipo .",
+      "the elipo was savorier than the embers ."
+     ]
+    },
+    "new words, copying": {
+     "well formed": 0.852,
+     "says what was meant": 0.692
+    }
+   },
+   "scenes": {
+    "clear": {
+     "own": {
+      "well formed": 0.9678638941398866,
+      "true": 0.9546313799621928,
+      "true if well formed": 0.986328125,
+      "says what was meant": 0.9640831758034026,
+      "sentences": 529,
+      "different shapes": 93,
+      "_wrong": [
+       "there are three bells beside some mint .",
+       "when i taste the mint , it tastes bitter .",
+       "the watermelons are smooth but the mint is rough .",
+       "the watermelons are smooth but the mint is not smooth .",
+       "there are two sponges beside some chili .",
+       "there is a banana beside some fire .",
+       "there is some honey beside some rock .",
+       "there is a rock beside some coin .",
+       "there is a coin beside some lemon .",
+       "there are four strawberries beside some apple .",
+       "there is an apple beside some sponge .",
+       "when i touch the strawberries , they are not hot ."
+      ],
+      "_said": [
+       "there are four apples beside some ice .",
+       "there are four apples and they are red .",
+       "you can touch the apples because they are not hot .",
+       "there is some ice and it is blue .",
+       "the ice is not hot , so you can touch it .",
+       "i hold the apples and they feel smooth and cold .",
+       "i touch the ice and it feels smooth and cold .",
+       "the apples and the ice are smooth .",
+       "there are four watermelons next to three bells .",
+       "there are three bells beside some mint .",
+       "there are four watermelons and they are red .",
+       "you can touch the watermelons because they are not hot .",
+       "there are three yellow bells .",
+       "there is a mint and it is green ."
+      ],
+      "link-grammar": 1.0
+     },
+     "set phrases": {
+      "true": 0.9078947368421053,
+      "sentences": 76,
+      "different shapes": 7,
+      "_said": [
+       "it is the apple , it feels smooth and hard .",
+       "it is the ice , it feels cold and hard .",
+       "it is the watermelon , it tastes sweet and crunchy .",
+       "it is the bell , it feels dry and hard .",
+       "it is the mint , it tastes bitter and edible .",
+       "it is the sponge , it sounds quiet and soft ."
+      ],
+      "link-grammar": 1.0
+     }
+    },
+    "very_noisy": {
+     "own": {
+      "well formed": 0.9605734767025089,
+      "true": 0.8978494623655914,
+      "true if well formed": 0.9347014925373134,
+      "says what was meant": 0.9551971326164874,
+      "sentences": 558,
+      "different shapes": 87,
+      "_wrong": [
+       "there are two strawberries next to some fire .",
+       "when i touch the strawberries , they are not hot .",
+       "there is some snow beside some fire .",
+       "there are two sponges beside some pretzel .",
+       "when i listen to the cactus , it sounds loud .",
+       "when i touch the strawberries , they are not hot .",
+       "when i looked at the sponges , they looked yellow and bright .",
+       "the sponges are rough but the strawberries are smooth .",
+       "the sponges are rough but the strawberries are not rough .",
+       "there are two apples beside some sponge .",
+       "the sponge is rough but the bread is smooth .",
+       "the sponge is rough but the bread is not rough ."
+      ],
+      "_said": [
+       "there are four apples beside some ice .",
+       "there are four apples and they are red .",
+       "you can touch the apples because they are not hot .",
+       "there is some ice and it is blue .",
+       "the ice is not hot , so you can touch it .",
+       "i held the apples and they felt smooth and cold .",
+       "i touched the ice and it felt smooth and cold .",
+       "the apples and the ice are smooth .",
+       "there is some honey beside a fire .",
+       "there is a fire beside three sponges .",
+       "there is some honey and it is yellow .",
+       "there is a fire and it is red .",
+       "do not touch the fire because it is dangerous .",
+       "there are three yellow sponges ."
+      ],
+      "link-grammar": 1.0
+     },
+     "set phrases": {
+      "true": 0.868421052631579,
+      "sentences": 76,
+      "different shapes": 6,
+      "_said": [
+       "it is the apple , it feels smooth and hard .",
+       "it is the ice , it feels cold and hard .",
+       "it is the honey , it feels smooth and soft .",
+       "it is the fire , it sounds crunchy and loud .",
+       "it is the sponge , it tastes wet and hot .",
+       "it is the wood , it feels dry and hard ."
+      ],
+      "link-grammar": 1.0
+     }
+    }
+   },
+   "talk": {
+    "set phrases": {
+     "every turn": 0.9151515151515152,
+     "flawless conversations": 0.4166666666666667,
+     "ask about new thing": 1.0,
+     "describe": 0.9294117647058824,
+     "new thing described": 1.0,
+     "new word used": 0.16666666666666666,
+     "same question, other thing": 0.7857142857142857,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 0.8024691358024691,
+     "thing leaves": 0.8,
+     "unknown word": 1.0,
+     "which one": 0.96875,
+     "word explained": 0.6875,
+     "yes or no": 0.9528301886792453
+    },
+    "own": {
+     "every turn": 0.9121212121212121,
+     "flawless conversations": 0.4,
+     "ask about new thing": 1.0,
+     "describe": 0.9176470588235294,
+     "new thing described": 1.0,
+     "new word used": 0.16666666666666666,
+     "same question, other thing": 0.75,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 0.8024691358024691,
+     "thing leaves": 0.8,
+     "unknown word": 1.0,
+     "which one": 0.96875,
+     "word explained": 0.6875,
+     "yes or no": 0.9528301886792453
+    }
+   }
+  },
+  {
+   "seed": 1003,
+   "told": {
+    "heard, own": {
+     "well formed": 0.992,
+     "says what was meant": 0.992,
+     "link-grammar": 1.0,
+     "_wrong": [
+      "i bit some banana .",
+      "i listen to some cactus ."
+     ]
+    },
+    "heard, copying": {
+     "well formed": 0.9,
+     "says what was meant": 0.788
+    },
+    "unheard, own": {
+     "well formed": 0.936,
+     "says what was meant": 0.828,
+     "link-grammar": 0.98,
+     "_wrong": [
+      "when i touch the bread , it sounds crunchy .",
+      "when i bite the mint , it taste salty .",
+      "i bit the chili and it was .",
+      "the ice and the flowers look yellow .",
+      "i touched the sponges .",
+      "the ice was .",
+      "i tasted some chocolate .",
+      "when i touched the chocolate , it tasted bright and white .",
+      "the flowers are not sound crunchy .",
+      "i see .",
+      "i did not look at it .",
+      "i see ."
+     ]
+    },
+    "unheard, copying": {
+     "well formed": 0.792,
+     "says what was meant": 0.14
+    },
+    "new words, own": {
+     "well formed": 0.896,
+     "says what was meant": 0.896,
+     "link-grammar": 0.988,
+     "_wrong": [
+      "i see some imona .",
+      "there is some imona and .",
+      "i see some tove .",
+      "there is some imona beside some wug .",
+      "there is some ubavo .",
+      "there was some ember .",
+      "i see some imona .",
+      "there was some elipo .",
+      "there was some elipo .",
+      "i hold some orange .",
+      "there are four peaches beside some orange .",
+      "there is some ember ."
+     ]
+    },
+    "new words, copying": {
+     "well formed": 0.88,
+     "says what was meant": 0.716
+    }
+   },
+   "scenes": {
+    "clear": {
+     "own": {
+      "well formed": 0.9838709677419355,
+      "true": 0.9838709677419355,
+      "true if well formed": 1.0,
+      "says what was meant": 0.9838709677419355,
+      "sentences": 434,
+      "different shapes": 86,
+      "_wrong": [
+       "the chocolate that i tasted bitter and sweet .",
+       "there is some apple and it is red .",
+       "the honey that i tasted sweet .",
+       "there are two lemons beside some apple .",
+       "there is some apple and it is red .",
+       "the chili that i looks red .",
+       "the fire that i looks red ."
+      ],
+      "_said": [
+       "there is some coffee beside a cactus .",
+       "there is some coffee .",
+       "do not touch the coffee because it is hot .",
+       "there is a cactus and it is green .",
+       "do not touch the cactus because it is dangerous .",
+       "i touch the coffee and it feels smooth and wet .",
+       "i taste the cactus and it tastes bitter .",
+       "the coffee is smoother than the cactus .",
+       "the coffee is smooth but the cactus is rough .",
+       "the coffee is smooth but the cactus is not .",
+       "the coffee and the cactus are quiet .",
+       "there is a cactus beside a bell .",
+       "there is a bell next to a banana .",
+       "there is a banana beside some chocolate ."
+      ],
+      "link-grammar": 0.9907834101382489
+     },
+     "set phrases": {
+      "true": 0.8970588235294118,
+      "sentences": 68,
+      "different shapes": 5,
+      "_said": [
+       "it is the coffee , it feels hot and wet .",
+       "it is the cactus , it tastes bitter and hot .",
+       "it is the cactus , it tastes bitter and hot .",
+       "it is the bell , it tastes crunchy .",
+       "it is the banana , it feels smooth and soft .",
+       "it is the chocolate , it tastes bitter and sweet ."
+      ],
+      "link-grammar": 1.0
+     }
+    },
+    "very_noisy": {
+     "own": {
+      "well formed": 0.9647749510763209,
+      "true": 0.898238747553816,
+      "true if well formed": 0.9310344827586207,
+      "says what was meant": 0.9647749510763209,
+      "sentences": 511,
+      "different shapes": 99,
+      "_wrong": [
+       "the cactus that i touch feels sharp and soft .",
+       "the coffee and the cactus are soft .",
+       "the watermelon that i feels wet and cold .",
+       "i bit the mint and it tasted bitter .",
+       "the apples are smooth but the mint is rough .",
+       "the apples are smooth but the mint is not .",
+       "the honey is smooth but the snow is rough .",
+       "the honey is smooth but the snow is not .",
+       "there is some apple and it is red .",
+       "i bite the mint and it tastes bitter .",
+       "there is a lemon next to three strawberries .",
+       "there are three strawberries and they are red ."
+      ],
+      "_said": [
+       "there is some coffee beside a cactus .",
+       "there is some coffee .",
+       "do not touch the coffee because it is hot .",
+       "there is a cactus and it is green .",
+       "do not touch the cactus because it is dangerous .",
+       "the coffee that i held felt smooth and wet .",
+       "the cactus that i touch feels sharp and soft .",
+       "the coffee is smoother than the cactus .",
+       "the coffee is smooth but the cactus is rough .",
+       "the coffee is smooth but the cactus is not .",
+       "the coffee and the cactus are soft .",
+       "there is a watermelon beside some coffee .",
+       "there is a watermelon and it is red .",
+       "the watermelon is not hot , so you can touch it ."
+      ],
+      "link-grammar": 0.9667318982387475
+     },
+     "set phrases": {
+      "true": 0.8356164383561644,
+      "sentences": 73,
+      "different shapes": 5,
+      "_said": [
+       "it is the coffee , it feels smooth and wet .",
+       "it is the cactus , it feels soft and hazard .",
+       "it is the watermelon , it tastes sweet and crunchy .",
+       "it is the coffee , it tastes bitter and hot .",
+       "it is the watermelon , it feels cold and wet .",
+       "it is the lemon , it looks hard and yellow ."
+      ],
+      "link-grammar": 1.0
+     }
+    }
+   },
+   "talk": {
+    "set phrases": {
+     "every turn": 0.8893939393939394,
+     "flawless conversations": 0.3333333333333333,
+     "ask about new thing": 0.7741935483870968,
+     "describe": 0.9333333333333333,
+     "new thing described": 1.0,
+     "new word used": 0.35714285714285715,
+     "same question, other thing": 0.7391304347826086,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 0.7272727272727273,
+     "thing leaves": 0.95,
+     "unknown word": 0.9761904761904762,
+     "which one": 0.9124087591240876,
+     "word explained": 0.8285714285714286,
+     "yes or no": 0.9090909090909091
+    },
+    "own": {
+     "every turn": 0.8893939393939394,
+     "flawless conversations": 0.3333333333333333,
+     "ask about new thing": 0.7741935483870968,
+     "describe": 0.9333333333333333,
+     "new thing described": 1.0,
+     "new word used": 0.35714285714285715,
+     "same question, other thing": 0.7391304347826086,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 0.7272727272727273,
+     "thing leaves": 0.95,
+     "unknown word": 0.9761904761904762,
+     "which one": 0.9124087591240876,
+     "word explained": 0.8285714285714286,
+     "yes or no": 0.9090909090909091
+    }
+   }
+  },
+  {
+   "seed": 1004,
+   "told": {
+    "heard, own": {
+     "well formed": 0.984,
+     "says what was meant": 0.976,
+     "link-grammar": 1.0,
+     "_wrong": [
+      "i see some banana .",
+      "the watermelons taste sour and the rocks taste sour and savory .",
+      "they were bitterer than the ice .",
+      "the coffee that i hold is yellow and white .",
+      "i see some strawberry .",
+      "i see some rock ."
+     ]
+    },
+    "heard, copying": {
+     "well formed": 0.884,
+     "says what was meant": 0.816
+    },
+    "unheard, own": {
+     "well formed": 0.928,
+     "says what was meant": 0.812,
+     "link-grammar": 0.944,
+     "_wrong": [
+      "the flower looked yellow but the bread looked yellow .",
+      "the bananas that .",
+      "the apple that i look at does not crunchy .",
+      "the mint was .",
+      "the wood is not soft .",
+      "the ice felt sharp but the fire felt sharp .",
+      "i do not touch it .",
+      "the rocks that .",
+      "the wood that i look at does not rough .",
+      "the watermelon that i look at looks green .",
+      "the fires feel rough .",
+      "the bread sounded loud but the ice sounded loud ."
+     ]
+    },
+    "unheard, copying": {
+     "well formed": 0.832,
+     "says what was meant": 0.188
+    },
+    "new words, own": {
+     "well formed": 0.864,
+     "says what was meant": 0.864,
+     "link-grammar": 0.984,
+     "_wrong": [
+      "they are bitterer than the oranges .",
+      "there was some ubavo next to four imonas .",
+      "there is some orange and it is round .",
+      "there was some ember next to a wug .",
+      "there was some imona .",
+      "the kiki is not savorier than the imonas .",
+      "there is some ember next to a feather .",
+      "i looked at some ubavo .",
+      "there is some imona .",
+      "there are two kikis next to some ubavo .",
+      "there is some orange .",
+      "the daxes that i taste does not sound loud ."
+     ]
+    },
+    "new words, copying": {
+     "well formed": 0.824,
+     "says what was meant": 0.704
+    }
+   },
+   "scenes": {
+    "clear": {
+     "own": {
+      "well formed": 0.9695121951219512,
+      "true": 0.9390243902439024,
+      "true if well formed": 0.9685534591194969,
+      "says what was meant": 0.959349593495935,
+      "sentences": 492,
+      "different shapes": 84,
+      "_wrong": [
+       "the cactus that i tasted bitter .",
+       "there is some snow beside some apple .",
+       "the mints that i listen to feel soft and cold .",
+       "the apple that i listen to is smooth and hard .",
+       "the coffee that i tastes bitter .",
+       "the cactus that i tasted bitter .",
+       "the water is smooth but the snow is rough .",
+       "the water is smooth but the snow is not smooth .",
+       "when i bit the bread , it tasted savory and salty .",
+       "the banana is smooth but the snow is rough .",
+       "the banana is smooth but the snow is not smooth .",
+       "there is some wood beside four apple ."
+      ],
+      "_said": [
+       "there are four mints next to a cactus .",
+       "there are four mints and they are green .",
+       "you can touch the mints because they are not hot .",
+       "there is a cactus and it is green .",
+       "the cactus is dangerous , so do not touch it .",
+       "the mints that i touched felt soft and cold .",
+       "the cactus that i tasted bitter .",
+       "the mints are softer than the cactus .",
+       "the mints are soft but the cactus is hard .",
+       "the mints are soft but the cactus is not soft .",
+       "the mints and the cactus are quiet .",
+       "there are two mints next to some snow .",
+       "there is some snow beside some apple .",
+       "there are two mints and they are green ."
+      ],
+      "link-grammar": 0.9776422764227642
+     },
+     "set phrases": {
+      "true": 0.9714285714285714,
+      "sentences": 70,
+      "different shapes": 6,
+      "_said": [
+       "it is the mint , it feels soft and cold .",
+       "it is the cactus , it tastes bitter .",
+       "it is the mint , it feels soft and cold .",
+       "it is the snow , it tastes wet .",
+       "it is the apple , it feels smooth and hard .",
+       "it is the fire , it feels sharp and hazard ."
+      ],
+      "link-grammar": 1.0
+     }
+    },
+    "very_noisy": {
+     "own": {
+      "well formed": 0.97,
+      "true": 0.872,
+      "true if well formed": 0.8989690721649485,
+      "says what was meant": 0.96,
+      "sentences": 500,
+      "different shapes": 88,
+      "_wrong": [
+       "the cactus that i looks green .",
+       "the wood and the strawberry are hard .",
+       "there are four bells next to some wood .",
+       "there are four bells and they are yellow .",
+       "the bells that i touched were hard and dry .",
+       "the bells and the wood are hard .",
+       "the bells are louder than the sponges .",
+       "the bells are loud but the sponges are quiet .",
+       "the bells are loud but the sponges are not loud .",
+       "the cactus that i looks green .",
+       "the chocolate that i listen to is dry and soft .",
+       "the mints that i listen to feel soft and cold ."
+      ],
+      "_said": [
+       "there are four mints next to a cactus .",
+       "there are four mints and they are green .",
+       "you can touch the mints because they are not hot .",
+       "there is a cactus and it is green .",
+       "the cactus is dangerous , so do not touch it .",
+       "the mints that i touched felt soft and cold .",
+       "the cactus that i looks green .",
+       "the mints are softer than the cactus .",
+       "the mints are soft but the cactus is hard .",
+       "the mints are soft but the cactus is not soft .",
+       "the mints and the cactus are quiet .",
+       "there is some wood beside a strawberry .",
+       "there is some brown wood .",
+       "there is a strawberry and it is red ."
+      ],
+      "link-grammar": 0.974
+     },
+     "set phrases": {
+      "true": 0.8356164383561644,
+      "sentences": 73,
+      "different shapes": 7,
+      "_said": [
+       "it is the mint , it feels soft and cold .",
+       "it is the cactus , it looks green and rough .",
+       "it is the wood , it tastes crunchy .",
+       "it is the strawberry , it sounds loud .",
+       "it is the bell , it feels dry and rough .",
+       "it is the wood , it tastes crunchy ."
+      ],
+      "link-grammar": 1.0
+     }
+    }
+   },
+   "talk": {
+    "set phrases": {
+     "every turn": 0.9181818181818182,
+     "flawless conversations": 0.4666666666666667,
+     "ask about new thing": 1.0,
+     "describe": 0.9523809523809523,
+     "new thing described": 1.0,
+     "new word used": 0.5833333333333334,
+     "same question, other thing": 0.7619047619047619,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 0.8732394366197183,
+     "thing leaves": 0.8571428571428571,
+     "unknown word": 0.8666666666666667,
+     "which one": 0.9015151515151515,
+     "word explained": 0.7878787878787878,
+     "yes or no": 0.967032967032967
+    },
+    "own": {
+     "every turn": 0.9151515151515152,
+     "flawless conversations": 0.45,
+     "ask about new thing": 1.0,
+     "describe": 0.9285714285714286,
+     "new thing described": 1.0,
+     "new word used": 0.5833333333333334,
+     "same question, other thing": 0.7619047619047619,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 0.8732394366197183,
+     "thing leaves": 0.8571428571428571,
+     "unknown word": 0.8666666666666667,
+     "which one": 0.9015151515151515,
+     "word explained": 0.7878787878787878,
+     "yes or no": 0.967032967032967
+    }
+   }
+  },
+  {
+   "seed": 1005,
+   "told": {
+    "heard, own": {
+     "well formed": 0.988,
+     "says what was meant": 0.984,
+     "link-grammar": 0.988,
+     "_wrong": [
+      "the mint was savorier than the bread .",
+      "the banana tastes spicy and the rocks taste spicy and sour .",
+      "it is savorier than the pillows .",
+      "they are bitterer than the watermelons ."
+     ]
+    },
+    "heard, copying": {
+     "well formed": 0.912,
+     "says what was meant": 0.78
+    },
+    "unheard, own": {
+     "well formed": 0.804,
+     "says what was meant": 0.664,
+     "link-grammar": 0.96,
+     "_wrong": [
+      "the lemon was .",
+      "i see the rock .",
+      "i listen to some rock .",
+      "the strawberry does not sound quiet .",
+      "i bite the chilis taste sour .",
+      "i tasted the snow and it did not quiet .",
+      "the wood was .",
+      "they taste bitter .",
+      "the bananas and the sponges do not look brown .",
+      "i tasted the fire and it did not spicy .",
+      "i bit the bell and it did not bite does not bite does not bite does not bite does not bite does not bite does not bite does not bite does not bite does",
+      "the bread looks round but the mint did not look round ."
+     ]
+    },
+    "unheard, copying": {
+     "well formed": 0.796,
+     "says what was meant": 0.112
+    },
+    "new words, own": {
+     "well formed": 0.952,
+     "says what was meant": 0.948,
+     "link-grammar": 0.996,
+     "_wrong": [
+      "there was some ubavo .",
+      "there is some ember .",
+      "there is some ubavo .",
+      "it was savorier than the feather .",
+      "there is some imona .",
+      "i touch the ubavos .",
+      "there was some imona .",
+      "there is some orange .",
+      "there was some quiet tove .",
+      "there was some quiet ubavo .",
+      "there is some elipo .",
+      "there is some ember ."
+     ]
+    },
+    "new words, copying": {
+     "well formed": 0.924,
+     "says what was meant": 0.744
+    }
+   },
+   "scenes": {
+    "clear": {
+     "own": {
+      "well formed": 0.9910071942446043,
+      "true": 0.9676258992805755,
+      "true if well formed": 0.9764065335753176,
+      "says what was meant": 0.9910071942446043,
+      "sentences": 556,
+      "different shapes": 93,
+      "_wrong": [
+       "the mint that i bit tasted bitter .",
+       "there is a green strawberry .",
+       "the coffee that i tasted bitter and savory .",
+       "the mints that i bit tasted bitter .",
+       "i tasted the flower and it tasted bitter .",
+       "the flower that i bit tasted bitter .",
+       "the bananas are smooth but the snow is rough .",
+       "the bananas are smooth but the snow is not smooth .",
+       "the flower that i bit tasted bitter .",
+       "there is a green strawberry .",
+       "there is a green strawberry .",
+       "the sponges that i look yellow ."
+      ],
+      "_said": [
+       "there are three watermelons next to a fire .",
+       "there is a fire next to a mint .",
+       "there are three red watermelons .",
+       "the watermelons are not hot , so you can touch them .",
+       "there is a red fire .",
+       "the fire is dangerous , so do not touch it .",
+       "there is a green mint .",
+       "you can touch the mint because it is not hot .",
+       "the watermelons that i looked at looked red .",
+       "i taste the fire and it tastes spicy and bitter .",
+       "the mint that i bit tasted bitter .",
+       "the watermelons are wetter than the fire .",
+       "the watermelons are wet but the fire is dry .",
+       "the watermelons are wet but the fire is not wet ."
+      ],
+      "link-grammar": 0.9910071942446043
+     },
+     "set phrases": {
+      "true": 0.8860759493670886,
+      "sentences": 79,
+      "different shapes": 5,
+      "_said": [
+       "it is the watermelon , it looks red and green .",
+       "it is the fire , it tastes bitter and spicy .",
+       "it is the mint , it tastes bitter and edible .",
+       "it is the rock , it tastes crunchy .",
+       "it is the sponge , it sounds quiet and soft .",
+       "it is the strawberry , it feels soft and wet ."
+      ],
+      "link-grammar": 1.0
+     }
+    },
+    "very_noisy": {
+     "own": {
+      "well formed": 0.9850427350427351,
+      "true": 0.9572649572649573,
+      "true if well formed": 0.9718004338394793,
+      "says what was meant": 0.9850427350427351,
+      "sentences": 468,
+      "different shapes": 91,
+      "_wrong": [
+       "i taste the mint and it tastes bitter .",
+       "the coins are dangerous , so do not touch them .",
+       "the chocolate that i tasted bitter and sweet .",
+       "there is an red apple .",
+       "the bell and the watermelons are hard .",
+       "there is a green strawberry .",
+       "the sponge that i looks yellow .",
+       "the chilis that i tasted spicy .",
+       "the mint that i bit tasted bitter .",
+       "the cactus that i looks green .",
+       "the mints that i bit tasted bitter .",
+       "the cactus is rough but the lemons are smooth ."
+      ],
+      "_said": [
+       "there are three watermelons next to a fire .",
+       "there is a fire next to a mint .",
+       "there are three red watermelons .",
+       "the watermelons are not hot , so you can touch them .",
+       "there is a red fire .",
+       "the fire is dangerous , so do not touch it .",
+       "there is a green mint .",
+       "you can touch the mint because it is not hot .",
+       "the watermelons that i look at look red .",
+       "i touch the fire and it feels hot and sharp .",
+       "i taste the mint and it tastes bitter .",
+       "the watermelons are wetter than the fire .",
+       "the watermelons are wet but the fire is dry .",
+       "the watermelons are wet but the fire is not wet ."
+      ],
+      "link-grammar": 0.9893162393162394
+     },
+     "set phrases": {
+      "true": 0.9142857142857143,
+      "sentences": 70,
+      "different shapes": 5,
+      "_said": [
+       "it is the watermelon , it looks red and green .",
+       "it is the fire , it feels sharp and hazard .",
+       "it is the mint , it tastes bitter and edible .",
+       "it is the honey , it feels smooth and soft .",
+       "it is the cactus , it tastes bitter and hot .",
+       "it is the chili , it feels smooth and hot ."
+      ],
+      "link-grammar": 1.0
+     }
+    }
+   },
+   "talk": {
+    "set phrases": {
+     "every turn": 0.8939393939393939,
+     "flawless conversations": 0.35,
+     "ask about new thing": 1.0,
+     "describe": 0.8985507246376812,
+     "new thing described": 1.0,
+     "new word used": 0.7142857142857143,
+     "same question, other thing": 0.7368421052631579,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 0.7849462365591398,
+     "thing leaves": 0.7692307692307693,
+     "unknown word": 0.9069767441860465,
+     "which one": 0.8682170542635659,
+     "word explained": 0.8571428571428571,
+     "yes or no": 0.9473684210526315
+    },
+    "own": {
+     "every turn": 0.8909090909090909,
+     "flawless conversations": 0.35,
+     "ask about new thing": 1.0,
+     "describe": 0.8695652173913043,
+     "new thing described": 1.0,
+     "new word used": 0.7142857142857143,
+     "same question, other thing": 0.7368421052631579,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 0.7849462365591398,
+     "thing leaves": 0.7692307692307693,
+     "unknown word": 0.9069767441860465,
+     "which one": 0.8682170542635659,
+     "word explained": 0.8571428571428571,
+     "yes or no": 0.9473684210526315
+    }
+   }
+  },
+  {
+   "seed": 1006,
+   "told": {
+    "heard, own": {
+     "well formed": 0.984,
+     "says what was meant": 0.984,
+     "link-grammar": 1.0,
+     "_wrong": [
+      "the watermelon was bitterer than the bread .",
+      "the mint that i listen to does not sounds quiet .",
+      "there was some chili next to some water .",
+      "it is savorier than the lemons ."
+     ]
+    },
+    "heard, copying": {
+     "well formed": 0.924,
+     "says what was meant": 0.8
+    },
+    "unheard, own": {
+     "well formed": 0.94,
+     "says what was meant": 0.92,
+     "link-grammar": 0.952,
+     "_wrong": [
+      "the strawberry and the bells looked red .",
+      "there is an apple four rocks .",
+      "it felt rough .",
+      "i bite the bells and they taste taste taste taste savory and bitter .",
+      "the chili that i looked bright and brown .",
+      "the apple tastes spicy and the fires taste spicy and sweet .",
+      "there is some coffee four lemons .",
+      "i tasted i tasted i tasted an .",
+      "the sponge is savorier than the pretzels .",
+      "there is some chocolate an apple .",
+      "there is a pretzel four lemons .",
+      "there is a coin four bells ."
+     ]
+    },
+    "unheard, copying": {
+     "well formed": 0.752,
+     "says what was meant": 0.16
+    },
+    "new words, own": {
+     "well formed": 0.884,
+     "says what was meant": 0.876,
+     "link-grammar": 0.972,
+     "_wrong": [
+      "there was some blick next to the ember .",
+      "there is some imona and it is dry .",
+      "there was some wug and it was bitter .",
+      "there was some crunchy ubavo .",
+      "the wug that i taste do not look red .",
+      "there was some orange next to the wug .",
+      "there was some dax and it was soft .",
+      "there was some white imona .",
+      "there is a ubavo next to the blick .",
+      "i held a elipo .",
+      "there was some kiki .",
+      "there is some imona and it is salty ."
+     ]
+    },
+    "new words, copying": {
+     "well formed": 0.88,
+     "says what was meant": 0.748
+    }
+   },
+   "scenes": {
+    "clear": {
+     "own": {
+      "well formed": 0.9834254143646409,
+      "true": 0.9429097605893186,
+      "true if well formed": 0.9588014981273408,
+      "says what was meant": 0.9834254143646409,
+      "sentences": 543,
+      "different shapes": 92,
+      "_wrong": [
+       "there is a lemon beside some apple .",
+       "there is some red apple .",
+       "the watermelon is smooth but the mints are rough .",
+       "the watermelon is smooth but the mints are not .",
+       "the coffee is smooth but the mints are rough .",
+       "the coffee is smooth but the mints are not .",
+       "there is a yellow cactus .",
+       "the coffee is smooth but the mint is rough .",
+       "the coffee is smooth but the mint is not smooth .",
+       "the pillow is smooth but the mint is rough .",
+       "the pillow is smooth but the mint is not smooth .",
+       "there is a yellow cactus ."
+      ],
+      "_said": [
+       "there is a lemon beside some apple .",
+       "there is an apple beside some snow .",
+       "there is a yellow lemon .",
+       "there is some red apple .",
+       "you can touch the apple because it is not hot .",
+       "there is some white snow .",
+       "you can touch the snow because it is not hot .",
+       "when i listen to the lemon , it sounds quiet .",
+       "when i looked at the apple , it looked red .",
+       "i taste the snow .",
+       "the lemon is quieter than the apple .",
+       "the lemon and the apple are wet .",
+       "the lemon and the snow are quiet .",
+       "the apple is louder than the snow ."
+      ],
+      "link-grammar": 1.0
+     },
+     "set phrases": {
+      "true": 0.948051948051948,
+      "sentences": 77,
+      "different shapes": 6,
+      "_said": [
+       "it is the lemon , it sounds quiet and smooth .",
+       "it is the apple , it looks red and round .",
+       "it is the snow , it tastes wet .",
+       "it is the watermelon , it tastes sweet and crunchy .",
+       "it is the coffee , it tastes bitter and hot .",
+       "it is the mint , it feels soft and cold ."
+      ],
+      "link-grammar": 1.0
+     }
+    },
+    "very_noisy": {
+     "own": {
+      "well formed": 0.9892933618843683,
+      "true": 0.8394004282655246,
+      "true if well formed": 0.8484848484848485,
+      "says what was meant": 0.9892933618843683,
+      "sentences": 467,
+      "different shapes": 85,
+      "_wrong": [
+       "there is a lemon beside some apple .",
+       "there is some red apple .",
+       "there is a bell beside some wood .",
+       "there is some wood beside some bread .",
+       "there is some brown wood .",
+       "when i touch the wood , it feels dry and hard .",
+       "the pillows are smoother than the wood .",
+       "the pillows are smooth but the wood is rough .",
+       "the pillows are smooth but the wood is not smooth .",
+       "the pillows and the wood are dry .",
+       "the bell is smoother than the wood .",
+       "the bell is smooth but the wood is rough ."
+      ],
+      "_said": [
+       "there is a lemon beside some apple .",
+       "there is an apple beside some snow .",
+       "there is a yellow lemon .",
+       "there is some red apple .",
+       "you can touch the apple because it is not hot .",
+       "there is some white snow .",
+       "you can touch the snow because it is not hot .",
+       "when i listened to the lemon , it sounded quiet .",
+       "when i listened to the apple , it sounded crunchy .",
+       "when i held the snow , it felt cold and soft .",
+       "the lemon is quieter than the apple .",
+       "the lemon and the apple are wet .",
+       "the lemon and the snow are quiet .",
+       "the apple is louder than the snow ."
+      ],
+      "link-grammar": 0.9978586723768736
+     },
+     "set phrases": {
+      "true": 0.8309859154929577,
+      "sentences": 71,
+      "different shapes": 6,
+      "_said": [
+       "it is the lemon , it sounds quiet and smooth .",
+       "it is the apple , it sounds crunchy and loud .",
+       "it is the snow , it feels cold and soft .",
+       "it is the pillow , it feels dry and soft .",
+       "it is the bell , it feels smooth and hard .",
+       "it is the wood , it feels dry and hard ."
+      ],
+      "link-grammar": 1.0
+     }
+    }
+   },
+   "talk": {
+    "set phrases": {
+     "every turn": 0.9151515151515152,
+     "flawless conversations": 0.45,
+     "ask about new thing": 1.0,
+     "describe": 0.9367088607594937,
+     "new thing described": 1.0,
+     "new word used": 0.4,
+     "same question, other thing": 0.625,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 0.8493150684931506,
+     "thing leaves": 0.8125,
+     "unknown word": 1.0,
+     "which one": 0.9635036496350365,
+     "word explained": 0.7096774193548387,
+     "yes or no": 0.9484536082474226
+    },
+    "own": {
+     "every turn": 0.9136363636363637,
+     "flawless conversations": 0.45,
+     "ask about new thing": 1.0,
+     "describe": 0.9240506329113924,
+     "new thing described": 1.0,
+     "new word used": 0.4,
+     "same question, other thing": 0.625,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 0.8493150684931506,
+     "thing leaves": 0.8125,
+     "unknown word": 1.0,
+     "which one": 0.9635036496350365,
+     "word explained": 0.7096774193548387,
+     "yes or no": 0.9484536082474226
+    }
+   }
+  },
+  {
+   "seed": 1007,
+   "told": {
+    "heard, own": {
+     "well formed": 0.976,
+     "says what was meant": 0.972,
+     "link-grammar": 0.996,
+     "_wrong": [
+      "the chocolate that i tasted savory and salty .",
+      "the coin was savorier than the snow .",
+      "they are savorier than the honey .",
+      "the strawberries did not feel smooth but the sponge felt .",
+      "there was a edible bell .",
+      "the ice that i listened to tasted salty and sweet .",
+      "it was not savorier than the pretzels ."
+     ]
+    },
+    "heard, copying": {
+     "well formed": 0.916,
+     "says what was meant": 0.856
+    },
+    "unheard, own": {
+     "well formed": 0.852,
+     "says what was meant": 0.7,
+     "link-grammar": 0.956,
+     "_wrong": [
+      "the bells that i held were blue and brown .",
+      "the mint that i held sounded quiet .",
+      "the coin and the mints did not look green .",
+      "the rock does not feel smooth .",
+      "i looked at the apple and it does not sound quiet .",
+      "the fires that i held were white and green .",
+      "the coin that i held was .",
+      "i tasted .",
+      "i held the chili .",
+      "it sounded crunchy .",
+      "the chocolate that i listened to is rough and hot .",
+      "the mint that i tastes and it does ."
+     ]
+    },
+    "unheard, copying": {
+     "well formed": 0.856,
+     "says what was meant": 0.212
+    },
+    "new words, own": {
+     "well formed": 0.936,
+     "says what was meant": 0.932,
+     "link-grammar": 0.98,
+     "_wrong": [
+      "there was some orange beside a tove .",
+      "there was some ember next to the imona .",
+      "the feathers that i looked white and bright .",
+      "there was some imona .",
+      "there was some wug .",
+      "there was some blue elipo .",
+      "there is a ember next to the feathers .",
+      "there was some elipo .",
+      "the kiki was bitterer than the oranges .",
+      "there was some green orange .",
+      "the toves that i bit tasted green and blue .",
+      "there was some dax next to the tove ."
+     ]
+    },
+    "new words, copying": {
+     "well formed": 0.864,
+     "says what was meant": 0.732
+    }
+   },
+   "scenes": {
+    "clear": {
+     "own": {
+      "well formed": 0.9856850715746421,
+      "true": 0.9775051124744376,
+      "true if well formed": 0.991701244813278,
+      "says what was meant": 0.9856850715746421,
+      "sentences": 489,
+      "different shapes": 77,
+      "_wrong": [
+       "the fire that i tastes spicy and bitter .",
+       "the bread that i tasted savory and salty .",
+       "there is some apple and it is red .",
+       "there is some apple and it is red .",
+       "the coffee that i tasted bitter and savory .",
+       "the coffee is smooth but the mint is rough .",
+       "the coffee is smooth but the mint is not smooth .",
+       "the bread that i tastes savory and salty .",
+       "the coffee is smooth but the mint is rough .",
+       "the coffee is smooth but the mint is not smooth .",
+       "the pretzel that i looks brown ."
+      ],
+      "_said": [
+       "there is a fire beside some wood .",
+       "there is a red fire .",
+       "do not touch the fire because it is dangerous .",
+       "there is some wood and it is brown .",
+       "the fire that i tastes spicy and bitter .",
+       "i bite the wood .",
+       "the fire is smoother than the wood .",
+       "the fire is smooth but the wood is rough .",
+       "the fire is smooth but the wood is not smooth .",
+       "the fire and the wood are dry .",
+       "there is some snow beside some wood .",
+       "there is some wood beside a fire .",
+       "there is a fire beside two flowers .",
+       "there is some snow ."
+      ],
+      "link-grammar": 0.9897750511247444
+     },
+     "set phrases": {
+      "true": 0.9436619718309859,
+      "sentences": 71,
+      "different shapes": 5,
+      "_said": [
+       "it is the fire , it tastes bitter and spicy .",
+       "it is the wood , it tastes crunchy .",
+       "it is the snow , it looks white and bright .",
+       "it is the wood , it looks brown and rough .",
+       "it is the fire , it feels sharp and hazard .",
+       "it is the flower , it sounds quiet and soft ."
+      ],
+      "link-grammar": 1.0
+     }
+    },
+    "very_noisy": {
+     "own": {
+      "well formed": 0.9869565217391304,
+      "true": 0.9065217391304348,
+      "true if well formed": 0.9185022026431718,
+      "says what was meant": 0.9869565217391304,
+      "sentences": 460,
+      "different shapes": 89,
+      "_wrong": [
+       "there is a fire beside a rock .",
+       "there is a rock .",
+       "i listened to the rock and it sounded loud and crunchy .",
+       "the fire is smoother than the rock .",
+       "the fire is smooth but the rock is rough .",
+       "the fire is smooth but the rock is not smooth .",
+       "the fire and the rock are dry .",
+       "the apples that i hold feel soft and smooth .",
+       "the watermelons that i tasted sweet and sour .",
+       "the apples are soft but the bell is hard .",
+       "the apples are soft but the bell is not soft .",
+       "the apples are smooth but the watermelons are rough ."
+      ],
+      "_said": [
+       "there is a fire beside a rock .",
+       "there is a red fire .",
+       "do not touch the fire because it is dangerous .",
+       "there is a rock .",
+       "the fire that i touch feels hot and sharp .",
+       "i listened to the rock and it sounded loud and crunchy .",
+       "the fire is smoother than the rock .",
+       "the fire is smooth but the rock is rough .",
+       "the fire is smooth but the rock is not smooth .",
+       "the fire and the rock are dry .",
+       "there are three apples next to a bell .",
+       "there is a bell beside three watermelons .",
+       "there are three watermelons next to some chocolate .",
+       "there are three red apples ."
+      ],
+      "link-grammar": 0.9934782608695653
+     },
+     "set phrases": {
+      "true": 0.8695652173913043,
+      "sentences": 69,
+      "different shapes": 5,
+      "_said": [
+       "it is the fire , it feels sharp and hazard .",
+       "it is the rock , it sounds crunchy and loud .",
+       "it is the apple , it feels smooth and soft .",
+       "it is the bell , it sounds loud and hard .",
+       "it is the watermelon , it tastes sweet and sour .",
+       "it is the chocolate , it tastes bitter and sweet ."
+      ],
+      "link-grammar": 1.0
+     }
+    }
+   },
+   "talk": {
+    "set phrases": {
+     "every turn": 0.9,
+     "flawless conversations": 0.4,
+     "ask about new thing": 1.0,
+     "describe": 0.9605263157894737,
+     "new thing described": 1.0,
+     "new word used": 0.4375,
+     "same question, other thing": 0.8461538461538461,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 0.8765432098765432,
+     "thing leaves": 0.9259259259259259,
+     "unknown word": 0.7931034482758621,
+     "which one": 0.954248366013072,
+     "word explained": 0.4,
+     "yes or no": 0.9318181818181818
+    },
+    "own": {
+     "every turn": 0.8924242424242425,
+     "flawless conversations": 0.36666666666666664,
+     "ask about new thing": 1.0,
+     "describe": 0.8947368421052632,
+     "new thing described": 1.0,
+     "new word used": 0.4375,
+     "same question, other thing": 0.8461538461538461,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 0.8765432098765432,
+     "thing leaves": 0.9259259259259259,
+     "unknown word": 0.7931034482758621,
+     "which one": 0.954248366013072,
+     "word explained": 0.4,
+     "yes or no": 0.9318181818181818
+    }
+   }
+  },
+  {
+   "seed": 1008,
+   "told": {
+    "heard, own": {
+     "well formed": 0.976,
+     "says what was meant": 0.96,
+     "link-grammar": 0.988,
+     "_wrong": [
+      "it was not savorier than the cactuses .",
+      "the bell that i looks round .",
+      "the lemons that i touched did not look round .",
+      "the rock that i touch does not look yellow .",
+      "it was not savorier than the fires .",
+      "the ice that i touched did not look red .",
+      "the lemons that i bite are quiet and crunchy .",
+      "the wood that i look at do not look yellow .",
+      "i bit some lemon .",
+      "the pretzel that i tastes crunchy ."
+     ]
+    },
+    "heard, copying": {
+     "well formed": 0.908,
+     "says what was meant": 0.832
+    },
+    "unheard, own": {
+     "well formed": 0.828,
+     "says what was meant": 0.712,
+     "link-grammar": 0.924,
+     "_wrong": [
+      "the wood felt .",
+      "the banana that .",
+      "the mint that i touch look at is crunchy and quiet .",
+      "the lemon that i look at is .",
+      "the apple that .",
+      "i see the fire .",
+      "the wood sounded .",
+      "the wood that .",
+      "the honey that .",
+      "i see the ice .",
+      "i see the flower .",
+      "the bell sounded ."
+     ]
+    },
+    "unheard, copying": {
+     "well formed": 0.84,
+     "says what was meant": 0.136
+    },
+    "new words, own": {
+     "well formed": 0.96,
+     "says what was meant": 0.952,
+     "link-grammar": 0.98,
+     "_wrong": [
+      "there is some loud orange .",
+      "the feather that i tasted spicy and sweet .",
+      "there is some ember .",
+      "the blick that i bite feels soft and cold .",
+      "the feather that i tastes quiet .",
+      "the peach that i tastes spicy .",
+      "the imonas that i look yellow and blue .",
+      "there was a orange beside the elipo .",
+      "the oranges that i looked at looked bright .",
+      "there is some green imona .",
+      "there is some edible kiki .",
+      "it was savorier than the tove ."
+     ]
+    },
+    "new words, copying": {
+     "well formed": 0.928,
+     "says what was meant": 0.78
+    }
+   },
+   "scenes": {
+    "clear": {
+     "own": {
+      "well formed": 0.9960552268244576,
+      "true": 0.9684418145956607,
+      "true if well formed": 0.9722772277227723,
+      "says what was meant": 0.9960552268244576,
+      "sentences": 507,
+      "different shapes": 99,
+      "_wrong": [
+       "the apples are smooth but the mints are rough .",
+       "the apples are smooth but the mints are not .",
+       "there are three sponges and they are green .",
+       "the sponges that i looked at looked green .",
+       "there is a fire beside some flower .",
+       "there are two green sponges .",
+       "the apples that i bite taste sweet and sour .",
+       "the mint that i tasted bitter .",
+       "there are two green sponges .",
+       "i bit the sponges and they tasted bitter .",
+       "the ice is smooth but the mint is rough .",
+       "the ice is smooth but the mint is not ."
+      ],
+      "_said": [
+       "there are two apples next to three mints .",
+       "there are three mints next to three bananas .",
+       "there are three bananas next to some water .",
+       "there are two red apples .",
+       "the apples are not hot , so you can touch them .",
+       "there are three mints and they are green .",
+       "the mints are not hot , so you can touch them .",
+       "there are three bananas and they are yellow .",
+       "there is some blue water .",
+       "the water is not hot , so you can touch it .",
+       "i held the apples and they felt wet and smooth .",
+       "when i hold the mints , they feel soft and cold .",
+       "when i hold the bananas , they feel soft and smooth .",
+       "i tasted the water ."
+      ],
+      "link-grammar": 0.9980276134122288
+     },
+     "set phrases": {
+      "true": 0.9594594594594594,
+      "sentences": 74,
+      "different shapes": 7,
+      "_said": [
+       "it is the apple , it feels smooth and hard .",
+       "it is the mint , it feels soft and cold .",
+       "it is the banana , it feels smooth and soft .",
+       "it is the water , it tastes wet and edible .",
+       "it is the bread , it feels dry and hot .",
+       "it is the flower , it sounds quiet and soft ."
+      ],
+      "link-grammar": 1.0
+     }
+    },
+    "very_noisy": {
+     "own": {
+      "well formed": 0.9761336515513126,
+      "true": 0.8926014319809069,
+      "true if well formed": 0.9144254278728606,
+      "says what was meant": 0.9761336515513126,
+      "sentences": 419,
+      "different shapes": 94,
+      "_wrong": [
+       "the apples are smooth but the mints are rough .",
+       "the apples are smooth but the mints are not .",
+       "there is a sponge and it is green .",
+       "i hold the watermelon and it feels wet and hot .",
+       "the watermelon is hot but the ice is cold .",
+       "the watermelon is hot but the ice is not .",
+       "the apples that i taste sweet and sour .",
+       "the apples are smoother than the flower .",
+       "the apples are smooth but the flower is rough .",
+       "the apples are smooth but the flower is not .",
+       "there are three sponges and they are green .",
+       "when i look at the sponges , they look green ."
+      ],
+      "_said": [
+       "there are two apples next to three mints .",
+       "there are three mints next to three bananas .",
+       "there are three bananas next to some water .",
+       "there are two red apples .",
+       "the apples are not hot , so you can touch them .",
+       "there are three mints and they are green .",
+       "the mints are not hot , so you can touch them .",
+       "there are three bananas and they are yellow .",
+       "there is some blue water .",
+       "the water is not hot , so you can touch it .",
+       "i hold the apples and they feel wet and smooth .",
+       "when i held the mints , they felt soft and cold .",
+       "when i held the bananas , they felt soft and smooth .",
+       "when i touched the water , it felt smooth and wet ."
+      ],
+      "link-grammar": 0.9904534606205251
+     },
+     "set phrases": {
+      "true": 0.8181818181818182,
+      "sentences": 66,
+      "different shapes": 6,
+      "_said": [
+       "it is the apple , it feels smooth and hard .",
+       "it is the mint , it feels soft and cold .",
+       "it is the banana , it feels smooth and soft .",
+       "it is the water , it feels wet and smooth .",
+       "it is the watermelon , it tastes sweet and crunchy .",
+       "it is the pretzel , it tastes salty and savory ."
+      ],
+      "link-grammar": 1.0
+     }
+    }
+   },
+   "talk": {
+    "set phrases": {
+     "every turn": 0.9151515151515152,
+     "flawless conversations": 0.45,
+     "ask about new thing": 1.0,
+     "describe": 0.96875,
+     "new thing described": 1.0,
+     "new word used": 0.6666666666666666,
+     "same question, other thing": 0.8,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 0.9176470588235294,
+     "thing leaves": 0.8260869565217391,
+     "unknown word": 1.0,
+     "which one": 0.9173553719008265,
+     "word explained": 0.675,
+     "yes or no": 0.9056603773584906
+    },
+    "own": {
+     "every turn": 0.9136363636363637,
+     "flawless conversations": 0.45,
+     "ask about new thing": 1.0,
+     "describe": 0.953125,
+     "new thing described": 1.0,
+     "new word used": 0.6666666666666666,
+     "same question, other thing": 0.8,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 0.9176470588235294,
+     "thing leaves": 0.8260869565217391,
+     "unknown word": 1.0,
+     "which one": 0.9173553719008265,
+     "word explained": 0.675,
+     "yes or no": 0.9056603773584906
+    }
+   }
+  }
+ ]
+}
