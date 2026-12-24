@@ -74,8 +74,7 @@ python -m neurogenesis gpt-think --prompt "I see a cactus next to a pillow. I to
 
 # Hold a conversation: it follows what is around, answers yes and no, and asks about words it does not know
 python -m neurogenesis gpt-talk
-# The same after listening to real speech to children first, to find out how words are used (2 more minutes)
-python -m neurogenesis gpt-talk --listen --save
+# The first time it also listens to real speech to children, to find out how words are used (2 more minutes; --no-listen skips it)
 
 # 4. Stage 8 Online Continual Teaching + Zero-Shot Reasoning (no Transformer retraining!)
 python -m neurogenesis gpt-teach --word soup --exposures 6 --prompt "I see soup next to ice. I taste the hot one."

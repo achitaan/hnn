@@ -61,6 +61,8 @@ class Listener:
     UNKNOWN = 0.2          # how often a content word is treated as unknown, to practise on what is around it
     MISSED = 0.1           # the same for little words
     EXPLAINED = 0.8        # and for words being explained, which usually are unknown
+    ALIKE = 0.5            # how alike an unfamiliar word must be used to a familiar one to be heard as that
+    HEARD = 10             # and in how many uses, since a few say little about a word
     INTERRUPTED = 0.3      # how often unknown little words come before a sentence, and half as often after it
 
     def __init__(self, model: SpikingCorticalTransformer, seed: int = 0, word_kinds: Optional[WordKinds] = None):
@@ -113,15 +115,16 @@ class Listener:
         """
         The word itself if it was in a lesson or has a meaning, or if nothing is known about how it
         is used. Otherwise the little word that is used most like it, unless a word with a meaning is
-        used even more like it: then it probably has a meaning too, which is worth asking about.
+        used even more like it: then it probably has a meaning too, which is worth asking about. So does
+        a word that is used unlike any it knows: "all" is no "mine" and no "called".
         """
         if self.word_kinds is None or not word.isalnum() or word in self.little or word in self.model.sensory_brain.noun_word_to_slot:
             return word
         if word not in self._stand_ins:
             alike = None
-            if self.meaning(word) is None and word not in self.model.heard_words:
+            if self.meaning(word) is None and word not in self.model.heard_words and len(self.word_kinds.uses.get(word, ())) >= self.HEARD:
                 known = {*self.little, *self.model.sensory_brain.noun_word_to_slot, *_ATTR_TO_IDX, *self.model.heard_words}
-                alike = self.word_kinds.most_alike(word, known)
+                alike = self.word_kinds.most_alike(word, known, self.ALIKE)
             self._stand_ins[word] = alike if alike in self.little else word
         return self._stand_ins[word]
 

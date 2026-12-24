@@ -46,6 +46,14 @@ def test_a_new_word_is_placed_by_how_it_is_used(brain):
         assert brain.kind(word) in {brain.kind(w) for w in like[1:]}
 
 
+def test_words_in_their_usual_places_are_more_at_home(brain):
+    good = ["the thing3 is quality2", "you act4 the thing5", "it is very quality7", "a quality2 thing9 can act3 it"]
+    scrambled = ["quality2 the is thing3", "the you thing5 act4", "very it quality7 is", "it act3 a can thing9 quality2"]
+    scores = brain.at_home([x.split() for x in good + scrambled])
+    assert all(a > b for a, b in zip(scores[:4], scores[4:]))
+    assert brain.at_home([[], ["never", "heard"]]) == [0.0, 0.0]
+
+
 def test_both_engines_agree():
     talk = small_talk(1000)
     fast, slow = (WordKinds(seed=2, n_kinds=8, n_neighbours=40, use_cpp=cpp) for cpp in (True, False))

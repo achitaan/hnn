@@ -80,6 +80,8 @@ class WordKinds:
         # Which of the two sets of synapses gets through, and which learns
         self._through = {use: net.build_group_array({f"{side}->{other}": 0.0 for side in ("BEFORE", "AFTER")}, default=1.0).copy()
                          for use, other in (("USED", "PLACE"), ("PLACE", "USED"))}
+        self._unopposed = self._through["PLACE"].copy()     # so that every kind gets to fire, not only the first
+        self._unopposed[net.groups["INH->KIND"].group_id] = 0.0
         self._learns = {use: net.build_group_array({f"{side}->{use}": 1.0 for side in ("BEFORE", "AFTER")}, default=0.0).copy()
                         for use in ("USED", "PLACE")}
         return net
@@ -130,12 +132,12 @@ class WordKinds:
         return 5.0 * i + 0.003 * side, uses[i, side] + side * self.n_neighbours
 
     # -- Thinking ---------------------------------------------------------------
-    def _run(self, events: List[Tuple[np.ndarray, np.ndarray, np.ndarray]], n: int, max_spikes: int, use: str, **kw):
+    def _run(self, events: List[Tuple[np.ndarray, np.ndarray, np.ndarray]], n: int, max_spikes: int, through: np.ndarray, **kw):
         t, neurons, currents = (np.concatenate(part) for part in zip(*events))
         order = np.argsort(t, kind="stable")
         sim = self.net.run(
             ext_times=t[order].astype(np.float64), ext_neurons=neurons[order].astype(np.int32), ext_currents=currents[order].astype(np.float32),
-            t_max=n * self.GAP_MS, max_spikes=max_spikes, backend=self.backend, group_tx_gain=self._through[use], **kw,
+            t_max=n * self.GAP_MS, max_spikes=max_spikes, backend=self.backend, group_tx_gain=through, **kw,
         )
         if len(sim.spike_times) >= max_spikes:
             raise AssertionError("too many kinds fired at once")
@@ -144,7 +146,12 @@ class WordKinds:
         return sim
 
     def _decide(self, items: Sequence[Spikes], use: str, **kw) -> List[Optional[int]]:
-        """The kind that fires first when these neurons fire, for each item. All kinds are pushed at the same slow pace."""
+        """The kind that fires first when these neurons fire, for each item."""
+        first = self._first_spikes(items, use, self._through[use], **kw)
+        return [int(np.nanargmin(t)) if not np.isnan(t).all() else None for t in first]
+
+    def _first_spikes(self, items: Sequence[Spikes], use: str, through: np.ndarray, **kw) -> np.ndarray:
+        """When each kind first fires after an item, in pushes. All kinds are pushed at the same slow pace."""
         kind = self.net.populations["KIND"]
         theta = self.THETA + (self.ease if use == "USED" else np.zeros(self.n_kinds))
         self.net.theta_base[kind.slice] = theta
@@ -161,12 +168,13 @@ class WordKinds:
             amount = np.full(t.shape, self.PUSH)
             amount[0] += first
             events.append((t.ravel(), np.tile(np.arange(kind.start_idx, kind.end_idx), len(steps)), amount.ravel()))
-        out: List[Optional[int]] = [None] * len(items)
+        out = np.full((len(items), self.n_kinds), np.nan)
         if events:
-            sim = self._run(events, len(items), sum(len(ids) for _, ids in items) + (self.n_kinds + 5) * len(items) + 100, use, **kw)
+            sim = self._run(events, len(items), sum(len(ids) for _, ids in items) + (self.n_kinds + 5) * len(items) + 100, through, **kw)
             for t, nid in zip(sim.spike_times, sim.spike_neurons):
-                if kind.start_idx <= nid < kind.end_idx and out[int(t // self.GAP_MS)] is None:
-                    out[int(t // self.GAP_MS)] = int(nid) - kind.start_idx
+                i, k = int(t // self.GAP_MS), nid - kind.start_idx
+                if 0 <= k < self.n_kinds and np.isnan(out[i, k]):
+                    out[i, k] = (t - i * self.GAP_MS - 5.0 - items[i][0][-1]) / self.PUSH_MS
         return out
 
     def _settle(self, minds: Sequence[Spikes]) -> None:
@@ -191,7 +199,7 @@ class WordKinds:
             for side in (0, 1):
                 there = use[:, side] >= 0
                 events.append((t0[there] + 1.0 + 0.003 * side, use[there, side] + side * self.n_neighbours, np.full(int(there.sum()), 1.85)))
-            self._run(events, len(kind), 5 * len(kind) + 100, "PLACE", enable_learning=True, group_lr=self._learns["PLACE"] * np.float32(lr),
+            self._run(events, len(kind), 5 * len(kind) + 100, self._through["PLACE"], enable_learning=True, group_lr=self._learns["PLACE"] * np.float32(lr),
                       a_plus=1.0, a_minus=0.0, ltd_inactive=self.PLACE_FORGET)
 
     # -- Asking --------------------------------------------------------------------
@@ -205,14 +213,18 @@ class WordKinds:
             self._guessed.add(word)
         return self.kind_of.get(word)
 
-    def most_alike(self, word: str, others: Iterable[str]) -> Optional[str]:
-        """Of `others`, the word of the same kind whose remembered neighbours are most like those of `word`."""
+    def most_alike(self, word: str, others: Iterable[str], at_least: float = 0.0) -> Optional[str]:
+        """
+        Of `others`, the word of the same kind whose remembered neighbours are most like those of `word`.
+        None if they are less alike than `at_least`; 1 is used in exactly the same places.
+        """
         kind = self.kind(word)
         same = sorted(w for w in others if w != word and self.kind(w) == kind) if kind is not None else []
         if not same:
             return None
         mine = self._neighbourhood(word)
-        return max(same, key=lambda w: float(mine @ self._neighbourhood(w)))
+        alike, best = max((float(mine @ self._neighbourhood(w)), w) for w in same)
+        return best if alike >= at_least else None
 
     def _neighbourhood(self, word: str) -> np.ndarray:
         """How often each neighbour was there, square root, unit length."""
@@ -226,6 +238,21 @@ class WordKinds:
         """What kind each of several words seems to be, from a few uses of each (rows of `around`)."""
         minds = [self._replayed(u) for u in uses]
         return [k for i in range(0, len(minds), self.AT_ONCE) for k in self._decide(minds[i:i + self.AT_ONCE], "PLACE")]
+
+    def at_home(self, utterances: Sequence[Utterance]) -> List[float]:
+        """
+        How well the words of each utterance sit where they are, on average: how much sooner their own
+        kind fires in that place than the usual kind does. Words of no known kind say nothing.
+        """
+        words = [(n, k, use) for n, u in enumerate(utterances) for k, use in zip(map(self.kind, u), self.around(u)) if k is not None]
+        sums = np.zeros(len(utterances))
+        for i in range(0, len(words), self.AT_ONCE):
+            some = words[i:i + self.AT_ONCE]
+            fired = self._first_spikes([self._replayed(use[None]) for _, _, use in some], "PLACE", self._unopposed)
+            for (n, k, _), t in zip(some, fired):
+                if not np.isnan(t).all():
+                    sums[n] += np.nanmean(t) - t[k]
+        return [float(x) / max(len(u), 1) * self.PUSH for x, u in zip(sums, utterances)]
 
     def hear(self, utterance: Utterance) -> None:
         """Remember how the words were used just now, those it does not know well."""
