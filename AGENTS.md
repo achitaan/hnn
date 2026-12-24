@@ -54,6 +54,7 @@ Every change **must** preserve these invariants:
 - `neurogenesis/world/room_world.py` — `RoomWorld`: the everyday objects in the hard pictures of `SceneWorld`.
 - `neurogenesis/brain/acting.py` — `Actor`: learns by trying what actions do (`ConsequenceNet`), imagines chains of them (`SituationMap`) and reaches goals. Uses the senses and memories of a `SpikingCorticalTransformer` unchanged.
 - `neurogenesis/world/home_world.py` — `HomeWorld`: six rooms with a stove, a freezer and two cupboards, everyday objects that move every day, and goals such as "taste something cold and wet". `HomeWorld.large`: twelve rooms and four cupboards, two of which open only with a coin in the hand; `rearranged` moves all furniture.
+- `neurogenesis/world/living_home.py` — `LivingHome`: a home that fulfils `shared.interfaces.Home`. Things with all 24 sensations that change as `world.events.happen` says; stove, freezer, sink, tools and a notebook that are things too; a person who names things and answers set questions, and can be wrong. `begin(kind, seed)` sets one of six kinds of tasks, `with_help` takes help away. `KnowsAll` is the upper limit. `things`, `state_of`, `wanted` and `dials` are the truth: never for the brain.
 - `neurogenesis/benchmarks/acting_benchmark.py` — Goals never practised, against random actions and a hand-written plan. Same seeds as `fair_benchmark`.
 - `neurogenesis/benchmarks/wishes_benchmark.py` — Wishes in plain sentences, fetched in the large home, and homes whose furniture is moved. Same seeds as `fair_benchmark`.
 - `neurogenesis/transformer/asking_benchmark.py` — Does the brain ask about objects it was never taught, and learn the answer? Same seeds as `fair_benchmark`.
@@ -122,6 +123,7 @@ python3 -m neurogenesis.transformer.fair_benchmark --size 2  # sensory brain gro
 python3 -m neurogenesis.transformer.noisy_senses_benchmark
 python3 -m neurogenesis.benchmarks.exploration_benchmark --world big   # or original
 python3 -m neurogenesis.transformer.asking_benchmark
+python3 -m neurogenesis.world.living_home                    # upper and lower limits for tasks in the living home; 10 s
 python3 -m neurogenesis.benchmarks.acting_benchmark --brains-dir /tmp/brains   # raising brains takes about 3 min each, the rest 1 min
 python3 -m neurogenesis.benchmarks.wishes_benchmark --brains-dir /tmp/brains   # raising brains as above, the rest about 2 min (final seeds 5 min)
 python3 -m neurogenesis.benchmarks.sight_benchmark           # about 15 min on 4 cores
