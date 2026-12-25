@@ -78,7 +78,7 @@ def _admits(reply: str) -> bool:
 
 
 def make_life(seed: int, wordings: str) -> Life:
-    """`wordings`: DEV, SECOND or FINAL."""
+    """`wordings`: DEV, SECOND, THIRD or FINAL."""
     words, free, never = (getattr(held_out_memory, wordings + part) for part in ("", "_FREE", "_NEVER"))
     rng = np.random.default_rng((seed, 240_000))
     life = Life()
@@ -271,7 +271,7 @@ def _job(job: Tuple[int, str, bool, bool, bool], folder: Path) -> Dict[str, Any]
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--final", action="store_true", help="report on the reserved final seeds and wordings")
-    ap.add_argument("--wordings", choices=("DEV", "SECOND"), default="DEV", help="for the tuning seeds")
+    ap.add_argument("--wordings", choices=("DEV", "SECOND", "THIRD"), default="DEV", help="for the tuning seeds")
     ap.add_argument("--dir", type=Path, default=Path("/tmp/brains"), help="where raised brains are kept, in minds/ (`mind.benchmark` raises them)")
     ap.add_argument("--through-talk", action="store_true", help="speak to it as `gpt-talk` does, with corrections around it")
     ap.add_argument("--with-stories", action="store_true", help="the same, and it can tell stories as well (`speaking.recount.Telling`), all as in `gpt-talk`")

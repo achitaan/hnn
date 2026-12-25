@@ -37,7 +37,7 @@ def mind(raised):
 
 
 def test_no_held_out_wording_is_in_the_lessons():
-    asked = {w for words in (held_out_memory.DEV, held_out_memory.SECOND, held_out_memory.FINAL) for kind in ("was", "when", "about", "did", "day") for w in words[kind]}
+    asked = {w for words in (held_out_memory.DEV, held_out_memory.SECOND, held_out_memory.THIRD, held_out_memory.FINAL) for kind in ("was", "when", "about", "did", "day") for w in words[kind]}
     same = {w.replace("{r}", "the {n}").replace("{s}", "the {n} is {q}").replace("<when>", x) for ways in LESSONS.values() for w in ways for x in ("{when}", "{day}")}
     assert not asked & same
 

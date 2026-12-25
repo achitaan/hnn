@@ -54,7 +54,7 @@ ASKING_DEV: Dict[str, List[str]] = {
         "do you still remember what i told you ?", "what did i say to you ?",
     ],
 }
-ASKING_FINAL: Dict[str, List[str]] = {
+ASKING_SECOND: Dict[str, List[str]] = {
     "all": [
         "tell me absolutely everything .", "what can you see around you ?", "say everything that comes to mind .", "what all do you see ?",
         "let me know everything about {n} .", "i want to hear all about {n} .", "describe it all to me .", "talk me through everything you see .",
@@ -67,5 +67,21 @@ ASKING_FINAL: Dict[str, List[str]] = {
     "told": [
         "what was it i told you ?", "tell me all that i told you .", "what do you remember of what i said ?", "what did i tell you before ?",
         "say back what i told you .", "what have i told you about {n} ?", "what did i say earlier ?", "which things have you been told ?",
+    ],
+}
+# Written when the pieces of round 3 were joined, before they were scored together; `ASKING_SECOND` was final before
+ASKING_FINAL: Dict[str, List[str]] = {
+    "all": [
+        "give me a rundown of everything .", "what have we got here ?", "what does it look like where you are ?", "fill me in on everything .",
+        "tell me whatever you know about {n} .", "what is the story with {n} ?", "take a look around , what is there ?", "i am curious , tell me everything .",
+        "could you describe {n} in full ?", "what do you make of all this ?", "tell me what you know so far .", "go ahead and describe everything here .",
+    ],
+    "happened": [
+        "what has been going on ?", "did anything happen ?", "walk me through what happened .", "what became of {n} ?",
+        "what were we doing ?", "what did i just do ?", "how did {n} get this way ?", "tell me what went on .",
+    ],
+    "told": [
+        "what have you heard from me ?", "repeat everything i told you .", "what do you know from me ?", "what did i say about {n} again ?",
+        "which things did i mention ?", "what information did i give you ?", "tell me what i let you know .", "what did you learn from me ?",
     ],
 }

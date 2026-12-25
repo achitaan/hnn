@@ -10,7 +10,7 @@ from neurogenesis.family.talk import Talk, raise_speaker
 from neurogenesis.speaking.account import CONTRAST, ME, NEW_VERBS, PEOPLE, RESULT, YOU, Account, Clause, Storyteller, build_accounts, make_up_account, withheld
 from neurogenesis.speaking.account_judge import judge, read
 from neurogenesis.speaking.fuller_benchmark import link_parser
-from neurogenesis.speaking.fuller_items import ALL_VERBS, ASKING_DEV, ASKING_FINAL, NOUNS, items
+from neurogenesis.speaking.fuller_items import ALL_VERBS, ASKING_DEV, ASKING_FINAL, ASKING_SECOND, NOUNS, items
 from neurogenesis.speaking.meaning import BE, DO, GIVEN, HERE, KNOWN, NEW, Thing
 from neurogenesis.speaking.recount import ASKING, ELSE, Recounter, Request, Telling, _other_talk
 from neurogenesis.speaking.teller import Teller
@@ -81,7 +81,7 @@ def test_no_lesson_is_longer_than_three_parts_or_of_a_withheld_kind():
 
 def test_requests_for_testing_are_in_no_lesson():
     lessons = {x for ways in ASKING.values() for x in ways}
-    for wordings in (ASKING_DEV, ASKING_FINAL):
+    for wordings in (ASKING_DEV, ASKING_SECOND, ASKING_FINAL):
         assert not lessons & {x for ways in wordings.values() for x in ways}
 
 
