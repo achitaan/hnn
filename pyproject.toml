@@ -25,5 +25,5 @@ neurogenesis = "neurogenesis.cli:main"
 include = ["neurogenesis*"]
 
 [tool.setuptools.package-data]
-"neurogenesis.language" = ["words.json.gz"]
+"neurogenesis.language" = ["words.json.gz", "instructions.tsv.gz"]
 neurogenesis = ["world/data/*.npz"]
