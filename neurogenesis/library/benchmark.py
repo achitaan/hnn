@@ -212,7 +212,8 @@ def main() -> None:
     summary["never: admits"] = [float(np.mean([found[s]["never"]["admits"] for s in seeds])), 0.0]
     for what in ("quiz", "science"):
         summary[f"looked up over before, {what}"] = list(paired([found[s]["looked up"][what] for s in seeds], [found[s]["before"][what] for s in seeds]))
-        summary[f"looked up over search, {what}"] = list(paired([found[s]["looked up"][what] for s in seeds], [alone[what]] * len(seeds)))
+        same = f"{what}, more books" if f"{what}, more books" in alone else what          # search in the same books
+        summary[f"looked up over search, {what}"] = list(paired([found[s]["looked up"][what] for s in seeds], [alone[same]] * len(seeds)))
         summary[f"later over wiped, {what}"] = list(paired([found[s]["later"][what] for s in seeds], [found[s]["wiped"][what] for s in seeds]))
     for k, v in summary.items():
         print(f"{k:48s}", " ".join(f"{100 * x:6.1f}" for x in v))
