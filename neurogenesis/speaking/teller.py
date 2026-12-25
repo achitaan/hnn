@@ -199,6 +199,7 @@ class Teller:
     TOGETHER = 4              # sentences practised between changes
     UNFAMILIAR = 0.25         # how often a name is treated as one never talked about, to practise for new ones
     MAX_STEPS = 120
+    TIRED = 6.0               # evidence by which a way of saying it that was just used is held back
     STRANDS = 3               # cells for what matters most at one place, so that it can outweigh the many general cues
     ENOUGH = 60               # cells for what is a matter of a single cue
     MATTERS = ("list", "verb", "quality", "vowel", "word", "count", "did")
@@ -215,6 +216,8 @@ class Teller:
         self.rng = np.random.default_rng(seed + 15)
         self.openers: Set[str] = set()               # little words that were nearly always heard right before a name
         self._said: Dict[Tuple[str, str], str] = {}
+        self.ways: Dict[Tuple[Any, ...], FrozenSet[str]] = {}        # places where it heard now this and now that
+        self._lately: Dict[Tuple[Any, ...], Optional[str]] = {}      # what it chose last in each place
 
     def __deepcopy__(self, memo: Dict[int, Any]) -> "Teller":
         return self      # it does not change by speaking
@@ -396,6 +399,7 @@ class Teller:
         self.form = SentenceSorter(FORMS, self.seed + 16, n_cues=1024, use_cpp=self.use_cpp)
         groups = [heard[i:i + self.TOGETHER] for i in range(0, len(heard), self.TOGETHER)]
         slips = total = 0
+        said_at: Dict[Tuple[Any, ...], Counter] = {}
         for g, (group, lr) in enumerate(zip(groups, np.geomspace(*self.LR, len(groups)))):
             words, forms = ([], [], []), ([], [])
             for a, steps in group:
@@ -405,11 +409,16 @@ class Teller:
                     if step in FORMS:
                         forms[0].append(self._form_cues(s)), forms[1].append(step)
                     else:
+                        said_at.setdefault(self._place(s), Counter())[step] += 1
                         words[0].append(self._cues(s, unfamiliar)), words[1].append(step), words[2].append(self._may(s) | {step})
                     s.take(step, word)
             wrong = self.next.practise(words[0], words[1], lr, words[2]) + self.form.practise(*forms, lr)
             if g >= 0.9 * len(groups):
                 slips, total = slips + wrong, total + len(words[1]) + len(forms[1])
+        for place, c in said_at.items():
+            often = frozenset(x for x, n in c.items() if n >= 3 and n >= 0.15 * sum(c.values()))
+            if len(often) > 1:
+                self.ways[place] = often
         return 1.0 - slips / max(1, total)
 
     # -- Speaking ----------------------------------------------------------------------------------
@@ -437,7 +446,12 @@ class Teller:
             little -= {w for w in POINTING if not s.would_point(w)}
         return frozenset(little | roles) - set(last[-1:])
 
-    def say_all(self, accounts: Sequence[Account]) -> List[str]:
+    def say_all(self, accounts: Sequence[Account], tired: Optional[float] = None) -> List[str]:
+        """
+        Say each of these. A choice of words made a moment ago in the same place is held back by `tired`, so that where
+        two ways are about equally good it says it the other way next time.
+        """
+        tired = self.TIRED if tired is None else tired
         assert self.next is not None and self.form is not None, "it has not learned to tell yet"
         all_ = [_Saying(a) for a in accounts]
         open_ = list(all_)
@@ -450,7 +464,16 @@ class Teller:
                 if not group:
                     continue
                 items, allowed = [cues(s) for s in group], None if may is None else [may(s) for s in group]
-                chosen = [k for k, _ in sorter.sort(items, allowed)]
+                if sorter is self.next and tired:
+                    places = [self._place(s) for s in group]
+                    # Only where it has heard both this and that there is a choice
+                    allowed = [a & self.ways[p] or a if p in self.ways else a for p, a in zip(places, allowed)]
+                    lately = {p: self._lately.get(p) if p in self.ways else None for p in places}
+                    held = [lately[p] or next(k for k in sorter.kinds if k not in a) for p, a in zip(places, allowed)]
+                    chosen = [k for k, _ in sorter.sort(items, allowed, held, tired)]
+                    self._lately.update((p, k) for p, k in zip(places, chosen) if p in self.ways)
+                else:
+                    chosen = [k for k, _ in sorter.sort(items, allowed)]
                 stuck = [j for j, k in enumerate(chosen) if k is None]
                 if stuck:       # nothing comes to mind, so it listens to weaker evidence too
                     for j, (k, _) in zip(stuck, sorter.again([items[j] for j in stuck], [frozenset(sorter.kinds) if allowed is None else allowed[j] for j in stuck])):
@@ -465,6 +488,24 @@ class Teller:
     def say(self, a: Account) -> str:
         return self.say_all([a])[0]
 
+    @staticmethod
+    def _place(s: _Saying) -> Tuple[Any, ...]:
+        """Where it is in saying something, as far as that decides which ways there are to go on."""
+        c, b, things = s.c, s.before, s.a.things
+        if c is None or s.due is not None:
+            return ()
+
+        def named(i: Any) -> Tuple[Any, ...]:
+            if not isinstance(i, int):
+                return (i,)
+            back = points_back(things[i])
+            return (things[i].how, things[i].count, things[i].word if things[i].how == NEW else None, back, i in s.mentioned, any(j != i and points_back(things[j]) == back for j in s.mentioned))
+        nxt = s.a.clauses[s.k + 1] if s.k + 1 < len(s.a.clauses) else None
+        return (
+            tuple(s.local), s.opened, c.kind, c.no, c.before, c.told, c.does if c.kind == BE else None, c.link, s.dropped, len(c.qualities) - s.n,
+            b and (b.kind, b.link, b.told), named(c.who), named(c.what), nxt and (c.what is not None and nxt.who == c.what, early_quality(s.a.clauses, s.k)),
+        )
+
     def _in_words(self, s: _Saying) -> str:
         new = sorted({(w, f) for w, f in s.words if f != "+0"} - set(self._said))
         for (w, f), said in zip(new, self.forms.say([(w, f[1:]) for w, f in new])):
@@ -478,7 +519,7 @@ class Teller:
         np.savez_compressed(
             path, next=self.next.net.syn_weight, form=self.form.net.syn_weight, forms=self.forms.sorter.net.syn_weight,
             meta_json=json.dumps({
-                "seed": self.seed, "kinds": self.next.kinds, "word_for": self.word_for, "familiar": sorted(self.familiar), "form_of": self.form_of, "openers": sorted(self.openers), "forms": self.forms.state(),
+                "seed": self.seed, "kinds": self.next.kinds, "word_for": self.word_for, "familiar": sorted(self.familiar), "form_of": self.form_of, "openers": sorted(self.openers), "ways": [[repr(p), sorted(w)] for p, w in self.ways.items()], "forms": self.forms.state(),
                 "circuits": {name: {"growths": x.growths, "cues": [repr(c) for c in x.cues]} for name, x in (("next", self.next), ("form", self.form))},
             }))
 
@@ -488,7 +529,7 @@ class Teller:
         meta = json.loads(str(data["meta_json"]))
         out = cls(evokes, WordForms.restore(meta["forms"], data["forms"], use_cpp), meta["seed"], use_cpp)
         out.word_for, out.familiar, out.form_of = meta["word_for"], set(meta["familiar"]), meta["form_of"]
-        out.openers = set(meta["openers"])
+        out.openers, out.ways = set(meta["openers"]), {ast.literal_eval(p): frozenset(w) for p, w in meta["ways"]}
         for name, kinds, offset in (("next", meta["kinds"], 14), ("form", FORMS, 16)):
             state = meta["circuits"][name]
             sorter = SentenceSorter(kinds, out.seed + offset, n_cues=state["growths"][0], use_cpp=use_cpp)
