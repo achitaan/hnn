@@ -38,14 +38,15 @@ from scipy.sparse import csr_matrix
 
 from neurogenesis.conversation.benchmark import WORDINGS, evaluate, make_up, raised_brain
 from neurogenesis.conversation.conversation import learn_to_converse
-from neurogenesis.conversation.lessons import build_lessons
-from neurogenesis.hearing.corpus import FOLDER, NEW_WORDS, SpokenWords, vocabulary
-from neurogenesis.hearing.ear import Ear, adapt
+from neurogenesis.hearing.corpus import FOLDER, NEW_WORDS, SpokenWords, strange_words, vocabulary
+from neurogenesis.hearing.ear import STRANGE, Ear, adapt
 from neurogenesis.hearing.everyday import read_everyday, retell
+from neurogenesis.hearing.lessons import lessons_of_every_skill
 from neurogenesis.transformer.episodes import tokenize_text
 from neurogenesis.transformer.fair_benchmark import DEV_SEEDS, FINAL_SEEDS
 
 FEWEST = 12        # recordings a word needs to be learned at all
+MOST_STRANGE = 40  # recordings heard of each word that it only learns not to know
 SOONER = 20.0      # lead below which a brain asks that would rather ask too often
 EVERYDAY = (300_000, 150_000)     # everyday sentences to learn from, as they were said and retold
 
@@ -63,19 +64,20 @@ def taught_ears(speech: SpokenWords, seed: int, folder: Path, n_cells: int = 250
     if path.exists():
         return Ear.load(path), Ear.load(plain)
     path.parent.mkdir(parents=True, exist_ok=True)
-    rng, lessons = np.random.default_rng(seed), [lesson.words for lesson in build_lessons(6000, seed)]
+    rng = np.random.default_rng(seed)
+    lessons, there = zip(*lessons_of_every_skill(seed))
     if plain.exists():
         ear = Ear.load(plain)
         rows = speech.of(ear.words, "sentences", most, rng)
         evidence = ear.evidence(ear.fire(speech.loudness[rows]))
     else:
         words = [w for w in vocabulary() if ((speech.word == w) & (speech.group == "learn")).sum() >= FEWEST]
-        rows = speech.of(words, "learn", most, rng)
-        ear = Ear(words, seed, n_cells)
-        ear.learn(speech.loudness[rows], speech.word[rows])
+        ear = Ear([*words, STRANGE], seed, n_cells)
+        rows = np.sort(np.concatenate([speech.of(words, "learn", most, rng), speech.of(strange_words(), "learn", MOST_STRANGE, rng)]))
+        ear.learn(speech.loudness[rows], np.where(np.isin(speech.word[rows], words), speech.word[rows], STRANGE))
         rows = speech.of(words, "sentences", most, rng)
         evidence = ear.evidence(ear.fire(speech.loudness[rows]))
-        ear.learn_sentences(lessons, rows_of(speech, rows), evidence)
+        ear.learn_sentences(lessons, rows_of(speech, rows), evidence, there=there)
         old = speech.of(words, "sentences", 4, rng)
         ear.remember(speech.loudness[old], speech.word[old])
         ear.save(plain)
@@ -85,7 +87,7 @@ def taught_ears(speech: SpokenWords, seed: int, folder: Path, n_cells: int = 250
     gaps = [gaps[i] for i in rng.permutation(len(gaps))[:EVERYDAY[1]]]
     for sentences in (said, retell(gaps, rng)):
         ear.learn_sentences(sentences, rows_of(speech, rows), evidence, rounds=1, lr=(0.3, 0.3))
-    ear.learn_sentences(lessons, rows_of(speech, rows), evidence)
+    ear.learn_sentences(lessons, rows_of(speech, rows), evidence, there=there)
     ear.save(path)
     return ear, Ear.load(plain)
 
@@ -119,10 +121,11 @@ def hear_words(ear: Ear, speech: SpokenWords, rows: np.ndarray, rng: np.random.G
 
 def nearest_average(ear: Ear, speech: SpokenWords, learned: np.ndarray, rows: np.ndarray) -> float:
     """For comparison: the word whose average recording looks most alike."""
+    names = np.array([w for w in ear.words if w != STRANGE])
     x = adapt(speech.loudness[learned]).reshape(len(learned), -1)
-    average = np.stack([x[speech.word[learned] == w].mean(axis=0) for w in ear.words])
+    average = np.stack([x[speech.word[learned] == w].mean(axis=0) for w in names])
     average /= np.linalg.norm(average, axis=1, keepdims=True)
-    return _share(np.array(ear.words)[(adapt(speech.loudness[rows]).reshape(len(rows), -1) @ average.T).argmax(axis=1)] == speech.word[rows])
+    return _share(names[(adapt(speech.loudness[rows]).reshape(len(rows), -1) @ average.T).argmax(axis=1)] == speech.word[rows])
 
 
 class Room:

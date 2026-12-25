@@ -27,14 +27,21 @@ import threading
 import time
 from collections import Counter, deque
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from functools import lru_cache
 from pathlib import Path
-from typing import Dict, List, Sequence, Tuple
+from typing import Dict, Iterable, List, Mapping, Sequence, Set, Tuple
 
 import numpy as np
 
-from neurogenesis.conversation import held_out_wordings as held_out
+from neurogenesis.conversation import goals, held_out_goals, held_out_wordings as held_out
 from neurogenesis.conversation.lessons import build_lessons
+from neurogenesis.hearing import held_out_spoken
 from neurogenesis.hearing.cochlea import BANDS, MOMENTS, cochlea
+from neurogenesis.language.childes import heard_speech
+from neurogenesis.mind import held_out_wordings as skills_held_out, lessons as skills
+from neurogenesis.world.events import EVENTS
+from neurogenesis.world.sensory_world import ATTRIBUTE_WORDS, CORE_CONCEPTS
+from neurogenesis.world.workbench import WORDS as COMPARING
 
 SOURCE = "https://storage.googleapis.com/public-datasets-mswc"
 FOLDER = Path("/tmp/neurogenesis_speech")
@@ -46,7 +53,7 @@ NEW_WORDS: Tuple[str, ...] = (
     "basis", "boarding", "boots", "bridge", "business", "calculator", "challenges", "christian", "clumsily", "colorado",
     "consequence", "creative", "customs", "debut", "depend", "digging", "distance", "drug", "edward", "effect", "election",
     "evolution", "extinguished", "file", "finger", "flock", "focus", "folk", "free", "governor", "grace", "grave", "hatch",
-    "hill", "hungary", "hurt", "java", "knife", "lands", "lane", "latin", "loss", "medium", "metropolitan", "mouse",
+    "hill", "hungary", "java", "knife", "lands", "lane", "latin", "loss", "medium", "metropolitan", "mouse",
     "nervous", "numerous", "opening", "oregon", "pages", "pakistan", "parking", "particles", "plus", "pool", "practice",
     "president", "privately", "quick", "race", "reaction", "reception", "regular", "request", "rose", "santiago",
     "ship", "shorts", "significant", "smile", "soul", "spend", "stripes", "tales", "toilet", "transform", "transport", "tribe",
@@ -54,13 +61,46 @@ NEW_WORDS: Tuple[str, ...] = (
 )
 
 
-def vocabulary() -> List[str]:
-    """Every word of three letters or more in the conversation lessons and in the test wordings."""
-    words = {w for lesson in build_lessons(6000, 0) for w in lesson.words}
-    for group in (held_out.DEV, held_out.SECOND, held_out.FINAL, held_out.DEV_REFERENCES, held_out.SECOND_REFERENCES, held_out.FINAL_REFERENCES):
-        for wording in (w for wordings in group.values() for w in wordings):
-            words.update(re.sub(r"\{\w+\}s?", " ", wording).split())
-    return sorted(w for w in words if w.isalpha() and len(w) >= 3)
+COMMON = 300          # words that adults say to children most often, which the ear learns whether a lesson has them or not
+STRANGE = 600         # and those after them, which it only learns to take for words that it does not know
+FEW = 150             # recordings kept of words that it is not taught
+
+
+def _words(texts: Iterable[str]) -> Set[str]:
+    """Those that the corpus can have."""
+    return {w for text in texts for w in re.sub(r"\{\w+\}s?", " ", text).split() if w.isalpha() and len(w) >= 3}
+
+
+def _in(*sets: Mapping[str, Sequence[str]]) -> Set[str]:
+    return _words(wording for wordings in sets for group in wordings.values() for wording in group)
+
+
+@lru_cache(maxsize=1)
+def _often_heard() -> List[str]:
+    heard = Counter(w for words in heard_speech() for w in words)
+    return [w for w, _ in heard.most_common(4 * (COMMON + STRANGE)) if w in _words([w])]
+
+
+@lru_cache(maxsize=1)
+def vocabulary() -> Tuple[str, ...]:
+    """
+    What the ear learns: the words of three letters or more in the lessons of every skill, except about who did what to
+    whom, and the most common ones. Words that only test wordings have are not among them.
+    """
+    words = {w for seed in range(4) for lesson in build_lessons(6000, seed) for w in lesson.words}
+    lessons = _in(goals.LESSONS, goals.VERBS, skills.LESSONS) | _words([*words, *CORE_CONCEPTS, *ATTRIBUTE_WORDS, *COMPARING, *EVENTS, "bring"])
+    return tuple(sorted(lessons | {*_often_heard()[:COMMON]}))
+
+
+def strange_words() -> List[str]:
+    """Common words that it is not taught, so that it can find out how a word sounds that it does not know."""
+    known = {*vocabulary(), *NEW_WORDS}
+    return [w for w in _often_heard()[:COMMON + STRANGE] if w not in known]
+
+
+def said_in_tests() -> Set[str]:
+    sets = [v for module in (held_out, held_out_goals, skills_held_out) for k, v in vars(module).items() if k.isupper() and isinstance(v, dict)]
+    return _in(*sets, *held_out_spoken.FINAL.values())
 
 
 class SpokenWords:
@@ -131,9 +171,9 @@ def _files(tar: io.BufferedReader):
         yield head[:100].split(b"\0")[0].decode(), int(head[124:135].split(b"\0")[0] or b"0", 8)
 
 
-def _choose(words: Sequence[str]) -> List[Tuple[str, str, str, str]]:
-    """(file, word, person, voice), at most two takes of a word by the same person."""
-    rows: Dict[str, List[Tuple[str, str, str, str]]] = {w: [] for w in words}
+def _choose(most: Mapping[str, int]) -> List[Tuple[str, str, str, str]]:
+    """(file, word, person, voice), at most `most[word]` of each, and two of a word by the same person."""
+    rows: Dict[str, List[Tuple[str, str, str, str]]] = {w: [] for w in most}
     tar = _unpacked(f"{SOURCE}/splits/en.tar.gz")
     for name, size in _files(tar):
         data = tar.read((size + 511) // 512 * 512)[:size]
@@ -149,7 +189,7 @@ def _choose(words: Sequence[str]) -> List[Tuple[str, str, str, str]]:
         kept = []
         for clip in (options[i] for i in order):
             takes[clip[2]] += 1
-            if takes[clip[2]] <= 2 and len(kept) < MOST:
+            if takes[clip[2]] <= 2 and len(kept) < most[word]:
                 kept.append(clip)
         chosen += kept
     return chosen
@@ -173,7 +213,8 @@ def prepare(folder: str | Path = FOLDER) -> None:
 
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
-    chosen = {c[0]: c for c in _choose([*vocabulary(), *NEW_WORDS])}
+    most = {**dict.fromkeys([*said_in_tests(), *strange_words()], FEW), **dict.fromkeys([*vocabulary(), *NEW_WORDS], MOST)}
+    chosen = {c[0]: c for c in _choose(most)}
     print(f"{len(chosen)} recordings to fetch", flush=True)
     clips, places, end = [], [], 0
     with tempfile.NamedTemporaryFile(dir=folder) as sounds:

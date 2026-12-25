@@ -5,11 +5,15 @@ import pytest
 from scipy.io import wavfile
 
 from neurogenesis.conversation.conversation import Reply
+from neurogenesis.conversation import goals as wishes, lessons as conversation_lessons
+from neurogenesis.hearing import held_out_spoken
 from neurogenesis.hearing.cochlea import BANDS, MOMENTS, RATE, cochlea
 from neurogenesis.hearing.corpus import NEW_WORDS, SpokenWords, vocabulary
-from neurogenesis.hearing.ear import Ear
+from neurogenesis.hearing.ear import STRANGE, UNHEARD, Ear
 from neurogenesis.hearing.everyday import read_everyday, retell
+from neurogenesis.hearing.lessons import lessons_of_every_skill
 from neurogenesis.hearing.talk import Mouth, SpokenTalk, middle, question
+from neurogenesis.mind import lessons as skill_lessons
 from neurogenesis.world.sensory_world import ATTRIBUTE_WORDS, CORE_CONCEPTS
 
 WORDS = ("apple", "bell", "coin", "hot", "cold", "bite", "ring")
@@ -127,6 +131,12 @@ def test_asks_again_for_the_words_it_is_unsure_of(ear):
 
 
 class Parrot:
+    scene, last = ["bell"], None
+
+    @staticmethod
+    def name(thing):
+        return thing
+
     """Stands in for a conversation: says what it heard, and only things matter to it."""
 
     def gist(self, words):
@@ -200,3 +210,39 @@ def test_words_and_people_are_kept_apart(tmp_path):
     groups = {g: set(speech.person[speech.of(["apple"], g, 1000, rng)]) for g, _ in SpokenWords.GROUPS}
     assert sum(map(len, groups.values())) == 400 and len(set.union(*groups.values())) == 400
     assert all(groups.values())
+
+
+def test_things_in_view_are_easier_to_hear(ear):
+    sounds, said = recordings(WORDS, 6, 7)
+    learner = Ear.__new__(Ear)
+    learner.__dict__.update(ear.__dict__, contexts={}, expect=np.zeros((0, len(WORDS)), np.float32), rng=np.random.default_rng(0))
+    sentences = [["see", "the", w, "."] for w in ("apple", "bell")] * 60
+    learner.learn_sentences(sentences, {w: np.flatnonzero(said == w) for w in ("apple", "bell")}, np.zeros((len(said), len(WORDS)), np.float32),
+                            there=[[w] for _, _, w, _ in sentences])
+    silence = learner.fire(np.zeros((1, MOMENTS, BANDS), np.float32))[0]
+    for thing in ("apple", "bell"):
+        for spiking in (True, False):
+            assert learner.hear_sentence(["see", "the", silence, "."], spiking=spiking, there=[thing])[2] == thing
+
+
+def test_words_it_was_never_taught_are_only_mumbling():
+    ear = Ear((*WORDS[:4], STRANGE), seed=1, n_cells=60)
+    sounds, said = recordings(WORDS, 12, 0)
+    ear.learn(sounds, [w if w in WORDS[:4] else STRANGE for w in said], rounds=3)
+    sounds, said = recordings(WORDS, 5, 98)
+    heard = ear.hear_sentence([row for row in ear.fire(sounds)], spiking=False)
+    right = [h == (w if w in WORDS[:4] else UNHEARD) for h, w in zip(heard, said)]
+    assert STRANGE not in heard and np.mean(right) > 0.7
+
+
+def test_lessons_of_every_skill_come_with_things_in_view():
+    heard = lessons_of_every_skill(1, 40)
+    assert len(heard) == 40 * 23 and all(1 <= len(there) <= 4 for _, there in heard)
+    words = {w for said, _ in heard for w in said}
+    assert {"why", "heavier", "bring", "soak", "make"} <= words
+    assert sum(w in there for said, there in heard for w in said if w in CORE_CONCEPTS) > 200
+
+
+def test_what_the_tests_say_is_in_no_lesson():
+    lessons = {" ".join(t.split()) for sets in (conversation_lessons.LESSONS, skill_lessons.LESSONS, wishes.LESSONS) for g in sets.values() for t in g}
+    assert not lessons & {t for sets in held_out_spoken.FINAL.values() for g in sets.values() for t in g}

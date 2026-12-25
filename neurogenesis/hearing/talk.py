@@ -2,11 +2,12 @@
 Talking with the brain out loud: it hears the words, asks about those it did not catch, and answers.
 
 It only asks where it matters. If the other words it may have heard would leave the sentence with
-the same gist (`Conversation.gist`), it does not bother.
+the same gist (`gist_of`), it does not bother.
 """
 
 from __future__ import annotations
 
+from functools import partial
 from pathlib import Path
 from typing import Any, Callable, List, Optional, Sequence, Tuple, Union
 
@@ -14,10 +15,13 @@ import numpy as np
 from scipy.io import wavfile
 from scipy.sparse import csr_matrix
 
-from neurogenesis.conversation.conversation import STOPS, Reply
+from neurogenesis.conversation.conversation import STOPS, Conversation, Reply
 from neurogenesis.hearing.cochlea import RATE, cochlea
 from neurogenesis.hearing.corpus import SpokenWords
 from neurogenesis.hearing.ear import Ear
+from neurogenesis.brain.tool_use import NotUnderstood
+from neurogenesis.mind.lessons import COMPARE, HAPPEN, HOW, MAKE, TALK, WHY, WISH
+from neurogenesis.mind.mind import Mind
 from neurogenesis.transformer.episodes import tokenize_text
 
 Said = Union[str, csr_matrix]     # a typed word, or what the ear's cells made of a spoken one
@@ -33,12 +37,63 @@ class SpokenTalk:
         self.ear, self.conversation = ear, conversation
         self.heard: List[str] = []      # what it made of the last sentence
 
+    @property
+    def mind(self) -> Conversation:
+        return getattr(self.conversation, "conversation", self.conversation)
+
     def say(self, said: Sequence[Said], repeat: Callable[[int, str], Optional[Said]], spiking: bool = True) -> Reply:
         """`repeat(i, question)` answers its question about word i: the word again, or None for never mind."""
         def again(i: int, words: List[str]) -> Optional[Said]:
             return repeat(i, question(words, i))
-        self.heard = self.ear.hear_sentence(said, spiking=spiking, again=again, gist=getattr(self.conversation, "conversation", self.conversation).gist)
+        self.heard = self.ear.hear_sentence(said, spiking=spiking, again=again, gist=partial(gist_of, self.mind), there=in_view(self.mind))
         return self.conversation.say(" ".join(self.heard))
+
+
+def in_view(mind: Conversation) -> List[str]:
+    """The things that somebody is likely to speak of."""
+    things = [mind.name(t) for t in mind.scene if "#" not in t or mind.name(t) in mind._nouns]
+    return things if mind.last is None or mind.name(mind.last) in things else [*things, mind.name(mind.last)]
+
+
+def gist_of(mind: Conversation, words: Sequence[str]) -> object:
+    """
+    What these words come down to for the brain as it is now: which skill they call for, and what that skill would
+    go by. Changes nothing. A brain that can only talk has `Conversation.gist`.
+    """
+    if not isinstance(mind, Mind):
+        return mind.gist(words)
+    words = [mind.listener.own_name(w) for w in words]
+    if mind.unknown and "?" not in words:
+        return [w for w in words if w not in mind.listener.little]          # it waits for a name, and what the thing is like
+    if mind.actor is not None and mind.wishes is not None and mind.puzzle is None and mind._calls_for(words, wish=True) == WISH:
+        goal = mind.wishes.understand(" ".join(words))
+        if goal is not None:
+            return WISH, goal
+    out: List[object] = []
+    for sentence in mind._sentences(words):
+        sentence = [mind._deed(w) for w in mind.listener.plain(sentence)]
+        call = mind._calls_for(sentence) if mind.puzzle is None else TALK
+        if call == HAPPEN:
+            out.append((call, mind._which(sentence), [w for w in sentence if w in mind.model.consequences.words]))
+        elif call in (HOW, WHY, MAKE):
+            out.append((call, mind._about(sentence)))
+        elif call == COMPARE:
+            out.append((call, compared(mind, sentence)))
+        else:
+            out.append((TALK, mind.gist(sentence)))
+    return out
+
+
+def errand_of(mind: Mind, words: Sequence[str]) -> object:
+    """What it would take an errand at home to be about."""
+    return mind.wishes.understand(" ".join(words)), compared(mind, words), [w for w in words if w in mind._nouns]
+
+
+def compared(mind: Mind, words: Sequence[str]) -> Optional[Tuple[int, int]]:
+    try:
+        return mind.tools.tools.understand(" ".join(words))[1:] if mind.tools is not None else None
+    except NotUnderstood:
+        return None
 
 
 def question(words: Sequence[str], i: int) -> str:

@@ -31,7 +31,7 @@ from pathlib import Path
 from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
-from scipy.sparse import csr_matrix, hstack, vstack
+from scipy.sparse import _sparsetools, csr_matrix, hstack, vstack
 
 from neurogenesis.engine.network import EventDrivenSpikingNetwork
 from neurogenesis.hearing.cochlea import BANDS, MOMENTS, cochlea
@@ -40,6 +40,8 @@ HOP = 2             # moments between two looks
 PARTS = 8           # parts of a second that word neurons tell apart
 WINNERS = 10        # sound cells that fire at each look
 START, END = "<start>", "<end>"
+STRANGE = "<strange>"      # what the ear can be taught to call words that it does not know
+UNHEARD = "mumble"         # and what it passes on for them: like the mumbling in the lessons, it means nothing
 
 
 def _change(x: np.ndarray, reach: int, axis: int) -> np.ndarray:
@@ -246,10 +248,11 @@ class Ear:
     def _practise(self, sound: np.ndarray, spikes: csr_matrix, right: np.ndarray, lr: float) -> int:
         spikes.data = (self.rng.random(spikes.nnz) >= self.LAPSES).astype(np.float32)
         spikes.eliminate_zeros()
-        used, column = np.unique(spikes.indices, return_inverse=True)
-        small = csr_matrix((spikes.data, column.astype(np.int32), spikes.indptr), shape=(len(right), len(used)))
-        change, wrong = self._change(np.asarray(small @ sound[used]), right, self.MARGIN)
-        sound[used] += np.float32(lr) * np.asarray(small.T @ change)
+        change, wrong = self._change(np.asarray(spikes @ sound), right, self.MARGIN)
+        learns = np.flatnonzero(change.any(axis=1))
+        spikes, change = spikes[learns], change[learns]
+        # sound += lr * spikes.T @ change, without a copy of `sound`, which is large
+        _sparsetools.csc_matvecs(*spikes.shape[::-1], change.shape[1], spikes.indptr, spikes.indices, spikes.data * np.float32(lr), change.ravel(), sound.ravel())
         return wrong
 
     # -- Listening ---------------------------------------------------------------
@@ -349,17 +352,23 @@ class Ear:
     @staticmethod
     def around(words: Sequence[Optional[str]], i: int) -> List[Tuple[str, ...]]:
         """What the neighbours of a word say about it."""
-        framed = [START, START, *[w or "?" for w in words], END, END]
+        framed = [START, START, *["?" if w in (None, "", STRANGE) else w for w in words], END, END]
         b2, b1, _, a1, a2 = framed[i:i + 5]
         return [("after", b1), ("before", a1), ("two after", b2), ("two before", a2)]
 
+    @staticmethod
+    def in_view(things: Sequence[str]) -> List[Tuple[str, ...]]:
+        """What can be seen while somebody speaks."""
+        return [("there", t) for t in dict.fromkeys(things)]
+
     def learn_sentences(
         self, sentences: Sequence[Sequence[Optional[str]]], recordings: Dict[str, np.ndarray], evidence: np.ndarray,
-        rounds: int = 4, lr: Tuple[float, float] = (1.0, 0.1),
+        rounds: int = 4, lr: Tuple[float, float] = (1.0, 0.1), there: Optional[Sequence[Sequence[str]]] = None,
     ) -> None:
         """
         Learn what to expect next to which words. `recordings[word]` are rows of `evidence`, by people
-        not heard in `learn`, so that hearing is as unsure as it will be with strangers.
+        not heard in `learn`, so that hearing is as unsure as it will be with strangers. `there`: the things in
+        view while each sentence was said, which it learns to expect as well.
         """
         for step in np.geomspace(*lr, rounds):
             for chunk in np.array_split(self.rng.permutation(len(sentences)), max(1, len(sentences) // 16)):
@@ -372,7 +381,7 @@ class Ear:
                     for i, row in zip(spoken, rows):
                         heard[i] = self.words[int(row.argmax())]
                     for i, row in zip(spoken, rows):
-                        cues.append([self.contexts.setdefault(c, len(self.contexts)) for c in self.around(heard, i)])
+                        cues.append([self.contexts.setdefault(c, len(self.contexts)) for c in (*self.around(heard, i), *self.in_view(there[s] if there is not None else ()))])
                         sums.append(row)
                         right.append(self.index[words[i]])
                 if not right:
@@ -392,6 +401,7 @@ class Ear:
     def hear_sentence(
         self, said: Sequence[object], passes: int = 3, spiking: bool = True,
         again: Optional[Callable[[int, List[str]], object]] = None, gist: Optional[Callable[[List[str]], object]] = None,
+        there: Sequence[str] = (),
     ) -> List[str]:
         """
         The words of a sentence, each either typed (a string) or heard (from `fire`, see `hear`). First every
@@ -400,9 +410,9 @@ class Ear:
         With `again`, it asks for words that it is unsure of, the least clear one first, and listens anew
         after each answer. `again(i, words)` gets what it made out so far and returns how word i sounded
         this time, or typed, or None for never mind. With `gist` (what a sentence comes down to) it only
-        asks if another word that it may have heard would change that.
+        asks if another word that it may have heard would change that. `there`: the things in view.
         """
-        said = list(said)
+        said, seen = list(said), self.in_view(there)
         known: Dict[Tuple[int, Tuple[Tuple[str, ...], ...]], Heard] = {}
 
         def listen(i: int, context: Sequence[Tuple[str, ...]]) -> Heard:
@@ -416,33 +426,37 @@ class Ear:
         def make_out() -> List[Optional[str]]:
             words = [w if isinstance(w, str) else listen(i, ()).word for i, w in enumerate(said)]
             for _ in range(passes - 1 if len(self.contexts) else 0):
-                better = [w if isinstance(w, str) else listen(i, self.around(words, i)).word for i, w in enumerate(said)]
+                better = [w if isinstance(w, str) else listen(i, [*self.around(words, i), *seen]).word for i, w in enumerate(said)]
                 if better == words:
                     break
                 words = better
             return words
 
+        def passed_on(words: List[str]) -> List[str]:
+            return [UNHEARD if w in ("", STRANGE) else w for w in words]
+
         def matters(i: int, words: List[str], heard: Heard) -> bool:
             if gist is None:
                 return True
             others = [w for w, behind in zip(heard.likely[1:], heard.behind[1:]) if behind < self.UNSURE]
-            return any(gist([*words[:i], w, *words[i + 1:]]) != gist(words) for w in others)
+            as_heard = gist(passed_on(words))
+            return any(gist(passed_on([*words[:i], w, *words[i + 1:]])) != as_heard for w in others)
 
         words = [w or "" for w in make_out()]
         asked = [0] * len(said)
         while again is not None:
-            heard = {i: listen(i, self.around(words, i)) for i, w in enumerate(said) if not isinstance(w, str) and asked[i] < self.PATIENCE}
+            heard = {i: listen(i, [*self.around(words, i), *seen]) for i, w in enumerate(said) if not isinstance(w, str) and asked[i] < self.PATIENCE}
             unsure = sorted((h.lead, i) for i, h in heard.items() if h.lead < self.UNSURE)
             i = next((i for _, i in unsure if matters(i, words, heard[i])), None)
             if i is None:
                 break
-            answer = again(i, list(words))
+            answer = again(i, passed_on(words))
             asked[i] = asked[i] + 1 if answer is not None else self.PATIENCE
             if answer is not None:
                 said[i] = answer if isinstance(answer, str) else vstack([said[i], answer], format="csr")
                 known = {key: h for key, h in known.items() if key[0] != i}
                 words = [w or "" for w in make_out()]
-        return words
+        return passed_on(words)
 
     def _sum(self, sound: csr_matrix, context: Sequence[Tuple[str, ...]]) -> Heard:
         """What `hear` finds out, computed directly."""
