@@ -86,11 +86,15 @@ MAX_EVENTS = 7          # told events that it keeps in mind
 
 
 def spelled_out(text: str) -> str:
-    """ "isn't it" is "is not it", "it's" is "it is"."""
+    """ "isn't it" is "is not it", "it's" is "it is", and so is "the bell's": somebody's own things are rarely talked about."""
     text = re.sub(r"\bwon't\b", "will not", text.lower().replace("\u2019", "'"))
     text = re.sub(r"\bcan't\b", "can not", text)
     text = re.sub(r"(\w)n't\b", r"\1 not", text)
-    return re.sub(r"\b(it|that|what|there|here|he|she|who|where|which)'s\b", r"\1 is", text)
+    text = re.sub(r"\blet's\b", "let us", text)
+    text = re.sub(r"\bi'm\b", "i am", text)
+    for short, long in (("re", "are"), ("ll", "will"), ("ve", "have"), ("d", "would"), ("s", "is")):
+        text = re.sub(rf"(\w)'{short}\b", rf"\1 {long}", text)
+    return text
 
 
 class Listener:
@@ -119,6 +123,7 @@ class Listener:
         self.model = model
         self.word_kinds = word_kinds
         self.literally = False      # whether to take every word as itself
+        self.wanted: Optional[str] = None      # what the sentence is already known to want, for instance from `mind.gist`
         self._stand_ins: Dict[str, str] = {}
         self.rng = np.random.default_rng(seed + 3)
         backend = model.backend == "cpp"
@@ -459,7 +464,7 @@ class Listener:
         sorts = self.sorts_of(words)
         shape = self._shape(words, sorts)
         short = self._in_short(shape, self._parts(shape, sorts, "?"))
-        kind = self.wants.sort([self._sentence_cues(shape, short)], [self._may_want(sorts, puzzled, words[-1] == "?", "it" in words, self._does(words, sorts))])[0][0] or DESCRIBE
+        kind = self.wanted or self.wants.sort([self._sentence_cues(shape, short)], [self._may_want(sorts, puzzled, words[-1] == "?", "it" in words, self._does(words, sorts))])[0][0] or DESCRIBE
         parts = [LITTLE if p == PHRASE else p for p in self._parts(shape, sorts, kind)]
 
         # Some sentences make no sense without a certain part. Where none or several were found, the

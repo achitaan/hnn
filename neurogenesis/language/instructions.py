@@ -13,10 +13,13 @@ from pathlib import Path
 from typing import List, Tuple
 
 FILE = Path(__file__).with_name("instructions.tsv.gz")
-NOTHING = "nothing"
+NOTHING, TAKE = "nothing", "take"
 
 
 def heard(split: str) -> List[Tuple[str, str]]:
-    """(what became of the thing, the sentence with the thing as {a})"""
+    """
+    (what became of the thing, the sentence with the thing as {a}). `TAKE`, somebody only took it in their hand, is
+    told apart in "train" alone.
+    """
     rows = (line.split("\t") for line in gzip.decompress(FILE.read_bytes()).decode().splitlines())
     return [(what, text) for part, what, text in rows if part == split]

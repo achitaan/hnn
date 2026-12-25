@@ -2,8 +2,8 @@
 Makes `instructions.tsv.gz` from ALFRED (Shridhar et al. 2020, MIT licence): what people wrote who watched a
 film of somebody doing a household task and were asked to tell somebody else what to do, step by step.
 
-Each line is the split, what became of the thing in that step (heat, cool, soak or nothing), and the
-sentence with the thing as {a}. That is all the brain gets to know: the words, which thing was handled, and what happened to
+Each line is the split, what became of the thing in that step (heat, cool, soak, take, if somebody only took it in their
+hand, or nothing; for testing, taking it is nothing too), and the sentence with the thing as {a}. That is all the brain gets to know: the words, which thing was handled, and what happened to
 it. Left out are steps in which the thing is put into a fridge, microwave, sink or the like and left there (the film does
 not show what became of it), and steps whose sentence does not call the thing by a usual name.
 
@@ -24,7 +24,7 @@ import sys
 from pathlib import Path
 from typing import Dict, List, Tuple
 
-from neurogenesis.language.instructions import FILE
+from neurogenesis.language.instructions import FILE, NOTHING, TAKE
 
 NAMES: Dict[str, str] = {
     "mug": "mug|cup", "cup": "cup|glass", "potato": "potato", "apple": "apple", "bread": "bread|loaf", "tomato": "tomato",
@@ -41,7 +41,7 @@ WHAT = {"HeatObject": "heat", "CoolObject": "cool", "CleanObject": "soak"}
 UNNAMED = ("GotoLocation", "ToggleObject")
 OTHERS = ("PickupObject", "PutObject", "SliceObject", *UNNAMED)
 CHANGING_PLACES = re.compile("microwave|fridge|sink|stove|bath|toaster|coffeemachine")
-KEEP = {"train": 9000}         # so many steps in which nothing changes; 400 of the others
+KEEP = {"train": 6000, "valid_seen": 400, "valid_unseen": 400}         # so many of the steps in which nothing changes
 
 
 def steps(folder: Path) -> Dict[Tuple[str, str], List[str]]:
@@ -62,19 +62,26 @@ def steps(folder: Path) -> Dict[Tuple[str, str], List[str]]:
                             continue
                         text = re.sub(rf"\b{re.escape(named[0])}\b", "{a}", text)
                     if len(text) > 5:
-                        out[split, WHAT.get(act, "nothing")].append(text)
+                        out[split, WHAT.get(act, NOTHING)].append(text)
+                        if act == "PickupObject" and split == "train":
+                            out[split, TAKE].append(text)
     return out
 
 
 def main() -> None:
     random.seed(5)
+    told = {key: list(dict.fromkeys(texts)) for key, texts in sorted(steps(Path(sys.argv[1])).items())}
+    taken = told.pop(("train", TAKE))
+    for (split, what), texts in told.items():
+        if what == NOTHING:
+            random.shuffle(texts)
+    random.shuffle(taken)
+    known = {*taken}
+    told["train", NOTHING] = [t for t in told["train", NOTHING] if t not in known]
+    told["train", TAKE] = taken
     with gzip.GzipFile(FILE, "wb", mtime=0) as file:
-        for (split, what), told in sorted(steps(Path(sys.argv[1])).items()):
-            told = list(dict.fromkeys(told))
-            if what == "nothing":
-                random.shuffle(told)
-                told = told[:KEEP.get(split, 400)]
-            for text in told:
+        for (split, what), texts in sorted(told.items()):
+            for text in texts[:KEEP[split]] if what in (TAKE, NOTHING) else texts:
                 file.write(f"{split}\t{what}\t{text}\n".encode())
 
 
