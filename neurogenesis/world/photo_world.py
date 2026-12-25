@@ -56,7 +56,8 @@ class Photos:
 def load(split: str, home: Path = HOME) -> Photos:
     """
     `lessons`, `talk` and `more` (all from COCO's training photos, `talk` for learning to speak about photos
-    whose words were not learned from them, `more` for further lessons), `dev` or `final` (two halves of its validation photos).
+    whose words were not learned from them, `more` for further lessons, `fresh` for the final test of talking about photos and for nothing else),
+    `dev` or `final` (two halves of its validation photos; `final` has been used for five rounds of scoring).
     """
     file = home / f"{split}.npz"
     if not file.exists():
@@ -106,7 +107,7 @@ def _fetch(url: str) -> Optional[np.ndarray]:
     return shrink(raw)
 
 
-def prepare(n_lessons: int, n_talk: int, n_more: int = 0, home: Path = HOME, seed: int = 0, workers: int = 32) -> None:
+def prepare(n_lessons: int, n_talk: int, n_more: int = 0, n_fresh: int = 0, home: Path = HOME, seed: int = 0, workers: int = 32) -> None:
     home.mkdir(parents=True, exist_ok=True)
     if not (home / CAPTIONS).exists():
         partial = home / (CAPTIONS + ".part")
@@ -124,7 +125,7 @@ def prepare(n_lessons: int, n_talk: int, n_more: int = 0, home: Path = HOME, see
             order = [int(i) for i in rng.permutation(sorted(said))]
             if part == "train2017":
                 talk, more = n_lessons + n_talk, n_lessons + n_talk + n_more
-                splits = {"lessons": order[:n_lessons], "talk": order[n_lessons:talk], "more": order[talk:more]}
+                splits = {"lessons": order[:n_lessons], "talk": order[n_lessons:talk], "more": order[talk:more], "fresh": order[more:more + n_fresh]}
             else:
                 splits = {"dev": order[:2500], "final": order[2500:]}
             for split, ids in splits.items():
@@ -147,6 +148,7 @@ if __name__ == "__main__":
     parser.add_argument("--photos", type=int, default=20000, help="photos for lessons")
     parser.add_argument("--talk", type=int, default=20000, help="more photos, for learning to speak about them")
     parser.add_argument("--more", type=int, default=40000, help="and more photos for lessons")
+    parser.add_argument("--fresh", type=int, default=5000, help="and photos for the final test of talking about photos")
     parser.add_argument("--home", type=Path, default=HOME)
     args = parser.parse_args()
-    prepare(args.photos, args.talk, args.more, args.home)
+    prepare(args.photos, args.talk, args.more, args.fresh, args.home)
