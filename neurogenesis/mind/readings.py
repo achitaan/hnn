@@ -188,6 +188,8 @@ class Readings:
                 reply, wants = Conversation._respond(self, one)
             finally:
                 self.listener.wanted = None
+            if reply == LOST:
+                return None
             return Reply(reply, wants, self.last, self._ties)
         if reply is None:
             return None
