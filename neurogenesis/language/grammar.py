@@ -36,17 +36,25 @@ class SentenceCircuit:
     USE = ("W1", "K1", "K2", "K3", "K21", "K321", "X2", "X3", "X21", "X321", "M", "MX")
 
     def __init__(self, kind_of: Dict[str, int], common: Sequence[str], seed: int, use: Optional[Sequence[str]] = None,
-                 guess: Optional[Callable[[Sequence[str]], Dict[str, int]]] = None):
+                 guess: Optional[Callable[[Sequence[str]], Dict[str, int]]] = None, size: float = 1.0):
         """
         `kind_of`: the kind of each known word. `common`: words from the most to the least often heard.
         `guess`: what kind words never heard before seem to be; without it they are passed over.
+        `size`: how many times today's synapses it may have. Cue neurons and things expected (and the words
+        familiar as cues) each grow by its square root, so that their synapses grow by `size`.
         """
+        grow = float(size) ** 0.5
         self.kind_of = dict(kind_of)
         self.guess = guess
-        self.familiar = frozenset(common[: self.FAMILIAR])
-        self.own = frozenset(common[: self.OWN])
+        self.familiar = frozenset(common[: int(round(self.FAMILIAR * grow))])
+        self.own = frozenset(common[: int(round(self.OWN * grow))])
         self.use = tuple(use if use is not None else self.USE)
-        self.expecting = Expecting(seed=seed)
+        room = int(round(Expecting.ROOM * grow))
+        if size == 1.0:
+            self.expecting = Expecting(seed=seed)
+        else:   # made as large as it will need at once: growing by doubling leaves synapses unused, which still cost time
+            n_kinds = len(set(self.kind_of.values()))
+            self.expecting = Expecting(seed=seed, n_cues=room, n_next=len(self.own) + n_kinds + 16, room=room)
 
     # -- What has been said so far, and what may come ------------------------------
     def cues(self, sentence: Sentence, i: int) -> List[Hashable]:
