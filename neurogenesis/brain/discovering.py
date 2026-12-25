@@ -35,7 +35,7 @@ import numpy as np
 
 from neurogenesis.brain.choosing import Decision, Option, same_twice
 from neurogenesis.brain.consequences import Consequences
-from neurogenesis.brain.living import Aim, Resident
+from neurogenesis.brain.living import NAME, Aim, Resident
 from neurogenesis.shared.experience import Episode, Fact, Moment, join, split
 from neurogenesis.shared.interfaces import Act, Sensed
 from neurogenesis.world.home_world import Goal
@@ -65,6 +65,7 @@ class Discoverer(Resident):
     OFF = 0.15                # a dial that misleads by more than this is still a riddle
     KNOWS_DIAL = 8            # readings before it goes by a dial that it found out about by itself; until then each is news
     WHIM = 0.1                # how often it plays with just anything, so that it does not give up on a tool after one dull try
+    ASKS = 0.15               # how often it would rather hear a name than play
     ENOUGH = 2                # times that it tries the same on locks
     TRUSTED = 0.45            # a tool that let it down more often is left alone
     ANY_WORTH = 0.4           # for comparison: how much it hopes for when it plays at random
@@ -195,7 +196,13 @@ class Discoverer(Resident):
         return here
 
     def any_of_a_sort(self, aims: List[Aim]) -> Aim:
-        """As before, but it plays more as long as it hopes that something will come of it."""
+        """
+        As before, but it plays more as long as it hopes that something will come of it, and now and then it first
+        asks what something is called that keeps turning up. Without that, playing leaves it no time to learn what a notebook is.
+        """
+        names = [a for a in aims if a.sort == NAME and len(self.met_on.get(self.kinds.get(a.thing, ""), ())) > 1]
+        if names and self.rng.random() < self.ASKS:
+            return names[int(self.rng.integers(len(names)))]
         play = [a for a in aims if a.sort == PLAY]
         return play[0] if play and self.rng.random() < play[0].worth else super().any_of_a_sort(aims)
 
