@@ -1,0 +1,100 @@
+"""Understanding what people say in their own words: a second, looser way to listen, and asking when unsure."""
+
+import numpy as np
+import pytest
+
+from neurogenesis.language.instructions import NOTHING, heard
+from neurogenesis.mind import free_talk
+from neurogenesis.mind.benchmark import workshop
+from neurogenesis.mind.gist import UNHEARD, Trust, words_of
+from neurogenesis.mind.lessons import HAPPEN, LESSONS, TALK
+from neurogenesis.mind.mind import Mind, learn_everything
+from neurogenesis.mind.readings import Guess
+from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
+
+SEED = 3
+
+
+@pytest.fixture(scope="module")
+def raised():
+    model = SpikingCorticalTransformer.load_checkpoint("checkpoints/gpt_latest.npz")
+    return learn_everything(model, SEED, workshop=workshop(SEED), play=1500, talks=60, listening=250)
+
+
+@pytest.fixture
+def mind(raised):
+    raised.start_over()
+    raised.say("i see a bell and a pillow .")
+    return raised
+
+
+def forms(wordings):
+    return {w.partition("=")[0].strip(" .?!").lower() for group in wordings.values() for w in group}
+
+
+def test_no_test_wording_is_a_lesson_or_used_twice():
+    taught = {t.format(r="the {a}", q="{q}", e="{e}", c="{c}", n="{n}").strip(" .?!") for ways in LESSONS.values() for t in ways}
+    dev, final = forms(free_talk.DEV), forms(free_talk.FINAL)
+    assert not dev & final and not (dev | final) & taught
+
+
+def test_instructions_for_the_test_are_not_among_those_it_learns_from():
+    train = {text for _, text in heard("train")}
+    assert len(train) > 10_000 and {what for what, _ in heard("valid_unseen")} >= {"heat", "cool", "soak", NOTHING}
+
+
+def test_words_come_out_as_the_lessons_have_them():
+    assert words_of("Let's get that pillow nice and warm!") == ["let", "us", "get", "that", "pillow", "nice", "and", "warm", "."]
+
+
+def test_trust_goes_by_like_cases_and_then_by_this_very_one():
+    trust = Trust()
+    assert trust.of(("a", "x")) == (0.5, 0.5)
+    for _ in range(20):
+        trust.note(("a", "x"), False, True)
+        trust.note(("b", "x"), True, False)
+    assert trust.of(("a", "x"))[1] > 0.9 > trust.of(("a", "never met"))[1] > 0.5 > trust.of(("b", "x"))[1]
+
+
+def test_real_instructions_are_carried_out(mind):
+    said = mind.say("Put the pillow under the faucet and turn the water on.")
+    assert mind.calls == [HAPPEN] and mind.story == {"pillow": ["soak"]} and said.simultaneous_count == 0
+
+
+def test_small_talk_goes_on_as_before(mind):
+    assert mind.say("is the bell loud ?").text.startswith("yes") and mind.calls == [TALK]
+    assert "pillow" in mind.say("which one is soft ?").text
+
+
+def test_yes_settles_what_it_asked_and_teaches_it(mind):
+    words = words_of("Give the pillow the old deep freeze treatment.")
+    mind.guess, before = Guess(words, ["cool"]), mind.gist.hunch(words, frozenset({"cool", NOTHING}))
+    mind.say("yes .")
+    assert mind.story == {"pillow": ["cool"]} and mind.guess is None
+    after = mind.gist.hunch(words, frozenset({"cool", NOTHING}))
+    assert after.wants == "cool" and (before.wants != "cool" or after.lead > before.lead)
+
+
+def test_no_leads_to_the_next_guess_and_then_it_gives_up(mind):
+    mind.guess = Guess(words_of("Do that thing with the pillow."), ["cool", "heat"])
+    assert mind.say("no .").text == "do you want me to heat the pillow ?"
+    assert mind.say("no .").text == "i do not understand ." and mind.guess is None and not mind.story
+
+
+def test_saying_something_else_drops_the_question(mind):
+    mind.guess = Guess(words_of("Do that thing with the pillow."), ["cool"])
+    assert mind.say("is the bell loud ?").text.startswith("yes") and mind.guess is None and not mind.story
+
+
+def test_unheard_words_are_known_for_what_they_are(mind):
+    assert UNHEARD in mind.gist.shape(["zorbify", "the", "pillow"])
+
+
+def test_it_is_kept_when_saved(mind, tmp_path):
+    mind.save(tmp_path / "mind.npz")
+    again = Mind.load(tmp_path / "mind.npz")
+    words = words_of("Let the pillow sit in the fridge for a while.")
+    possible = frozenset({"cool", "heat", NOTHING})
+    assert again.gist.hunch(words, possible) == mind.gist.hunch(words, possible)
+    assert again.gist.trust.tally == mind.gist.trust.tally and again.gist.heard == mind.gist.heard
+    assert np.array_equal(again.gist.wants.state()["cues"], mind.gist.wants.state()["cues"]) if "cues" in mind.gist.wants.state() else True

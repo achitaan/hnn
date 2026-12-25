@@ -39,7 +39,7 @@ from neurogenesis.conversation.lessons import ADD, DEFINE, DEFINED, LITTLE, TELL
 from neurogenesis.conversation.sorting import Sorter
 from neurogenesis.mind.gist import Gist
 from neurogenesis.mind.lessons import CALLS, COMPARE, HAPPEN, HOW, MAKE, TALK, WHY, WISH, build
-from neurogenesis.mind.readings import Readings, learn_gist
+from neurogenesis.mind.readings import LISTENING, Readings, learn_gist
 from neurogenesis.shared.experience import N_FELT, Diary, Episode, Moment, join
 from neurogenesis.shared.words import Meanings
 from neurogenesis.transformer.episodes import ParsedPrompt, tokenize_text
@@ -943,22 +943,26 @@ def learn_what_is_called_for(mind: Mind, seed: int, knows_ways: Optional[bool] =
 
 def learn_everything(
     model: SpikingCorticalTransformer, seed: int = 0, home: Optional[HomeWorld] = None,
-    workshop: Optional[Callable[[str], Optional[Thing]]] = None, play: int = 3000, talks: int = 800, **language: Any,
+    workshop: Optional[Callable[[str], Optional[Thing]]] = None, play: int = 3000, talks: int = 800, listening: int = LISTENING, **language: Any,
 ) -> Mind:
     """Teach one brain that knows words and objects to converse, and then every other skill, one after
     another. `language`: what else to give `learn_to_converse`."""
     mind = Mind.of(learn_to_converse(model, seed, **language), workshop=workshop)
-    learn_skills(mind, seed, SKILLS, home, play, talks)
+    learn_skills(mind, seed, SKILLS, home, play, talks, listening)
     return mind
 
 
 def learn_skills(mind: Mind, seed: int, skills: Sequence[str] = SKILLS, home: Optional[HomeWorld] = None,
-                 play: int = 3000, talks: int = 800) -> None:
-    """Teach a brain that can converse these skills, and then what they have in common. It goes on learning at home."""
+                 play: int = 3000, talks: int = 800, listening: int = LISTENING) -> None:
+    """
+    Teach a brain that can converse these skills, and then what they have in common. It goes on learning at home.
+    `listening`: lessons per kind of sentence in listening loosely (see `gist`), 0 for none.
+    """
     for skill in skills:
         learn_skill(mind, skill, seed, home, play, talks, go_on=True)
     if "acting" in skills:
         mind.learn_from_diary()
     learn_shared_meanings(mind, seed)
     learn_what_is_called_for(mind, seed)
-    learn_gist(mind, seed)
+    if listening:
+        learn_gist(mind, seed, listening)

@@ -27,7 +27,7 @@ import numpy as np
 
 from neurogenesis.conversation.conversation import Listener, spelled_out
 from neurogenesis.conversation.goals import LESSONS as WISH_LESSONS, say as say_wish, ways_to_say
-from neurogenesis.conversation.lessons import DESCRIBE, build_lessons
+from neurogenesis.conversation.lessons import DESCRIBE, KINDS as LESSON_KINDS, build_lessons
 from neurogenesis.conversation.sorting import Sorter
 from neurogenesis.language.instructions import NOTHING, heard
 from neurogenesis.language.word_store import WordStore
@@ -91,26 +91,25 @@ def by_the_order_of_words(ear: Listener, words: Sequence[str]) -> Tuple[Hunch, f
 
 class Trust:
     """
-    A tally of how often each of the two ways to listen was right, by what it said and how sure and familiar
-    it was. Counted, not spiking. With few cases of just this sort, it goes by all alike ones.
+    A tally of how often each of the two ways to listen was right where they disagreed, by how sure each was. Counted,
+    not spiking. With few cases just like this one, it goes by all that are like it in the first respects.
     """
     WEIGHT = 4.0         # cases that the more general tally counts for
 
     def __init__(self) -> None:
-        self.tally: Dict[Tuple[str, ...], List[int]] = {}
+        self.tally: Dict[Tuple[str, ...], List[int]] = {}      # how often the first way was right, the second, and of how many
 
-    def note(self, case: Tuple[str, ...], right: bool) -> None:
-        for n in range(1, len(case) + 1):
-            kept = self.tally.setdefault(case[:n], [0, 0])
-            kept[0] += right
-            kept[1] += 1
+    def note(self, case: Tuple[str, ...], first: bool, second: bool) -> None:
+        for n in range(len(case) + 1):
+            kept = self.tally.setdefault(case[:n], [0, 0, 0])
+            kept[:] = [kept[0] + first, kept[1] + second, kept[2] + 1]
 
-    def of(self, case: Tuple[str, ...]) -> float:
-        trust = 0.5
-        for key in (case[:n] for n in range(1, len(case) + 1)):
-            right, all_ = self.tally.get(key, (0, 0))
-            trust = (right + self.WEIGHT * trust) / (all_ + self.WEIGHT)
-        return trust
+    def of(self, case: Tuple[str, ...]) -> Tuple[float, float]:
+        first = second = 0.5
+        for n in range(len(case) + 1):
+            one, other, all_ = self.tally.get(case[:n], (0, 0, 0))
+            first, second = (one + self.WEIGHT * first) / (all_ + self.WEIGHT), (other + self.WEIGHT * second) / (all_ + self.WEIGHT)
+        return first, second
 
 
 def level(value: float, steps: Sequence[float]) -> str:
@@ -139,7 +138,6 @@ class Gist:
         self.talk: List[List[str]] = []     # short things that people say around what they want
         self.heard: Set[str] = set()        # words that some lessons had, so that it can go by the word itself
         self.trust = Trust()
-        self.tried = []
 
     # -- What there is to go by ------------------------------------------------------
     def _look_up(self, words: Sequence[str]) -> None:
@@ -181,7 +179,7 @@ class Gist:
     def lessons(self, goals: Sequence[Goal], n: int, events: Sequence[str], talk: Sequence[List[str]] = ()) -> List[Heard]:
         """About `n` for each of its kinds. `talk`: things people say that ask nothing."""
         rng = self.rng
-        out = [(lesson.kind, list(lesson.words)) for lesson in build_lessons(6 * n, self.seed + 5)]
+        out = [(lesson.kind, list(lesson.words)) for lesson in build_lessons(len(LESSON_KINDS) * n, self.seed + 5)]
         slots = {"n": CORE_CONCEPTS, "q": ATTRIBUTE_WORDS, "e": sorted(events)}
         if events:
             for call in (HOW, WHY, MAKE):
@@ -268,5 +266,5 @@ class Gist:
         gist = cls(ear, words, state["kinds"], state["seed"])
         gist.wants.restore(state["wants"], weights)
         gist.common, gist.heard, gist.memories = {*state["common"]}, {*state["heard"]}, [(k, list(w)) for k, w in state["memories"]]
-        gist.trust.tally = {tuple(k): v for *k, right, all_ in state["trust"] for v in [[right, all_]]}
+        gist.trust.tally = {tuple(k): v for *k, first, second, all_ in state["trust"] for v in [[first, second, all_]]}
         return gist
