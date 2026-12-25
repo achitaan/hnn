@@ -27,9 +27,9 @@ import numpy as np
 
 from neurogenesis.conversation.conversation import Listener, spelled_out
 from neurogenesis.conversation.goals import LESSONS as WISH_LESSONS, say as say_wish, ways_to_say
-from neurogenesis.conversation.lessons import DESCRIBE, KINDS as LESSON_KINDS, build_lessons
+from neurogenesis.conversation.lessons import ADD, DESCRIBE, IDENTIFY, SAME, KINDS as LESSON_KINDS, build_lessons
 from neurogenesis.conversation.sorting import Sorter
-from neurogenesis.language.instructions import NOTHING, heard
+from neurogenesis.language.instructions import NOTHING, TAKE, heard
 from neurogenesis.language.word_store import WordStore
 from neurogenesis.mind.lessons import HAPPEN, HOW, MAKE, WHY, WISH, build
 from neurogenesis.transformer.episodes import tokenize_text
@@ -126,6 +126,7 @@ class Gist:
     REHEARSED = 3           # ... so many of its old lessons
     HEARD = 3               # in so many lessons a word must have been to be known by itself
     NEW_WORD = 0.15         # how often a quality in a lesson is taken for a word it never heard
+    ODD = 0.1               # how often a lesson is imagined in a situation that it does not suit
     ROOM = 1000             # lessons it can keep in mind for that
 
     def __init__(self, ear: Listener, words: Optional[WordStore], kinds: Sequence[str], seed: int = 0):
@@ -151,7 +152,9 @@ class Gist:
         said = [_SAID.get(self.ear.sort_of(w) or "", self.ear.heard_as(w)) for w in words]
         return [UNHEARD if self.heard and w.isalnum() and w not in self.heard else w for w in said]
 
-    def cues(self, words: Sequence[str], shape: Optional[Sequence[str]] = None, lost: FrozenSet[int] = frozenset()) -> List[Tuple[str, ...]]:
+    def cues(self, words: Sequence[str], shape: Optional[Sequence[str]] = None, lost: FrozenSet[int] = frozenset(),
+             around: Optional[bool] = None) -> List[Tuple[str, ...]]:
+        """`around`: whether the thing in the sentence, or something as it says, is there; None if it speaks of nothing like that."""
         shape = self.shape(words) if shape is None else shape
         named = [w if s == UNHEARD else s for w, s in zip(words, shape)]
         self._look_up([s for s in named if s not in self.common])
@@ -164,6 +167,9 @@ class Gist:
         cues += [("does", "touch, taste, look or listen") for i, w in enumerate(words) if i not in lost and self.ear.sort_of(w) == "act"]
         cues += [("near", a, b) for i, a in enumerate(plain) for b in plain[i + 2:i + 4]]
         cues += [("first", *plain[:1]), ("ends", *shape[-1:]), ("holds", *(str(x in plain) for x in ("<thing>", "it", "<quality>", UNHEARD)), *shape[-1:])]
+        if around is not None:
+            what = "the thing is" if "<thing>" in shape else "something like that is"
+            cues += [("around", what, str(around)), *(("around", str(around), w) for w in plain)]
         return list(dict.fromkeys(cues))
 
     # -- Learning ----------------------------------------------------------------------
@@ -221,6 +227,24 @@ class Gist:
                     out.append((hunch.wants, words))
         return out
 
+    def imagined(self, wants: str, words: Sequence[str]) -> Tuple[str, Optional[bool]]:
+        """
+        In what situation somebody may have said this: whether what they speak of is there. People mostly tell of a new
+        thing, or want one, when it is not there yet, ask which one is red when something is, and speak of things that are
+        there otherwise. Told to take a thing that is not there, one has to get it first.
+        """
+        sorts = {self.ear.sort_of(w) for w in words}
+        odd = self.rng.random() < self.ODD
+        if "thing" in sorts:
+            around = self.rng.random() < 0.5 if wants == TAKE else (wants not in (ADD, WISH)) != odd
+        elif "quality" in sorts and wants in (WISH, IDENTIFY, SAME):
+            around = (wants != WISH) != odd
+        elif "quality" in sorts:
+            around = self.rng.random() < 0.5
+        else:
+            return wants, None
+        return WISH if wants == TAKE and "thing" in sorts and not around else wants, bool(around)
+
     def wording(self, words: Sequence[str], events: Sequence[str] = ()) -> str:
         """What two lessons share that differ only in what they are about."""
         return " ".join("<event>" if w in events else w for w in self.shape(words))
@@ -240,22 +264,25 @@ class Gist:
         self.memories = [*self.memories, *(lessons[int(i)] for i in order)]
         self.memories = [self.memories[int(i)] for i in self.rng.permutation(len(self.memories))[:self.ROOM]]
 
-    def _practise(self, wants: str, words: Sequence[str], lr: float) -> None:
+    def _practise(self, wants: str, words: Sequence[str], lr: float, around: Optional[bool] = None) -> None:
+        """`around` is made up if it is not given."""
+        if around is None:
+            wants, around = self.imagined(wants, words)
         lost = frozenset(int(j) for j in np.flatnonzero(self.rng.random(len(words)) < self.UNKNOWN))
         shape = [UNHEARD if w == "<quality>" and self.rng.random() < self.NEW_WORD else w for w in self.shape(words)]
-        self.wants.practise([self.cues(words, shape, lost)], [wants], lr)
+        self.wants.practise([self.cues(words, shape, lost, around)], [wants], lr)
 
-    def be_told(self, wants: str, words: Sequence[str]) -> None:
+    def be_told(self, wants: str, words: Sequence[str], around: Optional[bool] = None) -> None:
         """Somebody made clear what they wanted with these words."""
         for _ in range(self.LIVED_TIMES):
-            self._practise(wants, words, self.LIVED_LR)
+            self._practise(wants, words, self.LIVED_LR, around)
             for i in self.rng.integers(len(self.memories), size=self.REHEARSED if self.memories else 0):
                 self._practise(*self.memories[int(i)], self.LIVED_LR)
         self.memories = [*self.memories, (wants, list(words))][-self.ROOM:]
 
     # -- Understanding -------------------------------------------------------------------
-    def hunch(self, words: Sequence[str], possible: Optional[FrozenSet[str]] = None) -> Hunch:
-        return weigh(self.wants, self.cues(words), frozenset(self.kinds if possible is None else possible & {*self.kinds}), NOTHING)
+    def hunch(self, words: Sequence[str], possible: Optional[FrozenSet[str]] = None, around: Optional[bool] = None) -> Hunch:
+        return weigh(self.wants, self.cues(words, around=around), frozenset(self.kinds if possible is None else possible & {*self.kinds}), NOTHING)
 
     # -- Saving ---------------------------------------------------------------------------
     def state(self) -> Dict[str, object]:
