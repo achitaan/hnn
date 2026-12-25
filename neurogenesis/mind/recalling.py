@@ -72,38 +72,52 @@ def _each(starts: Sequence[str], ends: Sequence[str]) -> Tuple[str, ...]:
     return tuple(f"{a} {b}" for a in starts for b in ends)
 
 
+# How somebody speaks of having said something. Asked for in many ways, so most lessons are put together from parts
+_SAID = ("i told you", "i said", "you heard", "i mentioned", "i let you know", "you were told", "you learned", "somebody told you", "i have told you", "i have said", "you have heard", "we talked about it")
+_DID_SAY = ("did i tell you", "did i say", "did you hear", "did you learn", "did i let you know", "have i told you", "have i said", "have you heard", "did somebody tell you", "were you told", "did we say", "did i ever tell you", "did i ever mention", "have i ever said", "did you ever hear")
+_SAYING = ("me telling you", "me mention", "that you heard me say", "me tell you", "my saying", "hearing", "hearing from me", "being told", "learning", "my telling you", "having heard", "hearing me say")
+_THAT = ("that {s}", "{s}", "that {s}")
+
 # {s} is something that may have been said: "the pillow is wet", "the bell kicked the pillow"
 LESSONS: Dict[str, Tuple[str, ...]] = {
     ABOUT: (
         *_each(("what did i tell you about", "what did i say about", "what do you remember about", "what do you know about", "what have you heard about",
-                "what was i saying about", "what did you learn about", "do you remember anything about", "did i tell you anything about",
-                "which things did i tell you about", "what else did i say about", "what did you hear about", "what is it that you know about"), ("{r} ?",)),
-        *_each(("tell me what i said about", "tell me what you know about", "tell me what you remember about", "say again what i told you about",
-                "tell me everything about", "repeat what i said about", "please say what you heard about", "i forgot what i said about"), ("{r} .",)),
-        "{r} , what did i say about it ?", "{r} , do you remember what i told you ?", "what about {r} , what did i tell you ?",
-        "everything i said about {r} , what is it ?", "what was it you heard about {r} ?", "has anybody told you about {r} ?",
+                "what was i saying about", "what did you learn about", "do you remember anything about", "did i tell you anything about", "what have we said about",
+                "which things did i tell you about", "what else did i say about", "what did you hear about", "what is it that you know about", "what came up about",
+                "how much do you know about", "do you still know something about", "what was said about", "what were you told about", "do you know anything about"), ("{r} ?",)),
+        *_each(("tell me", "say", "tell me again", "repeat", "please say again", "i want to hear", "i would like to know", "let me hear", "list", "go over", "i forgot", "help me remember"),
+               _each(("what i said about", "what you know about", "what you remember about", "what i told you about", "everything about", "all i said about", "what you learned about",
+                      "all you know about", "what was said about", "all that you heard about"), ("{r} .",))),
+        "{r} , what did i say about it ?", "{r} , do you remember what i told you ?", "what about {r} , what did i tell you ?", "all i said about {r} , what is it ?",
+        "everything i said about {r} , what is it ?", "what was it you heard about {r} ?", "has anybody told you about {r} ?", "about {r} , what do you know ?", "about {r} , what did i say ?",
     ),
     WHEN: (
-        *_each(("when did i tell you", "when did i mention", "when did you hear", "when did you learn", "when was it that i said", "when have i told you",
-                "do you remember when i said", "what day did i say", "on what day did you hear", "how many days ago did i say", "how long have you known",
-                "since when have you known", "can you say when i told you", "how long is it that you know"), ("that {s} ?", "{s} ?")),
-        *_each(("tell me when i said", "tell me when you heard", "i want to know when i said", "say when i told you", "i wonder when i said"), ("that {s} .", "{s} .")),
+        *_each(_each(("when", "since when", "how long ago", "on what day", "what day", "how many days ago", "at what time", "was it long ago that"), _DID_SAY), [f"{x} ?" for x in _THAT]),
+        *_each(_each(("when was it that", "how long is it that", "which day was it that", "how long ago was it that", "do you know when", "do you remember when", "can you say when",
+                      "what was the day that", "how long has it been since", "is it long that"), _SAID), [f"{x} ?" for x in _THAT]),
+        *_each(_each(("tell me when", "say when", "i wonder when", "i want to know when", "tell me on what day", "tell me how long ago", "find out when"), _SAID), [f"{x} ." for x in _THAT]),
+        *_each(("since when have you known", "how long have you known", "from what day on did you know", "since what day have you known", "how long do you know", "since when is it known to you"), [f"{x} ?" for x in _THAT]),
         "{s} , when did i say that ?", "{s} , when was that ?", "{s} , how long ago was it ?", "when did i call {r} {q} ?", "when did i say {r} was {q} ?", "which day was it when {s} ?",
-        "when was it that {s} ?", "how long ago was it that {s} ?",
+        "on what day did i call {r} {q} ?", "how long ago did i call {r} {q} ?", "when was it that {s} ?", "how long ago was it that {s} ?", "since when is it that {s} ?",
     ),
     DID: (
-        *_each(("did i tell you", "did i say", "have i said", "did you hear", "have you heard", "did i already tell you", "did you know from me",
-                "do you remember that i said", "do you remember hearing", "did i ever tell you", "did i not say", "do you know from me", "was it me who said",
-                "have i ever mentioned", "do you recall that i told you", "is it true that i said"), ("that {s} ?", "{s} ?")),
-        *_each(("i told you", "i said", "you heard", "you know from me"), ("that {s} , did i not ?", "that {s} , is that so ?", "that {s} , yes ?")),
-        "{s} , did i tell you that ?", "{s} , did i say so ?", "have you ever been told that {s} ?", "did anybody say that {s} ?", "tell me if i said that {s} .", "do you remember if i said that {s} ?",
+        *_each(_DID_SAY, [f"{x} ?" for x in _THAT]), *_each(_each(("hey ,", "tell me ,", "and", "so"), _DID_SAY), ("that {s} ?",)),
+        *_each(_each(("is it true that", "is it so that", "do you remember that", "do you recall that", "do you know if", "do you remember if", "could it be that", "was it that",
+                      "do you think that", "are you sure that", "was there ever a day when", "was there a talk in which", "can it be that"), _SAID), [f"{x} ?" for x in _THAT]),
+        *_each(_each(("tell me if", "say if", "i wonder if", "i want to know if", "i am not sure if"), _SAID), [f"{x} ." for x in _THAT]),
+        *_each(_each(("do you remember", "do you recall", "do you still remember", "can you remember"), _SAYING), [f"{x} ?" for x in _THAT]),
+        *_each(_SAID, ("that {s} , did i not ?", "that {s} , is that so ?", "that {s} , yes ?", "that {s} , no ?", "{s} , am i right ?")),
+        "{s} , did i tell you that ?", "{s} , did i say so ?", "have you ever been told that {s} ?", "did anybody say that {s} ?", "was it me who said that {s} ?", "have i ever mentioned that {s} ?",
+        "did i ever tell you that {s} ?", "did i already tell you that {s} ?", "did you know from me that {s} ?", "do you know from me that {s} ?",
     ),
     DAY: (
         *_each(("what was happening", "what did i say", "what did you hear", "what was going on", "what was new", "what did we talk about", "what was there to hear",
                 "what do you remember from", "what do you still know of", "what did you learn", "what was said", "do you remember what happened",
-                "can you say what happened", "what has happened"), ("<when> ?",)),
+                "can you say what happened", "what has happened", "what came up", "what else happened", "what was the news", "what did people do", "what do you know about", "what took place",
+                "which things happened", "anything new from", "was there anything new"), ("<when> ?",)),
         *_each(("tell me what happened", "tell me what i said", "tell me what you heard", "say what happened", "tell me everything from", "repeat what i said",
-                "say again what you were told"), ("<when> .",)),
+                "say again what you were told", "say what was new", "help me remember", "i want to hear about", "i forgot what happened", "let us go over", "tell me the story of",
+                "go over what i said", "say something about", "i would like to know what happened"), ("<when> .",)),
         "<when> , what happened ?", "<when> , what did i tell you ?", "what kind of day was <when> ?", "what did i talk about <when> ?", "what were you told <when> ?",
         "do you remember <when> ?", "how was <when> ?", "what about <when> ?",
     ),
@@ -111,6 +125,10 @@ LESSONS: Dict[str, Tuple[str, ...]] = {
         "was {r} still {q} <when> ?", "is it true that {r} was {q} <when> ?", "<when> was {r} {q} ?", "and <when> , was {r} {q} ?", "was it {q} <when> ?",
         "so was {r} {q} <when> ?", "had {r} been {q} <when> ?", "was {r} already {q} <when> ?", "tell me if {r} was {q} <when> .", "do you know if {r} was {q} <when> ?",
         "can you say if {r} was {q} <when> ?", "i want to know if {r} was {q} <when> .", "and was {r} {q} <when> ?", "{r} , was it {q} <when> ?", "has {r} been {q} <when> ?",
+        *_each(("do you remember that", "do you think", "do you still know if", "could it be that", "is it so that", "are you sure that", "can you remember if", "did i say that"),
+               ("{r} was {q} <when> ?", "<when> {r} was {q} ?")),
+        *_each(("back then ,", "<when> ,", "and", "then", "okay ,"), ("was {r} {q} <when> ?", "was {r} still {q} <when> ?", "was {r} already {q} <when> ?")),
+        "say if {r} was {q} <when> .", "i wonder if {r} was {q} <when> .", "{r} was {q} <when> , is that so ?", "{r} was {q} <when> , was it not ?", "<when> , {r} was {q} , yes ?",
         "think of <when> , was {r} {q} ?", "tell me , was {r} {q} <when> ?", "was it so that {r} was {q} <when> ?", "what do you think , was {r} {q} <when> ?",
     ),
     # What sounds like it, but is not about what was said
@@ -129,6 +147,9 @@ LESSONS: Dict[str, Tuple[str, ...]] = {
         "can you tell me who {past} {r} <when> ?", "do you remember what {r} {past} <when> ?", "what is {q} means ?", "do you know what {q} means ?", "i told you what {q} means .",
     ),
 }
+# Some of these are kept for testing (`held_out_memory`)
+_KEPT_BACK = ("when did i say that {s} ?", "how long ago did you hear that {s} ?", "have i told you that {s} ?")
+LESSONS = {asks: tuple(w for w in ways if w not in _KEPT_BACK) for asks, ways in LESSONS.items()}
 
 
 class _Roomy(Sorter):
@@ -140,7 +161,6 @@ class Recaller:
 
     LR = (0.10, 0.01)
     MISSED = 0.1        # how often a little word is practised as one that it never heard
-    AHEAD = 0.03        # how much earlier than for anything else it has to be sure that a sentence asks for this
 
     def __init__(self, seed: int = 0, use_cpp: bool = True):
         self.seed = seed
@@ -165,12 +185,7 @@ class Recaller:
     def sort(self, shape: Sequence[str], possible: FrozenSet[str]) -> str:
         if possible == {ELSE}:
             return ELSE
-        cues = self._cues([w if w in self.heard else NEW for w in shape])
-        found = self.asks.sort([cues], [possible])[0][0] or ELSE
-        if found == ELSE:
-            return ELSE
-        this, other = (early for _, early in self.asks.sort([cues, cues], [frozenset({found}), frozenset({ELSE})]))
-        return found if this - other > self.AHEAD else ELSE
+        return self.asks.sort([self._cues([w if w in self.heard else NEW for w in shape])], [possible])[0][0] or ELSE
 
 
 # -- Words -----------------------------------------------------------------------------------
@@ -181,6 +196,7 @@ _SMALL = frozenset("""a an the this that these those it its i me my mine you you
     who whom whose what which where when why how one ones some any every all both again still just now also too very ever never always
     thing things something anything nothing everything someone somebody object objects
     first second third last other next see saw look mind let tell told mean means say said know knew remember think like please okay well oh today yesterday ago day days""".split())
+_ASKING = frozenset("who whom whose what which where when why how".split())
 _THE = frozenset("the this that these those my your our his her their".split())
 _SOME = frozenset("a an another some one two new every".split())
 _ENDS = ("", "s", "es", "d", "ed", "ing", "n", "en", "e")
@@ -203,6 +219,7 @@ class Recall(Conversation):
     recaller: Optional[Recaller] = None
     diary: Diary
     calls: List[str]
+    switch: Any
     _STANDING = (*Conversation._STANDING, "_kept", "_known_here", "_since")
     MANY = 8            # sentences that it tells again at a time
 
@@ -214,6 +231,7 @@ class Recall(Conversation):
         self._known_here: Set[str] = set()                  # things that this conversation has already settled which one is meant of
         self._since: Dict[str, Dict[str, Hearsay]] = {}     # what it knows about them only from earlier
         self._hearing: Tuple[str, ...] = ()
+        self._day_meant: Optional[int] = None               # the day that was last asked about
         self._quietly = False                               # going over what it knows, which is not to be written down again
 
     def forget_told(self) -> None:
@@ -365,12 +383,26 @@ class Recall(Conversation):
             return ("the", t.about, "is", "gone", ".")
         return ("the", t.about, "is", *([" and ".join(t.what)] if t.what else ["not", " or ".join(t.lacks)]), ".")
 
+    def _with_day(self, words: Sequence[str]) -> List[str]:
+        """ "And was it hot then ?" is about the day that was just spoken of."""
+        if self._day_meant is None or "then" not in words or words[-1] != "?" or time_in(words)[0] is not None:
+            return list(words)
+        return [x for w in words for x in (ago(self._day_meant).split() if w == "then" else [w])]
+
+    def _aside(self, words: Sequence[str]) -> int:
+        """How many words at the start only lead up to what is said and could be taken for more: "by the way ,"."""
+        if self.switch is None or "," not in words[:5]:
+            return 0
+        head = words[:words.index(",")]
+        means = any(w in _ASKING or w in self._nouns or self.listener.sort_of(w) not in (None, NEW) for w in head)
+        return len(head) + 1 if head and not means and self.switch.may_call_for(head) and len(words) > len(head) + 2 else 0
+
     def _kind_of_recall(self, words: Sequence[str]) -> str:
         """What it asks for of all that was ever said, or ELSE."""
         if self.recaller is None:
             return ELSE
         ear = self.listener
-        when, marked = time_in(words)
+        when, marked = time_in(self._with_day(words))
         shape, things, qualities, deeds = [], [], [], 0
         for w in marked:
             if w in self._nouns or w in PERSONS:
@@ -387,7 +419,7 @@ class Recall(Conversation):
         some = bool(things) or "it" in words and self.last is not None
         said = some and bool(qualities) or bool(things) and bool(deeds)
         possible = {ELSE, *([ABOUT] if some else ()), *([WHEN, DID] if said else ()), *([DAY] if when is not None else ()),
-                    *([THEN] if when is not None and some and qualities else ())}
+                    *([THEN] if when and some and qualities else ())}
         return self.recaller.sort(shape, frozenset(possible))
 
     def _is_deed(self, word: str) -> bool:
@@ -398,11 +430,16 @@ class Recall(Conversation):
         kind = self._kind_of_recall(words)
         if kind == ELSE:
             return None
+        words = self._with_day(words)
         when, _ = time_in(words)
+        self._day_meant = when if when is not None else self._day_meant
         things = [self.name(w) for w in words if w in self._nouns or w in PERSONS] or ([self.name(self.last)] if self.last is not None else [])
         qualities = [m for w in words if self.listener.sort_of(w) == "quality" and (m := self.listener.meaning(w)) in _ATTR_TO_IDX]
         told = self.diary.told
         if kind == DAY:
+            rest = list(self._as_said.values())
+            if any("then" in s for s in rest[rest.index(words) + 1:] if words in rest):
+                return ""                       # "what about yesterday ? was it hot then ?" is one question
             that = [t for t in told if self.diary.day - t.day == when]
             that.sort(key=lambda t: ("event", "did", "is", "gone", "said").index(t.kind))
             return self._again(that[:self.MANY]) if that else NOTHING_THEN.format(when=ago(when))
@@ -521,7 +558,9 @@ class Recall(Conversation):
 
     def _take_in(self, words: List[str]) -> Tuple[str, str]:
         """First of all, a sentence may ask for something that was said; and if it tells something, that is kept."""
-        self._hearing = tuple(self._as_said.get(tuple(words), words))
+        said = self._as_said.get(tuple(words), words)
+        aside = self._aside(words)
+        self._hearing, words = tuple(said[aside:]), words[aside:]
         if self.puzzle is None:
             reply = self._remember(list(self._hearing))
             if reply is None:
@@ -531,13 +570,15 @@ class Recall(Conversation):
                 return reply, RECALL
         self._bring_back(self._hearing)
         before, words_said = len(self.diary.told), self._hearing
+        useful = any(self._speaks_to_it(w) for w in words_said)
+        strange = [w for w in words_said if not self._of_use(w)]
+        unheard = any(w not in self.listener.little for w in strange)
         reply = super()._take_in(words)
         if reply[0] == LOST and words[-1] == "?" and (old := self._said_somehow(words_said)) is not None:
             return old, RECALL
         # Nothing was made of it, or perhaps the wrong thing; that is kept in the words it was said in
         nothing_made = len(self.diary.told) <= before and self.calls[-1:] == [TALK]
-        no_use = reply[0] == LOST or not any(self._speaks_to_it(w) for w in words_said) or any(not self._of_use(w) and w not in self.listener.little for w in words_said)
-        if nothing_made and no_use and words[-1] != "?" and any(not self._of_use(w) for w in words_said):
+        if nothing_made and strange and words[-1] != "?" and (reply[0] == LOST or not useful or unheard):
             self._write("said", words=words_said)
         return reply
 
@@ -554,7 +595,7 @@ def learn_to_recall(mind: Recall, seed: int = 0, n: int = 6000) -> Recaller:
 
     lessons: List[Tuple[List[str], str]] = []
     for asks, ways in LESSONS.items():
-        for i in range(max(n // 10, 2 * len(ways))):
+        for i in rng.permutation(np.arange(max(n // 10, 2 * len(ways)))[:max(n // 5, len(ways))]):
             r = "it" if rng.random() < 0.2 else f"the {pick(CORE_CONCEPTS)}"
             f = forms(str(pick(list(DOABLE))))
             says = f"{r} {pick(('is', 'is', 'was', 'got'))} {pick(('', '', 'not '))}{pick(ATTRIBUTE_WORDS)}" if rng.random() < 0.6 else \

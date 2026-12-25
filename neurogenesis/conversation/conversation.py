@@ -612,7 +612,7 @@ class Conversation:
             else:
                 reply, kind = self._take_in(words)
                 said.append(reply)
-        return Reply(" ".join(said), kind, self.last, self._ties)
+        return Reply(" ".join(s for s in said if s), kind, self.last, self._ties)
 
     def _take_in(self, words: List[str]) -> Tuple[str, str]:
         """One sentence of an utterance; see `mind.recalling.Recall`."""
