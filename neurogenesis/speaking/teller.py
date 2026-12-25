@@ -7,7 +7,7 @@ goes by what bears on that part: what is still unsaid of it, how it hangs togeth
 the thing it is about was mentioned already. Joining a fifth part to a fourth is then no different from
 joining a second to a first, and it can say longer sentences than any it has heard.
 
-The next step is chosen by a spiking circuit (`SentenceSorter`): a little word ("the", "because", ","), or the part's
+The next step is chosen by a spiking circuit (`StepSorter`): a little word ("the", "because", ","), or the part's
 subject, verb, quality or object, whatever word that is. After each of those, a second small circuit chooses the
 form ("+many", "+before"), and `WordForms` knows how that sounds ("bit").
 
@@ -39,6 +39,18 @@ FORMS = ("+0", "+many", "+now", "+before", "+more")
 USUAL = {"+many": "s", "+now": "s", "+before": "ed", "+more": "er"}
 POINTING = frozenset({"it", "they", "he", "she", *AS_OBJECT.values(), ME, YOU})
 Cue = Tuple[Hashable, ...]
+
+
+class StepSorter(SentenceSorter):
+    """
+    A `SentenceSorter` that does not depend on what else is decided at the same time. That one starts pushing from the
+    evidence that the item with the most cues could have; alone, an item with few but strong cues has more than that from
+    the start, and then all kinds fire at once.
+    """
+    MOST = 200.0         # more evidence than any kind ever has
+
+    def _evidence(self, items: Sequence[Any], present: Sequence[np.ndarray]) -> Tuple[float, float]:
+        return self.LEAST * min(len(ids) for ids in present), max(self.MOST, 1.5 * max(len(ids) for ids in present))
 
 
 class _Saying:
@@ -208,10 +220,11 @@ class Teller:
     def __init__(self, evokes: Callable[[str], Optional[str]], forms: Optional[WordForms] = None, seed: int = 0, use_cpp: bool = True):
         """`evokes`: the quality a word calls to mind, or None. `forms`: how words change, as far as it knows; it learns more here."""
         self.evokes, self.forms, self.seed, self.use_cpp = evokes, forms or WordForms(seed + 9, use_cpp), seed, use_cpp
-        self.next: Optional[SentenceSorter] = None
-        self.form: Optional[SentenceSorter] = None
+        self.next: Optional[StepSorter] = None
+        self.form: Optional[StepSorter] = None
         self.word_for: Dict[str, str] = {}
         self.familiar: Set[str] = set()
+        self.deeds: Set[str] = set()                 # what it heard of somebody doing
         self.form_of: Dict[str, str] = {}            # words that were only ever heard when the same other word was meant
         self.rng = np.random.default_rng(seed + 15)
         self.openers: Set[str] = set()               # little words that were nearly always heard right before a name
@@ -327,7 +340,7 @@ class Teller:
             words = set(sentence.split())
             missing = {(b, m) for b, m in self._meant(a) if m and b not in words}
             for w in words - known:
-                if w.isalpha() and self.evokes(w) is None:
+                if w.isalpha():
                     times[w] += 1
                     with_.setdefault(w, Counter()).update(missing)
         out: List[Example] = []
@@ -353,7 +366,7 @@ class Teller:
         out: List[Tuple[str, Optional[str]]] = []
         for w in sentence.split():
             base = self.form_of.get(w, w)
-            quality = self.evokes(w)
+            quality = None if w in self.form_of else self.evokes(w)       # "softer" brings softness to mind too, but is a form of "soft"
             role = None
             if s.due is None and s.c is not None and w not in POINTING:
                 fits = [r for r in s.roles() if (x := s.word_of(r)) == base or r in (QUALITY, EARLY) and x == quality]
@@ -390,13 +403,14 @@ class Teller:
             self.forms.hear(sorted(self._alike))
         self.lost = 1.0 - len(heard) / max(1, len(lessons))
         self.familiar = {t.word for a, _ in lessons for t in a.things}
+        self.deeds = {c.does for a, _ in lessons for c in a.clauses if c.kind == DO and c.does}
         # New names are taken to be like those that come in numbers ("a wug"), not like "honey"
         comes_in_numbers = {t.word for a, _ in lessons for t in a.things if t.count > 1}
         self.word_for = {q: c.most_common(1)[0][0] for q, c in self._heard_for.items()}
         self.openers = self._find_openers([[x for x, _ in steps if x not in FORMS] for _, steps in heard])
         kinds = sorted({x for _, steps in heard for x, _ in steps if x not in FORMS} | {END})
-        self.next = SentenceSorter(kinds, self.seed + 14, n_cues=32768, use_cpp=self.use_cpp)
-        self.form = SentenceSorter(FORMS, self.seed + 16, n_cues=1024, use_cpp=self.use_cpp)
+        self.next = StepSorter(kinds, self.seed + 14, n_cues=32768, use_cpp=self.use_cpp)
+        self.form = StepSorter(FORMS, self.seed + 16, n_cues=1024, use_cpp=self.use_cpp)
         groups = [heard[i:i + self.TOGETHER] for i in range(0, len(heard), self.TOGETHER)]
         slips = total = 0
         said_at: Dict[Tuple[Any, ...], Counter] = {}
@@ -519,7 +533,7 @@ class Teller:
         np.savez_compressed(
             path, next=self.next.net.syn_weight, form=self.form.net.syn_weight, forms=self.forms.sorter.net.syn_weight,
             meta_json=json.dumps({
-                "seed": self.seed, "kinds": self.next.kinds, "word_for": self.word_for, "familiar": sorted(self.familiar), "form_of": self.form_of, "openers": sorted(self.openers), "ways": [[repr(p), sorted(w)] for p, w in self.ways.items()], "forms": self.forms.state(),
+                "seed": self.seed, "kinds": self.next.kinds, "word_for": self.word_for, "familiar": sorted(self.familiar), "deeds": sorted(self.deeds), "form_of": self.form_of, "openers": sorted(self.openers), "ways": [[repr(p), sorted(w)] for p, w in self.ways.items()], "forms": self.forms.state(),
                 "circuits": {name: {"growths": x.growths, "cues": [repr(c) for c in x.cues]} for name, x in (("next", self.next), ("form", self.form))},
             }))
 
@@ -529,10 +543,11 @@ class Teller:
         meta = json.loads(str(data["meta_json"]))
         out = cls(evokes, WordForms.restore(meta["forms"], data["forms"], use_cpp), meta["seed"], use_cpp)
         out.word_for, out.familiar, out.form_of = meta["word_for"], set(meta["familiar"]), meta["form_of"]
+        out.deeds = set(meta["deeds"])
         out.openers, out.ways = set(meta["openers"]), {ast.literal_eval(p): frozenset(w) for p, w in meta["ways"]}
         for name, kinds, offset in (("next", meta["kinds"], 14), ("form", FORMS, 16)):
             state = meta["circuits"][name]
-            sorter = SentenceSorter(kinds, out.seed + offset, n_cues=state["growths"][0], use_cpp=use_cpp)
+            sorter = StepSorter(kinds, out.seed + offset, n_cues=state["growths"][0], use_cpp=use_cpp)
             sorter.restore({"growths": state["growths"], "cues": [ast.literal_eval(c) for c in state["cues"]]}, data[name])
             setattr(out, name, sorter)
         return out
