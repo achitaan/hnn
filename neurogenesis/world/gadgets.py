@@ -188,8 +188,7 @@ class GadgetHome(LivingHome):
     def _goal_for_gadgets(self, n: int, loose: Sequence[Thing], rng: np.random.Generator) -> Optional[Goal]:
         """Something that takes a doer and exactly n events, and that no two events without a doer bring about."""
         usable = [t for t in loose if t.kind in CONCEPT_SPECS and not hurts(t.state)]
-        easy = [(t.kind, s) for t in usable for gadgets, most in ((False, 2), (True, n - 1)) for _, s in self._after(t.state, most, gadgets)]
-        easy += [(t.kind, t.state) for t in loose]
+        easy = [(t.kind, s) for t in loose for gadgets, most in ((False, 2), (True, n - 1)) for _, s in self._after(t.state, most, gadgets)]
         within = {id(t): [(e, s) for e, s in self._after(t.state, n, True) if len(e) == n and set(e) & set(self.gadgets)] for t in usable}
         by_name = rng.random() < 0.4
         for _ in range(200):

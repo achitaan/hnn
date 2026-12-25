@@ -1,10 +1,10 @@
 """
 Finding out by playing what unknown things are good for, and then using them.
 
-`Discoverer` is the `Resident` of `brain.living` with one more sort of goal of its own: PLAY. It takes something that
-lies about and uses it on something else, or tries to open with it what is locked, only to see what comes of it. Anything
-that can be carried will do, a bread as well as a thing it has never seen. What came of it goes into the diary, and from then
-on that is one more thing it can do:
+`Discoverer` is the `Resident` of `brain.living` with two more sorts of goals of its own. PLAY: it takes something
+that lies about and uses it on something else. PRY: it tries to open with it what is locked. Both only to see what comes of
+it. Anything that can be carried will do, a bread as well as a thing it has never seen, as long as it turns up day after day.
+What came of it goes into the diary, and from then on that is one more thing it can do:
 
   something felt different afterwards     an event of `Consequences`, learned at night like what a stove does, and from then on
                                           part of every plan and every wish, beside stove and sink
@@ -13,15 +13,16 @@ on that is one more thing it can do:
   a lid came open                         a key: what is locked can be opened when something is missing
 
 Nobody names these things to it. It knows them again by their looks: whatever it does not recognise is compared with
-sketches of the strange things of earlier days, and what turns up day after day is worth playing with.
+sketches of the strange things of earlier days. What only looks like something it knows gives itself away once it is tasted.
 
 Which thing to play with, and on what, is chosen by the circuit that chooses all help (`Chooser`). Its cells see how strange a
-thing looks, what came of it lately, and how new it would be to use it on something that feels so. What it hopes for is a
+thing looks, what came of it lately, how often it has played with it, and how unlike all that it has used it on this one feels. What it hopes for is a
 surprise: something it did not foresee, but not a dial that says something else each time it is read. So it learns
 which sort of thing is worth playing with, and loses interest once it knows what a thing does.
 
 Written by hand: that using and opening are what one can do with a thing, what counts as a surprise, that something carried
-does the same in every room, and how a plan is carried out.
+does the same in every room, that everything is tried on a lock once before anything is tried twice, and how a plan is carried out.
+A tool that lets it down loses its trust (`Chooser.trust`), and is left alone from then on.
 """
 
 from __future__ import annotations

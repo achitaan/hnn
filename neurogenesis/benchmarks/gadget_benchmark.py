@@ -18,6 +18,8 @@ Lives, all equally long:
 
 Exams: all, no_gadgets (the new tools are gone), broken_gadgets (they do nothing, or show anything, from that day on).
 
+`--part old` looks at forgetting: the tests that each older skill was built with.
+
 Seeds follow `fair_benchmark`. Tuning seeds have the tools of the PRACTICE set, the final seeds those of FINAL.
 
     python3 -m neurogenesis.benchmarks.gadget_benchmark --dir /tmp/brains --keep /tmp/gadgets
@@ -46,7 +48,7 @@ from neurogenesis.brain.consequences import Doing, State
 from neurogenesis.brain.discovering import USE, Discoverer, sketch
 from neurogenesis.brain.living import Resident
 from neurogenesis.brain.tool_use import DIAL_AT, N_QUALITIES, SENSE_OF, SENSE_SIZES
-from neurogenesis.mind.benchmark import JOINED, get_mind
+from neurogenesis.mind.benchmark import JOINED, OWN_TEST, get_mind, test_first_skills
 from neurogenesis.shared.scoring import paired
 from neurogenesis.transformer.fair_benchmark import DEV_SEEDS, FINAL_SEEDS
 from neurogenesis.world.gadgets import NEW_KINDS, OPENER, GadgetHome
@@ -58,6 +60,7 @@ MORE_HOMES = 100_000
 LIVES = ("learned", "any", "no_play", "nothing_works", "resident", "dials")
 PLAYERS = (*LIVES[:1], "told", *LIVES[1:])
 EXAMS: Dict[str, Dict[str, Any]] = {"all": {}, "no_gadgets": dict(gadgets_there=False), "broken_gadgets": {}}
+OLD_LIVES = ("before", "resident", "learned")
 ONLY_ALL = ("any", "nothing_works", "dials")
 
 
@@ -98,14 +101,16 @@ class Told(Discoverer):
             known._forget(name)
         self.truth: Dict[str, Any] = {}
         self.keys = {}
+        named = set()
         for gadget in home.gadgets.values():
             looks = [{"image": self.model.sensory_brain.look(home._shelf.sample(gadget.name, rng=np.random.default_rng(k)).image)} for k in (1, 2)]
             name = f"told {gadget.name}"
             self.sketches[name] = [sketch(look) for look in looks]
             old = self.explorer.closest(looks, among={k: v for k, v in self.sketches.items() if k != name and v}) if len(self.sketches) > 1 else ("", 9.0)
-            if old[1] <= self.explorer.NEW_ABOVE:          # what it has met it goes on calling as before
+            if old[1] <= self.explorer.NEW_ABOVE and old[0] not in named:          # what it has met it goes on calling as before
                 del self.sketches[name]
                 name = old[0]
+            named.add(name)
             user.tools.pop(name, None)
             self.n_readings.pop(name, None)
             if gadget.does is not None:
@@ -165,8 +170,8 @@ def exam(who: Any, asked: Sequence[Tuple[str, int]], name: str) -> Dict[str, flo
         raise AssertionError("simultaneous spikes, or Dale's law is broken")
     gc.collect()
     out = {k: float(np.mean(m)) for k, m in marks.items()}
-    return {**out, "new": float(np.mean([out[k] for k in NEW_KINDS if k in out])), "old": float(np.mean([out[k] for k in KINDS if k in out])),
-            "acts": float(np.mean(acts))}
+    means = {name: float(np.mean([out[k] for k in some if k in out])) for name, some in (("new", NEW_KINDS), ("old", KINDS)) if set(some) & set(out)}
+    return {**out, **means, "acts": float(np.mean(acts))}
 
 
 def found_out(who: Discoverer) -> List[Dict[str, Any]]:
@@ -204,6 +209,38 @@ def run_job(job: Tuple[int, str], folder: Path, which: str, days: int, tasks: in
     return out
 
 
+def run_old(job: Tuple[int, str], folder: Path, which: str, days: int) -> Dict[str, Any]:
+    """The tests that each older skill was built with: before living here, or after living as `Resident` or as `Discoverer`."""
+    seed, life = job
+    who = live(seed, which, "resident" if life == "before" else life, folder, (), 0 if life == "before" else days)
+    out: Dict[str, float] = {}
+    for part in (test_first_skills(who.model, seed), *(test(who.mind, seed, False) for test in OWN_TEST.values())):
+        for section, marks in part.items():
+            out.update({f"{section}: {k}": float(v) for k, v in marks.items() if isinstance(v, (int, float))})
+    return {"seed": seed, "life": life, "scores": out}
+
+
+def judge_old(rows: Sequence[Dict[str, Any]], seeds: Sequence[int]) -> Dict[str, Any]:
+    at = {(r["seed"], r["life"]): r["scores"] for r in rows}
+    out: Dict[str, Any] = {}
+    for name in at[seeds[0], "learned"]:
+        scores = {life: [at[s, life][name] for s in seeds] for life in OLD_LIVES}
+        out[name] = {**{life: float(np.mean(v)) for life, v in scores.items()},
+                     "learned - before": paired(scores["learned"], scores["before"])._asdict(),
+                     "learned - resident": paired(scores["learned"], scores["resident"])._asdict()}
+    return out
+
+
+def show_old(found: Dict[str, Any]) -> None:
+    """Whatever changed for certain, either way."""
+    print(f"{len(found)} scores of older skills")
+    for name, row in found.items():
+        for against in ("learned - before", "learned - resident"):
+            d = row[against]
+            if d["low"] > 0 or d["high"] < 0:
+                print(f"  {name}, {against}: {row[against.split(' - ')[1]]:.3f} to {row['learned']:.3f} ({d['low']:+.3f} to {d['high']:+.3f})")
+
+
 def judge(rows: Sequence[Dict[str, Any]], seeds: Sequence[int]) -> Dict[str, Any]:
     at = {(r["seed"], p): e for r in rows for p, e in r["exams"].items()}
     players = [p for p in PLAYERS if (seeds[0], p) in at]
@@ -234,6 +271,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--final", action="store_true", help="report on the reserved final seeds, with the FINAL tools")
     ap.add_argument("--seeds", nargs="+", type=int)
     ap.add_argument("--lives", nargs="+", choices=LIVES, default=LIVES)
+    ap.add_argument("--part", choices=("errands", "old"), default="errands", help="old: what happens to all older skills")
     ap.add_argument("--exams", nargs="+", choices=tuple(EXAMS), default=tuple(EXAMS))
     ap.add_argument("--homes", type=int, default=1, help="for tuning: so many homes for each brain")
     ap.add_argument("--days", type=int, default=DAYS)
@@ -248,13 +286,15 @@ def main(argv: Optional[List[str]] = None) -> int:
     with ProcessPoolExecutor(args.workers or os.cpu_count() or 1) as pool:
         list(pool.map(partial(raise_mind, folder=args.dir), brains))
         list(pool.map(partial(practised_chooser, folder=args.dir), brains))
-        run = partial(run_job, folder=args.dir, which="final" if args.final else "practice", days=args.days, tasks=args.tasks, exams=args.exams)
-        rows = list(pool.map(partial(_kept, run=run, keep=args.keep), [(s, life) for life in args.lives for s in seeds]))
-    found = judge(rows, seeds)
-    show(found)
+        there = dict(folder=args.dir, which="final" if args.final else "practice", days=args.days)
+        run = partial(run_old, **there) if args.part == "old" else partial(run_job, **there, tasks=args.tasks, exams=args.exams)
+        lives = OLD_LIVES if args.part == "old" else args.lives
+        rows = list(pool.map(partial(_kept, run=run, keep=args.keep), [(s, life) for life in lives for s in seeds]))
+    found = judge_old(rows, seeds) if args.part == "old" else judge(rows, seeds)
+    (show_old if args.part == "old" else show)(found)
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
-        args.out.write_text(json.dumps({"seeds": list(seeds), "final": args.final, "days": args.days, "acts_a_day": ACTS, "tasks_per_kind": args.tasks,
+        args.out.write_text(json.dumps({"seeds": list(seeds), "final": args.final, "part": args.part, "days": args.days, "acts_a_day": ACTS, "tasks_per_kind": args.tasks,
                                         "summary": found, "per_seed": rows}, indent=1) + "\n")
     return 0
 
