@@ -77,6 +77,15 @@ class PhotoWords:
             words.common, words.usual, words.spread = d["common"], d["usual"], d["spread"]
         return words, eye
 
+    # -- For comparison: a brain whose words have nothing, or the wrong thing, to do with photos ---------------
+    def forget(self) -> None:
+        self.net.syn_weight[:] = 0.5
+
+    def mix_up(self, seed: int) -> None:
+        order = np.random.default_rng([seed, 5]).permutation(len(self.words))
+        self.words = tuple(self.words[i] for i in order)
+        self.index = {w: i for i, w in enumerate(self.words)}
+
     # -- Running ----------------------------------------------------------------
     def _run(self, *events, t_max: float, **kw):
         t, neurons, currents = (np.concatenate(part) for part in zip(*events))
@@ -113,6 +122,12 @@ class PhotoWords:
             )
         return len(missed) + len(wrong)
 
+    def strengthen(self, cells: np.ndarray, word: int, rate: float) -> None:
+        """The word is said while these cells fire: its neuron fires just after them, so their synapses get stronger."""
+        self._run(
+            self._seen(cells, 3.0), (np.array([8.0]), np.array([self.word0 + word]), np.array([3 * self.THETA])), t_max=20.0, enable_learning=True,
+            group_lr=self._learns * np.float32(rate), group_tx_gain=self._silent, a_plus=1.0, a_minus=1.0, ltd_inactive=0.0)
+
     def settle(self, looks: np.ndarray) -> None:
         """Get used to how much evidence each word usually gets, from photos already seen."""
         self.usual, self.spread = np.zeros(len(self.words)), np.full(len(self.words), self.n_active / (2 * self.SPAN))
@@ -126,6 +141,10 @@ class PhotoWords:
             self.lesson(looks[i], said[i], rate=1.0 - 0.9 * i / len(looks))
 
     # -- Asking -----------------------------------------------------------------
+    def belief(self, fit: np.ndarray) -> np.ndarray:
+        """How likely it holds each word to be said of a photo it fits so well (0 is half of the time), common words more so than rare ones."""
+        return (self.usual + fit * self.spread) / self.SCALE + self.common
+
     def fits(self, looks: np.ndarray) -> np.ndarray:
         """How unusually well each word fits each photo, from how early its neuron fires (photos, words)."""
         n = len(self.words)

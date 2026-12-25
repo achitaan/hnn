@@ -9,7 +9,8 @@ Every brain is shown photos it never saw and is asked in plain English. All of i
   which        "which picture has a dog ?", one of four photos (guessing 25%)
   say          "what do you see ?": how many of the content words of its sentence one of five people used, against
                the same sentence with another photo (`say_luck`)
-  feel         "is it cold ?" about a photo of snow, which it knows by touch but is not told that it sees (guessing 50%)
+  feel         "is it cold ?" about a photo of snow, which it knows by touch but is not told that it sees (guessing 50%);
+               `feel_admits_nothing`: that it does not know, about photos with nothing it ever touched
   means        "is there a zorp ?" after "a zorp is a dog ." (guessing 50%)
   called_*     an invented word said of five photos ("this is a zorp ."), then "is there a zorp ?" and "which one
                has a zorp ?" about others. `_named`: things it already has a word for; `_unnamed`: things it has no single word for
@@ -21,7 +22,7 @@ is marked and two of five people mention it, and as not there if it is not marke
     never      the same brain without them
     wiped      its words lost what they had to do with photos
     swapped    every word is tied to what belongs to another one
-    talk       ten-turn conversations about other things, said while a photo is in view (`with_photo`) and without one
+    talk       ten-turn conversations about other things, said while a photo is in view (`talk_with_photo`) and without one
 
 Seeds follow `fair_benchmark`. DEV_SEEDS see COCO's `dev` half in DEV wordings, FINAL_SEEDS the `fresh` photos in FINAL ones.
 Needs brains saved by `mind.benchmark` (--minds) and by `photos.benchmark --keep` and `photos.tell --talk` (--photos).
@@ -193,27 +194,41 @@ class Examiner:
             for i in self.rng.choice(np.intersect1d(shown, others), n):
                 q, yes = asked[int(self.rng.integers(len(asked)))]
                 self.show([i])
-                right.append(self.ask(f"feel {thing}", self.phrase("feel", q=q), lambda said: said[:1] == ["yes" if yes else "no"]))
+                right.append(self.ask(f"feel {thing}", self.phrase("feel", q=q), lambda said: {"yes", "no"} & {*said} == {"yes" if yes else "no"}))
             out[f"feel_{thing}"] = float(np.mean(right))
-        return {"feel": float(np.mean(list(out.values()))), **out}
+        # Of photos with nothing it ever touched it should not claim to know
+        nothing = np.flatnonzero(sum(mentions(self.test.photos.captions, x) for x in (*KNOWN_THINGS.values(), ("fire", "wood", "wooden"))) == 0)
+        humble = []
+        for i in self.rng.choice(nothing, 2 * n):
+            self.show([i])
+            humble.append(self.ask("feel nothing", self.phrase("feel", q=str(self.rng.choice(np.ravel(OPPOSITES)))), lambda said: not {"yes", "no"} & {*said}))
+        return {"feel": float(np.mean(list(out.values()))), **out, "feel_admits_nothing": float(np.mean(humble))}
+
+    def _learned(self) -> Tuple[Any, ...]:
+        seen = self.mind.photos
+        return () if seen is None else (copy.deepcopy(seen.new), dict(seen.stands_for))
+
+    def _unlearn(self, before: Tuple[Any, ...]) -> None:
+        if before:
+            self.mind.photos.new, self.mind.photos.stands_for = copy.deepcopy(before[0]), dict(before[1])
 
     def invent(self) -> str:
         return "".join(str(self.rng.choice(list(x))) for x in ("bdfgkmptvz", "aeiou", "rlnv", "aeiou", "bdgmtz"))
 
     def means(self) -> Dict[str, float]:
-        out, before = [], copy.deepcopy(self.mind.photos)
+        out, before = [], self._learned()
         for noun in THINGS:
             word = self.invent()
             self.show([0])
             self.mind.say(self.phrase("means", w=word, n=noun))
             out += self._is_there("means", noun, {"n": word, "ns": word}, 1)
-            self.mind.photos = copy.deepcopy(before)
+            self._unlearn(before)
         return {"means": float(np.mean(out))}
 
     def called(self, taught: str = "rightly", each: int = 5) -> Dict[str, float]:
         """`taught`: rightly, wrongly (photos of something else) or never."""
         lessons, out = Marked(load("talk")), {}
-        before = copy.deepcopy(self.mind.photos)
+        before = self._learned()
         rng = np.random.default_rng([self.seed, 12])
         for group, kinds in (("named", [str(k) for k in rng.choice(list(THINGS), 12, replace=False)]), ("unnamed", list(UNNAMED))):
             there, which = [], []
@@ -225,7 +240,7 @@ class Examiner:
                     self.mind.say(self.phrase("called", w=word))
                 there += self._is_there(f"called {group}", kind, {"n": word, "ns": word}, each)
                 which += self._which(f"called {group}", kind, {"n": word, "ns": word}, each)
-                self.mind.photos = copy.deepcopy(before)
+                self._unlearn(before)
             out[f"called_there_{group}"], out[f"called_which_{group}"] = float(np.mean(there)), float(np.mean(which))
         return out
 
@@ -240,20 +255,32 @@ def talk_as_before(mind: Mind, seed: int, final: bool) -> Dict[str, float]:
             fresh = copy.deepcopy(mind)
             fresh.look_at(dull[None]) if look else fresh.start_over()
             return lambda text: fresh.say(text).text
-        section = evaluate(start, seed, "third" if final else "second", 40)
-        out[name] = section["all"] if "all" in section else float(np.mean(list(section.values())))
+        out[f"talk_{name}"] = evaluate(start, seed, "third" if final else "second", 40)["every turn"]
     return out
+
+
+def get_mind(seed: int, minds: Path, brains: Path) -> Mind:
+    """The brain with every skill, taught to talk about photos (kept next to its photo part)."""
+    mind, kept = Mind.load(minds / f"{seed}-all.npz"), brains / f"{seed}-asks.npz"
+    if not kept.exists():
+        PhotoTalk.raised_on(brains / f"after{seed}.npz", mind.listener, seed).save(kept)
+    mind.photos = PhotoTalk.load(kept, mind.listener)
+    return mind
+
+
+def prepare(job: Tuple[int, Path, Path]) -> None:
+    get_mind(*job)
 
 
 def run_seed(seed: int, condition: str, final: bool, minds: Path, brains: Path, parts: Sequence[str], each: int) -> Dict[str, Any]:
     begun = time.time()
-    mind = Mind.load(minds / f"{seed}-all.npz")
-    if condition != "never":
-        mind.photos = PhotoTalk.raised_on(brains / f"after{seed}.npz", mind.listener, seed)
-        if condition == "wiped":
-            mind.photos.words.forget()
-        elif condition == "swapped":
-            mind.photos.words.mix_up(seed)
+    mind = get_mind(seed, minds, brains)
+    if condition == "never":
+        mind.photos = None
+    elif condition == "wiped":
+        mind.photos.words.forget()
+    elif condition == "swapped":
+        mind.photos.words.mix_up(seed)
     examiner = Examiner(mind, seed, final, each)
     scores: Dict[str, float] = {}
     for part in parts:
@@ -287,9 +314,11 @@ def main() -> None:
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
     runs: List[Dict[str, Any]] = []
+    seeds = args.seeds or (FINAL_SEEDS if args.final else DEV_SEEDS)
     with ProcessPoolExecutor(args.workers) as pool:
+        list(pool.map(prepare, [(s, args.minds, args.photos) for s in seeds]))
         jobs = [pool.submit(run_seed, s, c, args.final, args.minds, args.photos, args.parts, args.each)
-                for s in args.seeds or (FINAL_SEEDS if args.final else DEV_SEEDS) for c in args.conditions]
+                for s in seeds for c in args.conditions]
         for job in as_completed(jobs):
             r = job.result()
             log = r.pop("log")
