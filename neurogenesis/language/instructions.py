@@ -2,7 +2,8 @@
 What real people say when they tell somebody what to do in a household, and what then became of the thing.
 
 `heard("train")` is for learning, `heard("valid_seen")` for tuning, and `heard("valid_unseen")` (other people's
-sentences about films from kitchens that are in neither of the others) only for reporting.
+sentences about films from kitchens that are in neither of the others) only for reporting. `heard("set_aside")` is
+for reporting too: sentences from the same films as "train" that the brain has never heard, for when the others are used up.
 See `build_instructions` for where they come from.
 """
 

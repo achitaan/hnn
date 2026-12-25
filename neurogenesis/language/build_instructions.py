@@ -41,7 +41,8 @@ WHAT = {"HeatObject": "heat", "CoolObject": "cool", "CleanObject": "soak"}
 UNNAMED = ("GotoLocation", "ToggleObject")
 OTHERS = ("PickupObject", "PutObject", "SliceObject", *UNNAMED)
 CHANGING_PLACES = re.compile("microwave|fridge|sink|stove|bath|toaster|coffeemachine")
-KEEP = {"train": 6000, "valid_seen": 400, "valid_unseen": 400}         # so many of the steps in which nothing changes
+KEEP = {"train": 6000, "valid_seen": 400, "valid_unseen": 400, "set_aside": 400}         # so many of the steps in which nothing changes
+SET_ASIDE = 150         # sentences of each sort from the train films that are only for reporting
 
 
 def steps(folder: Path) -> Dict[Tuple[str, str], List[str]]:
@@ -79,6 +80,11 @@ def main() -> None:
     known = {*taken}
     told["train", NOTHING] = [t for t in told["train", NOTHING] if t not in known]
     told["train", TAKE] = taken
+    later = random.Random(6)            # set aside after `valid_unseen` had been used
+    for what in (*WHAT.values(), NOTHING):
+        texts = told["train", what]
+        spare = sorted({*later.sample(texts[KEEP["train"]:] if what == NOTHING else texts, SET_ASIDE)})
+        told["set_aside", what], told["train", what] = spare, [t for t in texts if t not in {*spare}]
     with gzip.GzipFile(FILE, "wb", mtime=0) as file:
         for (split, what), texts in sorted(told.items()):
             for text in texts[:KEEP[split]] if what in (TAKE, NOTHING) else texts:

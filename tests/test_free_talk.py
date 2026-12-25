@@ -33,12 +33,13 @@ def forms(wordings):
 
 def test_no_test_wording_is_a_lesson_or_used_twice():
     taught = {t.format(r="the {a}", q="{q}", e="{e}", c="{c}", n="{n}").strip(" .?!") for ways in LESSONS.values() for t in ways}
-    dev, final = forms(free_talk.DEV), forms(free_talk.FINAL)
-    assert not dev & final and not (dev | final) & taught
+    sets = [forms(w) for w in (free_talk.DEV, free_talk.FINAL, free_talk.FINAL_2)]
+    assert len(set().union(*sets)) == sum(map(len, sets)) and not set().union(*sets) & taught
 
 
 def test_instructions_for_the_test_are_not_among_those_it_learns_from():
     train = {text for _, text in heard("train")}
+    assert not train & {text for _, text in heard("set_aside")}
     assert len(train) > 10_000 and {what for what, _ in heard("valid_unseen")} >= {"heat", "cool", "soak", NOTHING}
 
 

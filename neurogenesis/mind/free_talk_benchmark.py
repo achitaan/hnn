@@ -51,6 +51,7 @@ THINGS = tuple(c for c in CORE_CONCEPTS if c not in ("water", "fire", "snow", "i
 TASTES = {"sweet": 0, "sour": 1, "salty": 2, "bitter": 3}
 ANSWERS = 2              # questions about one utterance that somebody has the patience to answer
 PER_WORDING, PER_INSTRUCTION = 2, 60
+SETS = {"dev": (free_talk.DEV, "valid_seen"), "final": (free_talk.FINAL, "valid_unseen"), "final_2": (free_talk.FINAL_2, "set_aside")}     # wordings, instructions
 RIGHT, ASKS, WRONG, IN_THE_END = MARKS = ("right", "asks", "wrong", "in the end")
 Item = Tuple[str, str, Callable[[Mind], None], Callable[[Mind, str], bool], Optional[str]]
 
@@ -252,13 +253,13 @@ def ask_again(mind: Mind, seed: int, wordings: free_talk.Wordings) -> List[Dict[
     return out
 
 
-def run_again(seed: int, folder: Path, final: bool, which: str) -> List[Dict[str, Any]]:
-    return ask_again(get_mind(seed, which, folder), seed, free_talk.FINAL if final else free_talk.DEV)
+def run_again(seed: int, folder: Path, wordings: str, which: str) -> List[Dict[str, Any]]:
+    return ask_again(get_mind(seed, which, folder), seed, SETS[wordings][0])
 
 
-def run_job(job: Tuple[int, int], folder: Path, final: bool, which: str, parts: int, only: Optional[str]) -> Tuple[int, List[Dict[str, Any]]]:
+def run_job(job: Tuple[int, int], folder: Path, wordings: str, which: str, parts: int, only: Optional[str]) -> Tuple[int, List[Dict[str, Any]]]:
     seed, part = job
-    items = Scenes(seed, free_talk.FINAL if final else free_talk.DEV).items("valid_unseen" if final else "valid_seen", PER_WORDING, PER_INSTRUCTION)
+    items = Scenes(seed, SETS[wordings][0]).items(SETS[wordings][1], PER_WORDING, PER_INSTRUCTION)
     items = [x for x in items if only is None or x[0].startswith(only)]
     return seed, examine(get_mind(seed, which, folder), items[part::parts])
 
@@ -277,6 +278,7 @@ def score(rows: List[Dict[str, Any]]) -> Dict[str, Dict[str, float]]:
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--final", action="store_true", help="report on the reserved final seeds and wordings")
+    ap.add_argument("--wordings", choices=[k for k in SETS if k != "dev"], default="final_2", help="which of the reserved ones; `final` was used first")
     ap.add_argument("--dir", type=Path, default=Path("/tmp/brains"), help="where `mind.benchmark` keeps raised brains")
     ap.add_argument("--which", default=JOINED)
     ap.add_argument("--only", help="groups that begin with this")
@@ -288,19 +290,20 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--again", action="store_true", help="only whether being answered helps with the same wording later")
     args = ap.parse_args(argv)
     seeds = args.seeds or (FINAL_SEEDS if args.final else DEV_SEEDS)
+    wordings = "dev" if not args.final else args.wordings
     if args.again:
         with ProcessPoolExecutor(args.workers or os.cpu_count() or 1) as pool:
-            found = list(pool.map(partial(run_again, folder=args.dir, final=args.final, which=args.which), seeds))
+            found = list(pool.map(partial(run_again, folder=args.dir, wordings=wordings, which=args.which), seeds))
         rates = {how: [float(np.mean([r[how] for r in rows])) for rows in found if rows] for how in ("answered", "not answered")}
         d = paired(rates["answered"], rates["not answered"])
         print(f"wordings asked about: {[len(rows) for rows in found]}")
         print(f"the same wording again, right: {100 * np.mean(rates['answered']):.1f} if it was answered, {100 * np.mean(rates['not answered']):.1f} if not, "
               f"{100 * d.mean:+.1f} ({100 * d.low:+.1f} to {100 * d.high:+.1f})")
         if args.out:
-            args.out.write_text(json.dumps({"final": args.final, "seeds": list(seeds), "rates": rates, "difference": d._asdict(), "rows": found}, indent=1))
+            args.out.write_text(json.dumps({"final": args.final, "wordings": wordings, "seeds": list(seeds), "rates": rates, "difference": d._asdict(), "rows": found}, indent=1))
         return 0
     parts = 4
-    run = partial(run_job, folder=args.dir, final=args.final, which=args.which, parts=parts, only=args.only)
+    run = partial(run_job, folder=args.dir, wordings=wordings, which=args.which, parts=parts, only=args.only)
     rows: Dict[int, List[Dict[str, Any]]] = {s: [] for s in seeds}
     with ProcessPoolExecutor(args.workers or os.cpu_count() or 1) as pool:
         for seed, found in pool.map(run, [(s, p) for s in seeds for p in range(parts)]):
@@ -324,7 +327,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                         print(f"  {k + ': ' + m:40s}{100 * d.mean:+6.1f}  ({100 * d.low:+.1f} to {100 * d.high:+.1f})")
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
-        args.out.write_text(json.dumps({"final": args.final, "seeds": list(seeds), "summary": summary, "gains": gains, "per_seed": per_seed}, indent=1))
+        args.out.write_text(json.dumps({"final": args.final, "wordings": wordings, "seeds": list(seeds), "summary": summary, "gains": gains, "per_seed": per_seed}, indent=1))
     if args.log:
         args.log.write_text("\n".join(json.dumps({"seed": s, **r}) for s in seeds for r in rows[s]))
     return 0
