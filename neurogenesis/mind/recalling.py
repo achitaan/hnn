@@ -394,7 +394,7 @@ class Recall(Conversation):
         if self.switch is None or "," not in words[:5]:
             return 0
         head = words[:words.index(",")]
-        means = any(w in _ASKING or w in self._nouns or self.listener.sort_of(w) not in (None, NEW) for w in head)
+        means = any(w in _ASKING or w in self._nouns or self.listener.sort_of(w) not in (None, NEW) or self._is_unexplained(w) for w in head)     # "i made a zorp , it is hot"
         return len(head) + 1 if head and not means and self.switch.may_call_for(head) and len(words) > len(head) + 2 else 0
 
     def _kind_of_recall(self, words: Sequence[str]) -> str:
