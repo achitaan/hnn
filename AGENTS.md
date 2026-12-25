@@ -132,11 +132,13 @@ Every change **must** preserve these invariants:
   - `talk.py` — `Talk`, around `Conversation` in `gpt-talk`: remembers what somebody did, retells it with a `Speaker`, and practises when the person says it differently. Sentences about things in view go on to `Conversation` unchanged. `talk_benchmark.py` — do corrections help, and do earlier conversations stay as good? Same seeds as `fair_benchmark`.
   - `judge.py` — what a sentence most likely means (`make_sense`); which of two sentences sounds right; takes the shared language test if `neurogenesis/language_test` is there.
 - `neurogenesis/world/` — Synthetic multi-sensory concept stimuli.
-- `neurogenesis/photos/` — Learning words from real photos and their captions, a separate circuit (nothing else in the brain uses it yet):
+- `neurogenesis/photos/` — Learning words from real photos and their captions, and talking about photos in the whole brain (`Mind.look_at`):
   - `eye.py` — `Eye`: small features learned by competition from the photos alone; computed directly. `FirstEye`: the old 96 receptors, for comparison.
   - `deep_eye.py` — `DeepEye`, the one in use: small features, combinations of them, and kinds of parts that matter for words; the last sheet learns from captions too. Computed directly, nothing is passed back between sheets.
   - `words.py` — `PhotoWords`: a spiking neuron per word heard, learning locally from words missed and words wrongly expected.
   - `talking.py` — `Talker`: word neurons that choose the next word from what was said and what is seen. `talking_benchmark.py`: scores its sentences on held-out photos (needs `link-parser` for grammar: `apt install link-grammar`).
+  - `asking.py` — `PhotoTalk`, held by `Mind.photos`: while photos are in view it takes every sentence first ("is there a dog ?", "which one has a train ?", "this is a zorp .") and leaves the rest to the conversation. `PhotoEar` learns the wordings (LESSONS), `NewWords` a word from a few photos.
+  - `asking_benchmark.py` — all of that through `Mind.say`, with controls. `held_out_asking.py` — its test wordings: DEV for tuning, FINAL only for reporting (used once so far), as are COCO's `fresh` photos. Never copy either into LESSONS.
   - `benchmark.py` — naming and caption matching on held-out photos. Same seeds as `fair_benchmark`. `tell.py` — raise one brain and ask it about your own photo.
 - `neurogenesis/training/` — Developmental & GPT training pipelines.
 - `neurogenesis/server/` & `web/` — FastAPI server and interactive Brain / Spiking GPT Studio UI.
@@ -243,8 +245,9 @@ python3 -m neurogenesis.benchmarks.scaling_benchmark          # 24 to 300 object
 python3 -m neurogenesis.mind.benchmark --dir /tmp/brains     # one brain with all skills; the first time it raises brains and teaches them, about 12 min per 4 seeds
 python3 -m neurogenesis.mind.one_brain_benchmark --dir /tmp/brains   # uses the minds of mind.benchmark; --whole adds the everyday things (raises them first, 13 min per brain)
 python3 -m neurogenesis.benchmarks.word_meanings_benchmark --dir /tmp/brains   # is a word heard in one skill understood in another; needs the minds of mind.benchmark; about 5 min (final seeds 10 min)
-python3 -m neurogenesis.world.photo_world                    # fetch 85,000 photos (13 GB of traffic, 2.7 GB kept), about 12 min
+python3 -m neurogenesis.world.photo_world                    # fetch 90,000 photos (14 GB of traffic, 2.8 GB kept), about 10 min
 python3 -m neurogenesis.photos.benchmark --conditions after  # words from photos; about 70 min for 4 brains on 4 cores
+python3 -m neurogenesis.photos.asking_benchmark --minds M --photos P   # talking about photos; M: brains of `mind.benchmark`, P: `<P>/after<seed>.npz` from `photos.benchmark --keep`; about 10 min per brain
 python3 -m neurogenesis.photos.talking_benchmark             # sentences about photos; about 30 min more with `--brains` (kept by `benchmark --keep`)
 python3 -m neurogenesis.transformer.whole_brain_benchmark    # one brain, every skill; about 25 min on 4 cores
 python3 -m neurogenesis.language_test.run joined             # every language skill in one brain; raises it first (25 min per brain, kept in /tmp)

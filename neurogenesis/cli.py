@@ -413,6 +413,14 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
         conversation.words = taught_store(kept, args.words)
     if args.notebook:
         conversation.model.notebook = Notebook(args.notebook)
+    if args.photos and args.every_skill and conversation.photos is None:
+        from neurogenesis.photos.asking import PhotoTalk
+
+        print("Learning to talk about what it sees in photos (about two minutes) ...")
+        conversation.photos = PhotoTalk.raised_on(Path(args.photos), conversation.listener, 0)
+    sees = getattr(conversation, "photos", None) is not None
+    if sees:
+        print('"/photo dog.jpg" shows it a photo, or several; then ask "what do you see ?" or "is there a dog ?", or say "this is a zorp .". "/photo" alone takes them away.')
     if args.every_skill:
         print('It can also do this: "i soak the pillow .", "why is it wet ?", "i want to drink something cold ."')
     print('Say something, such as "there is a bell and a pillow .", then "which one is loud ?".')
@@ -439,6 +447,21 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
         if line.lower().strip(" .!") == "good night":
             talk.sleep()
             print("good morning .")
+        elif sees and line.split()[0] == "/photo":
+            import numpy as np
+
+            from neurogenesis.world.photo_world import shrink
+
+            files = [Path(x) for x in line.split()[1:5]]
+            missing = [str(x) for x in files if not x.is_file()]
+            if missing:
+                print(f"(There is no {', '.join(missing)}.)")
+            elif files:
+                conversation.look_at(np.stack([shrink(x.read_bytes()) for x in files]))
+            else:
+                conversation.start_over()
+        elif sees and conversation.photos.fits is not None:
+            print(conversation.say(line).text)
         else:
             print(talk.say(line).text)
     if listening is not None and listening.still():
@@ -558,6 +581,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_speak.set_defaults(func=cmd_gpt_speak)
 
     p_talk = sub.add_parser("gpt-talk", help="Hold a conversation with a brain raised by gpt-train --everything")
+    p_talk.add_argument("--photos", metavar="BRAIN", help="With --every-skill: give it the sight that `photos.tell --raise BRAIN` learned, to talk about photos")
     p_talk.add_argument("--every-skill", action="store_true", help="One brain with every skill (keep it in another --memory)")
     p_talk.add_argument("--notebook", default=None, help="JSON notebook to write in, and to look things up in when unsure")
     p_talk.add_argument("--save", action="store_true", help="Keep the words and things it learned for next time")

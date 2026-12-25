@@ -246,14 +246,13 @@ class Examiner:
 
 
 def talk_as_before(mind: Mind, seed: int, final: bool) -> Dict[str, float]:
-    """The same conversations with and without a photo in view, of something it knows nothing else about."""
-    photos = load("fresh" if final else "dev").pictures
-    dull = next(p for p in photos if not (mind.look_at(p[None]), mind.scene)[1])
+    """The same conversations with and without a photo in view."""
+    photo = load("fresh" if final else "dev").pictures[:1]
     out = {}
     for name, look in (("without_photo", False), ("with_photo", True)):
         def start(look: bool = look):
             fresh = copy.deepcopy(mind)
-            fresh.look_at(dull[None]) if look else fresh.start_over()
+            fresh.look_at(photo) if look else fresh.start_over()
             return lambda text: fresh.say(text).text
         out[f"talk_{name}"] = evaluate(start, seed, "third" if final else "second", 40)["every turn"]
     return out

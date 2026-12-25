@@ -30,7 +30,7 @@ from typing import Any, Dict, FrozenSet, List, Optional, Sequence, Tuple
 import numpy as np
 
 from neurogenesis.conversation.conversation import LOST, NEW, Listener, Reply, spelled_out
-from neurogenesis.conversation.lessons import build_lessons
+from neurogenesis.conversation.lessons import THING, build_lessons
 from neurogenesis.conversation.sorting import Sorter
 from neurogenesis.photos.deep_eye import DeepEye
 from neurogenesis.photos.talking import Talker
@@ -43,6 +43,7 @@ THERE, EITHER, WHICH, SAY, CALLED, MEANS, OTHER = KINDS = ("there", "either", "w
 ASKED, LITTLE = "asked", "little"
 SEEN = "<seen>"
 PLACES = ("first", "second", "third", "fourth")
+_PHOTO = frozenset({"photo", "photos", "photograph", "picture", "pictures", "image"})
 _STOPS = frozenset(".?!;")
 _HOLD = ("a {n}", "a {n}", "a {n}", "an {n}", "the {n}", "any {n}", "some {n}", "{n}")
 
@@ -208,12 +209,13 @@ class NewWords:
         self.n_words, self.telling = n_words, max(1, min(self.TELLING, n_words // 4))
         self.net = PhotoWords([str(i) for i in range(self.ROOM)], 2 * n_words, 2 * self.telling, seed, use_cpp)
         self.net.net.syn_weight[:] = 0.0
+        self.settled = False
 
     def _cells(self, fits: np.ndarray) -> np.ndarray:
         order = np.argsort(fits, axis=1, kind="stable")
         return np.concatenate([np.sort(order[:, :self.telling], axis=1), self.n_words + np.sort(order[:, -self.telling:], axis=1)], axis=1).astype(np.int32)
 
-    def hear(self, name: str, fits: np.ndarray, remembered: np.ndarray) -> bool:
+    def hear(self, name: str, fits: np.ndarray) -> bool:
         """The word is said while these photos are in view. False if there is no room for another word."""
         if name not in self.names:
             if len(self.names) >= self.ROOM:
@@ -221,10 +223,13 @@ class NewWords:
             self.names.append(name)
         for cells in self._cells(fits):
             self.net.strengthen(cells, self.names.index(name), self.STRENGTHEN)
-        self.net.settle(self._cells(remembered))
+        self.settled = False
         return True
 
-    def fits(self, fits: np.ndarray) -> np.ndarray:
+    def fits(self, fits: np.ndarray, remembered: np.ndarray) -> np.ndarray:
+        if not self.settled:        # only when it is asked, so that hearing a word is quick
+            self.net.settle(self._cells(remembered))
+            self.settled = True
         return self.net.fits(self._cells(fits))[:, :len(self.names)]
 
 
@@ -243,6 +248,7 @@ class PhotoTalk:
         self.fits: Optional[np.ndarray] = None          # of the photos in view, (photos, words)
         self.fits_new: Optional[np.ndarray] = None
         self._several: Optional[Dict[str, str]] = None
+        self.guessed: Optional[str] = None              # what it took to be in the photo, of the things it knows by touch
         self._passed_on = False          # while the conversation answers instead
 
     def __deepcopy__(self, memo: Dict[int, Any]) -> "PhotoTalk":
@@ -276,14 +282,14 @@ class PhotoTalk:
     def look(self, pictures: np.ndarray) -> None:
         """`pictures`: (photos, SIDE, SIDE, 3), as `photo_world.shrink` gives them."""
         self.fits = self.words.fits(self.eye.look(pictures))
-        self.fits_new = None
+        self.fits_new = self.guessed = None
 
     def look_away(self) -> None:
-        self.fits = self.fits_new = None
+        self.fits = self.fits_new = self.guessed = None
 
     def _known(self, word: str) -> Optional[str]:
         """The word of its own that this one stands for, also if this one is only its plural."""
-        for w in (word, self.stands_for.get(word)):
+        for w in (word, self.stands_for.get(word), self.ear.ear.meaning(word)):
             if w is None:
                 continue
             if w in self.words.index or w in self.new.names:
@@ -305,7 +311,7 @@ class PhotoTalk:
             i = self.words.index[w]
             return self.fits[:, i] - self.needed[i]
         if self.fits_new is None or self.fits_new.shape[1] < len(self.new.names):
-            self.fits_new = self.new.fits(self.fits)
+            self.fits_new = self.new.fits(self.fits, self.remembered)
         return self.fits_new[:, self.new.names.index(w)] - float(np.median(self.needed))
 
     # -- Talking ----------------------------------------------------------------
@@ -319,15 +325,17 @@ class PhotoTalk:
             if word in _STOPS:
                 sentences.append([])
         sentences = [x for x in sentences if any(w not in _STOPS for w in x)]
-        wants = [self._wants(x) for x in sentences]
-        if all(kind == OTHER for kind, _ in wants) and (len(sentences) != 1 or mind.last is not None):
+        wants = [self._wants(mind, x) for x in sentences]
+        if all(kind == OTHER for kind, _ in wants) and not (len(sentences) == 1 and self._may_mean_photo(mind, sentences[0])):
             return None
         said, kind, ties = [], OTHER, 0
         for words, (kind, asked) in zip(sentences, wants):
             if kind == OTHER:
-                guess = self._guess(mind)
+                meant = self._may_mean_photo(mind, words)
+                guess = self._guess(mind) if meant else None
                 if guess is not None:
-                    mind.scene, mind.last = [guess], guess
+                    self.guessed = mind.last = guess
+                    mind.scene = [guess]
                     said.append(f"i think i see {guess} .")
                 self._passed_on = True
                 try:
@@ -335,23 +343,37 @@ class PhotoTalk:
                 finally:
                     self._passed_on = False
                 # Nothing that it touched is there or was spoken of
-                said.append("i can not tell from the photo ." if reply.text == LOST and mind.last is None else reply.text)
+                said.append("i can not tell from the photo ." if meant and reply.text == LOST and mind.last is None else reply.text)
                 ties += reply.simultaneous_count
             else:
                 said.append(self._respond(kind, asked, words))
         return Reply(" ".join(said), kind, mind.last, ties)
 
-    def _wants(self, words: List[str]) -> Tuple[str, List[str]]:
+    def _wants(self, mind: Any, words: List[str]) -> Tuple[str, List[str]]:
+        """What the sentence wants and which words it is about; OTHER if the conversation has more to say about that."""
         words = words if words[-1] in _STOPS else [*words, "."]
         kind, asked = self.ear.understand(words, several=len(self.fits) > 1)
-        if kind in (THERE, WHICH) and _HEAD_OF.get(self.ear.ear.meaning(asked[0]) or "", "visual") != "visual":
+        listener = self.ear.ear
+        shared = [listener.sort_of(w) not in (None, NEW) for w in asked]        # words that mean something in talk too
+        if kind in (THERE, WHICH) and _HEAD_OF.get(listener.meaning(asked[0]) or "", "visual") != "visual":
             return OTHER, []          # nobody sees whether it is cold
+        if kind == CALLED and shared[0]:
+            return OTHER, []
+        if kind == MEANS and (any(shared) or sum(self._known(w) is None for w in asked) != 1):
+            return OTHER, []          # "a zorp is a bell ." is for all of talk, and `_known` hears of it from there
+        # Once other things were spoken of, only what names something from photos, or the photo, is about it
+        others = [t for t in mind.scene if t != self.guessed]
+        if others and kind in (SAY, THERE, EITHER) and all(shared) and not _PHOTO & {*words}:
+            return OTHER, []
         return kind, asked
 
+    def _may_mean_photo(self, mind: Any, words: Sequence[str]) -> bool:
+        """Whether something is asked about a quality or a way of sensing, but nothing was named yet that it could be about."""
+        sorts = {mind.listener.sort_of(w) for w in words}
+        return len(self.fits) == 1 and not mind.scene and mind.last is None and not sorts & {THING, NEW} and bool(sorts & {"quality", "act"})
+
     def _guess(self, mind: Any) -> Optional[str]:
-        """The likeliest of the things that it knows by touch and that may be in the photo, if nothing else is spoken of."""
-        if len(self.fits) != 1 or mind.scene or mind.last is not None:
-            return None
+        """The likeliest of the things that it knows by touch and that may be in the photo."""
         likely = {}
         for w, i in self.words.index.items():
             thing = mind.listener.plain([w])[0]
@@ -367,15 +389,12 @@ class PhotoTalk:
         called = [f"{words[words.index(w) - 1]} {w}" if words.index(w) and words[words.index(w) - 1] in ("a", "an") else w for w in asked]
         if kind == CALLED:
             if self._known(asked[0]) is None or asked[0] in self.new.names:
-                if not self.new.hear(asked[0], self.fits, self.remembered):
+                if not self.new.hear(asked[0], self.fits):
                     return "i can not learn any more words ."
                 self.fits_new = None
             return f"okay , this is {called[0]} ."
         if kind == MEANS:
-            knows = [self._known(w) is not None for w in asked]
-            if knows[0] == knows[1]:
-                return "i see ." if knows[0] else self._no_idea(called[0])
-            new, old = asked[knows.index(False)], asked[knows.index(True)]
+            new, old = sorted(asked, key=lambda w: self._known(w) is not None)
             self.stands_for[new] = self._known(old)
             return f"okay , {new} means {old} ."
         fits = [self.fit(w) for w in asked]
@@ -401,7 +420,7 @@ class PhotoTalk:
         with open(path.with_name(path.stem + ".asking.npz"), "wb") as f:
             np.savez_compressed(
                 f, needed=self.needed, remembered=self.remembered, wants=self.ear.wants.net.syn_weight, plays=self.ear.plays.net.syn_weight,
-                new=self.new.net.net.syn_weight, usual=self.new.net.usual, spread=self.new.net.spread,
+                new=self.new.net.net.syn_weight,
                 meta=json.dumps({"seed": self.ear.seed, "little": sorted(self.ear.little), "wants": self.ear.wants.state(), "plays": self.ear.plays.state(),
                                  "names": self.new.names, "stands_for": self.stands_for}))
 
@@ -418,7 +437,6 @@ class PhotoTalk:
             out = cls(words, eye, ear, d["needed"], d["remembered"], Talker.load(talker) if talker.exists() else None)
             out.new.names, out.stands_for = meta["names"], meta["stands_for"]
             out.new.net.net.syn_weight[:] = d["new"]
-            out.new.net.usual, out.new.net.spread = d["usual"], d["spread"]
         return out
 
 
