@@ -271,6 +271,11 @@ class Dweller(Housekeeper):
         usual = self._usual(known)
         known.felt = {**usual, **(known.felt or {})}
 
+    def _spot(self, using: str) -> Optional[Tuple[int, int]]:
+        """The number of what a doing takes, and the room where that is; None if there is none here."""
+        number = int(using.split()[1])
+        return (number, self.furniture[number]) if number in self.furniture else None
+
     def _facts(self) -> FrozenSet[Fact]:
         held = self.held is not None
         return frozenset({("place", self.place), ("thing", "held" if held else "here"), ("hand", "full" if held else "free")})
@@ -283,9 +288,11 @@ class Dweller(Housekeeper):
         before = self._whole(thing)
         if before is None:
             return None
-        device = None if using is None else int(using.split()[1])
-        if device is not None and not self._go(self.furniture.get(device)):
-            return None
+        device = None
+        if using is not None:
+            device, room = self._spot(using) or (None, None)
+            if not self._go(room):
+                return None
         facts, known = self._facts(), self.mind.model.consequences
         event = known.known_as(action, using, facts) if known is not None else None
         expected = join(self._foresee(split(before), event)) if event is not None else before
@@ -333,7 +340,7 @@ class Dweller(Housekeeper):
         if known is None:
             return []
         steps = {e: known.step(e) for e in known.events if e not in self.elsewhere and (e not in known.doings or known.doings[e].reliable > known.TRUST)}
-        return [e for e, s in steps.items() if (s.action in self.home.actions if s.using is None else int(s.using.split()[1]) in self.furniture)]
+        return [e for e, s in steps.items() if (s.action in self.home.actions if s.using is None else self._spot(s.using) is not None)]
 
     # -- What people call cold ----------------------------------------------------------
 
@@ -525,13 +532,13 @@ class Dweller(Housekeeper):
         for e in steps:
             using = self.mind.model.consequences.step(e).using
             if using is not None:
-                room = self.furniture[int(using.split()[1])]
+                room = self._spot(using)[1]
                 walk, place = walk + self._between(place, room), room
         return walk + self._between(place, self.person_at) + 4 * len(steps)
 
     def _pursue(self, aim: Aim) -> None:
         before = self.acts
-        taught = {GO: self._pursue_go, DO: self._pursue_do, MAKE: self._pursue_make, NAME: self._pursue_name}[aim.sort](aim)
+        taught = getattr(self, f"_pursue_{aim.sort}")(aim)
         self.log.append((self.days, aim, taught))
         self.taught_lately[aim.sort] += self.LATELY * (taught - self.taught_lately[aim.sort])
         if self.acts == before:                    # nothing came of it; do not think of the same again and again
