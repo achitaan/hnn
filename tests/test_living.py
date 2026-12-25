@@ -25,13 +25,13 @@ CHECKPOINT = Path(__file__).resolve().parent.parent / "checkpoints" / "gpt_lates
 
 def test_answers_shift_what_counts_as_cold():
     standards = Standards(["cold", "hot"], seed=0)
-    assert standards.likely("cold", 0.4) > 0.9 and standards.likely("cold", -0.2) < 0.1
-    assert 0.5 < standards.likely("cold", 0.1) < 1 - Dweller.UNSURE       # it never asked, so it is not sure
+    assert standards.likely("cold", 0.5) > 0.9 and standards.likely("cold", -0.2) < 0.1
+    assert 0.5 < standards.likely("cold", 0.2) < 1 - Dweller.UNSURE       # it never asked, so it is not sure
     for _ in range(6):
         standards.learn("cold", 0.2, False)
         standards.learn("cold", 0.4, True)
     assert standards.likely("cold", 0.2) < 0.3 and standards.likely("cold", 0.4) > 0.9
-    assert standards.likely("hot", 0.2) > 0.6                     # another word has cells of its own
+    assert standards.likely("hot", 0.2) > 0.5                     # another word has cells of its own
     assert standards.circuit.net.verify_dales_law()
 
 

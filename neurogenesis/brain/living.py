@@ -310,7 +310,7 @@ class Dweller(Housekeeper):
         self._sense_all_truly(thing)
         after = self.whole[thing]
         for word, yes in answered.items():                # a lukewarm thing is no colder for having been dropped
-            if abs(self._clearly(word, self.things[thing].felt) - self._clearly(word, felt_before)) < self.STILL:
+            if word in self.words and abs(self._clearly(word, self.things[thing].felt) - self._clearly(word, felt_before)) < self.STILL:
                 self.answers[thing, word] = yes
         if self.learning:
             self.done.append((before, action, using))
