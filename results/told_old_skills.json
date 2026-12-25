@@ -1,0 +1,936 @@
+{
+ "note": "The brain before (339dc3f) and after it remembers what it is told: 8 final seeds, wordings for tuning (parts talk, language and around of mind.benchmark and one_brain_benchmark). diff, low and high from shared.scoring.paired.",
+ "scores": {
+  "one_talk: small talk | every turn": {
+   "old": 0.978125,
+   "new": 0.9775568181818182,
+   "diff": -0.0005681818181818149,
+   "low": -0.0014477329239490368,
+   "high": 0.0003113692875854069
+  },
+  "one_talk: small talk | flawless conversations": {
+   "old": 0.8218749999999999,
+   "new": 0.815625,
+   "diff": -0.0062500000000000056,
+   "low": -0.01592506216343951,
+   "high": 0.0034250621634394976
+  },
+  "one_talk: small talk | ask about new thing": {
+   "old": 1.0,
+   "new": 0.9930555555555556,
+   "diff": -0.0069444444444444475,
+   "low": -0.023365446191616564,
+   "high": 0.00947655730272767
+  },
+  "one_talk: small talk | describe": {
+   "old": 0.9244845236723329,
+   "new": 0.9218249492042477,
+   "diff": -0.0026595744680851102,
+   "low": -0.00894846875423614,
+   "high": 0.0036293198180659195
+  },
+  "one_talk: small talk | new thing described": {
+   "old": 1.0,
+   "new": 1.0,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: small talk | new word used": {
+   "old": 1.0,
+   "new": 1.0,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: small talk | same question, other thing": {
+   "old": 0.7955424477483302,
+   "new": 0.7955424477483302,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: small talk | scene": {
+   "old": 1.0,
+   "new": 1.0,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: small talk | thing arrives": {
+   "old": 1.0,
+   "new": 1.0,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: small talk | thing changes": {
+   "old": 1.0,
+   "new": 1.0,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: small talk | thing leaves": {
+   "old": 0.9558823529411764,
+   "new": 0.9558823529411764,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: small talk | unknown word": {
+   "old": 1.0,
+   "new": 1.0,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: small talk | which one": {
+   "old": 0.9949979991996799,
+   "new": 0.9949979991996799,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: small talk | word explained": {
+   "old": 1.0,
+   "new": 1.0,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: small talk | yes or no": {
+   "old": 0.9671730134262633,
+   "new": 0.9671730134262633,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right skill | after events, changed": {
+   "old": 1.0,
+   "new": 1.0,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right skill | after events, unchanged": {
+   "old": 1.0,
+   "new": 1.0,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right skill | compare": {
+   "old": 1.0,
+   "new": 1.0,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right skill | happen": {
+   "old": 1.0,
+   "new": 1.0,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right skill | how": {
+   "old": 0.978125,
+   "new": 0.978125,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right skill | is it hot or loud": {
+   "old": 1.0,
+   "new": 1.0,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right skill | make": {
+   "old": 1.0,
+   "new": 1.0,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right skill | mixed: asks what a new thing is": {
+   "old": 1.0,
+   "new": 1.0,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right skill | mixed: fetched, then asked": {
+   "old": 1.0,
+   "new": 1.0,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right skill | mixed: fetched, then happens": {
+   "old": 1.0,
+   "new": 1.0,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right skill | mixed: just named, compare": {
+   "old": 1.0,
+   "new": 1.0,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right skill | mixed: just named, is it hot or loud": {
+   "old": 1.0,
+   "new": 1.0,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right skill | mixed: just named, then happens": {
+   "old": 1.0,
+   "new": 1.0,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right skill | mixed: sensed, then happens": {
+   "old": 1.0,
+   "new": 1.0,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right skill | mixed: told, then happens, changed": {
+   "old": 1.0,
+   "new": 1.0,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right skill | the thing nothing happened to": {
+   "old": 1.0,
+   "new": 1.0,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right skill | why": {
+   "old": 0.9609375,
+   "new": 0.9609375,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right skill | wish": {
+   "old": 0.996875,
+   "new": 0.996875,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right answer | after events, changed": {
+   "old": 0.8961764035656903,
+   "new": 0.8961764035656903,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right answer | after events, unchanged": {
+   "old": 0.9593750000000001,
+   "new": 0.9593750000000001,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right answer | compare": {
+   "old": 0.9623910699515539,
+   "new": 0.9623910699515539,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right answer | happen": {
+   "old": 1.0,
+   "new": 1.0,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right answer | how": {
+   "old": 0.953125,
+   "new": 0.953125,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right answer | is it hot or loud": {
+   "old": 0.9856951428985328,
+   "new": 0.9856951428985328,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right answer | make": {
+   "old": 0.996875,
+   "new": 0.996875,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right answer | mixed: asks what a new thing is": {
+   "old": 1.0,
+   "new": 1.0,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right answer | mixed: fetched, then asked": {
+   "old": 0.9841517857142857,
+   "new": 0.9841517857142857,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right answer | mixed: fetched, then happens": {
+   "old": 1.0,
+   "new": 1.0,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right answer | mixed: just named, compare": {
+   "old": 1.0,
+   "new": 1.0,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right answer | mixed: just named, is it hot or loud": {
+   "old": 1.0,
+   "new": 1.0,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right answer | mixed: just named, then happens": {
+   "old": 0.8576388888888888,
+   "new": 0.8576388888888888,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right answer | mixed: sensed, then happens": {
+   "old": 0.9058785885895859,
+   "new": 0.9058785885895859,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right answer | mixed: told, then happens, changed": {
+   "old": 0.9240067812412046,
+   "new": 0.9240067812412046,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right answer | the thing nothing happened to": {
+   "old": 0.984375,
+   "new": 0.984375,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right answer | why": {
+   "old": 0.8313988095238096,
+   "new": 0.8313988095238096,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right answer | wish": {
+   "old": 0.971875,
+   "new": 0.971875,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: conversations, third | every turn": {
+   "old": 0.9568181818181818,
+   "new": 0.9564393939393939,
+   "diff": -0.0003787878787878812,
+   "low": -0.0020023657018594532,
+   "high": 0.0012447899442836906
+  },
+  "language: conversations, third | flawless conversations": {
+   "old": 0.7124999999999999,
+   "new": 0.7083333333333333,
+   "diff": -0.004166666666666666,
+   "low": -0.01401926771496993,
+   "high": 0.005685934381636599
+  },
+  "language: conversations, third | ask about new thing": {
+   "old": 0.9736842105263158,
+   "new": 0.9736842105263158,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: conversations, third | describe": {
+   "old": 0.907629341760297,
+   "new": 0.910536318504483,
+   "diff": 0.0029069767441860517,
+   "low": -0.003966930963932518,
+   "high": 0.009780884452304621
+  },
+  "language: conversations, third | new thing described": {
+   "old": 0.975,
+   "new": 0.975,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: conversations, third | new word used": {
+   "old": 0.859172077922078,
+   "new": 0.859172077922078,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: conversations, third | same question, other thing": {
+   "old": 0.6577505827505827,
+   "new": 0.6577505827505827,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: conversations, third | scene": {
+   "old": 1.0,
+   "new": 1.0,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: conversations, third | thing arrives": {
+   "old": 1.0,
+   "new": 1.0,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: conversations, third | thing changes": {
+   "old": 1.0,
+   "new": 1.0,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: conversations, third | thing leaves": {
+   "old": 0.8129419191919192,
+   "new": 0.8129419191919192,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: conversations, third | unknown word": {
+   "old": 1.0,
+   "new": 1.0,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: conversations, third | which one": {
+   "old": 0.9892214767214768,
+   "new": 0.9892214767214768,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: conversations, third | word explained": {
+   "old": 0.9160173160173161,
+   "new": 0.9160173160173161,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: conversations, third | yes or no": {
+   "old": 0.9681784328795198,
+   "new": 0.9622125237886108,
+   "diff": -0.005965909090909105,
+   "low": -0.0152151462934211,
+   "high": 0.0032833281116028904
+  },
+  "language: conversations, talk | every turn": {
+   "old": 0.8912878787878787,
+   "new": 0.9053030303030303,
+   "diff": 0.014015151515151522,
+   "low": 0.009336444219764718,
+   "high": 0.018693858810538325
+  },
+  "language: conversations, talk | flawless conversations": {
+   "old": 0.3125,
+   "new": 0.37916666666666665,
+   "diff": 0.06666666666666667,
+   "low": 0.03335879588220207,
+   "high": 0.09997453745113126
+  },
+  "language: conversations, talk | ask about new thing": {
+   "old": 0.8254683332663209,
+   "new": 0.8685056139680752,
+   "diff": 0.04303728070175439,
+   "low": 0.0006175389998097913,
+   "high": 0.08545702240369898
+  },
+  "language: conversations, talk | describe": {
+   "old": 0.9265473606024817,
+   "new": 0.9183951866894382,
+   "diff": -0.008152173913043487,
+   "low": -0.021674336318131524,
+   "high": 0.005369988492044548
+  },
+  "language: conversations, talk | new thing described": {
+   "old": 1.0,
+   "new": 1.0,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: conversations, talk | new word used": {
+   "old": 0.8102994227994228,
+   "new": 0.8241883116883117,
+   "diff": 0.013888888888888895,
+   "low": -0.01895311460545534,
+   "high": 0.04673089238323313
+  },
+  "language: conversations, talk | same question, other thing": {
+   "old": 0.6213335275835276,
+   "new": 0.6392822455322456,
+   "diff": 0.017948717948717954,
+   "low": -0.009930421877969196,
+   "high": 0.0458278577754051
+  },
+  "language: conversations, talk | scene": {
+   "old": 1.0,
+   "new": 1.0,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: conversations, talk | thing arrives": {
+   "old": 1.0,
+   "new": 1.0,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: conversations, talk | thing changes": {
+   "old": 1.0,
+   "new": 1.0,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: conversations, talk | thing leaves": {
+   "old": 0.7440972222222222,
+   "new": 0.7440972222222222,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: conversations, talk | unknown word": {
+   "old": 0.8273273063143753,
+   "new": 0.837743972981042,
+   "diff": 0.010416666666666671,
+   "low": -0.014214835954091502,
+   "high": 0.035048169287424845
+  },
+  "language: conversations, talk | which one": {
+   "old": 0.8765961674557009,
+   "new": 0.8784901068496402,
+   "diff": 0.0018939393939393923,
+   "low": -0.0025845156280166343,
+   "high": 0.006372394415895419
+  },
+  "language: conversations, talk | word explained": {
+   "old": 0.8307968073593074,
+   "new": 0.8307968073593074,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: conversations, talk | yes or no": {
+   "old": 0.8258685587761675,
+   "new": 0.9049102894890939,
+   "diff": 0.07904173071292636,
+   "low": 0.053030099291455406,
+   "high": 0.10505336213439731
+  },
+  "language: word forms | every turn": {
+   "old": 0.9812584399289717,
+   "new": 0.9812584399289717,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: word forms | scene": {
+   "old": 1.0,
+   "new": 1.0,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: word forms | plural": {
+   "old": 0.975,
+   "new": 0.975,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: word forms | touch_feel": {
+   "old": 0.9958333333333333,
+   "new": 0.9958333333333333,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: word forms | taste_bite": {
+   "old": 1.0,
+   "new": 1.0,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: word forms | most": {
+   "old": 0.936790380755898,
+   "new": 0.936790380755898,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: who did what, fourth | every question": {
+   "old": 0.975625,
+   "new": 0.9768749999999999,
+   "diff": 0.0012500000000000011,
+   "low": -0.0017057803144909815,
+   "high": 0.004205780314490984
+  },
+  "language: who did what, fourth | active, doer": {
+   "old": 0.98125,
+   "new": 0.98125,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: who did what, fourth | two": {
+   "old": 0.96875,
+   "new": 0.96875,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: who did what, fourth | passive, doer": {
+   "old": 0.984375,
+   "new": 0.984375,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: who did what, fourth | active, done to": {
+   "old": 0.971875,
+   "new": 0.971875,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: who did what, fourth | passive, done to": {
+   "old": 0.971875,
+   "new": 0.978125,
+   "diff": 0.0062500000000000056,
+   "low": -0.008528901572454908,
+   "high": 0.02102890157245492
+  },
+  "language: who did what, fifth | every question": {
+   "old": 0.8925000000000001,
+   "new": 0.889375,
+   "diff": -0.0031250000000000028,
+   "low": -0.006235097353170254,
+   "high": -1.4902646829751884e-05
+  },
+  "language: who did what, fifth | active, doer": {
+   "old": 0.99375,
+   "new": 0.984375,
+   "diff": -0.009375000000000008,
+   "low": -0.020192048341993465,
+   "high": 0.001442048341993447
+  },
+  "language: who did what, fifth | two": {
+   "old": 0.871875,
+   "new": 0.871875,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: who did what, fifth | passive, doer": {
+   "old": 0.996875,
+   "new": 0.99375,
+   "diff": -0.0031250000000000028,
+   "low": -0.01051445078622746,
+   "high": 0.004264450786227454
+  },
+  "language: who did what, fifth | active, done to": {
+   "old": 0.815625,
+   "new": 0.8125,
+   "diff": -0.003124999999999989,
+   "low": -0.016519517040340364,
+   "high": 0.010269517040340386
+  },
+  "language: who did what, fifth | passive, done to": {
+   "old": 0.784375,
+   "new": 0.784375,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "corrections, alone | at once": {
+   "old": 0.7843749999999999,
+   "new": 0.7843749999999999,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "corrections, alone | once corrected": {
+   "old": 0.9112554112554112,
+   "new": 0.9112554112554112,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "corrections, alone | later": {
+   "old": 0.971875,
+   "new": 0.971875,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "corrections, joined | at once": {
+   "old": 0.7843749999999999,
+   "new": 0.778125,
+   "diff": -0.0062500000000000056,
+   "low": -0.01592506216343951,
+   "high": 0.0034250621634394976
+  },
+  "corrections, joined | once corrected": {
+   "old": 0.9112554112554112,
+   "new": 0.8897276334776334,
+   "diff": -0.02152777777777777,
+   "low": -0.054876102311079214,
+   "high": 0.011820546755523673
+  },
+  "corrections, joined | later": {
+   "old": 0.971875,
+   "new": 0.971875,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "skills, mind | after events, changed": {
+   "old": 0.9427083333333333,
+   "new": 0.9427083333333333,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "skills, mind | after events, unchanged": {
+   "old": 0.9375,
+   "new": 0.9375,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "skills, mind | compare": {
+   "old": 0.9655637254901961,
+   "new": 0.9655637254901961,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "skills, mind | happen": {
+   "old": 1.0,
+   "new": 1.0,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "skills, mind | how": {
+   "old": 0.9666666666666667,
+   "new": 0.9666666666666667,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "skills, mind | is it hot or loud": {
+   "old": 0.9739541951374544,
+   "new": 0.9739541951374544,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "skills, mind | make": {
+   "old": 0.9916666666666667,
+   "new": 0.9916666666666667,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "skills, mind | mixed: fetched, then asked": {
+   "old": 0.9768696692323695,
+   "new": 0.9768696692323695,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "skills, mind | mixed: fetched, then happens": {
+   "old": 1.0,
+   "new": 1.0,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "skills, mind | mixed: sensed, then happens": {
+   "old": 0.9557692307692307,
+   "new": 0.9557692307692307,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "skills, mind | mixed: told, then happens, changed": {
+   "old": 0.9463490988500664,
+   "new": 0.9463490988500664,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "skills, mind | the thing nothing happened to": {
+   "old": 1.0,
+   "new": 1.0,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "skills, mind | why": {
+   "old": 0.865719696969697,
+   "new": 0.865719696969697,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "skills, mind | wish": {
+   "old": 0.945,
+   "new": 0.945,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "skills, through talk | after events, changed": {
+   "old": 0.9427083333333333,
+   "new": 0.9427083333333333,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "skills, through talk | after events, unchanged": {
+   "old": 0.9375,
+   "new": 0.9375,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "skills, through talk | compare": {
+   "old": 0.9655637254901961,
+   "new": 0.9655637254901961,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "skills, through talk | happen": {
+   "old": 0.9824918717486995,
+   "new": 0.9824918717486995,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "skills, through talk | how": {
+   "old": 0.9666666666666667,
+   "new": 0.9666666666666667,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "skills, through talk | is it hot or loud": {
+   "old": 0.9739541951374544,
+   "new": 0.9739541951374544,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "skills, through talk | make": {
+   "old": 0.9916666666666667,
+   "new": 0.9916666666666667,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "skills, through talk | mixed: fetched, then asked": {
+   "old": 0.9768696692323695,
+   "new": 0.9768696692323695,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "skills, through talk | mixed: fetched, then happens": {
+   "old": 1.0,
+   "new": 1.0,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "skills, through talk | mixed: sensed, then happens": {
+   "old": 0.9557692307692307,
+   "new": 0.9557692307692307,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "skills, through talk | mixed: told, then happens, changed": {
+   "old": 0.9463490988500664,
+   "new": 0.9463490988500664,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "skills, through talk | the thing nothing happened to": {
+   "old": 1.0,
+   "new": 1.0,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "skills, through talk | why": {
+   "old": 0.8407196969696971,
+   "new": 0.8407196969696971,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "skills, through talk | wish": {
+   "old": 0.945,
+   "new": 0.945,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  }
+ }
+}
