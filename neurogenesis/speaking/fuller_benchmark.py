@@ -369,7 +369,7 @@ def asked(brain: Telling, seed: int, final: bool) -> Dict[str, Any]:
 def get_brain(seed: int, folder: Path) -> Telling:
     path = folder / "telling" / str(seed)
     talk = Talk(get_mind(seed, "all", folder), get_speaker(seed, folder))
-    fresh = not path.with_suffix(".teller.npz").exists()
+    fresh = not all(p.exists() for p in Telling._paths(path))
     brain = Telling.around(talk, path, seed=seed)
     if fresh:
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -398,6 +398,7 @@ def run_job(job: Tuple[int, bool, str, Tuple[str, ...]]) -> Dict[str, Any]:
     if "asked" in parts:
         out["asked"] = asked(brain, seed, final)
     if "talk" in parts:
+        brain.start_over()
         for name, talk in (("before", brain.brain), ("now", brain)):
             marks = evaluate(talker(talk), seed, "final_2" if final else "third", 40)
             out.setdefault("talk", {})[name] = {k: marks[k] for k in ("every turn", "flawless conversations")}

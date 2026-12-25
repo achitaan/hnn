@@ -347,10 +347,10 @@ ASKING[ALL] += (
 ASKING[HAPPENED] += (
     *_frames(("what happened", "what has happened", "tell me what happened", "say what happened", "so what happened"), ("now ?", "so far ?", "before ?", "to it ?", "while i was away ?", "with all of this ?", "in here ?")),
     *_frames(("tell me", "can you tell me", "say", "tell me again", "explain"), ("what was done .", "what you have done .", "what i have done .", "what has been done .", "all that was done .", "all that happened .", "what happened to {n} .")),
-    *_frames(("what did you", "what did i", "what did we", "what have you", "what have i"), ("do before ?", "do here ?", "do so far ?", "done so far ?", "done to {n} ?", "do with {n} before ?")),
+    *_frames(("what did you", "what did i", "what did we", "what have you", "what have i"), ("do before ?", "do here ?", "do so far ?", "done so far ?", "done with them ?", "do with {n} before ?")),
 )
 ASKING[TOLD] += (
-    *_frames(("what did i", "what have i"), ("tell you before ?", "tell you so far ?", "told you so far ?", "say so far ?", "say of {n} ?", "tell you of {n} ?", "tell you today ?")),
+    *_frames(("what did i", "what have i"), ("tell you until now ?", "tell you so far ?", "told you so far ?", "say so far ?", "say of {n} ?", "tell you of {n} ?", "tell you today ?")),
     *_frames(("tell me", "can you tell me", "say", "repeat", "do you know", "do you remember"), ("what i told you before .", "what i said to you .", "what i told you about {n} .", "what i said about {n} .", "all i told you .", "the things i told you .")),
     *_frames(("what were you", "what have you been"), ("told so far ?", "told before ?", "told by me ?", "told of {n} ?")),
     *_frames(("tell me what", "say what", "tell me all that"), ("you were told about {n} .", "you have been told .", "you have heard .", "you heard about {n} .", "you were told by me .")),
@@ -365,6 +365,9 @@ class Request:
     def __init__(self, seed: int = 0, use_cpp: bool = True):
         self.sorter = Sorter(REQUESTS, seed + 23, n_cues=8192, use_cpp=use_cpp)
         self.seed = seed
+
+    def __deepcopy__(self, memo: Dict[int, Any]) -> "Request":
+        return self      # it does not change by listening
 
     @staticmethod
     def cues(words: Sequence[str], things: Any) -> List[Tuple[str, ...]]:
