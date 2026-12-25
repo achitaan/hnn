@@ -306,7 +306,7 @@ def look_again(question: str, texts: Sequence[str], cues: Sequence[Sequence[Cue]
     kind = what_is_asked(question).kind[-1:]
     new = [[k for k in dict.fromkeys(keys(words_in(t))) if k not in asked] for t in texts]
     is_a = [_says_it_is(t, shelves[0]) for t in texts]
-    tied: List[Tuple[Hashable, List[Optional[float]]]] = [(("with", n), [_tie(kind, k, shelf) for k in new]) for n, shelf in enumerate(shelves)]
+    tied: List[Tuple[str, List[Optional[float]]]] = [(f"with {n}", [_tie(kind, k, shelf) for k in new]) for n, shelf in enumerate(shelves)]
     tied.append(("is a", [_tie(kind, k, shelves[0]) for k in is_a]))
     out = []
     for i in range(len(texts)):

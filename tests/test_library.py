@@ -10,7 +10,7 @@ from neurogenesis.library.encyclopedia import Encyclopedia, _article_rows, stem,
 from neurogenesis.library.judging import Judge
 from neurogenesis.library.looking_up import DO_NOT_KNOW, LOOK_UP, Elsewhere, LookingUp
 from neurogenesis.library.reader import Reader
-from neurogenesis.library.reading import candidates, compare_options, read_for, what_is_asked
+from neurogenesis.library.reading import candidates, compare_options, look_again, read_for, what_is_asked
 from neurogenesis.library.remembering import Finding, Findings, Knowing, asked_words, reworded
 
 ARTICLES = [
@@ -37,6 +37,20 @@ def test_search_finds_the_page_and_counts(shelf):
     assert shelf.together(["capital"], ["nepal", "iron"]).tolist() == [[2, 0]]
     assert shelf.rarity("zebra") > shelf.rarity("capital")
     assert stem("planets") == stem("planet") and stem("orbiting") == stem("orbits")
+
+
+def test_searching_with_several_words_in_turn_is_the_same_as_one_by_one(shelf):
+    asked, others = ["capit", "nepal"], [["oslo"], ["asia", "countri"], ["nepal"], ["zebra"], []]
+    one_by_one = [shelf.search(asked + o, 3, [1.0] * 2 + [1.5] * len(o)) for o in others]
+    assert shelf.search_each(asked, others, 3, 1.5) == one_by_one
+    assert not shelf._score.any()
+
+
+def test_a_second_look_finds_the_passage_that_has_both(shelf):
+    cues, pages = look_again("What is the capital of Norway?", ["Oslo", "Kathmandu"], [[("x",)], []], [2.0, 1.0], [shelf])
+    assert not any(isinstance(part, tuple) for c in cues for cue in c for part in cue)      # else they are not read back as they were saved
+    assert ("x",) in cues[0] and ("first", 1) in cues[1] and ("behind", 4) in cues[1]
+    assert shelf[pages[0][1]].title == "Norway"
 
 
 def test_what_is_asked_and_what_may_be_the_answer():
