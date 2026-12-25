@@ -422,6 +422,9 @@ class Recall(Conversation):
                     *([THEN] if when and some and qualities else ())}
         return self.recaller.sort(shape, frozenset(possible))
 
+    def _asks_for_what_was_said(self, words: Sequence[str]) -> bool:
+        return self._kind_of_recall(words) != ELSE or self._said_once(words) is not None
+
     def _is_deed(self, word: str) -> bool:
         return self.events is not None and word not in self.events.familiar and word in self.events.goes_with
 
@@ -555,6 +558,11 @@ class Recall(Conversation):
             return None                 # "is it hot ?" does not say what it is about
         fits = [t for t in self.diary.told if t.kind != but and all(any(_same_word(w, x) for x in t.words) for w in asked)]
         return self._again(fits[-1:]) if fits else None
+
+    def _hears_said(self, words: Sequence[str]) -> None:
+        """What is to be written down from now on was said in these words, and what it knows of the things in them counts."""
+        self._hearing = tuple(words)
+        self._bring_back(self._hearing)
 
     def _take_in(self, words: List[str]) -> Tuple[str, str]:
         """First of all, a sentence may ask for something that was said; and if it tells something, that is kept."""

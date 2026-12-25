@@ -1,0 +1,625 @@
+{
+ "seeds": [
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008
+ ],
+ "final": true,
+ "what": "old skills with and without listening loosely (mind.benchmark: language, one talk, wishes; the same brains, code and sentences)",
+ "summary": {
+  "language: conversations, final_2: every turn": {
+   "before": 0.9049242424242424,
+   "after": 0.8696969696969696,
+   "mean": -0.035227272727272746,
+   "low": -0.05567180005259767,
+   "high": -0.014782745401947822
+  },
+  "language: conversations, final_2: flawless conversations": {
+   "before": 0.4,
+   "after": 0.2833333333333333,
+   "mean": -0.11666666666666667,
+   "low": -0.17037399452894197,
+   "high": -0.06295933880439136
+  },
+  "language: conversations, final_2: ask about new thing": {
+   "before": 1.0,
+   "after": 0.9325070488721805,
+   "mean": -0.06749295112781956,
+   "low": -0.14631624347458339,
+   "high": 0.01133034121894426
+  },
+  "language: conversations, final_2: describe": {
+   "before": 0.870067179214119,
+   "after": 0.8516229912086168,
+   "mean": -0.018444188005502182,
+   "low": -0.03771531692238006,
+   "high": 0.0008269409113756954
+  },
+  "language: conversations, final_2: new thing described": {
+   "before": 1.0,
+   "after": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: conversations, final_2: new word used": {
+   "before": 0.6141594516594516,
+   "after": 0.6027958152958153,
+   "mean": -0.01136363636363636,
+   "low": -0.03823436649537254,
+   "high": 0.015507093768099816
+  },
+  "language: conversations, final_2: same question, other thing": {
+   "before": 0.5916181041181041,
+   "after": 0.4348096348096348,
+   "mean": -0.1568084693084693,
+   "low": -0.2277252999251845,
+   "high": -0.08589163869175412
+  },
+  "language: conversations, final_2: scene": {
+   "before": 1.0,
+   "after": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: conversations, final_2: thing arrives": {
+   "before": 1.0,
+   "after": 0.9821428571428571,
+   "mean": -0.017857142857142863,
+   "low": -0.06008257592129974,
+   "high": 0.02436829020701401
+  },
+  "language: conversations, final_2: thing changes": {
+   "before": 0.9206257092726422,
+   "after": 0.9003554390023719,
+   "mean": -0.02027027027027027,
+   "low": -0.06820184293769158,
+   "high": 0.027661302397151026
+  },
+  "language: conversations, final_2: thing leaves": {
+   "before": 0.7997474747474748,
+   "after": 0.7955808080808081,
+   "mean": -0.004166666666666652,
+   "low": -0.13028655763629102,
+   "high": 0.12195322430295771
+  },
+  "language: conversations, final_2: unknown word": {
+   "before": 0.9824507389162561,
+   "after": 0.9463679280489625,
+   "mean": -0.03608281086729363,
+   "low": -0.08063571686158036,
+   "high": 0.008470095126993087
+  },
+  "language: conversations, final_2: which one": {
+   "before": 0.8694057034257339,
+   "after": 0.8355224257861175,
+   "mean": -0.03388327763961636,
+   "low": -0.08734064278161918,
+   "high": 0.019574087502386456
+  },
+  "language: conversations, final_2: word explained": {
+   "before": 0.8616680194805195,
+   "after": 0.8710430194805194,
+   "mean": 0.009374999999999994,
+   "low": -0.032332635805900234,
+   "high": 0.05108263580590022
+  },
+  "language: conversations, final_2: yes or no": {
+   "before": 0.9418408724930464,
+   "after": 0.8542503385302298,
+   "mean": -0.08759053396281657,
+   "low": -0.15171346359043092,
+   "high": -0.02346760433520223
+  },
+  "language: word forms: every turn": {
+   "before": 0.9334755684467797,
+   "after": 0.917190492899447,
+   "mean": -0.016285075547332717,
+   "low": -0.04111108882922683,
+   "high": 0.0085409377345614
+  },
+  "language: word forms: scene": {
+   "before": 1.0,
+   "after": 0.9708333333333333,
+   "mean": -0.02916666666666666,
+   "low": -0.07492712348876675,
+   "high": 0.016593790155433427
+  },
+  "language: word forms: plural": {
+   "before": 0.7916666666666667,
+   "after": 0.775,
+   "mean": -0.016666666666666663,
+   "low": -0.046458131970603486,
+   "high": 0.013124798637270157
+  },
+  "language: word forms: touch_feel": {
+   "before": 0.9666666666666667,
+   "after": 0.9791666666666666,
+   "mean": 0.012499999999999997,
+   "low": -0.008233982354468313,
+   "high": 0.03323398235446831
+  },
+  "language: word forms: taste_bite": {
+   "before": 1.0,
+   "after": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: word forms: most": {
+   "before": 0.9232080579063338,
+   "after": 0.8768736053218812,
+   "mean": -0.04633445258445258,
+   "low": -0.10066756477855059,
+   "high": 0.007998659609645423
+  },
+  "language: who did what, final: every question": {
+   "before": 0.9775,
+   "after": 0.97625,
+   "mean": -0.0012500000000000011,
+   "low": -0.004205780314490984,
+   "high": 0.0017057803144909815
+  },
+  "language: who did what, final: active, doer": {
+   "before": 0.98125,
+   "after": 0.98125,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: who did what, final: two": {
+   "before": 0.965625,
+   "after": 0.965625,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: who did what, final: passive, doer": {
+   "before": 0.99375,
+   "after": 0.99375,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: who did what, final: active, done to": {
+   "before": 0.96875,
+   "after": 0.965625,
+   "mean": -0.0031250000000000028,
+   "low": -0.01051445078622746,
+   "high": 0.004264450786227454
+  },
+  "language: who did what, final: passive, done to": {
+   "before": 0.978125,
+   "after": 0.975,
+   "mean": -0.0031250000000000028,
+   "low": -0.01051445078622746,
+   "high": 0.004264450786227454
+  },
+  "language: who did what, final_2: every question": {
+   "before": 0.985,
+   "after": 0.985625,
+   "mean": 0.0006250000000000006,
+   "low": -0.004585180426939302,
+   "high": 0.005835180426939303
+  },
+  "language: who did what, final_2: active, doer": {
+   "before": 0.984375,
+   "after": 0.9875,
+   "mean": 0.0031250000000000028,
+   "low": -0.004264450786227454,
+   "high": 0.01051445078622746
+  },
+  "language: who did what, final_2: two": {
+   "before": 0.9718749999999999,
+   "after": 0.9718749999999999,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: who did what, final_2: passive, doer": {
+   "before": 0.990625,
+   "after": 0.99375,
+   "mean": 0.0031250000000000028,
+   "low": -0.01431696636179134,
+   "high": 0.020566966361791346
+  },
+  "language: who did what, final_2: active, done to": {
+   "before": 0.984375,
+   "after": 0.98125,
+   "mean": -0.0031250000000000028,
+   "low": -0.01051445078622746,
+   "high": 0.004264450786227454
+  },
+  "language: who did what, final_2: passive, done to": {
+   "before": 0.99375,
+   "after": 0.99375,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: small talk: every turn": {
+   "before": 0.9522727272727273,
+   "after": 0.9053977272727273,
+   "mean": -0.04687499999999997,
+   "low": -0.05656005190504069,
+   "high": -0.037189948094959256
+  },
+  "one_talk: small talk: flawless conversations": {
+   "before": 0.621875,
+   "after": 0.390625,
+   "mean": -0.23124999999999998,
+   "low": -0.30079389098330844,
+   "high": -0.16170610901669152
+  },
+  "one_talk: small talk: ask about new thing": {
+   "before": 0.9398379527249496,
+   "after": 0.8082292127377266,
+   "mean": -0.13160873998722294,
+   "low": -0.20361914322780744,
+   "high": -0.05959833674663845
+  },
+  "one_talk: small talk: describe": {
+   "before": 0.9185419592201299,
+   "after": 0.9205899699630892,
+   "mean": 0.002048010742959183,
+   "low": -0.013904756177131768,
+   "high": 0.018000777663050135
+  },
+  "one_talk: small talk: new thing described": {
+   "before": 1.0,
+   "after": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: small talk: new word used": {
+   "before": 0.975,
+   "after": 0.8696428571428572,
+   "mean": -0.10535714285714286,
+   "low": -0.2541081802331016,
+   "high": 0.04339389451881591
+  },
+  "one_talk: small talk: same question, other thing": {
+   "before": 0.618970408676291,
+   "after": 0.545442792501616,
+   "mean": -0.07352761617467499,
+   "low": -0.12746824108517324,
+   "high": -0.019586991264176734
+  },
+  "one_talk: small talk: scene": {
+   "before": 1.0,
+   "after": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: small talk: thing arrives": {
+   "before": 1.0,
+   "after": 0.9406935154217763,
+   "mean": -0.059306484578223725,
+   "low": -0.1061644285999104,
+   "high": -0.01244854055653704
+  },
+  "one_talk: small talk: thing changes": {
+   "before": 0.9975,
+   "after": 0.9809278911667789,
+   "mean": -0.01657210883322105,
+   "low": -0.036935677375166884,
+   "high": 0.0037914597087247807
+  },
+  "one_talk: small talk: thing leaves": {
+   "before": 0.8338249985308809,
+   "after": 0.810015474721357,
+   "mean": -0.023809523809523822,
+   "low": -0.1364106786472754,
+   "high": 0.08879163102822778
+  },
+  "one_talk: small talk: unknown word": {
+   "before": 0.9327797498309669,
+   "after": 0.9213214164976335,
+   "mean": -0.011458333333333334,
+   "low": -0.03149070558384043,
+   "high": 0.00857403891717376
+  },
+  "one_talk: small talk: which one": {
+   "before": 0.9825029641142833,
+   "after": 0.8897089043070995,
+   "mean": -0.09279405980718389,
+   "low": -0.12514357278976396,
+   "high": -0.060444546824603804
+  },
+  "one_talk: small talk: word explained": {
+   "before": 0.9710227272727273,
+   "after": 0.9594486531986532,
+   "mean": -0.011574074074074084,
+   "low": -0.02996243071283121,
+   "high": 0.006814282564683041
+  },
+  "one_talk: small talk: yes or no": {
+   "before": 0.9341074033671883,
+   "after": 0.8515337248577852,
+   "mean": -0.08257367850940318,
+   "low": -0.13149937459641856,
+   "high": -0.03364798242238782
+  },
+  "one_talk: right skill: after events, changed": {
+   "before": 1.0,
+   "after": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right skill: after events, unchanged": {
+   "before": 1.0,
+   "after": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right skill: compare": {
+   "before": 1.0,
+   "after": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right skill: happen": {
+   "before": 1.0,
+   "after": 0.9986979166666666,
+   "mean": -0.0013020833333333287,
+   "low": -0.004381021160928088,
+   "high": 0.0017768544942614308
+  },
+  "one_talk: right skill: how": {
+   "before": 0.790625,
+   "after": 0.878125,
+   "mean": 0.08750000000000001,
+   "low": 0.004647717531717777,
+   "high": 0.17035228246828224
+  },
+  "one_talk: right skill: is it hot or loud": {
+   "before": 1.0,
+   "after": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right skill: make": {
+   "before": 0.9375,
+   "after": 0.925,
+   "mean": -0.012499999999999983,
+   "low": -0.09610209216297108,
+   "high": 0.07110209216297111
+  },
+  "one_talk: right skill: mixed: asks what a new thing is": {
+   "before": 1.0,
+   "after": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right skill: mixed: fetched, then asked": {
+   "before": 1.0,
+   "after": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right skill: mixed: fetched, then happens": {
+   "before": 1.0,
+   "after": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right skill: mixed: just named, compare": {
+   "before": 1.0,
+   "after": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right skill: mixed: just named, is it hot or loud": {
+   "before": 1.0,
+   "after": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right skill: mixed: just named, then happens": {
+   "before": 1.0,
+   "after": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right skill: mixed: sensed, then happens": {
+   "before": 1.0,
+   "after": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right skill: mixed: told, then happens, changed": {
+   "before": 1.0,
+   "after": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right skill: the thing nothing happened to": {
+   "before": 1.0,
+   "after": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right skill: why": {
+   "before": 0.7973336792851111,
+   "after": 0.9348958333333334,
+   "mean": 0.13756215404822214,
+   "low": 0.004885018903792643,
+   "high": 0.2702392891926516
+  },
+  "one_talk: right skill: wish": {
+   "before": 0.903125,
+   "after": 0.878125,
+   "mean": -0.02499999999999998,
+   "low": -0.047343598977952595,
+   "high": -0.0026564010220473666
+  },
+  "one_talk: right answer: after events, changed": {
+   "before": 0.8958735152153187,
+   "after": 0.9038974506907627,
+   "mean": 0.008023935475444083,
+   "low": -0.016563239077281612,
+   "high": 0.03261111002816978
+  },
+  "one_talk: right answer: after events, unchanged": {
+   "before": 0.95,
+   "after": 0.95625,
+   "mean": 0.006249999999999992,
+   "low": -0.008528901572454886,
+   "high": 0.02102890157245487
+  },
+  "one_talk: right answer: compare": {
+   "before": 0.9623910699515539,
+   "after": 0.9623910699515539,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right answer: happen": {
+   "before": 1.0,
+   "after": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right answer: how": {
+   "before": 0.765625,
+   "after": 0.846875,
+   "mean": 0.08124999999999999,
+   "low": 0.009934006136476839,
+   "high": 0.15256599386352315
+  },
+  "one_talk: right answer: is it hot or loud": {
+   "before": 0.9835464507538131,
+   "after": 0.9856650948216097,
+   "mean": 0.0021186440677966045,
+   "low": -0.0028911530754084326,
+   "high": 0.007128441211001642
+  },
+  "one_talk: right answer: make": {
+   "before": 0.890625,
+   "after": 0.8875,
+   "mean": -0.003124999999999989,
+   "low": -0.0314703454001433,
+   "high": 0.02522034540014332
+  },
+  "one_talk: right answer: mixed: asks what a new thing is": {
+   "before": 1.0,
+   "after": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right answer: mixed: fetched, then asked": {
+   "before": 0.9859953703703703,
+   "after": 0.9817948314591537,
+   "mean": -0.004200538911216661,
+   "low": -0.01275464501878267,
+   "high": 0.004353567196349347
+  },
+  "one_talk: right answer: mixed: fetched, then happens": {
+   "before": 1.0,
+   "after": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right answer: mixed: just named, compare": {
+   "before": 1.0,
+   "after": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right answer: mixed: just named, is it hot or loud": {
+   "before": 1.0,
+   "after": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right answer: mixed: just named, then happens": {
+   "before": 0.8451388888888889,
+   "after": 0.8638888888888889,
+   "mean": 0.018750000000000003,
+   "low": -0.025586704717364704,
+   "high": 0.06308670471736472
+  },
+  "one_talk: right answer: mixed: sensed, then happens": {
+   "before": 0.9079663782509051,
+   "after": 0.9085244956568486,
+   "mean": 0.0005581174059435118,
+   "low": -0.018004528993024977,
+   "high": 0.019120763804912
+  },
+  "one_talk: right answer: mixed: told, then happens, changed": {
+   "before": 0.9301898732720696,
+   "after": 0.9382855988288458,
+   "mean": 0.008095725556776179,
+   "low": -0.01349560280681019,
+   "high": 0.029687053920362548
+  },
+  "one_talk: right answer: the thing nothing happened to": {
+   "before": 0.9875,
+   "after": 0.9875,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right answer: why": {
+   "before": 0.68620654102949,
+   "after": 0.8043527379053694,
+   "mean": 0.11814619687587953,
+   "low": -0.0052762549689645555,
+   "high": 0.24156864872072362
+  },
+  "one_talk: right answer: wish": {
+   "before": 0.875,
+   "after": 0.853125,
+   "mean": -0.02187499999999999,
+   "low": -0.04258807061707057,
+   "high": -0.0011619293829294199
+  },
+  "wishes: understood": {
+   "before": 0.9425,
+   "after": 0.9425,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "wishes: reached": {
+   "before": 0.96,
+   "after": 0.96,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "wishes: reached_goal_given": {
+   "before": 0.985,
+   "after": 0.985,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  }
+ }
+}

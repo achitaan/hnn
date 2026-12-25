@@ -86,6 +86,11 @@ def tagged_speech(split: str, children_too: bool = False) -> List[Tagged]:
     return out
 
 
+def said_to_children() -> List[str]:
+    """The same utterances as they were written down."""
+    return _file("aochildes.txt").read_text(encoding="utf-8").splitlines()
+
+
 def heard_speech() -> List[List[str]]:
     """Utterances in the order in which children of growing age heard them, one list of words each."""
     tested = {tuple(w for w, _ in u) for split in ("dev", "test") for u in tagged_speech(split) if len(u) >= 4}

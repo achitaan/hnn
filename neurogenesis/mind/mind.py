@@ -37,8 +37,10 @@ from neurogenesis.conversation.events import build_event_lessons
 from neurogenesis.conversation.goals import LESSONS as WISH_LESSONS, GoalListener, say as say_wish, ways_to_say
 from neurogenesis.conversation.lessons import ADD, DEFINE, DEFINED, LITTLE, TELL, THING, Lesson, build_lessons
 from neurogenesis.conversation.sorting import Sorter
-from neurogenesis.mind.recalling import ELSE, Recall, Recaller, learn_to_recall
+from neurogenesis.mind.gist import Gist
 from neurogenesis.mind.lessons import CALLS, COMPARE, HAPPEN, HOW, MAKE, TALK, WHY, WISH, build
+from neurogenesis.mind.readings import LISTENING, Readings, learn_gist
+from neurogenesis.mind.recalling import Recall, Recaller, learn_to_recall
 from neurogenesis.shared.experience import N_FELT, Diary, Episode, Moment, join
 from neurogenesis.shared.words import Meanings
 from neurogenesis.transformer.episodes import ParsedPrompt, tokenize_text
@@ -170,7 +172,7 @@ class Switchboard:
         return self.calls.sort([self._cues(words, in_view)], [possible])[0][0] or TALK
 
 
-class Mind(Recall):
+class Mind(Readings, Recall):
     """`tools`, `wishes`, `actor` and `workshop` may be missing; the brain then does without that skill."""
 
     SURE_ENOUGH = 0.5        # a plan has to come out right in its head more often than this to be told to somebody
@@ -255,6 +257,7 @@ class Mind(Recall):
 
     def start_over(self) -> None:
         super().start_over()
+        self.guess = None                               # what it asked about, to find out what was meant
         self.sensed: Dict[str, Dict[str, Any]] = {}     # what was felt of the things that are really there
         self.places: Dict[str, int] = {}                # where each of them was met
         self.reach: Reach = {}
@@ -371,7 +374,9 @@ class Mind(Recall):
         """Whether one of its skills is meant, or it waits for an answer, so that this is no story about somebody."""
         words = [self.listener.own_name(w) for w in tokenize_text(text)]
         words = self.listener.plain(words)
-        return (bool(self.unknown) or self._kind_of_recall(words) != ELSE or self._said_once(words) is not None
+        if self.guess is not None and self._answers(words):
+            return True
+        return (bool(self.unknown) or self._asks_for_what_was_said(words)
                 or self._calls_for(words, wish=self.actor is not None and self.wishes is not None) != TALK)
 
     def say(self, text: str) -> Reply:
@@ -387,6 +392,9 @@ class Mind(Recall):
                 return Reply(learned, DEFINE, self.last, self._ties)
         for word in words:
             self._study(word)
+        settled = self._settle(words)
+        if settled is not None:
+            return settled
         if self.actor is not None and self.wishes is not None and self.puzzle is None:
             if self._calls_for(words, wish=True) == WISH:
                 goal = self.wishes.understand(text)
@@ -820,6 +828,8 @@ class Mind(Recall):
             meta["wishes"] = {"verbs": sorted(self.wishes.verbs), "little": sorted(self.wishes.little), "plays": self.wishes.plays.state(),
                               "seed": self.wishes.plays.seed - 5}
             arrays["wishes"] = self.wishes.plays.net.syn_weight
+        if self.gist is not None:
+            meta["gist"], arrays["gist"] = self.gist.state(), self.gist.wants.net.syn_weight
         if self.tools is not None:
             self.tools.tools.save(path.with_suffix(".tools.npz"))
             self.tools.save(path.with_suffix(".checking.npz"))
@@ -859,6 +869,8 @@ class Mind(Recall):
         if "actor" in meta["has"] and home is not None:
             actor = Actor.load(path.with_suffix(".acting.npz"), model, home)
         mind = cls.of(talk, switch, tools, wishes, actor, workshop)
+        if "gist" in meta:
+            mind.listen_with(Gist.restore(ear, talk.words, meta["gist"], data["gist"]))
         if "chooser" in meta["has"]:
             mind.chooser = Chooser.load(path.with_suffix(".choosing.npz"))
             if meta["chooses_in_talk"]:
@@ -956,18 +968,21 @@ def learn_what_is_called_for(mind: Mind, seed: int, knows_ways: Optional[bool] =
 
 def learn_everything(
     model: SpikingCorticalTransformer, seed: int = 0, home: Optional[HomeWorld] = None,
-    workshop: Optional[Callable[[str], Optional[Thing]]] = None, play: int = 3000, talks: int = 800, **language: Any,
+    workshop: Optional[Callable[[str], Optional[Thing]]] = None, play: int = 3000, talks: int = 800, listening: int = LISTENING, **language: Any,
 ) -> Mind:
     """Teach one brain that knows words and objects to converse, and then every other skill, one after
     another. `language`: what else to give `learn_to_converse`."""
     mind = Mind.of(learn_to_converse(model, seed, **language), workshop=workshop)
-    learn_skills(mind, seed, SKILLS, home, play, talks)
+    learn_skills(mind, seed, SKILLS, home, play, talks, listening)
     return mind
 
 
 def learn_skills(mind: Mind, seed: int, skills: Sequence[str] = SKILLS, home: Optional[HomeWorld] = None,
-                 play: int = 3000, talks: int = 800) -> None:
-    """Teach a brain that can converse these skills, and then what they have in common. It goes on learning at home."""
+                 play: int = 3000, talks: int = 800, listening: int = LISTENING) -> None:
+    """
+    Teach a brain that can converse these skills, and then what they have in common. It goes on learning at home.
+    `listening`: lessons per kind of sentence in listening loosely (see `gist`), 0 for none.
+    """
     for skill in skills:
         learn_skill(mind, skill, seed, home, play, talks, go_on=True)
     if "acting" in skills:
@@ -975,3 +990,5 @@ def learn_skills(mind: Mind, seed: int, skills: Sequence[str] = SKILLS, home: Op
     learn_shared_meanings(mind, seed)
     learn_what_is_called_for(mind, seed)
     learn_to_recall(mind, seed)
+    if listening:
+        learn_gist(mind, seed, listening)
