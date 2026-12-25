@@ -212,7 +212,8 @@ class Discoverer(Resident):
         """What it would play with next, if it felt like playing."""
         far = {p: n for p, (n, _) in self._far(self.place).items()}
         near = [i for i, t in self.things.items() if not t.given_up and (i == self.held or t.place in far) and i in self.kinds]
-        toys = {k: i for k in sorted({self.kinds[i] for i in near}) if (i := self._nearest(k)) is not None and i in near}
+        toys = {k: i for k in sorted({self.kinds[i] for i in near}) if (i := self._nearest(k)) is not None and i in near
+                and len(self.met_on.get(k, (0, 0))) > 1 and not k.startswith("not ")}         # what is gone tomorrow is of no use
         if not toys or len(near) < 2:
             return []
         room = lambda i: self.place if i == self.held else self.things[i].place
@@ -225,10 +226,11 @@ class Discoverer(Resident):
                     acts = far[room(i)] + self._between(room(i), room(toy)) + self.EFFORT
                     plays.append((Aim(PLAY, 0.0, thing=i, steps=(kind,)), self._as_option(PLAY, kind, self.came_of.get(kind, []), self._novelty(kind, felt), acts)))
         pries: List[Tuple[Aim, Option]] = []
+        untried = min((len(self.keys.get(k, ())) for k in toys), default=0)                     # first everything once
         for place, lid in self.lids.items() if not any(map(any, self.keys.values())) else ():
             for kind, toy in toys.items() if lid in ("locked", "stuck") and place in far else ():
                 tries = self.keys.get(kind, [])
-                if len(tries) < self.ENOUGH:
+                if len(tries) == untried < self.ENOUGH:
                     acts = far[room(toy)] + self._between(room(toy), place) + 2
                     pries.append((Aim(PRY, 0.0, place=place, steps=(kind,)), self._as_option(PRY, kind, tries, 1.0 / (1 + len(tries)), acts)))
         return [self._pick(some) for some in (plays, pries) if some]
@@ -246,8 +248,7 @@ class Discoverer(Resident):
         """What has come of it often says more than what came of it once. `fits`: how fresh it still is."""
         lately = came[-self.RECENT:]
         said = {"tool": 2 * (float(np.sum(lately)) + 1) / (len(lately) + 2) - 1} if lately else {}
-        strange = (0.8 if len(self.met_on.get(kind, ())) > 1 else 0.3) if kind in self.sketches else -0.8
-        return Option(sort, kind, own=strange, said=said, unsure=novelty, fits=3.0 / (3.0 + len(came)), acts=acts)
+        return Option(sort, kind, own=0.8 if kind in self.sketches else -0.8, said=said, unsure=novelty, fits=3.0 / (3.0 + len(came)), acts=acts)
 
     def _heard(self, sort: str, news: Optional[float], start: int) -> float:
         decision = self._decided.pop(sort, None)
