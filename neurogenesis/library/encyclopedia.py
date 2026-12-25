@@ -26,6 +26,7 @@ from typing import Dict, Iterable, Iterator, List, NamedTuple, Optional, Sequenc
 import numpy as np
 
 CACHE = Path.home() / ".cache" / "neurogenesis" / "library"
+MORE_BOOKS = [CACHE / "large", CACHE / "science", CACHE]      # in the order they are used
 SOURCE = "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.simple/train-00000-of-00001.parquet"
 LARGE_SOURCE = "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/main/20231101.en/train-{:05d}-of-{:05d}.parquet"
 LARGE_FILES, LONG_ARTICLE, BEGINNING = 41, 3000, 6      # letters an article must have, passages that are kept of it

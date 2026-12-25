@@ -48,10 +48,10 @@ def _line_with(text: str, answer: str, asked: str) -> str:
 
 
 class Reader:
-    LR, CHOICE_LR = (0.03, 0.003), (0.03, 0.003)
+    LR, CHOICE_LR = (0.03, 0.003), (0.02, 0.001)
     DOUBT_LR = (0.10, 0.01)
-    CHOICE_ROUNDS = 3
-    AGAIN_LR, AGAIN_ROUNDS = (0.03, 0.003), 3
+    CHOICE_ROUNDS = 5
+    AGAIN_LR, AGAIN_ROUNDS = (0.02, 0.001), 5
     FEW = 10
     WATCHED = 1500          # its last answers in practice, from which it learns when to doubt itself
 
@@ -160,6 +160,10 @@ _shelves: List[Encyclopedia] = []
 _first: List[Reader] = []
 
 
+def shelf_names(folders: Sequence[Path]) -> str:
+    return "-".join("simple" if f == CACHE else f.name for f in folders)
+
+
 def _open(folders: Sequence[Path], first: Optional[Path] = None) -> None:
     _shelves[:] = [Encyclopedia(f) for f in folders]
     _first[:] = [Reader.load(first, _shelves)] if first else []
@@ -186,13 +190,12 @@ def lessons(kind: str, folders: Sequence[Path], workers: int = 3) -> Lessons:
     What is noticed about every candidate for every practice question. `kind`: "general" (all candidates), "again" (the
     best of these for a brain with seed 0, looked up once more; every brain practises on that same selection) or "science".
     """
-    names = "-".join("simple" if f == CACHE else f.name for f in folders)
-    kept = CACHE / f"lessons_{kind}_{names}.pkl"
+    kept = CACHE / f"lessons_{kind}_{shelf_names(folders)}.pkl"
     if not kept.exists():
         asked = questions.science("practice") if kind == "science" else questions.general("practice")
         first = None
         if kind == "again":
-            asked, first = asked[:AGAIN], CACHE / f"first_look_{folders[0].name}.npz"
+            asked, first = asked[:AGAIN], CACHE / f"first_look_{shelf_names(folders[:1])}.npz"
             reader = Reader([])
             reader.practise_finding(lessons("general", folders[:1], workers))
             reader.save(first)
