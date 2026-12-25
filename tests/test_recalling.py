@@ -1,0 +1,130 @@
+"""Remembering what it was told, on other days and in other conversations."""
+
+import copy
+
+import numpy as np
+import pytest
+
+from neurogenesis.family.talk import Talk, raise_speaker
+from neurogenesis.mind import held_out_memory
+from neurogenesis.mind.benchmark import workshop
+from neurogenesis.mind.memory_benchmark import make_life
+from neurogenesis.mind.mind import Mind, learn_everything
+from neurogenesis.mind.recalling import LESSONS, ago, time_in
+from neurogenesis.shared.experience import Diary, Episode, Hearsay, Moment, N_FELT
+from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
+
+SEED = 3
+
+
+@pytest.fixture(scope="module")
+def raised():
+    model = SpikingCorticalTransformer.load_checkpoint("checkpoints/gpt_latest.npz")
+    mind = learn_everything(model, SEED, workshop=workshop(SEED), play=1500, talks=60)
+    for line in ("the pillow is wet now .", "the lemon is not cold .", "i heat the coin .", "the bell kicked the rock .", "my name is sam ."):
+        mind.say(line)
+    mind.sleep()
+    return mind
+
+
+@pytest.fixture
+def mind(raised):
+    return copy.deepcopy(raised)
+
+
+def test_no_held_out_wording_is_in_the_lessons():
+    asked = {w for words in (held_out_memory.DEV, held_out_memory.SECOND, held_out_memory.FINAL) for kind in ("was", "when", "about", "did", "day") for w in words[kind]}
+    same = {w.replace("{r}", "the {n}").replace("{s}", "the {n} is {q}").replace("<when>", x) for ways in LESSONS.values() for w in ways for x in ("{when}", "{day}")}
+    assert not asked & same
+
+
+def test_days_are_understood_and_counted():
+    assert time_in("was it wet three days ago ?".split()) == (3, ["was", "it", "wet", "<when>", "?"])
+    assert time_in("the day before yesterday it rained".split())[0] == 2
+    assert time_in("is it wet ?".split())[0] is None
+    assert [ago(d) for d in (0, 1, 2)] == ["today", "yesterday", "two days ago"]
+
+
+def test_what_was_told_counts_the_next_day(mind):
+    assert mind.say("is the pillow wet ?").text == "yes , the pillow is wet . you told me yesterday ."
+    assert mind.say("is the coin hot ?").text.startswith("yes")
+    assert "heat" in mind.say("why is the coin hot ?").text
+    assert mind.say("is the lemon cold ?").text.startswith("no")
+
+
+def test_another_thing_of_the_kind_is_not_the_one_it_was_told_of(mind):
+    never_told = copy.deepcopy(mind)
+    never_told.forget_told()
+    for line in ("i see a pillow and a coin .", "is the pillow wet ?", "is the coin hot ?", "which one is dry ?", "what does the pillow feel like ?"):
+        assert mind.say(line).text == never_told.say(line).text
+
+
+def test_the_last_word_counts_and_the_day_before_is_remembered(mind):
+    mind.say("the pillow is dry .")
+    mind.sleep()
+    assert mind.say("is the pillow wet ?").text.startswith("no")
+    assert mind.say("was the pillow wet yesterday ?").text.startswith("no")
+    assert mind.say("was the pillow wet two days ago ?").text.startswith("yes")
+
+
+def test_who_did_it_days_ago(mind):
+    for _ in range(3):
+        mind.sleep()
+    assert "bell" in mind.say("who kicked the rock ?").text
+    assert mind.say("who kicked the lemon ?").text == "i do not know ."
+
+
+def test_more_events_than_it_keeps_in_mind(mind):
+    for thing in ("apple", "honey", "snow", "bread", "mint", "coffee", "ice", "fire", "wood"):
+        mind.say(f"the girl kicked the {thing} .")
+    assert "girl" in mind.say("who kicked the apple ?").text
+
+
+def test_when_and_whether_something_was_said(mind):
+    assert "yesterday" in mind.say("when did i say that the pillow is wet ?").text
+    assert mind.say("did i tell you that the pillow is wet ?").text.startswith("yes")
+    assert mind.say("did i tell you that the pillow is hard ?").text.startswith("no")
+    assert "sam" in mind.say("what is my name ?").text
+
+
+def test_what_is_taken_back_is_forgotten(mind):
+    mind.say("the apple is wet .")
+    mind.say("in other words , the apple is hard .")
+    told = [t for t in mind.diary.told if t.about == "apple"]
+    assert [t.what for t in told] == [("hard",)]
+    mind.say("they say the snow is hot . is that true ?")
+    assert not [t for t in mind.diary.told if t.about == "snow"]
+
+
+def test_hearsay_is_not_learned_as_experience(mind):
+    known, lived = mind.model.consequences, len(mind.diary)
+    before = known.net.syn_weight.copy() if hasattr(known, "net") else None
+    mind.say("the mint is hot .")
+    assert len(mind.diary) == lived and mind._learned_from == lived
+    if before is not None:
+        assert np.array_equal(before, known.net.syn_weight)
+
+
+def test_saved_and_loaded_through_talk(mind, tmp_path):
+    talk = Talk(mind, raise_speaker(0))
+    talk.say("the dog ate the bread .")
+    talk.sleep()
+    talk.save(tmp_path / "brain.npz")
+    again = Talk.load(tmp_path / "brain.npz", Mind.load(tmp_path / "brain.npz"))
+    assert again.told == talk.told and again.conversation.diary.told == mind.diary.told and again.conversation.diary.day == mind.diary.day
+    assert again.say("is the pillow wet ?").text.startswith("yes") and "dog" in again.say("who ate the bread ?").text
+    assert again.say("when did i say that the pillow is wet ?").text.startswith("two days ago")
+
+
+def test_a_diary_keeps_hearsay_apart(tmp_path):
+    moment = Moment(np.zeros(N_FELT, np.float32))
+    diary = Diary([Episode(moment, "heat", moment, "bench")], [Hearsay(1, 2, "is", ("the", "ice", "is", "wet", "."), "ice", ("wet",))], day=3, talk=4)
+    diary.save(tmp_path / "diary.npz")
+    again = Diary.load(tmp_path / "diary.npz")
+    assert (again.told, again.day, again.talk, len(again)) == (diary.told, 3, 4, 1)
+    assert again.only(lambda e: False).told == diary.told and all(isinstance(e, Episode) for e in again)
+
+
+def test_the_same_life_is_asked_of_every_brain():
+    a, b = make_life(1, "DEV"), make_life(1, "DEV")
+    assert a.said == b.said and [x[:2] for x in a.asked] == [x[:2] for x in b.asked]

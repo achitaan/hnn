@@ -610,9 +610,13 @@ class Conversation:
             if word is not None:
                 self.puzzle = (word, [])
             else:
-                reply, kind = self._respond(words)
+                reply, kind = self._take_in(words)
                 said.append(reply)
-        return Reply(" ".join(said), kind, self.last, self._ties)
+        return Reply(" ".join(s for s in said if s), kind, self.last, self._ties)
+
+    def _take_in(self, words: List[str]) -> Tuple[str, str]:
+        """One sentence of an utterance; see `mind.recalling.Recall`."""
+        return self._respond(words)
 
     def _respond(self, words: List[str]) -> Tuple[str, str]:
         """What it says, and what it took the sentence to want."""

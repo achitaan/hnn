@@ -382,6 +382,7 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
     from neurogenesis.family.talk import Talk, raise_speaker
     from neurogenesis.language.listening import Listening
     from neurogenesis.mind.mind import Mind, learn_everything
+    from neurogenesis.mind.recalling import learn_to_recall
     from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
     from neurogenesis.world.home_world import HomeWorld
 
@@ -394,6 +395,8 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
             print("Meanwhile it listens to 4.3 million words of real speech to children (only this once: a download of 29 MB, then about two and a half minutes).")
     if saved.exists():
         talk = Talk.load(saved, Mind.load(saved, home=home) if args.every_skill else None)
+        if args.every_skill and talk.conversation.recaller is None:
+            learn_to_recall(talk.conversation)          # saved before it could be asked what was said on other days
     elif ckpt.exists() and args.every_skill:
         print("Learning to talk, wish, foresee, use tools and find its way about a home (a few minutes) ...")
         talk = Talk(learn_everything(SpikingCorticalTransformer.load_checkpoint(ckpt)), raise_speaker())
@@ -415,6 +418,7 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
         conversation.model.notebook = Notebook(args.notebook)
     if args.every_skill:
         print('It can also do this: "i soak the pillow .", "why is it wet ?", "i want to drink something cold ."')
+        print('And it remembers on other days what you said: "is the pillow wet ?", "what did i tell you yesterday ?", "who kicked the bell ?"')
     print('Say something, such as "there is a bell and a pillow .", then "which one is loud ?".')
     print('Or tell it what somebody did, such as "the girl found a coin yesterday .". If it says that wrongly, say "no , the girl found a coin yesterday .".')
     print('If it gets you wrong, say it again: "in other words , ...". "good night" lets it sleep and starts a new day; an empty line stops.')
