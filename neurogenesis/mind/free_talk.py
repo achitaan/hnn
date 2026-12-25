@@ -2,7 +2,7 @@
 Things people say at home, in words that nobody prepared for the brain, to test whether it copes with them.
 
 Written before the code that understands them, without looking at what the brain does with them. DEV may
-be used while tuning. FINAL is only for reporting a finished change: never tune on it, and never copy
+be used while tuning. FINAL, FINAL_2 and FINAL_3 are only for reporting a finished change: never tune on it, and never copy
 from either into lessons. The groups called `real ...` are what American parents said to their children
 (AO-CHILDES), with the thing and the quality left open; the others were made up for this test. Real
 instructions, by people who saw a film of a household, are in `language.instructions`.
@@ -275,5 +275,82 @@ FINAL_2: Wordings = {
     "nothing": (
         "The bus was late again this morning.", "Put the {a} back where it was.", "I'm so tired today.", "What a lovely evening.", "I once painted a picture of a {a}.", "Lay the {a} on top of the {b}.",
         "My cousin got married in June.", "You know, I was just thinking.", "Carry the {a} over to the window.", "We used to live near the sea.",
+    ),
+}
+
+# Written after FINAL_2 had been used three times, before the listener was changed because of what round 3 made worse
+FINAL_3: Wordings = {
+    "do: heat": (
+        "Could you put the {a} over the flame?", "The {a} has to get into the oven.", "Warm that {a} through for me, please.", "Would you leave the {a} on the hob for a bit?",
+        "Let's roast the {a}.", "Mind heating the {a} for a minute?", "Get a fire going and hold the {a} above it.",
+    ),
+    "do: cool": (
+        "Would you move the {a} to the freezer?", "Chuck the {a} in the fridge, will you?", "Cover the {a} with ice cubes.", "The {a} needs to chill for an hour.",
+        "Keep the {a} in the fridge till tonight.", "Get that {a} cooled down for me.", "Let's pop the {a} into the icebox.",
+    ),
+    "do: soak": (
+        "Lower the {a} into the bath.", "Would you wash that {a}?", "Pour a jug of water over the {a}.", "The {a} needs a rinse.", "Hold the {a} under the tap, please.",
+        "Dunk the {a} in the bucket.", "Leave the {a} out in the rain.",
+    ),
+    "do: drop": (
+        "Whoops, there goes the {a}, right on the floor.", "Let the {a} fall, go on.", "Fling the {a} on the floor.", "The {a} fell off the table.", "Hey, drop the {a}!",
+    ),
+    "ask": (
+        "Tell me, is that {a} {q}?", "Would it be fair to call the {a} {q}?", "The {a}, that's {q}, no?", "Is the {a} what you'd call {q}?", "I was wondering, is the {a} {q}?",
+        "Does anybody know if the {a} is {q}?", "Is the {a} {q}, would you say?", "Surely the {a} isn't {q}?", "How about the {a}, is it {q}?", "Can you tell me whether the {a} is {q}?",
+    ),
+    "real ask": (
+        "it's {q} huh .", "oh that's {q} ?", "it's not really {q} ?", "it was {q} wasn't it ?", "is that one {q} ?", "that's gonna be {q} huh ?", "oh it's {q} ?", "yeah it did get {q} ?",
+    ),
+    "ask in other words": (
+        "Is the {a} toasty?=hot", "Is the {a} arctic?=cold", "Is the {a} sodden?=wet", "Is the {a} mushy?=soft", "Is the {a} blaring?=loud", "Is the {a} noiseless?=quiet",
+        "Is the {a} scorching?=hot", "Is the {a} jagged?=rough",
+    ),
+    "describe": (
+        "What can you say about the {a}?", "What's your impression of the {a}?", "How does the {a} feel in the hand?", "What would I notice if I touched the {a}?",
+        "Tell me what you know about the {a}.", "The {a}, what's that like?", "I'd like to hear about the {a}.", "Could you describe that {a}?",
+    ),
+    "which": (
+        "What's the {q} one called?", "Which one's {q}, do you think?", "I'm after the {q} one, which one is it?", "Can you tell which of them is {q}?", "Which one here feels {q}?",
+        "There's something {q} on the table. What is it?", "Name the {q} one, please.", "What would you say is {q} here?",
+    ),
+    "tell": (
+        "You should know the {a} is {q}.", "Oops, now the {a} is {q}.", "The {a} ended up {q}.", "I'm afraid the {a} is {q} now.", "Whoa, the {a} got {q}!", "Did you hear? The {a} is {q} now.",
+        "My dad made the {a} {q}.", "The {a} is {q} at last.",
+    ),
+    "real tell": (
+        "it is {q} now .", "oh that's too {q} .", "it's all {q} .", "it sure was {q} .", "that was pretty {q} .", "it's a bit {q} .", "well it looks very {q} .", "yeah that was {q} .",
+    ),
+    "gone": (
+        "I gave the {a} away.", "Somebody took the {a} home with them.", "The {a} went missing.", "We don't have the {a} anymore.", "The {a} is off to the dump.", "I posted the {a} to my cousin.",
+        "They've come to collect the {a}, so it's gone.",
+    ),
+    "new": (
+        "I've brought a {c} along.", "Oh look, a {c}!", "Here's a {c} for you.", "There's now a {c} here too.", "A {c} just arrived in the post.", "Let me show you my {c}, I've got it right here.",
+        "Somebody put a {c} down here.",
+    ),
+    "how": (
+        "How would I get my {a} {q}?", "What can one do to get the {a} {q}?", "How does a {a} become {q}?", "Tell me the secret to a {q} {a}.", "What should I do so the {a} gets {q}?",
+        "Have you got an idea how to make the {a} {q}?", "The {a} should be {q}. How do I manage that?", "What's a quick way to make the {a} {q}?",
+    ),
+    "why": (
+        "So why is the {a} {q} now?", "How on earth did the {a} get {q}?", "What caused the {a} to be {q}?", "Do you remember why the {a} is {q}?", "The {a} is {q}, why is that?",
+        "why's it so {q} now ?", "I'd love to know how the {a} got so {q}.", "What went on here? The {a} is {q}!",
+    ),
+    "make": (
+        "Get me that {a} {q}, please.", "I'd like you to make the {a} {q}.", "Could the {a} be made {q}, please?", "See that the {a} gets {q}, will you?", "You there, make the {a} {q}!",
+        "The {a} has to be {q}, please do it.", "can you make it {q} ?", "Won't you make the {a} {q} for us?",
+    ),
+    "wish": (
+        "Something {q} would do me good.", "I need something {q} badly.", "Would you get something {q} for me?", "I'm looking for something {q}.", "Bring something {q} over here, please.",
+        "Find me something {q}.", "Something {q}, that's what I want.", "Is something {q} to be had around here?", "Please pass me something {q}.", "I've got a craving for something {q}.",
+    ),
+    "wish for a thing": (
+        "Bring me a {c}, please.", "Could I get the {c}?", "I'm looking for the {c}, can you help?", "Would you go and get a {c}?", "I need the {c} right now.", "Somebody fetch me the {c}!",
+        "Any chance you could bring the {c}?", "It'd be lovely to have the {c}.",
+    ),
+    "nothing": (
+        "I think it's going to rain.", "Put the {a} down over there.", "My feet hurt.", "What a mess in here.", "I saw a {a} like that in a shop once.", "Push the {a} closer to the {b}.",
+        "My friend is learning to swim.", "Let's see, where was I?", "Take the {a} to the kitchen counter.", "The holidays were far too short.",
     ),
 }

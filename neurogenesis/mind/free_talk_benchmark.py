@@ -51,7 +51,8 @@ THINGS = tuple(c for c in CORE_CONCEPTS if c not in ("water", "fire", "snow", "i
 TASTES = {"sweet": 0, "sour": 1, "salty": 2, "bitter": 3}
 ANSWERS = 2              # questions about one utterance that somebody has the patience to answer
 PER_WORDING, PER_INSTRUCTION = 2, 60
-SETS = {"dev": (free_talk.DEV, "valid_seen"), "final": (free_talk.FINAL, "valid_unseen"), "final_2": (free_talk.FINAL_2, "set_aside")}     # wordings, instructions
+SETS = {"dev": (free_talk.DEV, "valid_seen"), "final": (free_talk.FINAL, "valid_unseen"), "final_2": (free_talk.FINAL_2, "set_aside"),
+        "final_3": (free_talk.FINAL_3, "set_aside")}     # wordings, instructions; no instructions are left that were never used
 RIGHT, ASKS, WRONG, IN_THE_END = MARKS = ("right", "asks", "wrong", "in the end")
 Item = Tuple[str, str, Callable[[Mind], None], Callable[[Mind, str], bool], Optional[str]]
 

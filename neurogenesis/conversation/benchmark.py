@@ -282,6 +282,7 @@ WORDINGS: Dict[str, Tuple[Wordings, Wordings]] = {
     "third": (held_out.THIRD, held_out.THIRD_REFERENCES),
     "final": (held_out.FINAL, held_out.FINAL_REFERENCES),
     "final_2": (held_out.FINAL_2, held_out.FINAL_2_REFERENCES),
+    "final_3": (held_out.FINAL_3, held_out.FINAL_3_REFERENCES),
     "nights": (held_out.NIGHTS, held_out.NIGHTS_REFERENCES),
     "fresh": (held_out.FRESH, held_out.FRESH_REFERENCES),
     "talk": (held_out.TALK, _POINTING),

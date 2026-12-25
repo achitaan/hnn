@@ -1,7 +1,7 @@
 """
 Ways of asking a brain with every skill to use one of them, which no lesson uses.
 
-Written before the code that understands them. DEV, SECOND, THIRD, FOURTH, FIFTH and SIXTH may be used while tuning. FINAL is only for
+Written before the code that understands them. DEV, SECOND, THIRD, FOURTH, FIFTH, SIXTH and SEVENTH may be used while tuning. FINAL is only for
 reporting a finished change: never tune on it, and never copy from it into the lessons.
 Wordings for talking about things and for wishes are in `conversation.held_out_wordings` and
 `conversation.held_out_goals`.
@@ -144,8 +144,8 @@ SIXTH: Wordings = {
     ),
 }
 
-# Written when the pieces of round 3 were joined, before they were scored together
-FINAL: Wordings = {
+# Were FINAL for `results/round_3_joined_final.json`, and may be used while tuning since: "how" and "make" were worse than before there
+SEVENTH: Wordings = {
     "happen": (
         "now that you are here , i {e} {r} .", "just so you know , i {e} {r} .", "my friend and i {e} {r} .", "without asking anybody i {e} {r} .",
         "right in front of you i {e} {r} .",
@@ -165,5 +165,29 @@ FINAL: Wordings = {
     "compare": (
         "between the two , which one is {c} ?", "which one would you call {c} ?", "one of them is {c} , which one ?",
         "look closely , which one is {c} ?", "who wins if we ask which one is {c} ?",
+    ),
+}
+
+# Written after the losses with SEVENTH had been seen, before anybody looked into why, and before the code was changed because of them
+FINAL: Wordings = {
+    "happen": (
+        "pay attention , i {e} {r} .", "in no time i {e} {r} .", "with both hands i {e} {r} .", "to be on the safe side i {e} {r} .",
+        "please do not laugh when i {e} {r} .",
+    ),
+    "how": (
+        "which is the quickest way to get {r} {q} ?", "what do people do when they want {r} {q} ?", "what has to be done to make {r} {q} ?",
+        "say , how do we get {r} {q} ?", "i want to learn how to make {r} {q} .",
+    ),
+    "why": (
+        "i would like to know why {r} is {q} .", "what could be the reason that {r} is {q} ?", "why did {r} have to become {q} ?",
+        "{r} got {q} , do you know how come ?", "what did somebody do so that {r} is {q} ?",
+    ),
+    "make": (
+        "somebody should make {r} {q} , how about you ?", "i want you to get {r} {q} .", "use your skills and make {r} {q} .",
+        "{r} should be {q} , please take care of that .", "do not stop before {r} is {q} .",
+    ),
+    "compare": (
+        "tell me , which one is {c} ?", "if you compare them , which one is {c} ?", "we have a bet , which one is {c} ?",
+        "which one turns out to be {c} ?", "take your time , which one is {c} ?",
     ),
 }

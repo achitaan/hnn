@@ -174,7 +174,7 @@ def only_talk(mind: Mind) -> Conversation:
 
 
 def test_talk(mind: Mind, seed: int, final: bool) -> Dict[str, Section]:
-    return {"talk": evaluate(talker(only_talk(mind)), seed, "final" if final else "second", 40)}
+    return {"talk": evaluate(talker(only_talk(mind)), seed, "final_3" if final else "second", 40)}
 
 
 def test_language(talk: Conversation, seed: int, final: bool) -> Dict[str, Section]:
@@ -424,7 +424,7 @@ def _suits(world: HomeWorld, held: int, goal: Any) -> bool:
 
 
 def test_one_talk(mind: Mind, seed: int, final: bool, log: Optional[List[Any]] = None) -> Dict[str, Section]:
-    talk = evaluate(talker(mind), seed, "final" if final else "second", 40)
+    talk = evaluate(talker(mind), seed, "final_3" if final else "second", 40)
     examiner = Examiner(mind, seed, final)
     todo: List[Callable[[], None]] = []
     for i, wish in enumerate(_wishes(seed, final, 8)):
