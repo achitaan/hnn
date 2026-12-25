@@ -243,7 +243,7 @@ class ChoosingHousekeeper(Housekeeper):
     # -- A name it has never heard ---------------------------------------------------------
 
     def _bring_named(self, name: str) -> None:
-        opened = asked = False
+        opened = asked = seen_all = False
         told: Dict[int, Dict[str, float]] = {}           # what the person said of a thing: that it is there, that it is called so
         pages: Dict[int, float] = {}
         sketches, there = None, None
@@ -279,7 +279,7 @@ class ChoosingHousekeeper(Housekeeper):
                 options.append(option("person", best, "person", acts=self._to_person() + 1))
             if self.person_at is not None and best is not None and "called" not in told.get(best, {}):
                 options.append(option("call", best, best, acts=self._to_bring(best) + 1))
-            if left := self._left_to_see():
+            if not seen_all and (left := self._left_to_see()):
                 options.append(option("look", best, fits=left))
             if not options:
                 return
@@ -288,7 +288,7 @@ class ChoosingHousekeeper(Housekeeper):
                 self._give(pick.what)
                 self.things[pick.what].given_up = True      # it cannot be had
             elif pick.means == "look":
-                self._look_further()
+                seen_all = not self._look_further()          # what is left may be locked, or out of reach
             elif pick.means == "notebook":
                 opened = True
                 if self._go(self.things[book].place):
@@ -356,7 +356,7 @@ class ChoosingHousekeeper(Housekeeper):
         """With a thing in the hand: give it, check it, change it, or leave it, until it is given or left."""
         if not self._get(thing):
             return
-        state, said, changes = self._feels(thing), {}, 0
+        state, said, changes = self._sense_all(), {}, 0
         while True:
             marks = self._marks(goal, state)
             weakest = min(marks, key=marks.get, default=None)
@@ -392,11 +392,7 @@ class ChoosingHousekeeper(Housekeeper):
                 self._claims.pop("person", None)
                 if not self._cause(thing, steps[0]):
                     return
-                state = self._feels(thing)
-
-    def _feels(self, thing: int) -> State:
-        """What the thing in the hand is like now."""
-        return self._sense_all()
+                state = self._sense_all()
 
     def _others_open(self, thing: int) -> int:
         return sum(not t.given_up and self._is_known(t) for i, t in self.things.items() if i != thing)

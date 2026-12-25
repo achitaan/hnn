@@ -9,9 +9,13 @@ import numpy as np
 import pytest
 
 from neurogenesis.benchmarks.living_benchmark import ACTS, OwnWordsHome, errands, exam, wanted
-from neurogenesis.brain.living import DO, GO, MAKE, Aim, Dweller, Standards
+from neurogenesis.brain.living import DO, GO, MAKE, Aim, Dweller, Resident, Standards
+from neurogenesis.brain.choosing import Chooser, Option
+from neurogenesis.brain.consequences import Consequences, Doing
+from neurogenesis.benchmarks.goal_benchmark import exam as goal_exam
 from neurogenesis.conversation.conversation import learn_to_converse
 from neurogenesis.mind.mind import Mind, learn_skill
+from neurogenesis.shared.experience import Diary, Episode, Moment
 from neurogenesis.shared.words import Meanings
 from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
 from neurogenesis.world.living_home import DOES, LivingHome
@@ -98,3 +102,48 @@ def test_asks_what_an_unheard_word_means(mind: Mind):
     who.live(6, ACTS)
     assert who.means == {"zorvix": "wet"}
     assert who._wish("bring me something zorvix .").qualities == ("wet",)
+
+
+def moved(mind: Mind) -> Resident:
+    """Somebody who has lived elsewhere before: there, something came of using things in room 1."""
+    mind = copy.deepcopy(mind)
+    known = mind.model.consequences = Consequences(5)
+    before, after = np.full(24, 0.4), np.full(24, 0.4)
+    after[0] = 0.95
+    there = Episode(Moment(before, frozenset({("place", 1)})), "use", Moment(after), "home")
+    mind.diary = Diary([there] * 3)
+    for episode in mind.diary:
+        known.live(episode)
+    assert known.doings
+    mind.chooser = Chooser(5)
+    return Resident(mind, LivingHome(5), seed=5)
+
+
+def test_what_worked_in_an_earlier_home_is_not_expected_in_a_new_one(mind: Mind):
+    who = moved(mind)
+    old, seen = set(who.mind.model.consequences.doings), who.mind.model.consequences.seen
+    assert old and who._events() == []
+    who.live(3, ACTS)
+    known, diary = who.mind.model.consequences, who.mind.diary
+    assert old <= set(known.doings) and not old & set(who._events())       # still known, for talking about it
+    assert known.doings.keys() - old and known.seen > seen
+    assert {e.where for e in diary.episodes[3:]} == {who.where} and who.where != "home"
+    assert who.mind._learned_from == len(diary)
+
+
+def test_a_newcomer_does_not_look_forever(mind: Mind):
+    """In a home that it hardly knows there may be nothing left that it can reach."""
+    who = moved(mind)
+    found = goal_exam(who, [("ask", 1), ("look_up", 1), ("measure", 1)], "all")
+    assert found["acts"] <= 150
+
+
+def test_a_mind_keeps_what_it_learned_about_choosing_help(mind: Mind, tmp_path: Path):
+    mind = copy.deepcopy(mind)
+    mind.chooser = Chooser(5)
+    options = [Option("answer", 0, 0.1), Option("tool", "dial", 0.1)]
+    for _ in range(5):
+        mind.chooser.hear([mind.chooser.choose("x", options)], False)
+    mind.save(tmp_path / "mind.npz")
+    again = Mind.load(tmp_path / "mind.npz")
+    assert mind.chooser.choose("x", options).hope == again.chooser.choose("x", options).hope

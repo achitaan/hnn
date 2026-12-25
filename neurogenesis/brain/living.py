@@ -100,14 +100,6 @@ class Standards:
         hoped = sum(cells[i] * self._hope(int(i)) for i in np.flatnonzero(cells))
         return float(np.clip((hoped - self.NO) / (self.YES - self.NO), 0.0, 1.0))
 
-    def begins(self, word: str) -> float:
-        """How clearly a thing must have the quality before people are more likely to agree than not."""
-        agree = np.array([self.likely(word, at) for at in self.LEVELS])
-        if agree.max() <= 0.5 or agree.min() > 0.5:
-            return float(self.LEVELS[-1] if agree.max() <= 0.5 else self.LEVELS[0])
-        i = int(np.flatnonzero(agree > 0.5)[0])           # the first one above, and how far before it the line is crossed
-        return float(np.interp(0.5, agree[i - 1:i + 1], self.LEVELS[i - 1:i + 1])) if i else float(self.LEVELS[0])
-
     def learn(self, word: str, clearly: float, yes: bool) -> None:
         cells = self._cells(word, clearly)
         self.circuit.learn(cells, (self.YES - self.NO) * (float(yes) - self.likely(word, clearly)))
@@ -748,10 +740,9 @@ class Dweller(Housekeeper):
 class Resident(Dweller, ChoosingHousekeeper):
     """
     The brain with every skill, living alone: what it finds out by living as `Dweller` does, and when it is sent on an
-    errand, the circuit that it learned to choose help with (`Mind.chooser`) decides what to go by. Practising that
-    takes errands, so it has to be done before (`ChoosingHousekeeper.practise`), in another home.
-
-    In a wish, how clearly a thing is cold counts from where people here begin to call things cold (`Standards`).
+    errand for something compared, or for a name that it has never heard, the circuit that it learned to choose help with
+    (`Mind.chooser`) decides what to go by. Practising that takes errands, so it has to be done before
+    (`ChoosingHousekeeper.practise`), in another home. In a wish it asks when it is unsure of what people here call cold.
     """
     FORESEES_ONCE = False           # it goes on learning
 
@@ -763,43 +754,8 @@ class Resident(Dweller, ChoosingHousekeeper):
         else:
             mind.chooser = self.chooser
 
-    def _marks(self, goal: Goal, state: State) -> Dict[str, float]:
-        marks = {q: self._clearly(q, state) - self.standards.begins(q) for q in (*goal.qualities, *([goal.temperature] if goal.temperature else []))}
-        if goal.avoid:
-            marks["not " + goal.avoid] = self.standards.begins(goal.avoid) - self._clearly(goal.avoid, state)
-        return marks
-
-    def _prepare(self, thing: int, goal: Goal) -> None:
-        ChoosingHousekeeper._prepare(self, thing, goal)
-
-    def _feels(self, thing: int) -> State:
-        self._whole(thing)
-        return self.things[thing].felt
-
-    def _way_on(self, goal: Goal, state: State, sure: float) -> Optional[Tuple[str, ...]]:
-        fit = lambda s: min(self._marks(goal, s).values(), default=1.0) - sure
-        reached: List[Tuple[Tuple[str, ...], State]] = [((), state)]
-        for _ in range(2):
-            reached = [((*done, e), self._foresee(s, e)) for done, s in reached for e in self._events()
-                       if done or not self._has_tried(self.held, state, e)]
-            best = max(reached, key=lambda r: fit(r[1]), default=None)
-            if best is not None and fit(best[1]) > 0:
-                return best[0]
-        return None
-
-    def _cause(self, thing: int, event: str) -> bool:
-        step = self.mind.model.consequences.step(event)
-        return self._change(thing, step.action, step.using) is not None
-
-    def _is_it(self, thing: int, wanted: Sequence[str]) -> float:
-        if not self._get(thing) or not self._go(self.person_at):
-            return 0.0
-        speaks = 1.0
-        for q in wanted:
-            word = q.removeprefix("not ")
-            yes = self.answers[thing, word] if (thing, word) in self.answers else self._ask_whether(thing, word)
-            if yes is None:
-                speaks = 0.0
-            elif yes == q.startswith("not "):
-                return -1.0
-        return speaks
+    def _left_to_see(self) -> float:
+        """Doors that it has not tried yet lead to rooms not seen either."""
+        rooms = self._far(self.place)
+        unseen = sum(p not in self.visited or any((p, d) not in self.doors for d in WAYS) for p in rooms) / len(rooms)
+        return unseen or super()._left_to_see()
