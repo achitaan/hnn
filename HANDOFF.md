@@ -1,3 +1,5 @@
+> **History only.** These are notes from the first speed-up campaign (18 December). Its paths, branches and next steps no longer hold. The current state is in `AGENTS.md`, section 6.
+
 # NeuroGenesis / NeuroGenesis-GPT — 5-Hour Optimization Campaign Handoff
 
 **Repository:** https://github.com/achitaan/hnn (`main` at `bccafc1` prior to this handoff commit)  

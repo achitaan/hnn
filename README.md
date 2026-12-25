@@ -112,7 +112,7 @@ python -m neurogenesis gpt-teach --word soup --exposures 6 --prompt "I see soup 
 # 5. Launch the FastAPI NeuroGenesis Brain Studio server (all 4 tabs incl. Spiking GPT)
 python -m neurogenesis serve --port 8000
 
-# 6. Run full automated test suite (13 tests)
+# 6. Run full automated test suite (80 minutes one after the other; see AGENTS.md section 4 for running it in parallel)
 pytest -v
 ```
 
