@@ -84,7 +84,7 @@ def gist_of(mind: Conversation, words: Sequence[str]) -> object:
         return kind, time_in(words)[0], [w for w in words if w in mind._nouns], mind._qualities(words)
     chosen = mind._choose(mind.listener.plain(words))
     if chosen is not None and chosen[0] not in (None, WISH):
-        return chosen, mind._thing_in(words), mind._qualities(words)        # the looser way of listening has its say
+        return chosen[:2], mind._thing_in(words), mind._qualities(words)    # the looser way of listening has its say: what it does, or asks first
     if mind.actor is not None and mind.wishes is not None and mind.puzzle is None and (
             chosen == (WISH,) or mind._calls_for(words, wish=True) == WISH):
         goal = mind.wishes.understand(" ".join(words))
