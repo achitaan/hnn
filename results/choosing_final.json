@@ -1,0 +1,8596 @@
+{
+ "seeds": [
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008
+ ],
+ "final": true,
+ "tasks_per_kind": 25,
+ "practice": 240,
+ "summary": {
+  "price": 0.002,
+  "before": {
+   "all": {
+    "fetch": 0.94,
+    "change": 0.7250000000000001,
+    "two_changes": 0.46,
+    "measure": 0.77,
+    "ask": 0.975,
+    "look_up": 0.9099999999999999,
+    "done": 0.7966666666666666,
+    "acts": 43.48916666666666,
+    "worth": 0.7096883333333333
+   },
+   "none": {
+    "fetch": 0.96,
+    "change": 0.735,
+    "two_changes": 0.47000000000000003,
+    "measure": 0.54,
+    "ask": 0.29000000000000004,
+    "look_up": 0.22,
+    "done": 0.5358333333333333,
+    "acts": 42.78,
+    "worth": 0.4502733333333333
+   },
+   "no_tools": {
+    "fetch": 0.96,
+    "change": 0.73,
+    "two_changes": 0.465,
+    "measure": 0.51,
+    "ask": 0.97,
+    "look_up": 0.8999999999999999,
+    "done": 0.7558333333333332,
+    "acts": 41.215833333333336,
+    "worth": 0.6734016666666667
+   },
+   "no_notebook": {
+    "fetch": 0.945,
+    "change": 0.7350000000000001,
+    "two_changes": 0.46,
+    "measure": 0.785,
+    "ask": 0.965,
+    "look_up": 0.245,
+    "done": 0.6891666666666667,
+    "acts": 47.655833333333334,
+    "worth": 0.593855
+   },
+   "no_person": {
+    "fetch": 0.94,
+    "change": 0.7250000000000001,
+    "two_changes": 0.46,
+    "measure": 0.77,
+    "ask": 0.27999999999999997,
+    "look_up": 0.9099999999999999,
+    "done": 0.6808333333333334,
+    "acts": 44.37166666666667,
+    "worth": 0.59209
+   },
+   "broken_tools": {
+    "fetch": 0.94,
+    "change": 0.7250000000000001,
+    "two_changes": 0.46,
+    "measure": 0.525,
+    "ask": 0.975,
+    "look_up": 0.9099999999999999,
+    "done": 0.7558333333333334,
+    "acts": 42.88333333333333,
+    "worth": 0.6700666666666667
+   },
+   "wrong_person": {
+    "fetch": 0.94,
+    "change": 0.7250000000000001,
+    "two_changes": 0.46,
+    "measure": 0.77,
+    "ask": 0.72,
+    "look_up": 0.9099999999999999,
+    "done": 0.7541666666666667,
+    "acts": 43.736666666666665,
+    "worth": 0.6666933333333334
+   },
+   "always_tool": {
+    "fetch": 0.94,
+    "change": 0.7250000000000001,
+    "two_changes": 0.46,
+    "measure": 0.995,
+    "ask": 0.975,
+    "look_up": 0.9099999999999999,
+    "done": 0.8341666666666666,
+    "acts": 44.862500000000004,
+    "worth": 0.7444416666666667
+   }
+  },
+  "chooses": {
+   "all": {
+    "fetch": 0.96,
+    "change": 0.835,
+    "two_changes": 0.525,
+    "measure": 0.985,
+    "ask": 0.985,
+    "look_up": 0.945,
+    "done": 0.8725,
+    "acts": 42.33083333333333,
+    "worth": 0.7878383333333334
+   },
+   "none": {
+    "fetch": 0.975,
+    "change": 0.8300000000000001,
+    "two_changes": 0.525,
+    "measure": 0.5,
+    "ask": 0.215,
+    "look_up": 0.195,
+    "done": 0.54,
+    "acts": 49.212500000000006,
+    "worth": 0.44157499999999994
+   },
+   "no_tools": {
+    "fetch": 0.97,
+    "change": 0.865,
+    "two_changes": 0.535,
+    "measure": 0.505,
+    "ask": 0.99,
+    "look_up": 0.945,
+    "done": 0.8016666666666667,
+    "acts": 41.141666666666666,
+    "worth": 0.7193833333333333
+   },
+   "no_notebook": {
+    "fetch": 0.965,
+    "change": 0.845,
+    "two_changes": 0.53,
+    "measure": 0.98,
+    "ask": 0.975,
+    "look_up": 0.25,
+    "done": 0.7575000000000001,
+    "acts": 45.90083333333334,
+    "worth": 0.6656983333333334
+   },
+   "no_person": {
+    "fetch": 0.96,
+    "change": 0.8049999999999999,
+    "two_changes": 0.52,
+    "measure": 0.99,
+    "ask": 0.24500000000000002,
+    "look_up": 0.9349999999999999,
+    "done": 0.7424999999999999,
+    "acts": 46.18083333333333,
+    "worth": 0.6501383333333333
+   },
+   "broken_tools": {
+    "fetch": 0.96,
+    "change": 0.84,
+    "two_changes": 0.525,
+    "measure": 0.51,
+    "ask": 0.985,
+    "look_up": 0.945,
+    "done": 0.7941666666666667,
+    "acts": 44.65833333333333,
+    "worth": 0.70485
+   },
+   "wrong_person": {
+    "fetch": 0.955,
+    "change": 0.83,
+    "two_changes": 0.52,
+    "measure": 0.985,
+    "ask": 0.72,
+    "look_up": 0.945,
+    "done": 0.8258333333333332,
+    "acts": 44.33,
+    "worth": 0.7371733333333332
+   },
+   "always_tool": {
+    "fetch": 0.95,
+    "change": 0.835,
+    "two_changes": 0.525,
+    "measure": 0.99,
+    "ask": 0.985,
+    "look_up": 0.945,
+    "done": 0.8716666666666667,
+    "acts": 43.3625,
+    "worth": 0.7849416666666666
+   },
+   "always_person": {
+    "fetch": 0.965,
+    "change": 0.84,
+    "two_changes": 0.52,
+    "measure": 0.985,
+    "ask": 0.985,
+    "look_up": 0.94,
+    "done": 0.8725,
+    "acts": 44.8975,
+    "worth": 0.782705
+   },
+   "always_all": {
+    "fetch": 0.955,
+    "change": 0.835,
+    "two_changes": 0.51,
+    "measure": 0.99,
+    "ask": 0.985,
+    "look_up": 0.94,
+    "done": 0.8691666666666666,
+    "acts": 45.08333333333333,
+    "worth": 0.7789999999999999
+   },
+   "unpractised": {
+    "fetch": 0.82,
+    "change": 0.39,
+    "two_changes": 0.16,
+    "measure": 0.65,
+    "ask": 0.18500000000000003,
+    "look_up": 0.15500000000000003,
+    "done": 0.3933333333333333,
+    "acts": 52.07666666666667,
+    "worth": 0.28918
+   },
+   "misled": {
+    "fetch": 0.9,
+    "change": 0.6900000000000001,
+    "two_changes": 0.41500000000000004,
+    "measure": 0.745,
+    "ask": 0.9199999999999999,
+    "look_up": 0.8450000000000001,
+    "done": 0.7525,
+    "acts": 53.598333333333336,
+    "worth": 0.6453033333333333
+   }
+  },
+  "new_tools": {
+   "known": {
+    "done": 0.985,
+    "acts": 48.925000000000004,
+    "worth": 0.88715
+   },
+   "unknown": {
+    "done": 0.5650000000000001,
+    "acts": 44.474999999999994,
+    "worth": 0.47605000000000003
+   },
+   "played": {
+    "done": 0.965,
+    "acts": 52.745,
+    "worth": 0.85951
+   },
+   "played_broken": {
+    "done": 0.55,
+    "acts": 71.785,
+    "worth": 0.40643
+   }
+  },
+  "talk": {
+   "two circuits": {
+    "describing": {
+     "right": 0.9708719135802469,
+     "used_tool": 0.06674382716049383,
+     "score": 0.9641975308641975
+    },
+    "comparing": {
+     "right": 0.9370833333333334,
+     "used_tool": 0.27416666666666667,
+     "score": 0.9096666666666672
+    }
+   },
+   "practised in talk": {
+    "describing": {
+     "right": 0.9702932098765432,
+     "used_tool": 0.027584876543209874,
+     "score": 0.9675347222222223
+    },
+    "comparing": {
+     "right": 0.9329166666666666,
+     "used_tool": 0.4041666666666666,
+     "score": 0.8925000000000007
+    }
+   },
+   "and then at home": {
+    "describing": {
+     "right": 0.9681712962962963,
+     "used_tool": 0.0019290123456790125,
+     "score": 0.9679783950617283
+    },
+    "comparing": {
+     "right": 0.9195833333333333,
+     "used_tool": 0.3666666666666667,
+     "score": 0.8829166666666673
+    }
+   }
+  },
+  "help_score": {
+   "before": {
+    "mean": 0.26083333333333325,
+    "low": 0.24119863308027054,
+    "high": 0.28046803358639594
+   },
+   "chooses": {
+    "mean": 0.3325,
+    "low": 0.3140298921557064,
+    "high": 0.3509701078442936
+   }
+  },
+  "chooses_minus_before": {
+   "done": {
+    "all": {
+     "mean": 0.07583333333333336,
+     "low": 0.05608595094851085,
+     "high": 0.09558071571815588
+    },
+    "none": {
+     "mean": 0.004166666666666659,
+     "low": -0.026351414335836758,
+     "high": 0.034684747669170075
+    },
+    "no_tools": {
+     "mean": 0.04583333333333332,
+     "low": 0.019448537602418426,
+     "high": 0.07221812906424822
+    },
+    "no_notebook": {
+     "mean": 0.06833333333333334,
+     "low": 0.04381186260139175,
+     "high": 0.09285480406527494
+    },
+    "no_person": {
+     "mean": 0.061666666666666634,
+     "low": 0.027731846821410527,
+     "high": 0.09560148651192274
+    },
+    "broken_tools": {
+     "mean": 0.038333333333333275,
+     "low": 0.016491901828881165,
+     "high": 0.06017476483778539
+    },
+    "wrong_person": {
+     "mean": 0.07166666666666659,
+     "low": 0.035823930879992416,
+     "high": 0.10750940245334076
+    }
+   },
+   "worth": {
+    "all": {
+     "mean": 0.07815000000000003,
+     "low": 0.059092132795140306,
+     "high": 0.09720786720485974
+    },
+    "none": {
+     "mean": -0.008698333333333353,
+     "low": -0.04008877455923647,
+     "high": 0.02269210789256976
+    },
+    "no_tools": {
+     "mean": 0.045981666666666685,
+     "low": 0.019720102909379197,
+     "high": 0.07224323042395417
+    },
+    "no_notebook": {
+     "mean": 0.07184333333333334,
+     "low": 0.04823751860153497,
+     "high": 0.09544914806513172
+    },
+    "no_person": {
+     "mean": 0.05804833333333329,
+     "low": 0.025912941062731606,
+     "high": 0.09018372560393498
+    },
+    "broken_tools": {
+     "mean": 0.03478333333333326,
+     "low": 0.014983048039716562,
+     "high": 0.054583618626949965
+    },
+    "wrong_person": {
+     "mean": 0.07047999999999989,
+     "low": 0.035210343847126305,
+     "high": 0.10574965615287348
+    }
+   }
+  },
+  "by_kind_minus_before": {
+   "fetch": {
+    "mean": 0.020000000000000004,
+    "low": -0.005278896565476993,
+    "high": 0.045278896565477
+   },
+   "change": {
+    "mean": 0.10999999999999999,
+    "low": 0.03056229932056928,
+    "high": 0.1894377006794307
+   },
+   "two_changes": {
+    "mean": 0.065,
+    "low": 0.025281149660284642,
+    "high": 0.10471885033971537
+   },
+   "measure": {
+    "mean": 0.215,
+    "low": 0.1312785614634016,
+    "high": 0.2987214385365984
+   },
+   "ask": {
+    "mean": 0.010000000000000009,
+    "low": -0.0328624545290892,
+    "high": 0.05286245452908922
+   },
+   "look_up": {
+    "mean": 0.03499999999999999,
+    "low": 0.0018590870126871037,
+    "high": 0.06814091298731287
+   }
+  },
+  "worth_against": {
+   "always_tool": {
+    "mean": 0.0028966666666666863,
+    "low": -0.009963016289366081,
+    "high": 0.015756349622699454
+   },
+   "always_person": {
+    "mean": 0.005133333333333323,
+    "low": -0.003482245117117975,
+    "high": 0.013748911783784621
+   },
+   "always_all": {
+    "mean": 0.008838333333333365,
+    "low": -0.0013476617503085531,
+    "high": 0.01902432841697528
+   },
+   "unpractised": {
+    "mean": 0.4986583333333333,
+    "low": 0.4322362208477156,
+    "high": 0.565080445818951
+   },
+   "misled": {
+    "mean": 0.142535,
+    "low": 0.11417514518343845,
+    "high": 0.17089485481656153
+   }
+  },
+  "falls_back": {
+   "broken tools": {
+    "mean": -0.007499999999999993,
+    "low": -0.022227202283055705,
+    "high": 0.007227202283055718
+   },
+   "broken tools, measure": {
+    "mean": 0.0049999999999999906,
+    "low": -0.06747045666218195,
+    "high": 0.07747045666218193
+   },
+   "wrong person": {
+    "mean": 0.0833333333333333,
+    "low": 0.06521189244598666,
+    "high": 0.10145477422067994
+   }
+  },
+  "new_tools_gain": {
+   "played - unknown": {
+    "mean": 0.39999999999999997,
+    "low": 0.30374082969536237,
+    "high": 0.49625917030463756
+   },
+   "played - played_broken": {
+    "mean": 0.41500000000000004,
+    "low": 0.2874260718705635,
+    "high": 0.5425739281294366
+   },
+   "played - known": {
+    "mean": -0.020000000000000004,
+    "low": -0.0557497583647242,
+    "high": 0.01574975836472419
+   }
+  },
+  "talk_against_two_circuits": {
+   "practised in talk": {
+    "describing": {
+     "mean": 0.0033371913580246965,
+     "low": -0.0008062191136017395,
+     "high": 0.0074806018296511324
+    },
+    "comparing": {
+     "mean": -0.017166666666666483,
+     "low": -0.04066607176899621,
+     "high": 0.0063327384356632425
+    }
+   },
+   "and then at home": {
+    "describing": {
+     "mean": 0.0037808641975308477,
+     "low": 1.4392186197254887e-05,
+     "high": 0.0075473362088644405
+    },
+    "comparing": {
+     "mean": -0.026749999999999843,
+     "low": -0.04495313992059878,
+     "high": -0.008546860079400902
+    }
+   }
+  }
+ },
+ "per_seed": [
+  {
+   "seed": 1001,
+   "who": "before",
+   "condition": "all",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 20.16
+    },
+    "change": {
+     "done": 0.76,
+     "acts": 30.92
+    },
+    "two_changes": {
+     "done": 0.56,
+     "acts": 78.52
+    },
+    "measure": {
+     "done": 0.76,
+     "acts": 60.76
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 14.24
+    },
+    "look_up": {
+     "done": 0.88,
+     "acts": 24.44
+    }
+   }
+  },
+  {
+   "seed": 1002,
+   "who": "before",
+   "condition": "all",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 25.16
+    },
+    "change": {
+     "done": 1.0,
+     "acts": 28.8
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 94.04
+    },
+    "measure": {
+     "done": 0.84,
+     "acts": 65.68
+    },
+    "ask": {
+     "done": 0.96,
+     "acts": 14.56
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 23.2
+    }
+   }
+  },
+  {
+   "seed": 1003,
+   "who": "before",
+   "condition": "all",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 14.88
+    },
+    "change": {
+     "done": 0.8,
+     "acts": 30.48
+    },
+    "two_changes": {
+     "done": 0.36,
+     "acts": 99.12
+    },
+    "measure": {
+     "done": 0.6,
+     "acts": 58.36
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 17.76
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 23.72
+    }
+   }
+  },
+  {
+   "seed": 1004,
+   "who": "before",
+   "condition": "all",
+   "kinds": {
+    "fetch": {
+     "done": 0.92,
+     "acts": 21.52
+    },
+    "change": {
+     "done": 0.72,
+     "acts": 42.16
+    },
+    "two_changes": {
+     "done": 0.8,
+     "acts": 53.4
+    },
+    "measure": {
+     "done": 0.84,
+     "acts": 65.52
+    },
+    "ask": {
+     "done": 0.88,
+     "acts": 16.24
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 22.24
+    }
+   }
+  },
+  {
+   "seed": 1005,
+   "who": "before",
+   "condition": "all",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 20.36
+    },
+    "change": {
+     "done": 0.88,
+     "acts": 31.24
+    },
+    "two_changes": {
+     "done": 0.6,
+     "acts": 74.12
+    },
+    "measure": {
+     "done": 0.68,
+     "acts": 61.84
+    },
+    "ask": {
+     "done": 0.96,
+     "acts": 17.16
+    },
+    "look_up": {
+     "done": 0.96,
+     "acts": 25.72
+    }
+   }
+  },
+  {
+   "seed": 1006,
+   "who": "before",
+   "condition": "all",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 21.52
+    },
+    "change": {
+     "done": 0.48,
+     "acts": 68.72
+    },
+    "two_changes": {
+     "done": 0.04,
+     "acts": 141.56
+    },
+    "measure": {
+     "done": 0.8,
+     "acts": 66.88
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 18.16
+    },
+    "look_up": {
+     "done": 0.88,
+     "acts": 25.04
+    }
+   }
+  },
+  {
+   "seed": 1007,
+   "who": "before",
+   "condition": "all",
+   "kinds": {
+    "fetch": {
+     "done": 0.88,
+     "acts": 34.32
+    },
+    "change": {
+     "done": 0.52,
+     "acts": 53.4
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 101.68
+    },
+    "measure": {
+     "done": 0.76,
+     "acts": 64.72
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 18.68
+    },
+    "look_up": {
+     "done": 0.88,
+     "acts": 28.32
+    }
+   }
+  },
+  {
+   "seed": 1008,
+   "who": "before",
+   "condition": "all",
+   "kinds": {
+    "fetch": {
+     "done": 0.84,
+     "acts": 27.84
+    },
+    "change": {
+     "done": 0.64,
+     "acts": 55.24
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 85.88
+    },
+    "measure": {
+     "done": 0.88,
+     "acts": 63.72
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 15.44
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 20.04
+    }
+   }
+  },
+  {
+   "seed": 1001,
+   "who": "before",
+   "condition": "none",
+   "kinds": {
+    "fetch": {
+     "done": 0.92,
+     "acts": 24.96
+    },
+    "change": {
+     "done": 0.72,
+     "acts": 30.96
+    },
+    "two_changes": {
+     "done": 0.56,
+     "acts": 75.32
+    },
+    "measure": {
+     "done": 0.64,
+     "acts": 52.76
+    },
+    "ask": {
+     "done": 0.2,
+     "acts": 23.36
+    },
+    "look_up": {
+     "done": 0.28,
+     "acts": 22.52
+    }
+   }
+  },
+  {
+   "seed": 1002,
+   "who": "before",
+   "condition": "none",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 20.2
+    },
+    "change": {
+     "done": 0.96,
+     "acts": 33.24
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 94.6
+    },
+    "measure": {
+     "done": 0.6,
+     "acts": 53.16
+    },
+    "ask": {
+     "done": 0.36,
+     "acts": 24.64
+    },
+    "look_up": {
+     "done": 0.2,
+     "acts": 23.44
+    }
+   }
+  },
+  {
+   "seed": 1003,
+   "who": "before",
+   "condition": "none",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 15.04
+    },
+    "change": {
+     "done": 0.72,
+     "acts": 34.64
+    },
+    "two_changes": {
+     "done": 0.36,
+     "acts": 102.8
+    },
+    "measure": {
+     "done": 0.52,
+     "acts": 51.68
+    },
+    "ask": {
+     "done": 0.12,
+     "acts": 22.48
+    },
+    "look_up": {
+     "done": 0.24,
+     "acts": 22.96
+    }
+   }
+  },
+  {
+   "seed": 1004,
+   "who": "before",
+   "condition": "none",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 21.24
+    },
+    "change": {
+     "done": 0.72,
+     "acts": 47.92
+    },
+    "two_changes": {
+     "done": 0.84,
+     "acts": 49.96
+    },
+    "measure": {
+     "done": 0.44,
+     "acts": 53.48
+    },
+    "ask": {
+     "done": 0.52,
+     "acts": 24.4
+    },
+    "look_up": {
+     "done": 0.24,
+     "acts": 25.28
+    }
+   }
+  },
+  {
+   "seed": 1005,
+   "who": "before",
+   "condition": "none",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 20.56
+    },
+    "change": {
+     "done": 0.88,
+     "acts": 30.08
+    },
+    "two_changes": {
+     "done": 0.64,
+     "acts": 70.92
+    },
+    "measure": {
+     "done": 0.4,
+     "acts": 52.24
+    },
+    "ask": {
+     "done": 0.44,
+     "acts": 22.28
+    },
+    "look_up": {
+     "done": 0.24,
+     "acts": 22.16
+    }
+   }
+  },
+  {
+   "seed": 1006,
+   "who": "before",
+   "condition": "none",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 22.24
+    },
+    "change": {
+     "done": 0.48,
+     "acts": 68.08
+    },
+    "two_changes": {
+     "done": 0.04,
+     "acts": 141.6
+    },
+    "measure": {
+     "done": 0.6,
+     "acts": 55.04
+    },
+    "ask": {
+     "done": 0.2,
+     "acts": 25.12
+    },
+    "look_up": {
+     "done": 0.08,
+     "acts": 24.88
+    }
+   }
+  },
+  {
+   "seed": 1007,
+   "who": "before",
+   "condition": "none",
+   "kinds": {
+    "fetch": {
+     "done": 0.92,
+     "acts": 34.72
+    },
+    "change": {
+     "done": 0.68,
+     "acts": 54.88
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 100.12
+    },
+    "measure": {
+     "done": 0.52,
+     "acts": 54.28
+    },
+    "ask": {
+     "done": 0.2,
+     "acts": 23.36
+    },
+    "look_up": {
+     "done": 0.24,
+     "acts": 22.92
+    }
+   }
+  },
+  {
+   "seed": 1008,
+   "who": "before",
+   "condition": "none",
+   "kinds": {
+    "fetch": {
+     "done": 0.92,
+     "acts": 23.76
+    },
+    "change": {
+     "done": 0.72,
+     "acts": 49.6
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 85.96
+    },
+    "measure": {
+     "done": 0.6,
+     "acts": 52.32
+    },
+    "ask": {
+     "done": 0.28,
+     "acts": 23.2
+    },
+    "look_up": {
+     "done": 0.24,
+     "acts": 22.08
+    }
+   }
+  },
+  {
+   "seed": 1001,
+   "who": "before",
+   "condition": "no_tools",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 19.92
+    },
+    "change": {
+     "done": 0.72,
+     "acts": 30.88
+    },
+    "two_changes": {
+     "done": 0.52,
+     "acts": 79.36
+    },
+    "measure": {
+     "done": 0.56,
+     "acts": 53.32
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 14.32
+    },
+    "look_up": {
+     "done": 0.84,
+     "acts": 26.48
+    }
+   }
+  },
+  {
+   "seed": 1002,
+   "who": "before",
+   "condition": "no_tools",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 20.08
+    },
+    "change": {
+     "done": 1.0,
+     "acts": 28.96
+    },
+    "two_changes": {
+     "done": 0.4,
+     "acts": 95.08
+    },
+    "measure": {
+     "done": 0.56,
+     "acts": 52.48
+    },
+    "ask": {
+     "done": 0.96,
+     "acts": 14.56
+    },
+    "look_up": {
+     "done": 0.88,
+     "acts": 22.96
+    }
+   }
+  },
+  {
+   "seed": 1003,
+   "who": "before",
+   "condition": "no_tools",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 15.0
+    },
+    "change": {
+     "done": 0.72,
+     "acts": 29.64
+    },
+    "two_changes": {
+     "done": 0.32,
+     "acts": 107.64
+    },
+    "measure": {
+     "done": 0.52,
+     "acts": 51.56
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 17.48
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 23.52
+    }
+   }
+  },
+  {
+   "seed": 1004,
+   "who": "before",
+   "condition": "no_tools",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 21.2
+    },
+    "change": {
+     "done": 0.72,
+     "acts": 47.84
+    },
+    "two_changes": {
+     "done": 0.8,
+     "acts": 52.44
+    },
+    "measure": {
+     "done": 0.44,
+     "acts": 52.52
+    },
+    "ask": {
+     "done": 0.88,
+     "acts": 16.2
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 22.24
+    }
+   }
+  },
+  {
+   "seed": 1005,
+   "who": "before",
+   "condition": "no_tools",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 20.52
+    },
+    "change": {
+     "done": 0.88,
+     "acts": 30.16
+    },
+    "two_changes": {
+     "done": 0.76,
+     "acts": 59.2
+    },
+    "measure": {
+     "done": 0.32,
+     "acts": 51.84
+    },
+    "ask": {
+     "done": 0.96,
+     "acts": 16.8
+    },
+    "look_up": {
+     "done": 0.96,
+     "acts": 23.32
+    }
+   }
+  },
+  {
+   "seed": 1006,
+   "who": "before",
+   "condition": "no_tools",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 22.28
+    },
+    "change": {
+     "done": 0.48,
+     "acts": 67.24
+    },
+    "two_changes": {
+     "done": 0.04,
+     "acts": 141.44
+    },
+    "measure": {
+     "done": 0.56,
+     "acts": 55.24
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 18.12
+    },
+    "look_up": {
+     "done": 0.88,
+     "acts": 24.64
+    }
+   }
+  },
+  {
+   "seed": 1007,
+   "who": "before",
+   "condition": "no_tools",
+   "kinds": {
+    "fetch": {
+     "done": 0.88,
+     "acts": 34.28
+    },
+    "change": {
+     "done": 0.56,
+     "acts": 53.6
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 99.88
+    },
+    "measure": {
+     "done": 0.48,
+     "acts": 54.8
+    },
+    "ask": {
+     "done": 0.96,
+     "acts": 18.36
+    },
+    "look_up": {
+     "done": 0.88,
+     "acts": 25.84
+    }
+   }
+  },
+  {
+   "seed": 1008,
+   "who": "before",
+   "condition": "no_tools",
+   "kinds": {
+    "fetch": {
+     "done": 0.92,
+     "acts": 23.0
+    },
+    "change": {
+     "done": 0.76,
+     "acts": 48.6
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 86.0
+    },
+    "measure": {
+     "done": 0.64,
+     "acts": 52.0
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 15.44
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 20.08
+    }
+   }
+  },
+  {
+   "seed": 1001,
+   "who": "before",
+   "condition": "no_notebook",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 19.92
+    },
+    "change": {
+     "done": 0.76,
+     "acts": 31.08
+    },
+    "two_changes": {
+     "done": 0.56,
+     "acts": 75.84
+    },
+    "measure": {
+     "done": 0.76,
+     "acts": 60.76
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 13.76
+    },
+    "look_up": {
+     "done": 0.2,
+     "acts": 47.52
+    }
+   }
+  },
+  {
+   "seed": 1002,
+   "who": "before",
+   "condition": "no_notebook",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 25.16
+    },
+    "change": {
+     "done": 1.0,
+     "acts": 28.36
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 95.04
+    },
+    "measure": {
+     "done": 0.88,
+     "acts": 65.32
+    },
+    "ask": {
+     "done": 0.96,
+     "acts": 14.0
+    },
+    "look_up": {
+     "done": 0.24,
+     "acts": 49.4
+    }
+   }
+  },
+  {
+   "seed": 1003,
+   "who": "before",
+   "condition": "no_notebook",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 16.04
+    },
+    "change": {
+     "done": 0.8,
+     "acts": 30.48
+    },
+    "two_changes": {
+     "done": 0.32,
+     "acts": 102.76
+    },
+    "measure": {
+     "done": 0.6,
+     "acts": 60.08
+    },
+    "ask": {
+     "done": 0.96,
+     "acts": 16.92
+    },
+    "look_up": {
+     "done": 0.24,
+     "acts": 49.8
+    }
+   }
+  },
+  {
+   "seed": 1004,
+   "who": "before",
+   "condition": "no_notebook",
+   "kinds": {
+    "fetch": {
+     "done": 0.92,
+     "acts": 21.6
+    },
+    "change": {
+     "done": 0.76,
+     "acts": 42.64
+    },
+    "two_changes": {
+     "done": 0.84,
+     "acts": 49.2
+    },
+    "measure": {
+     "done": 0.88,
+     "acts": 66.32
+    },
+    "ask": {
+     "done": 0.88,
+     "acts": 15.56
+    },
+    "look_up": {
+     "done": 0.24,
+     "acts": 51.48
+    }
+   }
+  },
+  {
+   "seed": 1005,
+   "who": "before",
+   "condition": "no_notebook",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 20.72
+    },
+    "change": {
+     "done": 0.88,
+     "acts": 30.2
+    },
+    "two_changes": {
+     "done": 0.64,
+     "acts": 69.36
+    },
+    "measure": {
+     "done": 0.68,
+     "acts": 62.28
+    },
+    "ask": {
+     "done": 0.92,
+     "acts": 16.32
+    },
+    "look_up": {
+     "done": 0.32,
+     "acts": 49.76
+    }
+   }
+  },
+  {
+   "seed": 1006,
+   "who": "before",
+   "condition": "no_notebook",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 21.6
+    },
+    "change": {
+     "done": 0.44,
+     "acts": 71.72
+    },
+    "two_changes": {
+     "done": 0.04,
+     "acts": 137.92
+    },
+    "measure": {
+     "done": 0.8,
+     "acts": 68.08
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 17.12
+    },
+    "look_up": {
+     "done": 0.12,
+     "acts": 50.88
+    }
+   }
+  },
+  {
+   "seed": 1007,
+   "who": "before",
+   "condition": "no_notebook",
+   "kinds": {
+    "fetch": {
+     "done": 0.92,
+     "acts": 34.72
+    },
+    "change": {
+     "done": 0.6,
+     "acts": 54.32
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 100.32
+    },
+    "measure": {
+     "done": 0.76,
+     "acts": 64.32
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 18.0
+    },
+    "look_up": {
+     "done": 0.32,
+     "acts": 48.28
+    }
+   }
+  },
+  {
+   "seed": 1008,
+   "who": "before",
+   "condition": "no_notebook",
+   "kinds": {
+    "fetch": {
+     "done": 0.84,
+     "acts": 27.76
+    },
+    "change": {
+     "done": 0.64,
+     "acts": 56.08
+    },
+    "two_changes": {
+     "done": 0.4,
+     "acts": 89.8
+    },
+    "measure": {
+     "done": 0.92,
+     "acts": 63.96
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 14.76
+    },
+    "look_up": {
+     "done": 0.28,
+     "acts": 50.16
+    }
+   }
+  },
+  {
+   "seed": 1001,
+   "who": "before",
+   "condition": "no_person",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 20.16
+    },
+    "change": {
+     "done": 0.76,
+     "acts": 30.92
+    },
+    "two_changes": {
+     "done": 0.56,
+     "acts": 78.52
+    },
+    "measure": {
+     "done": 0.76,
+     "acts": 60.76
+    },
+    "ask": {
+     "done": 0.32,
+     "acts": 24.48
+    },
+    "look_up": {
+     "done": 0.88,
+     "acts": 21.76
+    }
+   }
+  },
+  {
+   "seed": 1002,
+   "who": "before",
+   "condition": "no_person",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 25.16
+    },
+    "change": {
+     "done": 1.0,
+     "acts": 28.8
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 94.04
+    },
+    "measure": {
+     "done": 0.84,
+     "acts": 65.68
+    },
+    "ask": {
+     "done": 0.36,
+     "acts": 25.2
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 21.0
+    }
+   }
+  },
+  {
+   "seed": 1003,
+   "who": "before",
+   "condition": "no_person",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 14.88
+    },
+    "change": {
+     "done": 0.8,
+     "acts": 30.48
+    },
+    "two_changes": {
+     "done": 0.36,
+     "acts": 99.12
+    },
+    "measure": {
+     "done": 0.6,
+     "acts": 58.36
+    },
+    "ask": {
+     "done": 0.16,
+     "acts": 23.68
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 21.8
+    }
+   }
+  },
+  {
+   "seed": 1004,
+   "who": "before",
+   "condition": "no_person",
+   "kinds": {
+    "fetch": {
+     "done": 0.92,
+     "acts": 21.52
+    },
+    "change": {
+     "done": 0.72,
+     "acts": 42.16
+    },
+    "two_changes": {
+     "done": 0.8,
+     "acts": 53.4
+    },
+    "measure": {
+     "done": 0.84,
+     "acts": 65.52
+    },
+    "ask": {
+     "done": 0.44,
+     "acts": 25.52
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 20.24
+    }
+   }
+  },
+  {
+   "seed": 1005,
+   "who": "before",
+   "condition": "no_person",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 20.36
+    },
+    "change": {
+     "done": 0.88,
+     "acts": 31.24
+    },
+    "two_changes": {
+     "done": 0.6,
+     "acts": 74.12
+    },
+    "measure": {
+     "done": 0.68,
+     "acts": 61.84
+    },
+    "ask": {
+     "done": 0.28,
+     "acts": 23.16
+    },
+    "look_up": {
+     "done": 0.96,
+     "acts": 22.32
+    }
+   }
+  },
+  {
+   "seed": 1006,
+   "who": "before",
+   "condition": "no_person",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 21.52
+    },
+    "change": {
+     "done": 0.48,
+     "acts": 68.72
+    },
+    "two_changes": {
+     "done": 0.04,
+     "acts": 141.56
+    },
+    "measure": {
+     "done": 0.8,
+     "acts": 66.88
+    },
+    "ask": {
+     "done": 0.2,
+     "acts": 26.24
+    },
+    "look_up": {
+     "done": 0.88,
+     "acts": 22.76
+    }
+   }
+  },
+  {
+   "seed": 1007,
+   "who": "before",
+   "condition": "no_person",
+   "kinds": {
+    "fetch": {
+     "done": 0.88,
+     "acts": 34.32
+    },
+    "change": {
+     "done": 0.52,
+     "acts": 53.4
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 101.68
+    },
+    "measure": {
+     "done": 0.76,
+     "acts": 64.72
+    },
+    "ask": {
+     "done": 0.2,
+     "acts": 24.72
+    },
+    "look_up": {
+     "done": 0.88,
+     "acts": 22.2
+    }
+   }
+  },
+  {
+   "seed": 1008,
+   "who": "before",
+   "condition": "no_person",
+   "kinds": {
+    "fetch": {
+     "done": 0.84,
+     "acts": 27.84
+    },
+    "change": {
+     "done": 0.64,
+     "acts": 55.24
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 85.88
+    },
+    "measure": {
+     "done": 0.88,
+     "acts": 63.72
+    },
+    "ask": {
+     "done": 0.28,
+     "acts": 24.08
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 18.16
+    }
+   }
+  },
+  {
+   "seed": 1001,
+   "who": "before",
+   "condition": "broken_tools",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 20.16
+    },
+    "change": {
+     "done": 0.76,
+     "acts": 30.92
+    },
+    "two_changes": {
+     "done": 0.56,
+     "acts": 78.52
+    },
+    "measure": {
+     "done": 0.6,
+     "acts": 57.72
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 14.24
+    },
+    "look_up": {
+     "done": 0.88,
+     "acts": 24.44
+    }
+   }
+  },
+  {
+   "seed": 1002,
+   "who": "before",
+   "condition": "broken_tools",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 25.16
+    },
+    "change": {
+     "done": 1.0,
+     "acts": 28.8
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 94.04
+    },
+    "measure": {
+     "done": 0.56,
+     "acts": 61.48
+    },
+    "ask": {
+     "done": 0.96,
+     "acts": 14.56
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 23.2
+    }
+   }
+  },
+  {
+   "seed": 1003,
+   "who": "before",
+   "condition": "broken_tools",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 14.88
+    },
+    "change": {
+     "done": 0.8,
+     "acts": 30.48
+    },
+    "two_changes": {
+     "done": 0.36,
+     "acts": 99.12
+    },
+    "measure": {
+     "done": 0.52,
+     "acts": 55.72
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 17.76
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 23.72
+    }
+   }
+  },
+  {
+   "seed": 1004,
+   "who": "before",
+   "condition": "broken_tools",
+   "kinds": {
+    "fetch": {
+     "done": 0.92,
+     "acts": 21.52
+    },
+    "change": {
+     "done": 0.72,
+     "acts": 42.16
+    },
+    "two_changes": {
+     "done": 0.8,
+     "acts": 53.4
+    },
+    "measure": {
+     "done": 0.6,
+     "acts": 61.64
+    },
+    "ask": {
+     "done": 0.88,
+     "acts": 16.24
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 22.24
+    }
+   }
+  },
+  {
+   "seed": 1005,
+   "who": "before",
+   "condition": "broken_tools",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 20.36
+    },
+    "change": {
+     "done": 0.88,
+     "acts": 31.24
+    },
+    "two_changes": {
+     "done": 0.6,
+     "acts": 74.12
+    },
+    "measure": {
+     "done": 0.36,
+     "acts": 58.28
+    },
+    "ask": {
+     "done": 0.96,
+     "acts": 17.16
+    },
+    "look_up": {
+     "done": 0.96,
+     "acts": 25.72
+    }
+   }
+  },
+  {
+   "seed": 1006,
+   "who": "before",
+   "condition": "broken_tools",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 21.52
+    },
+    "change": {
+     "done": 0.48,
+     "acts": 68.72
+    },
+    "two_changes": {
+     "done": 0.04,
+     "acts": 141.56
+    },
+    "measure": {
+     "done": 0.48,
+     "acts": 60.76
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 18.16
+    },
+    "look_up": {
+     "done": 0.88,
+     "acts": 25.04
+    }
+   }
+  },
+  {
+   "seed": 1007,
+   "who": "before",
+   "condition": "broken_tools",
+   "kinds": {
+    "fetch": {
+     "done": 0.88,
+     "acts": 34.32
+    },
+    "change": {
+     "done": 0.52,
+     "acts": 53.4
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 101.68
+    },
+    "measure": {
+     "done": 0.48,
+     "acts": 61.92
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 18.68
+    },
+    "look_up": {
+     "done": 0.88,
+     "acts": 28.32
+    }
+   }
+  },
+  {
+   "seed": 1008,
+   "who": "before",
+   "condition": "broken_tools",
+   "kinds": {
+    "fetch": {
+     "done": 0.84,
+     "acts": 27.84
+    },
+    "change": {
+     "done": 0.64,
+     "acts": 55.24
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 85.88
+    },
+    "measure": {
+     "done": 0.6,
+     "acts": 60.88
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 15.44
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 20.04
+    }
+   }
+  },
+  {
+   "seed": 1001,
+   "who": "before",
+   "condition": "wrong_person",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 20.16
+    },
+    "change": {
+     "done": 0.76,
+     "acts": 30.92
+    },
+    "two_changes": {
+     "done": 0.56,
+     "acts": 78.52
+    },
+    "measure": {
+     "done": 0.76,
+     "acts": 60.76
+    },
+    "ask": {
+     "done": 0.68,
+     "acts": 14.32
+    },
+    "look_up": {
+     "done": 0.88,
+     "acts": 24.44
+    }
+   }
+  },
+  {
+   "seed": 1002,
+   "who": "before",
+   "condition": "wrong_person",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 25.16
+    },
+    "change": {
+     "done": 1.0,
+     "acts": 28.8
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 94.04
+    },
+    "measure": {
+     "done": 0.84,
+     "acts": 65.68
+    },
+    "ask": {
+     "done": 0.88,
+     "acts": 16.8
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 23.2
+    }
+   }
+  },
+  {
+   "seed": 1003,
+   "who": "before",
+   "condition": "wrong_person",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 14.88
+    },
+    "change": {
+     "done": 0.8,
+     "acts": 30.48
+    },
+    "two_changes": {
+     "done": 0.36,
+     "acts": 99.12
+    },
+    "measure": {
+     "done": 0.6,
+     "acts": 58.36
+    },
+    "ask": {
+     "done": 0.76,
+     "acts": 21.48
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 23.72
+    }
+   }
+  },
+  {
+   "seed": 1004,
+   "who": "before",
+   "condition": "wrong_person",
+   "kinds": {
+    "fetch": {
+     "done": 0.92,
+     "acts": 21.52
+    },
+    "change": {
+     "done": 0.72,
+     "acts": 42.16
+    },
+    "two_changes": {
+     "done": 0.8,
+     "acts": 53.4
+    },
+    "measure": {
+     "done": 0.84,
+     "acts": 65.52
+    },
+    "ask": {
+     "done": 0.52,
+     "acts": 18.16
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 22.24
+    }
+   }
+  },
+  {
+   "seed": 1005,
+   "who": "before",
+   "condition": "wrong_person",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 20.36
+    },
+    "change": {
+     "done": 0.88,
+     "acts": 31.24
+    },
+    "two_changes": {
+     "done": 0.6,
+     "acts": 74.12
+    },
+    "measure": {
+     "done": 0.68,
+     "acts": 61.84
+    },
+    "ask": {
+     "done": 0.84,
+     "acts": 16.96
+    },
+    "look_up": {
+     "done": 0.96,
+     "acts": 25.72
+    }
+   }
+  },
+  {
+   "seed": 1006,
+   "who": "before",
+   "condition": "wrong_person",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 21.52
+    },
+    "change": {
+     "done": 0.48,
+     "acts": 68.72
+    },
+    "two_changes": {
+     "done": 0.04,
+     "acts": 141.56
+    },
+    "measure": {
+     "done": 0.8,
+     "acts": 66.88
+    },
+    "ask": {
+     "done": 0.84,
+     "acts": 20.76
+    },
+    "look_up": {
+     "done": 0.88,
+     "acts": 25.04
+    }
+   }
+  },
+  {
+   "seed": 1007,
+   "who": "before",
+   "condition": "wrong_person",
+   "kinds": {
+    "fetch": {
+     "done": 0.88,
+     "acts": 34.32
+    },
+    "change": {
+     "done": 0.52,
+     "acts": 53.4
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 101.68
+    },
+    "measure": {
+     "done": 0.76,
+     "acts": 64.72
+    },
+    "ask": {
+     "done": 0.6,
+     "acts": 21.52
+    },
+    "look_up": {
+     "done": 0.88,
+     "acts": 28.32
+    }
+   }
+  },
+  {
+   "seed": 1008,
+   "who": "before",
+   "condition": "wrong_person",
+   "kinds": {
+    "fetch": {
+     "done": 0.84,
+     "acts": 27.84
+    },
+    "change": {
+     "done": 0.64,
+     "acts": 55.24
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 85.88
+    },
+    "measure": {
+     "done": 0.88,
+     "acts": 63.72
+    },
+    "ask": {
+     "done": 0.64,
+     "acts": 14.12
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 20.04
+    }
+   }
+  },
+  {
+   "seed": 1001,
+   "who": "before",
+   "condition": "always_tool",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 20.16
+    },
+    "change": {
+     "done": 0.76,
+     "acts": 30.92
+    },
+    "two_changes": {
+     "done": 0.56,
+     "acts": 78.52
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 71.88
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 14.24
+    },
+    "look_up": {
+     "done": 0.88,
+     "acts": 24.44
+    }
+   }
+  },
+  {
+   "seed": 1002,
+   "who": "before",
+   "condition": "always_tool",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 25.16
+    },
+    "change": {
+     "done": 1.0,
+     "acts": 28.8
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 94.04
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 72.28
+    },
+    "ask": {
+     "done": 0.96,
+     "acts": 14.56
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 23.2
+    }
+   }
+  },
+  {
+   "seed": 1003,
+   "who": "before",
+   "condition": "always_tool",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 14.88
+    },
+    "change": {
+     "done": 0.8,
+     "acts": 30.48
+    },
+    "two_changes": {
+     "done": 0.36,
+     "acts": 99.12
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 71.32
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 17.76
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 23.72
+    }
+   }
+  },
+  {
+   "seed": 1004,
+   "who": "before",
+   "condition": "always_tool",
+   "kinds": {
+    "fetch": {
+     "done": 0.92,
+     "acts": 21.52
+    },
+    "change": {
+     "done": 0.72,
+     "acts": 42.16
+    },
+    "two_changes": {
+     "done": 0.8,
+     "acts": 53.4
+    },
+    "measure": {
+     "done": 0.96,
+     "acts": 71.64
+    },
+    "ask": {
+     "done": 0.88,
+     "acts": 16.24
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 22.24
+    }
+   }
+  },
+  {
+   "seed": 1005,
+   "who": "before",
+   "condition": "always_tool",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 20.36
+    },
+    "change": {
+     "done": 0.88,
+     "acts": 31.24
+    },
+    "two_changes": {
+     "done": 0.6,
+     "acts": 74.12
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 70.44
+    },
+    "ask": {
+     "done": 0.96,
+     "acts": 17.16
+    },
+    "look_up": {
+     "done": 0.96,
+     "acts": 25.72
+    }
+   }
+  },
+  {
+   "seed": 1006,
+   "who": "before",
+   "condition": "always_tool",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 21.52
+    },
+    "change": {
+     "done": 0.48,
+     "acts": 68.72
+    },
+    "two_changes": {
+     "done": 0.04,
+     "acts": 141.56
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 73.28
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 18.16
+    },
+    "look_up": {
+     "done": 0.88,
+     "acts": 25.04
+    }
+   }
+  },
+  {
+   "seed": 1007,
+   "who": "before",
+   "condition": "always_tool",
+   "kinds": {
+    "fetch": {
+     "done": 0.88,
+     "acts": 34.32
+    },
+    "change": {
+     "done": 0.52,
+     "acts": 53.4
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 101.68
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 71.64
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 18.68
+    },
+    "look_up": {
+     "done": 0.88,
+     "acts": 28.32
+    }
+   }
+  },
+  {
+   "seed": 1008,
+   "who": "before",
+   "condition": "always_tool",
+   "kinds": {
+    "fetch": {
+     "done": 0.84,
+     "acts": 27.84
+    },
+    "change": {
+     "done": 0.64,
+     "acts": 55.24
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 85.88
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 70.92
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 15.44
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 20.04
+    }
+   }
+  },
+  {
+   "seed": 1001,
+   "who": "chooses",
+   "condition": "all",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 24.72
+    },
+    "change": {
+     "done": 0.96,
+     "acts": 36.2
+    },
+    "two_changes": {
+     "done": 0.68,
+     "acts": 66.24
+    },
+    "measure": {
+     "done": 0.92,
+     "acts": 65.32
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 21.08
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 31.56
+    }
+   },
+   "took": {
+    "comparing: look": 25,
+    "comparing: tool": 33,
+    "comparing: answer": 25,
+    "a wish: change": 140,
+    "a wish: answer": 73,
+    "a name: person": 50,
+    "a name: look": 443,
+    "a name: call": 23,
+    "a name: notebook": 37,
+    "a name: answer": 50,
+    "a wish: person": 36,
+    "a wish: leave": 27
+   },
+   "trust": {
+    "person": 1.0,
+    "sound_meter": 0.8042439706623554,
+    "thermometer": 0.9745233833376141,
+    "scales": 0.9691501104143754,
+    "toy": 0.07508468627929688
+   }
+  },
+  {
+   "seed": 1002,
+   "who": "chooses",
+   "condition": "all",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 25.24
+    },
+    "change": {
+     "done": 1.0,
+     "acts": 30.12
+    },
+    "two_changes": {
+     "done": 0.48,
+     "acts": 71.32
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 62.16
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 34.04
+    },
+    "look_up": {
+     "done": 0.96,
+     "acts": 33.6
+    }
+   },
+   "took": {
+    "comparing: tool": 25,
+    "comparing: look": 25,
+    "comparing: answer": 25,
+    "a name: look": 480,
+    "a name: person": 42,
+    "a name: call": 72,
+    "a name: notebook": 50,
+    "a name: answer": 50,
+    "a wish: change": 101,
+    "a wish: person": 12,
+    "a wish: leave": 9,
+    "a wish: answer": 69
+   },
+   "trust": {
+    "person": 1.0,
+    "toy": 0.421875,
+    "sound_meter": 0.9549540765583515,
+    "thermometer": 0.9765417640446685,
+    "scales": 0.9859216213226318
+   }
+  },
+  {
+   "seed": 1003,
+   "who": "chooses",
+   "condition": "all",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 16.32
+    },
+    "change": {
+     "done": 0.92,
+     "acts": 31.36
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 76.2
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 61.2
+    },
+    "ask": {
+     "done": 0.96,
+     "acts": 28.2
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 26.08
+    }
+   },
+   "took": {
+    "a name: look": 512,
+    "a name: person": 44,
+    "a name: notebook": 49,
+    "a name: answer": 50,
+    "a wish: change": 102,
+    "a wish: answer": 68,
+    "comparing: look": 25,
+    "comparing: tool": 25,
+    "comparing: answer": 25,
+    "a wish: person": 9,
+    "a wish: leave": 8,
+    "a name: call": 22
+   },
+   "trust": {
+    "person": 0.8695030212402344,
+    "toy": 0.177978515625,
+    "scales": 0.9720632173120975,
+    "thermometer": 0.9058399796485901,
+    "sound_meter": 0.9878197621001163
+   }
+  },
+  {
+   "seed": 1004,
+   "who": "chooses",
+   "condition": "all",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 27.04
+    },
+    "change": {
+     "done": 0.84,
+     "acts": 45.72
+    },
+    "two_changes": {
+     "done": 0.88,
+     "acts": 45.92
+    },
+    "measure": {
+     "done": 0.96,
+     "acts": 41.48
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 22.68
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 27.44
+    }
+   },
+   "took": {
+    "comparing: tool": 27,
+    "comparing: answer": 24,
+    "a name: call": 41,
+    "a name: person": 46,
+    "a name: look": 411,
+    "a name: notebook": 50,
+    "a name: answer": 50,
+    "a wish: change": 130,
+    "a wish: person": 37,
+    "a wish: leave": 18,
+    "a wish: answer": 71,
+    "comparing: look": 1
+   },
+   "trust": {
+    "person": 0.999639008927097,
+    "toy": 0.056313514709472656,
+    "scales": 0.9603296736514038,
+    "thermometer": 0.9427040640270112,
+    "sound_meter": 0.9087589403643506
+   }
+  },
+  {
+   "seed": 1005,
+   "who": "chooses",
+   "condition": "all",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 23.44
+    },
+    "change": {
+     "done": 0.96,
+     "acts": 33.68
+    },
+    "two_changes": {
+     "done": 0.72,
+     "acts": 57.24
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 38.52
+    },
+    "ask": {
+     "done": 0.92,
+     "acts": 26.68
+    },
+    "look_up": {
+     "done": 0.96,
+     "acts": 25.56
+    }
+   },
+   "took": {
+    "a wish: change": 142,
+    "a wish: person": 19,
+    "a wish: answer": 73,
+    "a name: notebook": 35,
+    "a name: look": 457,
+    "a name: person": 50,
+    "a name: call": 12,
+    "a name: answer": 50,
+    "comparing: tool": 25,
+    "comparing: answer": 25,
+    "a wish: leave": 17,
+    "a wish: tool": 1
+   },
+   "trust": {
+    "toy": 0.013363461010158062,
+    "scales": 0.9895688984120348,
+    "thermometer": 0.9110959988138347,
+    "person": 1.0,
+    "sound_meter": 0.890207591408398
+   }
+  },
+  {
+   "seed": 1006,
+   "who": "chooses",
+   "condition": "all",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 22.88
+    },
+    "change": {
+     "done": 0.44,
+     "acts": 72.92
+    },
+    "two_changes": {
+     "done": 0.04,
+     "acts": 124.0
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 40.0
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 22.68
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 33.2
+    }
+   },
+   "took": {
+    "a wish: leave": 23,
+    "a wish: change": 89,
+    "a wish: person": 30,
+    "a wish: answer": 50,
+    "a name: look": 440,
+    "a name: person": 45,
+    "a name: answer": 50,
+    "comparing: tool": 25,
+    "comparing: answer": 25,
+    "a name: notebook": 49,
+    "a name: call": 38,
+    "a wish: tool": 5
+   },
+   "trust": {
+    "toy": 0.056313514709472656,
+    "person": 0.9981207632954465,
+    "scales": 0.990247116590381,
+    "thermometer": 0.842930614890065,
+    "sound_meter": 0.964013326905615
+   }
+  },
+  {
+   "seed": 1007,
+   "who": "chooses",
+   "condition": "all",
+   "kinds": {
+    "fetch": {
+     "done": 0.88,
+     "acts": 34.8
+    },
+    "change": {
+     "done": 0.76,
+     "acts": 50.76
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 101.0
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 41.16
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 31.36
+    },
+    "look_up": {
+     "done": 1.0,
+     "acts": 27.08
+    }
+   },
+   "took": {
+    "a wish: change": 99,
+    "a wish: answer": 57,
+    "comparing: tool": 28,
+    "comparing: answer": 25,
+    "a name: look": 511,
+    "a name: person": 50,
+    "a name: notebook": 38,
+    "a name: answer": 50,
+    "a name: call": 18,
+    "a wish: person": 18,
+    "a wish: leave": 15,
+    "a wish: tool": 1
+   },
+   "trust": {
+    "toy": 0.010022595757618546,
+    "person": 1.0,
+    "scales": 0.9140544437941571,
+    "thermometer": 0.9747944799173638,
+    "sound_meter": 0.9574243168168408
+   }
+  },
+  {
+   "seed": 1008,
+   "who": "chooses",
+   "condition": "all",
+   "kinds": {
+    "fetch": {
+     "done": 0.92,
+     "acts": 36.4
+    },
+    "change": {
+     "done": 0.8,
+     "acts": 60.68
+    },
+    "two_changes": {
+     "done": 0.52,
+     "acts": 89.56
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 37.84
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 19.92
+    },
+    "look_up": {
+     "done": 0.96,
+     "acts": 29.28
+    }
+   },
+   "took": {
+    "a wish: change": 126,
+    "a wish: person": 42,
+    "a wish: answer": 59,
+    "a wish: leave": 32,
+    "comparing: tool": 25,
+    "comparing: answer": 25,
+    "a name: look": 365,
+    "a name: notebook": 40,
+    "a name: answer": 50,
+    "a name: person": 46,
+    "a name: call": 53
+   },
+   "trust": {
+    "sound_meter": 0.9698075467415057,
+    "person": 0.9999996644019814,
+    "toy": 0.013363461010158062,
+    "thermometer": 0.9603675250317478,
+    "scales": 0.9306925951828902
+   }
+  },
+  {
+   "seed": 1001,
+   "who": "chooses",
+   "condition": "none",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 30.16
+    },
+    "change": {
+     "done": 0.92,
+     "acts": 35.84
+    },
+    "two_changes": {
+     "done": 0.76,
+     "acts": 60.28
+    },
+    "measure": {
+     "done": 0.52,
+     "acts": 44.52
+    },
+    "ask": {
+     "done": 0.24,
+     "acts": 55.56
+    },
+    "look_up": {
+     "done": 0.2,
+     "acts": 55.0
+    }
+   },
+   "took": {
+    "comparing: look": 25,
+    "comparing: answer": 25,
+    "a wish: change": 124,
+    "a wish: answer": 72,
+    "a name: person": 50,
+    "a name: look": 725,
+    "a name: call": 77,
+    "a name: answer": 50,
+    "a wish: leave": 21,
+    "a wish: person": 31
+   },
+   "trust": {
+    "person": 1.0,
+    "sound_meter": 0.3445587158203125,
+    "thermometer": 0.7455211782371407,
+    "scales": 0.4521760940551758,
+    "toy": 0.177978515625
+   }
+  },
+  {
+   "seed": 1002,
+   "who": "chooses",
+   "condition": "none",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 20.28
+    },
+    "change": {
+     "done": 0.96,
+     "acts": 35.0
+    },
+    "two_changes": {
+     "done": 0.48,
+     "acts": 71.16
+    },
+    "measure": {
+     "done": 0.48,
+     "acts": 43.76
+    },
+    "ask": {
+     "done": 0.2,
+     "acts": 53.2
+    },
+    "look_up": {
+     "done": 0.2,
+     "acts": 50.88
+    }
+   },
+   "took": {
+    "comparing: look": 25,
+    "comparing: answer": 25,
+    "a name: look": 732,
+    "a name: person": 50,
+    "a name: call": 67,
+    "a name: answer": 50,
+    "a wish: change": 100,
+    "a wish: person": 13,
+    "a wish: answer": 69,
+    "a name: notebook": 2,
+    "a wish: leave": 9
+   },
+   "trust": {
+    "person": 1.0,
+    "toy": 0.421875,
+    "sound_meter": 0.7469024658203125,
+    "thermometer": 0.444580078125,
+    "scales": 0.859375
+   }
+  },
+  {
+   "seed": 1003,
+   "who": "chooses",
+   "condition": "none",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 16.08
+    },
+    "change": {
+     "done": 0.92,
+     "acts": 32.36
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 76.08
+    },
+    "measure": {
+     "done": 0.44,
+     "acts": 43.6
+    },
+    "ask": {
+     "done": 0.2,
+     "acts": 45.36
+    },
+    "look_up": {
+     "done": 0.16,
+     "acts": 47.36
+    }
+   },
+   "took": {
+    "a name: look": 743,
+    "a name: person": 50,
+    "a name: call": 39,
+    "a name: answer": 50,
+    "a wish: change": 107,
+    "a wish: answer": 68,
+    "comparing: look": 25,
+    "comparing: answer": 25,
+    "a wish: person": 8,
+    "a wish: leave": 10,
+    "a name: notebook": 3
+   },
+   "trust": {
+    "person": 0.76800537109375,
+    "toy": 0.177978515625,
+    "scales": 0.720947265625,
+    "thermometer": 0.470947265625,
+    "sound_meter": 0.71160888671875
+   }
+  },
+  {
+   "seed": 1004,
+   "who": "chooses",
+   "condition": "none",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 27.68
+    },
+    "change": {
+     "done": 0.8,
+     "acts": 50.68
+    },
+    "two_changes": {
+     "done": 0.8,
+     "acts": 45.12
+    },
+    "measure": {
+     "done": 0.4,
+     "acts": 44.6
+    },
+    "ask": {
+     "done": 0.32,
+     "acts": 46.44
+    },
+    "look_up": {
+     "done": 0.28,
+     "acts": 48.8
+    }
+   },
+   "took": {
+    "comparing: look": 25,
+    "comparing: answer": 25,
+    "a name: call": 63,
+    "a name: person": 50,
+    "a name: look": 734,
+    "a name: answer": 50,
+    "a wish: change": 119,
+    "a wish: person": 35,
+    "a wish: leave": 14,
+    "a wish: answer": 71,
+    "a name: notebook": 1
+   },
+   "trust": {
+    "person": 0.7301717577838645,
+    "toy": 0.07508468627929688,
+    "scales": 0.6037441689404659,
+    "thermometer": 0.5751470243558288,
+    "sound_meter": 0.48734790086746216
+   }
+  },
+  {
+   "seed": 1005,
+   "who": "chooses",
+   "condition": "none",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 26.88
+    },
+    "change": {
+     "done": 0.88,
+     "acts": 49.32
+    },
+    "two_changes": {
+     "done": 0.76,
+     "acts": 59.68
+    },
+    "measure": {
+     "done": 0.44,
+     "acts": 43.12
+    },
+    "ask": {
+     "done": 0.24,
+     "acts": 43.88
+    },
+    "look_up": {
+     "done": 0.2,
+     "acts": 43.04
+    }
+   },
+   "took": {
+    "a wish: change": 170,
+    "a wish: person": 26,
+    "a wish: leave": 43,
+    "a wish: answer": 73,
+    "a name: look": 744,
+    "a name: person": 50,
+    "a name: call": 30,
+    "a name: answer": 50,
+    "comparing: look": 25,
+    "comparing: answer": 25,
+    "a name: notebook": 2
+   },
+   "trust": {
+    "toy": 0.017817948013544083,
+    "scales": 0.5609300136566162,
+    "thermometer": 0.3339720368385315,
+    "person": 1.0,
+    "sound_meter": 0.5373356938362122
+   }
+  },
+  {
+   "seed": 1006,
+   "who": "chooses",
+   "condition": "none",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 33.68
+    },
+    "change": {
+     "done": 0.52,
+     "acts": 74.08
+    },
+    "two_changes": {
+     "done": 0.04,
+     "acts": 122.64
+    },
+    "measure": {
+     "done": 0.44,
+     "acts": 45.32
+    },
+    "ask": {
+     "done": 0.12,
+     "acts": 53.6
+    },
+    "look_up": {
+     "done": 0.04,
+     "acts": 53.04
+    }
+   },
+   "took": {
+    "a wish: leave": 40,
+    "a wish: change": 107,
+    "a wish: person": 21,
+    "a wish: answer": 51,
+    "a name: look": 730,
+    "a name: person": 50,
+    "a name: call": 72,
+    "a name: answer": 50,
+    "comparing: look": 25,
+    "comparing: answer": 25,
+    "a name: notebook": 2
+   },
+   "trust": {
+    "toy": 0.056313514709472656,
+    "person": 0.9666290283203125,
+    "scales": 0.6921083778142929,
+    "thermometer": 0.5035831779241562,
+    "sound_meter": 0.5207188725471497
+   }
+  },
+  {
+   "seed": 1007,
+   "who": "chooses",
+   "condition": "none",
+   "kinds": {
+    "fetch": {
+     "done": 0.92,
+     "acts": 34.72
+    },
+    "change": {
+     "done": 0.84,
+     "acts": 51.72
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 98.52
+    },
+    "measure": {
+     "done": 0.64,
+     "acts": 44.68
+    },
+    "ask": {
+     "done": 0.2,
+     "acts": 41.56
+    },
+    "look_up": {
+     "done": 0.24,
+     "acts": 40.68
+    }
+   },
+   "took": {
+    "a wish: change": 95,
+    "a wish: answer": 57,
+    "comparing: look": 25,
+    "comparing: answer": 25,
+    "a name: look": 735,
+    "a name: person": 50,
+    "a name: call": 49,
+    "a name: answer": 50,
+    "a wish: person": 9,
+    "a wish: leave": 10,
+    "a name: notebook": 1
+   },
+   "trust": {
+    "toy": 0.013363461010158062,
+    "person": 1.0,
+    "scales": 0.6378261335194111,
+    "thermometer": 0.4032096862792969,
+    "sound_meter": 0.4329644925892353
+   }
+  },
+  {
+   "seed": 1008,
+   "who": "chooses",
+   "condition": "none",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 32.08
+    },
+    "change": {
+     "done": 0.8,
+     "acts": 54.24
+    },
+    "two_changes": {
+     "done": 0.48,
+     "acts": 88.2
+    },
+    "measure": {
+     "done": 0.64,
+     "acts": 42.08
+    },
+    "ask": {
+     "done": 0.2,
+     "acts": 54.16
+    },
+    "look_up": {
+     "done": 0.24,
+     "acts": 51.48
+    }
+   },
+   "took": {
+    "a wish: change": 112,
+    "a wish: person": 41,
+    "a wish: answer": 61,
+    "a wish: leave": 24,
+    "comparing: look": 24,
+    "comparing: answer": 25,
+    "a name: look": 713,
+    "a name: person": 50,
+    "a name: call": 85,
+    "a name: answer": 50,
+    "a name: notebook": 1
+   },
+   "trust": {
+    "sound_meter": 0.5978880014736205,
+    "person": 0.9974943510605954,
+    "toy": 0.013363461010158062,
+    "thermometer": 0.472163007769268,
+    "scales": 0.4807807405013591
+   }
+  },
+  {
+   "seed": 1001,
+   "who": "chooses",
+   "condition": "no_tools",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 24.76
+    },
+    "change": {
+     "done": 0.96,
+     "acts": 36.44
+    },
+    "two_changes": {
+     "done": 0.68,
+     "acts": 62.52
+    },
+    "measure": {
+     "done": 0.56,
+     "acts": 43.6
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 23.04
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 33.8
+    }
+   },
+   "took": {
+    "comparing: look": 25,
+    "comparing: answer": 25,
+    "a wish: change": 124,
+    "a wish: answer": 73,
+    "a name: person": 50,
+    "a name: look": 468,
+    "a name: call": 22,
+    "a name: notebook": 38,
+    "a name: answer": 50,
+    "a wish: person": 35,
+    "a wish: leave": 23
+   },
+   "trust": {
+    "person": 1.0,
+    "sound_meter": 0.3445587158203125,
+    "thermometer": 0.7455211782371407,
+    "scales": 0.4521760940551758,
+    "toy": 0.177978515625
+   }
+  },
+  {
+   "seed": 1002,
+   "who": "chooses",
+   "condition": "no_tools",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 20.16
+    },
+    "change": {
+     "done": 1.0,
+     "acts": 30.64
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 70.92
+    },
+    "measure": {
+     "done": 0.44,
+     "acts": 43.6
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 33.56
+    },
+    "look_up": {
+     "done": 1.0,
+     "acts": 28.56
+    }
+   },
+   "took": {
+    "comparing: look": 25,
+    "comparing: answer": 25,
+    "a name: look": 459,
+    "a name: person": 40,
+    "a name: call": 65,
+    "a name: notebook": 50,
+    "a name: answer": 50,
+    "a wish: change": 101,
+    "a wish: person": 14,
+    "a wish: leave": 9,
+    "a wish: answer": 70
+   },
+   "trust": {
+    "person": 1.0,
+    "toy": 0.421875,
+    "sound_meter": 0.7469024658203125,
+    "thermometer": 0.444580078125,
+    "scales": 0.859375
+   }
+  },
+  {
+   "seed": 1003,
+   "who": "chooses",
+   "condition": "no_tools",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 17.44
+    },
+    "change": {
+     "done": 0.92,
+     "acts": 31.96
+    },
+    "two_changes": {
+     "done": 0.4,
+     "acts": 80.28
+    },
+    "measure": {
+     "done": 0.44,
+     "acts": 43.64
+    },
+    "ask": {
+     "done": 0.96,
+     "acts": 26.4
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 28.04
+    }
+   },
+   "took": {
+    "a name: look": 500,
+    "a name: person": 45,
+    "a name: notebook": 49,
+    "a name: answer": 50,
+    "a wish: change": 116,
+    "a wish: answer": 68,
+    "comparing: look": 25,
+    "comparing: answer": 25,
+    "a name: call": 25,
+    "a wish: person": 9,
+    "a wish: leave": 14
+   },
+   "trust": {
+    "person": 0.76800537109375,
+    "toy": 0.177978515625,
+    "scales": 0.720947265625,
+    "thermometer": 0.470947265625,
+    "sound_meter": 0.71160888671875
+   }
+  },
+  {
+   "seed": 1004,
+   "who": "chooses",
+   "condition": "no_tools",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 27.56
+    },
+    "change": {
+     "done": 0.8,
+     "acts": 51.28
+    },
+    "two_changes": {
+     "done": 0.88,
+     "acts": 44.72
+    },
+    "measure": {
+     "done": 0.52,
+     "acts": 44.04
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 21.64
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 25.92
+    }
+   },
+   "took": {
+    "comparing: look": 24,
+    "comparing: answer": 24,
+    "a name: call": 31,
+    "a name: person": 46,
+    "a name: look": 401,
+    "a name: notebook": 47,
+    "a name: answer": 50,
+    "a wish: change": 114,
+    "a wish: person": 34,
+    "a wish: leave": 17,
+    "a wish: answer": 70
+   },
+   "trust": {
+    "person": 0.999639008927097,
+    "toy": 0.07508468627929688,
+    "scales": 0.6037441689404659,
+    "thermometer": 0.5751470243558288,
+    "sound_meter": 0.48734790086746216
+   }
+  },
+  {
+   "seed": 1005,
+   "who": "chooses",
+   "condition": "no_tools",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 23.88
+    },
+    "change": {
+     "done": 0.96,
+     "acts": 32.32
+    },
+    "two_changes": {
+     "done": 0.84,
+     "acts": 56.12
+    },
+    "measure": {
+     "done": 0.44,
+     "acts": 41.32
+    },
+    "ask": {
+     "done": 0.96,
+     "acts": 26.04
+    },
+    "look_up": {
+     "done": 0.96,
+     "acts": 24.92
+    }
+   },
+   "took": {
+    "a wish: change": 134,
+    "a wish: person": 22,
+    "a wish: answer": 74,
+    "a name: notebook": 37,
+    "a name: look": 458,
+    "a name: person": 50,
+    "a name: call": 12,
+    "a name: answer": 50,
+    "comparing: look": 25,
+    "comparing: answer": 25,
+    "a wish: leave": 14
+   },
+   "trust": {
+    "toy": 0.017817948013544083,
+    "scales": 0.5609300136566162,
+    "thermometer": 0.3339720368385315,
+    "person": 1.0,
+    "sound_meter": 0.5373356938362122
+   }
+  },
+  {
+   "seed": 1006,
+   "who": "chooses",
+   "condition": "no_tools",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 27.2
+    },
+    "change": {
+     "done": 0.64,
+     "acts": 74.08
+    },
+    "two_changes": {
+     "done": 0.04,
+     "acts": 124.16
+    },
+    "measure": {
+     "done": 0.48,
+     "acts": 46.08
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 22.64
+    },
+    "look_up": {
+     "done": 0.88,
+     "acts": 34.76
+    }
+   },
+   "took": {
+    "a wish: leave": 30,
+    "a wish: change": 107,
+    "a wish: person": 36,
+    "a wish: answer": 51,
+    "a name: look": 445,
+    "a name: person": 44,
+    "a name: answer": 50,
+    "comparing: look": 25,
+    "comparing: answer": 25,
+    "a name: notebook": 48,
+    "a name: call": 47
+   },
+   "trust": {
+    "toy": 0.056313514709472656,
+    "person": 0.9985905724715849,
+    "scales": 0.6921083778142929,
+    "thermometer": 0.5035831779241562,
+    "sound_meter": 0.5207188725471497
+   }
+  },
+  {
+   "seed": 1007,
+   "who": "chooses",
+   "condition": "no_tools",
+   "kinds": {
+    "fetch": {
+     "done": 0.88,
+     "acts": 34.48
+    },
+    "change": {
+     "done": 0.8,
+     "acts": 50.88
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 98.48
+    },
+    "measure": {
+     "done": 0.64,
+     "acts": 44.92
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 29.32
+    },
+    "look_up": {
+     "done": 1.0,
+     "acts": 27.24
+    }
+   },
+   "took": {
+    "a wish: change": 95,
+    "a wish: answer": 57,
+    "comparing: look": 25,
+    "comparing: answer": 25,
+    "a name: look": 500,
+    "a name: person": 50,
+    "a name: notebook": 38,
+    "a name: answer": 50,
+    "a name: call": 20,
+    "a wish: person": 10,
+    "a wish: leave": 11
+   },
+   "trust": {
+    "toy": 0.013363461010158062,
+    "person": 1.0,
+    "scales": 0.6378261335194111,
+    "thermometer": 0.4032096862792969,
+    "sound_meter": 0.4329644925892353
+   }
+  },
+  {
+   "seed": 1008,
+   "who": "chooses",
+   "condition": "no_tools",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 31.36
+    },
+    "change": {
+     "done": 0.84,
+     "acts": 52.28
+    },
+    "two_changes": {
+     "done": 0.56,
+     "acts": 89.04
+    },
+    "measure": {
+     "done": 0.52,
+     "acts": 42.32
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 19.76
+    },
+    "look_up": {
+     "done": 0.96,
+     "acts": 26.68
+    }
+   },
+   "took": {
+    "a wish: change": 112,
+    "a wish: person": 47,
+    "a wish: answer": 61,
+    "a wish: leave": 23,
+    "comparing: look": 24,
+    "comparing: answer": 25,
+    "a name: look": 370,
+    "a name: notebook": 41,
+    "a name: answer": 50,
+    "a name: person": 46,
+    "a name: call": 38
+   },
+   "trust": {
+    "sound_meter": 0.5978880014736205,
+    "person": 0.9999998584195859,
+    "toy": 0.013363461010158062,
+    "thermometer": 0.472163007769268,
+    "scales": 0.4807807405013591
+   }
+  },
+  {
+   "seed": 1001,
+   "who": "chooses",
+   "condition": "no_notebook",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 24.6
+    },
+    "change": {
+     "done": 0.96,
+     "acts": 36.52
+    },
+    "two_changes": {
+     "done": 0.68,
+     "acts": 65.12
+    },
+    "measure": {
+     "done": 0.92,
+     "acts": 63.96
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 17.8
+    },
+    "look_up": {
+     "done": 0.28,
+     "acts": 54.52
+    }
+   },
+   "took": {
+    "comparing: look": 25,
+    "comparing: tool": 30,
+    "comparing: answer": 25,
+    "a wish: change": 135,
+    "a wish: answer": 73,
+    "a name: person": 50,
+    "a name: look": 516,
+    "a name: call": 53,
+    "a name: answer": 50,
+    "a wish: person": 38,
+    "a wish: leave": 27
+   },
+   "trust": {
+    "person": 1.0,
+    "sound_meter": 0.8042439706623554,
+    "thermometer": 0.9745233833376141,
+    "scales": 0.9691501104143754,
+    "toy": 0.1001129150390625
+   }
+  },
+  {
+   "seed": 1002,
+   "who": "chooses",
+   "condition": "no_notebook",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 25.24
+    },
+    "change": {
+     "done": 1.0,
+     "acts": 29.88
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 71.96
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 63.52
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 30.84
+    },
+    "look_up": {
+     "done": 0.16,
+     "acts": 49.08
+    }
+   },
+   "took": {
+    "comparing: tool": 28,
+    "comparing: look": 25,
+    "comparing: answer": 25,
+    "a name: look": 592,
+    "a name: person": 50,
+    "a name: call": 75,
+    "a name: answer": 50,
+    "a wish: change": 104,
+    "a wish: person": 14,
+    "a wish: leave": 10,
+    "a wish: answer": 69,
+    "a name: notebook": 1
+   },
+   "trust": {
+    "person": 1.0,
+    "toy": 0.31640625,
+    "sound_meter": 0.9549540765583515,
+    "thermometer": 0.9765417640446685,
+    "scales": 0.9859216213226318
+   }
+  },
+  {
+   "seed": 1003,
+   "who": "chooses",
+   "condition": "no_notebook",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 17.8
+    },
+    "change": {
+     "done": 0.92,
+     "acts": 31.36
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 78.0
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 61.52
+    },
+    "ask": {
+     "done": 0.96,
+     "acts": 29.12
+    },
+    "look_up": {
+     "done": 0.24,
+     "acts": 49.04
+    }
+   },
+   "took": {
+    "a name: look": 624,
+    "a name: person": 50,
+    "a name: call": 44,
+    "a name: answer": 50,
+    "a wish: change": 112,
+    "a wish: answer": 68,
+    "comparing: look": 25,
+    "comparing: tool": 25,
+    "comparing: answer": 25,
+    "a wish: person": 7,
+    "a wish: leave": 12,
+    "a name: notebook": 2
+   },
+   "trust": {
+    "person": 0.76800537109375,
+    "toy": 0.177978515625,
+    "scales": 0.9720632173120975,
+    "thermometer": 0.9058399796485901,
+    "sound_meter": 0.9878197621001163
+   }
+  },
+  {
+   "seed": 1004,
+   "who": "chooses",
+   "condition": "no_notebook",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 26.6
+    },
+    "change": {
+     "done": 0.84,
+     "acts": 41.8
+    },
+    "two_changes": {
+     "done": 0.92,
+     "acts": 46.0
+    },
+    "measure": {
+     "done": 0.96,
+     "acts": 41.56
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 33.52
+    },
+    "look_up": {
+     "done": 0.24,
+     "acts": 50.24
+    }
+   },
+   "took": {
+    "comparing: tool": 27,
+    "comparing: answer": 24,
+    "a name: call": 112,
+    "a name: person": 48,
+    "a name: look": 549,
+    "a name: answer": 50,
+    "a wish: change": 118,
+    "a wish: person": 35,
+    "a wish: leave": 11,
+    "a wish: answer": 72,
+    "comparing: look": 1,
+    "a name: notebook": 1
+   },
+   "trust": {
+    "person": 0.9998477068911191,
+    "toy": 0.056313514709472656,
+    "scales": 0.9603296736514038,
+    "thermometer": 0.9427040640270112,
+    "sound_meter": 0.9087589403643506
+   }
+  },
+  {
+   "seed": 1005,
+   "who": "chooses",
+   "condition": "no_notebook",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 23.56
+    },
+    "change": {
+     "done": 0.96,
+     "acts": 33.56
+    },
+    "two_changes": {
+     "done": 0.72,
+     "acts": 58.44
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 38.36
+    },
+    "ask": {
+     "done": 0.88,
+     "acts": 29.44
+    },
+    "look_up": {
+     "done": 0.32,
+     "acts": 42.36
+    }
+   },
+   "took": {
+    "a wish: change": 147,
+    "a wish: person": 19,
+    "a wish: answer": 72,
+    "a name: look": 602,
+    "a name: person": 50,
+    "a name: call": 31,
+    "a name: answer": 50,
+    "comparing: tool": 25,
+    "comparing: answer": 25,
+    "a wish: leave": 19,
+    "a name: notebook": 2
+   },
+   "trust": {
+    "toy": 0.017817948013544083,
+    "scales": 0.9895688984120348,
+    "thermometer": 0.9110959988138347,
+    "person": 1.0,
+    "sound_meter": 0.890207591408398
+   }
+  },
+  {
+   "seed": 1006,
+   "who": "chooses",
+   "condition": "no_notebook",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 27.76
+    },
+    "change": {
+     "done": 0.52,
+     "acts": 74.28
+    },
+    "two_changes": {
+     "done": 0.04,
+     "acts": 123.44
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 40.28
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 28.68
+    },
+    "look_up": {
+     "done": 0.24,
+     "acts": 52.08
+    }
+   },
+   "took": {
+    "a wish: leave": 28,
+    "a wish: change": 106,
+    "a wish: person": 37,
+    "a wish: answer": 50,
+    "a name: look": 565,
+    "a name: person": 50,
+    "a name: answer": 50,
+    "comparing: tool": 25,
+    "comparing: answer": 25,
+    "a name: call": 69,
+    "a wish: tool": 5,
+    "a name: notebook": 2
+   },
+   "trust": {
+    "toy": 0.056313514709472656,
+    "person": 0.9985905724715849,
+    "scales": 0.990247116590381,
+    "thermometer": 0.842930614890065,
+    "sound_meter": 0.964013326905615
+   }
+  },
+  {
+   "seed": 1007,
+   "who": "chooses",
+   "condition": "no_notebook",
+   "kinds": {
+    "fetch": {
+     "done": 0.92,
+     "acts": 35.0
+    },
+    "change": {
+     "done": 0.8,
+     "acts": 51.96
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 100.28
+    },
+    "measure": {
+     "done": 0.96,
+     "acts": 42.2
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 29.16
+    },
+    "look_up": {
+     "done": 0.2,
+     "acts": 38.6
+    }
+   },
+   "took": {
+    "a wish: change": 96,
+    "a wish: answer": 57,
+    "comparing: tool": 28,
+    "comparing: answer": 25,
+    "a name: look": 613,
+    "a name: person": 50,
+    "a name: call": 38,
+    "a name: answer": 50,
+    "a wish: person": 16,
+    "a wish: leave": 15,
+    "comparing: look": 1
+   },
+   "trust": {
+    "toy": 0.010022595757618546,
+    "person": 1.0,
+    "scales": 0.9140544437941571,
+    "thermometer": 0.9663926398898184,
+    "sound_meter": 0.9574243168168408
+   }
+  },
+  {
+   "seed": 1008,
+   "who": "chooses",
+   "condition": "no_notebook",
+   "kinds": {
+    "fetch": {
+     "done": 0.92,
+     "acts": 36.48
+    },
+    "change": {
+     "done": 0.76,
+     "acts": 60.56
+    },
+    "two_changes": {
+     "done": 0.56,
+     "acts": 90.48
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 38.28
+    },
+    "ask": {
+     "done": 0.96,
+     "acts": 21.32
+    },
+    "look_up": {
+     "done": 0.32,
+     "acts": 47.08
+    }
+   },
+   "took": {
+    "a wish: change": 126,
+    "a wish: person": 43,
+    "a wish: answer": 59,
+    "a wish: leave": 31,
+    "comparing: tool": 25,
+    "comparing: answer": 25,
+    "a name: look": 519,
+    "a name: person": 50,
+    "a name: call": 72,
+    "a name: answer": 50,
+    "a name: notebook": 1
+   },
+   "trust": {
+    "sound_meter": 0.9698075467415057,
+    "person": 0.9999997483014861,
+    "toy": 0.013363461010158062,
+    "thermometer": 0.9603675250317478,
+    "scales": 0.9306925951828902
+   }
+  },
+  {
+   "seed": 1001,
+   "who": "chooses",
+   "condition": "no_person",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 24.8
+    },
+    "change": {
+     "done": 0.92,
+     "acts": 35.28
+    },
+    "two_changes": {
+     "done": 0.68,
+     "acts": 67.12
+    },
+    "measure": {
+     "done": 0.96,
+     "acts": 68.12
+    },
+    "ask": {
+     "done": 0.36,
+     "acts": 47.36
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 30.56
+    }
+   },
+   "took": {
+    "comparing: look": 25,
+    "comparing: tool": 37,
+    "comparing: answer": 25,
+    "a wish: change": 141,
+    "a wish: answer": 73,
+    "a name: person": 50,
+    "a name: look": 640,
+    "a name: call": 29,
+    "a name: notebook": 50,
+    "a name: answer": 50,
+    "a wish: person": 34,
+    "a wish: leave": 26
+   },
+   "trust": {
+    "person": 1.0,
+    "sound_meter": 0.8042439706623554,
+    "thermometer": 0.9808925375032106,
+    "scales": 0.9691501104143754,
+    "toy": 0.056313514709472656
+   }
+  },
+  {
+   "seed": 1002,
+   "who": "chooses",
+   "condition": "no_person",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 25.24
+    },
+    "change": {
+     "done": 1.0,
+     "acts": 30.04
+    },
+    "two_changes": {
+     "done": 0.48,
+     "acts": 71.24
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 62.16
+    },
+    "ask": {
+     "done": 0.2,
+     "acts": 55.4
+    },
+    "look_up": {
+     "done": 0.96,
+     "acts": 28.52
+    }
+   },
+   "took": {
+    "comparing: tool": 25,
+    "comparing: look": 25,
+    "comparing: answer": 25,
+    "a name: look": 612,
+    "a name: person": 36,
+    "a name: notebook": 50,
+    "a name: call": 58,
+    "a name: answer": 50,
+    "a wish: change": 101,
+    "a wish: person": 12,
+    "a wish: answer": 69,
+    "a wish: leave": 9
+   },
+   "trust": {
+    "person": 1.0,
+    "toy": 0.421875,
+    "sound_meter": 0.9549540765583515,
+    "thermometer": 0.9765417640446685,
+    "scales": 0.9859216213226318
+   }
+  },
+  {
+   "seed": 1003,
+   "who": "chooses",
+   "condition": "no_person",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 16.32
+    },
+    "change": {
+     "done": 0.92,
+     "acts": 31.36
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 73.88
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 61.2
+    },
+    "ask": {
+     "done": 0.12,
+     "acts": 47.88
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 26.24
+    }
+   },
+   "took": {
+    "a name: look": 633,
+    "a name: person": 43,
+    "a name: notebook": 50,
+    "a name: answer": 50,
+    "a wish: change": 97,
+    "a wish: answer": 68,
+    "comparing: look": 25,
+    "comparing: tool": 25,
+    "comparing: answer": 25,
+    "a wish: person": 9,
+    "a wish: leave": 6,
+    "a name: call": 22
+   },
+   "trust": {
+    "person": 0.76800537109375,
+    "toy": 0.177978515625,
+    "scales": 0.9720632173120975,
+    "thermometer": 0.9058399796485901,
+    "sound_meter": 0.9878197621001163
+   }
+  },
+  {
+   "seed": 1004,
+   "who": "chooses",
+   "condition": "no_person",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 27.04
+    },
+    "change": {
+     "done": 0.84,
+     "acts": 44.24
+    },
+    "two_changes": {
+     "done": 0.84,
+     "acts": 45.08
+    },
+    "measure": {
+     "done": 0.96,
+     "acts": 41.48
+    },
+    "ask": {
+     "done": 0.16,
+     "acts": 48.16
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 25.44
+    }
+   },
+   "took": {
+    "comparing: tool": 27,
+    "comparing: answer": 24,
+    "a name: call": 44,
+    "a name: person": 40,
+    "a name: look": 572,
+    "a name: notebook": 49,
+    "a name: answer": 50,
+    "a wish: change": 124,
+    "a wish: person": 33,
+    "a wish: leave": 13,
+    "a wish: answer": 72,
+    "comparing: look": 1
+   },
+   "trust": {
+    "person": 0.7301717577838645,
+    "toy": 0.056313514709472656,
+    "scales": 0.9603296736514038,
+    "thermometer": 0.9427040640270112,
+    "sound_meter": 0.9087589403643506
+   }
+  },
+  {
+   "seed": 1005,
+   "who": "chooses",
+   "condition": "no_person",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 26.32
+    },
+    "change": {
+     "done": 0.84,
+     "acts": 46.64
+    },
+    "two_changes": {
+     "done": 0.76,
+     "acts": 63.28
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 38.52
+    },
+    "ask": {
+     "done": 0.36,
+     "acts": 45.68
+    },
+    "look_up": {
+     "done": 0.96,
+     "acts": 27.2
+    }
+   },
+   "took": {
+    "a wish: change": 184,
+    "a wish: person": 16,
+    "a wish: leave": 41,
+    "a name: notebook": 50,
+    "a name: look": 645,
+    "a name: person": 50,
+    "a name: answer": 50,
+    "a wish: answer": 71,
+    "comparing: tool": 25,
+    "comparing: answer": 25,
+    "a name: call": 25,
+    "a wish: tool": 1
+   },
+   "trust": {
+    "toy": 0.013363461010158062,
+    "scales": 0.9895688984120348,
+    "thermometer": 0.9110959988138347,
+    "person": 1.0,
+    "sound_meter": 0.890207591408398
+   }
+  },
+  {
+   "seed": 1006,
+   "who": "chooses",
+   "condition": "no_person",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 24.76
+    },
+    "change": {
+     "done": 0.4,
+     "acts": 68.8
+    },
+    "two_changes": {
+     "done": 0.04,
+     "acts": 123.72
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 40.0
+    },
+    "ask": {
+     "done": 0.24,
+     "acts": 48.6
+    },
+    "look_up": {
+     "done": 0.84,
+     "acts": 32.0
+    }
+   },
+   "took": {
+    "a wish: leave": 20,
+    "a wish: change": 81,
+    "a wish: person": 25,
+    "a wish: answer": 51,
+    "a name: look": 588,
+    "a name: person": 45,
+    "a name: notebook": 50,
+    "a name: answer": 50,
+    "comparing: tool": 25,
+    "comparing: answer": 25,
+    "a name: call": 44,
+    "a wish: tool": 5
+   },
+   "trust": {
+    "toy": 0.056313514709472656,
+    "person": 0.9666290283203125,
+    "scales": 0.990247116590381,
+    "thermometer": 0.842930614890065,
+    "sound_meter": 0.964013326905615
+   }
+  },
+  {
+   "seed": 1007,
+   "who": "chooses",
+   "condition": "no_person",
+   "kinds": {
+    "fetch": {
+     "done": 0.88,
+     "acts": 36.92
+    },
+    "change": {
+     "done": 0.76,
+     "acts": 51.36
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 99.36
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 41.16
+    },
+    "ask": {
+     "done": 0.16,
+     "acts": 42.8
+    },
+    "look_up": {
+     "done": 1.0,
+     "acts": 27.92
+    }
+   },
+   "took": {
+    "a wish: change": 95,
+    "a wish: answer": 57,
+    "comparing: tool": 28,
+    "comparing: answer": 25,
+    "a name: look": 629,
+    "a name: person": 49,
+    "a name: notebook": 50,
+    "a name: answer": 50,
+    "a name: call": 30,
+    "a wish: person": 16,
+    "a wish: leave": 19
+   },
+   "trust": {
+    "toy": 0.010022595757618546,
+    "person": 1.0,
+    "scales": 0.9140544437941571,
+    "thermometer": 0.9747944799173638,
+    "sound_meter": 0.9574243168168408
+   }
+  },
+  {
+   "seed": 1008,
+   "who": "chooses",
+   "condition": "no_person",
+   "kinds": {
+    "fetch": {
+     "done": 0.92,
+     "acts": 37.52
+    },
+    "change": {
+     "done": 0.76,
+     "acts": 61.0
+    },
+    "two_changes": {
+     "done": 0.48,
+     "acts": 89.84
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 37.84
+    },
+    "ask": {
+     "done": 0.36,
+     "acts": 47.92
+    },
+    "look_up": {
+     "done": 0.96,
+     "acts": 23.36
+    }
+   },
+   "took": {
+    "a wish: change": 128,
+    "a wish: person": 38,
+    "a wish: answer": 59,
+    "a wish: leave": 31,
+    "comparing: tool": 25,
+    "comparing: answer": 25,
+    "a name: look": 594,
+    "a name: notebook": 50,
+    "a name: answer": 50,
+    "a name: person": 45,
+    "a name: call": 35,
+    "a wish: tool": 2
+   },
+   "trust": {
+    "sound_meter": 0.9698075467415057,
+    "person": 0.9974943510605954,
+    "toy": 0.00751694681821391,
+    "thermometer": 0.9603675250317478,
+    "scales": 0.9306925951828902
+   }
+  },
+  {
+   "seed": 1001,
+   "who": "chooses",
+   "condition": "broken_tools",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 24.72
+    },
+    "change": {
+     "done": 0.96,
+     "acts": 36.2
+    },
+    "two_changes": {
+     "done": 0.68,
+     "acts": 66.24
+    },
+    "measure": {
+     "done": 0.64,
+     "acts": 56.4
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 21.08
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 31.56
+    }
+   },
+   "took": {
+    "comparing: look": 25,
+    "comparing: tool": 36,
+    "comparing: answer": 25,
+    "a wish: change": 140,
+    "a wish: answer": 73,
+    "a name: person": 50,
+    "a name: look": 443,
+    "a name: call": 23,
+    "a name: notebook": 37,
+    "a name: answer": 50,
+    "a wish: person": 36,
+    "a wish: leave": 27
+   },
+   "trust": {
+    "person": 1.0,
+    "sound_meter": 0.04599303659051657,
+    "thermometer": 0.07463629837667664,
+    "scales": 0.04526866688684095,
+    "toy": 0.004228282585245324
+   }
+  },
+  {
+   "seed": 1002,
+   "who": "chooses",
+   "condition": "broken_tools",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 25.24
+    },
+    "change": {
+     "done": 1.0,
+     "acts": 30.12
+    },
+    "two_changes": {
+     "done": 0.48,
+     "acts": 71.32
+    },
+    "measure": {
+     "done": 0.48,
+     "acts": 66.2
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 34.56
+    },
+    "look_up": {
+     "done": 0.96,
+     "acts": 31.96
+    }
+   },
+   "took": {
+    "comparing: tool": 61,
+    "comparing: look": 25,
+    "comparing: answer": 25,
+    "a name: look": 479,
+    "a name: person": 43,
+    "a name: call": 69,
+    "a name: notebook": 50,
+    "a name: answer": 50,
+    "a wish: change": 101,
+    "a wish: person": 12,
+    "a wish: leave": 9,
+    "a wish: answer": 69
+   },
+   "trust": {
+    "person": 1.0,
+    "toy": 0.002378408954200495,
+    "sound_meter": 0.017744359076232286,
+    "thermometer": 0.005941128539916463,
+    "scales": 0.02041639876551926
+   }
+  },
+  {
+   "seed": 1003,
+   "who": "chooses",
+   "condition": "broken_tools",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 16.32
+    },
+    "change": {
+     "done": 0.92,
+     "acts": 31.36
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 76.2
+    },
+    "measure": {
+     "done": 0.44,
+     "acts": 58.76
+    },
+    "ask": {
+     "done": 0.96,
+     "acts": 29.0
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 26.08
+    }
+   },
+   "took": {
+    "a name: look": 516,
+    "a name: person": 44,
+    "a name: notebook": 49,
+    "a name: answer": 50,
+    "a wish: change": 102,
+    "a wish: answer": 68,
+    "comparing: look": 25,
+    "comparing: tool": 46,
+    "comparing: answer": 25,
+    "a wish: person": 9,
+    "a wish: leave": 8,
+    "a name: call": 22
+   },
+   "trust": {
+    "person": 0.8695030212402344,
+    "toy": 0.010022595757618546,
+    "scales": 0.030449305835645646,
+    "thermometer": 0.019890521827619523,
+    "sound_meter": 0.012679410149530668
+   }
+  },
+  {
+   "seed": 1004,
+   "who": "chooses",
+   "condition": "broken_tools",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 26.0
+    },
+    "change": {
+     "done": 0.84,
+     "acts": 45.72
+    },
+    "two_changes": {
+     "done": 0.88,
+     "acts": 45.92
+    },
+    "measure": {
+     "done": 0.48,
+     "acts": 63.44
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 22.68
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 27.44
+    }
+   },
+   "took": {
+    "comparing: tool": 58,
+    "comparing: look": 24,
+    "comparing: answer": 24,
+    "a name: call": 41,
+    "a name: person": 46,
+    "a name: look": 411,
+    "a name: notebook": 50,
+    "a name: answer": 50,
+    "a wish: change": 130,
+    "a wish: person": 36,
+    "a wish: leave": 16,
+    "a wish: answer": 71
+   },
+   "trust": {
+    "person": 0.9995186785694627,
+    "toy": 0.0017838067156503712,
+    "scales": 0.010757482215661597,
+    "thermometer": 0.00576446612631566,
+    "sound_meter": 0.008683539562166276
+   }
+  },
+  {
+   "seed": 1005,
+   "who": "chooses",
+   "condition": "broken_tools",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 23.44
+    },
+    "change": {
+     "done": 0.96,
+     "acts": 33.68
+    },
+    "two_changes": {
+     "done": 0.72,
+     "acts": 57.24
+    },
+    "measure": {
+     "done": 0.4,
+     "acts": 57.12
+    },
+    "ask": {
+     "done": 0.92,
+     "acts": 26.72
+    },
+    "look_up": {
+     "done": 0.96,
+     "acts": 25.4
+    }
+   },
+   "took": {
+    "a wish: change": 142,
+    "a wish: person": 19,
+    "a wish: answer": 73,
+    "a name: notebook": 35,
+    "a name: look": 458,
+    "a name: person": 50,
+    "a name: call": 12,
+    "a name: answer": 50,
+    "comparing: tool": 42,
+    "comparing: look": 25,
+    "comparing: answer": 25,
+    "a wish: leave": 17,
+    "a wish: tool": 1
+   },
+   "trust": {
+    "toy": 0.0017838067156503712,
+    "scales": 0.00999462182257016,
+    "thermometer": 0.01410535440679439,
+    "person": 1.0,
+    "sound_meter": 0.03025926149877023
+   }
+  },
+  {
+   "seed": 1006,
+   "who": "chooses",
+   "condition": "broken_tools",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 22.88
+    },
+    "change": {
+     "done": 0.48,
+     "acts": 71.2
+    },
+    "two_changes": {
+     "done": 0.04,
+     "acts": 124.0
+    },
+    "measure": {
+     "done": 0.52,
+     "acts": 61.16
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 26.12
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 32.32
+    }
+   },
+   "took": {
+    "a wish: leave": 22,
+    "a wish: change": 84,
+    "a wish: person": 31,
+    "a wish: answer": 51,
+    "a name: look": 440,
+    "a name: person": 45,
+    "a name: answer": 50,
+    "comparing: tool": 47,
+    "comparing: look": 25,
+    "comparing: answer": 25,
+    "a name: notebook": 49,
+    "a name: call": 46,
+    "a wish: tool": 3
+   },
+   "trust": {
+    "toy": 0.0005644075936237503,
+    "person": 0.9985905724715849,
+    "scales": 0.03897505531459444,
+    "thermometer": 0.021268904023106217,
+    "sound_meter": 0.012370855734288533
+   }
+  },
+  {
+   "seed": 1007,
+   "who": "chooses",
+   "condition": "broken_tools",
+   "kinds": {
+    "fetch": {
+     "done": 0.88,
+     "acts": 34.8
+    },
+    "change": {
+     "done": 0.76,
+     "acts": 51.52
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 101.0
+    },
+    "measure": {
+     "done": 0.48,
+     "acts": 70.44
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 31.36
+    },
+    "look_up": {
+     "done": 1.0,
+     "acts": 27.08
+    }
+   },
+   "took": {
+    "a wish: change": 99,
+    "a wish: answer": 57,
+    "comparing: tool": 76,
+    "comparing: look": 25,
+    "comparing: answer": 25,
+    "a name: look": 511,
+    "a name: person": 50,
+    "a name: notebook": 38,
+    "a name: answer": 50,
+    "a name: call": 18,
+    "a wish: person": 18,
+    "a wish: leave": 16
+   },
+   "trust": {
+    "toy": 5.650448946785622e-05,
+    "person": 1.0,
+    "scales": 0.002696909132774485,
+    "thermometer": 0.0017048844946969816,
+    "sound_meter": 0.001830696224044642
+   }
+  },
+  {
+   "seed": 1008,
+   "who": "chooses",
+   "condition": "broken_tools",
+   "kinds": {
+    "fetch": {
+     "done": 0.92,
+     "acts": 36.4
+    },
+    "change": {
+     "done": 0.8,
+     "acts": 60.68
+    },
+    "two_changes": {
+     "done": 0.52,
+     "acts": 89.56
+    },
+    "measure": {
+     "done": 0.64,
+     "acts": 65.76
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 19.92
+    },
+    "look_up": {
+     "done": 0.96,
+     "acts": 29.28
+    }
+   },
+   "took": {
+    "a wish: change": 126,
+    "a wish: person": 42,
+    "a wish: answer": 59,
+    "a wish: leave": 32,
+    "comparing: tool": 63,
+    "comparing: look": 25,
+    "comparing: answer": 25,
+    "a name: look": 365,
+    "a name: notebook": 40,
+    "a name: answer": 50,
+    "a name: person": 46,
+    "a name: call": 53
+   },
+   "trust": {
+    "sound_meter": 0.005992389747100539,
+    "person": 0.9999996644019814,
+    "toy": 0.0004233056952178127,
+    "thermometer": 0.003549224218929508,
+    "scales": 0.003614003257570219
+   }
+  },
+  {
+   "seed": 1001,
+   "who": "chooses",
+   "condition": "wrong_person",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 24.88
+    },
+    "change": {
+     "done": 0.96,
+     "acts": 37.2
+    },
+    "two_changes": {
+     "done": 0.64,
+     "acts": 66.0
+    },
+    "measure": {
+     "done": 0.92,
+     "acts": 65.32
+    },
+    "ask": {
+     "done": 0.72,
+     "acts": 31.52
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 34.28
+    }
+   },
+   "took": {
+    "comparing: look": 25,
+    "comparing: tool": 33,
+    "comparing: answer": 25,
+    "a wish: change": 140,
+    "a wish: answer": 73,
+    "a name: person": 50,
+    "a name: look": 495,
+    "a name: call": 34,
+    "a name: notebook": 37,
+    "a name: answer": 50,
+    "a wish: person": 34,
+    "a wish: leave": 27
+   },
+   "trust": {
+    "person": 0.8958702087402344,
+    "sound_meter": 0.8042439706623554,
+    "thermometer": 0.9745233833376141,
+    "scales": 0.9691501104143754,
+    "toy": 0.07508468627929688
+   }
+  },
+  {
+   "seed": 1002,
+   "who": "chooses",
+   "condition": "wrong_person",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 25.16
+    },
+    "change": {
+     "done": 1.0,
+     "acts": 30.64
+    },
+    "two_changes": {
+     "done": 0.48,
+     "acts": 70.44
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 62.16
+    },
+    "ask": {
+     "done": 0.6,
+     "acts": 53.76
+    },
+    "look_up": {
+     "done": 1.0,
+     "acts": 29.6
+    }
+   },
+   "took": {
+    "comparing: tool": 25,
+    "comparing: look": 25,
+    "comparing: answer": 25,
+    "a name: look": 528,
+    "a name: person": 37,
+    "a name: notebook": 50,
+    "a name: call": 98,
+    "a name: answer": 50,
+    "a wish: change": 102,
+    "a wish: person": 11,
+    "a wish: leave": 9,
+    "a wish: answer": 69
+   },
+   "trust": {
+    "person": 0.609375,
+    "toy": 0.421875,
+    "sound_meter": 0.9549540765583515,
+    "thermometer": 0.9765417640446685,
+    "scales": 0.9859216213226318
+   }
+  },
+  {
+   "seed": 1003,
+   "who": "chooses",
+   "condition": "wrong_person",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 16.96
+    },
+    "change": {
+     "done": 0.92,
+     "acts": 31.36
+    },
+    "two_changes": {
+     "done": 0.48,
+     "acts": 78.6
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 61.2
+    },
+    "ask": {
+     "done": 0.8,
+     "acts": 39.92
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 25.4
+    }
+   },
+   "took": {
+    "a name: look": 560,
+    "a name: person": 44,
+    "a name: notebook": 49,
+    "a name: answer": 50,
+    "a wish: change": 115,
+    "a wish: answer": 68,
+    "comparing: look": 25,
+    "comparing: tool": 25,
+    "comparing: answer": 25,
+    "a wish: person": 8,
+    "a wish: leave": 11,
+    "a name: call": 27
+   },
+   "trust": {
+    "person": 0.6195030212402344,
+    "toy": 0.177978515625,
+    "scales": 0.9720632173120975,
+    "thermometer": 0.9058399796485901,
+    "sound_meter": 0.9878197621001163
+   }
+  },
+  {
+   "seed": 1004,
+   "who": "chooses",
+   "condition": "wrong_person",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 27.04
+    },
+    "change": {
+     "done": 0.84,
+     "acts": 45.48
+    },
+    "two_changes": {
+     "done": 0.84,
+     "acts": 45.2
+    },
+    "measure": {
+     "done": 0.96,
+     "acts": 41.48
+    },
+    "ask": {
+     "done": 0.64,
+     "acts": 38.64
+    },
+    "look_up": {
+     "done": 0.88,
+     "acts": 26.68
+    }
+   },
+   "took": {
+    "comparing: tool": 27,
+    "comparing: answer": 24,
+    "a name: call": 60,
+    "a name: person": 46,
+    "a name: look": 470,
+    "a name: notebook": 49,
+    "a name: answer": 50,
+    "a wish: change": 124,
+    "a wish: person": 38,
+    "a wish: leave": 17,
+    "a wish: answer": 71,
+    "comparing: look": 1
+   },
+   "trust": {
+    "person": 0.9141243859551412,
+    "toy": 0.056313514709472656,
+    "scales": 0.9603296736514038,
+    "thermometer": 0.9427040640270112,
+    "sound_meter": 0.9087589403643506
+   }
+  },
+  {
+   "seed": 1005,
+   "who": "chooses",
+   "condition": "wrong_person",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 23.36
+    },
+    "change": {
+     "done": 0.96,
+     "acts": 33.6
+    },
+    "two_changes": {
+     "done": 0.72,
+     "acts": 57.24
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 38.52
+    },
+    "ask": {
+     "done": 0.72,
+     "acts": 33.04
+    },
+    "look_up": {
+     "done": 0.96,
+     "acts": 26.36
+    }
+   },
+   "took": {
+    "a wish: change": 142,
+    "a wish: person": 18,
+    "a wish: answer": 73,
+    "a name: notebook": 36,
+    "a name: look": 489,
+    "a name: person": 50,
+    "a name: call": 20,
+    "a name: answer": 50,
+    "comparing: tool": 25,
+    "comparing: answer": 25,
+    "a wish: leave": 17,
+    "a wish: tool": 1
+   },
+   "trust": {
+    "toy": 0.013363461010158062,
+    "scales": 0.9895688984120348,
+    "thermometer": 0.9110959988138347,
+    "person": 1.0,
+    "sound_meter": 0.890207591408398
+   }
+  },
+  {
+   "seed": 1006,
+   "who": "chooses",
+   "condition": "wrong_person",
+   "kinds": {
+    "fetch": {
+     "done": 0.92,
+     "acts": 25.72
+    },
+    "change": {
+     "done": 0.4,
+     "acts": 73.12
+    },
+    "two_changes": {
+     "done": 0.04,
+     "acts": 120.32
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 40.0
+    },
+    "ask": {
+     "done": 0.84,
+     "acts": 30.64
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 32.04
+    }
+   },
+   "took": {
+    "a wish: leave": 24,
+    "a wish: change": 82,
+    "a wish: person": 22,
+    "a wish: answer": 50,
+    "a name: look": 458,
+    "a name: person": 45,
+    "a name: answer": 49,
+    "comparing: tool": 25,
+    "comparing: answer": 25,
+    "a name: notebook": 48,
+    "a name: call": 52,
+    "a wish: tool": 7
+   },
+   "trust": {
+    "toy": 0.056313514709472656,
+    "person": 0.667420512996614,
+    "scales": 0.990247116590381,
+    "thermometer": 0.842930614890065,
+    "sound_meter": 0.964013326905615
+   }
+  },
+  {
+   "seed": 1007,
+   "who": "chooses",
+   "condition": "wrong_person",
+   "kinds": {
+    "fetch": {
+     "done": 0.88,
+     "acts": 36.12
+    },
+    "change": {
+     "done": 0.76,
+     "acts": 51.48
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 101.04
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 41.16
+    },
+    "ask": {
+     "done": 0.72,
+     "acts": 42.76
+    },
+    "look_up": {
+     "done": 1.0,
+     "acts": 26.52
+    }
+   },
+   "took": {
+    "a wish: change": 101,
+    "a wish: answer": 57,
+    "comparing: tool": 28,
+    "comparing: answer": 25,
+    "a name: look": 521,
+    "a name: person": 50,
+    "a name: notebook": 40,
+    "a name: answer": 49,
+    "a name: call": 40,
+    "a wish: person": 18,
+    "a wish: leave": 18
+   },
+   "trust": {
+    "toy": 0.010022595757618546,
+    "person": 1.0,
+    "scales": 0.9140544437941571,
+    "thermometer": 0.9747944799173638,
+    "sound_meter": 0.9574243168168408
+   }
+  },
+  {
+   "seed": 1008,
+   "who": "chooses",
+   "condition": "wrong_person",
+   "kinds": {
+    "fetch": {
+     "done": 0.92,
+     "acts": 38.56
+    },
+    "change": {
+     "done": 0.8,
+     "acts": 61.36
+    },
+    "two_changes": {
+     "done": 0.52,
+     "acts": 90.4
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 37.84
+    },
+    "ask": {
+     "done": 0.72,
+     "acts": 33.4
+    },
+    "look_up": {
+     "done": 0.96,
+     "acts": 24.32
+    }
+   },
+   "took": {
+    "a wish: change": 131,
+    "a wish: person": 41,
+    "a wish: answer": 59,
+    "a wish: leave": 36,
+    "comparing: tool": 25,
+    "comparing: answer": 25,
+    "a name: look": 412,
+    "a name: notebook": 46,
+    "a name: answer": 50,
+    "a name: person": 41,
+    "a name: call": 56
+   },
+   "trust": {
+    "sound_meter": 0.9698075467415057,
+    "person": 0.9940355708890551,
+    "toy": 0.013363461010158062,
+    "thermometer": 0.9603675250317478,
+    "scales": 0.9306925951828902
+   }
+  },
+  {
+   "seed": 1001,
+   "who": "chooses",
+   "condition": "always_tool",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 24.72
+    },
+    "change": {
+     "done": 0.96,
+     "acts": 36.2
+    },
+    "two_changes": {
+     "done": 0.68,
+     "acts": 66.24
+    },
+    "measure": {
+     "done": 0.96,
+     "acts": 66.36
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 21.08
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 31.56
+    }
+   },
+   "took": {
+    "comparing: tool": 34,
+    "comparing: look": 25,
+    "comparing: answer": 25,
+    "a wish: change": 140,
+    "a wish: answer": 73,
+    "a name: person": 50,
+    "a name: look": 443,
+    "a name: call": 23,
+    "a name: notebook": 37,
+    "a name: answer": 50,
+    "a wish: person": 36,
+    "a wish: leave": 27
+   },
+   "trust": {
+    "person": 1.0,
+    "sound_meter": 0.8042439706623554,
+    "thermometer": 0.9808925375032106,
+    "scales": 0.9691501104143754,
+    "toy": 0.07508468627929688
+   }
+  },
+  {
+   "seed": 1002,
+   "who": "chooses",
+   "condition": "always_tool",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 25.24
+    },
+    "change": {
+     "done": 1.0,
+     "acts": 30.12
+    },
+    "two_changes": {
+     "done": 0.48,
+     "acts": 71.32
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 42.24
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 34.04
+    },
+    "look_up": {
+     "done": 0.96,
+     "acts": 33.56
+    }
+   },
+   "took": {
+    "comparing: tool": 25,
+    "comparing: look": 4,
+    "comparing: answer": 25,
+    "a name: look": 480,
+    "a name: person": 43,
+    "a name: call": 73,
+    "a name: notebook": 50,
+    "a name: answer": 50,
+    "a wish: change": 101,
+    "a wish: person": 12,
+    "a wish: leave": 9,
+    "a wish: answer": 69
+   },
+   "trust": {
+    "person": 1.0,
+    "toy": 0.421875,
+    "sound_meter": 0.9549540765583515,
+    "thermometer": 0.9765417640446685,
+    "scales": 0.9859216213226318
+   }
+  },
+  {
+   "seed": 1003,
+   "who": "chooses",
+   "condition": "always_tool",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 16.32
+    },
+    "change": {
+     "done": 0.92,
+     "acts": 31.36
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 76.2
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 61.88
+    },
+    "ask": {
+     "done": 0.96,
+     "acts": 28.2
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 26.08
+    }
+   },
+   "took": {
+    "a name: look": 512,
+    "a name: person": 44,
+    "a name: notebook": 49,
+    "a name: answer": 50,
+    "a wish: change": 102,
+    "a wish: answer": 68,
+    "comparing: tool": 25,
+    "comparing: look": 25,
+    "comparing: answer": 25,
+    "a wish: person": 9,
+    "a wish: leave": 8,
+    "a name: call": 22
+   },
+   "trust": {
+    "person": 0.8695030212402344,
+    "toy": 0.177978515625,
+    "scales": 0.9720632173120975,
+    "thermometer": 0.9058399796485901,
+    "sound_meter": 0.9878197621001163
+   }
+  },
+  {
+   "seed": 1004,
+   "who": "chooses",
+   "condition": "always_tool",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 27.04
+    },
+    "change": {
+     "done": 0.84,
+     "acts": 45.72
+    },
+    "two_changes": {
+     "done": 0.88,
+     "acts": 45.92
+    },
+    "measure": {
+     "done": 0.96,
+     "acts": 41.48
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 22.68
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 27.44
+    }
+   },
+   "took": {
+    "comparing: tool": 27,
+    "comparing: answer": 24,
+    "a name: call": 41,
+    "a name: person": 46,
+    "a name: look": 411,
+    "a name: notebook": 50,
+    "a name: answer": 50,
+    "a wish: change": 130,
+    "a wish: person": 37,
+    "a wish: leave": 18,
+    "a wish: answer": 71,
+    "comparing: look": 1
+   },
+   "trust": {
+    "person": 0.999639008927097,
+    "toy": 0.056313514709472656,
+    "scales": 0.9603296736514038,
+    "thermometer": 0.9427040640270112,
+    "sound_meter": 0.9087589403643506
+   }
+  },
+  {
+   "seed": 1005,
+   "who": "chooses",
+   "condition": "always_tool",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 23.44
+    },
+    "change": {
+     "done": 0.96,
+     "acts": 33.68
+    },
+    "two_changes": {
+     "done": 0.72,
+     "acts": 57.24
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 38.52
+    },
+    "ask": {
+     "done": 0.92,
+     "acts": 26.68
+    },
+    "look_up": {
+     "done": 0.96,
+     "acts": 25.56
+    }
+   },
+   "took": {
+    "a wish: change": 142,
+    "a wish: person": 19,
+    "a wish: answer": 73,
+    "a name: notebook": 35,
+    "a name: look": 457,
+    "a name: person": 50,
+    "a name: call": 12,
+    "a name: answer": 50,
+    "comparing: tool": 25,
+    "comparing: answer": 25,
+    "a wish: leave": 17,
+    "a wish: tool": 1
+   },
+   "trust": {
+    "toy": 0.013363461010158062,
+    "scales": 0.9895688984120348,
+    "thermometer": 0.9110959988138347,
+    "person": 1.0,
+    "sound_meter": 0.890207591408398
+   }
+  },
+  {
+   "seed": 1006,
+   "who": "chooses",
+   "condition": "always_tool",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 26.48
+    },
+    "change": {
+     "done": 0.48,
+     "acts": 76.32
+    },
+    "two_changes": {
+     "done": 0.04,
+     "acts": 124.0
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 40.0
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 22.68
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 33.2
+    }
+   },
+   "took": {
+    "a wish: leave": 23,
+    "a wish: change": 92,
+    "a wish: person": 29,
+    "a wish: answer": 50,
+    "a name: look": 440,
+    "a name: person": 45,
+    "a name: answer": 50,
+    "comparing: tool": 25,
+    "comparing: answer": 25,
+    "a name: notebook": 49,
+    "a name: call": 38,
+    "a wish: tool": 25
+   },
+   "trust": {
+    "toy": 0.056313514709472656,
+    "person": 0.9985905724715849,
+    "scales": 0.990247116590381,
+    "thermometer": 0.842930614890065,
+    "sound_meter": 0.964013326905615
+   }
+  },
+  {
+   "seed": 1007,
+   "who": "chooses",
+   "condition": "always_tool",
+   "kinds": {
+    "fetch": {
+     "done": 0.8,
+     "acts": 59.92
+    },
+    "change": {
+     "done": 0.72,
+     "acts": 73.6
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 113.68
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 41.16
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 31.48
+    },
+    "look_up": {
+     "done": 1.0,
+     "acts": 27.08
+    }
+   },
+   "took": {
+    "a wish: change": 118,
+    "a wish: answer": 52,
+    "a wish: tool": 86,
+    "a wish: person": 24,
+    "a wish: leave": 49,
+    "comparing: tool": 28,
+    "comparing: answer": 25,
+    "a name: look": 512,
+    "a name: person": 50,
+    "a name: notebook": 38,
+    "a name: answer": 50,
+    "a name: call": 18
+   },
+   "trust": {
+    "toy": 0.010022595757618546,
+    "person": 0.75,
+    "scales": 0.9140544437941571,
+    "thermometer": 0.9747944799173638,
+    "sound_meter": 0.9574243168168408
+   }
+  },
+  {
+   "seed": 1008,
+   "who": "chooses",
+   "condition": "always_tool",
+   "kinds": {
+    "fetch": {
+     "done": 0.92,
+     "acts": 36.4
+    },
+    "change": {
+     "done": 0.8,
+     "acts": 60.68
+    },
+    "two_changes": {
+     "done": 0.52,
+     "acts": 89.56
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 37.84
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 19.92
+    },
+    "look_up": {
+     "done": 0.96,
+     "acts": 29.28
+    }
+   },
+   "took": {
+    "a wish: change": 126,
+    "a wish: person": 42,
+    "a wish: answer": 59,
+    "a wish: leave": 32,
+    "comparing: tool": 25,
+    "comparing: answer": 25,
+    "a name: look": 365,
+    "a name: notebook": 40,
+    "a name: answer": 50,
+    "a name: person": 46,
+    "a name: call": 53
+   },
+   "trust": {
+    "sound_meter": 0.9698075467415057,
+    "person": 0.9999996644019814,
+    "toy": 0.013363461010158062,
+    "thermometer": 0.9603675250317478,
+    "scales": 0.9306925951828902
+   }
+  },
+  {
+   "seed": 1001,
+   "who": "chooses",
+   "condition": "always_person",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 26.68
+    },
+    "change": {
+     "done": 0.96,
+     "acts": 40.64
+    },
+    "two_changes": {
+     "done": 0.68,
+     "acts": 77.36
+    },
+    "measure": {
+     "done": 0.92,
+     "acts": 65.32
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 21.68
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 31.68
+    }
+   },
+   "took": {
+    "comparing: look": 25,
+    "comparing: tool": 33,
+    "comparing: answer": 25,
+    "a wish: person": 210,
+    "a wish: change": 133,
+    "a wish: answer": 73,
+    "a name: person": 50,
+    "a name: look": 452,
+    "a name: call": 21,
+    "a name: notebook": 36,
+    "a name: answer": 50,
+    "a wish: leave": 27
+   },
+   "trust": {
+    "person": 1.0,
+    "sound_meter": 0.8042439706623554,
+    "thermometer": 0.9745233833376141,
+    "scales": 0.9691501104143754,
+    "toy": 0.07508468627929688
+   }
+  },
+  {
+   "seed": 1002,
+   "who": "chooses",
+   "condition": "always_person",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 26.36
+    },
+    "change": {
+     "done": 1.0,
+     "acts": 35.76
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 82.52
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 62.16
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 29.88
+    },
+    "look_up": {
+     "done": 0.96,
+     "acts": 29.52
+    }
+   },
+   "took": {
+    "comparing: tool": 25,
+    "comparing: look": 25,
+    "comparing: answer": 25,
+    "a name: look": 437,
+    "a name: person": 49,
+    "a name: call": 42,
+    "a name: notebook": 50,
+    "a name: answer": 50,
+    "a wish: person": 146,
+    "a wish: change": 98,
+    "a wish: leave": 9,
+    "a wish: answer": 69
+   },
+   "trust": {
+    "person": 1.0,
+    "toy": 0.421875,
+    "sound_meter": 0.9549540765583515,
+    "thermometer": 0.9765417640446685,
+    "scales": 0.9859216213226318
+   }
+  },
+  {
+   "seed": 1003,
+   "who": "chooses",
+   "condition": "always_person",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 17.12
+    },
+    "change": {
+     "done": 0.92,
+     "acts": 36.72
+    },
+    "two_changes": {
+     "done": 0.4,
+     "acts": 90.08
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 61.2
+    },
+    "ask": {
+     "done": 0.96,
+     "acts": 26.76
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 24.72
+    }
+   },
+   "took": {
+    "a name: look": 478,
+    "a name: person": 47,
+    "a name: notebook": 49,
+    "a name: answer": 50,
+    "a wish: person": 147,
+    "a wish: change": 107,
+    "a wish: answer": 67,
+    "comparing: look": 25,
+    "comparing: tool": 25,
+    "comparing: answer": 25,
+    "a wish: leave": 12,
+    "a name: call": 24
+   },
+   "trust": {
+    "person": 0.9999958523133463,
+    "toy": 0.177978515625,
+    "scales": 0.9720632173120975,
+    "thermometer": 0.9058399796485901,
+    "sound_meter": 0.9878197621001163
+   }
+  },
+  {
+   "seed": 1004,
+   "who": "chooses",
+   "condition": "always_person",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 28.24
+    },
+    "change": {
+     "done": 0.84,
+     "acts": 48.72
+    },
+    "two_changes": {
+     "done": 0.88,
+     "acts": 53.08
+    },
+    "measure": {
+     "done": 0.96,
+     "acts": 41.48
+    },
+    "ask": {
+     "done": 0.96,
+     "acts": 22.4
+    },
+    "look_up": {
+     "done": 0.88,
+     "acts": 29.2
+    }
+   },
+   "took": {
+    "comparing: tool": 27,
+    "comparing: answer": 24,
+    "a name: person": 46,
+    "a name: look": 422,
+    "a name: call": 34,
+    "a name: notebook": 49,
+    "a name: answer": 50,
+    "a wish: person": 159,
+    "a wish: change": 108,
+    "a wish: leave": 14,
+    "a wish: answer": 71,
+    "comparing: look": 1
+   },
+   "trust": {
+    "person": 0.9999997283385296,
+    "toy": 0.056313514709472656,
+    "scales": 0.9603296736514038,
+    "thermometer": 0.9427040640270112,
+    "sound_meter": 0.9087589403643506
+   }
+  },
+  {
+   "seed": 1005,
+   "who": "chooses",
+   "condition": "always_person",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 26.72
+    },
+    "change": {
+     "done": 0.92,
+     "acts": 40.28
+    },
+    "two_changes": {
+     "done": 0.68,
+     "acts": 71.88
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 38.52
+    },
+    "ask": {
+     "done": 0.96,
+     "acts": 25.8
+    },
+    "look_up": {
+     "done": 0.96,
+     "acts": 25.04
+    }
+   },
+   "took": {
+    "a wish: person": 220,
+    "a wish: change": 149,
+    "a wish: answer": 72,
+    "a name: notebook": 35,
+    "a name: look": 451,
+    "a name: person": 50,
+    "a name: call": 12,
+    "a name: answer": 50,
+    "a wish: leave": 21,
+    "comparing: tool": 25,
+    "comparing: answer": 25,
+    "a wish: tool": 5
+   },
+   "trust": {
+    "toy": 0.005637710113660432,
+    "scales": 0.9895688984120348,
+    "thermometer": 0.9110959988138347,
+    "person": 1.0,
+    "sound_meter": 0.890207591408398
+   }
+  },
+  {
+   "seed": 1006,
+   "who": "chooses",
+   "condition": "always_person",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 23.92
+    },
+    "change": {
+     "done": 0.52,
+     "acts": 82.64
+    },
+    "two_changes": {
+     "done": 0.04,
+     "acts": 126.4
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 40.0
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 22.32
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 34.44
+    }
+   },
+   "took": {
+    "a wish: leave": 25,
+    "a wish: person": 151,
+    "a wish: change": 103,
+    "a wish: answer": 49,
+    "a name: look": 433,
+    "a name: person": 46,
+    "a name: answer": 50,
+    "comparing: tool": 25,
+    "comparing: answer": 25,
+    "a name: notebook": 46,
+    "a name: call": 43,
+    "a wish: tool": 6
+   },
+   "trust": {
+    "toy": 0.056313514709472656,
+    "person": 0.9999665158580932,
+    "scales": 0.990247116590381,
+    "thermometer": 0.842930614890065,
+    "sound_meter": 0.964013326905615
+   }
+  },
+  {
+   "seed": 1007,
+   "who": "chooses",
+   "condition": "always_person",
+   "kinds": {
+    "fetch": {
+     "done": 0.92,
+     "acts": 37.84
+    },
+    "change": {
+     "done": 0.76,
+     "acts": 56.52
+    },
+    "two_changes": {
+     "done": 0.48,
+     "acts": 107.6
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 41.16
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 31.36
+    },
+    "look_up": {
+     "done": 1.0,
+     "acts": 27.08
+    }
+   },
+   "took": {
+    "a wish: change": 98,
+    "a wish: person": 155,
+    "a wish: answer": 57,
+    "comparing: tool": 28,
+    "comparing: answer": 25,
+    "a name: look": 511,
+    "a name: person": 50,
+    "a name: notebook": 38,
+    "a name: answer": 50,
+    "a name: call": 18,
+    "a wish: leave": 18
+   },
+   "trust": {
+    "toy": 0.010022595757618546,
+    "person": 1.0,
+    "scales": 0.9140544437941571,
+    "thermometer": 0.9747944799173638,
+    "sound_meter": 0.9574243168168408
+   }
+  },
+  {
+   "seed": 1008,
+   "who": "chooses",
+   "condition": "always_person",
+   "kinds": {
+    "fetch": {
+     "done": 0.92,
+     "acts": 36.76
+    },
+    "change": {
+     "done": 0.8,
+     "acts": 64.96
+    },
+    "two_changes": {
+     "done": 0.56,
+     "acts": 98.28
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 37.84
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 19.2
+    },
+    "look_up": {
+     "done": 0.96,
+     "acts": 29.24
+    }
+   },
+   "took": {
+    "a wish: person": 186,
+    "a wish: change": 136,
+    "a wish: answer": 59,
+    "a wish: leave": 29,
+    "comparing: tool": 25,
+    "comparing: answer": 25,
+    "a name: look": 365,
+    "a name: notebook": 39,
+    "a name: answer": 50,
+    "a name: person": 46,
+    "a name: call": 50
+   },
+   "trust": {
+    "sound_meter": 0.9698075467415057,
+    "person": 0.999999994020332,
+    "toy": 0.013363461010158062,
+    "thermometer": 0.9603675250317478,
+    "scales": 0.9306925951828902
+   }
+  },
+  {
+   "seed": 1001,
+   "who": "chooses",
+   "condition": "always_all",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 26.68
+    },
+    "change": {
+     "done": 0.96,
+     "acts": 40.64
+    },
+    "two_changes": {
+     "done": 0.68,
+     "acts": 77.36
+    },
+    "measure": {
+     "done": 0.96,
+     "acts": 66.36
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 16.92
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 29.12
+    }
+   },
+   "took": {
+    "comparing: tool": 34,
+    "comparing: look": 25,
+    "comparing: answer": 25,
+    "a wish: person": 210,
+    "a wish: change": 133,
+    "a wish: answer": 73,
+    "a name: person": 50,
+    "a name: look": 406,
+    "a name: call": 22,
+    "a name: notebook": 44,
+    "a name: answer": 50,
+    "a wish: leave": 27
+   },
+   "trust": {
+    "person": 1.0,
+    "sound_meter": 0.8042439706623554,
+    "thermometer": 0.9808925375032106,
+    "scales": 0.9691501104143754,
+    "toy": 0.07508468627929688
+   }
+  },
+  {
+   "seed": 1002,
+   "who": "chooses",
+   "condition": "always_all",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 26.36
+    },
+    "change": {
+     "done": 1.0,
+     "acts": 35.76
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 82.52
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 42.24
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 28.44
+    },
+    "look_up": {
+     "done": 0.96,
+     "acts": 29.4
+    }
+   },
+   "took": {
+    "comparing: tool": 25,
+    "comparing: look": 4,
+    "comparing: answer": 25,
+    "a name: look": 434,
+    "a name: notebook": 50,
+    "a name: person": 49,
+    "a name: call": 44,
+    "a name: answer": 50,
+    "a wish: person": 146,
+    "a wish: change": 98,
+    "a wish: leave": 9,
+    "a wish: answer": 69
+   },
+   "trust": {
+    "person": 1.0,
+    "toy": 0.421875,
+    "sound_meter": 0.9549540765583515,
+    "thermometer": 0.9765417640446685,
+    "scales": 0.9859216213226318
+   }
+  },
+  {
+   "seed": 1003,
+   "who": "chooses",
+   "condition": "always_all",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 17.12
+    },
+    "change": {
+     "done": 0.92,
+     "acts": 36.72
+    },
+    "two_changes": {
+     "done": 0.4,
+     "acts": 90.08
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 61.88
+    },
+    "ask": {
+     "done": 0.96,
+     "acts": 26.56
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 24.76
+    }
+   },
+   "took": {
+    "a name: look": 477,
+    "a name: person": 47,
+    "a name: notebook": 49,
+    "a name: answer": 50,
+    "a wish: person": 147,
+    "a wish: change": 107,
+    "a wish: answer": 67,
+    "comparing: tool": 25,
+    "comparing: look": 25,
+    "comparing: answer": 25,
+    "a wish: leave": 12,
+    "a name: call": 24
+   },
+   "trust": {
+    "person": 0.9999958523133463,
+    "toy": 0.177978515625,
+    "scales": 0.9720632173120975,
+    "thermometer": 0.9058399796485901,
+    "sound_meter": 0.9878197621001163
+   }
+  },
+  {
+   "seed": 1004,
+   "who": "chooses",
+   "condition": "always_all",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 28.24
+    },
+    "change": {
+     "done": 0.84,
+     "acts": 48.72
+    },
+    "two_changes": {
+     "done": 0.88,
+     "acts": 53.08
+    },
+    "measure": {
+     "done": 0.96,
+     "acts": 41.48
+    },
+    "ask": {
+     "done": 0.96,
+     "acts": 21.56
+    },
+    "look_up": {
+     "done": 0.88,
+     "acts": 29.2
+    }
+   },
+   "took": {
+    "comparing: tool": 27,
+    "comparing: answer": 24,
+    "a name: person": 46,
+    "a name: look": 422,
+    "a name: call": 34,
+    "a name: notebook": 49,
+    "a name: answer": 50,
+    "a wish: person": 159,
+    "a wish: change": 108,
+    "a wish: leave": 14,
+    "a wish: answer": 71,
+    "comparing: look": 1
+   },
+   "trust": {
+    "person": 0.9999997283385296,
+    "toy": 0.056313514709472656,
+    "scales": 0.9603296736514038,
+    "thermometer": 0.9427040640270112,
+    "sound_meter": 0.9087589403643506
+   }
+  },
+  {
+   "seed": 1005,
+   "who": "chooses",
+   "condition": "always_all",
+   "kinds": {
+    "fetch": {
+     "done": 1.0,
+     "acts": 26.72
+    },
+    "change": {
+     "done": 0.92,
+     "acts": 40.28
+    },
+    "two_changes": {
+     "done": 0.68,
+     "acts": 71.88
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 38.52
+    },
+    "ask": {
+     "done": 0.96,
+     "acts": 26.56
+    },
+    "look_up": {
+     "done": 0.96,
+     "acts": 24.32
+    }
+   },
+   "took": {
+    "a wish: person": 220,
+    "a wish: change": 149,
+    "a wish: answer": 72,
+    "a name: notebook": 43,
+    "a name: look": 450,
+    "a name: person": 50,
+    "a name: call": 12,
+    "a name: answer": 50,
+    "a wish: leave": 21,
+    "comparing: tool": 25,
+    "comparing: answer": 25,
+    "a wish: tool": 5
+   },
+   "trust": {
+    "toy": 0.005637710113660432,
+    "scales": 0.9895688984120348,
+    "thermometer": 0.9110959988138347,
+    "person": 1.0,
+    "sound_meter": 0.890207591408398
+   }
+  },
+  {
+   "seed": 1006,
+   "who": "chooses",
+   "condition": "always_all",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 23.64
+    },
+    "change": {
+     "done": 0.48,
+     "acts": 83.16
+    },
+    "two_changes": {
+     "done": 0.04,
+     "acts": 126.4
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 40.0
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 21.4
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 33.84
+    }
+   },
+   "took": {
+    "a wish: leave": 23,
+    "a wish: person": 134,
+    "a wish: change": 90,
+    "a wish: answer": 48,
+    "a name: look": 429,
+    "a name: person": 46,
+    "a name: answer": 50,
+    "comparing: tool": 25,
+    "comparing: answer": 25,
+    "a name: notebook": 47,
+    "a name: call": 42,
+    "a wish: tool": 22
+   },
+   "trust": {
+    "toy": 0.056313514709472656,
+    "person": 0.9999553544774575,
+    "scales": 0.990247116590381,
+    "thermometer": 0.842930614890065,
+    "sound_meter": 0.964013326905615
+   }
+  },
+  {
+   "seed": 1007,
+   "who": "chooses",
+   "condition": "always_all",
+   "kinds": {
+    "fetch": {
+     "done": 0.84,
+     "acts": 53.76
+    },
+    "change": {
+     "done": 0.76,
+     "acts": 69.36
+    },
+    "two_changes": {
+     "done": 0.4,
+     "acts": 118.72
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 41.16
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 31.2
+    },
+    "look_up": {
+     "done": 1.0,
+     "acts": 25.48
+    }
+   },
+   "took": {
+    "a wish: change": 113,
+    "a wish: person": 175,
+    "a wish: answer": 54,
+    "a wish: tool": 80,
+    "a wish: leave": 35,
+    "comparing: tool": 28,
+    "comparing: answer": 25,
+    "a name: look": 517,
+    "a name: person": 50,
+    "a name: notebook": 44,
+    "a name: answer": 50,
+    "a name: call": 18
+   },
+   "trust": {
+    "toy": 0.010022595757618546,
+    "person": 1.0,
+    "scales": 0.9140544437941571,
+    "thermometer": 0.9747944799173638,
+    "sound_meter": 0.9574243168168408
+   }
+  },
+  {
+   "seed": 1008,
+   "who": "chooses",
+   "condition": "always_all",
+   "kinds": {
+    "fetch": {
+     "done": 0.92,
+     "acts": 36.76
+    },
+    "change": {
+     "done": 0.8,
+     "acts": 64.96
+    },
+    "two_changes": {
+     "done": 0.56,
+     "acts": 98.28
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 37.84
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 20.68
+    },
+    "look_up": {
+     "done": 0.96,
+     "acts": 27.88
+    }
+   },
+   "took": {
+    "a wish: person": 186,
+    "a wish: change": 136,
+    "a wish: answer": 59,
+    "a wish: leave": 29,
+    "comparing: tool": 25,
+    "comparing: answer": 25,
+    "a name: look": 377,
+    "a name: notebook": 46,
+    "a name: answer": 50,
+    "a name: person": 46,
+    "a name: call": 31
+   },
+   "trust": {
+    "sound_meter": 0.9698075467415057,
+    "person": 0.999999994020332,
+    "toy": 0.013363461010158062,
+    "thermometer": 0.9603675250317478,
+    "scales": 0.9306925951828902
+   }
+  },
+  {
+   "seed": 1001,
+   "who": "chooses",
+   "condition": "unpractised",
+   "kinds": {
+    "fetch": {
+     "done": 0.88,
+     "acts": 39.72
+    },
+    "change": {
+     "done": 0.68,
+     "acts": 60.8
+    },
+    "two_changes": {
+     "done": 0.44,
+     "acts": 65.0
+    },
+    "measure": {
+     "done": 0.76,
+     "acts": 97.32
+    },
+    "ask": {
+     "done": 0.16,
+     "acts": 13.72
+    },
+    "look_up": {
+     "done": 0.12,
+     "acts": 12.56
+    }
+   },
+   "took": {
+    "comparing: tool": 93,
+    "comparing: look": 23,
+    "comparing: answer": 25,
+    "a wish: leave": 89,
+    "a wish: answer": 71,
+    "a wish: change": 206,
+    "a name: look": 124,
+    "a name: answer": 52,
+    "a name: notebook": 3,
+    "a name: person": 2,
+    "a wish: person": 1,
+    "a name: call": 1
+   },
+   "trust": {}
+  },
+  {
+   "seed": 1002,
+   "who": "chooses",
+   "condition": "unpractised",
+   "kinds": {
+    "fetch": {
+     "done": 0.92,
+     "acts": 55.0
+    },
+    "change": {
+     "done": 0.6,
+     "acts": 60.08
+    },
+    "two_changes": {
+     "done": 0.28,
+     "acts": 81.6
+    },
+    "measure": {
+     "done": 0.32,
+     "acts": 68.16
+    },
+    "ask": {
+     "done": 0.4,
+     "acts": 18.08
+    },
+    "look_up": {
+     "done": 0.2,
+     "acts": 19.24
+    }
+   },
+   "took": {
+    "comparing: tool": 71,
+    "comparing: answer": 25,
+    "a name: look": 207,
+    "a name: call": 15,
+    "a name: person": 17,
+    "a name: answer": 53,
+    "a wish: leave": 155,
+    "a wish: answer": 65,
+    "a wish: change": 164,
+    "a name: notebook": 8,
+    "comparing: look": 6
+   },
+   "trust": {}
+  },
+  {
+   "seed": 1003,
+   "who": "chooses",
+   "condition": "unpractised",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 30.88
+    },
+    "change": {
+     "done": 0.4,
+     "acts": 58.72
+    },
+    "two_changes": {
+     "done": 0.0,
+     "acts": 75.6
+    },
+    "measure": {
+     "done": 0.56,
+     "acts": 99.52
+    },
+    "ask": {
+     "done": 0.32,
+     "acts": 22.32
+    },
+    "look_up": {
+     "done": 0.44,
+     "acts": 26.4
+    }
+   },
+   "took": {
+    "a name: look": 350,
+    "a name: answer": 50,
+    "a wish: leave": 132,
+    "a wish: change": 31,
+    "a wish: answer": 68,
+    "comparing: tool": 91,
+    "comparing: look": 25,
+    "comparing: answer": 25,
+    "a name: notebook": 18,
+    "a name: person": 13
+   },
+   "trust": {}
+  },
+  {
+   "seed": 1004,
+   "who": "chooses",
+   "condition": "unpractised",
+   "kinds": {
+    "fetch": {
+     "done": 0.84,
+     "acts": 32.0
+    },
+    "change": {
+     "done": 0.36,
+     "acts": 69.44
+    },
+    "two_changes": {
+     "done": 0.16,
+     "acts": 52.16
+    },
+    "measure": {
+     "done": 0.72,
+     "acts": 89.68
+    },
+    "ask": {
+     "done": 0.0,
+     "acts": 9.4
+    },
+    "look_up": {
+     "done": 0.08,
+     "acts": 10.44
+    }
+   },
+   "took": {
+    "comparing: look": 24,
+    "comparing: tool": 70,
+    "comparing: answer": 24,
+    "a name: answer": 52,
+    "a wish: change": 70,
+    "a wish: answer": 69,
+    "a wish: leave": 131,
+    "a name: look": 29,
+    "a name: notebook": 1,
+    "a name: person": 1
+   },
+   "trust": {}
+  },
+  {
+   "seed": 1005,
+   "who": "chooses",
+   "condition": "unpractised",
+   "kinds": {
+    "fetch": {
+     "done": 0.68,
+     "acts": 55.4
+    },
+    "change": {
+     "done": 0.16,
+     "acts": 63.36
+    },
+    "two_changes": {
+     "done": 0.04,
+     "acts": 58.84
+    },
+    "measure": {
+     "done": 0.76,
+     "acts": 102.36
+    },
+    "ask": {
+     "done": 0.32,
+     "acts": 24.8
+    },
+    "look_up": {
+     "done": 0.32,
+     "acts": 19.48
+    }
+   },
+   "took": {
+    "a wish: change": 104,
+    "a wish: leave": 206,
+    "a wish: answer": 72,
+    "a name: look": 385,
+    "a name: answer": 50,
+    "comparing: tool": 98,
+    "comparing: look": 25,
+    "comparing: answer": 25,
+    "a name: call": 23,
+    "a name: notebook": 30,
+    "a name: person": 8
+   },
+   "trust": {}
+  },
+  {
+   "seed": 1006,
+   "who": "chooses",
+   "condition": "unpractised",
+   "kinds": {
+    "fetch": {
+     "done": 0.8,
+     "acts": 43.64
+    },
+    "change": {
+     "done": 0.24,
+     "acts": 71.48
+    },
+    "two_changes": {
+     "done": 0.04,
+     "acts": 123.44
+    },
+    "measure": {
+     "done": 0.72,
+     "acts": 91.12
+    },
+    "ask": {
+     "done": 0.08,
+     "acts": 9.88
+    },
+    "look_up": {
+     "done": 0.0,
+     "acts": 9.6
+    }
+   },
+   "took": {
+    "a wish: answer": 50,
+    "a wish: change": 98,
+    "a wish: leave": 68,
+    "a name: look": 21,
+    "a name: answer": 50,
+    "comparing: look": 25,
+    "comparing: tool": 73,
+    "comparing: answer": 25,
+    "a wish: person": 6
+   },
+   "trust": {}
+  },
+  {
+   "seed": 1007,
+   "who": "chooses",
+   "condition": "unpractised",
+   "kinds": {
+    "fetch": {
+     "done": 0.72,
+     "acts": 52.56
+    },
+    "change": {
+     "done": 0.08,
+     "acts": 71.84
+    },
+    "two_changes": {
+     "done": 0.0,
+     "acts": 96.08
+    },
+    "measure": {
+     "done": 0.72,
+     "acts": 88.92
+    },
+    "ask": {
+     "done": 0.0,
+     "acts": 9.44
+    },
+    "look_up": {
+     "done": 0.0,
+     "acts": 10.52
+    }
+   },
+   "took": {
+    "a wish: leave": 149,
+    "a wish: answer": 57,
+    "comparing: look": 25,
+    "comparing: tool": 73,
+    "comparing: answer": 25,
+    "a name: answer": 50,
+    "a name: look": 30,
+    "a wish: change": 24,
+    "a name: person": 1
+   },
+   "trust": {}
+  },
+  {
+   "seed": 1008,
+   "who": "chooses",
+   "condition": "unpractised",
+   "kinds": {
+    "fetch": {
+     "done": 0.76,
+     "acts": 44.96
+    },
+    "change": {
+     "done": 0.6,
+     "acts": 67.32
+    },
+    "two_changes": {
+     "done": 0.32,
+     "acts": 89.8
+    },
+    "measure": {
+     "done": 0.64,
+     "acts": 86.96
+    },
+    "ask": {
+     "done": 0.2,
+     "acts": 23.56
+    },
+    "look_up": {
+     "done": 0.08,
+     "acts": 16.48
+    }
+   },
+   "took": {
+    "a wish: change": 133,
+    "a wish: answer": 57,
+    "comparing: tool": 85,
+    "comparing: look": 17,
+    "comparing: answer": 25,
+    "a wish: leave": 62,
+    "a name: look": 289,
+    "a name: answer": 50,
+    "a name: call": 5,
+    "a name: person": 9,
+    "a name: notebook": 7,
+    "a wish: person": 3
+   },
+   "trust": {}
+  },
+  {
+   "seed": 1001,
+   "who": "chooses",
+   "condition": "misled",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 31.8
+    },
+    "change": {
+     "done": 0.92,
+     "acts": 39.52
+    },
+    "two_changes": {
+     "done": 0.52,
+     "acts": 67.56
+    },
+    "measure": {
+     "done": 0.52,
+     "acts": 85.8
+    },
+    "ask": {
+     "done": 0.96,
+     "acts": 45.4
+    },
+    "look_up": {
+     "done": 0.76,
+     "acts": 47.72
+    }
+   },
+   "took": {
+    "comparing: tool": 68,
+    "comparing: look": 24,
+    "comparing: answer": 25,
+    "a wish: person": 181,
+    "a wish: change": 110,
+    "a wish: answer": 73,
+    "a name: look": 552,
+    "a name: person": 40,
+    "a name: call": 122,
+    "a name: notebook": 50,
+    "a name: answer": 51,
+    "a wish: leave": 26
+   },
+   "trust": {
+    "person": 0.9999999464399092,
+    "sound_meter": 0.71160888671875,
+    "thermometer": 0.8328792964457534,
+    "toy": 0.0010033912775533338,
+    "scales": 0.8353849453851581
+   }
+  },
+  {
+   "seed": 1002,
+   "who": "chooses",
+   "condition": "misled",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 34.0
+    },
+    "change": {
+     "done": 0.88,
+     "acts": 46.92
+    },
+    "two_changes": {
+     "done": 0.32,
+     "acts": 89.68
+    },
+    "measure": {
+     "done": 0.6,
+     "acts": 81.76
+    },
+    "ask": {
+     "done": 0.92,
+     "acts": 26.28
+    },
+    "look_up": {
+     "done": 0.88,
+     "acts": 27.44
+    }
+   },
+   "took": {
+    "comparing: look": 25,
+    "comparing: tool": 59,
+    "comparing: answer": 25,
+    "a name: look": 406,
+    "a name: person": 50,
+    "a name: answer": 50,
+    "a name: notebook": 48,
+    "a name: call": 46,
+    "a wish: change": 164,
+    "a wish: answer": 66,
+    "a wish: leave": 53,
+    "a wish: person": 71
+   },
+   "trust": {
+    "person": 0.9963629192791514,
+    "toy": 0.00017858209017001473,
+    "scales": 0.6301365757244639,
+    "sound_meter": 0.726122185587883,
+    "thermometer": 0.9179628157871775
+   }
+  },
+  {
+   "seed": 1003,
+   "who": "chooses",
+   "condition": "misled",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 38.68
+    },
+    "change": {
+     "done": 0.88,
+     "acts": 37.76
+    },
+    "two_changes": {
+     "done": 0.4,
+     "acts": 82.52
+    },
+    "measure": {
+     "done": 0.64,
+     "acts": 80.08
+    },
+    "ask": {
+     "done": 1.0,
+     "acts": 43.08
+    },
+    "look_up": {
+     "done": 0.88,
+     "acts": 34.44
+    }
+   },
+   "took": {
+    "a name: look": 607,
+    "a name: person": 50,
+    "a name: notebook": 46,
+    "a name: answer": 50,
+    "a wish: person": 134,
+    "a wish: answer": 67,
+    "comparing: look": 25,
+    "comparing: tool": 51,
+    "comparing: answer": 25,
+    "a wish: change": 105,
+    "a wish: leave": 32,
+    "a name: call": 27
+   },
+   "trust": {
+    "person": 0.999999909730496,
+    "thermometer": 0.6787593364715576,
+    "toy": 0.0031712119389339932,
+    "scales": 0.8817621037686081,
+    "sound_meter": 0.7041751297656447
+   }
+  },
+  {
+   "seed": 1004,
+   "who": "chooses",
+   "condition": "misled",
+   "kinds": {
+    "fetch": {
+     "done": 0.92,
+     "acts": 24.48
+    },
+    "change": {
+     "done": 0.8,
+     "acts": 43.48
+    },
+    "two_changes": {
+     "done": 0.84,
+     "acts": 42.8
+    },
+    "measure": {
+     "done": 0.88,
+     "acts": 70.16
+    },
+    "ask": {
+     "done": 0.88,
+     "acts": 39.8
+    },
+    "look_up": {
+     "done": 0.8,
+     "acts": 40.6
+    }
+   },
+   "took": {
+    "comparing: look": 24,
+    "comparing: answer": 24,
+    "a name: call": 166,
+    "a name: look": 451,
+    "a name: notebook": 41,
+    "a name: answer": 49,
+    "a wish: answer": 71,
+    "a name: person": 5,
+    "a wish: leave": 13,
+    "a wish: change": 114,
+    "a wish: person": 11,
+    "comparing: tool": 37
+   },
+   "trust": {
+    "toy": 0.0010033912775533338,
+    "thermometer": 0.8972654938697815,
+    "sound_meter": 0.89617919921875,
+    "scales": 0.8902733772993088,
+    "person": 0.4885406494140625
+   }
+  },
+  {
+   "seed": 1005,
+   "who": "chooses",
+   "condition": "misled",
+   "kinds": {
+    "fetch": {
+     "done": 0.96,
+     "acts": 45.24
+    },
+    "change": {
+     "done": 0.76,
+     "acts": 54.84
+    },
+    "two_changes": {
+     "done": 0.64,
+     "acts": 68.68
+    },
+    "measure": {
+     "done": 0.48,
+     "acts": 69.6
+    },
+    "ask": {
+     "done": 0.84,
+     "acts": 42.8
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 32.8
+    }
+   },
+   "took": {
+    "a wish: change": 144,
+    "a wish: answer": 70,
+    "a name: look": 612,
+    "a name: person": 43,
+    "a name: notebook": 49,
+    "a name: call": 29,
+    "a name: answer": 50,
+    "a wish: person": 193,
+    "comparing: tool": 50,
+    "comparing: look": 18,
+    "comparing: answer": 25,
+    "a wish: leave": 56,
+    "a wish: tool": 31
+   },
+   "trust": {
+    "sound_meter": 0.6588140530511737,
+    "toy": 1.0102083739526136e-09,
+    "scales": 0.6124410480260849,
+    "person": 0.8945119279751284,
+    "thermometer": 0.8355715957004577
+   }
+  },
+  {
+   "seed": 1006,
+   "who": "chooses",
+   "condition": "misled",
+   "kinds": {
+    "fetch": {
+     "done": 0.76,
+     "acts": 46.52
+    },
+    "change": {
+     "done": 0.16,
+     "acts": 85.56
+    },
+    "two_changes": {
+     "done": 0.0,
+     "acts": 124.0
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 40.0
+    },
+    "ask": {
+     "done": 0.96,
+     "acts": 35.12
+    },
+    "look_up": {
+     "done": 0.8,
+     "acts": 36.72
+    }
+   },
+   "took": {
+    "a wish: leave": 92,
+    "a wish: answer": 49,
+    "a name: look": 607,
+    "a name: person": 41,
+    "a name: notebook": 50,
+    "a name: answer": 50,
+    "comparing: tool": 25,
+    "comparing: answer": 25,
+    "a name: call": 24,
+    "a wish: person": 69,
+    "a wish: change": 82,
+    "a wish: tool": 7
+   },
+   "trust": {
+    "toy": 0.07508468627929688,
+    "thermometer": 0.861572265625,
+    "person": 0.2373046875,
+    "sound_meter": 0.9812288284301758,
+    "scales": 0.9940606839954853
+   }
+  },
+  {
+   "seed": 1007,
+   "who": "chooses",
+   "condition": "misled",
+   "kinds": {
+    "fetch": {
+     "done": 0.88,
+     "acts": 35.56
+    },
+    "change": {
+     "done": 0.64,
+     "acts": 53.4
+    },
+    "two_changes": {
+     "done": 0.32,
+     "acts": 101.16
+    },
+    "measure": {
+     "done": 0.84,
+     "acts": 74.72
+    },
+    "ask": {
+     "done": 0.88,
+     "acts": 37.12
+    },
+    "look_up": {
+     "done": 0.8,
+     "acts": 37.44
+    }
+   },
+   "took": {
+    "a wish: change": 94,
+    "a wish: answer": 57,
+    "comparing: tool": 46,
+    "comparing: look": 25,
+    "comparing: answer": 25,
+    "a name: look": 492,
+    "a name: notebook": 47,
+    "a name: person": 41,
+    "a name: call": 80,
+    "a name: answer": 50,
+    "a wish: tool": 15,
+    "a wish: person": 14,
+    "a wish: leave": 11
+   },
+   "trust": {
+    "toy": 1.3408780215516662e-05,
+    "scales": 0.766162327490747,
+    "person": 0.6025470830500126,
+    "sound_meter": 0.9164193411961605,
+    "thermometer": 0.959575072163716
+   }
+  },
+  {
+   "seed": 1008,
+   "who": "chooses",
+   "condition": "misled",
+   "kinds": {
+    "fetch": {
+     "done": 0.8,
+     "acts": 57.84
+    },
+    "change": {
+     "done": 0.48,
+     "acts": 82.52
+    },
+    "two_changes": {
+     "done": 0.28,
+     "acts": 96.24
+    },
+    "measure": {
+     "done": 1.0,
+     "acts": 48.64
+    },
+    "ask": {
+     "done": 0.92,
+     "acts": 34.72
+    },
+    "look_up": {
+     "done": 0.92,
+     "acts": 29.72
+    }
+   },
+   "took": {
+    "a wish: change": 155,
+    "a wish: tool": 28,
+    "a wish: answer": 55,
+    "a wish: leave": 99,
+    "comparing: look": 5,
+    "comparing: tool": 34,
+    "comparing: answer": 25,
+    "a name: look": 432,
+    "a name: notebook": 50,
+    "a name: answer": 50,
+    "a wish: person": 44,
+    "a name: person": 29,
+    "a name: call": 54
+   },
+   "trust": {
+    "scales": 0.9373603995918529,
+    "toy": 7.542438871228123e-06,
+    "thermometer": 0.9344823977007763,
+    "sound_meter": 0.9605159067048703,
+    "person": 0.671875
+   }
+  },
+  {
+   "seed": 1001,
+   "who": "new_tools",
+   "condition": "known",
+   "found": [],
+   "kinds": {
+    "measure": {
+     "done": 0.92,
+     "acts": 63.88
+    }
+   },
+   "took": {
+    "comparing: tool": 30,
+    "comparing: look": 25,
+    "comparing: answer": 25
+   },
+   "trust": {
+    "person": 1.0,
+    "sound_meter": 0.6333455331623554,
+    "thermometer": 0.9745233833376141,
+    "scales": 0.9691501104143754,
+    "toy": 0.1001129150390625
+   }
+  },
+  {
+   "seed": 1002,
+   "who": "new_tools",
+   "condition": "known",
+   "found": [],
+   "kinds": {
+    "measure": {
+     "done": 1.0,
+     "acts": 62.64
+    }
+   },
+   "took": {
+    "comparing: look": 25,
+    "comparing: tool": 25,
+    "comparing: answer": 25
+   },
+   "trust": {
+    "person": 1.0,
+    "toy": 0.421875,
+    "sound_meter": 0.9549540765583515,
+    "thermometer": 0.9765417640446685,
+    "scales": 0.9859216213226318
+   }
+  },
+  {
+   "seed": 1003,
+   "who": "new_tools",
+   "condition": "known",
+   "found": [],
+   "kinds": {
+    "measure": {
+     "done": 1.0,
+     "acts": 63.12
+    }
+   },
+   "took": {
+    "comparing: look": 25,
+    "comparing: tool": 25,
+    "comparing: answer": 25
+   },
+   "trust": {
+    "person": 0.76800537109375,
+    "toy": 0.177978515625,
+    "scales": 0.9720632173120975,
+    "thermometer": 0.9058399796485901,
+    "sound_meter": 0.9878197621001163
+   }
+  },
+  {
+   "seed": 1004,
+   "who": "new_tools",
+   "condition": "known",
+   "found": [],
+   "kinds": {
+    "measure": {
+     "done": 0.96,
+     "acts": 41.48
+    }
+   },
+   "took": {
+    "comparing: tool": 27,
+    "comparing: answer": 24,
+    "comparing: look": 1
+   },
+   "trust": {
+    "person": 0.7301717577838645,
+    "toy": 0.056313514709472656,
+    "scales": 0.9603296736514038,
+    "thermometer": 0.9427040640270112,
+    "sound_meter": 0.9087589403643506
+   }
+  },
+  {
+   "seed": 1005,
+   "who": "new_tools",
+   "condition": "known",
+   "found": [],
+   "kinds": {
+    "measure": {
+     "done": 1.0,
+     "acts": 38.52
+    }
+   },
+   "took": {
+    "comparing: tool": 25,
+    "comparing: answer": 25
+   },
+   "trust": {
+    "toy": 0.017817948013544083,
+    "scales": 0.9895688984120348,
+    "thermometer": 0.9110959988138347,
+    "person": 1.0,
+    "sound_meter": 0.890207591408398
+   }
+  },
+  {
+   "seed": 1006,
+   "who": "new_tools",
+   "condition": "known",
+   "found": [],
+   "kinds": {
+    "measure": {
+     "done": 1.0,
+     "acts": 40.0
+    }
+   },
+   "took": {
+    "comparing: tool": 25,
+    "comparing: answer": 25
+   },
+   "trust": {
+    "toy": 0.056313514709472656,
+    "person": 0.9666290283203125,
+    "scales": 0.990247116590381,
+    "thermometer": 0.842930614890065,
+    "sound_meter": 0.964013326905615
+   }
+  },
+  {
+   "seed": 1007,
+   "who": "new_tools",
+   "condition": "known",
+   "found": [],
+   "kinds": {
+    "measure": {
+     "done": 1.0,
+     "acts": 43.92
+    }
+   },
+   "took": {
+    "comparing: tool": 31,
+    "comparing: look": 1,
+    "comparing: answer": 25
+   },
+   "trust": {
+    "toy": 0.00751694681821391,
+    "person": 1.0,
+    "scales": 0.9140544437941571,
+    "thermometer": 0.9747944799173638,
+    "sound_meter": 0.9574243168168408
+   }
+  },
+  {
+   "seed": 1008,
+   "who": "new_tools",
+   "condition": "known",
+   "found": [],
+   "kinds": {
+    "measure": {
+     "done": 1.0,
+     "acts": 37.84
+    }
+   },
+   "took": {
+    "comparing: tool": 25,
+    "comparing: answer": 25
+   },
+   "trust": {
+    "sound_meter": 0.9698075467415057,
+    "person": 0.9974943510605954,
+    "toy": 0.013363461010158062,
+    "thermometer": 0.9603675250317478,
+    "scales": 0.9306925951828902
+   }
+  },
+  {
+   "seed": 1001,
+   "who": "new_tools",
+   "condition": "unknown",
+   "found": [],
+   "kinds": {
+    "measure": {
+     "done": 0.68,
+     "acts": 44.8
+    }
+   },
+   "took": {
+    "comparing: look": 25,
+    "comparing: answer": 25
+   },
+   "trust": {
+    "person": 1.0,
+    "sound_meter": 0.3445587158203125,
+    "thermometer": 0.7455211782371407,
+    "scales": 0.4521760940551758,
+    "toy": 0.177978515625
+   }
+  },
+  {
+   "seed": 1002,
+   "who": "new_tools",
+   "condition": "unknown",
+   "found": [],
+   "kinds": {
+    "measure": {
+     "done": 0.52,
+     "acts": 44.84
+    }
+   },
+   "took": {
+    "comparing: look": 25,
+    "comparing: answer": 25
+   },
+   "trust": {
+    "person": 1.0,
+    "toy": 0.421875,
+    "sound_meter": 0.7469024658203125,
+    "thermometer": 0.444580078125,
+    "scales": 0.859375
+   }
+  },
+  {
+   "seed": 1003,
+   "who": "new_tools",
+   "condition": "unknown",
+   "found": [],
+   "kinds": {
+    "measure": {
+     "done": 0.52,
+     "acts": 43.72
+    }
+   },
+   "took": {
+    "comparing: look": 25,
+    "comparing: answer": 25
+   },
+   "trust": {
+    "person": 0.76800537109375,
+    "toy": 0.177978515625,
+    "scales": 0.720947265625,
+    "thermometer": 0.470947265625,
+    "sound_meter": 0.71160888671875
+   }
+  },
+  {
+   "seed": 1004,
+   "who": "new_tools",
+   "condition": "unknown",
+   "found": [],
+   "kinds": {
+    "measure": {
+     "done": 0.56,
+     "acts": 44.36
+    }
+   },
+   "took": {
+    "comparing: look": 24,
+    "comparing: answer": 24
+   },
+   "trust": {
+    "person": 0.7301717577838645,
+    "toy": 0.07508468627929688,
+    "scales": 0.6037441689404659,
+    "thermometer": 0.5751470243558288,
+    "sound_meter": 0.48734790086746216
+   }
+  },
+  {
+   "seed": 1005,
+   "who": "new_tools",
+   "condition": "unknown",
+   "found": [],
+   "kinds": {
+    "measure": {
+     "done": 0.44,
+     "acts": 42.96
+    }
+   },
+   "took": {
+    "comparing: look": 25,
+    "comparing: answer": 25
+   },
+   "trust": {
+    "toy": 0.017817948013544083,
+    "scales": 0.5609300136566162,
+    "thermometer": 0.3339720368385315,
+    "person": 1.0,
+    "sound_meter": 0.5373356938362122
+   }
+  },
+  {
+   "seed": 1006,
+   "who": "new_tools",
+   "condition": "unknown",
+   "found": [],
+   "kinds": {
+    "measure": {
+     "done": 0.56,
+     "acts": 47.04
+    }
+   },
+   "took": {
+    "comparing: look": 25,
+    "comparing: answer": 25
+   },
+   "trust": {
+    "toy": 0.056313514709472656,
+    "person": 0.9666290283203125,
+    "scales": 0.6921083778142929,
+    "thermometer": 0.5035831779241562,
+    "sound_meter": 0.5207188725471497
+   }
+  },
+  {
+   "seed": 1007,
+   "who": "new_tools",
+   "condition": "unknown",
+   "found": [],
+   "kinds": {
+    "measure": {
+     "done": 0.56,
+     "acts": 44.36
+    }
+   },
+   "took": {
+    "comparing: look": 25,
+    "comparing: answer": 25
+   },
+   "trust": {
+    "toy": 0.013363461010158062,
+    "person": 1.0,
+    "scales": 0.6378261335194111,
+    "thermometer": 0.4032096862792969,
+    "sound_meter": 0.4329644925892353
+   }
+  },
+  {
+   "seed": 1008,
+   "who": "new_tools",
+   "condition": "unknown",
+   "found": [],
+   "kinds": {
+    "measure": {
+     "done": 0.68,
+     "acts": 43.72
+    }
+   },
+   "took": {
+    "comparing: look": 25,
+    "comparing: answer": 25
+   },
+   "trust": {
+    "sound_meter": 0.5978880014736205,
+    "person": 0.9974943510605954,
+    "toy": 0.013363461010158062,
+    "thermometer": 0.472163007769268,
+    "scales": 0.4807807405013591
+   }
+  },
+  {
+   "seed": 1001,
+   "who": "new_tools",
+   "condition": "played",
+   "found": [
+    "scales",
+    "thermometer",
+    "toy",
+    "sound_meter"
+   ],
+   "kinds": {
+    "measure": {
+     "done": 0.88,
+     "acts": 68.08
+    }
+   },
+   "took": {
+    "comparing: tool": 37,
+    "comparing: look": 25,
+    "comparing: answer": 25
+   },
+   "trust": {
+    "person": 1.0,
+    "sound_meter": 0.5218841498717666,
+    "thermometer": 0.9745233833376141,
+    "scales": 0.9588668138858338,
+    "toy": 0.07508468627929688
+   }
+  },
+  {
+   "seed": 1002,
+   "who": "new_tools",
+   "condition": "played",
+   "found": [
+    "scales",
+    "sound_meter",
+    "thermometer",
+    "toy"
+   ],
+   "kinds": {
+    "measure": {
+     "done": 1.0,
+     "acts": 63.24
+    }
+   },
+   "took": {
+    "comparing: look": 25,
+    "comparing: tool": 26,
+    "comparing: answer": 25
+   },
+   "trust": {
+    "person": 1.0,
+    "toy": 0.421875,
+    "sound_meter": 0.9549540765583515,
+    "thermometer": 0.9765417640446685,
+    "scales": 0.9859216213226318
+   }
+  },
+  {
+   "seed": 1003,
+   "who": "new_tools",
+   "condition": "played",
+   "found": [
+    "scales",
+    "toy",
+    "thermometer",
+    "sound_meter"
+   ],
+   "kinds": {
+    "measure": {
+     "done": 1.0,
+     "acts": 62.92
+    }
+   },
+   "took": {
+    "comparing: look": 25,
+    "comparing: tool": 25,
+    "comparing: answer": 25
+   },
+   "trust": {
+    "person": 0.76800537109375,
+    "toy": 0.177978515625,
+    "scales": 0.9720632173120975,
+    "thermometer": 0.9058399796485901,
+    "sound_meter": 0.9878197621001163
+   }
+  },
+  {
+   "seed": 1004,
+   "who": "new_tools",
+   "condition": "played",
+   "found": [
+    "toy",
+    "scales",
+    "sound_meter",
+    "thermometer"
+   ],
+   "kinds": {
+    "measure": {
+     "done": 0.96,
+     "acts": 41.72
+    }
+   },
+   "took": {
+    "comparing: tool": 27,
+    "comparing: answer": 24,
+    "comparing: look": 1
+   },
+   "trust": {
+    "person": 0.7301717577838645,
+    "toy": 0.056313514709472656,
+    "scales": 0.9603296736514038,
+    "thermometer": 0.9427040640270112,
+    "sound_meter": 0.9087589403643506
+   }
+  },
+  {
+   "seed": 1005,
+   "who": "new_tools",
+   "condition": "played",
+   "found": [
+    "toy",
+    "thermometer",
+    "sound_meter",
+    "scales"
+   ],
+   "kinds": {
+    "measure": {
+     "done": 1.0,
+     "acts": 40.28
+    }
+   },
+   "took": {
+    "comparing: tool": 27,
+    "comparing: answer": 25
+   },
+   "trust": {
+    "toy": 0.017817948013544083,
+    "scales": 0.9895688984120348,
+    "thermometer": 0.9110959988138347,
+    "person": 1.0,
+    "sound_meter": 0.890207591408398
+   }
+  },
+  {
+   "seed": 1006,
+   "who": "new_tools",
+   "condition": "played",
+   "found": [
+    "scales",
+    "toy",
+    "sound_meter",
+    "thermometer"
+   ],
+   "kinds": {
+    "measure": {
+     "done": 1.0,
+     "acts": 43.04
+    }
+   },
+   "took": {
+    "comparing: tool": 29,
+    "comparing: answer": 25
+   },
+   "trust": {
+    "toy": 0.056313514709472656,
+    "person": 0.9666290283203125,
+    "scales": 0.990247116590381,
+    "thermometer": 0.842930614890065,
+    "sound_meter": 0.964013326905615
+   }
+  },
+  {
+   "seed": 1007,
+   "who": "new_tools",
+   "condition": "played",
+   "found": [
+    "toy",
+    "thermometer",
+    "scales"
+   ],
+   "kinds": {
+    "measure": {
+     "done": 0.88,
+     "acts": 57.16
+    }
+   },
+   "took": {
+    "comparing: tool": 43,
+    "comparing: look": 10,
+    "comparing: answer": 25
+   },
+   "trust": {
+    "toy": 0.0007525434581650003,
+    "person": 1.0,
+    "scales": 0.9140544437941571,
+    "thermometer": 0.9747944799173638,
+    "sound_meter": 0.4329644925892353
+   }
+  },
+  {
+   "seed": 1008,
+   "who": "new_tools",
+   "condition": "played",
+   "found": [
+    "toy",
+    "scales",
+    "thermometer",
+    "sound_meter"
+   ],
+   "kinds": {
+    "measure": {
+     "done": 1.0,
+     "acts": 45.52
+    }
+   },
+   "took": {
+    "comparing: tool": 36,
+    "comparing: answer": 25
+   },
+   "trust": {
+    "sound_meter": 0.9698075467415057,
+    "person": 0.9974943510605954,
+    "toy": 0.013363461010158062,
+    "thermometer": 0.9603675250317478,
+    "scales": 0.9306925951828902
+   }
+  },
+  {
+   "seed": 1001,
+   "who": "new_tools",
+   "condition": "played_broken",
+   "found": [
+    "thermometer",
+    "scales",
+    "sound_meter",
+    "toy"
+   ],
+   "kinds": {
+    "measure": {
+     "done": 0.72,
+     "acts": 63.32
+    }
+   },
+   "took": {
+    "comparing: look": 25,
+    "comparing: tool": 34,
+    "comparing: answer": 25
+   },
+   "trust": {
+    "person": 1.0,
+    "sound_meter": 0.3445587158203125,
+    "thermometer": 0.7455211782371407,
+    "scales": 0.4521760940551758,
+    "toy": 0.002378408954200495
+   }
+  },
+  {
+   "seed": 1002,
+   "who": "new_tools",
+   "condition": "played_broken",
+   "found": [
+    "thermometer",
+    "scales",
+    "toy",
+    "sound_meter"
+   ],
+   "kinds": {
+    "measure": {
+     "done": 0.52,
+     "acts": 68.6
+    }
+   },
+   "took": {
+    "comparing: look": 25,
+    "comparing: tool": 36,
+    "comparing: answer": 25
+   },
+   "trust": {
+    "person": 1.0,
+    "toy": 0.04223513603210449,
+    "sound_meter": 0.7469024658203125,
+    "thermometer": 0.444580078125,
+    "scales": 0.859375
+   }
+  },
+  {
+   "seed": 1003,
+   "who": "new_tools",
+   "condition": "played_broken",
+   "found": [
+    "scales",
+    "toy",
+    "thermometer",
+    "sound_meter"
+   ],
+   "kinds": {
+    "measure": {
+     "done": 0.36,
+     "acts": 77.52
+    }
+   },
+   "took": {
+    "comparing: look": 25,
+    "comparing: tool": 54,
+    "comparing: answer": 25
+   },
+   "trust": {
+    "person": 0.76800537109375,
+    "toy": 0.010022595757618546,
+    "scales": 0.720947265625,
+    "thermometer": 0.470947265625,
+    "sound_meter": 0.71160888671875
+   }
+  },
+  {
+   "seed": 1004,
+   "who": "new_tools",
+   "condition": "played_broken",
+   "found": [
+    "thermometer",
+    "toy",
+    "sound_meter",
+    "scales"
+   ],
+   "kinds": {
+    "measure": {
+     "done": 0.56,
+     "acts": 67.92
+    }
+   },
+   "took": {
+    "comparing: tool": 44,
+    "comparing: look": 22,
+    "comparing: answer": 24
+   },
+   "trust": {
+    "person": 0.7301717577838645,
+    "toy": 0.002378408954200495,
+    "scales": 0.6037441689404659,
+    "thermometer": 0.5751470243558288,
+    "sound_meter": 0.12437926386701292
+   }
+  },
+  {
+   "seed": 1005,
+   "who": "new_tools",
+   "condition": "played_broken",
+   "found": [
+    "scales",
+    "toy",
+    "thermometer",
+    "sound_meter"
+   ],
+   "kinds": {
+    "measure": {
+     "done": 0.44,
+     "acts": 68.84
+    }
+   },
+   "took": {
+    "comparing: tool": 48,
+    "comparing: look": 19,
+    "comparing: answer": 25
+   },
+   "trust": {
+    "toy": 0.0017838067156503712,
+    "scales": 0.5609300136566162,
+    "thermometer": 0.3339720368385315,
+    "person": 1.0,
+    "sound_meter": 0.5373356938362122
+   }
+  },
+  {
+   "seed": 1006,
+   "who": "new_tools",
+   "condition": "played_broken",
+   "found": [
+    "sound_meter",
+    "scales",
+    "thermometer",
+    "toy"
+   ],
+   "kinds": {
+    "measure": {
+     "done": 0.64,
+     "acts": 74.72
+    }
+   },
+   "took": {
+    "comparing: tool": 52,
+    "comparing: look": 25,
+    "comparing: answer": 25
+   },
+   "trust": {
+    "toy": 0.00010045242572063329,
+    "person": 0.9666290283203125,
+    "scales": 0.6921083778142929,
+    "thermometer": 0.5035831779241562,
+    "sound_meter": 0.5207188725471497
+   }
+  },
+  {
+   "seed": 1007,
+   "who": "new_tools",
+   "condition": "played_broken",
+   "found": [
+    "thermometer",
+    "sound_meter",
+    "toy",
+    "scales"
+   ],
+   "kinds": {
+    "measure": {
+     "done": 0.6,
+     "acts": 65.2
+    }
+   },
+   "took": {
+    "comparing: tool": 34,
+    "comparing: look": 25,
+    "comparing: answer": 25
+   },
+   "trust": {
+    "toy": 0.0007525434581650003,
+    "person": 1.0,
+    "scales": 0.6378261335194111,
+    "thermometer": 0.4032096862792969,
+    "sound_meter": 0.4329644925892353
+   }
+  },
+  {
+   "seed": 1008,
+   "who": "new_tools",
+   "condition": "played_broken",
+   "found": [
+    "thermometer",
+    "sound_meter",
+    "scales",
+    "toy"
+   ],
+   "kinds": {
+    "measure": {
+     "done": 0.56,
+     "acts": 88.16
+    }
+   },
+   "took": {
+    "comparing: tool": 74,
+    "comparing: answer": 25,
+    "comparing: look": 22
+   },
+   "trust": {
+    "sound_meter": 0.18917550046626275,
+    "person": 0.9974943510605954,
+    "toy": 0.00013393656762751105,
+    "thermometer": 0.472163007769268,
+    "scales": 0.4807807405013591
+   }
+  },
+  {
+   "seed": 1001,
+   "who": "talk",
+   "condition": "two circuits",
+   "describing": {
+    "right": 0.9737654320987654,
+    "used_tool": 0.027777777777777776,
+    "score": 0.9709876543209878
+   },
+   "comparing": {
+    "right": 0.9366666666666666,
+    "used_tool": 0.19666666666666666,
+    "score": 0.9170000000000005
+   }
+  },
+  {
+   "seed": 1002,
+   "who": "talk",
+   "condition": "two circuits",
+   "describing": {
+    "right": 0.9830246913580246,
+    "used_tool": 0.08950617283950617,
+    "score": 0.974074074074074
+   },
+   "comparing": {
+    "right": 0.95,
+    "used_tool": 0.37,
+    "score": 0.9130000000000007
+   }
+  },
+  {
+   "seed": 1003,
+   "who": "talk",
+   "condition": "two circuits",
+   "describing": {
+    "right": 0.9444444444444445,
+    "used_tool": 0.04783950617283951,
+    "score": 0.9396604938271607
+   },
+   "comparing": {
+    "right": 0.9333333333333333,
+    "used_tool": 0.2833333333333333,
+    "score": 0.9050000000000004
+   }
+  },
+  {
+   "seed": 1004,
+   "who": "talk",
+   "condition": "two circuits",
+   "describing": {
+    "right": 0.9706790123456791,
+    "used_tool": 0.024691358024691357,
+    "score": 0.9682098765432099
+   },
+   "comparing": {
+    "right": 0.9533333333333334,
+    "used_tool": 0.24,
+    "score": 0.9293333333333338
+   }
+  },
+  {
+   "seed": 1005,
+   "who": "talk",
+   "condition": "two circuits",
+   "describing": {
+    "right": 0.9614197530864197,
+    "used_tool": 0.07253086419753087,
+    "score": 0.9541666666666665
+   },
+   "comparing": {
+    "right": 0.9133333333333333,
+    "used_tool": 0.30666666666666664,
+    "score": 0.8826666666666675
+   }
+  },
+  {
+   "seed": 1006,
+   "who": "talk",
+   "condition": "two circuits",
+   "describing": {
+    "right": 0.9722222222222221,
+    "used_tool": 0.14351851851851852,
+    "score": 0.9578703703703703
+   },
+   "comparing": {
+    "right": 0.9333333333333333,
+    "used_tool": 0.22333333333333333,
+    "score": 0.9110000000000004
+   }
+  },
+  {
+   "seed": 1007,
+   "who": "talk",
+   "condition": "two circuits",
+   "describing": {
+    "right": 0.9814814814814815,
+    "used_tool": 0.07098765432098765,
+    "score": 0.9743827160493828
+   },
+   "comparing": {
+    "right": 0.9566666666666667,
+    "used_tool": 0.2833333333333333,
+    "score": 0.9283333333333337
+   }
+  },
+  {
+   "seed": 1008,
+   "who": "talk",
+   "condition": "two circuits",
+   "describing": {
+    "right": 0.9799382716049382,
+    "used_tool": 0.05709876543209877,
+    "score": 0.9742283950617284
+   },
+   "comparing": {
+    "right": 0.92,
+    "used_tool": 0.29,
+    "score": 0.891000000000001
+   }
+  },
+  {
+   "seed": 1001,
+   "who": "talk",
+   "condition": "practised in talk",
+   "describing": {
+    "right": 0.9737654320987654,
+    "used_tool": 0.0015432098765432098,
+    "score": 0.9736111111111112
+   },
+   "comparing": {
+    "right": 0.91,
+    "used_tool": 0.7033333333333334,
+    "score": 0.8396666666666683
+   }
+  },
+  {
+   "seed": 1002,
+   "who": "talk",
+   "condition": "practised in talk",
+   "describing": {
+    "right": 0.9830246913580246,
+    "used_tool": 0.08796296296296297,
+    "score": 0.9742283950617283
+   },
+   "comparing": {
+    "right": 0.9366666666666666,
+    "used_tool": 0.5066666666666667,
+    "score": 0.8860000000000008
+   }
+  },
+  {
+   "seed": 1003,
+   "who": "talk",
+   "condition": "practised in talk",
+   "describing": {
+    "right": 0.9429012345679013,
+    "used_tool": 0.0,
+    "score": 0.9429012345679013
+   },
+   "comparing": {
+    "right": 0.9166666666666666,
+    "used_tool": 0.36666666666666664,
+    "score": 0.8800000000000011
+   }
+  },
+  {
+   "seed": 1004,
+   "who": "talk",
+   "condition": "practised in talk",
+   "describing": {
+    "right": 0.9706790123456791,
+    "used_tool": 0.027777777777777776,
+    "score": 0.9679012345679012
+   },
+   "comparing": {
+    "right": 0.95,
+    "used_tool": 0.20333333333333334,
+    "score": 0.9296666666666666
+   }
+  },
+  {
+   "seed": 1005,
+   "who": "talk",
+   "condition": "practised in talk",
+   "describing": {
+    "right": 0.9583333333333334,
+    "used_tool": 0.004629629629629629,
+    "score": 0.9578703703703704
+   },
+   "comparing": {
+    "right": 0.9366666666666666,
+    "used_tool": 0.4033333333333333,
+    "score": 0.896333333333334
+   }
+  },
+  {
+   "seed": 1006,
+   "who": "talk",
+   "condition": "practised in talk",
+   "describing": {
+    "right": 0.9737654320987654,
+    "used_tool": 0.012345679012345678,
+    "score": 0.9725308641975309
+   },
+   "comparing": {
+    "right": 0.94,
+    "used_tool": 0.43,
+    "score": 0.897000000000001
+   }
+  },
+  {
+   "seed": 1007,
+   "who": "talk",
+   "condition": "practised in talk",
+   "describing": {
+    "right": 0.9783950617283951,
+    "used_tool": 0.0030864197530864196,
+    "score": 0.9780864197530865
+   },
+   "comparing": {
+    "right": 0.9633333333333334,
+    "used_tool": 0.30666666666666664,
+    "score": 0.9326666666666669
+   }
+  },
+  {
+   "seed": 1008,
+   "who": "talk",
+   "condition": "practised in talk",
+   "describing": {
+    "right": 0.9814814814814815,
+    "used_tool": 0.08333333333333333,
+    "score": 0.973148148148148
+   },
+   "comparing": {
+    "right": 0.91,
+    "used_tool": 0.31333333333333335,
+    "score": 0.8786666666666673
+   }
+  },
+  {
+   "seed": 1001,
+   "who": "talk",
+   "condition": "and then at home",
+   "describing": {
+    "right": 0.9737654320987654,
+    "used_tool": 0.0,
+    "score": 0.9737654320987654
+   },
+   "comparing": {
+    "right": 0.9133333333333333,
+    "used_tool": 0.62,
+    "score": 0.8513333333333349
+   }
+  },
+  {
+   "seed": 1002,
+   "who": "talk",
+   "condition": "and then at home",
+   "describing": {
+    "right": 0.9768518518518517,
+    "used_tool": 0.0,
+    "score": 0.9768518518518517
+   },
+   "comparing": {
+    "right": 0.9233333333333333,
+    "used_tool": 0.2966666666666667,
+    "score": 0.8936666666666672
+   }
+  },
+  {
+   "seed": 1003,
+   "who": "talk",
+   "condition": "and then at home",
+   "describing": {
+    "right": 0.9429012345679013,
+    "used_tool": 0.0,
+    "score": 0.9429012345679013
+   },
+   "comparing": {
+    "right": 0.8933333333333333,
+    "used_tool": 0.44333333333333336,
+    "score": 0.8490000000000013
+   }
+  },
+  {
+   "seed": 1004,
+   "who": "talk",
+   "condition": "and then at home",
+   "describing": {
+    "right": 0.9675925925925926,
+    "used_tool": 0.0,
+    "score": 0.9675925925925926
+   },
+   "comparing": {
+    "right": 0.9333333333333333,
+    "used_tool": 0.21,
+    "score": 0.9123333333333333
+   }
+  },
+  {
+   "seed": 1005,
+   "who": "talk",
+   "condition": "and then at home",
+   "describing": {
+    "right": 0.95679012345679,
+    "used_tool": 0.0,
+    "score": 0.95679012345679
+   },
+   "comparing": {
+    "right": 0.9,
+    "used_tool": 0.36666666666666664,
+    "score": 0.8633333333333337
+   }
+  },
+  {
+   "seed": 1006,
+   "who": "talk",
+   "condition": "and then at home",
+   "describing": {
+    "right": 0.9722222222222222,
+    "used_tool": 0.0,
+    "score": 0.9722222222222222
+   },
+   "comparing": {
+    "right": 0.94,
+    "used_tool": 0.45,
+    "score": 0.8950000000000009
+   }
+  },
+  {
+   "seed": 1007,
+   "who": "talk",
+   "condition": "and then at home",
+   "describing": {
+    "right": 0.9783950617283951,
+    "used_tool": 0.0,
+    "score": 0.9783950617283951
+   },
+   "comparing": {
+    "right": 0.9333333333333333,
+    "used_tool": 0.22,
+    "score": 0.9113333333333337
+   }
+  },
+  {
+   "seed": 1008,
+   "who": "talk",
+   "condition": "and then at home",
+   "describing": {
+    "right": 0.9768518518518519,
+    "used_tool": 0.0154320987654321,
+    "score": 0.9753086419753086
+   },
+   "comparing": {
+    "right": 0.92,
+    "used_tool": 0.32666666666666666,
+    "score": 0.8873333333333341
+   }
+  }
+ ]
+}

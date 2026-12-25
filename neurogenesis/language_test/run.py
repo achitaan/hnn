@@ -60,7 +60,8 @@ def _every_skill(seed: int) -> Any:
     from neurogenesis.mind.benchmark import JOINED, get_mind, raise_minds
 
     folder = Path(os.environ.get("NEUROGENESIS_BRAINS", BRAINS))
-    raise_minds(seed, folder)
+    if not (folder / "minds" / f"{seed}-{JOINED}.npz").exists():
+        raise_minds(seed, folder)
     return get_mind(seed, JOINED, folder)
 
 
