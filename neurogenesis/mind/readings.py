@@ -20,7 +20,7 @@ import numpy as np
 
 from neurogenesis.conversation.conversation import LOST, NEW, Conversation, Reply
 from neurogenesis.conversation.events import EVENT, OTHER
-from neurogenesis.conversation.lessons import ADD, CONFIRM, DESCRIBE, IDENTIFY, KINDS, REMOVE, SAME, TELL
+from neurogenesis.conversation.lessons import ADD, CONFIRM, DEFINE, DESCRIBE, IDENTIFY, KINDS, REMOVE, SAME, TELL
 from neurogenesis.language.childes import said_to_children
 from neurogenesis.language.instructions import NOTHING, TAKE
 from neurogenesis.mind.gist import Gist, Heard, Hunch, by_the_order_of_words, level, weigh, words_of
@@ -129,7 +129,7 @@ class Readings:
             return None
         first, second, case = self._both_readings(words)
         taught, loose = first.wants, second.wants
-        if taught == COMPARE or taught == DESCRIBE and self._senses_it(words) or self._same(taught, loose):
+        if self._same(taught, loose) or self._is_plain(taught, loose, words):
             return None
         trust, loose_trust = self.gist.trust.of(case)
         order = [taught, loose] if trust >= loose_trust else [loose, taught]
@@ -146,9 +146,16 @@ class Readings:
         wants = self.events.wants_what(words, self.happened)
         return wants == EVENT or wants != OTHER and (not self._names_something(words) or self.events.reminds(words, self.happened))
 
-    def _senses_it(self: "Mind", words: Sequence[str]) -> bool:
-        """Somebody who touches or tastes a thing can always be told what that is like."""
-        return "act" in self.listener.sorts_of(words)
+    def _is_plain(self: "Mind", taught: str, loose: str, words: Sequence[str]) -> bool:
+        """
+        Whether the taught way needs no second opinion: it compares two things, explains a word, says what it is like to
+        touch or taste a thing, or asks about a word that it never heard, which it then looks up or asks for. Not if the
+        loose way hears that something is to be done: "run it under the tap" is no touch.
+        """
+        sorts = self.listener.sorts_of(words)
+        if taught in (COMPARE, DEFINE) or loose in self._deeds():
+            return taught in (COMPARE, DEFINE)
+        return taught == DESCRIBE and "act" in sorts or taught in (CONFIRM, IDENTIFY) and NEW in sorts and "quality" not in sorts
 
     def _names_something(self: "Mind", words: Sequence[str]) -> bool:
         return any(w in self._nouns for w in words)
@@ -309,6 +316,6 @@ def _try(mind: "Mind", gist: Gist, tried: Sequence[Heard], n: int, rng: np.rando
         mind.last = mind.scene[-1]
         wants = mind._as_things_are(wants, words)
         first, second, case = mind._both_readings(words)
-        if not mind._same(first.wants, second.wants) and not (first.wants == DESCRIBE and mind._senses_it(words)):
+        if not mind._same(first.wants, second.wants) and not mind._is_plain(first.wants, second.wants, words):
             gist.trust.note(case, mind._same(first.wants, wants), mind._same(second.wants, wants))
     mind.start_over()
