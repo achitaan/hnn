@@ -37,6 +37,7 @@ YES = frozenset({"yes", "yeah", "yep", "sure", "right", "exactly", "okay", "plea
 NO = frozenset({"no", "nope", "not", "nah"})
 STOPS = frozenset(".?!;")
 HARMLESS = frozenset({ADD, SAME, TAKE, NOTHING})      # nothing comes of these but a word about the thing
+JUST_TELLS = frozenset({DESCRIBE, CONFIRM, IDENTIFY})     # answering these wrongly costs no more than asking back
 LISTENING = 1400     # lessons for each kind of sentence
 TRIES = 20           # to find two things that suit a sentence
 LATER = 0.25         # share of the wordings that it first has to do without, to see how it copes with new ones
@@ -150,7 +151,8 @@ class Readings:
             return None
         trust, loose_trust = self.gist.trust.of(case)
         order = [taught, loose] if trust >= loose_trust else [loose, taught]
-        if trust < self.SURE_AS_TAUGHT if order[0] == taught else loose_trust < self.SURE_OF_WORDS:
+        sure = trust >= self.SURE_AS_TAUGHT if order[0] == taught else loose_trust >= self.SURE_OF_WORDS
+        if not sure and (order[0] not in JUST_TELLS or WISH in order):
             asked = self._ask_whether(words, [*order, second.instead, first.instead])
             if asked is not None:
                 return asked
@@ -167,11 +169,14 @@ class Readings:
         """
         Whether the taught way needs no second opinion: it compares two things, explains a word, says what it is like to
         touch or taste a thing, or asks about a word that it never heard, which it then looks up or asks for. Not if the
-        loose way hears that something is to be done: "run it under the tap" is no touch.
+        loose way hears that something is to be done: "run it under the tap" is no touch. A question whether a thing is so
+        that is not here, and that it was only told of, asks for what was told: there is nothing to fetch or explain.
         """
         sorts = self.listener.sorts_of(words)
         if taught in (COMPARE, DEFINE) or loose in self._deeds():
             return taught in (COMPARE, DEFINE)
+        if taught == CONFIRM and {"thing", "quality"} <= {*sorts} and self._thing_in(words) in {*self.changed} - {*self.scene}:
+            return True
         return taught == DESCRIBE and "act" in sorts or taught in (CONFIRM, IDENTIFY) and NEW in sorts and "quality" not in sorts
 
     def _names_something(self: "Mind", words: Sequence[str]) -> bool:
