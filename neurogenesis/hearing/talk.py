@@ -1,0 +1,113 @@
+"""
+Talking with the brain out loud: it hears the words, asks about those it did not catch, and answers.
+
+It only asks where it matters. If the other words it may have heard would leave the sentence with
+the same gist (`Conversation.gist`), it does not bother.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any, Callable, List, Optional, Sequence, Tuple, Union
+
+import numpy as np
+from scipy.io import wavfile
+from scipy.sparse import csr_matrix
+
+from neurogenesis.conversation.conversation import STOPS, Reply
+from neurogenesis.hearing.cochlea import RATE, cochlea
+from neurogenesis.hearing.corpus import SpokenWords
+from neurogenesis.hearing.ear import Ear
+from neurogenesis.transformer.episodes import tokenize_text
+
+Said = Union[str, csr_matrix]     # a typed word, or what the ear's cells made of a spoken one
+
+
+class SpokenTalk:
+    """
+    `SpokenTalk(ear, conversation).say(words, repeat)`: a conversation in which words may be spoken. The
+    conversation may be a `Conversation` or something around one that has a `say` (`family.talk.Talk`).
+    """
+
+    def __init__(self, ear: Ear, conversation: Any):
+        self.ear, self.conversation = ear, conversation
+        self.heard: List[str] = []      # what it made of the last sentence
+
+    def say(self, said: Sequence[Said], repeat: Callable[[int, str], Optional[Said]], spiking: bool = True) -> Reply:
+        """`repeat(i, question)` answers its question about word i: the word again, or None for never mind."""
+        def again(i: int, words: List[str]) -> Optional[Said]:
+            return repeat(i, question(words, i))
+        self.heard = self.ear.hear_sentence(said, spiking=spiking, again=again, gist=getattr(self.conversation, "conversation", self.conversation).gist)
+        return self.conversation.say(" ".join(self.heard))
+
+
+def question(words: Sequence[str], i: int) -> str:
+    """Asks for word i by repeating what came before it: "there is a what ?"."""
+    start = max((k + 1 for k in range(i) if words[k] in STOPS), default=0)
+    before = words[max(start, i - 4):i]
+    return " ".join([*before, "what ?"]) if before else "what was the first word ?"
+
+
+# -- Where spoken words come from ------------------------------------------------
+def middle(wave: np.ndarray, rate: int) -> np.ndarray:
+    """One second with the loud part, the word, in its middle, as in the recordings the ear learned from."""
+    wave = np.asarray(wave, dtype=np.float32)
+    if wave.ndim > 1:
+        wave = wave.mean(axis=1)
+    step = rate // 100
+    n = len(wave) // step
+    if n == 0:
+        return wave
+    loud = (wave[:n * step].reshape(n, step) ** 2).mean(axis=1)
+    loud = np.maximum(0.0, loud - np.median(loud))
+    centre = int((np.average(np.arange(n), weights=loud) + 0.5) * step) if loud.any() else len(wave) // 2
+    return np.pad(wave, rate)[centre + rate // 2:centre + rate // 2 + rate]
+
+
+def read_wav(path: str | Path) -> Tuple[np.ndarray, int]:
+    rate, wave = wavfile.read(path)
+    if np.issubdtype(wave.dtype, np.integer):
+        top = np.iinfo(wave.dtype).max
+        wave = (wave - (128.0 if wave.dtype == np.uint8 else 0.0)) / (127.0 if wave.dtype == np.uint8 else top)
+    return wave, rate
+
+
+def microphone(seconds: float = 2.0) -> Tuple[np.ndarray, int]:
+    import sounddevice     # only needed here: pip install -e ".[speech]"
+
+    print("  (say the word now)", flush=True)
+    wave = sounddevice.rec(int(seconds * RATE), samplerate=RATE, channels=1, dtype="float32")
+    sounddevice.wait()
+    return wave, RATE
+
+
+class Mouth:
+    """
+    Turns a typed line into words said out loud: `_` is recorded with the microphone, `word.wav` is a
+    recording, and with `voices` strangers from the corpus say every word that they have a recording of.
+    """
+
+    def __init__(self, ear: Ear, voices: Optional[SpokenWords] = None, record: Callable[[], Tuple[np.ndarray, int]] = microphone, seed: Optional[int] = None):
+        self.ear, self.voices, self.record = ear, voices, record
+        self.rng = np.random.default_rng(seed)
+
+    def _fire(self, wave: np.ndarray, rate: int) -> csr_matrix:
+        return self.ear.fire(cochlea(middle(wave, rate) if len(wave) > rate else wave, rate)[None])
+
+    def say(self, line: str) -> Tuple[List[Said], List[str]]:
+        """What the ear gets, and the words as they were typed."""
+        typed: List[str] = []
+        for token in line.split():
+            typed += [token] if token == "_" or token.lower().endswith(".wav") else tokenize_text(token)
+        return [self.word(w) for w in typed], typed
+
+    def word(self, typed: str) -> Said:
+        if typed == "_":
+            return self._fire(*self.record())
+        if typed.lower().endswith(".wav"):
+            return self._fire(*read_wav(typed))
+        if self.voices is not None:
+            rows = np.flatnonzero((self.voices.word == typed) & (self.voices.group == "final"))   # nobody it learned from
+            if len(rows):
+                return self.ear.fire(self.voices.loudness[[int(self.rng.choice(rows))]])
+        return typed
