@@ -1,0 +1,1250 @@
+{
+ "seeds": [
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008
+ ],
+ "final": true,
+ "days": 20,
+ "each": 20,
+ "summary": {
+  "small talk: every turn": {
+   "typed": 0.9295454545454545,
+   "asks": 0.8136363636363637,
+   "asks against typed": {
+    "mean": -0.11590909090909089,
+    "low": -0.15738810932066527,
+    "high": -0.07443007249751651
+   }
+  },
+  "small talk: flawless conversations": {
+   "typed": 0.5375,
+   "asks": 0.16875,
+   "asks against typed": {
+    "mean": -0.36875,
+    "low": -0.4889442335030426,
+    "high": -0.24855576649695743
+   }
+  },
+  "small talk: ask about new thing": {
+   "typed": 0.8734126984126984,
+   "asks": 0.7775252525252525,
+   "asks against typed": {
+    "mean": -0.0958874458874459,
+    "low": -0.17122600821397171,
+    "high": -0.020548883560920064
+   }
+  },
+  "small talk: describe": {
+   "typed": 0.9319274498854406,
+   "asks": 0.7369764498555675,
+   "asks against typed": {
+    "mean": -0.19495100002987314,
+    "low": -0.2895957562960604,
+    "high": -0.10030624376368592
+   }
+  },
+  "small talk: new thing described": {
+   "typed": 1.0,
+   "asks": 0.8708648989898989,
+   "asks against typed": {
+    "mean": -0.129135101010101,
+    "low": -0.2285665323983636,
+    "high": -0.02970366962183839
+   }
+  },
+  "small talk: new word used": {
+   "typed": 0.8869047619047619,
+   "asks": 0.703125,
+   "asks against typed": {
+    "mean": -0.18377976190476192,
+    "low": -0.34778124266689703,
+    "high": -0.019778281142626808
+   }
+  },
+  "small talk: same question, other thing": {
+   "typed": 0.5130411255411255,
+   "asks": 0.4219516594516594,
+   "asks against typed": {
+    "mean": -0.09108946608946611,
+    "low": -0.2054365748341842,
+    "high": 0.023257642655251973
+   }
+  },
+  "small talk: scene": {
+   "typed": 0.9625,
+   "asks": 0.8875,
+   "asks against typed": {
+    "mean": -0.07500000000000001,
+    "low": -0.17980076877736367,
+    "high": 0.029800768777363637
+   }
+  },
+  "small talk: thing arrives": {
+   "typed": 1.0,
+   "asks": 1.0,
+   "asks against typed": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "small talk: thing changes": {
+   "typed": 1.0,
+   "asks": 0.9219064769945609,
+   "asks against typed": {
+    "mean": -0.07809352300543913,
+    "low": -0.10875533723009986,
+    "high": -0.0474317087807784
+   }
+  },
+  "small talk: thing leaves": {
+   "typed": 0.96875,
+   "asks": 0.796875,
+   "asks against typed": {
+    "mean": -0.171875,
+    "low": -0.34297088526743447,
+    "high": -0.0007791147325655612
+   }
+  },
+  "small talk: unknown word": {
+   "typed": 0.8919507575757576,
+   "asks": 0.7636837121212121,
+   "asks against typed": {
+    "mean": -0.12826704545454545,
+    "low": -0.2282274883182286,
+    "high": -0.028306602590862318
+   }
+  },
+  "small talk: which one": {
+   "typed": 0.9628548534798534,
+   "asks": 0.8132094975914964,
+   "asks against typed": {
+    "mean": -0.14964535588835698,
+    "low": -0.22547096820577528,
+    "high": -0.07381974357093869
+   }
+  },
+  "small talk: word explained": {
+   "typed": 0.9541666666666666,
+   "asks": 0.8304924242424243,
+   "asks against typed": {
+    "mean": -0.12367424242424242,
+    "low": -0.237270095466956,
+    "high": -0.010078389381528857
+   }
+  },
+  "small talk: yes or no": {
+   "typed": 0.8755232561684174,
+   "asks": 0.7933778677730291,
+   "asks against typed": {
+    "mean": -0.08214538839538839,
+    "low": -0.16523815203630654,
+    "high": 0.0009473752455297774
+   }
+  },
+  "small talk: words right": {
+   "asks": 0.8215380150658783
+  },
+  "small talk: questions per utterance": {
+   "asks": 2.2906165282846125
+  },
+  "skills: skills, mean": {
+   "typed": 0.8780629240434774,
+   "asks": 0.8244827362873284,
+   "asks against typed": {
+    "mean": -0.05358018775614909,
+    "low": -0.08056110728150555,
+    "high": -0.026599268230792634
+   }
+  },
+  "skills: after events, changed": {
+   "typed": 0.9089996481201977,
+   "asks": 0.8797321121431029,
+   "asks against typed": {
+    "mean": -0.02926753597709482,
+    "low": -0.10628464451397206,
+    "high": 0.04774957255978242
+   }
+  },
+  "skills: after events, unchanged": {
+   "typed": 0.9375,
+   "asks": 0.91875,
+   "asks against typed": {
+    "mean": -0.018750000000000003,
+    "low": -0.04985097353170248,
+    "high": 0.012350973531702471
+   }
+  },
+  "skills: compare": {
+   "typed": 0.7976796310629515,
+   "asks": 0.6671218487394959,
+   "asks against typed": {
+    "mean": -0.13055778232345566,
+    "low": -0.1795700360521019,
+    "high": -0.08154552859480943
+   }
+  },
+  "skills: happen": {
+   "typed": 1.0,
+   "asks": 0.9754753265602323,
+   "asks against typed": {
+    "mean": -0.02452467343976779,
+    "low": -0.04751059566452204,
+    "high": -0.0015387512150135361
+   }
+  },
+  "skills: how": {
+   "typed": 0.85625,
+   "asks": 0.88125,
+   "asks against typed": {
+    "mean": 0.02499999999999998,
+    "low": -0.061536386735947565,
+    "high": 0.11153638673594753
+   }
+  },
+  "skills: is it hot or loud": {
+   "typed": 0.9920454545454546,
+   "asks": 0.919281850671303,
+   "asks against typed": {
+    "mean": -0.07276360387415155,
+    "low": -0.13412214190881125,
+    "high": -0.011405065839491864
+   }
+  },
+  "skills: make": {
+   "typed": 0.8812500000000001,
+   "asks": 0.825,
+   "asks against typed": {
+    "mean": -0.056249999999999994,
+    "low": -0.10331762786500474,
+    "high": -0.009182372134995245
+   }
+  },
+  "skills: mixed: fetched, then asked": {
+   "typed": 0.9872122762148338,
+   "asks": 0.9606034080298786,
+   "asks against typed": {
+    "mean": -0.026608868184955156,
+    "low": -0.061021644210198414,
+    "high": 0.007803907840288102
+   }
+  },
+  "skills: mixed: fetched, then happens": {
+   "typed": 1.0,
+   "asks": 0.9532801247189119,
+   "asks against typed": {
+    "mean": -0.046719875281088105,
+    "low": -0.07567413725452904,
+    "high": -0.017765613307647175
+   }
+  },
+  "skills: mixed: sensed, then happens": {
+   "typed": 0.890422077922078,
+   "asks": 0.9156655844155844,
+   "asks against typed": {
+    "mean": 0.0252435064935065,
+    "low": -0.05748250021297632,
+    "high": 0.10796951319998932
+   }
+  },
+  "skills: mixed: told, then happens, changed": {
+   "typed": 0.951625386996904,
+   "asks": 0.8610396241830065,
+   "asks against typed": {
+    "mean": -0.09058576281389749,
+    "low": -0.17672441750406861,
+    "high": -0.004447108123726368
+   }
+  },
+  "skills: the thing nothing happened to": {
+   "typed": 0.996875,
+   "asks": 0.9624999999999999,
+   "asks against typed": {
+    "mean": -0.03437500000000002,
+    "low": -0.059199281462322104,
+    "high": -0.009550718537677926
+   }
+  },
+  "skills: why": {
+   "typed": 0.7881979131979131,
+   "asks": 0.7330492424242424,
+   "asks against typed": {
+    "mean": -0.05514867077367076,
+    "low": -0.17154058752013387,
+    "high": 0.06124324597279235
+   }
+  },
+  "skills: wish": {
+   "typed": 0.945,
+   "asks": 0.8650000000000001,
+   "asks against typed": {
+    "mean": -0.07999999999999997,
+    "low": -0.11574975836472418,
+    "high": -0.04425024163527577
+   }
+  },
+  "skills: words right": {
+   "asks": 0.9173186567349825
+  },
+  "skills: questions per utterance": {
+   "asks": 0.9310705301913462
+  },
+  "errands: errands, mean": {
+   "typed": 0.96875,
+   "asks": 0.9302083333333333,
+   "asks against typed": {
+    "mean": -0.038541666666666696,
+    "low": -0.04903331552334347,
+    "high": -0.028050017809989926
+   }
+  },
+  "errands: fetch": {
+   "typed": 0.99375,
+   "asks": 0.9624999999999999,
+   "asks against typed": {
+    "mean": -0.031250000000000014,
+    "low": -0.06235097353170249,
+    "high": -0.00014902646829753619
+   }
+  },
+  "errands: change": {
+   "typed": 0.9624999999999999,
+   "asks": 0.925,
+   "asks against typed": {
+    "mean": -0.03749999999999999,
+    "low": -0.07455266713801861,
+    "high": -0.00044733286198137684
+   }
+  },
+  "errands: two_changes": {
+   "typed": 0.9375,
+   "asks": 0.86875,
+   "asks against typed": {
+    "mean": -0.06874999999999996,
+    "low": -0.09985097353170243,
+    "high": -0.0376490264682975
+   }
+  },
+  "errands: measure": {
+   "typed": 0.9875,
+   "asks": 0.89375,
+   "asks against typed": {
+    "mean": -0.09375,
+    "low": -0.14585180426939295,
+    "high": -0.04164819573060704
+   }
+  },
+  "errands: ask": {
+   "typed": 0.975,
+   "asks": 0.975,
+   "asks against typed": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "errands: look_up": {
+   "typed": 0.95625,
+   "asks": 0.95625,
+   "asks against typed": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "errands: words right": {
+   "asks": 0.9715907682333546
+  },
+  "errands: questions per utterance": {
+   "asks": 0.7822916666666666
+  }
+ },
+ "per_seed": [
+  {
+   "seed": 1001,
+   "part": "small talk",
+   "scores": {
+    "typed": {
+     "every turn": 0.9272727272727272,
+     "flawless conversations": 0.4,
+     "ask about new thing": 1.0,
+     "describe": 0.9655172413793104,
+     "new thing described": 1.0,
+     "new word used": 0.6666666666666666,
+     "same question, other thing": 0.5555555555555556,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 1.0,
+     "thing leaves": 0.75,
+     "unknown word": 0.875,
+     "which one": 0.9487179487179487,
+     "word explained": 0.8333333333333334,
+     "yes or no": 0.9333333333333333
+    },
+    "asks": {
+     "every turn": 0.7727272727272727,
+     "flawless conversations": 0.15,
+     "ask about new thing": 0.7777777777777778,
+     "describe": 0.5862068965517241,
+     "new thing described": 0.8888888888888888,
+     "new word used": 0.6666666666666666,
+     "same question, other thing": 0.4444444444444444,
+     "scene": 0.8,
+     "thing arrives": 1.0,
+     "thing changes": 0.9473684210526315,
+     "thing leaves": 0.875,
+     "unknown word": 0.8125,
+     "which one": 0.6923076923076923,
+     "word explained": 0.8333333333333334,
+     "yes or no": 0.8,
+     "words right": 0.8129277566539924,
+     "questions per utterance": 2.0042553191489363
+    }
+   }
+  },
+  {
+   "seed": 1002,
+   "part": "small talk",
+   "scores": {
+    "typed": {
+     "every turn": 0.9636363636363636,
+     "flawless conversations": 0.7,
+     "ask about new thing": 0.9,
+     "describe": 0.8974358974358975,
+     "new thing described": 1.0,
+     "new word used": 1.0,
+     "same question, other thing": 0.9090909090909091,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 1.0,
+     "thing leaves": 1.0,
+     "unknown word": 1.0,
+     "which one": 0.9714285714285714,
+     "word explained": 1.0,
+     "yes or no": 0.9615384615384616
+    },
+    "asks": {
+     "every turn": 0.759090909090909,
+     "flawless conversations": 0.0,
+     "ask about new thing": 0.7,
+     "describe": 0.6666666666666666,
+     "new thing described": 0.6363636363636364,
+     "new word used": 0.5,
+     "same question, other thing": 0.5454545454545454,
+     "scene": 0.95,
+     "thing arrives": 1.0,
+     "thing changes": 0.8518518518518519,
+     "thing leaves": 0.5,
+     "unknown word": 0.6363636363636364,
+     "which one": 0.7428571428571429,
+     "word explained": 0.9090909090909091,
+     "yes or no": 0.7692307692307693,
+     "words right": 0.8163265306122449,
+     "questions per utterance": 2.460526315789474
+    }
+   }
+  },
+  {
+   "seed": 1003,
+   "part": "small talk",
+   "scores": {
+    "typed": {
+     "every turn": 0.9363636363636364,
+     "flawless conversations": 0.6,
+     "ask about new thing": 1.0,
+     "describe": 1.0,
+     "new thing described": 1.0,
+     "new word used": 1.0,
+     "same question, other thing": 0.6,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 1.0,
+     "thing leaves": 1.0,
+     "unknown word": 0.7333333333333333,
+     "which one": 1.0,
+     "word explained": 1.0,
+     "yes or no": 0.8064516129032258
+    },
+    "asks": {
+     "every turn": 0.8590909090909091,
+     "flawless conversations": 0.25,
+     "ask about new thing": 0.9090909090909091,
+     "describe": 0.6956521739130435,
+     "new thing described": 1.0,
+     "new word used": 0.75,
+     "same question, other thing": 0.5,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 0.92,
+     "thing leaves": 0.8333333333333334,
+     "unknown word": 0.7333333333333333,
+     "which one": 0.875,
+     "word explained": 0.8181818181818182,
+     "yes or no": 0.9032258064516129,
+     "words right": 0.8277992277992278,
+     "questions per utterance": 2.4085106382978725
+    }
+   }
+  },
+  {
+   "seed": 1004,
+   "part": "small talk",
+   "scores": {
+    "typed": {
+     "every turn": 0.9454545454545454,
+     "flawless conversations": 0.7,
+     "ask about new thing": 1.0,
+     "describe": 1.0,
+     "new thing described": 1.0,
+     "new word used": 1.0,
+     "same question, other thing": 0.4444444444444444,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 1.0,
+     "thing leaves": 1.0,
+     "unknown word": 1.0,
+     "which one": 0.975,
+     "word explained": 1.0,
+     "yes or no": 0.8333333333333334
+    },
+    "asks": {
+     "every turn": 0.8636363636363636,
+     "flawless conversations": 0.35,
+     "ask about new thing": 1.0,
+     "describe": 0.9333333333333333,
+     "new thing described": 1.0,
+     "new word used": 1.0,
+     "same question, other thing": 0.3333333333333333,
+     "scene": 0.85,
+     "thing arrives": 1.0,
+     "thing changes": 0.9,
+     "thing leaves": 1.0,
+     "unknown word": 0.8666666666666667,
+     "which one": 0.9,
+     "word explained": 0.8333333333333334,
+     "yes or no": 0.75,
+     "words right": 0.8338414634146342,
+     "questions per utterance": 2.2595744680851064
+    }
+   }
+  },
+  {
+   "seed": 1005,
+   "part": "small talk",
+   "scores": {
+    "typed": {
+     "every turn": 0.9590909090909091,
+     "flawless conversations": 0.55,
+     "ask about new thing": 0.7857142857142857,
+     "describe": 0.9473684210526315,
+     "new thing described": 1.0,
+     "new word used": 1.0,
+     "same question, other thing": 0.0,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 1.0,
+     "thing leaves": 1.0,
+     "unknown word": 0.7272727272727273,
+     "which one": 1.0,
+     "word explained": 1.0,
+     "yes or no": 0.9696969696969697
+    },
+    "asks": {
+     "every turn": 0.8590909090909091,
+     "flawless conversations": 0.2,
+     "ask about new thing": 0.7857142857142857,
+     "describe": 0.8947368421052632,
+     "new thing described": 0.9333333333333333,
+     "new word used": 0.5714285714285714,
+     "same question, other thing": 0.0,
+     "scene": 0.95,
+     "thing arrives": 1.0,
+     "thing changes": 0.9411764705882353,
+     "thing leaves": 1.0,
+     "unknown word": 0.7272727272727273,
+     "which one": 0.9111111111111111,
+     "word explained": 0.5833333333333334,
+     "yes or no": 0.8181818181818182,
+     "words right": 0.8368,
+     "questions per utterance": 2.155844155844156
+    }
+   }
+  },
+  {
+   "seed": 1006,
+   "part": "small talk",
+   "scores": {
+    "typed": {
+     "every turn": 0.9272727272727272,
+     "flawless conversations": 0.4,
+     "ask about new thing": 0.8571428571428571,
+     "describe": 0.9117647058823529,
+     "new thing described": 1.0,
+     "new word used": 1.0,
+     "same question, other thing": 0.42857142857142855,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 1.0,
+     "thing leaves": 1.0,
+     "unknown word": 0.9,
+     "which one": 1.0,
+     "word explained": 1.0,
+     "yes or no": 0.7692307692307693
+    },
+    "asks": {
+     "every turn": 0.7863636363636364,
+     "flawless conversations": 0.15,
+     "ask about new thing": 0.7142857142857143,
+     "describe": 0.7058823529411765,
+     "new thing described": 0.875,
+     "new word used": 0.8333333333333334,
+     "same question, other thing": 0.2857142857142857,
+     "scene": 0.75,
+     "thing arrives": 1.0,
+     "thing changes": 0.9565217391304348,
+     "thing leaves": 0.75,
+     "unknown word": 0.7,
+     "which one": 0.7872340425531915,
+     "word explained": 1.0,
+     "yes or no": 0.8076923076923077,
+     "words right": 0.8213474640423921,
+     "questions per utterance": 2.369747899159664
+    }
+   }
+  },
+  {
+   "seed": 1007,
+   "part": "small talk",
+   "scores": {
+    "typed": {
+     "every turn": 0.8318181818181818,
+     "flawless conversations": 0.4,
+     "ask about new thing": 0.7777777777777778,
+     "describe": 0.8,
+     "new thing described": 1.0,
+     "new word used": 0.42857142857142855,
+     "same question, other thing": 0.6666666666666666,
+     "scene": 0.7,
+     "thing arrives": 1.0,
+     "thing changes": 1.0,
+     "thing leaves": 1.0,
+     "unknown word": 0.9,
+     "which one": 0.8076923076923077,
+     "word explained": 0.8,
+     "yes or no": 0.8387096774193549
+    },
+    "asks": {
+     "every turn": 0.7818181818181819,
+     "flawless conversations": 0.1,
+     "ask about new thing": 0.6666666666666666,
+     "describe": 0.68,
+     "new thing described": 0.8,
+     "new word used": 0.42857142857142855,
+     "same question, other thing": 0.6666666666666666,
+     "scene": 0.85,
+     "thing arrives": 1.0,
+     "thing changes": 0.9583333333333334,
+     "thing leaves": 0.75,
+     "unknown word": 0.8,
+     "which one": 0.8076923076923077,
+     "word explained": 0.7333333333333333,
+     "yes or no": 0.7419354838709677,
+     "words right": 0.8208616780045351,
+     "questions per utterance": 2.208695652173913
+    }
+   }
+  },
+  {
+   "seed": 1008,
+   "part": "small talk",
+   "scores": {
+    "typed": {
+     "every turn": 0.9454545454545454,
+     "flawless conversations": 0.55,
+     "ask about new thing": 0.6666666666666666,
+     "describe": 0.9333333333333333,
+     "new thing described": 1.0,
+     "new word used": 1.0,
+     "same question, other thing": 0.5,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 1.0,
+     "thing leaves": 1.0,
+     "unknown word": 1.0,
+     "which one": 1.0,
+     "word explained": 1.0,
+     "yes or no": 0.8918918918918919
+    },
+    "asks": {
+     "every turn": 0.8272727272727273,
+     "flawless conversations": 0.15,
+     "ask about new thing": 0.6666666666666666,
+     "describe": 0.7333333333333333,
+     "new thing described": 0.8333333333333334,
+     "new word used": 0.875,
+     "same question, other thing": 0.6,
+     "scene": 0.95,
+     "thing arrives": 1.0,
+     "thing changes": 0.9,
+     "thing leaves": 0.6666666666666666,
+     "unknown word": 0.8333333333333334,
+     "which one": 0.7894736842105263,
+     "word explained": 0.9333333333333333,
+     "yes or no": 0.7567567567567568,
+     "words right": 0.8024,
+     "questions per utterance": 2.457777777777778
+    }
+   }
+  },
+  {
+   "seed": 1001,
+   "part": "skills",
+   "scores": {
+    "typed": {
+     "skills, mean": 0.8444444444444444,
+     "after events, changed": 0.9090909090909091,
+     "after events, unchanged": 0.85,
+     "compare": 1.0,
+     "happen": 1.0,
+     "how": 0.75,
+     "is it hot or loud": 1.0,
+     "make": 0.65,
+     "mixed: fetched, then asked": 0.9565217391304348,
+     "mixed: fetched, then happens": 1.0,
+     "mixed: sensed, then happens": 0.9166666666666666,
+     "mixed: told, then happens, changed": 1.0,
+     "the thing nothing happened to": 1.0,
+     "why": 0.6666666666666666,
+     "wish": 1.0
+    },
+    "asks": {
+     "skills, mean": 0.8161111111111111,
+     "after events, changed": 1.0,
+     "after events, unchanged": 0.85,
+     "compare": 0.8333333333333334,
+     "happen": 1.0,
+     "how": 0.75,
+     "is it hot or loud": 0.9411764705882353,
+     "make": 0.6,
+     "mixed: fetched, then asked": 0.9047619047619048,
+     "mixed: fetched, then happens": 1.0,
+     "mixed: sensed, then happens": 0.9166666666666666,
+     "mixed: told, then happens, changed": 1.0,
+     "the thing nothing happened to": 0.975,
+     "why": 0.8333333333333334,
+     "wish": 0.88,
+     "words right": 0.9222520107238605,
+     "questions per utterance": 0.9472477064220184
+    }
+   }
+  },
+  {
+   "seed": 1002,
+   "part": "skills",
+   "scores": {
+    "typed": {
+     "skills, mean": 0.7535353535353536,
+     "after events, changed": 0.8421052631578947,
+     "after events, unchanged": 0.9,
+     "compare": 0.4666666666666667,
+     "happen": 1.0,
+     "how": 0.95,
+     "is it hot or loud": 1.0,
+     "make": 0.85,
+     "mixed: fetched, then asked": 0.9411764705882353,
+     "mixed: fetched, then happens": 1.0,
+     "mixed: sensed, then happens": 0.9285714285714286,
+     "mixed: told, then happens, changed": 0.8235294117647058,
+     "the thing nothing happened to": 0.975,
+     "why": 0.45454545454545453,
+     "wish": 0.8
+    },
+    "asks": {
+     "skills, mean": 0.701923076923077,
+     "after events, changed": 0.8421052631578947,
+     "after events, unchanged": 0.85,
+     "compare": 0.4,
+     "happen": 0.9615384615384616,
+     "how": 0.9,
+     "is it hot or loud": 0.9714285714285714,
+     "make": 0.85,
+     "mixed: fetched, then asked": 0.9411764705882353,
+     "mixed: fetched, then happens": 0.95,
+     "mixed: sensed, then happens": 0.9285714285714286,
+     "mixed: told, then happens, changed": 0.7647058823529411,
+     "the thing nothing happened to": 0.95,
+     "why": 0.3,
+     "wish": 0.8,
+     "words right": 0.9163834126444595,
+     "questions per utterance": 0.9635535307517085
+    }
+   }
+  },
+  {
+   "seed": 1003,
+   "part": "skills",
+   "scores": {
+    "typed": {
+     "skills, mean": 0.912524366471735,
+     "after events, changed": 0.9375,
+     "after events, unchanged": 1.0,
+     "compare": 0.9473684210526315,
+     "happen": 1.0,
+     "how": 0.8,
+     "is it hot or loud": 1.0,
+     "make": 0.95,
+     "mixed: fetched, then asked": 1.0,
+     "mixed: fetched, then happens": 1.0,
+     "mixed: sensed, then happens": 0.75,
+     "mixed: told, then happens, changed": 1.0,
+     "the thing nothing happened to": 1.0,
+     "why": 0.7777777777777778,
+     "wish": 1.0
+    },
+    "asks": {
+     "skills, mean": 0.8132900432900433,
+     "after events, changed": 0.8235294117647058,
+     "after events, unchanged": 1.0,
+     "compare": 0.7142857142857143,
+     "happen": 1.0,
+     "how": 0.85,
+     "is it hot or loud": 0.8888888888888888,
+     "make": 0.85,
+     "mixed: fetched, then asked": 1.0,
+     "mixed: fetched, then happens": 1.0,
+     "mixed: sensed, then happens": 0.9285714285714286,
+     "mixed: told, then happens, changed": 1.0,
+     "the thing nothing happened to": 0.95,
+     "why": 0.5454545454545454,
+     "wish": 0.92,
+     "words right": 0.9245152354570637,
+     "questions per utterance": 0.8091954022988506
+    }
+   }
+  },
+  {
+   "seed": 1004,
+   "part": "skills",
+   "scores": {
+    "typed": {
+     "skills, mean": 0.9187500000000001,
+     "after events, changed": 0.9411764705882353,
+     "after events, unchanged": 0.95,
+     "compare": 0.8125,
+     "happen": 1.0,
+     "how": 0.8,
+     "is it hot or loud": 0.9666666666666667,
+     "make": 0.9,
+     "mixed: fetched, then asked": 1.0,
+     "mixed: fetched, then happens": 1.0,
+     "mixed: sensed, then happens": 1.0,
+     "mixed: told, then happens, changed": 0.8947368421052632,
+     "the thing nothing happened to": 1.0,
+     "why": 1.0,
+     "wish": 1.0
+    },
+    "asks": {
+     "skills, mean": 0.8873809523809523,
+     "after events, changed": 0.8888888888888888,
+     "after events, unchanged": 0.95,
+     "compare": 0.7142857142857143,
+     "happen": 0.94,
+     "how": 0.95,
+     "is it hot or loud": 0.9666666666666667,
+     "make": 0.8,
+     "mixed: fetched, then asked": 1.0,
+     "mixed: fetched, then happens": 0.9565217391304348,
+     "mixed: sensed, then happens": 0.9090909090909091,
+     "mixed: told, then happens, changed": 0.6111111111111112,
+     "the thing nothing happened to": 0.9,
+     "why": 1.0,
+     "wish": 0.92,
+     "words right": 0.9242209631728046,
+     "questions per utterance": 0.8787878787878788
+    }
+   }
+  },
+  {
+   "seed": 1005,
+   "part": "skills",
+   "scores": {
+    "typed": {
+     "skills, mean": 0.8517787114845938,
+     "after events, changed": 0.9230769230769231,
+     "after events, unchanged": 0.95,
+     "compare": 0.8235294117647058,
+     "happen": 1.0,
+     "how": 0.8,
+     "is it hot or loud": 0.9696969696969697,
+     "make": 0.75,
+     "mixed: fetched, then asked": 1.0,
+     "mixed: fetched, then happens": 1.0,
+     "mixed: sensed, then happens": 0.7857142857142857,
+     "mixed: told, then happens, changed": 1.0,
+     "the thing nothing happened to": 1.0,
+     "why": 0.8571428571428571,
+     "wish": 0.88
+    },
+    "asks": {
+     "skills, mean": 0.8023037654169731,
+     "after events, changed": 1.0,
+     "after events, unchanged": 0.95,
+     "compare": 0.7142857142857143,
+     "happen": 0.9622641509433962,
+     "how": 1.0,
+     "is it hot or loud": 0.9117647058823529,
+     "make": 0.65,
+     "mixed: fetched, then asked": 1.0,
+     "mixed: fetched, then happens": 0.9473684210526315,
+     "mixed: sensed, then happens": 0.9090909090909091,
+     "mixed: told, then happens, changed": 0.8125,
+     "the thing nothing happened to": 1.0,
+     "why": 0.7272727272727273,
+     "wish": 0.76,
+     "words right": 0.9289067739771966,
+     "questions per utterance": 1.0257009345794392
+    }
+   }
+  },
+  {
+   "seed": 1006,
+   "part": "skills",
+   "scores": {
+    "typed": {
+     "skills, mean": 0.9167460317460319,
+     "after events, changed": 0.7857142857142857,
+     "after events, unchanged": 0.9,
+     "compare": 0.7333333333333333,
+     "happen": 1.0,
+     "how": 0.95,
+     "is it hot or loud": 1.0,
+     "make": 1.0,
+     "mixed: fetched, then asked": 1.0,
+     "mixed: fetched, then happens": 1.0,
+     "mixed: sensed, then happens": 1.0,
+     "mixed: told, then happens, changed": 0.8947368421052632,
+     "the thing nothing happened to": 1.0,
+     "why": 0.8571428571428571,
+     "wish": 0.96
+    },
+    "asks": {
+     "skills, mean": 0.857205882352941,
+     "after events, changed": 0.7333333333333333,
+     "after events, unchanged": 0.9,
+     "compare": 0.5882352941176471,
+     "happen": 1.0,
+     "how": 0.85,
+     "is it hot or loud": 1.0,
+     "make": 0.95,
+     "mixed: fetched, then asked": 0.95,
+     "mixed: fetched, then happens": 0.9545454545454546,
+     "mixed: sensed, then happens": 0.9,
+     "mixed: told, then happens, changed": 0.8888888888888888,
+     "the thing nothing happened to": 0.975,
+     "why": 0.875,
+     "wish": 0.88,
+     "words right": 0.9152426520847573,
+     "questions per utterance": 0.9
+    }
+   }
+  },
+  {
+   "seed": 1007,
+   "part": "skills",
+   "scores": {
+    "typed": {
+     "skills, mean": 0.9232478632478632,
+     "after events, changed": 0.9333333333333333,
+     "after events, unchanged": 1.0,
+     "compare": 0.8333333333333334,
+     "happen": 1.0,
+     "how": 0.9,
+     "is it hot or loud": 1.0,
+     "make": 1.0,
+     "mixed: fetched, then asked": 1.0,
+     "mixed: fetched, then happens": 1.0,
+     "mixed: sensed, then happens": 0.8333333333333334,
+     "mixed: told, then happens, changed": 1.0,
+     "the thing nothing happened to": 1.0,
+     "why": 0.8461538461538461,
+     "wish": 0.96
+    },
+    "asks": {
+     "skills, mean": 0.8238888888888889,
+     "after events, changed": 0.75,
+     "after events, unchanged": 0.9,
+     "compare": 0.6666666666666666,
+     "happen": 0.94,
+     "how": 0.85,
+     "is it hot or loud": 0.896551724137931,
+     "make": 0.9,
+     "mixed: fetched, then asked": 0.8888888888888888,
+     "mixed: fetched, then happens": 0.9130434782608695,
+     "mixed: sensed, then happens": 0.8333333333333334,
+     "mixed: told, then happens, changed": 0.9444444444444444,
+     "the thing nothing happened to": 0.975,
+     "why": 0.6666666666666666,
+     "wish": 0.92,
+     "words right": 0.9012261580381471,
+     "questions per utterance": 0.9476082004555809
+    }
+   }
+  },
+  {
+   "seed": 1008,
+   "part": "skills",
+   "scores": {
+    "typed": {
+     "skills, mean": 0.9034766214177979,
+     "after events, changed": 1.0,
+     "after events, unchanged": 0.95,
+     "compare": 0.7647058823529411,
+     "happen": 1.0,
+     "how": 0.9,
+     "is it hot or loud": 1.0,
+     "make": 0.95,
+     "mixed: fetched, then asked": 1.0,
+     "mixed: fetched, then happens": 1.0,
+     "mixed: sensed, then happens": 0.9090909090909091,
+     "mixed: told, then happens, changed": 1.0,
+     "the thing nothing happened to": 1.0,
+     "why": 0.8461538461538461,
+     "wish": 0.96
+    },
+    "asks": {
+     "skills, mean": 0.8937581699346405,
+     "after events, changed": 1.0,
+     "after events, unchanged": 0.95,
+     "compare": 0.7058823529411765,
+     "happen": 1.0,
+     "how": 0.9,
+     "is it hot or loud": 0.7777777777777778,
+     "make": 1.0,
+     "mixed: fetched, then asked": 1.0,
+     "mixed: fetched, then happens": 0.9047619047619048,
+     "mixed: sensed, then happens": 1.0,
+     "mixed: told, then happens, changed": 0.8666666666666667,
+     "the thing nothing happened to": 0.975,
+     "why": 0.9166666666666666,
+     "wish": 0.84,
+     "words right": 0.9058020477815699,
+     "questions per utterance": 0.9764705882352941
+    }
+   }
+  },
+  {
+   "seed": 1001,
+   "part": "errands",
+   "scores": {
+    "typed": {
+     "errands, mean": 1.0,
+     "fetch": 1.0,
+     "change": 1.0,
+     "two_changes": 1.0,
+     "measure": 1.0,
+     "ask": 1.0,
+     "look_up": 1.0
+    },
+    "asks": {
+     "errands, mean": 0.9333333333333332,
+     "fetch": 0.95,
+     "change": 0.9,
+     "two_changes": 0.95,
+     "measure": 0.8,
+     "ask": 1.0,
+     "look_up": 1.0,
+     "words right": 0.9613034623217923,
+     "questions per utterance": 0.65
+    }
+   }
+  },
+  {
+   "seed": 1002,
+   "part": "errands",
+   "scores": {
+    "typed": {
+     "errands, mean": 0.9833333333333334,
+     "fetch": 1.0,
+     "change": 1.0,
+     "two_changes": 0.95,
+     "measure": 0.95,
+     "ask": 1.0,
+     "look_up": 1.0
+    },
+    "asks": {
+     "errands, mean": 0.9416666666666668,
+     "fetch": 0.95,
+     "change": 1.0,
+     "two_changes": 0.9,
+     "measure": 0.8,
+     "ask": 1.0,
+     "look_up": 1.0,
+     "words right": 0.9572815533980582,
+     "questions per utterance": 0.7583333333333333
+    }
+   }
+  },
+  {
+   "seed": 1003,
+   "part": "errands",
+   "scores": {
+    "typed": {
+     "errands, mean": 0.9500000000000001,
+     "fetch": 1.0,
+     "change": 0.95,
+     "two_changes": 0.85,
+     "measure": 1.0,
+     "ask": 0.95,
+     "look_up": 0.95
+    },
+    "asks": {
+     "errands, mean": 0.9166666666666669,
+     "fetch": 1.0,
+     "change": 0.85,
+     "two_changes": 0.8,
+     "measure": 0.95,
+     "ask": 0.95,
+     "look_up": 0.95,
+     "words right": 0.9739478957915831,
+     "questions per utterance": 0.725
+    }
+   }
+  },
+  {
+   "seed": 1004,
+   "part": "errands",
+   "scores": {
+    "typed": {
+     "errands, mean": 0.9750000000000001,
+     "fetch": 1.0,
+     "change": 0.95,
+     "two_changes": 1.0,
+     "measure": 1.0,
+     "ask": 1.0,
+     "look_up": 0.9
+    },
+    "asks": {
+     "errands, mean": 0.9416666666666668,
+     "fetch": 1.0,
+     "change": 0.95,
+     "two_changes": 0.95,
+     "measure": 0.85,
+     "ask": 1.0,
+     "look_up": 0.9,
+     "words right": 0.9805068226120858,
+     "questions per utterance": 0.7833333333333333
+    }
+   }
+  },
+  {
+   "seed": 1005,
+   "part": "errands",
+   "scores": {
+    "typed": {
+     "errands, mean": 0.9583333333333334,
+     "fetch": 1.0,
+     "change": 0.95,
+     "two_changes": 0.95,
+     "measure": 0.95,
+     "ask": 0.95,
+     "look_up": 0.95
+    },
+    "asks": {
+     "errands, mean": 0.9333333333333332,
+     "fetch": 1.0,
+     "change": 0.9,
+     "two_changes": 0.9,
+     "measure": 0.9,
+     "ask": 0.95,
+     "look_up": 0.95,
+     "words right": 0.9799196787148594,
+     "questions per utterance": 0.8833333333333333
+    }
+   }
+  },
+  {
+   "seed": 1006,
+   "part": "errands",
+   "scores": {
+    "typed": {
+     "errands, mean": 0.9916666666666667,
+     "fetch": 1.0,
+     "change": 1.0,
+     "two_changes": 0.95,
+     "measure": 1.0,
+     "ask": 1.0,
+     "look_up": 1.0
+    },
+    "asks": {
+     "errands, mean": 0.9500000000000001,
+     "fetch": 1.0,
+     "change": 0.95,
+     "two_changes": 0.8,
+     "measure": 0.95,
+     "ask": 1.0,
+     "look_up": 1.0,
+     "words right": 0.962890625,
+     "questions per utterance": 0.8583333333333333
+    }
+   }
+  },
+  {
+   "seed": 1007,
+   "part": "errands",
+   "scores": {
+    "typed": {
+     "errands, mean": 0.9500000000000001,
+     "fetch": 1.0,
+     "change": 0.95,
+     "two_changes": 0.85,
+     "measure": 1.0,
+     "ask": 0.95,
+     "look_up": 0.95
+    },
+    "asks": {
+     "errands, mean": 0.9166666666666666,
+     "fetch": 0.95,
+     "change": 0.95,
+     "two_changes": 0.75,
+     "measure": 0.95,
+     "ask": 0.95,
+     "look_up": 0.95,
+     "words right": 0.980544747081712,
+     "questions per utterance": 0.8166666666666667
+    }
+   }
+  },
+  {
+   "seed": 1008,
+   "part": "errands",
+   "scores": {
+    "typed": {
+     "errands, mean": 0.9416666666666668,
+     "fetch": 0.95,
+     "change": 0.9,
+     "two_changes": 0.95,
+     "measure": 1.0,
+     "ask": 0.95,
+     "look_up": 0.9
+    },
+    "asks": {
+     "errands, mean": 0.9083333333333333,
+     "fetch": 0.85,
+     "change": 0.9,
+     "two_changes": 0.9,
+     "measure": 0.95,
+     "ask": 0.95,
+     "look_up": 0.9,
+     "words right": 0.9763313609467456,
+     "questions per utterance": 0.7833333333333333
+    }
+   }
+  }
+ ]
+}
