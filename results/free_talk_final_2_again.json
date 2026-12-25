@@ -1,0 +1,281 @@
+{
+ "final": true,
+ "wordings": "final_2",
+ "seeds": [
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008
+ ],
+ "rates": {
+  "answered": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "not answered": [
+   0.0,
+   0.0,
+   0.14285714285714285,
+   0.0,
+   0.125,
+   0.0,
+   0.25,
+   0.0
+  ]
+ },
+ "difference": {
+  "mean": 0.9352678571428572,
+  "low": 0.854699949352368,
+  "high": 1.0158357649333463
+ },
+ "rows": [
+  [
+   {
+    "kind": "do: soak",
+    "wording": "Would you mind rinsing the {a}?",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "how",
+    "wording": "If you wanted the {a} {q}, how would you go about it?",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "how",
+    "wording": "I need to know how the {a} gets {q}.",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "why",
+    "wording": "What's the story with the {a} being {q}?",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "wish for a thing",
+    "wording": "All I want is a {c}.",
+    "answered": true,
+    "not answered": false
+   }
+  ],
+  [
+   {
+    "kind": "do: cool",
+    "wording": "Pack the {a} in ice, please.",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "do: cool",
+    "wording": "Slide the {a} into the fridge and shut the door.",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "how",
+    "wording": "Do you know what makes a {a} {q}?",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "why",
+    "wording": "What's the story with the {a} being {q}?",
+    "answered": true,
+    "not answered": false
+   }
+  ],
+  [
+   {
+    "kind": "do: heat",
+    "wording": "The {a} is meant to be served hot, so heat it.",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "do: cool",
+    "wording": "Better get the {a} into the freezer quick.",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "do: cool",
+    "wording": "How about you put the {a} in the fridge overnight?",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "ask",
+    "wording": "Hmm, {q}, is that what the {a} is?",
+    "answered": true,
+    "not answered": true
+   },
+   {
+    "kind": "wish for a thing",
+    "wording": "All I want is a {c}.",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "wish for a thing",
+    "wording": "Run and get the {c}, will you?",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "wish for a thing",
+    "wording": "Do me a favour and fetch the {c}.",
+    "answered": true,
+    "not answered": false
+   }
+  ],
+  [
+   {
+    "kind": "do: cool",
+    "wording": "Pack the {a} in ice, please.",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "why",
+    "wording": "What's the story with the {a} being {q}?",
+    "answered": true,
+    "not answered": false
+   }
+  ],
+  [
+   {
+    "kind": "do: cool",
+    "wording": "Pack the {a} in ice, please.",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "real ask",
+    "wording": "is that a {q} {a} ?",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "gone",
+    "wording": "I've eaten the {a}.",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "how",
+    "wording": "How can I end up with a {q} {a}?",
+    "answered": true,
+    "not answered": true
+   },
+   {
+    "kind": "how",
+    "wording": "I need to know how the {a} gets {q}.",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "make",
+    "wording": "I'd be happier if the {a} was {q}. Sort it out.",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "wish",
+    "wording": "Do we have something {q} anywhere?",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "wish for a thing",
+    "wording": "Run and get the {c}, will you?",
+    "answered": true,
+    "not answered": false
+   }
+  ],
+  [
+   {
+    "kind": "make",
+    "wording": "I'd be happier if the {a} was {q}. Sort it out.",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "wish for a thing",
+    "wording": "All I want is a {c}.",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "wish for a thing",
+    "wording": "Can I have the {c}?",
+    "answered": true,
+    "not answered": false
+   }
+  ],
+  [
+   {
+    "kind": "do: soak",
+    "wording": "Would you mind rinsing the {a}?",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "which",
+    "wording": "There's a {q} one here, isn't there? Which?",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "why",
+    "wording": "What's the story with the {a} being {q}?",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "nothing",
+    "wording": "Lay the {a} on top of the {b}.",
+    "answered": true,
+    "not answered": true
+   }
+  ],
+  [
+   {
+    "kind": "do: heat",
+    "wording": "The {a} is meant to be served hot, so heat it.",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "gone",
+    "wording": "Somebody pinched the {a} while we weren't looking.",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "make",
+    "wording": "I'd be happier if the {a} was {q}. Sort it out.",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "wish for a thing",
+    "wording": "All I want is a {c}.",
+    "answered": true,
+    "not answered": false
+   }
+  ]
+ ]
+}
