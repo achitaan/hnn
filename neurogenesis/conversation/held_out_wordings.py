@@ -566,7 +566,7 @@ FINAL_3: Wordings = {
     ),
     "confirm": (
         "am i right that {r} is {q} ?", "what do you think , is {r} {q} ?", "i heard {r} is {q} , is it ?", "does it look to you as if {r} is {q} ?",
-        "is {r} usually {q} ?", "one question , is {r} {q} ?", "is it correct that {r} is {q} ?", "i want to know if {r} is {q} .",
+        "is {r} usually {q} ?", "one question , is {r} {q} ?", "is it correct that {r} is {q} ?", "we were arguing , is {r} {q} ?",
         "is {r} {q} , yes or no ?", "should i call {r} {q} ?",
     ),
     "identify": (
@@ -602,9 +602,9 @@ FINAL_3: Wordings = {
 }
 FINAL_3_REFERENCES: Wordings = {
     "quality": ("the {q} thingy", "the {q} one we have here", "the one that is really {q}", "the one we know is {q}"),
-    "name": ("this nice {n}", "the {n} of yours", "the {n} over here"),
-    "place": ("the {p} thingy", "the {p} one here"),
+    "name": ("this nice {n}", "the {n} of yours", "the {n} by my side"),
+    "place": ("the {p} thingy", "the {p} one along the row"),
     "beside": ("the object next to the {n}", "the one right beside the {n}"),
     "it": ("it",),
-    "other": ("the other thingy", "the other one here"),
+    "other": ("the other thingy", "the other one of the lot"),
 }

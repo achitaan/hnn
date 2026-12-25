@@ -133,13 +133,13 @@ FINAL: Wordings = {
     "do": ("i {e} the {n} .", "just now i {e} the {n} ."),
     "event": ("the {a} {past} the {b} .", "imagine , the {a} {past} the {b} .", "the {b} was {done} by the {a} this morning ."),
     "now": ("is the {n} {q} ?", "do you know if the {n} is {q} ?", "is the {n} {q} these days ?"),
-    "was": ("had the {n} been {q} {when} ?", "think back to {when} , was the {n} {q} ?", "{when} the {n} was {q} , was it not ?"),
-    "when": ("what day was it when i said the {n} is {q} ?", "when did you learn that the {n} is {q} ?", "how many days ago did i tell you that the {n} is {q} ?"),
-    "about": ("what did you learn from me about the {n} ?", "do you recall anything i said about the {n} ?", "tell me what i told you about the {n} ."),
+    "was": ("supposing we went back to {when} , would the {n} be {q} ?", "think back to {when} , was the {n} {q} ?", "{when} the {n} was {q} , was it not ?"),
+    "when": ("what day was it when i said the {n} is {q} ?", "how old is the news that the {n} is {q} ?", "the {n} is {q} , when did that reach your ears ?"),
+    "about": ("what did you learn from me about the {n} ?", "do you recall anything i said about the {n} ?", "is there any news of the {n} that came from me ?"),
     "did": ("did you hear from me that the {n} is {q} ?", "have you been told that the {n} is {q} ?", "is it something i said , that the {n} is {q} ?"),
     "who": ("who {past} the {b} ?", "which of them {past} the {b} ?", "can you tell me who {past} the {b} ?"),
     "whom": ("what did the {a} {plain} ?", "do you know what the {a} {past} ?"),
-    "day": ("what did we talk about {day} ?", "what is there to tell about {day} ?", "what did you hear from me {day} ?"),
+    "day": ("which news did i bring {day} ?", "what is there to tell about {day} ?", "what did you hear from me {day} ?"),
 }
 FINAL_FREE: Free = (
     ("my teacher is called oscar .", "what is my teacher called ?", "oscar"),

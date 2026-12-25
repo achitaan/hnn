@@ -175,7 +175,7 @@ FINAL: Wordings = {
         "please do not laugh when i {e} {r} .",
     ),
     "how": (
-        "which is the quickest way to get {r} {q} ?", "what do people do when they want {r} {q} ?", "what has to be done to make {r} {q} ?",
+        "which is the quickest way to get {r} {q} ?", "what do people do when they want {r} {q} ?", "my plan is to have {r} {q} , how does that work ?",
         "say , how do we get {r} {q} ?", "i want to learn how to make {r} {q} .",
     ),
     "why": (

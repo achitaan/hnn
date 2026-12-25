@@ -297,7 +297,7 @@ FINAL_3: Wordings = {
     ),
     "ask": (
         "Tell me, is that {a} {q}?", "Would it be fair to call the {a} {q}?", "The {a}, that's {q}, no?", "Is the {a} what you'd call {q}?", "I was wondering, is the {a} {q}?",
-        "Does anybody know if the {a} is {q}?", "Is the {a} {q}, would you say?", "Surely the {a} isn't {q}?", "How about the {a}, is it {q}?", "Can you tell me whether the {a} is {q}?",
+        "Does anybody know if the {a} is {q}?", "Is the {a} {q}, would you say?", "Surely the {a} isn't {q}?", "How about the {a}, is it {q}?", "My sister swears the {a} is {q}, is she right?",
     ),
     "real ask": (
         "it's {q} huh .", "oh that's {q} ?", "it's not really {q} ?", "it was {q} wasn't it ?", "is that one {q} ?", "that's gonna be {q} huh ?", "oh it's {q} ?", "yeah it did get {q} ?",
@@ -322,7 +322,7 @@ FINAL_3: Wordings = {
         "it is {q} now .", "oh that's too {q} .", "it's all {q} .", "it sure was {q} .", "that was pretty {q} .", "it's a bit {q} .", "well it looks very {q} .", "yeah that was {q} .",
     ),
     "gone": (
-        "I gave the {a} away.", "Somebody took the {a} home with them.", "The {a} went missing.", "We don't have the {a} anymore.", "The {a} is off to the dump.", "I posted the {a} to my cousin.",
+        "I gave the {a} away.", "Somebody took the {a} home with them.", "My uncle has borrowed the {a}.", "We don't have the {a} anymore.", "The {a} is off to the dump.", "I posted the {a} to my cousin.",
         "They've come to collect the {a}, so it's gone.",
     ),
     "new": (
