@@ -90,6 +90,12 @@ def learn_to_know(seed: int = 0) -> Knowing:
     return knowing
 
 
+def read_lessons(folders: Sequence[Path], workers: int = 3) -> None:
+    """Do the reading for practice before several brains want it at once."""
+    for kind, some in (("general", folders[:1]), ("again", folders), ("science", folders)):
+        lessons(kind, some, workers)
+
+
 def learn_to_read(shelves: Sequence[Encyclopedia], seed: int = 0, workers: int = 3) -> Reader:
     """Read for questions whose answers it is told (the first time also what is on the pages is noted down, for all brains)."""
     folders = [s.folder for s in shelves]

@@ -30,7 +30,7 @@ import numpy as np
 
 from neurogenesis.library import questions
 from neurogenesis.library.encyclopedia import CACHE, MORE_BOOKS, Encyclopedia, words_in
-from neurogenesis.library.learning import learn_to_know, learn_to_read
+from neurogenesis.library.learning import learn_to_know, learn_to_read, read_lessons
 from neurogenesis.library.looking_up import LookingUp
 from neurogenesis.library.reader import Reader, shelf_names
 from neurogenesis.library.reading import compare_options
@@ -207,6 +207,8 @@ def main() -> None:
             args.out.write_text(json.dumps({"part": part, "brains": {str(s): t for s, t in told.items()}}, indent=1))
         return
     Encyclopedia(folders[0]).titles          # made once, before several want it
+    if not all((args.dir / "readers" / f"{s}-{shelf_names(folders)}.npz").exists() for s in seeds):
+        read_lessons(folders, args.workers)
     with ProcessPoolExecutor(args.workers) as pool:
         compared = list(pool.map(_compare, [(folders, q) for q in questions.science(part)], chunksize=4))
         found = dict(pool.map(_job, [(s, folders, args.dir, part, compared) for s in (-1, *seeds)]))
