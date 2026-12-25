@@ -231,7 +231,7 @@ def wiped(mind: Any) -> Any:
     return out
 
 
-def test(seed: int, folder: Path, wordings: str, through_talk: bool = False, misled: bool = False, log: Optional[List[Any]] = None) -> Dict[str, Dict[str, float]]:
+def test(seed: int, folder: Path, wordings: str, through_talk: bool = False, misled: bool = False, stories: bool = False, log: Optional[List[Any]] = None) -> Dict[str, Dict[str, float]]:
     def ready(path: Path) -> Any:
         mind = Mind.load(path)
         if getattr(mind, "recaller", True) is None:         # a brain raised before it could be asked such things
@@ -240,13 +240,17 @@ def test(seed: int, folder: Path, wordings: str, through_talk: bool = False, mis
         if not through_talk:
             return mind
         from neurogenesis.family.talk import Talk
-        return Talk.load(path, mind)
+        talk = Talk.load(path, mind)
+        if not stories:
+            return talk
+        from neurogenesis.speaking.recount import Telling
+        return Telling.around(talk, path if Telling.kept_at(path) else folder / "telling" / str(seed), seed=seed)
 
     path = folder / "minds" / f"{seed}-all.npz"
     start = ready(path)
     if through_talk:
         from neurogenesis.mind.one_brain_benchmark import get_speaker
-        start.speaker = get_speaker(seed, folder)
+        getattr(start, "brain", start).speaker = get_speaker(seed, folder)
     life, other = make_life(seed, wordings), make_life(seed + 50_000, wordings)
     after = live(copy.deepcopy(start), life, seed, ready)
     untold = wiped(after)
@@ -258,10 +262,10 @@ def test(seed: int, folder: Path, wordings: str, through_talk: bool = False, mis
     return out
 
 
-def _job(job: Tuple[int, str, bool, bool], folder: Path) -> Dict[str, Any]:
-    seed, wordings, through_talk, misled = job
+def _job(job: Tuple[int, str, bool, bool, bool], folder: Path) -> Dict[str, Any]:
+    seed, wordings, through_talk, misled, stories = job
     log: List[Any] = []
-    return {"seed": seed, "sections": test(seed, folder, wordings, through_talk, misled, log), "log": log}
+    return {"seed": seed, "sections": test(seed, folder, wordings, through_talk or stories, misled, stories, log), "log": log}
 
 
 def main(argv: Optional[List[str]] = None) -> int:
@@ -270,6 +274,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--wordings", choices=("DEV", "SECOND"), default="DEV", help="for the tuning seeds")
     ap.add_argument("--dir", type=Path, default=Path("/tmp/brains"), help="where raised brains are kept, in minds/ (`mind.benchmark` raises them)")
     ap.add_argument("--through-talk", action="store_true", help="speak to it as `gpt-talk` does, with corrections around it")
+    ap.add_argument("--with-stories", action="store_true", help="the same, and it can tell stories as well (`speaking.recount.Telling`), all as in `gpt-talk`")
     ap.add_argument("--misled", action="store_true", help="also test a brain that remembers another life")
     ap.add_argument("--workers", type=int)
     ap.add_argument("--log", action="store_true", help="print what went wrong (tuning seeds only)")
@@ -277,7 +282,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     args = ap.parse_args(argv)
     seeds, wordings = (FINAL_SEEDS, "FINAL") if args.final else (DEV_SEEDS, args.wordings)
     with ProcessPoolExecutor(args.workers or os.cpu_count() or 1) as pool:
-        rows = list(pool.map(partial(_job, folder=args.dir), [(s, wordings, args.through_talk, args.misled) for s in seeds]))
+        rows = list(pool.map(partial(_job, folder=args.dir), [(s, wordings, args.through_talk, args.misled, args.with_stories) for s in seeds]))
     for section in rows[0]["sections"]:
         print(section)
         for k in rows[0]["sections"][section]:
@@ -290,7 +295,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                     print(r["seed"], kind, "|", asked, "->", said)
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
-        args.out.write_text(json.dumps({"seeds": list(seeds), "wordings": wordings, "through_talk": args.through_talk,
+        args.out.write_text(json.dumps({"seeds": list(seeds), "wordings": wordings, "through_talk": args.through_talk, "with_stories": args.with_stories,
                                         "per_seed": {r["seed"]: r["sections"] for r in rows}}, indent=2))
     return 0
 
