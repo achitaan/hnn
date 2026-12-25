@@ -148,7 +148,7 @@ class Gist:
 
     def shape(self, words: Sequence[str]) -> List[str]:
         """The sentence with every known thing and quality as just that, and every word it hardly ever heard as a new one."""
-        said = [_SAID.get(self.ear.sort_of(w) or "", w) for w in words]
+        said = [_SAID.get(self.ear.sort_of(w) or "", self.ear.heard_as(w)) for w in words]
         return [UNHEARD if self.heard and w.isalnum() and w not in self.heard else w for w in said]
 
     def cues(self, words: Sequence[str], shape: Optional[Sequence[str]] = None, lost: FrozenSet[int] = frozenset()) -> List[Tuple[str, ...]]:
@@ -161,6 +161,7 @@ class Gist:
         cues += [("like", d) for i, w in enumerate(named) if i not in lost and w not in _STOPS and w not in self.common for d in (w, *_roots(w), *self._described.get(w, ()))]
         cues += [("like", x) for i, (w, s) in enumerate(zip(words, shape)) if s == "<quality>" and i not in lost for x in (w, self.ear.meaning(w) or w)]
         cues += [("pair", a, b) for a, b in zip(["<start>", *said], [*said, "<end>"])]
+        cues += [("does", "touch, taste, look or listen") for i, w in enumerate(words) if i not in lost and self.ear.sort_of(w) == "act"]
         cues += [("near", a, b) for i, a in enumerate(plain) for b in plain[i + 2:i + 4]]
         cues += [("first", *plain[:1]), ("ends", *shape[-1:]), ("holds", *(str(x in plain) for x in ("<thing>", "it", "<quality>", UNHEARD)), *shape[-1:])]
         return list(dict.fromkeys(cues))

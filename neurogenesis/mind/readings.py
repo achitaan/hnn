@@ -19,7 +19,7 @@ from typing import TYPE_CHECKING, FrozenSet, List, Optional, Sequence, Tuple
 import numpy as np
 
 from neurogenesis.conversation.conversation import LOST, NEW, Conversation, Reply
-from neurogenesis.conversation.events import OTHER
+from neurogenesis.conversation.events import EVENT, OTHER
 from neurogenesis.conversation.lessons import ADD, CONFIRM, DESCRIBE, IDENTIFY, KINDS, REMOVE, SAME, TELL
 from neurogenesis.language.childes import said_to_children
 from neurogenesis.language.instructions import NOTHING, TAKE
@@ -125,11 +125,11 @@ class Readings:
                 return answer
         if self.gist is None or self.puzzle is not None or self.unknown or self.newcomer is not None or not any(w.isalnum() for w in words):
             return None
-        if self.events is not None and self.events.wants_what(words, self.happened) != OTHER and not self._names_something(words):
-            return None            # who did what to whom
+        if self._is_about_events(words):
+            return None
         first, second, case = self._both_readings(words)
         taught, loose = first.wants, second.wants
-        if taught == COMPARE or self._same(taught, loose):
+        if taught == COMPARE or taught == DESCRIBE and self._senses_it(words) or self._same(taught, loose):
             return None
         trust, loose_trust = self.gist.trust.of(case)
         order = [taught, loose] if trust >= loose_trust else [loose, taught]
@@ -138,6 +138,17 @@ class Readings:
             if asked is not None:
                 return asked
         return None if order[0] == taught else self._take_for(loose, words)
+
+    def _is_about_events(self: "Mind", words: Sequence[str]) -> bool:
+        """Whether it says or asks who did what to whom, which another skill understands."""
+        if self.events is None:
+            return False
+        wants = self.events.wants_what(words, self.happened)
+        return wants == EVENT or wants != OTHER and (not self._names_something(words) or self.events.reminds(words, self.happened))
+
+    def _senses_it(self: "Mind", words: Sequence[str]) -> bool:
+        """Somebody who touches or tastes a thing can always be told what that is like."""
+        return "act" in self.listener.sorts_of(words)
 
     def _names_something(self: "Mind", words: Sequence[str]) -> bool:
         return any(w in self._nouns for w in words)
@@ -296,6 +307,6 @@ def _try(mind: "Mind", gist: Gist, tried: Sequence[Heard], n: int, rng: np.rando
         mind.last = mind.scene[-1]
         wants = mind._as_things_are(wants, words)
         first, second, case = mind._both_readings(words)
-        if not mind._same(first.wants, second.wants):
+        if not mind._same(first.wants, second.wants) and not (first.wants == DESCRIBE and mind._senses_it(words)):
             gist.trust.note(case, mind._same(first.wants, wants), mind._same(second.wants, wants))
     mind.start_over()
