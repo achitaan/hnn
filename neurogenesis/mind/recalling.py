@@ -489,7 +489,10 @@ class Recall(Conversation):
             if not named or given in named:
                 self.last = one if one in self._nouns else self.last
                 return f"{REPLIES['name'].format(n=one)} {self._source(t)}", wants
-        return (NOBODY_KNOWS, wants) if verbs or "who" in words else None
+        if not verbs and "who" not in words:
+            return None
+        # It may have heard of it without understanding who did what, as of a dog when it has never heard of dogs
+        return self._said_somehow(words, but="event") or NOBODY_KNOWS, wants
 
     # -- Anything else that was said ---------------------------------------------------------------------
     def _of_use(self, word: str) -> bool:
@@ -508,10 +511,12 @@ class Recall(Conversation):
         fits = [t for t in self.diary.told if t.kind == "said" and all(any(_same_word(w, x) for x in t.words) for w in asked)]
         return self._again(fits[-1:]) if fits else None
 
-    def _said_somehow(self, words: Sequence[str]) -> Optional[str]:
+    def _said_somehow(self, words: Sequence[str], but: str = "") -> Optional[str]:
         """For a question that it can do nothing with: whatever was said with the same words in it."""
         asked = [w for w in words if w.isalnum() and w not in _SMALL]
-        fits = [t for t in self.diary.told if asked and all(any(_same_word(w, x) for x in t.words) for w in asked)]
+        if all(w not in self._nouns and self._speaks_to_it(w) for w in asked):
+            return None                 # "is it hot ?" does not say what it is about
+        fits = [t for t in self.diary.told if t.kind != but and all(any(_same_word(w, x) for x in t.words) for w in asked)]
         return self._again(fits[-1:]) if fits else None
 
     def _take_in(self, words: List[str]) -> Tuple[str, str]:
