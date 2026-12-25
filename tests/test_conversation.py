@@ -129,8 +129,8 @@ def test_it_uses_other_peoples_names_for_things_it_knows(talk, tmp_path):
 
 def test_the_gist_leaves_out_little_words_and_changes_nothing(talk):
     talk.say("there is a bell and a pillow .")
-    before = talk.gist("is the bell loud ?".split())
-    assert before == talk.gist("is a bell loud ?".split()) != talk.gist("is the pillow loud ?".split())
+    before = talk.comes_to("is the bell loud ?".split())
+    assert before == talk.comes_to("is a bell loud ?".split()) != talk.comes_to("is the pillow loud ?".split())
     assert talk.last == "pillow" and talk.scene == ["bell", "pillow"] and talk.question is None and talk.puzzle is None
 
 

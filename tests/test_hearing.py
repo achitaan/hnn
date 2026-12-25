@@ -139,7 +139,7 @@ class Parrot:
 
     """Stands in for a conversation: says what it heard, and only things matter to it."""
 
-    def gist(self, words):
+    def comes_to(self, words):
         return [w for w in words if w in ("apple", "bell", "coin")]
 
     def say(self, text):

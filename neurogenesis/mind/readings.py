@@ -37,6 +37,7 @@ YES = frozenset({"yes", "yeah", "yep", "sure", "right", "exactly", "okay", "plea
 NO = frozenset({"no", "nope", "not", "nah"})
 STOPS = frozenset(".?!;")
 HARMLESS = frozenset({ADD, SAME, TAKE, NOTHING})      # nothing comes of these but a word about the thing
+JUST_TELLS = frozenset({DESCRIBE, CONFIRM, IDENTIFY})     # answering these wrongly costs no more than asking back
 LISTENING = 1400     # lessons for each kind of sentence
 TRIES = 20           # to find two things that suit a sentence
 LATER = 0.25         # share of the wordings that it first has to do without, to see how it copes with new ones
@@ -166,7 +167,8 @@ class Readings:
         trust, loose_trust = self.gist.trust.of(case)
         order = [taught, loose] if trust >= loose_trust else [loose, taught]
         wants = None if order[0] == taught else loose
-        if trust < self.SURE_AS_TAUGHT if order[0] == taught else loose_trust < self.SURE_OF_WORDS:
+        sure = trust >= self.SURE_AS_TAUGHT if order[0] == taught else loose_trust >= self.SURE_OF_WORDS
+        if not sure and (order[0] not in JUST_TELLS or WISH in order):
             return (wants, *order, second.instead, first.instead)
         return (wants,)
 
@@ -180,16 +182,17 @@ class Readings:
     def _is_plain(self: "Mind", taught: str, loose: str, words: Sequence[str]) -> bool:
         """
         Whether the taught way needs no second opinion: it compares two things, explains a word, says what it is like to
-        touch or taste a thing, asks if something is so that was spoken of on another day, or asks about a word
-        that it never heard, which it then looks up or asks for. Not if the
-        loose way hears that something is to be done: "run it under the tap" is no touch.
+        touch or taste a thing, or asks about a word that it never heard, which it then looks up or asks for. Not if the
+        loose way hears that something is to be done: "run it under the tap" is no touch. A question whether a thing is so
+        that is not here, and that it was only told of, today or on another day, asks for what was told: there is nothing
+        to fetch or explain.
         """
         sorts = self.listener.sorts_of(words)
         if taught in (COMPARE, DEFINE) or loose in self._deeds():
             return taught in (COMPARE, DEFINE)
-        if taught == CONFIRM and words[-1] == "?" and "quality" in sorts and self._names_something(words):
+        if taught == CONFIRM and "quality" in sorts and ("thing" in sorts or self._names_something(words)):
             thing = self._thing_in(words)
-            if thing not in self.scene and self._earlier(thing):
+            if thing is not None and thing not in self.scene and (thing in self.changed or self._earlier(thing)):
                 return True
         return taught == DESCRIBE and "act" in sorts or taught in (CONFIRM, IDENTIFY) and NEW in sorts and "quality" not in sorts
 

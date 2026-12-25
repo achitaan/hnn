@@ -5,7 +5,7 @@ import pytest
 from neurogenesis.language.instructions import NOTHING, heard
 from neurogenesis.mind import free_talk
 from neurogenesis.mind.benchmark import workshop
-from neurogenesis.mind.gist import UNHEARD, Trust, words_of
+from neurogenesis.mind.gist import UNHEARD, Hunch, Trust, words_of
 from neurogenesis.mind.lessons import HAPPEN, LESSONS, TALK
 from neurogenesis.mind.mind import Mind, learn_everything
 from neurogenesis.mind.readings import Guess
@@ -70,6 +70,15 @@ def test_real_instructions_are_carried_out(mind):
 def test_small_talk_goes_on_as_before(mind):
     assert mind.say("is the bell loud ?").text.startswith("yes") and mind.calls == [TALK]
     assert "pillow" in mind.say("which one is soft ?").text
+
+
+def test_asked_about_a_thing_that_it_was_only_told_of(mind, monkeypatch):
+    mind.say("the lutufe is hard and cold .")
+    monkeypatch.setattr(mind.gist, "hunch", lambda *_, **__: Hunch("wish", 9.0, "why"))     # it is not there
+    monkeypatch.setattr(mind.gist.trust, "of", lambda case: (0.0, 1.0))
+    assert mind.say("is the lutufe hard ?").text.startswith("yes , the lutufe is hard")
+    assert mind._is_plain("confirm", "wish", ["is", "the", "lutufe", "hard", "?"])
+    assert not mind._is_plain("confirm", "wish", ["is", "the", "bell", "loud", "?"])
 
 
 def test_yes_settles_what_it_asked_and_teaches_it(mind):

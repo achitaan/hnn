@@ -608,7 +608,7 @@ class Conversation:
                 sentences.append([])
         return [words for words in sentences if any(w not in STOPS for w in words)]
 
-    def gist(self, words: Sequence[str]) -> List[Tuple[str, List[Tuple[str, str]]]]:
+    def comes_to(self, words: Sequence[str]) -> List[Tuple[str, List[Tuple[str, str]]]]:
         """What it would take these words to want, and the meanings that matter in them. Changes nothing."""
         out = []
         for sentence in self._sentences(words):

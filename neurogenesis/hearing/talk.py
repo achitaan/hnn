@@ -66,10 +66,10 @@ def in_view(mind: Conversation) -> List[str]:
 def gist_of(mind: Conversation, words: Sequence[str]) -> object:
     """
     What these words come down to for the brain as it is now: which skill they call for, and what that skill would
-    go by. Changes nothing. A brain that can only talk has `Conversation.gist`.
+    go by. Changes nothing. A brain that can only talk has `Conversation.comes_to`.
     """
     if not isinstance(mind, Mind):
-        return mind.gist(words)
+        return mind.comes_to(words)
     words = [mind.listener.own_name(w) for w in words]
     if mind.photos is not None and mind.photos.fits is not None and mind.puzzle is None:
         about_photo = [mind.photos._wants(mind, sentence) for sentence in mind._sentences(words)]
@@ -101,7 +101,7 @@ def gist_of(mind: Conversation, words: Sequence[str]) -> object:
         elif call == COMPARE:
             out.append((call, compared(mind, sentence)))
         else:
-            out.append((TALK, mind.gist(sentence)))
+            out.append((TALK, mind.comes_to(sentence)))
     return out
 
 
