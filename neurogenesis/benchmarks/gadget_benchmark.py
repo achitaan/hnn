@@ -54,15 +54,21 @@ from neurogenesis.world.living_home import KINDS
 from neurogenesis.world.workbench import Workbench
 
 HOMES, ERRANDS_FROM, TASKS, DAYS = 70_000, 30_000, 10, 20
+MORE_HOMES = 100_000
 LIVES = ("learned", "any", "no_play", "nothing_works", "resident", "dials")
 PLAYERS = (*LIVES[:1], "told", *LIVES[1:])
 EXAMS: Dict[str, Dict[str, Any]] = {"all": {}, "no_gadgets": dict(gadgets_there=False), "broken_gadgets": {}}
 ONLY_ALL = ("any", "nothing_works", "dials")
 
 
+def brain_of(seed: int) -> int:
+    """With `--homes`, one brain moves into several homes, each under a number of its own."""
+    return seed % MORE_HOMES
+
+
 def home_of(seed: int, which: str) -> GadgetHome:
     home = GadgetHome(HOMES + seed, which)
-    home.dials = Workbench(seed).dials         # of the make that this brain knows
+    home.dials = Workbench(brain_of(seed)).dials         # of the make that this brain knows
     return home
 
 
@@ -126,8 +132,8 @@ class Told(Discoverer):
 
 
 def live(seed: int, which: str, life: str, folder: Path, barred: Sequence[Any], days: int) -> Resident:
-    mind = get_mind(seed, JOINED, folder)
-    mind.chooser = Chooser.load(practised_chooser(seed, folder))
+    mind = get_mind(brain_of(seed), JOINED, folder)
+    mind.chooser = Chooser.load(practised_chooser(brain_of(seed), folder))
     sort = Resident if life in ("resident", "dials") else Discoverer
     home = home_of(seed, which)
     if life == "nothing_works":
@@ -229,6 +235,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--seeds", nargs="+", type=int)
     ap.add_argument("--lives", nargs="+", choices=LIVES, default=LIVES)
     ap.add_argument("--exams", nargs="+", choices=tuple(EXAMS), default=tuple(EXAMS))
+    ap.add_argument("--homes", type=int, default=1, help="for tuning: so many homes for each brain")
     ap.add_argument("--days", type=int, default=DAYS)
     ap.add_argument("--tasks", type=int, default=TASKS, help="of each kind")
     ap.add_argument("--dir", type=Path, default=Path("/tmp/brains"), help="where raised brains are kept")
@@ -237,9 +244,10 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--out", type=Path)
     args = ap.parse_args(argv)
     seeds = args.seeds or (FINAL_SEEDS if args.final else DEV_SEEDS)
+    brains, seeds = seeds, [s + MORE_HOMES * h for h in range(args.homes) for s in seeds]
     with ProcessPoolExecutor(args.workers or os.cpu_count() or 1) as pool:
-        list(pool.map(partial(raise_mind, folder=args.dir), seeds))
-        list(pool.map(partial(practised_chooser, folder=args.dir), seeds))
+        list(pool.map(partial(raise_mind, folder=args.dir), brains))
+        list(pool.map(partial(practised_chooser, folder=args.dir), brains))
         run = partial(run_job, folder=args.dir, which="final" if args.final else "practice", days=args.days, tasks=args.tasks, exams=args.exams)
         rows = list(pool.map(partial(_kept, run=run, keep=args.keep), [(s, life) for life in args.lives for s in seeds]))
     found = judge(rows, seeds)

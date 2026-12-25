@@ -27,6 +27,7 @@ does the same in every room, and how a plan is carried out.
 from __future__ import annotations
 
 from collections import deque
+from dataclasses import replace
 from typing import Any, Deque, Dict, FrozenSet, List, NamedTuple, Optional, Sequence, Set, Tuple
 
 import numpy as np
@@ -57,12 +58,15 @@ class Discoverer(Resident):
     SKETCHES = 6              # of each strange thing
     UNLIKE = 12.0             # times the usual mismatch; one bread tastes and sounds up to 5 times as different from another here
     FORGETS = 3               # days after which something seen on one day only is forgotten
-    PLAYS_ON = 3              # things that it thinks of using something on at a time
+    UNLIKE_ANY = 0.35         # average difference in feeling at which a thing is nothing like another
+    PLAYS_ON = 5              # things that it thinks of using something on at a time
     RECENT = 6                # readings of a dial that a new one is compared with
     OFF = 0.15                # a dial that misleads by more than this is still a riddle
     KNOWS_DIAL = 8            # readings before it goes by a dial that it found out about by itself; until then each is news
+    WHIM = 0.1                # how often it plays with just anything, so that it does not give up on a tool after one dull try
     ENOUGH = 2                # times that it tries the same on locks
-    TRUSTED = 0.6             # a tool that let it down more often is left alone
+    TRUSTED = 0.45            # a tool that let it down more often is left alone
+    ANY_WORTH = 0.4           # for comparison: how much it hopes for when it plays at random
     plays = True
     picks = "learned"         # or "any": for comparison, anything on anything
 
@@ -189,14 +193,20 @@ class Discoverer(Resident):
                 here[kind] = i
         return here
 
+    def any_of_a_sort(self, aims: List[Aim]) -> Aim:
+        """As before, but it plays more as long as it hopes that something will come of it."""
+        play = [a for a in aims if a.sort == PLAY]
+        return play[0] if play and self.rng.random() < play[0].worth else super().any_of_a_sort(aims)
+
     # -- Playing -------------------------------------------------------------------------------
 
     def aims(self) -> List[Aim]:
         return [*super().aims(), *(self._plays() if self.plays else ())]
 
     def _novelty(self, using: str, felt: np.ndarray) -> float:
-        times = sum(u == using and np.nanmean(np.abs(f - felt)) < self.ALIKE for u, f in self.used_on)
-        return 1.0 / (1 + times)
+        """How unlike everything that it has used this on so far, from 0 to 1. What does nothing to bread may do something to a rock."""
+        unlike = [float(np.nanmean(np.abs(f - felt))) for u, f in self.used_on if u == using]
+        return min(1.0, min(unlike, default=1.0) / self.UNLIKE_ANY)
 
     def _plays(self) -> List[Aim]:
         """What it would play with next, if it felt like playing."""
@@ -225,10 +235,12 @@ class Discoverer(Resident):
 
     def _pick(self, some: Sequence[Tuple[Aim, Option]]) -> Aim:
         if self.picks == "any":
-            return some[int(self.rng.integers(len(some)))][0]
+            return replace(some[int(self.rng.integers(len(some)))][0], worth=self.ANY_WORTH)
+        self.chooser.curiosity = self.WHIM
         decision = self.chooser.choose(some[0][0].sort, [option for _, option in some])
+        self.chooser.curiosity = 0.0
         self._decided[some[0][0].sort] = decision
-        return next(aim for aim, option in some if option is decision.option)
+        return next(replace(aim, worth=decision.hope) for aim, option in some if option is decision.option)
 
     def _as_option(self, sort: str, kind: str, came: Sequence[float], novelty: float, acts: float) -> Option:
         """What has come of it often says more than what came of it once."""
@@ -257,7 +269,7 @@ class Discoverer(Resident):
     def _try_using(self, thing: int, kind: str) -> Optional[float]:
         toy = self._nearest(kind)
         if kind not in self.sketches and (self._whole(toy) is None or self.kinds[toy] != kind):
-            return float(self.kinds[toy] != kind)               # not what it looks like
+            return 0.0 if self.kinds[toy] != kind else None     # not what it looks like
         surprised = self._change(thing, USE, kind)
         if surprised is None:
             return None
@@ -312,6 +324,8 @@ class Discoverer(Resident):
             self.mind.diary.add(Episode(Moment(nothing, facts), OPEN, Moment(nothing, frozenset({("lid", self.lids[place]), ("thing", "held")})), self.where, kind))
             return news
         self._proved(kind, opened)
+        if not opened:
+            self.kinds[thing] = f"not {kind}"
         return 0.0
 
     def _look_further(self, cupboards: bool = True) -> bool:
@@ -327,7 +341,8 @@ class Discoverer(Resident):
             if self.chooser.trust.get(kind, 1.0) < self.TRUSTED:
                 continue
             for place in sorted((p for p, l in self.lids.items() if l in ("locked", "stuck") and p in far), key=lambda p: far[p][0]):
-                self._try_to_open(place, kind)
+                while self.lids[place] != "open" and self._try_to_open(place, kind) is not None and not self.learning:
+                    pass                                     # some other thing may be the one that it takes for the key
                 if self.lids[place] == "open":
                     return True
         return False
