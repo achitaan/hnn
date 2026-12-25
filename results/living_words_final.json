@@ -1,0 +1,1338 @@
+{
+ "seeds": [
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008
+ ],
+ "final": true,
+ "part": "words",
+ "days": [
+  0,
+  2,
+  5,
+  10,
+  20
+ ],
+ "acts_a_day": 200,
+ "tasks_per_kind": 12,
+ "summary": {
+  "words": {
+   "alone": {
+    "0": 0.0,
+    "2": 0.041666666666666664,
+    "5": 0.49999999999999994,
+    "10": 0.5416666666666666,
+    "20": 0.5416666666666666
+   },
+   "lied": {
+    "0": 0.0,
+    "2": 0.041666666666666664,
+    "5": 0.041666666666666664,
+    "10": 0.041666666666666664,
+    "20": 0.041666666666666664
+   },
+   "wiped": {
+    "0": 0.0,
+    "2": 0.0,
+    "5": 0.0,
+    "10": 0.0,
+    "20": 0.0
+   }
+  },
+  "errands": {
+   "alone": {
+    "0": 0.0,
+    "2": 0.18229166666666669,
+    "5": 0.43229166666666663,
+    "10": 0.53125,
+    "20": 0.546875
+   },
+   "lied": {
+    "0": 0.0,
+    "2": 0.19791666666666669,
+    "5": 0.203125,
+    "10": 0.21875,
+    "20": 0.20833333333333331
+   },
+   "wiped": {
+    "0": 0.0,
+    "2": 0.17708333333333331,
+    "5": 0.17708333333333331,
+    "10": 0.21354166666666669,
+    "20": 0.203125
+   }
+  },
+  "differences": {
+   "after living": {
+    "mean": 0.546875,
+    "low": 0.43603323820658824,
+    "high": 0.6577167617934118
+   },
+   "over lied": {
+    "mean": 0.33854166666666674,
+    "low": 0.2653839120793966,
+    "high": 0.4116994212539369
+   },
+   "over wiped": {
+    "mean": 0.34375,
+    "low": 0.24219171297693584,
+    "high": 0.44530828702306413
+   }
+  }
+ },
+ "per_seed": [
+  {
+   "seed": 1001,
+   "life": "alone",
+   "meant": {
+    "kotupix": "sour",
+    "rakatux": "rough",
+    "kererux": "savory"
+   },
+   "exams": {
+    "0": {
+     "errands": 0.0,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    },
+    "2": {
+     "errands": 0.125,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {
+      "rakatux": 6,
+      "kererux": 3
+     }
+    },
+    "5": {
+     "errands": 0.5833333333333333,
+     "words": 0.6666666666666666,
+     "means": {
+      "rakatux": "bitter",
+      "kererux": "savory",
+      "kotupix": "sour"
+     },
+     "answers so far": {}
+    },
+    "10": {
+     "errands": 0.625,
+     "words": 0.6666666666666666,
+     "means": {
+      "rakatux": "bitter",
+      "kererux": "savory",
+      "kotupix": "sour"
+     },
+     "answers so far": {}
+    },
+    "20": {
+     "errands": 0.625,
+     "words": 0.6666666666666666,
+     "means": {
+      "rakatux": "bitter",
+      "kererux": "savory",
+      "kotupix": "sour"
+     },
+     "answers so far": {}
+    }
+   }
+  },
+  {
+   "seed": 1002,
+   "life": "alone",
+   "meant": {
+    "ketetax": "loud",
+    "meratax": "dry",
+    "rorazix": "savory"
+   },
+   "exams": {
+    "0": {
+     "errands": 0.0,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    },
+    "2": {
+     "errands": 0.25,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {
+      "meratax": 11,
+      "rorazix": 9
+     }
+    },
+    "5": {
+     "errands": 0.5833333333333334,
+     "words": 0.3333333333333333,
+     "means": {
+      "meratax": "dry",
+      "rorazix": "edible",
+      "ketetax": "hard"
+     },
+     "answers so far": {}
+    },
+    "10": {
+     "errands": 0.5,
+     "words": 0.3333333333333333,
+     "means": {
+      "meratax": "dry",
+      "rorazix": "edible",
+      "ketetax": "hard"
+     },
+     "answers so far": {}
+    },
+    "20": {
+     "errands": 0.4583333333333333,
+     "words": 0.3333333333333333,
+     "means": {
+      "meratax": "dry",
+      "rorazix": "edible",
+      "ketetax": "hard"
+     },
+     "answers so far": {}
+    }
+   }
+  },
+  {
+   "seed": 1003,
+   "life": "alone",
+   "meant": {
+    "tatimax": "sweet",
+    "tipapix": "cold",
+    "kupovex": "smooth"
+   },
+   "exams": {
+    "0": {
+     "errands": 0.0,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    },
+    "2": {
+     "errands": 0.08333333333333333,
+     "words": 0.0,
+     "means": {
+      "kupovex": "cold"
+     },
+     "answers so far": {
+      "tatimax": 11
+     }
+    },
+    "5": {
+     "errands": 0.41666666666666663,
+     "words": 0.3333333333333333,
+     "means": {
+      "kupovex": "cold",
+      "tatimax": "sweet"
+     },
+     "answers so far": {}
+    },
+    "10": {
+     "errands": 0.4583333333333333,
+     "words": 0.3333333333333333,
+     "means": {
+      "kupovex": "cold",
+      "tatimax": "sweet",
+      "tipapix": "crunchy"
+     },
+     "answers so far": {}
+    },
+    "20": {
+     "errands": 0.5416666666666667,
+     "words": 0.3333333333333333,
+     "means": {
+      "kupovex": "cold",
+      "tatimax": "sweet",
+      "tipapix": "crunchy"
+     },
+     "answers so far": {}
+    }
+   }
+  },
+  {
+   "seed": 1004,
+   "life": "alone",
+   "meant": {
+    "keturax": "wet",
+    "kumevox": "hot",
+    "tuturux": "bitter"
+   },
+   "exams": {
+    "0": {
+     "errands": 0.0,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    },
+    "2": {
+     "errands": 0.125,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {
+      "keturax": 2
+     }
+    },
+    "5": {
+     "errands": 0.3333333333333333,
+     "words": 0.3333333333333333,
+     "means": {
+      "keturax": "quiet",
+      "kumevox": "hot",
+      "tuturux": "savory"
+     },
+     "answers so far": {}
+    },
+    "10": {
+     "errands": 0.5,
+     "words": 0.3333333333333333,
+     "means": {
+      "keturax": "quiet",
+      "kumevox": "hot",
+      "tuturux": "savory"
+     },
+     "answers so far": {}
+    },
+    "20": {
+     "errands": 0.5,
+     "words": 0.3333333333333333,
+     "means": {
+      "keturax": "quiet",
+      "kumevox": "hot",
+      "tuturux": "savory"
+     },
+     "answers so far": {}
+    }
+   }
+  },
+  {
+   "seed": 1005,
+   "life": "alone",
+   "meant": {
+    "tevezox": "hard",
+    "pirukux": "sour",
+    "torotax": "hot"
+   },
+   "exams": {
+    "0": {
+     "errands": 0.0,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    },
+    "2": {
+     "errands": 0.25,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {
+      "torotax": 17,
+      "pirukux": 11
+     }
+    },
+    "5": {
+     "errands": 0.45833333333333337,
+     "words": 0.3333333333333333,
+     "means": {
+      "pirukux": "hazard",
+      "torotax": "hot"
+     },
+     "answers so far": {}
+    },
+    "10": {
+     "errands": 0.5416666666666667,
+     "words": 0.6666666666666666,
+     "means": {
+      "pirukux": "hazard",
+      "torotax": "hot",
+      "tevezox": "hard"
+     },
+     "answers so far": {}
+    },
+    "20": {
+     "errands": 0.5416666666666667,
+     "words": 0.6666666666666666,
+     "means": {
+      "pirukux": "hazard",
+      "torotax": "hot",
+      "tevezox": "hard"
+     },
+     "answers so far": {}
+    }
+   }
+  },
+  {
+   "seed": 1006,
+   "life": "alone",
+   "meant": {
+    "vazezax": "savory",
+    "porozux": "smooth",
+    "razukox": "wet"
+   },
+   "exams": {
+    "0": {
+     "errands": 0.0,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    },
+    "2": {
+     "errands": 0.2916666666666667,
+     "words": 0.0,
+     "means": {
+      "razukox": "edible"
+     },
+     "answers so far": {}
+    },
+    "5": {
+     "errands": 0.45833333333333337,
+     "words": 0.6666666666666666,
+     "means": {
+      "razukox": "edible",
+      "porozux": "smooth",
+      "vazezax": "savory"
+     },
+     "answers so far": {}
+    },
+    "10": {
+     "errands": 0.5833333333333334,
+     "words": 0.6666666666666666,
+     "means": {
+      "razukox": "edible",
+      "porozux": "smooth",
+      "vazezax": "savory"
+     },
+     "answers so far": {}
+    },
+    "20": {
+     "errands": 0.5833333333333334,
+     "words": 0.6666666666666666,
+     "means": {
+      "razukox": "edible",
+      "porozux": "smooth",
+      "vazezax": "savory"
+     },
+     "answers so far": {}
+    }
+   }
+  },
+  {
+   "seed": 1007,
+   "life": "alone",
+   "meant": {
+    "tukipex": "sweet",
+    "ketimix": "hard",
+    "zevarix": "bitter"
+   },
+   "exams": {
+    "0": {
+     "errands": 0.0,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    },
+    "2": {
+     "errands": 0.2916666666666667,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {
+      "tukipex": 19
+     }
+    },
+    "5": {
+     "errands": 0.5833333333333334,
+     "words": 1.0,
+     "means": {
+      "tukipex": "sweet",
+      "zevarix": "bitter",
+      "ketimix": "hard"
+     },
+     "answers so far": {}
+    },
+    "10": {
+     "errands": 0.7916666666666667,
+     "words": 1.0,
+     "means": {
+      "tukipex": "sweet",
+      "zevarix": "bitter",
+      "ketimix": "hard"
+     },
+     "answers so far": {}
+    },
+    "20": {
+     "errands": 0.7916666666666667,
+     "words": 1.0,
+     "means": {
+      "tukipex": "sweet",
+      "zevarix": "bitter",
+      "ketimix": "hard"
+     },
+     "answers so far": {}
+    }
+   }
+  },
+  {
+   "seed": 1008,
+   "life": "alone",
+   "meant": {
+    "votemox": "rough",
+    "vatupix": "hot",
+    "mezumax": "wet"
+   },
+   "exams": {
+    "0": {
+     "errands": 0.0,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    },
+    "2": {
+     "errands": 0.041666666666666664,
+     "words": 0.3333333333333333,
+     "means": {
+      "mezumax": "hot",
+      "vatupix": "hot"
+     },
+     "answers so far": {}
+    },
+    "5": {
+     "errands": 0.041666666666666664,
+     "words": 0.3333333333333333,
+     "means": {
+      "mezumax": "hot",
+      "vatupix": "hot",
+      "votemox": "edible"
+     },
+     "answers so far": {}
+    },
+    "10": {
+     "errands": 0.25,
+     "words": 0.3333333333333333,
+     "means": {
+      "mezumax": "hot",
+      "vatupix": "hot",
+      "votemox": "edible"
+     },
+     "answers so far": {}
+    },
+    "20": {
+     "errands": 0.3333333333333333,
+     "words": 0.3333333333333333,
+     "means": {
+      "mezumax": "hot",
+      "vatupix": "hot",
+      "votemox": "edible"
+     },
+     "answers so far": {}
+    }
+   }
+  },
+  {
+   "seed": 1001,
+   "life": "lied",
+   "meant": {
+    "kotupix": "sour",
+    "rakatux": "rough",
+    "kererux": "savory"
+   },
+   "exams": {
+    "0": {
+     "errands": 0.0,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    },
+    "2": {
+     "errands": 0.33333333333333337,
+     "words": 0.3333333333333333,
+     "means": {
+      "rakatux": "rough",
+      "kotupix": "smooth"
+     },
+     "answers so far": {}
+    },
+    "5": {
+     "errands": 0.33333333333333337,
+     "words": 0.3333333333333333,
+     "means": {
+      "rakatux": "rough",
+      "kotupix": "smooth"
+     },
+     "answers so far": {
+      "kererux": 36
+     }
+    },
+    "10": {
+     "errands": 0.375,
+     "words": 0.3333333333333333,
+     "means": {
+      "rakatux": "rough",
+      "kotupix": "smooth"
+     },
+     "answers so far": {
+      "kererux": 147
+     }
+    },
+    "20": {
+     "errands": 0.375,
+     "words": 0.3333333333333333,
+     "means": {
+      "rakatux": "rough",
+      "kotupix": "smooth"
+     },
+     "answers so far": {
+      "kererux": 369
+     }
+    }
+   }
+  },
+  {
+   "seed": 1002,
+   "life": "lied",
+   "meant": {
+    "ketetax": "loud",
+    "meratax": "dry",
+    "rorazix": "savory"
+   },
+   "exams": {
+    "0": {
+     "errands": 0.0,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    },
+    "2": {
+     "errands": 0.25,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {
+      "meratax": 10,
+      "ketetax": 8
+     }
+    },
+    "5": {
+     "errands": 0.20833333333333331,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {
+      "meratax": 33,
+      "ketetax": 31,
+      "rorazix": 23
+     }
+    },
+    "10": {
+     "errands": 0.16666666666666666,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {
+      "meratax": 127,
+      "ketetax": 125,
+      "rorazix": 117
+     }
+    },
+    "20": {
+     "errands": 0.16666666666666666,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {
+      "meratax": 306,
+      "ketetax": 304,
+      "rorazix": 293
+     }
+    }
+   }
+  },
+  {
+   "seed": 1003,
+   "life": "lied",
+   "meant": {
+    "tatimax": "sweet",
+    "tipapix": "cold",
+    "kupovex": "smooth"
+   },
+   "exams": {
+    "0": {
+     "errands": 0.0,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    },
+    "2": {
+     "errands": 0.0,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {
+      "kupovex": 8,
+      "tatimax": 4
+     }
+    },
+    "5": {
+     "errands": 0.08333333333333333,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {
+      "kupovex": 74,
+      "tatimax": 68,
+      "tipapix": 64
+     }
+    },
+    "10": {
+     "errands": 0.125,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {
+      "kupovex": 141,
+      "tatimax": 135,
+      "tipapix": 130
+     }
+    },
+    "20": {
+     "errands": 0.125,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {
+      "kupovex": 336,
+      "tatimax": 329,
+      "tipapix": 323
+     }
+    }
+   }
+  },
+  {
+   "seed": 1004,
+   "life": "lied",
+   "meant": {
+    "keturax": "wet",
+    "kumevox": "hot",
+    "tuturux": "bitter"
+   },
+   "exams": {
+    "0": {
+     "errands": 0.0,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    },
+    "2": {
+     "errands": 0.125,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {
+      "keturax": 14,
+      "tuturux": 13
+     }
+    },
+    "5": {
+     "errands": 0.16666666666666666,
+     "words": 0.0,
+     "means": {
+      "tuturux": "wet",
+      "kumevox": "cold"
+     },
+     "answers so far": {
+      "keturax": 44
+     }
+    },
+    "10": {
+     "errands": 0.16666666666666666,
+     "words": 0.0,
+     "means": {
+      "tuturux": "wet",
+      "kumevox": "cold"
+     },
+     "answers so far": {
+      "keturax": 125
+     }
+    },
+    "20": {
+     "errands": 0.16666666666666666,
+     "words": 0.0,
+     "means": {
+      "tuturux": "wet",
+      "kumevox": "cold"
+     },
+     "answers so far": {
+      "keturax": 357
+     }
+    }
+   }
+  },
+  {
+   "seed": 1005,
+   "life": "lied",
+   "meant": {
+    "tevezox": "hard",
+    "pirukux": "sour",
+    "torotax": "hot"
+   },
+   "exams": {
+    "0": {
+     "errands": 0.0,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    },
+    "2": {
+     "errands": 0.25,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {
+      "torotax": 5
+     }
+    },
+    "5": {
+     "errands": 0.25,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {
+      "torotax": 60,
+      "tevezox": 20
+     }
+    },
+    "10": {
+     "errands": 0.16666666666666666,
+     "words": 0.0,
+     "means": {
+      "pirukux": "smooth"
+     },
+     "answers so far": {
+      "torotax": 165,
+      "tevezox": 125
+     }
+    },
+    "20": {
+     "errands": 0.16666666666666666,
+     "words": 0.0,
+     "means": {
+      "pirukux": "smooth"
+     },
+     "answers so far": {
+      "torotax": 355,
+      "tevezox": 313
+     }
+    }
+   }
+  },
+  {
+   "seed": 1006,
+   "life": "lied",
+   "meant": {
+    "vazezax": "savory",
+    "porozux": "smooth",
+    "razukox": "wet"
+   },
+   "exams": {
+    "0": {
+     "errands": 0.0,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    },
+    "2": {
+     "errands": 0.20833333333333334,
+     "words": 0.0,
+     "means": {
+      "razukox": "rough"
+     },
+     "answers so far": {
+      "vazezax": 8
+     }
+    },
+    "5": {
+     "errands": 0.3333333333333333,
+     "words": 0.0,
+     "means": {
+      "razukox": "rough"
+     },
+     "answers so far": {
+      "vazezax": 35,
+      "porozux": 27
+     }
+    },
+    "10": {
+     "errands": 0.375,
+     "words": 0.0,
+     "means": {
+      "razukox": "rough"
+     },
+     "answers so far": {
+      "vazezax": 132,
+      "porozux": 124
+     }
+    },
+    "20": {
+     "errands": 0.3333333333333333,
+     "words": 0.0,
+     "means": {
+      "razukox": "rough"
+     },
+     "answers so far": {
+      "vazezax": 337,
+      "porozux": 329
+     }
+    }
+   }
+  },
+  {
+   "seed": 1007,
+   "life": "lied",
+   "meant": {
+    "tukipex": "sweet",
+    "ketimix": "hard",
+    "zevarix": "bitter"
+   },
+   "exams": {
+    "0": {
+     "errands": 0.0,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    },
+    "2": {
+     "errands": 0.2916666666666667,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {
+      "tukipex": 19,
+      "ketimix": 18
+     }
+    },
+    "5": {
+     "errands": 0.25,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {
+      "tukipex": 65,
+      "ketimix": 64,
+      "zevarix": 26
+     }
+    },
+    "10": {
+     "errands": 0.2916666666666667,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {
+      "tukipex": 159,
+      "ketimix": 158,
+      "zevarix": 120
+     }
+    },
+    "20": {
+     "errands": 0.2916666666666667,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {
+      "tukipex": 344,
+      "ketimix": 343,
+      "zevarix": 304
+     }
+    }
+   }
+  },
+  {
+   "seed": 1008,
+   "life": "lied",
+   "meant": {
+    "votemox": "rough",
+    "vatupix": "hot",
+    "mezumax": "wet"
+   },
+   "exams": {
+    "0": {
+     "errands": 0.0,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    },
+    "2": {
+     "errands": 0.125,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {
+      "mezumax": 21,
+      "vatupix": 17
+     }
+    },
+    "5": {
+     "errands": 0.0,
+     "words": 0.0,
+     "means": {
+      "votemox": "loud"
+     },
+     "answers so far": {
+      "mezumax": 64,
+      "vatupix": 60
+     }
+    },
+    "10": {
+     "errands": 0.08333333333333333,
+     "words": 0.0,
+     "means": {
+      "votemox": "loud"
+     },
+     "answers so far": {
+      "mezumax": 162,
+      "vatupix": 158
+     }
+    },
+    "20": {
+     "errands": 0.041666666666666664,
+     "words": 0.0,
+     "means": {
+      "votemox": "loud"
+     },
+     "answers so far": {
+      "mezumax": 360,
+      "vatupix": 356
+     }
+    }
+   }
+  },
+  {
+   "seed": 1001,
+   "life": "wiped",
+   "meant": {
+    "kotupix": "sour",
+    "rakatux": "rough",
+    "kererux": "savory"
+   },
+   "exams": {
+    "0": {
+     "errands": 0.0,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    },
+    "2": {
+     "errands": 0.125,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {
+      "rakatux": 6,
+      "kererux": 3
+     }
+    },
+    "5": {
+     "errands": 0.16666666666666666,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    },
+    "10": {
+     "errands": 0.16666666666666666,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    },
+    "20": {
+     "errands": 0.16666666666666666,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    }
+   }
+  },
+  {
+   "seed": 1002,
+   "life": "wiped",
+   "meant": {
+    "ketetax": "loud",
+    "meratax": "dry",
+    "rorazix": "savory"
+   },
+   "exams": {
+    "0": {
+     "errands": 0.0,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    },
+    "2": {
+     "errands": 0.25,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {
+      "meratax": 11,
+      "rorazix": 9
+     }
+    },
+    "5": {
+     "errands": 0.25,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    },
+    "10": {
+     "errands": 0.20833333333333331,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    },
+    "20": {
+     "errands": 0.16666666666666666,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    }
+   }
+  },
+  {
+   "seed": 1003,
+   "life": "wiped",
+   "meant": {
+    "tatimax": "sweet",
+    "tipapix": "cold",
+    "kupovex": "smooth"
+   },
+   "exams": {
+    "0": {
+     "errands": 0.0,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    },
+    "2": {
+     "errands": 0.08333333333333333,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {
+      "tatimax": 11
+     }
+    },
+    "5": {
+     "errands": 0.125,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    },
+    "10": {
+     "errands": 0.125,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    },
+    "20": {
+     "errands": 0.125,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    }
+   }
+  },
+  {
+   "seed": 1004,
+   "life": "wiped",
+   "meant": {
+    "keturax": "wet",
+    "kumevox": "hot",
+    "tuturux": "bitter"
+   },
+   "exams": {
+    "0": {
+     "errands": 0.0,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    },
+    "2": {
+     "errands": 0.125,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {
+      "keturax": 2
+     }
+    },
+    "5": {
+     "errands": 0.08333333333333333,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    },
+    "10": {
+     "errands": 0.125,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    },
+    "20": {
+     "errands": 0.08333333333333333,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    }
+   }
+  },
+  {
+   "seed": 1005,
+   "life": "wiped",
+   "meant": {
+    "tevezox": "hard",
+    "pirukux": "sour",
+    "torotax": "hot"
+   },
+   "exams": {
+    "0": {
+     "errands": 0.0,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    },
+    "2": {
+     "errands": 0.25,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {
+      "torotax": 17,
+      "pirukux": 11
+     }
+    },
+    "5": {
+     "errands": 0.25,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    },
+    "10": {
+     "errands": 0.25,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    },
+    "20": {
+     "errands": 0.25,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    }
+   }
+  },
+  {
+   "seed": 1006,
+   "life": "wiped",
+   "meant": {
+    "vazezax": "savory",
+    "porozux": "smooth",
+    "razukox": "wet"
+   },
+   "exams": {
+    "0": {
+     "errands": 0.0,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    },
+    "2": {
+     "errands": 0.16666666666666666,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    },
+    "5": {
+     "errands": 0.20833333333333331,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    },
+    "10": {
+     "errands": 0.375,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    },
+    "20": {
+     "errands": 0.375,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    }
+   }
+  },
+  {
+   "seed": 1007,
+   "life": "wiped",
+   "meant": {
+    "tukipex": "sweet",
+    "ketimix": "hard",
+    "zevarix": "bitter"
+   },
+   "exams": {
+    "0": {
+     "errands": 0.0,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    },
+    "2": {
+     "errands": 0.2916666666666667,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {
+      "tukipex": 19
+     }
+    },
+    "5": {
+     "errands": 0.20833333333333331,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    },
+    "10": {
+     "errands": 0.2916666666666667,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    },
+    "20": {
+     "errands": 0.2916666666666667,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    }
+   }
+  },
+  {
+   "seed": 1008,
+   "life": "wiped",
+   "meant": {
+    "votemox": "rough",
+    "vatupix": "hot",
+    "mezumax": "wet"
+   },
+   "exams": {
+    "0": {
+     "errands": 0.0,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    },
+    "2": {
+     "errands": 0.125,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    },
+    "5": {
+     "errands": 0.125,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    },
+    "10": {
+     "errands": 0.16666666666666666,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    },
+    "20": {
+     "errands": 0.16666666666666666,
+     "words": 0.0,
+     "means": {},
+     "answers so far": {}
+    }
+   }
+  }
+ ]
+}
