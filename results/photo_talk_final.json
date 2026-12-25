@@ -1,0 +1,1354 @@
+{
+ "summary": {
+  "whole": {
+   "either": {
+    "mean": 0.5161931818181819,
+    "std": 0.01791350314822094
+   },
+   "seen_alone": {
+    "mean": 0.5122159090909091,
+    "std": 0.016340961020815933
+   },
+   "there": {
+    "mean": 0.6181818181818182,
+    "std": 0.03046762657617688
+   },
+   "there_yes": {
+    "mean": 0.6278409090909091,
+    "std": 0.03134504436709962
+   },
+   "there_no": {
+    "mean": 0.6085227272727274,
+    "std": 0.04541800479310015
+   },
+   "which": {
+    "mean": 0.7318181818181818,
+    "std": 0.04571354780986505
+   },
+   "say": {
+    "mean": 0.29988359271894444,
+    "std": 0.03810570047999053
+   },
+   "say_luck": {
+    "mean": 0.0783884558587442,
+    "std": 0.016143459963645836
+   },
+   "say_words": {
+    "mean": 4.04875,
+    "std": 0.28383533958969936
+   },
+   "feel": {
+    "mean": 0.459375,
+    "std": 0.05883078707561636
+   },
+   "feel_right_thing": {
+    "mean": 0.5614583333333334,
+    "std": 0.04200753428264907
+   },
+   "feel_water": {
+    "mean": 0.4208333333333334,
+    "std": 0.10531509787903082
+   },
+   "feel_snow": {
+    "mean": 0.6041666666666666,
+    "std": 0.09990074439241545
+   },
+   "feel_banana": {
+    "mean": 0.5249999999999999,
+    "std": 0.10196482431125646
+   },
+   "feel_coffee": {
+    "mean": 0.2875,
+    "std": 0.11538410663298505
+   },
+   "feel_admits_nothing": {
+    "mean": 0.7166666666666667,
+    "std": 0.06236095644623237
+   },
+   "means": {
+    "mean": 0.5866477272727273,
+    "std": 0.05396659156109963
+   },
+   "called_there_named": {
+    "mean": 0.4927083333333333,
+    "std": 0.05316146041086412
+   },
+   "called_which_named": {
+    "mean": 0.48750000000000004,
+    "std": 0.09074209047695002
+   },
+   "called_there_unnamed": {
+    "mean": 0.5145833333333334,
+    "std": 0.05377606418626302
+   },
+   "called_which_unnamed": {
+    "mean": 0.44999999999999996,
+    "std": 0.08498365855987977
+   },
+   "called_there_named_wrongly": {
+    "mean": 0.38958333333333334,
+    "std": 0.040274356723898265
+   },
+   "called_which_named_wrongly": {
+    "mean": 0.23124999999999998,
+    "std": 0.05871473950313187
+   },
+   "called_there_unnamed_wrongly": {
+    "mean": 0.3625,
+    "std": 0.061721339984836754
+   },
+   "called_which_unnamed_wrongly": {
+    "mean": 0.27291666666666664,
+    "std": 0.06839283124041119
+   },
+   "called_there_named_never": {
+    "mean": 0.146875,
+    "std": 0.09310958512027558
+   },
+   "called_which_named_never": {
+    "mean": 0.12083333333333332,
+    "std": 0.07753647375206563
+   },
+   "called_there_unnamed_never": {
+    "mean": 0.13437500000000002,
+    "std": 0.08812841235091022
+   },
+   "called_which_unnamed_never": {
+    "mean": 0.1,
+    "std": 0.08498365855987976
+   },
+   "talk_without_photo": {
+    "mean": 0.9619318181818182,
+    "std": 0.009850565880700046
+   },
+   "talk_with_photo": {
+    "mean": 0.9536931818181817,
+    "std": 0.016386055169386182
+   }
+  },
+  "never": {
+   "either": {
+    "mean": 0.07357954545454545,
+    "std": 0.015121385085200471
+   },
+   "there": {
+    "mean": 0.0,
+    "std": 0.0
+   },
+   "there_yes": {
+    "mean": 0.0,
+    "std": 0.0
+   },
+   "there_no": {
+    "mean": 0.0,
+    "std": 0.0
+   },
+   "which": {
+    "mean": 0.0,
+    "std": 0.0
+   },
+   "say": {
+    "mean": 0.016069327211262013,
+    "std": 0.008177368327535845
+   },
+   "say_luck": {
+    "mean": 0.013084238682663094,
+    "std": 0.01011382477695671
+   },
+   "say_words": {
+    "mean": 2.463125,
+    "std": 0.29851941190769204
+   },
+   "feel": {
+    "mean": 0.0,
+    "std": 0.0
+   },
+   "feel_right_thing": {
+    "mean": 0.0,
+    "std": 0.0
+   },
+   "feel_water": {
+    "mean": 0.0,
+    "std": 0.0
+   },
+   "feel_snow": {
+    "mean": 0.0,
+    "std": 0.0
+   },
+   "feel_banana": {
+    "mean": 0.0,
+    "std": 0.0
+   },
+   "feel_coffee": {
+    "mean": 0.0,
+    "std": 0.0
+   },
+   "feel_admits_nothing": {
+    "mean": 1.0,
+    "std": 0.0
+   },
+   "means": {
+    "mean": 0.004261363636363636,
+    "std": 0.005881240562576883
+   },
+   "called_there_named": {
+    "mean": 0.0,
+    "std": 0.0
+   },
+   "called_which_named": {
+    "mean": 0.0,
+    "std": 0.0
+   },
+   "called_there_unnamed": {
+    "mean": 0.0,
+    "std": 0.0
+   },
+   "called_which_unnamed": {
+    "mean": 0.0,
+    "std": 0.0
+   }
+  },
+  "wiped": {
+   "either": {
+    "mean": 0.10397727272727272,
+    "std": 0.0068451846241259755
+   },
+   "seen_alone": {
+    "mean": 0.10227272727272727,
+    "std": 0.009943761578645162
+   },
+   "there": {
+    "mean": 0.39261363636363633,
+    "std": 0.01323823573887995
+   },
+   "there_yes": {
+    "mean": 0.7852272727272727,
+    "std": 0.0264764714777599
+   },
+   "there_no": {
+    "mean": 0.0,
+    "std": 0.0
+   },
+   "which": {
+    "mean": 0.2548295454545455,
+    "std": 0.027607188868367147
+   },
+   "say": {
+    "mean": 0.013080226150889565,
+    "std": 0.001892793611621233
+   },
+   "say_luck": {
+    "mean": 0.013101460891708706,
+    "std": 0.0019759656231309827
+   },
+   "say_words": {
+    "mean": 14.703125,
+    "std": 2.116028857317404
+   },
+   "feel": {
+    "mean": 0.640625,
+    "std": 0.03994974521642336
+   },
+   "feel_right_thing": {
+    "mean": 0.23229166666666667,
+    "std": 0.01439073500444831
+   },
+   "feel_water": {
+    "mean": 0.525,
+    "std": 0.09041351212403581
+   },
+   "feel_snow": {
+    "mean": 0.6458333333333334,
+    "std": 0.09584627241843022
+   },
+   "feel_banana": {
+    "mean": 0.7291666666666666,
+    "std": 0.03753305421532015
+   },
+   "feel_coffee": {
+    "mean": 0.6625000000000001,
+    "std": 0.07223748312513366
+   },
+   "feel_admits_nothing": {
+    "mean": 0.29375,
+    "std": 0.06038073644245599
+   },
+   "means": {
+    "mean": 0.36079545454545453,
+    "std": 0.03829586400027744
+   },
+   "called_there_named": {
+    "mean": 0.37812500000000004,
+    "std": 0.012549505144230975
+   },
+   "called_which_named": {
+    "mean": 0.22083333333333333,
+    "std": 0.05686938529760089
+   },
+   "called_there_unnamed": {
+    "mean": 0.36875,
+    "std": 0.03012869222581849
+   },
+   "called_which_unnamed": {
+    "mean": 0.2270833333333333,
+    "std": 0.06232117273791124
+   }
+  },
+  "swapped": {
+   "either": {
+    "mean": 0.08664772727272727,
+    "std": 0.01599870401333362
+   },
+   "seen_alone": {
+    "mean": 0.08380681818181818,
+    "std": 0.014700748721987358
+   },
+   "there": {
+    "mean": 0.3801136363636364,
+    "std": 0.03136857668600514
+   },
+   "there_yes": {
+    "mean": 0.21420454545454545,
+    "std": 0.04701462381451441
+   },
+   "there_no": {
+    "mean": 0.5460227272727273,
+    "std": 0.03656095006502996
+   },
+   "which": {
+    "mean": 0.22357954545454545,
+    "std": 0.03200173170860398
+   },
+   "say": {
+    "mean": 0.29988359271894444,
+    "std": 0.03810570047999053
+   },
+   "say_luck": {
+    "mean": 0.0783884558587442,
+    "std": 0.016143459963645836
+   },
+   "say_words": {
+    "mean": 4.04875,
+    "std": 0.28383533958969936
+   },
+   "feel": {
+    "mean": 0.234375,
+    "std": 0.09379959005900876
+   },
+   "feel_right_thing": {
+    "mean": 0.05729166666666667,
+    "std": 0.04019730603782314
+   },
+   "feel_water": {
+    "mean": 0.17083333333333334,
+    "std": 0.04520675606201792
+   },
+   "feel_snow": {
+    "mean": 0.22500000000000003,
+    "std": 0.1933415433396361
+   },
+   "feel_banana": {
+    "mean": 0.3666666666666667,
+    "std": 0.14474937289114917
+   },
+   "feel_coffee": {
+    "mean": 0.175,
+    "std": 0.12817398889233114
+   },
+   "feel_admits_nothing": {
+    "mean": 0.7062499999999999,
+    "std": 0.04537104523847502
+   },
+   "means": {
+    "mean": 0.359375,
+    "std": 0.043774765296246194
+   },
+   "called_there_named": {
+    "mean": 0.49375,
+    "std": 0.053776064186262997
+   },
+   "called_which_named": {
+    "mean": 0.5395833333333333,
+    "std": 0.06839283124041118
+   },
+   "called_there_unnamed": {
+    "mean": 0.503125,
+    "std": 0.05789589384239201
+   },
+   "called_which_unnamed": {
+    "mean": 0.4395833333333333,
+    "std": 0.07288689868556628
+   }
+  }
+ },
+ "runs": [
+  {
+   "seed": 1001,
+   "condition": "whole",
+   "scores": {
+    "either": 0.5522727272727272,
+    "seen_alone": 0.5386363636363637,
+    "there": 0.6227272727272727,
+    "there_yes": 0.5909090909090909,
+    "there_no": 0.6545454545454545,
+    "which": 0.75,
+    "say": 0.26629680998613037,
+    "say_luck": 0.0651872399445215,
+    "say_words": 3.605,
+    "feel": 0.425,
+    "feel_right_thing": 0.5833333333333334,
+    "feel_water": 0.3,
+    "feel_snow": 0.43333333333333335,
+    "feel_banana": 0.5333333333333333,
+    "feel_coffee": 0.43333333333333335,
+    "feel_admits_nothing": 0.6333333333333333,
+    "means": 0.5568181818181818,
+    "called_there_named": 0.5,
+    "called_which_named": 0.5,
+    "called_there_unnamed": 0.49166666666666664,
+    "called_which_unnamed": 0.35,
+    "called_there_named_wrongly": 0.39166666666666666,
+    "called_which_named_wrongly": 0.18333333333333332,
+    "called_there_unnamed_wrongly": 0.425,
+    "called_which_unnamed_wrongly": 0.2833333333333333,
+    "called_there_named_never": 0.21666666666666667,
+    "called_which_named_never": 0.16666666666666666,
+    "called_there_unnamed_never": 0.10833333333333334,
+    "called_which_unnamed_never": 0.06666666666666667,
+    "talk_without_photo": 0.9613636363636363,
+    "talk_with_photo": 0.9386363636363636
+   },
+   "seconds": 766.9613881111145
+  },
+  {
+   "seed": 1002,
+   "condition": "whole",
+   "scores": {
+    "either": 0.5227272727272727,
+    "seen_alone": 0.5068181818181818,
+    "there": 0.6909090909090909,
+    "there_yes": 0.6863636363636364,
+    "there_no": 0.6954545454545454,
+    "which": 0.7431818181818182,
+    "say": 0.27461858529819694,
+    "say_luck": 0.06241331484049931,
+    "say_words": 3.605,
+    "feel": 0.4083333333333333,
+    "feel_right_thing": 0.5083333333333333,
+    "feel_water": 0.43333333333333335,
+    "feel_snow": 0.6666666666666666,
+    "feel_banana": 0.3333333333333333,
+    "feel_coffee": 0.2,
+    "feel_admits_nothing": 0.6666666666666666,
+    "means": 0.5681818181818182,
+    "called_there_named": 0.525,
+    "called_which_named": 0.4166666666666667,
+    "called_there_unnamed": 0.45,
+    "called_which_unnamed": 0.48333333333333334,
+    "called_there_named_wrongly": 0.36666666666666664,
+    "called_which_named_wrongly": 0.3,
+    "called_there_unnamed_wrongly": 0.3416666666666667,
+    "called_which_unnamed_wrongly": 0.26666666666666666,
+    "called_there_named_never": 0.0,
+    "called_which_named_never": 0.0,
+    "called_there_unnamed_never": 0.0,
+    "called_which_unnamed_never": 0.0,
+    "talk_without_photo": 0.95,
+    "talk_with_photo": 0.9272727272727272
+   },
+   "seconds": 912.7529966831207
+  },
+  {
+   "seed": 1003,
+   "condition": "whole",
+   "scores": {
+    "either": 0.5045454545454545,
+    "seen_alone": 0.5022727272727273,
+    "there": 0.6113636363636363,
+    "there_yes": 0.6318181818181818,
+    "there_no": 0.5909090909090909,
+    "which": 0.7863636363636364,
+    "say": 0.34951456310679613,
+    "say_luck": 0.09466019417475728,
+    "say_words": 4.12,
+    "feel": 0.4833333333333333,
+    "feel_right_thing": 0.55,
+    "feel_water": 0.4,
+    "feel_snow": 0.6666666666666666,
+    "feel_banana": 0.6,
+    "feel_coffee": 0.26666666666666666,
+    "feel_admits_nothing": 0.8333333333333334,
+    "means": 0.6136363636363636,
+    "called_there_named": 0.5666666666666667,
+    "called_which_named": 0.6166666666666667,
+    "called_there_unnamed": 0.55,
+    "called_which_unnamed": 0.4666666666666667,
+    "called_there_named_wrongly": 0.43333333333333335,
+    "called_which_named_wrongly": 0.26666666666666666,
+    "called_there_unnamed_wrongly": 0.225,
+    "called_which_unnamed_wrongly": 0.26666666666666666,
+    "called_there_named_never": 0.0,
+    "called_which_named_never": 0.0,
+    "called_there_unnamed_never": 0.0,
+    "called_which_unnamed_never": 0.0,
+    "talk_without_photo": 0.9659090909090909,
+    "talk_with_photo": 0.9613636363636363
+   },
+   "seconds": 698.0114908218384
+  },
+  {
+   "seed": 1004,
+   "condition": "whole",
+   "scores": {
+    "either": 0.5022727272727273,
+    "seen_alone": 0.5159090909090909,
+    "there": 0.6068181818181818,
+    "there_yes": 0.6318181818181818,
+    "there_no": 0.5818181818181818,
+    "which": 0.7204545454545455,
+    "say": 0.23847926267281105,
+    "say_luck": 0.08525345622119816,
+    "say_words": 4.34,
+    "feel": 0.4666666666666667,
+    "feel_right_thing": 0.5666666666666667,
+    "feel_water": 0.43333333333333335,
+    "feel_snow": 0.7,
+    "feel_banana": 0.6,
+    "feel_coffee": 0.13333333333333333,
+    "feel_admits_nothing": 0.6666666666666666,
+    "means": 0.5,
+    "called_there_named": 0.55,
+    "called_which_named": 0.5833333333333334,
+    "called_there_unnamed": 0.575,
+    "called_which_unnamed": 0.48333333333333334,
+    "called_there_named_wrongly": 0.4166666666666667,
+    "called_which_named_wrongly": 0.3,
+    "called_there_unnamed_wrongly": 0.4083333333333333,
+    "called_which_unnamed_wrongly": 0.3333333333333333,
+    "called_there_named_never": 0.2,
+    "called_which_named_never": 0.16666666666666666,
+    "called_there_unnamed_never": 0.19166666666666668,
+    "called_which_unnamed_never": 0.2,
+    "talk_without_photo": 0.9636363636363636,
+    "talk_with_photo": 0.9545454545454546
+   },
+   "seconds": 742.1294195652008
+  },
+  {
+   "seed": 1005,
+   "condition": "whole",
+   "scores": {
+    "either": 0.5022727272727273,
+    "seen_alone": 0.49318181818181817,
+    "there": 0.6068181818181818,
+    "there_yes": 0.6409090909090909,
+    "there_no": 0.5727272727272728,
+    "which": 0.6295454545454545,
+    "say": 0.3142174432497013,
+    "say_luck": 0.1027479091995221,
+    "say_words": 4.185,
+    "feel": 0.39999999999999997,
+    "feel_right_thing": 0.49166666666666664,
+    "feel_water": 0.43333333333333335,
+    "feel_snow": 0.6,
+    "feel_banana": 0.4,
+    "feel_coffee": 0.16666666666666666,
+    "feel_admits_nothing": 0.7166666666666667,
+    "means": 0.5568181818181818,
+    "called_there_named": 0.49166666666666664,
+    "called_which_named": 0.4,
+    "called_there_unnamed": 0.525,
+    "called_which_unnamed": 0.3333333333333333,
+    "called_there_named_wrongly": 0.375,
+    "called_which_named_wrongly": 0.13333333333333333,
+    "called_there_unnamed_wrongly": 0.36666666666666664,
+    "called_which_unnamed_wrongly": 0.15,
+    "called_there_named_never": 0.225,
+    "called_which_named_never": 0.2,
+    "called_there_unnamed_never": 0.19166666666666668,
+    "called_which_unnamed_never": 0.06666666666666667,
+    "talk_without_photo": 0.9681818181818181,
+    "talk_with_photo": 0.9659090909090909
+   },
+   "seconds": 2060.0261018276215
+  },
+  {
+   "seed": 1006,
+   "condition": "whole",
+   "scores": {
+    "either": 0.5295454545454545,
+    "seen_alone": 0.5318181818181819,
+    "there": 0.6113636363636363,
+    "there_yes": 0.6181818181818182,
+    "there_no": 0.6045454545454545,
+    "which": 0.7295454545454545,
+    "say": 0.33490011750881316,
+    "say_luck": 0.05875440658049354,
+    "say_words": 4.255,
+    "feel": 0.4083333333333334,
+    "feel_right_thing": 0.6083333333333333,
+    "feel_water": 0.26666666666666666,
+    "feel_snow": 0.4666666666666667,
+    "feel_banana": 0.6,
+    "feel_coffee": 0.3,
+    "feel_admits_nothing": 0.7333333333333333,
+    "means": 0.6818181818181818,
+    "called_there_named": 0.425,
+    "called_which_named": 0.5666666666666667,
+    "called_there_unnamed": 0.55,
+    "called_which_unnamed": 0.55,
+    "called_there_named_wrongly": 0.4,
+    "called_which_named_wrongly": 0.2,
+    "called_there_unnamed_wrongly": 0.38333333333333336,
+    "called_which_unnamed_wrongly": 0.23333333333333334,
+    "called_there_named_never": 0.15833333333333333,
+    "called_which_named_never": 0.13333333333333333,
+    "called_there_unnamed_never": 0.2,
+    "called_which_unnamed_never": 0.21666666666666667,
+    "talk_without_photo": 0.9795454545454545,
+    "talk_with_photo": 0.9795454545454545
+   },
+   "seconds": 2013.8302788734436
+  },
+  {
+   "seed": 1007,
+   "condition": "whole",
+   "scores": {
+    "either": 0.5136363636363637,
+    "seen_alone": 0.5136363636363637,
+    "there": 0.5977272727272728,
+    "there_yes": 0.6363636363636364,
+    "there_no": 0.5590909090909091,
+    "which": 0.740909090909091,
+    "say": 0.2946107784431138,
+    "say_luck": 0.08622754491017964,
+    "say_words": 4.175,
+    "feel": 0.5333333333333333,
+    "feel_right_thing": 0.5916666666666667,
+    "feel_water": 0.5,
+    "feel_snow": 0.6666666666666666,
+    "feel_banana": 0.5666666666666667,
+    "feel_coffee": 0.4,
+    "feel_admits_nothing": 0.75,
+    "means": 0.6136363636363636,
+    "called_there_named": 0.43333333333333335,
+    "called_which_named": 0.4,
+    "called_there_unnamed": 0.55,
+    "called_which_unnamed": 0.38333333333333336,
+    "called_there_named_wrongly": 0.425,
+    "called_which_named_wrongly": 0.25,
+    "called_there_unnamed_wrongly": 0.35833333333333334,
+    "called_which_unnamed_wrongly": 0.26666666666666666,
+    "called_there_named_never": 0.2,
+    "called_which_named_never": 0.13333333333333333,
+    "called_there_unnamed_never": 0.2,
+    "called_which_unnamed_never": 0.16666666666666666,
+    "talk_without_photo": 0.95,
+    "talk_with_photo": 0.9454545454545454
+   },
+   "seconds": 1432.3786990642548
+  },
+  {
+   "seed": 1008,
+   "condition": "whole",
+   "scores": {
+    "either": 0.5022727272727273,
+    "seen_alone": 0.4954545454545455,
+    "there": 0.5977272727272728,
+    "there_yes": 0.5863636363636363,
+    "there_no": 0.6090909090909091,
+    "which": 0.7545454545454545,
+    "say": 0.3264311814859927,
+    "say_luck": 0.07186358099878197,
+    "say_words": 4.105,
+    "feel": 0.55,
+    "feel_right_thing": 0.5916666666666667,
+    "feel_water": 0.6,
+    "feel_snow": 0.6333333333333333,
+    "feel_banana": 0.5666666666666667,
+    "feel_coffee": 0.4,
+    "feel_admits_nothing": 0.7333333333333333,
+    "means": 0.6022727272727273,
+    "called_there_named": 0.45,
+    "called_which_named": 0.4166666666666667,
+    "called_there_unnamed": 0.425,
+    "called_which_unnamed": 0.55,
+    "called_there_named_wrongly": 0.30833333333333335,
+    "called_which_named_wrongly": 0.21666666666666667,
+    "called_there_unnamed_wrongly": 0.39166666666666666,
+    "called_which_unnamed_wrongly": 0.38333333333333336,
+    "called_there_named_never": 0.175,
+    "called_which_named_never": 0.16666666666666666,
+    "called_there_unnamed_never": 0.18333333333333332,
+    "called_which_unnamed_never": 0.08333333333333333,
+    "talk_without_photo": 0.9568181818181818,
+    "talk_with_photo": 0.9568181818181818
+   },
+   "seconds": 845.1052725315094
+  },
+  {
+   "seed": 1001,
+   "condition": "never",
+   "scores": {
+    "either": 0.07727272727272727,
+    "there": 0.0,
+    "there_yes": 0.0,
+    "there_no": 0.0,
+    "which": 0.0,
+    "say": 0.008146639511201629,
+    "say_luck": 0.008146639511201629,
+    "say_words": 2.455,
+    "feel": 0.0,
+    "feel_right_thing": 0.0,
+    "feel_water": 0.0,
+    "feel_snow": 0.0,
+    "feel_banana": 0.0,
+    "feel_coffee": 0.0,
+    "feel_admits_nothing": 1.0,
+    "means": 0.0,
+    "called_there_named": 0.0,
+    "called_which_named": 0.0,
+    "called_there_unnamed": 0.0,
+    "called_which_unnamed": 0.0
+   },
+   "seconds": 34.62621331214905
+  },
+  {
+   "seed": 1002,
+   "condition": "never",
+   "scores": {
+    "either": 0.05,
+    "there": 0.0,
+    "there_yes": 0.0,
+    "there_no": 0.0,
+    "which": 0.0,
+    "say": 0.03404255319148936,
+    "say_luck": 0.031914893617021274,
+    "say_words": 2.35,
+    "feel": 0.0,
+    "feel_right_thing": 0.0,
+    "feel_water": 0.0,
+    "feel_snow": 0.0,
+    "feel_banana": 0.0,
+    "feel_coffee": 0.0,
+    "feel_admits_nothing": 1.0,
+    "means": 0.011363636363636364,
+    "called_there_named": 0.0,
+    "called_which_named": 0.0,
+    "called_there_unnamed": 0.0,
+    "called_which_unnamed": 0.0
+   },
+   "seconds": 31.943450689315796
+  },
+  {
+   "seed": 1003,
+   "condition": "never",
+   "scores": {
+    "either": 0.09772727272727273,
+    "there": 0.0,
+    "there_yes": 0.0,
+    "there_no": 0.0,
+    "which": 0.0,
+    "say": 0.016666666666666666,
+    "say_luck": 0.020370370370370372,
+    "say_words": 2.7,
+    "feel": 0.0,
+    "feel_right_thing": 0.0,
+    "feel_water": 0.0,
+    "feel_snow": 0.0,
+    "feel_banana": 0.0,
+    "feel_coffee": 0.0,
+    "feel_admits_nothing": 1.0,
+    "means": 0.011363636363636364,
+    "called_there_named": 0.0,
+    "called_which_named": 0.0,
+    "called_there_unnamed": 0.0,
+    "called_which_unnamed": 0.0
+   },
+   "seconds": 35.30515718460083
+  },
+  {
+   "seed": 1004,
+   "condition": "never",
+   "scores": {
+    "either": 0.07954545454545454,
+    "there": 0.0,
+    "there_yes": 0.0,
+    "there_no": 0.0,
+    "which": 0.0,
+    "say": 0.015968063872255488,
+    "say_luck": 0.017964071856287425,
+    "say_words": 2.505,
+    "feel": 0.0,
+    "feel_right_thing": 0.0,
+    "feel_water": 0.0,
+    "feel_snow": 0.0,
+    "feel_banana": 0.0,
+    "feel_coffee": 0.0,
+    "feel_admits_nothing": 1.0,
+    "means": 0.011363636363636364,
+    "called_there_named": 0.0,
+    "called_which_named": 0.0,
+    "called_there_unnamed": 0.0,
+    "called_which_unnamed": 0.0
+   },
+   "seconds": 30.738814115524292
+  },
+  {
+   "seed": 1005,
+   "condition": "never",
+   "scores": {
+    "either": 0.07272727272727272,
+    "there": 0.0,
+    "there_yes": 0.0,
+    "there_no": 0.0,
+    "which": 0.0,
+    "say": 0.008771929824561403,
+    "say_luck": 0.010526315789473684,
+    "say_words": 2.85,
+    "feel": 0.0,
+    "feel_right_thing": 0.0,
+    "feel_water": 0.0,
+    "feel_snow": 0.0,
+    "feel_banana": 0.0,
+    "feel_coffee": 0.0,
+    "feel_admits_nothing": 1.0,
+    "means": 0.0,
+    "called_there_named": 0.0,
+    "called_which_named": 0.0,
+    "called_there_unnamed": 0.0,
+    "called_which_unnamed": 0.0
+   },
+   "seconds": 144.61206078529358
+  },
+  {
+   "seed": 1006,
+   "condition": "never",
+   "scores": {
+    "either": 0.06136363636363636,
+    "there": 0.0,
+    "there_yes": 0.0,
+    "there_no": 0.0,
+    "which": 0.0,
+    "say": 0.019021739130434784,
+    "say_luck": 0.0,
+    "say_words": 1.84,
+    "feel": 0.0,
+    "feel_right_thing": 0.0,
+    "feel_water": 0.0,
+    "feel_snow": 0.0,
+    "feel_banana": 0.0,
+    "feel_coffee": 0.0,
+    "feel_admits_nothing": 1.0,
+    "means": 0.0,
+    "called_there_named": 0.0,
+    "called_which_named": 0.0,
+    "called_there_unnamed": 0.0,
+    "called_which_unnamed": 0.0
+   },
+   "seconds": 113.56514048576355
+  },
+  {
+   "seed": 1007,
+   "condition": "never",
+   "scores": {
+    "either": 0.08636363636363636,
+    "there": 0.0,
+    "there_yes": 0.0,
+    "there_no": 0.0,
+    "which": 0.0,
+    "say": 0.012371134020618556,
+    "say_luck": 0.004123711340206186,
+    "say_words": 2.425,
+    "feel": 0.0,
+    "feel_right_thing": 0.0,
+    "feel_water": 0.0,
+    "feel_snow": 0.0,
+    "feel_banana": 0.0,
+    "feel_coffee": 0.0,
+    "feel_admits_nothing": 1.0,
+    "means": 0.0,
+    "called_there_named": 0.0,
+    "called_which_named": 0.0,
+    "called_there_unnamed": 0.0,
+    "called_which_unnamed": 0.0
+   },
+   "seconds": 107.59227085113525
+  },
+  {
+   "seed": 1008,
+   "condition": "never",
+   "scores": {
+    "either": 0.06363636363636363,
+    "there": 0.0,
+    "there_yes": 0.0,
+    "there_no": 0.0,
+    "which": 0.0,
+    "say": 0.013565891472868217,
+    "say_luck": 0.011627906976744186,
+    "say_words": 2.58,
+    "feel": 0.0,
+    "feel_right_thing": 0.0,
+    "feel_water": 0.0,
+    "feel_snow": 0.0,
+    "feel_banana": 0.0,
+    "feel_coffee": 0.0,
+    "feel_admits_nothing": 1.0,
+    "means": 0.0,
+    "called_there_named": 0.0,
+    "called_which_named": 0.0,
+    "called_there_unnamed": 0.0,
+    "called_which_unnamed": 0.0
+   },
+   "seconds": 41.89755725860596
+  },
+  {
+   "seed": 1001,
+   "condition": "wiped",
+   "scores": {
+    "either": 0.10681818181818181,
+    "seen_alone": 0.12045454545454545,
+    "there": 0.3795454545454545,
+    "there_yes": 0.759090909090909,
+    "there_no": 0.0,
+    "which": 0.25681818181818183,
+    "say": 0.012416851441241685,
+    "say_luck": 0.012860310421286032,
+    "say_words": 11.275,
+    "feel": 0.6499999999999999,
+    "feel_right_thing": 0.24166666666666667,
+    "feel_water": 0.5666666666666667,
+    "feel_snow": 0.7,
+    "feel_banana": 0.7,
+    "feel_coffee": 0.6333333333333333,
+    "feel_admits_nothing": 0.2833333333333333,
+    "means": 0.3181818181818182,
+    "called_there_named": 0.38333333333333336,
+    "called_which_named": 0.21666666666666667,
+    "called_there_unnamed": 0.4083333333333333,
+    "called_which_unnamed": 0.26666666666666666
+   },
+   "seconds": 450.3705906867981
+  },
+  {
+   "seed": 1002,
+   "condition": "wiped",
+   "scores": {
+    "either": 0.10227272727272728,
+    "seen_alone": 0.1,
+    "there": 0.42272727272727273,
+    "there_yes": 0.8454545454545455,
+    "there_no": 0.0,
+    "which": 0.24772727272727274,
+    "say": 0.012658227848101266,
+    "say_luck": 0.010126582278481013,
+    "say_words": 11.85,
+    "feel": 0.6083333333333334,
+    "feel_right_thing": 0.25,
+    "feel_water": 0.5666666666666667,
+    "feel_snow": 0.5666666666666667,
+    "feel_banana": 0.7333333333333333,
+    "feel_coffee": 0.5666666666666667,
+    "feel_admits_nothing": 0.21666666666666667,
+    "means": 0.3068181818181818,
+    "called_there_named": 0.375,
+    "called_which_named": 0.2833333333333333,
+    "called_there_unnamed": 0.35,
+    "called_which_unnamed": 0.15
+   },
+   "seconds": 432.597537279129
+  },
+  {
+   "seed": 1003,
+   "condition": "wiped",
+   "scores": {
+    "either": 0.10681818181818181,
+    "seen_alone": 0.09772727272727273,
+    "there": 0.3977272727272727,
+    "there_yes": 0.7954545454545454,
+    "there_no": 0.0,
+    "which": 0.23863636363636365,
+    "say": 0.012666666666666666,
+    "say_luck": 0.012666666666666666,
+    "say_words": 15.0,
+    "feel": 0.6166666666666666,
+    "feel_right_thing": 0.21666666666666667,
+    "feel_water": 0.4,
+    "feel_snow": 0.6666666666666666,
+    "feel_banana": 0.7333333333333333,
+    "feel_coffee": 0.6666666666666666,
+    "feel_admits_nothing": 0.3,
+    "means": 0.3977272727272727,
+    "called_there_named": 0.38333333333333336,
+    "called_which_named": 0.15,
+    "called_there_unnamed": 0.36666666666666664,
+    "called_which_unnamed": 0.3333333333333333
+   },
+   "seconds": 466.61661672592163
+  },
+  {
+   "seed": 1004,
+   "condition": "wiped",
+   "scores": {
+    "either": 0.10227272727272728,
+    "seen_alone": 0.09318181818181819,
+    "there": 0.39090909090909093,
+    "there_yes": 0.7818181818181819,
+    "there_no": 0.0,
+    "which": 0.2818181818181818,
+    "say": 0.01064516129032258,
+    "say_luck": 0.012903225806451613,
+    "say_words": 15.5,
+    "feel": 0.6666666666666665,
+    "feel_right_thing": 0.23333333333333334,
+    "feel_water": 0.6,
+    "feel_snow": 0.8,
+    "feel_banana": 0.7,
+    "feel_coffee": 0.5666666666666667,
+    "feel_admits_nothing": 0.26666666666666666,
+    "means": 0.36363636363636365,
+    "called_there_named": 0.4,
+    "called_which_named": 0.21666666666666667,
+    "called_there_unnamed": 0.375,
+    "called_which_unnamed": 0.23333333333333334
+   },
+   "seconds": 440.8737392425537
+  },
+  {
+   "seed": 1005,
+   "condition": "wiped",
+   "scores": {
+    "either": 0.11363636363636363,
+    "seen_alone": 0.10227272727272728,
+    "there": 0.3840909090909091,
+    "there_yes": 0.7681818181818182,
+    "there_no": 0.0,
+    "which": 0.2,
+    "say": 0.017333333333333333,
+    "say_luck": 0.017333333333333333,
+    "say_words": 15.0,
+    "feel": 0.6,
+    "feel_right_thing": 0.225,
+    "feel_water": 0.5666666666666667,
+    "feel_snow": 0.5,
+    "feel_banana": 0.6666666666666666,
+    "feel_coffee": 0.6666666666666666,
+    "feel_admits_nothing": 0.38333333333333336,
+    "means": 0.36363636363636365,
+    "called_there_named": 0.35833333333333334,
+    "called_which_named": 0.13333333333333333,
+    "called_there_unnamed": 0.4166666666666667,
+    "called_which_unnamed": 0.16666666666666666
+   },
+   "seconds": 1328.9299066066742
+  },
+  {
+   "seed": 1006,
+   "condition": "wiped",
+   "scores": {
+    "either": 0.09090909090909091,
+    "seen_alone": 0.08863636363636364,
+    "there": 0.3886363636363636,
+    "there_yes": 0.7772727272727272,
+    "there_no": 0.0,
+    "which": 0.2590909090909091,
+    "say": 0.012647058823529412,
+    "say_luck": 0.012647058823529412,
+    "say_words": 17.0,
+    "feel": 0.6083333333333334,
+    "feel_right_thing": 0.20833333333333334,
+    "feel_water": 0.4,
+    "feel_snow": 0.5666666666666667,
+    "feel_banana": 0.7666666666666667,
+    "feel_coffee": 0.7,
+    "feel_admits_nothing": 0.35,
+    "means": 0.42045454545454547,
+    "called_there_named": 0.38333333333333336,
+    "called_which_named": 0.21666666666666667,
+    "called_there_unnamed": 0.3333333333333333,
+    "called_which_unnamed": 0.25
+   },
+   "seconds": 1307.8515198230743
+  },
+  {
+   "seed": 1007,
+   "condition": "wiped",
+   "scores": {
+    "either": 0.10909090909090909,
+    "seen_alone": 0.10909090909090909,
+    "there": 0.3886363636363636,
+    "there_yes": 0.7772727272727272,
+    "there_no": 0.0,
+    "which": 0.26590909090909093,
+    "say": 0.012941176470588235,
+    "say_luck": 0.012941176470588235,
+    "say_words": 17.0,
+    "feel": 0.6583333333333333,
+    "feel_right_thing": 0.24166666666666667,
+    "feel_water": 0.4666666666666667,
+    "feel_snow": 0.6666666666666666,
+    "feel_banana": 0.7666666666666667,
+    "feel_coffee": 0.7333333333333333,
+    "feel_admits_nothing": 0.3333333333333333,
+    "means": 0.375,
+    "called_there_named": 0.375,
+    "called_which_named": 0.26666666666666666,
+    "called_there_unnamed": 0.35833333333333334,
+    "called_which_unnamed": 0.25
+   },
+   "seconds": 877.744959115982
+  },
+  {
+   "seed": 1008,
+   "condition": "wiped",
+   "scores": {
+    "either": 0.1,
+    "seen_alone": 0.10681818181818181,
+    "there": 0.3886363636363636,
+    "there_yes": 0.7772727272727272,
+    "there_no": 0.0,
+    "which": 0.28863636363636364,
+    "say": 0.013333333333333334,
+    "say_luck": 0.013333333333333334,
+    "say_words": 15.0,
+    "feel": 0.7166666666666667,
+    "feel_right_thing": 0.24166666666666667,
+    "feel_water": 0.6333333333333333,
+    "feel_snow": 0.7,
+    "feel_banana": 0.7666666666666667,
+    "feel_coffee": 0.7666666666666667,
+    "feel_admits_nothing": 0.21666666666666667,
+    "means": 0.3409090909090909,
+    "called_there_named": 0.36666666666666664,
+    "called_which_named": 0.2833333333333333,
+    "called_there_unnamed": 0.3416666666666667,
+    "called_which_unnamed": 0.16666666666666666
+   },
+   "seconds": 702.2892022132874
+  },
+  {
+   "seed": 1001,
+   "condition": "swapped",
+   "scores": {
+    "either": 0.09318181818181819,
+    "seen_alone": 0.08181818181818182,
+    "there": 0.38181818181818183,
+    "there_yes": 0.18181818181818182,
+    "there_no": 0.5818181818181818,
+    "which": 0.20681818181818182,
+    "say": 0.26629680998613037,
+    "say_luck": 0.0651872399445215,
+    "say_words": 3.605,
+    "feel": 0.08333333333333333,
+    "feel_right_thing": 0.016666666666666666,
+    "feel_water": 0.13333333333333333,
+    "feel_snow": 0.03333333333333333,
+    "feel_banana": 0.1,
+    "feel_coffee": 0.06666666666666667,
+    "feel_admits_nothing": 0.65,
+    "means": 0.32954545454545453,
+    "called_there_named": 0.49166666666666664,
+    "called_which_named": 0.5166666666666667,
+    "called_there_unnamed": 0.48333333333333334,
+    "called_which_unnamed": 0.35
+   },
+   "seconds": 518.6063053607941
+  },
+  {
+   "seed": 1002,
+   "condition": "swapped",
+   "scores": {
+    "either": 0.10681818181818181,
+    "seen_alone": 0.10454545454545454,
+    "there": 0.425,
+    "there_yes": 0.2636363636363636,
+    "there_no": 0.5863636363636363,
+    "which": 0.25681818181818183,
+    "say": 0.27461858529819694,
+    "say_luck": 0.06241331484049931,
+    "say_words": 3.605,
+    "feel": 0.2583333333333333,
+    "feel_right_thing": 0.1,
+    "feel_water": 0.13333333333333333,
+    "feel_snow": 0.4666666666666667,
+    "feel_banana": 0.3,
+    "feel_coffee": 0.13333333333333333,
+    "feel_admits_nothing": 0.7166666666666667,
+    "means": 0.375,
+    "called_there_named": 0.5083333333333333,
+    "called_which_named": 0.4666666666666667,
+    "called_there_unnamed": 0.4583333333333333,
+    "called_which_unnamed": 0.43333333333333335
+   },
+   "seconds": 385.4736998081207
+  },
+  {
+   "seed": 1003,
+   "condition": "swapped",
+   "scores": {
+    "either": 0.06363636363636363,
+    "seen_alone": 0.06136363636363636,
+    "there": 0.375,
+    "there_yes": 0.17727272727272728,
+    "there_no": 0.5727272727272728,
+    "which": 0.19545454545454546,
+    "say": 0.34951456310679613,
+    "say_luck": 0.09466019417475728,
+    "say_words": 4.12,
+    "feel": 0.15,
+    "feel_right_thing": 0.025,
+    "feel_water": 0.16666666666666666,
+    "feel_snow": 0.06666666666666667,
+    "feel_banana": 0.26666666666666666,
+    "feel_coffee": 0.1,
+    "feel_admits_nothing": 0.7166666666666667,
+    "means": 0.3522727272727273,
+    "called_there_named": 0.575,
+    "called_which_named": 0.6666666666666666,
+    "called_there_unnamed": 0.5666666666666667,
+    "called_which_unnamed": 0.4666666666666667
+   },
+   "seconds": 422.6040861606598
+  },
+  {
+   "seed": 1004,
+   "condition": "swapped",
+   "scores": {
+    "either": 0.08181818181818182,
+    "seen_alone": 0.075,
+    "there": 0.3840909090909091,
+    "there_yes": 0.21818181818181817,
+    "there_no": 0.55,
+    "which": 0.21818181818181817,
+    "say": 0.23847926267281105,
+    "say_luck": 0.08525345622119816,
+    "say_words": 4.34,
+    "feel": 0.175,
+    "feel_right_thing": 0.041666666666666664,
+    "feel_water": 0.13333333333333333,
+    "feel_snow": 0.03333333333333333,
+    "feel_banana": 0.4666666666666667,
+    "feel_coffee": 0.06666666666666667,
+    "feel_admits_nothing": 0.7166666666666667,
+    "means": 0.3068181818181818,
+    "called_there_named": 0.5333333333333333,
+    "called_which_named": 0.5833333333333334,
+    "called_there_unnamed": 0.5666666666666667,
+    "called_which_unnamed": 0.4666666666666667
+   },
+   "seconds": 423.3015196323395
+  },
+  {
+   "seed": 1005,
+   "condition": "swapped",
+   "scores": {
+    "either": 0.07954545454545454,
+    "seen_alone": 0.07954545454545454,
+    "there": 0.3431818181818182,
+    "there_yes": 0.2,
+    "there_no": 0.4863636363636364,
+    "which": 0.19090909090909092,
+    "say": 0.3142174432497013,
+    "say_luck": 0.1027479091995221,
+    "say_words": 4.185,
+    "feel": 0.2916666666666667,
+    "feel_right_thing": 0.075,
+    "feel_water": 0.23333333333333334,
+    "feel_snow": 0.2,
+    "feel_banana": 0.43333333333333335,
+    "feel_coffee": 0.3,
+    "feel_admits_nothing": 0.7666666666666667,
+    "means": 0.36363636363636365,
+    "called_there_named": 0.5333333333333333,
+    "called_which_named": 0.5333333333333333,
+    "called_there_unnamed": 0.44166666666666665,
+    "called_which_unnamed": 0.3333333333333333
+   },
+   "seconds": 1299.2156562805176
+  },
+  {
+   "seed": 1006,
+   "condition": "swapped",
+   "scores": {
+    "either": 0.06818181818181818,
+    "seen_alone": 0.07727272727272727,
+    "there": 0.3568181818181818,
+    "there_yes": 0.21363636363636362,
+    "there_no": 0.5,
+    "which": 0.24772727272727274,
+    "say": 0.33490011750881316,
+    "say_luck": 0.05875440658049354,
+    "say_words": 4.255,
+    "feel": 0.2333333333333333,
+    "feel_right_thing": 0.075,
+    "feel_water": 0.13333333333333333,
+    "feel_snow": 0.13333333333333333,
+    "feel_banana": 0.5,
+    "feel_coffee": 0.16666666666666666,
+    "feel_admits_nothing": 0.75,
+    "means": 0.3181818181818182,
+    "called_there_named": 0.43333333333333335,
+    "called_which_named": 0.5833333333333334,
+    "called_there_unnamed": 0.55,
+    "called_which_unnamed": 0.5
+   },
+   "seconds": 1259.4462678432465
+  },
+  {
+   "seed": 1007,
+   "condition": "swapped",
+   "scores": {
+    "either": 0.10454545454545454,
+    "seen_alone": 0.10454545454545454,
+    "there": 0.425,
+    "there_yes": 0.3,
+    "there_no": 0.55,
+    "which": 0.275,
+    "say": 0.2946107784431138,
+    "say_luck": 0.08622754491017964,
+    "say_words": 4.175,
+    "feel": 0.31666666666666665,
+    "feel_right_thing": 0.008333333333333333,
+    "feel_water": 0.23333333333333334,
+    "feel_snow": 0.36666666666666664,
+    "feel_banana": 0.5333333333333333,
+    "feel_coffee": 0.13333333333333333,
+    "feel_admits_nothing": 0.7,
+    "means": 0.4431818181818182,
+    "called_there_named": 0.45,
+    "called_which_named": 0.4666666666666667,
+    "called_there_unnamed": 0.5333333333333333,
+    "called_which_unnamed": 0.4166666666666667
+   },
+   "seconds": 802.4092121124268
+  },
+  {
+   "seed": 1008,
+   "condition": "swapped",
+   "scores": {
+    "either": 0.09545454545454546,
+    "seen_alone": 0.08636363636363636,
+    "there": 0.35,
+    "there_yes": 0.1590909090909091,
+    "there_no": 0.5409090909090909,
+    "which": 0.19772727272727272,
+    "say": 0.3264311814859927,
+    "say_luck": 0.07186358099878197,
+    "say_words": 4.105,
+    "feel": 0.36666666666666664,
+    "feel_right_thing": 0.11666666666666667,
+    "feel_water": 0.2,
+    "feel_snow": 0.5,
+    "feel_banana": 0.3333333333333333,
+    "feel_coffee": 0.43333333333333335,
+    "feel_admits_nothing": 0.6333333333333333,
+    "means": 0.38636363636363635,
+    "called_there_named": 0.425,
+    "called_which_named": 0.5,
+    "called_there_unnamed": 0.425,
+    "called_which_unnamed": 0.55
+   },
+   "seconds": 681.1113004684448
+  }
+ ]
+}

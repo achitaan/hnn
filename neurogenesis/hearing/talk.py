@@ -23,6 +23,7 @@ from neurogenesis.mind.lessons import COMPARE, HAPPEN, HOW, MAKE, TALK, WHY, WIS
 from neurogenesis.mind.mind import Mind
 from neurogenesis.mind.readings import YES
 from neurogenesis.mind.recalling import ELSE, time_in
+from neurogenesis.photos.asking import OTHER
 from neurogenesis.speaking.recount import Telling
 from neurogenesis.transformer.episodes import tokenize_text
 
@@ -71,6 +72,10 @@ def gist_of(mind: Conversation, words: Sequence[str]) -> object:
     if not isinstance(mind, Mind):
         return mind.gist(words)
     words = [mind.listener.own_name(w) for w in words]
+    if mind.photos is not None and mind.photos.fits is not None and mind.puzzle is None:
+        about_photo = [mind.photos._wants(mind, sentence) for sentence in mind._sentences(words)]
+        if any(kind != OTHER for kind, _ in about_photo):
+            return about_photo
     if mind.unknown and "?" not in words:
         return [w for w in words if w not in mind.listener.little]          # it waits for a name, and what the thing is like
     if mind.guess is not None and mind._answers(words):

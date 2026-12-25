@@ -9,6 +9,7 @@ One brain with every skill, and one way to talk to it.
   plans and causes                "how do i make it hard ?", "why ?", "make it hard ."
   a notebook                      what it is told goes in there, and what is only there it reads up on
   wishes                          "i want to drink something cold .": it walks off and gets it
+  real photos                     `look_at` shows them; "is there a dog ?", "what do you see ?", "this is a zorp ." (`photos.asking`)
 
 Whatever is done to things, by which skill ever, is written into one `Diary`. `learn_from_diary` lets the
 part that answers "how do i make it hot ?" learn from all of it, also from what was only done at home.
@@ -41,6 +42,7 @@ from neurogenesis.mind.gist import Gist
 from neurogenesis.mind.lessons import CALLS, COMPARE, HAPPEN, HOW, MAKE, TALK, WHY, WISH, build
 from neurogenesis.mind.readings import LISTENING, Readings, learn_gist
 from neurogenesis.mind.recalling import Recall, Recaller, learn_to_recall
+from neurogenesis.photos.asking import PhotoTalk
 from neurogenesis.shared.experience import N_FELT, Diary, Episode, Moment, join
 from neurogenesis.shared.words import Meanings
 from neurogenesis.transformer.episodes import ParsedPrompt, tokenize_text
@@ -188,6 +190,7 @@ class Mind(Readings, Recall):
         """
         self.switch, self.tools, self.wishes = switch, tools, wishes
         self.actor, self.workshop = actor, workshop
+        self.photos: Optional[PhotoTalk] = None     # sees real photos and talks about them
         self.chooser: Optional[Chooser] = None      # which help is worth it at home; in talk only if `tools.chooser` is this one
         self._told: Dict[str, Tuple[State, State]] = {}
         self.diary = Diary()
@@ -258,6 +261,8 @@ class Mind(Readings, Recall):
     def start_over(self) -> None:
         super().start_over()
         self.guess = None                               # what it asked about, to find out what was meant
+        if self.photos is not None:
+            self.photos.look_away()
         self.sensed: Dict[str, Dict[str, Any]] = {}     # what was felt of the things that are really there
         self.places: Dict[str, int] = {}                # where each of them was met
         self.reach: Reach = {}
@@ -326,6 +331,13 @@ class Mind(Readings, Recall):
             text.append(self._ask_what_it_is())
         return Reply(" ".join(text), "add", self.last, self._ties)
 
+    def look_at(self, pictures: np.ndarray) -> None:
+        """Be shown real photos (as `photo_world.shrink` gives them), and nothing else. They stay in view until `start_over`."""
+        if self.photos is None:
+            raise ValueError("this brain has never seen photos; see `photos.asking.PhotoTalk.raised_on`")
+        self.start_over()
+        self.photos.look(pictures)
+
     def _study(self, name: str) -> bool:
         """Learn a thing that it only has a page about in its notebook, from the sketches there."""
         page = self.model.notebook.page(name) if self.model.notebook is not None else None
@@ -381,7 +393,8 @@ class Mind(Readings, Recall):
 
     def say(self, text: str) -> Reply:
         self.used_tool, self.calls = None, []
-        return super().say(text.lower().strip())
+        about_photo = self.photos.answer(self, text.lower().strip()) if self.photos is not None else None
+        return super().say(text.lower().strip()) if about_photo is None else about_photo
 
     def _reply(self, words: Sequence[str]) -> Reply:
         self._as_before()
@@ -843,6 +856,8 @@ class Mind(Readings, Recall):
         if self.recaller is not None:
             meta["recaller"] = {"seed": self.recaller.seed, "heard": sorted(self.recaller.heard), "asks": self.recaller.asks.state()}
             arrays["recaller"] = self.recaller.asks.net.syn_weight
+        if self.photos is not None:
+            self.photos.save(path.with_suffix(".photos.npz"))
         meta["has"] = [k for k in ("tools", "actor", "chooser") if getattr(self, k) is not None]
         np.savez_compressed(path.with_suffix(".mind.npz"), meta_json=json.dumps(meta), **arrays)
 
@@ -882,6 +897,8 @@ class Mind(Readings, Recall):
             mind.recaller = Recaller(m["seed"], use_cpp)
             mind.recaller.heard = set(m["heard"])
             mind.recaller.asks.restore(m["asks"], data["recaller"])
+        if path.with_suffix(".photos.npz").exists():
+            mind.photos = PhotoTalk.load(path.with_suffix(".photos.npz"), ear)
         if path.with_suffix(".diary.npz").exists():
             mind.diary, mind._learned_from = Diary.load(path.with_suffix(".diary.npz")), meta["learned_from"]
             mind.start_over()       # with all that it was told
