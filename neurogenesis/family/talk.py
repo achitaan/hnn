@@ -18,7 +18,8 @@ matched with what it remembers are fixed rules. How things are said is learned.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, replace
+import json
+from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 from typing import List, Optional, Sequence, Tuple
 
@@ -32,6 +33,7 @@ from neurogenesis.family.english import ENDINGS, NOUNS, PLACES, QUALITIES, VERBS
 from neurogenesis.family.judge import _known, make_sense, words_of
 from neurogenesis.family.parent import Child
 from neurogenesis.family.speaker import CONTENT, DOES, STOPS, WHAT, WHO, Speaker, waiting
+from neurogenesis.mind.recalling import Recall
 
 EVENT, UNKNOWN = "event", "i do not know ."
 _OPENERS = (("no",), ("yes",), ("okay",), ("oh",), ("well",), ("you", "mean"), ("i", "mean"), ("you", "say"), ("we", "say"), ("say",), AGAIN, (",",), (":",))
@@ -53,7 +55,8 @@ class Talk:
 
     def __init__(self, conversation: Conversation, speaker: Speaker):
         self.conversation, self.speaker = conversation, speaker
-        self.told: List[Happening] = []
+        self.told: List[Happening] = []      # on any day
+        self._here = 0                       # how many of them before this conversation
         self.last: Optional[_Said] = None
         self.rng = np.random.default_rng(speaker.seed)      # for what it imagines
         self.puzzle: Optional[Tuple[str, Tuple[str, ...]]] = None    # a form of a word it asked about, and where it was
@@ -98,7 +101,7 @@ class Talk:
         if not self._of_others(words) and self.conversation.takes(" ".join(words)):
             return None      # "i heat the bread ." is done here and now, and "i want something cold ." asks for something
         if "happened" in words and words[-1] == "?" or words[:4] == ("tell", "me", "what", "happened"):
-            return " ".join(self._tell(h) for h in self.told[-3:]) if self.told else UNKNOWN
+            return " ".join(self._tell(h) for h in self.told[self._here:][-3:]) if self.told[self._here:] else UNKNOWN
         asks_who = words[:1] == ("who",) and words[-1] == "?"
         if asks_who:
             words = ("he", *words[1:-1], ".")
@@ -107,18 +110,31 @@ class Talk:
             return self._ask(words, insists=denied) if not asks_who else None
         if asks_who or h.form in ("ask", "ask_what"):
             answer = self._answer(h, who=asks_who)
-            # Nothing remembered about something in view: "what is the pillow like ?"
-            return None if answer == UNKNOWN and h.who.noun in self.conversation._nouns else answer
+            # Nothing remembered about something in view: "what is the pillow like ?"; or the conversation may remember who did it
+            return None if answer == UNKNOWN and (h.who.noun in self.conversation._nouns or asks_who and isinstance(self.conversation, Recall)) else answer
         if denied and self.last is not None and self.last.about in self.told:
-            self.told.remove(self.last.about)      # "no , the girl did"
-        self.told = [t for t in self.told if t != h] + [h]
+            self._forget(self.last.about)      # "no , the girl did"
+        self._keep(h)
         kind = self.conversation.listener.understand(words, False)[0]
         if kind in (ADD, REMOVE, TELL) and any(w in self.conversation._nouns for w in words):
             reply = self.conversation.say(" ".join(words)).text      # it changes what is in view too
             return f"{reply} {self._tell(h)}" if reply != LOST else self._tell(h)
         if self.conversation.events is not None and self.conversation.events.wants_what(words) == DONE_BY_THINGS:
             self.conversation.say(" ".join(words))      # so that it can be asked in passive ways as well
+        elif isinstance(self.conversation, Recall):
+            self.conversation.remember_said(words)      # so that it can be asked what was said on a day
         return self._tell(h)
+
+    def _keep(self, h: Happening) -> None:
+        if h in self.told:
+            self._forget(h, everywhere=False)
+        self.told.append(h)
+
+    def _forget(self, h: Happening, everywhere: bool = True) -> None:
+        self._here -= self.told.index(h) < self._here
+        self.told.remove(h)
+        if everywhere and isinstance(self.conversation, Recall):
+            self.conversation.take_back()
 
     def _of_others(self, words: Sequence[str]) -> bool:
         """Whether somebody other than the two who talk has a part in it."""
@@ -318,12 +334,13 @@ class Talk:
             return f"okay , {form} means {meant} ."
         if verb and h.when == "always":      # a form of its own, without "will" or "did", is about the past
             h = replace(h, when="past")
-        self.told.append(h)
+        self._keep(h)
         self.last = _Said(h, [])
         return f"okay , {form} means {meant} . {self._learn(sentence)}"
 
     def start_over(self) -> None:
-        self.told, self.last, self.puzzle = [], None, None
+        """Another conversation. What it was told in earlier ones it can still be asked for."""
+        self._here, self.last, self.puzzle = len(self.told), None, None
         self.conversation.start_over()
 
     def judge(self, sentences: Sequence[str]) -> Optional[List[float]]:
@@ -331,20 +348,26 @@ class Talk:
 
     def sleep(self) -> None:
         """The day is over. What it was told stays, and what it was corrected in was practised at once."""
-        self.last = self.puzzle = None
+        self._here, self.last, self.puzzle = len(self.told), None, None
         self.conversation.sleep()
 
     # -- Saving --------------------------------------------------------------------------
     def save(self, path: str | Path) -> None:
         self.conversation.save(path)
         self.speaker.save(Path(path).with_suffix(".family.npz"))
+        Path(path).with_suffix(".happenings.json").write_text(json.dumps([asdict(h) for h in self.told]))
 
     @classmethod
     def load(cls, path: str | Path, conversation: Optional[Conversation] = None) -> "Talk":
         """`conversation`: the one kept at `path`, if it is of another kind (`mind.Mind`) and already there."""
         family = Path(path).with_suffix(".family.npz")
         # Conversations saved before it could speak about events have no speaker yet
-        return cls(conversation or Conversation.load(path), Speaker.load(family) if family.exists() else raise_speaker())
+        talk = cls(conversation or Conversation.load(path), Speaker.load(family) if family.exists() else raise_speaker())
+        told = Path(path).with_suffix(".happenings.json")
+        if told.exists():
+            talk.told = [Happening(**{k: Mention(**x) if isinstance(x, dict) else x for k, x in h.items()}) for h in json.loads(told.read_text())]
+            talk._here = len(talk.told)
+        return talk
 
 
 def raise_speaker(seed: int = 0, sentences: int = 1600) -> Speaker:

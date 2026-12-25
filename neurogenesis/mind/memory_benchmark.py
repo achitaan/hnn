@@ -73,7 +73,8 @@ def _yes(reply: str, yes: bool) -> bool:
 
 
 def _admits(reply: str) -> bool:
-    return any(x in reply for x in ("not know", "nothing", "not remember", "never", "not understand"))
+    """It says that it does not know, or asks what is meant."""
+    return any(x in reply for x in ("what does ", "not know", "nothing", "not remember", "never", "not understand"))
 
 
 def make_life(seed: int, final: bool) -> Life:
@@ -130,8 +131,8 @@ def make_life(seed: int, final: bool) -> Life:
 
     # Events. Each verb is used twice, by different ones on different things
     verbs = [str(v) for v in rng.permutation(sorted(DOABLE))[:8]]
-    who = [*PERSONS, *CORE_CONCEPTS]
-    done_to = [str(x) for x in rng.permutation(CORE_CONCEPTS)]
+    who = [*PERSONS, *life.told_of]
+    done_to = [str(x) for x in rng.permutation(life.told_of)]
     acting = [str(x) for x in rng.permutation(who)]
     of_day: Dict[int, List[Tuple[str, str]]] = {}
     for i, verb in enumerate(verbs[:6]):
@@ -195,8 +196,8 @@ def live(mind: Any, life: Life, seed: int, load: Callable[[Path], Any]) -> Any:
 
 def question(mind: Any, life: Life, log: Optional[List[Any]] = None) -> Dict[str, float]:
     marks: Dict[str, List[bool]] = {}
+    fresh = copy.deepcopy(mind)
     for kind, asked, right in life.asked:
-        fresh = copy.deepcopy(mind)
         fresh.start_over()
         said = fresh.say(asked).text
         marks.setdefault(kind, []).append(bool(right(said)))
@@ -209,9 +210,9 @@ def leaks(mind: Any, untold: Any, life: Life, seed: int, n: int = 60, log: Optio
     """Talks about other things of the same kinds, and questions about things that were never spoken of."""
     rng = np.random.default_rng((seed, 242_000))
     same: Dict[str, List[bool]] = {"new things of the same kind": [], "things never told of": []}
+    both = [copy.deepcopy(m) for m in (mind, untold)]
     for i in range(n):
         lines = _small_talk(rng, life.told_of) if i % 2 else [s for s in _small_talk(rng, life.never_told_of)[1:]]
-        both = [copy.deepcopy(m) for m in (mind, untold)]
         for m in both:
             m.start_over()
         for line in lines:
@@ -229,7 +230,7 @@ def wiped(mind: Any) -> Any:
     return out
 
 
-def test(seed: int, folder: Path, final: bool, through_talk: bool = False, log: Optional[List[Any]] = None) -> Dict[str, Dict[str, float]]:
+def test(seed: int, folder: Path, final: bool, through_talk: bool = False, misled: bool = False, log: Optional[List[Any]] = None) -> Dict[str, Dict[str, float]]:
     def ready(path: Path) -> Any:
         mind = Mind.load(path)
         if getattr(mind, "recaller", True) is None:         # a brain raised before it could be asked such things
@@ -249,16 +250,17 @@ def test(seed: int, folder: Path, final: bool, through_talk: bool = False, log: 
     after = live(copy.deepcopy(start), life, seed, ready)
     untold = wiped(after)
     out = {"remembers": question(after, life, log), "untold": question(untold, life), "same reply as untold": leaks(after, untold, life, seed, log=log)}
-    out["misled"] = question(live(copy.deepcopy(start), other, seed, ready), life)
-    for section in ("remembers", "untold", "misled"):
+    if misled:
+        out["misled"] = question(live(copy.deepcopy(start), other, seed, ready), life)
+    for section in {"remembers", "untold", "misled"} & {*out}:
         out[section]["all"] = float(np.mean([v for k, v in out[section].items()]))
     return out
 
 
-def _job(job: Tuple[int, bool, bool], folder: Path) -> Dict[str, Any]:
-    seed, final, through_talk = job
+def _job(job: Tuple[int, bool, bool, bool], folder: Path) -> Dict[str, Any]:
+    seed, final, through_talk, misled = job
     log: List[Any] = []
-    return {"seed": seed, "sections": test(seed, folder, final, through_talk, log), "log": log}
+    return {"seed": seed, "sections": test(seed, folder, final, through_talk, misled, log), "log": log}
 
 
 def main(argv: Optional[List[str]] = None) -> int:
@@ -266,13 +268,14 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--final", action="store_true", help="report on the reserved final seeds and wordings")
     ap.add_argument("--dir", type=Path, default=Path("/tmp/brains"), help="where raised brains are kept, in minds/ (`mind.benchmark` raises them)")
     ap.add_argument("--through-talk", action="store_true", help="speak to it as `gpt-talk` does, with corrections around it")
+    ap.add_argument("--misled", action="store_true", help="also test a brain that remembers another life")
     ap.add_argument("--workers", type=int)
     ap.add_argument("--log", action="store_true", help="print what went wrong (tuning seeds only)")
     ap.add_argument("--out", type=Path)
     args = ap.parse_args(argv)
     seeds = FINAL_SEEDS if args.final else DEV_SEEDS
     with ProcessPoolExecutor(args.workers or os.cpu_count() or 1) as pool:
-        rows = list(pool.map(partial(_job, folder=args.dir), [(s, args.final, args.through_talk) for s in seeds]))
+        rows = list(pool.map(partial(_job, folder=args.dir), [(s, args.final, args.through_talk, args.misled) for s in seeds]))
     for section in rows[0]["sections"]:
         print(section)
         for k in rows[0]["sections"][section]:
