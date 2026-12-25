@@ -128,10 +128,12 @@ Every change **must** preserve these invariants:
 - `neurogenesis/training/` — Developmental & GPT training pipelines.
 - `neurogenesis/server/` & `web/` — FastAPI server and interactive Brain / Spiking GPT Studio UI.
 - `tests/` — Pytest suite (`test_engine.py`, `test_brain.py`, `test_transformer.py`, `test_api.py`, `test_stress_benchmark.py`, `test_relational_and_multiturn.py`, `test_told_descriptions.py`, `test_combined_brain.py`, `test_conversation.py`, `test_word_kinds.py`, `test_acting.py`, `test_wishes.py`, `test_mind.py`, `test_joined_language.py`, `test_language_test.py`, `test_living_home.py`, `test_what_helps.py`, and one for each other skill).
-- `neurogenesis/mind/` — One brain with every skill (`gpt-talk --every-skill`):
+- `neurogenesis/mind/` — One brain with every skill (`gpt-talk --every-skill`, which also learns from corrections):
   - `mind.py` — `Mind`: a `Conversation` that also meets real things, asks what they are, fetches tools, thinks events through, gives reasons, carries out plans, gets what is wished for, and keeps a notebook. `Switchboard` learns which skill a sentence needs. `learn_everything` teaches it all, `save`/`load` keep it all.
   - `lessons.py` — sentences that call for each skill. `held_out_wordings.py` — test wordings: DEV for tuning, FINAL only for reporting. Never copy either into the lessons.
   - `benchmark.py` — what each skill loses when one brain learns all of them (alone, joined, and later, after 20 new things), and one talk in which nobody says which skill is needed. Same seeds as `fair_benchmark`.
+  - `one_brain_benchmark.py` — the brain with every skill inside all that is around it (`family.Talk` for corrections, `grounding.Whole` for everyday things): does anything get worse, how far a plan has to be trusted, and how large it all is.
+  - What the skills share: `Mind.meanings` (one row of links per word) and `Mind.diary`. `Mind._pick_up` learns a word that somebody says in passing of a thing that is there; `Mind.sleep` also goes over the diary (`learn_from_diary`). "How" and "why" use `reasoning.plans_for` and answer "i do not know" when no plan is trusted more than `SURE_ENOUGH`.
 - `neurogenesis/world/` — Synthetic multi-sensory concept stimuli.
 - `neurogenesis/training/` — Developmental & GPT training pipelines.
 - `neurogenesis/server/` & `web/` — FastAPI server and interactive Brain / Spiking GPT Studio UI.
@@ -224,6 +226,7 @@ python3 -m neurogenesis.transformer.tool_benchmark           # about 1 min; --sp
 python3 -m neurogenesis.transformer.tool_talk_benchmark      # about 20 min on 4 cores with saved brains (--brains)
 python3 -m neurogenesis.benchmarks.scaling_benchmark          # 24 to 300 objects; about 6 min on 4 cores
 python3 -m neurogenesis.mind.benchmark --dir /tmp/brains     # one brain with all skills; the first time it raises brains and teaches them, about 12 min per 4 seeds
+python3 -m neurogenesis.mind.one_brain_benchmark --dir /tmp/brains   # uses the minds of mind.benchmark; --whole adds the everyday things (raises them first, 13 min per brain)
 python3 -m neurogenesis.benchmarks.word_meanings_benchmark --dir /tmp/brains   # is a word heard in one skill understood in another; needs the minds of mind.benchmark; about 5 min (final seeds 10 min)
 python3 -m neurogenesis.transformer.whole_brain_benchmark    # one brain, every skill; about 25 min on 4 cores
 python3 -m neurogenesis.language_test.run joined             # every language skill in one brain; raises it first (25 min per brain, kept in /tmp)

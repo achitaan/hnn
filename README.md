@@ -88,7 +88,8 @@ python -m neurogenesis words lemon elefant "yellow citrus fruit"
 # Hear it tell, in sentences it builds itself, what it senses and does
 python -m neurogenesis gpt-speak apple*2 coffee bell
 
-# The same brain with every skill: it also foresees events, gives reasons, uses tools, fetches things and keeps a notebook
+# The same brain with every skill: it also foresees events, gives reasons, uses tools, fetches things and keeps a notebook,
+# learns from corrections, and picks up words that are said in passing
 python -m neurogenesis gpt-talk --every-skill --memory talks/every_skill.npz --notebook talks/notes.json --save
 
 # Watch a brain that knows words but no grammar learn to speak from a parent ("you goed ? yes , you went .")
