@@ -227,7 +227,7 @@ def test_things_in_view_are_easier_to_hear(ear):
 
 def test_lessons_of_every_skill_come_with_things_in_view():
     heard = lessons_of_every_skill(1, 40)
-    assert len(heard) == 40 * 23 and all(1 <= len(there) <= 4 for _, there in heard)
+    assert len(heard) == 40 * 24 and all(1 <= len(there) <= 4 for _, there in heard)
     words = {w for said, _ in heard for w in said}
     assert {"why", "heavier", "bring", "soak", "make"} <= words
     assert sum(w in there for said, there in heard for w in said if w in CORE_CONCEPTS) > 200

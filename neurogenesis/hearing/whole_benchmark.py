@@ -15,7 +15,8 @@ Ways of listening:
   never asks   what it makes out at first, from the sound, the words around it and the things in view
   asks         it asks for unclear words, where another word that it may have heard would change what it does (`talk.gist_of`)
 
-and, with --compare, two parts of that taken away: `blind` does not expect things in view, `alone` hears every word by itself.
+and, with --compare, two parts of that taken away: `blind` does not expect things in view, `alone` hears every word by itself;
+and `asks sooner` and `asks soonest`, which are unsure more easily.
 
 Seeds follow `fair_benchmark`: DEV_SEEDS hear the `tuning` people in older wordings, FINAL_SEEDS the `final` people in
 those of `held_out_spoken`.
@@ -37,7 +38,7 @@ from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 
-from neurogenesis.benchmarks.goal_benchmark import ACTS, HELP, asked_there, settle
+from neurogenesis.benchmarks.goal_benchmark import ACTS, HELP, _kept, asked_there, settle
 from neurogenesis.benchmarks.wishes_benchmark import wishes_in_words
 from neurogenesis.conversation.benchmark import WORDINGS, evaluate
 from neurogenesis.hearing import held_out_spoken
@@ -55,7 +56,8 @@ from neurogenesis.transformer.fair_benchmark import DEV_SEEDS, FINAL_SEEDS
 from neurogenesis.world.home_world import split_wishes
 
 WORDINGS["spoken"] = (held_out_spoken.TALK, held_out_spoken.REFERENCES)
-WAYS, COMPARED = ("typed", "never asks", "asks"), ("blind", "alone")
+WAYS, COMPARED = ("typed", "never asks", "asks"), ("asks sooner", "asks soonest", "blind", "alone")
+SOONER = {"asks sooner": 20.0, "asks soonest": 28.0}      # lead below which it is unsure, instead of `Ear.UNSURE`
 PARTS = ("small talk", "skills", "errands")
 EACH = 60              # recordings of a word that may be said
 Listen = Callable[[List[str], Callable[[Sequence[str]], object], Sequence[str]], List[str]]
@@ -81,7 +83,8 @@ class Listening:
         self.room.spoken += len(spoken)
         self.room.sentences += 1
         more: Dict[str, Any] = {}
-        if self.way == "asks":
+        self.ear.UNSURE = SOONER.get(self.way, Ear.UNSURE)
+        if self.way.startswith("asks"):
             more = dict(again=lambda i, _: self.room.repeat(words[i]), gist=gist)
         heard = self.ear.hear_sentence(said, 1 if self.way == "alone" else 3, False, there=() if self.way in ("blind", "alone") else there, **more)
         self.words += len(spoken)
@@ -192,19 +195,21 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--seeds", type=int, nargs="+")
     ap.add_argument("--parts", nargs="+", choices=PARTS, default=PARTS)
     ap.add_argument("--compare", action="store_true")
+    ap.add_argument("--ways", nargs="+", choices=(*WAYS, *COMPARED))
     ap.add_argument("--n", type=int, default=20, help="conversations, talks of each kind, and errands of each kind, per brain")
     ap.add_argument("--days", type=int, default=20, help="lived alone before the errands")
     ap.add_argument("--dir", type=Path, default=Path("/tmp/brains"), help="where raised brains are kept")
     ap.add_argument("--speech", default=str(FOLDER))
     ap.add_argument("--workers", type=int, default=3, help="each needs about 2.5 GB of memory")
+    ap.add_argument("--keep", type=Path, help="folder for what each job gave, so that a run that was stopped can go on")
     ap.add_argument("--out", type=Path)
     ap.add_argument("--log", type=Path, help="what was said and heard; not for the final wordings")
     args = ap.parse_args(argv)
-    seeds, ways = args.seeds or (FINAL_SEEDS if args.final else DEV_SEEDS), (*WAYS, *(COMPARED if args.compare else ()))
+    seeds, ways = args.seeds or (FINAL_SEEDS if args.final else DEV_SEEDS), args.ways or (*WAYS, *(COMPARED if args.compare else ()))
     run = partial(run_job, folder=args.dir, speech=args.speech, final=args.final, ways=ways, n=args.n, days=args.days)
     with ProcessPoolExecutor(args.workers) as pool:
         list(pool.map(partial(_raise_ear, speech=args.speech), seeds))
-        rows = list(pool.map(run, [(s, p) for p in args.parts for s in seeds]))
+        rows = list(pool.map(partial(_kept, run=run, keep=args.keep), [(s, p) for p in args.parts for s in seeds]))
     found = judge(rows, seeds, ways)
     for name, line in found.items():
         print(f"{name:52s}" + "".join(f"{way} {100 * line[way]:5.1f}  " for way in ways if way in line)

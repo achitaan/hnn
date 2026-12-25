@@ -61,6 +61,7 @@ NEW_WORDS: Tuple[str, ...] = (
 )
 
 
+ERRANDS = ("bring", "that", "than", "the", "others", "something", "but", "not")        # what people at home say on errands (`world.living_home`)
 COMMON = 300          # words that adults say to children most often, which the ear learns whether a lesson has them or not
 STRANGE = 600         # and those after them, to try how it takes words that it does not know
 FEW = 150             # recordings kept of words that it is not taught
@@ -88,7 +89,7 @@ def vocabulary() -> Tuple[str, ...]:
     whom, and the most common ones. Words that only test wordings have are not among them.
     """
     words = {w for seed in range(4) for lesson in build_lessons(6000, seed) for w in lesson.words}
-    lessons = _in(goals.LESSONS, goals.VERBS, skills.LESSONS) | _words([*words, *CORE_CONCEPTS, *ATTRIBUTE_WORDS, *COMPARING, *EVENTS, "bring"])
+    lessons = _in(goals.LESSONS, goals.VERBS, skills.LESSONS) | _words([*words, *CORE_CONCEPTS, *ATTRIBUTE_WORDS, *COMPARING, *EVENTS, *ERRANDS])
     return tuple(sorted(lessons | {*_often_heard()[:COMMON]}))
 
 

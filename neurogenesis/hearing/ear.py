@@ -40,6 +40,7 @@ HOP = 2             # moments between two looks
 PARTS = 8           # parts of a second that word neurons tell apart
 WINNERS = 10        # sound cells that fire at each look
 START, END = "<start>", "<end>"
+SHORT = 3           # letters; there are no recordings of shorter words, and they are always typed
 
 
 def _change(x: np.ndarray, reach: int, axis: int) -> np.ndarray:
@@ -347,10 +348,10 @@ class Ear:
         return 10.0 * (np.arange(cells.shape[1]) + self.groups[0].length / 2), cells[0], drive[0]
 
     # -- Sentences ---------------------------------------------------------------
-    @staticmethod
-    def around(words: Sequence[Optional[str]], i: int) -> List[Tuple[str, ...]]:
-        """What the neighbours of a word say about it."""
-        framed = [START, START, *[w or "?" for w in words], END, END]
+    def around(self, words: Sequence[Optional[str]], i: int) -> List[Tuple[str, ...]]:
+        """What the neighbours of a word say about it. All words that are new to it count as the same."""
+        new = lambda w: not w or w not in self.index and w.isalpha() and len(w) >= SHORT
+        framed = [START, START, *["?" if new(w) else w for w in words], END, END]
         b2, b1, _, a1, a2 = framed[i:i + 5]
         return [("after", b1), ("before", a1), ("two after", b2), ("two before", a2)]
 
