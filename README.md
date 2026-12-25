@@ -92,6 +92,9 @@ python -m neurogenesis gpt-speak apple*2 coffee bell
 # learns from corrections, and picks up words that are said in passing
 python -m neurogenesis gpt-talk --every-skill --memory talks/every_skill.npz --notebook talks/notes.json --save
 
+# With an offline encyclopedia: what it does not know it looks up, says where it read it, and still knows it days later
+python -m neurogenesis gpt-talk --every-skill --library --memory talks/every_skill.npz --save
+
 # Watch a brain that knows words but no grammar learn to speak from a parent ("you goed ? yes , you went .")
 python -m neurogenesis gpt-parent
 

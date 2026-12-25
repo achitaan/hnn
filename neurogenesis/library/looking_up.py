@@ -8,7 +8,8 @@ Asking about the world at large: the brain notices that it does not know, looks 
 
 `LookingUp` goes around a conversation (`Talk` or `Mind`), as `Talk` goes around `Mind`: what is about the brain's own
 world goes on to that conversation, word for word. `Elsewhere`, a spiking circuit, learned from sentences of both kinds
-which is which. Fixed by hand: that it first asks its memory and only then the library, and how it puts its answer.
+which is which. Fixed by hand: that it first asks its memory and only then the library, that it also looks up a question with an unknown
+word in it that its own world left it lost at, and how it puts its answer.
 """
 
 from __future__ import annotations
@@ -21,7 +22,7 @@ from typing import Any, Hashable, List, Optional, Sequence, Set
 
 import numpy as np
 
-from neurogenesis.conversation.conversation import NEW, Listener, Reply
+from neurogenesis.conversation.conversation import LOST, NEW, Listener, Reply
 from neurogenesis.conversation.sorting import Sorter
 from neurogenesis.library.encyclopedia import words_in
 from neurogenesis.library.questions import plain
@@ -77,6 +78,9 @@ class Elsewhere:
             shape, kind = lessons[int(i)]
             self.sorter.practise([self._cues(shape)], [kind], lr)
 
+    def has_strange(self, text: str) -> bool:
+        return any(w.isalnum() and self.ear.sort_of(w) == NEW for w in words_in(text.lower()))
+
     def is_at_large(self, text: str) -> bool:
         words = words_in(text.lower())
         if not words or words[-1] in (".", "!") and not set(words) & set(ASKING):
@@ -107,7 +111,9 @@ class LookingUp:
         question = _ORDER.sub("", text)
         if question == text and not self.elsewhere.is_at_large(text):
             self.last = None
-            return self.talk.say(text)
+            reply = self.talk.say(text)
+            if reply.text != LOST or not text.endswith("?") or not self.elsewhere.has_strange(text):
+                return reply                # else its own world has no answer, and it names something not of that world
         return Reply(self._put(self.find_out(question)), LOOK_UP)
 
     def find_out(self, question: str, options: Sequence[str] = ()) -> Optional[Finding]:

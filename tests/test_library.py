@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from neurogenesis.conversation.conversation import NEW, Reply
+from neurogenesis.conversation.conversation import LOST, NEW, Reply
 from neurogenesis.library.encyclopedia import Encyclopedia, _article_rows, stem, words_in, write
 from neurogenesis.library.judging import Judge
 from neurogenesis.library.looking_up import DO_NOT_KNOW, LOOK_UP, Elsewhere, LookingUp
@@ -127,6 +127,15 @@ def test_it_looks_up_remembers_and_can_be_corrected(shelf, circuits):
     assert brain.say("how do you know ?").text == "you told me three days ago ."
     assert brain.say("What is the chemical symbol of gold?").text == DO_NOT_KNOW
     assert len(talk.heard) == 1
+
+
+def test_a_question_that_leaves_it_lost_is_looked_up_if_a_word_is_unknown(shelf, circuits):
+    talk = _Talk()
+    talk.say = lambda text: Reply(LOST, "lost")
+    brain = LookingUp(talk, *circuits, Reader([shelf], 1), seed=1)
+    brain.elsewhere = SimpleNamespace(is_at_large=lambda text: False, has_strange=circuits[0].has_strange)
+    assert brain.say("is the bell soft ?").text == LOST and brain.looked_up == 0
+    assert brain.say("is the bell of Norway soft ?").kind == LOOK_UP and brain.looked_up == 1
 
 
 def test_everything_it_found_out_is_saved(shelf, circuits, tmp_path):
