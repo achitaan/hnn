@@ -27,6 +27,8 @@ import numpy as np
 
 CACHE = Path.home() / ".cache" / "neurogenesis" / "library"
 SOURCE = "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.simple/train-00000-of-00001.parquet"
+LARGE_SOURCE = "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/main/20231101.en/train-{:05d}-of-{:05d}.parquet"
+LARGE_FILES, LONG_ARTICLE, BEGINNING = 41, 3000, 6      # letters an article must have, passages that are kept of it
 LONGEST = 90       # words in a passage, about
 _WORD = re.compile(r"[A-Za-z0-9]+(?:'[a-z]+)?|[^\sA-Za-z0-9]")
 
@@ -100,6 +102,10 @@ def _article_rows(articles: Sequence[Tuple[str, str]]) -> List[Row]:
     return [(title, text, keys(words_in(text)) + keys(words_in(title))) for article in articles for title, text in _passages(article)]
 
 
+def _beginning_rows(articles: Sequence[Tuple[str, str]]) -> List[Row]:
+    return [row for article in articles for row in _article_rows([article])[:BEGINNING]]
+
+
 def _sentence_rows(sentences: Sequence[str]) -> List[Row]:
     rows = [("", s.strip(), keys(words_in(s.strip()))) for s in sentences]
     return [r for r in rows if len(r[2]) >= 3]
@@ -140,6 +146,28 @@ def build_science(folder: Path = CACHE / "science", workers: int = 3) -> None:
                     new = [r for r in part if not (hash(r[1]) in seen or seen.add(hash(r[1])))]
                     yield new
 
+    write(rows(), folder)
+
+
+def build_large(folder: Path = CACHE / "large", workers: int = 3) -> None:
+    """
+    The beginnings of the longer articles of the full English Wikipedia (CC BY-SA 4.0), up to `BEGINNING` passages each.
+    Its 41 files (12 GB) are fetched one by one and thrown away again. About an hour, 14 GB on disk.
+    """
+    import pyarrow.parquet as parquet
+
+    def rows() -> Iterator[List[Row]]:
+        with ProcessPoolExecutor(workers) as pool:
+            for n in range(LARGE_FILES):
+                raw = folder / "part.parquet"
+                urllib.request.urlretrieve(LARGE_SOURCE.format(n, LARGE_FILES), raw)
+                chunks = ([(t, x[:BEGINNING * 1000]) for t, x in zip(b["title"].to_pylist(), b["text"].to_pylist()) if len(x) >= LONG_ARTICLE]
+                          for b in parquet.ParquetFile(raw).iter_batches(4000, columns=["title", "text"]))
+                while some := list(itertools.islice(chunks, 2 * workers)):
+                    yield from pool.map(_beginning_rows, some)
+                raw.unlink()
+
+    folder.mkdir(parents=True, exist_ok=True)
     write(rows(), folder)
 
 
@@ -192,7 +220,7 @@ def write(parts: Iterable[Sequence[Row]], folder: Path) -> None:
 class Encyclopedia:
     def __init__(self, folder: Path = CACHE):
         if not (folder / "vocabulary.json").exists():
-            build_science(folder) if folder.name == "science" else build(folder)
+            {"science": build_science, "large": build_large}.get(folder.name, build)(folder)
         self.folder = folder
         self.number = {w: i for i, w in enumerate(json.loads((folder / "vocabulary.json").read_text()))}
         self._where, self._worth = (np.load(folder / f"{n}.npy", mmap_mode="r") for n in ("where", "worth"))
@@ -239,9 +267,48 @@ class Encyclopedia:
             held[here] = False
         return out
 
+    def times(self, word: str) -> int:
+        """How many passages hold it."""
+        return len(self._holding(stem(word)))
+
     def rarity(self, word: str) -> float:
         """How much a word narrows a search down: 0 if every passage held it, about 14 if one does or none."""
         return float(np.log(1 + len(self) / (len(self._holding(stem(word))) + 1.0)))
+
+    def _best(self, parts: Sequence[slice], n: int) -> List[Tuple[int, float]]:
+        """The n best by the scores as they stand, which come from the words in `parts`."""
+        score = self._score
+        # The best n are at least as good as the n-th best of those that hold the word most telling here
+        some = min(parts, key=lambda at: at.stop - at.start if at.stop - at.start >= n else len(self))
+        first = score[self._where[some]]
+        least = np.partition(first, len(first) - n)[len(first) - n] if len(first) >= n else np.finfo(np.float32).tiny
+        could = np.flatnonzero(score >= least)
+        best = could[np.argsort(-score[could], kind="stable")][:n]
+        return [(int(i), float(score[i])) for i in best]
+
+    def search_each(self, words: Sequence[str], more: Sequence[Sequence[str]], n: int, weight: float) -> List[List[Tuple[int, float]]]:
+        """The same as a `search` for `words` with each of `more` added, whose words count `weight` times. All are stems."""
+        number = lambda ks: list(dict.fromkeys(k for k in (self.number.get(stem(w)) for w in ks if w.lower() not in COMMON) if k is not None))
+        shared, score, out = number(words), self._score, []
+        parts = [slice(self._from[k], self._from[k + 1]) for k in shared]
+        for at in parts:
+            score[self._where[at]] += np.float32(1.0) * self._worth[at]
+        for one in more:
+            own = number(one)
+            if set(own) & set(shared):
+                out.append(None)             # such a word would have to be counted anew
+                continue
+            here = [slice(self._from[k], self._from[k + 1]) for k in own]
+            before = [score[self._where[at]] for at in here]
+            for at in here:
+                score[self._where[at]] += weight * self._worth[at]
+            self.searches += 1
+            out.append(self._best(parts + here, n) if parts or here else [])
+            for at, was in zip(here, before):
+                score[self._where[at]] = was
+        for at in parts:
+            score[self._where[at]] = 0.0
+        return [self.search([*words, *one], n, [1.0] * len(words) + [weight] * len(one)) if found is None else found for one, found in zip(more, out)]
 
     def search(self, words: Sequence[str], n: int = 10, weights: Optional[Sequence[float]] = None) -> List[Tuple[int, float]]:
         """The numbers of the passages that fit the words best, with how well they fit."""
@@ -258,13 +325,7 @@ class Encyclopedia:
         parts = [slice(self._from[k], self._from[k + 1]) for k in weigh]
         for at, much in zip(parts, weigh.values()):
             score[self._where[at]] += much * self._worth[at]
-        # The best n are at least as good as the n-th best of those that hold the word most telling here
-        some = min(parts, key=lambda at: at.stop - at.start if at.stop - at.start >= n else len(self))
-        first = score[self._where[some]]
-        least = np.partition(first, len(first) - n)[len(first) - n] if len(first) >= n else np.finfo(np.float32).tiny
-        could = np.flatnonzero(score >= least)
-        best = could[np.argsort(-score[could], kind="stable")][:n]
-        found = [(int(i), float(score[i])) for i in best]
+        found = self._best(parts, n)
         for at in parts:
             score[self._where[at]] = 0.0
         return found

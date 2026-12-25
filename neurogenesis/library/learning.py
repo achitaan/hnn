@@ -94,7 +94,8 @@ def learn_to_read(shelves: Sequence[Encyclopedia], seed: int = 0, workers: int =
     """Read for questions whose answers it is told (the first time also what is on the pages is noted down, for all brains)."""
     folders = [s.folder for s in shelves]
     reader = Reader(shelves, seed)
-    reader.practise_finding(lessons("general", folders[:1], workers), [what_is_asked(q.question).sort for q in questions.general("practice")])
+    reader.practise_finding(lessons("general", folders[:1], workers))
+    reader.practise_looking_again(lessons("again", folders, workers), [what_is_asked(q.question).sort for q in questions.general("practice")])
     reader.practise_choosing(lessons("science", folders, workers))
     return reader
 
