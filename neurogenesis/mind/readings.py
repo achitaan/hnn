@@ -36,7 +36,7 @@ YES = frozenset({"yes", "yeah", "yep", "sure", "right", "exactly", "okay", "plea
 NO = frozenset({"no", "nope", "not", "nah"})
 STOPS = frozenset(".?!;")
 HARMLESS = frozenset({ADD, SAME, TAKE, NOTHING})      # nothing comes of these but a word about the thing
-TRIED = (DESCRIBE, CONFIRM, IDENTIFY, ADD, REMOVE, TELL, NOTHING, TAKE)      # kinds of talk that the two are compared on
+LATER = 0.25         # share of the wordings that it first has to do without, to see how it copes with new ones
 SHORT = 4            # words an answer to a question of its own may have
 
 
@@ -50,7 +50,7 @@ class Guess:
 class Readings:
     """The part of a `Mind` that settles what an utterance is taken for."""
 
-    SURE_OF_WORDS = 0.5      # how often a way of listening must have been right in such cases to be believed without asking
+    SURE_OF_WORDS = 0.6      # how often a way of listening must have been right in such cases to be believed without asking
     gist: Optional[Gist] = None
     guess: Optional[Guess] = None
 
@@ -81,7 +81,7 @@ class Readings:
             wants, lead = call, weigh(calls, self.switch._cues(words, self._in_view(words)), frozenset(calls.kinds), TALK).lead
             if call == HAPPEN:
                 wants = next(w for w in words if w in self._deeds())
-        return wants, ("taught", self._group(wants), level(lead, (0.3, 1, 2, 3)), level(familiar, (0.4, 0.6, 0.8)))
+        return wants, ("taught", level(lead, (0.3, 1, 2, 3)), level(familiar, (0.4, 0.6, 0.8)), self._group(wants))
 
     def _second_reading(self: "Mind", words: Sequence[str]) -> Tuple[str, Tuple[str, ...]]:
         """The loose way."""
@@ -90,7 +90,13 @@ class Readings:
         if self._deeds():
             possible |= {WHY, *((HOW, MAKE) if {"quality", NEW} & {*sorts} else ())}
         hunch = self.gist.hunch(words, frozenset(possible))
-        return hunch.wants, ("loose", self._group(hunch.wants), level(hunch.lead, (0.3, 0.6, 1, 2, 3)))
+        return self._as_things_are(hunch.wants, words), ("loose", level(hunch.lead, (0.3, 0.6, 1, 2, 3)), self._group(hunch.wants))
+
+    def _as_things_are(self: "Mind", wants: str, words: Sequence[str]) -> str:
+        """Somebody who wants a thing that is not here wants it fetched; one that is here they have already."""
+        if wants in (TAKE, WISH) and self._names_something(words):
+            return NOTHING if self._thing_in(words) in self.scene else WISH
+        return wants
 
     def _same(self: "Mind", a: str, b: str) -> bool:
         return a == b or a in HARMLESS and b in HARMLESS
@@ -139,13 +145,9 @@ class Readings:
         """Do what is wanted; None if there is nothing it could do about it."""
         thing, one = self._thing_in(words), self._in_one(words)
         reply: Optional[str] = None
-        if wants == TAKE and thing is not None and thing not in self.scene and self._names_something(words):
-            wants = WISH          # somebody has to go and get it first
+        wants = self._as_things_are(wants, words)
         if wants == WISH:
-            named = self._names_something(words)
-            if named and thing in self.scene:
-                wants = NOTHING
-            elif not named and self._at_hand(one):
+            if not self._names_something(words) and self._at_hand(one):
                 wants = IDENTIFY
             elif self.wishes is not None and self.actor is not None:
                 goal = self.wishes.understand(" ".join(one), surely=True)
@@ -185,12 +187,12 @@ class Readings:
             return None
         if wants in self._deeds():
             return f"do you want me to {wants} the {name} ?"
-        about = {DESCRIBE: "do you want to know what the {n} is like ?", REMOVE: "is the {n} gone ?", ADD: "is there a {n} here ?"}
+        about = {DESCRIBE: "do you want to know what the {n} is like ?", REMOVE: "is the {n} gone ?", ADD: "is there {a} {n} here ?"}
         if quality is not None:
             about.update({
                 HOW: "do you want to know how to make the {n} {q} ?", WHY: "do you want to know why the {n} is {q} ?", MAKE: "do you want me to make the {n} {q} ?",
                 CONFIRM: "do you want to know if the {n} is {q} ?", TELL: "do you mean that the {n} is {q} now ?"})
-        return about[wants].format(n=name, q=quality) if wants in about else None
+        return about[wants].format(n=name, q=quality, a="an" if name[0] in "aeiou" else "a") if wants in about else None
 
     def _ask_whether(self: "Mind", words: Sequence[str], order: Sequence[str]) -> Optional[Reply]:
         order = [w for w in order if self._in_question(w, words) is not None]
@@ -235,10 +237,10 @@ def _garbled(gist: Gist, words: Sequence[str], other: Sequence[str], keep: Froze
     return out
 
 
-def learn_gist(mind: "Mind", seed: int, n: int = 1600, n_overheard: int = 5000, n_tried: int = 900) -> None:
+def learn_gist(mind: "Mind", seed: int, n: int = 1600, n_overheard: int = 5000, n_tried: int = 2500) -> None:
     """
-    Learn to listen loosely, and then, from sentences that are not quite like any lesson, how far each way of
-    listening can be trusted. Comes after everything else, since it learns from what the older circuits make of real talk.
+    Learn to listen loosely, first without some of the wordings. When it meets those for the first time, it finds out how
+    far each way of listening can be trusted with something new; only then does it learn them too. Comes after everything else, since it learns from what the older circuits make of real talk.
     """
     ear, rng, deeds = mind.listener, np.random.default_rng(seed + 251_000), sorted(mind._deeds())
     ways = (HOW, WHY, MAKE) if deeds else ()
@@ -257,19 +259,37 @@ def learn_gist(mind: "Mind", seed: int, n: int = 1600, n_overheard: int = 5000, 
         if len(about) >= n_overheard and len(talk) >= n_overheard:
             break
     goals = split_wishes(seed)[0] if mind.wishes is not None else []
-    gist.learn([*gist.lessons(goals, n, deeds, talk), *gist.overhear(about)])
+    lessons = gist.lessons(goals, n, deeds, talk)
+    wordings = sorted({gist.wording(words, deeds) for _, words in lessons})
+    later = {w for w in wordings if rng.random() < LATER}
+    known, new = [], []
+    for lesson in [*lessons, *gist.overhear(about)]:
+        (new if gist.wording(lesson[1], deeds) in later else known).append(lesson)
+    gist.learn(known)
     mind.listen_with(gist)
+    _try(mind, gist, new, n_tried, rng, [w for words in talk for w in words if w.isalnum()])
+    again = rng.permutation(len(known))[:2 * len(new)]
+    gist.learn([*new, *(known[int(i)] for i in again)], (0.04, gist.LR[1]))
 
-    keep, other = frozenset({*deeds, "it"}), [w for words in talk for w in words if w.isalnum()]
-    tried: List[Heard] = [x for x in gist.lessons(goals, max(n_tried // 6, 1), deeds, talk) if x[0] in {*TRIED, *ways, *deeds, WISH}]
-    for i in rng.permutation(len(tried))[:n_tried]:
-        wants, words = tried[int(i)]
-        words = ear.plain(words if i % 3 == 0 else _garbled(gist, words, other, keep))
+
+def _try(mind: "Mind", gist: Gist, tried: Sequence[Heard], n: int, rng: np.random.Generator, other: Sequence[str]) -> None:
+    """How often each way of listening is right about wordings it has not met yet, where the two disagree."""
+    keep = frozenset({*mind._deeds(), "it"})
+    kinds = sorted({wants for wants, _ in tried})
+    piles = [[words for wants, words in tried if wants == kind] for kind in kinds]
+    for i in range(n):
+        wants, pile = kinds[i % len(kinds)], piles[i % len(kinds)]
+        words = pile[int(rng.integers(len(pile)))]
+        words = gist.ear.plain(words if rng.random() < 0.4 else _garbled(gist, words, other, keep))
         if not any(w.isalnum() for w in words):
             continue
         mind.start_over()
         mind.scene = [str(x) for x in rng.choice(CORE_CONCEPTS, 2, replace=False)]
         mind.last = mind.scene[-1]
-        for heard, case in (mind._first_reading(words), mind._second_reading(words)):
-            gist.trust.note(case, mind._same(heard, wants))
+        wants = mind._as_things_are(wants, words)
+        (first, case), (second, loose_case) = mind._first_reading(words), mind._second_reading(words)
+        gist.tried.append((wants, list(words), first, case, second, loose_case))
+        if not mind._same(first, second):
+            gist.trust.note(case, mind._same(first, wants))
+            gist.trust.note(loose_case, mind._same(second, wants))
     mind.start_over()

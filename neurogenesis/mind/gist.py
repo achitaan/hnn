@@ -40,6 +40,7 @@ Heard = Tuple[str, List[str]]      # what is wanted, and the words
 
 _STOPS = frozenset(".?!;,")
 _SAID = {"quality": "<quality>", "thing": "<thing>"}
+UNHEARD = "<new>"
 
 
 def _roots(word: str) -> List[str]:
@@ -106,7 +107,7 @@ class Trust:
 
     def of(self, case: Tuple[str, ...]) -> float:
         trust = 0.5
-        for key in (case[:1], case[:2], case):
+        for key in (case[:n] for n in range(1, len(case) + 1)):
             right, all_ = self.tally.get(key, (0, 0))
             trust = (right + self.WEIGHT * trust) / (all_ + self.WEIGHT)
         return trust
@@ -124,6 +125,8 @@ class Gist:
     LIVED_LR = 0.05         # for what it learns from being answered ...
     LIVED_TIMES = 5         # ... which it goes over so many times, each time together with ...
     REHEARSED = 3           # ... so many of its old lessons
+    HEARD = 3               # in so many lessons a word must have been to be known by itself
+    NEW_WORD = 0.15         # how often a quality in a lesson is taken for a word it never heard
     ROOM = 1000             # lessons it can keep in mind for that
 
     def __init__(self, ear: Listener, words: Optional[WordStore], kinds: Sequence[str], seed: int = 0):
@@ -133,7 +136,10 @@ class Gist:
         self._described: Dict[str, Tuple[str, ...]] = {}
         self.common: Set[str] = set()       # words heard so often that a dictionary adds nothing
         self.memories: List[Heard] = []
+        self.talk: List[List[str]] = []     # short things that people say around what they want
+        self.heard: Set[str] = set()        # words that some lessons had, so that it can go by the word itself
         self.trust = Trust()
+        self.tried = []
 
     # -- What there is to go by ------------------------------------------------------
     def _look_up(self, words: Sequence[str]) -> None:
@@ -143,27 +149,30 @@ class Gist:
                 self._described[w] = tuple(sorted(d))
 
     def shape(self, words: Sequence[str]) -> List[str]:
-        """The sentence with every known thing and quality as just that."""
-        return [_SAID.get(self.ear.sort_of(w) or "", w) for w in words]
+        """The sentence with every known thing and quality as just that, and every word it hardly ever heard as a new one."""
+        said = [_SAID.get(self.ear.sort_of(w) or "", w) for w in words]
+        return [UNHEARD if self.heard and w.isalnum() and w not in self.heard else w for w in said]
 
     def cues(self, words: Sequence[str], shape: Optional[Sequence[str]] = None, lost: FrozenSet[int] = frozenset()) -> List[Tuple[str, ...]]:
         shape = self.shape(words) if shape is None else shape
-        self._look_up([s for s in shape if s not in self.common])
+        named = [w if s == UNHEARD else s for w, s in zip(words, shape)]
+        self._look_up([s for s in named if s not in self.common])
         said = [w for i, w in enumerate(shape) if i not in lost]
         plain = [w for w in said if w not in _STOPS]
         cues: List[Tuple[str, ...]] = [("has", w) for w in plain]
-        cues += [("like", d) for w in plain if w not in self.common for d in (w, *_roots(w), *self._described.get(w, ()))]
+        cues += [("like", d) for i, w in enumerate(named) if i not in lost and w not in _STOPS and w not in self.common for d in (w, *_roots(w), *self._described.get(w, ()))]
         cues += [("like", x) for i, (w, s) in enumerate(zip(words, shape)) if s == "<quality>" and i not in lost for x in (w, self.ear.meaning(w) or w)]
         cues += [("pair", a, b) for a, b in zip(["<start>", *said], [*said, "<end>"])]
         cues += [("near", a, b) for i, a in enumerate(plain) for b in plain[i + 2:i + 4]]
-        cues += [("first", *plain[:1]), ("ends", *shape[-1:]), ("holds", *(str(x in plain) for x in ("<thing>", "it", "<quality>")), *shape[-1:])]
+        cues += [("first", *plain[:1]), ("ends", *shape[-1:]), ("holds", *(str(x in plain) for x in ("<thing>", "it", "<quality>", UNHEARD)), *shape[-1:])]
         return list(dict.fromkeys(cues))
 
     # -- Learning ----------------------------------------------------------------------
-    def _talked_around(self, words: List[str], talk: Sequence[List[str]]) -> List[str]:
-        if not talk or self.rng.random() > self.TALKED_AROUND:
-            return words
-        extra = talk[int(self.rng.integers(len(talk)))]
+    def _talked_around(self, words: Sequence[str]) -> List[str]:
+        """With something else said before or after it."""
+        if not self.talk or self.rng.random() > self.TALKED_AROUND:
+            return list(words)
+        extra = self.talk[int(self.rng.integers(len(self.talk)))]
         joint = [[","], ["."], []][int(self.rng.integers(3))]
         if self.rng.random() < 0.6:
             return [*extra, *joint, *words]
@@ -172,24 +181,23 @@ class Gist:
     def lessons(self, goals: Sequence[Goal], n: int, events: Sequence[str], talk: Sequence[List[str]] = ()) -> List[Heard]:
         """About `n` for each of its kinds. `talk`: things people say that ask nothing."""
         rng = self.rng
-        short = [t for t in talk if len(t) <= 5]
-        out = [(lesson.kind, self._talked_around(list(lesson.words), short)) for lesson in build_lessons(6 * n, self.seed + 5)]
+        out = [(lesson.kind, list(lesson.words)) for lesson in build_lessons(6 * n, self.seed + 5)]
         slots = {"n": CORE_CONCEPTS, "q": ATTRIBUTE_WORDS, "e": sorted(events)}
         if events:
             for call in (HOW, WHY, MAKE):
-                out += [(call, self._talked_around(words, short)) for words in build(call, n, slots, rng)]
-            out += [(next(w for w in words if w in events), self._talked_around(words, short)) for words in build(HAPPEN, n // 2, slots, rng)]
+                out += [(call, words) for words in build(call, n, slots, rng)]
+            out += [(next(w for w in words if w in events), words) for words in build(HAPPEN, n // 2, slots, rng)]
         for _ in range(n if goals else 0):
             goal = goals[rng.integers(len(goals))]
             ways = ways_to_say(goal)
             wordings = WISH_LESSONS[ways[rng.integers(len(ways))]]
-            out.append((WISH, self._talked_around(list(say_wish(goal, wordings[rng.integers(len(wordings))], rng).words), short)))
+            out.append((WISH, list(say_wish(goal, wordings[rng.integers(len(wordings))], rng).words)))
             # What is said about "something cold" can be said about "the apple" just as well
             wording = str(rng.choice(WISH_LESSONS["unspoken"]))
             named = f"{('the', 'a', 'my', 'some')[int(rng.integers(4))]} {CORE_CONCEPTS[int(rng.integers(len(CORE_CONCEPTS)))]}"
             for phrase in ("something {q}", "a {q} thing", "one that is {q}"):
                 wording = wording.replace(phrase, named)
-            out.append((WISH, self._talked_around(wording.split(), short)))
+            out.append((WISH, wording.split()))
         told: Dict[str, List[str]] = {}
         for what, text in heard("train"):
             if what in self.kinds:
@@ -214,20 +222,29 @@ class Gist:
                     out.append((hunch.wants, words))
         return out
 
-    def learn(self, lessons: Sequence[Heard]) -> None:
+    def wording(self, words: Sequence[str], events: Sequence[str] = ()) -> str:
+        """What two lessons share that differ only in what they are about."""
+        return " ".join("<event>" if w in events else w for w in self.shape(words))
+
+    def learn(self, lessons: Sequence[Heard], lr: Tuple[float, float] = LR) -> None:
         often: Dict[str, int] = {}
         for _, words in lessons:
             for w in set(words):
                 often[w] = often.get(w, 0) + 1
-        self.common = {w for w, k in often.items() if k > 0.01 * len(lessons)}
+        self.talk = [words for wants, words in lessons if wants == NOTHING and len(words) <= 5]
+        self.common |= {w for w, k in often.items() if k > 0.01 * len(lessons)}
+        self.heard |= {w for w, k in often.items() if k >= self.HEARD}
         order = self.rng.permutation(len(lessons))
-        for i, lr in zip(order, np.geomspace(*self.LR, len(order))):
-            self._practise(*lessons[int(i)], lr)
-        self.memories = [lessons[int(i)] for i in order[:self.ROOM]]
+        for i, now in zip(order, np.geomspace(*lr, len(order))):
+            wants, words = lessons[int(i)]
+            self._practise(wants, words if wants == NOTHING else self._talked_around(words), now)
+        self.memories = [*self.memories, *(lessons[int(i)] for i in order)]
+        self.memories = [self.memories[int(i)] for i in self.rng.permutation(len(self.memories))[:self.ROOM]]
 
     def _practise(self, wants: str, words: Sequence[str], lr: float) -> None:
         lost = frozenset(int(j) for j in np.flatnonzero(self.rng.random(len(words)) < self.UNKNOWN))
-        self.wants.practise([self.cues(words, lost=lost)], [wants], lr)
+        shape = [UNHEARD if w == "<quality>" and self.rng.random() < self.NEW_WORD else w for w in self.shape(words)]
+        self.wants.practise([self.cues(words, shape, lost)], [wants], lr)
 
     def be_told(self, wants: str, words: Sequence[str]) -> None:
         """Somebody made clear what they wanted with these words."""
@@ -243,13 +260,13 @@ class Gist:
 
     # -- Saving ---------------------------------------------------------------------------
     def state(self) -> Dict[str, object]:
-        return {"seed": self.seed, "kinds": self.kinds, "wants": self.wants.state(), "common": sorted(self.common), "memories": self.memories,
+        return {"seed": self.seed, "kinds": self.kinds, "wants": self.wants.state(), "common": sorted(self.common), "heard": sorted(self.heard), "memories": self.memories,
                 "trust": [[*k, *v] for k, v in self.trust.tally.items()]}
 
     @classmethod
     def restore(cls, ear: Listener, words: Optional[WordStore], state: Dict[str, object], weights: np.ndarray) -> "Gist":
         gist = cls(ear, words, state["kinds"], state["seed"])
         gist.wants.restore(state["wants"], weights)
-        gist.common, gist.memories = {*state["common"]}, [(k, list(w)) for k, w in state["memories"]]
+        gist.common, gist.heard, gist.memories = {*state["common"]}, {*state["heard"]}, [(k, list(w)) for k, w in state["memories"]]
         gist.trust.tally = {tuple(k): v for *k, right, all_ in state["trust"] for v in [[right, all_]]}
         return gist
