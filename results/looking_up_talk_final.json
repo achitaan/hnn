@@ -1,0 +1,61 @@
+{
+ "part": "final",
+ "brains": {
+  "1001": {
+   "own talk left alone": 0.9965870307167235,
+   "sentences": 293,
+   "taken for questions about the world": 1,
+   "quiz noticed": 0.985,
+   "science noticed": 0.9833333333333333
+  },
+  "1002": {
+   "own talk left alone": 1.0,
+   "sentences": 293,
+   "taken for questions about the world": 0,
+   "quiz noticed": 0.985,
+   "science noticed": 0.9933333333333333
+  },
+  "1003": {
+   "own talk left alone": 0.9931740614334471,
+   "sentences": 293,
+   "taken for questions about the world": 2,
+   "quiz noticed": 0.9875,
+   "science noticed": 0.99
+  },
+  "1004": {
+   "own talk left alone": 0.9897610921501706,
+   "sentences": 293,
+   "taken for questions about the world": 3,
+   "quiz noticed": 0.995,
+   "science noticed": 0.99
+  },
+  "1005": {
+   "own talk left alone": 0.9897610921501706,
+   "sentences": 293,
+   "taken for questions about the world": 3,
+   "quiz noticed": 0.9925,
+   "science noticed": 0.9933333333333333
+  },
+  "1006": {
+   "own talk left alone": 0.9897610921501706,
+   "sentences": 293,
+   "taken for questions about the world": 3,
+   "quiz noticed": 0.9925,
+   "science noticed": 0.9866666666666667
+  },
+  "1007": {
+   "own talk left alone": 0.9931740614334471,
+   "sentences": 293,
+   "taken for questions about the world": 2,
+   "quiz noticed": 0.99,
+   "science noticed": 0.9866666666666667
+  },
+  "1008": {
+   "own talk left alone": 0.9931740614334471,
+   "sentences": 293,
+   "taken for questions about the world": 2,
+   "quiz noticed": 0.9925,
+   "science noticed": 0.9933333333333333
+  }
+ }
+}

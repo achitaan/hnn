@@ -24,7 +24,6 @@ from neurogenesis.mind.mind import Mind
 from neurogenesis.mind.readings import YES
 from neurogenesis.mind.recalling import ELSE, time_in
 from neurogenesis.photos.asking import OTHER
-from neurogenesis.speaking.recount import Telling
 from neurogenesis.transformer.episodes import tokenize_text
 
 UNSURE = 20.0        # lead below which it asks what somebody said, more readily than `Ear` by itself
@@ -47,7 +46,7 @@ class SpokenTalk:
 
     def gist(self, words: Sequence[str]) -> object:
         """As `gist_of`, but it may also be asked to tell all it knows (`speaking.recount.Telling`)."""
-        asked = self.conversation.asked_for(words) if isinstance(self.conversation, Telling) else None
+        asked = getattr(self.conversation, "asked_for", lambda _: None)(words)
         return asked, gist_of(self.mind, words)
 
     def say(self, said: Sequence[Said], repeat: Callable[[int, str], Optional[Said]], spiking: bool = True) -> Reply:

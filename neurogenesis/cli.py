@@ -380,6 +380,24 @@ DEFAULT_EAR = "/tmp/neurogenesis_speech/ears/ear_1.npz"
 NO_EAR = "No ear found at {}. `python -m neurogenesis.hearing.benchmark` raises some in /tmp/neurogenesis_speech/ears."
 
 
+def _with_library(talk: Any, saved: Path, more_books: bool) -> Any:
+    """The same brain with an encyclopedia at hand, and with what it found there on earlier days."""
+    from neurogenesis.library.encyclopedia import CACHE, Encyclopedia
+    from neurogenesis.library.learning import learn_to_look_up, learn_to_read
+    from neurogenesis.library.looking_up import LookingUp
+    from neurogenesis.library.reader import Reader
+
+    print("Getting the library ready (only the first time: downloads of about 900 MB and about 15 minutes, or an hour and 6 GB of disk with --more-books) ...")
+    shelves = [Encyclopedia(f) for f in ([CACHE, CACHE / "science"] if more_books else [CACHE])]
+    kept = CACHE / f"reader_{len(shelves)}.npz"
+    if not kept.exists():
+        learn_to_read(shelves).save(kept)
+    reader, ear = Reader.load(kept, shelves), talk.conversation.listener
+    if saved.with_suffix(".elsewhere.npz").exists():
+        return LookingUp.load(saved, talk, ear, reader)
+    return learn_to_look_up(talk, ear, shelves, reader=reader)
+
+
 def cmd_gpt_talk(args: argparse.Namespace) -> int:
     from neurogenesis.brain.notebook import Notebook
     from neurogenesis.conversation.conversation import learn_to_converse
@@ -434,6 +452,9 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
     sees = getattr(conversation, "photos", None) is not None
     if sees:
         print('"/photo dog.jpg" shows it a photo, or several; then ask "what do you see ?" or "is there a dog ?", or say "this is a zorp .". "/photo" alone takes them away.')
+    if args.library:
+        talk = _with_library(talk, saved, args.more_books)
+        print('Ask it about the world at large, such as "what is the national flower of nepal ?", then "how do you know ?". If it is wrong, say "no , it is ...".')
     if args.every_skill:
         print('It can also do this: "i soak the pillow .", "why is it wet ?", "i want to drink something cold ."')
         print('And it remembers on other days what you said: "is the pillow wet ?", "what did i tell you yesterday ?", "who kicked the bell ?"')
@@ -652,6 +673,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_talk.add_argument("--photos", metavar="BRAIN", help="With --every-skill: give it the sight that `photos.tell --raise BRAIN` learned, to talk about photos")
     p_talk.add_argument("--every-skill", action="store_true", help="One brain with every skill (keep it in another --memory)")
     p_talk.add_argument("--notebook", default=None, help="JSON notebook to write in, and to look things up in when unsure")
+    p_talk.add_argument("--library", action="store_true", help="An offline encyclopedia (Simple English Wikipedia) to look things up in")
+    p_talk.add_argument("--more-books", action="store_true", help="With --library: also 14 million sentences about science")
     p_talk.add_argument("--save", action="store_true", help="Keep the words and things it learned for next time")
     p_talk.add_argument("--no-listen", action="store_true", help="Do without real speech, which tells it how words are used that no lesson had")
     p_talk.add_argument("--memory", default="talks/latest.npz", help="Where they are kept")
