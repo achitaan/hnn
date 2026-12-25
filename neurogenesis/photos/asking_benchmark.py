@@ -9,7 +9,8 @@ Every brain is shown photos it never saw and is asked in plain English. All of i
   which        "which picture has a dog ?", one of four photos (guessing 25%)
   say          "what do you see ?": how many of the content words of its sentence one of five people used, against
                the same sentence with another photo (`say_luck`)
-  feel         "is it cold ?" about a photo of snow, which it knows by touch but is not told that it sees (guessing 50%);
+  feel         "is it cold ?" about a photo of snow, which it knows by touch but is not told that it sees (guessing 50%, and more by always
+               thinking of the same thing, since these have much in common: see `wiped`); `feel_right_thing`: that it speaks of snow then;
                `feel_admits_nothing`: that it does not know, about photos with nothing it ever touched
   means        "is there a zorp ?" after "a zorp is a dog ." (guessing 50%)
   called_*     an invented word said of five photos ("this is a zorp ."), then "is there a zorp ?" and "which one
@@ -21,7 +22,7 @@ is marked and two of five people mention it, and as not there if it is not marke
     whole      the brain with photos
     never      the same brain without them
     wiped      its words lost what they had to do with photos
-    swapped    every word is tied to what belongs to another one
+    swapped    every word is tied to what belongs to another one (`say` stays, as the `Talker` goes by neurons, not by words)
     talk       ten-turn conversations about other things, said while a photo is in view (`talk_with_photo`) and without one
 
 Seeds follow `fair_benchmark`. DEV_SEEDS see COCO's `dev` half in DEV wordings, FINAL_SEEDS the `fresh` photos in FINAL ones.
@@ -184,7 +185,7 @@ class Examiner:
         return {"say": hit / max(1, total), "say_luck": luck / max(1, total), "say_words": total / n}
 
     def feel(self, n: int = 30) -> Dict[str, float]:
-        out = {}
+        out, named = {}, []
         for thing, names in KNOWN_THINGS.items():
             shown = np.flatnonzero(mentions(self.test.photos.captions, names) >= 3)
             others = np.flatnonzero(sum(mentions(self.test.photos.captions, x) for k, x in KNOWN_THINGS.items() if k != thing) == 0)
@@ -195,6 +196,7 @@ class Examiner:
                 q, yes = asked[int(self.rng.integers(len(asked)))]
                 self.show([i])
                 right.append(self.ask(f"feel {thing}", self.phrase("feel", q=q), lambda said: {"yes", "no"} & {*said} == {"yes" if yes else "no"}))
+                named.append(thing in self.log[-1][2].split())
             out[f"feel_{thing}"] = float(np.mean(right))
         # Of photos with nothing it ever touched it should not claim to know
         nothing = np.flatnonzero(sum(mentions(self.test.photos.captions, x) for x in (*KNOWN_THINGS.values(), ("fire", "wood", "wooden"))) == 0)
@@ -202,7 +204,7 @@ class Examiner:
         for i in self.rng.choice(nothing, 2 * n):
             self.show([i])
             humble.append(self.ask("feel nothing", self.phrase("feel", q=str(self.rng.choice(np.ravel(OPPOSITES)))), lambda said: not {"yes", "no"} & {*said}))
-        return {"feel": float(np.mean(list(out.values()))), **out, "feel_admits_nothing": float(np.mean(humble))}
+        return {"feel": float(np.mean(list(out.values()))), "feel_right_thing": float(np.mean(named)), **out, "feel_admits_nothing": float(np.mean(humble))}
 
     def _learned(self) -> Tuple[Any, ...]:
         seen = self.mind.photos

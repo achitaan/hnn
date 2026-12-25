@@ -48,6 +48,9 @@ _STOPS = frozenset(".?!;")
 _HOLD = ("a {n}", "a {n}", "a {n}", "an {n}", "the {n}", "any {n}", "some {n}", "{n}")
 
 
+_OPENERS = (*[""] * 12, "please", "well ,", "zorp ,", "zorp zorp ,", "okay ,", "now", "so", "tell me ,")      # "zorp" is anything it does not know
+
+
 def _frames(starts: Sequence[str], ends: Sequence[str]) -> Tuple[str, ...]:
     return tuple(" ".join(f"{a} {b}".split()) for a in starts for b in ends)
 
@@ -60,10 +63,12 @@ LESSONS: Dict[str, Tuple[str, ...]] = {
                   "would you say there is {a}", "did they photograph {a}", "are those {a}"), tuple(f"{w} ?" for w in _WHERE)),
         *_frames(("i think i see {a}", "say whether there is {a}", "i want to know if you see {a}", "find out if there is {a}", "let me know whether it has {a}"),
                  tuple(f"{w} ." for w in _WHERE)),
-        *_frames(("tell me whether", "check whether", "see if", "please say if", "do you know if", "look whether", "can you tell if", "i ask you if"),
+        *_frames(("tell me whether", "check whether", "see if", "please say if", "do you know if", "look whether", "can you tell if", "i ask you if", "they told me", "i heard that", "maybe", "i hope", "i guess"),
                  ("there is {a}", "you see {a}", "it has {a}", "{a} is there", "you can find {a}")),
         *_frames(("can you make out", "can you recognise", "could you find", "do you notice", "do we see", "will i find", "can we see", "can one see"), tuple(f"{{a}} {w} ?" for w in _WHERE)),
         "are there {a} ?", "are there {a} in it ?", "are there {a} in this photo ?", "are there {a} there ?", "does {a} show up ?", "can {a} be seen ?", "is {a} there ?", "there is {a} , right ?", "you see {a} , do you not ?", "{a} ?", "what about {a} ?", "and {a} ?",
+        "i do not see {a} , do you ?", "you can not see {a} , or can you ?", "there is no {a} , is there ?", "it does not have {a} , does it ?", "are you sure there is no {a} ?",
+        "look for {a} .", "try to find {a} .", "look closely for {a} .", "search it for {a} .", "find {a} in it .", "there should be {a} in it .",
     ),
     EITHER: (
         "is it {l} ?", "is that {l} ?", "do you see {l} ?", "is there {l} ?", "what do you see , {l} ?", "what is it , {l} ?", "{l} ?", "is it more like {l} ?",
@@ -76,6 +81,9 @@ LESSONS: Dict[str, Tuple[str, ...]] = {
         *_frames(("show me", "find", "look for", "give me the one with", "pick the one with", "i want to see", "tell me which one has", "choose the photo with",
                   "get me the picture with", "i would like the one that has", "search for", "one has", "i need the picture that shows"), ("{a} .", "{a} please .")),
         "{a} is in one of them , in which ?", "do you know which one has {a} ?", "where did you see {a} ?", "there is {a} in one of these , where ?",
+        *_frames(("say", "tell me", "do you know", "can you tell", "i forgot", "explain"), ("where {a} is .", "where {a} can be seen .", "in which one {a} is .", "on which photo {a} is .", "which one shows {a} .")),
+        *_frames(("bring me", "lead me to", "get me", "hand me", "i need", "could you show me", "will you find", "can i see", "let me see", "where would i find"), ("{a} .", "{a} please .", "{a} ?")),
+        "is {a} in this one or in that one ?", "is {a} on the left photo or on the other ?", "is it the first or the last one that has {a} ?", "which of them would you call {a} ?",
     ),
     SAY: (
         *_frames(("what do you see", "what is", "what is there", "what is to be seen", "what have we got", "what do we have"), tuple(f"{w} ?" for w in _WHERE)),
@@ -94,6 +102,8 @@ LESSONS: Dict[str, Tuple[str, ...]] = {
     MEANS: (
         "{a} is {b} .", "{a} is the same as {b} .", "{a} means {b} .", "{b} is called {a} .", "{a} is what i call {b} .", "by {a} i mean {b} .", "{a} is just {b} .", "they say {a} for {b} .",
         "{a} and {b} are the same .", "if i say {a} , think of {b} .", "{b} is {a} in my language .", "some people call {b} {a} .", "{a} , that is {b} .", "{a} is my name for {b} .",
+        "do you know that {a} is {b} ?", "have you heard that {a} is {b} ?", "remember that {a} is {b} .", "{a} is a short word for {b} .", "{a} is an old word for {b} .", "{a} is a funny name for {b} .",
+        "{a} is really {b} .", "{a} is only {b} .", "imagine {b} , that is {a} .", "at home we say {a} for {b} .",
         "{a} stands for {b} .", "one can say {a} instead of {b} .", "for {b} we have the word {a} .", "you know {b} , that is {a} .",
         "i call {b} {a} .", "one calls {b} {a} .", "they named {b} {a} .", "where i live {b} is called {a} .", "my family calls {b} {a} .", "you may call {b} {a} .",
     ),
@@ -159,7 +169,7 @@ class PhotoEar:
                 a, b = ("*zorp" if rng.random() < 0.8 else "*" + pick(names)) if kind in (CALLED, MEANS) else "*" + ("zorp" if rng.random() < 0.1 else pick(things) if rng.random() < 0.1 else pick(names)), "*" + pick(names)
                 several = [hold("*" + pick(names)) for _ in range(int(rng.integers(2, 11)))]
                 text = pick(ways).format(a=hold(a), b=hold(b), l=f"{' , '.join(several[:-1])} or {several[-1]}")
-                words = text.split()
+                words = [*pick(_OPENERS).split(), *text.split()]
                 heard.append((kind, [w.lstrip("*") for w in words], [w[0] == "*" for w in words]))
         heard += [(OTHER, list(x.words), [False] * len(x.words)) for x in build_lessons(2 * n // len(KINDS), seed + 24)]
         order = rng.permutation(len(heard))
@@ -172,13 +182,18 @@ class PhotoEar:
             if kind != OTHER and open_:
                 self.plays.practise([self._word_cues(shape, j) for j in open_], [ASKED if asked[j] else LITTLE for j in open_], lr)
 
-    def understand(self, words: Sequence[str], several: bool) -> Tuple[str, List[str]]:
-        """The kind of sentence, and the words it is about. `several`: whether more than one photo is in view."""
+    def understand(self, words: Sequence[str], several: bool, talk: bool = True) -> Tuple[str, List[str]]:
+        """
+        The kind of sentence, and the words it is about. `several`: whether more than one photo is in view. `talk`: whether
+        there is anything else to talk about. If not, a sentence with a word that only photos taught it is about the photos.
+        """
         shape = [self._class(w) for w in words]
         open_ = [i for i, s in enumerate(shape) if s in (SEEN, NEW, "<thing>", "<quality>")]
         may = {SAY, OTHER} | ({THERE, CALLED} if open_ else set()) | ({EITHER, MEANS} if len(open_) > 1 else set()) | ({WHICH} if open_ and several else set())
+        if not talk and SEEN in shape and not {"<thing>", "<quality>", "<act>"} & {*shape}:
+            may -= {OTHER}
         if words[-1] == "?":
-            may -= {CALLED, MEANS}
+            may -= {CALLED}
         if several:
             may -= {CALLED, EITHER}
         kind = self.wants.sort([self._cues(shape)], [frozenset(may)])[0][0] or OTHER
@@ -352,7 +367,7 @@ class PhotoTalk:
     def _wants(self, mind: Any, words: List[str]) -> Tuple[str, List[str]]:
         """What the sentence wants and which words it is about; OTHER if the conversation has more to say about that."""
         words = words if words[-1] in _STOPS else [*words, "."]
-        kind, asked = self.ear.understand(words, several=len(self.fits) > 1)
+        kind, asked = self.ear.understand(words, several=len(self.fits) > 1, talk=bool(mind.scene) and mind.scene != [self.guessed])
         listener = self.ear.ear
         shared = [listener.sort_of(w) not in (None, NEW) for w in asked]        # words that mean something in talk too
         if kind in (THERE, WHICH) and _HEAD_OF.get(listener.meaning(asked[0]) or "", "visual") != "visual":
@@ -387,11 +402,10 @@ class PhotoTalk:
                 return " ".join(f"i see {self.words.words[int((f - self.needed).argmax())]} ." for f in self.fits)
             return " ".join(" ".join(self.talker.say(f)) + " ." for f in self.fits)
         called = [f"{words[words.index(w) - 1]} {w}" if words.index(w) and words[words.index(w) - 1] in ("a", "an") else w for w in asked]
-        if kind == CALLED:
-            if self._known(asked[0]) is None or asked[0] in self.new.names:
-                if not self.new.hear(asked[0], self.fits):
-                    return "i can not learn any more words ."
-                self.fits_new = None
+        if kind == CALLED and (self._known(asked[0]) is None or asked[0] in self.new.names):      # else it says whether it sees that too
+            if not self.new.hear(asked[0], self.fits):
+                return "i can not learn any more words ."
+            self.fits_new = None
             return f"okay , this is {called[0]} ."
         if kind == MEANS:
             new, old = sorted(asked, key=lambda w: self._known(w) is not None)
