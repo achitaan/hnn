@@ -22,7 +22,6 @@ import argparse
 import json
 import re
 import string
-import time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from typing import Any, Dict, Iterator, List, Sequence, Tuple
@@ -40,6 +39,7 @@ from neurogenesis.shared.scoring import paired
 from neurogenesis.transformer.fair_benchmark import DEV_SEEDS, FINAL_SEEDS
 
 NIGHTS = 5
+_shelves: List[Encyclopedia] = []
 
 
 class _Nobody:
@@ -57,14 +57,23 @@ def get_reader(seed: int, shelves: Sequence[Encyclopedia], folder: Path) -> Read
     return Reader.load(path, shelves)
 
 
+def _compare(job: Tuple[List[Path], Any]) -> Any:
+    folders, q = job
+    if [s.folder for s in _shelves] != folders:
+        _shelves[:] = [Encyclopedia(f) for f in folders]
+    return compare_options(q.question, q.options, _shelves)
+
+
 def _share(right: Sequence[bool]) -> float:
     return float(np.mean(right)) if len(right) else 0.0
 
 
-def test(seed: int, shelves: Sequence[Encyclopedia], folder: Path, part: str) -> Dict[str, Any]:
+def test(seed: int, shelves: Sequence[Encyclopedia], folder: Path, part: str, compared: Sequence[Any]) -> Dict[str, Any]:
     """`shelves`: the books it has. Quiz questions are first searched for in the first of them."""
     general, science = questions.general(part), questions.science(part)
     reader = get_reader(seed, shelves, folder)
+    same = {(q.question, tuple(q.options)): c for q, c in zip(science, compared)}
+    reader.compare = lambda question, options, shelves: same[question, tuple(options)]        # what the books say does not depend on the brain
     brain = LookingUp(_Nobody(), None, learn_to_know(seed), reader, seed=seed)       # nothing here needs telling apart from talk
     out: Dict[str, Any] = {}
 
@@ -86,10 +95,8 @@ def test(seed: int, shelves: Sequence[Encyclopedia], folder: Path, part: str) ->
     brain.reader = None
     note("before", *ask())
     brain.reader = reader
-    t = time.time()
     first = ask()
     note("looked up", *first)
-    out["seconds a question"] = (time.time() - t) / (len(general) + len(science))
     out["marks"] = {"quiz": [int(x) for x in first[0]], "science": [int(x) for x in first[2]]}
 
     brain.reader = None                      # the library is closed from here on
@@ -174,10 +181,10 @@ def plain_search(shelves: Sequence[Encyclopedia], part: str) -> Dict[str, float]
 
 
 # -- Running -------------------------------------------------------------------------
-def _job(job: Tuple[int, List[Path], Path, str]) -> Tuple[int, Dict[str, Any]]:
-    seed, folders, folder, part = job
+def _job(job: Tuple[int, List[Path], Path, str, Sequence[Any]]) -> Tuple[int, Dict[str, Any]]:
+    seed, folders, folder, part, compared = job
     shelves = [Encyclopedia(f) for f in folders]
-    return seed, plain_search(shelves, part) if seed < 0 else test(seed, shelves, folder, part)
+    return seed, plain_search(shelves, part) if seed < 0 else test(seed, shelves, folder, part, compared)
 
 
 def main() -> None:
@@ -201,7 +208,8 @@ def main() -> None:
         return
     Encyclopedia(folders[0]).titles          # made once, before several want it
     with ProcessPoolExecutor(args.workers) as pool:
-        found = dict(pool.map(_job, [(-1, folders, args.dir, part), *((s, folders, args.dir, part) for s in seeds)]))
+        compared = list(pool.map(_compare, [(folders, q) for q in questions.science(part)], chunksize=4))
+        found = dict(pool.map(_job, [(s, folders, args.dir, part, compared) for s in (-1, *seeds)]))
     alone = found.pop(-1)
     print("no brain, word search alone:", {k: round(v, 3) for k, v in alone.items()})
     summary: Dict[str, Any] = {}

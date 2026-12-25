@@ -53,6 +53,7 @@ class Reader:
     CHOICE_ROUNDS = 5
     AGAIN_LR, AGAIN_ROUNDS = (0.02, 0.001), 5
     FEW = 10
+    compare = staticmethod(compare_options)      # the same for every brain, so a benchmark may do it once for all
     WATCHED = 1500          # its last answers in practice, from which it learns when to doubt itself
 
     def __init__(self, shelves: Sequence[Encyclopedia], seed: int = 0, use_cpp: bool = True):
@@ -92,7 +93,7 @@ class Reader:
 
     def choose(self, question: str, options: Sequence[str]) -> Tuple[int, Answer]:
         """One of the answers given."""
-        cues, _, pages = compare_options(question, options, self.shelves)
+        cues, _, pages = self.compare(question, options, self.shelves)
         weights = self.chooses.weigh(cues)
         best = int(np.argmax(weights))
         shelf, number = pages[best]
