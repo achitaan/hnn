@@ -25,7 +25,7 @@ from __future__ import annotations
 import copy
 import json
 from pathlib import Path
-from typing import Any, Dict, FrozenSet, List, Optional, Sequence, Tuple
+from typing import Any, Collection, Dict, FrozenSet, List, Optional, Sequence, Tuple
 
 import numpy as np
 
@@ -63,12 +63,12 @@ LESSONS: Dict[str, Tuple[str, ...]] = {
                   "would you say there is {a}", "did they photograph {a}", "are those {a}"), tuple(f"{w} ?" for w in _WHERE)),
         *_frames(("i think i see {a}", "say whether there is {a}", "i want to know if you see {a}", "find out if there is {a}", "let me know whether it has {a}"),
                  tuple(f"{w} ." for w in _WHERE)),
-        *_frames(("tell me whether", "check whether", "see if", "please say if", "do you know if", "look whether", "can you tell if", "i ask you if", "they told me", "i heard that", "maybe", "i hope", "i guess"),
+        *_frames(("tell me whether", "check whether", "see if", "please say if", "do you know if", "look whether", "can you tell if", "i ask you if"),
                  ("there is {a}", "you see {a}", "it has {a}", "{a} is there", "you can find {a}")),
         *_frames(("can you make out", "can you recognise", "could you find", "do you notice", "do we see", "will i find", "can we see", "can one see"), tuple(f"{{a}} {w} ?" for w in _WHERE)),
         "are there {a} ?", "are there {a} in it ?", "are there {a} in this photo ?", "are there {a} there ?", "does {a} show up ?", "can {a} be seen ?", "is {a} there ?", "there is {a} , right ?", "you see {a} , do you not ?", "{a} ?", "what about {a} ?", "and {a} ?",
         "i do not see {a} , do you ?", "you can not see {a} , or can you ?", "there is no {a} , is there ?", "it does not have {a} , does it ?", "are you sure there is no {a} ?",
-        "look for {a} .", "try to find {a} .", "look closely for {a} .", "search it for {a} .", "find {a} in it .", "there should be {a} in it .",
+        "look for {a} .", "try to find {a} .", "look closely for {a} .", "search it for {a} .", "find {a} in it .",
     ),
     EITHER: (
         "is it {l} ?", "is that {l} ?", "do you see {l} ?", "is there {l} ?", "what do you see , {l} ?", "what is it , {l} ?", "{l} ?", "is it more like {l} ?",
@@ -157,7 +157,7 @@ class PhotoEar:
         cues = self.ear._word_cues(["<content>" if w in (SEEN, NEW, "<thing>") else w for w in shape], i, "photo")
         return [c for c in cues if c[0] != "nth"]       # lists can be of any length
 
-    def learn(self, seed: int, n: int = 9000) -> None:
+    def learn(self, seed: int, n: int = 14_000) -> None:
         rng = np.random.default_rng([seed, 23])
         self.little = {w for ways in LESSONS.values() for t in ways for w in t.split() if w.isalnum()} | {"a", "an", "the", "any", "some", "or"}
         names, things = sorted(self.seen - self.little), sorted(self.ear.model.sensory_brain.noun_word_to_slot)
@@ -166,7 +166,7 @@ class PhotoEar:
         for kind, ways in LESSONS.items():
             for _ in range(n // len(KINDS)):
                 hold = lambda x: pick(_HOLD).format(n=x)
-                a, b = ("*zorp" if rng.random() < 0.8 else "*" + pick(names)) if kind in (CALLED, MEANS) else "*" + ("zorp" if rng.random() < 0.1 else pick(things) if rng.random() < 0.1 else pick(names)), "*" + pick(names)
+                a, b = ("*zorp" if rng.random() < 0.5 else "*" + pick(names)) if kind in (CALLED, MEANS) else "*" + ("zorp" if rng.random() < 0.5 else pick(things) if rng.random() < 0.1 else pick(names)), "*" + pick(names)
                 several = [hold("*" + pick(names)) for _ in range(int(rng.integers(2, 11)))]
                 text = pick(ways).format(a=hold(a), b=hold(b), l=f"{' , '.join(several[:-1])} or {several[-1]}")
                 words = [*pick(_OPENERS).split(), *text.split()]
@@ -182,14 +182,17 @@ class PhotoEar:
             if kind != OTHER and open_:
                 self.plays.practise([self._word_cues(shape, j) for j in open_], [ASKED if asked[j] else LITTLE for j in open_], lr)
 
-    def understand(self, words: Sequence[str], several: bool, talk: bool = True) -> Tuple[str, List[str]]:
+    def understand(self, words: Sequence[str], several: bool, talk: bool = True, learned: Collection[str] = ()) -> Tuple[str, List[str]]:
         """
         The kind of sentence, and the words it is about. `several`: whether more than one photo is in view. `talk`: whether
         there is anything else to talk about. If not, a sentence with a word that only photos taught it is about the photos.
+        `learned`: words that it learned from photos since it grew up.
         """
-        shape = [self._class(w) for w in words]
+        shape = [SEEN if w in learned else self._class(w) for w in words]
         open_ = [i for i, s in enumerate(shape) if s in (SEEN, NEW, "<thing>", "<quality>")]
-        may = {SAY, OTHER} | ({THERE, CALLED} if open_ else set()) | ({EITHER, MEANS} if len(open_) > 1 else set()) | ({WHICH} if open_ and several else set())
+        may = {SAY, OTHER} | ({THERE, CALLED} if open_ else set()) | ({MEANS} if len(open_) > 1 else set()) | ({WHICH} if open_ and several else set())
+        if len(open_) > 1 and {",", "or"} & {*words}:
+            may.add(EITHER)
         if not talk and SEEN in shape and not {"<thing>", "<quality>", "<act>"} & {*shape}:
             may -= {OTHER}
         if words[-1] == "?":
@@ -367,7 +370,8 @@ class PhotoTalk:
     def _wants(self, mind: Any, words: List[str]) -> Tuple[str, List[str]]:
         """What the sentence wants and which words it is about; OTHER if the conversation has more to say about that."""
         words = words if words[-1] in _STOPS else [*words, "."]
-        kind, asked = self.ear.understand(words, several=len(self.fits) > 1, talk=bool(mind.scene) and mind.scene != [self.guessed])
+        kind, asked = self.ear.understand(words, several=len(self.fits) > 1, talk=bool(mind.scene) and mind.scene != [self.guessed],
+                                          learned={*self.new.names, *self.stands_for})
         listener = self.ear.ear
         shared = [listener.sort_of(w) not in (None, NEW) for w in asked]        # words that mean something in talk too
         if kind in (THERE, WHICH) and _HEAD_OF.get(listener.meaning(asked[0]) or "", "visual") != "visual":
