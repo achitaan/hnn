@@ -136,7 +136,7 @@ class Storyteller:
             early = early_quality(a.clauses, k) and self.some(0.5)
             words += self._clause(c, k, that, early, "," not in joined)
             that = False
-            if c.link == RESULT and not c.before and c.kind == BE and self.some(0.5):
+            if c.link == RESULT and not c.before and c.kind == BE:
                 words.append("now")
             if early:
                 rest = a.clauses[k + 1].qualities[1:]
@@ -426,8 +426,11 @@ def turns(a: Account) -> Set[Tuple[object, ...]]:
 
 
 def withheld(a: Account, seed: int, share: float = 0.2) -> bool:
-    """Whether it goes from one clause to the next in a way that no lesson of this brain does."""
-    return any(zlib.crc32(repr((seed, t)).encode()) % 1000 < 1000 * share for t in turns(a))
+    """
+    Whether it goes from one clause to the next in a way that no lesson of this brain does. Never so for advice:
+    it only comes with its reason, so keeping that out would keep "you can" out of the lessons altogether.
+    """
+    return any(ADVICE not in (t[0][0], t[2][0]) and zlib.crc32(repr((seed, t)).encode()) % 1000 < 1000 * share for t in turns(a))
 
 
 def build_accounts(n: int, seed: int, names: Sequence[str] = CORE_CONCEPTS, keep_out: bool = False) -> List[Tuple[Account, str]]:
