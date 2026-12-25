@@ -119,7 +119,8 @@ class _Slots(dict):
 def own_talk(final: bool) -> List[str]:
     """Whole sentences about its own world in wordings that no lesson has."""
     from neurogenesis.conversation import held_out_goals, held_out_wordings
-    from neurogenesis.mind import held_out_memory, held_out_wordings as held_out_calls
+    from neurogenesis.mind import free_talk, held_out_memory, held_out_wordings as held_out_calls
+    from neurogenesis.speaking import fuller_items
 
     def texts(x: Any) -> Iterator[str]:
         if isinstance(x, str):
@@ -129,9 +130,9 @@ def own_talk(final: bool) -> List[str]:
                 yield from texts(y)
 
     out = []
-    for module in (held_out_wordings, held_out_goals, held_out_calls, held_out_memory):
+    for module in (held_out_wordings, held_out_goals, held_out_calls, held_out_memory, free_talk, fuller_items):
         for name in dir(module):
-            if name.isupper() and "REFERENCES" not in name and ("FINAL" in name) == final and isinstance(getattr(module, name), (dict, tuple)):
+            if name.isupper() and "REFERENCES" not in name and ("FINAL" in name) == final and isinstance(getattr(module, name), (dict, tuple)) and (module is not fuller_items or name.startswith("ASKING")):
                 out += [re.sub(r"<\w+>", "bell", string.Formatter().vformat(t, (), _Slots())) for t in texts(getattr(module, name)) if " " in t]
     return out
 
