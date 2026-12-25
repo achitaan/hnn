@@ -447,8 +447,7 @@ class Recall(Conversation):
             that.sort(key=lambda t: ("event", "did", "is", "gone", "said").index(t.kind))
             return self._again(that[:self.MANY]) if that else NOTHING_THEN.format(when=ago(when))
         if kind == ABOUT:
-            fits = [t for t in told if things[0] in (t.about, *(t.what if t.kind == "event" else ())) or t.kind == "said" and things[0] in t.words]
-            fits = [t for i, t in enumerate(fits) if not self._outdated(t, fits[i + 1:])]
+            fits = self._still_so(things[0])
             if when is not None:
                 fits = [t for t in fits if self.diary.day - t.day == when]
             self.last = things[0] if things[0] in self._nouns else self.last
@@ -460,6 +459,16 @@ class Recall(Conversation):
         if not fits:
             return NEVER_TOLD if kind == WHEN else f"no , {NEVER_TOLD}"
         return self._again(fits[-1:]) if kind == WHEN else f"yes , {self._again(fits[-1:])}"
+
+    def _still_so(self, thing: Optional[str] = None) -> List[Hearsay]:
+        """What was said, about one thing or about anything, but for what has been said differently since."""
+        told = [t for t in self.diary.told if thing is None or thing in (t.about, *(t.what if t.kind == "event" else ())) or t.kind == "said" and thing in t.words]
+        return [t for i, t in enumerate(told) if not self._outdated(t, [s for s in told[i + 1:] if s.about == t.about])]
+
+    def all_told(self, thing: Optional[str] = None) -> Optional[str]:
+        """The last things that it was told, on whatever day that was."""
+        fits = self._still_so(thing)
+        return self._again(fits[-self.MANY:]) if fits else None
 
     def _outdated(self, t: Hearsay, later: Sequence[Hearsay]) -> bool:
         """Whether all that it says has been said differently, or again, since."""

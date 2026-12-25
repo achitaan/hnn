@@ -12,7 +12,8 @@ left that morning. They look like nothing the brain knows, and just like the new
 
 They work like the tools of the home: one of the two things in the hand, the other in view. Which ones a home has,
 what they look like and what they are called depends on its seed. There are two sets of doers and meters: PRACTICE to
-build with, and FINAL, which share no effect with them, for reporting. Every home has one opener.
+build with, and FINAL, which share no effect with them, for reporting. FRESH doers share no effect with either; they are for
+scoring all pieces of a round together (`joined_round_benchmark`). Every home has one opener.
 
 Four more kinds of errands, none of which the old tools and furniture are enough for:
 
@@ -72,10 +73,17 @@ DOERS: Dict[str, Dict[str, Doer]] = {
         "whetstone": Doer((("touch", 5, 0.90),), on=("touch", 1, 0.55, 1.0)),
         "muffler": Doer((("sound", 0, 0.06),)),
     },
+    "fresh": {
+        "bitters": Doer((("taste", 3, 0.92),)), "broth": Doer((("taste", 4, 0.92),)),
+        "starch": Doer((("touch", 1, 0.90),), on=("sound", 5, 0.0, 0.7)),            # but no liquid gets hard
+        "crisper": Doer((("sound", 2, 0.92),), on=("touch", 3, 0.0, 0.5)),           # wet things stay limp
+        "kiln": Doer((("touch", 1, 0.90), ("sound", 2, 0.90)), on=("touch", 1, 0.0, 0.5)),
+    },
 }
 METERS: Dict[str, Dict[str, Tuple[str, int]]] = {
     "practice": {"presser": ("touch", 1), "sugar_gauge": ("taste", 0)},
     "final": {"stroker": ("touch", 2), "salt_gauge": ("taste", 2)},
+    "fresh": {"stroker": ("touch", 2), "salt_gauge": ("taste", 2)},       # people have no words for comparing anything else
 }
 N_DOERS, STILL_TOYS, DIAL_TOYS = 4, 2, 1
 OPENER, STILL, ANY_DIAL = "opener", "still", "any_dial"

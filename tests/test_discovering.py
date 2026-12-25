@@ -39,6 +39,7 @@ def together(home: GadgetHome, sort: str, kind: str):
 
 def test_practice_and_final_tools_share_no_effect():
     changed = {which: {s for d in DOERS[which].values() for s in d.sets} for which in DOERS}
+    assert not changed["fresh"] & (changed["practice"] | changed["final"])
     assert not changed["practice"] & changed["final"] and not set(METERS["practice"].values()) & set(METERS["final"].values())
 
 

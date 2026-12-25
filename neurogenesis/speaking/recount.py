@@ -23,6 +23,8 @@ import numpy as np
 
 from neurogenesis.conversation.conversation import Conversation, Reply, spelled_out
 from neurogenesis.conversation.sorting import Sorter
+from neurogenesis.mind import recalling as memory
+from neurogenesis.mind.recalling import Recall
 from neurogenesis.speaking.account import CONTRAST, ME, NEW_VERBS, PEOPLE, REASON, RESULT, VERBS, YOU, Account, Clause, build_accounts
 from neurogenesis.speaking.lessons import MASS, SENSES
 from neurogenesis.speaking.meaning import ADVICE, BE, DO, GIVEN, GONE, HERE, KNOWN, MORE, NEW, Thing
@@ -453,8 +455,12 @@ class Telling:
             if "make" in calls and thing == mind.last:
                 self.did.setdefault(thing, []).extend((ME, event) for event in story)        # it tried until it was so
             elif len(story) > len(old):
-                self.did.setdefault(thing, []).extend((who, event) for event in story[len(old):])
-        self.did = {t: d for t, d in self.did.items() if t in mind.scene}
+                new = [(who, event) for event in story[len(old):]]
+                if not old and isinstance(mind, Recall) and thing in mind._since:      # done on another day, and only now it comes to mind
+                    then = [(ME if t.by_me else YOU, t.what[0]) for t in mind._earlier(thing) if t.kind == "did"]
+                    new[:len(then)] = then[:len(new)]
+                self.did.setdefault(thing, []).extend(new)
+        self.did = {t: d for t, d in self.did.items() if t in mind.scene or t in getattr(mind, "story", {})}
         if "wish" in calls and mind.last is not None:
             self.own.add(mind.last)
         elif mind.last in self.own and "again" not in calls and mind.changed.get(mind.last) != self._was:
@@ -469,10 +475,10 @@ class Telling:
         sentences = sum(w in (".", "?") for w in words)
         if words and sentences <= 1 and mind.puzzle is None and not getattr(mind, "unknown", None):
             asked = self.request.hears(words, mind._nouns)
-            if asked != ELSE:
-                said = self.recount(asked, words)
+            if asked != ELSE and not self._of_other_days(asked, words):
+                said = " ".join(self.recount(asked, words)) or self._from_memory(words)
                 if said:
-                    return Reply(" ".join(said), "tell all", mind.last)
+                    return Reply(said, "tell all", mind.last)
         before = {t: tuple(s) for t, s in getattr(mind, "story", {}).items()}
         scene, self._was = list(mind.scene), list(mind.changed.get(mind.last, ())) if mind.last else None
         reply = self.brain.say(text)
@@ -486,20 +492,44 @@ class Telling:
         self._pick_up_form(words)
         return reply
 
+    def _from_memory(self, words: Sequence[str]) -> Optional[str]:
+        """There is nothing here to tell of, but there may have been on other days."""
+        mind = self.conversation
+        return mind.all_told(next((mind.name(w) for w in words if w in mind._nouns), None)) if isinstance(mind, Recall) else None
+
+    def _of_other_days(self, asked: str, words: Sequence[str]) -> bool:
+        """
+        Whether the memory of what was said on other days (`mind.recalling.Recall`) should answer this, and not a story
+        about what is here: "what happened yesterday ?", or "what did i tell you about the bell ?" if that was in an earlier talk.
+        """
+        mind = self.conversation
+        kind = mind._kind_of_recall(words) if isinstance(mind, Recall) else memory.ELSE
+        if kind == memory.DAY:
+            return memory.time_in(mind._with_day(words))[0] != 0
+        if kind != memory.ABOUT:
+            return kind != memory.ELSE
+        about = next((mind.name(w) for w in words if w in mind._nouns), None)
+        return about is not None and (about not in mind.scene or asked == TOLD and any(
+            about in (t.about, *t.what, *t.words) and t.talk != mind.diary.talk for t in mind.diary.told))
+
     def _pick_up_form(self, words: Sequence[str]) -> None:
         """It heard "found" when it was told that somebody did find something, so it can say so too."""
         told = getattr(self.brain, "told", ())
-        if not told or told[-1] in self.earlier or told[-1].when != "past":
+        if not told or self._from_earlier(told[-1]) or told[-1].when != "past":
             return
         base = told[-1].does
         form = next((w for w in words if self.brain.speaker.stands_for.get(w) == base), None)
         if base is not None and form is not None:
             self.recounter.teller.hear_form(base, "before", form)
 
+    def _from_earlier(self, told: Any) -> bool:
+        """The same may have been told again since, so equal is not enough."""
+        return any(h is told for h in self.earlier)
+
     def accounts(self, asked: str = ALL, about: Optional[str] = None) -> List[Account]:
         told = getattr(self.brain, "told", ())
         if asked != TOLD:
-            told = [h for h in told if h not in self.earlier]
+            told = [h for h in told if not self._from_earlier(h)]
         return self.recounter.accounts(self.conversation, asked, about, self.did, tuple(self.own), self.left, told)
 
     def recount(self, asked: str, words: Sequence[str] = ()) -> List[str]:

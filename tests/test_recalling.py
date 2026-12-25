@@ -12,7 +12,11 @@ from neurogenesis.mind.memory_benchmark import make_life
 from neurogenesis.mind.mind import Mind, learn_everything
 from neurogenesis.mind.recalling import LESSONS, ago, time_in
 from neurogenesis.shared.experience import Diary, Episode, Hearsay, Moment, N_FELT
+from neurogenesis.speaking.account import PEOPLE, build_accounts
+from neurogenesis.speaking.recount import Recounter, Request, Telling, _evokes, _other_talk
+from neurogenesis.speaking.teller import Teller
 from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
+from neurogenesis.world.sensory_world import CORE_CONCEPTS
 
 SEED = 3
 
@@ -33,7 +37,7 @@ def mind(raised):
 
 
 def test_no_held_out_wording_is_in_the_lessons():
-    asked = {w for words in (held_out_memory.DEV, held_out_memory.SECOND, held_out_memory.FINAL) for kind in ("was", "when", "about", "did", "day") for w in words[kind]}
+    asked = {w for words in (held_out_memory.DEV, held_out_memory.SECOND, held_out_memory.THIRD, held_out_memory.FINAL) for kind in ("was", "when", "about", "did", "day") for w in words[kind]}
     same = {w.replace("{r}", "the {n}").replace("{s}", "the {n} is {q}").replace("<when>", x) for ways in LESSONS.values() for w in ways for x in ("{when}", "{day}")}
     assert not asked & same
 
@@ -128,3 +132,40 @@ def test_a_diary_keeps_hearsay_apart(tmp_path):
 def test_the_same_life_is_asked_of_every_brain():
     a, b = make_life(1, "DEV"), make_life(1, "DEV")
     assert a.said == b.said and [x[:2] for x in a.asked] == [x[:2] for x in b.asked]
+
+
+# -- Telling stories of other days (`speaking.recount.Telling`) -------------------------------------
+@pytest.fixture(scope="module")
+def storyteller(raised):
+    teller, request = Teller(_evokes(raised.model), None, SEED), Request(SEED)
+    teller.learn(build_accounts(1500, SEED), {*CORE_CONCEPTS, *PEOPLE})
+    request.learn(_other_talk(raised, SEED), CORE_CONCEPTS)
+    return Telling(Talk(copy.deepcopy(raised), raise_speaker(SEED, 200)), Recounter(teller, SEED), request)
+
+
+@pytest.fixture
+def telling(storyteller):
+    return copy.deepcopy(storyteller)
+
+
+def test_what_was_said_on_other_days_is_not_hidden_by_stories(telling):
+    assert telling.say("what did i tell you about the pillow ?").text == "yesterday you told me : the pillow is wet now ."
+    assert "yesterday" in telling.say("what happened yesterday ?").text
+    said = telling.say("tell me everything .").text            # nothing is here, but it remembers
+    assert "pillow" in said and "yesterday" in said
+    telling.say("there is a bell .")
+    said = telling.say("tell me everything .").text            # now there is something here to tell of
+    assert "bell" in said and "yesterday" not in said
+
+
+def test_who_did_it_on_another_day_is_not_mixed_up(telling):
+    telling.say("is the coin hot ?")
+    assert [who for who, deed in telling.did["coin"] if deed == "heat"] == ["you"]
+
+
+def test_the_same_event_told_again_today_is_of_today(telling):
+    telling.say("the girl kicked the bell .")
+    telling.sleep()
+    assert not [c for a in telling.accounts("happened") for c in a.clauses]
+    telling.say("the girl kicked the bell .")
+    assert [c.does for a in telling.accounts("happened") for c in a.clauses] == ["kick"]

@@ -20,7 +20,7 @@ Exams: all, no_gadgets (the new tools are gone), broken_gadgets (they do nothing
 
 `--part old` looks at forgetting: the tests that each older skill was built with.
 
-Seeds follow `fair_benchmark`. Tuning seeds have the tools of the PRACTICE set, the final seeds those of FINAL.
+Seeds follow `fair_benchmark`. Tuning seeds have the tools of the PRACTICE set, the final seeds those of FINAL. `--fresh` has a third set, and an exam `alone`: no tools, no person and no notebook.
 
     python3 -m neurogenesis.benchmarks.gadget_benchmark --dir /tmp/brains --keep /tmp/gadgets
     python3 -m neurogenesis.benchmarks.gadget_benchmark --final --out results/gadgets_final.json
@@ -57,9 +57,11 @@ from neurogenesis.world.workbench import Workbench
 
 HOMES, ERRANDS_FROM, TASKS, DAYS = 70_000, 30_000, 10, 20
 MORE_HOMES = 100_000
+FRESH_HOMES = 110_000            # for the FRESH tools, on top of HOMES
 LIVES = ("learned", "any", "no_play", "nothing_works", "resident", "dials")
 PLAYERS = (*LIVES[:1], "told", *LIVES[1:])
-EXAMS: Dict[str, Dict[str, Any]] = {"all": {}, "no_gadgets": dict(gadgets_there=False), "broken_gadgets": {}}
+EXAMS: Dict[str, Dict[str, Any]] = {"all": {}, "no_gadgets": dict(gadgets_there=False), "broken_gadgets": {},
+                                    "alone": dict(gadgets_there=False, tools=False, person=False, notebook=False)}
 OLD_LIVES = ("before", "resident", "learned")
 ONLY_ALL = ("any", "nothing_works", "dials")
 
@@ -70,7 +72,7 @@ def brain_of(seed: int) -> int:
 
 
 def home_of(seed: int, which: str) -> GadgetHome:
-    home = GadgetHome(HOMES + seed, which)
+    home = GadgetHome(HOMES + seed + (FRESH_HOMES if which == "fresh" else 0), which)
     home.dials = Workbench(brain_of(seed)).dials         # of the make that this brain knows
     return home
 
@@ -272,7 +274,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--seeds", nargs="+", type=int)
     ap.add_argument("--lives", nargs="+", choices=LIVES, default=LIVES)
     ap.add_argument("--part", choices=("errands", "old"), default="errands", help="old: what happens to all older skills")
-    ap.add_argument("--exams", nargs="+", choices=tuple(EXAMS), default=tuple(EXAMS))
+    ap.add_argument("--exams", nargs="+", choices=tuple(EXAMS), default=tuple(EXAMS)[:3])
+    ap.add_argument("--fresh", action="store_true", help="with the FRESH tools, in homes and on errands of their own: for scoring the pieces of a round once they are joined")
     ap.add_argument("--homes", type=int, default=1, help="for tuning: so many homes for each brain")
     ap.add_argument("--days", type=int, default=DAYS)
     ap.add_argument("--tasks", type=int, default=TASKS, help="of each kind")
@@ -286,7 +289,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     with ProcessPoolExecutor(args.workers or os.cpu_count() or 1) as pool:
         list(pool.map(partial(raise_mind, folder=args.dir), brains))
         list(pool.map(partial(practised_chooser, folder=args.dir), brains))
-        there = dict(folder=args.dir, which="final" if args.final else "practice", days=args.days)
+        there = dict(folder=args.dir, which="fresh" if args.fresh else "final" if args.final else "practice", days=args.days)
         run = partial(run_old, **there) if args.part == "old" else partial(run_job, **there, tasks=args.tasks, exams=args.exams)
         lives = OLD_LIVES if args.part == "old" else args.lives
         rows = list(pool.map(partial(_kept, run=run, keep=args.keep), [(s, life) for life in lives for s in seeds]))
@@ -294,7 +297,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     (show_old if args.part == "old" else show)(found)
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
-        args.out.write_text(json.dumps({"seeds": list(seeds), "final": args.final, "part": args.part, "days": args.days, "acts_a_day": ACTS, "tasks_per_kind": args.tasks,
+        args.out.write_text(json.dumps({"seeds": list(seeds), "final": args.final, "fresh": args.fresh, "part": args.part, "days": args.days, "acts_a_day": ACTS, "tasks_per_kind": args.tasks,
                                         "summary": found, "per_seed": rows}, indent=1) + "\n")
     return 0
 
