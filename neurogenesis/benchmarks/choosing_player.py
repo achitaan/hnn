@@ -51,13 +51,15 @@ def _think_once(known: Consequences) -> None:
 
 
 class ChoosingHousekeeper(Housekeeper):
+    FORESEES_ONCE = True       # keeps what it has foreseen, as long as it learns no more
+
     def __init__(self, mind: Mind, home: LivingHome, chooser: Optional[Chooser] = None):
         self.chooser = chooser if chooser is not None else Chooser(home.seed)
         self._way: List[Decision] = []
         self.log: List[Tuple[str, str]] = []            # (sort of question, what was chosen), for looking into it
         self._hears: Callable[[bool], bool] = bool      # what it is told about how an errand went
         super().__init__(mind, home)
-        if self.model.consequences is not None:
+        if self.FORESEES_ONCE and self.model.consequences is not None:
             _think_once(self.model.consequences)
 
     @property
@@ -354,7 +356,7 @@ class ChoosingHousekeeper(Housekeeper):
         """With a thing in the hand: give it, check it, change it, or leave it, until it is given or left."""
         if not self._get(thing):
             return
-        state, said, checked, changes = self._sense_all(), {}, set(), 0
+        state, said, changes = self._feels(thing), {}, 0
         while True:
             marks = self._marks(goal, state)
             weakest = min(marks, key=marks.get, default=None)
@@ -390,7 +392,11 @@ class ChoosingHousekeeper(Housekeeper):
                 self._claims.pop("person", None)
                 if not self._cause(thing, steps[0]):
                     return
-                state = self._sense_all()
+                state = self._feels(thing)
+
+    def _feels(self, thing: int) -> State:
+        """What the thing in the hand is like now."""
+        return self._sense_all()
 
     def _others_open(self, thing: int) -> int:
         return sum(not t.given_up and self._is_known(t) for i, t in self.things.items() if i != thing)

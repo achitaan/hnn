@@ -36,11 +36,13 @@ from typing import Any, Callable, Collection, Dict, FrozenSet, Iterable, List, O
 
 import numpy as np
 
+from neurogenesis.benchmarks.choosing_player import ChoosingHousekeeper
 from neurogenesis.benchmarks.home_player import WAYS, Housekeeper, Known, Over
+from neurogenesis.brain.choosing import Chooser
 from neurogenesis.brain.consequences import Consequences, State
 from neurogenesis.brain.tool_use import ValueCircuit
 from neurogenesis.conversation.conversation import NEW
-from neurogenesis.mind.mind import HOME, Mind
+from neurogenesis.mind.mind import Mind
 from neurogenesis.shared.experience import Diary, Episode, Fact, Moment, join, split
 from neurogenesis.shared.interfaces import Act, Sensed
 from neurogenesis.shared.words import Meanings
@@ -50,6 +52,7 @@ from neurogenesis.world.home_world import Goal
 from neurogenesis.world.living_home import LivingHome
 from neurogenesis.world.sensory_world import ATTRIBUTE_WORDS, SensorySample
 
+NEW_HOME = "home {}"          # in the diary; the number is that of the home
 GO, DO, MAKE, NAME = "go", "do", "make", "name"
 SORTS = (GO, DO, MAKE, NAME)
 _FELT_HEADS = ("tactile", "taste", "acoustic")
@@ -97,6 +100,14 @@ class Standards:
         hoped = sum(cells[i] * self._hope(int(i)) for i in np.flatnonzero(cells))
         return float(np.clip((hoped - self.NO) / (self.YES - self.NO), 0.0, 1.0))
 
+    def begins(self, word: str) -> float:
+        """How clearly a thing must have the quality before people are more likely to agree than not."""
+        agree = np.array([self.likely(word, at) for at in self.LEVELS])
+        if agree.max() <= 0.5 or agree.min() > 0.5:
+            return float(self.LEVELS[-1] if agree.max() <= 0.5 else self.LEVELS[0])
+        i = int(np.flatnonzero(agree > 0.5)[0])           # the first one above, and how far before it the line is crossed
+        return float(np.interp(0.5, agree[i - 1:i + 1], self.LEVELS[i - 1:i + 1])) if i else float(self.LEVELS[0])
+
     def learn(self, word: str, clearly: float, yes: bool) -> None:
         cells = self._cells(word, clearly)
         self.circuit.learn(cells, (self.YES - self.NO) * (float(yes) - self.likely(word, clearly)))
@@ -138,7 +149,7 @@ class Dweller(Housekeeper):
         self.wondering: Dict[str, List[Tuple[np.ndarray, bool]]] = {}   # new words, and the answers so far
         self.means: Dict[str, str] = {}                                 # those that it has found out
         self.learning = True
-        self.chooses: Callable[[List[Aim]], Aim] = self.most_worth
+        self.chooses: Callable[[List[Aim]], Aim] = self.any_of_a_sort     # as good as `most_worth`, and simpler
         self.taught_lately = {sort: 1.0 for sort in SORTS}
         self.done: List[Tuple[np.ndarray, str, Optional[str]]] = []     # what it did, and what the thing felt like
         self.stood: Dict[int, Tuple[int, Set[int]]] = {}                # where something always was, and on which days
@@ -147,6 +158,11 @@ class Dweller(Housekeeper):
         self.no_use: Set[str] = set()                                   # words that people do not answer about
         self.nights: List[int] = []                                     # how much was in the diary each night
         self.dreams = True
+        # It may have lived elsewhere before. The doors, rooms and things of that home are not here
+        self.where = NEW_HOME.format(home.seed)
+        self._moved_in = len(mind.diary)
+        known = mind.model.consequences
+        self.elsewhere = frozenset() if known is None else frozenset(known.doings)
         self.days = self.acts = self.errands = 0
         self.bedtime: Optional[int] = None
         self._foreseen: Dict[Tuple[bytes, str], State] = {}
@@ -299,7 +315,7 @@ class Dweller(Housekeeper):
         after = self.whole[thing]
         if self.learning:
             self.done.append((before, action, using))
-            self.mind.diary.add(Episode(Moment(before, facts), action, Moment(after, self._facts()), HOME, using))
+            self.mind.diary.add(Episode(Moment(before, facts), action, Moment(after, self._facts()), self.where, using))
         with np.errstate(invalid="ignore"):
             return bool((np.abs(after - expected) >= Consequences.SAME).any())
 
@@ -324,7 +340,7 @@ class Dweller(Housekeeper):
         known = self.mind.model.consequences
         if known is None:
             return []
-        steps = {e: known.step(e) for e in known.events if e not in known.doings or known.doings[e].reliable > known.TRUST}
+        steps = {e: known.step(e) for e in known.events if e not in self.elsewhere and (e not in known.doings or known.doings[e].reliable > known.TRUST)}
         return [e for e, s in steps.items() if (s.action in self.home.actions if s.using is None else int(s.using.split()[1]) in self.furniture)]
 
     # -- What people call cold ----------------------------------------------------------
@@ -385,9 +401,14 @@ class Dweller(Housekeeper):
                 self.wondering[w] = []
 
     def imagine_words(self) -> None:
-        """Put what it knows of words for qualities into the shared store: it pictures things that are so and things that are not."""
+        """
+        Words for qualities that mean nothing in the shared store yet, as in a brain whose skills never shared any:
+        it pictures things that are so and things that are not.
+        """
+        if not (words := [w for w in self.words if not self.meanings.sure(w)]):
+            return
         things = [self._usual(Known(None, [], w, 0.0)) for w in sorted(self.model.sensory_brain.noun_word_to_slot)]
-        for word in self.words:
+        for word in words:
             so = [self._chance(word, s) > 0.5 for s in things]
             for i, j in self.rng.integers(len(things), size=(self.IMAGINED, 2)):
                 if so[i] and not so[j]:
@@ -420,24 +441,26 @@ class Dweller(Housekeeper):
 
     def sleep(self) -> None:
         """Learn from the day, and go over it together with some of what happened on earlier days."""
-        diary, yesterday = self.mind.diary, self.nights[-1] if self.nights else 0
+        diary, yesterday = self.mind.diary, self.nights[-1] if self.nights else self._moved_in
         if self.mind.model.consequences is None:
             self.mind.model.consequences = Consequences(self.mind.model.seed, backend=self.mind.model.backend)
         known, new = self.mind.model.consequences, diary.episodes[yesterday:]
+        earlier = [e for e in diary.episodes[self._moved_in:yesterday] if e.where == self.where]
         for episode in new:
             known.live(episode)
         kept = list(known.lived)
         if self.dreams:
-            known.go_over([*new, *Diary(diary.episodes[:yesterday]).sample(self.REMINDERS, self.rng)], self.rng, self.ROUNDS)
+            known.go_over([*new, *Diary(earlier).sample(self.REMINDERS, self.rng)], self.rng, self.ROUNDS, remembered=[*earlier, *new])
         known.lived = kept      # the diary has these days; here they would crowd out what it remembers of the workbench
         self.nights.append(len(diary))
+        self.mind._learned_from = len(diary)            # so that `Mind.sleep` does not take it all in again
         self._foreseen.clear()
 
     def most_worth(self, aims: List[Aim]) -> Aim:
         return max(aims, key=lambda a: a.worth)
 
     def any_of_a_sort(self, aims: List[Aim]) -> Aim:
-        """For comparison: whichever sort of goal, and whichever goal of that sort."""
+        """Whichever sort of goal, and whichever goal of that sort."""
         sorts = sorted({a.sort for a in aims})
         sort = sorts[self.rng.integers(len(sorts))]
         some = [a for a in aims if a.sort == sort]
@@ -720,3 +743,63 @@ class Dweller(Housekeeper):
 
     def _strangest(self, place: Optional[int] = None) -> List[int]:
         return [i for i in super()._strangest(place) if i not in self.furniture]
+
+
+class Resident(Dweller, ChoosingHousekeeper):
+    """
+    The brain with every skill, living alone: what it finds out by living as `Dweller` does, and when it is sent on an
+    errand, the circuit that it learned to choose help with (`Mind.chooser`) decides what to go by. Practising that
+    takes errands, so it has to be done before (`ChoosingHousekeeper.practise`), in another home.
+
+    In a wish, how clearly a thing is cold counts from where people here begin to call things cold (`Standards`).
+    """
+    FORESEES_ONCE = False           # it goes on learning
+
+    def __init__(self, mind: Mind, home: LivingHome, meanings: Optional[Meanings] = None, seed: int = 0,
+                 barred: Collection[Wanted] = ()):
+        super().__init__(mind, home, meanings if meanings is not None else mind.meanings, seed, barred)
+        if mind.chooser is not None:
+            self.chooser = mind.chooser
+        else:
+            mind.chooser = self.chooser
+
+    def _marks(self, goal: Goal, state: State) -> Dict[str, float]:
+        marks = {q: self._clearly(q, state) - self.standards.begins(q) for q in (*goal.qualities, *([goal.temperature] if goal.temperature else []))}
+        if goal.avoid:
+            marks["not " + goal.avoid] = self.standards.begins(goal.avoid) - self._clearly(goal.avoid, state)
+        return marks
+
+    def _prepare(self, thing: int, goal: Goal) -> None:
+        ChoosingHousekeeper._prepare(self, thing, goal)
+
+    def _feels(self, thing: int) -> State:
+        self._whole(thing)
+        return self.things[thing].felt
+
+    def _way_on(self, goal: Goal, state: State, sure: float) -> Optional[Tuple[str, ...]]:
+        fit = lambda s: min(self._marks(goal, s).values(), default=1.0) - sure
+        reached: List[Tuple[Tuple[str, ...], State]] = [((), state)]
+        for _ in range(2):
+            reached = [((*done, e), self._foresee(s, e)) for done, s in reached for e in self._events()
+                       if done or not self._has_tried(self.held, state, e)]
+            best = max(reached, key=lambda r: fit(r[1]), default=None)
+            if best is not None and fit(best[1]) > 0:
+                return best[0]
+        return None
+
+    def _cause(self, thing: int, event: str) -> bool:
+        step = self.mind.model.consequences.step(event)
+        return self._change(thing, step.action, step.using) is not None
+
+    def _is_it(self, thing: int, wanted: Sequence[str]) -> float:
+        if not self._get(thing) or not self._go(self.person_at):
+            return 0.0
+        speaks = 1.0
+        for q in wanted:
+            word = q.removeprefix("not ")
+            yes = self.answers[thing, word] if (thing, word) in self.answers else self._ask_whether(thing, word)
+            if yes is None:
+                speaks = 0.0
+            elif yes == q.startswith("not "):
+                return -1.0
+        return speaks

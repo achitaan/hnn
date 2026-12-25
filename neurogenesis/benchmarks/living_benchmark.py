@@ -126,8 +126,7 @@ def newcomer(seed: int, folder: Path, life: str, barred: Sequence[FrozenSet[str]
     if life == "lied_to":
         home = home.with_help(wrong=0.25)
     who = (Aimless if life == "acts" else Dweller)(mind, home, seed=seed, barred=barred)
-    if life == "random":
-        who.chooses = who.any_of_a_sort
+    who.chooses = who.any_of_a_sort if life == "random" else who.most_worth
     who.dreams = life != "no_sleep"
     return who
 

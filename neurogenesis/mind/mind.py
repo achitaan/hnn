@@ -29,6 +29,7 @@ from typing import Any, Callable, Dict, FrozenSet, List, Mapping, Optional, Sequ
 import numpy as np
 
 from neurogenesis.brain.acting import Actor
+from neurogenesis.brain.choosing import Chooser
 from neurogenesis.brain.consequences import FELT, Consequences, State, Step
 from neurogenesis.brain.tool_use import NotUnderstood, ToolUser
 from neurogenesis.conversation.conversation import FELT_QUALITIES, LOST, NEW, REPLIES, Conversation, Listener, Reply, _Question, learn_to_converse
@@ -184,6 +185,7 @@ class Mind(Conversation):
         """
         self.switch, self.tools, self.wishes = switch, tools, wishes
         self.actor, self.workshop = actor, workshop
+        self.chooser: Optional[Chooser] = None      # which help is worth it at home; in talk only if `tools.chooser` is this one
         self._told: Dict[str, Tuple[State, State]] = {}
         self.diary = Diary()
         self._learned_from = 0       # so many episodes of the diary
@@ -630,6 +632,11 @@ class Mind(Conversation):
         try:
             sorts = [self.listener.sort_of(w) for w in words]      # what "red" has to do with sensations it does not know either
             unknown = [w for w, s in zip(words, sorts) if s == NEW or s == "quality" and not self.meanings.sure(w)]
+            if self.tools.chooser is not None:
+                turn = self.tools.compare_two(" ".join(words), *takes, bench, unknown)
+                self._ties += turn.simultaneous_count
+                self.last, self.used_tool = pair[turn.slot], turn.tool
+                return turn.text
             choice = self.tools.tools.answer(" ".join(words), *takes, bench, unknown=unknown)
         except NotUnderstood:
             return None
@@ -802,7 +809,10 @@ class Mind(Conversation):
             self.tools.save(path.with_suffix(".checking.npz"))
         if self.actor is not None:
             self.actor.save(path.with_suffix(".acting.npz"))
-        meta["has"] = [k for k in ("tools", "actor") if getattr(self, k) is not None]
+        if self.chooser is not None:
+            self.chooser.save(path.with_suffix(".choosing.npz"))
+            meta["chooses_in_talk"] = self.tools is not None and self.tools.chooser is self.chooser
+        meta["has"] = [k for k in ("tools", "actor", "chooser") if getattr(self, k) is not None]
         np.savez_compressed(path.with_suffix(".mind.npz"), meta_json=json.dumps(meta), **arrays)
 
     @classmethod
@@ -830,6 +840,10 @@ class Mind(Conversation):
         if "actor" in meta["has"] and home is not None:
             actor = Actor.load(path.with_suffix(".acting.npz"), model, home)
         mind = cls.of(talk, switch, tools, wishes, actor, workshop)
+        if "chooser" in meta["has"]:
+            mind.chooser = Chooser.load(path.with_suffix(".choosing.npz"))
+            if meta["chooses_in_talk"]:
+                mind.tools.chooser = mind.chooser
         if path.with_suffix(".diary.npz").exists():
             mind.diary, mind._learned_from = Diary.load(path.with_suffix(".diary.npz")), meta["learned_from"]
         return mind
