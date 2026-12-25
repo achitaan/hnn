@@ -180,12 +180,17 @@ class Readings:
     def _is_plain(self: "Mind", taught: str, loose: str, words: Sequence[str]) -> bool:
         """
         Whether the taught way needs no second opinion: it compares two things, explains a word, says what it is like to
-        touch or taste a thing, or asks about a word that it never heard, which it then looks up or asks for. Not if the
+        touch or taste a thing, asks if something is so that was spoken of on another day, or asks about a word
+        that it never heard, which it then looks up or asks for. Not if the
         loose way hears that something is to be done: "run it under the tap" is no touch.
         """
         sorts = self.listener.sorts_of(words)
         if taught in (COMPARE, DEFINE) or loose in self._deeds():
             return taught in (COMPARE, DEFINE)
+        if taught == CONFIRM and words[-1] == "?" and "quality" in sorts and self._names_something(words):
+            thing = self._thing_in(words)
+            if thing not in self.scene and self._earlier(thing):
+                return True
         return taught == DESCRIBE and "act" in sorts or taught in (CONFIRM, IDENTIFY) and NEW in sorts and "quality" not in sorts
 
     def _names_something(self: "Mind", words: Sequence[str]) -> bool:
