@@ -2,12 +2,13 @@
 Two ways to listen, and what to do when they disagree.
 
 A brain with every skill first hears a sentence the way it was taught (`Switchboard` for the skill, `Listener` for
-the rest). With a `Gist` it hears it a second time, loosely. If both take it for the same, that is that. If not, the one is
-believed that has more often been right when it was as sure, and the sentence as familiar, as now (`Trust`). If
+the rest). With a `Gist` it hears it a second time, loosely, and looks at how things are: nobody asks why a cold thing is hot.
+If both take it for the same, that is that. If not, the one is believed that has more often been right when it was as
+much surer than the other, about the same two guesses, as now (`Trust`). If
 neither has been right often enough, the brain does nothing yet and asks: "do you want me to cool the pillow ?". A "yes" or "no"
 settles it, and teaches the loose way of listening these words.
 
-Written by hand: when it asks, how each guess is put into words, which words mean yes and no, and which skill serves
+Written by hand: that one asks why something is so and how to make it what it is not, when it asks, how each guess is put into words, which words mean yes and no, and which skill serves
 which reading. Learned: what sentences mean to each way of listening, and how far each can be trusted.
 """
 
@@ -56,7 +57,8 @@ class Readings:
 
     # How often a way of listening must have been right in such cases to be believed without asking. Going on as it always
     # did takes less than going against what it was taught
-    SURE_AS_TAUGHT, SURE_OF_WORDS = 0.4, 0.7
+    SURE_AS_TAUGHT, SURE_OF_WORDS = 0.3, 0.5
+    FAR_AHEAD = 1.5          # by so much surer that it was only talked to, it does not go and fetch something
     GUESSES = 3              # to ask about at most, before it gives up
     gist: Optional[Gist] = None
     guess: Optional[Guess] = None
@@ -94,8 +96,16 @@ class Readings:
         possible = {*self.listener._may_want(sorts, False, words[-1] == "?", "it" in words), NOTHING, TAKE, WISH, *self._deeds()}
         if self.model.consequences is not None and self.model.consequences.events:      # also what needs a place for it
             possible |= {WHY, *((HOW, MAKE) if {"quality", NEW} & {*sorts} else ())}
+            so = self._is_so(words)
+            possible -= {HOW} if so else set() if so is None else {WHY}
         hunch = self.gist.hunch(words, frozenset(possible), self._around(words))
         return Hunch(self._as_things_are(hunch.wants, words), hunch.lead, self._as_things_are(hunch.instead, words))
+
+    def _is_so(self: "Mind", words: Sequence[str]) -> Optional[bool]:
+        """Whether the thing it speaks of is, as far as it knows, as the sentence says; None if it says nothing like that."""
+        quality, thing = next(iter(self._qualities(words)), None), self._thing_in(words)
+        state = None if quality is None or thing is None or self.name(thing) not in self._nouns else self._now(thing)
+        return None if state is None else self._fit(thing, quality)(state) > 0
 
     def _around(self: "Mind", words: Sequence[str]) -> Optional[bool]:
         """Whether the thing it speaks of, or something as it says, is there."""
@@ -109,11 +119,14 @@ class Readings:
     def _both_readings(self: "Mind", words: Sequence[str]) -> Tuple[Hunch, Hunch, Tuple[str, ...]]:
         """What each way takes it for, and what sort of case this is (see `Trust`)."""
         (first, familiar), second = self._first_reading(words), self._second_reading(words)
-        wants = second.wants
+        def sort(wants: str) -> str:
+            return "do" if wants in self._deeds() else wants
+
+        def group(wants: str) -> str:
+            return TALK if wants in KINDS else sort(wants)
         case = (
-            level(second.lead, (0.3, 0.6, 1, 2, 3)), "do" if wants in self._deeds() else TALK if wants in KINDS else wants,
-            "first is a close second" if self._same(first.wants, second.instead) else "first is out of the question",
-            level(first.lead, (0.3, 1, 2, 3)), level(familiar, (0.4, 0.6, 0.8)),
+            level(first.lead - second.lead, (-1, -0.3, 0, 0.3, 1, 2)), group(second.wants), group(first.wants),
+            sort(first.wants), sort(second.wants), level(familiar, (0.4, 0.6, 0.8)),
         )
         return first, second, case
 
@@ -164,6 +177,8 @@ class Readings:
             return (WISH,)       # "have you seen the bread ? i need it ." is one wish
         if self._same(taught, loose) or self._is_plain(taught, loose, words):
             return None
+        if loose == WISH and taught in KINDS and first.lead - second.lead >= self.FAR_AHEAD:
+            return None          # "please welcome a bell ."
         trust, loose_trust = self.gist.trust.of(case)
         order = [taught, loose] if trust >= loose_trust else [loose, taught]
         wants = None if order[0] == taught else loose
@@ -347,7 +362,7 @@ def learn_gist(mind: "Mind", seed: int, n: int = LISTENING, n_overheard: int = 5
 
 def _try(mind: "Mind", gist: Gist, tried: Sequence[Heard], n: int, rng: np.random.Generator, other: Sequence[str]) -> None:
     """How often each way of listening is right about wordings it has not met yet, where the two disagree."""
-    keep = frozenset({*mind._deeds(), "it"})
+    keep, chance = frozenset({*mind._deeds(), "it"}), np.random.default_rng(gist.seed + 252_000)
     for i in rng.integers(len(tried), size=n):
         wants, words = tried[int(i)]
         words = gist.ear.plain(words if rng.random() < 0.4 else _garbled(gist, words, other, keep))
@@ -363,6 +378,11 @@ def _try(mind: "Mind", gist: Gist, tried: Sequence[Heard], n: int, rng: np.rando
                 break
         mind.last = mind.scene[-1]
         wants = mind._as_things_are(wants, words)
+        # Mostly things are as somebody would say it of them: one asks why something is so, and wants it to be what it is not
+        so = mind._is_so(words) if wants in (WHY, HOW, MAKE, TELL) and chance.random() > gist.ODD else None
+        if so is not None and so != (wants == WHY):
+            quality = mind._qualities(words)[0]
+            mind.changed[mind._thing_in(words)] = [quality if wants == WHY else mind._opposite(quality) or quality]
         first, second, case = mind._both_readings(words)
         if not mind._same(first.wants, second.wants) and not mind._is_plain(first.wants, second.wants, words):
             gist.trust.note(case, mind._same(first.wants, wants), mind._same(second.wants, wants))

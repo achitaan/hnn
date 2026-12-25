@@ -91,7 +91,7 @@ def by_the_order_of_words(ear: Listener, words: Sequence[str]) -> Tuple[Hunch, f
 
 class Trust:
     """
-    A tally of how often each of the two ways to listen was right where they disagreed, by how sure each was. Counted,
+    A tally of how often each of the two ways to listen was right where they disagreed, by how much surer one was, and of what. Counted,
     not spiking. With few cases just like this one, it goes by all that are like it in the first respects.
     """
     WEIGHT = 4.0         # cases that the more general tally counts for
