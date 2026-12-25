@@ -113,6 +113,7 @@ Every change **must** preserve these invariants:
   - `speaker.py` — `Speaker`: a `Sorter` that chooses the next word, ending, thing or quality; learned by listening. `narrator.py` — `Narrator` (fixed rules: what is worth saying about what is sensed) and `learn_to_speak`.
   - `judge.py` — strict English grammar that reads sentences back, for scoring only. **Never use it in lessons or while speaking.**
   - `benchmark.py` — grammar, meaning and truth, in fresh scenes and in conversation. Same seeds as `fair_benchmark`.
+  - `real_speech.py` — learning to build sentences from real speech to children instead of the lessons' grammar: `Reader` (fixed rules: what an utterance means, from the kinds of words of `WordKinds`) and `RealSpeaker` (learned: order, little words, endings). `real_benchmark.py` — says unheard real utterances again and describes made-up scenes, against a trigram model with search. Same seeds as `fair_benchmark`.
 - `neurogenesis/language/` — Real words and real speech:
   - `word_store.py` — `WordStore`, a separate spiking store of spellings and descriptions; `real_words()` lists 34,952 common words from `words.json.gz` (made by `build_words.py`).
   - `meaning_benchmark.py` — does the brain understand words it was never taught, in conversation? Words are in `held_out_words.py`: DEV for tuning, FINAL only for reporting.
@@ -226,6 +227,7 @@ python3 -m neurogenesis.language.words_benchmark             # real words; about
 python3 -m neurogenesis.language.meaning_benchmark           # new words in conversation; teaches 34,952 words first (10 min, kept in /tmp)
 python3 -m neurogenesis.language.speech_benchmark            # about 2 min
 python3 -m neurogenesis.speaking.benchmark                   # same brains, then about 3 min per brain; install link-grammar for a second opinion
+python3 -m neurogenesis.speaking.real_benchmark              # learned from real speech; about 30 min per brain and speaker, 1.6 GB each (--workers)
 python3 -m neurogenesis.conversation.talk_days_benchmark     # what stays of eleven days of talk; about 10 min on 4 cores
 python3 -m neurogenesis.transformer.notebook_benchmark       # about 45 min on 4 cores; --brains DIR keeps the raised brains, --parts picks tests
 python3 -m neurogenesis.conversation.benchmark               # raises brains first (3 min each, kept in /tmp), then about 1 min
