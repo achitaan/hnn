@@ -2,7 +2,8 @@
 Can the brain with every skill be spoken to? The same words typed, and said by strangers that its ear never heard.
 
 One raised brain (`mind.benchmark`) with one ear (`benchmark.taught_ears`) for each seed. Every word is another
-recording of another stranger; words that the corpus has no recording of (one or two letters, invented names) stay typed.
+recording of another stranger; words that the corpus has no recording of (one or two letters, invented names) stay typed, and
+those of the lessons that it has too few of to teach them ("quieter", "pretzel").
 The ear was not taught the words that only the tests have, so it has to make do with what it takes them for.
 
   small talk   conversations of ten turns, by the brain that has every skill
@@ -43,7 +44,7 @@ from neurogenesis.benchmarks.wishes_benchmark import wishes_in_words
 from neurogenesis.conversation.benchmark import WORDINGS, evaluate
 from neurogenesis.hearing import held_out_spoken
 from neurogenesis.hearing.benchmark import Room, taught_ears
-from neurogenesis.hearing.corpus import FOLDER, SpokenWords
+from neurogenesis.hearing.corpus import FOLDER, SpokenWords, vocabulary
 from neurogenesis.hearing.ear import Ear
 from neurogenesis.hearing.talk import errand_of, gist_of, in_view
 from neurogenesis.mind import held_out_wordings
@@ -152,7 +153,8 @@ def run_job(job: Tuple[int, str], folder: Path, speech: str, final: bool, ways: 
     seed, part = job
     ear = taught_ears(SpokenWords(speech), seed, Path(speech))[0]
     voices, rng = SpokenWords(speech), np.random.default_rng(seed + 9)
-    rows = voices.of(sorted(set(voices.word)), "final" if final else "tuning", EACH, rng)
+    too_rare = set(vocabulary()) - set(ear.words)
+    rows = voices.of(sorted(set(voices.word) - too_rare), "final" if final else "tuning", EACH, rng)
     room = Room(ear, voices, rows, seed)
     if part == "errands":
         asked, barred = asked_there(seed, n)
