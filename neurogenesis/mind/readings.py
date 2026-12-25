@@ -125,7 +125,7 @@ class Readings:
                 return answer
         if self.gist is None or self.puzzle is not None or self.unknown or self.newcomer is not None or not any(w.isalnum() for w in words):
             return None
-        if self._is_about_events(words) or self._asks_for_what_was_said(words):
+        if self._is_about_events(words) or self._asks_for_what_was_said(words) or self._asks_who_did(words):
             return None
         first, second, case = self._both_readings(words)
         taught, loose = first.wants, second.wants
@@ -188,9 +188,9 @@ class Readings:
         elif wants in HARMLESS and wants != ADD:
             self.calls = [TALK]
             here = thing in self.scene and self._names_something(words)
+            if not here and words[-1] == "?":
+                return None                 # "okay ." answers no question
             self.last = thing if here else self.last
-            if not here and words[-1] != "?":
-                self._write("said", words=words)        # nothing comes of it, but it can be asked for on another day
             return Reply(self._speak("see", thing) if here else OKAY, ADD, self.last, self._ties)
         elif wants in KINDS:
             self.listener.wanted, self.calls = wants, [TALK]

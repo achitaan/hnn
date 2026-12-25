@@ -392,8 +392,10 @@ class Mind(Readings, Recall):
                 return Reply(learned, DEFINE, self.last, self._ties)
         for word in words:
             self._study(word)
-        settled = self._settle(words)
+        settled, told = self._settle(words), len(self.diary.told)
         if settled is not None:
+            if told == self._before_last:                  # nothing came of it that could be asked for on another day
+                self._keep_as_said(words, settled.text)
             return settled
         if self.actor is not None and self.wishes is not None and self.puzzle is None:
             if self._calls_for(words, wish=True) == WISH:

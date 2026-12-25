@@ -425,6 +425,13 @@ class Recall(Conversation):
     def _asks_for_what_was_said(self, words: Sequence[str]) -> bool:
         return self._kind_of_recall(words) != ELSE or self._said_once(words) is not None
 
+    def _asks_who_did(self, words: Sequence[str]) -> bool:
+        """Whether it asks who did something, or whom it was done to, on whatever day."""
+        last = self.last
+        asks = self.events is not None and words[-1] == "?" and self._long_ago(words) is not None
+        self.last = last
+        return asks
+
     def _is_deed(self, word: str) -> bool:
         return self.events is not None and word not in self.events.familiar and word in self.events.goes_with
 
@@ -587,17 +594,19 @@ class Recall(Conversation):
                 return reply, RECALL
         self._bring_back(self._hearing)
         before, words_said = len(self.diary.told), self._hearing
-        useful = any(self._speaks_to_it(w) for w in words_said)
-        strange = [w for w in words_said if not self._of_use(w)]
-        unheard = any(w not in self.listener.little for w in strange)
         reply = super()._take_in(words)
         if reply[0] == LOST and words[-1] == "?" and (old := self._said_somehow(words_said)) is not None:
             return old, RECALL
         # Nothing was made of it, or perhaps the wrong thing; that is kept in the words it was said in
-        nothing_made = len(self.diary.told) <= before and self.calls[-1:] == [TALK]
-        if nothing_made and strange and words[-1] != "?" and (reply[0] == LOST or not useful or unheard):
-            self._write("said", words=words_said)
+        if len(self.diary.told) <= before and self.calls[-1:] == [TALK]:
+            self._keep_as_said(words_said, reply[0])
         return reply
+
+    def _keep_as_said(self, words: Sequence[str], reply: str) -> None:
+        strange = [w for w in words if not self._of_use(w)]
+        useful = any(self._speaks_to_it(w) for w in words)
+        if strange and words[-1] != "?" and (reply == LOST or not useful or any(w not in self.listener.little for w in strange)):
+            self._write("said", words=words)
 
 
 def learn_to_recall(mind: Recall, seed: int = 0, n: int = 6000) -> Recaller:
