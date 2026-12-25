@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
-from typing import Any, Callable, Dict, Iterable, List, Mapping, Sequence, Tuple
+from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
 import numpy as np
 
 from neurogenesis.brain.connectome import NeuroGenesisBrain
 from neurogenesis.brain.tool_use import NotUnderstood, ToolUser
-from neurogenesis.world.sensory_world import CORE_CONCEPTS
+from neurogenesis.shared.words import Meanings
+from neurogenesis.world.sensory_world import ALL_CONCEPTS, CORE_CONCEPTS
 from neurogenesis.world.workbench import TOOLS, WORDS, Thing, Workbench
 
 CLEAR, NOISES = 0.035, (0.035, 0.12, 0.20)   # as in the noisy-senses benchmark
@@ -68,6 +69,32 @@ def ask(
     return choice, right
 
 
+MORE = {   # said with "more" while growing up; what other words mean in that place it has to find out by itself
+    "sweet": ("taste", 0, 1), "salty": ("taste", 2, 1), "sour": ("taste", 1, 1), "spicy": ("taste", 5, 1),
+    "rough": ("touch", 2, 1), "smooth": ("touch", 2, -1),
+}
+
+
+def two_that_differ(
+    world: Workbench, rng: np.random.Generator, sense: str, index: int, direction: int, kinds: Sequence[str] = ALL_CONCEPTS,
+) -> Tuple[Thing, Thing]:
+    """Two things, half the time of the same kind; the first has more of the quality."""
+    while True:
+        a = world.thing(rng, str(rng.choice(kinds)))
+        b = world.thing(rng, a.kind if rng.random() < 0.5 else str(rng.choice(kinds)))
+        apart = direction * (a.really(sense, index) - b.really(sense, index))
+        if abs(apart) >= 0.02:
+            return (a, b) if apart > 0 else (b, a)
+
+
+def hear_more(user: ToolUser, world: Workbench, rng: np.random.Generator, times: int = 12) -> None:
+    """Hear "more" together with words for qualities, and so find out that it is then not about number."""
+    for _ in range(times):
+        for word in rng.permutation(list(MORE)):
+            this, other = two_that_differ(world, rng, *MORE[word])
+            user.hear(f"this one is more {word} .", two_takes(world, this, rng, CLEAR), two_takes(world, other, rng, CLEAR))
+
+
 def practise(user: ToolUser, world: Workbench, rng: np.random.Generator, questions: int = 1500) -> None:
     """Answer questions and hear whether that was right, trying out less and less."""
     for i in range(questions):
@@ -75,9 +102,9 @@ def practise(user: ToolUser, world: Workbench, rng: np.random.Generator, questio
         ask(user, world, word, TOOLS, rng, learning=True, curiosity=max(0.05, 0.5 * (1 - i / questions)))
 
 
-def raise_tool_user(brain: NeuroGenesisBrain, world: Workbench, seed: int, questions: int = 1500) -> ToolUser:
+def raise_tool_user(brain: NeuroGenesisBrain, world: Workbench, seed: int, questions: int = 1500, meanings: Optional[Meanings] = None) -> ToolUser:
     rng = np.random.default_rng(seed + 91_000)
-    user = ToolUser(brain, seed)
+    user = ToolUser(brain, seed, meanings)
     play_with(user, world, TOOLS, rng)
     hear_words(user, world, list(WORDS), rng)
     practise(user, world, rng, questions)

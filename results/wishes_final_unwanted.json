@@ -1,0 +1,1110 @@
+{
+  "final": true,
+  "play": 3000,
+  "seeds": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008
+  ],
+  "summary": {
+    "understood": {
+      "all": {
+        "mean": 0.9375,
+        "std": 0.037500000000000006
+      },
+      "qualities": {
+        "mean": 0.9296875,
+        "std": 0.04878904686248749
+      },
+      "unspoken": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "avoid": {
+        "mean": 0.7578125,
+        "std": 0.15128841196122722
+      },
+      "named": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "named_warmth": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "with a new word": {
+        "mean": 0.8877686475468733,
+        "std": 0.07297113408507065
+      }
+    },
+    "word spotting": {
+      "all": {
+        "mean": 0.7859375,
+        "std": 0.009757809372497503
+      },
+      "qualities": {
+        "mean": 0.9296875,
+        "std": 0.04878904686248749
+      },
+      "unspoken": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "avoid": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "named": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "named_warmth": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    },
+    "brain, sentence": {
+      "reached": {
+        "mean": 0.95625,
+        "std": 0.03125000000000002
+      },
+      "steps": {
+        "mean": 12.97684667583205,
+        "std": 0.9697390011986669
+      },
+      "qualities": {
+        "mean": 0.9296875,
+        "std": 0.04878904686248749
+      },
+      "unspoken": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "avoid": {
+        "mean": 0.921875,
+        "std": 0.06051536478449089
+      },
+      "named": {
+        "mean": 0.984375,
+        "std": 0.027063293868263706
+      },
+      "named_warmth": {
+        "mean": 0.9453125,
+        "std": 0.07928821535228296
+      }
+    },
+    "brain, goal given": {
+      "reached": {
+        "mean": 0.984375,
+        "std": 0.01623797632095824
+      },
+      "steps": {
+        "mean": 12.715318553656537,
+        "std": 0.5976177388581745
+      },
+      "qualities": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "unspoken": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "avoid": {
+        "mean": 0.984375,
+        "std": 0.027063293868263706
+      },
+      "named": {
+        "mean": 0.9921875,
+        "std": 0.020669932117692115
+      },
+      "named_warmth": {
+        "mean": 0.9453125,
+        "std": 0.05793905068043487
+      }
+    },
+    "brain, word spotting": {
+      "reached": {
+        "mean": 0.9281250000000001,
+        "std": 0.03292391797766481
+      },
+      "steps": {
+        "mean": 15.441203528188822,
+        "std": 0.7205627756723034
+      },
+      "qualities": {
+        "mean": 0.9296875,
+        "std": 0.04878904686248749
+      },
+      "unspoken": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "avoid": {
+        "mean": 0.7578125,
+        "std": 0.10095974986968817
+      },
+      "named": {
+        "mean": 0.984375,
+        "std": 0.027063293868263706
+      },
+      "named_warmth": {
+        "mean": 0.96875,
+        "std": 0.0625
+      }
+    },
+    "written plan": {
+      "reached": {
+        "mean": 0.99375,
+        "std": 0.01249999999999999
+      },
+      "steps": {
+        "mean": 11.508653213874734,
+        "std": 0.6186931898548316
+      },
+      "qualities": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "unspoken": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "avoid": {
+        "mean": 0.9921875,
+        "std": 0.020669932117692115
+      },
+      "named": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "named_warmth": {
+        "mean": 0.9765625,
+        "std": 0.04349815908460954
+      }
+    },
+    "random actions": {
+      "reached": {
+        "mean": 0.1515625,
+        "std": 0.028937904964768963
+      },
+      "steps": {
+        "mean": 39.50292467948718,
+        "std": 7.377072851780143
+      },
+      "qualities": {
+        "mean": 0.1640625,
+        "std": 0.11240230132764187
+      },
+      "unspoken": {
+        "mean": 0.2265625,
+        "std": 0.08230979494416202
+      },
+      "avoid": {
+        "mean": 0.265625,
+        "std": 0.10711960313126631
+      },
+      "named": {
+        "mean": 0.0859375,
+        "std": 0.06943901888527804
+      },
+      "named_warmth": {
+        "mean": 0.015625,
+        "std": 0.027063293868263706
+      }
+    },
+    "brain, little play": {
+      "reached": {
+        "mean": 0.8999999999999999,
+        "std": 0.11092649593311779
+      },
+      "steps": {
+        "mean": 12.09367568704408,
+        "std": 1.5408373837344393
+      },
+      "qualities": {
+        "mean": 0.921875,
+        "std": 0.0924387466109315
+      },
+      "unspoken": {
+        "mean": 0.9453125,
+        "std": 0.10095974986968817
+      },
+      "avoid": {
+        "mean": 0.9140625,
+        "std": 0.12077831901359615
+      },
+      "named": {
+        "mean": 0.9453125,
+        "std": 0.05793905068043487
+      },
+      "named_warmth": {
+        "mean": 0.7734375,
+        "std": 0.25182439783259686
+      }
+    },
+    "brain, random play": {
+      "reached": {
+        "mean": 0.8968750000000001,
+        "std": 0.021423920626253253
+      },
+      "steps": {
+        "mean": 10.247866968474472,
+        "std": 0.69480684354042
+      },
+      "qualities": {
+        "mean": 0.8828125,
+        "std": 0.10568554108178659
+      },
+      "unspoken": {
+        "mean": 0.953125,
+        "std": 0.027063293868263706
+      },
+      "avoid": {
+        "mean": 0.953125,
+        "std": 0.05182226234930312
+      },
+      "named": {
+        "mean": 0.8828125,
+        "std": 0.04878904686248749
+      },
+      "named_warmth": {
+        "mean": 0.8125,
+        "std": 0.05412658773652741
+      }
+    },
+    "furniture moved, brain": {
+      "days 1-20": {
+        "mean": 0.79375,
+        "std": 0.12103072956898178
+      },
+      "days 21-40": {
+        "mean": 0.96875,
+        "std": 0.03479852726768764
+      },
+      "days 41-60": {
+        "mean": 0.95,
+        "std": 0.06123724356957946
+      }
+    },
+    "furniture moved, old plan": {
+      "days 1-20": {
+        "mean": 0.16875,
+        "std": 0.07880950133074056
+      },
+      "days 21-40": {
+        "mean": 0.35,
+        "std": 0.10307764064044153
+      },
+      "days 41-60": {
+        "mean": 0.3,
+        "std": 0.05
+      }
+    },
+    "furniture moved, new plan": {
+      "days 1-20": {
+        "mean": 0.975,
+        "std": 0.03535533905932738
+      },
+      "days 21-40": {
+        "mean": 0.95625,
+        "std": 0.0463512405443479
+      },
+      "days 41-60": {
+        "mean": 0.96875,
+        "std": 0.024206145913796374
+      }
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 1001,
+      "understood": {
+        "all": 0.9375,
+        "qualities": 0.875,
+        "unspoken": 1.0,
+        "avoid": 0.8125,
+        "named": 1.0,
+        "named_warmth": 1.0,
+        "with a new word": 0.9032258064516129
+      },
+      "word spotting": {
+        "all": 0.775,
+        "qualities": 0.875,
+        "unspoken": 1.0,
+        "avoid": 0.0,
+        "named": 1.0,
+        "named_warmth": 1.0
+      },
+      "brain, sentence": {
+        "reached": 0.95,
+        "steps": 11.06578947368421,
+        "qualities": 0.875,
+        "unspoken": 1.0,
+        "avoid": 0.875,
+        "named": 1.0,
+        "named_warmth": 1.0
+      },
+      "brain, goal given": {
+        "reached": 1.0,
+        "steps": 13.65,
+        "qualities": 1.0,
+        "unspoken": 1.0,
+        "avoid": 1.0,
+        "named": 1.0,
+        "named_warmth": 1.0
+      },
+      "brain, word spotting": {
+        "reached": 0.9375,
+        "steps": 15.293333333333333,
+        "qualities": 0.875,
+        "unspoken": 1.0,
+        "avoid": 0.8125,
+        "named": 1.0,
+        "named_warmth": 1.0
+      },
+      "written plan": {
+        "reached": 1.0,
+        "steps": 10.625,
+        "qualities": 1.0,
+        "unspoken": 1.0,
+        "avoid": 1.0,
+        "named": 1.0,
+        "named_warmth": 1.0
+      },
+      "random actions": {
+        "reached": 0.1625,
+        "steps": 36.92307692307692,
+        "qualities": 0.3125,
+        "unspoken": 0.1875,
+        "avoid": 0.25,
+        "named": 0.0,
+        "named_warmth": 0.0625
+      },
+      "brain, little play": {
+        "reached": 0.95,
+        "steps": 11.894736842105264,
+        "qualities": 1.0,
+        "unspoken": 1.0,
+        "avoid": 0.875,
+        "named": 0.9375,
+        "named_warmth": 0.9375
+      },
+      "brain, random play": {
+        "reached": 0.9,
+        "steps": 9.444444444444445,
+        "qualities": 0.9375,
+        "unspoken": 0.9375,
+        "avoid": 0.875,
+        "named": 0.875,
+        "named_warmth": 0.875
+      },
+      "furniture moved, brain": {
+        "days 1-20": 0.65,
+        "days 21-40": 1.0,
+        "days 41-60": 1.0
+      },
+      "furniture moved, old plan": {
+        "days 1-20": 0.25,
+        "days 21-40": 0.3,
+        "days 41-60": 0.3
+      },
+      "furniture moved, new plan": {
+        "days 1-20": 1.0,
+        "days 21-40": 1.0,
+        "days 41-60": 0.95
+      }
+    },
+    {
+      "seed": 1002,
+      "understood": {
+        "all": 0.925,
+        "qualities": 0.9375,
+        "unspoken": 1.0,
+        "avoid": 0.6875,
+        "named": 1.0,
+        "named_warmth": 1.0,
+        "with a new word": 0.9047619047619048
+      },
+      "word spotting": {
+        "all": 0.7875,
+        "qualities": 0.9375,
+        "unspoken": 1.0,
+        "avoid": 0.0,
+        "named": 1.0,
+        "named_warmth": 1.0
+      },
+      "brain, sentence": {
+        "reached": 0.8875,
+        "steps": 13.704225352112676,
+        "qualities": 0.9375,
+        "unspoken": 1.0,
+        "avoid": 0.8125,
+        "named": 0.9375,
+        "named_warmth": 0.75
+      },
+      "brain, goal given": {
+        "reached": 0.95,
+        "steps": 13.144736842105264,
+        "qualities": 1.0,
+        "unspoken": 1.0,
+        "avoid": 0.9375,
+        "named": 0.9375,
+        "named_warmth": 0.875
+      },
+      "brain, word spotting": {
+        "reached": 0.85,
+        "steps": 14.338235294117647,
+        "qualities": 0.9375,
+        "unspoken": 1.0,
+        "avoid": 0.5625,
+        "named": 0.9375,
+        "named_warmth": 0.8125
+      },
+      "written plan": {
+        "reached": 1.0,
+        "steps": 11.7625,
+        "qualities": 1.0,
+        "unspoken": 1.0,
+        "avoid": 1.0,
+        "named": 1.0,
+        "named_warmth": 1.0
+      },
+      "random actions": {
+        "reached": 0.125,
+        "steps": 41.5,
+        "qualities": 0.3125,
+        "unspoken": 0.125,
+        "avoid": 0.125,
+        "named": 0.0625,
+        "named_warmth": 0.0
+      },
+      "brain, little play": {
+        "reached": 0.775,
+        "steps": 9.919354838709678,
+        "qualities": 0.875,
+        "unspoken": 0.9375,
+        "avoid": 0.625,
+        "named": 0.875,
+        "named_warmth": 0.5625
+      },
+      "brain, random play": {
+        "reached": 0.9125,
+        "steps": 11.58904109589041,
+        "qualities": 1.0,
+        "unspoken": 1.0,
+        "avoid": 0.875,
+        "named": 0.9375,
+        "named_warmth": 0.75
+      },
+      "furniture moved, brain": {
+        "days 1-20": 0.7,
+        "days 21-40": 1.0,
+        "days 41-60": 0.85
+      },
+      "furniture moved, old plan": {
+        "days 1-20": 0.15,
+        "days 21-40": 0.4,
+        "days 41-60": 0.25
+      },
+      "furniture moved, new plan": {
+        "days 1-20": 1.0,
+        "days 21-40": 0.95,
+        "days 41-60": 0.95
+      }
+    },
+    {
+      "seed": 1003,
+      "understood": {
+        "all": 0.9125,
+        "qualities": 0.875,
+        "unspoken": 1.0,
+        "avoid": 0.6875,
+        "named": 1.0,
+        "named_warmth": 1.0,
+        "with a new word": 0.8378378378378378
+      },
+      "word spotting": {
+        "all": 0.775,
+        "qualities": 0.875,
+        "unspoken": 1.0,
+        "avoid": 0.0,
+        "named": 1.0,
+        "named_warmth": 1.0
+      },
+      "brain, sentence": {
+        "reached": 0.95,
+        "steps": 13.013157894736842,
+        "qualities": 0.875,
+        "unspoken": 1.0,
+        "avoid": 0.9375,
+        "named": 1.0,
+        "named_warmth": 0.9375
+      },
+      "brain, goal given": {
+        "reached": 0.975,
+        "steps": 12.14102564102564,
+        "qualities": 1.0,
+        "unspoken": 1.0,
+        "avoid": 1.0,
+        "named": 1.0,
+        "named_warmth": 0.875
+      },
+      "brain, word spotting": {
+        "reached": 0.9375,
+        "steps": 15.586666666666666,
+        "qualities": 0.875,
+        "unspoken": 1.0,
+        "avoid": 0.875,
+        "named": 0.9375,
+        "named_warmth": 1.0
+      },
+      "written plan": {
+        "reached": 1.0,
+        "steps": 12.375,
+        "qualities": 1.0,
+        "unspoken": 1.0,
+        "avoid": 1.0,
+        "named": 1.0,
+        "named_warmth": 1.0
+      },
+      "random actions": {
+        "reached": 0.125,
+        "steps": 49.3,
+        "qualities": 0.0625,
+        "unspoken": 0.125,
+        "avoid": 0.25,
+        "named": 0.1875,
+        "named_warmth": 0.0
+      },
+      "brain, little play": {
+        "reached": 0.975,
+        "steps": 14.14102564102564,
+        "qualities": 1.0,
+        "unspoken": 1.0,
+        "avoid": 1.0,
+        "named": 1.0,
+        "named_warmth": 0.875
+      },
+      "brain, random play": {
+        "reached": 0.9125,
+        "steps": 9.643835616438356,
+        "qualities": 0.9375,
+        "unspoken": 0.9375,
+        "avoid": 1.0,
+        "named": 0.8125,
+        "named_warmth": 0.875
+      },
+      "furniture moved, brain": {
+        "days 1-20": 0.8,
+        "days 21-40": 0.9,
+        "days 41-60": 1.0
+      },
+      "furniture moved, old plan": {
+        "days 1-20": 0.1,
+        "days 21-40": 0.15,
+        "days 41-60": 0.25
+      },
+      "furniture moved, new plan": {
+        "days 1-20": 1.0,
+        "days 21-40": 0.85,
+        "days 41-60": 1.0
+      }
+    },
+    {
+      "seed": 1004,
+      "understood": {
+        "all": 1.0,
+        "qualities": 1.0,
+        "unspoken": 1.0,
+        "avoid": 1.0,
+        "named": 1.0,
+        "named_warmth": 1.0,
+        "with a new word": 1.0
+      },
+      "word spotting": {
+        "all": 0.8,
+        "qualities": 1.0,
+        "unspoken": 1.0,
+        "avoid": 0.0,
+        "named": 1.0,
+        "named_warmth": 1.0
+      },
+      "brain, sentence": {
+        "reached": 0.9875,
+        "steps": 12.69620253164557,
+        "qualities": 1.0,
+        "unspoken": 1.0,
+        "avoid": 1.0,
+        "named": 1.0,
+        "named_warmth": 0.9375
+      },
+      "brain, goal given": {
+        "reached": 0.975,
+        "steps": 12.243589743589743,
+        "qualities": 1.0,
+        "unspoken": 1.0,
+        "avoid": 1.0,
+        "named": 1.0,
+        "named_warmth": 0.875
+      },
+      "brain, word spotting": {
+        "reached": 0.975,
+        "steps": 16.602564102564102,
+        "qualities": 1.0,
+        "unspoken": 1.0,
+        "avoid": 0.875,
+        "named": 1.0,
+        "named_warmth": 1.0
+      },
+      "written plan": {
+        "reached": 1.0,
+        "steps": 11.75,
+        "qualities": 1.0,
+        "unspoken": 1.0,
+        "avoid": 1.0,
+        "named": 1.0,
+        "named_warmth": 1.0
+      },
+      "random actions": {
+        "reached": 0.1625,
+        "steps": 49.84615384615385,
+        "qualities": 0.25,
+        "unspoken": 0.1875,
+        "avoid": 0.25,
+        "named": 0.125,
+        "named_warmth": 0.0
+      },
+      "brain, little play": {
+        "reached": 0.975,
+        "steps": 13.346153846153847,
+        "qualities": 0.9375,
+        "unspoken": 1.0,
+        "avoid": 1.0,
+        "named": 1.0,
+        "named_warmth": 0.9375
+      },
+      "brain, random play": {
+        "reached": 0.875,
+        "steps": 9.8,
+        "qualities": 0.875,
+        "unspoken": 0.9375,
+        "avoid": 0.9375,
+        "named": 0.875,
+        "named_warmth": 0.75
+      },
+      "furniture moved, brain": {
+        "days 1-20": 0.95,
+        "days 21-40": 0.95,
+        "days 41-60": 0.95
+      },
+      "furniture moved, old plan": {
+        "days 1-20": 0.1,
+        "days 21-40": 0.45,
+        "days 41-60": 0.35
+      },
+      "furniture moved, new plan": {
+        "days 1-20": 1.0,
+        "days 21-40": 0.95,
+        "days 41-60": 0.95
+      }
+    },
+    {
+      "seed": 1005,
+      "understood": {
+        "all": 0.9125,
+        "qualities": 0.9375,
+        "unspoken": 1.0,
+        "avoid": 0.625,
+        "named": 1.0,
+        "named_warmth": 1.0,
+        "with a new word": 0.8108108108108109
+      },
+      "word spotting": {
+        "all": 0.7875,
+        "qualities": 0.9375,
+        "unspoken": 1.0,
+        "avoid": 0.0,
+        "named": 1.0,
+        "named_warmth": 1.0
+      },
+      "brain, sentence": {
+        "reached": 0.9625,
+        "steps": 12.545454545454545,
+        "qualities": 0.9375,
+        "unspoken": 1.0,
+        "avoid": 0.875,
+        "named": 1.0,
+        "named_warmth": 1.0
+      },
+      "brain, goal given": {
+        "reached": 0.9875,
+        "steps": 12.012658227848101,
+        "qualities": 1.0,
+        "unspoken": 1.0,
+        "avoid": 0.9375,
+        "named": 1.0,
+        "named_warmth": 1.0
+      },
+      "brain, word spotting": {
+        "reached": 0.925,
+        "steps": 15.81081081081081,
+        "qualities": 0.9375,
+        "unspoken": 1.0,
+        "avoid": 0.6875,
+        "named": 1.0,
+        "named_warmth": 1.0
+      },
+      "written plan": {
+        "reached": 0.9625,
+        "steps": 10.584415584415584,
+        "qualities": 1.0,
+        "unspoken": 1.0,
+        "avoid": 0.9375,
+        "named": 1.0,
+        "named_warmth": 0.875
+      },
+      "random actions": {
+        "reached": 0.2,
+        "steps": 31.6875,
+        "qualities": 0.125,
+        "unspoken": 0.25,
+        "avoid": 0.4375,
+        "named": 0.1875,
+        "named_warmth": 0.0
+      },
+      "brain, little play": {
+        "reached": 0.6875,
+        "steps": 9.4,
+        "qualities": 0.75,
+        "unspoken": 0.6875,
+        "avoid": 0.875,
+        "named": 0.875,
+        "named_warmth": 0.25
+      },
+      "brain, random play": {
+        "reached": 0.9125,
+        "steps": 10.397260273972602,
+        "qualities": 0.9375,
+        "unspoken": 0.9375,
+        "avoid": 0.9375,
+        "named": 0.9375,
+        "named_warmth": 0.8125
+      },
+      "furniture moved, brain": {
+        "days 1-20": 0.85,
+        "days 21-40": 1.0,
+        "days 41-60": 1.0
+      },
+      "furniture moved, old plan": {
+        "days 1-20": 0.3,
+        "days 21-40": 0.5,
+        "days 41-60": 0.4
+      },
+      "furniture moved, new plan": {
+        "days 1-20": 0.95,
+        "days 21-40": 0.95,
+        "days 41-60": 0.95
+      }
+    },
+    {
+      "seed": 1006,
+      "understood": {
+        "all": 1.0,
+        "qualities": 1.0,
+        "unspoken": 1.0,
+        "avoid": 1.0,
+        "named": 1.0,
+        "named_warmth": 1.0,
+        "with a new word": 1.0
+      },
+      "word spotting": {
+        "all": 0.8,
+        "qualities": 1.0,
+        "unspoken": 1.0,
+        "avoid": 0.0,
+        "named": 1.0,
+        "named_warmth": 1.0
+      },
+      "brain, sentence": {
+        "reached": 1.0,
+        "steps": 12.5625,
+        "qualities": 1.0,
+        "unspoken": 1.0,
+        "avoid": 1.0,
+        "named": 1.0,
+        "named_warmth": 1.0
+      },
+      "brain, goal given": {
+        "reached": 1.0,
+        "steps": 13.525,
+        "qualities": 1.0,
+        "unspoken": 1.0,
+        "avoid": 1.0,
+        "named": 1.0,
+        "named_warmth": 1.0
+      },
+      "brain, word spotting": {
+        "reached": 0.9375,
+        "steps": 15.786666666666667,
+        "qualities": 1.0,
+        "unspoken": 1.0,
+        "avoid": 0.6875,
+        "named": 1.0,
+        "named_warmth": 1.0
+      },
+      "written plan": {
+        "reached": 1.0,
+        "steps": 11.1125,
+        "qualities": 1.0,
+        "unspoken": 1.0,
+        "avoid": 1.0,
+        "named": 1.0,
+        "named_warmth": 1.0
+      },
+      "random actions": {
+        "reached": 0.125,
+        "steps": 40.5,
+        "qualities": 0.0625,
+        "unspoken": 0.3125,
+        "avoid": 0.1875,
+        "named": 0.0,
+        "named_warmth": 0.0625
+      },
+      "brain, little play": {
+        "reached": 1.0,
+        "steps": 12.95,
+        "qualities": 1.0,
+        "unspoken": 1.0,
+        "avoid": 1.0,
+        "named": 1.0,
+        "named_warmth": 1.0
+      },
+      "brain, random play": {
+        "reached": 0.875,
+        "steps": 10.185714285714285,
+        "qualities": 0.875,
+        "unspoken": 0.9375,
+        "avoid": 1.0,
+        "named": 0.8125,
+        "named_warmth": 0.75
+      },
+      "furniture moved, brain": {
+        "days 1-20": 0.6,
+        "days 21-40": 0.95,
+        "days 41-60": 0.85
+      },
+      "furniture moved, old plan": {
+        "days 1-20": 0.1,
+        "days 21-40": 0.3,
+        "days 41-60": 0.25
+      },
+      "furniture moved, new plan": {
+        "days 1-20": 1.0,
+        "days 21-40": 0.95,
+        "days 41-60": 1.0
+      }
+    },
+    {
+      "seed": 1007,
+      "understood": {
+        "all": 0.9,
+        "qualities": 0.875,
+        "unspoken": 1.0,
+        "avoid": 0.625,
+        "named": 1.0,
+        "named_warmth": 1.0,
+        "with a new word": 0.825
+      },
+      "word spotting": {
+        "all": 0.775,
+        "qualities": 0.875,
+        "unspoken": 1.0,
+        "avoid": 0.0,
+        "named": 1.0,
+        "named_warmth": 1.0
+      },
+      "brain, sentence": {
+        "reached": 0.95,
+        "steps": 14.513157894736842,
+        "qualities": 0.875,
+        "unspoken": 1.0,
+        "avoid": 0.9375,
+        "named": 0.9375,
+        "named_warmth": 1.0
+      },
+      "brain, goal given": {
+        "reached": 1.0,
+        "steps": 12.5625,
+        "qualities": 1.0,
+        "unspoken": 1.0,
+        "avoid": 1.0,
+        "named": 1.0,
+        "named_warmth": 1.0
+      },
+      "brain, word spotting": {
+        "reached": 0.9375,
+        "steps": 15.76,
+        "qualities": 0.875,
+        "unspoken": 1.0,
+        "avoid": 0.8125,
+        "named": 1.0,
+        "named_warmth": 1.0
+      },
+      "written plan": {
+        "reached": 1.0,
+        "steps": 12.075,
+        "qualities": 1.0,
+        "unspoken": 1.0,
+        "avoid": 1.0,
+        "named": 1.0,
+        "named_warmth": 1.0
+      },
+      "random actions": {
+        "reached": 0.1875,
+        "steps": 26.866666666666667,
+        "qualities": 0.1875,
+        "unspoken": 0.25,
+        "avoid": 0.4375,
+        "named": 0.0625,
+        "named_warmth": 0.0
+      },
+      "brain, little play": {
+        "reached": 1.0,
+        "steps": 12.725,
+        "qualities": 1.0,
+        "unspoken": 1.0,
+        "avoid": 1.0,
+        "named": 1.0,
+        "named_warmth": 1.0
+      },
+      "brain, random play": {
+        "reached": 0.8625,
+        "steps": 9.855072463768115,
+        "qualities": 0.625,
+        "unspoken": 0.9375,
+        "avoid": 1.0,
+        "named": 0.9375,
+        "named_warmth": 0.8125
+      },
+      "furniture moved, brain": {
+        "days 1-20": 0.9,
+        "days 21-40": 1.0,
+        "days 41-60": 1.0
+      },
+      "furniture moved, old plan": {
+        "days 1-20": 0.1,
+        "days 21-40": 0.3,
+        "days 41-60": 0.3
+      },
+      "furniture moved, new plan": {
+        "days 1-20": 0.9,
+        "days 21-40": 1.0,
+        "days 41-60": 1.0
+      }
+    },
+    {
+      "seed": 1008,
+      "understood": {
+        "all": 0.9125,
+        "qualities": 0.9375,
+        "unspoken": 1.0,
+        "avoid": 0.625,
+        "named": 1.0,
+        "named_warmth": 1.0,
+        "with a new word": 0.8205128205128205
+      },
+      "word spotting": {
+        "all": 0.7875,
+        "qualities": 0.9375,
+        "unspoken": 1.0,
+        "avoid": 0.0,
+        "named": 1.0,
+        "named_warmth": 1.0
+      },
+      "brain, sentence": {
+        "reached": 0.9625,
+        "steps": 13.714285714285714,
+        "qualities": 0.9375,
+        "unspoken": 1.0,
+        "avoid": 0.9375,
+        "named": 1.0,
+        "named_warmth": 0.9375
+      },
+      "brain, goal given": {
+        "reached": 0.9875,
+        "steps": 12.443037974683545,
+        "qualities": 1.0,
+        "unspoken": 1.0,
+        "avoid": 1.0,
+        "named": 1.0,
+        "named_warmth": 0.9375
+      },
+      "brain, word spotting": {
+        "reached": 0.925,
+        "steps": 14.35135135135135,
+        "qualities": 0.9375,
+        "unspoken": 1.0,
+        "avoid": 0.75,
+        "named": 1.0,
+        "named_warmth": 0.9375
+      },
+      "written plan": {
+        "reached": 0.9875,
+        "steps": 11.784810126582279,
+        "qualities": 1.0,
+        "unspoken": 1.0,
+        "avoid": 1.0,
+        "named": 1.0,
+        "named_warmth": 0.9375
+      },
+      "random actions": {
+        "reached": 0.125,
+        "steps": 39.4,
+        "qualities": 0.0,
+        "unspoken": 0.375,
+        "avoid": 0.1875,
+        "named": 0.0625,
+        "named_warmth": 0.0
+      },
+      "brain, little play": {
+        "reached": 0.8375,
+        "steps": 12.373134328358208,
+        "qualities": 0.8125,
+        "unspoken": 0.9375,
+        "avoid": 0.9375,
+        "named": 0.875,
+        "named_warmth": 0.625
+      },
+      "brain, random play": {
+        "reached": 0.925,
+        "steps": 11.067567567567568,
+        "qualities": 0.875,
+        "unspoken": 1.0,
+        "avoid": 1.0,
+        "named": 0.875,
+        "named_warmth": 0.875
+      },
+      "furniture moved, brain": {
+        "days 1-20": 0.9,
+        "days 21-40": 0.95,
+        "days 41-60": 0.95
+      },
+      "furniture moved, old plan": {
+        "days 1-20": 0.25,
+        "days 21-40": 0.4,
+        "days 41-60": 0.3
+      },
+      "furniture moved, new plan": {
+        "days 1-20": 0.95,
+        "days 21-40": 1.0,
+        "days 41-60": 0.95
+      }
+    }
+  ]
+}

@@ -1,0 +1,5818 @@
+{
+ "seeds": [
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008
+ ],
+ "final": true,
+ "what": "the joined brain against main at c9de28d, in the same unused sentences",
+ "summary": {
+  "one_talk: small talk: ask about new thing": {
+   "joined": 0.9398379527249496,
+   "main": 0.9398379527249496,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: small talk: describe": {
+   "joined": 0.9185419592201299,
+   "main": 0.9220141814423521,
+   "mean": -0.0034722222222222238,
+   "low": -0.011682723095808282,
+   "high": 0.004738278651363835
+  },
+  "one_talk: small talk: every turn": {
+   "joined": 0.9522727272727273,
+   "main": 0.9522727272727273,
+   "mean": 0.0,
+   "low": -0.003800095098316874,
+   "high": 0.003800095098316874
+  },
+  "one_talk: small talk: flawless conversations": {
+   "joined": 0.621875,
+   "main": 0.6125,
+   "mean": 0.009375000000000008,
+   "low": -0.01784730802012347,
+   "high": 0.03659730802012349
+  },
+  "one_talk: small talk: new thing described": {
+   "joined": 1.0,
+   "main": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: small talk: new word used": {
+   "joined": 0.975,
+   "main": 0.975,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: small talk: same question, other thing": {
+   "joined": 0.618970408676291,
+   "main": 0.618970408676291,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: small talk: scene": {
+   "joined": 1.0,
+   "main": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: small talk: thing arrives": {
+   "joined": 1.0,
+   "main": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: small talk: thing changes": {
+   "joined": 0.9975,
+   "main": 0.9972826086956521,
+   "mean": 0.00021739130434782206,
+   "low": -0.009114702271885222,
+   "high": 0.009549484880580866
+  },
+  "one_talk: small talk: thing leaves": {
+   "joined": 0.8338249985308809,
+   "main": 0.8338249985308809,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: small talk: unknown word": {
+   "joined": 0.9327797498309669,
+   "main": 0.9286130831643002,
+   "mean": 0.004166666666666666,
+   "low": -0.005685934381636599,
+   "high": 0.01401926771496993
+  },
+  "one_talk: small talk: which one": {
+   "joined": 0.9825029641142833,
+   "main": 0.986427610896073,
+   "mean": -0.003924646781789651,
+   "low": -0.010354237589589088,
+   "high": 0.0025049440260097866
+  },
+  "one_talk: small talk: word explained": {
+   "joined": 0.9710227272727273,
+   "main": 0.9710227272727273,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: small talk: yes or no": {
+   "joined": 0.9341074033671883,
+   "main": 0.9282206711628256,
+   "mean": 0.00588673220436281,
+   "low": -0.007773399027248459,
+   "high": 0.01954686343597408
+  },
+  "one_talk: right skill: after events, changed": {
+   "joined": 1.0,
+   "main": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right skill: after events, unchanged": {
+   "joined": 1.0,
+   "main": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right skill: compare": {
+   "joined": 1.0,
+   "main": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right skill: happen": {
+   "joined": 1.0,
+   "main": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right skill: how": {
+   "joined": 0.790625,
+   "main": 0.753125,
+   "mean": 0.03749999999999999,
+   "low": -0.10901677670958133,
+   "high": 0.18401677670958133
+  },
+  "one_talk: right skill: is it hot or loud": {
+   "joined": 1.0,
+   "main": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right skill: make": {
+   "joined": 0.9375,
+   "main": 0.959375,
+   "mean": -0.02187499999999999,
+   "low": -0.10277418035221635,
+   "high": 0.05902418035221636
+  },
+  "one_talk: right skill: mixed: asks what a new thing is": {
+   "joined": 1.0,
+   "main": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right skill: mixed: fetched, then asked": {
+   "joined": 1.0,
+   "main": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right skill: mixed: fetched, then happens": {
+   "joined": 1.0,
+   "main": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right skill: mixed: just named, compare": {
+   "joined": 1.0,
+   "main": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right skill: mixed: just named, is it hot or loud": {
+   "joined": 1.0,
+   "main": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right skill: mixed: just named, then happens": {
+   "joined": 1.0,
+   "main": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right skill: mixed: sensed, then happens": {
+   "joined": 1.0,
+   "main": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right skill: mixed: told, then happens, changed": {
+   "joined": 1.0,
+   "main": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right skill: the thing nothing happened to": {
+   "joined": 1.0,
+   "main": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right skill: why": {
+   "joined": 0.7973336792851112,
+   "main": 0.7779076213818861,
+   "mean": 0.019426057903225102,
+   "low": -0.019704952861086165,
+   "high": 0.05855706866753637
+  },
+  "one_talk: right skill: wish": {
+   "joined": 0.903125,
+   "main": 0.8374999999999999,
+   "mean": 0.065625,
+   "low": -0.00040921889276289425,
+   "high": 0.13165921889276289
+  },
+  "one_talk: right answer: after events, changed": {
+   "joined": 0.8958735152153185,
+   "main": 0.9310708763103785,
+   "mean": -0.035197361095059915,
+   "low": -0.07822502684117251,
+   "high": 0.00783030465105268
+  },
+  "one_talk: right answer: after events, unchanged": {
+   "joined": 0.95,
+   "main": 0.95625,
+   "mean": -0.0062500000000000056,
+   "low": -0.06615210125596077,
+   "high": 0.05365210125596077
+  },
+  "one_talk: right answer: compare": {
+   "joined": 0.9623910699515539,
+   "main": 0.9596033514565985,
+   "mean": 0.002787718494955349,
+   "low": -0.018369576056706836,
+   "high": 0.023945013046617534
+  },
+  "one_talk: right answer: happen": {
+   "joined": 1.0,
+   "main": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right answer: how": {
+   "joined": 0.765625,
+   "main": 0.7250000000000001,
+   "mean": 0.040624999999999994,
+   "low": -0.09753430050402148,
+   "high": 0.17878430050402147
+  },
+  "one_talk: right answer: is it hot or loud": {
+   "joined": 0.9835464507538131,
+   "main": 0.9851800976800977,
+   "mean": -0.0016336469262846348,
+   "low": -0.010389437732983056,
+   "high": 0.007122143880413786
+  },
+  "one_talk: right answer: make": {
+   "joined": 0.890625,
+   "main": 0.91875,
+   "mean": -0.02812500000000001,
+   "low": -0.0642178666240435,
+   "high": 0.007967866624043467
+  },
+  "one_talk: right answer: mixed: asks what a new thing is": {
+   "joined": 1.0,
+   "main": 0.9895833333333333,
+   "mean": 0.010416666666666671,
+   "low": -0.014214835954091502,
+   "high": 0.035048169287424845
+  },
+  "one_talk: right answer: mixed: fetched, then asked": {
+   "joined": 0.9859953703703703,
+   "main": 0.9770140796703297,
+   "mean": 0.008981290700040695,
+   "low": -0.013297872159540484,
+   "high": 0.03126045355962187
+  },
+  "one_talk: right answer: mixed: fetched, then happens": {
+   "joined": 1.0,
+   "main": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right answer: mixed: just named, compare": {
+   "joined": 1.0,
+   "main": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right answer: mixed: just named, is it hot or loud": {
+   "joined": 1.0,
+   "main": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "one_talk: right answer: mixed: just named, then happens": {
+   "joined": 0.8451388888888889,
+   "main": 0.8576388888888888,
+   "mean": -0.012499999999999983,
+   "low": -0.09668066025782254,
+   "high": 0.07168066025782258
+  },
+  "one_talk: right answer: mixed: sensed, then happens": {
+   "joined": 0.9079663782509051,
+   "main": 0.9097855149965124,
+   "mean": -0.0018191367456073526,
+   "low": -0.048847980676039314,
+   "high": 0.04520970718482461
+  },
+  "one_talk: right answer: mixed: told, then happens, changed": {
+   "joined": 0.9301898732720696,
+   "main": 0.780097345311161,
+   "mean": 0.15009252796090844,
+   "low": 0.10471943474162204,
+   "high": 0.19546562118019484
+  },
+  "one_talk: right answer: the thing nothing happened to": {
+   "joined": 0.9875,
+   "main": 0.9796875,
+   "mean": 0.0078125,
+   "low": -0.0017612498201698152,
+   "high": 0.017386249820169813
+  },
+  "one_talk: right answer: why": {
+   "joined": 0.68620654102949,
+   "main": 0.6867632469654529,
+   "mean": -0.0005567059359629228,
+   "low": -0.09054935533715461,
+   "high": 0.08943594346522876
+  },
+  "one_talk: right answer: wish": {
+   "joined": 0.875,
+   "main": 0.7562500000000001,
+   "mean": 0.11875,
+   "low": 0.06910143707535579,
+   "high": 0.1683985629246442
+  },
+  "talk: ask about new thing": {
+   "joined": 0.9398379527249496,
+   "main": 0.9398379527249496,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "talk: describe": {
+   "joined": 0.9220141814423521,
+   "main": 0.9220141814423521,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "talk: every turn": {
+   "joined": 0.9542613636363636,
+   "main": 0.9542613636363636,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "talk: flawless conversations": {
+   "joined": 0.63125,
+   "main": 0.63125,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "talk: new thing described": {
+   "joined": 1.0,
+   "main": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "talk: new word used": {
+   "joined": 0.975,
+   "main": 0.975,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "talk: same question, other thing": {
+   "joined": 0.618970408676291,
+   "main": 0.618970408676291,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "talk: scene": {
+   "joined": 1.0,
+   "main": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "talk: thing arrives": {
+   "joined": 1.0,
+   "main": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "talk: thing changes": {
+   "joined": 1.0,
+   "main": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "talk: thing leaves": {
+   "joined": 0.8338249985308809,
+   "main": 0.8338249985308809,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "talk: unknown word": {
+   "joined": 0.9327797498309669,
+   "main": 0.9327797498309669,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "talk: which one": {
+   "joined": 0.986427610896073,
+   "main": 0.986427610896073,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "talk: word explained": {
+   "joined": 0.9710227272727273,
+   "main": 0.9710227272727273,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "talk: yes or no": {
+   "joined": 0.9378387466507705,
+   "main": 0.9378387466507705,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "events: choose": {
+   "joined": 0.984375,
+   "main": 0.984375,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "events: describe": {
+   "joined": 0.8406250000000001,
+   "main": 0.8406250000000001,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "events: how_1": {
+   "joined": 0.9478655810983397,
+   "main": 0.9105180395913155,
+   "mean": 0.03734754150702427,
+   "low": 0.014640254014522805,
+   "high": 0.06005482899952573
+  },
+  "events: how_2": {
+   "joined": 0.753733368347339,
+   "main": 0.5145264355742296,
+   "mean": 0.23920693277310925,
+   "low": 0.07370035200719313,
+   "high": 0.4047135135390254
+  },
+  "events: if_1_changes": {
+   "joined": 0.8603656792641392,
+   "main": 0.8603656792641392,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "events: if_1_stays": {
+   "joined": 0.9640625,
+   "main": 0.9640625,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "events: if_2_changes": {
+   "joined": 0.8625,
+   "main": 0.8625,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "events: if_2_stays": {
+   "joined": 0.934375,
+   "main": 0.934375,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "events: if_3_changes": {
+   "joined": 0.8546875,
+   "main": 0.8546875,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "events: if_3_stays": {
+   "joined": 0.915625,
+   "main": 0.915625,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "events: why": {
+   "joined": 0.9180756290810639,
+   "main": 0.835613254499124,
+   "mean": 0.08246237458193982,
+   "low": 0.03338033268367386,
+   "high": 0.1315444164802058
+  },
+  "trying: within_2": {
+   "joined": 0.6227459733893557,
+   "main": 0.6899334733893557,
+   "mean": -0.0671875,
+   "low": -0.1882855878726415,
+   "high": 0.05391058787264148
+  },
+  "trying: within_4": {
+   "joined": 0.9169030112044818,
+   "main": 0.9232142857142858,
+   "mean": -0.006311274509803927,
+   "low": -0.0857558845668584,
+   "high": 0.07313333554725054
+  },
+  "trying: within_8": {
+   "joined": 0.9331845238095239,
+   "main": 0.9833333333333334,
+   "mean": -0.05014880952380951,
+   "low": -0.09857583197998349,
+   "high": -0.0017217870676355315
+  },
+  "wishes: reached": {
+   "joined": 0.96,
+   "main": 0.9349999999999999,
+   "mean": 0.024999999999999994,
+   "low": -0.0014373028390301107,
+   "high": 0.0514373028390301
+  },
+  "wishes: reached_goal_given": {
+   "joined": 0.985,
+   "main": 0.99,
+   "mean": -0.0050000000000000044,
+   "low": -0.016823121257963935,
+   "high": 0.006823121257963926
+  },
+  "wishes: understood": {
+   "joined": 0.9424999999999999,
+   "main": 0.8775,
+   "mean": 0.065,
+   "low": 0.03067511194368358,
+   "high": 0.09932488805631642
+  },
+  "tools_compare: right": {
+   "joined": 0.9791666666666667,
+   "main": 0.9791666666666667,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "tools_compare: score": {
+   "joined": 0.9344583333333334,
+   "main": 0.9344583333333334,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "tools_compare: used_fitting_tool": {
+   "joined": 0.44708333333333333,
+   "main": 0.44708333333333333,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "tools_compare: used_tool": {
+   "joined": 0.44708333333333333,
+   "main": 0.44708333333333333,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "tools_compare: used_when_clear": {
+   "joined": 0.0,
+   "main": 0.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "tools_compare: used_when_unclear": {
+   "joined": 0.933087882775025,
+   "main": 0.933087882775025,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "tools_describe: right": {
+   "joined": 0.9392361111111112,
+   "main": 0.9392361111111112,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "tools_describe: score": {
+   "joined": 0.9263020833333333,
+   "main": 0.9263020833333333,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "tools_describe: used_tool": {
+   "joined": 0.1293402777777778,
+   "main": 0.1293402777777778,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "senses_describe: right": {
+   "joined": 0.9244791666666666,
+   "main": 0.9244791666666666,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "senses_describe: score": {
+   "joined": 0.9244791666666666,
+   "main": 0.9244791666666666,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "senses_describe: used_tool": {
+   "joined": 0.0,
+   "main": 0.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: conversations, final_2: ask about new thing": {
+   "joined": 1.0,
+   "main": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: conversations, final_2: describe": {
+   "joined": 0.8700671792141191,
+   "main": 0.8700671792141191,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: conversations, final_2: every turn": {
+   "joined": 0.9049242424242425,
+   "main": 0.9049242424242425,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: conversations, final_2: flawless conversations": {
+   "joined": 0.4,
+   "main": 0.4,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: conversations, final_2: new thing described": {
+   "joined": 1.0,
+   "main": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: conversations, final_2: new word used": {
+   "joined": 0.6141594516594516,
+   "main": 0.6141594516594516,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: conversations, final_2: same question, other thing": {
+   "joined": 0.5916181041181041,
+   "main": 0.5916181041181041,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: conversations, final_2: scene": {
+   "joined": 1.0,
+   "main": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: conversations, final_2: thing arrives": {
+   "joined": 1.0,
+   "main": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: conversations, final_2: thing changes": {
+   "joined": 0.9206257092726422,
+   "main": 0.9206257092726422,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: conversations, final_2: thing leaves": {
+   "joined": 0.7997474747474748,
+   "main": 0.7997474747474748,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: conversations, final_2: unknown word": {
+   "joined": 0.9824507389162562,
+   "main": 0.9824507389162562,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: conversations, final_2: which one": {
+   "joined": 0.8694057034257339,
+   "main": 0.8694057034257339,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: conversations, final_2: word explained": {
+   "joined": 0.8616680194805195,
+   "main": 0.8616680194805195,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: conversations, final_2: yes or no": {
+   "joined": 0.9418408724930465,
+   "main": 0.9418408724930465,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: word forms: every turn": {
+   "joined": 0.9334755684467796,
+   "main": 0.9334755684467796,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: word forms: most": {
+   "joined": 0.9232080579063338,
+   "main": 0.9232080579063338,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: word forms: plural": {
+   "joined": 0.7916666666666667,
+   "main": 0.7916666666666667,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: word forms: scene": {
+   "joined": 1.0,
+   "main": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: word forms: taste_bite": {
+   "joined": 1.0,
+   "main": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: word forms: touch_feel": {
+   "joined": 0.9666666666666667,
+   "main": 0.9666666666666667,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: who did what, final: active, doer": {
+   "joined": 0.98125,
+   "main": 0.98125,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: who did what, final: active, done to": {
+   "joined": 0.96875,
+   "main": 0.96875,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: who did what, final: every question": {
+   "joined": 0.9775,
+   "main": 0.9775,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: who did what, final: passive, doer": {
+   "joined": 0.99375,
+   "main": 0.99375,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: who did what, final: passive, done to": {
+   "joined": 0.978125,
+   "main": 0.978125,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: who did what, final: two": {
+   "joined": 0.965625,
+   "main": 0.965625,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: who did what, final_2: active, doer": {
+   "joined": 0.984375,
+   "main": 0.984375,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: who did what, final_2: active, done to": {
+   "joined": 0.984375,
+   "main": 0.984375,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: who did what, final_2: every question": {
+   "joined": 0.985,
+   "main": 0.985,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: who did what, final_2: passive, doer": {
+   "joined": 0.990625,
+   "main": 0.990625,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: who did what, final_2: passive, done to": {
+   "joined": 0.99375,
+   "main": 0.99375,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "language: who did what, final_2: two": {
+   "joined": 0.9718749999999999,
+   "main": 0.9718749999999999,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "object_choice: act": {
+   "joined": 0.9885714285714285,
+   "main": 0.9885714285714285,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "object_choice: new_phrasing_act": {
+   "joined": 1.0,
+   "main": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "object_choice: new_phrasing_object": {
+   "joined": 0.9628571428571429,
+   "main": 0.9628571428571429,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "object_choice: not": {
+   "joined": 0.9525,
+   "main": 0.9525,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "object_choice: other": {
+   "joined": 0.98875,
+   "main": 0.98875,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "object_choice: position": {
+   "joined": 1.0,
+   "main": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "object_choice: quality": {
+   "joined": 0.98,
+   "main": 0.98,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "object_choice: quality_not": {
+   "joined": 0.915,
+   "main": 0.915,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "object_choice: relation": {
+   "joined": 0.9425,
+   "main": 0.9425,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "object_choice: two_qualities": {
+   "joined": 0.96375,
+   "main": 0.96375,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "told: contradiction": {
+   "joined": 0.006510416666666666,
+   "main": 0.006510416666666666,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "told: correct_description": {
+   "joined": 0.9928385416666667,
+   "main": 0.9928385416666667,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "told: exact_wording": {
+   "joined": 0.9713541666666667,
+   "main": 0.9713541666666667,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "told: right_object": {
+   "joined": 0.998046875,
+   "main": 0.998046875,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "plain_clear: contradiction": {
+   "joined": 0.006510416666666666,
+   "main": 0.006510416666666666,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "plain_clear: correct_description": {
+   "joined": 0.9928385416666667,
+   "main": 0.9928385416666667,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "plain_clear: right_object": {
+   "joined": 0.998046875,
+   "main": 0.998046875,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "plain_clear: true_attributes": {
+   "joined": 0.9934895833333333,
+   "main": 0.9934895833333333,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "plain_noisy: contradiction": {
+   "joined": 0.01171875,
+   "main": 0.01171875,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "plain_noisy: correct_description": {
+   "joined": 0.9869791666666667,
+   "main": 0.9869791666666667,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "plain_noisy: right_object": {
+   "joined": 0.9973958333333333,
+   "main": 0.9973958333333333,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "plain_noisy: true_attributes": {
+   "joined": 0.98828125,
+   "main": 0.98828125,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "plain_very_noisy: contradiction": {
+   "joined": 0.09244791666666667,
+   "main": 0.09244791666666667,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "plain_very_noisy: correct_description": {
+   "joined": 0.884765625,
+   "main": 0.884765625,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "plain_very_noisy: right_object": {
+   "joined": 0.9661458333333334,
+   "main": 0.9661458333333334,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "plain_very_noisy: true_attributes": {
+   "joined": 0.904296875,
+   "main": 0.904296875,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "plain_sight_and_touch: contradiction": {
+   "joined": 0.006510416666666666,
+   "main": 0.006510416666666666,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "plain_sight_and_touch: correct_description": {
+   "joined": 0.9928385416666667,
+   "main": 0.9928385416666667,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "plain_sight_and_touch: right_object": {
+   "joined": 0.998046875,
+   "main": 0.998046875,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "plain_sight_and_touch: true_attributes": {
+   "joined": 0.9934895833333333,
+   "main": 0.9934895833333333,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "plain_sight_only: contradiction": {
+   "joined": 0.011067708333333332,
+   "main": 0.011067708333333332,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "plain_sight_only: correct_description": {
+   "joined": 0.9876302083333333,
+   "main": 0.9876302083333333,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "plain_sight_only: right_object": {
+   "joined": 0.9928385416666666,
+   "main": 0.9928385416666666,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "plain_sight_only: true_attributes": {
+   "joined": 0.9889322916666667,
+   "main": 0.9889322916666667,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "plain_noisy_sight_only: contradiction": {
+   "joined": 0.011067708333333334,
+   "main": 0.011067708333333334,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "plain_noisy_sight_only: correct_description": {
+   "joined": 0.9869791666666666,
+   "main": 0.9869791666666666,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "plain_noisy_sight_only: right_object": {
+   "joined": 0.9921875,
+   "main": 0.9921875,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "plain_noisy_sight_only: true_attributes": {
+   "joined": 0.9889322916666666,
+   "main": 0.9889322916666666,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "plain_in_the_dark: contradiction": {
+   "joined": 0.006510416666666666,
+   "main": 0.006510416666666666,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "plain_in_the_dark: correct_description": {
+   "joined": 0.9928385416666667,
+   "main": 0.9928385416666667,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "plain_in_the_dark: right_object": {
+   "joined": 0.998046875,
+   "main": 0.998046875,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "plain_in_the_dark: true_attributes": {
+   "joined": 0.9934895833333333,
+   "main": 0.9934895833333333,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "plain_half_hidden: contradiction": {
+   "joined": 0.006510416666666666,
+   "main": 0.006510416666666666,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "plain_half_hidden: correct_description": {
+   "joined": 0.9928385416666667,
+   "main": 0.9928385416666667,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "plain_half_hidden: right_object": {
+   "joined": 0.998046875,
+   "main": 0.998046875,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "plain_half_hidden: true_attributes": {
+   "joined": 0.9934895833333333,
+   "main": 0.9934895833333333,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "plain_noisy_one_lost: contradiction": {
+   "joined": 0.014973958333333332,
+   "main": 0.014973958333333332,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "plain_noisy_one_lost: correct_description": {
+   "joined": 0.9778645833333333,
+   "main": 0.9778645833333333,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "plain_noisy_one_lost: right_object": {
+   "joined": 0.986328125,
+   "main": 0.986328125,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "plain_noisy_one_lost: true_attributes": {
+   "joined": 0.9850260416666667,
+   "main": 0.9850260416666667,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "plain_never_met_clear: true_attributes": {
+   "joined": 0.7819010416666666,
+   "main": 0.7819010416666666,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "plain_never_met_noisy: true_attributes": {
+   "joined": 0.7486979166666667,
+   "main": 0.7486979166666667,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "plain_odd_temperature: noticed": {
+   "joined": 1.0,
+   "main": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "plain_odd_temperature: right_object": {
+   "joined": 1.0,
+   "main": 1.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "busy_still_sight: contradiction": {
+   "joined": 0.2955729166666667,
+   "main": 0.2955729166666667,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "busy_still_sight: correct_description": {
+   "joined": 0.6067708333333333,
+   "main": 0.6067708333333333,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "busy_still_sight: right_object": {
+   "joined": 0.6119791666666667,
+   "main": 0.6119791666666667,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "busy_still_all_senses: contradiction": {
+   "joined": 0.006510416666666666,
+   "main": 0.006510416666666666,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "busy_still_all_senses: correct_description": {
+   "joined": 0.9934895833333334,
+   "main": 0.9934895833333334,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "busy_still_all_senses: right_object": {
+   "joined": 0.9986979166666667,
+   "main": 0.9986979166666667,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "busy_film_sight: contradiction": {
+   "joined": 0.18359375,
+   "main": 0.18359375,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "busy_film_sight: correct_description": {
+   "joined": 0.7604166666666667,
+   "main": 0.7604166666666667,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "busy_film_sight: right_object": {
+   "joined": 0.765625,
+   "main": 0.765625,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "busy_film_all_senses: contradiction": {
+   "joined": 0.006510416666666666,
+   "main": 0.006510416666666666,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "busy_film_all_senses: correct_description": {
+   "joined": 0.9934895833333334,
+   "main": 0.9934895833333334,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "busy_film_all_senses: right_object": {
+   "joined": 0.9986979166666667,
+   "main": 0.9986979166666667,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "asks: about_known": {
+   "joined": 0.0,
+   "main": 0.0,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "asks: about_new": {
+   "joined": 0.9752604166666666,
+   "main": 0.9752604166666666,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "after_6_new: new_correct_description": {
+   "joined": 0.859375,
+   "main": 0.859375,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "after_6_new: new_right_name": {
+   "joined": 0.9088541666666666,
+   "main": 0.9088541666666666,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "after_6_new: old_correct_description": {
+   "joined": 0.9921875,
+   "main": 0.9921875,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "after_6_new: old_right_name": {
+   "joined": 0.9973958333333334,
+   "main": 0.9973958333333334,
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  }
+ },
+ "per_seed": {
+  "one_talk: small talk: ask about new thing": {
+   "joined": [
+    0.9,
+    0.8333333333333334,
+    1.0,
+    0.9411764705882353,
+    0.9523809523809523,
+    0.9444444444444444,
+    0.9473684210526315,
+    1.0
+   ],
+   "main": [
+    0.9,
+    0.8333333333333334,
+    1.0,
+    0.9411764705882353,
+    0.9523809523809523,
+    0.9444444444444444,
+    0.9473684210526315,
+    1.0
+   ]
+  },
+  "one_talk: small talk: describe": {
+   "joined": [
+    0.9183673469387755,
+    0.9622641509433962,
+    0.9361702127659575,
+    0.95,
+    0.8888888888888888,
+    0.9298245614035088,
+    0.8653846153846154,
+    0.8974358974358975
+   ],
+   "main": [
+    0.9183673469387755,
+    0.9622641509433962,
+    0.9361702127659575,
+    0.95,
+    0.9166666666666666,
+    0.9298245614035088,
+    0.8653846153846154,
+    0.8974358974358975
+   ]
+  },
+  "one_talk: small talk: every turn": {
+   "joined": [
+    0.95,
+    0.9477272727272728,
+    0.9727272727272728,
+    0.9454545454545454,
+    0.9454545454545454,
+    0.9522727272727273,
+    0.9477272727272728,
+    0.9568181818181818
+   ],
+   "main": [
+    0.95,
+    0.9431818181818182,
+    0.9659090909090909,
+    0.95,
+    0.9522727272727273,
+    0.95,
+    0.9477272727272728,
+    0.9590909090909091
+   ]
+  },
+  "one_talk: small talk: flawless conversations": {
+   "joined": [
+    0.575,
+    0.625,
+    0.725,
+    0.525,
+    0.625,
+    0.625,
+    0.6,
+    0.675
+   ],
+   "main": [
+    0.575,
+    0.575,
+    0.675,
+    0.575,
+    0.625,
+    0.6,
+    0.6,
+    0.675
+   ]
+  },
+  "one_talk: small talk: new thing described": {
+   "joined": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "main": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "one_talk: small talk: new word used": {
+   "joined": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.8,
+    1.0,
+    1.0
+   ],
+   "main": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.8,
+    1.0,
+    1.0
+   ]
+  },
+  "one_talk: small talk: same question, other thing": {
+   "joined": [
+    0.5714285714285714,
+    0.5555555555555556,
+    0.7647058823529411,
+    0.6666666666666666,
+    0.3076923076923077,
+    0.8,
+    0.7142857142857143,
+    0.5714285714285714
+   ],
+   "main": [
+    0.5714285714285714,
+    0.5555555555555556,
+    0.7647058823529411,
+    0.6666666666666666,
+    0.3076923076923077,
+    0.8,
+    0.7142857142857143,
+    0.5714285714285714
+   ]
+  },
+  "one_talk: small talk: scene": {
+   "joined": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "main": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "one_talk: small talk: thing arrives": {
+   "joined": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "main": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "one_talk: small talk: thing changes": {
+   "joined": [
+    1.0,
+    1.0,
+    1.0,
+    0.98,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "main": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9782608695652174,
+    1.0,
+    1.0
+   ]
+  },
+  "one_talk: small talk: thing leaves": {
+   "joined": [
+    0.8461538461538461,
+    0.7142857142857143,
+    0.7272727272727273,
+    0.8,
+    1.0,
+    0.8181818181818182,
+    0.7647058823529411,
+    1.0
+   ],
+   "main": [
+    0.8461538461538461,
+    0.7142857142857143,
+    0.7272727272727273,
+    0.8,
+    1.0,
+    0.8181818181818182,
+    0.7647058823529411,
+    1.0
+   ]
+  },
+  "one_talk: small talk: unknown word": {
+   "joined": [
+    0.896551724137931,
+    0.95,
+    1.0,
+    0.9285714285714286,
+    0.9523809523809523,
+    0.9,
+    0.9523809523809523,
+    0.8823529411764706
+   ],
+   "main": [
+    0.896551724137931,
+    0.95,
+    0.9666666666666667,
+    0.9285714285714286,
+    0.9523809523809523,
+    0.9,
+    0.9523809523809523,
+    0.8823529411764706
+   ]
+  },
+  "one_talk: small talk: which one": {
+   "joined": [
+    1.0,
+    0.9879518072289156,
+    1.0,
+    0.9120879120879121,
+    0.9795918367346939,
+    1.0,
+    0.9803921568627451,
+    1.0
+   ],
+   "main": [
+    1.0,
+    0.9879518072289156,
+    1.0,
+    0.9230769230769231,
+    1.0,
+    1.0,
+    0.9803921568627451,
+    1.0
+   ]
+  },
+  "one_talk: small talk: word explained": {
+   "joined": [
+    1.0,
+    1.0,
+    1.0,
+    0.95,
+    1.0,
+    0.8181818181818182,
+    1.0,
+    1.0
+   ],
+   "main": [
+    1.0,
+    1.0,
+    1.0,
+    0.95,
+    1.0,
+    0.8181818181818182,
+    1.0,
+    1.0
+   ]
+  },
+  "one_talk: small talk: yes or no": {
+   "joined": [
+    0.9230769230769231,
+    0.9384615384615385,
+    0.96875,
+    0.9827586206896551,
+    0.8870967741935484,
+    0.9824561403508771,
+    0.8947368421052632,
+    0.8955223880597015
+   ],
+   "main": [
+    0.9230769230769231,
+    0.9076923076923077,
+    0.9375,
+    0.9827586206896551,
+    0.8870967741935484,
+    0.9824561403508771,
+    0.8947368421052632,
+    0.9104477611940298
+   ]
+  },
+  "one_talk: right skill: after events, changed": {
+   "joined": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "main": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "one_talk: right skill: after events, unchanged": {
+   "joined": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "main": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "one_talk: right skill: compare": {
+   "joined": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "main": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "one_talk: right skill: happen": {
+   "joined": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "main": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "one_talk: right skill: how": {
+   "joined": [
+    0.85,
+    0.625,
+    0.825,
+    0.65,
+    0.65,
+    0.925,
+    0.85,
+    0.95
+   ],
+   "main": [
+    0.725,
+    0.8,
+    0.825,
+    0.8,
+    0.675,
+    0.55,
+    0.825,
+    0.825
+   ]
+  },
+  "one_talk: right skill: is it hot or loud": {
+   "joined": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "main": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "one_talk: right skill: make": {
+   "joined": [
+    0.975,
+    0.95,
+    0.975,
+    0.975,
+    0.925,
+    0.75,
+    0.975,
+    0.975
+   ],
+   "main": [
+    0.85,
+    0.975,
+    0.975,
+    0.975,
+    0.975,
+    0.975,
+    0.975,
+    0.975
+   ]
+  },
+  "one_talk: right skill: mixed: asks what a new thing is": {
+   "joined": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "main": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "one_talk: right skill: mixed: fetched, then asked": {
+   "joined": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "main": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "one_talk: right skill: mixed: fetched, then happens": {
+   "joined": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "main": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "one_talk: right skill: mixed: just named, compare": {
+   "joined": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "main": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "one_talk: right skill: mixed: just named, is it hot or loud": {
+   "joined": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "main": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "one_talk: right skill: mixed: just named, then happens": {
+   "joined": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "main": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "one_talk: right skill: mixed: sensed, then happens": {
+   "joined": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "main": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "one_talk: right skill: mixed: told, then happens, changed": {
+   "joined": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "main": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "one_talk: right skill: the thing nothing happened to": {
+   "joined": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "main": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "one_talk: right skill: why": {
+   "joined": [
+    0.85,
+    0.7058823529411765,
+    0.6,
+    0.9375,
+    0.8181818181818182,
+    0.625,
+    1.0,
+    0.8421052631578947
+   ],
+   "main": [
+    0.85,
+    0.7647058823529411,
+    0.5333333333333333,
+    0.9375,
+    0.7857142857142857,
+    0.6428571428571429,
+    0.9444444444444444,
+    0.7647058823529411
+   ]
+  },
+  "one_talk: right skill: wish": {
+   "joined": [
+    0.95,
+    0.8,
+    0.975,
+    0.9,
+    0.925,
+    0.875,
+    0.95,
+    0.85
+   ],
+   "main": [
+    0.775,
+    0.825,
+    0.85,
+    0.825,
+    0.925,
+    0.825,
+    0.8,
+    0.875
+   ]
+  },
+  "one_talk: right answer: after events, changed": {
+   "joined": [
+    0.9375,
+    0.84375,
+    0.896551724137931,
+    0.9032258064516129,
+    0.9,
+    0.896551724137931,
+    0.896551724137931,
+    0.8928571428571429
+   ],
+   "main": [
+    0.96875,
+    0.9696969696969697,
+    0.9310344827586207,
+    0.9032258064516129,
+    0.9333333333333333,
+    0.967741935483871,
+    0.84375,
+    0.9310344827586207
+   ]
+  },
+  "one_talk: right answer: after events, unchanged": {
+   "joined": [
+    0.975,
+    0.9,
+    0.95,
+    0.975,
+    1.0,
+    0.925,
+    0.925,
+    0.95
+   ],
+   "main": [
+    0.975,
+    1.0,
+    0.975,
+    1.0,
+    1.0,
+    0.775,
+    0.925,
+    1.0
+   ]
+  },
+  "one_talk: right answer: compare": {
+   "joined": [
+    1.0,
+    0.9743589743589743,
+    0.9714285714285714,
+    0.9428571428571428,
+    0.967741935483871,
+    0.96875,
+    0.90625,
+    0.967741935483871
+   ],
+   "main": [
+    1.0,
+    0.9444444444444444,
+    0.9428571428571428,
+    0.9428571428571428,
+    0.9375,
+    0.9736842105263158,
+    0.9354838709677419,
+    1.0
+   ]
+  },
+  "one_talk: right answer: happen": {
+   "joined": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "main": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "one_talk: right answer: how": {
+   "joined": [
+    0.85,
+    0.625,
+    0.775,
+    0.65,
+    0.65,
+    0.85,
+    0.8,
+    0.925
+   ],
+   "main": [
+    0.725,
+    0.775,
+    0.675,
+    0.8,
+    0.75,
+    0.525,
+    0.75,
+    0.8
+   ]
+  },
+  "one_talk: right answer: is it hot or loud": {
+   "joined": [
+    1.0,
+    0.9830508474576272,
+    1.0,
+    1.0,
+    0.9322033898305084,
+    0.984375,
+    0.9846153846153847,
+    0.9841269841269841
+   ],
+   "main": [
+    1.0,
+    1.0,
+    0.9841269841269841,
+    1.0,
+    0.9285714285714286,
+    0.9846153846153847,
+    1.0,
+    0.9841269841269841
+   ]
+  },
+  "one_talk: right answer: make": {
+   "joined": [
+    0.825,
+    0.95,
+    0.825,
+    0.9,
+    0.825,
+    0.9,
+    0.925,
+    0.975
+   ],
+   "main": [
+    0.95,
+    0.95,
+    0.85,
+    0.9,
+    0.875,
+    0.9,
+    0.925,
+    1.0
+   ]
+  },
+  "one_talk: right answer: mixed: asks what a new thing is": {
+   "joined": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "main": [
+    1.0,
+    0.9166666666666666,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "one_talk: right answer: mixed: fetched, then asked": {
+   "joined": [
+    0.9666666666666667,
+    0.9583333333333334,
+    1.0,
+    1.0,
+    1.0,
+    0.9629629629629629,
+    1.0,
+    1.0
+   ],
+   "main": [
+    0.9615384615384616,
+    1.0,
+    0.9642857142857143,
+    1.0,
+    0.96875,
+    0.9615384615384616,
+    1.0,
+    0.96
+   ]
+  },
+  "one_talk: right answer: mixed: fetched, then happens": {
+   "joined": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "main": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "one_talk: right answer: mixed: just named, compare": {
+   "joined": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "main": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "one_talk: right answer: mixed: just named, is it hot or loud": {
+   "joined": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "main": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "one_talk: right answer: mixed: just named, then happens": {
+   "joined": [
+    1.0,
+    0.6,
+    0.8333333333333334,
+    0.75,
+    0.8,
+    1.0,
+    0.7777777777777778,
+    1.0
+   ],
+   "main": [
+    1.0,
+    0.7777777777777778,
+    0.6666666666666666,
+    0.75,
+    0.7777777777777778,
+    1.0,
+    0.8888888888888888,
+    1.0
+   ]
+  },
+  "one_talk: right answer: mixed: sensed, then happens": {
+   "joined": [
+    0.8823529411764706,
+    0.9130434782608695,
+    0.95,
+    0.8235294117647058,
+    0.9090909090909091,
+    0.8888888888888888,
+    0.9523809523809523,
+    0.9444444444444444
+   ],
+   "main": [
+    0.9411764705882353,
+    0.9,
+    0.9130434782608695,
+    0.7647058823529411,
+    0.9090909090909091,
+    1.0,
+    0.9411764705882353,
+    0.9090909090909091
+   ]
+  },
+  "one_talk: right answer: mixed: told, then happens, changed": {
+   "joined": [
+    0.96875,
+    0.8823529411764706,
+    0.9722222222222222,
+    0.9696969696969697,
+    0.9736842105263158,
+    0.967741935483871,
+    0.8888888888888888,
+    0.8181818181818182
+   ],
+   "main": [
+    0.8125,
+    0.6923076923076923,
+    0.7428571428571429,
+    0.7575757575757576,
+    0.868421052631579,
+    0.8611111111111112,
+    0.7837837837837838,
+    0.7222222222222222
+   ]
+  },
+  "one_talk: right answer: the thing nothing happened to": {
+   "joined": [
+    0.9875,
+    0.9875,
+    1.0,
+    0.9625,
+    0.9875,
+    1.0,
+    0.975,
+    1.0
+   ],
+   "main": [
+    0.9875,
+    0.9625,
+    0.975,
+    0.9625,
+    0.9875,
+    1.0,
+    0.9625,
+    1.0
+   ]
+  },
+  "one_talk: right answer: why": {
+   "joined": [
+    0.8,
+    0.5294117647058824,
+    0.6,
+    0.8125,
+    0.7272727272727273,
+    0.5,
+    0.8888888888888888,
+    0.631578947368421
+   ],
+   "main": [
+    0.8,
+    0.7058823529411765,
+    0.5333333333333333,
+    0.8125,
+    0.6428571428571429,
+    0.5714285714285714,
+    0.7222222222222222,
+    0.7058823529411765
+   ]
+  },
+  "one_talk: right answer: wish": {
+   "joined": [
+    0.925,
+    0.775,
+    0.95,
+    0.875,
+    0.925,
+    0.825,
+    0.9,
+    0.825
+   ],
+   "main": [
+    0.75,
+    0.7,
+    0.8,
+    0.775,
+    0.85,
+    0.725,
+    0.675,
+    0.775
+   ]
+  },
+  "talk: ask about new thing": {
+   "joined": [
+    0.9,
+    0.8333333333333334,
+    1.0,
+    0.9411764705882353,
+    0.9523809523809523,
+    0.9444444444444444,
+    0.9473684210526315,
+    1.0
+   ],
+   "main": [
+    0.9,
+    0.8333333333333334,
+    1.0,
+    0.9411764705882353,
+    0.9523809523809523,
+    0.9444444444444444,
+    0.9473684210526315,
+    1.0
+   ]
+  },
+  "talk: describe": {
+   "joined": [
+    0.9183673469387755,
+    0.9622641509433962,
+    0.9361702127659575,
+    0.95,
+    0.9166666666666666,
+    0.9298245614035088,
+    0.8653846153846154,
+    0.8974358974358975
+   ],
+   "main": [
+    0.9183673469387755,
+    0.9622641509433962,
+    0.9361702127659575,
+    0.95,
+    0.9166666666666666,
+    0.9298245614035088,
+    0.8653846153846154,
+    0.8974358974358975
+   ]
+  },
+  "talk: every turn": {
+   "joined": [
+    0.95,
+    0.9477272727272728,
+    0.9727272727272728,
+    0.95,
+    0.9522727272727273,
+    0.9522727272727273,
+    0.9477272727272728,
+    0.9613636363636363
+   ],
+   "main": [
+    0.95,
+    0.9477272727272728,
+    0.9727272727272728,
+    0.95,
+    0.9522727272727273,
+    0.9522727272727273,
+    0.9477272727272728,
+    0.9613636363636363
+   ]
+  },
+  "talk: flawless conversations": {
+   "joined": [
+    0.575,
+    0.625,
+    0.725,
+    0.575,
+    0.625,
+    0.625,
+    0.6,
+    0.7
+   ],
+   "main": [
+    0.575,
+    0.625,
+    0.725,
+    0.575,
+    0.625,
+    0.625,
+    0.6,
+    0.7
+   ]
+  },
+  "talk: new thing described": {
+   "joined": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "main": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "talk: new word used": {
+   "joined": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.8,
+    1.0,
+    1.0
+   ],
+   "main": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.8,
+    1.0,
+    1.0
+   ]
+  },
+  "talk: same question, other thing": {
+   "joined": [
+    0.5714285714285714,
+    0.5555555555555556,
+    0.7647058823529411,
+    0.6666666666666666,
+    0.3076923076923077,
+    0.8,
+    0.7142857142857143,
+    0.5714285714285714
+   ],
+   "main": [
+    0.5714285714285714,
+    0.5555555555555556,
+    0.7647058823529411,
+    0.6666666666666666,
+    0.3076923076923077,
+    0.8,
+    0.7142857142857143,
+    0.5714285714285714
+   ]
+  },
+  "talk: scene": {
+   "joined": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "main": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "talk: thing arrives": {
+   "joined": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "main": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "talk: thing changes": {
+   "joined": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "main": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "talk: thing leaves": {
+   "joined": [
+    0.8461538461538461,
+    0.7142857142857143,
+    0.7272727272727273,
+    0.8,
+    1.0,
+    0.8181818181818182,
+    0.7647058823529411,
+    1.0
+   ],
+   "main": [
+    0.8461538461538461,
+    0.7142857142857143,
+    0.7272727272727273,
+    0.8,
+    1.0,
+    0.8181818181818182,
+    0.7647058823529411,
+    1.0
+   ]
+  },
+  "talk: unknown word": {
+   "joined": [
+    0.896551724137931,
+    0.95,
+    1.0,
+    0.9285714285714286,
+    0.9523809523809523,
+    0.9,
+    0.9523809523809523,
+    0.8823529411764706
+   ],
+   "main": [
+    0.896551724137931,
+    0.95,
+    1.0,
+    0.9285714285714286,
+    0.9523809523809523,
+    0.9,
+    0.9523809523809523,
+    0.8823529411764706
+   ]
+  },
+  "talk: which one": {
+   "joined": [
+    1.0,
+    0.9879518072289156,
+    1.0,
+    0.9230769230769231,
+    1.0,
+    1.0,
+    0.9803921568627451,
+    1.0
+   ],
+   "main": [
+    1.0,
+    0.9879518072289156,
+    1.0,
+    0.9230769230769231,
+    1.0,
+    1.0,
+    0.9803921568627451,
+    1.0
+   ]
+  },
+  "talk: word explained": {
+   "joined": [
+    1.0,
+    1.0,
+    1.0,
+    0.95,
+    1.0,
+    0.8181818181818182,
+    1.0,
+    1.0
+   ],
+   "main": [
+    1.0,
+    1.0,
+    1.0,
+    0.95,
+    1.0,
+    0.8181818181818182,
+    1.0,
+    1.0
+   ]
+  },
+  "talk: yes or no": {
+   "joined": [
+    0.9230769230769231,
+    0.9384615384615385,
+    0.96875,
+    0.9827586206896551,
+    0.8870967741935484,
+    0.9824561403508771,
+    0.8947368421052632,
+    0.9253731343283582
+   ],
+   "main": [
+    0.9230769230769231,
+    0.9384615384615385,
+    0.96875,
+    0.9827586206896551,
+    0.8870967741935484,
+    0.9824561403508771,
+    0.8947368421052632,
+    0.9253731343283582
+   ]
+  },
+  "events: choose": {
+   "joined": [
+    1.0,
+    0.9625,
+    1.0,
+    0.975,
+    0.975,
+    0.9875,
+    0.9875,
+    0.9875
+   ],
+   "main": [
+    1.0,
+    0.9625,
+    1.0,
+    0.975,
+    0.975,
+    0.9875,
+    0.9875,
+    0.9875
+   ]
+  },
+  "events: describe": {
+   "joined": [
+    0.925,
+    0.8125,
+    0.8125,
+    0.85,
+    0.8625,
+    0.775,
+    0.8625,
+    0.825
+   ],
+   "main": [
+    0.925,
+    0.8125,
+    0.8125,
+    0.85,
+    0.8625,
+    0.775,
+    0.8625,
+    0.825
+   ]
+  },
+  "events: how_1": {
+   "joined": [
+    0.96,
+    0.9583333333333334,
+    0.9583333333333334,
+    1.0,
+    0.8888888888888888,
+    0.9629629629629629,
+    0.8888888888888888,
+    0.9655172413793104
+   ],
+   "main": [
+    0.92,
+    0.9166666666666666,
+    0.9583333333333334,
+    0.9629629629629629,
+    0.8888888888888888,
+    0.9259259259259259,
+    0.8148148148148148,
+    0.896551724137931
+   ]
+  },
+  "events: how_2": {
+   "joined": [
+    0.8571428571428571,
+    0.4,
+    0.5625,
+    0.9333333333333333,
+    0.9411764705882353,
+    0.8,
+    0.7857142857142857,
+    0.75
+   ],
+   "main": [
+    0.5714285714285714,
+    0.26666666666666666,
+    0.4375,
+    0.8,
+    0.5882352941176471,
+    0.3333333333333333,
+    0.2857142857142857,
+    0.8333333333333334
+   ]
+  },
+  "events: if_1_changes": {
+   "joined": [
+    0.8888888888888888,
+    0.8545454545454545,
+    0.9622641509433962,
+    0.9074074074074074,
+    0.8666666666666667,
+    0.8103448275862069,
+    0.7540983606557377,
+    0.8387096774193549
+   ],
+   "main": [
+    0.8888888888888888,
+    0.8545454545454545,
+    0.9622641509433962,
+    0.9074074074074074,
+    0.8666666666666667,
+    0.8103448275862069,
+    0.7540983606557377,
+    0.8387096774193549
+   ]
+  },
+  "events: if_1_stays": {
+   "joined": [
+    0.9375,
+    0.9125,
+    0.975,
+    0.975,
+    0.975,
+    0.9625,
+    0.9875,
+    0.9875
+   ],
+   "main": [
+    0.9375,
+    0.9125,
+    0.975,
+    0.975,
+    0.975,
+    0.9625,
+    0.9875,
+    0.9875
+   ]
+  },
+  "events: if_2_changes": {
+   "joined": [
+    0.9625,
+    0.9125,
+    0.925,
+    0.925,
+    0.825,
+    0.825,
+    0.6875,
+    0.8375
+   ],
+   "main": [
+    0.9625,
+    0.9125,
+    0.925,
+    0.925,
+    0.825,
+    0.825,
+    0.6875,
+    0.8375
+   ]
+  },
+  "events: if_2_stays": {
+   "joined": [
+    0.925,
+    0.9,
+    0.8625,
+    0.975,
+    0.925,
+    0.95,
+    0.975,
+    0.9625
+   ],
+   "main": [
+    0.925,
+    0.9,
+    0.8625,
+    0.975,
+    0.925,
+    0.95,
+    0.975,
+    0.9625
+   ]
+  },
+  "events: if_3_changes": {
+   "joined": [
+    0.9625,
+    0.8625,
+    0.9375,
+    0.8625,
+    0.85,
+    0.85,
+    0.7,
+    0.8125
+   ],
+   "main": [
+    0.9625,
+    0.8625,
+    0.9375,
+    0.8625,
+    0.85,
+    0.85,
+    0.7,
+    0.8125
+   ]
+  },
+  "events: if_3_stays": {
+   "joined": [
+    0.925,
+    0.8875,
+    0.825,
+    0.9625,
+    0.9125,
+    0.9,
+    0.95,
+    0.9625
+   ],
+   "main": [
+    0.925,
+    0.8875,
+    0.825,
+    0.9625,
+    0.9125,
+    0.9,
+    0.95,
+    0.9625
+   ]
+  },
+  "events: why": {
+   "joined": [
+    0.9565217391304348,
+    0.85,
+    0.9523809523809523,
+    0.9615384615384616,
+    0.9166666666666666,
+    0.9583333333333334,
+    0.8260869565217391,
+    0.9230769230769231
+   ],
+   "main": [
+    0.8695652173913043,
+    0.85,
+    0.9523809523809523,
+    0.8846153846153846,
+    0.8333333333333334,
+    0.7916666666666666,
+    0.6956521739130435,
+    0.8076923076923077
+   ]
+  },
+  "trying: within_2": {
+   "joined": [
+    0.5,
+    0.6,
+    0.3125,
+    0.7333333333333333,
+    0.7647058823529411,
+    0.6666666666666666,
+    0.5714285714285714,
+    0.8333333333333334
+   ],
+   "main": [
+    0.7142857142857143,
+    0.6666666666666666,
+    0.5,
+    0.6666666666666666,
+    0.7647058823529411,
+    0.6,
+    0.8571428571428571,
+    0.75
+   ]
+  },
+  "trying: within_4": {
+   "joined": [
+    0.9285714285714286,
+    0.8666666666666667,
+    0.875,
+    0.8666666666666667,
+    0.9411764705882353,
+    1.0,
+    0.8571428571428571,
+    1.0
+   ],
+   "main": [
+    0.9285714285714286,
+    0.9333333333333333,
+    1.0,
+    0.8666666666666667,
+    1.0,
+    0.8,
+    0.8571428571428571,
+    1.0
+   ]
+  },
+  "trying: within_8": {
+   "joined": [
+    0.9285714285714286,
+    0.8666666666666667,
+    0.875,
+    0.8666666666666667,
+    1.0,
+    1.0,
+    0.9285714285714286,
+    1.0
+   ],
+   "main": [
+    1.0,
+    1.0,
+    1.0,
+    0.8666666666666667,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "wishes: reached": {
+   "joined": [
+    0.92,
+    0.98,
+    0.96,
+    0.96,
+    0.96,
+    0.96,
+    0.96,
+    0.98
+   ],
+   "main": [
+    0.94,
+    0.92,
+    0.9,
+    0.96,
+    0.96,
+    0.94,
+    0.94,
+    0.92
+   ]
+  },
+  "wishes: reached_goal_given": {
+   "joined": [
+    0.98,
+    1.0,
+    0.98,
+    0.98,
+    0.98,
+    0.98,
+    1.0,
+    0.98
+   ],
+   "main": [
+    0.98,
+    0.98,
+    0.98,
+    0.98,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "wishes: understood": {
+   "joined": [
+    0.9,
+    0.98,
+    0.96,
+    0.92,
+    0.98,
+    0.92,
+    0.92,
+    0.96
+   ],
+   "main": [
+    0.88,
+    0.86,
+    0.88,
+    0.92,
+    0.9,
+    0.88,
+    0.84,
+    0.86
+   ]
+  },
+  "tools_compare: right": {
+   "joined": [
+    0.9633333333333334,
+    0.9833333333333333,
+    0.9833333333333333,
+    0.9766666666666667,
+    0.9866666666666667,
+    0.9766666666666667,
+    0.9866666666666667,
+    0.9766666666666667
+   ],
+   "main": [
+    0.9633333333333334,
+    0.9833333333333333,
+    0.9833333333333333,
+    0.9766666666666667,
+    0.9866666666666667,
+    0.9766666666666667,
+    0.9866666666666667,
+    0.9766666666666667
+   ]
+  },
+  "tools_compare: score": {
+   "joined": [
+    0.9283333333333336,
+    0.925,
+    0.94,
+    0.9346666666666666,
+    0.9443333333333334,
+    0.9356666666666669,
+    0.9403333333333334,
+    0.9273333333333335
+   ],
+   "main": [
+    0.9283333333333336,
+    0.925,
+    0.94,
+    0.9346666666666666,
+    0.9443333333333334,
+    0.9356666666666669,
+    0.9403333333333334,
+    0.9273333333333335
+   ]
+  },
+  "tools_compare: used_fitting_tool": {
+   "joined": [
+    0.35,
+    0.5833333333333334,
+    0.43333333333333335,
+    0.42,
+    0.42333333333333334,
+    0.41,
+    0.4633333333333333,
+    0.49333333333333335
+   ],
+   "main": [
+    0.35,
+    0.5833333333333334,
+    0.43333333333333335,
+    0.42,
+    0.42333333333333334,
+    0.41,
+    0.4633333333333333,
+    0.49333333333333335
+   ]
+  },
+  "tools_compare: used_tool": {
+   "joined": [
+    0.35,
+    0.5833333333333334,
+    0.43333333333333335,
+    0.42,
+    0.42333333333333334,
+    0.41,
+    0.4633333333333333,
+    0.49333333333333335
+   ],
+   "main": [
+    0.35,
+    0.5833333333333334,
+    0.43333333333333335,
+    0.42,
+    0.42333333333333334,
+    0.41,
+    0.4633333333333333,
+    0.49333333333333335
+   ]
+  },
+  "tools_compare: used_when_clear": {
+   "joined": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "main": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "tools_compare: used_when_unclear": {
+   "joined": [
+    0.839622641509434,
+    0.8290598290598291,
+    0.9722222222222222,
+    0.9565217391304348,
+    1.0,
+    0.9238095238095239,
+    0.9532710280373832,
+    0.9901960784313726
+   ],
+   "main": [
+    0.839622641509434,
+    0.8290598290598291,
+    0.9722222222222222,
+    0.9565217391304348,
+    1.0,
+    0.9238095238095239,
+    0.9532710280373832,
+    0.9901960784313726
+   ]
+  },
+  "tools_describe: right": {
+   "joined": [
+    0.9444444444444445,
+    0.9513888888888888,
+    0.9375,
+    0.9305555555555557,
+    0.8958333333333334,
+    0.9652777777777778,
+    0.9583333333333334,
+    0.9305555555555555
+   ],
+   "main": [
+    0.9444444444444445,
+    0.9513888888888888,
+    0.9375,
+    0.9305555555555557,
+    0.8958333333333334,
+    0.9652777777777778,
+    0.9583333333333334,
+    0.9305555555555555
+   ]
+  },
+  "tools_describe: score": {
+   "joined": [
+    0.9416666666666668,
+    0.9305555555555555,
+    0.9298611111111111,
+    0.9277777777777777,
+    0.8826388888888888,
+    0.9493055555555555,
+    0.9486111111111111,
+    0.8999999999999999
+   ],
+   "main": [
+    0.9416666666666668,
+    0.9305555555555555,
+    0.9298611111111111,
+    0.9277777777777777,
+    0.8826388888888888,
+    0.9493055555555555,
+    0.9486111111111111,
+    0.8999999999999999
+   ]
+  },
+  "tools_describe: used_tool": {
+   "joined": [
+    0.027777777777777776,
+    0.20833333333333334,
+    0.07638888888888888,
+    0.027777777777777776,
+    0.13194444444444445,
+    0.15972222222222224,
+    0.09722222222222221,
+    0.3055555555555556
+   ],
+   "main": [
+    0.027777777777777776,
+    0.20833333333333334,
+    0.07638888888888888,
+    0.027777777777777776,
+    0.13194444444444445,
+    0.15972222222222224,
+    0.09722222222222221,
+    0.3055555555555556
+   ]
+  },
+  "senses_describe: right": {
+   "joined": [
+    0.9375,
+    0.8958333333333334,
+    0.9305555555555555,
+    0.9236111111111112,
+    0.8819444444444445,
+    0.951388888888889,
+    0.9583333333333331,
+    0.9166666666666666
+   ],
+   "main": [
+    0.9375,
+    0.8958333333333334,
+    0.9305555555555555,
+    0.9236111111111112,
+    0.8819444444444445,
+    0.951388888888889,
+    0.9583333333333331,
+    0.9166666666666666
+   ]
+  },
+  "senses_describe: score": {
+   "joined": [
+    0.9375,
+    0.8958333333333334,
+    0.9305555555555555,
+    0.9236111111111112,
+    0.8819444444444445,
+    0.951388888888889,
+    0.9583333333333331,
+    0.9166666666666666
+   ],
+   "main": [
+    0.9375,
+    0.8958333333333334,
+    0.9305555555555555,
+    0.9236111111111112,
+    0.8819444444444445,
+    0.951388888888889,
+    0.9583333333333331,
+    0.9166666666666666
+   ]
+  },
+  "senses_describe: used_tool": {
+   "joined": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "main": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "language: conversations, final_2: ask about new thing": {
+   "joined": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "main": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "language: conversations, final_2: describe": {
+   "joined": [
+    0.875,
+    0.9565217391304348,
+    0.8529411764705882,
+    0.9302325581395349,
+    0.9285714285714286,
+    0.8478260869565217,
+    0.7777777777777778,
+    0.7916666666666666
+   ],
+   "main": [
+    0.875,
+    0.9565217391304348,
+    0.8529411764705882,
+    0.9302325581395349,
+    0.9285714285714286,
+    0.8478260869565217,
+    0.7777777777777778,
+    0.7916666666666666
+   ]
+  },
+  "language: conversations, final_2: every turn": {
+   "joined": [
+    0.9333333333333333,
+    0.906060606060606,
+    0.896969696969697,
+    0.9363636363636364,
+    0.8848484848484849,
+    0.8878787878787879,
+    0.8939393939393939,
+    0.9
+   ],
+   "main": [
+    0.9333333333333333,
+    0.906060606060606,
+    0.896969696969697,
+    0.9363636363636364,
+    0.8848484848484849,
+    0.8878787878787879,
+    0.8939393939393939,
+    0.9
+   ]
+  },
+  "language: conversations, final_2: flawless conversations": {
+   "joined": [
+    0.5,
+    0.3333333333333333,
+    0.36666666666666664,
+    0.5666666666666667,
+    0.36666666666666664,
+    0.26666666666666666,
+    0.4,
+    0.4
+   ],
+   "main": [
+    0.5,
+    0.3333333333333333,
+    0.36666666666666664,
+    0.5666666666666667,
+    0.36666666666666664,
+    0.26666666666666666,
+    0.4,
+    0.4
+   ]
+  },
+  "language: conversations, final_2: new thing described": {
+   "joined": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "main": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "language: conversations, final_2: new word used": {
+   "joined": [
+    0.5,
+    1.0,
+    0.8,
+    0.7142857142857143,
+    0.45454545454545453,
+    0.4444444444444444,
+    0.45454545454545453,
+    0.5454545454545454
+   ],
+   "main": [
+    0.5,
+    1.0,
+    0.8,
+    0.7142857142857143,
+    0.45454545454545453,
+    0.4444444444444444,
+    0.45454545454545453,
+    0.5454545454545454
+   ]
+  },
+  "language: conversations, final_2: same question, other thing": {
+   "joined": [
+    0.75,
+    0.7333333333333333,
+    0.5833333333333334,
+    0.6363636363636364,
+    0.2222222222222222,
+    0.6153846153846154,
+    0.5,
+    0.6923076923076923
+   ],
+   "main": [
+    0.75,
+    0.7333333333333333,
+    0.5833333333333334,
+    0.6363636363636364,
+    0.2222222222222222,
+    0.6153846153846154,
+    0.5,
+    0.6923076923076923
+   ]
+  },
+  "language: conversations, final_2: scene": {
+   "joined": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "main": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "language: conversations, final_2: thing arrives": {
+   "joined": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "main": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "language: conversations, final_2: thing changes": {
+   "joined": [
+    1.0,
+    0.868421052631579,
+    1.0,
+    1.0,
+    0.8043478260869565,
+    0.9032258064516129,
+    0.9428571428571428,
+    0.8461538461538461
+   ],
+   "main": [
+    1.0,
+    0.868421052631579,
+    1.0,
+    1.0,
+    0.8043478260869565,
+    0.9032258064516129,
+    0.9428571428571428,
+    0.8461538461538461
+   ]
+  },
+  "language: conversations, final_2: thing leaves": {
+   "joined": [
+    0.9090909090909091,
+    0.8,
+    0.75,
+    0.8333333333333334,
+    0.6,
+    0.8888888888888888,
+    0.9166666666666666,
+    0.7
+   ],
+   "main": [
+    0.9090909090909091,
+    0.8,
+    0.75,
+    0.8333333333333334,
+    0.6,
+    0.8888888888888888,
+    0.9166666666666666,
+    0.7
+   ]
+  },
+  "language: conversations, final_2: unknown word": {
+   "joined": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9285714285714286,
+    0.9310344827586207,
+    1.0,
+    1.0
+   ],
+   "main": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9285714285714286,
+    0.9310344827586207,
+    1.0,
+    1.0
+   ]
+  },
+  "language: conversations, final_2: which one": {
+   "joined": [
+    0.8970588235294118,
+    0.7241379310344828,
+    0.7727272727272727,
+    0.9375,
+    0.9375,
+    0.8461538461538461,
+    0.8918918918918919,
+    0.9482758620689655
+   ],
+   "main": [
+    0.8970588235294118,
+    0.7241379310344828,
+    0.7727272727272727,
+    0.9375,
+    0.9375,
+    0.8461538461538461,
+    0.8918918918918919,
+    0.9482758620689655
+   ]
+  },
+  "language: conversations, final_2: word explained": {
+   "joined": [
+    0.9285714285714286,
+    1.0,
+    0.75,
+    0.8125,
+    0.85,
+    0.8666666666666667,
+    0.7272727272727273,
+    0.9583333333333334
+   ],
+   "main": [
+    0.9285714285714286,
+    1.0,
+    0.75,
+    0.8125,
+    0.85,
+    0.8666666666666667,
+    0.7272727272727273,
+    0.9583333333333334
+   ]
+  },
+  "language: conversations, final_2: yes or no": {
+   "joined": [
+    0.9318181818181818,
+    0.9565217391304348,
+    0.9565217391304348,
+    0.9166666666666666,
+    0.92,
+    0.95,
+    0.9772727272727273,
+    0.9259259259259259
+   ],
+   "main": [
+    0.9318181818181818,
+    0.9565217391304348,
+    0.9565217391304348,
+    0.9166666666666666,
+    0.92,
+    0.95,
+    0.9772727272727273,
+    0.9259259259259259
+   ]
+  },
+  "language: word forms: every turn": {
+   "joined": [
+    0.9448275862068966,
+    0.8865248226950354,
+    1.0,
+    0.9361702127659575,
+    0.900709219858156,
+    0.927536231884058,
+    0.9571428571428572,
+    0.9148936170212766
+   ],
+   "main": [
+    0.9448275862068966,
+    0.8865248226950354,
+    1.0,
+    0.9361702127659575,
+    0.900709219858156,
+    0.927536231884058,
+    0.9571428571428572,
+    0.9148936170212766
+   ]
+  },
+  "language: word forms: most": {
+   "joined": [
+    0.896551724137931,
+    0.8928571428571429,
+    1.0,
+    0.9259259259259259,
+    0.8928571428571429,
+    0.8846153846153846,
+    1.0,
+    0.8928571428571429
+   ],
+   "main": [
+    0.896551724137931,
+    0.8928571428571429,
+    1.0,
+    0.9259259259259259,
+    0.8928571428571429,
+    0.8846153846153846,
+    1.0,
+    0.8928571428571429
+   ]
+  },
+  "language: word forms: plural": {
+   "joined": [
+    0.8333333333333334,
+    0.6333333333333333,
+    1.0,
+    0.8333333333333334,
+    0.7,
+    0.7666666666666667,
+    0.8,
+    0.7666666666666667
+   ],
+   "main": [
+    0.8333333333333334,
+    0.6333333333333333,
+    1.0,
+    0.8333333333333334,
+    0.7,
+    0.7666666666666667,
+    0.8,
+    0.7666666666666667
+   ]
+  },
+  "language: word forms: scene": {
+   "joined": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "main": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "language: word forms: taste_bite": {
+   "joined": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "main": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "language: word forms: touch_feel": {
+   "joined": [
+    1.0,
+    0.9333333333333333,
+    1.0,
+    0.9333333333333333,
+    0.9333333333333333,
+    1.0,
+    1.0,
+    0.9333333333333333
+   ],
+   "main": [
+    1.0,
+    0.9333333333333333,
+    1.0,
+    0.9333333333333333,
+    0.9333333333333333,
+    1.0,
+    1.0,
+    0.9333333333333333
+   ]
+  },
+  "language: who did what, final: active, doer": {
+   "joined": [
+    1.0,
+    1.0,
+    0.975,
+    1.0,
+    0.9,
+    1.0,
+    1.0,
+    0.975
+   ],
+   "main": [
+    1.0,
+    1.0,
+    0.975,
+    1.0,
+    0.9,
+    1.0,
+    1.0,
+    0.975
+   ]
+  },
+  "language: who did what, final: active, done to": {
+   "joined": [
+    0.975,
+    1.0,
+    1.0,
+    0.975,
+    0.975,
+    0.925,
+    0.925,
+    0.975
+   ],
+   "main": [
+    0.975,
+    1.0,
+    1.0,
+    0.975,
+    0.975,
+    0.925,
+    0.925,
+    0.975
+   ]
+  },
+  "language: who did what, final: every question": {
+   "joined": [
+    0.97,
+    0.99,
+    0.975,
+    0.98,
+    0.975,
+    0.975,
+    0.975,
+    0.98
+   ],
+   "main": [
+    0.97,
+    0.99,
+    0.975,
+    0.98,
+    0.975,
+    0.975,
+    0.975,
+    0.98
+   ]
+  },
+  "language: who did what, final: passive, doer": {
+   "joined": [
+    0.975,
+    0.975,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "main": [
+    0.975,
+    0.975,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "language: who did what, final: passive, done to": {
+   "joined": [
+    0.95,
+    1.0,
+    0.95,
+    0.975,
+    1.0,
+    1.0,
+    1.0,
+    0.95
+   ],
+   "main": [
+    0.95,
+    1.0,
+    0.95,
+    0.975,
+    1.0,
+    1.0,
+    1.0,
+    0.95
+   ]
+  },
+  "language: who did what, final: two": {
+   "joined": [
+    0.95,
+    0.975,
+    0.95,
+    0.95,
+    1.0,
+    0.95,
+    0.95,
+    1.0
+   ],
+   "main": [
+    0.95,
+    0.975,
+    0.95,
+    0.95,
+    1.0,
+    0.95,
+    0.95,
+    1.0
+   ]
+  },
+  "language: who did what, final_2: active, doer": {
+   "joined": [
+    1.0,
+    1.0,
+    0.95,
+    0.975,
+    1.0,
+    1.0,
+    0.975,
+    0.975
+   ],
+   "main": [
+    1.0,
+    1.0,
+    0.95,
+    0.975,
+    1.0,
+    1.0,
+    0.975,
+    0.975
+   ]
+  },
+  "language: who did what, final_2: active, done to": {
+   "joined": [
+    1.0,
+    1.0,
+    0.975,
+    0.975,
+    0.975,
+    0.975,
+    0.975,
+    1.0
+   ],
+   "main": [
+    1.0,
+    1.0,
+    0.975,
+    0.975,
+    0.975,
+    0.975,
+    0.975,
+    1.0
+   ]
+  },
+  "language: who did what, final_2: every question": {
+   "joined": [
+    0.995,
+    0.995,
+    0.96,
+    0.975,
+    0.995,
+    0.985,
+    0.985,
+    0.99
+   ],
+   "main": [
+    0.995,
+    0.995,
+    0.96,
+    0.975,
+    0.995,
+    0.985,
+    0.985,
+    0.99
+   ]
+  },
+  "language: who did what, final_2: passive, doer": {
+   "joined": [
+    1.0,
+    1.0,
+    0.95,
+    0.975,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "main": [
+    1.0,
+    1.0,
+    0.95,
+    0.975,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "language: who did what, final_2: passive, done to": {
+   "joined": [
+    1.0,
+    1.0,
+    0.975,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.975
+   ],
+   "main": [
+    1.0,
+    1.0,
+    0.975,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.975
+   ]
+  },
+  "language: who did what, final_2: two": {
+   "joined": [
+    0.975,
+    0.975,
+    0.95,
+    0.95,
+    1.0,
+    0.95,
+    0.975,
+    1.0
+   ],
+   "main": [
+    0.975,
+    0.975,
+    0.95,
+    0.95,
+    1.0,
+    0.95,
+    0.975,
+    1.0
+   ]
+  },
+  "object_choice: act": {
+   "joined": [
+    0.9857142857142858,
+    0.9857142857142858,
+    0.9914285714285714,
+    0.99,
+    0.9871428571428571,
+    0.9885714285714285,
+    0.9942857142857143,
+    0.9857142857142858
+   ],
+   "main": [
+    0.9857142857142858,
+    0.9857142857142858,
+    0.9914285714285714,
+    0.99,
+    0.9871428571428571,
+    0.9885714285714285,
+    0.9942857142857143,
+    0.9857142857142858
+   ]
+  },
+  "object_choice: new_phrasing_act": {
+   "joined": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "main": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "object_choice: new_phrasing_object": {
+   "joined": [
+    0.9628571428571429,
+    0.96,
+    0.9742857142857143,
+    0.9585714285714285,
+    0.95,
+    0.9742857142857143,
+    0.9485714285714286,
+    0.9742857142857143
+   ],
+   "main": [
+    0.9628571428571429,
+    0.96,
+    0.9742857142857143,
+    0.9585714285714285,
+    0.95,
+    0.9742857142857143,
+    0.9485714285714286,
+    0.9742857142857143
+   ]
+  },
+  "object_choice: not": {
+   "joined": [
+    0.98,
+    0.95,
+    0.92,
+    0.93,
+    0.94,
+    0.94,
+    0.96,
+    1.0
+   ],
+   "main": [
+    0.98,
+    0.95,
+    0.92,
+    0.93,
+    0.94,
+    0.94,
+    0.96,
+    1.0
+   ]
+  },
+  "object_choice: other": {
+   "joined": [
+    0.99,
+    0.98,
+    0.98,
+    1.0,
+    0.99,
+    1.0,
+    0.99,
+    0.98
+   ],
+   "main": [
+    0.99,
+    0.98,
+    0.98,
+    1.0,
+    0.99,
+    1.0,
+    0.99,
+    0.98
+   ]
+  },
+  "object_choice: position": {
+   "joined": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "main": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "object_choice: quality": {
+   "joined": [
+    0.97,
+    0.97,
+    0.99,
+    0.99,
+    0.98,
+    0.97,
+    0.98,
+    0.99
+   ],
+   "main": [
+    0.97,
+    0.97,
+    0.99,
+    0.99,
+    0.98,
+    0.97,
+    0.98,
+    0.99
+   ]
+  },
+  "object_choice: quality_not": {
+   "joined": [
+    0.95,
+    0.91,
+    0.91,
+    0.93,
+    0.91,
+    0.92,
+    0.9,
+    0.89
+   ],
+   "main": [
+    0.95,
+    0.91,
+    0.91,
+    0.93,
+    0.91,
+    0.92,
+    0.9,
+    0.89
+   ]
+  },
+  "object_choice: relation": {
+   "joined": [
+    0.92,
+    0.95,
+    0.97,
+    0.95,
+    0.9,
+    0.99,
+    0.89,
+    0.97
+   ],
+   "main": [
+    0.92,
+    0.95,
+    0.97,
+    0.95,
+    0.9,
+    0.99,
+    0.89,
+    0.97
+   ]
+  },
+  "object_choice: two_qualities": {
+   "joined": [
+    0.98,
+    0.96,
+    0.96,
+    0.98,
+    0.93,
+    0.98,
+    0.93,
+    0.99
+   ],
+   "main": [
+    0.98,
+    0.96,
+    0.96,
+    0.98,
+    0.93,
+    0.98,
+    0.93,
+    0.99
+   ]
+  },
+  "told: contradiction": {
+   "joined": [
+    0.0,
+    0.0,
+    0.020833333333333332,
+    0.0,
+    0.010416666666666666,
+    0.0,
+    0.010416666666666666,
+    0.010416666666666666
+   ],
+   "main": [
+    0.0,
+    0.0,
+    0.020833333333333332,
+    0.0,
+    0.010416666666666666,
+    0.0,
+    0.010416666666666666,
+    0.010416666666666666
+   ]
+  },
+  "told: correct_description": {
+   "joined": [
+    1.0,
+    1.0,
+    0.9791666666666666,
+    1.0,
+    0.9895833333333334,
+    1.0,
+    0.9895833333333334,
+    0.984375
+   ],
+   "main": [
+    1.0,
+    1.0,
+    0.9791666666666666,
+    1.0,
+    0.9895833333333334,
+    1.0,
+    0.9895833333333334,
+    0.984375
+   ]
+  },
+  "told: exact_wording": {
+   "joined": [
+    0.9895833333333334,
+    0.96875,
+    0.9479166666666666,
+    0.9791666666666666,
+    0.9791666666666666,
+    0.9791666666666666,
+    0.9739583333333334,
+    0.953125
+   ],
+   "main": [
+    0.9895833333333334,
+    0.96875,
+    0.9479166666666666,
+    0.9791666666666666,
+    0.9791666666666666,
+    0.9791666666666666,
+    0.9739583333333334,
+    0.953125
+   ]
+  },
+  "told: right_object": {
+   "joined": [
+    1.0,
+    1.0,
+    0.9895833333333334,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9947916666666666
+   ],
+   "main": [
+    1.0,
+    1.0,
+    0.9895833333333334,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9947916666666666
+   ]
+  },
+  "plain_clear: contradiction": {
+   "joined": [
+    0.0,
+    0.0,
+    0.020833333333333332,
+    0.0,
+    0.010416666666666666,
+    0.0,
+    0.010416666666666666,
+    0.010416666666666666
+   ],
+   "main": [
+    0.0,
+    0.0,
+    0.020833333333333332,
+    0.0,
+    0.010416666666666666,
+    0.0,
+    0.010416666666666666,
+    0.010416666666666666
+   ]
+  },
+  "plain_clear: correct_description": {
+   "joined": [
+    1.0,
+    1.0,
+    0.9791666666666666,
+    1.0,
+    0.9895833333333334,
+    1.0,
+    0.9895833333333334,
+    0.984375
+   ],
+   "main": [
+    1.0,
+    1.0,
+    0.9791666666666666,
+    1.0,
+    0.9895833333333334,
+    1.0,
+    0.9895833333333334,
+    0.984375
+   ]
+  },
+  "plain_clear: right_object": {
+   "joined": [
+    1.0,
+    1.0,
+    0.9895833333333334,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9947916666666666
+   ],
+   "main": [
+    1.0,
+    1.0,
+    0.9895833333333334,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9947916666666666
+   ]
+  },
+  "plain_clear: true_attributes": {
+   "joined": [
+    1.0,
+    1.0,
+    0.9791666666666666,
+    1.0,
+    0.9895833333333334,
+    1.0,
+    0.9895833333333334,
+    0.9895833333333334
+   ],
+   "main": [
+    1.0,
+    1.0,
+    0.9791666666666666,
+    1.0,
+    0.9895833333333334,
+    1.0,
+    0.9895833333333334,
+    0.9895833333333334
+   ]
+  },
+  "plain_noisy: contradiction": {
+   "joined": [
+    0.005208333333333333,
+    0.005208333333333333,
+    0.020833333333333332,
+    0.0,
+    0.015625,
+    0.0,
+    0.026041666666666668,
+    0.020833333333333332
+   ],
+   "main": [
+    0.005208333333333333,
+    0.005208333333333333,
+    0.020833333333333332,
+    0.0,
+    0.015625,
+    0.0,
+    0.026041666666666668,
+    0.020833333333333332
+   ]
+  },
+  "plain_noisy: correct_description": {
+   "joined": [
+    0.9947916666666666,
+    0.9947916666666666,
+    0.9791666666666666,
+    0.9947916666666666,
+    0.984375,
+    1.0,
+    0.9739583333333334,
+    0.9739583333333334
+   ],
+   "main": [
+    0.9947916666666666,
+    0.9947916666666666,
+    0.9791666666666666,
+    0.9947916666666666,
+    0.984375,
+    1.0,
+    0.9739583333333334,
+    0.9739583333333334
+   ]
+  },
+  "plain_noisy: right_object": {
+   "joined": [
+    1.0,
+    1.0,
+    0.9895833333333334,
+    0.9947916666666666,
+    1.0,
+    1.0,
+    1.0,
+    0.9947916666666666
+   ],
+   "main": [
+    1.0,
+    1.0,
+    0.9895833333333334,
+    0.9947916666666666,
+    1.0,
+    1.0,
+    1.0,
+    0.9947916666666666
+   ]
+  },
+  "plain_noisy: true_attributes": {
+   "joined": [
+    0.9947916666666666,
+    0.9947916666666666,
+    0.9791666666666666,
+    1.0,
+    0.984375,
+    1.0,
+    0.9739583333333334,
+    0.9791666666666666
+   ],
+   "main": [
+    0.9947916666666666,
+    0.9947916666666666,
+    0.9791666666666666,
+    1.0,
+    0.984375,
+    1.0,
+    0.9739583333333334,
+    0.9791666666666666
+   ]
+  },
+  "plain_very_noisy: contradiction": {
+   "joined": [
+    0.08854166666666667,
+    0.09375,
+    0.11458333333333333,
+    0.06770833333333333,
+    0.10416666666666667,
+    0.078125,
+    0.09375,
+    0.09895833333333333
+   ],
+   "main": [
+    0.08854166666666667,
+    0.09375,
+    0.11458333333333333,
+    0.06770833333333333,
+    0.10416666666666667,
+    0.078125,
+    0.09375,
+    0.09895833333333333
+   ]
+  },
+  "plain_very_noisy: correct_description": {
+   "joined": [
+    0.9010416666666666,
+    0.8854166666666666,
+    0.8541666666666666,
+    0.90625,
+    0.8802083333333334,
+    0.890625,
+    0.8958333333333334,
+    0.8645833333333334
+   ],
+   "main": [
+    0.9010416666666666,
+    0.8854166666666666,
+    0.8541666666666666,
+    0.90625,
+    0.8802083333333334,
+    0.890625,
+    0.8958333333333334,
+    0.8645833333333334
+   ]
+  },
+  "plain_very_noisy: right_object": {
+   "joined": [
+    0.9791666666666666,
+    0.9791666666666666,
+    0.953125,
+    0.9583333333333334,
+    0.9739583333333334,
+    0.953125,
+    0.96875,
+    0.9635416666666666
+   ],
+   "main": [
+    0.9791666666666666,
+    0.9791666666666666,
+    0.953125,
+    0.9583333333333334,
+    0.9739583333333334,
+    0.953125,
+    0.96875,
+    0.9635416666666666
+   ]
+  },
+  "plain_very_noisy: true_attributes": {
+   "joined": [
+    0.9114583333333334,
+    0.9010416666666666,
+    0.875,
+    0.9322916666666666,
+    0.8958333333333334,
+    0.921875,
+    0.90625,
+    0.890625
+   ],
+   "main": [
+    0.9114583333333334,
+    0.9010416666666666,
+    0.875,
+    0.9322916666666666,
+    0.8958333333333334,
+    0.921875,
+    0.90625,
+    0.890625
+   ]
+  },
+  "plain_sight_and_touch: contradiction": {
+   "joined": [
+    0.0,
+    0.0,
+    0.020833333333333332,
+    0.0,
+    0.010416666666666666,
+    0.0,
+    0.010416666666666666,
+    0.010416666666666666
+   ],
+   "main": [
+    0.0,
+    0.0,
+    0.020833333333333332,
+    0.0,
+    0.010416666666666666,
+    0.0,
+    0.010416666666666666,
+    0.010416666666666666
+   ]
+  },
+  "plain_sight_and_touch: correct_description": {
+   "joined": [
+    1.0,
+    1.0,
+    0.9791666666666666,
+    1.0,
+    0.9895833333333334,
+    1.0,
+    0.9895833333333334,
+    0.984375
+   ],
+   "main": [
+    1.0,
+    1.0,
+    0.9791666666666666,
+    1.0,
+    0.9895833333333334,
+    1.0,
+    0.9895833333333334,
+    0.984375
+   ]
+  },
+  "plain_sight_and_touch: right_object": {
+   "joined": [
+    1.0,
+    1.0,
+    0.9895833333333334,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9947916666666666
+   ],
+   "main": [
+    1.0,
+    1.0,
+    0.9895833333333334,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9947916666666666
+   ]
+  },
+  "plain_sight_and_touch: true_attributes": {
+   "joined": [
+    1.0,
+    1.0,
+    0.9791666666666666,
+    1.0,
+    0.9895833333333334,
+    1.0,
+    0.9895833333333334,
+    0.9895833333333334
+   ],
+   "main": [
+    1.0,
+    1.0,
+    0.9791666666666666,
+    1.0,
+    0.9895833333333334,
+    1.0,
+    0.9895833333333334,
+    0.9895833333333334
+   ]
+  },
+  "plain_sight_only: contradiction": {
+   "joined": [
+    0.005208333333333333,
+    0.0,
+    0.041666666666666664,
+    0.005208333333333333,
+    0.010416666666666666,
+    0.005208333333333333,
+    0.010416666666666666,
+    0.010416666666666666
+   ],
+   "main": [
+    0.005208333333333333,
+    0.0,
+    0.041666666666666664,
+    0.005208333333333333,
+    0.010416666666666666,
+    0.005208333333333333,
+    0.010416666666666666,
+    0.010416666666666666
+   ]
+  },
+  "plain_sight_only: correct_description": {
+   "joined": [
+    0.9947916666666666,
+    0.9947916666666666,
+    0.9583333333333334,
+    0.9947916666666666,
+    0.9895833333333334,
+    0.9947916666666666,
+    0.9895833333333334,
+    0.984375
+   ],
+   "main": [
+    0.9947916666666666,
+    0.9947916666666666,
+    0.9583333333333334,
+    0.9947916666666666,
+    0.9895833333333334,
+    0.9947916666666666,
+    0.9895833333333334,
+    0.984375
+   ]
+  },
+  "plain_sight_only: right_object": {
+   "joined": [
+    0.9947916666666666,
+    0.9947916666666666,
+    0.96875,
+    0.9947916666666666,
+    1.0,
+    0.9947916666666666,
+    1.0,
+    0.9947916666666666
+   ],
+   "main": [
+    0.9947916666666666,
+    0.9947916666666666,
+    0.96875,
+    0.9947916666666666,
+    1.0,
+    0.9947916666666666,
+    1.0,
+    0.9947916666666666
+   ]
+  },
+  "plain_sight_only: true_attributes": {
+   "joined": [
+    0.9947916666666666,
+    1.0,
+    0.9583333333333334,
+    0.9947916666666666,
+    0.9895833333333334,
+    0.9947916666666666,
+    0.9895833333333334,
+    0.9895833333333334
+   ],
+   "main": [
+    0.9947916666666666,
+    1.0,
+    0.9583333333333334,
+    0.9947916666666666,
+    0.9895833333333334,
+    0.9947916666666666,
+    0.9895833333333334,
+    0.9895833333333334
+   ]
+  },
+  "plain_noisy_sight_only: contradiction": {
+   "joined": [
+    0.005208333333333333,
+    0.0,
+    0.036458333333333336,
+    0.0,
+    0.015625,
+    0.0,
+    0.015625,
+    0.015625
+   ],
+   "main": [
+    0.005208333333333333,
+    0.0,
+    0.036458333333333336,
+    0.0,
+    0.015625,
+    0.0,
+    0.015625,
+    0.015625
+   ]
+  },
+  "plain_noisy_sight_only: correct_description": {
+   "joined": [
+    0.9947916666666666,
+    1.0,
+    0.9583333333333334,
+    1.0,
+    0.984375,
+    0.9947916666666666,
+    0.984375,
+    0.9791666666666666
+   ],
+   "main": [
+    0.9947916666666666,
+    1.0,
+    0.9583333333333334,
+    1.0,
+    0.984375,
+    0.9947916666666666,
+    0.984375,
+    0.9791666666666666
+   ]
+  },
+  "plain_noisy_sight_only: right_object": {
+   "joined": [
+    0.9947916666666666,
+    1.0,
+    0.96875,
+    1.0,
+    0.9947916666666666,
+    0.9947916666666666,
+    0.9947916666666666,
+    0.9895833333333334
+   ],
+   "main": [
+    0.9947916666666666,
+    1.0,
+    0.96875,
+    1.0,
+    0.9947916666666666,
+    0.9947916666666666,
+    0.9947916666666666,
+    0.9895833333333334
+   ]
+  },
+  "plain_noisy_sight_only: true_attributes": {
+   "joined": [
+    0.9947916666666666,
+    1.0,
+    0.9635416666666666,
+    1.0,
+    0.984375,
+    1.0,
+    0.984375,
+    0.984375
+   ],
+   "main": [
+    0.9947916666666666,
+    1.0,
+    0.9635416666666666,
+    1.0,
+    0.984375,
+    1.0,
+    0.984375,
+    0.984375
+   ]
+  },
+  "plain_in_the_dark: contradiction": {
+   "joined": [
+    0.0,
+    0.0,
+    0.020833333333333332,
+    0.0,
+    0.010416666666666666,
+    0.0,
+    0.010416666666666666,
+    0.010416666666666666
+   ],
+   "main": [
+    0.0,
+    0.0,
+    0.020833333333333332,
+    0.0,
+    0.010416666666666666,
+    0.0,
+    0.010416666666666666,
+    0.010416666666666666
+   ]
+  },
+  "plain_in_the_dark: correct_description": {
+   "joined": [
+    1.0,
+    1.0,
+    0.9791666666666666,
+    1.0,
+    0.9895833333333334,
+    1.0,
+    0.9895833333333334,
+    0.984375
+   ],
+   "main": [
+    1.0,
+    1.0,
+    0.9791666666666666,
+    1.0,
+    0.9895833333333334,
+    1.0,
+    0.9895833333333334,
+    0.984375
+   ]
+  },
+  "plain_in_the_dark: right_object": {
+   "joined": [
+    1.0,
+    1.0,
+    0.9895833333333334,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9947916666666666
+   ],
+   "main": [
+    1.0,
+    1.0,
+    0.9895833333333334,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9947916666666666
+   ]
+  },
+  "plain_in_the_dark: true_attributes": {
+   "joined": [
+    1.0,
+    1.0,
+    0.9791666666666666,
+    1.0,
+    0.9895833333333334,
+    1.0,
+    0.9895833333333334,
+    0.9895833333333334
+   ],
+   "main": [
+    1.0,
+    1.0,
+    0.9791666666666666,
+    1.0,
+    0.9895833333333334,
+    1.0,
+    0.9895833333333334,
+    0.9895833333333334
+   ]
+  },
+  "plain_half_hidden: contradiction": {
+   "joined": [
+    0.0,
+    0.0,
+    0.020833333333333332,
+    0.0,
+    0.010416666666666666,
+    0.0,
+    0.010416666666666666,
+    0.010416666666666666
+   ],
+   "main": [
+    0.0,
+    0.0,
+    0.020833333333333332,
+    0.0,
+    0.010416666666666666,
+    0.0,
+    0.010416666666666666,
+    0.010416666666666666
+   ]
+  },
+  "plain_half_hidden: correct_description": {
+   "joined": [
+    1.0,
+    1.0,
+    0.9791666666666666,
+    1.0,
+    0.9895833333333334,
+    1.0,
+    0.9895833333333334,
+    0.984375
+   ],
+   "main": [
+    1.0,
+    1.0,
+    0.9791666666666666,
+    1.0,
+    0.9895833333333334,
+    1.0,
+    0.9895833333333334,
+    0.984375
+   ]
+  },
+  "plain_half_hidden: right_object": {
+   "joined": [
+    1.0,
+    1.0,
+    0.9895833333333334,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9947916666666666
+   ],
+   "main": [
+    1.0,
+    1.0,
+    0.9895833333333334,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9947916666666666
+   ]
+  },
+  "plain_half_hidden: true_attributes": {
+   "joined": [
+    1.0,
+    1.0,
+    0.9791666666666666,
+    1.0,
+    0.9895833333333334,
+    1.0,
+    0.9895833333333334,
+    0.9895833333333334
+   ],
+   "main": [
+    1.0,
+    1.0,
+    0.9791666666666666,
+    1.0,
+    0.9895833333333334,
+    1.0,
+    0.9895833333333334,
+    0.9895833333333334
+   ]
+  },
+  "plain_noisy_one_lost: contradiction": {
+   "joined": [
+    0.015625,
+    0.0,
+    0.03125,
+    0.03125,
+    0.015625,
+    0.0,
+    0.010416666666666666,
+    0.015625
+   ],
+   "main": [
+    0.015625,
+    0.0,
+    0.03125,
+    0.03125,
+    0.015625,
+    0.0,
+    0.010416666666666666,
+    0.015625
+   ]
+  },
+  "plain_noisy_one_lost: correct_description": {
+   "joined": [
+    0.984375,
+    0.9947916666666666,
+    0.9583333333333334,
+    0.96875,
+    0.9635416666666666,
+    1.0,
+    0.9791666666666666,
+    0.9739583333333334
+   ],
+   "main": [
+    0.984375,
+    0.9947916666666666,
+    0.9583333333333334,
+    0.96875,
+    0.9635416666666666,
+    1.0,
+    0.9791666666666666,
+    0.9739583333333334
+   ]
+  },
+  "plain_noisy_one_lost: right_object": {
+   "joined": [
+    1.0,
+    0.9947916666666666,
+    0.96875,
+    0.9739583333333334,
+    0.9791666666666666,
+    1.0,
+    0.9895833333333334,
+    0.984375
+   ],
+   "main": [
+    1.0,
+    0.9947916666666666,
+    0.96875,
+    0.9739583333333334,
+    0.9791666666666666,
+    1.0,
+    0.9895833333333334,
+    0.984375
+   ]
+  },
+  "plain_noisy_one_lost: true_attributes": {
+   "joined": [
+    0.984375,
+    1.0,
+    0.96875,
+    0.96875,
+    0.984375,
+    1.0,
+    0.9895833333333334,
+    0.984375
+   ],
+   "main": [
+    0.984375,
+    1.0,
+    0.96875,
+    0.96875,
+    0.984375,
+    1.0,
+    0.9895833333333334,
+    0.984375
+   ]
+  },
+  "plain_never_met_clear: true_attributes": {
+   "joined": [
+    0.8229166666666666,
+    0.7760416666666666,
+    0.734375,
+    0.78125,
+    0.8489583333333334,
+    0.78125,
+    0.7916666666666666,
+    0.71875
+   ],
+   "main": [
+    0.8229166666666666,
+    0.7760416666666666,
+    0.734375,
+    0.78125,
+    0.8489583333333334,
+    0.78125,
+    0.7916666666666666,
+    0.71875
+   ]
+  },
+  "plain_never_met_noisy: true_attributes": {
+   "joined": [
+    0.8020833333333334,
+    0.7552083333333334,
+    0.6927083333333334,
+    0.7135416666666666,
+    0.796875,
+    0.7291666666666666,
+    0.7708333333333334,
+    0.7291666666666666
+   ],
+   "main": [
+    0.8020833333333334,
+    0.7552083333333334,
+    0.6927083333333334,
+    0.7135416666666666,
+    0.796875,
+    0.7291666666666666,
+    0.7708333333333334,
+    0.7291666666666666
+   ]
+  },
+  "plain_odd_temperature: noticed": {
+   "joined": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "main": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "plain_odd_temperature: right_object": {
+   "joined": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "main": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "busy_still_sight: contradiction": {
+   "joined": [
+    0.375,
+    0.20833333333333334,
+    0.28125,
+    0.3229166666666667,
+    0.3020833333333333,
+    0.2604166666666667,
+    0.3229166666666667,
+    0.2916666666666667
+   ],
+   "main": [
+    0.375,
+    0.20833333333333334,
+    0.28125,
+    0.3229166666666667,
+    0.3020833333333333,
+    0.2604166666666667,
+    0.3229166666666667,
+    0.2916666666666667
+   ]
+  },
+  "busy_still_sight: correct_description": {
+   "joined": [
+    0.5520833333333334,
+    0.6875,
+    0.5625,
+    0.625,
+    0.6354166666666666,
+    0.6354166666666666,
+    0.5520833333333334,
+    0.6041666666666666
+   ],
+   "main": [
+    0.5520833333333334,
+    0.6875,
+    0.5625,
+    0.625,
+    0.6354166666666666,
+    0.6354166666666666,
+    0.5520833333333334,
+    0.6041666666666666
+   ]
+  },
+  "busy_still_sight: right_object": {
+   "joined": [
+    0.5520833333333334,
+    0.6979166666666666,
+    0.5625,
+    0.625,
+    0.6458333333333334,
+    0.6354166666666666,
+    0.5625,
+    0.6145833333333334
+   ],
+   "main": [
+    0.5520833333333334,
+    0.6979166666666666,
+    0.5625,
+    0.625,
+    0.6458333333333334,
+    0.6354166666666666,
+    0.5625,
+    0.6145833333333334
+   ]
+  },
+  "busy_still_all_senses: contradiction": {
+   "joined": [
+    0.0,
+    0.0,
+    0.010416666666666666,
+    0.0,
+    0.010416666666666666,
+    0.0,
+    0.020833333333333332,
+    0.010416666666666666
+   ],
+   "main": [
+    0.0,
+    0.0,
+    0.010416666666666666,
+    0.0,
+    0.010416666666666666,
+    0.0,
+    0.020833333333333332,
+    0.010416666666666666
+   ]
+  },
+  "busy_still_all_senses: correct_description": {
+   "joined": [
+    1.0,
+    1.0,
+    0.9895833333333334,
+    1.0,
+    0.9895833333333334,
+    1.0,
+    0.9791666666666666,
+    0.9895833333333334
+   ],
+   "main": [
+    1.0,
+    1.0,
+    0.9895833333333334,
+    1.0,
+    0.9895833333333334,
+    1.0,
+    0.9791666666666666,
+    0.9895833333333334
+   ]
+  },
+  "busy_still_all_senses: right_object": {
+   "joined": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9895833333333334,
+    1.0
+   ],
+   "main": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9895833333333334,
+    1.0
+   ]
+  },
+  "busy_film_sight: contradiction": {
+   "joined": [
+    0.2604166666666667,
+    0.14583333333333334,
+    0.20833333333333334,
+    0.11458333333333333,
+    0.16666666666666666,
+    0.1875,
+    0.16666666666666666,
+    0.21875
+   ],
+   "main": [
+    0.2604166666666667,
+    0.14583333333333334,
+    0.20833333333333334,
+    0.11458333333333333,
+    0.16666666666666666,
+    0.1875,
+    0.16666666666666666,
+    0.21875
+   ]
+  },
+  "busy_film_sight: correct_description": {
+   "joined": [
+    0.6979166666666666,
+    0.8020833333333334,
+    0.6875,
+    0.8229166666666666,
+    0.8020833333333334,
+    0.7708333333333334,
+    0.7916666666666666,
+    0.7083333333333334
+   ],
+   "main": [
+    0.6979166666666666,
+    0.8020833333333334,
+    0.6875,
+    0.8229166666666666,
+    0.8020833333333334,
+    0.7708333333333334,
+    0.7916666666666666,
+    0.7083333333333334
+   ]
+  },
+  "busy_film_sight: right_object": {
+   "joined": [
+    0.6979166666666666,
+    0.8020833333333334,
+    0.6979166666666666,
+    0.8229166666666666,
+    0.8125,
+    0.7708333333333334,
+    0.8020833333333334,
+    0.71875
+   ],
+   "main": [
+    0.6979166666666666,
+    0.8020833333333334,
+    0.6979166666666666,
+    0.8229166666666666,
+    0.8125,
+    0.7708333333333334,
+    0.8020833333333334,
+    0.71875
+   ]
+  },
+  "busy_film_all_senses: contradiction": {
+   "joined": [
+    0.0,
+    0.0,
+    0.010416666666666666,
+    0.0,
+    0.010416666666666666,
+    0.0,
+    0.020833333333333332,
+    0.010416666666666666
+   ],
+   "main": [
+    0.0,
+    0.0,
+    0.010416666666666666,
+    0.0,
+    0.010416666666666666,
+    0.0,
+    0.020833333333333332,
+    0.010416666666666666
+   ]
+  },
+  "busy_film_all_senses: correct_description": {
+   "joined": [
+    1.0,
+    1.0,
+    0.9895833333333334,
+    1.0,
+    0.9895833333333334,
+    1.0,
+    0.9791666666666666,
+    0.9895833333333334
+   ],
+   "main": [
+    1.0,
+    1.0,
+    0.9895833333333334,
+    1.0,
+    0.9895833333333334,
+    1.0,
+    0.9791666666666666,
+    0.9895833333333334
+   ]
+  },
+  "busy_film_all_senses: right_object": {
+   "joined": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9895833333333334,
+    1.0
+   ],
+   "main": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9895833333333334,
+    1.0
+   ]
+  },
+  "asks: about_known": {
+   "joined": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "main": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "asks: about_new": {
+   "joined": [
+    0.9791666666666666,
+    0.9583333333333334,
+    0.9791666666666666,
+    1.0,
+    0.9791666666666666,
+    0.96875,
+    0.9895833333333334,
+    0.9479166666666666
+   ],
+   "main": [
+    0.9791666666666666,
+    0.9583333333333334,
+    0.9791666666666666,
+    1.0,
+    0.9791666666666666,
+    0.96875,
+    0.9895833333333334,
+    0.9479166666666666
+   ]
+  },
+  "after_6_new: new_correct_description": {
+   "joined": [
+    0.90625,
+    0.8645833333333334,
+    0.8125,
+    0.9375,
+    0.8125,
+    0.8854166666666666,
+    0.8645833333333334,
+    0.7916666666666666
+   ],
+   "main": [
+    0.90625,
+    0.8645833333333334,
+    0.8125,
+    0.9375,
+    0.8125,
+    0.8854166666666666,
+    0.8645833333333334,
+    0.7916666666666666
+   ]
+  },
+  "after_6_new: new_right_name": {
+   "joined": [
+    0.9166666666666666,
+    0.90625,
+    0.9479166666666666,
+    0.9375,
+    0.8958333333333334,
+    0.90625,
+    0.8854166666666666,
+    0.875
+   ],
+   "main": [
+    0.9166666666666666,
+    0.90625,
+    0.9479166666666666,
+    0.9375,
+    0.8958333333333334,
+    0.90625,
+    0.8854166666666666,
+    0.875
+   ]
+  },
+  "after_6_new: old_correct_description": {
+   "joined": [
+    1.0,
+    1.0,
+    0.9791666666666666,
+    1.0,
+    0.9895833333333334,
+    1.0,
+    1.0,
+    0.96875
+   ],
+   "main": [
+    1.0,
+    1.0,
+    0.9791666666666666,
+    1.0,
+    0.9895833333333334,
+    1.0,
+    1.0,
+    0.96875
+   ]
+  },
+  "after_6_new: old_right_name": {
+   "joined": [
+    1.0,
+    1.0,
+    0.9895833333333334,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9895833333333334
+   ],
+   "main": [
+    1.0,
+    1.0,
+    0.9895833333333334,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9895833333333334
+   ]
+  }
+ }
+}

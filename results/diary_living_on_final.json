@@ -1,0 +1,565 @@
+{
+ "seeds": [
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008
+ ],
+ "final": true,
+ "verdict": {
+  "not learning: goals at home": [
+   -0.0023148148148148112,
+   -0.0077884820638721725,
+   0.00315885243424255
+  ],
+  "not learning: steps to them": [
+   0.4967679944095038,
+   -0.23272479172971283,
+   1.2262607805487205
+  ],
+  "not learning: workbench: choose": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "not learning: workbench: describe": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "not learning: workbench: how_1": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "not learning: workbench: how_2": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "not learning: workbench: if_1_changes": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "not learning: workbench: if_1_stays": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "not learning: workbench: if_2_changes": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "not learning: workbench: if_2_stays": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "not learning: workbench: if_3_changes": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "not learning: workbench: if_3_stays": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "not learning: workbench: why": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "not learning: how, from home": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "learning: goals at home": [
+   0.0023148148148148112,
+   -0.00315885243424255,
+   0.0077884820638721725
+  ],
+  "learning: steps to them": [
+   -0.027996156533892314,
+   -0.6556270200698668,
+   0.5996347070020822
+  ],
+  "learning: workbench: choose": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "learning: workbench: describe": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "learning: workbench: how_1": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "learning: workbench: how_2": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "learning: workbench: if_1_changes": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "learning: workbench: if_1_stays": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "learning: workbench: if_2_changes": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "learning: workbench: if_2_stays": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "learning: workbench: if_3_changes": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "learning: workbench: if_3_stays": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "learning: workbench: why": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "learning: how, from home": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "per_seed": [
+  {
+   "seed": 1001,
+   "before": {
+    "goals at home": 1.0,
+    "steps to them": 8.796296296296296,
+    "workbench: choose": 0.9375,
+    "workbench: describe": 0.9,
+    "workbench: how_1": 0.92,
+    "workbench: how_2": 0.5714285714285714,
+    "workbench: if_1_changes": 0.7777777777777778,
+    "workbench: if_1_stays": 0.9625,
+    "workbench: if_2_changes": 0.8875,
+    "workbench: if_2_stays": 0.9625,
+    "workbench: if_3_changes": 0.9,
+    "workbench: if_3_stays": 0.95,
+    "workbench: why": 0.7391304347826086,
+    "how, from home": 1.0
+   },
+   "not learning": {
+    "goals at home": 1.0,
+    "steps to them": 9.925925925925926,
+    "workbench: choose": 0.9375,
+    "workbench: describe": 0.9,
+    "workbench: how_1": 0.92,
+    "workbench: how_2": 0.5714285714285714,
+    "workbench: if_1_changes": 0.7777777777777778,
+    "workbench: if_1_stays": 0.9625,
+    "workbench: if_2_changes": 0.8875,
+    "workbench: if_2_stays": 0.9625,
+    "workbench: if_3_changes": 0.9,
+    "workbench: if_3_stays": 0.95,
+    "workbench: why": 0.7391304347826086,
+    "how, from home": 1.0
+   },
+   "learning": {
+    "goals at home": 1.0,
+    "steps to them": 7.833333333333333,
+    "workbench: choose": 0.9375,
+    "workbench: describe": 0.9,
+    "workbench: how_1": 0.92,
+    "workbench: how_2": 0.5714285714285714,
+    "workbench: if_1_changes": 0.7777777777777778,
+    "workbench: if_1_stays": 0.9625,
+    "workbench: if_2_changes": 0.8875,
+    "workbench: if_2_stays": 0.9625,
+    "workbench: if_3_changes": 0.9,
+    "workbench: if_3_stays": 0.95,
+    "workbench: why": 0.7391304347826086,
+    "how, from home": 1.0
+   }
+  },
+  {
+   "seed": 1002,
+   "before": {
+    "goals at home": 0.9814814814814815,
+    "steps to them": 10.09433962264151,
+    "workbench: choose": 0.9875,
+    "workbench: describe": 0.825,
+    "workbench: how_1": 0.9166666666666666,
+    "workbench: how_2": 0.26666666666666666,
+    "workbench: if_1_changes": 0.8545454545454545,
+    "workbench: if_1_stays": 0.9125,
+    "workbench: if_2_changes": 0.9125,
+    "workbench: if_2_stays": 0.9,
+    "workbench: if_3_changes": 0.8625,
+    "workbench: if_3_stays": 0.8875,
+    "workbench: why": 0.85,
+    "how, from home": 1.0
+   },
+   "not learning": {
+    "goals at home": 0.9814814814814815,
+    "steps to them": 10.132075471698114,
+    "workbench: choose": 0.9875,
+    "workbench: describe": 0.825,
+    "workbench: how_1": 0.9166666666666666,
+    "workbench: how_2": 0.26666666666666666,
+    "workbench: if_1_changes": 0.8545454545454545,
+    "workbench: if_1_stays": 0.9125,
+    "workbench: if_2_changes": 0.9125,
+    "workbench: if_2_stays": 0.9,
+    "workbench: if_3_changes": 0.8625,
+    "workbench: if_3_stays": 0.8875,
+    "workbench: why": 0.85,
+    "how, from home": 1.0
+   },
+   "learning": {
+    "goals at home": 1.0,
+    "steps to them": 11.018518518518519,
+    "workbench: choose": 0.9875,
+    "workbench: describe": 0.825,
+    "workbench: how_1": 0.9166666666666666,
+    "workbench: how_2": 0.26666666666666666,
+    "workbench: if_1_changes": 0.8545454545454545,
+    "workbench: if_1_stays": 0.9125,
+    "workbench: if_2_changes": 0.9125,
+    "workbench: if_2_stays": 0.9,
+    "workbench: if_3_changes": 0.8625,
+    "workbench: if_3_stays": 0.8875,
+    "workbench: why": 0.85,
+    "how, from home": 1.0
+   }
+  },
+  {
+   "seed": 1003,
+   "before": {
+    "goals at home": 1.0,
+    "steps to them": 9.666666666666666,
+    "workbench: choose": 1.0,
+    "workbench: describe": 0.825,
+    "workbench: how_1": 1.0,
+    "workbench: how_2": 0.5,
+    "workbench: if_1_changes": 1.0,
+    "workbench: if_1_stays": 0.975,
+    "workbench: if_2_changes": 0.9375,
+    "workbench: if_2_stays": 0.8875,
+    "workbench: if_3_changes": 0.925,
+    "workbench: if_3_stays": 0.8375,
+    "workbench: why": 1.0,
+    "how, from home": 1.0
+   },
+   "not learning": {
+    "goals at home": 1.0,
+    "steps to them": 10.37037037037037,
+    "workbench: choose": 1.0,
+    "workbench: describe": 0.825,
+    "workbench: how_1": 1.0,
+    "workbench: how_2": 0.5,
+    "workbench: if_1_changes": 1.0,
+    "workbench: if_1_stays": 0.975,
+    "workbench: if_2_changes": 0.9375,
+    "workbench: if_2_stays": 0.8875,
+    "workbench: if_3_changes": 0.925,
+    "workbench: if_3_stays": 0.8375,
+    "workbench: why": 1.0,
+    "how, from home": 1.0
+   },
+   "learning": {
+    "goals at home": 1.0,
+    "steps to them": 10.648148148148149,
+    "workbench: choose": 1.0,
+    "workbench: describe": 0.825,
+    "workbench: how_1": 1.0,
+    "workbench: how_2": 0.5,
+    "workbench: if_1_changes": 1.0,
+    "workbench: if_1_stays": 0.975,
+    "workbench: if_2_changes": 0.9375,
+    "workbench: if_2_stays": 0.8875,
+    "workbench: if_3_changes": 0.925,
+    "workbench: if_3_stays": 0.8375,
+    "workbench: why": 1.0,
+    "how, from home": 1.0
+   }
+  },
+  {
+   "seed": 1004,
+   "before": {
+    "goals at home": 1.0,
+    "steps to them": 9.166666666666666,
+    "workbench: choose": 0.975,
+    "workbench: describe": 0.8125,
+    "workbench: how_1": 0.9259259259259259,
+    "workbench: how_2": 0.7333333333333333,
+    "workbench: if_1_changes": 0.9074074074074074,
+    "workbench: if_1_stays": 0.9375,
+    "workbench: if_2_changes": 0.925,
+    "workbench: if_2_stays": 0.9375,
+    "workbench: if_3_changes": 0.8625,
+    "workbench: if_3_stays": 0.8875,
+    "workbench: why": 0.8846153846153846,
+    "how, from home": 1.0
+   },
+   "not learning": {
+    "goals at home": 1.0,
+    "steps to them": 9.796296296296296,
+    "workbench: choose": 0.975,
+    "workbench: describe": 0.8125,
+    "workbench: how_1": 0.9259259259259259,
+    "workbench: how_2": 0.7333333333333333,
+    "workbench: if_1_changes": 0.9074074074074074,
+    "workbench: if_1_stays": 0.9375,
+    "workbench: if_2_changes": 0.925,
+    "workbench: if_2_stays": 0.9375,
+    "workbench: if_3_changes": 0.8625,
+    "workbench: if_3_stays": 0.8875,
+    "workbench: why": 0.8846153846153846,
+    "how, from home": 1.0
+   },
+   "learning": {
+    "goals at home": 1.0,
+    "steps to them": 8.62962962962963,
+    "workbench: choose": 0.975,
+    "workbench: describe": 0.8125,
+    "workbench: how_1": 0.9259259259259259,
+    "workbench: how_2": 0.7333333333333333,
+    "workbench: if_1_changes": 0.9074074074074074,
+    "workbench: if_1_stays": 0.9375,
+    "workbench: if_2_changes": 0.925,
+    "workbench: if_2_stays": 0.9375,
+    "workbench: if_3_changes": 0.8625,
+    "workbench: if_3_stays": 0.8875,
+    "workbench: why": 0.8846153846153846,
+    "how, from home": 1.0
+   }
+  },
+  {
+   "seed": 1005,
+   "before": {
+    "goals at home": 1.0,
+    "steps to them": 9.87037037037037,
+    "workbench: choose": 0.9625,
+    "workbench: describe": 0.85,
+    "workbench: how_1": 0.8518518518518519,
+    "workbench: how_2": 0.5882352941176471,
+    "workbench: if_1_changes": 0.8,
+    "workbench: if_1_stays": 1.0,
+    "workbench: if_2_changes": 0.75,
+    "workbench: if_2_stays": 0.9375,
+    "workbench: if_3_changes": 0.7625,
+    "workbench: if_3_stays": 0.9375,
+    "workbench: why": 0.75,
+    "how, from home": 1.0
+   },
+   "not learning": {
+    "goals at home": 1.0,
+    "steps to them": 11.277777777777779,
+    "workbench: choose": 0.9625,
+    "workbench: describe": 0.85,
+    "workbench: how_1": 0.8518518518518519,
+    "workbench: how_2": 0.5882352941176471,
+    "workbench: if_1_changes": 0.8,
+    "workbench: if_1_stays": 1.0,
+    "workbench: if_2_changes": 0.75,
+    "workbench: if_2_stays": 0.9375,
+    "workbench: if_3_changes": 0.7625,
+    "workbench: if_3_stays": 0.9375,
+    "workbench: why": 0.75,
+    "how, from home": 1.0
+   },
+   "learning": {
+    "goals at home": 1.0,
+    "steps to them": 9.925925925925926,
+    "workbench: choose": 0.9625,
+    "workbench: describe": 0.85,
+    "workbench: how_1": 0.8518518518518519,
+    "workbench: how_2": 0.5882352941176471,
+    "workbench: if_1_changes": 0.8,
+    "workbench: if_1_stays": 1.0,
+    "workbench: if_2_changes": 0.75,
+    "workbench: if_2_stays": 0.9375,
+    "workbench: if_3_changes": 0.7625,
+    "workbench: if_3_stays": 0.9375,
+    "workbench: why": 0.75,
+    "how, from home": 1.0
+   }
+  },
+  {
+   "seed": 1006,
+   "before": {
+    "goals at home": 1.0,
+    "steps to them": 10.962962962962964,
+    "workbench: choose": 1.0,
+    "workbench: describe": 0.7875,
+    "workbench: how_1": 0.9259259259259259,
+    "workbench: how_2": 0.4666666666666667,
+    "workbench: if_1_changes": 0.8103448275862069,
+    "workbench: if_1_stays": 0.975,
+    "workbench: if_2_changes": 0.825,
+    "workbench: if_2_stays": 0.9625,
+    "workbench: if_3_changes": 0.85,
+    "workbench: if_3_stays": 0.9,
+    "workbench: why": 0.7916666666666666,
+    "how, from home": 1.0
+   },
+   "not learning": {
+    "goals at home": 1.0,
+    "steps to them": 12.203703703703704,
+    "workbench: choose": 1.0,
+    "workbench: describe": 0.7875,
+    "workbench: how_1": 0.9259259259259259,
+    "workbench: how_2": 0.4666666666666667,
+    "workbench: if_1_changes": 0.8103448275862069,
+    "workbench: if_1_stays": 0.975,
+    "workbench: if_2_changes": 0.825,
+    "workbench: if_2_stays": 0.9625,
+    "workbench: if_3_changes": 0.85,
+    "workbench: if_3_stays": 0.9,
+    "workbench: why": 0.7916666666666666,
+    "how, from home": 1.0
+   },
+   "learning": {
+    "goals at home": 1.0,
+    "steps to them": 11.203703703703704,
+    "workbench: choose": 1.0,
+    "workbench: describe": 0.7875,
+    "workbench: how_1": 0.9259259259259259,
+    "workbench: how_2": 0.4666666666666667,
+    "workbench: if_1_changes": 0.8103448275862069,
+    "workbench: if_1_stays": 0.975,
+    "workbench: if_2_changes": 0.825,
+    "workbench: if_2_stays": 0.9625,
+    "workbench: if_3_changes": 0.85,
+    "workbench: if_3_stays": 0.9,
+    "workbench: why": 0.7916666666666666,
+    "how, from home": 1.0
+   }
+  },
+  {
+   "seed": 1007,
+   "before": {
+    "goals at home": 1.0,
+    "steps to them": 12.518518518518519,
+    "workbench: choose": 0.9625,
+    "workbench: describe": 0.8625,
+    "workbench: how_1": 0.7777777777777778,
+    "workbench: how_2": 0.35714285714285715,
+    "workbench: if_1_changes": 0.7213114754098361,
+    "workbench: if_1_stays": 0.9875,
+    "workbench: if_2_changes": 0.6375,
+    "workbench: if_2_stays": 0.9875,
+    "workbench: if_3_changes": 0.675,
+    "workbench: if_3_stays": 0.95,
+    "workbench: why": 0.6521739130434783,
+    "how, from home": 1.0
+   },
+   "not learning": {
+    "goals at home": 1.0,
+    "steps to them": 12.61111111111111,
+    "workbench: choose": 0.9625,
+    "workbench: describe": 0.8625,
+    "workbench: how_1": 0.7777777777777778,
+    "workbench: how_2": 0.35714285714285715,
+    "workbench: if_1_changes": 0.7213114754098361,
+    "workbench: if_1_stays": 0.9875,
+    "workbench: if_2_changes": 0.6375,
+    "workbench: if_2_stays": 0.9875,
+    "workbench: if_3_changes": 0.675,
+    "workbench: if_3_stays": 0.95,
+    "workbench: why": 0.6521739130434783,
+    "how, from home": 1.0
+   },
+   "learning": {
+    "goals at home": 1.0,
+    "steps to them": 12.518518518518519,
+    "workbench: choose": 0.9625,
+    "workbench: describe": 0.8625,
+    "workbench: how_1": 0.7777777777777778,
+    "workbench: how_2": 0.35714285714285715,
+    "workbench: if_1_changes": 0.7213114754098361,
+    "workbench: if_1_stays": 0.9875,
+    "workbench: if_2_changes": 0.6375,
+    "workbench: if_2_stays": 0.9875,
+    "workbench: if_3_changes": 0.675,
+    "workbench: if_3_stays": 0.95,
+    "workbench: why": 0.6521739130434783,
+    "how, from home": 1.0
+   }
+  },
+  {
+   "seed": 1008,
+   "before": {
+    "goals at home": 1.0,
+    "steps to them": 9.833333333333334,
+    "workbench: choose": 1.0,
+    "workbench: describe": 0.825,
+    "workbench: how_1": 0.896551724137931,
+    "workbench: how_2": 0.6666666666666666,
+    "workbench: if_1_changes": 0.8709677419354839,
+    "workbench: if_1_stays": 0.975,
+    "workbench: if_2_changes": 0.85,
+    "workbench: if_2_stays": 0.95,
+    "workbench: if_3_changes": 0.8125,
+    "workbench: if_3_stays": 0.9875,
+    "workbench: why": 0.8461538461538461,
+    "how, from home": 1.0
+   },
+   "not learning": {
+    "goals at home": 0.9814814814814815,
+    "steps to them": 8.566037735849056,
+    "workbench: choose": 1.0,
+    "workbench: describe": 0.825,
+    "workbench: how_1": 0.896551724137931,
+    "workbench: how_2": 0.6666666666666666,
+    "workbench: if_1_changes": 0.8709677419354839,
+    "workbench: if_1_stays": 0.975,
+    "workbench: if_2_changes": 0.85,
+    "workbench: if_2_stays": 0.95,
+    "workbench: if_3_changes": 0.8125,
+    "workbench: if_3_stays": 0.9875,
+    "workbench: why": 0.8461538461538461,
+    "how, from home": 1.0
+   },
+   "learning": {
+    "goals at home": 1.0,
+    "steps to them": 8.907407407407407,
+    "workbench: choose": 1.0,
+    "workbench: describe": 0.825,
+    "workbench: how_1": 0.896551724137931,
+    "workbench: how_2": 0.6666666666666666,
+    "workbench: if_1_changes": 0.8709677419354839,
+    "workbench: if_1_stays": 0.975,
+    "workbench: if_2_changes": 0.85,
+    "workbench: if_2_stays": 0.95,
+    "workbench: if_3_changes": 0.8125,
+    "workbench: if_3_stays": 0.9875,
+    "workbench: why": 0.8461538461538461,
+    "how, from home": 1.0
+   }
+  }
+ ]
+}

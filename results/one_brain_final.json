@@ -1,0 +1,1152 @@
+{
+ "seeds": [
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008
+ ],
+ "final": true,
+ "summary": {
+  "corrections, alone": {
+   "at once": 0.7770833333333332,
+   "once corrected": 0.9100852272727273,
+   "later": 0.9708333333333332
+  },
+  "corrections, joined": {
+   "at once": 0.7666666666666666,
+   "once corrected": 0.8800032993966818,
+   "later": 0.9708333333333332
+  },
+  "plans, trusted over 0.0": {
+   "one event works": 0.9479765325670498,
+   "two events works": 0.7500875350140056,
+   "impossible admitted": 0.13081662489557228,
+   "works, of those told": 0.6267502562610672
+  },
+  "plans, trusted over 0.15": {
+   "one event works": 0.9238793103448275,
+   "two events works": 0.7129726890756303,
+   "impossible admitted": 0.39731098579782786,
+   "works, of those told": 0.6957955970354892
+  },
+  "plans, trusted over 0.3": {
+   "one event works": 0.9238793103448275,
+   "two events works": 0.6877626050420168,
+   "impossible admitted": 0.503889933166249,
+   "works, of those told": 0.7281593548790753
+  },
+  "plans, trusted over 0.4": {
+   "one event works": 0.9097310025542784,
+   "two events works": 0.6625525210084033,
+   "impossible admitted": 0.6051430659983292,
+   "works, of those told": 0.7619796742740859
+  },
+  "plans, trusted over 0.5": {
+   "one event works": 0.8911613984674329,
+   "two events works": 0.6275210084033613,
+   "impossible admitted": 0.6881735588972431,
+   "works, of those told": 0.7877096976884409
+  },
+  "plans, trusted over 0.6": {
+   "one event works": 0.8819021392081736,
+   "two events works": 0.6197085084033613,
+   "impossible admitted": 0.708312447786132,
+   "works, of those told": 0.7920232964837998
+  },
+  "plans, trusted over 0.7": {
+   "one event works": 0.8726428799489144,
+   "two events works": 0.5920299369747899,
+   "impossible admitted": 0.7740862573099416,
+   "works, of those told": 0.8224817695854281
+  },
+  "plans, trusted over 0.8": {
+   "one event works": 0.8590732758620689,
+   "two events works": 0.5480698529411765,
+   "impossible admitted": 0.800109649122807,
+   "works, of those told": 0.8340044193107994
+  },
+  "plans, trusted over 0.9": {
+   "one event works": 0.8399760536398467,
+   "two events works": 0.48586747198879554,
+   "impossible admitted": 0.8505378028404345,
+   "works, of those told": 0.8499570761765884
+  },
+  "size, all": {
+   "neurons": 388444.0,
+   "synapses": 14560553.0
+  },
+  "size, conversation.actor.consequences.net": {
+   "neurons": 432.0,
+   "synapses": 35840.0
+  },
+  "size, conversation.events.plays.net": {
+   "neurons": 1027.0,
+   "synapses": 2052.0
+  },
+  "size, conversation.events.voice.net": {
+   "neurons": 1027.0,
+   "synapses": 2052.0
+  },
+  "size, conversation.events.wants.net": {
+   "neurons": 16389.0,
+   "synapses": 65544.0
+  },
+  "size, conversation.order.expecting.net": {
+   "neurons": 4353.0,
+   "synapses": 1048832.0
+  },
+  "size, conversation.speaker.next.net": {
+   "neurons": 32833.0,
+   "synapses": 2097280.0
+  },
+  "size, conversation.switch.calls.net": {
+   "neurons": 65544.0,
+   "synapses": 458766.0
+  },
+  "size, conversation.switch.ear.forms.sorter.net": {
+   "neurons": 32897.0,
+   "synapses": 4194560.0
+  },
+  "size, conversation.switch.ear.model.consequences.net": {
+   "neurons": 1232.0,
+   "synapses": 140160.0
+  },
+  "size, conversation.switch.ear.model.cortex": {
+   "neurons": 2751.0,
+   "synapses": 101861.0
+  },
+  "size, conversation.switch.ear.model.sensory_brain.net": {
+   "neurons": 1172.0,
+   "synapses": 314967.0
+  },
+  "size, conversation.switch.ear.plays.net": {
+   "neurons": 32779.0,
+   "synapses": 327700.0
+  },
+  "size, conversation.switch.ear.wants.net": {
+   "neurons": 65551.0,
+   "synapses": 917532.0
+  },
+  "size, conversation.switch.ear.word_kinds.net": {
+   "neurons": 1101.0,
+   "synapses": 200200.0
+  },
+  "size, conversation.tools.tools.values.net": {
+   "neurons": 186.0,
+   "synapses": 3888.0
+  },
+  "size, conversation.tools.values.net": {
+   "neurons": 4905.0,
+   "synapses": 117144.0
+  },
+  "size, conversation.wishes.plays.net": {
+   "neurons": 8198.0,
+   "synapses": 40970.0
+  },
+  "size, conversation.words.net": {
+   "neurons": 83190.0,
+   "synapses": 952045.0
+  },
+  "size, speaker.next.net": {
+   "neurons": 32877.0,
+   "synapses": 3539160.0
+  },
+  "skills, mind": {
+   "after events, changed": 0.9337797619047619,
+   "after events, unchanged": 0.95,
+   "compare": 0.9655637254901961,
+   "happen": 1.0,
+   "how": 0.7791666666666667,
+   "is it hot or loud": 0.9825748847926268,
+   "make": 0.8708333333333333,
+   "mixed: fetched, then asked": 0.9797348484848485,
+   "mixed: fetched, then happens": 1.0,
+   "mixed: sensed, then happens": 0.9514957264957266,
+   "mixed: told, then happens, changed": 0.9552776702786377,
+   "the thing nothing happened to": 1.0,
+   "why": 0.6981060606060606,
+   "wish": 0.8200000000000001
+  },
+  "skills, through talk": {
+   "after events, changed": 0.9337797619047619,
+   "after events, unchanged": 0.95,
+   "compare": 0.9655637254901961,
+   "happen": 1.0,
+   "how": 0.7791666666666667,
+   "is it hot or loud": 0.9825748847926268,
+   "make": 0.8708333333333333,
+   "mixed: fetched, then asked": 0.9797348484848485,
+   "mixed: fetched, then happens": 1.0,
+   "mixed: sensed, then happens": 0.9514957264957266,
+   "mixed: told, then happens, changed": 0.9552776702786377,
+   "the thing nothing happened to": 1.0,
+   "why": 0.6981060606060606,
+   "wish": 0.8200000000000001
+  }
+ },
+ "gains": {
+  "corrections, joined: at once": {
+   "mean": -0.010416666666666657,
+   "low": -0.02078365784390081,
+   "high": -4.9675489432503966e-05
+  },
+  "corrections, joined: once corrected": {
+   "mean": -0.030081927876045522,
+   "low": -0.06737001771470516,
+   "high": 0.007206161962614109
+  },
+  "corrections, joined: later": {
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "skills, through talk: after events, changed": {
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "skills, through talk: after events, unchanged": {
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "skills, through talk: compare": {
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "skills, through talk: happen": {
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "skills, through talk: how": {
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "skills, through talk: is it hot or loud": {
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "skills, through talk: make": {
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "skills, through talk: mixed: fetched, then asked": {
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "skills, through talk: mixed: fetched, then happens": {
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "skills, through talk: mixed: sensed, then happens": {
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "skills, through talk: mixed: told, then happens, changed": {
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "skills, through talk: the thing nothing happened to": {
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "skills, through talk: why": {
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "skills, through talk: wish": {
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  }
+ },
+ "per_seed": [
+  {
+   "seed": 1001,
+   "corrections, alone": {
+    "at once": 0.85,
+    "once corrected": 1.0,
+    "later": 1.0
+   },
+   "corrections, joined": {
+    "at once": 0.85,
+    "once corrected": 1.0,
+    "later": 1.0
+   },
+   "skills, mind": {
+    "after events, changed": 0.9375,
+    "after events, unchanged": 0.95,
+    "compare": 0.8666666666666667,
+    "happen": 1.0,
+    "how": 0.9,
+    "is it hot or loud": 1.0,
+    "make": 0.8,
+    "mixed: fetched, then asked": 0.95,
+    "mixed: fetched, then happens": 1.0,
+    "mixed: sensed, then happens": 1.0,
+    "mixed: told, then happens, changed": 0.875,
+    "the thing nothing happened to": 1.0,
+    "why": 0.8181818181818182,
+    "wish": 0.88
+   },
+   "skills, through talk": {
+    "after events, changed": 0.9375,
+    "after events, unchanged": 0.95,
+    "compare": 0.8666666666666667,
+    "happen": 1.0,
+    "how": 0.9,
+    "is it hot or loud": 1.0,
+    "make": 0.8,
+    "mixed: fetched, then asked": 0.95,
+    "mixed: fetched, then happens": 1.0,
+    "mixed: sensed, then happens": 1.0,
+    "mixed: told, then happens, changed": 0.875,
+    "the thing nothing happened to": 1.0,
+    "why": 0.8181818181818182,
+    "wish": 0.88
+   },
+   "plans, trusted over 0.0": {
+    "one event works": 1.0,
+    "two events works": 0.9285714285714286,
+    "impossible admitted": 0.05,
+    "works, of those told": 0.6551724137931034
+   },
+   "plans, trusted over 0.15": {
+    "one event works": 0.96,
+    "two events works": 0.9285714285714286,
+    "impossible admitted": 0.3,
+    "works, of those told": 0.7115384615384616
+   },
+   "plans, trusted over 0.3": {
+    "one event works": 0.96,
+    "two events works": 0.9285714285714286,
+    "impossible admitted": 0.45,
+    "works, of those told": 0.7551020408163265
+   },
+   "plans, trusted over 0.4": {
+    "one event works": 0.96,
+    "two events works": 0.8571428571428571,
+    "impossible admitted": 0.6,
+    "works, of those told": 0.8
+   },
+   "plans, trusted over 0.5": {
+    "one event works": 0.92,
+    "two events works": 0.8571428571428571,
+    "impossible admitted": 0.75,
+    "works, of those told": 0.8536585365853658
+   },
+   "plans, trusted over 0.6": {
+    "one event works": 0.92,
+    "two events works": 0.8571428571428571,
+    "impossible admitted": 0.75,
+    "works, of those told": 0.8536585365853658
+   },
+   "plans, trusted over 0.7": {
+    "one event works": 0.92,
+    "two events works": 0.8571428571428571,
+    "impossible admitted": 0.8,
+    "works, of those told": 0.875
+   },
+   "plans, trusted over 0.8": {
+    "one event works": 0.92,
+    "two events works": 0.7142857142857143,
+    "impossible admitted": 0.8,
+    "works, of those told": 0.868421052631579
+   },
+   "plans, trusted over 0.9": {
+    "one event works": 0.92,
+    "two events works": 0.6428571428571429,
+    "impossible admitted": 0.85,
+    "works, of those told": 0.8888888888888888
+   },
+   "size, conversation.switch.ear.model.sensory_brain.net": {
+    "neurons": 1172.0,
+    "synapses": 314967.0
+   },
+   "size, conversation.switch.ear.model.consequences.net": {
+    "neurons": 1232.0,
+    "synapses": 140160.0
+   },
+   "size, conversation.switch.ear.model.cortex": {
+    "neurons": 2751.0,
+    "synapses": 101861.0
+   },
+   "size, conversation.switch.ear.word_kinds.net": {
+    "neurons": 1101.0,
+    "synapses": 200200.0
+   },
+   "size, conversation.switch.ear.wants.net": {
+    "neurons": 65551.0,
+    "synapses": 917532.0
+   },
+   "size, conversation.switch.ear.plays.net": {
+    "neurons": 32779.0,
+    "synapses": 327700.0
+   },
+   "size, conversation.switch.ear.forms.sorter.net": {
+    "neurons": 32897.0,
+    "synapses": 4194560.0
+   },
+   "size, conversation.switch.calls.net": {
+    "neurons": 65544.0,
+    "synapses": 458766.0
+   },
+   "size, conversation.tools.tools.values.net": {
+    "neurons": 186.0,
+    "synapses": 3888.0
+   },
+   "size, conversation.tools.values.net": {
+    "neurons": 4905.0,
+    "synapses": 117144.0
+   },
+   "size, conversation.wishes.plays.net": {
+    "neurons": 8198.0,
+    "synapses": 40970.0
+   },
+   "size, conversation.actor.consequences.net": {
+    "neurons": 432.0,
+    "synapses": 35840.0
+   },
+   "size, conversation.events.wants.net": {
+    "neurons": 16389.0,
+    "synapses": 65544.0
+   },
+   "size, conversation.events.plays.net": {
+    "neurons": 1027.0,
+    "synapses": 2052.0
+   },
+   "size, conversation.events.voice.net": {
+    "neurons": 1027.0,
+    "synapses": 2052.0
+   },
+   "size, conversation.words.net": {
+    "neurons": 83190.0,
+    "synapses": 952045.0
+   },
+   "size, conversation.speaker.next.net": {
+    "neurons": 32833.0,
+    "synapses": 2097280.0
+   },
+   "size, conversation.order.expecting.net": {
+    "neurons": 4353.0,
+    "synapses": 1048832.0
+   },
+   "size, speaker.next.net": {
+    "neurons": 32877.0,
+    "synapses": 3539160.0
+   },
+   "size, all": {
+    "neurons": 388444.0,
+    "synapses": 14560553.0
+   }
+  },
+  {
+   "seed": 1002,
+   "corrections, alone": {
+    "at once": 0.8166666666666667,
+    "once corrected": 0.9090909090909091,
+    "later": 0.9833333333333333
+   },
+   "corrections, joined": {
+    "at once": 0.8,
+    "once corrected": 0.9166666666666666,
+    "later": 0.9833333333333333
+   },
+   "skills, mind": {
+    "after events, changed": 0.9285714285714286,
+    "after events, unchanged": 0.9,
+    "compare": 1.0,
+    "happen": 1.0,
+    "how": 0.7,
+    "is it hot or loud": 1.0,
+    "make": 0.9333333333333333,
+    "mixed: fetched, then asked": 0.9333333333333333,
+    "mixed: fetched, then happens": 1.0,
+    "mixed: sensed, then happens": 0.8888888888888888,
+    "mixed: told, then happens, changed": 1.0,
+    "the thing nothing happened to": 1.0,
+    "why": 1.0,
+    "wish": 0.72
+   },
+   "skills, through talk": {
+    "after events, changed": 0.9285714285714286,
+    "after events, unchanged": 0.9,
+    "compare": 1.0,
+    "happen": 1.0,
+    "how": 0.7,
+    "is it hot or loud": 1.0,
+    "make": 0.9333333333333333,
+    "mixed: fetched, then asked": 0.9333333333333333,
+    "mixed: fetched, then happens": 1.0,
+    "mixed: sensed, then happens": 0.8888888888888888,
+    "mixed: told, then happens, changed": 1.0,
+    "the thing nothing happened to": 1.0,
+    "why": 1.0,
+    "wish": 0.72
+   },
+   "plans, trusted over 0.0": {
+    "one event works": 0.9166666666666666,
+    "two events works": 0.4,
+    "impossible admitted": 0.05,
+    "works, of those told": 0.4827586206896552
+   },
+   "plans, trusted over 0.15": {
+    "one event works": 0.9166666666666666,
+    "two events works": 0.4,
+    "impossible admitted": 0.15,
+    "works, of those told": 0.5283018867924528
+   },
+   "plans, trusted over 0.3": {
+    "one event works": 0.9166666666666666,
+    "two events works": 0.4,
+    "impossible admitted": 0.3,
+    "works, of those told": 0.56
+   },
+   "plans, trusted over 0.4": {
+    "one event works": 0.9166666666666666,
+    "two events works": 0.4,
+    "impossible admitted": 0.45,
+    "works, of those told": 0.5957446808510638
+   },
+   "plans, trusted over 0.5": {
+    "one event works": 0.9166666666666666,
+    "two events works": 0.3333333333333333,
+    "impossible admitted": 0.6,
+    "works, of those told": 0.6428571428571429
+   },
+   "plans, trusted over 0.6": {
+    "one event works": 0.9166666666666666,
+    "two events works": 0.3333333333333333,
+    "impossible admitted": 0.65,
+    "works, of those told": 0.6585365853658537
+   },
+   "plans, trusted over 0.7": {
+    "one event works": 0.9166666666666666,
+    "two events works": 0.3333333333333333,
+    "impossible admitted": 0.65,
+    "works, of those told": 0.6585365853658537
+   },
+   "plans, trusted over 0.8": {
+    "one event works": 0.9166666666666666,
+    "two events works": 0.3333333333333333,
+    "impossible admitted": 0.75,
+    "works, of those told": 0.6923076923076923
+   },
+   "plans, trusted over 0.9": {
+    "one event works": 0.9166666666666666,
+    "two events works": 0.13333333333333333,
+    "impossible admitted": 0.9,
+    "works, of those told": 0.7272727272727273
+   }
+  },
+  {
+   "seed": 1003,
+   "corrections, alone": {
+    "at once": 0.7,
+    "once corrected": 1.0,
+    "later": 0.9833333333333333
+   },
+   "corrections, joined": {
+    "at once": 0.7,
+    "once corrected": 1.0,
+    "later": 0.9833333333333333
+   },
+   "skills, mind": {
+    "after events, changed": 1.0,
+    "after events, unchanged": 0.9,
+    "compare": 1.0,
+    "happen": 1.0,
+    "how": 0.8666666666666667,
+    "is it hot or loud": 0.967741935483871,
+    "make": 1.0,
+    "mixed: fetched, then asked": 1.0,
+    "mixed: fetched, then happens": 1.0,
+    "mixed: sensed, then happens": 0.8,
+    "mixed: told, then happens, changed": 0.9473684210526315,
+    "the thing nothing happened to": 1.0,
+    "why": 0.6,
+    "wish": 0.84
+   },
+   "skills, through talk": {
+    "after events, changed": 1.0,
+    "after events, unchanged": 0.9,
+    "compare": 1.0,
+    "happen": 1.0,
+    "how": 0.8666666666666667,
+    "is it hot or loud": 0.967741935483871,
+    "make": 1.0,
+    "mixed: fetched, then asked": 1.0,
+    "mixed: fetched, then happens": 1.0,
+    "mixed: sensed, then happens": 0.8,
+    "mixed: told, then happens, changed": 0.9473684210526315,
+    "the thing nothing happened to": 1.0,
+    "why": 0.6,
+    "wish": 0.84
+   },
+   "plans, trusted over 0.0": {
+    "one event works": 0.9583333333333334,
+    "two events works": 0.5,
+    "impossible admitted": 0.10526315789473684,
+    "works, of those told": 0.543859649122807
+   },
+   "plans, trusted over 0.15": {
+    "one event works": 0.9166666666666666,
+    "two events works": 0.5,
+    "impossible admitted": 0.3157894736842105,
+    "works, of those told": 0.5769230769230769
+   },
+   "plans, trusted over 0.3": {
+    "one event works": 0.9166666666666666,
+    "two events works": 0.5,
+    "impossible admitted": 0.3684210526315789,
+    "works, of those told": 0.5882352941176471
+   },
+   "plans, trusted over 0.4": {
+    "one event works": 0.875,
+    "two events works": 0.5,
+    "impossible admitted": 0.47368421052631576,
+    "works, of those told": 0.6041666666666666
+   },
+   "plans, trusted over 0.5": {
+    "one event works": 0.875,
+    "two events works": 0.5,
+    "impossible admitted": 0.631578947368421,
+    "works, of those told": 0.6444444444444445
+   },
+   "plans, trusted over 0.6": {
+    "one event works": 0.875,
+    "two events works": 0.4375,
+    "impossible admitted": 0.631578947368421,
+    "works, of those told": 0.6363636363636364
+   },
+   "plans, trusted over 0.7": {
+    "one event works": 0.875,
+    "two events works": 0.4375,
+    "impossible admitted": 0.631578947368421,
+    "works, of those told": 0.6363636363636364
+   },
+   "plans, trusted over 0.8": {
+    "one event works": 0.875,
+    "two events works": 0.4375,
+    "impossible admitted": 0.6842105263157895,
+    "works, of those told": 0.6511627906976745
+   },
+   "plans, trusted over 0.9": {
+    "one event works": 0.8333333333333334,
+    "two events works": 0.4375,
+    "impossible admitted": 0.7368421052631579,
+    "works, of those told": 0.6585365853658537
+   }
+  },
+  {
+   "seed": 1004,
+   "corrections, alone": {
+    "at once": 0.75,
+    "once corrected": 0.8666666666666667,
+    "later": 0.95
+   },
+   "corrections, joined": {
+    "at once": 0.7166666666666667,
+    "once corrected": 0.7647058823529411,
+    "later": 0.95
+   },
+   "skills, mind": {
+    "after events, changed": 0.8,
+    "after events, unchanged": 0.95,
+    "compare": 1.0,
+    "happen": 1.0,
+    "how": 0.5666666666666667,
+    "is it hot or loud": 1.0,
+    "make": 0.9,
+    "mixed: fetched, then asked": 1.0,
+    "mixed: fetched, then happens": 1.0,
+    "mixed: sensed, then happens": 1.0,
+    "mixed: told, then happens, changed": 0.8823529411764706,
+    "the thing nothing happened to": 1.0,
+    "why": 0.6,
+    "wish": 0.76
+   },
+   "skills, through talk": {
+    "after events, changed": 0.8,
+    "after events, unchanged": 0.95,
+    "compare": 1.0,
+    "happen": 1.0,
+    "how": 0.5666666666666667,
+    "is it hot or loud": 1.0,
+    "make": 0.9,
+    "mixed: fetched, then asked": 1.0,
+    "mixed: fetched, then happens": 1.0,
+    "mixed: sensed, then happens": 1.0,
+    "mixed: told, then happens, changed": 0.8823529411764706,
+    "the thing nothing happened to": 1.0,
+    "why": 0.6,
+    "wish": 0.76
+   },
+   "plans, trusted over 0.0": {
+    "one event works": 1.0,
+    "two events works": 0.8666666666666667,
+    "impossible admitted": 0.09523809523809523,
+    "works, of those told": 0.6557377049180327
+   },
+   "plans, trusted over 0.15": {
+    "one event works": 1.0,
+    "two events works": 0.8666666666666667,
+    "impossible admitted": 0.38095238095238093,
+    "works, of those told": 0.7272727272727273
+   },
+   "plans, trusted over 0.3": {
+    "one event works": 1.0,
+    "two events works": 0.8666666666666667,
+    "impossible admitted": 0.5238095238095238,
+    "works, of those told": 0.7692307692307693
+   },
+   "plans, trusted over 0.4": {
+    "one event works": 1.0,
+    "two events works": 0.8666666666666667,
+    "impossible admitted": 0.6190476190476191,
+    "works, of those told": 0.8
+   },
+   "plans, trusted over 0.5": {
+    "one event works": 0.9629629629629629,
+    "two events works": 0.8666666666666667,
+    "impossible admitted": 0.7142857142857143,
+    "works, of those told": 0.8297872340425532
+   },
+   "plans, trusted over 0.6": {
+    "one event works": 0.9629629629629629,
+    "two events works": 0.8666666666666667,
+    "impossible admitted": 0.7142857142857143,
+    "works, of those told": 0.8297872340425532
+   },
+   "plans, trusted over 0.7": {
+    "one event works": 0.9629629629629629,
+    "two events works": 0.8,
+    "impossible admitted": 0.7619047619047619,
+    "works, of those told": 0.8444444444444444
+   },
+   "plans, trusted over 0.8": {
+    "one event works": 0.9259259259259259,
+    "two events works": 0.7333333333333333,
+    "impossible admitted": 0.7619047619047619,
+    "works, of those told": 0.8372093023255814
+   },
+   "plans, trusted over 0.9": {
+    "one event works": 0.8888888888888888,
+    "two events works": 0.7333333333333333,
+    "impossible admitted": 0.8095238095238095,
+    "works, of those told": 0.8536585365853658
+   }
+  },
+  {
+   "seed": 1005,
+   "corrections, alone": {
+    "at once": 0.7333333333333333,
+    "once corrected": 0.8125,
+    "later": 0.9
+   },
+   "corrections, joined": {
+    "at once": 0.7333333333333333,
+    "once corrected": 0.8125,
+    "later": 0.9
+   },
+   "skills, mind": {
+    "after events, changed": 0.9333333333333333,
+    "after events, unchanged": 1.0,
+    "compare": 1.0,
+    "happen": 1.0,
+    "how": 0.6666666666666666,
+    "is it hot or loud": 1.0,
+    "make": 0.7333333333333333,
+    "mixed: fetched, then asked": 1.0,
+    "mixed: fetched, then happens": 1.0,
+    "mixed: sensed, then happens": 1.0,
+    "mixed: told, then happens, changed": 0.9375,
+    "the thing nothing happened to": 1.0,
+    "why": 0.5,
+    "wish": 0.84
+   },
+   "skills, through talk": {
+    "after events, changed": 0.9333333333333333,
+    "after events, unchanged": 1.0,
+    "compare": 1.0,
+    "happen": 1.0,
+    "how": 0.6666666666666666,
+    "is it hot or loud": 1.0,
+    "make": 0.7333333333333333,
+    "mixed: fetched, then asked": 1.0,
+    "mixed: fetched, then happens": 1.0,
+    "mixed: sensed, then happens": 1.0,
+    "mixed: told, then happens, changed": 0.9375,
+    "the thing nothing happened to": 1.0,
+    "why": 0.5,
+    "wish": 0.84
+   },
+   "plans, trusted over 0.0": {
+    "one event works": 0.9259259259259259,
+    "two events works": 0.9411764705882353,
+    "impossible admitted": 0.1111111111111111,
+    "works, of those told": 0.6833333333333333
+   },
+   "plans, trusted over 0.15": {
+    "one event works": 0.8888888888888888,
+    "two events works": 0.8823529411764706,
+    "impossible admitted": 0.5,
+    "works, of those told": 0.7959183673469388
+   },
+   "plans, trusted over 0.3": {
+    "one event works": 0.8888888888888888,
+    "two events works": 0.8235294117647058,
+    "impossible admitted": 0.5,
+    "works, of those told": 0.7916666666666666
+   },
+   "plans, trusted over 0.4": {
+    "one event works": 0.8888888888888888,
+    "two events works": 0.7647058823529411,
+    "impossible admitted": 0.5,
+    "works, of those told": 0.8043478260869565
+   },
+   "plans, trusted over 0.5": {
+    "one event works": 0.8888888888888888,
+    "two events works": 0.7058823529411765,
+    "impossible admitted": 0.5,
+    "works, of those told": 0.8
+   },
+   "plans, trusted over 0.6": {
+    "one event works": 0.8518518518518519,
+    "two events works": 0.7058823529411765,
+    "impossible admitted": 0.5555555555555556,
+    "works, of those told": 0.813953488372093
+   },
+   "plans, trusted over 0.7": {
+    "one event works": 0.8518518518518519,
+    "two events works": 0.7058823529411765,
+    "impossible admitted": 0.7777777777777778,
+    "works, of those told": 0.8974358974358975
+   },
+   "plans, trusted over 0.8": {
+    "one event works": 0.8518518518518519,
+    "two events works": 0.6470588235294118,
+    "impossible admitted": 0.7777777777777778,
+    "works, of those told": 0.8947368421052632
+   },
+   "plans, trusted over 0.9": {
+    "one event works": 0.8518518518518519,
+    "two events works": 0.6470588235294118,
+    "impossible admitted": 0.8333333333333334,
+    "works, of those told": 0.918918918918919
+   }
+  },
+  {
+   "seed": 1006,
+   "corrections, alone": {
+    "at once": 0.8166666666666667,
+    "once corrected": 0.9090909090909091,
+    "later": 1.0
+   },
+   "corrections, joined": {
+    "at once": 0.8,
+    "once corrected": 0.8333333333333334,
+    "later": 1.0
+   },
+   "skills, mind": {
+    "after events, changed": 0.9333333333333333,
+    "after events, unchanged": 0.95,
+    "compare": 0.9411764705882353,
+    "happen": 1.0,
+    "how": 0.8666666666666667,
+    "is it hot or loud": 0.9642857142857143,
+    "make": 0.9333333333333333,
+    "mixed: fetched, then asked": 1.0,
+    "mixed: fetched, then happens": 1.0,
+    "mixed: sensed, then happens": 1.0,
+    "mixed: told, then happens, changed": 1.0,
+    "the thing nothing happened to": 1.0,
+    "why": 0.6666666666666666,
+    "wish": 0.84
+   },
+   "skills, through talk": {
+    "after events, changed": 0.9333333333333333,
+    "after events, unchanged": 0.95,
+    "compare": 0.9411764705882353,
+    "happen": 1.0,
+    "how": 0.8666666666666667,
+    "is it hot or loud": 0.9642857142857143,
+    "make": 0.9333333333333333,
+    "mixed: fetched, then asked": 1.0,
+    "mixed: fetched, then happens": 1.0,
+    "mixed: sensed, then happens": 1.0,
+    "mixed: told, then happens, changed": 1.0,
+    "the thing nothing happened to": 1.0,
+    "why": 0.6666666666666666,
+    "wish": 0.84
+   },
+   "plans, trusted over 0.0": {
+    "one event works": 1.0,
+    "two events works": 0.7333333333333333,
+    "impossible admitted": 0.2777777777777778,
+    "works, of those told": 0.6909090909090909
+   },
+   "plans, trusted over 0.15": {
+    "one event works": 0.9629629629629629,
+    "two events works": 0.7333333333333333,
+    "impossible admitted": 0.3888888888888889,
+    "works, of those told": 0.7115384615384616
+   },
+   "plans, trusted over 0.3": {
+    "one event works": 0.9629629629629629,
+    "two events works": 0.7333333333333333,
+    "impossible admitted": 0.4444444444444444,
+    "works, of those told": 0.7254901960784313
+   },
+   "plans, trusted over 0.4": {
+    "one event works": 0.9259259259259259,
+    "two events works": 0.7333333333333333,
+    "impossible admitted": 0.5,
+    "works, of those told": 0.7346938775510204
+   },
+   "plans, trusted over 0.5": {
+    "one event works": 0.9259259259259259,
+    "two events works": 0.7333333333333333,
+    "impossible admitted": 0.6111111111111112,
+    "works, of those told": 0.7659574468085106
+   },
+   "plans, trusted over 0.6": {
+    "one event works": 0.9259259259259259,
+    "two events works": 0.7333333333333333,
+    "impossible admitted": 0.6666666666666666,
+    "works, of those told": 0.782608695652174
+   },
+   "plans, trusted over 0.7": {
+    "one event works": 0.8888888888888888,
+    "two events works": 0.7333333333333333,
+    "impossible admitted": 0.7222222222222222,
+    "works, of those told": 0.7954545454545454
+   },
+   "plans, trusted over 0.8": {
+    "one event works": 0.8518518518518519,
+    "two events works": 0.7333333333333333,
+    "impossible admitted": 0.7222222222222222,
+    "works, of those told": 0.7906976744186046
+   },
+   "plans, trusted over 0.9": {
+    "one event works": 0.8148148148148148,
+    "two events works": 0.7333333333333333,
+    "impossible admitted": 0.7222222222222222,
+    "works, of those told": 0.7857142857142857
+   }
+  },
+  {
+   "seed": 1007,
+   "corrections, alone": {
+    "at once": 0.8,
+    "once corrected": 0.9166666666666666,
+    "later": 1.0
+   },
+   "corrections, joined": {
+    "at once": 0.7833333333333333,
+    "once corrected": 0.8461538461538461,
+    "later": 1.0
+   },
+   "skills, mind": {
+    "after events, changed": 1.0,
+    "after events, unchanged": 0.95,
+    "compare": 1.0,
+    "happen": 1.0,
+    "how": 0.8,
+    "is it hot or loud": 1.0,
+    "make": 0.7666666666666667,
+    "mixed: fetched, then asked": 1.0,
+    "mixed: fetched, then happens": 1.0,
+    "mixed: sensed, then happens": 0.9230769230769231,
+    "mixed: told, then happens, changed": 1.0,
+    "the thing nothing happened to": 1.0,
+    "why": 0.8,
+    "wish": 0.8
+   },
+   "skills, through talk": {
+    "after events, changed": 1.0,
+    "after events, unchanged": 0.95,
+    "compare": 1.0,
+    "happen": 1.0,
+    "how": 0.8,
+    "is it hot or loud": 1.0,
+    "make": 0.7666666666666667,
+    "mixed: fetched, then asked": 1.0,
+    "mixed: fetched, then happens": 1.0,
+    "mixed: sensed, then happens": 0.9230769230769231,
+    "mixed: told, then happens, changed": 1.0,
+    "the thing nothing happened to": 1.0,
+    "why": 0.8,
+    "wish": 0.8
+   },
+   "plans, trusted over 0.0": {
+    "one event works": 0.8518518518518519,
+    "two events works": 0.7142857142857143,
+    "impossible admitted": 0.16666666666666666,
+    "works, of those told": 0.6470588235294118
+   },
+   "plans, trusted over 0.15": {
+    "one event works": 0.8148148148148148,
+    "two events works": 0.6428571428571429,
+    "impossible admitted": 0.6666666666666666,
+    "works, of those told": 0.7948717948717948
+   },
+   "plans, trusted over 0.3": {
+    "one event works": 0.8148148148148148,
+    "two events works": 0.5,
+    "impossible admitted": 0.7777777777777778,
+    "works, of those told": 0.8529411764705882
+   },
+   "plans, trusted over 0.4": {
+    "one event works": 0.8148148148148148,
+    "two events works": 0.42857142857142855,
+    "impossible admitted": 0.8888888888888888,
+    "works, of those told": 0.9032258064516129
+   },
+   "plans, trusted over 0.5": {
+    "one event works": 0.7777777777777778,
+    "two events works": 0.35714285714285715,
+    "impossible admitted": 0.8888888888888888,
+    "works, of those told": 0.896551724137931
+   },
+   "plans, trusted over 0.6": {
+    "one event works": 0.7407407407407407,
+    "two events works": 0.35714285714285715,
+    "impossible admitted": 0.8888888888888888,
+    "works, of those told": 0.8928571428571429
+   },
+   "plans, trusted over 0.7": {
+    "one event works": 0.7037037037037037,
+    "two events works": 0.2857142857142857,
+    "impossible admitted": 0.9444444444444444,
+    "works, of those told": 0.9583333333333334
+   },
+   "plans, trusted over 0.8": {
+    "one event works": 0.7037037037037037,
+    "two events works": 0.2857142857142857,
+    "impossible admitted": 1.0,
+    "works, of those told": 1.0
+   },
+   "plans, trusted over 0.9": {
+    "one event works": 0.6666666666666666,
+    "two events works": 0.14285714285714285,
+    "impossible admitted": 1.0,
+    "works, of those told": 1.0
+   }
+  },
+  {
+   "seed": 1008,
+   "corrections, alone": {
+    "at once": 0.75,
+    "once corrected": 0.8666666666666667,
+    "later": 0.95
+   },
+   "corrections, joined": {
+    "at once": 0.75,
+    "once corrected": 0.8666666666666667,
+    "later": 0.95
+   },
+   "skills, mind": {
+    "after events, changed": 0.9375,
+    "after events, unchanged": 1.0,
+    "compare": 0.9166666666666666,
+    "happen": 1.0,
+    "how": 0.8666666666666667,
+    "is it hot or loud": 0.9285714285714286,
+    "make": 0.9,
+    "mixed: fetched, then asked": 0.9545454545454546,
+    "mixed: fetched, then happens": 1.0,
+    "mixed: sensed, then happens": 1.0,
+    "mixed: told, then happens, changed": 1.0,
+    "the thing nothing happened to": 1.0,
+    "why": 0.6,
+    "wish": 0.88
+   },
+   "skills, through talk": {
+    "after events, changed": 0.9375,
+    "after events, unchanged": 1.0,
+    "compare": 0.9166666666666666,
+    "happen": 1.0,
+    "how": 0.8666666666666667,
+    "is it hot or loud": 0.9285714285714286,
+    "make": 0.9,
+    "mixed: fetched, then asked": 0.9545454545454546,
+    "mixed: fetched, then happens": 1.0,
+    "mixed: sensed, then happens": 1.0,
+    "mixed: told, then happens, changed": 1.0,
+    "the thing nothing happened to": 1.0,
+    "why": 0.6,
+    "wish": 0.88
+   },
+   "plans, trusted over 0.0": {
+    "one event works": 0.9310344827586207,
+    "two events works": 0.9166666666666666,
+    "impossible admitted": 0.19047619047619047,
+    "works, of those told": 0.6551724137931034
+   },
+   "plans, trusted over 0.15": {
+    "one event works": 0.9310344827586207,
+    "two events works": 0.75,
+    "impossible admitted": 0.47619047619047616,
+    "works, of those told": 0.72
+   },
+   "plans, trusted over 0.3": {
+    "one event works": 0.9310344827586207,
+    "two events works": 0.75,
+    "impossible admitted": 0.6666666666666666,
+    "works, of those told": 0.782608695652174
+   },
+   "plans, trusted over 0.4": {
+    "one event works": 0.896551724137931,
+    "two events works": 0.75,
+    "impossible admitted": 0.8095238095238095,
+    "works, of those told": 0.8536585365853658
+   },
+   "plans, trusted over 0.5": {
+    "one event works": 0.8620689655172413,
+    "two events works": 0.6666666666666666,
+    "impossible admitted": 0.8095238095238095,
+    "works, of those told": 0.868421052631579
+   },
+   "plans, trusted over 0.6": {
+    "one event works": 0.8620689655172413,
+    "two events works": 0.6666666666666666,
+    "impossible admitted": 0.8095238095238095,
+    "works, of those told": 0.868421052631579
+   },
+   "plans, trusted over 0.7": {
+    "one event works": 0.8620689655172413,
+    "two events works": 0.5833333333333334,
+    "impossible admitted": 0.9047619047619048,
+    "works, of those told": 0.9142857142857143
+   },
+   "plans, trusted over 0.8": {
+    "one event works": 0.8275862068965517,
+    "two events works": 0.5,
+    "impossible admitted": 0.9047619047619048,
+    "works, of those told": 0.9375
+   },
+   "plans, trusted over 0.9": {
+    "one event works": 0.8275862068965517,
+    "two events works": 0.4166666666666667,
+    "impossible admitted": 0.9523809523809523,
+    "works, of those told": 0.9666666666666667
+   }
+  }
+ ]
+}

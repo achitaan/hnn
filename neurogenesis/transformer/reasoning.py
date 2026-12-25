@@ -11,7 +11,8 @@ answer questions about any object it can imagine or sense:
   "the water is hard now . why ?"                       -> "cool it ."
 
 It pictures the object, lets the events happen to the picture one after another, and looks at
-the result. The answers to "is it", "how" and "why" are set phrases filled in with what it
+the result. To find a way of bringing something about, it does so many times over (`brain.planning`).
+The answers to "is it", "how" and "why" are set phrases filled in with what it
 concluded; descriptions come from the language cortex, reading the changed picture.
 """
 
@@ -19,11 +20,13 @@ from __future__ import annotations
 
 import re
 from dataclasses import replace
-from typing import TYPE_CHECKING, Any, Dict, List, Optional, Sequence, Tuple
+from typing import TYPE_CHECKING, Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 
 from neurogenesis.brain.consequences import FELT, Consequences, State
+from neurogenesis.brain.planning import Events, Plan, Planner
+from neurogenesis.shared.experience import Moment, join, split
 from neurogenesis.transformer.episodes import COMPARATIVE_CUES, parse_prompt, tokenize_text
 from neurogenesis.world.events import EVENTS, happen
 from neurogenesis.world.sensory_world import ATTRIBUTE_WORDS, CORE_CONCEPTS, EmbodiedWorld
@@ -122,6 +125,17 @@ def certainty(profile: np.ndarray, quality: str) -> float:
     return float(profile[_IDX[quality]] - (profile[_IDX[other]] if other else 0.5))
 
 
+def plans_for(known: Consequences, state: State, fit: Callable[[State], float], max_steps: int = MAX_PLAN,
+              hopeless: float = Planner.HOPELESS, anywhere: bool = False) -> List[Plan]:
+    """
+    Ways to make a thing that feels like `state` fit, the most trusted first, without those trusted no more than `hopeless`.
+    With `anywhere`, also ways that lead somewhere else first.
+    """
+    events = Events(known, anywhere)
+    planner = Planner(events, events.steps, known.seed)
+    return [p for p in planner.rank(Moment(join(state)), lambda m: fit(split(m.felt)), max_steps) if p.trust > hopeless]
+
+
 def _clauses(prompt: str) -> List[List[str]]:
     parts = re.split(r"[.?;]", prompt.lower())
     return [toks for toks in (tokenize_text(p) for p in parts) if toks]
@@ -202,15 +216,15 @@ def think_through(
             state = _state_of(slots[at])
             if state is None:
                 return None
-            steps = known.ways_to(
-                state, lambda s: certainty(_picture(model, slots[at], s, usual[at]).sensory_profile, quality),
-                max_steps=MAX_PLAN if asks_how else 1,
+            plans = plans_for(
+                known, state, lambda s: certainty(_picture(model, slots[at], s, usual[at]).sensory_profile, quality),
+                MAX_PLAN if asks_how else 1,
             )
-            if steps is None:
+            if not plans:
                 words = ["i", "do", "not", "know", "."]
             else:
-                done = list(steps)
-                words = " , then ".join(f"{e} it" for e in steps).split() + ["."]
+                done = list(plans[0].names)
+                words = " , then ".join(f"{e} it" for e in done).split() + ["."]
     res = model._think_and_generate_with_slots(
         prompt=prompt, parsed=parsed, wm_slots=slots, max_gen_tokens=1 if words else max_gen_tokens,
     )

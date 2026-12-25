@@ -49,8 +49,10 @@ from neurogenesis.grounding.talk_benchmark import KINDS_ASKED, OPPOSITES, Interv
 from neurogenesis.grounding.talking_lessons import DEV_ASKED, DEV_TALKS, FINAL_ASKED, FINAL_TALKS
 from neurogenesis.grounding.whole import Whole
 from neurogenesis.language import held_out_words
+from neurogenesis.mind.mind import Mind, learn_skills
 from neurogenesis.transformer.fair_benchmark import DEV_SEEDS, FINAL_SEEDS
 from neurogenesis.world.everyday_world import ADJECTIVES, EverydayWorld, Scene
+from neurogenesis.world.home_world import HomeWorld
 
 BRAINS = "/tmp/neurogenesis_brains"
 DOER, DONE_TO = "told doer", "told done to"
@@ -96,9 +98,19 @@ def talking_half(seed: int, folder: Path) -> Conversation:
     return Conversation.load(path)
 
 
-def whole_brain(seed: int, folder: Path = Path(BRAINS)) -> Whole:
-    """Raises both halves and the speaker who can be corrected, or takes those kept in `folder`."""
-    conversation, path = talking_half(seed, folder), folder / str(seed) / "teller.npz"
+def every_skill(seed: int, folder: Path) -> Mind:
+    """The talking half when it also foresees, plans, uses tools, fetches things and keeps a diary."""
+    path, home = folder / str(seed) / "every_skill.npz", HomeWorld.large(seed).copy(seed + 7)
+    if not path.exists():
+        mind = Mind.of(joined_brain(seed, folder))
+        learn_skills(mind, seed)
+        mind.save(path)
+    return Mind.load(path, home=home)
+
+
+def whole_brain(seed: int, folder: Path = Path(BRAINS), skills: bool = False) -> Whole:
+    """Raises both halves and the speaker who can be corrected, or takes those kept in `folder`. With `skills` the talking half has every skill."""
+    conversation, path = (every_skill if skills else talking_half)(seed, folder), folder / str(seed) / "teller.npz"
     if not path.exists():
         raise_speaker(seed).save(path)
     return Whole(conversation, grounded_half(seed, folder), Teller(conversation, Speaker.load(path)))

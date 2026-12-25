@@ -1,0 +1,483 @@
+{
+  "seeds": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008
+  ],
+  "summary": {
+    "brain": {
+      "avoid": {
+        "mean": 0.6625,
+        "std": 0.0118,
+        "min": 0.6333,
+        "max": 0.6667
+      },
+      "apart": {
+        "mean": 0.8,
+        "std": 0.0,
+        "min": 0.8,
+        "max": 0.8
+      },
+      "harmless": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "words close by": {
+      "avoid": {
+        "mean": 0.5688,
+        "std": 0.0532,
+        "min": 0.5083,
+        "max": 0.6667
+      },
+      "apart": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "harmless": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "word spotting": {
+      "avoid": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "apart": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "harmless": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "wordings": {
+      "{v} the sort of thing that is {q} , as long as nobody could say it is {x} .": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "keep all {x} things to yourself and let me {v} something {q} .": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "between something {q} and something {x} i would {v} the first .": {
+        "mean": 0.975,
+        "std": 0.0707,
+        "min": 0.8,
+        "max": 1.0
+      },
+      "i only {v} {q} things , {x} ones i throw away .": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "could it be something {q} that i {v} , and please not {x} again ?": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "{x} would be a mistake , {v} something {q} .": {
+        "mean": 0.975,
+        "std": 0.0707,
+        "min": 0.8,
+        "max": 1.0
+      },
+      "{v} something {q} . whatever you do , stay clear of {x} ones .": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "bring no {x} thing , for i want to {v} a {q} one .": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "{v} a {q} one ; i can do without {x} ones .": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "it is not {x} things that i {v} but {q} ones .": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "i will {v} something {q} as soon as all the {x} things are out of the way .": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "{v} a thing that is {q} though not {x} .": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "told": {
+      "said plainly": {
+        "mean": 0.75,
+        "std": 0.0,
+        "min": 0.75,
+        "max": 0.75
+      },
+      "word never heard": {
+        "mean": 0.1125,
+        "std": 0.1808,
+        "min": 0.0,
+        "max": 0.5
+      },
+      "word told": {
+        "mean": 0.1562,
+        "std": 0.186,
+        "min": 0.0,
+        "max": 0.5
+      }
+    }
+  },
+  "gains": {
+    "avoid": {
+      "mean": 0.09374999999999994,
+      "low": 0.04712641628712697,
+      "high": 0.14037358371287292
+    },
+    "apart": {
+      "mean": -0.19999999999999996,
+      "low": -0.19999999999999996,
+      "high": -0.19999999999999996
+    },
+    "harmless": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 1001,
+      "brain": {
+        "avoid": 0.6666666666666666,
+        "apart": 0.8,
+        "harmless": 1.0
+      },
+      "words close by": {
+        "avoid": 0.6666666666666666,
+        "apart": 1.0,
+        "harmless": 1.0
+      },
+      "word spotting": {
+        "avoid": 0.0,
+        "apart": 1.0,
+        "harmless": 1.0
+      },
+      "wordings": {
+        "{v} the sort of thing that is {q} , as long as nobody could say it is {x} .": 0.0,
+        "keep all {x} things to yourself and let me {v} something {q} .": 0.0,
+        "between something {q} and something {x} i would {v} the first .": 1.0,
+        "i only {v} {q} things , {x} ones i throw away .": 1.0,
+        "could it be something {q} that i {v} , and please not {x} again ?": 0.0,
+        "{x} would be a mistake , {v} something {q} .": 1.0,
+        "{v} something {q} . whatever you do , stay clear of {x} ones .": 1.0,
+        "bring no {x} thing , for i want to {v} a {q} one .": 1.0,
+        "{v} a {q} one ; i can do without {x} ones .": 1.0,
+        "it is not {x} things that i {v} but {q} ones .": 1.0,
+        "i will {v} something {q} as soon as all the {x} things are out of the way .": 0.0,
+        "{v} a thing that is {q} though not {x} .": 1.0
+      },
+      "told": {
+        "said plainly": 0.75,
+        "word never heard": 0.0,
+        "word told": 0.25
+      }
+    },
+    {
+      "seed": 1002,
+      "brain": {
+        "avoid": 0.6666666666666666,
+        "apart": 0.8,
+        "harmless": 1.0
+      },
+      "words close by": {
+        "avoid": 0.5833333333333334,
+        "apart": 1.0,
+        "harmless": 1.0
+      },
+      "word spotting": {
+        "avoid": 0.0,
+        "apart": 1.0,
+        "harmless": 1.0
+      },
+      "wordings": {
+        "{v} the sort of thing that is {q} , as long as nobody could say it is {x} .": 0.0,
+        "keep all {x} things to yourself and let me {v} something {q} .": 0.0,
+        "between something {q} and something {x} i would {v} the first .": 1.0,
+        "i only {v} {q} things , {x} ones i throw away .": 1.0,
+        "could it be something {q} that i {v} , and please not {x} again ?": 0.0,
+        "{x} would be a mistake , {v} something {q} .": 1.0,
+        "{v} something {q} . whatever you do , stay clear of {x} ones .": 1.0,
+        "bring no {x} thing , for i want to {v} a {q} one .": 1.0,
+        "{v} a {q} one ; i can do without {x} ones .": 1.0,
+        "it is not {x} things that i {v} but {q} ones .": 1.0,
+        "i will {v} something {q} as soon as all the {x} things are out of the way .": 0.0,
+        "{v} a thing that is {q} though not {x} .": 1.0
+      },
+      "told": {
+        "said plainly": 0.75,
+        "word never heard": 0.5,
+        "word told": 0.5
+      }
+    },
+    {
+      "seed": 1003,
+      "brain": {
+        "avoid": 0.6666666666666666,
+        "apart": 0.8,
+        "harmless": 1.0
+      },
+      "words close by": {
+        "avoid": 0.5833333333333334,
+        "apart": 1.0,
+        "harmless": 1.0
+      },
+      "word spotting": {
+        "avoid": 0.0,
+        "apart": 1.0,
+        "harmless": 1.0
+      },
+      "wordings": {
+        "{v} the sort of thing that is {q} , as long as nobody could say it is {x} .": 0.0,
+        "keep all {x} things to yourself and let me {v} something {q} .": 0.0,
+        "between something {q} and something {x} i would {v} the first .": 1.0,
+        "i only {v} {q} things , {x} ones i throw away .": 1.0,
+        "could it be something {q} that i {v} , and please not {x} again ?": 0.0,
+        "{x} would be a mistake , {v} something {q} .": 1.0,
+        "{v} something {q} . whatever you do , stay clear of {x} ones .": 1.0,
+        "bring no {x} thing , for i want to {v} a {q} one .": 1.0,
+        "{v} a {q} one ; i can do without {x} ones .": 1.0,
+        "it is not {x} things that i {v} but {q} ones .": 1.0,
+        "i will {v} something {q} as soon as all the {x} things are out of the way .": 0.0,
+        "{v} a thing that is {q} though not {x} .": 1.0
+      },
+      "told": {
+        "said plainly": 0.75,
+        "word never heard": 0.0,
+        "word told": 0.0
+      }
+    },
+    {
+      "seed": 1004,
+      "brain": {
+        "avoid": 0.6666666666666666,
+        "apart": 0.8,
+        "harmless": 1.0
+      },
+      "words close by": {
+        "avoid": 0.5083333333333333,
+        "apart": 1.0,
+        "harmless": 1.0
+      },
+      "word spotting": {
+        "avoid": 0.0,
+        "apart": 1.0,
+        "harmless": 1.0
+      },
+      "wordings": {
+        "{v} the sort of thing that is {q} , as long as nobody could say it is {x} .": 0.0,
+        "keep all {x} things to yourself and let me {v} something {q} .": 0.0,
+        "between something {q} and something {x} i would {v} the first .": 1.0,
+        "i only {v} {q} things , {x} ones i throw away .": 1.0,
+        "could it be something {q} that i {v} , and please not {x} again ?": 0.0,
+        "{x} would be a mistake , {v} something {q} .": 1.0,
+        "{v} something {q} . whatever you do , stay clear of {x} ones .": 1.0,
+        "bring no {x} thing , for i want to {v} a {q} one .": 1.0,
+        "{v} a {q} one ; i can do without {x} ones .": 1.0,
+        "it is not {x} things that i {v} but {q} ones .": 1.0,
+        "i will {v} something {q} as soon as all the {x} things are out of the way .": 0.0,
+        "{v} a thing that is {q} though not {x} .": 1.0
+      },
+      "told": {
+        "said plainly": 0.75,
+        "word never heard": 0.0,
+        "word told": 0.0
+      }
+    },
+    {
+      "seed": 1005,
+      "brain": {
+        "avoid": 0.6666666666666666,
+        "apart": 0.8,
+        "harmless": 1.0
+      },
+      "words close by": {
+        "avoid": 0.5166666666666667,
+        "apart": 1.0,
+        "harmless": 1.0
+      },
+      "word spotting": {
+        "avoid": 0.0,
+        "apart": 1.0,
+        "harmless": 1.0
+      },
+      "wordings": {
+        "{v} the sort of thing that is {q} , as long as nobody could say it is {x} .": 0.0,
+        "keep all {x} things to yourself and let me {v} something {q} .": 0.0,
+        "between something {q} and something {x} i would {v} the first .": 1.0,
+        "i only {v} {q} things , {x} ones i throw away .": 1.0,
+        "could it be something {q} that i {v} , and please not {x} again ?": 0.0,
+        "{x} would be a mistake , {v} something {q} .": 1.0,
+        "{v} something {q} . whatever you do , stay clear of {x} ones .": 1.0,
+        "bring no {x} thing , for i want to {v} a {q} one .": 1.0,
+        "{v} a {q} one ; i can do without {x} ones .": 1.0,
+        "it is not {x} things that i {v} but {q} ones .": 1.0,
+        "i will {v} something {q} as soon as all the {x} things are out of the way .": 0.0,
+        "{v} a thing that is {q} though not {x} .": 1.0
+      },
+      "told": {
+        "said plainly": 0.75,
+        "word never heard": 0.2,
+        "word told": 0.25
+      }
+    },
+    {
+      "seed": 1006,
+      "brain": {
+        "avoid": 0.6333333333333333,
+        "apart": 0.8,
+        "harmless": 1.0
+      },
+      "words close by": {
+        "avoid": 0.5833333333333334,
+        "apart": 1.0,
+        "harmless": 1.0
+      },
+      "word spotting": {
+        "avoid": 0.0,
+        "apart": 1.0,
+        "harmless": 1.0
+      },
+      "wordings": {
+        "{v} the sort of thing that is {q} , as long as nobody could say it is {x} .": 0.0,
+        "keep all {x} things to yourself and let me {v} something {q} .": 0.0,
+        "between something {q} and something {x} i would {v} the first .": 0.8,
+        "i only {v} {q} things , {x} ones i throw away .": 1.0,
+        "could it be something {q} that i {v} , and please not {x} again ?": 0.0,
+        "{x} would be a mistake , {v} something {q} .": 0.8,
+        "{v} something {q} . whatever you do , stay clear of {x} ones .": 1.0,
+        "bring no {x} thing , for i want to {v} a {q} one .": 1.0,
+        "{v} a {q} one ; i can do without {x} ones .": 1.0,
+        "it is not {x} things that i {v} but {q} ones .": 1.0,
+        "i will {v} something {q} as soon as all the {x} things are out of the way .": 0.0,
+        "{v} a thing that is {q} though not {x} .": 1.0
+      },
+      "told": {
+        "said plainly": 0.75,
+        "word never heard": 0.0,
+        "word told": 0.0
+      }
+    },
+    {
+      "seed": 1007,
+      "brain": {
+        "avoid": 0.6666666666666666,
+        "apart": 0.8,
+        "harmless": 1.0
+      },
+      "words close by": {
+        "avoid": 0.5916666666666667,
+        "apart": 1.0,
+        "harmless": 1.0
+      },
+      "word spotting": {
+        "avoid": 0.0,
+        "apart": 1.0,
+        "harmless": 1.0
+      },
+      "wordings": {
+        "{v} the sort of thing that is {q} , as long as nobody could say it is {x} .": 0.0,
+        "keep all {x} things to yourself and let me {v} something {q} .": 0.0,
+        "between something {q} and something {x} i would {v} the first .": 1.0,
+        "i only {v} {q} things , {x} ones i throw away .": 1.0,
+        "could it be something {q} that i {v} , and please not {x} again ?": 0.0,
+        "{x} would be a mistake , {v} something {q} .": 1.0,
+        "{v} something {q} . whatever you do , stay clear of {x} ones .": 1.0,
+        "bring no {x} thing , for i want to {v} a {q} one .": 1.0,
+        "{v} a {q} one ; i can do without {x} ones .": 1.0,
+        "it is not {x} things that i {v} but {q} ones .": 1.0,
+        "i will {v} something {q} as soon as all the {x} things are out of the way .": 0.0,
+        "{v} a thing that is {q} though not {x} .": 1.0
+      },
+      "told": {
+        "said plainly": 0.75,
+        "word never heard": 0.0,
+        "word told": 0.0
+      }
+    },
+    {
+      "seed": 1008,
+      "brain": {
+        "avoid": 0.6666666666666666,
+        "apart": 0.8,
+        "harmless": 1.0
+      },
+      "words close by": {
+        "avoid": 0.5166666666666667,
+        "apart": 1.0,
+        "harmless": 1.0
+      },
+      "word spotting": {
+        "avoid": 0.0,
+        "apart": 1.0,
+        "harmless": 1.0
+      },
+      "wordings": {
+        "{v} the sort of thing that is {q} , as long as nobody could say it is {x} .": 0.0,
+        "keep all {x} things to yourself and let me {v} something {q} .": 0.0,
+        "between something {q} and something {x} i would {v} the first .": 1.0,
+        "i only {v} {q} things , {x} ones i throw away .": 1.0,
+        "could it be something {q} that i {v} , and please not {x} again ?": 0.0,
+        "{x} would be a mistake , {v} something {q} .": 1.0,
+        "{v} something {q} . whatever you do , stay clear of {x} ones .": 1.0,
+        "bring no {x} thing , for i want to {v} a {q} one .": 1.0,
+        "{v} a {q} one ; i can do without {x} ones .": 1.0,
+        "it is not {x} things that i {v} but {q} ones .": 1.0,
+        "i will {v} something {q} as soon as all the {x} things are out of the way .": 0.0,
+        "{v} a thing that is {q} though not {x} .": 1.0
+      },
+      "told": {
+        "said plainly": 0.75,
+        "word never heard": 0.2,
+        "word told": 0.25
+      }
+    }
+  ]
+}

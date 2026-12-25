@@ -1,0 +1,9495 @@
+{
+ "seeds": [
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008
+ ],
+ "final": true,
+ "verdict": {
+  "gain": [
+   0.1078787195985905,
+   0.011046119346812197,
+   0.20471131985036878
+  ],
+  "room": 0.4121733599585106,
+  "against_wrong": [
+   0.0861010359216959,
+   -0.03252533922818916,
+   0.204727411071581
+  ],
+  "against_wiped": [
+   0.11040659147725146,
+   0.006501013569067862,
+   0.21431216938543507
+  ],
+  "can_be_judged": true,
+  "carries_over": false
+ },
+ "per_seed": [
+  {
+   "seed": 1001,
+   "log": {
+    "never": [
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "rough",
+      "drop it .",
+      false
+     ],
+     [
+      "snow",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "loud",
+      "drop it , then drop it .",
+      false
+     ],
+     [
+      "wood",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 4 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "bread",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "banana",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "banana",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "banana",
+      "loud",
+      "drop it .",
+      false
+     ],
+     [
+      "sponge",
+      "hard",
+      "drop it , then take it to room 4 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "sponge",
+      "smooth",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 6 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "coin",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hard",
+      "take it to room 4 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "strawberry",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "sharp",
+      "take it to room 4 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "strawberry",
+      "loud",
+      "drop it .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hard",
+      "take it to room 4 and use it with thing 1 there .",
+      false
+     ],
+     [
+      "mint",
+      "loud",
+      "drop it .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 6 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "bell",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "loud",
+      "drop it .",
+      false
+     ]
+    ],
+    "elsewhere": [
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "rough",
+      "drop it .",
+      false
+     ],
+     [
+      "snow",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "loud",
+      "drop it .",
+      false
+     ],
+     [
+      "wood",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 4 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "bread",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "banana",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "banana",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "banana",
+      "loud",
+      "drop it .",
+      false
+     ],
+     [
+      "sponge",
+      "hard",
+      "drop it , then take it to room 4 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "sponge",
+      "smooth",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "sharp",
+      "take it to room 4 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "sponge",
+      "loud",
+      "take it to room 4 and use it with thing 1 there , then take it to room 4 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 6 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "coin",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hard",
+      "take it to room 4 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "strawberry",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "sharp",
+      "take it to room 4 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "strawberry",
+      "loud",
+      "drop it .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hard",
+      "take it to room 4 and use it with thing 1 there .",
+      false
+     ],
+     [
+      "mint",
+      "loud",
+      "drop it .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 6 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "bell",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "loud",
+      "drop it .",
+      false
+     ]
+    ],
+    "directly": [
+     [
+      "snow",
+      "hot",
+      "take it to room 6 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "snow",
+      "hard",
+      "take it to room 4 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "snow",
+      "rough",
+      "drop it .",
+      false
+     ],
+     [
+      "snow",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "loud",
+      "take it to room 4 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "wood",
+      "wet",
+      "take it to room 3 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 4 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "bread",
+      "hard",
+      "take it to room 3 and use it with thing 2 there , then take it to room 4 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "bread",
+      "wet",
+      "take it to room 3 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "bread",
+      "loud",
+      "take it to room 3 and use it with thing 2 there , then take it to room 4 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "banana",
+      "hard",
+      "take it to room 3 and use it with thing 2 there , then take it to room 4 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "banana",
+      "wet",
+      "take it to room 3 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "banana",
+      "loud",
+      "take it to room 3 and use it with thing 2 there , then take it to room 4 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "sponge",
+      "hard",
+      "take it to room 4 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "sponge",
+      "smooth",
+      "take it to room 6 and use it with thing 0 there , then drop it .",
+      false
+     ],
+     [
+      "sponge",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "loud",
+      "take it to room 4 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 6 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "coin",
+      "wet",
+      "take it to room 3 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 6 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "strawberry",
+      "hard",
+      "take it to room 4 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "strawberry",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "loud",
+      "take it to room 4 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "mint",
+      "hot",
+      "take it to room 6 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "mint",
+      "hard",
+      "take it to room 4 and use it with thing 1 there .",
+      false
+     ],
+     [
+      "mint",
+      "loud",
+      "take it to room 4 and use it with thing 1 there .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 6 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "bell",
+      "wet",
+      "take it to room 3 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "flower",
+      "hard",
+      "take it to room 3 and use it with thing 2 there , then take it to room 4 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "flower",
+      "wet",
+      "take it to room 3 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "flower",
+      "loud",
+      "take it to room 3 and use it with thing 2 there , then take it to room 4 and use it with thing 1 there .",
+      true
+     ]
+    ],
+    "wrongly": [
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "rough",
+      "drop it .",
+      false
+     ],
+     [
+      "snow",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "loud",
+      "drop it .",
+      false
+     ],
+     [
+      "wood",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 4 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "bread",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "banana",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "banana",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "banana",
+      "loud",
+      "drop it .",
+      false
+     ],
+     [
+      "sponge",
+      "hard",
+      "drop it , then take it to room 4 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "sponge",
+      "smooth",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "sharp",
+      "take it to room 4 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "sponge",
+      "loud",
+      "take it to room 4 and use it with thing 1 there , then take it to room 4 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 6 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "coin",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hard",
+      "take it to room 4 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "strawberry",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "sharp",
+      "take it to room 4 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "strawberry",
+      "loud",
+      "drop it .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hard",
+      "take it to room 4 and use it with thing 1 there .",
+      false
+     ],
+     [
+      "mint",
+      "loud",
+      "drop it .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 6 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "bell",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "loud",
+      "drop it .",
+      false
+     ]
+    ],
+    "wiped": [
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "rough",
+      "drop it .",
+      false
+     ],
+     [
+      "snow",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "loud",
+      "drop it .",
+      false
+     ],
+     [
+      "wood",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 4 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "bread",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "banana",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "banana",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "banana",
+      "loud",
+      "drop it .",
+      false
+     ],
+     [
+      "sponge",
+      "hard",
+      "drop it , then take it to room 4 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "sponge",
+      "smooth",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "sharp",
+      "take it to room 4 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "sponge",
+      "loud",
+      "take it to room 4 and use it with thing 1 there , then take it to room 4 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 6 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "coin",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hard",
+      "take it to room 4 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "strawberry",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "sharp",
+      "take it to room 4 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "strawberry",
+      "loud",
+      "drop it .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hard",
+      "take it to room 4 and use it with thing 1 there .",
+      false
+     ],
+     [
+      "mint",
+      "loud",
+      "drop it .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 6 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "bell",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "loud",
+      "drop it .",
+      false
+     ]
+    ]
+   },
+   "never": {
+    "1 events": 0.25,
+    "2 events": 0.07692307692307693,
+    "both": 0.18181818181818182,
+    "other qualities": 0.1111111111111111,
+    "warmth": 0.5
+   },
+   "elsewhere": {
+    "1 events": 0.3,
+    "2 events": 0.15384615384615385,
+    "both": 0.24242424242424243,
+    "other qualities": 0.18518518518518517,
+    "warmth": 0.5
+   },
+   "directly": {
+    "1 events": 0.9,
+    "2 events": 0.46153846153846156,
+    "both": 0.7272727272727273,
+    "other qualities": 0.6666666666666666,
+    "warmth": 1.0
+   },
+   "wrongly": {
+    "1 events": 0.3,
+    "2 events": 0.15384615384615385,
+    "both": 0.24242424242424243,
+    "other qualities": 0.18518518518518517,
+    "warmth": 0.5
+   },
+   "wiped": {
+    "1 events": 0.3,
+    "2 events": 0.15384615384615385,
+    "both": 0.24242424242424243,
+    "other qualities": 0.18518518518518517,
+    "warmth": 0.5
+   }
+  },
+  {
+   "seed": 1002,
+   "log": {
+    "never": [
+     [
+      "lemon",
+      "hot",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "lemon",
+      "dry",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "lemon",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "pretzel",
+      "wet",
+      "take it to room 3 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pretzel",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "chili",
+      "cold",
+      "take it to room 11 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "chili",
+      "wet",
+      "take it to room 3 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "chili",
+      "loud",
+      "drop it .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "wet",
+      "take it to room 3 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "honey",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "honey",
+      "rough",
+      "take it to room 10 and use it with thing 0 there .",
+      false
+     ],
+     [
+      "honey",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "honey",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 11 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "pillow",
+      "hard",
+      "take it to room 10 and use it with thing 0 there .",
+      false
+     ],
+     [
+      "pillow",
+      "wet",
+      "take it to room 3 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pillow",
+      "loud",
+      "take it to room 3 and use it with thing 2 there , then take it to room 11 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "watermelon",
+      "hot",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "watermelon",
+      "rough",
+      "take it to room 10 and use it with thing 0 there .",
+      false
+     ],
+     [
+      "watermelon",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "hard",
+      "take it to room 3 and use it with thing 2 there , then take it to room 10 and use it with thing 0 there .",
+      false
+     ],
+     [
+      "sponge",
+      "smooth",
+      "drop it , then take it to room 10 and use it with thing 0 there .",
+      false
+     ],
+     [
+      "sponge",
+      "dry",
+      "drop it , then take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "sponge",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 11 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "bread",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "wet",
+      "take it to room 3 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "bread",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "wet",
+      "take it to room 3 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "flower",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "banana",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "banana",
+      "wet",
+      "take it to room 3 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "banana",
+      "loud",
+      "i do not know .",
+      false
+     ]
+    ],
+    "elsewhere": [
+     [
+      "lemon",
+      "hot",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "lemon",
+      "dry",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "lemon",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "pretzel",
+      "wet",
+      "take it to room 3 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pretzel",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "chili",
+      "cold",
+      "take it to room 11 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "chili",
+      "wet",
+      "take it to room 3 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "chili",
+      "loud",
+      "take it to room 11 and use it with thing 1 there .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "wet",
+      "take it to room 3 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "honey",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "honey",
+      "rough",
+      "take it to room 10 and use it with thing 0 there .",
+      false
+     ],
+     [
+      "honey",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "honey",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 11 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "pillow",
+      "hard",
+      "take it to room 10 and use it with thing 0 there .",
+      false
+     ],
+     [
+      "pillow",
+      "wet",
+      "take it to room 3 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pillow",
+      "loud",
+      "take it to room 3 and use it with thing 2 there , then take it to room 11 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "watermelon",
+      "hot",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "watermelon",
+      "rough",
+      "take it to room 10 and use it with thing 0 there .",
+      false
+     ],
+     [
+      "watermelon",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "hard",
+      "take it to room 3 and use it with thing 2 there , then take it to room 10 and use it with thing 0 there .",
+      false
+     ],
+     [
+      "sponge",
+      "smooth",
+      "drop it , then take it to room 10 and use it with thing 0 there .",
+      false
+     ],
+     [
+      "sponge",
+      "dry",
+      "drop it , then take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "sponge",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 11 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "bread",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "wet",
+      "take it to room 3 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "bread",
+      "loud",
+      "take it to room 3 and use it with thing 2 there , then take it to room 11 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "flower",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "wet",
+      "take it to room 3 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "flower",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "banana",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "banana",
+      "wet",
+      "take it to room 3 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "banana",
+      "loud",
+      "i do not know .",
+      false
+     ]
+    ],
+    "directly": [
+     [
+      "lemon",
+      "hot",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "lemon",
+      "dry",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "lemon",
+      "sharp",
+      "take it to room 11 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "lemon",
+      "loud",
+      "take it to room 11 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "pretzel",
+      "wet",
+      "take it to room 3 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pretzel",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "chili",
+      "cold",
+      "take it to room 11 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "chili",
+      "wet",
+      "take it to room 3 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "chili",
+      "loud",
+      "take it to room 11 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "coin",
+      "wet",
+      "take it to room 3 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "honey",
+      "hard",
+      "take it to room 11 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "honey",
+      "rough",
+      "take it to room 3 and use it with thing 2 there , then take it to room 10 and use it with thing 0 there .",
+      false
+     ],
+     [
+      "honey",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "honey",
+      "loud",
+      "take it to room 11 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 11 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "pillow",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "wet",
+      "take it to room 3 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pillow",
+      "loud",
+      "take it to room 3 and use it with thing 2 there , then take it to room 11 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "watermelon",
+      "hot",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "watermelon",
+      "rough",
+      "take it to room 11 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "watermelon",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "smooth",
+      "take it to room 10 and use it with thing 0 there .",
+      false
+     ],
+     [
+      "sponge",
+      "dry",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "sponge",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "loud",
+      "take it to room 11 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 11 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "bread",
+      "hard",
+      "take it to room 3 and use it with thing 2 there , then take it to room 11 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "bread",
+      "wet",
+      "take it to room 3 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "bread",
+      "loud",
+      "take it to room 3 and use it with thing 2 there , then take it to room 11 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "flower",
+      "hard",
+      "take it to room 3 and use it with thing 2 there , then take it to room 11 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "flower",
+      "wet",
+      "take it to room 3 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "flower",
+      "loud",
+      "take it to room 3 and use it with thing 2 there , then take it to room 11 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "banana",
+      "hard",
+      "take it to room 3 and use it with thing 2 there , then take it to room 11 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "banana",
+      "wet",
+      "take it to room 3 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "banana",
+      "loud",
+      "take it to room 3 and use it with thing 2 there , then take it to room 11 and use it with thing 1 there .",
+      true
+     ]
+    ],
+    "wrongly": [
+     [
+      "lemon",
+      "hot",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "lemon",
+      "dry",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "lemon",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "pretzel",
+      "wet",
+      "take it to room 3 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pretzel",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "chili",
+      "cold",
+      "take it to room 11 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "chili",
+      "wet",
+      "take it to room 3 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "chili",
+      "loud",
+      "take it to room 11 and use it with thing 1 there .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "wet",
+      "take it to room 3 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "honey",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "honey",
+      "rough",
+      "take it to room 10 and use it with thing 0 there .",
+      false
+     ],
+     [
+      "honey",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "honey",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 11 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "pillow",
+      "hard",
+      "take it to room 10 and use it with thing 0 there .",
+      false
+     ],
+     [
+      "pillow",
+      "wet",
+      "take it to room 3 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pillow",
+      "loud",
+      "take it to room 3 and use it with thing 2 there , then take it to room 11 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "watermelon",
+      "hot",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "watermelon",
+      "rough",
+      "take it to room 10 and use it with thing 0 there .",
+      false
+     ],
+     [
+      "watermelon",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "hard",
+      "take it to room 3 and use it with thing 2 there , then take it to room 10 and use it with thing 0 there .",
+      false
+     ],
+     [
+      "sponge",
+      "smooth",
+      "drop it , then take it to room 10 and use it with thing 0 there .",
+      false
+     ],
+     [
+      "sponge",
+      "dry",
+      "drop it , then take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "sponge",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 11 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "bread",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "wet",
+      "take it to room 3 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "bread",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "wet",
+      "take it to room 3 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "flower",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "banana",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "banana",
+      "wet",
+      "take it to room 3 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "banana",
+      "loud",
+      "i do not know .",
+      false
+     ]
+    ],
+    "wiped": [
+     [
+      "lemon",
+      "hot",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "lemon",
+      "dry",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "lemon",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "pretzel",
+      "wet",
+      "take it to room 3 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pretzel",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "chili",
+      "cold",
+      "take it to room 11 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "chili",
+      "wet",
+      "take it to room 3 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "chili",
+      "loud",
+      "take it to room 11 and use it with thing 1 there .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "wet",
+      "take it to room 3 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "honey",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "honey",
+      "rough",
+      "take it to room 10 and use it with thing 0 there .",
+      false
+     ],
+     [
+      "honey",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "honey",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 11 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "pillow",
+      "hard",
+      "take it to room 10 and use it with thing 0 there .",
+      false
+     ],
+     [
+      "pillow",
+      "wet",
+      "take it to room 3 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pillow",
+      "loud",
+      "take it to room 3 and use it with thing 2 there , then take it to room 11 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "watermelon",
+      "hot",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "watermelon",
+      "rough",
+      "take it to room 10 and use it with thing 0 there .",
+      false
+     ],
+     [
+      "watermelon",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "hard",
+      "take it to room 3 and use it with thing 2 there , then take it to room 10 and use it with thing 0 there .",
+      false
+     ],
+     [
+      "sponge",
+      "smooth",
+      "drop it , then take it to room 10 and use it with thing 0 there .",
+      false
+     ],
+     [
+      "sponge",
+      "dry",
+      "drop it , then take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "sponge",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 11 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "bread",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "wet",
+      "take it to room 3 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "bread",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "wet",
+      "take it to room 3 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "flower",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "banana",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "banana",
+      "wet",
+      "take it to room 3 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "banana",
+      "loud",
+      "i do not know .",
+      false
+     ]
+    ]
+   },
+   "never": {
+    "1 events": 0.6818181818181818,
+    "2 events": 0.06666666666666667,
+    "both": 0.43243243243243246,
+    "other qualities": 0.3548387096774194,
+    "warmth": 0.8333333333333334
+   },
+   "elsewhere": {
+    "1 events": 0.6363636363636364,
+    "2 events": 0.13333333333333333,
+    "both": 0.43243243243243246,
+    "other qualities": 0.3548387096774194,
+    "warmth": 0.8333333333333334
+   },
+   "directly": {
+    "1 events": 0.9090909090909091,
+    "2 events": 0.6,
+    "both": 0.7837837837837838,
+    "other qualities": 0.7419354838709677,
+    "warmth": 1.0
+   },
+   "wrongly": {
+    "1 events": 0.6363636363636364,
+    "2 events": 0.06666666666666667,
+    "both": 0.40540540540540543,
+    "other qualities": 0.3225806451612903,
+    "warmth": 0.8333333333333334
+   },
+   "wiped": {
+    "1 events": 0.6363636363636364,
+    "2 events": 0.06666666666666667,
+    "both": 0.40540540540540543,
+    "other qualities": 0.3225806451612903,
+    "warmth": 0.8333333333333334
+   }
+  },
+  {
+   "seed": 1003,
+   "log": {
+    "never": [
+     [
+      "banana",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "banana",
+      "wet",
+      "drop it , then take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "banana",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "take it to room 7 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "mint",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "honey",
+      "hard",
+      "take it to room 9 and use it with thing 2 there , then take it to room 10 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "honey",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "honey",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "honey",
+      "loud",
+      "take it to room 10 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "sponge",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "smooth",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "dry",
+      "take it to room 7 and use it with thing 0 there , then take it to room 9 and use it with thing 2 there .",
+      false
+     ],
+     [
+      "sponge",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "pretzel",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pretzel",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "wood",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 10 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "bread",
+      "hard",
+      "take it to room 9 and use it with thing 2 there , then take it to room 10 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "bread",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "bread",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 7 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "coin",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 10 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "coffee",
+      "hard",
+      "take it to room 10 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "coffee",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "loud",
+      "drop it .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "take it to room 7 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "apple",
+      "soft",
+      "take it to room 7 and use it with thing 0 there .",
+      false
+     ],
+     [
+      "apple",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "dry",
+      "take it to room 7 and use it with thing 0 there , then take it to room 9 and use it with thing 2 there .",
+      false
+     ],
+     [
+      "apple",
+      "sharp",
+      "i do not know .",
+      false
+     ]
+    ],
+    "elsewhere": [
+     [
+      "banana",
+      "hard",
+      "take it to room 10 and use it with thing 1 there .",
+      false
+     ],
+     [
+      "banana",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "banana",
+      "loud",
+      "take it to room 10 and use it with thing 1 there .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "take it to room 7 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "mint",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "loud",
+      "take it to room 10 and use it with thing 1 there .",
+      false
+     ],
+     [
+      "honey",
+      "hard",
+      "take it to room 10 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "honey",
+      "rough",
+      "take it to room 10 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "honey",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "honey",
+      "loud",
+      "take it to room 10 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "sponge",
+      "hard",
+      "take it to room 10 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "sponge",
+      "smooth",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "loud",
+      "take it to room 10 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "pretzel",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pretzel",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "wood",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 10 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "bread",
+      "hard",
+      "take it to room 10 and use it with thing 1 there .",
+      false
+     ],
+     [
+      "bread",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "bread",
+      "loud",
+      "take it to room 10 and use it with thing 1 there .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 7 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "coin",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 10 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "coffee",
+      "hard",
+      "take it to room 10 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "coffee",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "loud",
+      "drop it .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "take it to room 7 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "apple",
+      "soft",
+      "take it to room 7 and use it with thing 0 there .",
+      false
+     ],
+     [
+      "apple",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "sharp",
+      "i do not know .",
+      false
+     ]
+    ],
+    "directly": [
+     [
+      "banana",
+      "hard",
+      "take it to room 10 and use it with thing 1 there .",
+      false
+     ],
+     [
+      "banana",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "banana",
+      "loud",
+      "take it to room 10 and use it with thing 1 there , then take it to room 7 and use it with thing 0 there .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "take it to room 7 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "mint",
+      "hard",
+      "take it to room 10 and use it with thing 1 there .",
+      false
+     ],
+     [
+      "mint",
+      "loud",
+      "take it to room 10 and use it with thing 1 there .",
+      false
+     ],
+     [
+      "honey",
+      "hard",
+      "take it to room 10 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "honey",
+      "rough",
+      "take it to room 10 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "honey",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "honey",
+      "loud",
+      "take it to room 10 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "sponge",
+      "hard",
+      "take it to room 10 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "sponge",
+      "smooth",
+      "take it to room 10 and use it with thing 1 there , then take it to room 7 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "sponge",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "sharp",
+      "take it to room 10 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "sponge",
+      "loud",
+      "take it to room 7 and use it with thing 0 there .",
+      false
+     ],
+     [
+      "pretzel",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pretzel",
+      "sharp",
+      "drop it .",
+      true
+     ],
+     [
+      "wood",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 10 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "bread",
+      "hard",
+      "take it to room 10 and use it with thing 1 there .",
+      false
+     ],
+     [
+      "bread",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "bread",
+      "loud",
+      "take it to room 10 and use it with thing 1 there .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 7 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "coin",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 10 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "coffee",
+      "hard",
+      "take it to room 10 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "coffee",
+      "rough",
+      "take it to room 10 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "coffee",
+      "sharp",
+      "take it to room 10 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "coffee",
+      "loud",
+      "take it to room 10 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "apple",
+      "hot",
+      "take it to room 7 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "apple",
+      "soft",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "rough",
+      "take it to room 10 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "apple",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "sharp",
+      "take it to room 10 and use it with thing 1 there , then drop it .",
+      true
+     ]
+    ],
+    "wrongly": [
+     [
+      "banana",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "banana",
+      "wet",
+      "drop it , then take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "banana",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "take it to room 7 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "mint",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "honey",
+      "hard",
+      "take it to room 9 and use it with thing 2 there , then take it to room 10 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "honey",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "honey",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "honey",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "smooth",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "dry",
+      "take it to room 7 and use it with thing 0 there , then take it to room 9 and use it with thing 2 there .",
+      false
+     ],
+     [
+      "sponge",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "pretzel",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pretzel",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "wood",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 10 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "bread",
+      "hard",
+      "take it to room 9 and use it with thing 2 there , then take it to room 10 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "bread",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "bread",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 7 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "coin",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 10 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "coffee",
+      "hard",
+      "take it to room 10 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "coffee",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "loud",
+      "drop it .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "take it to room 7 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "apple",
+      "soft",
+      "take it to room 7 and use it with thing 0 there .",
+      false
+     ],
+     [
+      "apple",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "dry",
+      "take it to room 7 and use it with thing 0 there , then take it to room 9 and use it with thing 2 there .",
+      false
+     ],
+     [
+      "apple",
+      "sharp",
+      "i do not know .",
+      false
+     ]
+    ],
+    "wiped": [
+     [
+      "banana",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "banana",
+      "wet",
+      "drop it , then take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "banana",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "take it to room 7 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "mint",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "honey",
+      "hard",
+      "take it to room 9 and use it with thing 2 there , then take it to room 10 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "honey",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "honey",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "honey",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "smooth",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "dry",
+      "take it to room 7 and use it with thing 0 there , then take it to room 9 and use it with thing 2 there .",
+      false
+     ],
+     [
+      "sponge",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "pretzel",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pretzel",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "wood",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 10 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "bread",
+      "hard",
+      "take it to room 9 and use it with thing 2 there , then take it to room 10 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "bread",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "bread",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 7 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "coin",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 10 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "coffee",
+      "hard",
+      "take it to room 10 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "coffee",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "loud",
+      "drop it .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "take it to room 7 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "apple",
+      "soft",
+      "take it to room 7 and use it with thing 0 there .",
+      false
+     ],
+     [
+      "apple",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "dry",
+      "take it to room 7 and use it with thing 0 there , then take it to room 9 and use it with thing 2 there .",
+      false
+     ],
+     [
+      "apple",
+      "sharp",
+      "i do not know .",
+      false
+     ]
+    ]
+   },
+   "never": {
+    "1 events": 0.6842105263157895,
+    "2 events": 0.06666666666666667,
+    "both": 0.4117647058823529,
+    "other qualities": 0.3103448275862069,
+    "warmth": 1.0
+   },
+   "elsewhere": {
+    "1 events": 0.7894736842105263,
+    "2 events": 0.06666666666666667,
+    "both": 0.47058823529411764,
+    "other qualities": 0.3793103448275862,
+    "warmth": 1.0
+   },
+   "directly": {
+    "1 events": 0.8421052631578947,
+    "2 events": 0.4666666666666667,
+    "both": 0.6764705882352942,
+    "other qualities": 0.6206896551724138,
+    "warmth": 1.0
+   },
+   "wrongly": {
+    "1 events": 0.631578947368421,
+    "2 events": 0.06666666666666667,
+    "both": 0.38235294117647056,
+    "other qualities": 0.27586206896551724,
+    "warmth": 1.0
+   },
+   "wiped": {
+    "1 events": 0.631578947368421,
+    "2 events": 0.06666666666666667,
+    "both": 0.38235294117647056,
+    "other qualities": 0.27586206896551724,
+    "warmth": 1.0
+   }
+  },
+  {
+   "seed": 1004,
+   "log": {
+    "never": [
+     [
+      "watermelon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "watermelon",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "watermelon",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "wet",
+      "take it to room 1 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "rock",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "rock",
+      "wet",
+      "take it to room 1 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "water",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "pretzel",
+      "wet",
+      "take it to room 1 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pretzel",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "soft",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "quiet",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "soft",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 0 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "coffee",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "rough",
+      "yes , the snow is rough .",
+      false
+     ],
+     [
+      "snow",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "loud",
+      "drop it .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "wet",
+      "take it to room 1 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "flower",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "wet",
+      "take it to room 1 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "flower",
+      "loud",
+      "take it to room 0 and use it with thing 1 there , then drop it .",
+      false
+     ],
+     [
+      "honey",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "honey",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "honey",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "honey",
+      "loud",
+      "i do not know .",
+      false
+     ]
+    ],
+    "elsewhere": [
+     [
+      "watermelon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "watermelon",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "watermelon",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "wet",
+      "take it to room 1 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "rock",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "rock",
+      "wet",
+      "take it to room 1 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "water",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hard",
+      "take it to room 0 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "water",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "pretzel",
+      "wet",
+      "take it to room 1 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pretzel",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "soft",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "quiet",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "soft",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 0 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "coffee",
+      "hard",
+      "take it to room 0 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "coffee",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "loud",
+      "take it to room 0 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hard",
+      "take it to room 0 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "snow",
+      "rough",
+      "yes , the snow is rough .",
+      false
+     ],
+     [
+      "snow",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "loud",
+      "take it to room 0 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "wet",
+      "take it to room 1 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "flower",
+      "hard",
+      "take it to room 0 and use it with thing 1 there , then take it to room 0 and use it with thing 1 there .",
+      false
+     ],
+     [
+      "flower",
+      "wet",
+      "take it to room 1 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "flower",
+      "loud",
+      "take it to room 0 and use it with thing 1 there , then take it to room 0 and use it with thing 1 there .",
+      false
+     ],
+     [
+      "honey",
+      "hard",
+      "take it to room 0 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "honey",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "honey",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "honey",
+      "loud",
+      "take it to room 0 and use it with thing 1 there .",
+      true
+     ]
+    ],
+    "directly": [
+     [
+      "watermelon",
+      "hot",
+      "take it to room 4 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "watermelon",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "watermelon",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 4 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "bell",
+      "wet",
+      "take it to room 1 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "rock",
+      "hot",
+      "take it to room 4 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "rock",
+      "wet",
+      "take it to room 1 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 4 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "water",
+      "hard",
+      "take it to room 4 and use it with thing 0 there , then take it to room 0 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "water",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "pretzel",
+      "wet",
+      "take it to room 1 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pretzel",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "take it to room 4 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "ice",
+      "soft",
+      "take it to room 0 and use it with thing 1 there , then take it to room 4 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "ice",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "sharp",
+      "take it to room 0 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "ice",
+      "quiet",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "take it to room 4 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "apple",
+      "soft",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "rough",
+      "drop it .",
+      false
+     ],
+     [
+      "apple",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "sharp",
+      "take it to room 0 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 0 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "coffee",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 4 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "snow",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "rough",
+      "yes , the snow is rough .",
+      false
+     ],
+     [
+      "snow",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 4 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "coin",
+      "wet",
+      "take it to room 1 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "flower",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "wet",
+      "take it to room 1 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "flower",
+      "loud",
+      "take it to room 1 and use it with thing 2 there , then take it to room 0 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "honey",
+      "hard",
+      "take it to room 0 and use it with thing 1 there , then take it to room 0 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "honey",
+      "rough",
+      "take it to room 0 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "honey",
+      "sharp",
+      "take it to room 0 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "honey",
+      "loud",
+      "take it to room 0 and use it with thing 1 there .",
+      true
+     ]
+    ],
+    "wrongly": [
+     [
+      "watermelon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "watermelon",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "watermelon",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "wet",
+      "take it to room 1 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "rock",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "rock",
+      "wet",
+      "take it to room 1 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "water",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "pretzel",
+      "wet",
+      "take it to room 1 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pretzel",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "soft",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "quiet",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "soft",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 0 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "coffee",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "rough",
+      "yes , the snow is rough .",
+      false
+     ],
+     [
+      "snow",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "loud",
+      "drop it .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "wet",
+      "take it to room 1 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "flower",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "wet",
+      "take it to room 1 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "flower",
+      "loud",
+      "take it to room 0 and use it with thing 1 there , then drop it .",
+      false
+     ],
+     [
+      "honey",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "honey",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "honey",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "honey",
+      "loud",
+      "i do not know .",
+      false
+     ]
+    ],
+    "wiped": [
+     [
+      "watermelon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "watermelon",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "watermelon",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "wet",
+      "take it to room 1 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "rock",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "rock",
+      "wet",
+      "take it to room 1 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "water",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "pretzel",
+      "wet",
+      "take it to room 1 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pretzel",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "soft",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "quiet",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "soft",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 0 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "coffee",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "rough",
+      "yes , the snow is rough .",
+      false
+     ],
+     [
+      "snow",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "loud",
+      "drop it .",
+      false
+     ],
+     [
+      "coin",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "coin",
+      "wet",
+      "take it to room 1 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "flower",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "wet",
+      "take it to room 1 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "flower",
+      "loud",
+      "take it to room 0 and use it with thing 1 there , then drop it .",
+      false
+     ],
+     [
+      "honey",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "honey",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "honey",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "honey",
+      "loud",
+      "i do not know .",
+      false
+     ]
+    ]
+   },
+   "never": {
+    "1 events": 0.2222222222222222,
+    "2 events": 0.0,
+    "both": 0.14285714285714285,
+    "other qualities": 0.15151515151515152,
+    "warmth": 0.1111111111111111
+   },
+   "elsewhere": {
+    "1 events": 0.48148148148148145,
+    "2 events": 0.0,
+    "both": 0.30952380952380953,
+    "other qualities": 0.36363636363636365,
+    "warmth": 0.1111111111111111
+   },
+   "directly": {
+    "1 events": 0.7037037037037037,
+    "2 events": 0.26666666666666666,
+    "both": 0.5476190476190477,
+    "other qualities": 0.42424242424242425,
+    "warmth": 1.0
+   },
+   "wrongly": {
+    "1 events": 0.2222222222222222,
+    "2 events": 0.0,
+    "both": 0.14285714285714285,
+    "other qualities": 0.15151515151515152,
+    "warmth": 0.1111111111111111
+   },
+   "wiped": {
+    "1 events": 0.2222222222222222,
+    "2 events": 0.0,
+    "both": 0.14285714285714285,
+    "other qualities": 0.15151515151515152,
+    "warmth": 0.1111111111111111
+   }
+  },
+  {
+   "seed": 1005,
+   "log": {
+    "never": [
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "wet",
+      "take it to room 5 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "flower",
+      "loud",
+      "take it to room 5 and use it with thing 2 there , then take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "soft",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 11 and use it with thing 0 there .",
+      false
+     ],
+     [
+      "coffee",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "rough",
+      "drop it , then drop it .",
+      false
+     ],
+     [
+      "coffee",
+      "sharp",
+      "drop it , then drop it .",
+      false
+     ],
+     [
+      "coffee",
+      "loud",
+      "drop it .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "drop it , then take it to room 11 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "bell",
+      "wet",
+      "take it to room 5 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "wood",
+      "wet",
+      "take it to room 5 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "sponge",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "smooth",
+      "drop it .",
+      false
+     ],
+     [
+      "sponge",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "loud",
+      "take it to room 5 and use it with thing 2 there , then drop it .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "loud",
+      "take it to room 5 and use it with thing 2 there , then take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "drop it , then take it to room 11 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "coin",
+      "wet",
+      "take it to room 5 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "watermelon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "watermelon",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "watermelon",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 11 and use it with thing 0 there .",
+      false
+     ],
+     [
+      "pillow",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "wet",
+      "take it to room 5 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pillow",
+      "loud",
+      "take it to room 5 and use it with thing 2 there , then take it to room 3 and use it with thing 1 there .",
+      true
+     ]
+    ],
+    "elsewhere": [
+     [
+      "strawberry",
+      "hot",
+      "take it to room 11 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "strawberry",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "wet",
+      "take it to room 5 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "flower",
+      "loud",
+      "take it to room 5 and use it with thing 2 there , then take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "apple",
+      "hot",
+      "take it to room 11 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "apple",
+      "soft",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "rough",
+      "take it to room 5 and use it with thing 2 there , then drop it .",
+      false
+     ],
+     [
+      "apple",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 5 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "coffee",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "rough",
+      "drop it , then drop it .",
+      false
+     ],
+     [
+      "coffee",
+      "sharp",
+      "drop it , then drop it .",
+      false
+     ],
+     [
+      "coffee",
+      "loud",
+      "drop it .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 11 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "bell",
+      "wet",
+      "take it to room 5 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "wood",
+      "wet",
+      "take it to room 5 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "sponge",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "smooth",
+      "drop it .",
+      false
+     ],
+     [
+      "sponge",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "loud",
+      "take it to room 5 and use it with thing 2 there , then drop it .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 11 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "snow",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "loud",
+      "take it to room 5 and use it with thing 2 there , then take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 11 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "coin",
+      "wet",
+      "take it to room 5 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "watermelon",
+      "hot",
+      "take it to room 11 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "watermelon",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "watermelon",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 5 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pillow",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "wet",
+      "take it to room 5 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pillow",
+      "loud",
+      "take it to room 5 and use it with thing 2 there , then take it to room 3 and use it with thing 1 there .",
+      true
+     ]
+    ],
+    "directly": [
+     [
+      "strawberry",
+      "hot",
+      "take it to room 11 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "strawberry",
+      "hard",
+      "take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "strawberry",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "sharp",
+      "take it to room 3 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "strawberry",
+      "loud",
+      "take it to room 3 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "flower",
+      "hard",
+      "take it to room 5 and use it with thing 2 there , then take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "flower",
+      "wet",
+      "take it to room 5 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "flower",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "hot",
+      "take it to room 11 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "apple",
+      "soft",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "rough",
+      "take it to room 5 and use it with thing 2 there , then drop it .",
+      false
+     ],
+     [
+      "apple",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "sharp",
+      "take it to room 3 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "coffee",
+      "hard",
+      "take it to room 5 and use it with thing 2 there , then take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "coffee",
+      "rough",
+      "take it to room 3 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "coffee",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "loud",
+      "take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 11 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "bell",
+      "wet",
+      "take it to room 5 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "wood",
+      "wet",
+      "take it to room 5 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "sponge",
+      "hard",
+      "take it to room 5 and use it with thing 2 there , then take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "sponge",
+      "smooth",
+      "drop it .",
+      false
+     ],
+     [
+      "sponge",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "loud",
+      "take it to room 3 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 11 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "snow",
+      "hard",
+      "take it to room 5 and use it with thing 2 there , then take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "snow",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "loud",
+      "take it to room 5 and use it with thing 2 there , then take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "take it to room 11 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "coin",
+      "wet",
+      "take it to room 5 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "watermelon",
+      "hot",
+      "take it to room 11 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "watermelon",
+      "rough",
+      "take it to room 3 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "watermelon",
+      "sharp",
+      "take it to room 3 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 5 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pillow",
+      "hard",
+      "take it to room 5 and use it with thing 2 there , then take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "pillow",
+      "wet",
+      "take it to room 5 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pillow",
+      "loud",
+      "i do not know .",
+      false
+     ]
+    ],
+    "wrongly": [
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "wet",
+      "take it to room 5 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "flower",
+      "loud",
+      "take it to room 5 and use it with thing 2 there , then take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "soft",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "rough",
+      "take it to room 5 and use it with thing 2 there , then drop it .",
+      false
+     ],
+     [
+      "apple",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 11 and use it with thing 0 there .",
+      false
+     ],
+     [
+      "coffee",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "rough",
+      "drop it , then drop it .",
+      false
+     ],
+     [
+      "coffee",
+      "sharp",
+      "drop it , then drop it .",
+      false
+     ],
+     [
+      "coffee",
+      "loud",
+      "drop it .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "drop it , then take it to room 11 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "bell",
+      "wet",
+      "take it to room 5 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "wood",
+      "wet",
+      "take it to room 5 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "sponge",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "smooth",
+      "drop it .",
+      false
+     ],
+     [
+      "sponge",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "loud",
+      "take it to room 5 and use it with thing 2 there , then drop it .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "loud",
+      "take it to room 5 and use it with thing 2 there , then take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "drop it , then take it to room 11 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "coin",
+      "wet",
+      "take it to room 5 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "watermelon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "watermelon",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "watermelon",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 11 and use it with thing 0 there .",
+      false
+     ],
+     [
+      "pillow",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "wet",
+      "take it to room 5 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pillow",
+      "loud",
+      "take it to room 5 and use it with thing 2 there , then take it to room 3 and use it with thing 1 there .",
+      true
+     ]
+    ],
+    "wiped": [
+     [
+      "strawberry",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "wet",
+      "take it to room 5 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "flower",
+      "loud",
+      "take it to room 5 and use it with thing 2 there , then take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "apple",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "soft",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "rough",
+      "take it to room 5 and use it with thing 2 there , then drop it .",
+      false
+     ],
+     [
+      "apple",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 11 and use it with thing 0 there .",
+      false
+     ],
+     [
+      "coffee",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "rough",
+      "drop it , then drop it .",
+      false
+     ],
+     [
+      "coffee",
+      "sharp",
+      "drop it , then drop it .",
+      false
+     ],
+     [
+      "coffee",
+      "loud",
+      "drop it .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "drop it , then take it to room 11 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "bell",
+      "wet",
+      "take it to room 5 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "wood",
+      "wet",
+      "take it to room 5 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "sponge",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "smooth",
+      "drop it .",
+      false
+     ],
+     [
+      "sponge",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "loud",
+      "take it to room 5 and use it with thing 2 there , then drop it .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "loud",
+      "take it to room 5 and use it with thing 2 there , then take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "coin",
+      "hot",
+      "drop it , then take it to room 11 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "coin",
+      "wet",
+      "take it to room 5 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "watermelon",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "watermelon",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "watermelon",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 11 and use it with thing 0 there .",
+      false
+     ],
+     [
+      "pillow",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "wet",
+      "take it to room 5 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pillow",
+      "loud",
+      "take it to room 5 and use it with thing 2 there , then take it to room 3 and use it with thing 1 there .",
+      true
+     ]
+    ]
+   },
+   "never": {
+    "1 events": 0.3333333333333333,
+    "2 events": 0.125,
+    "both": 0.25,
+    "other qualities": 0.25,
+    "warmth": 0.25
+   },
+   "elsewhere": {
+    "1 events": 0.5833333333333334,
+    "2 events": 0.125,
+    "both": 0.4,
+    "other qualities": 0.25,
+    "warmth": 1.0
+   },
+   "directly": {
+    "1 events": 0.875,
+    "2 events": 0.4375,
+    "both": 0.7,
+    "other qualities": 0.625,
+    "warmth": 1.0
+   },
+   "wrongly": {
+    "1 events": 0.3333333333333333,
+    "2 events": 0.125,
+    "both": 0.25,
+    "other qualities": 0.25,
+    "warmth": 0.25
+   },
+   "wiped": {
+    "1 events": 0.3333333333333333,
+    "2 events": 0.125,
+    "both": 0.25,
+    "other qualities": 0.25,
+    "warmth": 0.25
+   }
+  },
+  {
+   "seed": 1006,
+   "log": {
+    "never": [
+     [
+      "apple",
+      "hot",
+      "take it to room 1 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "apple",
+      "soft",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 1 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "water",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "pretzel",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "pretzel",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 6 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "coffee",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "loud",
+      "take it to room 6 and use it with thing 2 there , then drop it .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 1 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "bell",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "take it to room 1 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "ice",
+      "soft",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "quiet",
+      "i do not know .",
+      false
+     ],
+     [
+      "banana",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "banana",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "banana",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 1 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "lemon",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "loud",
+      "i do not know .",
+      false
+     ]
+    ],
+    "elsewhere": [
+     [
+      "apple",
+      "hot",
+      "take it to room 1 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "apple",
+      "soft",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 1 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "water",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "pretzel",
+      "wet",
+      "take it to room 6 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pretzel",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 6 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "coffee",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "loud",
+      "take it to room 6 and use it with thing 2 there , then drop it .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 1 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "bell",
+      "wet",
+      "take it to room 6 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "flower",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "wet",
+      "take it to room 6 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "flower",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "take it to room 1 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "ice",
+      "soft",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "quiet",
+      "i do not know .",
+      false
+     ],
+     [
+      "banana",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "banana",
+      "wet",
+      "take it to room 6 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "banana",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 1 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "lemon",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "loud",
+      "i do not know .",
+      false
+     ]
+    ],
+    "directly": [
+     [
+      "apple",
+      "hot",
+      "take it to room 1 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "apple",
+      "soft",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "rough",
+      "take it to room 3 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "apple",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "sharp",
+      "take it to room 3 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 1 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "water",
+      "hard",
+      "take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "water",
+      "rough",
+      "take it to room 3 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "water",
+      "sharp",
+      "take it to room 3 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "pretzel",
+      "wet",
+      "take it to room 6 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pretzel",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "coffee",
+      "hard",
+      "take it to room 6 and use it with thing 2 there , then take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "coffee",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 1 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "bell",
+      "wet",
+      "take it to room 6 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "flower",
+      "hard",
+      "take it to room 3 and use it with thing 1 there .",
+      false
+     ],
+     [
+      "flower",
+      "wet",
+      "take it to room 6 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "flower",
+      "loud",
+      "take it to room 3 and use it with thing 1 there , then drop it .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "take it to room 1 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "mint",
+      "hard",
+      "take it to room 3 and use it with thing 1 there .",
+      false
+     ],
+     [
+      "mint",
+      "loud",
+      "drop it .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "take it to room 1 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "ice",
+      "soft",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "rough",
+      "take it to room 3 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "ice",
+      "sharp",
+      "drop it .",
+      true
+     ],
+     [
+      "ice",
+      "quiet",
+      "take it to room 3 and use it with thing 1 there , then take it to room 1 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "banana",
+      "hard",
+      "take it to room 6 and use it with thing 2 there , then take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "banana",
+      "wet",
+      "take it to room 6 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "banana",
+      "loud",
+      "take it to room 6 and use it with thing 2 there , then take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 1 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "lemon",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "sharp",
+      "take it to room 3 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "lemon",
+      "loud",
+      "take it to room 3 and use it with thing 1 there .",
+      true
+     ]
+    ],
+    "wrongly": [
+     [
+      "apple",
+      "hot",
+      "take it to room 1 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "apple",
+      "soft",
+      "take it to room 6 and use it with thing 2 there , then take it to room 6 and use it with thing 2 there .",
+      false
+     ],
+     [
+      "apple",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 1 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "water",
+      "hard",
+      "take it to room 1 and use it with thing 0 there , then take it to room 6 and use it with thing 2 there .",
+      false
+     ],
+     [
+      "water",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "pretzel",
+      "wet",
+      "take it to room 6 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pretzel",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 6 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "coffee",
+      "hard",
+      "take it to room 1 and use it with thing 0 there , then take it to room 6 and use it with thing 2 there .",
+      false
+     ],
+     [
+      "coffee",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 1 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "bell",
+      "wet",
+      "take it to room 6 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "flower",
+      "hard",
+      "take it to room 6 and use it with thing 2 there .",
+      false
+     ],
+     [
+      "flower",
+      "wet",
+      "take it to room 6 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "flower",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "take it to room 6 and use it with thing 2 there , then take it to room 1 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "mint",
+      "hard",
+      "take it to room 6 and use it with thing 2 there .",
+      false
+     ],
+     [
+      "mint",
+      "loud",
+      "take it to room 6 and use it with thing 2 there , then drop it .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "take it to room 1 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "ice",
+      "soft",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "rough",
+      "drop it , then take it to room 6 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "ice",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "quiet",
+      "take it to room 6 and use it with thing 2 there .",
+      false
+     ],
+     [
+      "banana",
+      "hard",
+      "take it to room 6 and use it with thing 2 there .",
+      false
+     ],
+     [
+      "banana",
+      "wet",
+      "take it to room 6 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "banana",
+      "loud",
+      "take it to room 1 and use it with thing 0 there , then take it to room 6 and use it with thing 2 there .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 1 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "lemon",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "loud",
+      "take it to room 6 and use it with thing 2 there , then drop it .",
+      true
+     ]
+    ],
+    "wiped": [
+     [
+      "apple",
+      "hot",
+      "take it to room 1 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "apple",
+      "soft",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "apple",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 1 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "water",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "pretzel",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "pretzel",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 6 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "coffee",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 1 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "bell",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "hot",
+      "take it to room 1 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "ice",
+      "soft",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "ice",
+      "quiet",
+      "i do not know .",
+      false
+     ],
+     [
+      "banana",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "banana",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "banana",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 1 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "lemon",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "loud",
+      "i do not know .",
+      false
+     ]
+    ]
+   },
+   "never": {
+    "1 events": 0.2727272727272727,
+    "2 events": 0.0,
+    "both": 0.16666666666666666,
+    "other qualities": 0.0,
+    "warmth": 0.8571428571428571
+   },
+   "elsewhere": {
+    "1 events": 0.45454545454545453,
+    "2 events": 0.0,
+    "both": 0.2777777777777778,
+    "other qualities": 0.13793103448275862,
+    "warmth": 0.8571428571428571
+   },
+   "directly": {
+    "1 events": 0.7727272727272727,
+    "2 events": 0.5,
+    "both": 0.6666666666666666,
+    "other qualities": 0.5862068965517241,
+    "warmth": 1.0
+   },
+   "wrongly": {
+    "1 events": 0.5909090909090909,
+    "2 events": 0.0,
+    "both": 0.3611111111111111,
+    "other qualities": 0.20689655172413793,
+    "warmth": 1.0
+   },
+   "wiped": {
+    "1 events": 0.2727272727272727,
+    "2 events": 0.0,
+    "both": 0.16666666666666666,
+    "other qualities": 0.0,
+    "warmth": 0.8571428571428571
+   }
+  },
+  {
+   "seed": 1007,
+   "log": {
+    "never": [
+     [
+      "chili",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "chili",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "chili",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 5 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "strawberry",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "dry",
+      "take it to room 5 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "strawberry",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "smooth",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "dry",
+      "take it to room 5 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "sponge",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "pretzel",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "pretzel",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 5 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "bell",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 5 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "lemon",
+      "dry",
+      "take it to room 5 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "lemon",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 5 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "water",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "take it to room 5 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "mint",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "loud",
+      "i do not know .",
+      false
+     ]
+    ],
+    "elsewhere": [
+     [
+      "chili",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "chili",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "chili",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 5 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "strawberry",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "dry",
+      "take it to room 5 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "strawberry",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "smooth",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "pretzel",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "pretzel",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 5 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "bell",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 5 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "lemon",
+      "dry",
+      "take it to room 5 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "lemon",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 5 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "water",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "take it to room 5 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "mint",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "loud",
+      "i do not know .",
+      false
+     ]
+    ],
+    "directly": [
+     [
+      "chili",
+      "cold",
+      "take it to room 11 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "chili",
+      "wet",
+      "take it to room 6 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "chili",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 5 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "strawberry",
+      "hard",
+      "take it to room 11 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "strawberry",
+      "dry",
+      "take it to room 5 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "strawberry",
+      "sharp",
+      "take it to room 11 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "strawberry",
+      "loud",
+      "take it to room 11 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "sponge",
+      "hard",
+      "take it to room 11 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "sponge",
+      "smooth",
+      "take it to room 5 and use it with thing 0 there , then drop it .",
+      false
+     ],
+     [
+      "sponge",
+      "dry",
+      "take it to room 5 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "sponge",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "pretzel",
+      "wet",
+      "take it to room 6 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pretzel",
+      "sharp",
+      "drop it .",
+      true
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 11 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "pillow",
+      "hard",
+      "take it to room 5 and use it with thing 0 there , then take it to room 11 and use it with thing 1 there .",
+      false
+     ],
+     [
+      "pillow",
+      "wet",
+      "take it to room 5 and use it with thing 0 there , then take it to room 6 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pillow",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "hard",
+      "take it to room 11 and use it with thing 1 there .",
+      false
+     ],
+     [
+      "flower",
+      "wet",
+      "take it to room 6 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "flower",
+      "loud",
+      "take it to room 6 and use it with thing 2 there , then take it to room 11 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 5 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "bell",
+      "wet",
+      "take it to room 6 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 5 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "lemon",
+      "dry",
+      "take it to room 5 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "lemon",
+      "sharp",
+      "take it to room 11 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "lemon",
+      "loud",
+      "take it to room 11 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "bread",
+      "cold",
+      "take it to room 11 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "bread",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "wet",
+      "take it to room 5 and use it with thing 0 there , then take it to room 6 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "bread",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 11 and use it with thing 1 there , then take it to room 5 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "water",
+      "hard",
+      "take it to room 11 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "water",
+      "rough",
+      "take it to room 11 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "water",
+      "sharp",
+      "take it to room 11 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "mint",
+      "hot",
+      "take it to room 6 and use it with thing 2 there , then take it to room 5 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "mint",
+      "hard",
+      "take it to room 11 and use it with thing 1 there .",
+      false
+     ],
+     [
+      "mint",
+      "loud",
+      "i do not know .",
+      false
+     ]
+    ],
+    "wrongly": [
+     [
+      "chili",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "chili",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "chili",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 5 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "strawberry",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "dry",
+      "take it to room 5 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "strawberry",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "smooth",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "dry",
+      "take it to room 5 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "sponge",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "pretzel",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "pretzel",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 5 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "bell",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 5 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "lemon",
+      "dry",
+      "take it to room 5 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "lemon",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 5 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "water",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "take it to room 5 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "mint",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "loud",
+      "i do not know .",
+      false
+     ]
+    ],
+    "wiped": [
+     [
+      "chili",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "chili",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "chili",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 5 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "strawberry",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "dry",
+      "take it to room 5 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "strawberry",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "smooth",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "dry",
+      "take it to room 5 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "sponge",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "sponge",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "pretzel",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "pretzel",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "pillow",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "flower",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 5 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "bell",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 5 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "lemon",
+      "dry",
+      "take it to room 5 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "lemon",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "cold",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "wet",
+      "i do not know .",
+      false
+     ],
+     [
+      "bread",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 5 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "water",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "hot",
+      "take it to room 5 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "mint",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "mint",
+      "loud",
+      "i do not know .",
+      false
+     ]
+    ]
+   },
+   "never": {
+    "1 events": 0.32,
+    "2 events": 0.0,
+    "both": 0.20512820512820512,
+    "other qualities": 0.0967741935483871,
+    "warmth": 0.625
+   },
+   "elsewhere": {
+    "1 events": 0.28,
+    "2 events": 0.0,
+    "both": 0.1794871794871795,
+    "other qualities": 0.06451612903225806,
+    "warmth": 0.625
+   },
+   "directly": {
+    "1 events": 0.92,
+    "2 events": 0.35714285714285715,
+    "both": 0.717948717948718,
+    "other qualities": 0.6451612903225806,
+    "warmth": 1.0
+   },
+   "wrongly": {
+    "1 events": 0.32,
+    "2 events": 0.0,
+    "both": 0.20512820512820512,
+    "other qualities": 0.0967741935483871,
+    "warmth": 0.625
+   },
+   "wiped": {
+    "1 events": 0.32,
+    "2 events": 0.0,
+    "both": 0.20512820512820512,
+    "other qualities": 0.0967741935483871,
+    "warmth": 0.625
+   }
+  },
+  {
+   "seed": 1008,
+   "log": {
+    "never": [
+     [
+      "coin",
+      "hot",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "coin",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "pillow",
+      "hard",
+      "take it to room 3 and use it with thing 1 there , then take it to room 3 and use it with thing 1 there .",
+      false
+     ],
+     [
+      "pillow",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pillow",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "coffee",
+      "hard",
+      "take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "coffee",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "loud",
+      "take it to room 3 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "banana",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "banana",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "banana",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "water",
+      "hard",
+      "take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "water",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "sharp",
+      "take it to room 3 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "snow",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "rough",
+      "yes , the snow is rough .",
+      false
+     ],
+     [
+      "snow",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "bell",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "chocolate",
+      "rough",
+      "take it to room 9 and use it with thing 2 there , then drop it .",
+      true
+     ],
+     [
+      "chocolate",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "chocolate",
+      "sharp",
+      "take it to room 9 and use it with thing 2 there , then drop it .",
+      true
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "lemon",
+      "dry",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "lemon",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "strawberry",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "pretzel",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pretzel",
+      "sharp",
+      "take it to room 9 and use it with thing 2 there , then drop it .",
+      true
+     ],
+     [
+      "rock",
+      "hot",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "rock",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ]
+    ],
+    "elsewhere": [
+     [
+      "coin",
+      "hot",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "coin",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "pillow",
+      "hard",
+      "take it to room 9 and use it with thing 2 there , then take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "pillow",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pillow",
+      "loud",
+      "take it to room 9 and use it with thing 2 there , then take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "coffee",
+      "hard",
+      "take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "coffee",
+      "rough",
+      "take it to room 3 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "coffee",
+      "sharp",
+      "take it to room 3 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "coffee",
+      "loud",
+      "take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "banana",
+      "hard",
+      "take it to room 9 and use it with thing 2 there , then take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "banana",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "banana",
+      "loud",
+      "take it to room 9 and use it with thing 2 there , then take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "water",
+      "hard",
+      "take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "water",
+      "rough",
+      "take it to room 3 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "water",
+      "sharp",
+      "take it to room 3 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "snow",
+      "hard",
+      "take it to room 9 and use it with thing 2 there , then take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "snow",
+      "rough",
+      "yes , the snow is rough .",
+      false
+     ],
+     [
+      "snow",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "loud",
+      "take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "bell",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "chocolate",
+      "rough",
+      "take it to room 9 and use it with thing 2 there , then drop it .",
+      true
+     ],
+     [
+      "chocolate",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "chocolate",
+      "sharp",
+      "take it to room 9 and use it with thing 2 there , then drop it .",
+      true
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "lemon",
+      "dry",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "lemon",
+      "sharp",
+      "take it to room 3 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "lemon",
+      "loud",
+      "take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "strawberry",
+      "hard",
+      "take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "strawberry",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "sharp",
+      "take it to room 3 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "strawberry",
+      "loud",
+      "take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "pretzel",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pretzel",
+      "sharp",
+      "take it to room 9 and use it with thing 2 there , then drop it .",
+      true
+     ],
+     [
+      "rock",
+      "hot",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "rock",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ]
+    ],
+    "directly": [
+     [
+      "coin",
+      "hot",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "coin",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "pillow",
+      "hard",
+      "take it to room 9 and use it with thing 2 there , then take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "pillow",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pillow",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "coffee",
+      "hard",
+      "take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "coffee",
+      "rough",
+      "take it to room 3 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "coffee",
+      "sharp",
+      "take it to room 3 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "coffee",
+      "loud",
+      "take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "banana",
+      "hard",
+      "take it to room 3 and use it with thing 1 there .",
+      false
+     ],
+     [
+      "banana",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "banana",
+      "loud",
+      "take it to room 3 and use it with thing 1 there , then drop it .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "water",
+      "hard",
+      "take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "water",
+      "rough",
+      "take it to room 3 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "water",
+      "sharp",
+      "take it to room 3 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "snow",
+      "hard",
+      "take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "snow",
+      "rough",
+      "yes , the snow is rough .",
+      false
+     ],
+     [
+      "snow",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "loud",
+      "take it to room 9 and use it with thing 2 there , then take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "bell",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "chocolate",
+      "rough",
+      "take it to room 3 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "chocolate",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "chocolate",
+      "sharp",
+      "drop it .",
+      true
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "lemon",
+      "dry",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "lemon",
+      "sharp",
+      "take it to room 3 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "lemon",
+      "loud",
+      "take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "strawberry",
+      "hard",
+      "take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "strawberry",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "sharp",
+      "take it to room 3 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "strawberry",
+      "loud",
+      "take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "pretzel",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pretzel",
+      "sharp",
+      "drop it .",
+      true
+     ],
+     [
+      "rock",
+      "hot",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "rock",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ]
+    ],
+    "wrongly": [
+     [
+      "coin",
+      "hot",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "coin",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "pillow",
+      "hard",
+      "take it to room 3 and use it with thing 1 there , then take it to room 3 and use it with thing 1 there .",
+      false
+     ],
+     [
+      "pillow",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pillow",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "coffee",
+      "hard",
+      "take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "coffee",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "loud",
+      "take it to room 3 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "banana",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "banana",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "banana",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "water",
+      "hard",
+      "take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "water",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "snow",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "rough",
+      "yes , the snow is rough .",
+      false
+     ],
+     [
+      "snow",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "bell",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "chocolate",
+      "rough",
+      "take it to room 9 and use it with thing 2 there , then drop it .",
+      true
+     ],
+     [
+      "chocolate",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "chocolate",
+      "sharp",
+      "take it to room 9 and use it with thing 2 there , then drop it .",
+      true
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "lemon",
+      "dry",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "lemon",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "strawberry",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "pretzel",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pretzel",
+      "sharp",
+      "take it to room 9 and use it with thing 2 there , then drop it .",
+      true
+     ],
+     [
+      "rock",
+      "hot",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "rock",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ]
+    ],
+    "wiped": [
+     [
+      "coin",
+      "hot",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "coin",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pillow",
+      "cold",
+      "take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "pillow",
+      "hard",
+      "take it to room 3 and use it with thing 1 there , then take it to room 3 and use it with thing 1 there .",
+      false
+     ],
+     [
+      "pillow",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pillow",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "cold",
+      "take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "coffee",
+      "hard",
+      "take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "coffee",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "coffee",
+      "loud",
+      "take it to room 3 and use it with thing 1 there , then drop it .",
+      true
+     ],
+     [
+      "banana",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "banana",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "banana",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "hot",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "water",
+      "hard",
+      "take it to room 3 and use it with thing 1 there .",
+      true
+     ],
+     [
+      "water",
+      "rough",
+      "i do not know .",
+      false
+     ],
+     [
+      "water",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "hot",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "snow",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "rough",
+      "yes , the snow is rough .",
+      false
+     ],
+     [
+      "snow",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "snow",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "bell",
+      "hot",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "bell",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "chocolate",
+      "rough",
+      "take it to room 9 and use it with thing 2 there , then drop it .",
+      true
+     ],
+     [
+      "chocolate",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "chocolate",
+      "sharp",
+      "take it to room 9 and use it with thing 2 there , then drop it .",
+      true
+     ],
+     [
+      "lemon",
+      "hot",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "lemon",
+      "dry",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "lemon",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "lemon",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "hot",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "strawberry",
+      "hard",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "dry",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "sharp",
+      "i do not know .",
+      false
+     ],
+     [
+      "strawberry",
+      "loud",
+      "i do not know .",
+      false
+     ],
+     [
+      "pretzel",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ],
+     [
+      "pretzel",
+      "sharp",
+      "take it to room 9 and use it with thing 2 there , then drop it .",
+      true
+     ],
+     [
+      "rock",
+      "hot",
+      "take it to room 10 and use it with thing 0 there .",
+      true
+     ],
+     [
+      "rock",
+      "wet",
+      "take it to room 9 and use it with thing 2 there .",
+      true
+     ]
+    ]
+   },
+   "never": {
+    "1 events": 0.7931034482758621,
+    "2 events": 0.08333333333333333,
+    "both": 0.5853658536585366,
+    "other qualities": 0.46875,
+    "warmth": 1.0
+   },
+   "elsewhere": {
+    "1 events": 0.9655172413793104,
+    "2 events": 0.8333333333333334,
+    "both": 0.926829268292683,
+    "other qualities": 0.90625,
+    "warmth": 1.0
+   },
+   "directly": {
+    "1 events": 0.9655172413793104,
+    "2 events": 0.5833333333333334,
+    "both": 0.8536585365853658,
+    "other qualities": 0.8125,
+    "warmth": 1.0
+   },
+   "wrongly": {
+    "1 events": 0.7931034482758621,
+    "2 events": 0.0,
+    "both": 0.5609756097560976,
+    "other qualities": 0.4375,
+    "warmth": 1.0
+   },
+   "wiped": {
+    "1 events": 0.7931034482758621,
+    "2 events": 0.0,
+    "both": 0.5609756097560976,
+    "other qualities": 0.4375,
+    "warmth": 1.0
+   }
+  }
+ ]
+}

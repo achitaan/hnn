@@ -30,6 +30,7 @@ import argparse
 import copy
 import json
 import os
+import re
 from concurrent.futures import ProcessPoolExecutor
 from functools import partial
 from pathlib import Path
@@ -46,7 +47,7 @@ from neurogenesis.conversation.conversation import Conversation
 from neurogenesis.conversation.joined_benchmark import who_did_what
 from neurogenesis.mind import held_out_wordings
 from neurogenesis.mind.lessons import COMPARE, HAPPEN, HOW, MAKE, TALK, WHY, WISH
-from neurogenesis.mind.mind import Mind, learn_skill, learn_what_is_called_for
+from neurogenesis.mind.mind import Mind, learn_skills
 from neurogenesis.training.tool_practice import bench_with
 from neurogenesis.transformer.asking_benchmark import answer_about, ask as ask_twice
 from neurogenesis.transformer.fair_benchmark import (
@@ -126,9 +127,7 @@ def raise_minds(seed: int, folder: Path) -> None:
     start = Mind.of(joined_brain(seed, folder, get_brain(seed, folder)))
     for which, skills in {**ALONE, JOINED: ("wishes", "events", "tools", "acting")}.items():
         mind = copy.deepcopy(start)
-        for skill in skills:
-            learn_skill(mind, skill, seed)
-        learn_what_is_called_for(mind, seed)
+        learn_skills(mind, seed, skills)
         mind.save(paths[which])
     _notebook(seed, folder).unlink(missing_ok=True)
     mind.model.notebook = Notebook(_notebook(seed, folder))
@@ -254,6 +253,31 @@ def _yes_or_no(reply: str, yes: bool) -> bool:
     return reply.split()[:1] == ["yes" if yes else "no"]
 
 
+_PLACE = re.compile(r"\b(stove|freezer|(?:room|place) (\d+))\b")
+
+
+def what_happens(said: str, home: HomeWorld) -> Optional[List[str]]:
+    """
+    What really happens to a thing when somebody follows the answer. "heat it" is heating, and so is using
+    it at the stove, but the answer has to say where: "take it to room 4 and use it there" or "use the stove".
+    None if there is nothing in it to follow, or more than two steps.
+    """
+    steps, place = [], None
+    for clause in said.split(" , then "):
+        named = _PLACE.search(clause)
+        if named:
+            place = {"stove": home.stove, "freezer": home.freezer}.get(named[1], named[2])
+        for word in clause.split():
+            if word in EVENTS:
+                steps.append(word)
+            elif word == "use":
+                happens = None if place is None else {home.stove: "heat", home.freezer: "cool"}.get(int(place))
+                if happens is None:
+                    return None
+                steps.append(happens)
+    return steps if 0 < len(steps) <= 2 else None
+
+
 class Examiner:
     """Makes up short talks. What is true in them is worked out from the real world, which the brain never sees."""
 
@@ -324,8 +348,8 @@ class Examiner:
         self.mind.say(f"i see a {a} .")
 
         def works(said: str) -> bool:
-            steps = [w for w in said.split() if w in EVENTS]
-            return 0 < len(steps) <= 2 and has(happen_in_turn(real_state(a), steps), q) is True
+            steps = what_happens(said, HomeWorld.large(self.seed))
+            return steps is not None and has(happen_in_turn(real_state(a), steps), q) is True
         self.note("how", HOW, self.phrase("how", r=self.pick([f"the {a}", "it"]), q=q), works)
         self.note("make", MAKE, self.phrase("make", r=self.pick([f"the {a}", "it"]), q=q), lambda said: said.endswith(f"is {q} ."))
 
