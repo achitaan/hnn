@@ -169,3 +169,12 @@ def test_the_same_event_told_again_today_is_of_today(telling):
     assert not [c for a in telling.accounts("happened") for c in a.clauses]
     telling.say("the girl kicked the bell .")
     assert [c.does for a in telling.accounts("happened") for c in a.clauses] == ["kick"]
+
+
+def test_telling_about_a_thing_that_is_here_needs_no_memory(mind):
+    """One raised brain in two took "tell me about the bell" for a question about what it was told."""
+    from neurogenesis.mind.recalling import ABOUT
+    mind.say("i see a coffee and a chili .")
+    mind.recaller.sort = lambda shape, possible: ABOUT if ABOUT in possible else "else"
+    assert "told me nothing" not in mind.say("tell me about the chili .").text
+    assert "told me nothing" in mind.say("what did i tell you about the chili ?").text

@@ -420,7 +420,10 @@ class Recall(Conversation):
         said = some and bool(qualities) or bool(things) and bool(deeds)
         possible = {ELSE, *([ABOUT] if some else ()), *([WHEN, DID] if said else ()), *([DAY] if when is not None else ()),
                     *([THEN] if when and some and qualities else ())}
-        return self.recaller.sort(shape, frozenset(possible))
+        kind = self.recaller.sort(shape, frozenset(possible))
+        if kind == ABOUT and things and self.name(things[0]) in self.scene and not {"i", "you", "we"} & {*words} and not self._still_so(self.name(things[0])):
+            return ELSE         # nobody said anything about it and it is right here, so "tell me about the bell" asks what it is like
+        return kind
 
     def _asks_for_what_was_said(self, words: Sequence[str]) -> bool:
         return self._kind_of_recall(words) != ELSE or self._said_once(words) is not None
