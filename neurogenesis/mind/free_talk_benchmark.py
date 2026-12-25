@@ -19,6 +19,7 @@ Every utterance meets the same brain, as it was before all others. Uses the brai
 
     python3 -m neurogenesis.mind.free_talk_benchmark --dir /tmp/brains
     python3 -m neurogenesis.mind.free_talk_benchmark --dir /tmp/brains --final --out results/free_talk_final.json
+    python3 -m neurogenesis.mind.free_talk_benchmark --dir /tmp/brains --again        # does an answer teach it anything?
 """
 
 from __future__ import annotations
@@ -223,6 +224,38 @@ def examine(mind: Mind, items: List[Item]) -> List[Dict[str, Any]]:
     return [aside(partial(one, item)) for item in items]
 
 
+def ask_again(mind: Mind, seed: int, wordings: free_talk.Wordings) -> List[Dict[str, Any]]:
+    """
+    Does an answer to its question teach it anything? For every made-up wording it asks about, and gets right once it was
+    told "yes": the same wording about other things, by the brain that was answered and by one that was not.
+    """
+    scenes = Scenes(seed, wordings)
+
+    def right(item: Item) -> bool:
+        _, text, begin, is_right, _ = item
+        begin(mind)
+        return bool(is_right(mind, mind.say(text).text))
+
+    def answered(first: Item, second: Item) -> Optional[bool]:
+        _, text, begin, is_right, _ = first
+        begin(mind)
+        if _asks(mind.say(text).text) and mind.guess is not None and is_right(mind, mind.say("yes .").text):
+            return right(second)
+        return None
+    out = []
+    for kind, group in wordings.items():
+        for wording in group:
+            first, second = scenes.item(kind, wording), scenes.item(kind, wording)
+            after = aside(partial(answered, first, second))
+            if after is not None:
+                out.append({"kind": kind, "wording": wording, "answered": after, "not answered": aside(partial(right, second))})
+    return out
+
+
+def run_again(seed: int, folder: Path, final: bool, which: str) -> List[Dict[str, Any]]:
+    return ask_again(get_mind(seed, which, folder), seed, free_talk.FINAL if final else free_talk.DEV)
+
+
 def run_job(job: Tuple[int, int], folder: Path, final: bool, which: str, parts: int, only: Optional[str]) -> Tuple[int, List[Dict[str, Any]]]:
     seed, part = job
     items = Scenes(seed, free_talk.FINAL if final else free_talk.DEV).items("valid_unseen" if final else "valid_seen", PER_WORDING, PER_INSTRUCTION)
@@ -252,8 +285,20 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--out", type=Path)
     ap.add_argument("--against", type=Path, help="an earlier --out, for the difference brain by brain")
     ap.add_argument("--log", type=Path, help="every utterance and reply")
+    ap.add_argument("--again", action="store_true", help="only whether being answered helps with the same wording later")
     args = ap.parse_args(argv)
     seeds = args.seeds or (FINAL_SEEDS if args.final else DEV_SEEDS)
+    if args.again:
+        with ProcessPoolExecutor(args.workers or os.cpu_count() or 1) as pool:
+            found = list(pool.map(partial(run_again, folder=args.dir, final=args.final, which=args.which), seeds))
+        rates = {how: [float(np.mean([r[how] for r in rows])) for rows in found if rows] for how in ("answered", "not answered")}
+        d = paired(rates["answered"], rates["not answered"])
+        print(f"wordings asked about: {[len(rows) for rows in found]}")
+        print(f"the same wording again, right: {100 * np.mean(rates['answered']):.1f} if it was answered, {100 * np.mean(rates['not answered']):.1f} if not, "
+              f"{100 * d.mean:+.1f} ({100 * d.low:+.1f} to {100 * d.high:+.1f})")
+        if args.out:
+            args.out.write_text(json.dumps({"final": args.final, "seeds": list(seeds), "rates": rates, "difference": d._asdict(), "rows": found}, indent=1))
+        return 0
     parts = 4
     run = partial(run_job, folder=args.dir, final=args.final, which=args.which, parts=parts, only=args.only)
     rows: Dict[int, List[Dict[str, Any]]] = {s: [] for s in seeds}

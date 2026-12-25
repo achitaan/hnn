@@ -118,6 +118,7 @@ Every change **must** preserve these invariants:
   - `meaning_benchmark.py` — does the brain understand words it was never taught, in conversation? Words are in `held_out_words.py`: DEV for tuning, FINAL only for reporting.
   - `words_benchmark.py` — the store at 1,000 to 30,000 words. `speech_benchmark.py` — what a growing vocabulary costs the speech cortex.
   - `childes.py` — downloads speech to children (AO-CHILDES, to listen to) and speech with linguists' tags (UD English-CHILDES, only for scoring) to `~/.cache/neurogenesis`. Neither may be committed.
+  - `instructions.py`, `instructions.tsv.gz` — real household instructions from ALFRED (MIT licence) with what became of the thing. `build_instructions.py` makes the table. The brain learns only from `train`; `valid_seen` is for tuning and `valid_unseen` for reporting.
   - `listening.py` — `gpt-talk` lets another process listen to the speech while the brain already talks. The process goes on when the conversation ends, and its result appears all at once.
   - `word_kinds.py` — `WordKinds`, a separate spiking circuit that finds kinds of words from the common words around them, and places new words. `Listener` uses it to hear a word no lesson had as the known word used most alike; `at_home` judges sentences.
   - `benchmark.py` — kinds of words: agreement with the tags, new words, and k-means for comparison. Same seeds as `fair_benchmark`.
@@ -139,6 +140,9 @@ Every change **must** preserve these invariants:
   - `mind.py` — `Mind`: a `Conversation` that also meets real things, asks what they are, fetches tools, thinks events through, gives reasons, carries out plans, gets what is wished for, and keeps a notebook. `Switchboard` learns which skill a sentence needs. `learn_everything` teaches it all, `save`/`load` keep it all.
   - `lessons.py` — sentences that call for each skill. `held_out_wordings.py` — test wordings: DEV for tuning, FINAL only for reporting. Never copy either into the lessons.
   - `benchmark.py` — what each skill loses when one brain learns all of them (alone, joined, and later, after 20 new things), and one talk in which nobody says which skill is needed. Same seeds as `fair_benchmark`.
+  - `gist.py` — `Gist`: a second, looser way to listen. Every word counts wherever it stands, with what the dictionary says of it. Learns from `language/instructions.py`, the first lessons and real talk to children. `Trust`: how often each way of listening was right with wordings it had not met yet (counted, not spiking).
+  - `readings.py` — `Readings`, a part of `Mind`: settles which way of listening to believe, asks back ("do you want me to cool the pillow ?") when neither is trusted more than `SURE_OF_WORDS`, and learns from the "yes". `learn_gist` teaches it, after everything else.
+  - `free_talk.py`, `free_talk_benchmark.py` — what people say in their own words. DEV for tuning, FINAL only for reporting. Never copy either into lessons.
   - `one_brain_benchmark.py` — the brain with every skill inside all that is around it (`family.Talk` for corrections, `grounding.Whole` for everyday things): does anything get worse, how far a plan has to be trusted, and how large it all is.
   - What the skills share: `Mind.meanings` (one row of links per word) and `Mind.diary`. `Mind._pick_up` learns a word that somebody says in passing of a thing that is there; `Mind.sleep` also goes over the diary (`learn_from_diary`). "How" and "why" use `reasoning.plans_for` and answer "i do not know" when no plan is trusted more than `SURE_ENOUGH`.
 - `neurogenesis/world/` — Synthetic multi-sensory concept stimuli.
@@ -236,6 +240,7 @@ python3 -m neurogenesis.transformer.tool_talk_benchmark      # about 20 min on 4
 python3 -m neurogenesis.benchmarks.scaling_benchmark          # 24 to 300 objects; about 6 min on 4 cores
 python3 -m neurogenesis.mind.benchmark --dir /tmp/brains     # one brain with all skills; the first time it raises brains and teaches them, about 12 min per 4 seeds
 python3 -m neurogenesis.mind.one_brain_benchmark --dir /tmp/brains   # uses the minds of mind.benchmark; --whole adds the everyday things (raises them first, 13 min per brain)
+python3 -m neurogenesis.mind.free_talk_benchmark --dir /tmp/brains   # wordings nobody prepared; uses the minds of mind.benchmark; about 5 min (final seeds 10 min). --again: does an answer teach it the wording
 python3 -m neurogenesis.benchmarks.word_meanings_benchmark --dir /tmp/brains   # is a word heard in one skill understood in another; needs the minds of mind.benchmark; about 5 min (final seeds 10 min)
 python3 -m neurogenesis.transformer.whole_brain_benchmark    # one brain, every skill; about 25 min on 4 cores
 python3 -m neurogenesis.language_test.run joined             # every language skill in one brain; raises it first (25 min per brain, kept in /tmp)
