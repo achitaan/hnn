@@ -77,8 +77,9 @@ def _admits(reply: str) -> bool:
     return any(x in reply for x in ("what does ", "not know", "nothing", "not remember", "never", "not understand"))
 
 
-def make_life(seed: int, final: bool) -> Life:
-    words = held_out_memory.FINAL if final else held_out_memory.DEV
+def make_life(seed: int, wordings: str) -> Life:
+    """`wordings`: DEV, SECOND or FINAL."""
+    words, free, never = (getattr(held_out_memory, wordings + part) for part in ("", "_FREE", "_NEVER"))
     rng = np.random.default_rng((seed, 240_000))
     life = Life()
 
@@ -158,10 +159,10 @@ def make_life(seed: int, final: bool) -> Life:
     for n in life.never_told_of[:3]:
         ask("never", "about", _admits, n=n)
         ask("never", "when", _admits, n=n, q=pick(QUALITIES))
-    for told, asked, key in (held_out_memory.FINAL_FREE if final else held_out_memory.DEV_FREE):
+    for told, asked, key in free:
         life.said[int(rng.integers(DAYS))].append(told)
         life.asked.append(("free", asked, lambda said, key=key: key in said.split()))
-    for asked in held_out_memory.FINAL_NEVER if final else held_out_memory.DEV_NEVER:
+    for asked in never:
         life.asked.append(("never", asked, _admits))
     for day in range(DAYS):
         life.said[day] = [life.said[day][int(i)] for i in rng.permutation(len(life.said[day]))]
@@ -225,12 +226,12 @@ def leaks(mind: Any, untold: Any, life: Life, seed: int, n: int = 60, log: Optio
 
 def wiped(mind: Any) -> Any:
     out = copy.deepcopy(mind)
-    if hasattr(out, "forget_told"):
+    if hasattr(getattr(out, "conversation", out), "forget_told"):       # a brain before this change forgets by itself
         out.forget_told()
     return out
 
 
-def test(seed: int, folder: Path, final: bool, through_talk: bool = False, misled: bool = False, log: Optional[List[Any]] = None) -> Dict[str, Dict[str, float]]:
+def test(seed: int, folder: Path, wordings: str, through_talk: bool = False, misled: bool = False, log: Optional[List[Any]] = None) -> Dict[str, Dict[str, float]]:
     def ready(path: Path) -> Any:
         mind = Mind.load(path)
         if getattr(mind, "recaller", True) is None:         # a brain raised before it could be asked such things
@@ -246,7 +247,7 @@ def test(seed: int, folder: Path, final: bool, through_talk: bool = False, misle
     if through_talk:
         from neurogenesis.mind.one_brain_benchmark import get_speaker
         start.speaker = get_speaker(seed, folder)
-    life, other = make_life(seed, final), make_life(seed + 50_000, final)
+    life, other = make_life(seed, wordings), make_life(seed + 50_000, wordings)
     after = live(copy.deepcopy(start), life, seed, ready)
     untold = wiped(after)
     out = {"remembers": question(after, life, log), "untold": question(untold, life), "same reply as untold": leaks(after, untold, life, seed, log=log)}
@@ -257,15 +258,16 @@ def test(seed: int, folder: Path, final: bool, through_talk: bool = False, misle
     return out
 
 
-def _job(job: Tuple[int, bool, bool, bool], folder: Path) -> Dict[str, Any]:
-    seed, final, through_talk, misled = job
+def _job(job: Tuple[int, str, bool, bool], folder: Path) -> Dict[str, Any]:
+    seed, wordings, through_talk, misled = job
     log: List[Any] = []
-    return {"seed": seed, "sections": test(seed, folder, final, through_talk, misled, log), "log": log}
+    return {"seed": seed, "sections": test(seed, folder, wordings, through_talk, misled, log), "log": log}
 
 
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--final", action="store_true", help="report on the reserved final seeds and wordings")
+    ap.add_argument("--wordings", choices=("DEV", "SECOND"), default="DEV", help="for the tuning seeds")
     ap.add_argument("--dir", type=Path, default=Path("/tmp/brains"), help="where raised brains are kept, in minds/ (`mind.benchmark` raises them)")
     ap.add_argument("--through-talk", action="store_true", help="speak to it as `gpt-talk` does, with corrections around it")
     ap.add_argument("--misled", action="store_true", help="also test a brain that remembers another life")
@@ -273,9 +275,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--log", action="store_true", help="print what went wrong (tuning seeds only)")
     ap.add_argument("--out", type=Path)
     args = ap.parse_args(argv)
-    seeds = FINAL_SEEDS if args.final else DEV_SEEDS
+    seeds, wordings = (FINAL_SEEDS, "FINAL") if args.final else (DEV_SEEDS, args.wordings)
     with ProcessPoolExecutor(args.workers or os.cpu_count() or 1) as pool:
-        rows = list(pool.map(partial(_job, folder=args.dir), [(s, args.final, args.through_talk, args.misled) for s in seeds]))
+        rows = list(pool.map(partial(_job, folder=args.dir), [(s, wordings, args.through_talk, args.misled) for s in seeds]))
     for section in rows[0]["sections"]:
         print(section)
         for k in rows[0]["sections"][section]:
@@ -288,7 +290,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                     print(r["seed"], kind, "|", asked, "->", said)
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
-        args.out.write_text(json.dumps({"seeds": list(seeds), "final": args.final, "through_talk": args.through_talk,
+        args.out.write_text(json.dumps({"seeds": list(seeds), "wordings": wordings, "through_talk": args.through_talk,
                                         "per_seed": {r["seed"]: r["sections"] for r in rows}}, indent=2))
     return 0
 

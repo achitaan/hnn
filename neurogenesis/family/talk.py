@@ -343,6 +343,13 @@ class Talk:
         self._here, self.last, self.puzzle = len(self.told), None, None
         self.conversation.start_over()
 
+    def forget_told(self) -> None:
+        """Lose all that was told, on any day."""
+        self.told = []
+        if isinstance(self.conversation, Recall):
+            self.conversation.forget_told()
+        self.start_over()
+
     def judge(self, sentences: Sequence[str]) -> Optional[List[float]]:
         return self.conversation.judge(sentences)
 

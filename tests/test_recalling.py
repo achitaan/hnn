@@ -33,7 +33,7 @@ def mind(raised):
 
 
 def test_no_held_out_wording_is_in_the_lessons():
-    asked = {w for words in (held_out_memory.DEV, held_out_memory.FINAL) for kind in ("was", "when", "about", "did", "day") for w in words[kind]}
+    asked = {w for words in (held_out_memory.DEV, held_out_memory.SECOND, held_out_memory.FINAL) for kind in ("was", "when", "about", "did", "day") for w in words[kind]}
     same = {w.replace("{r}", "the {n}").replace("{s}", "the {n} is {q}").replace("<when>", x) for ways in LESSONS.values() for w in ways for x in ("{when}", "{day}")}
     assert not asked & same
 
@@ -126,5 +126,5 @@ def test_a_diary_keeps_hearsay_apart(tmp_path):
 
 
 def test_the_same_life_is_asked_of_every_brain():
-    a, b = make_life(1, False), make_life(1, False)
+    a, b = make_life(1, "DEV"), make_life(1, "DEV")
     assert a.said == b.said and [x[:2] for x in a.asked] == [x[:2] for x in b.asked]

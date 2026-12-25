@@ -1,8 +1,8 @@
 """
 Ways of asking for what was said on earlier days, which no lesson uses.
 
-Written before the code that understands them. DEV may be used while tuning. FINAL is only for reporting a
-finished change: never tune on it, and never copy from it into the lessons (`mind.recalling`).
+Written before the code that understands them. DEV and SECOND may be used while tuning; SECOND was FINAL for the
+first report (`results/told_first_final.json`). FINAL is only for reporting a finished change: never tune on it, and never copy from it into the lessons (`mind.recalling`).
 
   {n}  a thing    {q}  a quality    {a} {past} {b}  who did what to whom ({plain}, {done}: other forms of the verb)
   {when}  "yesterday", "three days ago"    {day}  the same, for a whole day
@@ -29,7 +29,7 @@ DEV: Wordings = {
     "day": ("what happened {day} ?", "what did i tell you {day} ?"),
 }
 
-FINAL: Wordings = {
+SECOND: Wordings = {
     "tell": ("the {n} is {q} .", "by the way , the {n} is {q} .", "the {n} is {q} today ."),
     "deny": ("the {n} is not {q} .", "the {n} is not {q} now ."),
     "do": ("i {e} the {n} .", "we {e} the {n} ."),
@@ -57,7 +57,7 @@ DEV_FREE: Free = (
     ("i work at the library .", "where do i work ?", "library"),
     ("the keys are in the drawer .", "where are the keys ?", "drawer"),
 )
-FINAL_FREE: Free = (
+SECOND_FREE: Free = (
     ("my brother is called tom .", "what is my brother called ?", "tom"),
     ("the meeting starts at noon .", "when does the meeting start ?", "noon"),
     ("i was born in lisbon .", "where was i born ?", "lisbon"),
@@ -69,4 +69,32 @@ FINAL_FREE: Free = (
 )
 # The same sort of questions about things that nobody ever mentioned
 DEV_NEVER = ("what is my uncle called ?", "when is the party ?", "where is the hammer ?", "who feeds the horse ?")
-FINAL_NEVER = ("what is my cousin called ?", "when does the concert begin ?", "where did i put the scissors ?", "what is the colour of my bicycle ?")
+SECOND_NEVER = ("what is my cousin called ?", "when does the concert begin ?", "where did i put the scissors ?", "what is the colour of my bicycle ?")
+
+
+# Written after the first report and before anything was changed because of it
+FINAL: Wordings = {
+    "tell": ("the {n} is {q} .", "listen , the {n} is {q} .", "i just noticed that the {n} is {q} .", "the {n} has become {q} ."),
+    "deny": ("the {n} is not {q} .", "sorry , but the {n} is not {q} ."),
+    "do": ("i {e} the {n} .", "then i {e} the {n} ."),
+    "event": ("the {a} {past} the {b} .", "the {b} has been {done} by the {a} .", "this morning the {a} {past} the {b} ."),
+    "now": ("is the {n} {q} ?", "so is the {n} {q} ?", "would you say the {n} is {q} ?"),
+    "was": ("can you recall whether the {n} was {q} {when} ?", "{when} the {n} was {q} , right ?", "if you think back to {when} , was the {n} {q} ?"),
+    "when": ("what day was it when i told you the {n} is {q} ?", "how many days have passed since i said the {n} is {q} ?", "tell me when you first heard that the {n} is {q} ."),
+    "about": ("what have you been told about the {n} ?", "sum up what i said about the {n} .", "is there anything you remember about the {n} ?"),
+    "did": ("am i right that i told you the {n} is {q} ?", "did i mention that the {n} is {q} ?", "has it ever come up that the {n} is {q} ?"),
+    "who": ("who {past} the {b} ?", "do you happen to know who {past} the {b} ?", "which one {past} the {b} ?"),
+    "whom": ("what did the {a} {plain} ?", "what was it that the {a} {past} ?"),
+    "day": ("what did you find out {day} ?", "give me the news from {day} .", "what all happened {day} ?"),
+}
+FINAL_FREE: Free = (
+    ("my daughter is called emma .", "what is my daughter called ?", "emma"),
+    ("the bakery opens at six .", "when does the bakery open ?", "six"),
+    ("i grew up in norway .", "where did i grow up ?", "norway"),
+    ("my lucky number is forty .", "what is my lucky number ?", "forty"),
+    ("the plumber comes on thursday .", "when does the plumber come ?", "thursday"),
+    ("the bicycle is parked behind the school .", "where is the bicycle parked ?", "school"),
+    ("my son is allergic to peanuts .", "what is my son allergic to ?", "peanuts"),
+    ("we moved here in march .", "when did we move here ?", "march"),
+)
+FINAL_NEVER = ("what is my nephew called ?", "when does the museum close ?", "where is my umbrella ?", "what is the name of my boss ?")
