@@ -71,7 +71,7 @@ class Standards:
     for cold what seems colder than not, but only when that is clear is it sure of it without ever having asked.
     """
     LEVELS = np.linspace(-0.6, 0.6, 13)
-    AT_FIRST = (-0.1, 0.0, 0.3), (0.0, 0.4, 1.0)      # how clear, and how likely a "yes" is then
+    AT_FIRST = (-0.1, 0.0, 0.45), (0.0, 0.35, 1.0)      # how clear, and how likely a "yes" is then
     YES, NO = 1.0, 0.3               # strength of a synapse at first; below 0.3 the neurons do not fire in time
 
     def __init__(self, words: Sequence[str], seed: int = 0):
@@ -122,6 +122,7 @@ class Dweller(Housekeeper):
     UNSURE = 0.15            # below this chance, or above 1 minus this, it does not ask
     ALIKE = 0.12             # average difference in feeling below which things feel alike
     SAME = Consequences.SAME # a thing feels as it did before if no single sensation differs by this much
+    STILL = 0.1              # how little a quality may change for what the person said of it to hold still
     EFFORT = 8.0             # acts that any goal takes, besides walking
     LOOKS_AT = 5             # things that it thinks of changing at a time
     LATELY = 0.1             # how fast it notices that a sort of goal teaches it nothing any more
@@ -287,6 +288,7 @@ class Dweller(Housekeeper):
         device = None if using is None else int(using.split()[1])
         if device is not None and not self._go(self.furniture.get(device)):
             return None
+        felt_before = dict(self.things[thing].felt)
         facts, known = self._facts(), self.mind.model.consequences
         event = known.known_as(action, using, facts) if known is not None else None
         expected = join(self._foresee(split(before), event)) if event is not None else before
@@ -300,12 +302,16 @@ class Dweller(Housekeeper):
                 break
         self.tried.setdefault(thing, []).append((before, (action, using)))
         self.whole.pop(thing, None)
+        answered = {word: yes for (i, word), yes in self.answers.items() if i == thing}
         self.answers = {k: v for k, v in self.answers.items() if k[0] != thing}
         if self.held != thing:
             self.things[thing].given_up = True
             return None
         self._sense_all_truly(thing)
         after = self.whole[thing]
+        for word, yes in answered.items():                # a lukewarm thing is no colder for having been dropped
+            if abs(self._clearly(word, self.things[thing].felt) - self._clearly(word, felt_before)) < self.STILL:
+                self.answers[thing, word] = yes
         if self.learning:
             self.done.append((before, action, using))
             self.mind.diary.add(Episode(Moment(before, facts), action, Moment(after, self._facts()), self.where, using))
