@@ -157,8 +157,9 @@ Every change **must** preserve these invariants:
   - `cochlea.py` — what the inner ear reports. `ear.py` — `Ear`: six groups of cells that prefer short shapes of sound, word neurons that race, and what to expect next to which words. Answers in spikes (`hear`); practice computes the same sums and the same local rule in batches (`learn`).
   - `everyday.py` — reads what adults said to children (AO-CHILDES, cloned separately), to learn which words go together.
   - `corpus.py` — downloads and prepares recordings of real people (`SpokenWords`), split by person: `learn`, `sentences`, `tuning`, `final`. The recordings are not in the repository.
-  - `talk.py` — `SpokenTalk`: a conversation by ear that asks "there is a what ?", and `Mouth`: where spoken words come from in `gpt-talk` (microphone, `.wav`, strangers' recordings).
-  - `benchmark.py` — words, sentences, conversations and new words from people never heard. Same seeds as `fair_benchmark`.
+  - `talk.py` — `SpokenTalk`: a conversation by ear that asks "there is a what ?" where a misheard word would change what the sentence calls for (`gist_of`), and `Mouth`: where spoken words come from in `gpt-talk` (microphone, `.wav`, strangers' recordings).
+  - `lessons.py` — what the ear hears said about every skill, with the things in view, and errands of practice homes. The ear learns from them which words go together, and which are said when what is in view.
+  - `benchmark.py` — words, sentences, conversations and new words from people never heard. Same seeds as `fair_benchmark`. `whole_benchmark.py` — the brain with every skill (small talk, skills, errands at home) typed to and spoken to. `held_out_spoken.py` — its final wordings, only for reporting.
 - `checkpoints/` — Trained `.npz` weights and training history JSONs (committed on `main` only).
 - `results/` — Benchmark JSONs and PNG plots (committed on `main` only).
 - `OPTIMIZATION_LOG.md` & `HANDOFF.md` — Campaign progression ledger and resume notes.
@@ -244,7 +245,8 @@ python3 -m neurogenesis.mind.benchmark --dir /tmp/brains     # one brain with al
 python3 -m neurogenesis.mind.one_brain_benchmark --dir /tmp/brains   # uses the minds of mind.benchmark; --whole adds the everyday things (raises them first, 13 min per brain)
 python3 -m neurogenesis.benchmarks.word_meanings_benchmark --dir /tmp/brains   # is a word heard in one skill understood in another; needs the minds of mind.benchmark; about 5 min (final seeds 10 min)
 python3 -m neurogenesis.hearing.corpus                       # once: downloads 36 GB of speech, keeps 2 GB (needs `pip install soundfile`)
-python3 -m neurogenesis.hearing.benchmark                    # raises ears first (35 min each, kept with the recordings)
+python3 -m neurogenesis.hearing.benchmark                    # raises ears first (55 min and 4.3 GB of memory each, kept with the recordings)
+python3 -m neurogenesis.hearing.whole_benchmark --dir /tmp/brains   # the brain with every skill, typed to and spoken to; uses those ears and the minds of mind.benchmark; about 30 min per brain
 python3 -m neurogenesis.transformer.whole_brain_benchmark    # one brain, every skill; about 25 min on 4 cores
 python3 -m neurogenesis.language_test.run joined             # every language skill in one brain; raises it first (25 min per brain, kept in /tmp)
 python3 -m neurogenesis.language_test.run pr14               # the shared language test, practice items; --final only to report a finished change
