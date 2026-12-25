@@ -435,6 +435,13 @@ class Teller:
                 self.ways[place] = often
         return 1.0 - slips / max(1, total)
 
+    def hear_form(self, word: str, meaning: str, form: str) -> None:
+        """Somebody said a word in a form it never heard of that word."""
+        if (word, meaning) not in self.forms.heard:
+            for _ in range(6):
+                self.forms.hear([Example(word, meaning, form)])
+            self._said.clear()
+
     # -- Speaking ----------------------------------------------------------------------------------
     def _may(self, s: _Saying) -> FrozenSet[str]:
         """What can come next: any little word, and what is meant and not said yet. It is not done before all of that is said."""

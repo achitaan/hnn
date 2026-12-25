@@ -16,6 +16,7 @@ from typing import Dict, FrozenSet, List, Optional, Sequence, Set, Tuple, Union
 import numpy as np
 
 from neurogenesis.conversation.events import DOABLE
+from neurogenesis.family.english import past
 from neurogenesis.speaking.lessons import _LONG, _NUMBERS, _WORD_FOR, ACTS, MASS, SENSES, spell
 from neurogenesis.speaking.meaning import ADVICE, BE, DO, GIVEN, GONE, HERE, KNOWN, MORE, NAME, NEW, Message, Thing
 from neurogenesis.transformer.spiking_transformer import _ATTR_TO_IDX, _OPP_MAP
@@ -284,7 +285,7 @@ def form_of(word: str, meaning: str) -> str:
         return forms(word)["past" if meaning == "before" else "s"]
     if meaning == "now":
         return spell(word, "s")
-    return {"feel": "felt", "hold": "held", "bite": "bit", "see": "saw"}.get(word) or spell(word, "ed")
+    return {"feel": "felt", "hold": "held", "bite": "bit", "see": "saw"}.get(word) or past(word)
 
 
 # ---------------------------------------------------------------------------
@@ -433,14 +434,14 @@ def withheld(a: Account, seed: int, share: float = 0.2) -> bool:
     return any(ADVICE not in (t[0][0], t[2][0]) and zlib.crc32(repr((seed, t)).encode()) % 1000 < 1000 * share for t in turns(a))
 
 
-def build_accounts(n: int, seed: int, names: Sequence[str] = CORE_CONCEPTS, keep_out: bool = False) -> List[Tuple[Account, str]]:
+def build_accounts(n: int, seed: int, names: Sequence[str] = CORE_CONCEPTS, keep_out: bool = False, verbs: Sequence[str] = VERBS) -> List[Tuple[Account, str]]:
     """Lessons: things to tell in one to three clauses, with what the grown-up says. Longer ones are never heard."""
     from neurogenesis.speaking.lessons import make_up_message
     rng = np.random.default_rng(seed + 190_001)
     grown_up = Storyteller(rng)
     out: List[Tuple[Account, str]] = []
     while len(out) < n:
-        a = from_message(make_up_message(rng, names)) if rng.random() < 0.3 else make_up_account(rng, int(rng.choice([1, 2, 3], p=[0.2, 0.35, 0.45])), names)
+        a = from_message(make_up_message(rng, names)) if rng.random() < 0.3 else make_up_account(rng, int(rng.choice([1, 2, 3], p=[0.2, 0.35, 0.45])), names, verbs)
         if not (keep_out and withheld(a, seed)):
             out.append((a, grown_up.say(a)))
     return out

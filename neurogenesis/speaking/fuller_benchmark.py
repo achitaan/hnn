@@ -11,6 +11,7 @@ Does it say more in one sentence, correctly, truly, and not always the same way?
             `covers`: how much of what was there, done and told it mentions. Beside it: how the same brain answered before
             (`before`), and what `Narrator` says of the same things.
   asked     are requests for everything recognised in wordings that no lesson uses, and is nothing else taken for one?
+  talk      ten-turn conversations (`conversation.benchmark`) with the brain as it was, and with this around it: nothing should change.
 
 If `link-parser` is installed (Debian package link-grammar), this parser of English gives a second opinion.
 
@@ -35,16 +36,18 @@ from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 import numpy as np
 
 from neurogenesis.conversation import held_out_wordings as talk_wordings
+from neurogenesis.conversation.benchmark import evaluate, talker
+from neurogenesis.family.english import past
 from neurogenesis.family.talk import Talk
 from neurogenesis.mind import held_out_wordings as mind_wordings
 from neurogenesis.mind.benchmark import get_mind
 from neurogenesis.mind.one_brain_benchmark import get_speaker
 from neurogenesis.speaking import judge as old_judge
-from neurogenesis.speaking.account import DEEDS, ME, PEOPLE, YOU, Account, build_accounts, form_of, from_message
+from neurogenesis.speaking.account import DEEDS, ME, PEOPLE, YOU, Account, build_accounts, from_message
 from neurogenesis.speaking.account_judge import Claim, judge, read
 from neurogenesis.speaking.benchmark import shape_of
 from neurogenesis.speaking.fuller_items import ALL_VERBS, ASKING_DEV, ASKING_FINAL, NOUNS, items
-from neurogenesis.speaking.lessons import SENSES, make_up_message, withheld
+from neurogenesis.speaking.lessons import MASS, SENSES, make_up_message, withheld
 from neurogenesis.speaking.meaning import ADVICE, BE, DO, GIVEN, GONE, HERE, MORE
 from neurogenesis.speaking.narrator import Narrator, learn_to_speak
 from neurogenesis.speaking.recount import ELSE, Telling, _evokes, opposite
@@ -117,6 +120,7 @@ class Scene:
         self.touched: Set[str] = set()
         self.deeds: Set[Tuple[str, str, str]] = set()                      # who, what, to what
         self.told: Set[Tuple[str, str, bool]] = set()                      # what is said to be how, or not so
+        self.once: Set[Tuple[str, str, bool]] = set()                      # the same, also if things changed since
         self.events: Set[Tuple[str, str, str]] = set()
         self.gone: Set[str] = set()
         self.met = i % 4 != 3                        # else it only hears that they are there
@@ -127,7 +131,7 @@ class Scene:
         else:
             for b in (brain, plain):
                 b.start_over()
-            self.say(" ".join(f"there is a {t} ." for t in self.things))
+            self.say(" ".join(f"there is {_a(t)} ." for t in self.things))
         for step in rng.choice(["do", "make", "is", "is not", "event", "event", "goes"], int(rng.integers(1, 5)), p=[0.25, 0.15, 0.2, 0.1, 0.12, 0.12, 0.06]):
             getattr(self, "_" + str(step).replace(" ", "_"))()
 
@@ -157,32 +161,36 @@ class Scene:
 
     def _now_so(self, t: str) -> None:
         self.touched.add(t)
-        self.told = {x for x in self.told if x[0] != t}          # what was said of it before is over
+        self.told = {x for x in self.told if x[0] != t}          # what was said of it before is over, so it need not be told
 
     def _quality(self, t: str) -> str:
         spoken = {q for x, q, _ in self.told if x == t}
         return self.pick([q for q in (*SENSES["feel"], *SENSES["sound"], "red", "green") if not {q, opposite(q)} & spoken])
 
+    def _said(self, t: str, q: str, no: bool) -> None:
+        self.told.add((t, q, no))
+        self.once.add((t, q, no))
+
     def _is(self) -> None:
         t = self._there()
         q = self._quality(t)
         self.say(f"the {t} is {q} .")
-        self.told.add((t, q, False))
+        self._said(t, q, False)
 
     def _is_not(self) -> None:
         t = self._there()
         q = self._quality(t)
         self.say(f"the {t} is not {q} .")
-        self.told.add((t, q, True))
+        self._said(t, q, True)
         if opposite(q):
-            self.told.add((t, str(opposite(q)), False))           # as good as said
+            self._said(t, str(opposite(q)), False)           # as good as said
 
     def _event(self) -> None:
         verb, who = self.pick(TOLD_DEEDS), self.pick([*PEOPLE, "dog"])
         what = self.pick(("ball", "book", "cup"))
         if self.rng.random() < 0.4 and len(self.things) - len(self.gone) > 1:
             who, what = (str(x) for x in self.rng.choice([t for t in self.things if t not in self.gone], 2, replace=False))
-        self.say(f"the {who} {form_of(verb, 'before')} the {what} .")
+        self.say(f"the {who} {past(verb)} the {what} .")
         self.events.add((who, verb, what))
 
     def _goes(self) -> None:
@@ -220,7 +228,7 @@ class Scene:
             return not claim[2]
         if kind == BE:
             _, _, q, _, no, before, by_word = claim
-            return not before and ((who, q, no) in self.told if by_word else (self.level(who, q) >= 0.5) != no)
+            return not before and ((who, q, no) in self.once if by_word else (self.level(who, q) >= 0.5) != no)
         if kind == MORE:
             _, _, q, (other, _), no, before, by_word = claim
             return not by_word and not before and other in self.things and (self.level(who, q) > self.level(other, q)) != no
@@ -244,6 +252,10 @@ class Scene:
                 if opposite(c[2]) is not None:
                     out.add(("said", c[1][0], opposite(c[2]), not c[4]))
         return out
+
+
+def _a(word: str) -> str:
+    return f"some {word}" if word in MASS else f"an {word}" if word[0] in "aeiou" else f"a {word}"
 
 
 def _seen(world: EmbodiedWorld, thing: str, rng: np.random.Generator) -> Dict[str, Any]:
@@ -271,7 +283,7 @@ def scenes(brain: Telling, narrator: Narrator, seed: int, final: bool, n: int = 
     for i in range(n):
         s = Scene(brain, _apart(brain), seed, i)
         everything: Set[Claim] = set()
-        accounts = brain.recounter.accounts(brain.conversation, doers=brain.doers, own=brain.own, left=brain.left, told=brain.brain.told)
+        accounts = brain.accounts()
         given = _given(accounts)
         sentences = [brain.recounter.teller.say(a) for a in accounts]
         for x, a, g in zip(sentences, accounts, given):
@@ -284,7 +296,7 @@ def scenes(brain: Telling, narrator: Narrator, seed: int, final: bool, n: int = 
         mentioned = s.mentioned(everything)
         covered += [f in mentioned for f in facts]
         missed += [f"{f}" for f in facts if f not in mentioned]
-        again += [y not in sentences for y in (brain.recounter.teller.say(a) for a in accounts)]
+        again += [y not in sentences for y in (brain.recounter.teller.say(a) for a in brain.accounts())]
         # The brain without this, asked the same
         reply = s.plain.say(s.pick(asking)).text
         old = [f"{x.strip()} ." for x in reply.split(" .") if x.strip()]
@@ -385,6 +397,10 @@ def run_job(job: Tuple[int, bool, str, Tuple[str, ...]]) -> Dict[str, Any]:
             out["scenes"] = scenes(brain, Narrator(model, speaker), seed, final)
     if "asked" in parts:
         out["asked"] = asked(brain, seed, final)
+    if "talk" in parts:
+        for name, talk in (("before", brain.brain), ("now", brain)):
+            marks = evaluate(talker(talk), seed, "final_2" if final else "third", 40)
+            out.setdefault("talk", {})[name] = {k: marks[k] for k in ("every turn", "flawless conversations")}
     if not all(net.verify_dales_law() for net in checked):
         raise AssertionError("Dale's law is broken")
     return out
@@ -407,7 +423,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--final", action="store_true", help="report on the reserved final seeds and wordings")
     ap.add_argument("--dir", default="/tmp/brains", help="where raised brains are kept")
-    ap.add_argument("--parts", nargs="+", default=["told", "speaker", "scenes", "asked"])
+    ap.add_argument("--parts", nargs="+", default=["told", "speaker", "scenes", "asked", "talk"])
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--out", type=Path)
     args = ap.parse_args(argv)

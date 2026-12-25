@@ -403,6 +403,12 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
     else:
         print(f"Spiking GPT checkpoint not found at {ckpt}. Run `python -m neurogenesis gpt-train --everything` first.", file=sys.stderr)
         return 1
+    if args.stories:
+        from neurogenesis.speaking.recount import Telling
+
+        if not saved.with_suffix(".teller.npz").exists():
+            print("Learning to tell longer stories (about two minutes; --no-stories leaves it out) ...")
+        talk = Telling.around(talk, saved)
     conversation = talk.conversation
     if conversation.words is None and args.words:
         from neurogenesis.language.word_store import taught_store
@@ -417,6 +423,8 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
         print('It can also do this: "i soak the pillow .", "why is it wet ?", "i want to drink something cold ."')
     print('Say something, such as "there is a bell and a pillow .", then "which one is loud ?".')
     print('Or tell it what somebody did, such as "the girl found a coin yesterday .". If it says that wrongly, say "no , the girl found a coin yesterday .".')
+    if args.stories:
+        print('Ask for all of it with "tell me everything .", "tell me all about the bell .", "what happened ?" or "what did i tell you ?".')
     print('If it gets you wrong, say it again: "in other words , ...". "good night" lets it sleep and starts a new day; an empty line stops.')
     while True:
         try:
@@ -558,6 +566,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_speak.set_defaults(func=cmd_gpt_speak)
 
     p_talk = sub.add_parser("gpt-talk", help="Hold a conversation with a brain raised by gpt-train --everything")
+    p_talk.add_argument("--no-stories", dest="stories", action="store_false", help="Do not learn to tell everything it knows in longer sentences")
     p_talk.add_argument("--every-skill", action="store_true", help="One brain with every skill (keep it in another --memory)")
     p_talk.add_argument("--notebook", default=None, help="JSON notebook to write in, and to look things up in when unsure")
     p_talk.add_argument("--save", action="store_true", help="Keep the words and things it learned for next time")

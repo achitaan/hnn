@@ -23,7 +23,7 @@ import numpy as np
 
 from neurogenesis.conversation.conversation import Conversation, Reply, spelled_out
 from neurogenesis.conversation.sorting import Sorter
-from neurogenesis.speaking.account import CONTRAST, ME, PEOPLE, REASON, RESULT, YOU, Account, Clause, build_accounts
+from neurogenesis.speaking.account import CONTRAST, ME, NEW_VERBS, PEOPLE, REASON, RESULT, VERBS, YOU, Account, Clause, build_accounts
 from neurogenesis.speaking.lessons import MASS, SENSES
 from neurogenesis.speaking.meaning import ADVICE, BE, DO, GIVEN, GONE, HERE, KNOWN, MORE, NEW, Thing
 from neurogenesis.speaking.teller import Teller
@@ -31,6 +31,7 @@ from neurogenesis.transformer.episodes import tokenize_text
 from neurogenesis.transformer.spiking_transformer import _ATTR_TO_IDX, _OPP_MAP, SpikingCorticalTransformer
 from neurogenesis.world.sensory_world import ATTRIBUTE_WORDS
 
+Deed = Tuple[Optional[str], str]     # who (if it knows) did what
 Unit = Tuple[Clause, ...]            # parts that belong in one sentence, about things by their number in `Situation.things`
 _PAIRS = tuple((a, _OPP_MAP[a]) for a in _OPP_MAP if a < _OPP_MAP[a] and ATTRIBUTE_WORDS[a] != "edible")
 _NOT_YET = frozenset({"will", "would", "wants", "want", "can", "could", "if", "not", "never"})   # then it did not happen
@@ -44,7 +45,7 @@ def opposite(quality: str) -> Optional[str]:
 def learn_to_tell(model: SpikingCorticalTransformer, forms: Any = None, seed: int = 0, n_lessons: int = 8000) -> Teller:
     """Listen to somebody who tells things in sentences of one to three parts."""
     teller = Teller(_evokes(model), forms, seed, model.backend == "cpp")
-    teller.learn(build_accounts(n_lessons, seed), set(model.sensory_brain.noun_word_to_slot) | set(PEOPLE))
+    teller.learn(build_accounts(n_lessons, seed, verbs=(*VERBS, *NEW_VERBS)), set(model.sensory_brain.noun_word_to_slot) | set(PEOPLE))
     return teller
 
 
@@ -73,15 +74,16 @@ class _Known:
     felt: np.ndarray                             # how it is now, by its own senses or from memory
     told: Tuple[str, ...]
     lacks: Tuple[str, ...]
-    done: Tuple[Tuple[Optional[str], str], ...]  # who did what to it
+    done: Tuple[Deed, ...]
     became: Tuple[str, ...]
 
 
 class Recounter:
     SURE = 0.6           # how strong a quality must be to be mentioned
+    SURER = 0.75         # the same for a second quality of one sense, and for what it only works out: how a thing is after something was done to it
     APART = 0.35         # how far apart two things must be to be compared
     CHANGED = 0.25       # how much a quality must have grown to count as what came of a deed
-    PARTS = (2, 3, 3, 4)       # of a sentence, as far as there is enough to say
+    PARTS = (3, 3, 4, 4)       # of a sentence, as far as there is enough to say
 
     def __init__(self, teller: Teller, seed: int = 0):
         self.teller, self.rng = teller, np.random.default_rng(seed + 230_000)
@@ -90,7 +92,7 @@ class Recounter:
         return options[int(self.rng.integers(len(options)))]
 
     # -- Looking through what it holds ----------------------------------------------------------
-    def _look(self, mind: Conversation, doers: Dict[str, Sequence[Optional[str]]], own: Set[str]) -> None:
+    def _look(self, mind: Conversation, did: Dict[str, Sequence[Deed]], own: Set[str]) -> None:
         nouns, sensed = mind._nouns, getattr(mind, "sensed", {})
         names = [(t, mind.name(t)) for t in mind.scene if t in nouns]
         counts = Counter(n for _, n in names)
@@ -103,10 +105,10 @@ class Recounter:
             at[name] = len(self.things)
             self.things.append(Thing(name, counts[name], KNOWN))
             if counts[name] == 1:        # of two bells it can not say which one it means
-                self.known.append(self._know(mind, t, at[name], t in sensed, doers.get(t, ()), t in own))
+                self.known.append(self._know(mind, t, at[name], t in sensed, did.get(t, ()), t in own))
         self.at = at
 
-    def _know(self, mind: Conversation, thing: str, i: int, there: bool, doers: Sequence[Optional[str]], own: bool) -> _Known:
+    def _know(self, mind: Conversation, thing: str, i: int, there: bool, did: Sequence[Deed], own: bool) -> _Known:
         def alone() -> np.ndarray:
             """How it is or usually is, whatever was said or done."""
             if there:
@@ -116,25 +118,23 @@ class Recounter:
             return np.asarray(slots[0].sensory_profile, dtype=np.float32)
 
         usual = alone()
-        story = list(getattr(mind, "story", {}).get(thing, ()))
         said = [q for q in mind.changed.get(thing, ()) if q in _ATTR_TO_IDX]
         felt, became = usual, ()
-        if story and thing in getattr(mind, "states", {}):
+        if thing in getattr(mind, "states", {}):
             felt = np.asarray(mind._in_mind([thing])[0].sensory_profile, dtype=np.float32).copy()
             for q in said:       # what was said since then is no feeling of its own
                 for w in (q, opposite(q)):
                     if w is not None:
                         felt[_ATTR_TO_IDX[w]] = 0.0
             rise = felt - usual
-            became = tuple(ATTRIBUTE_WORDS[k] for k in np.argsort(-rise) if rise[k] >= self.CHANGED and felt[k] >= self.SURE and ATTRIBUTE_WORDS[k] not in ("edible", "hazard"))[:2]
+            became = tuple(ATTRIBUTE_WORDS[k] for k in np.argsort(-rise) if rise[k] >= self.CHANGED and felt[k] >= self.SURER and ATTRIBUTE_WORDS[k] not in ("edible", "hazard"))[:2]
         if own:                  # it noticed that itself when it got hold of it
             for q in said:
                 felt[_ATTR_TO_IDX[q]] = 1.0
                 if opposite(q):
                     felt[_ATTR_TO_IDX[opposite(q)]] = 0.0
             said = []
-        who = [*([None] * (len(story) - len(doers))), *doers][-len(story):] if story else []
-        return _Known(i, there, felt, tuple(said), tuple(sorted(mind.lacks.get(thing, ()))), tuple(zip(who, story)), became)
+        return _Known(i, there, felt, tuple(said), tuple(sorted(mind.lacks.get(thing, ()))), tuple(did), became)
 
     # -- What is worth telling -----------------------------------------------------------------------
     def _senses(self, k: _Known) -> List[Unit]:
@@ -144,7 +144,7 @@ class Recounter:
         for sense in self.rng.permutation(list(SENSES)):
             sense = str(sense)
             best = sorted((q for q in SENSES[sense] if q not in silent), key=lambda q: -k.felt[_ATTR_TO_IDX[q]])
-            clear = tuple(q for q in best if k.felt[_ATTR_TO_IDX[q]] >= self.SURE)[:2]
+            clear = tuple(q for n, q in enumerate(best[:2]) if k.felt[_ATTR_TO_IDX[q]] >= (self.SURER if n or k.done else self.SURE))
             if len(clear) == 2 and opposite(clear[0]) == clear[1]:
                 clear = clear[:1]
             if clear:
@@ -236,8 +236,8 @@ class Recounter:
         now: List[Clause] = []
         limit = int(self.one(self.PARTS))
         for u in units:
-            # Advice stands by itself, and nothing goes on after a reason or what came of something
-            shut = bool(now) and (now[-1].link in (REASON, RESULT, CONTRAST) or now[-1].told and not u[0].told or u[0].kind == ADVICE)
+            # Nothing goes on after a reason, or it would seem to be one more
+            shut = bool(now) and (now[-1].link == REASON or now[-1].told and not u[0].told)
             if now and (len(now) + len(u) > limit or shut):
                 out.append(tuple(now))
                 now, limit = [], int(self.one(self.PARTS))
@@ -253,15 +253,15 @@ class Recounter:
         return Account(things, tuple(replace(c, who=new.get(c.who, c.who), what=new.get(c.what), also=tuple(new[i] for i in c.also)) for c in clauses))
 
     def accounts(
-        self, mind: Conversation, asked: str = "all", about: Optional[str] = None, doers: Optional[Dict[str, Sequence[Optional[str]]]] = None,
+        self, mind: Conversation, asked: str = "all", about: Optional[str] = None, did: Optional[Dict[str, Sequence[Deed]]] = None,
         own: Sequence[str] = (), left: Sequence[str] = (), told: Sequence[Any] = (),
     ) -> List[Account]:
         """
-        `asked`: for "all", what "happened", or what it was "told". `about`: only this thing. `doers`: who did what is in
-        `mind.story`. `own`: things of which it noticed itself what is in `mind.changed`. `left`: things that were
+        `asked`: for "all", what "happened", or what it was "told". `about`: only this thing. `did`: who did what to each
+        thing. `own`: things of which it noticed itself what is in `mind.changed`. `left`: things that were
         here. `told`: what `family.Talk` heard about.
         """
-        self._look(mind, doers or {}, set(own))
+        self._look(mind, did or {}, set(own))
         n = len(self.things)
         known = [k for k in self.known if about is None or self.things[k.thing].word == about]
         paragraphs: List[List[Unit]] = []
@@ -292,9 +292,6 @@ class Recounter:
                 things = {i for c in clauses for i in (c.who, *c.also, c.what) if isinstance(i, int)}
                 talked_of = things if len(things) == 1 else set()
         return out
-
-    def tell(self, mind: Conversation, **about: Any) -> List[str]:
-        return self.teller.say_all(self.accounts(mind, **about))
 
 
 # ---------------------------------------------------------------------------
@@ -328,6 +325,37 @@ ASKING: Dict[str, Tuple[str, ...]] = {
         "repeat what i told you .", "can you repeat what i said ?", "what was it that i told you ?", "tell me again what i said .",
     ),
 }
+
+
+def _frames(starts: Sequence[str], ends: Sequence[str]) -> Tuple[str, ...]:
+    return tuple(f"{a} {b}" for a in starts for b in ends)
+
+
+# Most ways of asking are put together from two halves
+_SAY = ("tell me", "tell me again", "can you tell me", "could you tell me", "say", "let me hear", "describe", "explain", "go on , tell me", "i wish to hear", "i would like to hear")
+_EVERY = ("everything", "all", "anything and everything", "the whole thing", "all things", "every thing", "it all")
+ASKING[ALL] += (
+    *_frames(_SAY, [f"{x} ." for x in ("everything", "it all", "all you know", "all that you know", "all you see", "everything that you see", "everything there is", "all that is there", "every thing that is here")]),
+    *_frames(_SAY, [f"{x} about {{n}} ." for x in _EVERY]), *_frames(_SAY, [f"{x} you know about {{n}} ." for x in _EVERY]),
+    *_frames(("what do you", "what can you"), ("see there ?", "see now ?", "see right now ?", "find here ?", "say about all this ?", "feel and see ?", "hear and see ?")),
+    *_frames(("is there anything", "is there something", "what"), ("else to say about {n} ?", "more to say about {n} ?", "else that you know about {n} ?", "more that you know ?", "else here ?")),
+    *_frames(("give me", "i want", "i would like"), ("the whole story .", "the full story .", "a full story about {n} .", "a long story .", "all of it .")),
+    *_frames(("what is", "what things are"), ("here ?", "all here ?", "around here ?", "there around you ?", "there to tell ?")),
+    *_frames(("give me", "i want", "i would like", "let me have"), ("a description .", "a description of {n} .", "a whole description of it all .", "a report .")),
+    *_frames(("what is there", "what do we have", "what is there for you", "say what is there"), ("here ?", "in view ?", "to look at ?", "to see here ?", "to tell ?")),
+)
+ASKING[HAPPENED] += (
+    *_frames(("what happened", "what has happened", "tell me what happened", "say what happened", "so what happened"), ("now ?", "so far ?", "before ?", "to it ?", "while i was away ?", "with all of this ?", "in here ?")),
+    *_frames(("tell me", "can you tell me", "say", "tell me again", "explain"), ("what was done .", "what you have done .", "what i have done .", "what has been done .", "all that was done .", "all that happened .", "what happened to {n} .")),
+    *_frames(("what did you", "what did i", "what did we", "what have you", "what have i"), ("do before ?", "do here ?", "do so far ?", "done so far ?", "done to {n} ?", "do with {n} before ?")),
+)
+ASKING[TOLD] += (
+    *_frames(("what did i", "what have i"), ("tell you before ?", "tell you so far ?", "told you so far ?", "say so far ?", "say of {n} ?", "tell you of {n} ?", "tell you today ?")),
+    *_frames(("tell me", "can you tell me", "say", "repeat", "do you know", "do you remember"), ("what i told you before .", "what i said to you .", "what i told you about {n} .", "what i said about {n} .", "all i told you .", "the things i told you .")),
+    *_frames(("what were you", "what have you been"), ("told so far ?", "told before ?", "told by me ?", "told of {n} ?")),
+    *_frames(("tell me what", "say what", "tell me all that"), ("you were told about {n} .", "you have been told .", "you have heard .", "you heard about {n} .", "you were told by me .")),
+    *_frames(("which words did i", "what things did i", "what all did i"), ("say ?", "say to you ?", "tell you ?", "tell you about ?")),
+)
 
 
 class Request:
@@ -406,24 +434,24 @@ class Telling:
 
     # -- Following who did what -----------------------------------------------------------------
     def _forget(self) -> None:
-        self.doers: Dict[str, List[Optional[str]]] = {}
+        self.did: Dict[str, List[Deed]] = {}
         self.own: Set[str] = set()
         self.left: List[str] = []
+        self.earlier = list(getattr(self.brain, "told", ()))         # what it heard before this began
         self._scene_of: Any = getattr(self.conversation, "changed", None)      # a new day gives it a new, empty one
 
     def _follow(self, words: Sequence[str], before: Dict[str, Tuple[str, ...]], scene: Sequence[str]) -> None:
         """What just happened, and who did it. The brain keeps only what was done."""
         mind = self.conversation
         calls = getattr(mind, "calls", [])
+        who = None if _NOT_YET & {*words} else next(({"i": YOU, "you": ME}.get(w) for w in words if w in ("i", "you", "we", "he", "she", "they")), ME)
         for thing, story in getattr(mind, "story", {}).items():
             old = before.get(thing, ())
-            if tuple(story) == old:
-                continue
-            if "make" in calls:
-                self.doers[thing] = [ME] * len(story)
-            else:
-                who = None if _NOT_YET & {*words} else next(({"i": YOU, "you": ME}.get(w) for w in words if w in ("i", "you", "we", "he", "she", "they")), None)
-                self.doers.setdefault(thing, [None] * len(old)).extend([who] * (len(story) - len(old)))
+            if "make" in calls and thing == mind.last:
+                self.did.setdefault(thing, []).extend((ME, event) for event in story)        # it tried until it was so
+            elif len(story) > len(old):
+                self.did.setdefault(thing, []).extend((who, event) for event in story[len(old):])
+        self.did = {t: d for t, d in self.did.items() if t in mind.scene}
         if "wish" in calls and mind.last is not None:
             self.own.add(mind.last)
         elif mind.last in self.own and "again" not in calls and mind.changed.get(mind.last) != self._was:
@@ -452,7 +480,24 @@ class Telling:
             else:
                 self._forget()
         self._follow(words, before, scene)
+        self._pick_up_form(words)
         return reply
+
+    def _pick_up_form(self, words: Sequence[str]) -> None:
+        """It heard "found" when it was told that somebody did find something, so it can say so too."""
+        told = getattr(self.brain, "told", ())
+        if not told or told[-1] in self.earlier or told[-1].when != "past":
+            return
+        base = told[-1].does
+        form = next((w for w in words if self.brain.speaker.stands_for.get(w) == base), None)
+        if base is not None and form is not None:
+            self.recounter.teller.hear_form(base, "before", form)
+
+    def accounts(self, asked: str = ALL, about: Optional[str] = None) -> List[Account]:
+        told = getattr(self.brain, "told", ())
+        if asked != TOLD:
+            told = [h for h in told if h not in self.earlier]
+        return self.recounter.accounts(self.conversation, asked, about, self.did, tuple(self.own), self.left, told)
 
     def recount(self, asked: str, words: Sequence[str] = ()) -> List[str]:
         """Everything it has to say about that, in sentences; nothing if there is nothing."""
@@ -460,7 +505,7 @@ class Telling:
         about = next((w for w in words if w in mind._nouns), None)
         if about is None and "it" in words[1:] and "about" in words and mind.last in mind.scene:
             about = mind.name(mind.last)
-        return self.recounter.tell(mind, asked=asked, about=about, doers=self.doers, own=self.own, left=self.left, told=getattr(self.brain, "told", ()))
+        return [self.recounter.teller.say(a) for a in self.accounts(asked, about)]      # one by one, so that it notices how it said the last one
 
     def meet(self, *stimuli: Any, **more: Any) -> Any:
         reply = self.conversation.meet(*stimuli, **more)      # type: ignore[attr-defined]
