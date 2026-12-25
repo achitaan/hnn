@@ -423,13 +423,14 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
     if args.ear or args.voices:
         from neurogenesis.hearing.corpus import SpokenWords
         from neurogenesis.hearing.ear import Ear
-        from neurogenesis.hearing.talk import Mouth, SpokenTalk
+        from neurogenesis.hearing.talk import UNSURE, Mouth, SpokenTalk
 
         path = Path(args.ear or DEFAULT_EAR)
         if not path.exists():
             print(NO_EAR.format(path), file=sys.stderr)
             return 1
         ear = Ear.load(path)
+        ear.UNSURE = UNSURE
         mouth, spoken = Mouth(ear, SpokenWords(args.voices) if args.voices else None), SpokenTalk(ear, talk)
         print("Type _ for a word you say into the microphone, or name a recording (bell.wav).")
         if args.voices:

@@ -24,6 +24,7 @@ from neurogenesis.mind.lessons import COMPARE, HAPPEN, HOW, MAKE, TALK, WHY, WIS
 from neurogenesis.mind.mind import Mind
 from neurogenesis.transformer.episodes import tokenize_text
 
+UNSURE = 20.0        # lead below which it asks what somebody said, more readily than `Ear` by itself
 Said = Union[str, csr_matrix]     # a typed word, or what the ear's cells made of a spoken one
 
 

@@ -17,10 +17,10 @@ Ways of listening:
   asks         it asks for unclear words, where another word that it may have heard would change what it does (`talk.gist_of`)
 
 and, with --compare, two parts of that taken away: `blind` does not expect things in view, `alone` hears every word by itself;
-and `asks sooner` and `asks soonest`, which are unsure more easily.
+and `asks less` and `asks more`, which take another lead of the likeliest word for sure.
 
 Seeds follow `fair_benchmark`: DEV_SEEDS hear the `tuning` people in older wordings, FINAL_SEEDS the `final` people in
-those of `held_out_spoken`.
+those of `held_out_spoken`, and get errands that no other benchmark had.
 
     export OPENBLAS_NUM_THREADS=1
     python3 -m neurogenesis.hearing.whole_benchmark --dir /tmp/brains       # raises ears that are missing, about half an hour each
@@ -39,14 +39,14 @@ from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 
-from neurogenesis.benchmarks.goal_benchmark import ACTS, HELP, _kept, asked_there, settle
+from neurogenesis.benchmarks.goal_benchmark import ACTS, ERRANDS_FROM, HELP, _kept, asked_there, settle
 from neurogenesis.benchmarks.wishes_benchmark import wishes_in_words
 from neurogenesis.conversation.benchmark import WORDINGS, evaluate
 from neurogenesis.hearing import held_out_spoken
 from neurogenesis.hearing.benchmark import Room, taught_ears
 from neurogenesis.hearing.corpus import FOLDER, SpokenWords, vocabulary
 from neurogenesis.hearing.ear import Ear
-from neurogenesis.hearing.talk import errand_of, gist_of, in_view
+from neurogenesis.hearing.talk import UNSURE, errand_of, gist_of, in_view
 from neurogenesis.mind import held_out_wordings
 from neurogenesis.mind.benchmark import JOINED, Examiner, get_mind
 from neurogenesis.mind.mind import Mind
@@ -57,8 +57,9 @@ from neurogenesis.transformer.fair_benchmark import DEV_SEEDS, FINAL_SEEDS
 from neurogenesis.world.home_world import split_wishes
 
 WORDINGS["spoken"] = (held_out_spoken.TALK, held_out_spoken.REFERENCES)
-WAYS, COMPARED = ("typed", "never asks", "asks"), ("asks sooner", "asks soonest", "blind", "alone")
-SOONER = {"asks sooner": 20.0, "asks soonest": 28.0}      # lead below which it is unsure, instead of `Ear.UNSURE`
+WAYS, COMPARED = ("typed", "never asks", "asks"), ("asks less", "asks more", "blind", "alone")
+UNSURE_BELOW = {"asks less": Ear.UNSURE, "asks more": 28.0}      # lead, instead of `talk.UNSURE`
+FINAL_ERRANDS_FROM = 21_000      # `goal_benchmark` has used up those before
 PARTS = ("small talk", "skills", "errands")
 EACH = 60              # recordings of a word that may be said
 Listen = Callable[[List[str], Callable[[Sequence[str]], object], Sequence[str]], List[str]]
@@ -84,7 +85,7 @@ class Listening:
         self.room.spoken += len(spoken)
         self.room.sentences += 1
         more: Dict[str, Any] = {}
-        self.ear.UNSURE = SOONER.get(self.way, Ear.UNSURE)
+        self.ear.UNSURE = UNSURE_BELOW.get(self.way, UNSURE)
         if self.way.startswith("asks"):
             more = dict(again=lambda i, _: self.room.repeat(words[i]), gist=gist)
         heard = self.ear.hear_sentence(said, 1 if self.way == "alone" else 3, False, there=() if self.way in ("blind", "alone") else there, **more)
@@ -157,7 +158,7 @@ def run_job(job: Tuple[int, str], folder: Path, speech: str, final: bool, ways: 
     rows = voices.of(sorted(set(voices.word) - too_rare), "final" if final else "tuning", EACH, rng)
     room = Room(ear, voices, rows, seed)
     if part == "errands":
-        asked, barred = asked_there(seed, n)
+        asked, barred = asked_there(seed, n, FINAL_ERRANDS_FROM if final else ERRANDS_FROM)
         lived = settle(seed, folder, barred)
         lived.live(days, ACTS)
         test: Callable[[Listening], Scores] = lambda listen: errands(lived, listen, asked)
