@@ -15,7 +15,7 @@ from neurogenesis.brain.consequences import Consequences, Doing
 from neurogenesis.benchmarks.goal_benchmark import exam as goal_exam
 from neurogenesis.conversation.conversation import learn_to_converse
 from neurogenesis.mind.mind import Mind, learn_skill
-from neurogenesis.shared.experience import Diary, Episode, Moment
+from neurogenesis.shared.experience import Diary, Episode, Moment, split
 from neurogenesis.shared.words import Meanings
 from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
 from neurogenesis.world.living_home import DOES, LivingHome
@@ -25,12 +25,13 @@ CHECKPOINT = Path(__file__).resolve().parent.parent / "checkpoints" / "gpt_lates
 
 def test_answers_shift_what_counts_as_cold():
     standards = Standards(["cold", "hot"], seed=0)
-    assert standards.likely("cold", 0.2) > 0.9 and standards.likely("cold", -0.2) < 0.1
+    assert standards.likely("cold", 0.4) > 0.9 and standards.likely("cold", -0.2) < 0.1
+    assert 0.5 < standards.likely("cold", 0.1) < 1 - Dweller.UNSURE       # it never asked, so it is not sure
     for _ in range(6):
         standards.learn("cold", 0.2, False)
         standards.learn("cold", 0.4, True)
     assert standards.likely("cold", 0.2) < 0.3 and standards.likely("cold", 0.4) > 0.9
-    assert standards.likely("hot", 0.2) > 0.9                     # another word has cells of its own
+    assert standards.likely("hot", 0.2) > 0.6                     # another word has cells of its own
     assert standards.circuit.net.verify_dales_law()
 
 
@@ -69,6 +70,22 @@ def test_an_exam_teaches_nothing(lived: Dweller):
     found = exam(lived, errands(5, 1000, 1))
     assert 0 <= found["mean"] <= 1 and lived.acts == acts and len(lived.mind.diary) == diary
     assert np.array_equal(weights, lived.standards.circuit.net.syn_weight)
+
+
+def test_does_not_do_again_what_came_to_nothing(lived: Dweller):
+    """Whatever it calls the act: "drop" from its lessons and dropping here are the same."""
+    who = copy.deepcopy(lived)
+    known = who.mind.model.consequences
+    known._cell_for("drop")
+    known.doings.setdefault("drop (9)", Doing("drop"))
+    known._cell_for("drop (9)")
+    felt = np.full(24, 0.4, np.float32)
+    who.tried[1] = [(felt, ("drop", None))]
+    assert all(who._has_tried(1, split(felt), e) for e in ("drop", "drop (9)"))
+    wet = felt.copy()
+    wet[3] = 0.9                                  # one sensation of 24 is enough to make it another thing to try with
+    assert not who._has_tried(1, split(wet), "drop")
+    assert "drop" not in who._events() and "drop (9)" in who._events()
 
 
 def test_does_not_set_itself_what_is_kept_for_the_exam(mind: Mind):
