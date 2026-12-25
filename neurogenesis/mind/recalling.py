@@ -199,6 +199,7 @@ _SMALL = frozenset("""a an the this that these those it its i me my mine you you
 _ASKING = frozenset("who whom whose what which where when why how".split())
 _THE = frozenset("the this that these those my your our his her their".split())
 _SOME = frozenset("a an another some one two new every".split())
+_SAID_BEFORE = frozenset("told said saying heard did remember learned mentioned still again".split())
 _ENDS = ("", "s", "es", "d", "ed", "ing", "n", "en", "e")
 
 
@@ -421,8 +422,8 @@ class Recall(Conversation):
         possible = {ELSE, *([ABOUT] if some else ()), *([WHEN, DID] if said else ()), *([DAY] if when is not None else ()),
                     *([THEN] if when and some and qualities else ())}
         kind = self.recaller.sort(shape, frozenset(possible))
-        if kind == ABOUT and things and self.name(things[0]) in self.scene and not {"i", "you", "we"} & {*words} and not self._still_so(self.name(things[0])):
-            return ELSE         # nobody said anything about it and it is right here, so "tell me about the bell" asks what it is like
+        if kind == ABOUT and things and self.name(things[0]) in self.scene and not _SAID_BEFORE & {*words} and not self._still_so(self.name(things[0])):
+            return ELSE         # nobody said anything about it and it is right here, so "what do you know about the bell ?" asks what it is like
         return kind
 
     def _asks_for_what_was_said(self, words: Sequence[str]) -> bool:

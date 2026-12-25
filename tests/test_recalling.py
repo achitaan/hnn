@@ -177,4 +177,5 @@ def test_telling_about_a_thing_that_is_here_needs_no_memory(mind):
     mind.say("i see a coffee and a chili .")
     mind.recaller.sort = lambda shape, possible: ABOUT if ABOUT in possible else "else"
     assert "told me nothing" not in mind.say("tell me about the chili .").text
+    assert "told me nothing" not in mind.say("what do you know about the coffee ?").text
     assert "told me nothing" in mind.say("what did i tell you about the chili ?").text
