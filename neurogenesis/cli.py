@@ -382,14 +382,14 @@ NO_EAR = "No ear found at {}. `python -m neurogenesis.hearing.benchmark` raises 
 
 def _with_library(talk: Any, saved: Path, more_books: bool) -> Any:
     """The same brain with an encyclopedia at hand, and with what it found there on earlier days."""
-    from neurogenesis.library.encyclopedia import CACHE, Encyclopedia
+    from neurogenesis.library.encyclopedia import CACHE, MORE_BOOKS, Encyclopedia
     from neurogenesis.library.learning import learn_to_look_up, learn_to_read
     from neurogenesis.library.looking_up import LookingUp
-    from neurogenesis.library.reader import Reader
+    from neurogenesis.library.reader import Reader, shelf_names
 
-    print("Getting the library ready (only the first time: downloads of about 900 MB and about 15 minutes, or an hour and 6 GB of disk with --more-books) ...")
-    shelves = [Encyclopedia(f) for f in ([CACHE, CACHE / "science"] if more_books else [CACHE])]
-    kept = CACHE / f"reader_{len(shelves)}.npz"
+    print("Getting the library ready (only the first time: downloads of about 900 MB and about half an hour, or 13 GB, two hours and 16 GB of disk with --more-books) ...")
+    shelves = [Encyclopedia(f) for f in (MORE_BOOKS if more_books else [CACHE])]
+    kept = CACHE / f"reader_{shelf_names([s.folder for s in shelves])}.npz"
     if not kept.exists():
         learn_to_read(shelves).save(kept)
     reader, ear = Reader.load(kept, shelves), talk.conversation.listener
@@ -674,7 +674,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_talk.add_argument("--every-skill", action="store_true", help="One brain with every skill (keep it in another --memory)")
     p_talk.add_argument("--notebook", default=None, help="JSON notebook to write in, and to look things up in when unsure")
     p_talk.add_argument("--library", action="store_true", help="An offline encyclopedia (Simple English Wikipedia) to look things up in")
-    p_talk.add_argument("--more-books", action="store_true", help="With --library: also 14 million sentences about science")
+    p_talk.add_argument("--more-books", action="store_true", help="With --library: also the longer articles of the full Wikipedia and 14 million sentences about science")
     p_talk.add_argument("--save", action="store_true", help="Keep the words and things it learned for next time")
     p_talk.add_argument("--no-listen", action="store_true", help="Do without real speech, which tells it how words are used that no lesson had")
     p_talk.add_argument("--memory", default="talks/latest.npz", help="Where they are kept")

@@ -13,7 +13,7 @@ size and by place among the candidates (best, second, among the first five ...).
 from __future__ import annotations
 
 import re
-from typing import Any, Dict, Hashable, List, NamedTuple, Optional, Sequence, Set, Tuple
+from typing import Dict, Hashable, List, NamedTuple, Optional, Sequence, Set, Tuple
 
 import numpy as np
 
@@ -253,12 +253,17 @@ def compare_options(question: str, options: Sequence[str], shelves: Sequence[Enc
         seen: Dict[str, List[float]] = {}
         words = [k for k in dict.fromkeys(k for o in offered for k in o)]
         with_asked = shelf.together(asked, words)
-        alone = {k: shelf.together([k], [k])[0, 0] for k in {*asked, *words}}
+        alone = {k: shelf.times(k) for k in {*asked, *words}}
         tied = {w: [np.log((with_asked[i, j] + 0.2) * len(shelf) / ((alone[a] + 1.0) * (alone[w] + 1.0))) for i, a in enumerate(asked) if a != w] for j, w in enumerate(words)}
+        fitting = {name: shelf.search_each(ks, offered, HITS, 1.5) for name, ks in (("all", asked), ("last", last)) if name == "all" or ks != asked}
         for n, option in enumerate(offered):
             add = lambda name, value: seen.setdefault(name, []).append(float(value))
             for name, ks in (("all", asked), ("last", last)):
-                hits = shelf.search(ks + option, HITS, [1.0] * len(ks) + [1.5] * len(option))
+                if name == "last" and ks == asked:           # the question is one sentence: nothing new to look up
+                    for what in ("fit", "fits", "line", "least"):
+                        add(f"{what} last", seen[f"{what} all"][n])
+                    continue
+                hits = fitting[name][n]
                 add(f"fit {name}", hits[0][1] if hits else 0.0)
                 add(f"fits {name}", sum(s for _, s in hits[:5]))
                 if name == "all" and hits and hits[0][1] > plain_fit[n] and number == 0:
@@ -287,3 +292,45 @@ def compare_options(question: str, options: Sequence[str], shelves: Sequence[Enc
                 place = "same" if (v == v[n]).sum() > 1 else int((v > v[n]).sum())
                 c += [(number, name, "place", place, turned), (number, name, "ahead", int(np.clip(round(2 * (v[n] - v.mean()) / spread), -4, 4)), turned)]
     return cues, plain_fit, best
+
+
+# -- A second look at the best candidates ---------------------------------------------------
+def look_again(question: str, texts: Sequence[str], cues: Sequence[Sequence[Cue]], weights: Sequence[float], shelves: Sequence[Encyclopedia]) -> Tuple[List[List[Cue]], List[Tuple[int, int]]]:
+    """
+    Look the question up once more together with each of the few best candidates, best first, as with answers to choose
+    from. `cues`: what was noticed about each at first, and `weights`: how much spoke for it. Returns what there is to
+    notice now, and the passage where the question and the candidate stand together best.
+    """
+    more, _, pages = compare_options(question, texts, shelves)
+    asked = set(keys(words_in(question)))
+    kind = what_is_asked(question).kind[-1:]
+    new = [[k for k in dict.fromkeys(keys(words_in(t))) if k not in asked] for t in texts]
+    is_a = [_says_it_is(t, shelves[0]) for t in texts]
+    tied: List[Tuple[str, List[Optional[float]]]] = [(f"with {n}", [_tie(kind, k, shelf) for k in new]) for n, shelf in enumerate(shelves)]
+    tied.append(("is a", [_tie(kind, k, shelves[0]) for k in is_a]))
+    out = []
+    for i in range(len(texts)):
+        here = [*cues[i], *more[i], ("first", i), ("behind", int(np.clip(round(4 * (weights[0] - weights[i])), 0, 12)))]
+        for name, values in tied:
+            have = [v for v in values if v is not None]
+            if values[i] is None:
+                here.append(("kind", name, "none", bool(have)))
+            else:
+                here += [("kind", name, int(np.clip(round(values[i]), -3, 8))), ("kind", name, "place", min(sum(v > values[i] for v in have), 4))]
+        out.append(here)
+    return out, pages
+
+
+def _says_it_is(name: str, library: Encyclopedia) -> List[str]:
+    """What its own page says that it is."""
+    number = library.titles.get(name.lower())
+    said = re.search(r"\b(?:is|was|are|were)\b (.*)", sentences(library[number].text)[0]) if number is not None else None
+    return list(dict.fromkeys(keys(words_in(said.group(1))[:10]))) if said else []
+
+
+def _tie(words: Sequence[str], others: Sequence[str], shelf: Encyclopedia) -> Optional[float]:
+    """How much more often than by chance the closest two of them stand in one passage."""
+    if not words or not others:
+        return None
+    both, alone = shelf.together(words, others), lambda k: shelf.times(k) + 1.0
+    return max(6.0 if a == b else float(np.log((both[i, j] + 0.2) * len(shelf) / (alone(a) * alone(b)))) for i, a in enumerate(words) for j, b in enumerate(others))

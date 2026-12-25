@@ -8,7 +8,8 @@ Questions from outside the brain's world, written by people who never heard of i
 "what going on in afghanistan right now?".)
 
 `practice` is for lessons, `tuning` for choices, `spare` for questions that a brain never had before, `final` only for reporting: it was fixed here before anything was
-tuned, and nobody has looked at it. The 300 science questions of `final` are the ones the Qwen models were asked.
+tuned, and nobody has looked at it. The 300 science questions of `final` are the ones the Qwen models were asked. `final`
+was used once, for the first reader; `final_2` was set aside after that, before work on the second, and used once for that.
 The questions are downloaded on first use and must not be committed.
 """
 
@@ -26,9 +27,10 @@ from neurogenesis.library.encyclopedia import CACHE
 
 ARC = "https://ai2-public-datasets.s3.amazonaws.com/arc/ARC-V1-Feb2018.zip"
 QUIZ = "https://huggingface.co/datasets/mandarjoshi/trivia_qa/resolve/main/rc.nocontext/{}-00000-of-00001.parquet"
-PARTS = ("practice", "tuning", "final")
+PARTS = ("practice", "tuning", "final", "final_2")
 FINAL_SCIENCE = (("Easy", 200), ("Challenge", 100))
-FINAL_GENERAL, TUNING_GENERAL, PRACTICE_GENERAL, SPARE_GENERAL = 400, 600, 12000, 400
+FINAL_2_SCIENCE = (("Easy", 400), ("Challenge", 400))       # those after the ones of `final`
+FINAL_GENERAL, TUNING_GENERAL, PRACTICE_GENERAL, SPARE_GENERAL, FINAL_2_GENERAL = 400, 600, 12000, 400, 800
 
 
 class Choice(NamedTuple):
@@ -66,22 +68,37 @@ def _arc(level: str, part: str) -> List[Choice]:
 
 
 def science(part: str) -> List[Choice]:
-    if part != "final":
+    if part == "final_2":
+        used = {plain(q.question) for other in PARTS[:3] for q in science(other)}
+        return [q for q in {plain(q.question): q for q in _science(part)}.values() if plain(q.question) not in used]
+    return _science(part)
+
+
+def _science(part: str) -> List[Choice]:
+    if part not in ("final", "final_2"):
         return [q for level, _ in FINAL_SCIENCE for q in _arc(level, {"practice": "Train", "tuning": "Dev"}[part])]
     out = []
-    for level, n in FINAL_SCIENCE:
+    for (level, n), (_, more) in zip(FINAL_SCIENCE, FINAL_2_SCIENCE):
         rows = _arc(level, "Test")
-        out += [rows[int(i)] for i in np.random.default_rng(0).permutation(len(rows))[:n]]     # as in the comparison with Qwen
+        here = slice(n) if part == "final" else slice(n, n + more)
+        out += [rows[int(i)] for i in np.random.default_rng(0).permutation(len(rows))[here]]     # as in the comparison with Qwen
     return out
 
 
 def general(part: str) -> List[Open]:
+    if part == "final_2":            # some quiz questions are in the collection twice
+        used = {plain(q.question) for q in _general("final")}
+        return [q for q in {plain(q.question): q for q in _general(part)}.values() if plain(q.question) not in used]
+    return _general(part)
+
+
+def _general(part: str) -> List[Open]:
     import pyarrow.parquet as parquet
 
-    name = "validation" if part == "final" else "train"
+    name = "validation" if part in ("final", "final_2") else "train"
     table = parquet.read_table(_fetched(QUIZ.format(name), f"quiz_{name}.parquet"), columns=["question", "answer"])
     order = np.random.default_rng(20261225).permutation(table.num_rows)
-    here = {"final": slice(FINAL_GENERAL), "tuning": slice(TUNING_GENERAL), "practice": slice(TUNING_GENERAL, TUNING_GENERAL + PRACTICE_GENERAL),
+    here = {"final": slice(FINAL_GENERAL), "final_2": slice(FINAL_GENERAL, FINAL_GENERAL + FINAL_2_GENERAL), "tuning": slice(TUNING_GENERAL), "practice": slice(TUNING_GENERAL, TUNING_GENERAL + PRACTICE_GENERAL),
             "spare": slice(-SPARE_GENERAL, None)}[part]
     return [Open(row["question"].strip(), tuple(dict.fromkeys(plain(a) for a in (row["answer"]["value"], *row["answer"]["aliases"]) if plain(a))))
             for row in table.take(order[here]).to_pylist()]
