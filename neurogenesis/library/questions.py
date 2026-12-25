@@ -9,7 +9,7 @@ Questions from outside the brain's world, written by people who never heard of i
 
 `practice` is for lessons, `tuning` for choices, `spare` for questions that a brain never had before, `final` only for reporting: it was fixed here before anything was
 tuned, and nobody has looked at it. The 300 science questions of `final` are the ones the Qwen models were asked. `final`
-was used once, for the first reader; `final_2` was set aside after that, before work on the second.
+was used once, for the first reader; `final_2` was set aside after that, before work on the second, and used once for that.
 The questions are downloaded on first use and must not be committed.
 """
 
