@@ -128,7 +128,7 @@ def skills(mind: Mind, listen: Listening, seed: int, final: bool, n: int) -> Sco
         todo[int(k)]()
     marks = {k: float(np.mean([ok for _, ok in v])) for k, v in sorted(examiner.marks.items())}
     asked = ("wish", "happen", "how", "why", "make", "compare")
-    return {"skills, mean": float(np.mean([marks[k] for k in asked])), **marks}
+    return {"skills, mean": float(np.mean([marks[k] for k in asked if k in marks])), **marks}
 
 
 def errands(lived: Any, listen: Listening, asked: Sequence[Tuple[str, int]]) -> Scores:

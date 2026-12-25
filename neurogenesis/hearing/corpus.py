@@ -62,7 +62,7 @@ NEW_WORDS: Tuple[str, ...] = (
 
 
 COMMON = 300          # words that adults say to children most often, which the ear learns whether a lesson has them or not
-STRANGE = 600         # and those after them, which it only learns to take for words that it does not know
+STRANGE = 600         # and those after them, to try how it takes words that it does not know
 FEW = 150             # recordings kept of words that it is not taught
 
 
@@ -93,7 +93,7 @@ def vocabulary() -> Tuple[str, ...]:
 
 
 def strange_words() -> List[str]:
-    """Common words that it is not taught, so that it can find out how a word sounds that it does not know."""
+    """Common words that it is not taught."""
     known = {*vocabulary(), *NEW_WORDS}
     return [w for w in _often_heard()[:COMMON + STRANGE] if w not in known]
 

@@ -9,7 +9,7 @@ from neurogenesis.conversation import goals as wishes, lessons as conversation_l
 from neurogenesis.hearing import held_out_spoken
 from neurogenesis.hearing.cochlea import BANDS, MOMENTS, RATE, cochlea
 from neurogenesis.hearing.corpus import NEW_WORDS, SpokenWords, vocabulary
-from neurogenesis.hearing.ear import STRANGE, UNHEARD, Ear
+from neurogenesis.hearing.ear import Ear
 from neurogenesis.hearing.everyday import read_everyday, retell
 from neurogenesis.hearing.lessons import lessons_of_every_skill
 from neurogenesis.hearing.talk import Mouth, SpokenTalk, middle, question
@@ -223,16 +223,6 @@ def test_things_in_view_are_easier_to_hear(ear):
     for thing in ("apple", "bell"):
         for spiking in (True, False):
             assert learner.hear_sentence(["see", "the", silence, "."], spiking=spiking, there=[thing])[2] == thing
-
-
-def test_words_it_was_never_taught_are_only_mumbling():
-    ear = Ear((*WORDS[:4], STRANGE), seed=1, n_cells=60)
-    sounds, said = recordings(WORDS, 12, 0)
-    ear.learn(sounds, [w if w in WORDS[:4] else STRANGE for w in said], rounds=3)
-    sounds, said = recordings(WORDS, 5, 98)
-    heard = ear.hear_sentence([row for row in ear.fire(sounds)], spiking=False)
-    right = [h == (w if w in WORDS[:4] else UNHEARD) for h, w in zip(heard, said)]
-    assert STRANGE not in heard and np.mean(right) > 0.7
 
 
 def test_lessons_of_every_skill_come_with_things_in_view():

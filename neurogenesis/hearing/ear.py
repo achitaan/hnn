@@ -40,8 +40,6 @@ HOP = 2             # moments between two looks
 PARTS = 8           # parts of a second that word neurons tell apart
 WINNERS = 10        # sound cells that fire at each look
 START, END = "<start>", "<end>"
-STRANGE = "<strange>"      # what the ear can be taught to call words that it does not know
-UNHEARD = "mumble"         # and what it passes on for them: like the mumbling in the lessons, it means nothing
 
 
 def _change(x: np.ndarray, reach: int, axis: int) -> np.ndarray:
@@ -352,7 +350,7 @@ class Ear:
     @staticmethod
     def around(words: Sequence[Optional[str]], i: int) -> List[Tuple[str, ...]]:
         """What the neighbours of a word say about it."""
-        framed = [START, START, *["?" if w in (None, "", STRANGE) else w for w in words], END, END]
+        framed = [START, START, *[w or "?" for w in words], END, END]
         b2, b1, _, a1, a2 = framed[i:i + 5]
         return [("after", b1), ("before", a1), ("two after", b2), ("two before", a2)]
 
@@ -432,15 +430,12 @@ class Ear:
                 words = better
             return words
 
-        def passed_on(words: List[str]) -> List[str]:
-            return [UNHEARD if w in ("", STRANGE) else w for w in words]
-
         def matters(i: int, words: List[str], heard: Heard) -> bool:
             if gist is None:
                 return True
             others = [w for w, behind in zip(heard.likely[1:], heard.behind[1:]) if behind < self.UNSURE]
-            as_heard = gist(passed_on(words))
-            return any(gist(passed_on([*words[:i], w, *words[i + 1:]])) != as_heard for w in others)
+            as_heard = gist(words)
+            return any(gist([*words[:i], w, *words[i + 1:]]) != as_heard for w in others)
 
         words = [w or "" for w in make_out()]
         asked = [0] * len(said)
@@ -450,13 +445,13 @@ class Ear:
             i = next((i for _, i in unsure if matters(i, words, heard[i])), None)
             if i is None:
                 break
-            answer = again(i, passed_on(words))
+            answer = again(i, list(words))
             asked[i] = asked[i] + 1 if answer is not None else self.PATIENCE
             if answer is not None:
                 said[i] = answer if isinstance(answer, str) else vstack([said[i], answer], format="csr")
                 known = {key: h for key, h in known.items() if key[0] != i}
                 words = [w or "" for w in make_out()]
-        return passed_on(words)
+        return words
 
     def _sum(self, sound: csr_matrix, context: Sequence[Tuple[str, ...]]) -> Heard:
         """What `hear` finds out, computed directly."""
