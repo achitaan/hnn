@@ -23,7 +23,7 @@ Seeds follow `fair_benchmark`: DEV_SEEDS hear the `tuning` people in older wordi
 those of `held_out_spoken`, and get errands that no other benchmark had.
 
     export OPENBLAS_NUM_THREADS=1
-    python3 -m neurogenesis.hearing.whole_benchmark --dir /tmp/brains       # raises ears that are missing, about half an hour each
+    python3 -m neurogenesis.hearing.whole_benchmark --dir /tmp/brains       # raises ears that are missing, about an hour each
 """
 
 from __future__ import annotations
