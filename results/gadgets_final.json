@@ -1,0 +1,6951 @@
+{
+ "seeds": [
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008
+ ],
+ "final": true,
+ "part": "errands",
+ "days": 20,
+ "acts_a_day": 200,
+ "tasks_per_kind": 10,
+ "summary": {
+  "done": {
+   "learned, all": {
+    "gadget": 0.8,
+    "gadget_two": 0.8,
+    "gauge": 0.9625,
+    "reach": 0.675,
+    "fetch": 0.8875,
+    "change": 0.7125,
+    "two_changes": 0.6625000000000001,
+    "measure": 0.95,
+    "ask": 0.9,
+    "look_up": 0.5874999999999999,
+    "new": 0.809375,
+    "old": 0.7833333333333333,
+    "acts": 49.47875
+   },
+   "learned, no_gadgets": {
+    "gadget": 0.037500000000000006,
+    "gadget_two": 0.1,
+    "gauge": 0.425,
+    "reach": 0.0,
+    "fetch": 0.7375,
+    "change": 0.6875,
+    "two_changes": 0.5375000000000001,
+    "measure": 0.9375,
+    "ask": 0.8375000000000001,
+    "look_up": 0.6000000000000001,
+    "new": 0.140625,
+    "old": 0.7229166666666667,
+    "acts": 83.01375
+   },
+   "learned, broken_gadgets": {
+    "gadget": 0.037500000000000006,
+    "gadget_two": 0.1125,
+    "gauge": 0.42500000000000004,
+    "reach": 0.0,
+    "fetch": 0.85,
+    "change": 0.6499999999999999,
+    "two_changes": 0.5874999999999999,
+    "measure": 0.925,
+    "ask": 0.825,
+    "look_up": 0.5874999999999999,
+    "new": 0.14375,
+    "old": 0.7375,
+    "acts": 80.8675
+   },
+   "told, all": {
+    "gadget": 0.8125,
+    "gadget_two": 0.8125,
+    "gauge": 0.9875,
+    "reach": 0.8875,
+    "fetch": 0.925,
+    "change": 0.75,
+    "two_changes": 0.675,
+    "measure": 0.9375,
+    "ask": 0.925,
+    "look_up": 0.6125,
+    "new": 0.875,
+    "old": 0.8041666666666667,
+    "acts": 45.706250000000004
+   },
+   "told, no_gadgets": {
+    "gadget": 0.037500000000000006,
+    "gadget_two": 0.1,
+    "gauge": 0.4125,
+    "reach": 0.0,
+    "fetch": 0.7375,
+    "change": 0.6875,
+    "two_changes": 0.5375000000000001,
+    "measure": 0.9624999999999999,
+    "ask": 0.8375000000000001,
+    "look_up": 0.6000000000000001,
+    "new": 0.1375,
+    "old": 0.7270833333333333,
+    "acts": 82.80749999999999
+   },
+   "told, broken_gadgets": {
+    "gadget": 0.037500000000000006,
+    "gadget_two": 0.1125,
+    "gauge": 0.4,
+    "reach": 0.0,
+    "fetch": 0.85,
+    "change": 0.6499999999999999,
+    "two_changes": 0.5874999999999999,
+    "measure": 0.925,
+    "ask": 0.825,
+    "look_up": 0.5999999999999999,
+    "new": 0.1375,
+    "old": 0.7395833333333333,
+    "acts": 80.79249999999999
+   },
+   "any, all": {
+    "gadget": 0.675,
+    "gadget_two": 0.7125,
+    "gauge": 0.7,
+    "reach": 0.7,
+    "fetch": 0.9125,
+    "change": 0.7875000000000001,
+    "two_changes": 0.575,
+    "measure": 0.7250000000000001,
+    "ask": 0.8625,
+    "look_up": 0.225,
+    "new": 0.696875,
+    "old": 0.68125,
+    "acts": 56.31625
+   },
+   "no_play, all": {
+    "gadget": 0.05,
+    "gadget_two": 0.07500000000000001,
+    "gauge": 0.375,
+    "reach": 0.0,
+    "fetch": 0.8375,
+    "change": 0.8,
+    "two_changes": 0.575,
+    "measure": 0.925,
+    "ask": 0.8375,
+    "look_up": 0.875,
+    "new": 0.125,
+    "old": 0.8083333333333333,
+    "acts": 77.45125
+   },
+   "no_play, no_gadgets": {
+    "gadget": 0.05,
+    "gadget_two": 0.05,
+    "gauge": 0.4375,
+    "reach": 0.0,
+    "fetch": 0.7875,
+    "change": 0.7625,
+    "two_changes": 0.5,
+    "measure": 0.9624999999999999,
+    "ask": 0.8500000000000001,
+    "look_up": 0.875,
+    "new": 0.134375,
+    "old": 0.7895833333333333,
+    "acts": 81.67750000000001
+   },
+   "no_play, broken_gadgets": {
+    "gadget": 0.05,
+    "gadget_two": 0.07500000000000001,
+    "gauge": 0.375,
+    "reach": 0.0,
+    "fetch": 0.8375,
+    "change": 0.8,
+    "two_changes": 0.575,
+    "measure": 0.925,
+    "ask": 0.8375,
+    "look_up": 0.875,
+    "new": 0.125,
+    "old": 0.8083333333333333,
+    "acts": 77.45125
+   },
+   "nothing_works, all": {
+    "gadget": 0.05,
+    "gadget_two": 0.15000000000000002,
+    "gauge": 0.425,
+    "reach": 0.0,
+    "fetch": 0.825,
+    "change": 0.7,
+    "two_changes": 0.5625,
+    "measure": 0.925,
+    "ask": 0.8,
+    "look_up": 0.5375000000000001,
+    "new": 0.15625,
+    "old": 0.725,
+    "acts": 77.925
+   },
+   "resident, all": {
+    "gadget": 0.037500000000000006,
+    "gadget_two": 0.07500000000000001,
+    "gauge": 0.38749999999999996,
+    "reach": 0.0,
+    "fetch": 0.8500000000000001,
+    "change": 0.8125,
+    "two_changes": 0.65,
+    "measure": 0.975,
+    "ask": 0.8625,
+    "look_up": 0.8,
+    "new": 0.125,
+    "old": 0.8250000000000001,
+    "acts": 75.59125
+   },
+   "resident, no_gadgets": {
+    "gadget": 0.025,
+    "gadget_two": 0.05,
+    "gauge": 0.425,
+    "reach": 0.0,
+    "fetch": 0.825,
+    "change": 0.8125,
+    "two_changes": 0.625,
+    "measure": 0.975,
+    "ask": 0.875,
+    "look_up": 0.7875000000000001,
+    "new": 0.125,
+    "old": 0.8166666666666667,
+    "acts": 78.91874999999999
+   },
+   "resident, broken_gadgets": {
+    "gadget": 0.037500000000000006,
+    "gadget_two": 0.07500000000000001,
+    "gauge": 0.38749999999999996,
+    "reach": 0.0,
+    "fetch": 0.8500000000000001,
+    "change": 0.8125,
+    "two_changes": 0.65,
+    "measure": 0.975,
+    "ask": 0.8625,
+    "look_up": 0.8,
+    "new": 0.125,
+    "old": 0.8250000000000001,
+    "acts": 75.59125
+   },
+   "dials, all": {
+    "gadget": 0.037500000000000006,
+    "gadget_two": 0.07500000000000001,
+    "gauge": 0.85,
+    "reach": 0.0,
+    "fetch": 0.8500000000000001,
+    "change": 0.8125,
+    "two_changes": 0.65,
+    "measure": 0.9875,
+    "ask": 0.8625,
+    "look_up": 0.8,
+    "new": 0.240625,
+    "old": 0.8270833333333334,
+    "acts": 71.5525
+   }
+  },
+  "differences": {
+   "learned - told, gadget": {
+    "mean": -0.012499999999999997,
+    "low": -0.14230458010392133,
+    "high": 0.11730458010392135
+   },
+   "learned - told, gadget_two": {
+    "mean": -0.012499999999999997,
+    "low": -0.17631073628339095,
+    "high": 0.15131073628339092
+   },
+   "learned - told, gauge": {
+    "mean": -0.024999999999999994,
+    "low": -0.08411560628981957,
+    "high": 0.034115606289819585
+   },
+   "learned - told, reach": {
+    "mean": -0.2125,
+    "low": -0.5482121099262997,
+    "high": 0.12321210992629969
+   },
+   "learned - told, new": {
+    "mean": -0.065625,
+    "low": -0.19539952926890725,
+    "high": 0.06414952926890725
+   },
+   "learned - told, old": {
+    "mean": -0.020833333333333384,
+    "low": -0.05862712720019118,
+    "high": 0.01696046053352441
+   },
+   "learned - any, gadget": {
+    "mean": 0.125,
+    "low": -0.07359425169857678,
+    "high": 0.3235942516985768
+   },
+   "learned - any, gadget_two": {
+    "mean": 0.08750000000000001,
+    "low": -0.11452122895814314,
+    "high": 0.28952122895814314
+   },
+   "learned - any, gauge": {
+    "mean": 0.2625,
+    "low": 0.11471098427545101,
+    "high": 0.410289015724549
+   },
+   "learned - any, reach": {
+    "mean": -0.024999999999999994,
+    "low": -0.6207827550957304,
+    "high": 0.5707827550957304
+   },
+   "learned - any, new": {
+    "mean": 0.11249999999999996,
+    "low": -0.13021361108090485,
+    "high": 0.35521361108090477
+   },
+   "learned - any, old": {
+    "mean": 0.10208333333333329,
+    "low": 0.014136204230635094,
+    "high": 0.1900304624360315
+   },
+   "learned - no_play, gadget": {
+    "mean": 0.75,
+    "low": 0.6317687874203608,
+    "high": 0.8682312125796392
+   },
+   "learned - no_play, gadget_two": {
+    "mean": 0.7250000000000001,
+    "low": 0.6005961058731901,
+    "high": 0.84940389412681
+   },
+   "learned - no_play, gauge": {
+    "mean": 0.5875,
+    "low": 0.41192138899055175,
+    "high": 0.7630786110094483
+   },
+   "learned - no_play, reach": {
+    "mean": 0.675,
+    "low": 0.31541380510442363,
+    "high": 1.0345861948955766
+   },
+   "learned - no_play, new": {
+    "mean": 0.684375,
+    "low": 0.5986082432902892,
+    "high": 0.7701417567097107
+   },
+   "learned - no_play, old": {
+    "mean": -0.025000000000000036,
+    "low": -0.0907777743554684,
+    "high": 0.040777774355468324
+   },
+   "learned - nothing_works, gadget": {
+    "mean": 0.75,
+    "low": 0.6317687874203608,
+    "high": 0.8682312125796392
+   },
+   "learned - nothing_works, gadget_two": {
+    "mean": 0.65,
+    "low": 0.4769272265281048,
+    "high": 0.8230727734718952
+   },
+   "learned - nothing_works, gauge": {
+    "mean": 0.5375,
+    "low": 0.44882659056527063,
+    "high": 0.6261734094347293
+   },
+   "learned - nothing_works, reach": {
+    "mean": 0.675,
+    "low": 0.31541380510442363,
+    "high": 1.0345861948955766
+   },
+   "learned - nothing_works, new": {
+    "mean": 0.653125,
+    "low": 0.5492588028442134,
+    "high": 0.7569911971557866
+   },
+   "learned - nothing_works, old": {
+    "mean": 0.058333333333333334,
+    "low": -0.026258167140739738,
+    "high": 0.1429248338074064
+   },
+   "learned - resident, gadget": {
+    "mean": 0.7625,
+    "low": 0.6738265905652705,
+    "high": 0.8511734094347294
+   },
+   "learned - resident, gadget_two": {
+    "mean": 0.725,
+    "low": 0.6384636132640524,
+    "high": 0.8115363867359475
+   },
+   "learned - resident, gauge": {
+    "mean": 0.5750000000000001,
+    "low": 0.3921097601722091,
+    "high": 0.757890239827791
+   },
+   "learned - resident, reach": {
+    "mean": 0.675,
+    "low": 0.31541380510442363,
+    "high": 1.0345861948955766
+   },
+   "learned - resident, new": {
+    "mean": 0.684375,
+    "low": 0.59933896379957,
+    "high": 0.7694110362004299
+   },
+   "learned - resident, old": {
+    "mean": -0.04166666666666673,
+    "low": -0.15776741262794075,
+    "high": 0.07443407929460728
+   },
+   "learned - dials, gadget": {
+    "mean": 0.7625,
+    "low": 0.6738265905652705,
+    "high": 0.8511734094347294
+   },
+   "learned - dials, gadget_two": {
+    "mean": 0.725,
+    "low": 0.6384636132640524,
+    "high": 0.8115363867359475
+   },
+   "learned - dials, gauge": {
+    "mean": 0.1125,
+    "low": -0.10384096683986892,
+    "high": 0.3288409668398689
+   },
+   "learned - dials, reach": {
+    "mean": 0.675,
+    "low": 0.31541380510442363,
+    "high": 1.0345861948955766
+   },
+   "learned - dials, new": {
+    "mean": 0.5687499999999999,
+    "low": 0.4715168286308201,
+    "high": 0.6659831713691796
+   },
+   "learned - dials, old": {
+    "mean": -0.04375000000000005,
+    "low": -0.15766523110596808,
+    "high": 0.07016523110596799
+   },
+   "learned: with the new tools - without, gadget": {
+    "mean": 0.7625000000000001,
+    "low": 0.6447977887878484,
+    "high": 0.8802022112121517
+   },
+   "learned: with the new tools - without, gadget_two": {
+    "mean": 0.7,
+    "low": 0.5327958156740576,
+    "high": 0.8672041843259423
+   },
+   "learned: with the new tools - without, gauge": {
+    "mean": 0.5375,
+    "low": 0.40390470874117435,
+    "high": 0.6710952912588256
+   },
+   "learned: with the new tools - without, reach": {
+    "mean": 0.675,
+    "low": 0.31541380510442363,
+    "high": 1.0345861948955766
+   },
+   "learned: with the new tools - without, new": {
+    "mean": 0.66875,
+    "low": 0.5809606944952758,
+    "high": 0.7565393055047241
+   },
+   "learned: with the new tools - without, old": {
+    "mean": 0.06041666666666666,
+    "low": 0.015768276532198665,
+    "high": 0.10506505680113465
+   },
+   "learned: broken - without, gadget": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "learned: broken - without, gadget_two": {
+    "mean": 0.0125,
+    "low": -0.04107806816136153,
+    "high": 0.06607806816136154
+   },
+   "learned: broken - without, gauge": {
+    "mean": 1.3877787807814457e-17,
+    "low": -0.1340615938677157,
+    "high": 0.1340615938677157
+   },
+   "learned: broken - without, reach": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "learned: broken - without, new": {
+    "mean": 0.0031250000000000062,
+    "low": -0.032967866624043454,
+    "high": 0.039217866624043474
+   },
+   "learned: broken - without, old": {
+    "mean": 0.014583333333333323,
+    "low": -0.021473494473311497,
+    "high": 0.05064016113997814
+   }
+  }
+ },
+ "per_seed": [
+  {
+   "seed": 1001,
+   "life": "learned",
+   "exams": {
+    "learned": {
+     "all": {
+      "gadget": 1.0,
+      "gadget_two": 0.9,
+      "gauge": 1.0,
+      "reach": 1.0,
+      "fetch": 0.8,
+      "change": 0.7,
+      "two_changes": 0.7,
+      "measure": 1.0,
+      "ask": 1.0,
+      "look_up": 1.0,
+      "new": 0.975,
+      "old": 0.8666666666666667,
+      "acts": 39.26
+     },
+     "no_gadgets": {
+      "gadget": 0.1,
+      "gadget_two": 0.3,
+      "gauge": 0.3,
+      "reach": 0.0,
+      "fetch": 0.5,
+      "change": 0.8,
+      "two_changes": 0.5,
+      "measure": 0.9,
+      "ask": 0.9,
+      "look_up": 0.9,
+      "new": 0.175,
+      "old": 0.75,
+      "acts": 84.24
+     },
+     "broken_gadgets": {
+      "gadget": 0.1,
+      "gadget_two": 0.3,
+      "gauge": 0.6,
+      "reach": 0.0,
+      "fetch": 0.6,
+      "change": 0.6,
+      "two_changes": 0.7,
+      "measure": 1.0,
+      "ask": 0.9,
+      "look_up": 1.0,
+      "new": 0.25,
+      "old": 0.7999999999999999,
+      "acts": 78.46
+     }
+    },
+    "told": {
+     "all": {
+      "gadget": 1.0,
+      "gadget_two": 0.9,
+      "gauge": 1.0,
+      "reach": 1.0,
+      "fetch": 0.8,
+      "change": 0.7,
+      "two_changes": 0.7,
+      "measure": 1.0,
+      "ask": 1.0,
+      "look_up": 1.0,
+      "new": 0.975,
+      "old": 0.8666666666666667,
+      "acts": 39.33
+     },
+     "no_gadgets": {
+      "gadget": 0.1,
+      "gadget_two": 0.3,
+      "gauge": 0.3,
+      "reach": 0.0,
+      "fetch": 0.5,
+      "change": 0.8,
+      "two_changes": 0.5,
+      "measure": 0.9,
+      "ask": 0.9,
+      "look_up": 0.9,
+      "new": 0.175,
+      "old": 0.75,
+      "acts": 84.24
+     },
+     "broken_gadgets": {
+      "gadget": 0.1,
+      "gadget_two": 0.3,
+      "gauge": 0.5,
+      "reach": 0.0,
+      "fetch": 0.6,
+      "change": 0.6,
+      "two_changes": 0.7,
+      "measure": 1.0,
+      "ask": 0.9,
+      "look_up": 1.0,
+      "new": 0.225,
+      "old": 0.7999999999999999,
+      "acts": 78.57
+     }
+    }
+   },
+   "found_out": [
+    {
+     "sort": "any_dial",
+     "name": "strange 9",
+     "days_met": 17,
+     "played": 1,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "whetstone",
+     "name": "strange 20",
+     "days_met": 15,
+     "played": 10,
+     "news": 2.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [
+      [
+       "use strange 20 (1)",
+       0.729315691071639
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 19",
+     "days_met": 16,
+     "played": 1,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "masher",
+     "name": "strange 27",
+     "days_met": 14,
+     "played": 2,
+     "news": 1.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [
+      [
+       "use strange 27 (1)",
+       1.0
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "stroker",
+     "name": "strange 21",
+     "days_met": 16,
+     "played": 12,
+     "news": 9.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 12,
+     "tells": [
+      2,
+      0.9407687189729022
+     ]
+    },
+    {
+     "sort": "opener",
+     "name": "strange 8",
+     "days_met": 16,
+     "played": 1,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": true,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "muffler",
+     "name": "strange 3",
+     "days_met": 14,
+     "played": 9,
+     "news": 2.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [
+      [
+       "use strange 3 (1)",
+       0.7315001980951406
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 10",
+     "days_met": 15,
+     "played": 13,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "salt_gauge",
+     "name": "strange 7",
+     "days_met": 16,
+     "played": 12,
+     "news": 9.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 12,
+     "tells": [
+      10,
+      0.9839516048353576
+     ]
+    },
+    {
+     "sort": "lemon",
+     "name": "strange 24",
+     "days_met": 16,
+     "played": 12,
+     "news": 1.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [
+      [
+       "use strange 24 (1)",
+       1.0
+      ]
+     ],
+     "readings": 0
+    }
+   ],
+   "plays": 200,
+   "strange": 27,
+   "played_with": {
+    "strange": 130,
+    "everyday": 44
+   }
+  },
+  {
+   "seed": 1002,
+   "life": "learned",
+   "exams": {
+    "learned": {
+     "all": {
+      "gadget": 0.9,
+      "gadget_two": 0.9,
+      "gauge": 1.0,
+      "reach": 0.7,
+      "fetch": 0.9,
+      "change": 0.9,
+      "two_changes": 0.8,
+      "measure": 1.0,
+      "ask": 0.8,
+      "look_up": 0.4,
+      "new": 0.875,
+      "old": 0.8000000000000002,
+      "acts": 43.38
+     },
+     "no_gadgets": {
+      "gadget": 0.1,
+      "gadget_two": 0.0,
+      "gauge": 0.5,
+      "reach": 0.0,
+      "fetch": 0.6,
+      "change": 0.9,
+      "two_changes": 0.8,
+      "measure": 0.8,
+      "ask": 0.7,
+      "look_up": 0.4,
+      "new": 0.15,
+      "old": 0.7000000000000001,
+      "acts": 81.58
+     },
+     "broken_gadgets": {
+      "gadget": 0.1,
+      "gadget_two": 0.1,
+      "gauge": 0.4,
+      "reach": 0.0,
+      "fetch": 0.9,
+      "change": 0.9,
+      "two_changes": 0.9,
+      "measure": 0.9,
+      "ask": 0.7,
+      "look_up": 0.4,
+      "new": 0.15000000000000002,
+      "old": 0.7833333333333333,
+      "acts": 75.06
+     }
+    },
+    "told": {
+     "all": {
+      "gadget": 0.9,
+      "gadget_two": 0.9,
+      "gauge": 1.0,
+      "reach": 0.7,
+      "fetch": 0.9,
+      "change": 0.9,
+      "two_changes": 0.8,
+      "measure": 1.0,
+      "ask": 0.8,
+      "look_up": 0.4,
+      "new": 0.875,
+      "old": 0.8000000000000002,
+      "acts": 42.69
+     },
+     "no_gadgets": {
+      "gadget": 0.1,
+      "gadget_two": 0.0,
+      "gauge": 0.4,
+      "reach": 0.0,
+      "fetch": 0.6,
+      "change": 0.9,
+      "two_changes": 0.8,
+      "measure": 1.0,
+      "ask": 0.7,
+      "look_up": 0.4,
+      "new": 0.125,
+      "old": 0.7333333333333334,
+      "acts": 80.26
+     },
+     "broken_gadgets": {
+      "gadget": 0.0,
+      "gadget_two": 0.0,
+      "gauge": 0.4,
+      "reach": 0.0,
+      "fetch": 0.9,
+      "change": 0.9,
+      "two_changes": 0.9,
+      "measure": 0.9,
+      "ask": 0.7,
+      "look_up": 0.4,
+      "new": 0.1,
+      "old": 0.7833333333333333,
+      "acts": 76.76
+     }
+    }
+   },
+   "found_out": [
+    {
+     "sort": "opener",
+     "name": "strange 3",
+     "days_met": 17,
+     "played": 10,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": true,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 21",
+     "days_met": 15,
+     "played": 8,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "salt",
+     "name": "strange 20",
+     "days_met": 14,
+     "played": 9,
+     "news": 1.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [
+      [
+       "use strange 20 (1)",
+       1.0
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "any_dial",
+     "name": "strange 41",
+     "days_met": 6,
+     "played": 7,
+     "news": 1.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 1
+    },
+    {
+     "sort": "salt_gauge",
+     "name": "strange 35",
+     "days_met": 9,
+     "played": 12,
+     "news": 8.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 12,
+     "tells": [
+      10,
+      0.9859888922442536
+     ]
+    },
+    {
+     "sort": "lemon",
+     "name": "strange 2",
+     "days_met": 20,
+     "played": 14,
+     "news": 5.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [
+      [
+       "use strange 2 (1)",
+       0.8108947024044071
+      ]
+     ],
+     "readings": 2,
+     "tells": [
+      0,
+      1.0
+     ]
+    },
+    {
+     "sort": "stroker",
+     "name": "strange 17",
+     "days_met": 13,
+     "played": 13,
+     "news": 9.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 13,
+     "tells": [
+      2,
+      0.9819754034726684
+     ]
+    },
+    {
+     "sort": "muffler",
+     "name": "strange 9",
+     "days_met": 19,
+     "played": 8,
+     "news": 1.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [
+      [
+       "use strange 9 (1)",
+       1.0
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "masher",
+     "name": "strange 1",
+     "days_met": 19,
+     "played": 8,
+     "news": 2.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [
+      [
+       "use strange 1 (1)",
+       0.7994878906024435
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 9",
+     "days_met": 19,
+     "played": 8,
+     "news": 1.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [
+      [
+       "use strange 9 (1)",
+       1.0
+      ]
+     ],
+     "readings": 0
+    }
+   ],
+   "plays": 212,
+   "strange": 29,
+   "played_with": {
+    "strange": 167,
+    "everyday": 35
+   }
+  },
+  {
+   "seed": 1003,
+   "life": "learned",
+   "exams": {
+    "learned": {
+     "all": {
+      "gadget": 0.8,
+      "gadget_two": 0.8,
+      "gauge": 1.0,
+      "reach": 0.9,
+      "fetch": 1.0,
+      "change": 0.5,
+      "two_changes": 0.5,
+      "measure": 1.0,
+      "ask": 1.0,
+      "look_up": 0.1,
+      "new": 0.875,
+      "old": 0.6833333333333332,
+      "acts": 53.43
+     },
+     "no_gadgets": {
+      "gadget": 0.0,
+      "gadget_two": 0.0,
+      "gauge": 0.3,
+      "reach": 0.0,
+      "fetch": 1.0,
+      "change": 0.4,
+      "two_changes": 0.5,
+      "measure": 0.9,
+      "ask": 0.9,
+      "look_up": 0.1,
+      "new": 0.075,
+      "old": 0.6333333333333333,
+      "acts": 83.47
+     },
+     "broken_gadgets": {
+      "gadget": 0.0,
+      "gadget_two": 0.0,
+      "gauge": 0.4,
+      "reach": 0.0,
+      "fetch": 1.0,
+      "change": 0.3,
+      "two_changes": 0.3,
+      "measure": 0.9,
+      "ask": 1.0,
+      "look_up": 0.1,
+      "new": 0.1,
+      "old": 0.6,
+      "acts": 88.76
+     }
+    },
+    "told": {
+     "all": {
+      "gadget": 0.8,
+      "gadget_two": 0.8,
+      "gauge": 1.0,
+      "reach": 0.9,
+      "fetch": 1.0,
+      "change": 0.5,
+      "two_changes": 0.5,
+      "measure": 0.9,
+      "ask": 1.0,
+      "look_up": 0.1,
+      "new": 0.875,
+      "old": 0.6666666666666666,
+      "acts": 52.48
+     },
+     "no_gadgets": {
+      "gadget": 0.0,
+      "gadget_two": 0.0,
+      "gauge": 0.3,
+      "reach": 0.0,
+      "fetch": 1.0,
+      "change": 0.4,
+      "two_changes": 0.5,
+      "measure": 0.9,
+      "ask": 0.9,
+      "look_up": 0.1,
+      "new": 0.075,
+      "old": 0.6333333333333333,
+      "acts": 83.47
+     },
+     "broken_gadgets": {
+      "gadget": 0.0,
+      "gadget_two": 0.0,
+      "gauge": 0.4,
+      "reach": 0.0,
+      "fetch": 1.0,
+      "change": 0.3,
+      "two_changes": 0.3,
+      "measure": 0.9,
+      "ask": 1.0,
+      "look_up": 0.1,
+      "new": 0.1,
+      "old": 0.6,
+      "acts": 87.14
+     }
+    }
+   },
+   "found_out": [
+    {
+     "sort": "lemon",
+     "name": "strange 5",
+     "days_met": 16,
+     "played": 8,
+     "news": 1.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [
+      [
+       "use strange 5 (1)",
+       1.0
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "masher",
+     "name": "strange 9",
+     "days_met": 16,
+     "played": 11,
+     "news": 1.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [
+      [
+       "use strange 9 (1)",
+       1.0
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 35",
+     "days_met": 11,
+     "played": 6,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "muffler",
+     "name": "strange 14",
+     "days_met": 13,
+     "played": 7,
+     "news": 2.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [
+      [
+       "use strange 14 (1)",
+       0.729315691071639
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "any_dial",
+     "name": "strange 13",
+     "days_met": 19,
+     "played": 7,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 10",
+     "days_met": 13,
+     "played": 7,
+     "news": 0.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "stroker",
+     "name": "strange 12",
+     "days_met": 15,
+     "played": 12,
+     "news": 9.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 12,
+     "tells": [
+      2,
+      0.8767825191469704
+     ]
+    },
+    {
+     "sort": "opener",
+     "name": "strange 22",
+     "days_met": 15,
+     "played": 6,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": true,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "salt_gauge",
+     "name": "strange 16",
+     "days_met": 18,
+     "played": 12,
+     "news": 9.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 12,
+     "tells": [
+      10,
+      0.9744547951902915
+     ]
+    },
+    {
+     "sort": "salt",
+     "name": "strange 15",
+     "days_met": 16,
+     "played": 7,
+     "news": 3.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [
+      [
+       "use strange 15 (1)",
+       0.8976956271199888
+      ]
+     ],
+     "readings": 0
+    }
+   ],
+   "plays": 224,
+   "strange": 23,
+   "played_with": {
+    "strange": 153,
+    "everyday": 42
+   }
+  },
+  {
+   "seed": 1004,
+   "life": "learned",
+   "exams": {
+    "learned": {
+     "all": {
+      "gadget": 0.9,
+      "gadget_two": 0.8,
+      "gauge": 1.0,
+      "reach": 0.0,
+      "fetch": 0.8,
+      "change": 0.6,
+      "two_changes": 0.7,
+      "measure": 0.9,
+      "ask": 0.7,
+      "look_up": 0.7,
+      "new": 0.675,
+      "old": 0.7333333333333333,
+      "acts": 54.01
+     },
+     "no_gadgets": {
+      "gadget": 0.0,
+      "gadget_two": 0.1,
+      "gauge": 0.3,
+      "reach": 0.0,
+      "fetch": 0.8,
+      "change": 0.7,
+      "two_changes": 0.6,
+      "measure": 1.0,
+      "ask": 0.8,
+      "look_up": 0.7,
+      "new": 0.1,
+      "old": 0.7666666666666667,
+      "acts": 78.94
+     },
+     "broken_gadgets": {
+      "gadget": 0.0,
+      "gadget_two": 0.0,
+      "gauge": 0.2,
+      "reach": 0.0,
+      "fetch": 0.8,
+      "change": 0.6,
+      "two_changes": 0.7,
+      "measure": 0.9,
+      "ask": 0.7,
+      "look_up": 0.7,
+      "new": 0.05,
+      "old": 0.7333333333333333,
+      "acts": 80.91
+     }
+    },
+    "told": {
+     "all": {
+      "gadget": 0.7,
+      "gadget_two": 0.9,
+      "gauge": 1.0,
+      "reach": 0.7,
+      "fetch": 0.8,
+      "change": 0.6,
+      "two_changes": 0.8,
+      "measure": 0.9,
+      "ask": 0.9,
+      "look_up": 0.9,
+      "new": 0.825,
+      "old": 0.8166666666666668,
+      "acts": 47.55
+     },
+     "no_gadgets": {
+      "gadget": 0.0,
+      "gadget_two": 0.1,
+      "gauge": 0.3,
+      "reach": 0.0,
+      "fetch": 0.8,
+      "change": 0.7,
+      "two_changes": 0.6,
+      "measure": 1.0,
+      "ask": 0.8,
+      "look_up": 0.7,
+      "new": 0.1,
+      "old": 0.7666666666666667,
+      "acts": 78.94
+     },
+     "broken_gadgets": {
+      "gadget": 0.0,
+      "gadget_two": 0.1,
+      "gauge": 0.1,
+      "reach": 0.0,
+      "fetch": 0.8,
+      "change": 0.6,
+      "two_changes": 0.7,
+      "measure": 0.9,
+      "ask": 0.7,
+      "look_up": 0.7,
+      "new": 0.05,
+      "old": 0.7333333333333333,
+      "acts": 80.12
+     }
+    }
+   },
+   "found_out": [
+    {
+     "sort": "salt_gauge",
+     "name": "strange 3",
+     "days_met": 18,
+     "played": 12,
+     "news": 8.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 12,
+     "tells": [
+      10,
+      0.9891519347652777
+     ]
+    },
+    {
+     "sort": "masher",
+     "name": "strange 10",
+     "days_met": 11,
+     "played": 10,
+     "news": 4.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [
+      [
+       "use strange 10 (1)",
+       0.8506723272856261
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 4",
+     "days_met": 18,
+     "played": 7,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "any_dial",
+     "name": "strange 9",
+     "days_met": 16,
+     "played": 6,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "salt",
+     "name": "strange 12",
+     "days_met": 17,
+     "played": 7,
+     "news": 2.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [
+      [
+       "use strange 12 (1)",
+       1.0
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "muffler",
+     "name": "strange 15",
+     "days_met": 16,
+     "played": 6,
+     "news": 1.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [
+      [
+       "use strange 15 (1)",
+       1.0
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "stroker",
+     "name": "strange 6",
+     "days_met": 17,
+     "played": 16,
+     "news": 12.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 16,
+     "tells": [
+      2,
+      0.8467495652410817
+     ]
+    },
+    {
+     "sort": "lemon",
+     "name": "strange 1",
+     "days_met": 18,
+     "played": 7,
+     "news": 2.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [
+      [
+       "use strange 1 (1)",
+       0.8675022212353193
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 8",
+     "days_met": 15,
+     "played": 6,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "opener",
+     "name": "strange 34",
+     "days_met": 10,
+     "played": 6,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    }
+   ],
+   "plays": 203,
+   "strange": 27,
+   "played_with": {
+    "strange": 149,
+    "everyday": 47
+   }
+  },
+  {
+   "seed": 1005,
+   "life": "learned",
+   "exams": {
+    "learned": {
+     "all": {
+      "gadget": 0.8,
+      "gadget_two": 0.7,
+      "gauge": 0.8,
+      "reach": 1.0,
+      "fetch": 1.0,
+      "change": 0.9,
+      "two_changes": 0.9,
+      "measure": 0.8,
+      "ask": 0.9,
+      "look_up": 1.0,
+      "new": 0.825,
+      "old": 0.9166666666666666,
+      "acts": 43.61
+     },
+     "no_gadgets": {
+      "gadget": 0.0,
+      "gadget_two": 0.4,
+      "gauge": 0.4,
+      "reach": 0.0,
+      "fetch": 1.0,
+      "change": 0.7,
+      "two_changes": 0.6,
+      "measure": 0.9,
+      "ask": 0.7,
+      "look_up": 0.9,
+      "new": 0.2,
+      "old": 0.7999999999999999,
+      "acts": 78.2
+     },
+     "broken_gadgets": {
+      "gadget": 0.0,
+      "gadget_two": 0.4,
+      "gauge": 0.5,
+      "reach": 0.0,
+      "fetch": 1.0,
+      "change": 0.9,
+      "two_changes": 0.7,
+      "measure": 0.8,
+      "ask": 0.6,
+      "look_up": 0.8,
+      "new": 0.225,
+      "old": 0.7999999999999999,
+      "acts": 72.4
+     }
+    },
+    "told": {
+     "all": {
+      "gadget": 0.9,
+      "gadget_two": 0.6,
+      "gauge": 1.0,
+      "reach": 1.0,
+      "fetch": 1.0,
+      "change": 1.0,
+      "two_changes": 0.9,
+      "measure": 0.8,
+      "ask": 0.9,
+      "look_up": 1.0,
+      "new": 0.875,
+      "old": 0.9333333333333335,
+      "acts": 40.24
+     },
+     "no_gadgets": {
+      "gadget": 0.0,
+      "gadget_two": 0.4,
+      "gauge": 0.4,
+      "reach": 0.0,
+      "fetch": 1.0,
+      "change": 0.7,
+      "two_changes": 0.6,
+      "measure": 0.9,
+      "ask": 0.7,
+      "look_up": 0.9,
+      "new": 0.2,
+      "old": 0.7999999999999999,
+      "acts": 78.2
+     },
+     "broken_gadgets": {
+      "gadget": 0.1,
+      "gadget_two": 0.4,
+      "gauge": 0.4,
+      "reach": 0.0,
+      "fetch": 1.0,
+      "change": 0.9,
+      "two_changes": 0.7,
+      "measure": 0.8,
+      "ask": 0.6,
+      "look_up": 0.9,
+      "new": 0.225,
+      "old": 0.8166666666666665,
+      "acts": 74.14
+     }
+    }
+   },
+   "found_out": [
+    {
+     "sort": "muffler",
+     "name": "strange 26",
+     "days_met": 12,
+     "played": 7,
+     "news": 1.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [
+      [
+       "use strange 26 (1)",
+       1.0
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 14",
+     "days_met": 17,
+     "played": 12,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "opener",
+     "name": "strange 8",
+     "days_met": 16,
+     "played": 7,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": true,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "masher",
+     "name": "strange 13",
+     "days_met": 15,
+     "played": 6,
+     "news": 1.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [
+      [
+       "use strange 13 (1)",
+       1.0
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "salt_gauge",
+     "name": "strange 7",
+     "days_met": 16,
+     "played": 20,
+     "news": 11.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 20,
+     "tells": [
+      10,
+      0.9844196083655862
+     ]
+    },
+    {
+     "sort": "lemon",
+     "name": "strange 29",
+     "days_met": 11,
+     "played": 5,
+     "news": 1.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [
+      [
+       "use strange 29 (1)",
+       1.0
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "stroker",
+     "name": "strange 23",
+     "days_met": 14,
+     "played": 9,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "rasp",
+     "name": "strange 2",
+     "days_met": 15,
+     "played": 10,
+     "news": 2.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [
+      [
+       "use strange 2 (1)",
+       0.4715966511989405
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 32",
+     "days_met": 13,
+     "played": 9,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "any_dial",
+     "name": "strange 23",
+     "days_met": 14,
+     "played": 9,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    }
+   ],
+   "plays": 204,
+   "strange": 26,
+   "played_with": {
+    "strange": 140,
+    "everyday": 56
+   }
+  },
+  {
+   "seed": 1006,
+   "life": "learned",
+   "exams": {
+    "learned": {
+     "all": {
+      "gadget": 0.6,
+      "gadget_two": 0.8,
+      "gauge": 0.9,
+      "reach": 1.0,
+      "fetch": 1.0,
+      "change": 0.6,
+      "two_changes": 0.8,
+      "measure": 1.0,
+      "ask": 0.9,
+      "look_up": 1.0,
+      "new": 0.825,
+      "old": 0.8833333333333334,
+      "acts": 49.96
+     },
+     "no_gadgets": {
+      "gadget": 0.1,
+      "gadget_two": 0.0,
+      "gauge": 0.6,
+      "reach": 0.0,
+      "fetch": 0.7,
+      "change": 0.7,
+      "two_changes": 0.5,
+      "measure": 1.0,
+      "ask": 0.9,
+      "look_up": 1.0,
+      "new": 0.175,
+      "old": 0.7999999999999999,
+      "acts": 84.82
+     },
+     "broken_gadgets": {
+      "gadget": 0.1,
+      "gadget_two": 0.0,
+      "gauge": 0.5,
+      "reach": 0.0,
+      "fetch": 1.0,
+      "change": 0.6,
+      "two_changes": 0.6,
+      "measure": 1.0,
+      "ask": 0.9,
+      "look_up": 1.0,
+      "new": 0.15,
+      "old": 0.8500000000000001,
+      "acts": 82.55
+     }
+    },
+    "told": {
+     "all": {
+      "gadget": 0.4,
+      "gadget_two": 0.5,
+      "gauge": 0.9,
+      "reach": 1.0,
+      "fetch": 1.0,
+      "change": 0.6,
+      "two_changes": 0.7,
+      "measure": 1.0,
+      "ask": 0.9,
+      "look_up": 1.0,
+      "new": 0.7,
+      "old": 0.8666666666666667,
+      "acts": 55.34
+     },
+     "no_gadgets": {
+      "gadget": 0.1,
+      "gadget_two": 0.0,
+      "gauge": 0.6,
+      "reach": 0.0,
+      "fetch": 0.7,
+      "change": 0.7,
+      "two_changes": 0.5,
+      "measure": 1.0,
+      "ask": 0.9,
+      "look_up": 1.0,
+      "new": 0.175,
+      "old": 0.7999999999999999,
+      "acts": 84.82
+     },
+     "broken_gadgets": {
+      "gadget": 0.1,
+      "gadget_two": 0.0,
+      "gauge": 0.4,
+      "reach": 0.0,
+      "fetch": 1.0,
+      "change": 0.6,
+      "two_changes": 0.6,
+      "measure": 1.0,
+      "ask": 0.9,
+      "look_up": 1.0,
+      "new": 0.125,
+      "old": 0.8500000000000001,
+      "acts": 82.69
+     }
+    }
+   },
+   "found_out": [
+    {
+     "sort": "stroker",
+     "name": "strange 26",
+     "days_met": 15,
+     "played": 12,
+     "news": 8.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 12,
+     "tells": [
+      2,
+      0.9807431475054893
+     ]
+    },
+    {
+     "sort": "any_dial",
+     "name": "strange 20",
+     "days_met": 15,
+     "played": 7,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "opener",
+     "name": "strange 23",
+     "days_met": 13,
+     "played": 1,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": true,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 16",
+     "days_met": 14,
+     "played": 2,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "muffler",
+     "name": "strange 3",
+     "days_met": 17,
+     "played": 7,
+     "news": 1.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [
+      [
+       "use strange 3 (1)",
+       0.617370278276216
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "lemon",
+     "name": "strange 22",
+     "days_met": 15,
+     "played": 6,
+     "news": 1.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [
+      [
+       "use strange 22 (1)",
+       0.8855237687605583
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 17",
+     "days_met": 12,
+     "played": 9,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "salt_gauge",
+     "name": "strange 8",
+     "days_met": 18,
+     "played": 13,
+     "news": 9.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 13,
+     "tells": [
+      10,
+      0.9758596948973668
+     ]
+    },
+    {
+     "sort": "masher",
+     "name": "strange 6",
+     "days_met": 18,
+     "played": 12,
+     "news": 1.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [
+      [
+       "use strange 6 (1)",
+       0.9277750326915671
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "whetstone",
+     "name": "strange 25",
+     "days_met": 16,
+     "played": 6,
+     "news": 1.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [
+      [
+       "use strange 25 (1)",
+       0.8175264699256589
+      ]
+     ],
+     "readings": 0
+    }
+   ],
+   "plays": 211,
+   "strange": 24,
+   "played_with": {
+    "strange": 133,
+    "everyday": 59
+   }
+  },
+  {
+   "seed": 1007,
+   "life": "learned",
+   "exams": {
+    "learned": {
+     "all": {
+      "gadget": 0.8,
+      "gadget_two": 0.6,
+      "gauge": 1.0,
+      "reach": 0.0,
+      "fetch": 0.6,
+      "change": 0.8,
+      "two_changes": 0.3,
+      "measure": 1.0,
+      "ask": 0.9,
+      "look_up": 0.4,
+      "new": 0.6,
+      "old": 0.6666666666666666,
+      "acts": 63.21
+     },
+     "no_gadgets": {
+      "gadget": 0.0,
+      "gadget_two": 0.0,
+      "gauge": 0.4,
+      "reach": 0.0,
+      "fetch": 0.5,
+      "change": 0.8,
+      "two_changes": 0.3,
+      "measure": 1.0,
+      "ask": 0.9,
+      "look_up": 0.4,
+      "new": 0.1,
+      "old": 0.65,
+      "acts": 85.89
+     },
+     "broken_gadgets": {
+      "gadget": 0.0,
+      "gadget_two": 0.1,
+      "gauge": 0.4,
+      "reach": 0.0,
+      "fetch": 0.6,
+      "change": 0.8,
+      "two_changes": 0.3,
+      "measure": 1.0,
+      "ask": 0.9,
+      "look_up": 0.4,
+      "new": 0.125,
+      "old": 0.6666666666666666,
+      "acts": 85.15
+     }
+    },
+    "told": {
+     "all": {
+      "gadget": 1.0,
+      "gadget_two": 1.0,
+      "gauge": 1.0,
+      "reach": 1.0,
+      "fetch": 0.9,
+      "change": 1.0,
+      "two_changes": 0.4,
+      "measure": 1.0,
+      "ask": 0.9,
+      "look_up": 0.4,
+      "new": 1.0,
+      "old": 0.7666666666666667,
+      "acts": 41.34
+     },
+     "no_gadgets": {
+      "gadget": 0.0,
+      "gadget_two": 0.0,
+      "gauge": 0.4,
+      "reach": 0.0,
+      "fetch": 0.5,
+      "change": 0.8,
+      "two_changes": 0.3,
+      "measure": 1.0,
+      "ask": 0.9,
+      "look_up": 0.4,
+      "new": 0.1,
+      "old": 0.65,
+      "acts": 85.56
+     },
+     "broken_gadgets": {
+      "gadget": 0.0,
+      "gadget_two": 0.1,
+      "gauge": 0.6,
+      "reach": 0.0,
+      "fetch": 0.6,
+      "change": 0.8,
+      "two_changes": 0.3,
+      "measure": 1.0,
+      "ask": 0.9,
+      "look_up": 0.4,
+      "new": 0.175,
+      "old": 0.6666666666666666,
+      "acts": 84.34
+     }
+    }
+   },
+   "found_out": [
+    {
+     "sort": "lemon",
+     "name": "strange 2",
+     "days_met": 17,
+     "played": 12,
+     "news": 1.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [
+      [
+       "use strange 2 (1)",
+       1.0
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 15",
+     "days_met": 17,
+     "played": 11,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "any_dial",
+     "name": "strange 24",
+     "days_met": 14,
+     "played": 2,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "salt_gauge",
+     "name": "strange 10",
+     "days_met": 15,
+     "played": 14,
+     "news": 9.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 14,
+     "tells": [
+      10,
+      0.9856328877155978
+     ]
+    },
+    {
+     "sort": "muffler",
+     "name": "strange 12",
+     "days_met": 17,
+     "played": 8,
+     "news": 2.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [
+      [
+       "use strange 12 (1)",
+       0.8627725621139777
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "stroker",
+     "name": "strange 3",
+     "days_met": 18,
+     "played": 16,
+     "news": 10.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 15,
+     "tells": [
+      2,
+      0.945766369051946
+     ]
+    },
+    {
+     "sort": "opener",
+     "name": "strange 7",
+     "days_met": 17,
+     "played": 2,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "whetstone",
+     "name": "strange 4",
+     "days_met": 18,
+     "played": 12,
+     "news": 2.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [
+      [
+       "use strange 4 (1)",
+       0.8944673108433913
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 17",
+     "days_met": 17,
+     "played": 9,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "salt",
+     "name": "strange 16",
+     "days_met": 17,
+     "played": 12,
+     "news": 3.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [
+      [
+       "use strange 16 (1)",
+       0.8572620301953091
+      ]
+     ],
+     "readings": 0
+    }
+   ],
+   "plays": 225,
+   "strange": 26,
+   "played_with": {
+    "strange": 159,
+    "everyday": 37
+   }
+  },
+  {
+   "seed": 1008,
+   "life": "learned",
+   "exams": {
+    "learned": {
+     "all": {
+      "gadget": 0.6,
+      "gadget_two": 0.9,
+      "gauge": 1.0,
+      "reach": 0.8,
+      "fetch": 1.0,
+      "change": 0.7,
+      "two_changes": 0.6,
+      "measure": 0.9,
+      "ask": 1.0,
+      "look_up": 0.1,
+      "new": 0.825,
+      "old": 0.7166666666666665,
+      "acts": 48.97
+     },
+     "no_gadgets": {
+      "gadget": 0.0,
+      "gadget_two": 0.0,
+      "gauge": 0.6,
+      "reach": 0.0,
+      "fetch": 0.8,
+      "change": 0.5,
+      "two_changes": 0.5,
+      "measure": 1.0,
+      "ask": 0.9,
+      "look_up": 0.4,
+      "new": 0.15,
+      "old": 0.6833333333333332,
+      "acts": 86.97
+     },
+     "broken_gadgets": {
+      "gadget": 0.0,
+      "gadget_two": 0.0,
+      "gauge": 0.4,
+      "reach": 0.0,
+      "fetch": 0.9,
+      "change": 0.5,
+      "two_changes": 0.5,
+      "measure": 0.9,
+      "ask": 0.9,
+      "look_up": 0.3,
+      "new": 0.1,
+      "old": 0.6666666666666666,
+      "acts": 83.65
+     }
+    },
+    "told": {
+     "all": {
+      "gadget": 0.8,
+      "gadget_two": 0.9,
+      "gauge": 1.0,
+      "reach": 0.8,
+      "fetch": 1.0,
+      "change": 0.7,
+      "two_changes": 0.6,
+      "measure": 0.9,
+      "ask": 1.0,
+      "look_up": 0.1,
+      "new": 0.875,
+      "old": 0.7166666666666665,
+      "acts": 46.68
+     },
+     "no_gadgets": {
+      "gadget": 0.0,
+      "gadget_two": 0.0,
+      "gauge": 0.6,
+      "reach": 0.0,
+      "fetch": 0.8,
+      "change": 0.5,
+      "two_changes": 0.5,
+      "measure": 1.0,
+      "ask": 0.9,
+      "look_up": 0.4,
+      "new": 0.15,
+      "old": 0.6833333333333332,
+      "acts": 86.97
+     },
+     "broken_gadgets": {
+      "gadget": 0.0,
+      "gadget_two": 0.0,
+      "gauge": 0.4,
+      "reach": 0.0,
+      "fetch": 0.9,
+      "change": 0.5,
+      "two_changes": 0.5,
+      "measure": 0.9,
+      "ask": 0.9,
+      "look_up": 0.3,
+      "new": 0.1,
+      "old": 0.6666666666666666,
+      "acts": 82.58
+     }
+    }
+   },
+   "found_out": [
+    {
+     "sort": "masher",
+     "name": "strange 3",
+     "days_met": 17,
+     "played": 9,
+     "news": 3.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [
+      [
+       "use strange 3 (1)",
+       0.9033016404800757
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 10",
+     "days_met": 18,
+     "played": 10,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "rasp",
+     "name": "strange 21",
+     "days_met": 13,
+     "played": 9,
+     "news": 2.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [
+      [
+       "use strange 21 (1)",
+       0.7675908478373299
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "stroker",
+     "name": "strange 12",
+     "days_met": 18,
+     "played": 12,
+     "news": 8.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 12,
+     "tells": [
+      24,
+      0.9929187936954085
+     ]
+    },
+    {
+     "sort": "any_dial",
+     "name": "strange 20",
+     "days_met": 16,
+     "played": 8,
+     "news": 1.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 1
+    },
+    {
+     "sort": "whetstone",
+     "name": "strange 17",
+     "days_met": 16,
+     "played": 10,
+     "news": 4.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [
+      [
+       "use strange 17 (1)",
+       0.6176024067579458
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "opener",
+     "name": "strange 28",
+     "days_met": 13,
+     "played": 9,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": true,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "lemon",
+     "name": "strange 45",
+     "days_met": 4,
+     "played": 9,
+     "news": 1.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [
+      [
+       "use strange 45 (1)",
+       0.7772087673360485
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "salt_gauge",
+     "name": "strange 8",
+     "days_met": 18,
+     "played": 11,
+     "news": 8.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 11,
+     "tells": [
+      10,
+      0.9824762588577524
+     ]
+    },
+    {
+     "sort": "still",
+     "name": "strange 1",
+     "days_met": 17,
+     "played": 9,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    }
+   ],
+   "plays": 207,
+   "strange": 27,
+   "played_with": {
+    "strange": 159,
+    "everyday": 27
+   }
+  },
+  {
+   "seed": 1001,
+   "life": "any",
+   "exams": {
+    "any": {
+     "all": {
+      "gadget": 0.9,
+      "gadget_two": 0.8,
+      "gauge": 0.9,
+      "reach": 0.9,
+      "fetch": 0.9,
+      "change": 0.9,
+      "two_changes": 0.6,
+      "measure": 0.7,
+      "ask": 1.0,
+      "look_up": 0.2,
+      "new": 0.875,
+      "old": 0.7166666666666667,
+      "acts": 53.04
+     }
+    }
+   },
+   "found_out": [
+    {
+     "sort": "any_dial",
+     "name": "strange 8",
+     "days_met": 15,
+     "played": 10,
+     "news": 1.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 1
+    },
+    {
+     "sort": "whetstone",
+     "name": "strange 44",
+     "days_met": 6,
+     "played": 3,
+     "news": 2.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [
+      [
+       "use strange 44 (1)",
+       0.7304582210242587
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 16",
+     "days_met": 17,
+     "played": 1,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "masher",
+     "name": "strange 10",
+     "days_met": 16,
+     "played": 11,
+     "news": 2.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [
+      [
+       "use strange 10 (1)",
+       0.917133457967191
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "stroker",
+     "name": "strange 17",
+     "days_met": 14,
+     "played": 15,
+     "news": 10.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 14,
+     "tells": [
+      2,
+      0.9851047345018257
+     ]
+    },
+    {
+     "sort": "opener",
+     "name": "strange 9",
+     "days_met": 19,
+     "played": 34,
+     "news": 4.0,
+     "tried_on_locks": 1,
+     "opens": true,
+     "events": [
+      [
+       "use strange 9 (1)",
+       0.7087197634722165
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "muffler",
+     "name": "strange 3",
+     "days_met": 10,
+     "played": 8,
+     "news": 1.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [
+      [
+       "use strange 3 (1)",
+       0.6816513325793805
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 30",
+     "days_met": 13,
+     "played": 5,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "salt_gauge",
+     "name": "strange 7",
+     "days_met": 15,
+     "played": 9,
+     "news": 8.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 9,
+     "tells": [
+      10,
+      0.9457263020321895
+     ]
+    },
+    {
+     "sort": "lemon",
+     "name": "strange 24",
+     "days_met": 16,
+     "played": 11,
+     "news": 1.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [
+      [
+       "use strange 24 (1)",
+       1.0
+      ]
+     ],
+     "readings": 0
+    }
+   ],
+   "plays": 226,
+   "strange": 30,
+   "played_with": {
+    "strange": 150,
+    "everyday": 72
+   }
+  },
+  {
+   "seed": 1002,
+   "life": "any",
+   "exams": {
+    "any": {
+     "all": {
+      "gadget": 1.0,
+      "gadget_two": 1.0,
+      "gauge": 0.8,
+      "reach": 1.0,
+      "fetch": 1.0,
+      "change": 0.9,
+      "two_changes": 0.6,
+      "measure": 0.8,
+      "ask": 0.8,
+      "look_up": 0.4,
+      "new": 0.95,
+      "old": 0.75,
+      "acts": 44.85
+     }
+    }
+   },
+   "found_out": [
+    {
+     "sort": "opener",
+     "name": "strange 3",
+     "days_met": 10,
+     "played": 3,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": true,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 29",
+     "days_met": 11,
+     "played": 4,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "salt",
+     "name": "strange 13",
+     "days_met": 14,
+     "played": 1,
+     "news": 1.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [
+      [
+       "use strange 13 (1)",
+       0.7574123989218329
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "any_dial",
+     "name": "strange 7",
+     "days_met": 17,
+     "played": 8,
+     "news": 2.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 2,
+     "tells": [
+      0,
+      1.0
+     ]
+    },
+    {
+     "sort": "salt_gauge",
+     "name": "strange 2",
+     "days_met": 13,
+     "played": 9,
+     "news": 8.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 9,
+     "tells": [
+      10,
+      0.999081250444349
+     ]
+    },
+    {
+     "sort": "lemon",
+     "name": "strange 19",
+     "days_met": 14,
+     "played": 7,
+     "news": 1.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [
+      [
+       "use strange 19 (1)",
+       1.0
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "stroker",
+     "name": "strange 15",
+     "days_met": 13,
+     "played": 9,
+     "news": 8.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 8,
+     "tells": [
+      2,
+      0.940611642939125
+     ]
+    },
+    {
+     "sort": "muffler",
+     "name": "strange 9",
+     "days_met": 18,
+     "played": 12,
+     "news": 7.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [
+      [
+       "use strange 9 (1)",
+       0.493025747859135
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "masher",
+     "name": "strange 1",
+     "days_met": 15,
+     "played": 9,
+     "news": 5.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [
+      [
+       "use strange 1 (1)",
+       0.9197500363239636
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 9",
+     "days_met": 18,
+     "played": 12,
+     "news": 7.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [
+      [
+       "use strange 9 (1)",
+       0.493025747859135
+      ]
+     ],
+     "readings": 0
+    }
+   ],
+   "plays": 193,
+   "strange": 23,
+   "played_with": {
+    "strange": 122,
+    "everyday": 67
+   }
+  },
+  {
+   "seed": 1003,
+   "life": "any",
+   "exams": {
+    "any": {
+     "all": {
+      "gadget": 0.8,
+      "gadget_two": 0.8,
+      "gauge": 0.7,
+      "reach": 0.9,
+      "fetch": 1.0,
+      "change": 0.6,
+      "two_changes": 0.5,
+      "measure": 0.7,
+      "ask": 1.0,
+      "look_up": 0.0,
+      "new": 0.7999999999999999,
+      "old": 0.6333333333333333,
+      "acts": 52.02
+     }
+    }
+   },
+   "found_out": [
+    {
+     "sort": "lemon",
+     "name": "strange 5",
+     "days_met": 18,
+     "played": 17,
+     "news": 1.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [
+      [
+       "use strange 5 (1)",
+       0.9094070052232449
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "masher",
+     "name": "strange 7",
+     "days_met": 15,
+     "played": 1,
+     "news": 1.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [
+      [
+       "use strange 7 (1)",
+       1.0
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 3",
+     "days_met": 13,
+     "played": 6,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "muffler",
+     "name": "strange 14",
+     "days_met": 15,
+     "played": 7,
+     "news": 2.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [
+      [
+       "use strange 14 (1)",
+       0.7445980203598394
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "any_dial",
+     "name": "strange 15",
+     "days_met": 13,
+     "played": 4,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 17",
+     "days_met": 15,
+     "played": 12,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "stroker",
+     "name": "strange 8",
+     "days_met": 15,
+     "played": 2,
+     "news": 1.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 1
+    },
+    {
+     "sort": "opener",
+     "name": "strange 24",
+     "days_met": 12,
+     "played": 13,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": true,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "salt_gauge",
+     "name": "strange 11",
+     "days_met": 16,
+     "played": 11,
+     "news": 8.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 11,
+     "tells": [
+      8,
+      0.9934926143184627
+     ]
+    },
+    {
+     "sort": "salt",
+     "name": "strange 22",
+     "days_met": 15,
+     "played": 12,
+     "news": 1.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [
+      [
+       "use strange 22 (1)",
+       1.0
+      ]
+     ],
+     "readings": 0
+    }
+   ],
+   "plays": 228,
+   "strange": 28,
+   "played_with": {
+    "strange": 150,
+    "everyday": 72
+   }
+  },
+  {
+   "seed": 1004,
+   "life": "any",
+   "exams": {
+    "any": {
+     "all": {
+      "gadget": 0.9,
+      "gadget_two": 0.8,
+      "gauge": 0.7,
+      "reach": 0.9,
+      "fetch": 0.9,
+      "change": 0.8,
+      "two_changes": 0.7,
+      "measure": 0.3,
+      "ask": 0.9,
+      "look_up": 0.2,
+      "new": 0.8250000000000001,
+      "old": 0.6333333333333334,
+      "acts": 45.36
+     }
+    }
+   },
+   "found_out": [
+    {
+     "sort": "salt_gauge",
+     "name": "strange 5",
+     "days_met": 17,
+     "played": 4,
+     "news": 4.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 4,
+     "tells": [
+      9,
+      0.9631815113704358
+     ]
+    },
+    {
+     "sort": "masher",
+     "name": "strange 4",
+     "days_met": 15,
+     "played": 5,
+     "news": 1.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [
+      [
+       "use strange 4 (1)",
+       1.0
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 7",
+     "days_met": 14,
+     "played": 12,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "any_dial",
+     "name": "strange 23",
+     "days_met": 11,
+     "played": 2,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "salt",
+     "name": "strange 13",
+     "days_met": 13,
+     "played": 6,
+     "news": 1.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [
+      [
+       "use strange 13 (1)",
+       0.8417050824980344
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "muffler",
+     "name": "strange 12",
+     "days_met": 14,
+     "played": 5,
+     "news": 1.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [
+      [
+       "use strange 12 (1)",
+       1.0
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "stroker",
+     "name": "strange 1",
+     "days_met": 14,
+     "played": 11,
+     "news": 8.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 10,
+     "tells": [
+      2,
+      0.9943907262925848
+     ]
+    },
+    {
+     "sort": "lemon",
+     "name": "strange 24",
+     "days_met": 12,
+     "played": 4,
+     "news": 1.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [
+      [
+       "use strange 24 (1)",
+       1.0
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 22",
+     "days_met": 12,
+     "played": 2,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "opener",
+     "name": "strange 19",
+     "days_met": 11,
+     "played": 12,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": true,
+     "events": [],
+     "readings": 0
+    }
+   ],
+   "plays": 217,
+   "strange": 22,
+   "played_with": {
+    "strange": 103,
+    "everyday": 102
+   }
+  },
+  {
+   "seed": 1005,
+   "life": "any",
+   "exams": {
+    "any": {
+     "all": {
+      "gadget": 0.6,
+      "gadget_two": 0.5,
+      "gauge": 0.8,
+      "reach": 0.0,
+      "fetch": 0.9,
+      "change": 0.7,
+      "two_changes": 0.4,
+      "measure": 0.6,
+      "ask": 0.7,
+      "look_up": 0.3,
+      "new": 0.47500000000000003,
+      "old": 0.6,
+      "acts": 69.91
+     }
+    }
+   },
+   "found_out": [
+    {
+     "sort": "muffler",
+     "name": "strange 14",
+     "days_met": 13,
+     "played": 8,
+     "news": 1.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [
+      [
+       "use strange 14 (1)",
+       0.9206250973906743
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 13",
+     "days_met": 15,
+     "played": 8,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "opener",
+     "name": "strange 9",
+     "days_met": 15,
+     "played": 12,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "masher",
+     "name": "strange 11",
+     "days_met": 16,
+     "played": 13,
+     "news": 1.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [
+      [
+       "use strange 11 (1)",
+       1.0
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "salt_gauge",
+     "name": "strange 7",
+     "days_met": 17,
+     "played": 10,
+     "news": 8.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 10,
+     "tells": [
+      10,
+      0.9785074127354586
+     ]
+    },
+    {
+     "sort": "lemon",
+     "name": "strange 19",
+     "days_met": 14,
+     "played": 5,
+     "news": 1.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [
+      [
+       "use strange 19 (1)",
+       1.0
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "stroker",
+     "name": "strange 5",
+     "days_met": 16,
+     "played": 12,
+     "news": 7.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 7,
+     "tells": [
+      13,
+      0.9977754750134449
+     ]
+    },
+    {
+     "sort": "rasp",
+     "name": "strange 2",
+     "days_met": 12,
+     "played": 7,
+     "news": 3.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [
+      [
+       "use strange 2 (1)",
+       0.4715966511989405
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 21",
+     "days_met": 16,
+     "played": 11,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "any_dial",
+     "name": "strange 5",
+     "days_met": 16,
+     "played": 12,
+     "news": 7.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 7,
+     "tells": [
+      13,
+      0.9977754750134449
+     ]
+    }
+   ],
+   "plays": 243,
+   "strange": 27,
+   "played_with": {
+    "strange": 141,
+    "everyday": 72
+   }
+  },
+  {
+   "seed": 1006,
+   "life": "any",
+   "exams": {
+    "any": {
+     "all": {
+      "gadget": 0.3,
+      "gadget_two": 0.7,
+      "gauge": 0.6,
+      "reach": 0.9,
+      "fetch": 0.8,
+      "change": 0.7,
+      "two_changes": 0.8,
+      "measure": 1.0,
+      "ask": 0.9,
+      "look_up": 0.2,
+      "new": 0.625,
+      "old": 0.7333333333333334,
+      "acts": 64.25
+     }
+    }
+   },
+   "found_out": [
+    {
+     "sort": "stroker",
+     "name": "strange 12",
+     "days_met": 14,
+     "played": 9,
+     "news": 8.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 9,
+     "tells": [
+      2,
+      0.9608929917933824
+     ]
+    },
+    {
+     "sort": "any_dial",
+     "name": "strange 4",
+     "days_met": 16,
+     "played": 13,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "opener",
+     "name": "strange 23",
+     "days_met": 12,
+     "played": 4,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": true,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 25",
+     "days_met": 12,
+     "played": 3,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "muffler",
+     "name": "strange 15",
+     "days_met": 16,
+     "played": 32,
+     "news": 6.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [
+      [
+       "use strange 15 (1)",
+       0.49911350975501195
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "lemon",
+     "name": "strange 6",
+     "days_met": 14,
+     "played": 8,
+     "news": 2.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [
+      [
+       "use strange 6 (1)",
+       1.0
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 17",
+     "days_met": 15,
+     "played": 8,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "salt_gauge",
+     "name": "strange 27",
+     "days_met": 12,
+     "played": 2,
+     "news": 2.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 2,
+     "tells": [
+      1,
+      1.0
+     ]
+    },
+    {
+     "sort": "masher",
+     "name": "strange 19",
+     "days_met": 14,
+     "played": 8,
+     "news": 4.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [
+      [
+       "use strange 19 (1)",
+       0.8898843733209225
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "whetstone",
+     "name": "strange 5",
+     "days_met": 8,
+     "played": 10,
+     "news": 2.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [
+      [
+       "use strange 5 (1)",
+       1.0
+      ]
+     ],
+     "readings": 0
+    }
+   ],
+   "plays": 226,
+   "strange": 25,
+   "played_with": {
+    "strange": 130,
+    "everyday": 78
+   }
+  },
+  {
+   "seed": 1007,
+   "life": "any",
+   "exams": {
+    "any": {
+     "all": {
+      "gadget": 0.9,
+      "gadget_two": 0.8,
+      "gauge": 0.7,
+      "reach": 1.0,
+      "fetch": 0.9,
+      "change": 0.9,
+      "two_changes": 0.4,
+      "measure": 0.8,
+      "ask": 0.7,
+      "look_up": 0.2,
+      "new": 0.8500000000000001,
+      "old": 0.65,
+      "acts": 46.45
+     }
+    }
+   },
+   "found_out": [
+    {
+     "sort": "lemon",
+     "name": "strange 2",
+     "days_met": 17,
+     "played": 14,
+     "news": 2.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [
+      [
+       "use strange 2 (1)",
+       0.9477098550696416
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 18",
+     "days_met": 12,
+     "played": 1,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "any_dial",
+     "name": "strange 14",
+     "days_met": 16,
+     "played": 6,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "salt_gauge",
+     "name": "strange 17",
+     "days_met": 16,
+     "played": 10,
+     "news": 8.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 10,
+     "tells": [
+      15,
+      0.980538017996483
+     ]
+    },
+    {
+     "sort": "muffler",
+     "name": "strange 6",
+     "days_met": 16,
+     "played": 7,
+     "news": 4.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [
+      [
+       "use strange 6 (1)",
+       0.905020579759052
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "stroker",
+     "name": "strange 3",
+     "days_met": 15,
+     "played": 6,
+     "news": 6.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 6,
+     "tells": [
+      2,
+      0.9829100497317081
+     ]
+    },
+    {
+     "sort": "opener",
+     "name": "strange 7",
+     "days_met": 15,
+     "played": 8,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": true,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "whetstone",
+     "name": "strange 4",
+     "days_met": 14,
+     "played": 12,
+     "news": 1.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [
+      [
+       "use strange 4 (1)",
+       0.8241167583311495
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 19",
+     "days_met": 15,
+     "played": 5,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "salt",
+     "name": "strange 26",
+     "days_met": 13,
+     "played": 3,
+     "news": 3.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [
+      [
+       "use strange 26 (1)",
+       0.8569213558124471
+      ]
+     ],
+     "readings": 0
+    }
+   ],
+   "plays": 236,
+   "strange": 27,
+   "played_with": {
+    "strange": 99,
+    "everyday": 129
+   }
+  },
+  {
+   "seed": 1008,
+   "life": "any",
+   "exams": {
+    "any": {
+     "all": {
+      "gadget": 0.0,
+      "gadget_two": 0.3,
+      "gauge": 0.4,
+      "reach": 0.0,
+      "fetch": 0.9,
+      "change": 0.8,
+      "two_changes": 0.6,
+      "measure": 0.9,
+      "ask": 0.9,
+      "look_up": 0.3,
+      "new": 0.175,
+      "old": 0.7333333333333334,
+      "acts": 74.65
+     }
+    }
+   },
+   "found_out": [
+    {
+     "sort": "masher",
+     "name": "strange 18",
+     "days_met": 14,
+     "played": 5,
+     "news": 2.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [
+      [
+       "use strange 18 (1)",
+       1.0
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 6",
+     "days_met": 20,
+     "played": 11,
+     "news": 5.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 5,
+     "tells": [
+      0,
+      0.9851774476481362
+     ]
+    },
+    {
+     "sort": "rasp",
+     "name": "strange 22",
+     "days_met": 12,
+     "played": 4,
+     "news": 3.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [
+      [
+       "use strange 22 (1)",
+       0.6147781031763911
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "stroker",
+     "name": "strange 15",
+     "days_met": 13,
+     "played": 4,
+     "news": 3.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 3,
+     "tells": [
+      0,
+      1.0
+     ]
+    },
+    {
+     "sort": "any_dial",
+     "name": "strange 24",
+     "days_met": 15,
+     "played": 7,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "whetstone",
+     "name": "strange 17",
+     "days_met": 9,
+     "played": 4,
+     "news": 3.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [
+      [
+       "use strange 17 (1)",
+       0.7304582210242587
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "opener",
+     "name": "strange 7",
+     "days_met": 17,
+     "played": 13,
+     "news": 3.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [
+      [
+       "use strange 7 (1)",
+       0.8117485867482374
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "lemon",
+     "name": "strange 7",
+     "days_met": 17,
+     "played": 13,
+     "news": 3.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [
+      [
+       "use strange 7 (1)",
+       0.8117485867482374
+      ]
+     ],
+     "readings": 0
+    },
+    {
+     "sort": "salt_gauge",
+     "name": "strange 8",
+     "days_met": 13,
+     "played": 7,
+     "news": 7.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 7,
+     "tells": [
+      10,
+      0.9890458359077366
+     ]
+    },
+    {
+     "sort": "still",
+     "name": "strange 1",
+     "days_met": 15,
+     "played": 9,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    }
+   ],
+   "plays": 234,
+   "strange": 21,
+   "played_with": {
+    "strange": 113,
+    "everyday": 84
+   }
+  },
+  {
+   "seed": 1001,
+   "life": "no_play",
+   "exams": {
+    "no_play": {
+     "all": {
+      "gadget": 0.2,
+      "gadget_two": 0.2,
+      "gauge": 0.6,
+      "reach": 0.0,
+      "fetch": 0.6,
+      "change": 0.7,
+      "two_changes": 0.5,
+      "measure": 1.0,
+      "ask": 0.9,
+      "look_up": 1.0,
+      "new": 0.25,
+      "old": 0.7833333333333332,
+      "acts": 77.24
+     },
+     "no_gadgets": {
+      "gadget": 0.2,
+      "gadget_two": 0.2,
+      "gauge": 0.6,
+      "reach": 0.0,
+      "fetch": 0.5,
+      "change": 0.9,
+      "two_changes": 0.5,
+      "measure": 1.0,
+      "ask": 0.9,
+      "look_up": 1.0,
+      "new": 0.25,
+      "old": 0.7999999999999999,
+      "acts": 81.05
+     },
+     "broken_gadgets": {
+      "gadget": 0.2,
+      "gadget_two": 0.2,
+      "gauge": 0.6,
+      "reach": 0.0,
+      "fetch": 0.6,
+      "change": 0.7,
+      "two_changes": 0.5,
+      "measure": 1.0,
+      "ask": 0.9,
+      "look_up": 1.0,
+      "new": 0.25,
+      "old": 0.7833333333333332,
+      "acts": 77.24
+     }
+    }
+   },
+   "found_out": [
+    {
+     "sort": "any_dial",
+     "name": "strange 9",
+     "days_met": 19,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "whetstone",
+     "name": "strange 18",
+     "days_met": 18,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 25",
+     "days_met": 17,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "masher",
+     "name": "strange 10",
+     "days_met": 19,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "stroker",
+     "name": "strange 12",
+     "days_met": 17,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "opener",
+     "name": "strange 18",
+     "days_met": 18,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "muffler",
+     "name": "strange 3",
+     "days_met": 20,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 11",
+     "days_met": 19,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "salt_gauge",
+     "name": "strange 8",
+     "days_met": 18,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "lemon",
+     "name": "strange 6",
+     "days_met": 20,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    }
+   ],
+   "plays": 0,
+   "strange": 24,
+   "played_with": {
+    "strange": 0,
+    "everyday": 0
+   }
+  },
+  {
+   "seed": 1002,
+   "life": "no_play",
+   "exams": {
+    "no_play": {
+     "all": {
+      "gadget": 0.0,
+      "gadget_two": 0.0,
+      "gauge": 0.3,
+      "reach": 0.0,
+      "fetch": 0.8,
+      "change": 1.0,
+      "two_changes": 0.5,
+      "measure": 0.9,
+      "ask": 0.8,
+      "look_up": 0.9,
+      "new": 0.075,
+      "old": 0.8166666666666668,
+      "acts": 78.45
+     },
+     "no_gadgets": {
+      "gadget": 0.0,
+      "gadget_two": 0.0,
+      "gauge": 0.5,
+      "reach": 0.0,
+      "fetch": 0.7,
+      "change": 0.9,
+      "two_changes": 0.4,
+      "measure": 1.0,
+      "ask": 0.8,
+      "look_up": 0.8,
+      "new": 0.125,
+      "old": 0.7666666666666666,
+      "acts": 82.53
+     },
+     "broken_gadgets": {
+      "gadget": 0.0,
+      "gadget_two": 0.0,
+      "gauge": 0.3,
+      "reach": 0.0,
+      "fetch": 0.8,
+      "change": 1.0,
+      "two_changes": 0.5,
+      "measure": 0.9,
+      "ask": 0.8,
+      "look_up": 0.9,
+      "new": 0.075,
+      "old": 0.8166666666666668,
+      "acts": 78.45
+     }
+    }
+   },
+   "found_out": [
+    {
+     "sort": "opener",
+     "name": "strange 3",
+     "days_met": 20,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 16",
+     "days_met": 19,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "salt",
+     "name": "strange 12",
+     "days_met": 20,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "any_dial",
+     "name": "strange 19",
+     "days_met": 19,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "salt_gauge",
+     "name": "strange 2",
+     "days_met": 20,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "lemon",
+     "name": "strange 2",
+     "days_met": 20,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "stroker",
+     "name": "strange 14",
+     "days_met": 18,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "muffler",
+     "name": "strange 9",
+     "days_met": 20,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "masher",
+     "name": "strange 1",
+     "days_met": 20,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 9",
+     "days_met": 20,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    }
+   ],
+   "plays": 0,
+   "strange": 30,
+   "played_with": {
+    "strange": 0,
+    "everyday": 0
+   }
+  },
+  {
+   "seed": 1003,
+   "life": "no_play",
+   "exams": {
+    "no_play": {
+     "all": {
+      "gadget": 0.0,
+      "gadget_two": 0.0,
+      "gauge": 0.4,
+      "reach": 0.0,
+      "fetch": 0.9,
+      "change": 0.5,
+      "two_changes": 0.4,
+      "measure": 0.9,
+      "ask": 1.0,
+      "look_up": 0.8,
+      "new": 0.1,
+      "old": 0.75,
+      "acts": 80.91
+     },
+     "no_gadgets": {
+      "gadget": 0.0,
+      "gadget_two": 0.0,
+      "gauge": 0.3,
+      "reach": 0.0,
+      "fetch": 1.0,
+      "change": 0.5,
+      "two_changes": 0.5,
+      "measure": 0.9,
+      "ask": 1.0,
+      "look_up": 0.9,
+      "new": 0.075,
+      "old": 0.7999999999999999,
+      "acts": 81.81
+     },
+     "broken_gadgets": {
+      "gadget": 0.0,
+      "gadget_two": 0.0,
+      "gauge": 0.4,
+      "reach": 0.0,
+      "fetch": 0.9,
+      "change": 0.5,
+      "two_changes": 0.4,
+      "measure": 0.9,
+      "ask": 1.0,
+      "look_up": 0.8,
+      "new": 0.1,
+      "old": 0.75,
+      "acts": 80.91
+     }
+    }
+   },
+   "found_out": [
+    {
+     "sort": "lemon",
+     "name": "strange 15",
+     "days_met": 19,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "masher",
+     "name": "strange 15",
+     "days_met": 19,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 3",
+     "days_met": 20,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "muffler",
+     "name": "strange 13",
+     "days_met": 20,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "any_dial",
+     "name": "strange 12",
+     "days_met": 19,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 8",
+     "days_met": 20,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "stroker",
+     "name": "strange 19",
+     "days_met": 19,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "opener",
+     "name": "strange 24",
+     "days_met": 18,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "salt_gauge",
+     "name": "strange 11",
+     "days_met": 18,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "salt",
+     "name": "strange 14",
+     "days_met": 19,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    }
+   ],
+   "plays": 0,
+   "strange": 25,
+   "played_with": {
+    "strange": 0,
+    "everyday": 0
+   }
+  },
+  {
+   "seed": 1004,
+   "life": "no_play",
+   "exams": {
+    "no_play": {
+     "all": {
+      "gadget": 0.0,
+      "gadget_two": 0.0,
+      "gauge": 0.1,
+      "reach": 0.0,
+      "fetch": 0.8,
+      "change": 0.9,
+      "two_changes": 0.6,
+      "measure": 0.9,
+      "ask": 0.8,
+      "look_up": 0.7,
+      "new": 0.025,
+      "old": 0.7833333333333333,
+      "acts": 78.36
+     },
+     "no_gadgets": {
+      "gadget": 0.0,
+      "gadget_two": 0.0,
+      "gauge": 0.5,
+      "reach": 0.0,
+      "fetch": 0.8,
+      "change": 0.7,
+      "two_changes": 0.6,
+      "measure": 1.0,
+      "ask": 0.8,
+      "look_up": 0.6,
+      "new": 0.125,
+      "old": 0.75,
+      "acts": 81.37
+     },
+     "broken_gadgets": {
+      "gadget": 0.0,
+      "gadget_two": 0.0,
+      "gauge": 0.1,
+      "reach": 0.0,
+      "fetch": 0.8,
+      "change": 0.9,
+      "two_changes": 0.6,
+      "measure": 0.9,
+      "ask": 0.8,
+      "look_up": 0.7,
+      "new": 0.025,
+      "old": 0.7833333333333333,
+      "acts": 78.36
+     }
+    }
+   },
+   "found_out": [
+    {
+     "sort": "salt_gauge",
+     "name": "strange 3",
+     "days_met": 20,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "masher",
+     "name": "strange 23",
+     "days_met": 16,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 4",
+     "days_met": 20,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "any_dial",
+     "name": "strange 19",
+     "days_met": 18,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "salt",
+     "name": "strange 16",
+     "days_met": 18,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "muffler",
+     "name": "strange 11",
+     "days_met": 17,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "stroker",
+     "name": "strange 6",
+     "days_met": 19,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "lemon",
+     "name": "strange 1",
+     "days_met": 19,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 14",
+     "days_met": 19,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "opener",
+     "name": "strange 5",
+     "days_met": 20,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    }
+   ],
+   "plays": 0,
+   "strange": 25,
+   "played_with": {
+    "strange": 0,
+    "everyday": 0
+   }
+  },
+  {
+   "seed": 1005,
+   "life": "no_play",
+   "exams": {
+    "no_play": {
+     "all": {
+      "gadget": 0.0,
+      "gadget_two": 0.2,
+      "gauge": 0.6,
+      "reach": 0.0,
+      "fetch": 1.0,
+      "change": 0.9,
+      "two_changes": 0.7,
+      "measure": 0.8,
+      "ask": 0.7,
+      "look_up": 0.9,
+      "new": 0.2,
+      "old": 0.8333333333333334,
+      "acts": 72.58
+     },
+     "no_gadgets": {
+      "gadget": 0.0,
+      "gadget_two": 0.1,
+      "gauge": 0.3,
+      "reach": 0.0,
+      "fetch": 1.0,
+      "change": 0.7,
+      "two_changes": 0.6,
+      "measure": 0.8,
+      "ask": 0.7,
+      "look_up": 0.9,
+      "new": 0.1,
+      "old": 0.7833333333333333,
+      "acts": 79.75
+     },
+     "broken_gadgets": {
+      "gadget": 0.0,
+      "gadget_two": 0.2,
+      "gauge": 0.6,
+      "reach": 0.0,
+      "fetch": 1.0,
+      "change": 0.9,
+      "two_changes": 0.7,
+      "measure": 0.8,
+      "ask": 0.7,
+      "look_up": 0.9,
+      "new": 0.2,
+      "old": 0.8333333333333334,
+      "acts": 72.58
+     }
+    }
+   },
+   "found_out": [
+    {
+     "sort": "muffler",
+     "name": "strange 25",
+     "days_met": 11,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 13",
+     "days_met": 20,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "opener",
+     "name": "strange 8",
+     "days_met": 17,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "masher",
+     "name": "strange 11",
+     "days_met": 20,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "salt_gauge",
+     "name": "strange 7",
+     "days_met": 19,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "lemon",
+     "name": "strange 15",
+     "days_met": 19,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "stroker",
+     "name": "strange 5",
+     "days_met": 20,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "rasp",
+     "name": "strange 2",
+     "days_met": 19,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 20",
+     "days_met": 18,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "any_dial",
+     "name": "strange 5",
+     "days_met": 20,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    }
+   ],
+   "plays": 0,
+   "strange": 26,
+   "played_with": {
+    "strange": 0,
+    "everyday": 0
+   }
+  },
+  {
+   "seed": 1006,
+   "life": "no_play",
+   "exams": {
+    "no_play": {
+     "all": {
+      "gadget": 0.1,
+      "gadget_two": 0.0,
+      "gauge": 0.3,
+      "reach": 0.0,
+      "fetch": 1.0,
+      "change": 0.8,
+      "two_changes": 0.7,
+      "measure": 1.0,
+      "ask": 0.8,
+      "look_up": 1.0,
+      "new": 0.1,
+      "old": 0.8833333333333333,
+      "acts": 77.78
+     },
+     "no_gadgets": {
+      "gadget": 0.1,
+      "gadget_two": 0.0,
+      "gauge": 0.4,
+      "reach": 0.0,
+      "fetch": 1.0,
+      "change": 0.9,
+      "two_changes": 0.6,
+      "measure": 1.0,
+      "ask": 0.9,
+      "look_up": 0.9,
+      "new": 0.125,
+      "old": 0.8833333333333334,
+      "acts": 79.99
+     },
+     "broken_gadgets": {
+      "gadget": 0.1,
+      "gadget_two": 0.0,
+      "gauge": 0.3,
+      "reach": 0.0,
+      "fetch": 1.0,
+      "change": 0.8,
+      "two_changes": 0.7,
+      "measure": 1.0,
+      "ask": 0.8,
+      "look_up": 1.0,
+      "new": 0.1,
+      "old": 0.8833333333333333,
+      "acts": 77.78
+     }
+    }
+   },
+   "found_out": [
+    {
+     "sort": "stroker",
+     "name": "strange 27",
+     "days_met": 17,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "any_dial",
+     "name": "strange 25",
+     "days_met": 18,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "opener",
+     "name": "strange 6",
+     "days_met": 20,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 18",
+     "days_met": 3,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "muffler",
+     "name": "strange 23",
+     "days_met": 18,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "lemon",
+     "name": "strange 19",
+     "days_met": 18,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 11",
+     "days_met": 18,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "salt_gauge",
+     "name": "strange 7",
+     "days_met": 19,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "masher",
+     "name": "strange 5",
+     "days_met": 19,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "whetstone",
+     "name": "strange 3",
+     "days_met": 18,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    }
+   ],
+   "plays": 0,
+   "strange": 28,
+   "played_with": {
+    "strange": 0,
+    "everyday": 0
+   }
+  },
+  {
+   "seed": 1007,
+   "life": "no_play",
+   "exams": {
+    "no_play": {
+     "all": {
+      "gadget": 0.1,
+      "gadget_two": 0.1,
+      "gauge": 0.3,
+      "reach": 0.0,
+      "fetch": 0.7,
+      "change": 0.8,
+      "two_changes": 0.6,
+      "measure": 1.0,
+      "ask": 0.8,
+      "look_up": 0.8,
+      "new": 0.125,
+      "old": 0.7833333333333333,
+      "acts": 78.12
+     },
+     "no_gadgets": {
+      "gadget": 0.1,
+      "gadget_two": 0.0,
+      "gauge": 0.4,
+      "reach": 0.0,
+      "fetch": 0.5,
+      "change": 0.7,
+      "two_changes": 0.3,
+      "measure": 1.0,
+      "ask": 0.8,
+      "look_up": 0.9,
+      "new": 0.125,
+      "old": 0.7000000000000001,
+      "acts": 85.56
+     },
+     "broken_gadgets": {
+      "gadget": 0.1,
+      "gadget_two": 0.1,
+      "gauge": 0.3,
+      "reach": 0.0,
+      "fetch": 0.7,
+      "change": 0.8,
+      "two_changes": 0.6,
+      "measure": 1.0,
+      "ask": 0.8,
+      "look_up": 0.8,
+      "new": 0.125,
+      "old": 0.7833333333333333,
+      "acts": 78.12
+     }
+    }
+   },
+   "found_out": [
+    {
+     "sort": "lemon",
+     "name": "strange 2",
+     "days_met": 21,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 19",
+     "days_met": 18,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "any_dial",
+     "name": "strange 20",
+     "days_met": 17,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "salt_gauge",
+     "name": "strange 12",
+     "days_met": 19,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "muffler",
+     "name": "strange 13",
+     "days_met": 19,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "stroker",
+     "name": "strange 3",
+     "days_met": 19,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "opener",
+     "name": "strange 7",
+     "days_met": 19,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "whetstone",
+     "name": "strange 4",
+     "days_met": 20,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 13",
+     "days_met": 19,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "salt",
+     "name": "strange 10",
+     "days_met": 18,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    }
+   ],
+   "plays": 0,
+   "strange": 31,
+   "played_with": {
+    "strange": 0,
+    "everyday": 0
+   }
+  },
+  {
+   "seed": 1008,
+   "life": "no_play",
+   "exams": {
+    "no_play": {
+     "all": {
+      "gadget": 0.0,
+      "gadget_two": 0.1,
+      "gauge": 0.4,
+      "reach": 0.0,
+      "fetch": 0.9,
+      "change": 0.8,
+      "two_changes": 0.6,
+      "measure": 0.9,
+      "ask": 0.9,
+      "look_up": 0.9,
+      "new": 0.125,
+      "old": 0.8333333333333335,
+      "acts": 76.17
+     },
+     "no_gadgets": {
+      "gadget": 0.0,
+      "gadget_two": 0.1,
+      "gauge": 0.5,
+      "reach": 0.0,
+      "fetch": 0.8,
+      "change": 0.8,
+      "two_changes": 0.5,
+      "measure": 1.0,
+      "ask": 0.9,
+      "look_up": 1.0,
+      "new": 0.15,
+      "old": 0.8333333333333334,
+      "acts": 81.36
+     },
+     "broken_gadgets": {
+      "gadget": 0.0,
+      "gadget_two": 0.1,
+      "gauge": 0.4,
+      "reach": 0.0,
+      "fetch": 0.9,
+      "change": 0.8,
+      "two_changes": 0.6,
+      "measure": 0.9,
+      "ask": 0.9,
+      "look_up": 0.9,
+      "new": 0.125,
+      "old": 0.8333333333333335,
+      "acts": 76.17
+     }
+    }
+   },
+   "found_out": [
+    {
+     "sort": "masher",
+     "name": "strange 3",
+     "days_met": 20,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 10",
+     "days_met": 20,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "rasp",
+     "name": "strange 24",
+     "days_met": 18,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "stroker",
+     "name": "strange 12",
+     "days_met": 20,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "any_dial",
+     "name": "strange 27",
+     "days_met": 18,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "whetstone",
+     "name": "strange 17",
+     "days_met": 18,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "opener",
+     "name": "strange 6",
+     "days_met": 20,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "lemon",
+     "name": "strange 20",
+     "days_met": 20,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "salt_gauge",
+     "name": "strange 8",
+     "days_met": 20,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 1",
+     "days_met": 21,
+     "played": 0,
+     "news": 0.0,
+     "tried_on_locks": 0,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    }
+   ],
+   "plays": 0,
+   "strange": 26,
+   "played_with": {
+    "strange": 0,
+    "everyday": 0
+   }
+  },
+  {
+   "seed": 1001,
+   "life": "nothing_works",
+   "exams": {
+    "nothing_works": {
+     "all": {
+      "gadget": 0.1,
+      "gadget_two": 0.2,
+      "gauge": 0.3,
+      "reach": 0.0,
+      "fetch": 0.5,
+      "change": 0.6,
+      "two_changes": 0.7,
+      "measure": 1.0,
+      "ask": 0.8,
+      "look_up": 1.0,
+      "new": 0.15000000000000002,
+      "old": 0.7666666666666666,
+      "acts": 80.27
+     }
+    }
+   },
+   "found_out": [
+    {
+     "sort": "any_dial",
+     "name": "strange 11",
+     "days_met": 18,
+     "played": 8,
+     "news": 0.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "whetstone",
+     "name": "strange 16",
+     "days_met": 19,
+     "played": 6,
+     "news": 0.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 3",
+     "days_met": 19,
+     "played": 2,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "masher",
+     "name": "strange 20",
+     "days_met": 18,
+     "played": 6,
+     "news": 0.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "stroker",
+     "name": "strange 17",
+     "days_met": 17,
+     "played": 2,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "opener",
+     "name": "strange 16",
+     "days_met": 19,
+     "played": 6,
+     "news": 0.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "muffler",
+     "name": "strange 10",
+     "days_met": 19,
+     "played": 7,
+     "news": 0.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 13",
+     "days_met": 17,
+     "played": 3,
+     "news": 0.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "salt_gauge",
+     "name": "strange 5",
+     "days_met": 20,
+     "played": 9,
+     "news": 0.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "lemon",
+     "name": "strange 14",
+     "days_met": 17,
+     "played": 8,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    }
+   ],
+   "plays": 194,
+   "strange": 24,
+   "played_with": {
+    "strange": 98,
+    "everyday": 48
+   }
+  },
+  {
+   "seed": 1002,
+   "life": "nothing_works",
+   "exams": {
+    "nothing_works": {
+     "all": {
+      "gadget": 0.1,
+      "gadget_two": 0.1,
+      "gauge": 0.4,
+      "reach": 0.0,
+      "fetch": 0.8,
+      "change": 0.9,
+      "two_changes": 0.6,
+      "measure": 0.9,
+      "ask": 0.7,
+      "look_up": 0.7,
+      "new": 0.15000000000000002,
+      "old": 0.7666666666666667,
+      "acts": 73.05
+     }
+    }
+   },
+   "found_out": [
+    {
+     "sort": "opener",
+     "name": "strange 10",
+     "days_met": 18,
+     "played": 2,
+     "news": 0.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 13",
+     "days_met": 15,
+     "played": 9,
+     "news": 0.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "salt",
+     "name": "strange 15",
+     "days_met": 16,
+     "played": 3,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "any_dial",
+     "name": "strange 32",
+     "days_met": 11,
+     "played": 2,
+     "news": 0.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "salt_gauge",
+     "name": "strange 14",
+     "days_met": 14,
+     "played": 8,
+     "news": 1.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 1
+    },
+    {
+     "sort": "lemon",
+     "name": "strange 5",
+     "days_met": 20,
+     "played": 12,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "stroker",
+     "name": "strange 2",
+     "days_met": 16,
+     "played": 6,
+     "news": 1.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 1
+    },
+    {
+     "sort": "muffler",
+     "name": "strange 9",
+     "days_met": 20,
+     "played": 11,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "masher",
+     "name": "strange 4",
+     "days_met": 17,
+     "played": 4,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 9",
+     "days_met": 20,
+     "played": 11,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    }
+   ],
+   "plays": 224,
+   "strange": 30,
+   "played_with": {
+    "strange": 126,
+    "everyday": 46
+   }
+  },
+  {
+   "seed": 1003,
+   "life": "nothing_works",
+   "exams": {
+    "nothing_works": {
+     "all": {
+      "gadget": 0.0,
+      "gadget_two": 0.0,
+      "gauge": 0.4,
+      "reach": 0.0,
+      "fetch": 1.0,
+      "change": 0.2,
+      "two_changes": 0.5,
+      "measure": 0.9,
+      "ask": 1.0,
+      "look_up": 0.0,
+      "new": 0.1,
+      "old": 0.6,
+      "acts": 81.06
+     }
+    }
+   },
+   "found_out": [
+    {
+     "sort": "lemon",
+     "name": "strange 9",
+     "days_met": 19,
+     "played": 1,
+     "news": 0.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "masher",
+     "name": "strange 9",
+     "days_met": 19,
+     "played": 1,
+     "news": 0.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 5",
+     "days_met": 16,
+     "played": 8,
+     "news": 0.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "muffler",
+     "name": "strange 10",
+     "days_met": 16,
+     "played": 7,
+     "news": 0.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "any_dial",
+     "name": "strange 11",
+     "days_met": 17,
+     "played": 7,
+     "news": 0.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 18",
+     "days_met": 15,
+     "played": 1,
+     "news": 0.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "stroker",
+     "name": "strange 2",
+     "days_met": 17,
+     "played": 7,
+     "news": 1.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 1
+    },
+    {
+     "sort": "opener",
+     "name": "strange 16",
+     "days_met": 16,
+     "played": 1,
+     "news": 0.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "salt_gauge",
+     "name": "strange 12",
+     "days_met": 19,
+     "played": 6,
+     "news": 0.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "salt",
+     "name": "strange 14",
+     "days_met": 16,
+     "played": 3,
+     "news": 0.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    }
+   ],
+   "plays": 220,
+   "strange": 29,
+   "played_with": {
+    "strange": 109,
+    "everyday": 47
+   }
+  },
+  {
+   "seed": 1004,
+   "life": "nothing_works",
+   "exams": {
+    "nothing_works": {
+     "all": {
+      "gadget": 0.0,
+      "gadget_two": 0.1,
+      "gauge": 0.4,
+      "reach": 0.0,
+      "fetch": 0.8,
+      "change": 0.8,
+      "two_changes": 0.3,
+      "measure": 0.9,
+      "ask": 0.7,
+      "look_up": 0.4,
+      "new": 0.125,
+      "old": 0.65,
+      "acts": 78.23
+     }
+    }
+   },
+   "found_out": [
+    {
+     "sort": "salt_gauge",
+     "name": "strange 22",
+     "days_met": 16,
+     "played": 2,
+     "news": 0.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "masher",
+     "name": "strange 32",
+     "days_met": 14,
+     "played": 6,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 20",
+     "days_met": 18,
+     "played": 4,
+     "news": 0.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "any_dial",
+     "name": "strange 19",
+     "days_met": 17,
+     "played": 7,
+     "news": 0.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "salt",
+     "name": "strange 4",
+     "days_met": 18,
+     "played": 2,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "muffler",
+     "name": "strange 12",
+     "days_met": 19,
+     "played": 9,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "stroker",
+     "name": "strange 10",
+     "days_met": 18,
+     "played": 8,
+     "news": 1.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 1
+    },
+    {
+     "sort": "lemon",
+     "name": "strange 16",
+     "days_met": 19,
+     "played": 3,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 7",
+     "days_met": 18,
+     "played": 7,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "opener",
+     "name": "strange 11",
+     "days_met": 20,
+     "played": 9,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    }
+   ],
+   "plays": 212,
+   "strange": 26,
+   "played_with": {
+    "strange": 120,
+    "everyday": 44
+   }
+  },
+  {
+   "seed": 1005,
+   "life": "nothing_works",
+   "exams": {
+    "nothing_works": {
+     "all": {
+      "gadget": 0.1,
+      "gadget_two": 0.5,
+      "gauge": 0.4,
+      "reach": 0.0,
+      "fetch": 1.0,
+      "change": 0.8,
+      "two_changes": 0.6,
+      "measure": 0.8,
+      "ask": 0.7,
+      "look_up": 0.1,
+      "new": 0.25,
+      "old": 0.6666666666666666,
+      "acts": 73.76
+     }
+    }
+   },
+   "found_out": [
+    {
+     "sort": "muffler",
+     "name": "strange 5",
+     "days_met": 17,
+     "played": 2,
+     "news": 0.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 10",
+     "days_met": 17,
+     "played": 11,
+     "news": 0.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "opener",
+     "name": "strange 4",
+     "days_met": 20,
+     "played": 18,
+     "news": 0.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "masher",
+     "name": "strange 3",
+     "days_met": 17,
+     "played": 1,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "salt_gauge",
+     "name": "strange 20",
+     "days_met": 15,
+     "played": 1,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "lemon",
+     "name": "strange 14",
+     "days_met": 16,
+     "played": 2,
+     "news": 0.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "stroker",
+     "name": "strange 6",
+     "days_met": 18,
+     "played": 7,
+     "news": 1.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 1
+    },
+    {
+     "sort": "rasp",
+     "name": "strange 15",
+     "days_met": 17,
+     "played": 2,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 12",
+     "days_met": 15,
+     "played": 1,
+     "news": 0.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "any_dial",
+     "name": "strange 6",
+     "days_met": 18,
+     "played": 7,
+     "news": 1.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 1
+    }
+   ],
+   "plays": 217,
+   "strange": 26,
+   "played_with": {
+    "strange": 131,
+    "everyday": 36
+   }
+  },
+  {
+   "seed": 1006,
+   "life": "nothing_works",
+   "exams": {
+    "nothing_works": {
+     "all": {
+      "gadget": 0.1,
+      "gadget_two": 0.1,
+      "gauge": 0.5,
+      "reach": 0.0,
+      "fetch": 1.0,
+      "change": 0.8,
+      "two_changes": 0.7,
+      "measure": 1.0,
+      "ask": 0.9,
+      "look_up": 1.0,
+      "new": 0.175,
+      "old": 0.9,
+      "acts": 76.51
+     }
+    }
+   },
+   "found_out": [
+    {
+     "sort": "stroker",
+     "name": "strange 17",
+     "days_met": 14,
+     "played": 10,
+     "news": 2.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 2,
+     "tells": [
+      0,
+      1.0
+     ]
+    },
+    {
+     "sort": "any_dial",
+     "name": "strange 5",
+     "days_met": 16,
+     "played": 5,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "opener",
+     "name": "strange 2",
+     "days_met": 17,
+     "played": 5,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 13",
+     "days_met": 16,
+     "played": 3,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "muffler",
+     "name": "strange 14",
+     "days_met": 17,
+     "played": 5,
+     "news": 0.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "lemon",
+     "name": "strange 4",
+     "days_met": 14,
+     "played": 4,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 10",
+     "days_met": 15,
+     "played": 4,
+     "news": 0.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "salt_gauge",
+     "name": "strange 15",
+     "days_met": 15,
+     "played": 9,
+     "news": 2.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [
+      [
+       "use strange 15 (1)",
+       1.0
+      ]
+     ],
+     "readings": 1
+    },
+    {
+     "sort": "masher",
+     "name": "strange 8",
+     "days_met": 17,
+     "played": 4,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "whetstone",
+     "name": "strange 9",
+     "days_met": 17,
+     "played": 5,
+     "news": 0.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    }
+   ],
+   "plays": 185,
+   "strange": 26,
+   "played_with": {
+    "strange": 113,
+    "everyday": 22
+   }
+  },
+  {
+   "seed": 1007,
+   "life": "nothing_works",
+   "exams": {
+    "nothing_works": {
+     "all": {
+      "gadget": 0.0,
+      "gadget_two": 0.1,
+      "gauge": 0.5,
+      "reach": 0.0,
+      "fetch": 0.7,
+      "change": 0.8,
+      "two_changes": 0.6,
+      "measure": 1.0,
+      "ask": 0.7,
+      "look_up": 0.8,
+      "new": 0.15,
+      "old": 0.7666666666666666,
+      "acts": 79.58
+     }
+    }
+   },
+   "found_out": [
+    {
+     "sort": "lemon",
+     "name": "strange 15",
+     "days_met": 18,
+     "played": 2,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 16",
+     "days_met": 17,
+     "played": 8,
+     "news": 0.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "any_dial",
+     "name": "strange 11",
+     "days_met": 18,
+     "played": 2,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "salt_gauge",
+     "name": "strange 3",
+     "days_met": 18,
+     "played": 9,
+     "news": 1.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 1
+    },
+    {
+     "sort": "muffler",
+     "name": "strange 7",
+     "days_met": 20,
+     "played": 10,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "stroker",
+     "name": "strange 14",
+     "days_met": 18,
+     "played": 6,
+     "news": 1.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 1
+    },
+    {
+     "sort": "opener",
+     "name": "strange 2",
+     "days_met": 17,
+     "played": 4,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "whetstone",
+     "name": "strange 4",
+     "days_met": 18,
+     "played": 8,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 7",
+     "days_met": 20,
+     "played": 10,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "salt",
+     "name": "strange 18",
+     "days_met": 17,
+     "played": 7,
+     "news": 0.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    }
+   ],
+   "plays": 207,
+   "strange": 25,
+   "played_with": {
+    "strange": 127,
+    "everyday": 39
+   }
+  },
+  {
+   "seed": 1008,
+   "life": "nothing_works",
+   "exams": {
+    "nothing_works": {
+     "all": {
+      "gadget": 0.0,
+      "gadget_two": 0.1,
+      "gauge": 0.5,
+      "reach": 0.0,
+      "fetch": 0.8,
+      "change": 0.7,
+      "two_changes": 0.5,
+      "measure": 0.9,
+      "ask": 0.9,
+      "look_up": 0.3,
+      "new": 0.15,
+      "old": 0.6833333333333332,
+      "acts": 80.94
+     }
+    }
+   },
+   "found_out": [
+    {
+     "sort": "masher",
+     "name": "strange 6",
+     "days_met": 18,
+     "played": 3,
+     "news": 0.0,
+     "tried_on_locks": 1,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 21",
+     "days_met": 13,
+     "played": 6,
+     "news": 0.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "rasp",
+     "name": "strange 27",
+     "days_met": 12,
+     "played": 1,
+     "news": 0.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "stroker",
+     "name": "strange 13",
+     "days_met": 13,
+     "played": 3,
+     "news": 0.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "any_dial",
+     "name": "strange 5",
+     "days_met": 16,
+     "played": 11,
+     "news": 0.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "whetstone",
+     "name": "strange 9",
+     "days_met": 13,
+     "played": 6,
+     "news": 0.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "opener",
+     "name": "strange 28",
+     "days_met": 12,
+     "played": 1,
+     "news": 0.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "lemon",
+     "name": "strange 7",
+     "days_met": 17,
+     "played": 7,
+     "news": 0.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "salt_gauge",
+     "name": "strange 12",
+     "days_met": 18,
+     "played": 5,
+     "news": 0.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    },
+    {
+     "sort": "still",
+     "name": "strange 16",
+     "days_met": 16,
+     "played": 1,
+     "news": 0.0,
+     "tried_on_locks": 2,
+     "opens": false,
+     "events": [],
+     "readings": 0
+    }
+   ],
+   "plays": 236,
+   "strange": 24,
+   "played_with": {
+    "strange": 132,
+    "everyday": 40
+   }
+  },
+  {
+   "seed": 1001,
+   "life": "resident",
+   "exams": {
+    "resident": {
+     "all": {
+      "gadget": 0.2,
+      "gadget_two": 0.3,
+      "gauge": 0.6,
+      "reach": 0.0,
+      "fetch": 0.7,
+      "change": 0.8,
+      "two_changes": 0.5,
+      "measure": 1.0,
+      "ask": 0.9,
+      "look_up": 0.1,
+      "new": 0.275,
+      "old": 0.6666666666666666,
+      "acts": 78.69
+     },
+     "no_gadgets": {
+      "gadget": 0.1,
+      "gadget_two": 0.3,
+      "gauge": 0.4,
+      "reach": 0.0,
+      "fetch": 0.7,
+      "change": 0.8,
+      "two_changes": 0.5,
+      "measure": 1.0,
+      "ask": 0.9,
+      "look_up": 0.0,
+      "new": 0.2,
+      "old": 0.65,
+      "acts": 81.6
+     },
+     "broken_gadgets": {
+      "gadget": 0.2,
+      "gadget_two": 0.3,
+      "gauge": 0.6,
+      "reach": 0.0,
+      "fetch": 0.7,
+      "change": 0.8,
+      "two_changes": 0.5,
+      "measure": 1.0,
+      "ask": 0.9,
+      "look_up": 0.1,
+      "new": 0.275,
+      "old": 0.6666666666666666,
+      "acts": 78.69
+     }
+    }
+   }
+  },
+  {
+   "seed": 1002,
+   "life": "resident",
+   "exams": {
+    "resident": {
+     "all": {
+      "gadget": 0.1,
+      "gadget_two": 0.1,
+      "gauge": 0.4,
+      "reach": 0.0,
+      "fetch": 0.8,
+      "change": 1.0,
+      "two_changes": 0.8,
+      "measure": 1.0,
+      "ask": 0.8,
+      "look_up": 0.9,
+      "new": 0.15000000000000002,
+      "old": 0.8833333333333334,
+      "acts": 65.19
+     },
+     "no_gadgets": {
+      "gadget": 0.1,
+      "gadget_two": 0.0,
+      "gauge": 0.4,
+      "reach": 0.0,
+      "fetch": 0.8,
+      "change": 0.9,
+      "two_changes": 0.9,
+      "measure": 1.0,
+      "ask": 0.8,
+      "look_up": 0.9,
+      "new": 0.125,
+      "old": 0.8833333333333334,
+      "acts": 68.78
+     },
+     "broken_gadgets": {
+      "gadget": 0.1,
+      "gadget_two": 0.1,
+      "gauge": 0.4,
+      "reach": 0.0,
+      "fetch": 0.8,
+      "change": 1.0,
+      "two_changes": 0.8,
+      "measure": 1.0,
+      "ask": 0.8,
+      "look_up": 0.9,
+      "new": 0.15000000000000002,
+      "old": 0.8833333333333334,
+      "acts": 65.19
+     }
+    }
+   }
+  },
+  {
+   "seed": 1003,
+   "life": "resident",
+   "exams": {
+    "resident": {
+     "all": {
+      "gadget": 0.0,
+      "gadget_two": 0.0,
+      "gauge": 0.2,
+      "reach": 0.0,
+      "fetch": 0.9,
+      "change": 0.6,
+      "two_changes": 0.5,
+      "measure": 0.9,
+      "ask": 1.0,
+      "look_up": 1.0,
+      "new": 0.05,
+      "old": 0.8166666666666668,
+      "acts": 77.74
+     },
+     "no_gadgets": {
+      "gadget": 0.0,
+      "gadget_two": 0.0,
+      "gauge": 0.2,
+      "reach": 0.0,
+      "fetch": 1.0,
+      "change": 0.5,
+      "two_changes": 0.6,
+      "measure": 0.9,
+      "ask": 1.0,
+      "look_up": 1.0,
+      "new": 0.05,
+      "old": 0.8333333333333334,
+      "acts": 79.19
+     },
+     "broken_gadgets": {
+      "gadget": 0.0,
+      "gadget_two": 0.0,
+      "gauge": 0.2,
+      "reach": 0.0,
+      "fetch": 0.9,
+      "change": 0.6,
+      "two_changes": 0.5,
+      "measure": 0.9,
+      "ask": 1.0,
+      "look_up": 1.0,
+      "new": 0.05,
+      "old": 0.8166666666666668,
+      "acts": 77.74
+     }
+    }
+   }
+  },
+  {
+   "seed": 1004,
+   "life": "resident",
+   "exams": {
+    "resident": {
+     "all": {
+      "gadget": 0.0,
+      "gadget_two": 0.0,
+      "gauge": 0.1,
+      "reach": 0.0,
+      "fetch": 0.8,
+      "change": 0.9,
+      "two_changes": 0.7,
+      "measure": 1.0,
+      "ask": 0.8,
+      "look_up": 0.8,
+      "new": 0.025,
+      "old": 0.8333333333333334,
+      "acts": 79.93
+     },
+     "no_gadgets": {
+      "gadget": 0.0,
+      "gadget_two": 0.0,
+      "gauge": 0.5,
+      "reach": 0.0,
+      "fetch": 0.8,
+      "change": 0.9,
+      "two_changes": 0.7,
+      "measure": 1.0,
+      "ask": 0.8,
+      "look_up": 0.7,
+      "new": 0.125,
+      "old": 0.8166666666666668,
+      "acts": 81.43
+     },
+     "broken_gadgets": {
+      "gadget": 0.0,
+      "gadget_two": 0.0,
+      "gauge": 0.1,
+      "reach": 0.0,
+      "fetch": 0.8,
+      "change": 0.9,
+      "two_changes": 0.7,
+      "measure": 1.0,
+      "ask": 0.8,
+      "look_up": 0.8,
+      "new": 0.025,
+      "old": 0.8333333333333334,
+      "acts": 79.93
+     }
+    }
+   }
+  },
+  {
+   "seed": 1005,
+   "life": "resident",
+   "exams": {
+    "resident": {
+     "all": {
+      "gadget": 0.0,
+      "gadget_two": 0.1,
+      "gauge": 0.6,
+      "reach": 0.0,
+      "fetch": 1.0,
+      "change": 0.9,
+      "two_changes": 0.6,
+      "measure": 0.9,
+      "ask": 0.6,
+      "look_up": 0.8,
+      "new": 0.175,
+      "old": 0.7999999999999999,
+      "acts": 76.37
+     },
+     "no_gadgets": {
+      "gadget": 0.0,
+      "gadget_two": 0.1,
+      "gauge": 0.4,
+      "reach": 0.0,
+      "fetch": 1.0,
+      "change": 0.8,
+      "two_changes": 0.5,
+      "measure": 0.9,
+      "ask": 0.7,
+      "look_up": 0.9,
+      "new": 0.125,
+      "old": 0.7999999999999999,
+      "acts": 81.07
+     },
+     "broken_gadgets": {
+      "gadget": 0.0,
+      "gadget_two": 0.1,
+      "gauge": 0.6,
+      "reach": 0.0,
+      "fetch": 1.0,
+      "change": 0.9,
+      "two_changes": 0.6,
+      "measure": 0.9,
+      "ask": 0.6,
+      "look_up": 0.8,
+      "new": 0.175,
+      "old": 0.7999999999999999,
+      "acts": 76.37
+     }
+    }
+   }
+  },
+  {
+   "seed": 1006,
+   "life": "resident",
+   "exams": {
+    "resident": {
+     "all": {
+      "gadget": 0.0,
+      "gadget_two": 0.0,
+      "gauge": 0.3,
+      "reach": 0.0,
+      "fetch": 1.0,
+      "change": 0.9,
+      "two_changes": 0.6,
+      "measure": 1.0,
+      "ask": 0.9,
+      "look_up": 0.9,
+      "new": 0.075,
+      "old": 0.8833333333333334,
+      "acts": 76.09
+     },
+     "no_gadgets": {
+      "gadget": 0.0,
+      "gadget_two": 0.0,
+      "gauge": 0.6,
+      "reach": 0.0,
+      "fetch": 1.0,
+      "change": 0.9,
+      "two_changes": 0.6,
+      "measure": 1.0,
+      "ask": 0.9,
+      "look_up": 0.9,
+      "new": 0.15,
+      "old": 0.8833333333333334,
+      "acts": 80.27
+     },
+     "broken_gadgets": {
+      "gadget": 0.0,
+      "gadget_two": 0.0,
+      "gauge": 0.3,
+      "reach": 0.0,
+      "fetch": 1.0,
+      "change": 0.9,
+      "two_changes": 0.6,
+      "measure": 1.0,
+      "ask": 0.9,
+      "look_up": 0.9,
+      "new": 0.075,
+      "old": 0.8833333333333334,
+      "acts": 76.09
+     }
+    }
+   }
+  },
+  {
+   "seed": 1007,
+   "life": "resident",
+   "exams": {
+    "resident": {
+     "all": {
+      "gadget": 0.0,
+      "gadget_two": 0.0,
+      "gauge": 0.5,
+      "reach": 0.0,
+      "fetch": 0.7,
+      "change": 0.7,
+      "two_changes": 1.0,
+      "measure": 1.0,
+      "ask": 1.0,
+      "look_up": 0.9,
+      "new": 0.125,
+      "old": 0.8833333333333334,
+      "acts": 75.1
+     },
+     "no_gadgets": {
+      "gadget": 0.0,
+      "gadget_two": 0.0,
+      "gauge": 0.4,
+      "reach": 0.0,
+      "fetch": 0.5,
+      "change": 0.8,
+      "two_changes": 0.6,
+      "measure": 1.0,
+      "ask": 1.0,
+      "look_up": 0.9,
+      "new": 0.1,
+      "old": 0.7999999999999999,
+      "acts": 81.1
+     },
+     "broken_gadgets": {
+      "gadget": 0.0,
+      "gadget_two": 0.0,
+      "gauge": 0.5,
+      "reach": 0.0,
+      "fetch": 0.7,
+      "change": 0.7,
+      "two_changes": 1.0,
+      "measure": 1.0,
+      "ask": 1.0,
+      "look_up": 0.9,
+      "new": 0.125,
+      "old": 0.8833333333333334,
+      "acts": 75.1
+     }
+    }
+   }
+  },
+  {
+   "seed": 1008,
+   "life": "resident",
+   "exams": {
+    "resident": {
+     "all": {
+      "gadget": 0.0,
+      "gadget_two": 0.1,
+      "gauge": 0.4,
+      "reach": 0.0,
+      "fetch": 0.9,
+      "change": 0.7,
+      "two_changes": 0.5,
+      "measure": 1.0,
+      "ask": 0.9,
+      "look_up": 1.0,
+      "new": 0.125,
+      "old": 0.8333333333333334,
+      "acts": 75.62
+     },
+     "no_gadgets": {
+      "gadget": 0.0,
+      "gadget_two": 0.0,
+      "gauge": 0.5,
+      "reach": 0.0,
+      "fetch": 0.8,
+      "change": 0.9,
+      "two_changes": 0.6,
+      "measure": 1.0,
+      "ask": 0.9,
+      "look_up": 1.0,
+      "new": 0.125,
+      "old": 0.8666666666666667,
+      "acts": 77.91
+     },
+     "broken_gadgets": {
+      "gadget": 0.0,
+      "gadget_two": 0.1,
+      "gauge": 0.4,
+      "reach": 0.0,
+      "fetch": 0.9,
+      "change": 0.7,
+      "two_changes": 0.5,
+      "measure": 1.0,
+      "ask": 0.9,
+      "look_up": 1.0,
+      "new": 0.125,
+      "old": 0.8333333333333334,
+      "acts": 75.62
+     }
+    }
+   }
+  },
+  {
+   "seed": 1001,
+   "life": "dials",
+   "exams": {
+    "dials": {
+     "all": {
+      "gadget": 0.2,
+      "gadget_two": 0.3,
+      "gauge": 1.0,
+      "reach": 0.0,
+      "fetch": 0.7,
+      "change": 0.8,
+      "two_changes": 0.5,
+      "measure": 1.0,
+      "ask": 0.9,
+      "look_up": 0.1,
+      "new": 0.375,
+      "old": 0.6666666666666666,
+      "acts": 75.81
+     }
+    }
+   }
+  },
+  {
+   "seed": 1002,
+   "life": "dials",
+   "exams": {
+    "dials": {
+     "all": {
+      "gadget": 0.1,
+      "gadget_two": 0.1,
+      "gauge": 1.0,
+      "reach": 0.0,
+      "fetch": 0.8,
+      "change": 1.0,
+      "two_changes": 0.8,
+      "measure": 1.0,
+      "ask": 0.8,
+      "look_up": 0.9,
+      "new": 0.3,
+      "old": 0.8833333333333334,
+      "acts": 60.7
+     }
+    }
+   }
+  },
+  {
+   "seed": 1003,
+   "life": "dials",
+   "exams": {
+    "dials": {
+     "all": {
+      "gadget": 0.0,
+      "gadget_two": 0.0,
+      "gauge": 0.4,
+      "reach": 0.0,
+      "fetch": 0.9,
+      "change": 0.6,
+      "two_changes": 0.5,
+      "measure": 0.9,
+      "ask": 1.0,
+      "look_up": 1.0,
+      "new": 0.1,
+      "old": 0.8166666666666668,
+      "acts": 76.52
+     }
+    }
+   }
+  },
+  {
+   "seed": 1004,
+   "life": "dials",
+   "exams": {
+    "dials": {
+     "all": {
+      "gadget": 0.0,
+      "gadget_two": 0.0,
+      "gauge": 0.6,
+      "reach": 0.0,
+      "fetch": 0.8,
+      "change": 0.9,
+      "two_changes": 0.7,
+      "measure": 1.0,
+      "ask": 0.8,
+      "look_up": 0.8,
+      "new": 0.15,
+      "old": 0.8333333333333334,
+      "acts": 74.88
+     }
+    }
+   }
+  },
+  {
+   "seed": 1005,
+   "life": "dials",
+   "exams": {
+    "dials": {
+     "all": {
+      "gadget": 0.0,
+      "gadget_two": 0.1,
+      "gauge": 1.0,
+      "reach": 0.0,
+      "fetch": 1.0,
+      "change": 0.9,
+      "two_changes": 0.6,
+      "measure": 1.0,
+      "ask": 0.6,
+      "look_up": 0.8,
+      "new": 0.275,
+      "old": 0.8166666666666665,
+      "acts": 71.23
+     }
+    }
+   }
+  },
+  {
+   "seed": 1006,
+   "life": "dials",
+   "exams": {
+    "dials": {
+     "all": {
+      "gadget": 0.0,
+      "gadget_two": 0.0,
+      "gauge": 0.9,
+      "reach": 0.0,
+      "fetch": 1.0,
+      "change": 0.9,
+      "two_changes": 0.6,
+      "measure": 1.0,
+      "ask": 0.9,
+      "look_up": 0.9,
+      "new": 0.225,
+      "old": 0.8833333333333334,
+      "acts": 72.32
+     }
+    }
+   }
+  },
+  {
+   "seed": 1007,
+   "life": "dials",
+   "exams": {
+    "dials": {
+     "all": {
+      "gadget": 0.0,
+      "gadget_two": 0.0,
+      "gauge": 1.0,
+      "reach": 0.0,
+      "fetch": 0.7,
+      "change": 0.7,
+      "two_changes": 1.0,
+      "measure": 1.0,
+      "ask": 1.0,
+      "look_up": 0.9,
+      "new": 0.25,
+      "old": 0.8833333333333334,
+      "acts": 70.7
+     }
+    }
+   }
+  },
+  {
+   "seed": 1008,
+   "life": "dials",
+   "exams": {
+    "dials": {
+     "all": {
+      "gadget": 0.0,
+      "gadget_two": 0.1,
+      "gauge": 0.9,
+      "reach": 0.0,
+      "fetch": 0.9,
+      "change": 0.7,
+      "two_changes": 0.5,
+      "measure": 1.0,
+      "ask": 0.9,
+      "look_up": 1.0,
+      "new": 0.25,
+      "old": 0.8333333333333334,
+      "acts": 70.26
+     }
+    }
+   }
+  }
+ ]
+}
