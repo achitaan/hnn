@@ -447,7 +447,7 @@ class Housekeeper:
                 continue
             pair = best, i
             bench = {name: (lambda k, tool=tool: self._read(tool, pair[k])) for name, tool in tools.items()}
-            only = [user.tool_for(words, bench)] if self.insists and bench else None
+            only = [user.tool_for(user.understand(words)[0], bench)] if self.insists and bench else None
             best = pair[user.answer(words, takes[best], takes[i], bench, only=only).answer]
         if best is not None:
             self._give(best)
