@@ -119,6 +119,11 @@ LESSONS: Dict[str, Tuple[str, ...]] = {
         "{s} <when> .", "<when> {s} .", "do you remember {r} ?", "tell me about {r} .", "what do you think about {r} ?", "tell me what {r} is like .", "say something about {r} .",
         "what is {r} like <when> ?", "do you know what {r} is like ?", "did you know that {s} ?", "i heard that {s} .", "i told you that {s} .", "do you think that {s} ?", "they say that {s} .",
         "i remember that {s} .", "remember that {s} .", "you know that {s} .", "let me tell you that {s} .", "how do you know that {s} ?", "why did you say that {s} ?", "is it so that {s} ?",
+        *_each(("did you see that", "did you see if", "people say that", "people think that", "i believe", "i think", "somebody said that", "it seems that", "i hear that"),
+               ("{s} ?", "{s} , am i right ?", "{s} , is it true ?", "{s} , what do you think ?")),
+        *_each(("have you ever", "did you ever", "would you ever", "do you want to", "did you just", "are you going to"),
+               ("seen {r} ?", "see {r} ?", "smell {r} ?", "hold {r} ?", "think that {s} ?", "had {r} ?", "ask if {s} ?")),
+        *_each(("say if", "let me know if", "find out if", "look if", "do you see if", "can you feel if", "do you find that", "hello , is it so that"), ("{s} .", "{s} ?", "{r} is {q} ?")),
         "when is {r} {q} ?", "when does {r} get {q} ?", "what happens when {s} ?", "when {s} , what happens ?", "what happened to {r} ?", "tell me when {r} is {q} .", "was {r} {q} ?", "was it {q} ?",
         "who did that <when> ?", "who {past} {r} <when> ?", "what {past} {r} <when> ?", "what did {r} {plain} <when> ?", "do you remember who {past} {r} ?", "do you know what {r} {past} ?", "tell me who {past} {r} .",
         "can you tell me who {past} {r} <when> ?", "do you remember what {r} {past} <when> ?", "what is {q} means ?", "do you know what {q} means ?", "i told you what {q} means .",
@@ -135,6 +140,7 @@ class Recaller:
 
     LR = (0.10, 0.01)
     MISSED = 0.1        # how often a little word is practised as one that it never heard
+    AHEAD = 0.03        # how much earlier than for anything else it has to be sure that a sentence asks for this
 
     def __init__(self, seed: int = 0, use_cpp: bool = True):
         self.seed = seed
@@ -159,8 +165,12 @@ class Recaller:
     def sort(self, shape: Sequence[str], possible: FrozenSet[str]) -> str:
         if possible == {ELSE}:
             return ELSE
-        shape = [w if w in self.heard else NEW for w in shape]
-        return self.asks.sort([self._cues(shape)], [possible])[0][0] or ELSE
+        cues = self._cues([w if w in self.heard else NEW for w in shape])
+        found = self.asks.sort([cues], [possible])[0][0] or ELSE
+        if found == ELSE:
+            return ELSE
+        this, other = (early for _, early in self.asks.sort([cues, cues], [frozenset({found}), frozenset({ELSE})]))
+        return found if this - other > self.AHEAD else ELSE
 
 
 # -- Words -----------------------------------------------------------------------------------
@@ -468,7 +478,7 @@ class Recall(Conversation):
         words = [w for w in marked if w != "<when>"]
         named = [w for w in words if w in self._nouns or w in PERSONS]
         could = [t for t in self._events_like(words, self.diary.told) if {*named} <= {t.about, *t.what} and (when is None or self.diary.day - t.day == when)]
-        verbs = [w for w in words if self._is_deed(w)]
+        verbs = [w for w in words if self._is_deed(w) and self.listener.sort_of(w) != "act"]     # "what happens if you touch it ?" is about how it feels
         if not could and not verbs and "who" not in words or not could and any(self.listener.sort_of(w) == "quality" for w in words):
             return None
         wants = self.events.wants_what(words, [Told(t.words, t.about, t.what[0]) for t in could])
@@ -545,7 +555,7 @@ def learn_to_recall(mind: Recall, seed: int = 0, n: int = 6000) -> Recaller:
             says = f"{r} {pick(('is', 'is', 'was', 'got'))} {pick(('', '', 'not '))}{pick(ATTRIBUTE_WORDS)}" if rng.random() < 0.6 else \
                 pick(("{a} {past} {r}", "{r} was {done} by {a}")).format(a=f"the {pick(PERSONS)}", r=f"the {pick(CORE_CONCEPTS)}", **f)
             lessons.append((shape(ways[i % len(ways)].format(r=r, q=pick(ATTRIBUTE_WORDS), **{**f, "s": says}).split()), asks))
-    lessons += [(shape(x.words), ELSE) for x in build_lessons(n // 3, seed + 262_000)]
+    lessons += [(shape(x.words), ELSE) for x in build_lessons(n, seed + 262_000)]
     lessons += [(shape(w), ELSE) for x in build_event_lessons(n // 12, seed + 263_000) for w in (x.told, x.asked)]
     slots = {"n": CORE_CONCEPTS, "q": ATTRIBUTE_WORDS, "e": ("heat", "cool", "soak", "drop"), "c": ("hotter", "heavier", "softer", "louder")}
     lessons += [(shape(words), ELSE) for call in SKILLS for words in build(call, n // 20, slots, rng)]
