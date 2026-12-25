@@ -25,6 +25,7 @@ from neurogenesis.language.childes import said_to_children
 from neurogenesis.language.instructions import NOTHING, TAKE
 from neurogenesis.mind.gist import Gist, Heard, Hunch, by_the_order_of_words, level, weigh, words_of
 from neurogenesis.mind.lessons import COMPARE, HAPPEN, HOW, MAKE, TALK, WHY, WISH
+from neurogenesis.transformer.reasoning import certainty
 from neurogenesis.world.home_world import split_wishes
 from neurogenesis.world.sensory_world import CORE_CONCEPTS
 
@@ -37,6 +38,7 @@ NO = frozenset({"no", "nope", "not", "nah"})
 STOPS = frozenset(".?!;")
 HARMLESS = frozenset({ADD, SAME, TAKE, NOTHING})      # nothing comes of these but a word about the thing
 LISTENING = 1400     # lessons for each kind of sentence
+TRIES = 20           # to find two things that suit a sentence
 LATER = 0.25         # share of the wordings that it first has to do without, to see how it copes with new ones
 SHORT = 4            # words an answer to a question of its own may have
 
@@ -51,7 +53,9 @@ class Guess:
 class Readings:
     """The part of a `Mind` that settles what an utterance is taken for."""
 
-    SURE_OF_WORDS = 0.6      # how often a way of listening must have been right in such cases to be believed without asking
+    # How often a way of listening must have been right in such cases to be believed without asking. Going on as it always
+    # did takes less than going against what it was taught
+    SURE_AS_TAUGHT, SURE_OF_WORDS = 0.4, 0.7
     GUESSES = 3              # to ask about at most, before it gives up
     gist: Optional[Gist] = None
     guess: Optional[Guess] = None
@@ -89,15 +93,26 @@ class Readings:
         possible = {*self.listener._may_want(sorts, False, words[-1] == "?", "it" in words), NOTHING, TAKE, WISH, *self._deeds()}
         if self.model.consequences is not None and self.model.consequences.events:      # also what needs a place for it
             possible |= {WHY, *((HOW, MAKE) if {"quality", NEW} & {*sorts} else ())}
-        hunch = self.gist.hunch(words, frozenset(possible))
+        hunch = self.gist.hunch(words, frozenset(possible), self._around(words))
         return Hunch(self._as_things_are(hunch.wants, words), hunch.lead, self._as_things_are(hunch.instead, words))
+
+    def _around(self: "Mind", words: Sequence[str]) -> Optional[bool]:
+        """Whether the thing it speaks of, or something as it says, is there."""
+        if self._names_something(words):
+            return self._thing_in(words) in self.scene
+        qualities = self._qualities(words)
+        if not qualities:
+            return None
+        return any(all(certainty(slot.sensory_profile, q) > 0 for q in qualities) for slot in self._in_mind(self.scene))
 
     def _both_readings(self: "Mind", words: Sequence[str]) -> Tuple[Hunch, Hunch, Tuple[str, ...]]:
         """What each way takes it for, and what sort of case this is (see `Trust`)."""
         (first, familiar), second = self._first_reading(words), self._second_reading(words)
+        wants = second.wants
         case = (
+            level(second.lead, (0.3, 0.6, 1, 2, 3)), "do" if wants in self._deeds() else TALK if wants in KINDS else wants,
             "first is a close second" if self._same(first.wants, second.instead) else "first is out of the question",
-            level(second.lead, (0.3, 0.6, 1, 2, 3)), level(first.lead, (0.3, 1, 2, 3)), level(familiar, (0.4, 0.6, 0.8)),
+            level(first.lead, (0.3, 1, 2, 3)), level(familiar, (0.4, 0.6, 0.8)),
         )
         return first, second, case
 
@@ -109,7 +124,7 @@ class Readings:
         if wants in (TAKE, WISH) and self._names_something(words):
             return NOTHING if self._thing_in(words) in self.scene else WISH
         if wants in (TAKE, WISH) and self._qualities(words):
-            return IDENTIFY if self._at_hand(self._in_one(words)) else WISH
+            return IDENTIFY if self._around(words) else WISH
         return wants
 
     def _same(self: "Mind", a: str, b: str) -> bool:
@@ -129,11 +144,13 @@ class Readings:
             return None
         first, second, case = self._both_readings(words)
         taught, loose = first.wants, second.wants
+        if self._same(taught, loose) and taught == WISH and any(w in STOPS for w in words[:-1]):
+            return self._take_for(WISH, words)       # "have you seen the bread ? i need it ." is one wish
         if self._same(taught, loose) or self._is_plain(taught, loose, words):
             return None
         trust, loose_trust = self.gist.trust.of(case)
         order = [taught, loose] if trust >= loose_trust else [loose, taught]
-        if max(trust, loose_trust) < self.SURE_OF_WORDS:
+        if trust < self.SURE_AS_TAUGHT if order[0] == taught else loose_trust < self.SURE_OF_WORDS:
             asked = self._ask_whether(words, [*order, second.instead, first.instead])
             if asked is not None:
                 return asked
@@ -245,7 +262,7 @@ class Readings:
         said = [w for w in words if w.isalnum()]
         wants, *left = guess.left
         if said[0] in YES:
-            self.gist.be_told(wants, guess.words)
+            self.gist.be_told(wants, guess.words, self._around(guess.words))
             return self._take_for(wants, guess.words) or Reply(LOST, SAME, self.last, self._ties)
         if not left:
             return Reply(LOST, SAME, self.last, self._ties)
@@ -311,8 +328,14 @@ def _try(mind: "Mind", gist: Gist, tried: Sequence[Heard], n: int, rng: np.rando
         words = gist.ear.plain(words if rng.random() < 0.4 else _garbled(gist, words, other, keep))
         if not any(w.isalnum() for w in words):
             continue
+        wants, around = gist.imagined(wants, words)
         mind.start_over()
-        mind.scene = [str(x) for x in rng.choice(CORE_CONCEPTS, 2, replace=False)]
+        for _ in range(TRIES):      # until things are as imagined
+            mind.scene = [str(x) for x in rng.choice(CORE_CONCEPTS, 2, replace=False)]
+            if around and mind._names_something(words):
+                mind.scene[int(rng.integers(2))] = mind._thing_in(words)
+            if around is None or mind._around(words) == around:
+                break
         mind.last = mind.scene[-1]
         wants = mind._as_things_are(wants, words)
         first, second, case = mind._both_readings(words)
