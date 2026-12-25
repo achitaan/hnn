@@ -1,0 +1,1321 @@
+{
+ "seeds": [
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008
+ ],
+ "final": true,
+ "what": "old skills (mind.benchmark: language, one talk, wishes) without the second way of listening, with its first version (c3d63ad) and with this one (09794e1); same brains and sentences. The sentences were used once before, for the first version; nothing was tuned on them",
+ "summary": {
+  "language: conversations, final_2: every turn": {
+   "before": 0.9049242424242424,
+   "first version": 0.8696969696969696,
+   "after": 0.8784090909090909,
+   "against before": {
+    "mean": -0.026515151515151505,
+    "low": -0.0415182145604202,
+    "high": -0.011512088469882812
+   },
+   "against first version": {
+    "mean": 0.00871212121212124,
+    "low": -0.006812779410313982,
+    "high": 0.024237021834556463
+   }
+  },
+  "language: conversations, final_2: flawless conversations": {
+   "before": 0.4,
+   "first version": 0.2833333333333333,
+   "after": 0.3,
+   "against before": {
+    "mean": -0.09999999999999999,
+    "low": -0.15769092449063168,
+    "high": -0.042309075509368306
+   },
+   "against first version": {
+    "mean": 0.016666666666666666,
+    "low": -0.02802053128923857,
+    "high": 0.061353864622571905
+   }
+  },
+  "language: conversations, final_2: ask about new thing": {
+   "before": 1.0,
+   "first version": 0.9325070488721805,
+   "after": 0.8556236639392599,
+   "against before": {
+    "mean": -0.1443763360607401,
+    "low": -0.2628805563082519,
+    "high": -0.02587211581322829
+   },
+   "against first version": {
+    "mean": -0.07688338493292055,
+    "low": -0.1846198331696734,
+    "high": 0.030853063303832307
+   }
+  },
+  "language: conversations, final_2: describe": {
+   "before": 0.870067179214119,
+   "first version": 0.8516229912086168,
+   "after": 0.8646216133065967,
+   "against before": {
+    "mean": -0.005445565907522418,
+    "low": -0.025476655455301398,
+    "high": 0.014585523640256563
+   },
+   "against first version": {
+    "mean": 0.012998622097979765,
+    "low": -0.007735567563663913,
+    "high": 0.03373281175962344
+   }
+  },
+  "language: conversations, final_2: new thing described": {
+   "before": 1.0,
+   "first version": 1.0,
+   "after": 1.0,
+   "against before": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against first version": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "language: conversations, final_2: new word used": {
+   "before": 0.6141594516594516,
+   "first version": 0.6027958152958153,
+   "after": 0.6141594516594516,
+   "against before": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against first version": {
+    "mean": 0.01136363636363636,
+    "low": -0.015507093768099816,
+    "high": 0.03823436649537254
+   }
+  },
+  "language: conversations, final_2: same question, other thing": {
+   "before": 0.5916181041181041,
+   "first version": 0.4348096348096348,
+   "after": 0.523188616938617,
+   "against before": {
+    "mean": -0.06842948717948719,
+    "low": -0.12432574825186471,
+    "high": -0.012533226107109656
+   },
+   "against first version": {
+    "mean": 0.08837898212898213,
+    "low": 0.016552571808917865,
+    "high": 0.16020539244904639
+   }
+  },
+  "language: conversations, final_2: scene": {
+   "before": 1.0,
+   "first version": 1.0,
+   "after": 1.0,
+   "against before": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against first version": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "language: conversations, final_2: thing arrives": {
+   "before": 1.0,
+   "first version": 0.9821428571428571,
+   "after": 0.9286145617667356,
+   "against before": {
+    "mean": -0.07138543823326433,
+    "low": -0.15612727554500194,
+    "high": 0.013356399078473288
+   },
+   "against first version": {
+    "mean": -0.05352829537612147,
+    "low": -0.15841220905071351,
+    "high": 0.05135561829847056
+   }
+  },
+  "language: conversations, final_2: thing changes": {
+   "before": 0.9206257092726422,
+   "first version": 0.9003554390023719,
+   "after": 0.9003554390023719,
+   "against before": {
+    "mean": -0.02027027027027027,
+    "low": -0.06820184293769158,
+    "high": 0.027661302397151026
+   },
+   "against first version": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "language: conversations, final_2: thing leaves": {
+   "before": 0.7997474747474748,
+   "first version": 0.7955808080808081,
+   "after": 0.8059974747474747,
+   "against before": {
+    "mean": 0.0062500000000000056,
+    "low": -0.11702006283082392,
+    "high": 0.12952006283082393
+   },
+   "against first version": {
+    "mean": 0.010416666666666657,
+    "low": -0.014214835954091481,
+    "high": 0.035048169287424796
+   }
+  },
+  "language: conversations, final_2: unknown word": {
+   "before": 0.9824507389162561,
+   "first version": 0.9463679280489625,
+   "after": 0.9686217159277504,
+   "against before": {
+    "mean": -0.013829022988505746,
+    "low": -0.03608849335707162,
+    "high": 0.008430447380060133
+   },
+   "against first version": {
+    "mean": 0.022253787878787887,
+    "low": -0.018174302768027374,
+    "high": 0.06268187852560314
+   }
+  },
+  "language: conversations, final_2: which one": {
+   "before": 0.8694057034257339,
+   "first version": 0.8355224257861175,
+   "after": 0.8585786322910752,
+   "against before": {
+    "mean": -0.010827071134658611,
+    "low": -0.05050290939707288,
+    "high": 0.028848767127755658
+   },
+   "against first version": {
+    "mean": 0.023056206504957752,
+    "low": -0.049230796716732694,
+    "high": 0.0953432097266482
+   }
+  },
+  "language: conversations, final_2: word explained": {
+   "before": 0.8616680194805195,
+   "first version": 0.8710430194805194,
+   "after": 0.8643465909090909,
+   "against before": {
+    "mean": 0.002678571428571419,
+    "low": -0.024767960063130538,
+    "high": 0.030125102920273376
+   },
+   "against first version": {
+    "mean": -0.006696428571428575,
+    "low": -0.05179321085240494,
+    "high": 0.03840035370954779
+   }
+  },
+  "language: conversations, final_2: yes or no": {
+   "before": 0.9418408724930464,
+   "first version": 0.8542503385302298,
+   "after": 0.8797408871321915,
+   "against before": {
+    "mean": -0.062099985360854926,
+    "low": -0.1070403201038142,
+    "high": -0.017159650617895643
+   },
+   "against first version": {
+    "mean": 0.02549054860196165,
+    "low": -0.021548427960854252,
+    "high": 0.07252952516477755
+   }
+  },
+  "language: word forms: every turn": {
+   "before": 0.9334755684467797,
+   "first version": 0.917190492899447,
+   "after": 0.9226060032293883,
+   "against before": {
+    "mean": -0.010869565217391297,
+    "low": -0.030298781719958784,
+    "high": 0.00855965128517619
+   },
+   "against first version": {
+    "mean": 0.00541551032994142,
+    "low": -0.013672006742739194,
+    "high": 0.024503027402622033
+   }
+  },
+  "language: word forms: scene": {
+   "before": 1.0,
+   "first version": 0.9708333333333333,
+   "after": 0.9875,
+   "against before": {
+    "mean": -0.012499999999999997,
+    "low": -0.04205780314490978,
+    "high": 0.017057803144909792
+   },
+   "against first version": {
+    "mean": 0.016666666666666663,
+    "low": -0.022743737526546397,
+    "high": 0.05607707085987972
+   }
+  },
+  "language: word forms: plural": {
+   "before": 0.7916666666666667,
+   "first version": 0.775,
+   "after": 0.7666666666666667,
+   "against before": {
+    "mean": -0.02500000000000001,
+    "low": -0.06370024865375801,
+    "high": 0.013700248653757983
+   },
+   "against first version": {
+    "mean": -0.008333333333333345,
+    "low": -0.04079782999329809,
+    "high": 0.0241311633266314
+   }
+  },
+  "language: word forms: touch_feel": {
+   "before": 0.9666666666666667,
+   "first version": 0.9791666666666666,
+   "after": 0.9666666666666667,
+   "against before": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against first version": {
+    "mean": -0.012499999999999997,
+    "low": -0.03323398235446831,
+    "high": 0.008233982354468313
+   }
+  },
+  "language: word forms: taste_bite": {
+   "before": 1.0,
+   "first version": 1.0,
+   "after": 1.0,
+   "against before": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against first version": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "language: word forms: most": {
+   "before": 0.9232080579063338,
+   "first version": 0.8768736053218812,
+   "after": 0.9087849809832569,
+   "against before": {
+    "mean": -0.014423076923076913,
+    "low": -0.04852823439797281,
+    "high": 0.019682080551818984
+   },
+   "against first version": {
+    "mean": 0.03191137566137567,
+    "low": -0.01833021112859571,
+    "high": 0.08215296245134704
+   }
+  },
+  "language: who did what, final: every question": {
+   "before": 0.9775,
+   "first version": 0.97625,
+   "after": 0.9768749999999999,
+   "against before": {
+    "mean": -0.0006250000000000006,
+    "low": -0.0041133932723582695,
+    "high": 0.002863393272358268
+   },
+   "against first version": {
+    "mean": 0.0006250000000000006,
+    "low": -0.0008528901572454907,
+    "high": 0.002102890157245492
+   }
+  },
+  "language: who did what, final: active, doer": {
+   "before": 0.98125,
+   "first version": 0.98125,
+   "after": 0.98125,
+   "against before": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against first version": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "language: who did what, final: two": {
+   "before": 0.965625,
+   "first version": 0.965625,
+   "after": 0.965625,
+   "against before": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against first version": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "language: who did what, final: passive, doer": {
+   "before": 0.99375,
+   "first version": 0.99375,
+   "after": 0.99375,
+   "against before": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against first version": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "language: who did what, final: active, done to": {
+   "before": 0.96875,
+   "first version": 0.965625,
+   "after": 0.96875,
+   "against before": {
+    "mean": 0.0,
+    "low": -0.011171799488976323,
+    "high": 0.011171799488976323
+   },
+   "against first version": {
+    "mean": 0.0031250000000000028,
+    "low": -0.004264450786227454,
+    "high": 0.01051445078622746
+   }
+  },
+  "language: who did what, final: passive, done to": {
+   "before": 0.978125,
+   "first version": 0.975,
+   "after": 0.975,
+   "against before": {
+    "mean": -0.0031250000000000028,
+    "low": -0.01051445078622746,
+    "high": 0.004264450786227454
+   },
+   "against first version": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "language: who did what, final_2: every question": {
+   "before": 0.985,
+   "first version": 0.985625,
+   "after": 0.985,
+   "against before": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against first version": {
+    "mean": -0.0006250000000000006,
+    "low": -0.005835180426939303,
+    "high": 0.004585180426939302
+   }
+  },
+  "language: who did what, final_2: active, doer": {
+   "before": 0.984375,
+   "first version": 0.9875,
+   "after": 0.984375,
+   "against before": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against first version": {
+    "mean": -0.0031250000000000028,
+    "low": -0.01051445078622746,
+    "high": 0.004264450786227454
+   }
+  },
+  "language: who did what, final_2: two": {
+   "before": 0.9718749999999999,
+   "first version": 0.9718749999999999,
+   "after": 0.9718749999999999,
+   "against before": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against first version": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "language: who did what, final_2: passive, doer": {
+   "before": 0.990625,
+   "first version": 0.99375,
+   "after": 0.990625,
+   "against before": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against first version": {
+    "mean": -0.0031250000000000028,
+    "low": -0.020566966361791346,
+    "high": 0.01431696636179134
+   }
+  },
+  "language: who did what, final_2: active, done to": {
+   "before": 0.984375,
+   "first version": 0.98125,
+   "after": 0.984375,
+   "against before": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against first version": {
+    "mean": 0.0031250000000000028,
+    "low": -0.004264450786227454,
+    "high": 0.01051445078622746
+   }
+  },
+  "language: who did what, final_2: passive, done to": {
+   "before": 0.99375,
+   "first version": 0.99375,
+   "after": 0.99375,
+   "against before": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against first version": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "one_talk: small talk: every turn": {
+   "before": 0.9522727272727273,
+   "first version": 0.9053977272727273,
+   "after": 0.9184659090909091,
+   "against before": {
+    "mean": -0.03380681818181819,
+    "low": -0.04871384722567155,
+    "high": -0.018899789137964827
+   },
+   "against first version": {
+    "mean": 0.013068181818181784,
+    "low": 0.0008913481451450697,
+    "high": 0.0252450154912185
+   }
+  },
+  "one_talk: small talk: flawless conversations": {
+   "before": 0.621875,
+   "first version": 0.390625,
+   "after": 0.453125,
+   "against before": {
+    "mean": -0.16874999999999998,
+    "low": -0.2467528448924602,
+    "high": -0.09074715510753979
+   },
+   "against first version": {
+    "mean": 0.0625,
+    "low": -0.014900497307515956,
+    "high": 0.13990049730751597
+   }
+  },
+  "one_talk: small talk: ask about new thing": {
+   "before": 0.9398379527249496,
+   "first version": 0.8082292127377266,
+   "after": 0.6724276991498354,
+   "against before": {
+    "mean": -0.2674102535751143,
+    "low": -0.4264176483682721,
+    "high": -0.10840285878195641
+   },
+   "against first version": {
+    "mean": -0.13580151358789128,
+    "low": -0.2512479670945993,
+    "high": -0.020355060081183277
+   }
+  },
+  "one_talk: small talk: describe": {
+   "before": 0.9185419592201299,
+   "first version": 0.9205899699630892,
+   "after": 0.9174443745645938,
+   "against before": {
+    "mean": -0.001097584655536138,
+    "low": -0.018324709046196635,
+    "high": 0.01612953973512436
+   },
+   "against first version": {
+    "mean": -0.003145595398495321,
+    "low": -0.016116131445291174,
+    "high": 0.009824940648300532
+   }
+  },
+  "one_talk: small talk: new thing described": {
+   "before": 1.0,
+   "first version": 1.0,
+   "after": 0.98125,
+   "against before": {
+    "mean": -0.018750000000000003,
+    "low": -0.06308670471736472,
+    "high": 0.025586704717364704
+   },
+   "against first version": {
+    "mean": -0.018750000000000003,
+    "low": -0.06308670471736472,
+    "high": 0.025586704717364704
+   }
+  },
+  "one_talk: small talk: new word used": {
+   "before": 0.975,
+   "first version": 0.8696428571428572,
+   "after": 0.9444055944055945,
+   "against before": {
+    "mean": -0.030594405594405585,
+    "low": -0.06607874371929917,
+    "high": 0.004889932530488007
+   },
+   "against first version": {
+    "mean": 0.07476273726273727,
+    "low": -0.09416173075154552,
+    "high": 0.24368720527702006
+   }
+  },
+  "one_talk: small talk: same question, other thing": {
+   "before": 0.618970408676291,
+   "first version": 0.545442792501616,
+   "after": 0.577688896071249,
+   "against before": {
+    "mean": -0.04128151260504201,
+    "low": -0.1003370794489762,
+    "high": 0.01777405423889218
+   },
+   "against first version": {
+    "mean": 0.032246103569632985,
+    "low": -0.011072624816277639,
+    "high": 0.07556483195554362
+   }
+  },
+  "one_talk: small talk: scene": {
+   "before": 1.0,
+   "first version": 1.0,
+   "after": 1.0,
+   "against before": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against first version": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "one_talk: small talk: thing arrives": {
+   "before": 1.0,
+   "first version": 0.9406935154217763,
+   "after": 0.9615384615384616,
+   "against before": {
+    "mean": -0.038461538461538464,
+    "low": -0.09800038254424306,
+    "high": 0.021077305621166137
+   },
+   "against first version": {
+    "mean": 0.020844946116685262,
+    "low": -0.06972531632193646,
+    "high": 0.11141520855530698
+   }
+  },
+  "one_talk: small talk: thing changes": {
+   "before": 0.9975,
+   "first version": 0.9809278911667789,
+   "after": 0.9829120181509059,
+   "against before": {
+    "mean": -0.014587981849094059,
+    "low": -0.03553799532889599,
+    "high": 0.006362031630707872
+   },
+   "against first version": {
+    "mean": 0.001984126984126991,
+    "low": -0.0027075878007793413,
+    "high": 0.006675841769033323
+   }
+  },
+  "one_talk: small talk: thing leaves": {
+   "before": 0.8338249985308809,
+   "first version": 0.810015474721357,
+   "after": 0.8516821413880238,
+   "against before": {
+    "mean": 0.01785714285714285,
+    "low": -0.02436829020701399,
+    "high": 0.06008257592129969
+   },
+   "against first version": {
+    "mean": 0.04166666666666667,
+    "low": -0.05685934381636601,
+    "high": 0.14019267714969935
+   }
+  },
+  "one_talk: small talk: unknown word": {
+   "before": 0.9327797498309669,
+   "first version": 0.9213214164976335,
+   "after": 0.9213214164976335,
+   "against before": {
+    "mean": -0.011458333333333334,
+    "low": -0.03149070558384043,
+    "high": 0.00857403891717376
+   },
+   "against first version": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "one_talk: small talk: which one": {
+   "before": 0.9825029641142833,
+   "first version": 0.8897089043070995,
+   "after": 0.9602368018577558,
+   "against before": {
+    "mean": -0.02226616225652743,
+    "low": -0.03849295437228857,
+    "high": -0.006039370140766286
+   },
+   "against first version": {
+    "mean": 0.07052789755065646,
+    "low": 0.03739979542065966,
+    "high": 0.10365599968065325
+   }
+  },
+  "one_talk: small talk: word explained": {
+   "before": 0.9710227272727273,
+   "first version": 0.9594486531986532,
+   "after": 0.9571338383838384,
+   "against before": {
+    "mean": -0.013888888888888895,
+    "low": -0.04673089238323313,
+    "high": 0.01895311460545534
+   },
+   "against first version": {
+    "mean": -0.0023148148148148112,
+    "low": -0.02331136696306913,
+    "high": 0.01868173733343951
+   }
+  },
+  "one_talk: small talk: yes or no": {
+   "before": 0.9341074033671883,
+   "first version": 0.8515337248577852,
+   "after": 0.8597200551014607,
+   "against before": {
+    "mean": -0.07438734826572767,
+    "low": -0.1307683297433262,
+    "high": -0.018006366788129155
+   },
+   "against first version": {
+    "mean": 0.008186330243675516,
+    "low": -0.020136379085660305,
+    "high": 0.03650903957301134
+   }
+  },
+  "one_talk: right skill: after events, changed": {
+   "before": 1.0,
+   "first version": 1.0,
+   "after": 1.0,
+   "against before": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against first version": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "one_talk: right skill: after events, unchanged": {
+   "before": 1.0,
+   "first version": 1.0,
+   "after": 1.0,
+   "against before": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against first version": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "one_talk: right skill: compare": {
+   "before": 1.0,
+   "first version": 1.0,
+   "after": 1.0,
+   "against before": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against first version": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "one_talk: right skill: happen": {
+   "before": 1.0,
+   "first version": 0.9986979166666666,
+   "after": 1.0,
+   "against before": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against first version": {
+    "mean": 0.0013020833333333287,
+    "low": -0.0017768544942614308,
+    "high": 0.004381021160928088
+   }
+  },
+  "one_talk: right skill: how": {
+   "before": 0.790625,
+   "first version": 0.878125,
+   "after": 0.859375,
+   "against before": {
+    "mean": 0.06875000000000002,
+    "low": 0.003847709948039346,
+    "high": 0.1336522900519607
+   },
+   "against first version": {
+    "mean": -0.01874999999999999,
+    "low": -0.060176141234141105,
+    "high": 0.022676141234141127
+   }
+  },
+  "one_talk: right skill: is it hot or loud": {
+   "before": 1.0,
+   "first version": 1.0,
+   "after": 1.0,
+   "against before": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against first version": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "one_talk: right skill: make": {
+   "before": 0.9375,
+   "first version": 0.925,
+   "after": 0.86875,
+   "against before": {
+    "mean": -0.06874999999999998,
+    "low": -0.14264450786227445,
+    "high": 0.005144507862274494
+   },
+   "against first version": {
+    "mean": -0.056249999999999994,
+    "low": -0.13966527161180042,
+    "high": 0.027165271611800434
+   }
+  },
+  "one_talk: right skill: mixed: asks what a new thing is": {
+   "before": 1.0,
+   "first version": 1.0,
+   "after": 1.0,
+   "against before": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against first version": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "one_talk: right skill: mixed: fetched, then asked": {
+   "before": 1.0,
+   "first version": 1.0,
+   "after": 1.0,
+   "against before": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against first version": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "one_talk: right skill: mixed: fetched, then happens": {
+   "before": 1.0,
+   "first version": 1.0,
+   "after": 1.0,
+   "against before": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against first version": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "one_talk: right skill: mixed: just named, compare": {
+   "before": 1.0,
+   "first version": 1.0,
+   "after": 1.0,
+   "against before": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against first version": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "one_talk: right skill: mixed: just named, is it hot or loud": {
+   "before": 1.0,
+   "first version": 1.0,
+   "after": 1.0,
+   "against before": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against first version": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "one_talk: right skill: mixed: just named, then happens": {
+   "before": 1.0,
+   "first version": 1.0,
+   "after": 1.0,
+   "against before": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against first version": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "one_talk: right skill: mixed: sensed, then happens": {
+   "before": 1.0,
+   "first version": 1.0,
+   "after": 1.0,
+   "against before": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against first version": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "one_talk: right skill: mixed: told, then happens, changed": {
+   "before": 1.0,
+   "first version": 1.0,
+   "after": 1.0,
+   "against before": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against first version": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "one_talk: right skill: the thing nothing happened to": {
+   "before": 1.0,
+   "first version": 1.0,
+   "after": 1.0,
+   "against before": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against first version": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "one_talk: right skill: why": {
+   "before": 0.7973336792851111,
+   "first version": 0.9348958333333334,
+   "after": 1.0,
+   "against before": {
+    "mean": 0.20266632071488883,
+    "low": 0.08320182738703759,
+    "high": 0.3221308140427401
+   },
+   "against first version": {
+    "mean": 0.06510416666666667,
+    "low": -0.04081436326693784,
+    "high": 0.1710226966002712
+   }
+  },
+  "one_talk: right skill: wish": {
+   "before": 0.903125,
+   "first version": 0.878125,
+   "after": 0.896875,
+   "against before": {
+    "mean": -0.006249999999999978,
+    "low": -0.039296628548787675,
+    "high": 0.02679662854878772
+   },
+   "against first version": {
+    "mean": 0.018750000000000003,
+    "low": -0.010275186490318503,
+    "high": 0.047775186490318505
+   }
+  },
+  "one_talk: right answer: after events, changed": {
+   "before": 0.8958735152153187,
+   "first version": 0.9038974506907627,
+   "after": 0.8963353378754171,
+   "against before": {
+    "mean": 0.00046182266009851813,
+    "low": -0.0006302144019055289,
+    "high": 0.0015538597221025651
+   },
+   "against first version": {
+    "mean": -0.007562112815345565,
+    "low": -0.032293502974001256,
+    "high": 0.01716927734331013
+   }
+  },
+  "one_talk: right answer: after events, unchanged": {
+   "before": 0.95,
+   "first version": 0.95625,
+   "after": 0.95,
+   "against before": {
+    "mean": 0.0,
+    "low": -0.022343598977952593,
+    "high": 0.022343598977952593
+   },
+   "against first version": {
+    "mean": -0.006249999999999992,
+    "low": -0.02102890157245487,
+    "high": 0.008528901572454886
+   }
+  },
+  "one_talk: right answer: compare": {
+   "before": 0.9623910699515539,
+   "first version": 0.9623910699515539,
+   "after": 0.9623910699515539,
+   "against before": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against first version": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "one_talk: right answer: happen": {
+   "before": 1.0,
+   "first version": 1.0,
+   "after": 1.0,
+   "against before": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against first version": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "one_talk: right answer: how": {
+   "before": 0.765625,
+   "first version": 0.846875,
+   "after": 0.821875,
+   "against before": {
+    "mean": 0.05624999999999997,
+    "low": 0.0018053839597529792,
+    "high": 0.11069461604024695
+   },
+   "against first version": {
+    "mean": -0.025000000000000022,
+    "low": -0.06370024865375798,
+    "high": 0.013700248653757942
+   }
+  },
+  "one_talk: right answer: is it hot or loud": {
+   "before": 0.9835464507538131,
+   "first version": 0.9856650948216097,
+   "after": 0.9835464507538131,
+   "against before": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against first version": {
+    "mean": -0.0021186440677966045,
+    "low": -0.007128441211001642,
+    "high": 0.0028911530754084326
+   }
+  },
+  "one_talk: right answer: make": {
+   "before": 0.890625,
+   "first version": 0.8875,
+   "after": 0.853125,
+   "against before": {
+    "mean": -0.03749999999999999,
+    "low": -0.1107583883547907,
+    "high": 0.03575838835479071
+   },
+   "against first version": {
+    "mean": -0.034375,
+    "low": -0.10318593936463161,
+    "high": 0.0344359393646316
+   }
+  },
+  "one_talk: right answer: mixed: asks what a new thing is": {
+   "before": 1.0,
+   "first version": 1.0,
+   "after": 1.0,
+   "against before": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against first version": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "one_talk: right answer: mixed: fetched, then asked": {
+   "before": 0.9859953703703703,
+   "first version": 0.9817948314591537,
+   "after": 0.9832385540423065,
+   "against before": {
+    "mean": -0.0027568163280637797,
+    "low": -0.022085299341800414,
+    "high": 0.016571666685672854
+   },
+   "against first version": {
+    "mean": 0.0014437225831528816,
+    "low": -0.01606222547713723,
+    "high": 0.01894967064344299
+   }
+  },
+  "one_talk: right answer: mixed: fetched, then happens": {
+   "before": 1.0,
+   "first version": 1.0,
+   "after": 1.0,
+   "against before": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against first version": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "one_talk: right answer: mixed: just named, compare": {
+   "before": 1.0,
+   "first version": 1.0,
+   "after": 1.0,
+   "against before": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against first version": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "one_talk: right answer: mixed: just named, is it hot or loud": {
+   "before": 1.0,
+   "first version": 1.0,
+   "after": 1.0,
+   "against before": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against first version": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "one_talk: right answer: mixed: just named, then happens": {
+   "before": 0.8451388888888889,
+   "first version": 0.8638888888888889,
+   "after": 0.8232638888888889,
+   "against before": {
+    "mean": -0.021875000000000006,
+    "low": -0.10199908051165728,
+    "high": 0.05824908051165727
+   },
+   "against first version": {
+    "mean": -0.04062500000000001,
+    "low": -0.12854748783996275,
+    "high": 0.04729748783996274
+   }
+  },
+  "one_talk: right answer: mixed: sensed, then happens": {
+   "before": 0.9079663782509051,
+   "first version": 0.9085244956568486,
+   "after": 0.907557881518879,
+   "against before": {
+    "mean": -0.00040849673202614234,
+    "low": -0.001374438011271557,
+    "high": 0.0005574445472192724
+   },
+   "against first version": {
+    "mean": -0.0009666141379696541,
+    "low": -0.019544575768748355,
+    "high": 0.017611347492809046
+   }
+  },
+  "one_talk: right answer: mixed: told, then happens, changed": {
+   "before": 0.9301898732720696,
+   "first version": 0.9382855988288458,
+   "after": 0.9271818518816952,
+   "against before": {
+    "mean": -0.0030080213903743436,
+    "low": -0.012063455730247747,
+    "high": 0.0060474129494990595
+   },
+   "against first version": {
+    "mean": -0.011103746947150522,
+    "low": -0.04034027887493562,
+    "high": 0.018132784980634573
+   }
+  },
+  "one_talk: right answer: the thing nothing happened to": {
+   "before": 0.9875,
+   "first version": 0.9875,
+   "after": 0.984375,
+   "against before": {
+    "mean": -0.0031250000000000028,
+    "low": -0.01051445078622746,
+    "high": 0.004264450786227454
+   },
+   "against first version": {
+    "mean": -0.0031250000000000028,
+    "low": -0.01051445078622746,
+    "high": 0.004264450786227454
+   }
+  },
+  "one_talk: right answer: why": {
+   "before": 0.68620654102949,
+   "first version": 0.8043527379053694,
+   "after": 0.8689832940752058,
+   "against before": {
+    "mean": 0.1827767530457159,
+    "low": 0.07958788051291642,
+    "high": 0.28596562557851535
+   },
+   "against first version": {
+    "mean": 0.06463055616983636,
+    "low": -0.023749174819115274,
+    "high": 0.153010287158788
+   }
+  },
+  "one_talk: right answer: wish": {
+   "before": 0.875,
+   "first version": 0.853125,
+   "after": 0.871875,
+   "against before": {
+    "mean": -0.0031250000000000028,
+    "low": -0.035576145025980374,
+    "high": 0.02932614502598037
+   },
+   "against first version": {
+    "mean": 0.01874999999999999,
+    "low": -0.008039034080680768,
+    "high": 0.045539034080680746
+   }
+  },
+  "wishes: understood": {
+   "before": 0.9425,
+   "first version": 0.9425,
+   "after": 0.9425,
+   "against before": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against first version": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "wishes: reached": {
+   "before": 0.96,
+   "first version": 0.96,
+   "after": 0.96,
+   "against before": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against first version": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "wishes: reached_goal_given": {
+   "before": 0.985,
+   "first version": 0.985,
+   "after": 0.985,
+   "against before": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "against first version": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  }
+ }
+}
