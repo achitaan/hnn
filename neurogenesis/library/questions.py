@@ -7,7 +7,7 @@ Questions from outside the brain's world, written by people who never heard of i
 (WebQuestions was tried first, on its practice questions only: too many have no answer that stays right, such as
 "what going on in afghanistan right now?".)
 
-`practice` is for lessons, `tuning` for choices, `final` only for reporting: it was fixed here before anything was
+`practice` is for lessons, `tuning` for choices, `spare` for questions that a brain never had before, `final` only for reporting: it was fixed here before anything was
 tuned, and nobody has looked at it. The 300 science questions of `final` are the ones the Qwen models were asked.
 The questions are downloaded on first use and must not be committed.
 """
@@ -28,7 +28,7 @@ ARC = "https://ai2-public-datasets.s3.amazonaws.com/arc/ARC-V1-Feb2018.zip"
 QUIZ = "https://huggingface.co/datasets/mandarjoshi/trivia_qa/resolve/main/rc.nocontext/{}-00000-of-00001.parquet"
 PARTS = ("practice", "tuning", "final")
 FINAL_SCIENCE = (("Easy", 200), ("Challenge", 100))
-FINAL_GENERAL, TUNING_GENERAL, PRACTICE_GENERAL = 400, 600, 12000
+FINAL_GENERAL, TUNING_GENERAL, PRACTICE_GENERAL, SPARE_GENERAL = 400, 600, 12000, 400
 
 
 class Choice(NamedTuple):
@@ -51,8 +51,12 @@ def _fetched(url: str, name: str):
     return path
 
 
+def arc_file():
+    return _fetched(ARC, "arc.zip")
+
+
 def _arc(level: str, part: str) -> List[Choice]:
-    with zipfile.ZipFile(_fetched(ARC, "arc.zip")) as z:
+    with zipfile.ZipFile(arc_file()) as z:
         rows = [json.loads(line) for line in z.read(f"ARC-V1-Feb2018-2/ARC-{level}/ARC-{level}-{part}.jsonl").splitlines()]
     out = []
     for row in rows:
@@ -77,7 +81,8 @@ def general(part: str) -> List[Open]:
     name = "validation" if part == "final" else "train"
     table = parquet.read_table(_fetched(QUIZ.format(name), f"quiz_{name}.parquet"), columns=["question", "answer"])
     order = np.random.default_rng(20261225).permutation(table.num_rows)
-    here = {"final": slice(FINAL_GENERAL), "tuning": slice(TUNING_GENERAL), "practice": slice(TUNING_GENERAL, TUNING_GENERAL + PRACTICE_GENERAL)}[part]
+    here = {"final": slice(FINAL_GENERAL), "tuning": slice(TUNING_GENERAL), "practice": slice(TUNING_GENERAL, TUNING_GENERAL + PRACTICE_GENERAL),
+            "spare": slice(-SPARE_GENERAL, None)}[part]
     return [Open(row["question"].strip(), tuple(dict.fromkeys(plain(a) for a in (row["answer"]["value"], *row["answer"]["aliases"]) if plain(a))))
             for row in table.take(order[here]).to_pylist()]
 

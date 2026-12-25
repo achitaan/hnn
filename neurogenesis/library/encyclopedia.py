@@ -11,13 +11,17 @@ and must not be committed. Building the index takes a few minutes, once.
 
 from __future__ import annotations
 
+import io
+import itertools
 import json
 import re
 import urllib.request
+import zipfile
+from array import array
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
-from typing import Dict, Iterable, List, NamedTuple, Optional, Sequence, Tuple
+from typing import Dict, Iterable, Iterator, List, NamedTuple, Optional, Sequence, Set, Tuple
 
 import numpy as np
 
@@ -89,70 +93,114 @@ def _passages(article: Tuple[str, str]) -> List[Tuple[str, str]]:
     return out
 
 
-def _count(articles: Sequence[Tuple[str, str]]) -> List[Tuple[str, str, Dict[str, int], int]]:
-    out = []
-    for article in articles:
-        for title, text in _passages(article):
-            found = keys(words_in(text))
-            named = keys(words_in(title))
-            out.append((title, text, dict(Counter(found + named)), len(found) + len(named)))
-    return out
+Row = Tuple[str, str, List[str]]       # title, text and search keys of a passage
 
 
-def build(folder: Path = CACHE, source: Optional[Path] = None, workers: int = 4) -> None:
+def _article_rows(articles: Sequence[Tuple[str, str]]) -> List[Row]:
+    return [(title, text, keys(words_in(text)) + keys(words_in(title))) for article in articles for title, text in _passages(article)]
+
+
+def _sentence_rows(sentences: Sequence[str]) -> List[Row]:
+    rows = [("", s.strip(), keys(words_in(s.strip()))) for s in sentences]
+    return [r for r in rows if len(r[2]) >= 3]
+
+
+def build(folder: Path = CACHE, workers: int = 3) -> None:
     """Download the encyclopedia and make the index."""
     import pyarrow.parquet as parquet
 
     folder.mkdir(parents=True, exist_ok=True)
-    raw = source or folder / "simple.parquet"
+    raw = folder / "simple.parquet"
     if not raw.exists():
         urllib.request.urlretrieve(SOURCE, raw)
     table = parquet.read_table(raw, columns=["title", "text"])
     articles = list(zip(table["title"].to_pylist(), table["text"].to_pylist()))
-    write([articles[i:i + 2000] for i in range(0, len(articles), 2000)], folder, workers)
+    with ProcessPoolExecutor(workers) as pool:
+        write(pool.map(_article_rows, [articles[i:i + 2000] for i in range(0, len(articles), 2000)]), folder)
 
 
-def write(parts: Sequence[Sequence[Tuple[str, str]]], folder: Path, workers: int = 4) -> None:
+def build_science(folder: Path = CACHE / "science", workers: int = 3) -> None:
+    """
+    The same for the ARC corpus, 14 million sentences about science from the web, which its makers gathered for these very
+    school tests (without the questions). About 7 minutes, 3 GB on disk.
+    """
+    from neurogenesis.library.questions import arc_file
+
+    def blocks(n: int = 12500) -> Iterator[List[str]]:
+        with zipfile.ZipFile(arc_file()) as z, io.TextIOWrapper(z.open("ARC-V1-Feb2018-2/ARC_Corpus.txt"), encoding="utf8", errors="replace") as f:
+            while block := list(itertools.islice(f, n)):
+                yield block
+
+    def rows() -> Iterator[List[Row]]:
+        seen: Set[int] = set()        # many sentences are there several times
+        lines = blocks()
+        with ProcessPoolExecutor(workers) as pool:
+            while some := list(itertools.islice(lines, 16)):
+                for part in pool.map(_sentence_rows, some):
+                    new = [r for r in part if not (hash(r[1]) in seen or seen.add(hash(r[1])))]
+                    yield new
+
+    write(rows(), folder)
+
+
+def write(parts: Iterable[Sequence[Row]], folder: Path) -> None:
+    """The passages, and for every key which passages hold it and how much that says there (BM25, k1 = 1, b = 0.6)."""
     folder.mkdir(parents=True, exist_ok=True)
     vocabulary: Dict[str, int] = {}
-    where: List[np.ndarray] = []
-    which: List[np.ndarray] = []
-    times: List[np.ndarray] = []
-    lengths: List[int] = []
-    starts = [0]
-    with open(folder / "passages.jsonl", "wb") as f, ProcessPoolExecutor(workers) as pool:
-        for part in pool.map(_count, parts):
-            for title, text, counts, n in part:
+    blocks: List[Tuple[np.ndarray, np.ndarray, np.ndarray]] = []       # key, passage, times
+    lengths, starts, n = array("H"), array("q", [0]), 0
+    with open(folder / "passages.jsonl", "wb") as f:
+        for part in parts:
+            which: List[int] = []
+            times: List[int] = []
+            sizes: List[int] = []
+            for title, text, held in part:
                 f.write(json.dumps([title, text], ensure_ascii=False).encode() + b"\n")
                 starts.append(f.tell())
-                ids = np.fromiter((vocabulary.setdefault(k, len(vocabulary)) for k in counts), np.int32, len(counts))
-                which.append(ids)
-                where.append(np.full(len(ids), len(lengths), np.int32))
-                times.append(np.fromiter(counts.values(), np.float32, len(counts)))
-                lengths.append(n)
-    w, p, c = np.concatenate(which), np.concatenate(where), np.concatenate(times)
-    size = np.asarray(lengths, np.float32)
-    held = np.bincount(w, minlength=len(vocabulary))
-    rare = np.log(1 + (len(size) - held + 0.5) / (held + 0.5))
-    worth = (rare[w] * c * 2.0 / (c + 1.0 * (0.4 + 0.6 * size[p] / size.mean()))).astype(np.float32)     # BM25, k1 = 1, b = 0.6
-    order = np.argsort(w, kind="stable")
-    np.save(folder / "where.npy", p[order])
-    np.save(folder / "worth.npy", worth[order])
-    np.save(folder / "from.npy", np.concatenate([[0], np.cumsum(held)]))
-    np.save(folder / "starts.npy", np.asarray(starts))
+                counts = Counter(held)
+                which.extend(vocabulary.setdefault(k, len(vocabulary)) for k in counts)
+                times.extend(min(c, 255) for c in counts.values())
+                sizes.append(len(counts))
+                lengths.append(min(len(held), 65535))
+            blocks.append((np.array(which, np.int32), np.repeat(np.arange(n, n + len(sizes), dtype=np.int32), sizes), np.array(times, np.uint8)))
+            n += len(sizes)
+    size = np.array(lengths, np.float32)
+    average = size.mean()
+    held_by = np.zeros(len(vocabulary), np.int64)
+    for which_, _, _ in blocks:
+        held_by += np.bincount(which_, minlength=len(vocabulary))
+    rare = np.log(1 + (n - held_by + 0.5) / (held_by + 0.5)).astype(np.float32)
+    begin = np.concatenate([[0], np.cumsum(held_by)])
+    free = begin[:-1].copy()
+    where = np.lib.format.open_memmap(folder / "where.npy", "w+", np.int32, (int(begin[-1]),))
+    worth = np.lib.format.open_memmap(folder / "worth.npy", "w+", np.float32, (int(begin[-1]),))
+    for w, p, c in blocks:
+        if not len(w):
+            continue
+        order = np.argsort(w, kind="stable")
+        w, p, c = w[order], p[order], c[order].astype(np.float32)
+        first = np.concatenate([[0], np.flatnonzero(np.diff(w)) + 1])
+        many = np.diff(np.concatenate([first, [len(w)]]))
+        to = np.repeat(free[w[first]] - first, many) + np.arange(len(w))
+        where[to], worth[to] = p, rare[w] * c * 2.0 / (c + 0.4 + 0.6 * size[p] / average)
+        free[w[first]] += many
+    np.save(folder / "from.npy", begin)
+    np.save(folder / "starts.npy", np.array(starts))
     (folder / "vocabulary.json").write_text(json.dumps(list(vocabulary)))
 
 
 class Encyclopedia:
     def __init__(self, folder: Path = CACHE):
         if not (folder / "vocabulary.json").exists():
-            build(folder)
+            build_science(folder) if folder.name == "science" else build(folder)
         self.folder = folder
         self.number = {w: i for i, w in enumerate(json.loads((folder / "vocabulary.json").read_text()))}
         self._where, self._worth = (np.load(folder / f"{n}.npy", mmap_mode="r") for n in ("where", "worth"))
         self._from, self._starts = np.load(folder / "from.npy"), np.load(folder / "starts.npy")
         self._text = open(folder / "passages.jsonl", "rb")
+        self._score = np.zeros(len(self), np.float32)      # all zero between searches
         self.searches = 0
+        self._titles: Optional[Dict[str, int]] = None
 
     def __len__(self) -> int:
         return len(self._starts) - 1
@@ -161,17 +209,35 @@ class Encyclopedia:
         self._text.seek(self._starts[number])
         return Passage(int(number), *json.loads(self._text.readline()))
 
+    @property
+    def titles(self) -> Dict[str, int]:
+        """The first passage of the page with this title, in small letters."""
+        if self._titles is None:
+            kept = self.folder / "titles.json"
+            if not kept.exists():
+                first: Dict[str, int] = {}
+                with open(self.folder / "passages.jsonl", "rb") as f:
+                    for i, line in enumerate(f):
+                        first.setdefault(json.loads(line)[0].lower(), i)
+                kept.write_text(json.dumps(first))
+            self._titles = json.loads(kept.read_text())
+        return self._titles
+
     def _holding(self, key: str) -> np.ndarray:
         i = self.number.get(key)
         return self._where[self._from[i]:self._from[i + 1]] if i is not None else np.zeros(0, np.int32)
 
-    def count(self, *words: str) -> int:
-        """How many passages hold all these words."""
-        found: Optional[np.ndarray] = None
-        for key in {stem(w) for w in words}:
-            here = self._holding(key)
-            found = here if found is None else found[np.isin(found, here, assume_unique=True)]
-        return 0 if found is None else len(found)
+    def together(self, words: Sequence[str], others: Sequence[str]) -> np.ndarray:
+        """How many passages hold both, for each of the words with each of the others."""
+        out = np.zeros((len(words), len(others)), np.int64)
+        held = np.zeros(len(self), bool)
+        for i, w in enumerate(words):
+            here = self._holding(stem(w))
+            held[here] = True
+            for j, o in enumerate(others):
+                out[i, j] = np.count_nonzero(held[self._holding(stem(o))])
+            held[here] = False
+        return out
 
     def rarity(self, word: str) -> float:
         """How much a word narrows a search down: 0 if every passage held it, about 14 if one does or none."""
@@ -180,17 +246,25 @@ class Encyclopedia:
     def search(self, words: Sequence[str], n: int = 10, weights: Optional[Sequence[float]] = None) -> List[Tuple[int, float]]:
         """The numbers of the passages that fit the words best, with how well they fit."""
         self.searches += 1
-        score = np.zeros(len(self), np.float32)
-        weigh: Dict[str, float] = {}
+        weigh: Dict[int, float] = {}
         for i, w in enumerate(words):
-            if w[0].isalnum() and w.lower() not in COMMON:
-                weigh[stem(w)] = max(weigh.get(stem(w), 0.0), 1.0 if weights is None else weights[i])
-        for key, much in weigh.items():
-            i = self.number.get(key)
-            if i is not None and much > 0:
-                at = slice(self._from[i], self._from[i + 1])
-                score[self._where[at]] += much * self._worth[at]
-        n = min(n, len(score))
-        best = np.argpartition(-score, n - 1)[:n]
-        best = best[np.argsort(-score[best], kind="stable")]
-        return [(int(i), float(score[i])) for i in best if score[i] > 0]
+            k = self.number.get(stem(w)) if w[0].isalnum() and w.lower() not in COMMON else None
+            much = 1.0 if weights is None else weights[i]
+            if k is not None and much > 0:
+                weigh[k] = max(weigh.get(k, 0.0), much)
+        if not weigh:
+            return []
+        score = self._score
+        parts = [slice(self._from[k], self._from[k + 1]) for k in weigh]
+        for at, much in zip(parts, weigh.values()):
+            score[self._where[at]] += much * self._worth[at]
+        # The best n are at least as good as the n-th best of those that hold the word most telling here
+        some = min(parts, key=lambda at: at.stop - at.start if at.stop - at.start >= n else len(self))
+        first = score[self._where[some]]
+        least = np.partition(first, len(first) - n)[len(first) - n] if len(first) >= n else np.finfo(np.float32).tiny
+        could = np.flatnonzero(score >= least)
+        best = could[np.argsort(-score[could], kind="stable")][:n]
+        found = [(int(i), float(score[i])) for i in best]
+        for at in parts:
+            score[self._where[at]] = 0.0
+        return found
