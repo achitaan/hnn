@@ -243,11 +243,11 @@ class Discoverer(Resident):
         return next(replace(aim, worth=decision.hope) for aim, option in some if option is decision.option)
 
     def _as_option(self, sort: str, kind: str, came: Sequence[float], novelty: float, acts: float) -> Option:
-        """What has come of it often says more than what came of it once."""
+        """What has come of it often says more than what came of it once. `fits`: how fresh it still is."""
         lately = came[-self.RECENT:]
         said = {"tool": 2 * (float(np.sum(lately)) + 1) / (len(lately) + 2) - 1} if lately else {}
         strange = (0.8 if len(self.met_on.get(kind, ())) > 1 else 0.3) if kind in self.sketches else -0.8
-        return Option(sort, kind, own=strange, said=said, unsure=novelty, acts=acts)
+        return Option(sort, kind, own=strange, said=said, unsure=novelty, fits=3.0 / (3.0 + len(came)), acts=acts)
 
     def _heard(self, sort: str, news: Optional[float], start: int) -> float:
         decision = self._decided.pop(sort, None)
