@@ -87,7 +87,7 @@ class Readings:
         """The loose way."""
         sorts = self.listener.sorts_of(words)
         possible = {*self.listener._may_want(sorts, False, words[-1] == "?", "it" in words), NOTHING, TAKE, WISH, *self._deeds()}
-        if self._deeds():
+        if self.model.consequences is not None and self.model.consequences.events:      # also what needs a place for it
             possible |= {WHY, *((HOW, MAKE) if {"quality", NEW} & {*sorts} else ())}
         hunch = self.gist.hunch(words, frozenset(possible))
         return Hunch(self._as_things_are(hunch.wants, words), hunch.lead, self._as_things_are(hunch.instead, words))

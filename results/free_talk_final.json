@@ -1,0 +1,1983 @@
+{
+ "final": true,
+ "seeds": [
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008
+ ],
+ "summary": {
+  "= ALL": {
+   "right": 0.6456921355498721,
+   "asks": 0.12697943307757886,
+   "wrong": 0.227328431372549,
+   "in the end": 0.6957534100596761
+  },
+  "= real people's words": {
+   "right": 0.8638684640522876,
+   "asks": 0.057761437908496735,
+   "wrong": 0.07837009803921569,
+   "in the end": 0.8941380718954248
+  },
+  "= made up": {
+   "right": 0.5686887254901961,
+   "asks": 0.15140931372549019,
+   "wrong": 0.27990196078431373,
+   "in the end": 0.6257352941176471
+  },
+  "do: heat": {
+   "right": 0.234375,
+   "asks": 0.390625,
+   "wrong": 0.375,
+   "in the end": 0.375
+  },
+  "do: cool": {
+   "right": 0.234375,
+   "asks": 0.171875,
+   "wrong": 0.59375,
+   "in the end": 0.296875
+  },
+  "do: soak": {
+   "right": 0.15625,
+   "asks": 0.234375,
+   "wrong": 0.609375,
+   "in the end": 0.15625
+  },
+  "do: drop": {
+   "right": 0.2,
+   "asks": 0.275,
+   "wrong": 0.525,
+   "in the end": 0.2
+  },
+  "ask": {
+   "right": 0.7135416666666667,
+   "asks": 0.17708333333333331,
+   "wrong": 0.109375,
+   "in the end": 0.8802083333333333
+  },
+  "real ask": {
+   "right": 0.86875,
+   "asks": 0.10625000000000001,
+   "wrong": 0.025,
+   "in the end": 0.9624999999999999
+  },
+  "ask in other words": {
+   "right": 0.2,
+   "asks": 0.2,
+   "wrong": 0.6,
+   "in the end": 0.2
+  },
+  "describe": {
+   "right": 0.6499999999999999,
+   "asks": 0.175,
+   "wrong": 0.175,
+   "in the end": 0.6624999999999999
+  },
+  "which": {
+   "right": 0.85,
+   "asks": 0.08125000000000002,
+   "wrong": 0.06875,
+   "in the end": 0.93125
+  },
+  "tell": {
+   "right": 0.7124999999999999,
+   "asks": 0.037500000000000006,
+   "wrong": 0.25,
+   "in the end": 0.75
+  },
+  "real tell": {
+   "right": 0.49375,
+   "asks": 0.21875,
+   "wrong": 0.2875,
+   "in the end": 0.5625
+  },
+  "gone": {
+   "right": 0.8125,
+   "asks": 0.109375,
+   "wrong": 0.078125,
+   "in the end": 0.921875
+  },
+  "new": {
+   "right": 0.890625,
+   "asks": 0.0625,
+   "wrong": 0.046875,
+   "in the end": 0.921875
+  },
+  "how": {
+   "right": 0.61875,
+   "asks": 0.09375,
+   "wrong": 0.2875,
+   "in the end": 0.7124999999999999
+  },
+  "why": {
+   "right": 0.71875,
+   "asks": 0.21875,
+   "wrong": 0.0625,
+   "in the end": 0.76875
+  },
+  "make": {
+   "right": 0.8875000000000001,
+   "asks": 0.043750000000000004,
+   "wrong": 0.06875,
+   "in the end": 0.925
+  },
+  "wish": {
+   "right": 0.3875,
+   "asks": 0.06875,
+   "wrong": 0.54375,
+   "in the end": 0.45625000000000004
+  },
+  "wish for a thing": {
+   "right": 0.515625,
+   "asks": 0.234375,
+   "wrong": 0.25,
+   "in the end": 0.59375
+  },
+  "nothing": {
+   "right": 0.8854166666666667,
+   "asks": 0.0,
+   "wrong": 0.11458333333333333,
+   "in the end": 0.8854166666666667
+  },
+  "instructions: heat": {
+   "right": 0.95,
+   "asks": 0.00625,
+   "wrong": 0.043750000000000004,
+   "in the end": 0.9562499999999999
+  },
+  "instructions: cool": {
+   "right": 0.98125,
+   "asks": 0.010416666666666668,
+   "wrong": 0.008333333333333333,
+   "in the end": 0.9916666666666667
+  },
+  "instructions: soak": {
+   "right": 0.9436274509803921,
+   "asks": 0.004901960784313725,
+   "wrong": 0.05147058823529412,
+   "in the end": 0.946078431372549
+  },
+  "instructions: nothing": {
+   "right": 0.9458333333333333,
+   "asks": 0.0,
+   "wrong": 0.05416666666666667,
+   "in the end": 0.9458333333333333
+  }
+ },
+ "gains": {
+  "= ALL: right": {
+   "mean": 0.16437286871270246,
+   "low": 0.14900997286649295,
+   "high": 0.17973576455891196
+  },
+  "= ALL: asks": {
+   "mean": 0.048990302642796246,
+   "low": 0.03346989319327732,
+   "high": 0.06451071209231517
+  },
+  "= ALL: wrong": {
+   "mean": -0.21336317135549876,
+   "low": -0.22679129023900546,
+   "high": -0.19993505247199206
+  },
+  "= ALL: in the end": {
+   "mean": 0.21443414322250637,
+   "low": 0.1995268547190683,
+   "high": 0.22934143172594443
+  },
+  "= real people's words: right": {
+   "mean": 0.4458946078431373,
+   "low": 0.416682411930806,
+   "high": 0.47510680375546854
+  },
+  "= real people's words: asks": {
+   "mean": -0.007863562091503263,
+   "low": -0.03022855968005385,
+   "high": 0.014501435497047322
+  },
+  "= real people's words: wrong": {
+   "mean": -0.438031045751634,
+   "low": -0.45934085130542757,
+   "high": -0.4167212401978404
+  },
+  "= real people's words: in the end": {
+   "mean": 0.47616421568627454,
+   "low": 0.45835801294335443,
+   "high": 0.49397041842919465
+  },
+  "= made up: right": {
+   "mean": 0.06501225490196078,
+   "low": 0.04912973664788655,
+   "high": 0.080894773156035
+  },
+  "= made up: asks": {
+   "mean": 0.06905637254901961,
+   "low": 0.04743704465910972,
+   "high": 0.0906757004389295
+  },
+  "= made up: wrong": {
+   "mean": -0.13406862745098042,
+   "low": -0.1510096592445567,
+   "high": -0.11712759565740413
+  },
+  "= made up: in the end": {
+   "mean": 0.12205882352941175,
+   "low": 0.10637382020720787,
+   "high": 0.13774382685161563
+  },
+  "do: heat: right": {
+   "mean": 0.234375,
+   "low": 0.11670593033748813,
+   "high": 0.3520440696625119
+  },
+  "do: heat: asks": {
+   "mean": 0.171875,
+   "low": 0.047753592688389496,
+   "high": 0.2959964073116105
+  },
+  "do: heat: wrong": {
+   "mean": -0.40625,
+   "low": -0.5401951704034038,
+   "high": -0.2723048295965962
+  },
+  "do: heat: in the end": {
+   "mean": 0.375,
+   "low": 0.2632820051102369,
+   "high": 0.4867179948897631
+  },
+  "do: cool: right": {
+   "mean": 0.234375,
+   "low": 0.14716516819104336,
+   "high": 0.32158483180895664
+  },
+  "do: cool: asks": {
+   "mean": -0.140625,
+   "low": -0.24419035308535278,
+   "high": -0.03705964691464722
+  },
+  "do: cool: wrong": {
+   "mean": -0.09375,
+   "low": -0.20192048341993446,
+   "high": 0.01442048341993446
+  },
+  "do: cool: in the end": {
+   "mean": 0.296875,
+   "low": 0.2011375017983019,
+   "high": 0.3926124982016981
+  },
+  "do: soak: right": {
+   "mean": 0.15625,
+   "low": 0.10787468918280252,
+   "high": 0.20462531081719748
+  },
+  "do: soak: asks": {
+   "mean": 0.078125,
+   "low": -0.06900276401518948,
+   "high": 0.22525276401518948
+  },
+  "do: soak: wrong": {
+   "mean": -0.234375,
+   "low": -0.3867124305345962,
+   "high": -0.0820375694654038
+  },
+  "do: soak: in the end": {
+   "mean": 0.15625,
+   "low": 0.10787468918280252,
+   "high": 0.20462531081719748
+  },
+  "do: drop: right": {
+   "mean": 0.2,
+   "low": 0.2,
+   "high": 0.2
+  },
+  "do: drop: asks": {
+   "mean": 0.15000000000000002,
+   "low": -0.023072773471895125,
+   "high": 0.32307277347189517
+  },
+  "do: drop: wrong": {
+   "mean": -0.35000000000000003,
+   "low": -0.5230727734718952,
+   "high": -0.17692722652810491
+  },
+  "do: drop: in the end": {
+   "mean": 0.2,
+   "low": 0.2,
+   "high": 0.2
+  },
+  "ask: right": {
+   "mean": -0.0625,
+   "low": -0.10810868042779637,
+   "high": -0.016891319572203627
+  },
+  "ask: asks": {
+   "mean": 0.17708333333333331,
+   "low": 0.12870802251613583,
+   "high": 0.2254586441505308
+  },
+  "ask: wrong": {
+   "mean": -0.11458333333333334,
+   "low": -0.1756319902956589,
+   "high": -0.053534676371007776
+  },
+  "ask: in the end": {
+   "mean": 0.10416666666666664,
+   "low": 0.029688003406824565,
+   "high": 0.17864532992650872
+  },
+  "real ask: right": {
+   "mean": 0.05625000000000001,
+   "low": -0.01931465112638006,
+   "high": 0.13181465112638008
+  },
+  "real ask: asks": {
+   "mean": 0.10625000000000001,
+   "low": 0.04134770994803934,
+   "high": 0.1711522900519607
+  },
+  "real ask: wrong": {
+   "mean": -0.1625,
+   "low": -0.22055037298063698,
+   "high": -0.10444962701936303
+  },
+  "real ask: in the end": {
+   "mean": 0.14999999999999997,
+   "low": 0.10003819382330306,
+   "high": 0.19996180617669687
+  },
+  "ask in other words: right": {
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "ask in other words: asks": {
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "ask in other words: wrong": {
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "ask in other words: in the end": {
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "describe: right": {
+   "mean": -0.05,
+   "low": -0.09468719795590524,
+   "high": -0.005312802044094754
+  },
+  "describe: asks": {
+   "mean": 0.024999999999999994,
+   "low": -0.01370024865375797,
+   "high": 0.06370024865375795
+  },
+  "describe: wrong": {
+   "mean": 0.024999999999999994,
+   "low": -0.034115606289819606,
+   "high": 0.0841156062898196
+  },
+  "describe: in the end": {
+   "mean": -0.037500000000000006,
+   "low": -0.08076819336797379,
+   "high": 0.005768193367973781
+  },
+  "which: right": {
+   "mean": -0.07499999999999998,
+   "low": -0.11968719795590521,
+   "high": -0.030312802044094762
+  },
+  "which: asks": {
+   "mean": 0.08125000000000002,
+   "low": 0.05961590331601312,
+   "high": 0.1028840966839869
+  },
+  "which: wrong": {
+   "mean": -0.00625,
+   "low": -0.05331762786500474,
+   "high": 0.040817627865004744
+  },
+  "which: in the end": {
+   "mean": 0.0062500000000000056,
+   "low": -0.04081762786500474,
+   "high": 0.05331762786500475
+  },
+  "tell: right": {
+   "mean": 0.03750000000000002,
+   "low": -0.02470194706340495,
+   "high": 0.09970194706340499
+  },
+  "tell: asks": {
+   "mean": 0.006250000000000002,
+   "low": -0.06593573324808695,
+   "high": 0.07843573324808696
+  },
+  "tell: wrong": {
+   "mean": -0.043750000000000004,
+   "low": -0.09585180426939299,
+   "high": 0.008351804269392984
+  },
+  "tell: in the end": {
+   "mean": 0.07500000000000004,
+   "low": 0.03629975134624204,
+   "high": 0.11370024865375804
+  },
+  "real tell: right": {
+   "mean": -0.18124999999999997,
+   "low": -0.21235097353170243,
+   "high": -0.1501490264682975
+  },
+  "real tell: asks": {
+   "mean": 0.21875,
+   "low": 0.10717173999280298,
+   "high": 0.330328260007197
+  },
+  "real tell: wrong": {
+   "mean": -0.03749999999999998,
+   "low": -0.144072174829043,
+   "high": 0.06907217482904306
+  },
+  "real tell: in the end": {
+   "mean": -0.11249999999999998,
+   "low": -0.14205780314490976,
+   "high": -0.08294219685509019
+  },
+  "gone: right": {
+   "mean": -0.140625,
+   "low": -0.22783483180895664,
+   "high": -0.05341516819104336
+  },
+  "gone: asks": {
+   "mean": 0.109375,
+   "low": 0.02216516819104336,
+   "high": 0.19658483180895664
+  },
+  "gone: wrong": {
+   "mean": 0.03125,
+   "low": -0.06138166784504656,
+   "high": 0.12388166784504656
+  },
+  "gone: in the end": {
+   "mean": -0.03125,
+   "low": -0.12388166784504656,
+   "high": 0.06138166784504656
+  },
+  "new: right": {
+   "mean": -0.109375,
+   "low": -0.19658483180895664,
+   "high": -0.02216516819104336
+  },
+  "new: asks": {
+   "mean": 0.0625,
+   "low": -0.01649655176711555,
+   "high": 0.14149655176711556
+  },
+  "new: wrong": {
+   "mean": 0.046875,
+   "low": -0.00721024170996723,
+   "high": 0.10096024170996723
+  },
+  "new: in the end": {
+   "mean": -0.078125,
+   "low": -0.15587743382925617,
+   "high": -0.0003725661707438127
+  },
+  "how: right": {
+   "mean": 0.06875,
+   "low": -0.0016855157354596223,
+   "high": 0.13918551573545962
+  },
+  "how: asks": {
+   "mean": 0.09375,
+   "low": 0.03281502778616153,
+   "high": 0.15468497221383848
+  },
+  "how: wrong": {
+   "mean": -0.16249999999999998,
+   "low": -0.23908999856135846,
+   "high": -0.0859100014386415
+  },
+  "how: in the end": {
+   "mean": 0.1625,
+   "low": 0.08591000143864151,
+   "high": 0.23908999856135849
+  },
+  "why: right": {
+   "mean": 0.1875,
+   "low": 0.15044733286198136,
+   "high": 0.22455266713801864
+  },
+  "why: asks": {
+   "mean": 0.1625,
+   "low": 0.12544733286198137,
+   "high": 0.19955266713801864
+  },
+  "why: wrong": {
+   "mean": -0.35000000000000003,
+   "low": -0.3999618061766969,
+   "high": -0.30003819382330316
+  },
+  "why: in the end": {
+   "mean": 0.2375,
+   "low": 0.19423180663202622,
+   "high": 0.28076819336797376
+  },
+  "make: right": {
+   "mean": -1.3877787807814457e-17,
+   "low": -0.04996180617669689,
+   "high": 0.04996180617669686
+  },
+  "make: asks": {
+   "mean": 0.03125,
+   "low": -0.00704499928067924,
+   "high": 0.06954499928067924
+  },
+  "make: wrong": {
+   "mean": -0.03125,
+   "low": -0.09804764562941284,
+   "high": 0.035547645629412844
+  },
+  "make: in the end": {
+   "mean": 0.03749999999999999,
+   "low": -0.03908999856135846,
+   "high": 0.11408999856135844
+  },
+  "wish: right": {
+   "mean": -0.2375,
+   "low": -0.28076819336797376,
+   "high": -0.19423180663202622
+  },
+  "wish: asks": {
+   "mean": 0.05625,
+   "low": 0.021366067276417343,
+   "high": 0.09113393272358267
+  },
+  "wish: wrong": {
+   "mean": 0.18125000000000002,
+   "low": 0.14295500071932077,
+   "high": 0.21954499928067928
+  },
+  "wish: in the end": {
+   "mean": -0.16874999999999998,
+   "low": -0.22319461604024698,
+   "high": -0.114305383959753
+  },
+  "wish for a thing: right": {
+   "mean": 0.515625,
+   "low": 0.42841516819104336,
+   "high": 0.6028348318089567
+  },
+  "wish for a thing: asks": {
+   "mean": 0.109375,
+   "low": 0.07242774606886275,
+   "high": 0.14632225393113724
+  },
+  "wish for a thing: wrong": {
+   "mean": -0.625,
+   "low": -0.7039965517671155,
+   "high": -0.5460034482328845
+  },
+  "wish for a thing: in the end": {
+   "mean": 0.59375,
+   "low": 0.5198554921377255,
+   "high": 0.6676445078622745
+  },
+  "nothing: right": {
+   "mean": 0.14583333333333337,
+   "low": 0.04908271169893841,
+   "high": 0.24258395496772833
+  },
+  "nothing: asks": {
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "nothing: wrong": {
+   "mean": -0.14583333333333334,
+   "low": -0.24258395496772828,
+   "high": -0.049082711698938394
+  },
+  "nothing: in the end": {
+   "mean": 0.14583333333333337,
+   "low": 0.04908271169893841,
+   "high": 0.24258395496772833
+  },
+  "instructions: heat: right": {
+   "mean": 0.7958333333333333,
+   "low": 0.7552100185241076,
+   "high": 0.8364566481425589
+  },
+  "instructions: heat: asks": {
+   "mean": -0.07500000000000001,
+   "low": -0.11071871210757436,
+   "high": -0.039281287892425666
+  },
+  "instructions: heat: wrong": {
+   "mean": -0.7208333333333332,
+   "low": -0.742864419032525,
+   "high": -0.6988022476341414
+  },
+  "instructions: heat: in the end": {
+   "mean": 0.8020833333333333,
+   "low": 0.7596648085267632,
+   "high": 0.8445018581399033
+  },
+  "instructions: cool: right": {
+   "mean": 0.9041666666666667,
+   "low": 0.8572096561763602,
+   "high": 0.9511236771569731
+  },
+  "instructions: cool: asks": {
+   "mean": -0.09375,
+   "low": -0.13094275333573235,
+   "high": -0.05655724666426766
+  },
+  "instructions: cool: wrong": {
+   "mean": -0.8104166666666668,
+   "low": -0.863572470053932,
+   "high": -0.7572608632794016
+  },
+  "instructions: cool: in the end": {
+   "mean": 0.9145833333333333,
+   "low": 0.8728237771341126,
+   "high": 0.956342889532554
+  },
+  "instructions: soak: right": {
+   "mean": 0.9191176470588235,
+   "low": 0.8968860036077307,
+   "high": 0.9413492905099162
+  },
+  "instructions: soak: asks": {
+   "mean": -0.2034313725490196,
+   "low": -0.25668469357104207,
+   "high": -0.15017805152699715
+  },
+  "instructions: soak: wrong": {
+   "mean": -0.7156862745098039,
+   "low": -0.7628721423061949,
+   "high": -0.6685004067134129
+  },
+  "instructions: soak: in the end": {
+   "mean": 0.9215686274509804,
+   "low": 0.9019757622836484,
+   "high": 0.9411614926183125
+  },
+  "instructions: nothing: right": {
+   "mean": 0.18124999999999997,
+   "low": 0.14926967374416905,
+   "high": 0.21323032625583088
+  },
+  "instructions: nothing: asks": {
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "instructions: nothing: wrong": {
+   "mean": -0.18125000000000002,
+   "low": -0.21323032625583094,
+   "high": -0.1492696737441691
+  },
+  "instructions: nothing: in the end": {
+   "mean": 0.18124999999999997,
+   "low": 0.14926967374416905,
+   "high": 0.21323032625583088
+  }
+ },
+ "per_seed": [
+  {
+   "seed": 1001,
+   "scores": {
+    "= ALL": {
+     "right": 0.6268968456947996,
+     "asks": 0.16992753623188406,
+     "wrong": 0.20317561807331627,
+     "in the end": 0.6888533674339301
+    },
+    "= real people's words": {
+     "right": 0.8364379084967322,
+     "asks": 0.09722222222222222,
+     "wrong": 0.06633986928104575,
+     "in the end": 0.8919934640522876
+    },
+    "= made up": {
+     "right": 0.5529411764705883,
+     "asks": 0.19558823529411765,
+     "wrong": 0.2514705882352941,
+     "in the end": 0.6171568627450981
+    },
+    "do: heat": {
+     "right": 0.25,
+     "asks": 0.375,
+     "wrong": 0.375,
+     "in the end": 0.375
+    },
+    "do: cool": {
+     "right": 0.125,
+     "asks": 0.25,
+     "wrong": 0.625,
+     "in the end": 0.125
+    },
+    "do: soak": {
+     "right": 0.125,
+     "asks": 0.5,
+     "wrong": 0.375,
+     "in the end": 0.125
+    },
+    "do: drop": {
+     "right": 0.2,
+     "asks": 0.4,
+     "wrong": 0.4,
+     "in the end": 0.2
+    },
+    "ask": {
+     "right": 0.75,
+     "asks": 0.125,
+     "wrong": 0.125,
+     "in the end": 0.7916666666666666
+    },
+    "real ask": {
+     "right": 0.8,
+     "asks": 0.2,
+     "wrong": 0.0,
+     "in the end": 1.0
+    },
+    "ask in other words": {
+     "right": 0.2,
+     "asks": 0.2,
+     "wrong": 0.6,
+     "in the end": 0.2
+    },
+    "describe": {
+     "right": 0.5,
+     "asks": 0.3,
+     "wrong": 0.2,
+     "in the end": 0.6
+    },
+    "which": {
+     "right": 0.85,
+     "asks": 0.05,
+     "wrong": 0.1,
+     "in the end": 0.9
+    },
+    "tell": {
+     "right": 0.7,
+     "asks": 0.0,
+     "wrong": 0.3,
+     "in the end": 0.7
+    },
+    "real tell": {
+     "right": 0.5,
+     "asks": 0.35,
+     "wrong": 0.15,
+     "in the end": 0.6
+    },
+    "gone": {
+     "right": 0.75,
+     "asks": 0.25,
+     "wrong": 0.0,
+     "in the end": 1.0
+    },
+    "new": {
+     "right": 0.75,
+     "asks": 0.125,
+     "wrong": 0.125,
+     "in the end": 0.75
+    },
+    "how": {
+     "right": 0.6,
+     "asks": 0.1,
+     "wrong": 0.3,
+     "in the end": 0.7
+    },
+    "why": {
+     "right": 0.75,
+     "asks": 0.2,
+     "wrong": 0.05,
+     "in the end": 0.85
+    },
+    "make": {
+     "right": 0.9,
+     "asks": 0.1,
+     "wrong": 0.0,
+     "in the end": 1.0
+    },
+    "wish": {
+     "right": 0.45,
+     "asks": 0.1,
+     "wrong": 0.45,
+     "in the end": 0.55
+    },
+    "wish for a thing": {
+     "right": 0.5,
+     "asks": 0.25,
+     "wrong": 0.25,
+     "in the end": 0.625
+    },
+    "nothing": {
+     "right": 1.0,
+     "asks": 0.0,
+     "wrong": 0.0,
+     "in the end": 1.0
+    },
+    "instructions: heat": {
+     "right": 0.95,
+     "asks": 0.0,
+     "wrong": 0.05,
+     "in the end": 0.95
+    },
+    "instructions: cool": {
+     "right": 0.9333333333333333,
+     "asks": 0.03333333333333333,
+     "wrong": 0.03333333333333333,
+     "in the end": 0.9666666666666667
+    },
+    "instructions: soak": {
+     "right": 0.9019607843137255,
+     "asks": 0.0,
+     "wrong": 0.09803921568627451,
+     "in the end": 0.9019607843137255
+    },
+    "instructions: nothing": {
+     "right": 0.9333333333333333,
+     "asks": 0.0,
+     "wrong": 0.06666666666666667,
+     "in the end": 0.9333333333333333
+    }
+   }
+  },
+  {
+   "seed": 1002,
+   "scores": {
+    "= ALL": {
+     "right": 0.6497442455242965,
+     "asks": 0.10797101449275362,
+     "wrong": 0.2422847399829497,
+     "in the end": 0.6946717817561807
+    },
+    "= real people's words": {
+     "right": 0.8601307189542484,
+     "asks": 0.036111111111111115,
+     "wrong": 0.10375816993464053,
+     "in the end": 0.8962418300653595
+    },
+    "= made up": {
+     "right": 0.5754901960784313,
+     "asks": 0.13333333333333333,
+     "wrong": 0.2911764705882353,
+     "in the end": 0.6235294117647059
+    },
+    "do: heat": {
+     "right": 0.375,
+     "asks": 0.25,
+     "wrong": 0.375,
+     "in the end": 0.375
+    },
+    "do: cool": {
+     "right": 0.375,
+     "asks": 0.0,
+     "wrong": 0.625,
+     "in the end": 0.375
+    },
+    "do: soak": {
+     "right": 0.125,
+     "asks": 0.125,
+     "wrong": 0.75,
+     "in the end": 0.125
+    },
+    "do: drop": {
+     "right": 0.2,
+     "asks": 0.4,
+     "wrong": 0.4,
+     "in the end": 0.2
+    },
+    "ask": {
+     "right": 0.625,
+     "asks": 0.16666666666666666,
+     "wrong": 0.20833333333333334,
+     "in the end": 0.7916666666666666
+    },
+    "real ask": {
+     "right": 0.85,
+     "asks": 0.1,
+     "wrong": 0.05,
+     "in the end": 0.95
+    },
+    "ask in other words": {
+     "right": 0.2,
+     "asks": 0.2,
+     "wrong": 0.6,
+     "in the end": 0.2
+    },
+    "describe": {
+     "right": 0.7,
+     "asks": 0.1,
+     "wrong": 0.2,
+     "in the end": 0.7
+    },
+    "which": {
+     "right": 0.8,
+     "asks": 0.05,
+     "wrong": 0.15,
+     "in the end": 0.85
+    },
+    "tell": {
+     "right": 0.7,
+     "asks": 0.1,
+     "wrong": 0.2,
+     "in the end": 0.8
+    },
+    "real tell": {
+     "right": 0.5,
+     "asks": 0.1,
+     "wrong": 0.4,
+     "in the end": 0.6
+    },
+    "gone": {
+     "right": 0.875,
+     "asks": 0.125,
+     "wrong": 0.0,
+     "in the end": 1.0
+    },
+    "new": {
+     "right": 0.875,
+     "asks": 0.0,
+     "wrong": 0.125,
+     "in the end": 0.875
+    },
+    "how": {
+     "right": 0.65,
+     "asks": 0.15,
+     "wrong": 0.2,
+     "in the end": 0.8
+    },
+    "why": {
+     "right": 0.7,
+     "asks": 0.25,
+     "wrong": 0.05,
+     "in the end": 0.7
+    },
+    "make": {
+     "right": 0.9,
+     "asks": 0.0,
+     "wrong": 0.1,
+     "in the end": 0.9
+    },
+    "wish": {
+     "right": 0.35,
+     "asks": 0.1,
+     "wrong": 0.55,
+     "in the end": 0.45
+    },
+    "wish for a thing": {
+     "right": 0.5,
+     "asks": 0.25,
+     "wrong": 0.25,
+     "in the end": 0.625
+    },
+    "nothing": {
+     "right": 0.8333333333333334,
+     "asks": 0.0,
+     "wrong": 0.16666666666666666,
+     "in the end": 0.8333333333333334
+    },
+    "instructions: heat": {
+     "right": 0.95,
+     "asks": 0.016666666666666666,
+     "wrong": 0.03333333333333333,
+     "in the end": 0.9666666666666667
+    },
+    "instructions: cool": {
+     "right": 0.9833333333333333,
+     "asks": 0.0,
+     "wrong": 0.016666666666666666,
+     "in the end": 0.9833333333333333
+    },
+    "instructions: soak": {
+     "right": 0.9607843137254902,
+     "asks": 0.0,
+     "wrong": 0.0392156862745098,
+     "in the end": 0.9607843137254902
+    },
+    "instructions: nothing": {
+     "right": 0.9166666666666666,
+     "asks": 0.0,
+     "wrong": 0.08333333333333333,
+     "in the end": 0.9166666666666666
+    }
+   }
+  },
+  {
+   "seed": 1003,
+   "scores": {
+    "= ALL": {
+     "right": 0.6560315430520035,
+     "asks": 0.12427536231884058,
+     "wrong": 0.219693094629156,
+     "in the end": 0.6955242966751918
+    },
+    "= real people's words": {
+     "right": 0.8911764705882353,
+     "asks": 0.06944444444444445,
+     "wrong": 0.03937908496732026,
+     "in the end": 0.9106209150326797
+    },
+    "= made up": {
+     "right": 0.5730392156862746,
+     "asks": 0.14362745098039215,
+     "wrong": 0.2833333333333334,
+     "in the end": 0.6196078431372549
+    },
+    "do: heat": {
+     "right": 0.0,
+     "asks": 0.5,
+     "wrong": 0.5,
+     "in the end": 0.125
+    },
+    "do: cool": {
+     "right": 0.125,
+     "asks": 0.375,
+     "wrong": 0.5,
+     "in the end": 0.25
+    },
+    "do: soak": {
+     "right": 0.125,
+     "asks": 0.25,
+     "wrong": 0.625,
+     "in the end": 0.125
+    },
+    "do: drop": {
+     "right": 0.2,
+     "asks": 0.0,
+     "wrong": 0.8,
+     "in the end": 0.2
+    },
+    "ask": {
+     "right": 0.7083333333333334,
+     "asks": 0.16666666666666666,
+     "wrong": 0.125,
+     "in the end": 0.875
+    },
+    "real ask": {
+     "right": 1.0,
+     "asks": 0.0,
+     "wrong": 0.0,
+     "in the end": 1.0
+    },
+    "ask in other words": {
+     "right": 0.2,
+     "asks": 0.2,
+     "wrong": 0.6,
+     "in the end": 0.2
+    },
+    "describe": {
+     "right": 0.7,
+     "asks": 0.3,
+     "wrong": 0.0,
+     "in the end": 0.7
+    },
+    "which": {
+     "right": 0.85,
+     "asks": 0.1,
+     "wrong": 0.05,
+     "in the end": 0.95
+    },
+    "tell": {
+     "right": 0.7,
+     "asks": 0.0,
+     "wrong": 0.3,
+     "in the end": 0.7
+    },
+    "real tell": {
+     "right": 0.5,
+     "asks": 0.4,
+     "wrong": 0.1,
+     "in the end": 0.6
+    },
+    "gone": {
+     "right": 0.875,
+     "asks": 0.0,
+     "wrong": 0.125,
+     "in the end": 0.875
+    },
+    "new": {
+     "right": 1.0,
+     "asks": 0.0,
+     "wrong": 0.0,
+     "in the end": 1.0
+    },
+    "how": {
+     "right": 0.65,
+     "asks": 0.15,
+     "wrong": 0.2,
+     "in the end": 0.8
+    },
+    "why": {
+     "right": 0.8,
+     "asks": 0.1,
+     "wrong": 0.1,
+     "in the end": 0.8
+    },
+    "make": {
+     "right": 0.9,
+     "asks": 0.05,
+     "wrong": 0.05,
+     "in the end": 0.9
+    },
+    "wish": {
+     "right": 0.45,
+     "asks": 0.0,
+     "wrong": 0.55,
+     "in the end": 0.45
+    },
+    "wish for a thing": {
+     "right": 0.625,
+     "asks": 0.25,
+     "wrong": 0.125,
+     "in the end": 0.75
+    },
+    "nothing": {
+     "right": 0.8333333333333334,
+     "asks": 0.0,
+     "wrong": 0.16666666666666666,
+     "in the end": 0.8333333333333334
+    },
+    "instructions: heat": {
+     "right": 0.9333333333333333,
+     "asks": 0.016666666666666666,
+     "wrong": 0.05,
+     "in the end": 0.95
+    },
+    "instructions: cool": {
+     "right": 1.0,
+     "asks": 0.0,
+     "wrong": 0.0,
+     "in the end": 1.0
+    },
+    "instructions: soak": {
+     "right": 0.9803921568627451,
+     "asks": 0.0,
+     "wrong": 0.0196078431372549,
+     "in the end": 0.9803921568627451
+    },
+    "instructions: nothing": {
+     "right": 0.9333333333333333,
+     "asks": 0.0,
+     "wrong": 0.06666666666666667,
+     "in the end": 0.9333333333333333
+    }
+   }
+  },
+  {
+   "seed": 1004,
+   "scores": {
+    "= ALL": {
+     "right": 0.6685848252344416,
+     "asks": 0.08840579710144927,
+     "wrong": 0.2430093776641091,
+     "in the end": 0.7059036658141519
+    },
+    "= real people's words": {
+     "right": 0.8601307189542484,
+     "asks": 0.03333333333333333,
+     "wrong": 0.10653594771241831,
+     "in the end": 0.876797385620915
+    },
+    "= made up": {
+     "right": 0.6009803921568627,
+     "asks": 0.10784313725490195,
+     "wrong": 0.2911764705882353,
+     "in the end": 0.6455882352941177
+    },
+    "do: heat": {
+     "right": 0.375,
+     "asks": 0.25,
+     "wrong": 0.375,
+     "in the end": 0.5
+    },
+    "do: cool": {
+     "right": 0.375,
+     "asks": 0.125,
+     "wrong": 0.5,
+     "in the end": 0.5
+    },
+    "do: soak": {
+     "right": 0.25,
+     "asks": 0.125,
+     "wrong": 0.625,
+     "in the end": 0.25
+    },
+    "do: drop": {
+     "right": 0.2,
+     "asks": 0.2,
+     "wrong": 0.6,
+     "in the end": 0.2
+    },
+    "ask": {
+     "right": 0.7083333333333334,
+     "asks": 0.20833333333333334,
+     "wrong": 0.08333333333333333,
+     "in the end": 0.9166666666666666
+    },
+    "real ask": {
+     "right": 0.8,
+     "asks": 0.1,
+     "wrong": 0.1,
+     "in the end": 0.9
+    },
+    "ask in other words": {
+     "right": 0.2,
+     "asks": 0.2,
+     "wrong": 0.6,
+     "in the end": 0.2
+    },
+    "describe": {
+     "right": 0.7,
+     "asks": 0.2,
+     "wrong": 0.1,
+     "in the end": 0.7
+    },
+    "which": {
+     "right": 0.9,
+     "asks": 0.1,
+     "wrong": 0.0,
+     "in the end": 1.0
+    },
+    "tell": {
+     "right": 0.7,
+     "asks": 0.0,
+     "wrong": 0.3,
+     "in the end": 0.7
+    },
+    "real tell": {
+     "right": 0.5,
+     "asks": 0.1,
+     "wrong": 0.4,
+     "in the end": 0.5
+    },
+    "gone": {
+     "right": 0.875,
+     "asks": 0.0,
+     "wrong": 0.125,
+     "in the end": 0.875
+    },
+    "new": {
+     "right": 0.875,
+     "asks": 0.0,
+     "wrong": 0.125,
+     "in the end": 0.875
+    },
+    "how": {
+     "right": 0.6,
+     "asks": 0.0,
+     "wrong": 0.4,
+     "in the end": 0.6
+    },
+    "why": {
+     "right": 0.75,
+     "asks": 0.15,
+     "wrong": 0.1,
+     "in the end": 0.8
+    },
+    "make": {
+     "right": 1.0,
+     "asks": 0.0,
+     "wrong": 0.0,
+     "in the end": 1.0
+    },
+    "wish": {
+     "right": 0.25,
+     "asks": 0.15,
+     "wrong": 0.6,
+     "in the end": 0.4
+    },
+    "wish for a thing": {
+     "right": 0.625,
+     "asks": 0.125,
+     "wrong": 0.25,
+     "in the end": 0.625
+    },
+    "nothing": {
+     "right": 0.8333333333333334,
+     "asks": 0.0,
+     "wrong": 0.16666666666666666,
+     "in the end": 0.8333333333333334
+    },
+    "instructions: heat": {
+     "right": 0.95,
+     "asks": 0.0,
+     "wrong": 0.05,
+     "in the end": 0.95
+    },
+    "instructions: cool": {
+     "right": 1.0,
+     "asks": 0.0,
+     "wrong": 0.0,
+     "in the end": 1.0
+    },
+    "instructions: soak": {
+     "right": 0.9607843137254902,
+     "asks": 0.0,
+     "wrong": 0.0392156862745098,
+     "in the end": 0.9607843137254902
+    },
+    "instructions: nothing": {
+     "right": 0.95,
+     "asks": 0.0,
+     "wrong": 0.05,
+     "in the end": 0.95
+    }
+   }
+  },
+  {
+   "seed": 1005,
+   "scores": {
+    "= ALL": {
+     "right": 0.6485294117647059,
+     "asks": 0.12463768115942027,
+     "wrong": 0.2268329070758738,
+     "in the end": 0.7090366581415175
+    },
+    "= real people's words": {
+     "right": 0.859640522875817,
+     "asks": 0.09166666666666667,
+     "wrong": 0.04869281045751634,
+     "in the end": 0.909640522875817
+    },
+    "= made up": {
+     "right": 0.5740196078431373,
+     "asks": 0.13627450980392156,
+     "wrong": 0.28970588235294115,
+     "in the end": 0.638235294117647
+    },
+    "do: heat": {
+     "right": 0.25,
+     "asks": 0.5,
+     "wrong": 0.25,
+     "in the end": 0.5
+    },
+    "do: cool": {
+     "right": 0.25,
+     "asks": 0.125,
+     "wrong": 0.625,
+     "in the end": 0.375
+    },
+    "do: soak": {
+     "right": 0.125,
+     "asks": 0.25,
+     "wrong": 0.625,
+     "in the end": 0.125
+    },
+    "do: drop": {
+     "right": 0.2,
+     "asks": 0.2,
+     "wrong": 0.6,
+     "in the end": 0.2
+    },
+    "ask": {
+     "right": 0.75,
+     "asks": 0.16666666666666666,
+     "wrong": 0.08333333333333333,
+     "in the end": 0.9166666666666666
+    },
+    "real ask": {
+     "right": 0.8,
+     "asks": 0.2,
+     "wrong": 0.0,
+     "in the end": 1.0
+    },
+    "ask in other words": {
+     "right": 0.2,
+     "asks": 0.2,
+     "wrong": 0.6,
+     "in the end": 0.2
+    },
+    "describe": {
+     "right": 0.6,
+     "asks": 0.1,
+     "wrong": 0.3,
+     "in the end": 0.6
+    },
+    "which": {
+     "right": 0.8,
+     "asks": 0.1,
+     "wrong": 0.1,
+     "in the end": 0.9
+    },
+    "tell": {
+     "right": 0.8,
+     "asks": 0.0,
+     "wrong": 0.2,
+     "in the end": 0.8
+    },
+    "real tell": {
+     "right": 0.5,
+     "asks": 0.35,
+     "wrong": 0.15,
+     "in the end": 0.6
+    },
+    "gone": {
+     "right": 0.875,
+     "asks": 0.125,
+     "wrong": 0.0,
+     "in the end": 1.0
+    },
+    "new": {
+     "right": 1.0,
+     "asks": 0.0,
+     "wrong": 0.0,
+     "in the end": 1.0
+    },
+    "how": {
+     "right": 0.65,
+     "asks": 0.05,
+     "wrong": 0.3,
+     "in the end": 0.7
+    },
+    "why": {
+     "right": 0.8,
+     "asks": 0.15,
+     "wrong": 0.05,
+     "in the end": 0.85
+    },
+    "make": {
+     "right": 0.85,
+     "asks": 0.05,
+     "wrong": 0.1,
+     "in the end": 0.9
+    },
+    "wish": {
+     "right": 0.4,
+     "asks": 0.05,
+     "wrong": 0.55,
+     "in the end": 0.45
+    },
+    "wish for a thing": {
+     "right": 0.375,
+     "asks": 0.25,
+     "wrong": 0.375,
+     "in the end": 0.5
+    },
+    "nothing": {
+     "right": 0.8333333333333334,
+     "asks": 0.0,
+     "wrong": 0.16666666666666666,
+     "in the end": 0.8333333333333334
+    },
+    "instructions: heat": {
+     "right": 0.9333333333333333,
+     "asks": 0.0,
+     "wrong": 0.06666666666666667,
+     "in the end": 0.9333333333333333
+    },
+    "instructions: cool": {
+     "right": 1.0,
+     "asks": 0.0,
+     "wrong": 0.0,
+     "in the end": 1.0
+    },
+    "instructions: soak": {
+     "right": 0.9411764705882353,
+     "asks": 0.0,
+     "wrong": 0.058823529411764705,
+     "in the end": 0.9411764705882353
+    },
+    "instructions: nothing": {
+     "right": 0.9833333333333333,
+     "asks": 0.0,
+     "wrong": 0.016666666666666666,
+     "in the end": 0.9833333333333333
+    }
+   }
+  },
+  {
+   "seed": 1006,
+   "scores": {
+    "= ALL": {
+     "right": 0.6474424552429668,
+     "asks": 0.14963768115942028,
+     "wrong": 0.20291986359761296,
+     "in the end": 0.7122975277067348
+    },
+    "= real people's words": {
+     "right": 0.859640522875817,
+     "asks": 0.036111111111111115,
+     "wrong": 0.10424836601307191,
+     "in the end": 0.8707516339869281
+    },
+    "= made up": {
+     "right": 0.5725490196078432,
+     "asks": 0.18970588235294117,
+     "wrong": 0.23774509803921565,
+     "in the end": 0.6563725490196078
+    },
+    "do: heat": {
+     "right": 0.125,
+     "asks": 0.5,
+     "wrong": 0.375,
+     "in the end": 0.375
+    },
+    "do: cool": {
+     "right": 0.125,
+     "asks": 0.25,
+     "wrong": 0.625,
+     "in the end": 0.25
+    },
+    "do: soak": {
+     "right": 0.125,
+     "asks": 0.375,
+     "wrong": 0.5,
+     "in the end": 0.125
+    },
+    "do: drop": {
+     "right": 0.2,
+     "asks": 0.4,
+     "wrong": 0.4,
+     "in the end": 0.2
+    },
+    "ask": {
+     "right": 0.7083333333333334,
+     "asks": 0.25,
+     "wrong": 0.041666666666666664,
+     "in the end": 0.9583333333333334
+    },
+    "real ask": {
+     "right": 0.9,
+     "asks": 0.1,
+     "wrong": 0.0,
+     "in the end": 0.95
+    },
+    "ask in other words": {
+     "right": 0.2,
+     "asks": 0.2,
+     "wrong": 0.6,
+     "in the end": 0.2
+    },
+    "describe": {
+     "right": 0.6,
+     "asks": 0.1,
+     "wrong": 0.3,
+     "in the end": 0.6
+    },
+    "which": {
+     "right": 0.95,
+     "asks": 0.05,
+     "wrong": 0.0,
+     "in the end": 1.0
+    },
+    "tell": {
+     "right": 0.6,
+     "asks": 0.2,
+     "wrong": 0.2,
+     "in the end": 0.8
+    },
+    "real tell": {
+     "right": 0.4,
+     "asks": 0.1,
+     "wrong": 0.5,
+     "in the end": 0.4
+    },
+    "gone": {
+     "right": 0.875,
+     "asks": 0.0,
+     "wrong": 0.125,
+     "in the end": 0.875
+    },
+    "new": {
+     "right": 1.0,
+     "asks": 0.0,
+     "wrong": 0.0,
+     "in the end": 1.0
+    },
+    "how": {
+     "right": 0.6,
+     "asks": 0.2,
+     "wrong": 0.2,
+     "in the end": 0.8
+    },
+    "why": {
+     "right": 0.6,
+     "asks": 0.25,
+     "wrong": 0.15,
+     "in the end": 0.75
+    },
+    "make": {
+     "right": 0.85,
+     "asks": 0.15,
+     "wrong": 0.0,
+     "in the end": 1.0
+    },
+    "wish": {
+     "right": 0.55,
+     "asks": 0.05,
+     "wrong": 0.4,
+     "in the end": 0.6
+    },
+    "wish for a thing": {
+     "right": 0.625,
+     "asks": 0.25,
+     "wrong": 0.125,
+     "in the end": 0.625
+    },
+    "nothing": {
+     "right": 1.0,
+     "asks": 0.0,
+     "wrong": 0.0,
+     "in the end": 1.0
+    },
+    "instructions: heat": {
+     "right": 0.9666666666666667,
+     "asks": 0.0,
+     "wrong": 0.03333333333333333,
+     "in the end": 0.9666666666666667
+    },
+    "instructions: cool": {
+     "right": 0.9666666666666667,
+     "asks": 0.016666666666666666,
+     "wrong": 0.016666666666666666,
+     "in the end": 0.9833333333333333
+    },
+    "instructions: soak": {
+     "right": 0.9411764705882353,
+     "asks": 0.0,
+     "wrong": 0.058823529411764705,
+     "in the end": 0.9411764705882353
+    },
+    "instructions: nothing": {
+     "right": 0.9833333333333333,
+     "asks": 0.0,
+     "wrong": 0.016666666666666666,
+     "in the end": 0.9833333333333333
+    }
+   }
+  },
+  {
+   "seed": 1007,
+   "scores": {
+    "= ALL": {
+     "right": 0.6383844842284739,
+     "asks": 0.10217391304347827,
+     "wrong": 0.25944160272804767,
+     "in the end": 0.6720801364023871
+    },
+    "= real people's words": {
+     "right": 0.8540849673202615,
+     "asks": 0.044444444444444446,
+     "wrong": 0.1014705882352941,
+     "in the end": 0.8901960784313726
+    },
+    "= made up": {
+     "right": 0.5622549019607842,
+     "asks": 0.12254901960784312,
+     "wrong": 0.31519607843137254,
+     "in the end": 0.5950980392156862
+    },
+    "do: heat": {
+     "right": 0.375,
+     "asks": 0.375,
+     "wrong": 0.25,
+     "in the end": 0.5
+    },
+    "do: cool": {
+     "right": 0.25,
+     "asks": 0.125,
+     "wrong": 0.625,
+     "in the end": 0.25
+    },
+    "do: soak": {
+     "right": 0.125,
+     "asks": 0.0,
+     "wrong": 0.875,
+     "in the end": 0.125
+    },
+    "do: drop": {
+     "right": 0.2,
+     "asks": 0.4,
+     "wrong": 0.4,
+     "in the end": 0.2
+    },
+    "ask": {
+     "right": 0.7916666666666666,
+     "asks": 0.08333333333333333,
+     "wrong": 0.125,
+     "in the end": 0.875
+    },
+    "real ask": {
+     "right": 0.8,
+     "asks": 0.15,
+     "wrong": 0.05,
+     "in the end": 0.9
+    },
+    "ask in other words": {
+     "right": 0.2,
+     "asks": 0.2,
+     "wrong": 0.6,
+     "in the end": 0.2
+    },
+    "describe": {
+     "right": 0.7,
+     "asks": 0.1,
+     "wrong": 0.2,
+     "in the end": 0.7
+    },
+    "which": {
+     "right": 0.8,
+     "asks": 0.1,
+     "wrong": 0.1,
+     "in the end": 0.9
+    },
+    "tell": {
+     "right": 0.7,
+     "asks": 0.0,
+     "wrong": 0.3,
+     "in the end": 0.7
+    },
+    "real tell": {
+     "right": 0.5,
+     "asks": 0.1,
+     "wrong": 0.4,
+     "in the end": 0.6
+    },
+    "gone": {
+     "right": 0.75,
+     "asks": 0.125,
+     "wrong": 0.125,
+     "in the end": 0.875
+    },
+    "new": {
+     "right": 0.875,
+     "asks": 0.125,
+     "wrong": 0.0,
+     "in the end": 0.875
+    },
+    "how": {
+     "right": 0.6,
+     "asks": 0.0,
+     "wrong": 0.4,
+     "in the end": 0.6
+    },
+    "why": {
+     "right": 0.8,
+     "asks": 0.2,
+     "wrong": 0.0,
+     "in the end": 0.8
+    },
+    "make": {
+     "right": 0.8,
+     "asks": 0.0,
+     "wrong": 0.2,
+     "in the end": 0.8
+    },
+    "wish": {
+     "right": 0.3,
+     "asks": 0.0,
+     "wrong": 0.7,
+     "in the end": 0.3
+    },
+    "wish for a thing": {
+     "right": 0.375,
+     "asks": 0.25,
+     "wrong": 0.375,
+     "in the end": 0.5
+    },
+    "nothing": {
+     "right": 0.9166666666666666,
+     "asks": 0.0,
+     "wrong": 0.08333333333333333,
+     "in the end": 0.9166666666666666
+    },
+    "instructions: heat": {
+     "right": 0.9666666666666667,
+     "asks": 0.0,
+     "wrong": 0.03333333333333333,
+     "in the end": 0.9666666666666667
+    },
+    "instructions: cool": {
+     "right": 0.9833333333333333,
+     "asks": 0.016666666666666666,
+     "wrong": 0.0,
+     "in the end": 1.0
+    },
+    "instructions: soak": {
+     "right": 0.9411764705882353,
+     "asks": 0.0,
+     "wrong": 0.058823529411764705,
+     "in the end": 0.9411764705882353
+    },
+    "instructions: nothing": {
+     "right": 0.9333333333333333,
+     "asks": 0.0,
+     "wrong": 0.06666666666666667,
+     "in the end": 0.9333333333333333
+    }
+   }
+  },
+  {
+   "seed": 1008,
+   "scores": {
+    "= ALL": {
+     "right": 0.629923273657289,
+     "asks": 0.1488064791133845,
+     "wrong": 0.2212702472293265,
+     "in the end": 0.6876598465473146
+    },
+    "= real people's words": {
+     "right": 0.8897058823529412,
+     "asks": 0.05375816993464052,
+     "wrong": 0.0565359477124183,
+     "in the end": 0.9068627450980392
+    },
+    "= made up": {
+     "right": 0.538235294117647,
+     "asks": 0.18235294117647058,
+     "wrong": 0.27941176470588236,
+     "in the end": 0.6102941176470589
+    },
+    "do: heat": {
+     "right": 0.125,
+     "asks": 0.375,
+     "wrong": 0.5,
+     "in the end": 0.25
+    },
+    "do: cool": {
+     "right": 0.25,
+     "asks": 0.125,
+     "wrong": 0.625,
+     "in the end": 0.25
+    },
+    "do: soak": {
+     "right": 0.25,
+     "asks": 0.25,
+     "wrong": 0.5,
+     "in the end": 0.25
+    },
+    "do: drop": {
+     "right": 0.2,
+     "asks": 0.2,
+     "wrong": 0.6,
+     "in the end": 0.2
+    },
+    "ask": {
+     "right": 0.6666666666666666,
+     "asks": 0.25,
+     "wrong": 0.08333333333333333,
+     "in the end": 0.9166666666666666
+    },
+    "real ask": {
+     "right": 1.0,
+     "asks": 0.0,
+     "wrong": 0.0,
+     "in the end": 1.0
+    },
+    "ask in other words": {
+     "right": 0.2,
+     "asks": 0.2,
+     "wrong": 0.6,
+     "in the end": 0.2
+    },
+    "describe": {
+     "right": 0.7,
+     "asks": 0.2,
+     "wrong": 0.1,
+     "in the end": 0.7
+    },
+    "which": {
+     "right": 0.85,
+     "asks": 0.1,
+     "wrong": 0.05,
+     "in the end": 0.95
+    },
+    "tell": {
+     "right": 0.8,
+     "asks": 0.0,
+     "wrong": 0.2,
+     "in the end": 0.8
+    },
+    "real tell": {
+     "right": 0.55,
+     "asks": 0.25,
+     "wrong": 0.2,
+     "in the end": 0.6
+    },
+    "gone": {
+     "right": 0.625,
+     "asks": 0.25,
+     "wrong": 0.125,
+     "in the end": 0.875
+    },
+    "new": {
+     "right": 0.75,
+     "asks": 0.25,
+     "wrong": 0.0,
+     "in the end": 1.0
+    },
+    "how": {
+     "right": 0.6,
+     "asks": 0.1,
+     "wrong": 0.3,
+     "in the end": 0.7
+    },
+    "why": {
+     "right": 0.55,
+     "asks": 0.45,
+     "wrong": 0.0,
+     "in the end": 0.6
+    },
+    "make": {
+     "right": 0.9,
+     "asks": 0.0,
+     "wrong": 0.1,
+     "in the end": 0.9
+    },
+    "wish": {
+     "right": 0.35,
+     "asks": 0.1,
+     "wrong": 0.55,
+     "in the end": 0.45
+    },
+    "wish for a thing": {
+     "right": 0.5,
+     "asks": 0.25,
+     "wrong": 0.25,
+     "in the end": 0.5
+    },
+    "nothing": {
+     "right": 0.8333333333333334,
+     "asks": 0.0,
+     "wrong": 0.16666666666666666,
+     "in the end": 0.8333333333333334
+    },
+    "instructions: heat": {
+     "right": 0.95,
+     "asks": 0.016666666666666666,
+     "wrong": 0.03333333333333333,
+     "in the end": 0.9666666666666667
+    },
+    "instructions: cool": {
+     "right": 0.9833333333333333,
+     "asks": 0.016666666666666666,
+     "wrong": 0.0,
+     "in the end": 1.0
+    },
+    "instructions: soak": {
+     "right": 0.9215686274509803,
+     "asks": 0.0392156862745098,
+     "wrong": 0.0392156862745098,
+     "in the end": 0.9411764705882353
+    },
+    "instructions: nothing": {
+     "right": 0.9333333333333333,
+     "asks": 0.0,
+     "wrong": 0.06666666666666667,
+     "in the end": 0.9333333333333333
+    }
+   }
+  }
+ ]
+}
