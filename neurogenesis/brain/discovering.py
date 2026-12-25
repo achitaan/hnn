@@ -42,6 +42,7 @@ from neurogenesis.world.home_world import Goal
 
 PLAY, PRY = "play", "pry"           # two more sorts of goals: use anything on anything, and open what is locked with anything
 STRANGE = "strange {}"              # what it calls them; the number says only in which order it met them
+HELD: FrozenSet[Fact] = frozenset({("thing", "held"), ("hand", "full")})      # as things are when it uses something carried on them
 OPEN, USE = "open", "use"
 
 
@@ -174,8 +175,10 @@ class Discoverer(Resident):
             surprised = super()._change(thing, action, using)
         finally:
             self._with = None
-        if surprised is not None and (tried := self.tried.get(thing)) and tried[-1][1] is not None and thing in self.whole:
-            before, event = tried[-1]
+        known = self.mind.model.consequences
+        event = known.known_as(action, using, HELD) if known is not None else None
+        if surprised is not None and event is not None and thing in self.whole:
+            before = self.tried[thing][-1][0]
             felt = lambda after: bool((np.abs(np.nan_to_num(after - before)) >= Consequences.SAME).any())
             if felt(np.concatenate(list(self._foresee(split(before), event).values()))):
                 works = felt(self.whole[thing])
