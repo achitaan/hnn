@@ -138,6 +138,21 @@ class Readings:
             answer = self._hear_whether(words)
             if answer is not None:
                 return answer
+        chosen = self._choose(words)
+        if chosen is None:
+            return None
+        wants, *guesses = chosen
+        if guesses:
+            asked = self._ask_whether(words, guesses)
+            if asked is not None:
+                return asked
+        return None if wants is None else self._take_for(wants, words)
+
+    def _choose(self: "Mind", words: Sequence[str]) -> Optional[Tuple[Optional[str], ...]]:
+        """
+        What to take it for, then what to ask about first if it is not sure enough of that; None instead of
+        the former, or of all, means what it was taught. Changes nothing.
+        """
         if self.gist is None or self.puzzle is not None or self.unknown or self.newcomer is not None or not any(w.isalnum() for w in words):
             return None
         if self._is_about_events(words) or self._asks_for_what_was_said(words) or self._asks_who_did(words):
@@ -145,16 +160,15 @@ class Readings:
         first, second, case = self._both_readings(words)
         taught, loose = first.wants, second.wants
         if self._same(taught, loose) and taught == WISH and any(w in STOPS for w in words[:-1]):
-            return self._take_for(WISH, words)       # "have you seen the bread ? i need it ." is one wish
+            return (WISH,)       # "have you seen the bread ? i need it ." is one wish
         if self._same(taught, loose) or self._is_plain(taught, loose, words):
             return None
         trust, loose_trust = self.gist.trust.of(case)
         order = [taught, loose] if trust >= loose_trust else [loose, taught]
+        wants = None if order[0] == taught else loose
         if trust < self.SURE_AS_TAUGHT if order[0] == taught else loose_trust < self.SURE_OF_WORDS:
-            asked = self._ask_whether(words, [*order, second.instead, first.instead])
-            if asked is not None:
-                return asked
-        return None if order[0] == taught else self._take_for(loose, words)
+            return (wants, *order, second.instead, first.instead)
+        return (wants,)
 
     def _is_about_events(self: "Mind", words: Sequence[str]) -> bool:
         """Whether it says or asks who did what to whom, which another skill understands."""

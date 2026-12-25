@@ -1,0 +1,1534 @@
+{
+ "seeds": [
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008
+ ],
+ "summary": {
+  "vocabulary": [
+   435.0,
+   0.0
+  ],
+  "words": {
+   "right": [
+    0.5314,
+    0.0062
+   ],
+   "among_first_5": [
+    0.7874,
+    0.0051
+   ],
+   "n": [
+    24581.0,
+    0.0
+   ],
+   "right_per_word": [
+    0.5266,
+    0.0058
+   ],
+   "right_female": [
+    0.5135,
+    0.0075
+   ],
+   "right_male": [
+    0.5527,
+    0.0058
+   ],
+   "right_heard_from_two_people": [
+    0.7657,
+    0.0076
+   ],
+   "spikes_agree": [
+    0.9992,
+    0.0014
+   ],
+   "spikes_right": [
+    0.5237,
+    0.0241
+   ],
+   "nearest_average": [
+    0.0812,
+    0.0022
+   ]
+  },
+  "sentences": {
+   "alone": {
+    "words_right": [
+     0.4524,
+     0.0093
+    ],
+    "whole_sentences_right": [
+     0.0337,
+     0.0051
+    ]
+   },
+   "lessons_only": {
+    "words_right": [
+     0.6023,
+     0.0101
+    ],
+    "whole_sentences_right": [
+     0.1004,
+     0.0106
+    ]
+   },
+   "in_sentence": {
+    "words_right": [
+     0.6205,
+     0.0109
+    ],
+    "whole_sentences_right": [
+     0.1155,
+     0.0118
+    ]
+   },
+   "asks_again": {
+    "words_right": [
+     0.7826,
+     0.0076
+    ],
+    "whole_sentences_right": [
+     0.3142,
+     0.0264
+    ],
+    "share_of_words_asked": [
+     0.468,
+     0.01
+    ]
+   },
+   "said_twice": {
+    "words_right": [
+     0.8257,
+     0.0107
+    ],
+    "whole_sentences_right": [
+     0.3977,
+     0.0273
+    ]
+   }
+  },
+  "sentences_in_spikes": {
+   "asks_again": {
+    "words_right": [
+     0.7612,
+     0.0546
+    ],
+    "whole_sentences_right": [
+     0.3042,
+     0.0841
+    ],
+    "share_of_words_asked": [
+     0.4895,
+     0.0333
+    ]
+   }
+  },
+  "same_in_sums": {
+   "asks_again": {
+    "words_right": [
+     0.762,
+     0.0532
+    ],
+    "whole_sentences_right": [
+     0.3042,
+     0.0841
+    ],
+    "share_of_words_asked": [
+     0.4887,
+     0.0335
+    ]
+   }
+  },
+  "new_words": {
+   "old_right_before": [
+    0.5236,
+    0.0111
+   ],
+   "right_among_all_after_1": [
+    0.0256,
+    0.0125
+   ],
+   "right_among_20_after_1": [
+    0.4572,
+    0.0367
+   ],
+   "old_right_after_1": [
+    0.5236,
+    0.0111
+   ],
+   "right_among_all_after_5": [
+    0.1919,
+    0.0277
+   ],
+   "right_among_20_after_5": [
+    0.765,
+    0.0264
+   ],
+   "old_right_after_5": [
+    0.5233,
+    0.011
+   ],
+   "right_among_all_after_20": [
+    0.5678,
+    0.0314
+   ],
+   "right_among_20_after_20": [
+    0.8647,
+    0.0207
+   ],
+   "old_right_after_20": [
+    0.5174,
+    0.0095
+   ]
+  },
+  "talk": {
+   "typed": {
+    "every turn": [
+     0.8989,
+     0.0154
+    ],
+    "flawless conversations": [
+     0.3708,
+     0.0611
+    ],
+    "ask about new thing": [
+     0.9779,
+     0.0584
+    ],
+    "describe": [
+     0.9407,
+     0.0283
+    ],
+    "new thing described": [
+     1.0,
+     0.0
+    ],
+    "new word used": [
+     0.4756,
+     0.1888
+    ],
+    "same question, other thing": [
+     0.7199,
+     0.0954
+    ],
+    "scene": [
+     1.0,
+     0.0
+    ],
+    "thing arrives": [
+     1.0,
+     0.0
+    ],
+    "thing changes": [
+     0.8326,
+     0.0821
+    ],
+    "thing leaves": [
+     0.8282,
+     0.1049
+    ],
+    "unknown word": [
+     0.9249,
+     0.0757
+    ],
+    "which one": [
+     0.9092,
+     0.0368
+    ],
+    "word explained": [
+     0.7049,
+     0.1379
+    ],
+    "yes or no": [
+     0.9293,
+     0.033
+    ]
+   },
+   "lessons_only": {
+    "every turn": [
+     0.5223,
+     0.0173
+    ],
+    "flawless conversations": [
+     0.0042,
+     0.011
+    ],
+    "ask about new thing": [
+     0.4786,
+     0.1589
+    ],
+    "describe": [
+     0.4345,
+     0.0769
+    ],
+    "new thing described": [
+     0.5253,
+     0.1345
+    ],
+    "new word used": [
+     0.2788,
+     0.1451
+    ],
+    "same question, other thing": [
+     0.2288,
+     0.1131
+    ],
+    "scene": [
+     0.775,
+     0.0571
+    ],
+    "thing arrives": [
+     0.8992,
+     0.079
+    ],
+    "thing changes": [
+     0.5192,
+     0.0561
+    ],
+    "thing leaves": [
+     0.4643,
+     0.2211
+    ],
+    "unknown word": [
+     0.5062,
+     0.0753
+    ],
+    "which one": [
+     0.5418,
+     0.0353
+    ],
+    "word explained": [
+     0.5543,
+     0.1125
+    ],
+    "yes or no": [
+     0.398,
+     0.0493
+    ]
+   },
+   "in_sentence": {
+    "every turn": [
+     0.5189,
+     0.0205
+    ],
+    "flawless conversations": [
+     0.0,
+     0.0
+    ],
+    "ask about new thing": [
+     0.5964,
+     0.1396
+    ],
+    "describe": [
+     0.4345,
+     0.1184
+    ],
+    "new thing described": [
+     0.6286,
+     0.1566
+    ],
+    "new word used": [
+     0.2461,
+     0.1099
+    ],
+    "same question, other thing": [
+     0.2405,
+     0.1164
+    ],
+    "scene": [
+     0.7458,
+     0.0406
+    ],
+    "thing arrives": [
+     0.8946,
+     0.061
+    ],
+    "thing changes": [
+     0.5182,
+     0.0664
+    ],
+    "thing leaves": [
+     0.4735,
+     0.133
+    ],
+    "unknown word": [
+     0.5098,
+     0.0721
+    ],
+    "which one": [
+     0.5078,
+     0.0835
+    ],
+    "word explained": [
+     0.4954,
+     0.1165
+    ],
+    "yes or no": [
+     0.3975,
+     0.0628
+    ]
+   },
+   "asks_again": {
+    "every turn": [
+     0.7102,
+     0.017
+    ],
+    "flawless conversations": [
+     0.05,
+     0.0373
+    ],
+    "ask about new thing": [
+     0.7651,
+     0.1174
+    ],
+    "describe": [
+     0.6833,
+     0.0793
+    ],
+    "new thing described": [
+     0.7847,
+     0.1501
+    ],
+    "new word used": [
+     0.3676,
+     0.2306
+    ],
+    "same question, other thing": [
+     0.3848,
+     0.1165
+    ],
+    "scene": [
+     0.9167,
+     0.05
+    ],
+    "thing arrives": [
+     0.9748,
+     0.0485
+    ],
+    "thing changes": [
+     0.6482,
+     0.1108
+    ],
+    "thing leaves": [
+     0.6991,
+     0.1595
+    ],
+    "unknown word": [
+     0.711,
+     0.112
+    ],
+    "which one": [
+     0.7409,
+     0.043
+    ],
+    "word explained": [
+     0.6715,
+     0.1038
+    ],
+    "yes or no": [
+     0.6054,
+     0.1003
+    ],
+    "share_of_words_asked": [
+     0.4654,
+     0.0117
+    ]
+   }
+  }
+ },
+ "per_seed": [
+  {
+   "seed": 1001,
+   "vocabulary": 435,
+   "words": {
+    "right": 0.5350473943289532,
+    "among_first_5": 0.7884951792034498,
+    "n": 24581.0,
+    "right_per_word": 0.5303080159545989,
+    "right_female": 0.5103626943005182,
+    "right_male": 0.5552659956865564,
+    "right_heard_from_two_people": 0.7710833570643993,
+    "spikes_agree": 1.0,
+    "spikes_right": 0.5233333333333333,
+    "nearest_average": 0.08351979170904357
+   },
+   "sentences": {
+    "alone": {
+     "words_right": 0.4637096774193548,
+     "whole_sentences_right": 0.031818181818181815
+    },
+    "lessons_only": {
+     "words_right": 0.6255760368663594,
+     "whole_sentences_right": 0.12272727272727273
+    },
+    "in_sentence": {
+     "words_right": 0.6466013824884793,
+     "whole_sentences_right": 0.13787878787878788
+    },
+    "asks_again": {
+     "words_right": 0.7940668202764977,
+     "whole_sentences_right": 0.3515151515151515,
+     "share_of_words_asked": 0.4441244239631336
+    },
+    "said_twice": {
+     "words_right": 0.8482142857142857,
+     "whole_sentences_right": 0.45151515151515154
+    }
+   },
+   "sentences_in_spikes": {
+    "asks_again": {
+     "words_right": 0.6529411764705882,
+     "whole_sentences_right": 0.1,
+     "share_of_words_asked": 0.4823529411764706
+    }
+   },
+   "same_in_sums": {
+    "asks_again": {
+     "words_right": 0.6588235294117647,
+     "whole_sentences_right": 0.1,
+     "share_of_words_asked": 0.4764705882352941
+    }
+   },
+   "new_words": {
+    "old_right_before": 0.5085135757017948,
+    "right_among_all_after_1": 0.0475,
+    "right_among_20_after_1": 0.4875,
+    "old_right_after_1": 0.5085135757017948,
+    "right_among_all_after_5": 0.195,
+    "right_among_20_after_5": 0.755,
+    "old_right_after_5": 0.5080533824206167,
+    "right_among_all_after_20": 0.5675,
+    "right_among_20_after_20": 0.8675,
+    "old_right_after_20": 0.5062126092959043
+   },
+   "talk": {
+    "typed": {
+     "every turn": 0.906060606060606,
+     "flawless conversations": 0.3333333333333333,
+     "ask about new thing": 1.0,
+     "describe": 0.975,
+     "new thing described": 1.0,
+     "new word used": 0.25,
+     "same question, other thing": 0.6666666666666666,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 0.9,
+     "thing leaves": 0.9090909090909091,
+     "unknown word": 0.9166666666666666,
+     "which one": 0.8676470588235294,
+     "word explained": 0.6428571428571429,
+     "yes or no": 0.9318181818181818
+    },
+    "lessons_only": {
+     "every turn": 0.5272727272727272,
+     "flawless conversations": 0.0,
+     "ask about new thing": 0.5333333333333333,
+     "describe": 0.325,
+     "new thing described": 0.6,
+     "new word used": 0.0,
+     "same question, other thing": 0.08333333333333333,
+     "scene": 0.7666666666666667,
+     "thing arrives": 1.0,
+     "thing changes": 0.5666666666666667,
+     "thing leaves": 0.6363636363636364,
+     "unknown word": 0.4583333333333333,
+     "which one": 0.5882352941176471,
+     "word explained": 0.6428571428571429,
+     "yes or no": 0.29545454545454547
+    },
+    "in_sentence": {
+     "every turn": 0.5333333333333333,
+     "flawless conversations": 0.0,
+     "ask about new thing": 0.6,
+     "describe": 0.275,
+     "new thing described": 0.6666666666666666,
+     "new word used": 0.25,
+     "same question, other thing": 0.3333333333333333,
+     "scene": 0.7666666666666667,
+     "thing arrives": 0.9130434782608695,
+     "thing changes": 0.6,
+     "thing leaves": 0.45454545454545453,
+     "unknown word": 0.375,
+     "which one": 0.6029411764705882,
+     "word explained": 0.6428571428571429,
+     "yes or no": 0.3409090909090909
+    },
+    "asks_again": {
+     "every turn": 0.7,
+     "flawless conversations": 0.06666666666666667,
+     "ask about new thing": 0.7333333333333333,
+     "describe": 0.625,
+     "new thing described": 0.6666666666666666,
+     "new word used": 0.0,
+     "same question, other thing": 0.25,
+     "scene": 0.9,
+     "thing arrives": 1.0,
+     "thing changes": 0.6,
+     "thing leaves": 0.8181818181818182,
+     "unknown word": 0.7916666666666666,
+     "which one": 0.7352941176470589,
+     "word explained": 0.6428571428571429,
+     "yes or no": 0.6136363636363636,
+     "share_of_words_asked": 0.4554122265844083
+    }
+   }
+  },
+  {
+   "seed": 1002,
+   "vocabulary": 435,
+   "words": {
+    "right": 0.5323217118912982,
+    "among_first_5": 0.7881290427566007,
+    "n": 24581.0,
+    "right_per_word": 0.5274021935155412,
+    "right_female": 0.5043283103558833,
+    "right_male": 0.5545512067251198,
+    "right_heard_from_two_people": 0.7586753996989545,
+    "spikes_agree": 1.0,
+    "spikes_right": 0.5466666666666666,
+    "nearest_average": 0.0817297913022253
+   },
+   "sentences": {
+    "alone": {
+     "words_right": 0.4596186203028603,
+     "whole_sentences_right": 0.04242424242424243
+    },
+    "lessons_only": {
+     "words_right": 0.5956253505328098,
+     "whole_sentences_right": 0.09545454545454546
+    },
+    "in_sentence": {
+     "words_right": 0.6141334828939988,
+     "whole_sentences_right": 0.11060606060606061
+    },
+    "asks_again": {
+     "words_right": 0.7879977565900168,
+     "whole_sentences_right": 0.29545454545454547,
+     "share_of_words_asked": 0.46915311273135163
+    },
+    "said_twice": {
+     "words_right": 0.8238923163208076,
+     "whole_sentences_right": 0.37272727272727274
+    }
+   },
+   "sentences_in_spikes": {
+    "asks_again": {
+     "words_right": 0.7771084337349398,
+     "whole_sentences_right": 0.26666666666666666,
+     "share_of_words_asked": 0.5240963855421686
+    }
+   },
+   "same_in_sums": {
+    "asks_again": {
+     "words_right": 0.7771084337349398,
+     "whole_sentences_right": 0.26666666666666666,
+     "share_of_words_asked": 0.5240963855421686
+    }
+   },
+   "new_words": {
+    "old_right_before": 0.519558214450069,
+    "right_among_all_after_1": 0.0075,
+    "right_among_20_after_1": 0.4125,
+    "old_right_after_1": 0.519558214450069,
+    "right_among_all_after_5": 0.18,
+    "right_among_20_after_5": 0.765,
+    "old_right_after_5": 0.519558214450069,
+    "right_among_all_after_20": 0.535,
+    "right_among_20_after_20": 0.875,
+    "old_right_after_20": 0.5149562816382881
+   },
+   "talk": {
+    "typed": {
+     "every turn": 0.9030303030303031,
+     "flawless conversations": 0.26666666666666666,
+     "ask about new thing": 1.0,
+     "describe": 0.9347826086956522,
+     "new thing described": 1.0,
+     "new word used": 0.25,
+     "same question, other thing": 0.8,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 0.7894736842105263,
+     "thing leaves": 0.7,
+     "unknown word": 1.0,
+     "which one": 0.9655172413793104,
+     "word explained": 0.65,
+     "yes or no": 0.9347826086956522
+    },
+    "lessons_only": {
+     "every turn": 0.5,
+     "flawless conversations": 0.0,
+     "ask about new thing": 0.5,
+     "describe": 0.43478260869565216,
+     "new thing described": 0.375,
+     "new word used": 0.25,
+     "same question, other thing": 0.2,
+     "scene": 0.8333333333333334,
+     "thing arrives": 0.9523809523809523,
+     "thing changes": 0.4473684210526316,
+     "thing leaves": 0.4,
+     "unknown word": 0.5833333333333334,
+     "which one": 0.5172413793103449,
+     "word explained": 0.35,
+     "yes or no": 0.391304347826087
+    },
+    "in_sentence": {
+     "every turn": 0.5181818181818182,
+     "flawless conversations": 0.0,
+     "ask about new thing": 0.7142857142857143,
+     "describe": 0.3695652173913043,
+     "new thing described": 0.6875,
+     "new word used": 0.25,
+     "same question, other thing": 0.26666666666666666,
+     "scene": 0.7333333333333333,
+     "thing arrives": 0.9523809523809523,
+     "thing changes": 0.5789473684210527,
+     "thing leaves": 0.4,
+     "unknown word": 0.5833333333333334,
+     "which one": 0.3620689655172414,
+     "word explained": 0.6,
+     "yes or no": 0.43478260869565216
+    },
+    "asks_again": {
+     "every turn": 0.7333333333333333,
+     "flawless conversations": 0.03333333333333333,
+     "ask about new thing": 0.9285714285714286,
+     "describe": 0.7391304347826086,
+     "new thing described": 0.875,
+     "new word used": 0.0,
+     "same question, other thing": 0.3333333333333333,
+     "scene": 0.8666666666666667,
+     "thing arrives": 0.8571428571428571,
+     "thing changes": 0.7894736842105263,
+     "thing leaves": 0.4,
+     "unknown word": 0.9166666666666666,
+     "which one": 0.7068965517241379,
+     "word explained": 0.6,
+     "yes or no": 0.7391304347826086,
+     "share_of_words_asked": 0.4582857142857143
+    }
+   }
+  },
+  {
+   "seed": 1003,
+   "vocabulary": 435,
+   "words": {
+    "right": 0.540702168341402,
+    "among_first_5": 0.7952076807290184,
+    "n": 24581.0,
+    "right_per_word": 0.5344148671378707,
+    "right_female": 0.5275641025641026,
+    "right_male": 0.5599101123595506,
+    "right_heard_from_two_people": 0.7749481306700297,
+    "spikes_agree": 1.0,
+    "spikes_right": 0.5466666666666666,
+    "nearest_average": 0.08128229120052073
+   },
+   "sentences": {
+    "alone": {
+     "words_right": 0.463935372186959,
+     "whole_sentences_right": 0.03636363636363636
+    },
+    "lessons_only": {
+     "words_right": 0.6050201961915753,
+     "whole_sentences_right": 0.10151515151515152
+    },
+    "in_sentence": {
+     "words_right": 0.6234852856318522,
+     "whole_sentences_right": 0.10454545454545454
+    },
+    "asks_again": {
+     "words_right": 0.7899596076168494,
+     "whole_sentences_right": 0.33484848484848484,
+     "share_of_words_asked": 0.46941719561454126
+    },
+    "said_twice": {
+     "words_right": 0.812463935372187,
+     "whole_sentences_right": 0.37727272727272726
+    }
+   },
+   "sentences_in_spikes": {
+    "asks_again": {
+     "words_right": 0.7777777777777778,
+     "whole_sentences_right": 0.36666666666666664,
+     "share_of_words_asked": 0.5208333333333334
+    }
+   },
+   "same_in_sums": {
+    "asks_again": {
+     "words_right": 0.7777777777777778,
+     "whole_sentences_right": 0.36666666666666664,
+     "share_of_words_asked": 0.5208333333333334
+    }
+   },
+   "new_words": {
+    "old_right_before": 0.5186378278877128,
+    "right_among_all_after_1": 0.03,
+    "right_among_20_after_1": 0.5125,
+    "old_right_after_1": 0.5186378278877128,
+    "right_among_all_after_5": 0.1425,
+    "right_among_20_after_5": 0.7725,
+    "old_right_after_5": 0.5186378278877128,
+    "right_among_all_after_20": 0.56,
+    "right_among_20_after_20": 0.84,
+    "old_right_after_20": 0.5135757017947538
+   },
+   "talk": {
+    "typed": {
+     "every turn": 0.8636363636363636,
+     "flawless conversations": 0.3,
+     "ask about new thing": 0.8235294117647058,
+     "describe": 0.8823529411764706,
+     "new thing described": 1.0,
+     "new word used": 0.4,
+     "same question, other thing": 0.6666666666666666,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 0.6756756756756757,
+     "thing leaves": 1.0,
+     "unknown word": 0.9545454545454546,
+     "which one": 0.8787878787878788,
+     "word explained": 0.8125,
+     "yes or no": 0.8478260869565217
+    },
+    "lessons_only": {
+     "every turn": 0.5181818181818182,
+     "flawless conversations": 0.0,
+     "ask about new thing": 0.35294117647058826,
+     "describe": 0.38235294117647056,
+     "new thing described": 0.47368421052631576,
+     "new word used": 0.4,
+     "same question, other thing": 0.16666666666666666,
+     "scene": 0.8,
+     "thing arrives": 0.8333333333333334,
+     "thing changes": 0.5405405405405406,
+     "thing leaves": 0.75,
+     "unknown word": 0.5,
+     "which one": 0.5303030303030303,
+     "word explained": 0.5625,
+     "yes or no": 0.41304347826086957
+    },
+    "in_sentence": {
+     "every turn": 0.5303030303030303,
+     "flawless conversations": 0.0,
+     "ask about new thing": 0.6470588235294118,
+     "describe": 0.5294117647058824,
+     "new thing described": 0.5789473684210527,
+     "new word used": 0.0,
+     "same question, other thing": 0.16666666666666666,
+     "scene": 0.7,
+     "thing arrives": 1.0,
+     "thing changes": 0.4864864864864865,
+     "thing leaves": 0.75,
+     "unknown word": 0.45454545454545453,
+     "which one": 0.6212121212121212,
+     "word explained": 0.3125,
+     "yes or no": 0.30434782608695654
+    },
+    "asks_again": {
+     "every turn": 0.6727272727272727,
+     "flawless conversations": 0.0,
+     "ask about new thing": 0.7647058823529411,
+     "describe": 0.5588235294117647,
+     "new thing described": 0.9473684210526315,
+     "new word used": 0.4,
+     "same question, other thing": 0.3333333333333333,
+     "scene": 0.9,
+     "thing arrives": 1.0,
+     "thing changes": 0.4864864864864865,
+     "thing leaves": 0.875,
+     "unknown word": 0.7272727272727273,
+     "which one": 0.696969696969697,
+     "word explained": 0.6875,
+     "yes or no": 0.5,
+     "share_of_words_asked": 0.4586510263929619
+    }
+   }
+  },
+  {
+   "seed": 1004,
+   "vocabulary": 435,
+   "words": {
+    "right": 0.5257312558480127,
+    "among_first_5": 0.7853626784915179,
+    "n": 24581.0,
+    "right_per_word": 0.5217105566172463,
+    "right_female": 0.51651170246874,
+    "right_male": 0.5460769300063057,
+    "right_heard_from_two_people": 0.7598144908669298,
+    "spikes_agree": 1.0,
+    "spikes_right": 0.5,
+    "nearest_average": 0.07656319921890892
+   },
+   "sentences": {
+    "alone": {
+     "words_right": 0.4350968488002313,
+     "whole_sentences_right": 0.03484848484848485
+    },
+    "lessons_only": {
+     "words_right": 0.6004625614339405,
+     "whole_sentences_right": 0.09242424242424242
+    },
+    "in_sentence": {
+     "words_right": 0.6183868169991327,
+     "whole_sentences_right": 0.11363636363636363
+    },
+    "asks_again": {
+     "words_right": 0.777103209019948,
+     "whole_sentences_right": 0.3424242424242424,
+     "share_of_words_asked": 0.46487424111014747
+    },
+    "said_twice": {
+     "words_right": 0.8193119398670136,
+     "whole_sentences_right": 0.37272727272727274
+    }
+   },
+   "sentences_in_spikes": {
+    "asks_again": {
+     "words_right": 0.7761194029850746,
+     "whole_sentences_right": 0.3333333333333333,
+     "share_of_words_asked": 0.4552238805970149
+    }
+   },
+   "same_in_sums": {
+    "asks_again": {
+     "words_right": 0.7761194029850746,
+     "whole_sentences_right": 0.3333333333333333,
+     "share_of_words_asked": 0.4552238805970149
+    }
+   },
+   "new_words": {
+    "old_right_before": 0.509894155545329,
+    "right_among_all_after_1": 0.0275,
+    "right_among_20_after_1": 0.3975,
+    "old_right_after_1": 0.509894155545329,
+    "right_among_all_after_5": 0.1975,
+    "right_among_20_after_5": 0.7475,
+    "old_right_after_5": 0.5094339622641509,
+    "right_among_all_after_20": 0.54,
+    "right_among_20_after_20": 0.865,
+    "old_right_after_20": 0.50483202945237
+   },
+   "talk": {
+    "typed": {
+     "every turn": 0.9121212121212121,
+     "flawless conversations": 0.43333333333333335,
+     "ask about new thing": 1.0,
+     "describe": 0.9534883720930233,
+     "new thing described": 1.0,
+     "new word used": 0.5714285714285714,
+     "same question, other thing": 0.8181818181818182,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 0.8837209302325582,
+     "thing leaves": 0.8333333333333334,
+     "unknown word": 0.9090909090909091,
+     "which one": 0.890625,
+     "word explained": 0.6875,
+     "yes or no": 0.9583333333333334
+    },
+    "lessons_only": {
+     "every turn": 0.5515151515151515,
+     "flawless conversations": 0.0,
+     "ask about new thing": 0.5,
+     "describe": 0.5581395348837209,
+     "new thing described": 0.46153846153846156,
+     "new word used": 0.42857142857142855,
+     "same question, other thing": 0.36363636363636365,
+     "scene": 0.8333333333333334,
+     "thing arrives": 0.7647058823529411,
+     "thing changes": 0.627906976744186,
+     "thing leaves": 0.0,
+     "unknown word": 0.45454545454545453,
+     "which one": 0.546875,
+     "word explained": 0.6875,
+     "yes or no": 0.3958333333333333
+    },
+    "in_sentence": {
+     "every turn": 0.509090909090909,
+     "flawless conversations": 0.0,
+     "ask about new thing": 0.6,
+     "describe": 0.3953488372093023,
+     "new thing described": 0.6153846153846154,
+     "new word used": 0.42857142857142855,
+     "same question, other thing": 0.2727272727272727,
+     "scene": 0.7666666666666667,
+     "thing arrives": 0.8823529411764706,
+     "thing changes": 0.5116279069767442,
+     "thing leaves": 0.3333333333333333,
+     "unknown word": 0.5,
+     "which one": 0.4375,
+     "word explained": 0.5625,
+     "yes or no": 0.4375
+    },
+    "asks_again": {
+     "every turn": 0.7090909090909091,
+     "flawless conversations": 0.0,
+     "ask about new thing": 0.6,
+     "describe": 0.627906976744186,
+     "new thing described": 0.5384615384615384,
+     "new word used": 0.5714285714285714,
+     "same question, other thing": 0.6363636363636364,
+     "scene": 0.9333333333333333,
+     "thing arrives": 0.9411764705882353,
+     "thing changes": 0.7441860465116279,
+     "thing leaves": 0.8333333333333334,
+     "unknown word": 0.7727272727272727,
+     "which one": 0.71875,
+     "word explained": 0.625,
+     "yes or no": 0.6041666666666666,
+     "share_of_words_asked": 0.44776119402985076
+    }
+   }
+  },
+  {
+   "seed": 1005,
+   "vocabulary": 435,
+   "words": {
+    "right": 0.5398478499654205,
+    "among_first_5": 0.7948822261095968,
+    "n": 24581.0,
+    "right_per_word": 0.5355386899916743,
+    "right_female": 0.5183530162783275,
+    "right_male": 0.5613562970936491,
+    "right_heard_from_two_people": 0.7792604043773647,
+    "spikes_agree": 1.0,
+    "spikes_right": 0.5133333333333333,
+    "nearest_average": 0.08286888247020056
+   },
+   "sentences": {
+    "alone": {
+     "words_right": 0.4540262707024557,
+     "whole_sentences_right": 0.02727272727272727
+    },
+    "lessons_only": {
+     "words_right": 0.5930896630496859,
+     "whole_sentences_right": 0.09545454545454546
+    },
+    "in_sentence": {
+     "words_right": 0.6113649343232439,
+     "whole_sentences_right": 0.10909090909090909
+    },
+    "asks_again": {
+     "words_right": 0.771273557966876,
+     "whole_sentences_right": 0.2818181818181818,
+     "share_of_words_asked": 0.47829811536264993
+    },
+    "said_twice": {
+     "words_right": 0.8320959451741862,
+     "whole_sentences_right": 0.403030303030303
+    }
+   },
+   "sentences_in_spikes": {
+    "asks_again": {
+     "words_right": 0.8203592814371258,
+     "whole_sentences_right": 0.3,
+     "share_of_words_asked": 0.5329341317365269
+    }
+   },
+   "same_in_sums": {
+    "asks_again": {
+     "words_right": 0.8203592814371258,
+     "whole_sentences_right": 0.3,
+     "share_of_words_asked": 0.5329341317365269
+    }
+   },
+   "new_words": {
+    "old_right_before": 0.5365853658536586,
+    "right_among_all_after_1": 0.02,
+    "right_among_20_after_1": 0.4575,
+    "old_right_after_1": 0.5365853658536586,
+    "right_among_all_after_5": 0.165,
+    "right_among_20_after_5": 0.7325,
+    "old_right_after_5": 0.5361251725724805,
+    "right_among_all_after_20": 0.5275,
+    "right_among_20_after_20": 0.8525,
+    "old_right_after_20": 0.5342843994477681
+   },
+   "talk": {
+    "typed": {
+     "every turn": 0.9121212121212121,
+     "flawless conversations": 0.43333333333333335,
+     "ask about new thing": 1.0,
+     "describe": 0.9642857142857143,
+     "new thing described": 1.0,
+     "new word used": 0.8181818181818182,
+     "same question, other thing": 0.6666666666666666,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 0.8478260869565217,
+     "thing leaves": 0.8,
+     "unknown word": 0.7857142857142857,
+     "which one": 0.875,
+     "word explained": 0.9,
+     "yes or no": 0.96
+    },
+    "lessons_only": {
+     "every turn": 0.5303030303030303,
+     "flawless conversations": 0.0,
+     "ask about new thing": 0.5263157894736842,
+     "describe": 0.4642857142857143,
+     "new thing described": 0.6,
+     "new word used": 0.18181818181818182,
+     "same question, other thing": 0.2222222222222222,
+     "scene": 0.7,
+     "thing arrives": 0.9285714285714286,
+     "thing changes": 0.4782608695652174,
+     "thing leaves": 0.6,
+     "unknown word": 0.42857142857142855,
+     "which one": 0.578125,
+     "word explained": 0.7,
+     "yes or no": 0.4
+    },
+    "in_sentence": {
+     "every turn": 0.5303030303030303,
+     "flawless conversations": 0.0,
+     "ask about new thing": 0.5789473684210527,
+     "describe": 0.6785714285714286,
+     "new thing described": 0.75,
+     "new word used": 0.2727272727272727,
+     "same question, other thing": 0.3333333333333333,
+     "scene": 0.7,
+     "thing arrives": 0.7857142857142857,
+     "thing changes": 0.45652173913043476,
+     "thing leaves": 0.6,
+     "unknown word": 0.5714285714285714,
+     "which one": 0.484375,
+     "word explained": 0.55,
+     "yes or no": 0.36
+    },
+    "asks_again": {
+     "every turn": 0.7242424242424242,
+     "flawless conversations": 0.03333333333333333,
+     "ask about new thing": 0.8421052631578947,
+     "describe": 0.7857142857142857,
+     "new thing described": 0.8,
+     "new word used": 0.6363636363636364,
+     "same question, other thing": 0.3333333333333333,
+     "scene": 0.9333333333333333,
+     "thing arrives": 1.0,
+     "thing changes": 0.5434782608695652,
+     "thing leaves": 0.8,
+     "unknown word": 0.5714285714285714,
+     "which one": 0.71875,
+     "word explained": 0.85,
+     "yes or no": 0.66,
+     "share_of_words_asked": 0.4803749267721148
+    }
+   }
+  },
+  {
+   "seed": 1006,
+   "vocabulary": 435,
+   "words": {
+    "right": 0.5277246653919694,
+    "among_first_5": 0.783125177982995,
+    "n": 24581.0,
+    "right_per_word": 0.5231842079079891,
+    "right_female": 0.5176358436606292,
+    "right_male": 0.5493311787413592,
+    "right_heard_from_two_people": 0.7619706277205972,
+    "spikes_agree": 0.9966666666666667,
+    "spikes_right": 0.5033333333333333,
+    "nearest_average": 0.07892274520971482
+   },
+   "sentences": {
+    "alone": {
+     "words_right": 0.44626436781609197,
+     "whole_sentences_right": 0.03939393939393939
+    },
+    "lessons_only": {
+     "words_right": 0.5919540229885057,
+     "whole_sentences_right": 0.10454545454545454
+    },
+    "in_sentence": {
+     "words_right": 0.6114942528735632,
+     "whole_sentences_right": 0.11363636363636363
+    },
+    "asks_again": {
+     "words_right": 0.7790229885057471,
+     "whole_sentences_right": 0.3106060606060606,
+     "share_of_words_asked": 0.4729885057471264
+    },
+    "said_twice": {
+     "words_right": 0.8201149425287356,
+     "whole_sentences_right": 0.40454545454545454
+    }
+   },
+   "sentences_in_spikes": {
+    "asks_again": {
+     "words_right": 0.6891891891891891,
+     "whole_sentences_right": 0.3333333333333333,
+     "share_of_words_asked": 0.44594594594594594
+    }
+   },
+   "same_in_sums": {
+    "asks_again": {
+     "words_right": 0.6891891891891891,
+     "whole_sentences_right": 0.3333333333333333,
+     "share_of_words_asked": 0.44594594594594594
+    }
+   },
+   "new_words": {
+    "old_right_before": 0.5301426599171652,
+    "right_among_all_after_1": 0.0375,
+    "right_among_20_after_1": 0.445,
+    "old_right_after_1": 0.5301426599171652,
+    "right_among_all_after_5": 0.2325,
+    "right_among_20_after_5": 0.7975,
+    "old_right_after_5": 0.5301426599171652,
+    "right_among_all_after_20": 0.595,
+    "right_among_20_after_20": 0.9025,
+    "old_right_after_20": 0.5177174413253567
+   },
+   "talk": {
+    "typed": {
+     "every turn": 0.896969696969697,
+     "flawless conversations": 0.36666666666666664,
+     "ask about new thing": 1.0,
+     "describe": 0.9130434782608695,
+     "new thing described": 1.0,
+     "new word used": 0.3333333333333333,
+     "same question, other thing": 0.5384615384615384,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 0.7741935483870968,
+     "thing leaves": 0.6666666666666666,
+     "unknown word": 1.0,
+     "which one": 0.9538461538461539,
+     "word explained": 0.8666666666666667,
+     "yes or no": 0.925
+    },
+    "lessons_only": {
+     "every turn": 0.49393939393939396,
+     "flawless conversations": 0.0,
+     "ask about new thing": 0.2857142857142857,
+     "describe": 0.4782608695652174,
+     "new thing described": 0.4,
+     "new word used": 0.3333333333333333,
+     "same question, other thing": 0.38461538461538464,
+     "scene": 0.8,
+     "thing arrives": 0.8571428571428571,
+     "thing changes": 0.5161290322580645,
+     "thing leaves": 0.4444444444444444,
+     "unknown word": 0.41379310344827586,
+     "which one": 0.49230769230769234,
+     "word explained": 0.5333333333333333,
+     "yes or no": 0.375
+    },
+    "in_sentence": {
+     "every turn": 0.48787878787878786,
+     "flawless conversations": 0.0,
+     "ask about new thing": 0.5,
+     "describe": 0.4782608695652174,
+     "new thing described": 0.4,
+     "new word used": 0.2222222222222222,
+     "same question, other thing": 0.38461538461538464,
+     "scene": 0.7,
+     "thing arrives": 0.8571428571428571,
+     "thing changes": 0.5161290322580645,
+     "thing leaves": 0.3333333333333333,
+     "unknown word": 0.4827586206896552,
+     "which one": 0.5076923076923077,
+     "word explained": 0.3333333333333333,
+     "yes or no": 0.375
+    },
+    "asks_again": {
+     "every turn": 0.7181818181818181,
+     "flawless conversations": 0.1,
+     "ask about new thing": 0.9285714285714286,
+     "describe": 0.782608695652174,
+     "new thing described": 1.0,
+     "new word used": 0.3333333333333333,
+     "same question, other thing": 0.3076923076923077,
+     "scene": 0.8333333333333334,
+     "thing arrives": 1.0,
+     "thing changes": 0.7096774193548387,
+     "thing leaves": 0.6666666666666666,
+     "unknown word": 0.5862068965517241,
+     "which one": 0.8153846153846154,
+     "word explained": 0.8,
+     "yes or no": 0.425,
+     "share_of_words_asked": 0.4688542825361513
+    }
+   }
+  },
+  {
+   "seed": 1007,
+   "vocabulary": 435,
+   "words": {
+    "right": 0.5242260282331882,
+    "among_first_5": 0.7798706317887799,
+    "n": 24581.0,
+    "right_per_word": 0.5196561464275188,
+    "right_female": 0.5044500953591863,
+    "right_male": 0.5440550575024903,
+    "right_heard_from_two_people": 0.7586347178715268,
+    "spikes_agree": 1.0,
+    "spikes_right": 0.49333333333333335,
+    "nearest_average": 0.08323501891704975
+   },
+   "sentences": {
+    "alone": {
+     "words_right": 0.4463638896628587,
+     "whole_sentences_right": 0.02878787878787879
+    },
+    "lessons_only": {
+     "words_right": 0.6004458066313736,
+     "whole_sentences_right": 0.08484848484848485
+    },
+    "in_sentence": {
+     "words_right": 0.6143772638617999,
+     "whole_sentences_right": 0.10303030303030303
+    },
+    "asks_again": {
+     "words_right": 0.7745890220117024,
+     "whole_sentences_right": 0.27575757575757576,
+     "share_of_words_asked": 0.4772917247144051
+    },
+    "said_twice": {
+     "words_right": 0.8172192811368069,
+     "whole_sentences_right": 0.37424242424242427
+    }
+   },
+   "sentences_in_spikes": {
+    "asks_again": {
+     "words_right": 0.7986577181208053,
+     "whole_sentences_right": 0.36666666666666664,
+     "share_of_words_asked": 0.5033557046979866
+    }
+   },
+   "same_in_sums": {
+    "asks_again": {
+     "words_right": 0.7986577181208053,
+     "whole_sentences_right": 0.36666666666666664,
+     "share_of_words_asked": 0.5033557046979866
+    }
+   },
+   "new_words": {
+    "old_right_before": 0.5416474919466175,
+    "right_among_all_after_1": 0.01,
+    "right_among_20_after_1": 0.455,
+    "old_right_after_1": 0.5416474919466175,
+    "right_among_all_after_5": 0.1975,
+    "right_among_20_after_5": 0.7375,
+    "old_right_after_5": 0.5407271053842614,
+    "right_among_all_after_20": 0.62,
+    "right_among_20_after_20": 0.835,
+    "old_right_after_20": 0.529222273354809
+   },
+   "talk": {
+    "typed": {
+     "every turn": 0.8878787878787879,
+     "flawless conversations": 0.4,
+     "ask about new thing": 1.0,
+     "describe": 0.9444444444444444,
+     "new thing described": 1.0,
+     "new word used": 0.5454545454545454,
+     "same question, other thing": 0.8333333333333334,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 0.8285714285714286,
+     "thing leaves": 0.9166666666666666,
+     "unknown word": 0.8333333333333334,
+     "which one": 0.9459459459459459,
+     "word explained": 0.45454545454545453,
+     "yes or no": 0.9318181818181818
+    },
+    "lessons_only": {
+     "every turn": 0.5333333333333333,
+     "flawless conversations": 0.03333333333333333,
+     "ask about new thing": 0.3125,
+     "describe": 0.5,
+     "new thing described": 0.47368421052631576,
+     "new word used": 0.45454545454545453,
+     "same question, other thing": 0.3333333333333333,
+     "scene": 0.8,
+     "thing arrives": 0.8571428571428571,
+     "thing changes": 0.45714285714285713,
+     "thing leaves": 0.5833333333333334,
+     "unknown word": 0.6111111111111112,
+     "which one": 0.581081081081081,
+     "word explained": 0.5,
+     "yes or no": 0.4318181818181818
+    },
+    "in_sentence": {
+     "every turn": 0.4909090909090909,
+     "flawless conversations": 0.0,
+     "ask about new thing": 0.3125,
+     "describe": 0.3333333333333333,
+     "new thing described": 0.42105263157894735,
+     "new word used": 0.2727272727272727,
+     "same question, other thing": 0.16666666666666666,
+     "scene": 0.8,
+     "thing arrives": 0.8571428571428571,
+     "thing changes": 0.4,
+     "thing leaves": 0.4166666666666667,
+     "unknown word": 0.6111111111111112,
+     "which one": 0.581081081081081,
+     "word explained": 0.5454545454545454,
+     "yes or no": 0.4090909090909091
+    },
+    "asks_again": {
+     "every turn": 0.7121212121212122,
+     "flawless conversations": 0.1,
+     "ask about new thing": 0.6875,
+     "describe": 0.7222222222222222,
+     "new thing described": 0.631578947368421,
+     "new word used": 0.5454545454545454,
+     "same question, other thing": 0.5,
+     "scene": 0.9666666666666667,
+     "thing arrives": 1.0,
+     "thing changes": 0.5428571428571428,
+     "thing leaves": 0.5,
+     "unknown word": 0.7222222222222222,
+     "which one": 0.8108108108108109,
+     "word explained": 0.5,
+     "yes or no": 0.7272727272727273,
+     "share_of_words_asked": 0.4836488812392427
+    }
+   }
+  },
+  {
+   "seed": 1008,
+   "vocabulary": 435,
+   "words": {
+    "right": 0.5254058012285912,
+    "among_first_5": 0.7842235873235426,
+    "n": 24581.0,
+    "right_per_word": 0.5209148615071566,
+    "right_female": 0.5085497150094996,
+    "right_male": 0.5508987444675277,
+    "right_heard_from_two_people": 0.7611163093446157,
+    "spikes_agree": 0.9966666666666667,
+    "spikes_right": 0.5633333333333334,
+    "nearest_average": 0.08144501851023148
+   },
+   "sentences": {
+    "alone": {
+     "words_right": 0.44982896237172176,
+     "whole_sentences_right": 0.02878787878787879
+    },
+    "lessons_only": {
+     "words_right": 0.6066134549600912,
+     "whole_sentences_right": 0.10606060606060606
+    },
+    "in_sentence": {
+     "words_right": 0.6240022805017104,
+     "whole_sentences_right": 0.1318181818181818
+    },
+    "asks_again": {
+     "words_right": 0.7864880273660205,
+     "whole_sentences_right": 0.3212121212121212,
+     "share_of_words_asked": 0.467502850627138
+    },
+    "said_twice": {
+     "words_right": 0.8326681870011402,
+     "whole_sentences_right": 0.4257575757575758
+    }
+   },
+   "sentences_in_spikes": {
+    "asks_again": {
+     "words_right": 0.7976878612716763,
+     "whole_sentences_right": 0.36666666666666664,
+     "share_of_words_asked": 0.4508670520231214
+    }
+   },
+   "same_in_sums": {
+    "asks_again": {
+     "words_right": 0.7976878612716763,
+     "whole_sentences_right": 0.36666666666666664,
+     "share_of_words_asked": 0.4508670520231214
+    }
+   },
+   "new_words": {
+    "old_right_before": 0.5236999539806719,
+    "right_among_all_after_1": 0.025,
+    "right_among_20_after_1": 0.49,
+    "old_right_after_1": 0.5236999539806719,
+    "right_among_all_after_5": 0.225,
+    "right_among_20_after_5": 0.8125,
+    "old_right_after_5": 0.5236999539806719,
+    "right_among_all_after_20": 0.5975,
+    "right_among_20_after_20": 0.88,
+    "old_right_after_20": 0.5181776346065348
+   },
+   "talk": {
+    "typed": {
+     "every turn": 0.9090909090909091,
+     "flawless conversations": 0.43333333333333335,
+     "ask about new thing": 1.0,
+     "describe": 0.9583333333333334,
+     "new thing described": 1.0,
+     "new word used": 0.6363636363636364,
+     "same question, other thing": 0.7692307692307693,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 0.9615384615384616,
+     "thing leaves": 0.8,
+     "unknown word": 1.0,
+     "which one": 0.896551724137931,
+     "word explained": 0.625,
+     "yes or no": 0.9444444444444444
+    },
+    "lessons_only": {
+     "every turn": 0.5242424242424243,
+     "flawless conversations": 0.0,
+     "ask about new thing": 0.8181818181818182,
+     "describe": 0.3333333333333333,
+     "new thing described": 0.8181818181818182,
+     "new word used": 0.18181818181818182,
+     "same question, other thing": 0.07692307692307693,
+     "scene": 0.6666666666666666,
+     "thing arrives": 1.0,
+     "thing changes": 0.5192307692307693,
+     "thing leaves": 0.3,
+     "unknown word": 0.6,
+     "which one": 0.5,
+     "word explained": 0.4583333333333333,
+     "yes or no": 0.48148148148148145
+    },
+    "in_sentence": {
+     "every turn": 0.5515151515151515,
+     "flawless conversations": 0.0,
+     "ask about new thing": 0.8181818181818182,
+     "describe": 0.4166666666666667,
+     "new thing described": 0.9090909090909091,
+     "new word used": 0.2727272727272727,
+     "same question, other thing": 0.0,
+     "scene": 0.8,
+     "thing arrives": 0.9090909090909091,
+     "thing changes": 0.5961538461538461,
+     "thing leaves": 0.5,
+     "unknown word": 0.5,
+     "which one": 0.46551724137931033,
+     "word explained": 0.4166666666666667,
+     "yes or no": 0.5185185185185185
+    },
+    "asks_again": {
+     "every turn": 0.7121212121212122,
+     "flawless conversations": 0.06666666666666667,
+     "ask about new thing": 0.6363636363636364,
+     "describe": 0.625,
+     "new thing described": 0.8181818181818182,
+     "new word used": 0.45454545454545453,
+     "same question, other thing": 0.38461538461538464,
+     "scene": 1.0,
+     "thing arrives": 1.0,
+     "thing changes": 0.7692307692307693,
+     "thing leaves": 0.7,
+     "unknown word": 0.6,
+     "which one": 0.7241379310344828,
+     "word explained": 0.6666666666666666,
+     "yes or no": 0.5740740740740741,
+     "share_of_words_asked": 0.47007553747821035
+    }
+   }
+  }
+ ]
+}

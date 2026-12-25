@@ -472,13 +472,11 @@ class Telling:
         if mind.changed is not self._scene_of:
             self._forget()
         words = [mind.listener.own_name(w) for w in tokenize_text(spelled_out(text.lower().strip()).replace("!", "."))]
-        sentences = sum(w in (".", "?") for w in words)
-        if words and sentences <= 1 and mind.puzzle is None and not getattr(mind, "unknown", None):
-            asked = self.request.hears(words, mind._nouns)
-            if asked != ELSE and not self._of_other_days(asked, words):
-                said = " ".join(self.recount(asked, words)) or self._from_memory(words)
-                if said:
-                    return Reply(said, "tell all", mind.last)
+        asked = self.asked_for(words)
+        if asked != ELSE:
+            said = " ".join(self.recount(asked, words)) or self._from_memory(words)
+            if said:
+                return Reply(said, "tell all", mind.last)
         before = {t: tuple(s) for t, s in getattr(mind, "story", {}).items()}
         scene, self._was = list(mind.scene), list(mind.changed.get(mind.last, ())) if mind.last else None
         reply = self.brain.say(text)
@@ -491,6 +489,14 @@ class Telling:
         self._follow(words, before, scene)
         self._pick_up_form(words)
         return reply
+
+    def asked_for(self, words: Sequence[str]) -> str:
+        """What it is asked to tell all about, or ELSE. Changes nothing."""
+        mind = self.conversation
+        if not words or sum(w in (".", "?") for w in words) > 1 or mind.puzzle is not None or getattr(mind, "unknown", None):
+            return ELSE
+        asked = self.request.hears(words, mind._nouns)
+        return ELSE if asked == ELSE or self._of_other_days(asked, words) else asked
 
     def _from_memory(self, words: Sequence[str]) -> Optional[str]:
         """There is nothing here to tell of, but there may have been on other days."""

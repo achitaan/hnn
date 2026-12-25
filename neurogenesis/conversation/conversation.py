@@ -77,7 +77,7 @@ _ACROSS = {"rel_left": "rel_right", "rel_right": "rel_left"}
 LOST = "i do not understand ."
 AGAIN = ("in", "other", "words")   # how a person says once more, differently, what was not understood
 _SENSED_BY = {"visual": "look_see", "tactile": "touch_feel", "taste": "taste_bite", "acoustic": "listen_hear"}
-_STOPS = frozenset(".?!;")
+STOPS = frozenset(".?!;")
 _CLASS = {THING: "<thing>", "quality": "<quality>", "act": "<act>", "place": "<place>", "relation": "<relation>", "side": "<side>", "not": "not"}
 NEW = "<new>"
 FELT_QUALITIES = tuple(w for w in ATTRIBUTE_WORDS if _HEAD_OF[w] != "visual")     # colours and the like rest on pictures
@@ -441,7 +441,7 @@ class Listener:
     def _interrupted(self, lesson: Lesson) -> Lesson:
         """People also say things that do not matter."""
         words, parts = list(lesson.words), list(lesson.parts)
-        stop = [words.pop()] if words[-1] in _STOPS else []
+        stop = [words.pop()] if words[-1] in STOPS else []
         for chance, at in ((self.INTERRUPTED, 0), (self.INTERRUPTED / 2, len(words))):
             if self.rng.random() < chance:
                 extra = ["mumble"] * int(self.rng.integers(1, 4))
@@ -589,7 +589,7 @@ class Conversation:
         if tuple(words[:len(AGAIN)]) == AGAIN and self._before is not None:
             words = words[len(AGAIN) + (words[len(AGAIN):][:1] == [","]):]
             unclear, stood = self._before
-            if any(w not in _STOPS for w in words):
+            if any(w not in STOPS for w in words):
                 self.__dict__.update(copy.deepcopy(stood))
                 self.listener.compare(self.listener.plain(unclear), self.listener.plain(words))
         self._before = (words, {k: copy.deepcopy(self.__dict__[k]) for k in self._STANDING})
@@ -599,14 +599,27 @@ class Conversation:
         """Whether this is meant for something else than talk that the brain can do; see `mind.Mind`."""
         return False
 
-    def _reply(self, words: Sequence[str]) -> Reply:
+    @staticmethod
+    def _sentences(words: Sequence[str]) -> List[List[str]]:
         sentences: List[List[str]] = [[]]
         for word in words:
             sentences[-1].append(word)
-            if word in _STOPS:
+            if word in STOPS:
                 sentences.append([])
+        return [words for words in sentences if any(w not in STOPS for w in words)]
+
+    def gist(self, words: Sequence[str]) -> List[Tuple[str, List[Tuple[str, str]]]]:
+        """What it would take these words to want, and the meanings that matter in them. Changes nothing."""
+        out = []
+        for sentence in self._sentences(words):
+            sentence = self.listener.plain(sentence)
+            kind, parts, _ = self.listener.understand(sentence, self.puzzle is not None)
+            out.append((kind, [(p, w if p == THING else self.listener.meaning(w) or w) for w, p in zip(sentence, parts) if p != LITTLE]))
+        return out
+
+    def _reply(self, words: Sequence[str]) -> Reply:
         said, kind = [], DESCRIBE
-        sentences = [words for words in sentences if any(w not in _STOPS for w in words)]
+        sentences = self._sentences(words)
         plain = [self.listener.plain(words) for words in sentences]
         self._as_said = {tuple(p): words for p, words in zip(plain, sentences)}
         sentences = plain

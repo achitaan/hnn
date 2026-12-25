@@ -18,7 +18,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from typing import List, Optional
+from typing import Any, List, Optional
 
 from neurogenesis.benchmarks.evaluate import run_full_benchmark_suite
 from neurogenesis.brain.connectome import DEVELOPMENTAL_STAGES, NeuroGenesisBrain
@@ -376,6 +376,10 @@ def cmd_gpt_parent(args: argparse.Namespace) -> int:
     return 0
 
 
+DEFAULT_EAR = "/tmp/neurogenesis_speech/ears/ear_1.npz"
+NO_EAR = "No ear found at {}. `python -m neurogenesis.hearing.benchmark` raises some in /tmp/neurogenesis_speech/ears."
+
+
 def cmd_gpt_talk(args: argparse.Namespace) -> int:
     from neurogenesis.brain.notebook import Notebook
     from neurogenesis.conversation.conversation import learn_to_converse
@@ -425,6 +429,22 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
     if args.every_skill:
         print('It can also do this: "i soak the pillow .", "why is it wet ?", "i want to drink something cold ."')
         print('And it remembers on other days what you said: "is the pillow wet ?", "what did i tell you yesterday ?", "who kicked the bell ?"')
+    mouth = None
+    if args.ear or args.voices:
+        from neurogenesis.hearing.corpus import SpokenWords
+        from neurogenesis.hearing.ear import Ear
+        from neurogenesis.hearing.talk import UNSURE, Mouth, SpokenTalk
+
+        path = Path(args.ear or DEFAULT_EAR)
+        if not path.exists():
+            print(NO_EAR.format(path), file=sys.stderr)
+            return 1
+        ear = Ear.load(path)
+        ear.UNSURE = UNSURE
+        mouth, spoken = Mouth(ear, SpokenWords(args.voices) if args.voices else None), SpokenTalk(ear, talk)
+        print("Type _ for a word you say into the microphone, or name a recording (bell.wav).")
+        if args.voices:
+            print("The other words are said by strangers. When it asks for a word, press Enter to have it said again.")
     print('Say something, such as "there is a bell and a pillow .", then "which one is loud ?".')
     print('Or tell it what somebody did, such as "the girl found a coin yesterday .". If it says that wrongly, say "no , the girl found a coin yesterday .".')
     if args.stories:
@@ -451,14 +471,48 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
         if line.lower().strip(" .!") == "good night":
             talk.sleep()
             print("good morning .")
-        else:
+            continue
+        if mouth is None:
             print(talk.say(line).text)
+            continue
+        said, typed = mouth.say(line)
+
+        def repeat(i: int, question: str) -> Any:
+            print(question)
+            try:
+                answer = input("> ").strip()
+            except EOFError:
+                return None
+            answer = answer or (typed[i] if args.voices or typed[i] == "_" else "")
+            again, _ = mouth.say(answer)
+            return again[0] if again else None
+        reply = spoken.say(said, repeat)
+        print(f"  (heard: {' '.join(spoken.heard)})\n{reply.text}")
     if listening is not None and listening.still():
         print("It goes on listening to real speech, and will be ready next time.")
     if args.save:
         talk.sleep()
         talk.save(saved)
         print(f"What it learned is kept in {saved}")
+    return 0
+
+
+def cmd_hear(args: argparse.Namespace) -> int:
+    import numpy as np
+
+    from neurogenesis.hearing import Ear, cochlea
+    from neurogenesis.hearing.talk import read_wav
+
+    if not Path(args.ear).exists():
+        print(NO_EAR.format(args.ear), file=sys.stderr)
+        return 1
+    ear = Ear.load(args.ear)
+    sounds = [cochlea(*read_wav(path)) for path in args.recordings]
+    spikes = ear.fire(np.stack(sounds))
+    for i, path in enumerate(args.recordings):
+        print(f"{path}: {', '.join(ear.hear(spikes[i]).likely)}")
+    if len(sounds) > 1:
+        print("as a sentence:", " ".join(ear.hear_sentence([spikes[i] for i in range(len(sounds))])))
     return 0
 
 
@@ -578,7 +632,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_talk.add_argument("--memory", default="talks/latest.npz", help="Where they are kept")
     p_talk.add_argument("--words", type=int, default=10000, help="How many real words it knows from descriptions (0 for none)")
     p_talk.add_argument("--set-phrases", action="store_true", help="Answer in the few sentences it learned whole, instead of building its own")
+    p_talk.add_argument("--ear", help="Listen with this ear, kept by the hearing benchmark: words may be spoken, and it asks for those it did not catch")
+    p_talk.add_argument("--voices", nargs="?", const="/tmp/neurogenesis_speech", help="Have strangers from the prepared recordings in this folder say what you type")
     p_talk.set_defaults(func=cmd_gpt_talk)
+
+    p_hear = sub.add_parser("hear", help="Which words are said in recordings (.wav, about a second with one word in the middle)")
+    p_hear.add_argument("recordings", nargs="+")
+    p_hear.add_argument("--ear", default=DEFAULT_EAR, help="An ear kept by the hearing benchmark")
+    p_hear.set_defaults(func=cmd_hear)
 
     p_grammar = sub.add_parser("grammar", help="Raise a brain on real sentences and hear how wrong a sentence sounds to it")
     p_grammar.add_argument("--heard", type=int, default=20000, help="Sentences it hears first")

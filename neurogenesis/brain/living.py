@@ -360,6 +360,8 @@ class Dweller(Housekeeper):
             return float(self.answers[thing, word])
         if word in self.wondering:
             return 0.5
+        if word not in self.words:       # a colour, which it has never asked anybody about; without this "bring me something red ." failed
+            return float(np.clip(0.5 + self._clearly(word, state) / 2, 0.0, 1.0))
         return self.standards.likely(word, self._clearly(word, state))
 
     def _clearly(self, word: str, state: State) -> float:
