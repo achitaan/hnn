@@ -265,8 +265,9 @@ def _seen(world: EmbodiedWorld, thing: str, rng: np.random.Generator) -> Dict[st
 def _form(said: Sequence[str]) -> Marks:
     """How long and how varied sentences are, whatever they say."""
     shapes = [shape_of(re.sub(r"\bthe (?:girl|boy|woman|man|dog|ball|book|cup)\b", "the N", s)) for s in said]
-    pieces = [shapes[i:i + 60] for i in range(0, len(shapes) - 59, 60)] or [shapes]
-    return {"words": float(np.mean([len([w for w in s.split() if w not in ",."]) for s in said])), "different shapes in 60": float(np.mean([len(set(p)) for p in pieces])) if len(shapes) >= 60 else float("nan")}
+    pieces = [shapes[i:i + 60] for i in range(0, len(shapes) - 59, 60)]
+    out = {"words": float(np.mean([len([w for w in s.split() if w not in ",."]) for s in said]))}
+    return {**out, "different shapes in 60": float(np.mean([len(set(p)) for p in pieces]))} if pieces else out
 
 
 def scenes(brain: Telling, narrator: Narrator, seed: int, final: bool, n: int = 40) -> Dict[str, Any]:
@@ -369,7 +370,7 @@ def asked(brain: Telling, seed: int, final: bool) -> Dict[str, Any]:
 def get_brain(seed: int, folder: Path) -> Telling:
     path = folder / "telling" / str(seed)
     talk = Talk(get_mind(seed, "all", folder), get_speaker(seed, folder))
-    fresh = not all(p.exists() for p in Telling._paths(path))
+    fresh = not Telling.kept_at(path)
     brain = Telling.around(talk, path, seed=seed)
     if fresh:
         path.parent.mkdir(parents=True, exist_ok=True)

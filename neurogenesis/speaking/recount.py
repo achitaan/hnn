@@ -528,6 +528,10 @@ class Telling:
     def _paths(path: str | Path) -> Tuple[Path, Path]:
         return Path(path).with_suffix(".teller.npz"), Path(path).with_suffix(".request.npz")
 
+    @classmethod
+    def kept_at(cls, path: str | Path) -> bool:
+        return all(p.exists() for p in cls._paths(path))
+
     def save(self, path: str | Path) -> None:
         self.brain.save(path)
         self.save_telling(path)
@@ -547,8 +551,8 @@ class Telling:
         cpp = mind.model.backend == "cpp"
         seed = mind.model.seed if seed is None else seed
         request = Request(seed, cpp)
-        kept = None if path is None else cls._paths(path)
-        if kept is not None and all(p.exists() for p in kept):
+        if path is not None and cls.kept_at(path):
+            kept = cls._paths(path)
             teller = Teller.load(kept[0], _evokes(mind.model), cpp)
             data = np.load(kept[1], allow_pickle=False)
             meta = json.loads(str(data["meta_json"]))

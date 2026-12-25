@@ -1,0 +1,2455 @@
+{
+ "seeds": [
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008
+ ],
+ "summary": {
+  "told | heard | well formed": [
+   0.9819,
+   0.0093
+  ],
+  "told | heard | says what was meant": [
+   0.9781,
+   0.0112
+  ],
+  "told | heard | words": [
+   11.7681,
+   0.3552
+  ],
+  "told | heard | link-grammar": [
+   0.9775,
+   0.009
+  ],
+  "told | kept out | well formed": [
+   0.9712,
+   0.0145
+  ],
+  "told | kept out | says what was meant": [
+   0.9606,
+   0.0142
+  ],
+  "told | kept out | words": [
+   17.0531,
+   0.6248
+  ],
+  "told | kept out | link-grammar": [
+   0.9644,
+   0.0081
+  ],
+  "told | longer | well formed": [
+   0.9494,
+   0.0159
+  ],
+  "told | longer | says what was meant": [
+   0.9381,
+   0.0222
+  ],
+  "told | longer | words": [
+   31.515,
+   0.2506
+  ],
+  "told | longer | link-grammar": [
+   0.92,
+   0.023
+  ],
+  "told | new words | well formed": [
+   0.9656,
+   0.0095
+  ],
+  "told | new words | says what was meant": [
+   0.9644,
+   0.0081
+  ],
+  "told | new words | words": [
+   11.6694,
+   0.3999
+  ],
+  "told | new words | link-grammar": [
+   0.9712,
+   0.0114
+  ],
+  "speaker | teller | well formed": [
+   0.961,
+   0.0191
+  ],
+  "speaker | teller | says what was meant": [
+   0.9595,
+   0.0189
+  ],
+  "speaker | speaker | well formed": [
+   0.982,
+   0.0104
+  ],
+  "speaker | speaker | says what was meant": [
+   0.981,
+   0.0091
+  ],
+  "scenes | now | well formed": [
+   0.9986,
+   0.0025
+  ],
+  "scenes | now | true": [
+   0.9489,
+   0.024
+  ],
+  "scenes | now | true if well formed": [
+   0.9502,
+   0.0239
+  ],
+  "scenes | now | says what was meant": [
+   0.9982,
+   0.0037
+  ],
+  "scenes | now | parts": [
+   2.2268,
+   0.0266
+  ],
+  "scenes | now | covers": [
+   0.9621,
+   0.0176
+  ],
+  "scenes | now | said otherwise when asked again": [
+   0.5214,
+   0.0286
+  ],
+  "scenes | now | sentences in a story": [
+   7.1438,
+   0.1886
+  ],
+  "scenes | now | words": [
+   11.1425,
+   0.171
+  ],
+  "scenes | now | different shapes in 60": [
+   45.5625,
+   0.7262
+  ],
+  "scenes | now | link-grammar": [
+   0.9807,
+   0.0096
+  ],
+  "scenes | before | covers": [
+   0.0,
+   0.0
+  ],
+  "scenes | before | sentences in a story": [
+   1.0,
+   0.0
+  ],
+  "scenes | before | words": [
+   4.775,
+   0.0718
+  ],
+  "scenes | before | link-grammar": [
+   1.0,
+   0.0
+  ],
+  "scenes | narrator | words": [
+   7.7962,
+   0.1717
+  ],
+  "scenes | narrator | different shapes in 60": [
+   17.9115,
+   0.8755
+  ],
+  "scenes | narrator | link-grammar": [
+   0.9995,
+   0.0009
+  ],
+  "asked | all heard": [
+   0.6042,
+   0.1083
+  ],
+  "asked | happened heard": [
+   0.7188,
+   0.1499
+  ],
+  "asked | told heard": [
+   0.9375,
+   0.0625
+  ],
+  "asked | something else taken for it": [
+   0.0006,
+   0.0016
+  ],
+  "talk | before | every turn": [
+   0.8989,
+   0.0261
+  ],
+  "talk | before | flawless conversations": [
+   0.3875,
+   0.0637
+  ],
+  "talk | now | every turn": [
+   0.8989,
+   0.0261
+  ],
+  "talk | now | flawless conversations": [
+   0.3875,
+   0.0637
+  ]
+ },
+ "per_seed": [
+  {
+   "seed": 1001,
+   "told": {
+    "heard": {
+     "well formed": 0.98,
+     "says what was meant": 0.98,
+     "words": 11.98,
+     "link-grammar": 0.975,
+     "_wrong": [
+      "when you listen the wood , it is blue , and it was crunchy .",
+      "the rock that the girls held at looked white .",
+      "when you listen the chili , it is soft , and the rocks looked round .",
+      "there is a coffee beside a coin , the coin and the banana do not look white , and the banana does not look yellow ."
+     ]
+    },
+    "kept out": {
+     "well formed": 0.975,
+     "says what was meant": 0.97,
+     "words": 16.98,
+     "link-grammar": 0.98,
+     "_wrong": [
+      "the bread was quiet and crunchy , it is saltier than the chocolate , and i do not listen to it .",
+      "the girl soaked the coins , so they are cold now and were sweeter than the mint .",
+      "when the man looked the bell , it sounded loud and crunchy , but it was wet and soft .",
+      "there was some rock beside some bread and the bread was yellow .",
+      "there was some strawberry beside some coffee and i ride the coffee , but the coffee looks white .",
+      "the chilis that i bit were looked green and red , and the chilis and the mint are hard ."
+     ]
+    },
+    "longer": {
+     "well formed": 0.92,
+     "says what was meant": 0.895,
+     "words": 31.175,
+     "link-grammar": 0.905,
+     "_wrong": [
+      "when i hold the ice , it looks red and you cooled the chocolate , and you do not bite the chocolate because the chocolate is dangerous .",
+      "the sponge and the cactus felt hard and smooth , the women made the cactus , you drop the cactus , and the cactus is cold , but the cactus is not round and they are not cool the coffee .",
+      "i listen the coffee , the women hold it , they threw it , i touch the pillows , the pillows are yellow , and the women dropped the pillows .",
+      "there is some chocolate , it is loud , it is not greener than the sponge , and you do not bite the sponge because the sponge is dangerous and the sponge was not more savory than the honey .",
+      "there is a bell beside the ice and the flower that i touch is green and round , the chocolate looks brown , and the woman tastes the chocolate and the chocolate is soft and hot .",
+      "the coin that the boy bites does sound loud , and you held it and it was brown and round .",
+      "the snow that i bit did taste spicy , and the man tasted the honey and the honey was not spicy , and the honey is brown .",
+      "the girl looked the banana and it was salty and sour , and it is yellow and green , but the ice is not yellow .",
+      "the lemon and the pillow are yellow , you do not look at the pillow , and you can do not look at the pillow because the pillow is dangerous and the boy does not heat the pillow , but the pillow was sour and salty .",
+      "do not look it because it is sharp , but it was round and yellow and the boy soaked it , so it tastes savory and spicy now and i pulled it ."
+     ]
+    },
+    "new words": {
+     "well formed": 0.96,
+     "says what was meant": 0.96,
+     "words": 11.78,
+     "link-grammar": 0.97,
+     "_wrong": [
+      "there is an elipo and a ubavo .",
+      "there were two kikis , a elipo and a feather but the feather is brown .",
+      "the tove that i taste at looks round , white and bright .",
+      "when the woman listens the dax , it is not loud , and the elipo and the embers are white , yellow and blue .",
+      "there was an ubavo beside a orange but the wugs were not loud .",
+      "there is a tove and a ember and the ember looked round .",
+      "there are four wugs beside a imona and the ubavos did not taste salty .",
+      "there was a dax and a elipo ."
+     ]
+    }
+   },
+   "speaker": {
+    "teller": {
+     "well formed": 0.976,
+     "says what was meant": 0.976,
+     "_wrong": [
+      "you can listen the bread because it is not dangerous .",
+      "the wood that i tasted at felt soft .",
+      "i looked it .",
+      "you can listen the sponge because it is not dangerous .",
+      "i listened the ice .",
+      "the lemon that i taste at looks white and brown ."
+     ]
+    },
+    "speaker": {
+     "well formed": 0.996,
+     "says what was meant": 0.992,
+     "_wrong": [
+      "the wood that i touched was sweet and savory .",
+      "it was savorier than the pillows ."
+     ]
+    }
+   },
+   "scenes": {
+    "now": {
+     "well formed": 1.0,
+     "true": 0.9475524475524476,
+     "true if well formed": 0.9475524475524476,
+     "says what was meant": 1.0,
+     "parts": 2.265734265734266,
+     "covers": 0.971830985915493,
+     "said otherwise when asked again": 0.5597269624573379,
+     "sentences in a story": 7.15,
+     "words": 11.465034965034965,
+     "different shapes in 60": 45.25,
+     "_malformed": [],
+     "_untrue": [
+      "you cooled it , so it is crunchy and hard now .",
+      "the chili sounds crunchy , it tastes spicy , and it feels sharp .",
+      "do not touch it because it is sharp .",
+      "you dropped it , so it is loud now .",
+      "you cooled it , so it is crunchy and loud now .",
+      "the mint feels soft , it tastes bitter , and it looks green .",
+      "the mint sounds quiet , it tastes bitter , and it feels soft .",
+      "the snow is quiet , it is cold and soft , and you cooled it .",
+      "the cactus is rough , but the lemon is not rough and the rock is louder than the cactus .",
+      "the chili sounds quiet , it tastes spicy , and it feels sharp .",
+      "do not touch it because it is sharp .",
+      "the mint is soft , it is bitter , and it is green .",
+      "the lemon is yellow , it is quiet and is sour , and you dropped it .",
+      "the fire is loud , but the mint is not loud and the lemon is quiet , but the fire is not quiet ."
+     ],
+     "_said": [
+      "there is a bell , a flower and a watermelon .",
+      "the bell feels dry and hard , it sounds loud , and it looks yellow .",
+      "the flower is quiet and is round and red .",
+      "i soaked it , so it is wet now and you told me that it is hard .",
+      "the watermelon tastes sweet , it feels wet and sounds crunchy , and you told me that it is cold .",
+      "the watermelon is louder than the flower and the bell and the flower are smooth .",
+      "the fire is gone .",
+      "there is some coffee , some wood and some water .",
+      "the coffee sounds quiet , it tastes bitter , and it feels smooth and wet .",
+      "do not touch it because it is hot .",
+      "the wood feels hard and dry and sounds crunchy .",
+      "the water is blue , it is loud , and it is cold and smooth .",
+      "you cooled it , so it is crunchy and hard now .",
+      "the coffee and the water are smooth and the coffee is smoother than the wood .",
+      "you told me that the boy hugged the cup and that the girl touched the book .",
+      "there is some honey , a chili and a pretzel .",
+      "the honey tastes sweet , it looks yellow and feels smooth and soft , and you told me that it is not crunchy .",
+      "the chili sounds crunchy , it tastes spicy , and it feels sharp .",
+      "do not touch it because it is sharp .",
+      "you told me that it is quiet ."
+     ],
+     "_missed": [
+      "('do', 'you', 'cool', 'water', False)",
+      "('do', 'you', 'drop', 'watermelon', False)",
+      "('do', 'you', 'cool', 'lemon', False)",
+      "('do', 'you', 'cool', 'snow', False)",
+      "('do', 'you', 'drop', 'lemon', False)",
+      "('said', 'mint', 'smooth', False)"
+     ],
+     "link-grammar": 0.972027972027972
+    },
+    "before": {
+     "covers": 0.0,
+     "sentences in a story": 1.0,
+     "words": 4.675,
+     "_said": [
+      "the flower is hard .",
+      "the water is hard and blue .",
+      "it is the chili .",
+      "i do not understand .",
+      "no , the pretzel is hard .",
+      "i do not understand .",
+      "it is the fire .",
+      "it is the snow .",
+      "it is the chili .",
+      "the apple looks red and round ."
+     ],
+     "link-grammar": 1.0
+    },
+    "narrator": {
+     "words": 7.78781512605042,
+     "different shapes in 60": 18.714285714285715,
+     "_said": [
+      "there is a bell next to a flower .",
+      "there is a flower next to a watermelon .",
+      "there is a yellow bell .",
+      "the bell is not hot , so you can touch it .",
+      "there is a flower and it is round .",
+      "there is a red watermelon .",
+      "the watermelon is not hot , so you can touch it .",
+      "the bell is louder than the flower .",
+      "the bell is loud but the flower is quiet .",
+      "the bell is loud but the flower is not ."
+     ],
+     "link-grammar": 0.9978991596638656
+    }
+   },
+   "asked": {
+    "all heard": 0.5,
+    "happened heard": 0.75,
+    "told heard": 1.0,
+    "something else taken for it": 0.0,
+    "_wrong": [
+     [
+      "what can you see around you ?",
+      "else"
+     ],
+     [
+      "what can you see around you ?",
+      "else"
+     ],
+     [
+      "what can you see around you ?",
+      "else"
+     ],
+     [
+      "say everything that comes to mind .",
+      "else"
+     ],
+     [
+      "say everything that comes to mind .",
+      "else"
+     ],
+     [
+      "say everything that comes to mind .",
+      "else"
+     ],
+     [
+      "what all do you see ?",
+      "else"
+     ],
+     [
+      "what all do you see ?",
+      "else"
+     ],
+     [
+      "what all do you see ?",
+      "else"
+     ],
+     [
+      "describe it all to me .",
+      "else"
+     ],
+     [
+      "describe it all to me .",
+      "else"
+     ],
+     [
+      "describe it all to me .",
+      "else"
+     ],
+     [
+      "tell me as much as you can about the strawberry .",
+      "else"
+     ],
+     [
+      "tell me as much as you can about the bell .",
+      "else"
+     ],
+     [
+      "tell me as much as you can about the sponge .",
+      "else"
+     ],
+     [
+      "what is in front of you ?",
+      "else"
+     ],
+     [
+      "what is in front of you ?",
+      "else"
+     ],
+     [
+      "what is in front of you ?",
+      "else"
+     ],
+     [
+      "what went on here ?",
+      "else"
+     ],
+     [
+      "what went on here ?",
+      "else"
+     ]
+    ]
+   },
+   "talk": {
+    "before": {
+     "every turn": 0.9363636363636364,
+     "flawless conversations": 0.5
+    },
+    "now": {
+     "every turn": 0.9363636363636364,
+     "flawless conversations": 0.5
+    }
+   }
+  },
+  {
+   "seed": 1002,
+   "told": {
+    "heard": {
+     "well formed": 0.975,
+     "says what was meant": 0.975,
+     "words": 11.21,
+     "link-grammar": 0.995,
+     "_wrong": [
+      "you hid the bells and the bread that the man bit was tasted spicy , sour and savory .",
+      "there was some fire next to some coffee .",
+      "the pretzels that the girl holds are red look round and brown , but they were crunchy .",
+      "the chocolate that the woman bites does taste bitter .",
+      "the mint that the girl tasted did taste salty ."
+     ]
+    },
+    "kept out": {
+     "well formed": 0.97,
+     "says what was meant": 0.97,
+     "words": 17.085,
+     "link-grammar": 0.96,
+     "_wrong": [
+      "they were spicy and do not greener than the wood , but it was rough and hard .",
+      "you listen the strawberry and it tastes sour and savory , and the boy listened to it .",
+      "the snow that the girls bite does feel smooth , and the snow and the coffee were hard , cold and wet .",
+      "the sponge is hotter than the bread , but the bread sounded loud and the ice that the boy touched .",
+      "there is some mint next to some snow and the girl throws the wood , but the wood is not sweet .",
+      "the chocolate and the wood tasted sweet and the man looked at it ."
+     ]
+    },
+    "longer": {
+     "well formed": 0.94,
+     "says what was meant": 0.93,
+     "words": 31.295,
+     "link-grammar": 0.915,
+     "_wrong": [
+      "the chili that the women held did sound crunchy , and they bit it and it looked red , and they hold it and it does not look green .",
+      "the man dropped them , the fires and the lemon taste salty , sour and savory , and the rocks sound loud and crunchy , but the rocks tasted sweet , spicy and salty and the rocks are sharp , so do not touch them .",
+      "you cool the coffee , the boy listened to it , and he tasted it , but it was bitter , that he heated it , and you told me that you soaked the water .",
+      "the rocks and the bananas taste bitter , but the bananas sounded crunchy and the bananas are dangerous , so do not taste them .",
+      "the water that you look at does not feel wet , but the coffee feels wet , it sounds quiet and crunchy , and the boy did not listen to the coffee .",
+      "i soaked the watermelons , but they are not bitter , the cactus was dry , rough and sharp than the coin is crunchier than the snow , the snow does not sound crunchy , and the men did not touch the snow .",
+      "there is a lemon and some snow , but the snow is quiet , it is crunchier than the apple and i cut the apple , and you do not soak the apple .",
+      "the coin and the apple were soft and the chocolate that the woman tasted was bright , round and white , but the chocolate is not brown .",
+      "you can listen to the watermelon because the watermelon is not hot and the boys cooled it , so it is crunchy , that the watermelon and the apple were green and yellow , and you told me that the apple feels cold and soft .",
+      "there was some coin next to some coffee and you can listen to the coffee because the coffee is not hot and the flowers felt cold ."
+     ]
+    },
+    "new words": {
+     "well formed": 0.955,
+     "says what was meant": 0.955,
+     "words": 11.93,
+     "link-grammar": 0.98,
+     "_wrong": [
+      "i carried it and the wug that the man holds to looks brown , green and blue .",
+      "do not look to the ember because the ember is hot .",
+      "there are four feathers and a orange and the orange and the tove were not white .",
+      "there were four toves and a orange and you told me that it was savory .",
+      "there was an ubavo , a orange and a kiki and when you hold the kiki , the kiki feels dry and soft .",
+      "there is an orange , a ember and a peach .",
+      "the imona that i hold does sound crunchy and quiet , and it is savory .",
+      "the ubavos that i touched at felt wet and rough .",
+      "there were four ubavos , two oranges and a elipo and the peaches were bitter , salty and sweet ."
+     ]
+    }
+   },
+   "speaker": {
+    "teller": {
+     "well formed": 0.956,
+     "says what was meant": 0.956,
+     "_wrong": [
+      "the honey that i touch to looks red and green .",
+      "you can listen the wood because it is not hot .",
+      "the bread that i touch does sound quiet .",
+      "the mint that i touch does feel soft .",
+      "you can listen the coin because it is not sharp .",
+      "when i listened the strawberry , it looked bright and brown .",
+      "the watermelon that i touch to sounds crunchy and quiet .",
+      "you can listen the bell because it is not sharp .",
+      "the cactuses that i hold to feel smooth and wet .",
+      "there was some flower next to some bread ."
+     ]
+    },
+    "speaker": {
+     "well formed": 0.968,
+     "says what was meant": 0.968,
+     "_wrong": [
+      "there is a chili beside some watermelon .",
+      "there is an apple beside some pretzel .",
+      "there is some ice beside some lemon .",
+      "i hold a bread .",
+      "there was a chili beside some apple .",
+      "i bit some rock .",
+      "it was bitterer than the chili .",
+      "there was a chili beside some apple ."
+     ]
+    }
+   },
+   "scenes": {
+    "now": {
+     "well formed": 1.0,
+     "true": 0.9333333333333333,
+     "true if well formed": 0.9333333333333333,
+     "says what was meant": 1.0,
+     "parts": 2.2140350877192985,
+     "covers": 0.9444444444444444,
+     "said otherwise when asked again": 0.49477351916376305,
+     "sentences in a story": 7.125,
+     "words": 11.119298245614035,
+     "different shapes in 60": 46.25,
+     "_malformed": [],
+     "_untrue": [
+      "the rock sounds loud , it feels hard and dry , and do not touch it because it is sharp .",
+      "i cooled it , so it is crunchy and cold now .",
+      "the rock is dry and you heated it , so it is soft and hot now .",
+      "the mint is green , it is quiet , and it is bitter .",
+      "the rock feels hard and dry , it sounds loud , and do not touch it because it is sharp .",
+      "you cooled it , so it is crunchy and hard now .",
+      "do not touch it because it is sharp .",
+      "the mint is bitter , it is cold and it is green , and you told me that it is loud .",
+      "the mint tastes bitter , it looks green and it feels cold , and you told me that it is not red .",
+      "do not touch it because it is sharp .",
+      "the mint sounds quiet , it looks green , and it tastes bitter .",
+      "the rock sounds loud , it feels hard and dry , and do not touch it because the rock is sharp .",
+      "do not touch it because it is sharp .",
+      "i cooled it , so it is crunchy now and you told me that it is hard ."
+     ],
+     "_said": [
+      "there is some coffee and a rock .",
+      "the coffee tastes bitter , it sounds quiet , and it feels smooth and soft .",
+      "do not touch it because it is hot .",
+      "the rock is cold and hard , you cooled it , and you told me that it is quiet .",
+      "the rock is cold , but the coffee is not cold and the coffee is smoother than the rock .",
+      "there is some wood , a strawberry and some honey .",
+      "the wood feels hard and dry , it sounds loud , and it looks brown .",
+      "the strawberry looks red , it feels soft , and it sounds quiet .",
+      "the honey sounds quiet , it feels smooth and soft , and it looks yellow .",
+      "the honey is smoother than the strawberry and the strawberry is rougher than the honey .",
+      "you told me that the strawberry washed the wood .",
+      "there is some honey , an apple and a rock .",
+      "there is a cactus .",
+      "the honey is smooth and soft , it is sweet , and it is quiet .",
+      "i heated it and i heated it , so it is hot now .",
+      "do not touch it because it is hot .",
+      "the apple looks red , it feels smooth , and it tastes sweet .",
+      "the rock sounds loud , it feels hard and dry , and do not touch it because it is sharp .",
+      "the cactus looks green , it sounds quiet , and it tastes bitter .",
+      "do not touch it because it is sharp ."
+     ],
+     "_missed": [
+      "('do', 'you', 'soak', 'honey', False)",
+      "('do', 'i', 'cool', 'coffee', False)",
+      "('do', 'you', 'heat', 'rock', False)",
+      "('do', 'you', 'cool', 'coffee', False)",
+      "('said', 'mint', 'loud', False)",
+      "('said', 'mint', 'red', True)",
+      "('do', 'i', 'cool', 'snow', False)",
+      "('said', 'snow', 'hard', False)",
+      "('do', 'i', 'cool', 'strawberry', False)",
+      "('do', 'i', 'cool', 'sponge', False)",
+      "('do', 'i', 'cool', 'sponge', False)"
+     ],
+     "link-grammar": 0.9789473684210527
+    },
+    "before": {
+     "covers": 0.0,
+     "sentences in a story": 1.0,
+     "words": 4.65,
+     "_said": [
+      "it is the rock .",
+      "the strawberry looks red and wet .",
+      "it is the cactus .",
+      "the pillow is loud .",
+      "it is the honey .",
+      "it is the ice .",
+      "the banana looks yellow and smooth .",
+      "the coin is loud .",
+      "the coffee is hard and wet .",
+      "the rock is hard and rough ."
+     ],
+     "link-grammar": 1.0
+    },
+    "narrator": {
+     "words": 8.09284332688588,
+     "different shapes in 60": 17.5,
+     "_said": [
+      "there is some coffee beside some rock .",
+      "there is some coffee .",
+      "do not touch the coffee because it is hot .",
+      "there is a rock .",
+      "do not touch the rock because it is sharp .",
+      "the coffee is smoother than the rock .",
+      "the coffee is smooth but the rock is rough .",
+      "the coffee is smooth but the rock is not smooth .",
+      "there is some wood beside some strawberry .",
+      "there is a strawberry beside some honey ."
+     ],
+     "link-grammar": 1.0
+    }
+   },
+   "asked": {
+    "all heard": 0.6666666666666666,
+    "happened heard": 0.875,
+    "told heard": 0.875,
+    "something else taken for it": 0.0,
+    "_wrong": [
+     [
+      "what all do you see ?",
+      "told"
+     ],
+     [
+      "what all do you see ?",
+      "told"
+     ],
+     [
+      "what all do you see ?",
+      "told"
+     ],
+     [
+      "describe it all to me .",
+      "else"
+     ],
+     [
+      "describe it all to me .",
+      "else"
+     ],
+     [
+      "describe it all to me .",
+      "else"
+     ],
+     [
+      "tell me as much as you can about the watermelon .",
+      "else"
+     ],
+     [
+      "tell me as much as you can about the chocolate .",
+      "else"
+     ],
+     [
+      "tell me as much as you can about the chocolate .",
+      "else"
+     ],
+     [
+      "what is in front of you ?",
+      "else"
+     ],
+     [
+      "what is in front of you ?",
+      "else"
+     ],
+     [
+      "what is in front of you ?",
+      "else"
+     ],
+     [
+      "what went on here ?",
+      "else"
+     ],
+     [
+      "what went on here ?",
+      "else"
+     ],
+     [
+      "what went on here ?",
+      "else"
+     ],
+     [
+      "what did i say earlier ?",
+      "happened"
+     ],
+     [
+      "what did i say earlier ?",
+      "happened"
+     ],
+     [
+      "what did i say earlier ?",
+      "happened"
+     ]
+    ]
+   },
+   "talk": {
+    "before": {
+     "every turn": 0.9022727272727272,
+     "flawless conversations": 0.325
+    },
+    "now": {
+     "every turn": 0.9022727272727272,
+     "flawless conversations": 0.325
+    }
+   }
+  },
+  {
+   "seed": 1003,
+   "told": {
+    "heard": {
+     "well formed": 0.995,
+     "says what was meant": 0.995,
+     "words": 11.56,
+     "link-grammar": 0.98,
+     "_wrong": [
+      "yes , the coffee is not hot , so you can listen it ."
+     ]
+    },
+    "kept out": {
+     "well formed": 0.98,
+     "says what was meant": 0.955,
+     "words": 16.075,
+     "link-grammar": 0.96,
+     "_wrong": [
+      "the apples that i touch are wet .",
+      "the pillow that the women taste is sweet and bitter .",
+      "the wood that i bite does round .",
+      "okay , the snow that i touched was crunchy and quiet .",
+      "the flower that i hold is white and round , and the fires were wet and sharp .",
+      "the lemon that i listen to does sweet .",
+      "the strawberry that i hold does green , and the cactus did not look green .",
+      "you told me that the boys touched it , that the bells were round and red , and that you looked at them .",
+      "the coffee that the boys taste is sweet , sour and bitter ."
+     ]
+    },
+    "longer": {
+     "well formed": 0.955,
+     "says what was meant": 0.945,
+     "words": 31.415,
+     "link-grammar": 0.91,
+     "_wrong": [
+      "the chili that the boy looks at did green and red , and you listen to it and it is sweet , sour and salty , and you tasted the banana and the banana was spicy .",
+      "there was some pretzel next to some coffee , the coffee tastes salty and savory , and the girl listens to the coffee and the coffee is cold , and you touched the water .",
+      "the chocolate that you touched did green , it is blue and bright , and it looked round .",
+      "the watermelon that the boy bit was spicy and sour and it is bitter , and you drop it , and the watermelon and the lemons are quiet .",
+      "it is wet , i do not paint it i soaked the bells , the girls taste the snow and you see the snow , and the snow is loud .",
+      "the rock was bitter , salty and sour , i touch it was the strawberry was yellow , and the strawberry and the apple are blue .",
+      "there is an apple two coins and the chilis are hot , so do not taste the chilis and i touched the chilis and the chilis were sour and savory .",
+      "the ice that the boy tastes is yellow and round , and he soaked it , so it is white , brown and green now , but it was hot and rough .",
+      "you can listen the sponge because it is not hot , but the lemons felt rough , the honey looks brown , and the honey is white , bright and blue , but the apples do not taste sweet .",
+      "there is a rough rock i drop the strawberries , and the strawberries and the snow felt dry ."
+     ]
+    },
+    "new words": {
+     "well formed": 0.97,
+     "says what was meant": 0.97,
+     "words": 11.125,
+     "link-grammar": 0.975,
+     "_wrong": [
+      "the feather that you bit at was crunchy and quiet .",
+      "there was a kiki , a feather and a ubavo and the ubavo felt rough , but the ubavo is not spicy .",
+      "there are four embers and a imona .",
+      "when you listen the feather , it is not loud , and i tasted it .",
+      "there are two feathers next to a imona .",
+      "the orange is hot , so do not touch to it ."
+     ]
+    }
+   },
+   "speaker": {
+    "teller": {
+     "well formed": 0.92,
+     "says what was meant": 0.92,
+     "_wrong": [
+      "the coin that i listened was not smooth .",
+      "do not listen the fire because it is hot .",
+      "the pretzel that i bit did feel sharp .",
+      "i did not listen it .",
+      "the pillows were not bitterer than the sponges .",
+      "there was a chocolate beside a lemon .",
+      "when i listen the banana , it is edible .",
+      "the chili that i taste did feel hot .",
+      "i listen to some cactus .",
+      "i listen the flowers and they do not look green ."
+     ]
+    },
+    "speaker": {
+     "well formed": 0.992,
+     "says what was meant": 0.992,
+     "_wrong": [
+      "i listen to some cactus .",
+      "there is some rough apple ."
+     ]
+    }
+   },
+   "scenes": {
+    "now": {
+     "well formed": 1.0,
+     "true": 0.9663299663299664,
+     "true if well formed": 0.9663299663299664,
+     "says what was meant": 1.0,
+     "parts": 2.202020202020202,
+     "covers": 0.978448275862069,
+     "said otherwise when asked again": 0.5284280936454849,
+     "sentences in a story": 7.425,
+     "words": 11.016835016835017,
+     "different shapes in 60": 45.0,
+     "_malformed": [],
+     "_untrue": [
+      "the mint tastes bitter , it sounds quiet , and it looks green .",
+      "the coffee and the ice are smooth and the ice is smooth , but the mint is rough .",
+      "you dropped it , so it is dry now .",
+      "the bread and the honey are dry and the honey is smoother than the bread .",
+      "the mint sounds quiet , it tastes bitter and it feels soft , and you told me that it is green .",
+      "the mint sounds quiet , it tastes bitter , and it feels soft .",
+      "the mint feels soft , it tastes bitter , and it sounds quiet .",
+      "the mint tastes bitter , it sounds quiet , and it looks green .",
+      "you cooled it , so it is crunchy and loud now .",
+      "you heated it , so it is loud and dry now and do not touch it because it is hot ."
+     ],
+     "_said": [
+      "there is a banana and a rock .",
+      "the banana sounds quiet , it tastes sweet , and it feels smooth .",
+      "the rock is loud , it is hard and cold , and i soaked it , so it is wet now .",
+      "the banana is smoother than the rock and the banana and the rock are cold .",
+      "there is a mint , some coffee and a lemon .",
+      "there is some ice .",
+      "the mint tastes bitter , it sounds quiet , and it looks green .",
+      "the coffee tastes bitter , it sounds quiet , and it feels smooth and wet .",
+      "the lemon looks yellow , it tastes sour , and it sounds quiet .",
+      "the ice feels hard and cold and sounds crunchy .",
+      "the coffee and the ice are smooth and the ice is smooth , but the mint is rough .",
+      "there is a coin .",
+      "the coin is white , it is hard and cold , and it is loud .",
+      "i soaked it , so it is wet now .",
+      "the water is gone .",
+      "there is a flower , a pretzel and a banana .",
+      "the flower is soft and smooth , it is quiet , and it is red .",
+      "you cooled it and i soaked it , so it is wet and cold now .",
+      "the pretzel is loud and crunchy and it is salty and savory .",
+      "i soaked it , so it is wet and cold now ."
+     ],
+     "_missed": [
+      "('do', 'ice', 'find', 'mint', True)",
+      "('do', 'you', 'drop', 'honey', False)",
+      "('said', 'mint', 'green', False)",
+      "('do', 'you', 'cool', 'lemon', False)",
+      "('do', 'you', 'heat', 'strawberry', False)"
+     ],
+     "link-grammar": 0.9764309764309764
+    },
+    "before": {
+     "covers": 0.0,
+     "sentences in a story": 1.0,
+     "words": 4.825,
+     "_said": [
+      "the rock is hard and rough .",
+      "what does absolutely mean ? .",
+      "it is the water .",
+      "what does absolutely mean ? .",
+      "the snow is smooth .",
+      "the cactus is smooth .",
+      "it is the pillow .",
+      "the bread is wet .",
+      "it is the coffee .",
+      "it is the bread ."
+     ],
+     "link-grammar": 1.0
+    },
+    "narrator": {
+     "words": 7.91254752851711,
+     "different shapes in 60": 17.875,
+     "_said": [
+      "there is a banana next to a rock .",
+      "there is a banana and it is yellow .",
+      "the banana is not hot , so you can touch it .",
+      "there is a rock .",
+      "the banana is smoother than the rock .",
+      "the banana is smooth but the rock is rough .",
+      "the banana is smooth but the rock is not .",
+      "the banana and the rock are dry .",
+      "there is a mint beside some coffee .",
+      "there is some coffee next to a lemon ."
+     ],
+     "link-grammar": 1.0
+    }
+   },
+   "asked": {
+    "all heard": 0.75,
+    "happened heard": 0.375,
+    "told heard": 0.875,
+    "something else taken for it": 0.0047169811320754715,
+    "_wrong": [
+     [
+      "say everything that comes to mind .",
+      "else"
+     ],
+     [
+      "say everything that comes to mind .",
+      "else"
+     ],
+     [
+      "say everything that comes to mind .",
+      "else"
+     ],
+     [
+      "tell me as much as you can about the watermelon .",
+      "else"
+     ],
+     [
+      "tell me as much as you can about the ice .",
+      "else"
+     ],
+     [
+      "tell me as much as you can about the coin .",
+      "else"
+     ],
+     [
+      "what is in front of you ?",
+      "else"
+     ],
+     [
+      "what is in front of you ?",
+      "else"
+     ],
+     [
+      "what is in front of you ?",
+      "else"
+     ],
+     [
+      "what went on here ?",
+      "else"
+     ],
+     [
+      "what went on here ?",
+      "else"
+     ],
+     [
+      "what went on here ?",
+      "else"
+     ],
+     [
+      "what happened today , tell me .",
+      "else"
+     ],
+     [
+      "what happened today , tell me .",
+      "else"
+     ],
+     [
+      "what happened today , tell me .",
+      "else"
+     ],
+     [
+      "tell me everything that happened .",
+      "all"
+     ],
+     [
+      "tell me everything that happened .",
+      "all"
+     ],
+     [
+      "tell me everything that happened .",
+      "all"
+     ],
+     [
+      "can you say what happened to the watermelon ?",
+      "else"
+     ],
+     [
+      "can you say what happened to the rock ?",
+      "else"
+     ]
+    ]
+   },
+   "talk": {
+    "before": {
+     "every turn": 0.9045454545454545,
+     "flawless conversations": 0.375
+    },
+    "now": {
+     "every turn": 0.9045454545454545,
+     "flawless conversations": 0.375
+    }
+   }
+  },
+  {
+   "seed": 1004,
+   "told": {
+    "heard": {
+     "well formed": 0.975,
+     "says what was meant": 0.965,
+     "words": 12.33,
+     "link-grammar": 0.96,
+     "_wrong": [
+      "there is a cactus , a pretzel and four lemons and you told me that they looked brown .",
+      "when the boy listens the bread , the bread is quiet .",
+      "the woman listens the snow .",
+      "the woman touches the wood and she did not see the wood .",
+      "the girl listens the ice .",
+      "there was a water beside a cactus and the cactus and the bananas were not sharp .",
+      "when i look the watermelons , they feel smooth , but the fires do not feel smooth ."
+     ]
+    },
+    "kept out": {
+     "well formed": 0.97,
+     "says what was meant": 0.965,
+     "words": 18.03,
+     "link-grammar": 0.955,
+     "_wrong": [
+      "there is a water beside a flower , the flower does not look yellow , and the flower was not greener than the strawberry .",
+      "okay , the pretzel that i touch to looks brown , and you heat it .",
+      "there is a banana an apple , the woman heated the bread , and you told me that she soaked the bread .",
+      "the sponges that i hold are green and brown , and the boys taste the banana .",
+      "yes , there was some flower beside some bread and the bread was not more savory than the bells , but they feel hard , hot and sharp .",
+      "the chilis do not sound quiet and the pillows are bitterer than the lemon , but it tasted salty and savory .",
+      "there is a wood beside a coin and the men wake the coin , but the coin is not loud ."
+     ]
+    },
+    "longer": {
+     "well formed": 0.975,
+     "says what was meant": 0.975,
+     "words": 31.67,
+     "link-grammar": 0.925,
+     "_wrong": [
+      "i heat the wood , but it was hot and do not touch the ice because the ice is sharp , it was sweeter than the apple , and you told me that the girl tasted the coffee .",
+      "the girl listens to the coins and they are not crunchy , but the sponge is crunchy and it is not sharp , so you can taste it and she not build it .",
+      "the flower that i touched was wet felt soft , and you looked at it and it felt hot .",
+      "when the woman looked the flower , it looked bright , and you can hold the water because the water is not sharp .",
+      "there was some sweet chocolate , it was spicy , the chocolate and the water are green and red , the water is crunchy , it was louder than the mint , and the women hid the coffee ."
+     ]
+    },
+    "new words": {
+     "well formed": 0.96,
+     "says what was meant": 0.96,
+     "words": 12.32,
+     "link-grammar": 0.97,
+     "_wrong": [
+      "there were three imonas next to a ember .",
+      "the wugs that you taste do look green and yellow .",
+      "there were two peaches and a elipo .",
+      "the ubavos are bitterer than the daxes .",
+      "the woman cools the elipo , she not touch it , and you told me that i pushed the tove .",
+      "there was an ember , a orange and a dax .",
+      "there is a wug , two blicks and a imona and i tickled the feathers .",
+      "there was an ember , a imona and a dax ."
+     ]
+    }
+   },
+   "speaker": {
+    "teller": {
+     "well formed": 0.968,
+     "says what was meant": 0.956,
+     "_wrong": [
+      "you can look the pretzel because it is not dangerous .",
+      "i do not look it .",
+      "i do not look it .",
+      "you can look the chocolate because it is not sharp .",
+      "i bite three bananas .",
+      "there was a wood next to a flower .",
+      "you can look the flower because it is not sharp .",
+      "i see three flowers .",
+      "the watermelon that i hold did look bright and red .",
+      "the snow that i touched to looked white ."
+     ]
+    },
+    "speaker": {
+     "well formed": 0.996,
+     "says what was meant": 0.992,
+     "_wrong": [
+      "they were bitterer than the ice .",
+      "the coffee that i listen to is yellow and white ."
+     ]
+    }
+   },
+   "scenes": {
+    "now": {
+     "well formed": 1.0,
+     "true": 0.9789473684210527,
+     "true if well formed": 0.9789473684210527,
+     "says what was meant": 1.0,
+     "parts": 2.175438596491228,
+     "covers": 0.9571428571428572,
+     "said otherwise when asked again": 0.4652777777777778,
+     "sentences in a story": 7.125,
+     "words": 11.010526315789473,
+     "different shapes in 60": 47.0,
+     "_malformed": [],
+     "_untrue": [
+      "the pretzel is hard and dry , it is salty , and you cooled it , so it is quiet and cold now .",
+      "the pretzel is quiet but the bell is loud .",
+      "the wood is dry and hard .",
+      "the mint is quiet , it is soft , and it is bitter .",
+      "the flower is dry and soft , it is round and red , and you heated it , so the flower is loud and hot now .",
+      "the mint feels soft , it sounds quiet , and it tastes bitter ."
+     ],
+     "_said": [
+      "there is a pillow , a fire and some coffee .",
+      "the pillow looks white , it feels dry and soft , and it sounds quiet .",
+      "the fire feels dry and hot , it looks red , and it sounds loud .",
+      "do not touch it because it is dangerous .",
+      "you told me that it is smooth .",
+      "the coffee feels smooth and soft , it sounds quiet , and it tastes bitter .",
+      "do not touch it because it is hot .",
+      "the fire is loud , but the pillow is not loud and the fire is drier than the coffee .",
+      "there is a pretzel and a bell .",
+      "the pretzel is hard and dry , it is salty , and you cooled it , so it is quiet and cold now .",
+      "the bell feels hard and dry , it looks yellow , and it sounds loud .",
+      "the bell is smooth but the pretzel is rough .",
+      "the pretzel is quiet but the bell is loud .",
+      "there is a watermelon and some wood .",
+      "the watermelon looks red , it tastes sweet , and it sounds crunchy .",
+      "the wood is dry and hard .",
+      "i soaked it and i cooled it , so it is cold now .",
+      "the watermelon is smoother than the wood and the watermelon and the wood are cold .",
+      "there is a pillow , some water and a lemon .",
+      "the pillow is white , it is quiet , and it is dry and soft ."
+     ],
+     "_missed": [
+      "('do', 'you', 'cool', 'pretzel', False)",
+      "('do', 'girl', 'hold', 'book', True)",
+      "('do', 'boy', 'hold', 'book', True)",
+      "('do', 'you', 'heat', 'flower', False)",
+      "('do', 'boy', 'hold', 'cup', True)",
+      "('do', 'chocolate', 'find', 'snow', True)",
+      "('do', 'dog', 'hold', 'cup', True)",
+      "('do', 'boy', 'hold', 'cup', True)",
+      "('do', 'i', 'heat', 'fire', False)"
+     ],
+     "link-grammar": 0.9964912280701754
+    },
+    "before": {
+     "covers": 0.0,
+     "sentences in a story": 1.0,
+     "words": 4.75,
+     "_said": [
+      "yes , the fire is not rough .",
+      "it is the pretzel .",
+      "i do not understand .",
+      "the flower looks red and yellow .",
+      "the cactus is crunchy .",
+      "it is the honey .",
+      "the strawberry looks red and green .",
+      "it is the bread .",
+      "the fire looks red and bright .",
+      "yes , the sponge is not crunchy ."
+     ],
+     "link-grammar": 1.0
+    },
+    "narrator": {
+     "words": 7.976545842217484,
+     "different shapes in 60": 17.142857142857142,
+     "_said": [
+      "there is a pillow beside a fire .",
+      "there is a fire beside some coffee .",
+      "there is a pillow and it is white .",
+      "there is a fire and it is red .",
+      "the fire is dangerous , so do not touch it .",
+      "there is some coffee .",
+      "the coffee is hot , so do not touch it .",
+      "the pillow is quieter than the fire .",
+      "the pillow is quiet but the fire is loud .",
+      "the pillow is quiet but the fire is not quiet ."
+     ],
+     "link-grammar": 1.0
+    }
+   },
+   "asked": {
+    "all heard": 0.4166666666666667,
+    "happened heard": 0.75,
+    "told heard": 1.0,
+    "something else taken for it": 0.0,
+    "_wrong": [
+     [
+      "what can you see around you ?",
+      "else"
+     ],
+     [
+      "what can you see around you ?",
+      "else"
+     ],
+     [
+      "what can you see around you ?",
+      "else"
+     ],
+     [
+      "say everything that comes to mind .",
+      "else"
+     ],
+     [
+      "say everything that comes to mind .",
+      "else"
+     ],
+     [
+      "say everything that comes to mind .",
+      "else"
+     ],
+     [
+      "what all do you see ?",
+      "else"
+     ],
+     [
+      "what all do you see ?",
+      "else"
+     ],
+     [
+      "what all do you see ?",
+      "else"
+     ],
+     [
+      "describe it all to me .",
+      "else"
+     ],
+     [
+      "describe it all to me .",
+      "else"
+     ],
+     [
+      "describe it all to me .",
+      "else"
+     ],
+     [
+      "what more can you tell me about the water ?",
+      "else"
+     ],
+     [
+      "what more can you tell me about the chili ?",
+      "else"
+     ],
+     [
+      "what more can you tell me about the sponge ?",
+      "else"
+     ],
+     [
+      "tell me as much as you can about the chocolate .",
+      "else"
+     ],
+     [
+      "tell me as much as you can about the ice .",
+      "else"
+     ],
+     [
+      "tell me as much as you can about the mint .",
+      "else"
+     ],
+     [
+      "what is in front of you ?",
+      "else"
+     ],
+     [
+      "what is in front of you ?",
+      "else"
+     ]
+    ]
+   },
+   "talk": {
+    "before": {
+     "every turn": 0.9204545454545454,
+     "flawless conversations": 0.475
+    },
+    "now": {
+     "every turn": 0.9204545454545454,
+     "flawless conversations": 0.475
+    }
+   }
+  },
+  {
+   "seed": 1005,
+   "told": {
+    "heard": {
+     "well formed": 0.995,
+     "says what was meant": 0.99,
+     "words": 11.63,
+     "link-grammar": 0.98,
+     "_wrong": [
+      "when i looked the lemons , they tasted spicy .",
+      "the chili that you held was yellow and green ."
+     ]
+    },
+    "kept out": {
+     "well formed": 0.995,
+     "says what was meant": 0.985,
+     "words": 16.13,
+     "link-grammar": 0.965,
+     "_wrong": [
+      "the ice that i bite is spicy and savory .",
+      "the apples that i bite were bright and blue , and the coffee looked bright and red .",
+      "the pillows are not sour and the girls look at them , but the rocks feel hot ."
+     ]
+    },
+    "longer": {
+     "well formed": 0.955,
+     "says what was meant": 0.94,
+     "words": 31.58,
+     "link-grammar": 0.875,
+     "_wrong": [
+      "i poured the chilis and you can hold them because they are not sharp and the coins that the women tasted were sweet , sour and bitter , but the coins are not blue .",
+      "the bell and the fires were red and when you touched the rock , the rock was not dry , the rock tastes sweet and salty i dropped the rock , and the boy stole the rock .",
+      "the flowers are browner than the fires and when the woman looked at them , the fires were green , blue and bright , and i bit the fires , i do not soak the fires , and i listened to the fires .",
+      "the rock that i hold is white , but the chilis do not look white and do not bite them because they are dangerous .",
+      "there is a watermelon and some chocolate , but the chocolate does not look blue and you heated the chocolate , so the chocolate tastes sour and sweet now i drop the chocolate , and the chocolate is crunchy and loud .",
+      "you soaked the chilis , but they were not red , you write them they are not redder than the banana and the man licked the banana , and it was not quiet .",
+      "the chili that the boy held did look brown and he tasted it , and you bite it and it is white .",
+      "the honey is more soft than the banana , the flower was quieter than the cactuses , and they are sharp , so do not touch them and i tore them .",
+      "yes , you told me that the chocolate looked yellow , but it was sour and the fires and the snow looked blue and red , but the flowers were not quiet , they were not sweet , and you told me that the flowers did not feel rough .",
+      "you do not make the water , i see it , and you listen to it and it sounds crunchy , and it is hot , so do not listen it ."
+     ]
+    },
+    "new words": {
+     "well formed": 0.985,
+     "says what was meant": 0.98,
+     "words": 11.03,
+     "link-grammar": 0.96,
+     "_wrong": [
+      "when the man listens at to the imona , it is bitter , but the daxes are blue , brown and red .",
+      "the peach that you bit did taste savory , and the orange was bluer than the tove .",
+      "there was a ember beside the dax .",
+      "the feather that you held was white and bright , and the ubavo and the wugs do not sound crunchy ."
+     ]
+    }
+   },
+   "speaker": {
+    "teller": {
+     "well formed": 0.944,
+     "says what was meant": 0.944,
+     "_wrong": [
+      "you can listen the strawberry because it is not hot .",
+      "you can listen the pretzel because it is not dangerous .",
+      "you can listen the pillow because it is not hot .",
+      "when i look the bell , it does not feel dry .",
+      "the flowers that i held did feel sharp .",
+      "when i look the cactus , it is wet .",
+      "there was some rock next to some wood .",
+      "when i look the wood , it is loud and crunchy .",
+      "when i look the cactus , it looks blue .",
+      "you can listen the strawberry because it is not dangerous ."
+     ]
+    },
+    "speaker": {
+     "well formed": 0.98,
+     "says what was meant": 0.98,
+     "_wrong": [
+      "the mint was savorier than the bread .",
+      "it is savorier than the pillows .",
+      "the lemon is not savorier than the coin .",
+      "the cactus that i looks blue .",
+      "they are bitterer than the watermelons ."
+     ]
+    }
+   },
+   "scenes": {
+    "now": {
+     "well formed": 1.0,
+     "true": 0.9662162162162162,
+     "true if well formed": 0.9662162162162162,
+     "says what was meant": 1.0,
+     "parts": 2.239864864864865,
+     "covers": 0.981651376146789,
+     "said otherwise when asked again": 0.5335570469798657,
+     "sentences in a story": 7.4,
+     "words": 11.013513513513514,
+     "different shapes in 60": 45.75,
+     "_malformed": [],
+     "_untrue": [
+      "the rock sounds loud , it feels dry and hard , and do not touch it because it is sharp .",
+      "the cactus and the lemon are quiet and the cactus is rough , but the lemon is smooth .",
+      "the mint and the chili are quiet and the chili is smooth , but the mint is rough .",
+      "the cactus is green , it is quiet , and it is bitter .",
+      "you cooled it , so it is loud and hard now and you told me that it is not crunchy , but it is crunchy .",
+      "the strawberry is quiet , it is sweet , and it is wet .",
+      "do not touch it because it is sharp .",
+      "the mint feels soft , it tastes bitter , and it sounds quiet .",
+      "the rock sounds loud , it feels dry and hard , and do not touch it because the rock is sharp .",
+      "you cooled it and you heated it , so it is loud and hot now ."
+     ],
+     "_said": [
+      "there is some snow , a lemon and a rock .",
+      "the snow feels cold and soft , it looks white , and it sounds quiet .",
+      "the lemon sounds quiet , it looks yellow , and it tastes sour .",
+      "the rock is hard and cold , you dropped it , and i cooled it .",
+      "the rock is loud , but the lemon is not loud and the snow and the rock are cold .",
+      "the honey is gone .",
+      "there is a lemon .",
+      "the lemon tastes sour , it sounds quiet , and it looks yellow .",
+      "the ice is gone .",
+      "there is a rock , some chocolate and some wood .",
+      "there is some ice .",
+      "the rock sounds loud , it feels dry and hard , and do not touch it because it is sharp .",
+      "the chocolate is bitter , it is loud and crunchy , and you soaked it .",
+      "you said that it is wet .",
+      "the wood sounds loud , it looks brown , and it feels dry and hard .",
+      "the ice feels smooth and cold and sounds crunchy .",
+      "the chocolate and the ice are cold and the rock is rough , but the chocolate is not rough .",
+      "you said that the boy touched the book .",
+      "there is a strawberry , a cactus and some coffee .",
+      "the strawberry is quiet , it is red , and it is sweet ."
+     ],
+     "_missed": [
+      "('do', 'dog', 'hit', 'ball', True)",
+      "('do', 'you', 'cool', 'strawberry', False)",
+      "('do', 'you', 'cool', 'sponge', False)",
+      "('do', 'you', 'heat', 'sponge', False)"
+     ],
+     "link-grammar": 0.9864864864864865
+    },
+    "before": {
+     "covers": 0.0,
+     "sentences in a story": 1.0,
+     "words": 4.8,
+     "_said": [
+      "what does absolutely mean ? .",
+      "it is the ice .",
+      "it is the chocolate .",
+      "the cactus looks green and rough .",
+      "it is the fire .",
+      "it is the coin .",
+      "the pretzel looks brown and rough .",
+      "it is the rock .",
+      "what does absolutely mean ? .",
+      "it is the cactus ."
+     ],
+     "link-grammar": 1.0
+    },
+    "narrator": {
+     "words": 7.741550695825049,
+     "different shapes in 60": 18.25,
+     "_said": [
+      "there is some snow next to a lemon .",
+      "there is a lemon next to a rock .",
+      "there is some white snow .",
+      "you can touch the snow because it is not hot .",
+      "there is a yellow lemon .",
+      "there is a rock .",
+      "do not touch the rock because it is sharp .",
+      "the snow and the lemon are quiet .",
+      "the snow is softer than the rock .",
+      "the snow is soft but the rock is hard ."
+     ],
+     "link-grammar": 0.9980119284294234
+    }
+   },
+   "asked": {
+    "all heard": 0.5833333333333334,
+    "happened heard": 0.75,
+    "told heard": 0.875,
+    "something else taken for it": 0.0,
+    "_wrong": [
+     [
+      "say everything that comes to mind .",
+      "else"
+     ],
+     [
+      "say everything that comes to mind .",
+      "else"
+     ],
+     [
+      "say everything that comes to mind .",
+      "else"
+     ],
+     [
+      "describe it all to me .",
+      "else"
+     ],
+     [
+      "describe it all to me .",
+      "else"
+     ],
+     [
+      "describe it all to me .",
+      "else"
+     ],
+     [
+      "tell me as much as you can about the fire .",
+      "else"
+     ],
+     [
+      "tell me as much as you can about the water .",
+      "else"
+     ],
+     [
+      "tell me as much as you can about the mint .",
+      "else"
+     ],
+     [
+      "what is in front of you ?",
+      "else"
+     ],
+     [
+      "what is in front of you ?",
+      "else"
+     ],
+     [
+      "what is in front of you ?",
+      "else"
+     ],
+     [
+      "please describe everything around you .",
+      "told"
+     ],
+     [
+      "please describe everything around you .",
+      "told"
+     ],
+     [
+      "please describe everything around you .",
+      "told"
+     ],
+     [
+      "what went on here ?",
+      "else"
+     ],
+     [
+      "what went on here ?",
+      "else"
+     ],
+     [
+      "what went on here ?",
+      "else"
+     ],
+     [
+      "tell me everything that happened .",
+      "all"
+     ],
+     [
+      "tell me everything that happened .",
+      "all"
+     ]
+    ]
+   },
+   "talk": {
+    "before": {
+     "every turn": 0.8409090909090909,
+     "flawless conversations": 0.325
+    },
+    "now": {
+     "every turn": 0.8409090909090909,
+     "flawless conversations": 0.325
+    }
+   }
+  },
+  {
+   "seed": 1006,
+   "told": {
+    "heard": {
+     "well formed": 0.99,
+     "says what was meant": 0.985,
+     "words": 12.23,
+     "link-grammar": 0.98,
+     "_wrong": [
+      "the wood that i tasted was red and white .",
+      "there was a bread next to a banana .",
+      "the banana that you hold does look yellow , and the fires were not blue ."
+     ]
+    },
+    "kept out": {
+     "well formed": 0.965,
+     "says what was meant": 0.955,
+     "words": 17.515,
+     "link-grammar": 0.96,
+     "_wrong": [
+      "the watermelon that you bit was sour , but the strawberries did not taste sour .",
+      "the sponge that i touched was not feel dry .",
+      "there is some cactus beside some wood , i slide the wood , and the wood is softer than the flower .",
+      "the rocks are not crunchier than the flower and it was not rounder than the water .",
+      "the wood that i held was not feel sharp .",
+      "the fire that you tasted was not feel soft .",
+      "the apple that i look is not bright , and it does not sound loud .",
+      "when the girl looks the coffee , it is yellow and red , and it was dry and rough .",
+      "you do not listen the sponge , the snow is not savory , and the men slid the snow ."
+     ]
+    },
+    "longer": {
+     "well formed": 0.96,
+     "says what was meant": 0.96,
+     "words": 31.975,
+     "link-grammar": 0.955,
+     "_wrong": [
+      "the cactus that you hold does feel hard , and i hold the banana and the banana is dry , and i painted the banana .",
+      "i look the lemon , the women fed it , it is sour , and i look at the flower .",
+      "the fire that you touch does taste salty , and you hold the chili and the chili is not smooth .",
+      "the banana that you listen at is cold , and the cactuses sound crunchy , but the pillows do not sound crunchy .",
+      "the wood and the ice are brown , blue and red , the man listened to the ice , and he tastes the ice and the ice is dry , rough and hot than the bread and i touch , and he wrote the bread .",
+      "the water that you taste does sound loud , and it is not dangerous , so you can taste to it , the chili and the sponge are brown , and you told me that the boy did not look at the mint .",
+      "you soaked the apple , so the apple is cold , dry and sharp now and the girl did not close it , the bells do not sound quiet now crunchy , and they were blue and yellow .",
+      "do not look the rocks because the rocks are hot and the boy held the bread and it looked white ."
+     ]
+    },
+    "new words": {
+     "well formed": 0.955,
+     "says what was meant": 0.955,
+     "words": 11.53,
+     "link-grammar": 0.96,
+     "_wrong": [
+      "when the girl looks the dax , the dax is sour .",
+      "the girl kicks the blick and when was she listens to the imona , the imona is crunchy and loud .",
+      "there was a kiki beside a orange .",
+      "no , there is a elipo beside a imona and the imona is blue , red and yellow .",
+      "the ubavo that the boy touches does taste savory .",
+      "there are two oranges are did are four imonas .",
+      "the wug that i hold does look bright , yellow and white , and it is not wetter than the toves .",
+      "when the woman looks the elipo , it tastes savory .",
+      "there was a kiki beside a elipo ."
+     ]
+    }
+   },
+   "speaker": {
+    "teller": {
+     "well formed": 0.968,
+     "says what was meant": 0.968,
+     "_wrong": [
+      "i listen the chili .",
+      "the mint that i hold at tastes savory .",
+      "you can look the fires because they are not sharp .",
+      "the bell that i listen to is not taste sour .",
+      "there was some chili beside some water .",
+      "the sponges that i touched at sounded quiet .",
+      "i do not listen the wood .",
+      "i listen the coffee ."
+     ]
+    },
+    "speaker": {
+     "well formed": 0.976,
+     "says what was meant": 0.976,
+     "_wrong": [
+      "the watermelon was bitterer than the bread .",
+      "i taste the rocks that i taste are blue and white .",
+      "there was a chili beside a water .",
+      "it is savorier than the lemons .",
+      "they are not bitterer than the honey .",
+      "i taste the mints that i taste are crunchy and loud ."
+     ]
+    }
+   },
+   "scenes": {
+    "now": {
+     "well formed": 1.0,
+     "true": 0.9,
+     "true if well formed": 0.9,
+     "says what was meant": 1.0,
+     "parts": 2.2392857142857143,
+     "covers": 0.9271844660194175,
+     "said otherwise when asked again": 0.5359712230215827,
+     "sentences in a story": 7.0,
+     "words": 11.185714285714285,
+     "different shapes in 60": 45.5,
+     "_malformed": [],
+     "_untrue": [
+      "you dropped it and you cooled it , so it is sharp now .",
+      "do not touch it because it is sharp .",
+      "the mint tastes bitter , it sounds quiet , and it feels cold .",
+      "do not touch it because it is sharp .",
+      "do not touch it because it is sharp .",
+      "you dropped it , so it is sharp and hot now .",
+      "do not touch it because it is dangerous .",
+      "the sponge is yellow , it is cold , and i cooled it , so it is crunchy and hard now .",
+      "the rock feels hard and dry , it sounds loud , and do not touch it because it is sharp .",
+      "the bread tastes savory and salty , it feels dry and soft , and it sounds quiet .",
+      "you cooled it , so it is hard and cold now .",
+      "the lemon is quiet , it is yellow , and it is sour .",
+      "you soaked it and you dropped it , so it is smooth now .",
+      "the sponge is rougher than the lemon and the lemon is smooth , but the sponge is rough ."
+     ],
+     "_said": [
+      "there is a pretzel and some chocolate .",
+      "the pretzel tastes salty and savory , it looks brown , and it sounds crunchy and loud .",
+      "the chocolate is bitter , it is crunchy , and it is dry and smooth .",
+      "i cooled it , so it is cold now and you told me that it is hard .",
+      "the chocolate is smoother than the pretzel and the pretzel and the chocolate are dry .",
+      "there is some water and an apple .",
+      "the water looks blue , it feels wet and soft , and you told me that it is smooth .",
+      "the apple is crunchy and loud , it is cold and hard , and it is sweet .",
+      "you dropped it and you cooled it , so it is sharp now .",
+      "do not touch it because it is sharp .",
+      "the water is soft , but the apple is hard and the apple is hard , but the water is not hard .",
+      "there is a mint , a bell and some honey .",
+      "the mint tastes bitter , it sounds quiet , and it feels cold .",
+      "the bell looks yellow , it sounds loud , and it feels hard and smooth .",
+      "the honey looks yellow , it tastes sweet and it feels smooth and soft , and you told me that it is quiet .",
+      "you told me that it is cold .",
+      "the bell and the honey are smooth and the bell is louder than the mint .",
+      "you told me that the bell kicked the honey .",
+      "there is a pillow , some water and some ice .",
+      "the pillow is soft and dry , it is white , and it is quiet ."
+     ],
+     "_missed": [
+      "('do', 'you', 'drop', 'apple', False)",
+      "('do', 'you', 'cool', 'apple', False)",
+      "('do', 'you', 'drop', 'coin', False)",
+      "('do', 'watermelon', 'find', 'pillow', True)",
+      "('do', 'i', 'cool', 'sponge', False)",
+      "('do', 'you', 'cool', 'pillow', False)",
+      "('do', 'you', 'soak', 'lemon', False)",
+      "('do', 'you', 'drop', 'lemon', False)",
+      "('do', 'you', 'cool', 'pillow', False)",
+      "('do', 'you', 'drop', 'cactus', False)",
+      "('do', 'i', 'cool', 'strawberry', False)",
+      "('said', 'strawberry', 'quiet', False)",
+      "('do', 'you', 'drop', 'apple', False)",
+      "('do', 'you', 'cool', 'water', False)",
+      "('do', 'i', 'cool', 'lemon', False)"
+     ],
+     "link-grammar": 0.9678571428571429
+    },
+    "before": {
+     "covers": 0.0,
+     "sentences in a story": 1.0,
+     "words": 4.85,
+     "_said": [
+      "the chocolate is hard .",
+      "the water is smooth .",
+      "it is the honey .",
+      "it is the water .",
+      "the coffee looks brown and wet .",
+      "the chocolate looks brown and rough .",
+      "the chili is quiet .",
+      "the strawberry is dry and cold .",
+      "the coin looks white and rough .",
+      "i do not understand ."
+     ],
+     "link-grammar": 1.0
+    },
+    "narrator": {
+     "words": 7.580786026200873,
+     "different shapes in 60": 16.571428571428573,
+     "_said": [
+      "there is a pretzel beside some chocolate .",
+      "there is a brown pretzel .",
+      "there is some brown chocolate .",
+      "the pretzel is rougher than the chocolate .",
+      "the pretzel is rough but the chocolate is smooth .",
+      "the pretzel is rough but the chocolate is not rough .",
+      "the pretzel and the chocolate are dry .",
+      "there is some water beside some apple .",
+      "there is some blue water .",
+      "you can touch the water because it is not hot ."
+     ],
+     "link-grammar": 1.0
+    }
+   },
+   "asked": {
+    "all heard": 0.75,
+    "happened heard": 0.875,
+    "told heard": 1.0,
+    "something else taken for it": 0.0,
+    "_wrong": [
+     [
+      "say everything that comes to mind .",
+      "else"
+     ],
+     [
+      "say everything that comes to mind .",
+      "else"
+     ],
+     [
+      "say everything that comes to mind .",
+      "else"
+     ],
+     [
+      "tell me as much as you can about the mint .",
+      "else"
+     ],
+     [
+      "tell me as much as you can about the apple .",
+      "else"
+     ],
+     [
+      "tell me as much as you can about the lemon .",
+      "else"
+     ],
+     [
+      "what is in front of you ?",
+      "else"
+     ],
+     [
+      "what is in front of you ?",
+      "else"
+     ],
+     [
+      "what is in front of you ?",
+      "else"
+     ],
+     [
+      "what went on here ?",
+      "else"
+     ],
+     [
+      "what went on here ?",
+      "else"
+     ],
+     [
+      "what went on here ?",
+      "else"
+     ]
+    ]
+   },
+   "talk": {
+    "before": {
+     "every turn": 0.9045454545454545,
+     "flawless conversations": 0.325
+    },
+    "now": {
+     "every turn": 0.9045454545454545,
+     "flawless conversations": 0.325
+    }
+   }
+  },
+  {
+   "seed": 1007,
+   "told": {
+    "heard": {
+     "well formed": 0.975,
+     "says what was meant": 0.975,
+     "words": 11.545,
+     "link-grammar": 0.975,
+     "_wrong": [
+      "when you look the watermelon , it does not feel hot .",
+      "the chocolate is sharp , so do not look it .",
+      "when you looked the strawberry , it was quiet and crunchy , and it is bitter .",
+      "when i looked the pillow , it did not feel rough , and it sounded quiet and crunchy .",
+      "you can look the snow because it is not sharp and you told me that you got it ."
+     ]
+    },
+    "kept out": {
+     "well formed": 0.975,
+     "says what was meant": 0.95,
+     "words": 17.225,
+     "link-grammar": 0.975,
+     "_wrong": [
+      "the pillow that i touched was red and bright , and it does not taste savory .",
+      "you told me that you held the bell , the boy tasted it , and the snow is soft .",
+      "yes , there are four sponges next to the bread , the water is not bitter , and it did not taste spicy .",
+      "the coffee that the girl bit was savory , and the strawberries and the bell look round and green .",
+      "the ice was bitter and sweet and the wood that the men tasted was spicy .",
+      "the snow that i tasted was quiet and crunchy .",
+      "when the men listen the rock , it sounds crunchy , and they see it .",
+      "the banana that the girl held was spicy .",
+      "the bread that i touched did feel dry , and i look at the sponge .",
+      "okay , there was some lemon next to some coffee and the coffee and the water were loud ."
+     ]
+    },
+    "longer": {
+     "well formed": 0.955,
+     "says what was meant": 0.93,
+     "words": 31.295,
+     "link-grammar": 0.94,
+     "_wrong": [
+      "the boys soaked the flowers , so the flowers taste bitter now , the flowers are bright , and you can look at them because the flowers are not hot and you told me that you tasted the flowers .",
+      "the snow that the man tastes to feels smooth , the rocks were hotter than the honey , and i hold the honey and the honey is crunchy , but the honey is savory .",
+      "the pillow that the man bites to sounds quiet , and i held the flower and the flower was spicy and salty .",
+      "you dropped it , so it is salty , spicy and sweet now , but it tasted bitter and sour , and the strawberry is sourer than the sponges , but they were bitter and spicy .",
+      "there is a savory cactus the strawberry and the rocks were smooth , they did not sound quiet and they are not cold , and the woman hid them .",
+      "yes , when i listened to the water , it was not round , the man bit the fire , and you do not hold the fire because the fire is dangerous .",
+      "there is some ice , three pillows and two pretzels and when you listen to them , the pretzels taste spicy and sweet , the cactus is round and bright , and the man looks at the cactus and the cactus is crunchy .",
+      "the strawberries that the girls touched did look yellow and red , the girls held the apples and the apples were crunchy , and the apples did not look round .",
+      "there is some water beside a bell , the bell was drier than the sponges , and the chilis are not hot , so you can look at them and the chilis are not green .",
+      "the chocolate is not sharp , so you can touch it , it looked round , the apple was harder than the watermelon , and you do not look at the watermelon because the watermelon is hot ."
+     ]
+    },
+    "new words": {
+     "well formed": 0.97,
+     "says what was meant": 0.97,
+     "words": 11.875,
+     "link-grammar": 0.96,
+     "_wrong": [
+      "there is a peach and a ember .",
+      "there was an imona , a peach and a orange .",
+      "there were three oranges beside a elipo .",
+      "there are four peaches beside a orange , it is cold , hard and rough , and you bit it .",
+      "the ember that the woman listens is crunchy .",
+      "when the man listens the tove , it is bitter and sour ."
+     ]
+    }
+   },
+   "speaker": {
+    "teller": {
+     "well formed": 0.976,
+     "says what was meant": 0.976,
+     "_wrong": [
+      "the chocolate that i tasted was tasted savory and salty .",
+      "the cactus that i touched at tasted sour and salty .",
+      "the fire that i bit was looked brown and red .",
+      "the ice that i listen is not spicy .",
+      "the chili that i touched at tasted salty .",
+      "i do not listen it ."
+     ]
+    },
+    "speaker": {
+     "well formed": 0.972,
+     "says what was meant": 0.972,
+     "_wrong": [
+      "the chocolate that i tasted savory and salty .",
+      "there was some water beside a wood .",
+      "the coin was savorier than the snow .",
+      "they are savorier than the honey .",
+      "there was a edible bell .",
+      "i see a bread .",
+      "it was not savorier than the pretzels ."
+     ]
+    }
+   },
+   "scenes": {
+    "now": {
+     "well formed": 0.9926470588235294,
+     "true": 0.9338235294117647,
+     "true if well formed": 0.9407407407407408,
+     "says what was meant": 0.9889705882352942,
+     "parts": 2.2463235294117645,
+     "covers": 0.9605911330049262,
+     "said otherwise when asked again": 0.5073529411764706,
+     "sentences in a story": 6.8,
+     "words": 11.360294117647058,
+     "different shapes in 60": 45.25,
+     "_malformed": [
+      "the snow is more soft than the cactus and the cactus is rough , but the water is smooth .",
+      "the mint is more hot than the banana and the banana is smooth , but the mint is not smooth ."
+     ],
+     "_untrue": [
+      "the bread sounds quiet , it feels dry , it tastes savory and salty , and you told me that it is soft .",
+      "the cactus is green , it is quiet , and it is sharp .",
+      "the bread sounds quiet , it tastes savory and salty , and it feels dry and soft .",
+      "the mint feels soft , it tastes bitter , it sounds quiet , and you told me that it is not red .",
+      "the bread feels dry and soft , it sounds quiet , and it tastes savory and salty .",
+      "the bread is savory and salty , it is quiet , and it is dry and soft .",
+      "the chili tastes spicy , it sounds crunchy , and it feels sharp .",
+      "the cactus is sharp and dry , it is green , and it is quiet .",
+      "the sponge is quiet , it is yellow , and you cooled it , so it is cold now .",
+      "you heated it , so it is hot now and you told me that i do not touch it because it is dangerous .",
+      "the bread sounds quiet , it feels dry and soft , and it tastes savory and salty .",
+      "the snow is quiet , it is cold , and you cooled it .",
+      "the chili feels sharp , it looks red , and it sounds crunchy .",
+      "the banana is yellow , it is dry , and it is quiet ."
+     ],
+     "_said": [
+      "there is a bell and some chocolate .",
+      "the bell is loud , it is yellow , and it is hard and smooth .",
+      "you soaked it , so it is wet now .",
+      "the chocolate looks brown , it feels dry and hard , and it sounds crunchy .",
+      "the chocolate is dry , but the bell is wet and the bell and the chocolate are hard .",
+      "you told me that the girl carried the cup .",
+      "there is a pillow and some chocolate .",
+      "the pillow is quiet , it is dry , and it is white .",
+      "you cooled it , so it is cold now and you told me that it is not hard .",
+      "the chocolate is crunchy , it is bitter , and it is dry .",
+      "you heated it , so it is hot now .",
+      "do not touch it because it is hot .",
+      "the chocolate is hot but the pillow is not hot .",
+      "the pillow is cold but the chocolate is not cold .",
+      "there is some bread , a flower and a sponge .",
+      "there is a lemon .",
+      "the bread sounds quiet , it feels dry , it tastes savory and salty , and you told me that it is soft .",
+      "the flower sounds quiet , it looks round , and it feels soft .",
+      "the sponge looks yellow , it feels soft , and it sounds quiet .",
+      "the lemon looks yellow , it tastes sour , and it sounds quiet ."
+     ],
+     "_missed": [
+      "('do', 'pillow', 'find', 'chocolate', True)",
+      "('said', 'bread', 'soft', False)",
+      "('said', 'mint', 'red', True)",
+      "('do', 'apple', 'find', 'bread', True)",
+      "('do', 'you', 'cool', 'sponge', False)",
+      "('do', 'you', 'heat', 'bell', False)",
+      "('do', 'you', 'cool', 'snow', False)",
+      "('do', 'you', 'heat', 'banana', False)"
+     ],
+     "link-grammar": 0.9742647058823529
+    },
+    "before": {
+     "covers": 0.0,
+     "sentences in a story": 1.0,
+     "words": 4.8,
+     "_said": [
+      "it is the bell .",
+      "the pillow looks white and smooth .",
+      "the bread is soft .",
+      "the honey is crunchy .",
+      "yes , the cactus is rough .",
+      "the bell looks yellow and bright .",
+      "the lemon looks yellow and bright .",
+      "the wood looks brown and rough .",
+      "i do not understand .",
+      "the banana is green ."
+     ],
+     "link-grammar": 1.0
+    },
+    "narrator": {
+     "words": 7.6028708133971294,
+     "different shapes in 60": 17.666666666666668,
+     "_said": [
+      "there is a bell beside some chocolate .",
+      "there is a yellow bell .",
+      "you can touch the bell because it is not hot .",
+      "there is some chocolate and it is brown .",
+      "the bell and the chocolate are dry .",
+      "there is a pillow beside some chocolate .",
+      "there is a white pillow .",
+      "there is some chocolate and it is brown .",
+      "the pillow is softer than the chocolate .",
+      "the pillow is soft but the chocolate is hard ."
+     ],
+     "link-grammar": 1.0
+    }
+   },
+   "asked": {
+    "all heard": 0.5833333333333334,
+    "happened heard": 0.625,
+    "told heard": 0.875,
+    "something else taken for it": 0.0,
+    "_wrong": [
+     [
+      "say everything that comes to mind .",
+      "else"
+     ],
+     [
+      "say everything that comes to mind .",
+      "else"
+     ],
+     [
+      "say everything that comes to mind .",
+      "else"
+     ],
+     [
+      "what all do you see ?",
+      "else"
+     ],
+     [
+      "what all do you see ?",
+      "else"
+     ],
+     [
+      "what all do you see ?",
+      "else"
+     ],
+     [
+      "let me know everything about the coin .",
+      "else"
+     ],
+     [
+      "let me know everything about the coffee .",
+      "else"
+     ],
+     [
+      "let me know everything about the mint .",
+      "else"
+     ],
+     [
+      "tell me as much as you can about the rock .",
+      "else"
+     ],
+     [
+      "tell me as much as you can about the wood .",
+      "else"
+     ],
+     [
+      "tell me as much as you can about the ice .",
+      "else"
+     ],
+     [
+      "what is in front of you ?",
+      "else"
+     ],
+     [
+      "what is in front of you ?",
+      "else"
+     ],
+     [
+      "what is in front of you ?",
+      "else"
+     ],
+     [
+      "what went on here ?",
+      "else"
+     ],
+     [
+      "what went on here ?",
+      "else"
+     ],
+     [
+      "what went on here ?",
+      "else"
+     ],
+     [
+      "tell me everything that happened .",
+      "all"
+     ],
+     [
+      "tell me everything that happened .",
+      "all"
+     ]
+    ]
+   },
+   "talk": {
+    "before": {
+     "every turn": 0.8886363636363637,
+     "flawless conversations": 0.4
+    },
+    "now": {
+     "every turn": 0.8886363636363637,
+     "flawless conversations": 0.4
+    }
+   }
+  },
+  {
+   "seed": 1008,
+   "told": {
+    "heard": {
+     "well formed": 0.97,
+     "says what was meant": 0.96,
+     "words": 11.66,
+     "link-grammar": 0.975,
+     "_wrong": [
+      "the mints that the man holds are rough , hot and hard , but the chocolate does not feel rough .",
+      "the snow that the woman looked was crunchy .",
+      "there is some cactus next to some honey and when the man bit the coin , the coin was sour , savory and bitter .",
+      "there was some mint next to some water .",
+      "the water looks brown and bright and the boys does not hide it , but it is sour and sweet .",
+      "the water that the boy listens is loud , and it is bluer than the flower .",
+      "the honey that the girl touches is yellow and red .",
+      "the cactus is not hot , so you can look it ."
+     ]
+    },
+    "kept out": {
+     "well formed": 0.94,
+     "says what was meant": 0.935,
+     "words": 17.385,
+     "link-grammar": 0.96,
+     "_wrong": [
+      "the chocolate that you listen at is smooth , and you said that the apple was crunchy and quiet .",
+      "the girl looked the mint and it tasted sour , and it is sourer than the sponges .",
+      "the apple that the man held was sweet and spicy .",
+      "there is a water next to a mint , the mint and the coffee were not green , and the boys dropped the coffee .",
+      "you told me that i cut the apple , you did not you told me that you heat it , and the man got it .",
+      "you said that the bell felt dry , the women did not hide the bell , and that i bought the pillows .",
+      "you said that the ice was blue , you that you tore it , and that the girl looked at it .",
+      "the coins that you taste are not sound loud , and they were bitter .",
+      "the sponge that you listen to is not feel dry .",
+      "the ice that you tasted at sounded loud and crunchy , and the coffee is white and brown ."
+     ]
+    },
+    "longer": {
+     "well formed": 0.935,
+     "says what was meant": 0.93,
+     "words": 31.715,
+     "link-grammar": 0.935,
+     "_wrong": [
+      "you told me that the bananas felt hard , the girl got them , and that the chocolate does not feel wet , but it did not feel smooth .",
+      "the water that you bite is wet , it sounded crunchy and loud than the banana that i listened , and the girl cooled the banana , so the banana is savory and spicy now .",
+      "the girl does not drop the wood , the wood and the mint are sweet , spicy and bitter , and she do not drop the mint , but the mint is not green and the mint does not look bright .",
+      "the pillow sounded crunchy , but the water did not sound crunchy , it was softer than the apple you did not soak the apple , and i get the flowers .",
+      "okay , when you looked the chocolate , it sounded loud , it sounded crunchy than the chocolate is not rounder than the strawberries , and they are smoother than the ice .",
+      "do not listen the fire because it is hot and it is sharp , so do not hold it and the bell and the apple looked brown , bright and blue , but the snow does not look brown .",
+      "do not listen the wood because it is dangerous and when i tasted it , it was not blue .",
+      "the men cooled the water , so it is not brown now and they dropped the coffee , so the coffee looks red , yellow and brown now , but it was not rough .",
+      "the woman soaked the snow , so it tastes bitter and salty now and is not sharp , so you can look the snow .",
+      "the girls cooled the pillows , so the pillows sound crunchy and loud now and the pillows taste salty and sour , but the pillows were not hard and you told me that they are bitter ."
+     ]
+    },
+    "new words": {
+     "well formed": 0.97,
+     "says what was meant": 0.965,
+     "words": 11.765,
+     "link-grammar": 0.995,
+     "_wrong": [
+      "do not listen the ubavo because the ubavo is hot .",
+      "okay , there is an elipo , a tove and three blicks and you can hold to them because they are not dangerous .",
+      "the toves that i bite are look bright , and i cool the toves .",
+      "the imona is not sharp , so you can look it .",
+      "there was a blick , a ubavo and two wugs and they were quiet and crunchy .",
+      "there were four toves , a imona and two elipos and the feathers are not sharp , so you can bite the feathers .",
+      "the peaches that the woman holds are soft and sharp ."
+     ]
+    }
+   },
+   "speaker": {
+    "teller": {
+     "well formed": 0.98,
+     "says what was meant": 0.98,
+     "_wrong": [
+      "the bell that i taste does look round .",
+      "do not look the fire because it is sharp .",
+      "the honey that i taste does feel smooth .",
+      "the pretzel that i taste does sound crunchy .",
+      "do not look the bell because it is hot ."
+     ]
+    },
+    "speaker": {
+     "well formed": 0.976,
+     "says what was meant": 0.976,
+     "_wrong": [
+      "it was not savorier than the cactuses .",
+      "there were four chilis beside some rock .",
+      "it was not savorier than the fires .",
+      "there were four coins beside some bell .",
+      "i saw a water .",
+      "i bit some lemon ."
+     ]
+    }
+   },
+   "scenes": {
+    "now": {
+     "well formed": 0.9964912280701754,
+     "true": 0.9649122807017544,
+     "true if well formed": 0.9683098591549296,
+     "says what was meant": 0.9964912280701754,
+     "parts": 2.231578947368421,
+     "covers": 0.9751243781094527,
+     "said otherwise when asked again": 0.5460992907801419,
+     "sentences in a story": 7.125,
+     "words": 10.968421052631578,
+     "different shapes in 60": 44.5,
+     "_malformed": [
+      "the chili is more smooth than the lemon and the lemon is wet , but the chili is not wet ."
+     ],
+     "_untrue": [
+      "the mint is green , it is quiet , and it is bitter .",
+      "the mint is green , it is soft , and it is bitter .",
+      "i cooled it , so it is crunchy and cold now .",
+      "the mint looks green , it tastes bitter , and it sounds quiet .",
+      "i cooled it and you soaked it , so it is crunchy now .",
+      "the mint is bitter , it is soft , and it is green .",
+      "the snow is cold and i cooled it , so it is crunchy and hard now .",
+      "i cooled it , so it is crunchy and cold now .",
+      "the mint tastes bitter , it sounds quiet , and it looks green ."
+     ],
+     "_said": [
+      "there is some coffee , a coin and an apple .",
+      "the coffee feels smooth and wet , it tastes bitter , and it sounds quiet .",
+      "do not touch it because it is hot .",
+      "the coin looks round and white , it feels hard and dry , and it sounds loud .",
+      "the apple is cold and hard , it is red , and it is crunchy .",
+      "you cooled it , so it is loud now .",
+      "the apple is hard , but the coffee is soft and the coin is drier than the apple .",
+      "the wood is gone .",
+      "there is some bread , some chocolate and a banana .",
+      "there is a flower .",
+      "the bread feels dry , it sounds quiet , and it tastes savory .",
+      "the chocolate looks brown , it tastes bitter , and it feels dry .",
+      "the banana looks yellow , it tastes sweet , and it feels smooth .",
+      "the flower feels smooth and soft , it looks round and red , and it sounds quiet .",
+      "the banana and the flower are quiet and the chocolate is loud , but the banana is not loud .",
+      "you said that the bread dropped the flower .",
+      "there is an apple and some water .",
+      "the apple looks red , it tastes sweet , and it sounds crunchy .",
+      "the water is soft and smooth , it is blue , and i heated it , so it is hot now .",
+      "do not touch it because it is hot ."
+     ],
+     "_missed": [
+      "('do', 'i', 'cool', 'lemon', False)",
+      "('do', 'i', 'cool', 'lemon', False)",
+      "('do', 'you', 'soak', 'lemon', False)",
+      "('do', 'i', 'cool', 'snow', False)",
+      "('do', 'i', 'cool', 'coffee', False)"
+     ],
+     "link-grammar": 0.9929824561403509
+    },
+    "before": {
+     "covers": 0.0,
+     "sentences in a story": 1.0,
+     "words": 4.85,
+     "_said": [
+      "it is the wood .",
+      "i do not understand .",
+      "the water looks blue and smooth .",
+      "the cactus looks green and rough .",
+      "the coffee looks brown and smooth .",
+      "it is the rock .",
+      "it is the flower .",
+      "the lemon looks yellow and wet .",
+      "the ice looks blue and white .",
+      "the cactus looks green and rough ."
+     ],
+     "link-grammar": 1.0
+    },
+    "narrator": {
+     "words": 7.67436974789916,
+     "different shapes in 60": 19.571428571428573,
+     "_said": [
+      "there is some coffee beside a coin .",
+      "there is a coin next to an apple .",
+      "there is some coffee .",
+      "do not touch the coffee because it is hot .",
+      "there is a round coin .",
+      "the coin is not hot , so you can touch it .",
+      "there is some red apple .",
+      "the apple is not hot , so you can touch it .",
+      "the coffee is softer than the coin .",
+      "the coffee is soft but the coin is hard ."
+     ],
+     "link-grammar": 1.0
+    }
+   },
+   "asked": {
+    "all heard": 0.5833333333333334,
+    "happened heard": 0.75,
+    "told heard": 1.0,
+    "something else taken for it": 0.0,
+    "_wrong": [
+     [
+      "what can you see around you ?",
+      "else"
+     ],
+     [
+      "what can you see around you ?",
+      "else"
+     ],
+     [
+      "what can you see around you ?",
+      "else"
+     ],
+     [
+      "say everything that comes to mind .",
+      "else"
+     ],
+     [
+      "say everything that comes to mind .",
+      "else"
+     ],
+     [
+      "say everything that comes to mind .",
+      "else"
+     ],
+     [
+      "describe it all to me .",
+      "else"
+     ],
+     [
+      "describe it all to me .",
+      "else"
+     ],
+     [
+      "describe it all to me .",
+      "else"
+     ],
+     [
+      "tell me as much as you can about the mint .",
+      "else"
+     ],
+     [
+      "tell me as much as you can about the bell .",
+      "else"
+     ],
+     [
+      "tell me as much as you can about the pillow .",
+      "else"
+     ],
+     [
+      "what is in front of you ?",
+      "else"
+     ],
+     [
+      "what is in front of you ?",
+      "else"
+     ],
+     [
+      "what is in front of you ?",
+      "else"
+     ],
+     [
+      "what went on here ?",
+      "else"
+     ],
+     [
+      "what went on here ?",
+      "else"
+     ],
+     [
+      "what went on here ?",
+      "else"
+     ],
+     [
+      "what happened today , tell me .",
+      "else"
+     ],
+     [
+      "what happened today , tell me .",
+      "else"
+     ]
+    ]
+   },
+   "talk": {
+    "before": {
+     "every turn": 0.8931818181818182,
+     "flawless conversations": 0.375
+    },
+    "now": {
+     "every turn": 0.8931818181818182,
+     "flawless conversations": 0.375
+    }
+   }
+  }
+ ]
+}

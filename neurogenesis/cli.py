@@ -406,7 +406,7 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
     if args.stories:
         from neurogenesis.speaking.recount import Telling
 
-        if not saved.with_suffix(".teller.npz").exists():
+        if not Telling.kept_at(saved):
             print("Learning to tell longer stories (about two minutes; --no-stories leaves it out) ...")
         talk = Telling.around(talk, saved)
     conversation = talk.conversation
