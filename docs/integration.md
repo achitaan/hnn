@@ -25,6 +25,7 @@ Of 71 remote branch heads at review, 58 were ancestors of the starting commit an
 Run these commands from a checkout with the development dependencies installed. Save new checkpoints separately from the reference ones.
 
 ```bash
+python -m pip install -e ".[dev,speech,library,baseline]"
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 python -m pytest -q tests/test_engine.py tests/test_shared.py tests/test_paired_home.py
 python -m neurogenesis.against_llm.paired_home
@@ -45,7 +46,9 @@ After matching the Python decay, current and learning calculations to the native
 | Learning | 42,210 | 1,000/1,000 |
 | Learning with depression, homeostasis and sleep | 42,434 | 1,000/1,000 |
 
-Both engines obeyed Dale’s law and produced zero timestamp ties. These results describe the Linux build tested here. Floating-point contraction and the system exponential function can differ across machines. The tests require exact spike IDs and times and separately check the numerical error in the state.
+Both engines obeyed Dale’s law and produced zero timestamp ties. The tests require exact spike IDs and times and separately check the numerical error in the state. Both GCC builds on Linux, `-march=native` and `-march=x86-64 -ffp-contract=off`, reproduced all four measurements. Explicit fused multiply-adds kept a voltage just below threshold in a case where generic x86 previously fired one extra spike. Results on systems without `expf` or `fmaf` may differ near a rounding boundary.
+
+The wheel was installed in both a target directory and a separate installation prefix. Each installation located the same Studio assets from `web/`. To select the training data and reports for Studio, put the directory options before the command, e.g. `python -m neurogenesis --checkpoint-dir my-run --results-dir my-scores serve`. Reference checkpoints stay in the source checkout.
 
 ### Learning what words do
 
@@ -70,7 +73,17 @@ The [development comparison](../results/operations_dev.json) pairs two brains fo
 | A single negation | 97.50% | 96.25% | −1.25 [−4.78, +2.28] |
 | Two qualities | 94.75% | 94.00% | −0.75 [−4.28, +2.78] |
 
-The intervals use Student’s t with four seed pairs. They can extend past the possible range of a score difference. The report includes all 16 comparisons with no adjustment for multiple tests. The strongest evidence concerns two-step directions. The small losses on simpler questions and the limited number of seeds warrant keeping the feature optional.
+The intervals use Student’s t with four seed pairs. They can extend past the possible range of a score difference. The report includes all 16 comparisons with no adjustment for multiple tests. The small losses on simpler questions and the limited number of seeds warrant keeping the feature optional.
+
+### Can a direction alone give away the answer?
+
+Yes. Three-object scenes account for 192 of 228 two-step questions and 676 of 800 invented-word questions. Two steps right always ends at the last object in such a scene. A rule that looks only at the direction reached 92.98% and 92.75% respectively. Its English directions are supplied. For each invented word it picked the endpoint pointed to more often in the same 300 training examples. The learned advantage over this rule was +1.64 points [−5.20, +8.49] and +1.75 [−2.01, +5.51]. The original comparison alone leaves open whether the brain tracks the reference.
+
+```bash
+python -m neurogenesis.transformer.direction_benchmark --workers 2 --out /tmp/directions.json
+```
+
+In the new check, two candidate answers occupy one side of a four-object scene. Neither was seen in a training pair with any of the other three. Each of the two reference objects has a distinguishing quality. Ask about each quality, swap the two reference objects, then repeat both questions. Each change requires a different answer. The trials also reverse the two candidate answers and mirror left and right. Across four development seeds, 189 choices of roles give 3,024 trials per condition. Every position is correct equally often. A direction-only answer gets half the trials and no complete group of four. Intervals use independent seeds as the unit of comparison.
 
 ### Conversation and the dictionary
 
@@ -78,9 +91,13 @@ Follow-up questions are enabled by default. A repeated question must have a plau
 
 Use `gpt-talk --dictionary` to look up unfamiliar words in the bundled [WordNet 3.0 dictionary](../neurogenesis/language/WORDNET-LICENSE.txt). Its 35,055 entries are an external reference. The lookup and comparison of definitions happen outside the spiking model. The word store and the dictionary can be used together.
 
+In the original meaning test, a word with no sensory quality could earn credit from a guessed yes, no or object. In current runs the desired outcome for these items is “asked”. Only a clarification about the actual word counts. An arbitrary answer is wrong. Keep these scores separate from the historical dictionary reports.
+
 ### Comparing with an ordinary transformer
 
-Install `python -m pip install -e ".[baseline]"` only for this separate comparison. In the [historical run](research/against_a_transformer.md), packing a batch into fixed-size arrays could omit targets. In a seed-1 development check of 100 batches of 64 examples before and after adding description lessons, the old code dropped targets in 23 and 226 rows respectively. The corrected code kept every target in all 12,800 rows. The sampling and replay streams are now separate. This check measures data coverage. The historical accuracy figures have not been recomputed with the correction.
+Install `python -m pip install -e ".[baseline]"` only for this separate comparison. In the [historical run](research/against_a_transformer.md), packing a batch into fixed-size arrays could omit targets. In a [four-seed check](../results/ordinary_batch_coverage_dev.json), the old code dropped targets from 69 of 25,600 rows in the pointing stage and 789 of 25,600 with descriptions. The corrected code kept all 51,200 rows. For each seed the two packers received the same 100 batches of 64 examples per stage. Each started a batch at the same random state. The original sampler advanced the data stream for the next batch. The sampling and replay streams are now separate. This check measures data coverage. The historical accuracy figures have not been recomputed with the correction.
+
+The ordinary transformer also restarted the random generator between the plain and busy rooms. The spiking brain continued from the preceding draw. Over four development seeds the two learners consequently heard different descriptions in 22 of the 24 object and seed combinations in the busy room. Both now use the original spiking brain’s sequence.
 
 ### Reading and capacity
 
