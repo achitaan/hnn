@@ -4,8 +4,9 @@ Does the brain find the words in speech without spaces?
     python3 -m neurogenesis.listening.benchmark            # tuning seeds and tuning speech
     python3 -m neurogenesis.listening.benchmark --final    # only to report a finished change
 
-Every seed is a new brain that hears its own four fifths of the speech, in its own order, and is then
-tested on speech that nobody learned from. Known ways to find words learn from exactly what it heard.
+Every seed is a new brain that hears its own four fifths of the training speech, in its own order,
+and is then tested on separate utterances. Complete sequences of sounds can recur across these splits.
+The competition results also score utterances whose complete sound sequence is new to that brain.
 A word counts as found only when both its ends are right and no break is put inside it. Ends of
 utterances are given to everyone, so they are left out of the scores for breaks.
 """
@@ -47,8 +48,10 @@ def score(heard: List[Heard], found: Breaks) -> Dict[str, float]:
     said: Set[tuple] = set()
     thought: Set[tuple] = set()
     for h, f in zip(heard, found, strict=True):
-        if len(h.ends) != len(f):
+        if len(h.ends) != len(f) or len(f) != max(len(h.sounds) - 1, 0):
             raise ValueError("one boundary decision is needed between every pair of adjacent sounds")
+        if not h.sounds:
+            continue
         a, b = _words(h.ends), _words(f)
         right += len(set(a) & set(b)); put += len(b); real += len(a)
         b_right += sum(x and y for x, y in zip(h.ends, f)); b_put += sum(f); b_real += sum(h.ends)
@@ -60,6 +63,20 @@ def score(heard: List[Heard], found: Breaks) -> Dict[str, float]:
         "breaks_right": 100.0 * b_right / max(b_put, 1), "breaks_found": 100.0 * b_right / max(b_real, 1),
         "vocabulary": f1(len(said & thought), len(said), len(thought)),
     }
+
+
+def _competition_scores(heard: List[Tuple[str, ...]], test: List[Heard], before: Breaks, after: Breaks) -> Dict[str, float]:
+    """Compare the two stages on identical inputs, including those not repeated from training."""
+    result = score(test, after)
+    result["words_before_competition"] = score(test, before)["words"]
+    known = set(heard)
+    for name, repeated in (("unseen", False), ("repeated", True)):
+        indices = [i for i, h in enumerate(test) if (h.sounds in known) == repeated]
+        subset = [test[i] for i in indices]
+        result[f"{name}_utterances"] = len(subset)
+        result[f"words_{name}"] = score(subset, [after[i] for i in indices])["words"]
+        result[f"words_{name}_before_competition"] = score(subset, [before[i] for i in indices])["words"]
+    return result
 
 
 # -- Known ways to find words --------------------------------------------------
@@ -176,7 +193,7 @@ def speech_for(setting: str, seed: int, final: bool) -> Tuple[List[Heard], List[
     return [h for t in talks[: round(0.8 * len(talks))] for h in t], every[FINAL_FROM:] if final else tune, tune
 
 
-def _one(job) -> Tuple[str, str, int, Dict[str, float]]:
+def _one(job) -> Tuple[str, str, int, Dict[str, Dict[str, float]]]:
     setting, what, seed, final, head_start, parts, share = job
     learn, test, tune = speech_for(setting, seed, final)
     if what == "known ways":
@@ -184,7 +201,7 @@ def _one(job) -> Tuple[str, str, int, Dict[str, float]]:
         return setting, what, seed, {name: score(test, f) for name, f in found.items()}
     if share:
         learn, test = misheard(learn, share, seed), misheard(test, share, seed + 1)
-    if what in COMPETE:
+    if what == "competition":
         if setting == "sounds to babies":
             learn, test = named_like_readers(learn), named_like_readers(test)
         heard = [h.sounds for h in learn]
@@ -193,15 +210,19 @@ def _one(job) -> Tuple[str, str, int, Dict[str, float]]:
         # Compare on the same phoneme inventory. Mapping the child-directed
         # corpus to readers' sounds merges a few distinct source symbols.
         probes = [h.sounds for h in test]
-        before = score(test, brain.breaks(probes))
-        memory = WordMemory(COMPETE[what])
-        memory.listen(heard, brain.breaks(heard))
-        result = score(test, memory.breaks(probes))
-        result["words_before_competition"] = before["words"]
-        result["spikes_per_utterance"] = memory.race.spikes / max(memory.race.runs, 1)
+        before = brain.breaks(probes)
+        initial = brain.breaks(heard)
         assert brain.net.verify_dales_law()
-        assert memory.race.net is None or memory.race.net.verify_dales_law()
-        return setting, what, seed, {what: result}
+        # Both variants start with exactly the same boundary decisions.
+        results = {}
+        for name, vowels in parts.items():
+            memory = WordMemory(vowels)
+            memory.listen(heard, initial)
+            result = _competition_scores(heard, test, before, memory.breaks(probes))
+            result["spikes_per_utterance"] = memory.race.spikes / max(memory.race.runs, 1)
+            assert memory.race.net is None or memory.race.net.verify_dales_law()
+            results[name] = result
+        return setting, what, seed, results
     if head_start is None:
         brain = settle([h.sounds for h in learn], seed=seed)
     else:
@@ -216,6 +237,7 @@ def _one(job) -> Tuple[str, str, int, Dict[str, float]]:
 
 def run(seeds: Sequence[int], final: bool, settings: Sequence[str], processes: int = 4, only: Sequence[str] = ()) -> Dict[str, Dict]:
     jobs = []
+    compete = {name: vowels for name, vowels in COMPETE.items() if not only or name in only}
     for setting in settings:
         h = HEAD_START[setting]
         for seed in seeds:
@@ -223,12 +245,12 @@ def run(seeds: Sequence[int], final: bool, settings: Sequence[str], processes: i
             jobs.append((setting, "brain", seed, final, h, {}, 0.0))
             jobs += [(setting, "brain " + k, seed, final, starts[setting], parts, 0.0) for k, (parts, starts) in WITHOUT.items()]
             jobs.append((setting, "brain, settled by itself", seed, final, None, {}, 0.0))
-            if not setting.startswith("syllables"):   # with syllables it is worse: 86.0 against 91.0 on tuning seeds
-                jobs += [(setting, what, seed, final, h, {}, 0.0) for what in COMPETE]
+            if compete and not setting.startswith("syllables"):   # with syllables it is worse: 86.0 against 91.0 on tuning seeds
+                jobs.append((setting, "competition", seed, final, h, compete, 0.0))
             if setting == "sounds read aloud":
                 jobs += [(setting, f"brain, {s:.0%} of sounds misheard", seed, final, h, {}, s) for s in MISHEARD]
     if only:
-        jobs = [j for j in jobs if j[1] in only]
+        jobs = [j for j in jobs if j[1] in only or j[1] == "competition"]
     # Sparse Git checkouts must finish before workers read the same cache.
     for source in sorted({"books" if j[0] == "sounds read aloud" else "babies" for j in jobs}):
         fetch(source)
