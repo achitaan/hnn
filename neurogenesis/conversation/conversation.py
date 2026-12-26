@@ -629,6 +629,7 @@ class Conversation:
         self.just_asked = False                          # whether that was the last thing said
         self.question: Optional[_Question] = None        # what was asked last ("and the other one ?")
         self.wondering: Optional[Tuple[str, str]] = None      # a thing of which it asked whether it is gone, and the verb it did not know
+        self._incoming: Tuple[bool, Optional[Tuple[str, str]]] = (False, None)   # prompt available to the current sentence
         self.puzzle: Optional[Tuple[str, List[str]]] = None   # a word it asked about, and the sentence it was in
         self.happened: List[Told] = []                   # who did what to whom, as far as it was told
         self._as_said: Dict[Tuple[str, ...], List[str]] = {}    # sentences of this utterance before `Listener.plain`
@@ -658,7 +659,18 @@ class Conversation:
                 self.__dict__.update(copy.deepcopy(stood))
                 self.listener.compare(self.listener.plain(unclear), self.listener.plain(words))
         self._before = (words, {k: copy.deepcopy(self.__dict__[k]) for k in self._STANDING})
-        return self._reply(words)
+        # A skill may answer the whole utterance without ever reaching _react.
+        # Take the prompt after saving it for an "in other words" correction.
+        self._incoming = self._take_prompt()
+        try:
+            return self._reply(words)
+        finally:
+            self._incoming = (False, None)
+
+    def _take_prompt(self) -> Tuple[bool, Optional[Tuple[str, str]]]:
+        prompt = self.just_asked, self.wondering
+        self.just_asked, self.wondering = False, None
+        return prompt
 
     def takes(self, text: str) -> bool:
         """Whether this is meant for something else than talk that the brain can do; see `mind.Mind`."""
@@ -689,6 +701,8 @@ class Conversation:
         self._as_said = {tuple(p): words for p, words in zip(plain, sentences)}
         sentences = plain
         for i, words in enumerate(sentences):
+            if i:
+                self._incoming = self._take_prompt()
             word = self._word_explained_next(*sentences[i:i + 2]) if i + 1 < len(sentences) else None
             if word is not None:
                 self.puzzle = (word, [])
@@ -715,11 +729,10 @@ class Conversation:
         return reply
 
     def _react(self, words: List[str]) -> Tuple[str, str]:
-        asked, self.just_asked = self.just_asked, False
+        (asked, wondering), self._incoming = self._incoming, (False, None)
         kind, parts, sorts = self.listener.understand(words, self.puzzle is not None, self.scene if asked else None)
         things = [w for w, p in zip(words, parts) if p == THING]
         said = [w for w, p in zip(words, parts) if p == SAID]
-        wondering, self.wondering = self.wondering, None
         if wondering is not None and words[0] in ("yes", "no"):
             return self._hear_if_gone(*wondering, words[0] == "yes"), REMOVE if words[0] == "yes" else ADD
         if not (kind == TELL and said) and (verb := self._unknown_doing(words, kind, things)) is not None:

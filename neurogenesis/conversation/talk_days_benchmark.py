@@ -69,8 +69,8 @@ def run_job(job: Tuple[int, str, str, str, str, int, str]) -> Dict[str, Any]:
             talk.start_over()
             for turn in make_up(1000 * seed + 100 * d + k, wordings, WORDINGS["lesson"][1], simpler=WORDINGS["lesson"][0]):
                 reply = talk.say(turn.text).text
-                if turn.answer is not None and reply.startswith("what does"):
-                    reply = talk.say(turn.answer).text
+                if (answer := turn.answer_to(reply)) is not None:
+                    reply = talk.say(answer).text
                 ok = turn.right(reply)
                 turns, right = turns + 1, right + ok
                 if not ok and turn.again is not None and condition != "not corrected":

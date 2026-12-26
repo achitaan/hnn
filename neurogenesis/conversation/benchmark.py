@@ -66,8 +66,15 @@ class Turn:
     kind: str
     text: str
     right: Callable[[str], bool]     # whether these words are a right reply
-    answer: Optional[str] = None     # what to say if the brain asks what a word means
+    answer: Optional[str] = None     # what to say if the brain asks the expected question
     again: Optional[str] = None      # the same in the wording of a lesson, to help if it was not understood
+    clarification: Optional[str] = None
+
+    def answer_to(self, question: str) -> Optional[str]:
+        """Only supply the answer for the intended question about the right word or thing."""
+        if self.clarification is not None and tokenize_text(question) == tokenize_text(self.clarification):
+            return self.answer
+        return None
 
 
 def _says(*words: str, never: Sequence[str] = ()) -> Callable[[str], bool]:
@@ -204,7 +211,8 @@ class _Bookkeeper:
                 return None
             self.scene.remove(thing)
             self.last = self.asked = None
-            return Turn("thing leaves", self.fill("remove", n=thing), _says(thing, "gone", never=("?",)), answer="yes .")
+            return Turn("thing leaves", self.fill("remove", n=thing), _says(thing, "gone", never=("?",)),
+                        answer="yes .", clarification=f"is the {thing} gone ?")
         if kind == "tell":
             options = [q for q in OPPOSITE if self.values[thing][q] <= 0.3]
             if not options:
@@ -224,7 +232,8 @@ class _Bookkeeper:
                 self.words[w] = q
                 return Turn("word explained", self.fill("define", w=w, m=q), _says(w, q))
             text = self.fill("confirm", [("the", ""), (thing, "")], q=w)
-            return Turn("unknown word", text, _says("yes", thing), answer=self.pick((f"it means {q} .", f"{q} .")))
+            return Turn("unknown word", text, _says("yes", thing), answer=self.pick((f"it means {q} .", f"{q} .")),
+                        clarification=f"what does {w} mean ?")
         if kind == "use":
             fitting = [w for w, q in self.words.items() if q in self.singles_out(thing)]
             if not fitting:
@@ -298,15 +307,12 @@ WORDINGS: Dict[str, Tuple[Wordings, Wordings]] = {
 }
 
 
-ASKS = ("what does", "is the")      # how the brain asks what a word means, or whether a thing is gone
-
-
 def hold(say: Callable[[str], str], turns: Sequence[Turn], log: Optional[List[Any]] = None) -> List[Tuple[str, bool]]:
     out = []
     for turn in turns:
         reply = say(turn.text)
-        if turn.answer is not None and reply.startswith(ASKS):
-            reply = say(turn.answer)
+        if (answer := turn.answer_to(reply)) is not None:
+            reply = say(answer)
         ok = turn.right(reply)
         out.append((turn.kind, ok))
         if log is not None:
