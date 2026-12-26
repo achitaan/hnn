@@ -19,10 +19,21 @@ The [original report](../results/doing_final.json) used eight independently trai
 
 The earlier benchmark reused an actor across conditions. Even with learning disabled, actions update its counts of prior attempts. Each condition now starts each trial with the same post-play experience and the same random seed for that trial. Its attempt counts, diary and plans are private to the trial.
 
+For the [current development run](../results/doing_independent_dev.json), four freshly trained brains each played for 800 steps. Each was then tested on eight verbs on six new days, with a limit of 40 actions per command. This gives 192 trials per condition, paired by brain and day.
+
+| Demonstrations per verb | Whole sentence | Names alone | Verb alone | Copy the observed steps |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 59.4% | 36.5% | 38.5% | 6.3% |
+| 3 | 73.4% | 51.0% | 41.7% | 9.4% |
+| 10 | 94.8% | 68.2% | 42.2% | 9.4% |
+
+After ten demonstrations, whole sentences gave 182 successes against 131 for names alone, a gain of 26.56 percentage points (95% paired interval 17.84 to 35.28 across seeds). Supplying the correct goal gave the same success count for every verb on every seed. Random actions succeeded 13.0% of the time. After one demonstration, whole-sentence results varied from 37.5% to 87.5% across brains. The estimated gain from one to ten demonstrations has a wide interval (−0.59 to 71.43 points). These are development results on four brains. The earlier final report used different seeds, actor code and evaluation conditions.
+
 To run the current [benchmark](../neurogenesis/benchmarks/doing_benchmark.py) on development seeds 1–4, use
 
 ```bash
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 -m neurogenesis.benchmarks.doing_benchmark --workers 1 --out /tmp/doing-dev.json
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 -m neurogenesis.benchmarks.doing_benchmark \
+  --workers 1 --brains "$(mktemp -d)" --out /tmp/doing-dev.json
 ```
 
 The separate event-listener experiment used different question sets in each report. In order, the [first](../results/events_final_fewer_wordings.json), [second](../results/events_final_before_reminding.json), [third](../results/events_final_fewer_questions.json) and [fourth](../results/events_final.json) measured 54.6%, 67.7%, 96.3% and 96.9% across all questions. The first three sets became development material.
