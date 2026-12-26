@@ -41,3 +41,25 @@ def test_reducer_checks_paired_ratios_and_rejects_different_worker_outputs():
     with pytest.raises(ValueError, match="Reported speedup"):
         row["wall_speedup"] = 1.5
         summarize.reduce_reports([report])
+
+
+def test_scale_summary_uses_individual_calls_and_checks_cross_host_results():
+    row = dict(mode="cap", neurons=128, fan_in=64, zeros=.8, layout="regular", calls=4,
+               digest="weights and thresholds", changed_weights=250,
+               baseline=dict(wall_ns=[4000, 8000], cpu_ns=[8000, 16000]),
+               candidate=dict(wall_ns=[2000, 4000], cpu_ns=[4000, 8000]),
+               wall_speedup=2., cpu_speedup=2.)
+    report = dict(libraries={"baseline": "a", "candidate": "b"}, seed=2, repeats=2, rows=[row])
+    summary = summarize.reduce_scaling([report, dict(report, host="another")])
+    result = dict(zip(summary["columns"], summary["runs"][1]["cases"][0]))
+    assert result["baseline_wall_us"] == 1.5 and result["candidate_cpu_us"] == 1.5
+    other = dict(report, rows=[dict(row, digest="changed")])
+    with pytest.raises(ValueError, match="thresholds"):
+        summarize.reduce_scaling([report, other])
+
+
+def test_public_runner_checks_independent_learning_after_each_round():
+    from benchmarks.engine.batches import measure
+    row = measure(128, 8, .5, True, size=3, workers=[1, 2], repeats=3, seed=2)
+    assert row["changed_weights"] > 0 and row["speedup"][1] == 1.
+    assert len(row["wall_ns"][2]) == 3 and len(row["history_sha256"]) == 64
