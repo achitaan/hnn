@@ -412,13 +412,28 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
 
     ckpt = Path(args.checkpoint_dir) / "gpt_latest.npz"
     saved = Path(args.memory)
+    ear_path = Path(args.ear or DEFAULT_EAR)
+    if (args.ear or args.voices) and not ear_path.is_file():
+        print(NO_EAR.format(ear_path), file=sys.stderr)
+        return 1
+    if saved.is_dir():
+        print(f"--memory needs a file name, got the directory {saved}", file=sys.stderr)
+        return 1
+    # np.savez_compressed appends .npz. Use the same stem for every
+    # companion file and look for that archive before training again.
+    if not saved.name.endswith(".npz") and not saved.exists():
+        saved = Path(f"{saved}.npz")
     # Check the selected model before starting a background corpus download.
     model = None
     if saved.exists():
         if not saved.with_suffix(".talk.npz").is_file():
             print(f"{saved} has no companion conversation file. Choose a different --memory.", file=sys.stderr)
             return 1
-        if args.every_skill and not saved.with_suffix(".mind.npz").is_file():
+        has_skills = saved.with_suffix(".mind.npz").is_file()
+        if has_skills and args.save and not args.every_skill:
+            print(f"{saved} has saved skills. Use --every-skill or save to a separate --memory.", file=sys.stderr)
+            return 1
+        if args.every_skill and not has_skills:
             print(f"{saved} has no saved skills. Choose a separate --memory for --every-skill.", file=sys.stderr)
             return 1
     else:
@@ -485,11 +500,7 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
         from neurogenesis.hearing.ear import Ear
         from neurogenesis.hearing.talk import UNSURE, Mouth, SpokenTalk
 
-        path = Path(args.ear or DEFAULT_EAR)
-        if not path.exists():
-            print(NO_EAR.format(path), file=sys.stderr)
-            return 1
-        ear = Ear.load(path)
+        ear = Ear.load(ear_path)
         ear.UNSURE = UNSURE
         mouth, spoken = Mouth(ear, SpokenWords(args.voices) if args.voices else None), SpokenTalk(ear, talk)
         print("Type _ for a word you say into the microphone, or name a recording (bell.wav).")
@@ -701,7 +712,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_talk.add_argument("--dictionary", action="store_true", help="Let it look up words it does not know instead of asking")
     p_talk.add_argument("--save", action="store_true", help="Keep the words and things it learned for next time")
     p_talk.add_argument("--no-listen", action="store_true", help="Do without real speech, which tells it how words are used that no lesson had")
-    p_talk.add_argument("--memory", default="talks/latest.npz", help="Where they are kept")
+    p_talk.add_argument("--memory", default="talks/latest.npz", help="Conversation file (.npz), separate for --every-skill")
     p_talk.add_argument("--words", type=int, default=10000, help="How many real words it knows from descriptions (0 for none)")
     p_talk.add_argument("--set-phrases", action="store_true", help="Answer in the few sentences it learned whole, instead of building its own")
     p_talk.add_argument("--ear", help="Listen with this ear, kept by the hearing benchmark: words may be spoken, and it asks for those it did not catch")
