@@ -107,3 +107,24 @@ def test_practice_job_scores_a_saved_circuit_as_before(tmp_path, monkeypatch):
     fresh = size_benchmark.run_job(job, tmp_path, False)
     assert size_benchmark.run_job(job, tmp_path, False) == fresh
     assert 0 <= fresh["swapped"] <= 1 and fresh["synapses_used"] < fresh["synapses_made"]
+
+
+def test_instruction_probe_has_a_disjoint_split_and_a_trigram_control(tmp_path, monkeypatch):
+    from neurogenesis.language import instruction_sizes as probe
+
+    train, pairs = probe.examples()
+    assert len(train) >= max(probe.BUDGETS) and pairs
+    assert set(train).isdisjoint(sentence for pair in pairs for sentence in pair)
+    assert all(good != bad and sorted(good) == sorted(bad) for good, bad in pairs)
+
+    # Use a small sample here. The full practice run trains sixteen circuits.
+    monkeypatch.setattr(probe, "examples", lambda: (train[:100], pairs[:4]))
+    monkeypatch.setattr(probe, "BUDGETS", (10, 20))
+    monkeypatch.setattr(probe, "DEV_SEEDS", (1, 2))
+    path = tmp_path / "instructions.json"
+    assert probe.main(["--out", str(path)]) == 0
+    report = json.loads(path.read_text())
+    assert not report["final"] and report["pairs"] == 4 and report["word_kind_sentences"] == 20
+    assert len(report["rows"]) == 8
+    s = report["summary"]["size 2, 20 heard"]
+    assert s["swapped against trigram"]["mean"] == pytest.approx(s["swapped"] - s["trigram"])
