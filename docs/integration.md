@@ -115,6 +115,26 @@ New files keep the random streams for sensory and speech learning, the default `
 
 This covers the two learners and the built-in sampler. An externally supplied world, including the film world used during `--everything` training, stays separate. On reload the default world supplies new views. To repeat an experiment with a custom world, restore its sampling state separately or pass identical `views` to `teach_concept_online`. Other skills keep their own state and generators. The tests do not establish that every part of an ongoing conversation can resume identically.
 
+#### Which parts of the last training stage survive a restart?
+
+The [training and restart check](../results/checkpoint_continuation_dev.json) repeated the seed 42 commands above in fresh directories, twice with each setting of `--learned-operations`. At `2257606`, the default still matched main on all 238 numerical arrays across 15 files. For both modes, the two runs reproduced all training arrays. The training history, stress results and GPT benchmark reports also agreed after excluding file paths and timings. The new fields are in the metadata.
+
+To interrupt training, load `gpt_stage_6.npz`, supply the original type of world with `everything_on(42)["world"]`, run `consolidate_sleep` on the training episodes with `n_replay=36`, then `play_with_things(model, 42)` and save. No film samples are needed in these steps. Compare the three files against the uninterrupted run. Load each final copy and compare the sensory profiles of all 24 named objects, four at a time in noun-slot dictionary order. The two word-learning modes gave the same counts.
+
+| Information retained on restart | Matching numerical arrays out of 29 | Different sensory profile entries |
+|---|---:|---:|
+| Earlier format | 27 | 341 |
+| Also keep random streams | 29 | 46 |
+| Also keep sensory calibration | 29 | 0 |
+
+With the new format the composite scores stayed at 97.929 and 98.929, and both models still had 24/24 grounded answers about newly learned objects. Exact sentences fell from 14 to 10 with fixed word rules and from 19 to 15 with learned effects. Both models substituted “smooth” for “sharp” once when describing glass and for “dry” three times when describing a feather. Restoring random streams alone reproduced those losses. Each reply still included one correct quality. The composite does not capture that loss of detail.
+
+#### What if a save falls in the middle of adding new words?
+
+A second check used the bundled model and both newly trained seed 42 models. Each started with 24 names and 36 slots. The test added 27 names for familiar objects under different views, with three views per name and sleep after every sixth name starting with the first. One copy kept running. The other was saved and loaded once before the new lessons and eight times during training, including just before and after the vocabulary expanded to 48 and then 60 slots.
+
+The two copies agreed on all 16 network arrays checked after each name, including connections, weights, delays and firing thresholds. On the 24 questions about the original objects they agreed on every generated sentence, selected position and spike count. Agreement checks reproducibility. It does not imply that every answer was right.
+
 ### Generating a sentence without the world’s answer table
 
 During training and generation the previous token goes into a class such as noun, quality or function word. The original decoder read the names from the simulator’s `CONCEPT_SPECS` table as well as the brain’s noun slots. It used the keys only. The revised decoder consults the brain's noun slots alone. A token reserved for a new object such as “soup” joins the noun class when the brain learns its name. See [the regression test](../tests/test_transformer.py).
