@@ -710,6 +710,12 @@ class SpikingCorticalTransformer:
         n = len(slots)
         keys = np.stack([sl.contrast_keys for sl in slots])
         places = np.eye(n)
+        if previous is not None and not lesson and len(words) >= 2 and words[0] == "is":
+            # In "is it not hot?", the quality is being asked about. It
+            # should not compete with the subject for attention.
+            if words[1] == "it" or (words[1] == "that" and "one" not in words
+                                     and not any(sl.entity_name in words for sl in slots)):
+                return [([], places[previous])]
         maps: Dict[str, Optional[np.ndarray]] = {a: keys[:, i] for a, i in _ATTR_TO_IDX.items()}
         maps.update({POS_KEYS[k]: places[min(k, n - 1)] for k in range(3)}, pos_last=places[-1])
         # Conversation may also have taught a word a grammatical role, e.g.
@@ -721,9 +727,7 @@ class SpikingCorticalTransformer:
             # A pronoun supplies a reference, so a learned step can still move
             # away from it. Leave "that rock" and "the one that is hot" alone.
             lit_by["it"] = places[previous]
-            if "that" in words and (words[-1] == "that" or (
-                "one" not in words and not any(sl.entity_name in words for sl in slots)
-            )):
+            if words and words[-1] == "that":
                 lit_by["that"] = places[previous]
         return described_things(words, lit_by, previous, n, lesson)
 

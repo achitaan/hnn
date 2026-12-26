@@ -108,6 +108,9 @@ def test_relations_can_start_from_a_pronoun(taught):
             res = model.think_turn(f"i touch {phrase} .")
             assert res.attended_slot == target and res.simultaneous_count == 0
     assert model.think_turn("i touch that fire .").attended_slot == 0
+    for phrase in ("is it not hot ?", "is that not hot ?"):
+        assert model.think_turn(phrase).attended_slot == 0
+    assert model.think_turn("i touch the thing that is cold .").attended_slot == 1
 
 
 def test_causal_question_keeps_the_object_asked_about(taught):
