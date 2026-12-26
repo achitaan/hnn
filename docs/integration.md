@@ -48,6 +48,8 @@ After matching the Python decay, current and learning calculations to the native
 
 Both engines obeyed Dale’s law and produced zero timestamp ties. The tests require exact spike IDs and times and separately check the numerical error in the state. Both GCC builds on Linux, `-march=native` and `-march=x86-64 -ffp-contract=off`, reproduced all four measurements. Explicit fused multiply-adds kept a voltage just below threshold in a case where generic x86 previously fired one extra spike. Results on systems without `expf` or `fmaf` may differ near a rounding boundary.
 
+A restored checkout can give an old binary a newer timestamp than the source. The loader checks a kernel revision before using a library. The previous binary logged two simultaneous spikes at 2,100 ms when the requested minimum step was smaller than one representable tick. The current kernel advances by at least one tick. Replacing a neuron or synapse vector also refreshes the layout and native pointers before either engine runs or applies plasticity. Call `rebuild_csr()` after changing connectivity or time constants.
+
 The wheel was installed in both a target directory and a separate installation prefix. Each installation located the same Studio assets from `web/`. To select the training data and reports for Studio, put the directory options before the command, e.g. `python -m neurogenesis --checkpoint-dir my-run --results-dir my-scores serve`. Reference checkpoints stay in the source checkout.
 
 ### Learning what words do
@@ -83,7 +85,17 @@ Yes. Three-object scenes account for 192 of 228 two-step questions and 676 of 80
 python -m neurogenesis.transformer.direction_benchmark --workers 2 --out /tmp/directions.json
 ```
 
+The original “next to” combinations have a second shortcut. Always picking the second position gets 240/247 questions with negation and 586/600 with a quality and negation. The split holds out pairs involving the original reference. After applying the extra step, the final target had appeared with another object from the scene on 1,455 of the 1,929 combined questions. This counts co-occurrence in training, not repetitions of a question. Add `--counts-only` to inspect these counts without training.
+
 In the new check, two candidate answers occupy one side of a four-object scene. Neither was seen in a training pair with any of the other three. Each of the two reference objects has a distinguishing quality. Ask about each quality, swap the two reference objects, then repeat both questions. Each change requires a different answer. The trials also reverse the two candidate answers and mirror left and right. Across four development seeds, 189 choices of roles give 3,024 trials per condition. Every position is correct equally often. A direction-only answer gets half the trials and no complete group of four. Intervals use independent seeds as the unit of comparison.
+
+### What happens after learning conversation?
+
+A word such as “next” could be retrained to mean the second position because in three-object scenes that answer often worked. Learning how “not” changes a sentence could also switch off its effect on the object map. A listener with learned operations now reads one-step movements and suppression from the learned weights for words it recognizes as content. The correspondence to the conversation circuit’s roles is hand-written. More than one step still has no dedicated conversation role.
+
+In a diagnostic on seed 1, the same checkpoint received 6,000 initial pointing lessons and 3,000 further lessons followed by 24,000 conversation examples, without word forms or event lessons. After saving and reloading, a negated cue picked the correct object in 6/60 cases before the fix and 58/60 after. With two or four objects, “next to” and “beside” together improved from 64/128 to 128/128. With three, both versions got 64/64. Directly naming an object stayed at 96/96. The check used manually tagged references and sampled objects with the named reference at an end. It measures attention only. The diagnostic had no sentence pretraining and could not generate complete replies.
+
+In a separate check on the same pointing model, varying the reference and direction in four-object follow-ups improved from 14/40 to 40/40. After three rounds of event lessons, the 16 follow-ups after cooling one of four objects went from 10 to 16 correct. The rule binding “it” to the last object is explicit. See `tests/test_operations.py` for the cases involving negation, pronouns and the object of the last event.
 
 ### Conversation and the dictionary
 
@@ -97,7 +109,13 @@ In the original meaning test, a word with no sensory quality could earn credit f
 
 Install `python -m pip install -e ".[baseline]"` only for this separate comparison. In the [historical run](research/against_a_transformer.md), packing a batch into fixed-size arrays could omit targets. In a [four-seed check](../results/ordinary_batch_coverage_dev.json), the old code dropped targets from 69 of 25,600 rows in the pointing stage and 789 of 25,600 with descriptions. The corrected code kept all 51,200 rows. For each seed the two packers received the same 100 batches of 64 examples per stage. Each started a batch at the same random state. The original sampler advanced the data stream for the next batch. The sampling and replay streams are now separate. This check measures data coverage. The historical accuracy figures have not been recomputed with the correction.
 
+The models get the same number of sensory examples per stage, pointing sentences and descriptions. Their sensory draws differ. The ordinary transformer can reuse stored sensations from before naming lessons as examples of the named object. This adds supervision beyond what the spiking learner gets at the time of the original encounter.
+
 The ordinary transformer also restarted the random generator between the plain and busy rooms. The spiking brain continued from the preceding draw. Over four development seeds the two learners consequently heard different descriptions in 22 of the 24 object and seed combinations in the busy room. Both now use the original spiking brain’s sequence.
+
+The historical `only_new` condition retained 12.8% of old names after practicing the six new objects in succession. It changed the number of updates per object from 400 to 60 and the peak learning rate from 0.001 to 0.0002, in addition to changing replay. The new `current_target` comparison keeps both settings equal to `rehearsing` while targeting only the latest object. Either condition can use a familiar object as a distractor. This compares explicit replay at a fixed update budget. It does not measure learning without access to previous examples.
+
+For novelty detection, a response containing no name now has zero name confidence. An equal-confidence pair earns half credit. To print a side-by-side comparison, supply a whole-brain report with a matching set of seeds via `--brain-results`. The separate baseline only needs JAX and Optax when run.
 
 ### Reading and capacity
 

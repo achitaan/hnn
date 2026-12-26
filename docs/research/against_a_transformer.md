@@ -34,7 +34,7 @@ These are historical results. The optional comparison code now retains every tra
 | In no lesson: "left of the red not soft one" | **94.7** | 42.1 |
 | In no lesson: "left of the one left of the hot one" | **97.9** | 52.3 |
 
-Bold is the better one. "No clear difference" means the gap across the 8 seeds is within what chance would explain. The transformer practises all its old lessons with each new object. Without that it keeps only 12.8% of the old names.
+Bold is the better one. "No clear difference" means the gap across the 8 seeds is within what chance would explain. The main transformer condition mixes new targets with old lessons. The historical `only_new` condition kept 12.8% of the old names. It also used fewer updates at a lower learning rate, and could still see familiar objects as distractors. That comparison cannot isolate rehearsal.
 
 ## Learning "not" and "next to" from lessons
 Until now the brain learned which word means "not" or "next to", but what those do was a fixed list. Now a word that describes nothing learns its effect from sentences said while someone points at the meant object.
