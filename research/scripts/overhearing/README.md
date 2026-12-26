@@ -1,3 +1,10 @@
+# Overhearing
+
+These scripts are historical records. Some rely on old code, local files or untrusted input. For supported commands, see the [research index](../../README.md).
+
+## `language_test_for_overhearer.py`
+
+```python
 """The shared language test for a brain that has only overheard talk (no lessons). python3 lt.py TALK [--final]"""
 import sys, json, numpy as np
 import neurogenesis.benchmarks.overhearing_benchmark as b
@@ -23,3 +30,4 @@ if __name__ == "__main__":
     r = take_test(Overheard, FINAL_SEEDS if final else DEV_SEEDS, final, workers=4, note="finished: words overheard from child-directed speech" if final else "")
     print(show([r])); json.dump(r, open("/tmp/w/lt_%s.json" % ("final" if final else "dev"), "w"), indent=1)
     print({k: v for k, v in r.get("topics", {}).items() if "world/" in k})
+```

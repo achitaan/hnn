@@ -37,7 +37,7 @@ Start lines 1 to 5 now, side by side. Start 6 to 8 only after the check describe
    - Wiring: a word told in talk, used for comparing.
    - Learned: an invented comparing word heard on the workbench, then its quality in talk; the stove used at home, then "how do i make it hot ?" and what heating does to things never heated (melts, dries); things heated on the workbench, then acting at home.
    - Later: a place lived in, then "where is the stove ?"; a tool learned on the bench, used on an errand.
-**Known today** (3 practice brains, script `research/scripts/carry_over/what_carries_over_today.py`): told words are used rightly 100% of the time in talk, planning and fetching, 57% in comparing (guessing 50%). Asked "where is the stove ?" it says "what does stove mean ?".
+**Known today** (3 practice brains, script [`what_carries_over_today.py`](../../research/scripts/carry_over/README.md)): told words are used rightly 100% of the time in talk, planning and fetching, 57% in comparing (guessing 50%). Asked "where is the stove ?" it says "what does stove mean ?".
 **Owns:** new `neurogenesis/benchmarks/help_benchmark.py` and `carry_over_benchmark.py`, `shared/scoring.py`.
 **Done when:** both run on PR 33's brain and its scores are recorded as the starting line. Begin with carrying over, which needs no new home; take line 1's first version for the help score.
 **Depends on:** line 1 for the help score only.

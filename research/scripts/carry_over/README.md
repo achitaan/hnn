@@ -1,3 +1,10 @@
+# Carry over
+
+These scripts are historical records. Some rely on old code, local files or untrusted input. For supported commands, see the [research index](../../README.md).
+
+## `what_carries_over_today.py`
+
+```python
 """What is taught in one skill: does another one have it? Practice seeds only."""
 import sys,copy,json,time
 from pathlib import Path
@@ -71,3 +78,4 @@ act=copy.deepcopy(base); act.model.consequences=None; act.start_over()
 act.say("i see a apple ."); out['home only']={"how do i make it hot":act.say("how do i make it hot ?").text}
 act=copy.deepcopy(base); act.start_over(); out['asks about home']={q:act.say(q).text for q in ("where is the stove ?","how do you make things hot at home ?","is the cupboard locked ?","what opens the cupboard ?")}
 json.dump(dict(out=out,log=log),open(f'/tmp/scratch/p{s}.json','w'),default=float,indent=1); print(json.dumps(dict(out=out,log=log),default=float,indent=1))
+```

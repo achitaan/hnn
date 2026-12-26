@@ -236,7 +236,7 @@ Paths are from the root of the repository. "Same seeds as `fair_benchmark`" mean
   - `chat.py` — `Local` (llama.cpp) and `Remote` (an API; stops before a spending limit). **`Remote` costs money: never run it unless the user asked for that.** `behind_vllm.py` — the same test with a model on a graphics card, also with thinking.
   - `benchmark.py` — runs each side, keeps every reply, and shows the marks. The talk is marked again by the code at hand, so show it with the commit that it was asked with: `held_out_memory.FINAL` changed in 65f522e and again in 94a0408.
 - `docs/` — `math.md`: the calculations inside the brain and its attention, with sources (line links are to commit 339dc3f). `against_qwen.md`: the comparison with Qwen, and what it does not show. `research/`: the literature review, the plans of rounds 2 and 3, what did not help (`what_did_not_help.md`), pitfalls without an error message (`pitfalls.md`; read it before running or measuring anything), data sources, and how to make the trained files again.
-- `research/` — Throwaway scripts of some experiments, as they were run, and raw replies and scores (`research/README.md`). Nobody maintains them.
+- `research/` — Archived scripts in Markdown and machine-readable replies and scores. See `research/README.md` for provenance and limitations.
 - `results/` — Benchmark JSONs and PNG plots (committed on `main` only).
 - `OPTIMIZATION_LOG.md` & `HANDOFF.md` — Log and notes of the first speed-up campaign. History only: their paths, branches and next steps no longer hold.
 
