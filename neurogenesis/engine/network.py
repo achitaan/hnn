@@ -17,7 +17,7 @@ import heapq
 import math
 import subprocess
 import tempfile
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
 
@@ -485,10 +485,6 @@ class EventDrivenSpikingNetwork:
                 assert w_min >= 0.0 and w_init_range[0] >= 0.0, (
                     f"Dale's Law violation in {name}: excitatory pre-population must have weights >= 0"
                 )
-
-        pre_list: List[int] = []
-        post_list: List[int] = []
-        w_list: List[float] = []
 
         if pairs is not None:
             pre_idx = (np.asarray(pairs[0]) + p_pre.start_idx).astype(np.int32)

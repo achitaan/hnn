@@ -34,7 +34,6 @@ from neurogenesis.transformer.curriculum import (
 from neurogenesis.transformer.episodes import (
     ReasoningEpisode,
     build_reasoning_datasets,
-    tokenize_text,
 )
 from neurogenesis.transformer.gpt_baseline import CausalMiniGPT
 from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer

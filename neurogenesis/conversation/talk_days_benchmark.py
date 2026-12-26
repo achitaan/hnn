@@ -32,7 +32,7 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 import numpy as np
 
 from neurogenesis.conversation.benchmark import WORDINGS, evaluate, make_up, raised_brain
-from neurogenesis.conversation.conversation import AGAIN, Conversation, learn_to_converse
+from neurogenesis.conversation.conversation import AGAIN, learn_to_converse
 from neurogenesis.conversation.lessons import LESSONS
 from neurogenesis.transformer.fair_benchmark import DEV_SEEDS, FINAL_SEEDS
 

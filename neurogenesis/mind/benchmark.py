@@ -34,7 +34,7 @@ import re
 from concurrent.futures import ProcessPoolExecutor
 from functools import partial
 from pathlib import Path
-from typing import Any, Callable, Dict, List, Optional, Sequence, Set, Tuple
+from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 
@@ -42,7 +42,7 @@ from neurogenesis.benchmarks.acting_benchmark import get_brain
 from neurogenesis.benchmarks.wishes_benchmark import same, wishes_in_words
 from neurogenesis.brain.notebook import Notebook
 from neurogenesis.conversation import held_out_goals
-from neurogenesis.conversation.benchmark import OPPOSITE, evaluate, joined_brain
+from neurogenesis.conversation.benchmark import evaluate, joined_brain
 from neurogenesis.conversation.conversation import Conversation
 from neurogenesis.conversation.joined_benchmark import who_did_what
 from neurogenesis.mind import held_out_wordings
@@ -67,7 +67,7 @@ from neurogenesis.word_forms import talk_benchmark as word_forms
 from neurogenesis.world.events import EVENTS, happen_in_turn
 from neurogenesis.world.home_world import HomeWorld, split_wishes
 from neurogenesis.world.sensory_world import CONCEPT_SPECS, CORE_CONCEPTS, NOVEL_CONCEPTS, EmbodiedWorld
-from neurogenesis.world.workbench import NEW_WORDS, TOOLS, WORDS, Workbench
+from neurogenesis.world.workbench import TOOLS, WORDS, Workbench
 
 ALONE: Dict[str, Tuple[str, ...]] = {
     "talk": (), "wishes": ("wishes", "acting"), "events": ("events",), "tools": ("tools",),

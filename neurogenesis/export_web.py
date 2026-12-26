@@ -13,7 +13,7 @@ import base64
 import json
 from importlib import metadata
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict
 
 import numpy as np
 
@@ -23,8 +23,6 @@ from neurogenesis.world.sensory_world import (
     ALL_CONCEPTS,
     ATTRIBUTE_WORDS,
     CONCEPT_SPECS,
-    CORE_CONCEPTS,
-    NOVEL_CONCEPTS,
     EmbodiedWorld,
 )
 

@@ -32,12 +32,10 @@ import numpy as np
 from neurogenesis.conversation.conversation import LOST, NEW, Listener, Reply, spelled_out
 from neurogenesis.conversation.lessons import THING, build_lessons
 from neurogenesis.conversation.sorting import Sorter
-from neurogenesis.photos.deep_eye import DeepEye
 from neurogenesis.photos.talking import Talker
 from neurogenesis.photos.words import AnyEye, PhotoWords
 from neurogenesis.transformer.episodes import tokenize_text
 from neurogenesis.transformer.spiking_transformer import _HEAD_OF
-from neurogenesis.world.photo_world import words_of
 
 THERE, EITHER, WHICH, SAY, CALLED, MEANS, OTHER = KINDS = ("there", "either", "which", "say", "called", "means", "other")
 ASKED, LITTLE = "asked", "little"

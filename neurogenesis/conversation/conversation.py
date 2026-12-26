@@ -28,7 +28,8 @@ from neurogenesis.conversation.lessons import (
     PUT, REALLY, REMOVE, SAID, SAME, SENSE_VERBS, SIDE, TELL, THING, TURNS, WATCHING, WHERE, Lesson, build_lessons, lessons_on_doing, lessons_on_many,
     mix,
 )
-from neurogenesis.conversation.outcomes import GONE, OUTCOMES, STILL_THERE, Outcomes, learn_outcomes
+from neurogenesis.conversation.outcomes import GONE as GONE_OUTCOME
+from neurogenesis.conversation.outcomes import OUTCOMES, STILL_THERE, Outcomes, learn_outcomes
 from neurogenesis.conversation.sorting import Sorter
 from neurogenesis.language.childes import split_word
 from neurogenesis.language.dictionary import Dictionary
@@ -875,7 +876,7 @@ class Conversation:
         return verb
 
     def _hear_if_gone(self, thing: str, verb: str, gone: bool) -> str:
-        self.listener.outcomes.be_told(verb, GONE if gone else STILL_THERE)
+        self.listener.outcomes.be_told(verb, GONE_OUTCOME if gone else STILL_THERE)
         if gone:
             return self._remove(thing)
         self.last = thing
