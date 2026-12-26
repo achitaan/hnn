@@ -22,8 +22,8 @@ import json
 import os
 import resource
 import time
-from concurrent.futures import ProcessPoolExecutor
 from functools import partial
+from multiprocessing import Pool
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -38,20 +38,23 @@ from neurogenesis.transformer.fair_benchmark import DEV_SEEDS, FINAL_SEEDS
 
 class WideGist(gist_module.Gist):
     """The same listener with more cues per sentence."""
-    FAR = 6       # words up to so many apart are paired as near
+    FAR = 5       # words up to so many apart are paired as near
 
-    def cues(self, words, shape=None, lost=frozenset()):
-        out = super().cues(words, shape, lost)
+    def cues(self, words, shape=None, lost=frozenset(), around=None):
         shape = self.shape(words) if shape is None else shape
+        out = super().cues(words, shape, lost, around)
         plain = [w for i, w in enumerate(shape) if i not in lost and w not in gist_module._STOPS]
-        out += [("near", a, b) for i, a in enumerate(plain) for b in plain[i + 4:i + self.FAR]]
+        out += [("near", a, b) for i, a in enumerate(plain) for b in plain[i + 4:i + self.FAR + 1]]
         out += [("three", a, b, c) for a, b, c in zip(plain, plain[1:], plain[2:])]
         return list(dict.fromkeys(out))
 
 
 def _way(way: str) -> Tuple[float, bool]:
     wide = way.startswith("wide")
-    return float(way.removeprefix("wide")), wide
+    times = float(way.removeprefix("wide"))
+    if not np.isfinite(times) or round(readings.LISTENING * times) < 1:
+        raise ValueError(f"{way!r} must specify at least one lesson")
+    return times, wide
 
 
 def run_job(job: Tuple[int, str], folder: Path, wordings: str) -> Dict[str, Any]:
@@ -59,12 +62,7 @@ def run_job(job: Tuple[int, str], folder: Path, wordings: str) -> Dict[str, Any]
     times, wide = _way(way)
     mind = get_mind(seed, JOINED, folder)
     start = time.time()
-    if wide:
-        readings.Gist = WideGist
-    try:
-        readings.learn_gist(mind, seed, int(round(readings.LISTENING * times)))
-    finally:
-        readings.Gist = gist_module.Gist
+    readings.learn_gist(mind, seed, round(readings.LISTENING * times), gist_type=WideGist if wide else gist_module.Gist)
     minutes = (time.time() - start) / 60
     items = Scenes(seed, SETS[wordings][0]).items(SETS[wordings][1], PER_WORDING, PER_INSTRUCTION)
     rows = examine(mind, items)
@@ -81,23 +79,32 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--dir", type=Path, default=Path("/tmp/brains"))
     ap.add_argument("--ways", nargs="+", default=["1", "2", "5", "wide1", "wide2"])
     ap.add_argument("--final", action="store_true")
-    ap.add_argument("--seeds", type=int, nargs="*")
+    ap.add_argument("--seeds", type=int, nargs="+")
     ap.add_argument("--workers", type=int)
     ap.add_argument("--out", type=Path)
     args = ap.parse_args(argv)
     seeds = tuple(args.seeds or (FINAL_SEEDS if args.final else DEV_SEEDS))
+    if len(set(seeds)) != len(seeds):
+        ap.error("each seed should appear only once")
+    try:
+        ways = [_way(w) for w in args.ways]
+    except ValueError as e:
+        ap.error(str(e))
+    if len(set(ways)) != len(ways):
+        ap.error("each way should appear only once")
     wordings = "final_2" if args.final else "dev"
     jobs = sorted([(s, w) for w in args.ways for s in seeds], key=lambda j: -_way(j[1])[0])
-    with ProcessPoolExecutor(args.workers or os.cpu_count() or 1) as pool:
-        rows = list(pool.map(partial(run_job, folder=args.dir, wordings=wordings), jobs))
+    # Measure peak memory in a fresh process for every combination.
+    with Pool(min(len(jobs), args.workers or os.cpu_count() or 1), maxtasksperchild=1) as pool:
+        rows = pool.map(partial(run_job, folder=args.dir, wordings=wordings), jobs, chunksize=1)
     summary: Dict[str, Any] = {}
-    base = sorted([r for r in rows if r["way"] == "1"], key=lambda r: r["seed"])
+    base = sorted([r for r in rows if _way(r["way"]) == (1.0, False)], key=lambda r: r["seed"])
     for way in args.ways:
         rs = sorted([r for r in rows if r["way"] == way], key=lambda r: r["seed"])
         s = {k: float(np.mean([r[k] for r in rs])) for k in ("cues", "synapses_used", "minutes_to_learn", "most_memory_mb")}
         for group in ("= ALL", "= real people's words", "= made up"):
             s[group] = {m: float(np.mean([r["scores"][group][m] for r in rs])) for m in MARKS}
-        if base and way != "1" and [r["seed"] for r in rs] == [r["seed"] for r in base]:
+        if len(base) >= 2 and _way(way) != (1.0, False) and [r["seed"] for r in rs] == [r["seed"] for r in base]:
             for m in ("right", "wrong", IN_THE_END):
                 s[f"against x1: {m}"] = paired([r["scores"]["= ALL"][m] for r in rs], [r["scores"]["= ALL"][m] for r in base])._asdict()
         summary[way] = s

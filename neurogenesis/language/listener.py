@@ -25,9 +25,11 @@ HEARD_FOR_KINDS = 400_000   # sentences it sorts words by, these included; that 
 def find_kinds(heard: Sequence[Sequence[str]], seed: int, how: str = "company", n_kinds: int = 48):
     """Kinds of the words heard, a way to guess the kind of a word never heard (or None), and the circuit that guesses."""
     freq = Counter(w for s in heard for w in s)
-    if how == "company":     # one competitive layer over typical neighbours and word endings, 48 kinds
+    if how == "company":     # one competitive layer over typical neighbours and word endings
         from neurogenesis.language.kinds import WordKinds, company
 
+        if n_kinds < 1:
+            raise ValueError("n_kinds must be positive")
         vocab = [w for w, n in freq.items() if n >= 5]
         kinds = WordKinds(n_kinds, seed=seed)
         kinds.learn(company(heard, vocab), {w: freq[w] ** 0.5 for w in vocab})
@@ -48,7 +50,11 @@ def raise_listener(seed: int, n_heard: int = HEARD, kinds: str = "company", use:
     A new brain that sorts the words it hears into kinds and then learns what to expect. With `save`, it is kept in that .npz file.
     `size` and `n_kinds`: see `SentenceCircuit` and `find_kinds`; the defaults are the circuit's usual size.
     """
+    if n_heard < 1:
+        raise ValueError("n_heard must be positive")
     more, _ = corpus.split_childes(seed, max(n_heard, HEARD_FOR_KINDS))
+    if len(more) < n_heard:
+        raise ValueError(f"requested {n_heard} sentences but only {len(more)} are available for training")
     heard = more[:n_heard]
     kind_of, guess, sorter = find_kinds(more, seed, kinds, n_kinds)
     circuit = SentenceCircuit(kind_of, common_words(more), seed, use, guess, size=size)
