@@ -226,7 +226,7 @@ def think_through(
                 done = list(plans[0].names)
                 words = " , then ".join(f"{e} it" for e in done).split() + ["."]
     if words is None:
-        parsed = model._resolve_operations(parsed, slots)
+        parsed = model._resolve_operations(parsed, slots, previous=at)
     res = model._think_and_generate_with_slots(
         prompt=prompt, parsed=parsed, wm_slots=slots, max_gen_tokens=1 if words else max_gen_tokens,
     )

@@ -98,6 +98,18 @@ def test_it_means_the_thing_talked_about(taught):
     assert taught.think_turn("is it safe ?").attended_slot == 0
 
 
+def test_relations_can_start_from_a_pronoun(taught):
+    model = copy.deepcopy(taught)
+    # Isolate the reference from how well this learner acquired the word.
+    model.operations.weights["beside"] = np.array([0., 0., 0., 1., -1., 1., 0., 0.])
+    for name, target in (("fire", 1), ("rock", 2)):
+        for phrase in ("the one beside it", "something beside it", "the one beside that"):
+            model.think_turn(f"i see a fire , a ice , a bell , a rock . i touch the {name} .", reset=True)
+            res = model.think_turn(f"i touch {phrase} .")
+            assert res.attended_slot == target and res.simultaneous_count == 0
+    assert model.think_turn("i touch that fire .").attended_slot == 0
+
+
 def test_causal_question_keeps_the_object_asked_about(taught):
     from neurogenesis.transformer.reasoning import play_with_things
 
@@ -105,6 +117,9 @@ def test_causal_question_keeps_the_object_asked_about(taught):
     play_with_things(model, 42)
     answer = model.think_and_generate("i see a fire , a ice . is the fire hot ?")
     assert answer.attended_slot == 0
+    after = model.think_and_generate("i see a water , a bell , a pillow , a fire . i cool the water . i touch it .")
+    assert after.imagined_events == ("cool",)
+    assert after.attended_slot == 0 and after.simultaneous_count == 0
 
 
 def test_untold_folds_keep_independent_copies_of_learned_operations(taught, monkeypatch):

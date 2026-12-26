@@ -717,6 +717,14 @@ class SpikingCorticalTransformer:
         lit_by = {w: maps.get(meaning) for w, meaning in self.hear(list(dict.fromkeys(words)))
                   if meaning != NOT and meaning not in REL_KEYS}
         lit_by.update({sl.entity_name: places[i] for i, sl in enumerate(slots)})
+        if previous is not None and not lesson:
+            # A pronoun supplies a reference, so a learned step can still move
+            # away from it. Leave "that rock" and "the one that is hot" alone.
+            lit_by["it"] = places[previous]
+            if "that" in words and (words[-1] == "that" or (
+                "one" not in words and not any(sl.entity_name in words for sl in slots)
+            )):
+                lit_by["that"] = places[previous]
         return described_things(words, lit_by, previous, n, lesson)
 
     def _resolve_operations(
@@ -725,11 +733,8 @@ class SpikingCorticalTransformer:
         """Resolve raw questions only. Conversation and causal answers supply their own target."""
         if self.operations is None:
             return parsed
-        if previous is not None and set(parsed.query_tokens) & {"it", "that"} and "one" not in parsed.query_tokens:
-            found = previous
-        else:
-            described = self._described(parsed.query_tokens, slots, previous)
-            found = int(np.argmax(self.operations.evidence(described)))
+        described = self._described(parsed.query_tokens, slots, previous)
+        found = int(np.argmax(self.operations.evidence(described)))
         return replace(parsed, query_cues=[], position_cue=POS_KEYS[found], relation_cue=None)
 
     def learn_operations(self, lesson: WordLesson, lr: float) -> None:
