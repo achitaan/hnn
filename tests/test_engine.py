@@ -119,3 +119,28 @@ def test_missing_compiler_leaves_reference_engine_available(tmp_path, monkeypatc
     monkeypatch.setenv("PATH", str(tmp_path))
     assert network._load_cpp_kernel() is None
     assert not list(tmp_path.iterdir())
+
+
+def test_learning_matches_spike_for_spike_across_seeds():
+    """Check native execution, event order and float32 weight drift separately."""
+    spikes = identical_weights = 0
+    largest_difference = 0.0
+    for seed in range(1, 1001):
+        cpp, reference = _make_small_network(seed), _make_small_network(seed)
+        assert cpp._lib is not None
+        acts = np.random.default_rng(seed).uniform(0.2, 1.0, 12).astype(np.float32)
+        inputs = encode_to_asynchronous_spikes(acts, 0, t_start=0.5, latency_span=10.0, n_volleys=2)
+        options = dict(t_max=60.0, enable_learning=True, group_lr={"in->exc": 0.08})
+        native = cpp.run(*inputs, backend="cpp", **options)
+        python = reference.run(*inputs, backend="python", **options)
+        assert cpp.verify_dales_law() and reference.verify_dales_law(), seed
+        assert native.is_strictly_sequential() and python.is_strictly_sequential(), seed
+        assert native.simultaneous_count == python.simultaneous_count == 0, seed
+        assert np.array_equal(native.spike_neurons, python.spike_neurons), seed
+        assert np.array_equal(native.spike_times, python.spike_times), seed
+        difference = float(np.max(np.abs(cpp.syn_weight - reference.syn_weight)))
+        assert difference <= np.finfo(np.float32).eps, (seed, difference)
+        identical_weights += int(difference == 0)
+        largest_difference = max(largest_difference, difference)
+        spikes += native.total_spikes
+    print(f"{spikes} matching spikes, {identical_weights} identical weight arrays, max difference {largest_difference:g}")

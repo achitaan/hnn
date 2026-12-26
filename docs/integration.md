@@ -30,6 +30,10 @@ python -m neurogenesis.transformer.stress_benchmark --out /tmp/hnn-stress.json
 
 The [Qwen analysis](against_qwen.md) uses saved marks. A single unpaired baseline can no longer be silently repeated to produce a confidence interval. The photo loader checks image IDs across cached splits. In an offline fixture, changing training sizes and reusing the original cache put training images into the fresh set. This test does not establish overlap in historical COCO runs.
 
+### Native and reference engines
+
+Run `python -m pytest -qs tests/test_engine.py -k across_seeds` with the native library available. For seeds 1–1,000, two copies of the same small network received identical randomly chosen sensory inputs for 60 ms with learning enabled. All 40,618 spike IDs and timestamps matched exactly, with zero ties. Both networks satisfied Dale’s law. The largest absolute difference in a synaptic weight was 5.96 × 10⁻⁸. Only 7 of 1,000 final weight arrays were identical. C++ uses single precision for several intermediate operations where Python uses double precision. This check covers one short run per network.
+
 ### Learning what words do
 
 ```bash
@@ -50,5 +54,7 @@ python -m neurogenesis.language.size_benchmark --sizes 1 2 --heard 100000 --work
 ```
 
 Both commands fetch their corpora on first use. The book reader allows inhibition from the preceding prediction to decay before the next one. Its probability calibration excludes positions reserved for unknown words and the start of a sentence.
+
+In the [offline instruction experiment](../results/instruction_sizes_practice.json), four seeds each learned word classes from 2,000 commands. With 500 versus 2,000 of those commands for learning order, accuracy on 285 adjacent swaps rose from 95.4% to 98.2% at the default size (+2.81 points, paired 95% interval +2.02 to +3.60). The larger circuit reached 97.5% (−0.61 points against default, −1.32 to +0.09). A trigram model reached 98.6%. This test measures word order in short commands. Reproduce it with `python -m neurogenesis.language.instruction_sizes --out /tmp/instructions.json`.
 
 The historical grammar trials used four practice seeds. Increasing exposure from 100,000 to 300,000 utterances changed accuracy by +0.82 percentage points at the default size (95% paired interval −0.54 to +2.18) and +1.67 points at five times the requested capacity (−0.79 to +4.14). Both intervals include zero. The earlier [listener trial](../results/gist_sizes_practice.json) used a previous version of the listener. These results do not justify changing the default sizes.

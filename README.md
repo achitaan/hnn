@@ -31,7 +31,7 @@ All spiking models run the identical 932-neuron connectome with matched training
 - **Online Few-Shot Continual Learning (`orange`, `soup`, `glass` in 6 exposures each)**: **100%** accuracy on all 3 new concepts (4-Sense and Vision-Only, `0.851` Word→Vision cosine) with **91.7%–100.0%** retention of the 24 core concepts, vs **4.2%** retention for a fine-tuned Synchronous Dense ANN (catastrophic forgetting).
 - **Zero-Shot Compositional Phrases**: `"cold sweet"` → `watermelon (100%)` (`temp=0.29, sweet=0.83`), `"hot bitter"` → `coffee (84%)`, `"hard loud"` → `bell (79%), coin, rock`, `"wet cold"` → `water (100%)`, `"sharp hazard"` → `cactus (68%), chili (32%)`.
 - **Cortical Lesion Graceful Degradation**: Silencing **30%** of `V_IT + MAC_HUB` neurons retains **94.4%** 4-sense naming and **0.860** Word→Vision imagery cosine.
-- **Engine Parity & Speed**: C++17 kernel matches the pure-Python reference engine bit-for-bit (`649/649` spikes, `exact_parity=True`) at **31.5×** speedup (`22.1 ms` vs `694.7 ms`).
+- **Engine Parity & Speed**: C++17 and Python produced matching neuron IDs and spike times within the benchmark tolerance (`649/649` spikes, `exact_parity=True`) at **31.5×** speedup (`22.1 ms` vs `694.7 ms`).
 
 ---
 
@@ -142,7 +142,7 @@ neurogenesis/
 ├── neurogenesis/
 │   ├── engine/
 │   │   ├── spiking_core.cpp          # C++17 continuous-time min-heap ALIF + STDP + SHY kernel
-│   │   ├── network.py                # Python wrapper + bit-identical pure-Python heap fallback
+│   │   ├── network.py                # Python wrapper + pure-Python heap reference engine
 │   │   └── encoders.py               # 96D Retina/LGN/V1 + Gaussian Touch/Taste/Sound spike encoders
 │   ├── world/
 │   │   └── sensory_world.py          # 24 core + 6 novel embodied concepts & procedural 24x24 renderer
