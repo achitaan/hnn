@@ -376,15 +376,15 @@ Averages of 8 final brains (seeds 1001-1008), against `main` at 339dc3f, the bra
 | "why is it hot ?" | `68.7%` | `92.8%` | fresh |
 | Wishes ("i want something cold") understood | `87.5%` | `88.1%` (within chance) | fresh |
 | Everyday wordings nobody prepared, right at once (`round_3_mended_free_talk_final.json`) | `49.1%` (listener off) | `68.4%`, wrong `26.0%`, asks back `5.6%` | fresh |
-| What it was told on earlier days | `13.5%` | `90.3%` | fresh |
+| What it was told on earlier days | `13.5%` | `90.3%` (`82.6%` on the harder sentences before) | fresh |
 | Errands at home after 20 days alone (`round_3_joined_final.json`) | `84.1%` | `91.2%` | fresh homes |
 | Errands that need two changes (same file) | `64.4%` | `81.9%` | fresh homes |
 | Errands that need tools it never saw (same file) | `9.4%` | `69.5%` | fresh tools and homes |
 | Shared language test, overall | `89.6%` | `89.1%` (within chance) | final items, third use this round |
 | Quiz questions with the library (`reading_final_more_books.json`) | `24.5%` | `37.1%` | fresh, not repeated after joining |
 | School science with the library (same file) | `47.8%` | `48.5%` (within chance) | fresh, not repeated after joining |
-| Photos: which of ten things is it (`round_3_photos_final.json`) | cannot | `51.6%` (guessing `10%`) | second use |
-| Spoken to by strangers: errands / skills / small talk | cannot | `93.0%` / `82.4%` / `81.4%` (typed `96.9%` / `87.8%` / `93.0%`) | used before |
+| Photos: which of ten things is it (`round_3_mended_photos_final.json`) | cannot | `51.6%` (guessing `10%`) | used before |
+| Spoken to by strangers: errands / skills / small talk | cannot | `93.0%` / `81.2%` / `81.6%` (typed `96.9%` / `89.1%` / `93.8%`) | used before |
 
 ### Weak spots, and what to work on next
 1. **Everyday wordings**: a quarter is still misunderstood. "ask in other words" `0%`, heat `16%`, drop `20%`, cool `23%`, soak `29%` in brand-new wordings.
@@ -392,7 +392,7 @@ Averages of 8 final brains (seeds 1001-1008), against `main` at 339dc3f, the bra
 3. **Asking for stories in new wordings**: "tell me everything" is heard `36.5%`, "what happened" `15.6%`.
 4. **Memory**: "what do you know of what i said about it" `72.9%`, "has it ever come up that ..." `77.1%`. Places, fetched things and events told with "got" or "took" are not kept at all.
 5. **Fetching without help** fell in round 3, `86.2%` to `82.5%`.
-6. **Hearing**: with sound instead of typing, small talk loses about 12 points.
+6. **Hearing**: with sound instead of typing, small talk loses about 12 points, and yes-or-no questions by ear fell from `79.3%` to `72.4%` with the last mend.
 7. **School science**: on hard questions it is near guessing (`27.8%`, guessing `25%`) and no better than plain word search (`30.2%`).
 
 The end goal is a small brain that beats much larger language models at what it does, and looks up what it does not know. **Do not shrink it to save parameters.**
@@ -608,7 +608,10 @@ The rest of this file is the record, in no strict order, of what was tried, what
   - **The mend** (`mind/readings.py`): the brain looks at how things are before it settles on a reading (nobody asks why a cold thing is hot, or how to heat a hot one: `_is_so`); `Trust` counts by how sure both ways are, what each took the sentence for, and how familiar the words are; it asks back less (`SURE_AS_TAUGHT`, `SURE_OF_WORDS`); and it does not go fetching when what it was taught clearly hears plain talk (`FAR_AHEAD`). Learned: when to trust which way. By hand: the look at how things are and the three limits, chosen on seeds 1-4.
   - **After the mend, on fresh sentences**: small talk `95.8%` to `95.1%` of turns (-2.3 to +0.9), without a mistake `65.3%` to `61.9%` (-11.8 to +4.9), "how" `46.9%` to `75.3%` (+21.0 to +35.8), "make it hot" `80.6%` to `74.1%` (-14.4 to +1.3), "why" `68.7%` to `92.8%` (+13.2 to +34.9). Asking about a thing it was only told of `95.9%` to `90.7%` (-9.9 to -0.6). On the sentences of the comparison with Qwen, used before, small talk is still lower, `95.6%` to `94.1%` of turns (-2.5 to -0.6) and `64.6%` to `56.2%` without a mistake (-15.8 to -0.9).
   - **Everyday wordings, fresh** (`free_talk.FINAL_3`, `results/round_3_mended_free_talk_final.json`): right at once `49.1%` without the listener, `68.4%` with it (+17.8 to +20.8), wrong `46.5%` to `26.0%`, in the end `70.0%`. Real people's words `36.4%` to `80.7%` (used before), made-up ones `53.5%` to `64.0%`.
-  - **Memory, fresh**: `13.5%` to `90.3%`.
+  - **Memory, fresh**: `13.5%` to `90.3%`. These sentences happen to be easier than the ones before: on those the joined brain got `81.4%` before the mend and `82.6%` after it (main `11.6%`).
+  - **Older skills after 20 days alone**, scored again after the mend: of 116 none is surely worse than main; trying reaches two-step goals within 2 events `74.5%` of the time (+2.0 to +17.7).
+  - **Spoken to, after the mend**: errands `93.0%` as before, skills `82.4%` to `81.2%`, small talk `81.4%` to `81.6%` of turns. One part got surely worse: yes-or-no questions by ear `79.3%` to `72.4%` (-11.0 to -2.8; typed `87.6%` to `87.3%`). Not looked into yet.
+  - **Not changed by the mend**: photos (`round_3_mended_photos_final.json`), stories (`99.9%` of sentences well formed, `94.8%` true; asking for them in new wordings heard as seldom as before).
   - **Pitfall**: some of the sentences written as fresh turned out to be in the lessons word for word. The tests caught it; they were replaced without looking at results, and all fresh scores were taken again. Run `test_mind.py` and `test_recalling.py` before scoring on new sentences.
 - **Clashes that only showed once joined**: (1) stories took every "what happened yesterday ?" and hid the memory of other days (`Telling._of_other_days`). (2) The looser listener took questions about other days for wishes (`Readings._choose`, `_is_plain`). (3) `Mind.gist` (a part) and `Conversation.gist` (a method) had the same name; the method is now `comes_to`. (4) The memory cut "i made a zorp , it is hot and loud ." in half, taking the start for an aside like "by the way ," (`Recall._aside`), and (5) took "what do you know about the bell ?" for a question about what it was told (`_kind_of_recall`). Both had been in PR 54, whose own tests of old skills used practice wordings only.
 - **When joining more**: score old skills in wordings that no tuning saw, also for a piece that seems far from talk. A brain's saved minds fit only the code of their looser listener (`gist.py`); with older code only 1% of questions were heard. Three brains with stories take about 9 GB.
