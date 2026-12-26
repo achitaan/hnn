@@ -16,6 +16,7 @@ import ctypes
 import heapq
 import math
 import subprocess
+import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
@@ -49,15 +50,21 @@ def _load_cpp_kernel() -> Optional[ctypes.CDLL]:
     if _LIB_CACHE is not None:
         return _LIB_CACHE
 
-    if not _SO_PATH.exists() or (_CPP_SRC.exists() and _CPP_SRC.stat().st_mtime > _SO_PATH.stat().st_mtime):
-        if _CPP_SRC.exists():
-            cmd = [
-                "g++", "-O3", "-march=native", "-funroll-loops", "-std=c++17", "-shared", "-fPIC",
-                str(_CPP_SRC), "-o", str(_SO_PATH),
-            ]
-            res = subprocess.run(cmd, capture_output=True, text=True)
-            if res.returncode != 0:
-                return None
+    if _CPP_SRC.exists() and (not _SO_PATH.exists() or _CPP_SRC.stat().st_mtime > _SO_PATH.stat().st_mtime):
+        # Several benchmark workers can import a fresh wheel at once. Publish
+        # only complete libraries, and never truncate one already in use.
+        try:
+            with tempfile.TemporaryDirectory(dir=_SO_PATH.parent) as tmp:
+                built = Path(tmp) / _SO_PATH.name
+                cmd = [
+                    "g++", "-O3", "-march=native", "-funroll-loops", "-std=c++17", "-shared", "-fPIC",
+                    str(_CPP_SRC), "-o", str(built),
+                ]
+                subprocess.run(cmd, capture_output=True, check=True)
+                built.replace(_SO_PATH)
+        except (OSError, subprocess.CalledProcessError):
+            # Compiler unavailable or read-only installation. Use the reference engine.
+            return None
 
     if not _SO_PATH.exists():
         return None

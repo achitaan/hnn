@@ -32,6 +32,7 @@ def _make_small_network(seed: int = 7) -> EventDrivenSpikingNetwork:
 
 def test_cpp_python_exact_parity_and_strict_sequentiality() -> None:
     net_cpp = _make_small_network(seed=11)
+    assert net_cpp._lib is not None, "C++ kernel missing; parity would compare Python with itself"
     net_py = _make_small_network(seed=11)
 
     acts = np.linspace(0.2, 1.0, 12, dtype=np.float32)
@@ -108,3 +109,13 @@ def test_encoders_and_embodied_world_all_30_concepts() -> None:
         for arr in (v, t, g, a):
             assert not np.any(np.isnan(arr))
             assert float(arr.min()) >= 0.0 and float(arr.max()) <= 1.0 + 1e-5
+
+
+def test_missing_compiler_leaves_reference_engine_available(tmp_path, monkeypatch):
+    from neurogenesis.engine import network
+
+    monkeypatch.setattr(network, "_LIB_CACHE", None)
+    monkeypatch.setattr(network, "_SO_PATH", tmp_path / "libspiking_core.so")
+    monkeypatch.setenv("PATH", str(tmp_path))
+    assert network._load_cpp_kernel() is None
+    assert not list(tmp_path.iterdir())
