@@ -8,6 +8,35 @@ from neurogenesis.conversation.conversation import Listener
 from neurogenesis.mind import added_benchmark, operations_benchmark as benchmark
 
 
+def test_shared_word_kinds_appear_only_after_training(tmp_path, monkeypatch):
+    from neurogenesis.conversation import benchmark as conversation
+
+    final = tmp_path / "1" / "word_kinds.npz"
+    events = []
+
+    class TinyKinds:
+        def __init__(self, seed):
+            events.append(seed)
+
+        def listen(self, words):
+            events.append(words)
+
+        def save(self, path):
+            path.write_bytes(b"first part")
+            assert not final.exists()
+            path.write_bytes(b"finished")
+
+        @staticmethod
+        def load(path):
+            return path.read_bytes()
+
+    monkeypatch.setattr(conversation, "WordKinds", TinyKinds)
+    monkeypatch.setattr(conversation, "heard_speech", lambda: "lessons")
+    for _ in range(2):
+        assert conversation.kinds_heard(1, tmp_path) == b"finished"
+    assert events == [1, "lessons"]
+
+
 def trials():
     return [
         {"way": way, "seed": seed, "scores": {"talk": {"right": value}}}

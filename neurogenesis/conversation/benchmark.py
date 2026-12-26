@@ -383,13 +383,12 @@ def learn_many_names(model: SpikingCorticalTransformer, seed: int, n: int = 40) 
 
 
 def kinds_heard(seed: int, folder: Path) -> WordKinds:
-    path = folder / str(seed) / "word_kinds.npz"
-    if not path.exists():
-        path.parent.mkdir(parents=True, exist_ok=True)
+    def learn(path: Path) -> None:
         kinds = WordKinds(seed)
         kinds.listen(heard_speech())
         kinds.save(path)
-    return WordKinds.load(path)
+
+    return WordKinds.load(_made_once(folder / str(seed) / "word_kinds.npz", learn))
 
 
 def _made_once(path: Path, make: Callable[[Path], None]) -> Path:
