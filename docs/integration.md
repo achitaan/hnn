@@ -22,11 +22,11 @@ Of 71 remote branch heads at review, 58 were ancestors of the starting commit an
 
 ## Reproducing the checks
 
-Run these commands from a checkout with the development dependencies installed. Save new checkpoints separately from the reference ones.
+Use a separate directory for new checkpoints. The development runs here used Linux x86-64, Python 3.12.14, NumPy 2.3.5, SciPy 1.17.0 and GCC 14.2.0. The optional comparison used JAX 0.12.2 and Optax 0.2.9 on CPU. Jobs shared four cores. Wall times in the reports include contention.
 
 ```bash
 python -m pip install -e ".[dev,speech,library,baseline]"
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONHASHSEED=0
 python -m pytest -q tests/test_engine.py tests/test_shared.py tests/test_paired_home.py
 python -m neurogenesis.against_llm.paired_home
 python -m neurogenesis.transformer.stress_benchmark --out /tmp/hnn-stress.json
@@ -48,7 +48,9 @@ After matching the Python decay, current and learning calculations to the native
 
 Both engines obeyed Dale’s law and produced zero timestamp ties. The tests require exact spike IDs and times and separately check the numerical error in the state. Both GCC builds on Linux, `-march=native` and `-march=x86-64 -ffp-contract=off`, reproduced all four measurements. Explicit fused multiply-adds kept a voltage just below threshold in a case where generic x86 previously fired one extra spike. Results on systems without `expf` or `fmaf` may differ near a rounding boundary.
 
-A restored checkout can give an old binary a newer timestamp than the source. The loader checks a kernel revision before using a library. The previous binary logged two simultaneous spikes at 2,100 ms when the requested minimum step was smaller than one representable tick. The current kernel advances by at least one tick. Replacing a neuron or synapse vector also refreshes the layout and native pointers before either engine runs or applies plasticity. Call `rebuild_csr()` after changing connectivity or time constants.
+A restored checkout can give an old binary a newer timestamp than the source. The loader checks a kernel revision before using a library. The previous binary logged two simultaneous spikes at 2,100 ms when the requested minimum step was smaller than one representable tick. The current kernel advances by at least one tick. Separating coincident spikes used to push 11 of 12 spikes past the end of a 5 ms run when all 12 neurons were triggered at exactly 5 ms. Both engines now keep an arriving current but allow only spikes at or before the last instant to reset the neuron, begin a refractory period or trigger post-spike learning.
+
+Replacing a neuron or synapse vector also refreshes the layout and native pointers before either engine runs or applies plasticity. Call `rebuild_csr()` after changing connectivity or time constants.
 
 The wheel was installed in both a target directory and a separate installation prefix. Each installation located the same Studio assets from `web/`. To select the training data and reports for Studio, put the directory options before the command, e.g. `python -m neurogenesis --checkpoint-dir my-run --results-dir my-scores serve`. Reference checkpoints stay in the source checkout.
 
@@ -99,6 +101,8 @@ In a separate check on the same pointing model, varying the reference and direct
 
 ### Conversation and the dictionary
 
+A conversation uses the model saved under `--memory` if present. Use a new name when switching checkpoints and a separate file for `--every-skill`. The command adds `.npz` to a new name if needed.
+
 Follow-up questions are enabled by default. A repeated question must have a plausible referent and two competing interpretations. Replies such as “yes” apply only to the immediately preceding prompt. Regression tests cover corrections, interruptions, requests for clarification and the cases where a different skill answers.
 
 Use `gpt-talk --dictionary` to look up unfamiliar words in the bundled [WordNet 3.0 dictionary](../neurogenesis/language/WORDNET-LICENSE.txt). Its 35,055 entries are an external reference. The lookup and comparison of definitions happen outside the spiking model. The word store and the dictionary can be used together.
@@ -116,6 +120,14 @@ The ordinary transformer also restarted the random generator between the plain a
 The historical `only_new` condition retained 12.8% of old names after practicing the six new objects in succession. It changed the number of updates per object from 400 to 60 and the peak learning rate from 0.001 to 0.0002, in addition to changing replay. The new `current_target` comparison keeps both settings equal to `rehearsing` while targeting only the latest object. Either condition can use a familiar object as a distractor. This compares explicit replay at a fixed update budget. It does not measure learning without access to previous examples.
 
 For novelty detection, a response containing no name now has zero name confidence. An equal-confidence pair earns half credit. To print a side-by-side comparison, supply a whole-brain report with a matching set of seeds via `--brain-results`. The separate baseline only needs JAX and Optax when run.
+
+To compare the saved development runs, read their scores by seed. The analysis works without JAX and checks for missing seeds and inconsistent measurements. Positive differences mean more of the named quantity, including contradictions. The interval describes differences across training seeds on these questions. It does not account for trying multiple metrics.
+
+```bash
+python -m neurogenesis.transformer.whole_brain_benchmark --brains operations together --workers 1 --out /tmp/whole.json
+python -m neurogenesis.transformer.ordinary_benchmark --workers 1 --out /tmp/ordinary.json
+python -m neurogenesis.transformer.paired_models --brain-results /tmp/whole.json --ordinary-results /tmp/ordinary.json
+```
 
 ### Reading and capacity
 

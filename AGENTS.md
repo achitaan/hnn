@@ -110,8 +110,9 @@ Paths are from the root of the repository. "Same seeds as `fair_benchmark`" mean
 - `neurogenesis/benchmarks/carry_over_benchmark.py` — What is taught in one skill, tested in another, with controls. Each direction is labelled "works today", "wiring" (joined by hand) or "learned". Same seeds as `fair_benchmark`.
 - `neurogenesis/benchmarks/wishes_benchmark.py` — Wishes in plain sentences, fetched in the large home, and homes whose furniture is moved. Same seeds as `fair_benchmark`.
 - `neurogenesis/transformer/asking_benchmark.py` — Does the brain ask about objects it was never taught, and learn the answer? Same seeds as `fair_benchmark`.
-- `neurogenesis/transformer/ordinary_transformer.py`, `ordinary_benchmark.py` — An ordinary backprop transformer of the same size raised on the same lessons, as a yardstick only (needs `pip install -e .[baseline]`).
+- `neurogenesis/transformer/ordinary_transformer.py`, `ordinary_benchmark.py` — An ordinary transformer with a similar parameter count for comparison only (needs `pip install -e ".[baseline]"`). The sensory draws differ. `paired_models.py` aligns saved runs by development seed, including the comparison of replay at equal update budgets.
 - `neurogenesis/transformer/operations.py`, `operations_benchmark.py` — What words such as "not" and "next to" do, learned from pointing (`learned_operations=True` or `gpt-train --learned-operations`; off by default), and its test against the listed version, with invented words.
+- `neurogenesis/transformer/direction_benchmark.py` — Four-object scenes with equal position frequencies. Each change of reference requires a different choice.
 - `neurogenesis/reading/` — Reading real children's books:
   - `corpus.py` — three public-domain books (fetched on first use, cached in `HNN_BOOKS` or `~/.cache/hnn-books`), cut into stories; every fifth story is for testing, the next for tuning.
   - `reader.py` — `Reader`, a spiking circuit that guesses the next word and learns from every word it reads.
@@ -197,6 +198,7 @@ Paths are from the root of the repository. "Same seeds as `fair_benchmark`" mean
   - `benchmark.py` — what each skill loses when one brain learns all of them (alone, joined, and later, after 20 new things), and one talk in which nobody says which skill is needed. Same seeds as `fair_benchmark`.
   - `gist.py` — `Gist`: a second, looser way to listen. Every word counts wherever it stands, with what the dictionary says of it. Learns from `language/instructions.py`, the first lessons and real talk to children. `Trust`: how often each way of listening was right with wordings it had not met yet, by how sure each was, what each took the sentence for and how familiar it sounded (counted, not spiking).
   - `readings.py` — `Readings`, a part of `Mind`: settles which way of listening to believe, asks back ("do you want me to cool the pillow ?") when neither is trusted enough (`SURE_AS_TAUGHT`, `SURE_OF_WORDS`), and learns from the "yes". It also goes by how things are, as far as it knows (`_is_so`): nobody asks why a cold thing is hot, or how to heat a hot one. `learn_gist` teaches it, after everything else (about 4 min per brain). **Teach it again after any change to `gist.py` or `readings.py`**, since a saved one only fits the code it learned with.
+  - `operations_benchmark.py` — compare learned and listed effects after teaching all the skills. It saves two minds per development seed.
   - `gist_size_benchmark.py` — retrain the loose listener with different amounts of practice or more cues. It needs the brains saved by `mind.benchmark`.
   - `free_talk.py`, `free_talk_benchmark.py` — what people say in their own words. DEV for tuning; FINAL, FINAL_2 (used several times) and FINAL_3 (used once; `--wordings final_3`) only for reporting. The household instructions kept for reporting are used up. Never copy any into lessons.
   - `one_brain_benchmark.py` — the brain with every skill inside all that is around it (`family.Talk` for corrections, `grounding.Whole` for everyday things): does anything get worse, how far a plan has to be trusted, and how large it all is.
@@ -287,7 +289,8 @@ The slowest are `test_recalling`, `test_mind`, `test_whole`, `test_free_talk` an
 | Looking words up (option) | `dictionary` | `mind.added_benchmark`, `language.meaning_benchmark` |
 | Words in speech without spaces (apart from `gpt-talk`) | `word_finder`, `word_memory`, `word_race`, `running_ear` | `listening.benchmark`, `listening.recordings_benchmark` |
 | Reading books (apart from `gpt-talk`) | `reading` | `reading.benchmark` |
-| Learned "not" and "next to" (option), against a transformer | `operations`, `ordinary_transformer` | `transformer.operations_benchmark`, `transformer.ordinary_benchmark` |
+| Learned "not" and "next to" (option) | `operations`, `directions`, `mind_operations` | `transformer.operations_benchmark`, `transformer.direction_benchmark`, `mind.operations_benchmark` |
+| Ordinary transformer comparison | `ordinary_transformer`, `paired_models` | `transformer.ordinary_benchmark`, `transformer.paired_models` |
 | Doing what was seen (apart from `gpt-talk`) | `doing` | `benchmarks.doing_benchmark` |
 
 **Memory**: a brain with stories takes about 2.9 GB, one with an ear 3.7 GB, so run three at once in 15 GB (`--workers 3`) and set `OMP_NUM_THREADS=1`.
@@ -384,8 +387,9 @@ python3 -m neurogenesis.reading.language_test               # shared practice it
 python3 -m neurogenesis.language_test.run pr14               # the shared language test, practice items; --final only to report a finished change
 python3 -m neurogenesis.listening.benchmark                  # words in speech without spaces; about 15 min on 4 cores, fetches speech first
 python3 -m neurogenesis.listening.recordings_benchmark       # words in recordings; about 1 h on 4 cores, fetches 600 MB first, needs `pip install -e ".[speech]"`
-python3 -m neurogenesis.transformer.ordinary_benchmark       # against an ordinary transformer; about 1 h on 4 cores, 2 h with --final
-python3 -m neurogenesis.transformer.operations_benchmark     # what "not" and "next to" do, learned or listed; about 10 min, 15 with --final
+python3 -m neurogenesis.transformer.ordinary_benchmark       # optional JAX comparison, one independent model per seed
+python3 -m neurogenesis.transformer.operations_benchmark     # learned and listed effects on object selection
+python3 -m neurogenesis.transformer.direction_benchmark --counts-only --out /tmp/directions.json  # position and pair controls
 ```
 
 ---
