@@ -57,7 +57,14 @@ def teach_words(
     """
     ties = 0
     settled: FrozenSet[str] = frozenset()
+    if model.operations is not None and not pointing:
+        raise ValueError("learned operations need pointing")
     for part in (lessons[:first_words], lessons[first_words:]):
+        if settled and model.operations is not None:
+            ops = model.operations
+            for lesson, lr in zip(part, np.geomspace(ops.LR, ops.LR_END, max(1, len(part)))):
+                model.learn_operations(lesson, lr)
+            break
         rates = np.geomspace(model.WORD_LR, model.WORD_LR_END, max(1, len(part)))
         ties += sum(model.learn_words(lesson, lr, settled, pointing) for lesson, lr in zip(part, rates))
         settled = frozenset(w for w, _ in model.hear(list(model.heard_words)))
@@ -85,6 +92,7 @@ def pretrain_neurogenesis_gpt(
     n_seq_epochs: int = 2,
     size: int = 1,
     learned_attention: bool = False,
+    learned_operations: bool = False,
     n_word_lessons: Tuple[int, int] = (6000, 3000),
     world: Optional[EmbodiedWorld] = None,
     brain_options: Optional[Dict[str, Any]] = None,
@@ -98,7 +106,8 @@ def pretrain_neurogenesis_gpt(
     `size` grows the sensory brain (see `NeuroGenesisBrain`). A reused sensory
     checkpoint must have been trained at the same size. With `learned_attention`, the
     brain first learns what the words of a question mean from sentences said while the meant
-    object is pointed at (simple ones, then all kinds), instead of having that wired in.
+    object is pointed at (simple ones, then all kinds), instead of having that wired in. With
+    `learned_operations` as well, it also learns what words such as "not" do.
 
     `world` is where the senses grow up and new objects are met later (by default a plain
     `EmbodiedWorld`), and `brain_options` go to `NeuroGenesisBrain`, such as `seeks_objects`.
@@ -139,6 +148,7 @@ def pretrain_neurogenesis_gpt(
         use_cpp=True,
         sensory_first_grounded=True,
         learned_attention=learned_attention,
+        learned_operations=learned_operations,
     )
     if world is not None:
         model.world = world
