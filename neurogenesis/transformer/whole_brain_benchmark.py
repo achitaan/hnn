@@ -11,9 +11,12 @@ answer and from exploring, and still know the old objects afterwards.
   sight      grew up on close-ups and on films of a busy room, learned from them what objects
              look like, turns its eyes to them, and has a direct path from eye to words
   words      learned from pointing what question words mean
-  together   both; `gpt-train --everything` raises this one
+  together   both the visual and pointing lessons
   operations as together, but it also learns what words such as "not" and "next to" do
-             (`gpt-train --everything --learned-operations`)
+
+Neither of these last two brains watches events during pretraining. The CLI
+option `gpt-train --everything` adds that stage. In mind.operations_benchmark
+the brains encounter events later while learning the other skills.
 
 All brains get the same questions and pictures: plain ones, and busy rooms with the everyday
 objects that they can speak about (`RoomWorld`).

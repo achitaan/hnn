@@ -65,15 +65,8 @@ The checkout and Python package include small datasets for language, pictures an
 # Use Python 3.10+ and g++ with C++17 support for the native engine.
 python -m pip install -e ".[dev]"
 
-# 1. Train Sensory-First Stages 1–6 (saves checkpoints/stage_1.npz .. stage_6.npz)
-python -m neurogenesis train --seed 42
-python -m neurogenesis benchmark --views 5
-
-# 2. Pretrain NeuroGenesis-GPT Stages 6–7 & run 4-way benchmark vs CausalMiniGPT
-python -m neurogenesis gpt-train --seed 42
-python -m neurogenesis gpt-benchmark --seed 42
-
-# 3. Live multi-step human thinking & autoregressive generation
+# Try the included checkpoints immediately.
+# Optional training and benchmarking commands follow below.
 python -m neurogenesis gpt-think --prompt "I see a red apple next to hot coffee. I bite the cold one."
 python -m neurogenesis gpt-think --prompt "I see a cactus next to a pillow. I touch the sharp one."
 
@@ -86,6 +79,18 @@ python -m neurogenesis gpt-talk
 
 # Optionally let it look up unfamiliar words in the bundled WordNet dictionary.
 python -m neurogenesis gpt-talk --dictionary
+
+# Optional training from scratch in a separate directory.
+# The first two commands train and score the six sensory stages.
+run=$(mktemp -d)
+python -m neurogenesis --checkpoint-dir "$run/senses" train --seed 42
+python -m neurogenesis --checkpoint-dir "$run/senses" --results-dir "$run/scores" benchmark --views 5
+
+# --everything includes learned attention, which gpt-talk needs.
+# It raises the senses again with close-ups and films.
+python -m neurogenesis --checkpoint-dir "$run/gpt" gpt-train --everything --seed 42
+python -m neurogenesis --checkpoint-dir "$run/gpt" --results-dir "$run/scores" gpt-benchmark --seed 42
+python -m neurogenesis --checkpoint-dir "$run/gpt" gpt-talk --memory "$run/talk.npz"
 
 # Train the experimental word operations separately. Use fresh conversation memory
 # so gpt-talk loads this checkpoint even if you already have a saved conversation.

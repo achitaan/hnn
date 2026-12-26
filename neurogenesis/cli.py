@@ -412,24 +412,39 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
 
     ckpt = Path(args.checkpoint_dir) / "gpt_latest.npz"
     saved = Path(args.memory)
+    # Check the selected model before starting a background corpus download.
+    model = None
+    if saved.exists():
+        if not saved.with_suffix(".talk.npz").is_file():
+            print(f"{saved} has no companion conversation file. Choose a different --memory.", file=sys.stderr)
+            return 1
+        if args.every_skill and not saved.with_suffix(".mind.npz").is_file():
+            print(f"{saved} has no saved skills. Choose a separate --memory for --every-skill.", file=sys.stderr)
+            return 1
+    else:
+        if not ckpt.is_file():
+            print(f"No checkpoint at {ckpt}. Run gpt-train --everything in this checkpoint directory first.", file=sys.stderr)
+            return 1
+        model = SpikingCorticalTransformer.load_checkpoint(ckpt)
+        if not model.learned_attention:
+            print(f"{ckpt} uses wired attention. Conversation needs gpt-train --learned-attention or --everything.",
+                  file=sys.stderr)
+            return 1
     listening, home = None, HomeWorld.large(0).copy(7) if args.every_skill else None
-    if not args.no_listen and (saved.exists() or ckpt.exists()) and not saved.with_suffix(".together.npz").exists():
+    if not args.no_listen and not saved.with_suffix(".together.npz").exists():
         listening = Listening()
         if not listening.done:
             print("Meanwhile it listens to 4.3 million words of real speech to children (only this once: a download of 29 MB, then about two and a half minutes).")
-    if saved.exists():
+    if model is None:
         talk = Talk.load(saved, Mind.load(saved, home=home) if args.every_skill else None)
         if args.every_skill and talk.conversation.recaller is None:
             learn_to_recall(talk.conversation)          # saved before it could be asked what was said on other days
-    elif ckpt.exists() and args.every_skill:
+    elif args.every_skill:
         print("Learning to talk, wish, foresee, use tools and find its way about a home (a few minutes) ...")
-        talk = Talk(learn_everything(SpikingCorticalTransformer.load_checkpoint(ckpt)), raise_speaker())
-    elif ckpt.exists():
-        print("Learning to hold conversations (about three minutes, or half of that with --set-phrases) ...")
-        talk = Talk(learn_to_converse(SpikingCorticalTransformer.load_checkpoint(ckpt), own_sentences=not args.set_phrases), raise_speaker())
+        talk = Talk(learn_everything(model), raise_speaker())
     else:
-        print(f"Spiking GPT checkpoint not found at {ckpt}. Run `python -m neurogenesis gpt-train --everything` first.", file=sys.stderr)
-        return 1
+        print("Learning to hold conversations (about three minutes, or half of that with --set-phrases) ...")
+        talk = Talk(learn_to_converse(model, own_sentences=not args.set_phrases), raise_speaker())
     if args.stories:
         from neurogenesis.speaking.recount import Telling
 
