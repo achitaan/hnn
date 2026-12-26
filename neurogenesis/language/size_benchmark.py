@@ -15,7 +15,7 @@ Seeds follow `fair_benchmark`. Tune on DEV_SEEDS with the practice items. `--fin
 FINAL_SEEDS and is recorded in the ledger once per size.
 
     python3 -m neurogenesis.language.size_benchmark --sizes 1 2 5 10 --heard 100000 --dir /tmp/grammar-sizes
-    python3 -m neurogenesis.language.size_benchmark --sizes 1 5 --heard 300000 --final --out results/grammar_sizes_final.json
+    python3 -m neurogenesis.language.size_benchmark --sizes 1 5 --heard 300000 --workers 1 --out /tmp/grammar-sizes-dev.json
 """
 
 from __future__ import annotations

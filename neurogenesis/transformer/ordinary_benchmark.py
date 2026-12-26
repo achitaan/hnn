@@ -16,8 +16,7 @@ The model is always told. `sure_*` is its confidence in the name it said, zero i
 
 Seeds follow `fair_benchmark`: tune on DEV_SEEDS, report on FINAL_SEEDS.
 
-    python3 -m neurogenesis.transformer.ordinary_benchmark
-    python3 -m neurogenesis.transformer.ordinary_benchmark --final --out results/ordinary_transformer_final.json
+    python3 -m neurogenesis.transformer.ordinary_benchmark --workers 1 --out /tmp/ordinary-dev.json
 """
 
 from __future__ import annotations

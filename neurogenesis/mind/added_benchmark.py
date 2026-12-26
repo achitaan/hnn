@@ -13,8 +13,7 @@ so the differences come from the additions alone.
 
 The minds are those of `mind.benchmark` (`<dir>/minds/<seed>-all.npz`).
 
-    python3 -m neurogenesis.mind.added_benchmark --dir /tmp/brains
-    python3 -m neurogenesis.mind.added_benchmark --dir /tmp/brains --final --out results/added_final.json
+    python3 -m neurogenesis.mind.added_benchmark --dir /tmp/brains --workers 1 --out /tmp/added-dev.json
 """
 
 from __future__ import annotations

@@ -18,8 +18,7 @@ Each condition starts the same trial with the same play experience and independe
   told_goal       is given the right goal: the most that better understanding could bring
   random_actions  any action on anything in view; done as soon as it happens to be true
 
-    python3 -m neurogenesis.benchmarks.doing_benchmark
-    python3 -m neurogenesis.benchmarks.doing_benchmark --final --out results/doing_independent_final.json
+    python3 -m neurogenesis.benchmarks.doing_benchmark --workers 1 --out /tmp/doing-dev.json
 """
 
 from __future__ import annotations

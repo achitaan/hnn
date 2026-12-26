@@ -15,8 +15,7 @@ quality it can sense, the desired outcome is "asked". There is no correct yes, n
 
 Seeds follow `fair_benchmark`. Raised brains and the taught word store are kept in /tmp.
 
-    python3 -m neurogenesis.language.meaning_benchmark            # tuning seeds and words
-    python3 -m neurogenesis.language.meaning_benchmark --final --out results/words_meaning_final.json
+    python3 -m neurogenesis.language.meaning_benchmark --workers 1 --out /tmp/words-meaning-dev.json
 """
 
 from __future__ import annotations
@@ -149,6 +148,7 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
             row = {k: [float(f([b["share"][way][g][k] for b in brains])) for f in (np.mean, np.std)] for k in ("right", "asked", "wrong")}
             summary.setdefault(way, {})[g] = row
             print(f"  {g:12s}" + "".join(f"{k} {100 * m:5.1f}±{100 * sd:4.1f}   " for k, (m, sd) in row.items()))
+    print(f"Word interpretations for seed {seeds[0]} only")
     for way, meant in brains[0]["taken_to_mean"].items():
         listed = {w: q for w, q in word_list(args.final) if w in meant}
         real = [w for w in listed if listed[w] != NONE]

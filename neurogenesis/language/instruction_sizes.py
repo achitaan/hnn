@@ -1,7 +1,7 @@
 """
 A small offline check of sentence capacity on ALFRED household instructions.
 
-    python3 -m neurogenesis.language.instruction_sizes --out results/instruction_sizes_practice.json
+    python3 -m neurogenesis.language.instruction_sizes --out /tmp/instruction-sizes-dev.json
 
 Every brain sees the same practice pairs. For each seed, sort words by the same 2,000 training
 instructions, then teach word order on the first 500 or all 2,000. Compare each original instruction
