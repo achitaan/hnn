@@ -99,12 +99,19 @@ python -m neurogenesis gpt-talk --every-skill --library --memory talks/every_ski
 # Watch a brain that knows words but no grammar learn to speak from a parent ("you goed ? yes , you went .")
 python -m neurogenesis gpt-parent
 
-# Hear words said by real people (first `python -m neurogenesis.hearing.corpus` and `python -m neurogenesis.hearing.benchmark`)
+# Optional hearing setup. The corpus needs curl and gzip, downloads about 36 GB,
+# and keeps about 2 GB of recordings plus the transcripts and trained weights.
+python -m pip install -e ".[speech]"
+git clone --depth 1 https://github.com/UIUCLearningLanguageLab/AOCHILDES.git /tmp/neurogenesis_speech/AOCHILDES
+OPENBLAS_NUM_THREADS=1 python -m neurogenesis.hearing.corpus
+OPENBLAS_NUM_THREADS=1 python -m neurogenesis.hearing.benchmark --workers 1 --seeds 1 --conversations 0
+
+# Hear one spoken word per recording with the ear trained above.
 python -m neurogenesis hear one.wav two.wav
 
-# Talk out loud: strangers say what you type, and it asks "there is a what ?" for words it did not catch
-# (or use --ear and type _ for each word you say into the microphone, after `pip install -e ".[speech]"`)
+# Let recorded voices say the words you type, or use _ for each word you say into the microphone.
 python -m neurogenesis gpt-talk --voices
+python -m neurogenesis gpt-talk --ear /tmp/neurogenesis_speech/ears/ear_1.npz
 
 # 4. Stage 8 Online Continual Teaching + Zero-Shot Reasoning (no Transformer retraining!)
 python -m neurogenesis gpt-teach --word soup --exposures 6 --prompt "I see soup next to ice. I taste the hot one."

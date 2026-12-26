@@ -344,7 +344,8 @@ python3 -m neurogenesis.against_llm.benchmark brain --parts talk --dir /tmp/brai
 python3 -m neurogenesis.mind.one_brain_benchmark --dir /tmp/brains   # uses the minds of mind.benchmark; --whole adds the everyday things (raises them first, 13 min per brain)
 python3 -m neurogenesis.mind.free_talk_benchmark --dir /tmp/brains   # wordings nobody prepared; uses the minds of mind.benchmark; about 5 min (final seeds 10 min). --again: does an answer teach it the wording
 python3 -m neurogenesis.benchmarks.word_meanings_benchmark --dir /tmp/brains   # is a word heard in one skill understood in another; needs the minds of mind.benchmark; about 5 min (final seeds 10 min)
-python3 -m neurogenesis.hearing.corpus                       # once: downloads 36 GB of speech, keeps 2 GB (needs `pip install soundfile`)
+git clone --depth 1 https://github.com/UIUCLearningLanguageLab/AOCHILDES.git /tmp/neurogenesis_speech/AOCHILDES  # transcripts for the hearing benchmark
+OPENBLAS_NUM_THREADS=1 python3 -m neurogenesis.hearing.corpus  # downloads 36 GB of speech, keeps 2 GB (needs soundfile, curl and gzip)
 python3 -m neurogenesis.hearing.benchmark                    # raises ears first (55 min and 4.3 GB of memory each, kept with the recordings)
 python3 -m neurogenesis.hearing.whole_benchmark --dir /tmp/brains   # the brain with every skill, typed to and spoken to; uses those ears and the minds of mind.benchmark; about 30 min per brain
 python3 -m neurogenesis.world.photo_world                    # fetch 90,000 photos (14 GB of traffic, 2.8 GB kept), about 10 min
