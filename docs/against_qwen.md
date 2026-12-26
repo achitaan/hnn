@@ -2,7 +2,7 @@
 
 26 December 2026. The aim is a small brain that beats much larger language models at what it does. This is how far that is, tested on Qwen, a family of open language models by Alibaba. The test is `neurogenesis/against_llm`; every mark is in `results/against_qwen_new_world.json` and `results/against_qwen_known_world.json`.
 
-**In short:** the brain (11 to 20 million connections, depending on its parts) beats Qwen4-35B-A3B (35 billion parameters) at remembering ten days of talk as long as Qwen answers straight away, and loses once Qwen may think first. In errands in a strange home it is far ahead of Qwen without thinking and probably ahead of Qwen with it. In general knowledge it is far behind.
+**In short:** the brain (11 to 20 million connections, depending on its parts) beats Qwen4-35B-A3B (35 billion parameters) at remembering ten days of talk as long as Qwen answers straight away, and loses once Qwen may think first. In errands in a strange home it beats Qwen both ways, though with thinking the lead comes from two kinds that need measuring. In general knowledge it is far behind.
 
 ## A new world: ten days of talk, twenty days in a strange home
 
@@ -15,55 +15,76 @@ Both sides go through the same things in the same order and are then asked the s
 
 Right answers in %, 8 lives with 121 questions each unless noted. The test wordings changed twice while PR 60 was made, so each column has its own questions, named after the commit they are from. **Compare within a column only.**
 
-| | `65f522e` | `df37be6`, the brain before PR 60 |
-|---|---|---|
-| Brain | **93.1** | **91.3** |
-| Qwen4-35B, thinking, whole history | 96.3 | 96.9 |
-| Qwen4-35B, no thinking, whole history | 87.0 | 85.5 |
-| Qwen4-35B squeezed to 2 bits, no thinking, whole history | 87.0 (4 lives) |  |
-| Qwen3.5-4B, no thinking, whole history |  | 69.0 (1 life) |
-| Qwen4-35B, thinking, last three days | 36.1 | 36.6 |
-| Qwen4-35B, no thinking, last three days | 34.9 | 35.0 |
-| Qwen4-35B, thinking, no history | 7.4 | 7.6 |
-| Qwen4-35B, no thinking, no history | 9.6 | 9.5 |
+| | `286fc2a`, newest | `65f522e` | `df37be6`, the brain before PR 60 |
+|---|---|---|---|
+| Brain | **89.1** | **93.1** | **91.3** |
+| Qwen4-35B, thinking, whole history | 95.2 | 96.3 | 96.9 |
+| Qwen4-35B, no thinking, whole history | 84.4 | 87.0 | 85.5 |
+| Qwen4-35B squeezed to 2 bits, no thinking, whole history |  | 87.0 (4 lives) |  |
+| Qwen3.5-4B, no thinking, whole history |  |  | 69.0 (1 life) |
+| Qwen4-35B, thinking, last three days |  | 36.1 | 36.6 |
+| Qwen4-35B, no thinking, last three days |  | 34.9 | 35.0 |
+| Qwen4-35B, thinking, no history |  | 7.4 | 7.6 |
+| Qwen4-35B, no thinking, no history |  | 9.6 | 9.5 |
 
-The brain against Qwen4 with the whole history, as differences with 95% intervals over the 8 lives: without thinking the brain leads by 6.1 points (+3.1 to +9.0) on `65f522e` and 5.9 (+3.0 to +8.7) on `df37be6`. With thinking Qwen leads by 3.2 (0.6 to 5.7) and 5.5 (3.2 to 7.9).
+The first column counts most: its wordings are in `main` now, and none of them is in the brain's lessons. Some of `65f522e`'s were, which may have flattered the brain. Differences with the whole history, with 95% intervals over the 8 lives:
 
-The newest wordings (`286fc2a`, in `main` now) replaced some that the brain's lessons already held. Both sides are being asked again with those.
+| Brain minus Qwen4, points | `286fc2a` | `65f522e` | `df37be6` |
+|---|---|---|---|
+| Qwen not thinking | +4.6 (+2.4 to +6.8) | +6.1 (+3.1 to +9.0) | +5.9 (+3.0 to +8.7) |
+| Qwen thinking | -6.1 (-8.6 to -3.6) | -3.2 (-5.7 to -0.6) | -5.5 (-7.9 to -3.2) |
 
-By kind of question (wordings of `65f522e`):
+By kind of question (wordings of `286fc2a`):
 
 | | Brain | Qwen4-35B, thinking | no thinking |
 |---|---|---|---|
-| A fact that stayed the same | 100 | 100 | 94 |
-| A fact that changed: how it is now | 100 | 100 | 92 |
-| ... and how it was before | 100 | 100 | 65 |
+| A fact that stayed the same | 100 | 100 | 98 |
+| A fact that changed: how it is now | 100 | 100 | 90 |
+| ... and how it was before | 84 | 94 | 59 |
 | Something said not to be so | 100 | 96 | 83 |
-| What became of a thing somebody did something to | 91 | 88 | 75 |
-| When it was said | 100 | 100 | 88 |
-| What was said about a thing | 100 | 98 | 81 |
-| "Did I ever tell you that ..." | 82 | 94 | 96 |
+| What became of a thing somebody did something to | 91 | 84 | 84 |
+| When it was said | 96 | 100 | 79 |
+| What was said about a thing | 69 | 90 | 70 |
+| "Did I ever tell you that ..." | 82 | 96 | 96 |
 | To what somebody did it | 90 | 100 | 98 |
-| Who did it | 94 | 100 | 98 |
-| What was said on an earlier day | 97 | 78 | 72 |
-| Never told: does it say so? | 91 | 100 | 79 |
+| Who did it | 94 | 100 | 96 |
+| What was said on an earlier day | 97 | 75 | 50 |
+| Never told: does it say so? | 77 | 97 | 79 |
 | Open wordings | 88 | 100 | 100 |
 | A new thing | 100 | 100 | 100 |
-| An invented word | 98 | 96 | 94 |
-| New ways to ask | 60 | 92 | 79 |
+| An invented word | 98 | 96 | 92 |
+| New ways to ask | 60 | 96 | 77 |
 
-### Errands: Qwen's part is not finished
+The brain's misses in the newest wordings are mostly phrasings that it does not understand: "is there any news of the honey that came from me ?" (it asks what "news" means), and asked how a thing was before a change, it answers how it is now.
 
-One errand of each of ten kinds in 8 homes, so 80 for each row, the same ones. The brain is the one before PR 60 (`df37be6`). More errands with Qwen are still running, so its scores here are **partial**.
+### Errands
 
-| | Right |
-|---|---|
-| Brain | **92.5%** (74 of 80; 90.9% of all 800 it was given) |
-| Qwen4-35B, thinking, whole journal | 81.2% (65 of 80) |
-| Qwen4-35B, no thinking, whole journal | 40.0% (32 of 80) |
-| Qwen4-35B, no thinking, last three days | 37.5% (30 of 80) |
+Three errands of each of ten kinds in 8 homes, 240 for each row, the same ones, with the whole journal in Qwen's prompt. An errand ends after 50 turns. The brain is the one before PR 60 (`df37be6`).
 
-The brain's lead is +52.5 points without thinking (95% interval over the homes +37.8 to +67.2). With thinking it is +11.2 (-2.5 to +25.0), which could still be chance. Thinking Qwen does everything asked in five kinds; it loses on `gauge` (1 of 8: finding out what an unknown measuring tool tells) and `measure` (4 of 8).
+| | Right | Brain's lead, points |
+|---|---|---|
+| Brain | **90.0%** (216; 90.9% of all 800 it was given) | |
+| Qwen4-35B, thinking | 82.1% (197) | +7.9 (+2.0 to +13.9) |
+| Qwen4-35B, no thinking | 35.4% (85) | +54.6 (+49.0 to +60.1) |
+
+With only the last three days of the journal, Qwen without thinking gets 37.5% of 80. So the longer journal does not seem to help it there.
+
+Right, of 24:
+
+| | Brain | Thinking | No thinking |
+|---|---|---|---|
+| `gadget`: needs one unknown tool | 22 | 20 | 5 |
+| `gadget_two`: an unknown tool and one more change | 22 | 22 | 1 |
+| `gauge`: compare things with an unknown measuring tool | 22 | 6 | 3 |
+| `reach`: get at something locked away | 18 | 22 | 0 |
+| `fetch` | 21 | 19 | 13 |
+| `change` | 22 | 22 | 16 |
+| `two_changes` | 22 | 24 | 8 |
+| `measure`: compare things with a known tool | 22 | 14 | 12 |
+| `ask`: a name only the person knows | 22 | 24 | 12 |
+| `look_up`: a name from the notebook | 23 | 24 | 15 |
+
+**With thinking, Qwen loses clearly only on the two kinds that need measuring.** On the other eight together it gets 177 of 192, the brain 172.
 
 ## General knowledge
 
@@ -102,7 +123,7 @@ Bold marks a clear lead of the brain over the 9B model or the other way round. Q
 - **Part of the brain's skill is written by hand**, above all how it carries out an errand. In return Qwen has walking, retries after slips, and the names of everyday things done for it. A perfect player who acts only through the text does 120 of 120 practice errands.
 - **What to try in the home was the brain's choice.** Qwen reads about it but could not choose.
 - **Marks were changed after looking at Qwen's answers.** Several true answers in other words had counted as wrong, for instance "no, you never said it is hard". The changes only help Qwen; the brain's score stayed the same.
-- **The wordings are not all fresh for the brain.** `df37be6`'s had been used once to report on its memory (PR 54). Some of `65f522e`'s turned out to be in its lessons, which flatters it; `286fc2a` replaced those.
+- **The wordings are not all fresh for the brain.** `df37be6`'s had been used once to report on its memory (PR 54). Some of `65f522e`'s turned out to be in its lessons, which may flatter it; `286fc2a` replaced those, and the brain gets 89.1 there instead of 93.1 (Qwen also gets less, by 1 to 3 points).
 - **The compressed Qwen4 was asked before one sentence was added to its instructions**, on what heating and cooling also do.
 - **"New ways to ask" and "never told" can partly be guessed:** without any history Qwen gets about 45% and 100% there.
 - **The runs are not all alike.** Each was done once, except Qwen's talk on `df37be6`, done twice: 85.5 and 85.7 without thinking, 96.9 and 96.3 with it.
