@@ -145,6 +145,25 @@ To interrupt training, load `gpt_stage_6.npz`, supply the original type of world
 
 With the new format the composite scores stayed at 97.929 and 98.929, and both models still had 24/24 grounded answers about newly learned objects. Exact sentences fell from 14 to 10 with fixed word rules and from 19 to 15 with learned effects. Both models substituted “smooth” for “sharp” once when describing glass and for “dry” three times when describing a feather. Restoring random streams alone reproduced those losses. Each reply still included one correct quality. The composite does not capture that loss of detail.
 
+#### Does the restart effect generalize to other seeds?
+
+We repeated the six-object lesson on development seeds 1–4 at `2257606`, before the engine optimization. Each model had identical starting weights across three loads. The old format restarted the random sequence. An intermediate format saved those draws. The current format also saved calibration. The [per-seed comparison](../results/novel_checkpoint_dev.json) lists every changed sentence. Each column below counts correct answers out of 96, with 24 per seed.
+
+| Word rules | Test after teaching | Old load | Saved draws | Saved draws and calibration |
+|---|---|---:|---:|---:|
+| Listed | New objects, grounded | 95 | 94 | 94 |
+| Listed | New objects, exact | 59 | 54 | 54 |
+| Learned | New objects, grounded | 95 | 94 | 94 |
+| Learned | New objects, exact | 54 | 49 | 49 |
+| Listed | Familiar objects, exact | 90 | 90 | 90 |
+| Learned | Familiar objects, exact | 95 | 96 | 96 |
+
+In each mode, restoring the draws changed 12 sentences about new objects. Eight exact matches became misses and three misses became exact. The difference was −5.21 percentage points with a paired 95% interval of −17.76 to +7.34 across the four seeds. For example, on seed 3 the fixed-rule model improved three descriptions of the feather but lost four of the orange. The intermediate and current formats always produced the same sentences here. These are differences between checkpoint histories. The revised C++ kernel was tested separately with matching histories.
+
+We also compared familiar questions before and after teaching six names with the current format. With listed word rules, the same 92 of 96 remained grounded and exact matches fell from 92 to 90. With learned rules, all 96 were exact both times.
+
+To repeat, use the three copies described in the next section for each word-rule mode. Build the two question lists with `build_continual_6_novel_suite(seed=s)`. For each `nw` in `NOVEL_CONCEPTS`, call `model.teach_concept_online(nw, n_exposures=6, run_sleep=False)`. Use `evaluate_stress_suite` on each list and compare the generated text at the same question index. Use a separate, untouched load to measure familiar answers before teaching.
+
 #### Can a restart change which object a new word selects?
 
 Yes. We [repeated the fixed-rule direction lessons](../results/direction_checkpoint_dev.json) on seeds 1–4. All three copies of each model agreed on the network arrays before teaching. Each saw the same 300 examples of “wug” and “blick”. With the old reload behavior the learner started its random draws over. Saving the draws and calibration changed 2,224 choices in 3,024 questions, counting switches between two wrong choices as well.

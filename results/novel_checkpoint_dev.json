@@ -1,0 +1,1569 @@
+{
+  "seeds": [1, 2, 3, 4],
+  "final": false,
+  "code": "2257606",
+  "method": "The same 24 questions for six new objects and 24 familiar objects per training seed. Use seed 42 for a separate check. The spoken and grounded criteria are reported separately. Exact uses the entire sentence. RNG saves the random draws but recalibrates at load. Current saves both. All use the same pretraining weights within each seed and mode.",
+  "summary": {
+    "together": {
+      "new": {
+        "grounded": {
+          "legacy": 0.9895833333333334,
+          "rng": 0.9791666666666666,
+          "current": 0.9791666666666666,
+          "current_minus_legacy": {"mean": -0.010416666666666685, "low": -0.04356714901337203, "high": 0.022733815680038662}
+        },
+        "spoken": {
+          "legacy": 0.9895833333333334,
+          "rng": 0.9791666666666666,
+          "current": 0.9791666666666666,
+          "current_minus_legacy": {"mean": -0.010416666666666685, "low": -0.04356714901337203, "high": 0.022733815680038662}
+        },
+        "exact": {
+          "legacy": 0.6145833333333333,
+          "rng": 0.5625,
+          "current": 0.5625,
+          "current_minus_legacy": {"mean": -0.05208333333333333, "low": -0.17758903391067288, "high": 0.07342236724400623}
+        },
+        "recall": {
+          "legacy": 0.875,
+          "rng": 0.8541666666666666,
+          "current": 0.8541666666666666,
+          "current_minus_legacy": {"mean": -0.020833333333333315, "low": -0.08713429802674383, "high": 0.0454676313600772}
+        },
+        "hallucinated": {
+          "legacy": 0.010416666666666666,
+          "rng": 0.020833333333333332,
+          "current": 0.020833333333333332,
+          "current_minus_legacy": {"mean": 0.010416666666666666, "low": -0.022733815680038627, "high": 0.043567149013371956}
+        },
+        "n": 96,
+        "changes": {
+          "rng_minus_legacy_gains": 3,
+          "rng_minus_legacy_losses": 8,
+          "rng_minus_legacy_different_sentences": 12,
+          "current_minus_rng_gains": 0,
+          "current_minus_rng_losses": 0,
+          "current_minus_rng_different_sentences": 0,
+          "current_minus_legacy_gains": 3,
+          "current_minus_legacy_losses": 8,
+          "current_minus_legacy_different_sentences": 12
+        }
+      },
+      "old": {
+        "grounded": {
+          "legacy": 0.9583333333333334,
+          "rng": 0.9583333333333334,
+          "current": 0.9583333333333334,
+          "current_minus_legacy": {"mean": 0.0, "low": 0.0, "high": 0.0}
+        },
+        "spoken": {
+          "legacy": 0.9583333333333334,
+          "rng": 0.9583333333333334,
+          "current": 0.9583333333333334,
+          "current_minus_legacy": {"mean": 0.0, "low": 0.0, "high": 0.0}
+        },
+        "exact": {
+          "legacy": 0.9375,
+          "rng": 0.9375,
+          "current": 0.9375,
+          "current_minus_legacy": {"mean": 0.0, "low": 0.0, "high": 0.0}
+        },
+        "recall": {
+          "legacy": 0.9791666666666666,
+          "rng": 0.9791666666666666,
+          "current": 0.9791666666666666,
+          "current_minus_legacy": {"mean": 0.0, "low": 0.0, "high": 0.0}
+        },
+        "hallucinated": {
+          "legacy": 0.0,
+          "rng": 0.010416666666666666,
+          "current": 0.010416666666666666,
+          "current_minus_legacy": {"mean": 0.010416666666666666, "low": -0.022733815680038627, "high": 0.043567149013371956}
+        },
+        "n": 96,
+        "changes": {
+          "rng_minus_legacy_gains": 1,
+          "rng_minus_legacy_losses": 1,
+          "rng_minus_legacy_different_sentences": 3,
+          "current_minus_rng_gains": 0,
+          "current_minus_rng_losses": 0,
+          "current_minus_rng_different_sentences": 0,
+          "current_minus_legacy_gains": 1,
+          "current_minus_legacy_losses": 1,
+          "current_minus_legacy_different_sentences": 3
+        }
+      }
+    },
+    "operations": {
+      "new": {
+        "grounded": {
+          "legacy": 0.9895833333333334,
+          "rng": 0.9791666666666667,
+          "current": 0.9791666666666667,
+          "current_minus_legacy": {"mean": -0.010416666666666657, "low": -0.043567149013371914, "high": 0.0227338156800386}
+        },
+        "spoken": {
+          "legacy": 0.9895833333333334,
+          "rng": 0.9791666666666667,
+          "current": 0.9791666666666667,
+          "current_minus_legacy": {"mean": -0.010416666666666657, "low": -0.043567149013371914, "high": 0.0227338156800386}
+        },
+        "exact": {
+          "legacy": 0.5625,
+          "rng": 0.5104166666666666,
+          "current": 0.5104166666666666,
+          "current_minus_legacy": {"mean": -0.05208333333333333, "low": -0.17758903391067288, "high": 0.07342236724400623}
+        },
+        "recall": {
+          "legacy": 0.8802083333333333,
+          "rng": 0.84375,
+          "current": 0.84375,
+          "current_minus_legacy": {"mean": -0.036458333333333315, "low": -0.09307356007908357, "high": 0.020156893412416943}
+        },
+        "hallucinated": {
+          "legacy": 0.010416666666666666,
+          "rng": 0.020833333333333332,
+          "current": 0.020833333333333332,
+          "current_minus_legacy": {"mean": 0.010416666666666666, "low": -0.02273381568003862, "high": 0.04356714901337195}
+        },
+        "n": 96,
+        "changes": {
+          "rng_minus_legacy_gains": 3,
+          "rng_minus_legacy_losses": 8,
+          "rng_minus_legacy_different_sentences": 12,
+          "current_minus_rng_gains": 0,
+          "current_minus_rng_losses": 0,
+          "current_minus_rng_different_sentences": 0,
+          "current_minus_legacy_gains": 3,
+          "current_minus_legacy_losses": 8,
+          "current_minus_legacy_different_sentences": 12
+        }
+      },
+      "old": {
+        "grounded": {
+          "legacy": 0.9895833333333334,
+          "rng": 1.0,
+          "current": 1.0,
+          "current_minus_legacy": {"mean": 0.010416666666666657, "low": -0.0227338156800386, "high": 0.043567149013371914}
+        },
+        "spoken": {
+          "legacy": 0.9895833333333334,
+          "rng": 1.0,
+          "current": 1.0,
+          "current_minus_legacy": {"mean": 0.010416666666666657, "low": -0.0227338156800386, "high": 0.043567149013371914}
+        },
+        "exact": {
+          "legacy": 0.9895833333333334,
+          "rng": 1.0,
+          "current": 1.0,
+          "current_minus_legacy": {"mean": 0.010416666666666657, "low": -0.0227338156800386, "high": 0.043567149013371914}
+        },
+        "recall": {
+          "legacy": 0.9895833333333334,
+          "rng": 1.0,
+          "current": 1.0,
+          "current_minus_legacy": {"mean": 0.010416666666666657, "low": -0.0227338156800386, "high": 0.043567149013371914}
+        },
+        "hallucinated": {
+          "legacy": 0.010416666666666666,
+          "rng": 0.0,
+          "current": 0.0,
+          "current_minus_legacy": {"mean": -0.010416666666666666, "low": -0.043567149013371956, "high": 0.022733815680038627}
+        },
+        "n": 96,
+        "changes": {
+          "rng_minus_legacy_gains": 1,
+          "rng_minus_legacy_losses": 0,
+          "rng_minus_legacy_different_sentences": 1,
+          "current_minus_rng_gains": 0,
+          "current_minus_rng_losses": 0,
+          "current_minus_rng_different_sentences": 0,
+          "current_minus_legacy_gains": 1,
+          "current_minus_legacy_losses": 0,
+          "current_minus_legacy_different_sentences": 1
+        }
+      }
+    }
+  },
+  "familiar": "Independent loads before and after teaching. The 24 old-object questions are identical in both cases. Lost and gained count reversals on the same item.",
+  "familiar_summary": {
+    "together": {
+      "legacy": {
+        "grounded": {
+          "before": 0.9583333333333334,
+          "after": 0.9583333333333334,
+          "lost": 1,
+          "gained": 1,
+          "after_minus_before": {"mean": 0.0, "low": 0.0, "high": 0.0}
+        },
+        "spoken": {
+          "before": 0.9583333333333334,
+          "after": 0.9583333333333334,
+          "lost": 1,
+          "gained": 1,
+          "after_minus_before": {"mean": 0.0, "low": 0.0, "high": 0.0}
+        },
+        "exact": {
+          "before": 0.9583333333333334,
+          "after": 0.9375,
+          "lost": 3,
+          "gained": 1,
+          "after_minus_before": {"mean": -0.02083333333333337, "low": -0.05911221314660591, "high": 0.01744554647993917}
+        }
+      },
+      "rng": {
+        "grounded": {
+          "before": 0.9583333333333334,
+          "after": 0.9583333333333334,
+          "lost": 0,
+          "gained": 0,
+          "after_minus_before": {"mean": 0.0, "low": 0.0, "high": 0.0}
+        },
+        "spoken": {
+          "before": 0.9583333333333334,
+          "after": 0.9583333333333334,
+          "lost": 0,
+          "gained": 0,
+          "after_minus_before": {"mean": 0.0, "low": 0.0, "high": 0.0}
+        },
+        "exact": {
+          "before": 0.9583333333333334,
+          "after": 0.9375,
+          "lost": 2,
+          "gained": 0,
+          "after_minus_before": {"mean": -0.02083333333333337, "low": -0.05911221314660591, "high": 0.01744554647993917}
+        }
+      },
+      "current": {
+        "grounded": {
+          "before": 0.9583333333333334,
+          "after": 0.9583333333333334,
+          "lost": 0,
+          "gained": 0,
+          "after_minus_before": {"mean": 0.0, "low": 0.0, "high": 0.0}
+        },
+        "spoken": {
+          "before": 0.9583333333333334,
+          "after": 0.9583333333333334,
+          "lost": 0,
+          "gained": 0,
+          "after_minus_before": {"mean": 0.0, "low": 0.0, "high": 0.0}
+        },
+        "exact": {
+          "before": 0.9583333333333334,
+          "after": 0.9375,
+          "lost": 2,
+          "gained": 0,
+          "after_minus_before": {"mean": -0.02083333333333337, "low": -0.05911221314660591, "high": 0.01744554647993917}
+        }
+      }
+    },
+    "operations": {
+      "legacy": {
+        "grounded": {
+          "before": 1.0,
+          "after": 0.9895833333333334,
+          "lost": 1,
+          "gained": 0,
+          "after_minus_before": {"mean": -0.010416666666666657, "low": -0.043567149013371914, "high": 0.0227338156800386}
+        },
+        "spoken": {
+          "before": 1.0,
+          "after": 0.9895833333333334,
+          "lost": 1,
+          "gained": 0,
+          "after_minus_before": {"mean": -0.010416666666666657, "low": -0.043567149013371914, "high": 0.0227338156800386}
+        },
+        "exact": {
+          "before": 1.0,
+          "after": 0.9895833333333334,
+          "lost": 1,
+          "gained": 0,
+          "after_minus_before": {"mean": -0.010416666666666657, "low": -0.043567149013371914, "high": 0.0227338156800386}
+        }
+      },
+      "rng": {
+        "grounded": {
+          "before": 1.0,
+          "after": 1.0,
+          "lost": 0,
+          "gained": 0,
+          "after_minus_before": {"mean": 0.0, "low": 0.0, "high": 0.0}
+        },
+        "spoken": {
+          "before": 1.0,
+          "after": 1.0,
+          "lost": 0,
+          "gained": 0,
+          "after_minus_before": {"mean": 0.0, "low": 0.0, "high": 0.0}
+        },
+        "exact": {
+          "before": 1.0,
+          "after": 1.0,
+          "lost": 0,
+          "gained": 0,
+          "after_minus_before": {"mean": 0.0, "low": 0.0, "high": 0.0}
+        }
+      },
+      "current": {
+        "grounded": {
+          "before": 1.0,
+          "after": 1.0,
+          "lost": 0,
+          "gained": 0,
+          "after_minus_before": {"mean": 0.0, "low": 0.0, "high": 0.0}
+        },
+        "spoken": {
+          "before": 1.0,
+          "after": 1.0,
+          "lost": 0,
+          "gained": 0,
+          "after_minus_before": {"mean": 0.0, "low": 0.0, "high": 0.0}
+        },
+        "exact": {
+          "before": 1.0,
+          "after": 1.0,
+          "lost": 0,
+          "gained": 0,
+          "after_minus_before": {"mean": 0.0, "low": 0.0, "high": 0.0}
+        }
+      }
+    }
+  },
+  "seed42": [
+    {
+      "seed": 42,
+      "way": "together",
+      "scores": {
+        "legacy": {
+          "new": {
+            "grounded": 1.0,
+            "spoken": 1.0,
+            "exact": 0.5833333333333334,
+            "recall": 0.8958333333333334,
+            "hallucinated": 0.0
+          },
+          "old": {
+            "grounded": 1.0,
+            "spoken": 1.0,
+            "exact": 0.9583333333333334,
+            "recall": 0.9791666666666666,
+            "hallucinated": 0.0
+          }
+        },
+        "rng": {
+          "new": {"grounded": 1.0, "spoken": 1.0, "exact": 0.4166666666666667, "recall": 0.8125, "hallucinated": 0.0},
+          "old": {
+            "grounded": 1.0,
+            "spoken": 1.0,
+            "exact": 0.9583333333333334,
+            "recall": 0.9791666666666666,
+            "hallucinated": 0.0
+          }
+        },
+        "current": {
+          "new": {"grounded": 1.0, "spoken": 1.0, "exact": 0.4166666666666667, "recall": 0.8125, "hallucinated": 0.0},
+          "old": {
+            "grounded": 1.0,
+            "spoken": 1.0,
+            "exact": 0.9583333333333334,
+            "recall": 0.9791666666666666,
+            "hallucinated": 0.0
+          }
+        }
+      },
+      "changes": {
+        "new": {
+          "rng_minus_legacy_gains": 0,
+          "rng_minus_legacy_losses": 4,
+          "rng_minus_legacy_different_sentences": 4,
+          "current_minus_rng_gains": 0,
+          "current_minus_rng_losses": 0,
+          "current_minus_rng_different_sentences": 1,
+          "current_minus_legacy_gains": 0,
+          "current_minus_legacy_losses": 4,
+          "current_minus_legacy_different_sentences": 5
+        },
+        "old": {
+          "rng_minus_legacy_gains": 0,
+          "rng_minus_legacy_losses": 0,
+          "rng_minus_legacy_different_sentences": 0,
+          "current_minus_rng_gains": 0,
+          "current_minus_rng_losses": 0,
+          "current_minus_rng_different_sentences": 0,
+          "current_minus_legacy_gains": 0,
+          "current_minus_legacy_losses": 0,
+          "current_minus_legacy_different_sentences": 0
+        }
+      },
+      "changed_sentences": {
+        "new": [
+          {
+            "index": 10,
+            "noun": "glass",
+            "expected": "it is the glass, it feels sharp and hazard.",
+            "legacy": "it is the glass, it feels sharp and hazard.",
+            "rng": "it is the glass, it feels smooth and hazard.",
+            "current": "it is the glass, it feels smooth and hazard."
+          },
+          {
+            "index": 13,
+            "noun": "feather",
+            "expected": "it is the feather, it feels dry and soft.",
+            "legacy": "it is the feather, it feels dry and soft.",
+            "rng": "it is the feather, it feels smooth and soft.",
+            "current": "it is the feather, it feels smooth and soft."
+          },
+          {
+            "index": 15,
+            "noun": "feather",
+            "expected": "it is the feather, it feels dry and soft.",
+            "legacy": "it is the feather, it feels dry and soft.",
+            "rng": "it is the feather, it feels smooth and soft.",
+            "current": "it is the feather, it feels smooth and soft."
+          },
+          {
+            "index": 16,
+            "noun": "feather",
+            "expected": "it is the feather, it feels dry and soft.",
+            "legacy": "it is the feather, it feels dry and soft.",
+            "rng": "it is the feather, it feels smooth and soft.",
+            "current": "it is the feather, it feels smooth and soft."
+          },
+          {
+            "index": 20,
+            "noun": "soup",
+            "expected": "it is the soup, it tastes savory and salty.",
+            "legacy": "it is the soup, it tastes savory and edible.",
+            "rng": "it is the soup, it tastes savory and edible.",
+            "current": "it is the soup, it tastes savory and wet."
+          }
+        ],
+        "old": []
+      },
+      "familiar": {
+        "legacy": {
+          "before": {"grounded": 1.0, "spoken": 1.0, "exact": 0.9583333333333334, "recall": 1.0, "hallucinated": 0.0},
+          "grounded": {"missed_before": [], "missed_after": []},
+          "spoken": {"missed_before": [], "missed_after": []},
+          "exact": {"missed_before": ["flower"], "missed_after": ["flower"]}
+        },
+        "rng": {
+          "before": {"grounded": 1.0, "spoken": 1.0, "exact": 0.9583333333333334, "recall": 1.0, "hallucinated": 0.0},
+          "grounded": {"missed_before": [], "missed_after": []},
+          "spoken": {"missed_before": [], "missed_after": []},
+          "exact": {"missed_before": ["flower"], "missed_after": ["flower"]}
+        },
+        "current": {
+          "before": {"grounded": 1.0, "spoken": 1.0, "exact": 0.9583333333333334, "recall": 1.0, "hallucinated": 0.0},
+          "grounded": {"missed_before": [], "missed_after": []},
+          "spoken": {"missed_before": [], "missed_after": []},
+          "exact": {"missed_before": ["flower"], "missed_after": ["flower"]}
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "way": "operations",
+      "scores": {
+        "legacy": {
+          "new": {
+            "grounded": 1.0,
+            "spoken": 1.0,
+            "exact": 0.7916666666666666,
+            "recall": 0.9166666666666666,
+            "hallucinated": 0.0
+          },
+          "old": {"grounded": 1.0, "spoken": 1.0, "exact": 1.0, "recall": 1.0, "hallucinated": 0.0}
+        },
+        "rng": {
+          "new": {"grounded": 1.0, "spoken": 1.0, "exact": 0.625, "recall": 0.8333333333333334, "hallucinated": 0.0},
+          "old": {"grounded": 1.0, "spoken": 1.0, "exact": 1.0, "recall": 1.0, "hallucinated": 0.0}
+        },
+        "current": {
+          "new": {"grounded": 1.0, "spoken": 1.0, "exact": 0.625, "recall": 0.8333333333333334, "hallucinated": 0.0},
+          "old": {"grounded": 1.0, "spoken": 1.0, "exact": 1.0, "recall": 1.0, "hallucinated": 0.0}
+        }
+      },
+      "changes": {
+        "new": {
+          "rng_minus_legacy_gains": 0,
+          "rng_minus_legacy_losses": 4,
+          "rng_minus_legacy_different_sentences": 4,
+          "current_minus_rng_gains": 0,
+          "current_minus_rng_losses": 0,
+          "current_minus_rng_different_sentences": 0,
+          "current_minus_legacy_gains": 0,
+          "current_minus_legacy_losses": 4,
+          "current_minus_legacy_different_sentences": 4
+        },
+        "old": {
+          "rng_minus_legacy_gains": 0,
+          "rng_minus_legacy_losses": 0,
+          "rng_minus_legacy_different_sentences": 0,
+          "current_minus_rng_gains": 0,
+          "current_minus_rng_losses": 0,
+          "current_minus_rng_different_sentences": 0,
+          "current_minus_legacy_gains": 0,
+          "current_minus_legacy_losses": 0,
+          "current_minus_legacy_different_sentences": 0
+        }
+      },
+      "changed_sentences": {
+        "new": [
+          {
+            "index": 10,
+            "noun": "glass",
+            "expected": "it is the glass, it feels sharp and hazard.",
+            "legacy": "it is the glass, it feels sharp and hazard.",
+            "rng": "it is the glass, it feels smooth and hazard.",
+            "current": "it is the glass, it feels smooth and hazard."
+          },
+          {
+            "index": 13,
+            "noun": "feather",
+            "expected": "it is the feather, it feels dry and soft.",
+            "legacy": "it is the feather, it feels dry and soft.",
+            "rng": "it is the feather, it feels smooth and soft.",
+            "current": "it is the feather, it feels smooth and soft."
+          },
+          {
+            "index": 15,
+            "noun": "feather",
+            "expected": "it is the feather, it feels dry and soft.",
+            "legacy": "it is the feather, it feels dry and soft.",
+            "rng": "it is the feather, it feels smooth and soft.",
+            "current": "it is the feather, it feels smooth and soft."
+          },
+          {
+            "index": 16,
+            "noun": "feather",
+            "expected": "it is the feather, it feels dry and soft.",
+            "legacy": "it is the feather, it feels dry and soft.",
+            "rng": "it is the feather, it feels smooth and soft.",
+            "current": "it is the feather, it feels smooth and soft."
+          }
+        ],
+        "old": []
+      },
+      "familiar": {
+        "legacy": {
+          "before": {"grounded": 1.0, "spoken": 1.0, "exact": 1.0, "recall": 1.0, "hallucinated": 0.0},
+          "grounded": {"missed_before": [], "missed_after": []},
+          "spoken": {"missed_before": [], "missed_after": []},
+          "exact": {"missed_before": [], "missed_after": []}
+        },
+        "rng": {
+          "before": {"grounded": 1.0, "spoken": 1.0, "exact": 1.0, "recall": 1.0, "hallucinated": 0.0},
+          "grounded": {"missed_before": [], "missed_after": []},
+          "spoken": {"missed_before": [], "missed_after": []},
+          "exact": {"missed_before": [], "missed_after": []}
+        },
+        "current": {
+          "before": {"grounded": 1.0, "spoken": 1.0, "exact": 1.0, "recall": 1.0, "hallucinated": 0.0},
+          "grounded": {"missed_before": [], "missed_after": []},
+          "spoken": {"missed_before": [], "missed_after": []},
+          "exact": {"missed_before": [], "missed_after": []}
+        }
+      }
+    }
+  ],
+  "per_seed": [
+    {
+      "seed": 1,
+      "way": "together",
+      "scores": {
+        "legacy": {
+          "new": {"grounded": 1.0, "spoken": 1.0, "exact": 0.625, "recall": 0.9166666666666666, "hallucinated": 0.0},
+          "old": {
+            "grounded": 0.9583333333333334,
+            "spoken": 0.9583333333333334,
+            "exact": 0.9166666666666666,
+            "recall": 0.9583333333333334,
+            "hallucinated": 0.0
+          }
+        },
+        "rng": {
+          "new": {
+            "grounded": 1.0,
+            "spoken": 1.0,
+            "exact": 0.4583333333333333,
+            "recall": 0.8333333333333334,
+            "hallucinated": 0.0
+          },
+          "old": {
+            "grounded": 0.9583333333333334,
+            "spoken": 0.9583333333333334,
+            "exact": 0.9166666666666666,
+            "recall": 0.9583333333333334,
+            "hallucinated": 0.041666666666666664
+          }
+        },
+        "current": {
+          "new": {
+            "grounded": 1.0,
+            "spoken": 1.0,
+            "exact": 0.4583333333333333,
+            "recall": 0.8333333333333334,
+            "hallucinated": 0.0
+          },
+          "old": {
+            "grounded": 0.9583333333333334,
+            "spoken": 0.9583333333333334,
+            "exact": 0.9166666666666666,
+            "recall": 0.9583333333333334,
+            "hallucinated": 0.041666666666666664
+          }
+        }
+      },
+      "changes": {
+        "new": {
+          "rng_minus_legacy_gains": 0,
+          "rng_minus_legacy_losses": 4,
+          "rng_minus_legacy_different_sentences": 4,
+          "current_minus_rng_gains": 0,
+          "current_minus_rng_losses": 0,
+          "current_minus_rng_different_sentences": 0,
+          "current_minus_legacy_gains": 0,
+          "current_minus_legacy_losses": 4,
+          "current_minus_legacy_different_sentences": 4
+        },
+        "old": {
+          "rng_minus_legacy_gains": 1,
+          "rng_minus_legacy_losses": 1,
+          "rng_minus_legacy_different_sentences": 3,
+          "current_minus_rng_gains": 0,
+          "current_minus_rng_losses": 0,
+          "current_minus_rng_different_sentences": 0,
+          "current_minus_legacy_gains": 1,
+          "current_minus_legacy_losses": 1,
+          "current_minus_legacy_different_sentences": 3
+        }
+      },
+      "changed_sentences": {
+        "new": [
+          {
+            "index": 1,
+            "noun": "orange",
+            "expected": "it is the orange, it tastes sweet and sour.",
+            "legacy": "it is the orange, it tastes sweet and sour.",
+            "rng": "it is the orange, it tastes sweet and wet.",
+            "current": "it is the orange, it tastes sweet and wet."
+          },
+          {
+            "index": 2,
+            "noun": "orange",
+            "expected": "it is the orange, it tastes sweet and sour.",
+            "legacy": "it is the orange, it tastes sweet and sour.",
+            "rng": "it is the orange, it tastes sweet and wet.",
+            "current": "it is the orange, it tastes sweet and wet."
+          },
+          {
+            "index": 3,
+            "noun": "orange",
+            "expected": "it is the orange, it tastes sweet and sour.",
+            "legacy": "it is the orange, it tastes sweet and sour.",
+            "rng": "it is the orange, it tastes sweet and wet.",
+            "current": "it is the orange, it tastes sweet and wet."
+          },
+          {
+            "index": 4,
+            "noun": "orange",
+            "expected": "it is the orange, it tastes sweet and sour.",
+            "legacy": "it is the orange, it tastes sweet and sour.",
+            "rng": "it is the orange, it tastes sweet and wet.",
+            "current": "it is the orange, it tastes sweet and wet."
+          }
+        ],
+        "old": [
+          {
+            "index": 20,
+            "noun": "flower",
+            "expected": "it is the flower, it feels soft and smooth.",
+            "legacy": "it is the flower, it feels dry and soft.",
+            "rng": "it is the flower, it feels smooth and soft.",
+            "current": "it is the flower, it feels smooth and soft."
+          },
+          {
+            "index": 21,
+            "noun": "pillow",
+            "expected": "it is the pillow, it feels dry and soft.",
+            "legacy": "it is the pillow, it feels dry and soft.",
+            "rng": "it is the apple, it feels smooth and hard.",
+            "current": "it is the apple, it feels smooth and hard."
+          },
+          {
+            "index": 23,
+            "noun": "coin",
+            "expected": "it is the coin, it feels dry and hard.",
+            "legacy": "it is the apple, it feels smooth and hard.",
+            "rng": "it is the coin, it feels dry and hard.",
+            "current": "it is the coin, it feels dry and hard."
+          }
+        ]
+      },
+      "familiar": {
+        "legacy": {
+          "before": {
+            "grounded": 0.9583333333333334,
+            "spoken": 0.9583333333333334,
+            "exact": 0.9583333333333334,
+            "recall": 0.9583333333333334,
+            "hallucinated": 0.041666666666666664
+          },
+          "grounded": {"missed_before": ["pillow"], "missed_after": ["coin"]},
+          "spoken": {"missed_before": ["pillow"], "missed_after": ["coin"]},
+          "exact": {"missed_before": ["pillow"], "missed_after": ["flower", "coin"]}
+        },
+        "rng": {
+          "before": {
+            "grounded": 0.9583333333333334,
+            "spoken": 0.9583333333333334,
+            "exact": 0.9583333333333334,
+            "recall": 0.9583333333333334,
+            "hallucinated": 0.041666666666666664
+          },
+          "grounded": {"missed_before": ["pillow"], "missed_after": ["pillow"]},
+          "spoken": {"missed_before": ["pillow"], "missed_after": ["pillow"]},
+          "exact": {"missed_before": ["pillow"], "missed_after": ["flower", "pillow"]}
+        },
+        "current": {
+          "before": {
+            "grounded": 0.9583333333333334,
+            "spoken": 0.9583333333333334,
+            "exact": 0.9583333333333334,
+            "recall": 0.9583333333333334,
+            "hallucinated": 0.041666666666666664
+          },
+          "grounded": {"missed_before": ["pillow"], "missed_after": ["pillow"]},
+          "spoken": {"missed_before": ["pillow"], "missed_after": ["pillow"]},
+          "exact": {"missed_before": ["pillow"], "missed_after": ["flower", "pillow"]}
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "way": "operations",
+      "scores": {
+        "legacy": {
+          "new": {"grounded": 1.0, "spoken": 1.0, "exact": 0.625, "recall": 0.9166666666666666, "hallucinated": 0.0},
+          "old": {
+            "grounded": 0.9583333333333334,
+            "spoken": 0.9583333333333334,
+            "exact": 0.9583333333333334,
+            "recall": 0.9583333333333334,
+            "hallucinated": 0.041666666666666664
+          }
+        },
+        "rng": {
+          "new": {
+            "grounded": 1.0,
+            "spoken": 1.0,
+            "exact": 0.4583333333333333,
+            "recall": 0.8333333333333334,
+            "hallucinated": 0.0
+          },
+          "old": {"grounded": 1.0, "spoken": 1.0, "exact": 1.0, "recall": 1.0, "hallucinated": 0.0}
+        },
+        "current": {
+          "new": {
+            "grounded": 1.0,
+            "spoken": 1.0,
+            "exact": 0.4583333333333333,
+            "recall": 0.8333333333333334,
+            "hallucinated": 0.0
+          },
+          "old": {"grounded": 1.0, "spoken": 1.0, "exact": 1.0, "recall": 1.0, "hallucinated": 0.0}
+        }
+      },
+      "changes": {
+        "new": {
+          "rng_minus_legacy_gains": 0,
+          "rng_minus_legacy_losses": 4,
+          "rng_minus_legacy_different_sentences": 4,
+          "current_minus_rng_gains": 0,
+          "current_minus_rng_losses": 0,
+          "current_minus_rng_different_sentences": 0,
+          "current_minus_legacy_gains": 0,
+          "current_minus_legacy_losses": 4,
+          "current_minus_legacy_different_sentences": 4
+        },
+        "old": {
+          "rng_minus_legacy_gains": 1,
+          "rng_minus_legacy_losses": 0,
+          "rng_minus_legacy_different_sentences": 1,
+          "current_minus_rng_gains": 0,
+          "current_minus_rng_losses": 0,
+          "current_minus_rng_different_sentences": 0,
+          "current_minus_legacy_gains": 1,
+          "current_minus_legacy_losses": 0,
+          "current_minus_legacy_different_sentences": 1
+        }
+      },
+      "changed_sentences": {
+        "new": [
+          {
+            "index": 1,
+            "noun": "orange",
+            "expected": "it is the orange, it tastes sweet and sour.",
+            "legacy": "it is the orange, it tastes sweet and sour.",
+            "rng": "it is the orange, it tastes sweet and wet.",
+            "current": "it is the orange, it tastes sweet and wet."
+          },
+          {
+            "index": 2,
+            "noun": "orange",
+            "expected": "it is the orange, it tastes sweet and sour.",
+            "legacy": "it is the orange, it tastes sweet and sour.",
+            "rng": "it is the orange, it tastes sweet and wet.",
+            "current": "it is the orange, it tastes sweet and wet."
+          },
+          {
+            "index": 3,
+            "noun": "orange",
+            "expected": "it is the orange, it tastes sweet and sour.",
+            "legacy": "it is the orange, it tastes sweet and sour.",
+            "rng": "it is the orange, it tastes sweet and wet.",
+            "current": "it is the orange, it tastes sweet and wet."
+          },
+          {
+            "index": 4,
+            "noun": "orange",
+            "expected": "it is the orange, it tastes sweet and sour.",
+            "legacy": "it is the orange, it tastes sweet and sour.",
+            "rng": "it is the orange, it tastes sweet and wet.",
+            "current": "it is the orange, it tastes sweet and wet."
+          }
+        ],
+        "old": [
+          {
+            "index": 16,
+            "noun": "snow",
+            "expected": "it is the snow, it feels cold and soft.",
+            "legacy": "it is the apple, it feels smooth and hard.",
+            "rng": "it is the snow, it feels cold and soft.",
+            "current": "it is the snow, it feels cold and soft."
+          }
+        ]
+      },
+      "familiar": {
+        "legacy": {
+          "before": {"grounded": 1.0, "spoken": 1.0, "exact": 1.0, "recall": 1.0, "hallucinated": 0.0},
+          "grounded": {"missed_before": [], "missed_after": ["snow"]},
+          "spoken": {"missed_before": [], "missed_after": ["snow"]},
+          "exact": {"missed_before": [], "missed_after": ["snow"]}
+        },
+        "rng": {
+          "before": {"grounded": 1.0, "spoken": 1.0, "exact": 1.0, "recall": 1.0, "hallucinated": 0.0},
+          "grounded": {"missed_before": [], "missed_after": []},
+          "spoken": {"missed_before": [], "missed_after": []},
+          "exact": {"missed_before": [], "missed_after": []}
+        },
+        "current": {
+          "before": {"grounded": 1.0, "spoken": 1.0, "exact": 1.0, "recall": 1.0, "hallucinated": 0.0},
+          "grounded": {"missed_before": [], "missed_after": []},
+          "spoken": {"missed_before": [], "missed_after": []},
+          "exact": {"missed_before": [], "missed_after": []}
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "way": "together",
+      "scores": {
+        "legacy": {
+          "new": {"grounded": 1.0, "spoken": 1.0, "exact": 0.625, "recall": 0.9166666666666666, "hallucinated": 0.0},
+          "old": {
+            "grounded": 0.9583333333333334,
+            "spoken": 0.9583333333333334,
+            "exact": 0.9166666666666666,
+            "recall": 0.9791666666666666,
+            "hallucinated": 0.0
+          }
+        },
+        "rng": {
+          "new": {"grounded": 1.0, "spoken": 1.0, "exact": 0.625, "recall": 0.9166666666666666, "hallucinated": 0.0},
+          "old": {
+            "grounded": 0.9583333333333334,
+            "spoken": 0.9583333333333334,
+            "exact": 0.9166666666666666,
+            "recall": 0.9791666666666666,
+            "hallucinated": 0.0
+          }
+        },
+        "current": {
+          "new": {"grounded": 1.0, "spoken": 1.0, "exact": 0.625, "recall": 0.9166666666666666, "hallucinated": 0.0},
+          "old": {
+            "grounded": 0.9583333333333334,
+            "spoken": 0.9583333333333334,
+            "exact": 0.9166666666666666,
+            "recall": 0.9791666666666666,
+            "hallucinated": 0.0
+          }
+        }
+      },
+      "changes": {
+        "new": {
+          "rng_minus_legacy_gains": 0,
+          "rng_minus_legacy_losses": 0,
+          "rng_minus_legacy_different_sentences": 0,
+          "current_minus_rng_gains": 0,
+          "current_minus_rng_losses": 0,
+          "current_minus_rng_different_sentences": 0,
+          "current_minus_legacy_gains": 0,
+          "current_minus_legacy_losses": 0,
+          "current_minus_legacy_different_sentences": 0
+        },
+        "old": {
+          "rng_minus_legacy_gains": 0,
+          "rng_minus_legacy_losses": 0,
+          "rng_minus_legacy_different_sentences": 0,
+          "current_minus_rng_gains": 0,
+          "current_minus_rng_losses": 0,
+          "current_minus_rng_different_sentences": 0,
+          "current_minus_legacy_gains": 0,
+          "current_minus_legacy_losses": 0,
+          "current_minus_legacy_different_sentences": 0
+        }
+      },
+      "changed_sentences": {"new": [], "old": []},
+      "familiar": {
+        "legacy": {
+          "before": {
+            "grounded": 0.9583333333333334,
+            "spoken": 0.9583333333333334,
+            "exact": 0.9583333333333334,
+            "recall": 0.9791666666666666,
+            "hallucinated": 0.0
+          },
+          "grounded": {"missed_before": ["watermelon"], "missed_after": ["watermelon"]},
+          "spoken": {"missed_before": ["watermelon"], "missed_after": ["watermelon"]},
+          "exact": {"missed_before": ["watermelon"], "missed_after": ["watermelon", "flower"]}
+        },
+        "rng": {
+          "before": {
+            "grounded": 0.9583333333333334,
+            "spoken": 0.9583333333333334,
+            "exact": 0.9583333333333334,
+            "recall": 0.9791666666666666,
+            "hallucinated": 0.0
+          },
+          "grounded": {"missed_before": ["watermelon"], "missed_after": ["watermelon"]},
+          "spoken": {"missed_before": ["watermelon"], "missed_after": ["watermelon"]},
+          "exact": {"missed_before": ["watermelon"], "missed_after": ["watermelon", "flower"]}
+        },
+        "current": {
+          "before": {
+            "grounded": 0.9583333333333334,
+            "spoken": 0.9583333333333334,
+            "exact": 0.9583333333333334,
+            "recall": 0.9791666666666666,
+            "hallucinated": 0.0
+          },
+          "grounded": {"missed_before": ["watermelon"], "missed_after": ["watermelon"]},
+          "spoken": {"missed_before": ["watermelon"], "missed_after": ["watermelon"]},
+          "exact": {"missed_before": ["watermelon"], "missed_after": ["watermelon", "flower"]}
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "way": "operations",
+      "scores": {
+        "legacy": {
+          "new": {"grounded": 1.0, "spoken": 1.0, "exact": 0.625, "recall": 0.9166666666666666, "hallucinated": 0.0},
+          "old": {"grounded": 1.0, "spoken": 1.0, "exact": 1.0, "recall": 1.0, "hallucinated": 0.0}
+        },
+        "rng": {
+          "new": {"grounded": 1.0, "spoken": 1.0, "exact": 0.625, "recall": 0.9166666666666666, "hallucinated": 0.0},
+          "old": {"grounded": 1.0, "spoken": 1.0, "exact": 1.0, "recall": 1.0, "hallucinated": 0.0}
+        },
+        "current": {
+          "new": {"grounded": 1.0, "spoken": 1.0, "exact": 0.625, "recall": 0.9166666666666666, "hallucinated": 0.0},
+          "old": {"grounded": 1.0, "spoken": 1.0, "exact": 1.0, "recall": 1.0, "hallucinated": 0.0}
+        }
+      },
+      "changes": {
+        "new": {
+          "rng_minus_legacy_gains": 0,
+          "rng_minus_legacy_losses": 0,
+          "rng_minus_legacy_different_sentences": 0,
+          "current_minus_rng_gains": 0,
+          "current_minus_rng_losses": 0,
+          "current_minus_rng_different_sentences": 0,
+          "current_minus_legacy_gains": 0,
+          "current_minus_legacy_losses": 0,
+          "current_minus_legacy_different_sentences": 0
+        },
+        "old": {
+          "rng_minus_legacy_gains": 0,
+          "rng_minus_legacy_losses": 0,
+          "rng_minus_legacy_different_sentences": 0,
+          "current_minus_rng_gains": 0,
+          "current_minus_rng_losses": 0,
+          "current_minus_rng_different_sentences": 0,
+          "current_minus_legacy_gains": 0,
+          "current_minus_legacy_losses": 0,
+          "current_minus_legacy_different_sentences": 0
+        }
+      },
+      "changed_sentences": {"new": [], "old": []},
+      "familiar": {
+        "legacy": {
+          "before": {"grounded": 1.0, "spoken": 1.0, "exact": 1.0, "recall": 1.0, "hallucinated": 0.0},
+          "grounded": {"missed_before": [], "missed_after": []},
+          "spoken": {"missed_before": [], "missed_after": []},
+          "exact": {"missed_before": [], "missed_after": []}
+        },
+        "rng": {
+          "before": {"grounded": 1.0, "spoken": 1.0, "exact": 1.0, "recall": 1.0, "hallucinated": 0.0},
+          "grounded": {"missed_before": [], "missed_after": []},
+          "spoken": {"missed_before": [], "missed_after": []},
+          "exact": {"missed_before": [], "missed_after": []}
+        },
+        "current": {
+          "before": {"grounded": 1.0, "spoken": 1.0, "exact": 1.0, "recall": 1.0, "hallucinated": 0.0},
+          "grounded": {"missed_before": [], "missed_after": []},
+          "spoken": {"missed_before": [], "missed_after": []},
+          "exact": {"missed_before": [], "missed_after": []}
+        }
+      }
+    },
+    {
+      "seed": 3,
+      "way": "together",
+      "scores": {
+        "legacy": {
+          "new": {
+            "grounded": 0.9583333333333334,
+            "spoken": 0.9583333333333334,
+            "exact": 0.5416666666666666,
+            "recall": 0.8125,
+            "hallucinated": 0.041666666666666664
+          },
+          "old": {
+            "grounded": 0.9583333333333334,
+            "spoken": 0.9583333333333334,
+            "exact": 0.9583333333333334,
+            "recall": 1.0,
+            "hallucinated": 0.0
+          }
+        },
+        "rng": {
+          "new": {
+            "grounded": 0.9166666666666666,
+            "spoken": 0.9166666666666666,
+            "exact": 0.5,
+            "recall": 0.8125,
+            "hallucinated": 0.08333333333333333
+          },
+          "old": {
+            "grounded": 0.9583333333333334,
+            "spoken": 0.9583333333333334,
+            "exact": 0.9583333333333334,
+            "recall": 1.0,
+            "hallucinated": 0.0
+          }
+        },
+        "current": {
+          "new": {
+            "grounded": 0.9166666666666666,
+            "spoken": 0.9166666666666666,
+            "exact": 0.5,
+            "recall": 0.8125,
+            "hallucinated": 0.08333333333333333
+          },
+          "old": {
+            "grounded": 0.9583333333333334,
+            "spoken": 0.9583333333333334,
+            "exact": 0.9583333333333334,
+            "recall": 1.0,
+            "hallucinated": 0.0
+          }
+        }
+      },
+      "changes": {
+        "new": {
+          "rng_minus_legacy_gains": 3,
+          "rng_minus_legacy_losses": 4,
+          "rng_minus_legacy_different_sentences": 8,
+          "current_minus_rng_gains": 0,
+          "current_minus_rng_losses": 0,
+          "current_minus_rng_different_sentences": 0,
+          "current_minus_legacy_gains": 3,
+          "current_minus_legacy_losses": 4,
+          "current_minus_legacy_different_sentences": 8
+        },
+        "old": {
+          "rng_minus_legacy_gains": 0,
+          "rng_minus_legacy_losses": 0,
+          "rng_minus_legacy_different_sentences": 0,
+          "current_minus_rng_gains": 0,
+          "current_minus_rng_losses": 0,
+          "current_minus_rng_different_sentences": 0,
+          "current_minus_legacy_gains": 0,
+          "current_minus_legacy_losses": 0,
+          "current_minus_legacy_different_sentences": 0
+        }
+      },
+      "changed_sentences": {
+        "new": [
+          {
+            "index": 1,
+            "noun": "orange",
+            "expected": "it is the orange, it tastes sweet and sour.",
+            "legacy": "it is the orange, it tastes sweet and sour.",
+            "rng": "it is the orange, it tastes sweet and edible.",
+            "current": "it is the orange, it tastes sweet and edible."
+          },
+          {
+            "index": 2,
+            "noun": "orange",
+            "expected": "it is the orange, it tastes sweet and sour.",
+            "legacy": "it is the orange, it tastes sweet and sour.",
+            "rng": "it is the orange, it tastes sweet and edible.",
+            "current": "it is the orange, it tastes sweet and edible."
+          },
+          {
+            "index": 3,
+            "noun": "orange",
+            "expected": "it is the orange, it tastes sweet and sour.",
+            "legacy": "it is the orange, it tastes sweet and sour.",
+            "rng": "it is the orange, it tastes sweet and hot.",
+            "current": "it is the orange, it tastes sweet and hot."
+          },
+          {
+            "index": 4,
+            "noun": "orange",
+            "expected": "it is the orange, it tastes sweet and sour.",
+            "legacy": "it is the orange, it tastes sweet and sour.",
+            "rng": "it is the orange, it tastes sweet and edible.",
+            "current": "it is the orange, it tastes sweet and edible."
+          },
+          {
+            "index": 13,
+            "noun": "feather",
+            "expected": "it is the feather, it feels dry and soft.",
+            "legacy": "it is the feather, it feels dry and smooth.",
+            "rng": "it is the feather, it feels dry and soft.",
+            "current": "it is the feather, it feels dry and soft."
+          },
+          {
+            "index": 15,
+            "noun": "feather",
+            "expected": "it is the feather, it feels dry and soft.",
+            "legacy": "it is the feather, it feels dry and smooth.",
+            "rng": "it is the feather, it feels dry and soft.",
+            "current": "it is the feather, it feels dry and soft."
+          },
+          {
+            "index": 16,
+            "noun": "feather",
+            "expected": "it is the feather, it feels dry and soft.",
+            "legacy": "it is the feather, it feels dry and smooth.",
+            "rng": "it is the feather, it feels dry and soft.",
+            "current": "it is the feather, it feels dry and soft."
+          },
+          {
+            "index": 20,
+            "noun": "soup",
+            "expected": "it is the soup, it tastes savory and salty.",
+            "legacy": "it is the soup, it tastes savory and edible.",
+            "rng": "it is the soup, it tastes salty and savory.",
+            "current": "it is the soup, it tastes salty and savory."
+          }
+        ],
+        "old": []
+      },
+      "familiar": {
+        "legacy": {
+          "before": {
+            "grounded": 0.9583333333333334,
+            "spoken": 0.9583333333333334,
+            "exact": 0.9583333333333334,
+            "recall": 1.0,
+            "hallucinated": 0.0
+          },
+          "grounded": {"missed_before": ["watermelon"], "missed_after": ["watermelon"]},
+          "spoken": {"missed_before": ["watermelon"], "missed_after": ["watermelon"]},
+          "exact": {"missed_before": ["watermelon"], "missed_after": ["watermelon"]}
+        },
+        "rng": {
+          "before": {
+            "grounded": 0.9583333333333334,
+            "spoken": 0.9583333333333334,
+            "exact": 0.9583333333333334,
+            "recall": 1.0,
+            "hallucinated": 0.0
+          },
+          "grounded": {"missed_before": ["watermelon"], "missed_after": ["watermelon"]},
+          "spoken": {"missed_before": ["watermelon"], "missed_after": ["watermelon"]},
+          "exact": {"missed_before": ["watermelon"], "missed_after": ["watermelon"]}
+        },
+        "current": {
+          "before": {
+            "grounded": 0.9583333333333334,
+            "spoken": 0.9583333333333334,
+            "exact": 0.9583333333333334,
+            "recall": 1.0,
+            "hallucinated": 0.0
+          },
+          "grounded": {"missed_before": ["watermelon"], "missed_after": ["watermelon"]},
+          "spoken": {"missed_before": ["watermelon"], "missed_after": ["watermelon"]},
+          "exact": {"missed_before": ["watermelon"], "missed_after": ["watermelon"]}
+        }
+      }
+    },
+    {
+      "seed": 3,
+      "way": "operations",
+      "scores": {
+        "legacy": {
+          "new": {
+            "grounded": 0.9583333333333334,
+            "spoken": 0.9583333333333334,
+            "exact": 0.5416666666666666,
+            "recall": 0.8333333333333334,
+            "hallucinated": 0.041666666666666664
+          },
+          "old": {"grounded": 1.0, "spoken": 1.0, "exact": 1.0, "recall": 1.0, "hallucinated": 0.0}
+        },
+        "rng": {
+          "new": {
+            "grounded": 0.9583333333333334,
+            "spoken": 0.9583333333333334,
+            "exact": 0.5,
+            "recall": 0.8125,
+            "hallucinated": 0.041666666666666664
+          },
+          "old": {"grounded": 1.0, "spoken": 1.0, "exact": 1.0, "recall": 1.0, "hallucinated": 0.0}
+        },
+        "current": {
+          "new": {
+            "grounded": 0.9583333333333334,
+            "spoken": 0.9583333333333334,
+            "exact": 0.5,
+            "recall": 0.8125,
+            "hallucinated": 0.041666666666666664
+          },
+          "old": {"grounded": 1.0, "spoken": 1.0, "exact": 1.0, "recall": 1.0, "hallucinated": 0.0}
+        }
+      },
+      "changes": {
+        "new": {
+          "rng_minus_legacy_gains": 3,
+          "rng_minus_legacy_losses": 4,
+          "rng_minus_legacy_different_sentences": 7,
+          "current_minus_rng_gains": 0,
+          "current_minus_rng_losses": 0,
+          "current_minus_rng_different_sentences": 0,
+          "current_minus_legacy_gains": 3,
+          "current_minus_legacy_losses": 4,
+          "current_minus_legacy_different_sentences": 7
+        },
+        "old": {
+          "rng_minus_legacy_gains": 0,
+          "rng_minus_legacy_losses": 0,
+          "rng_minus_legacy_different_sentences": 0,
+          "current_minus_rng_gains": 0,
+          "current_minus_rng_losses": 0,
+          "current_minus_rng_different_sentences": 0,
+          "current_minus_legacy_gains": 0,
+          "current_minus_legacy_losses": 0,
+          "current_minus_legacy_different_sentences": 0
+        }
+      },
+      "changed_sentences": {
+        "new": [
+          {
+            "index": 1,
+            "noun": "orange",
+            "expected": "it is the orange, it tastes sweet and sour.",
+            "legacy": "it is the orange, it tastes sweet and sour.",
+            "rng": "it is the orange, it tastes sweet and edible.",
+            "current": "it is the orange, it tastes sweet and edible."
+          },
+          {
+            "index": 2,
+            "noun": "orange",
+            "expected": "it is the orange, it tastes sweet and sour.",
+            "legacy": "it is the orange, it tastes sweet and sour.",
+            "rng": "it is the orange, it tastes sweet and edible.",
+            "current": "it is the orange, it tastes sweet and edible."
+          },
+          {
+            "index": 3,
+            "noun": "orange",
+            "expected": "it is the orange, it tastes sweet and sour.",
+            "legacy": "it is the orange, it tastes sweet and sour.",
+            "rng": "it is the orange, it tastes sweet and edible.",
+            "current": "it is the orange, it tastes sweet and edible."
+          },
+          {
+            "index": 4,
+            "noun": "orange",
+            "expected": "it is the orange, it tastes sweet and sour.",
+            "legacy": "it is the orange, it tastes sweet and sour.",
+            "rng": "it is the orange, it tastes sweet and edible.",
+            "current": "it is the orange, it tastes sweet and edible."
+          },
+          {
+            "index": 13,
+            "noun": "feather",
+            "expected": "it is the feather, it feels dry and soft.",
+            "legacy": "it is the feather, it feels dry and smooth.",
+            "rng": "it is the feather, it feels dry and soft.",
+            "current": "it is the feather, it feels dry and soft."
+          },
+          {
+            "index": 15,
+            "noun": "feather",
+            "expected": "it is the feather, it feels dry and soft.",
+            "legacy": "it is the feather, it feels dry and smooth.",
+            "rng": "it is the feather, it feels dry and soft.",
+            "current": "it is the feather, it feels dry and soft."
+          },
+          {
+            "index": 16,
+            "noun": "feather",
+            "expected": "it is the feather, it feels dry and soft.",
+            "legacy": "it is the feather, it feels dry and smooth.",
+            "rng": "it is the feather, it feels dry and soft.",
+            "current": "it is the feather, it feels dry and soft."
+          }
+        ],
+        "old": []
+      },
+      "familiar": {
+        "legacy": {
+          "before": {"grounded": 1.0, "spoken": 1.0, "exact": 1.0, "recall": 1.0, "hallucinated": 0.0},
+          "grounded": {"missed_before": [], "missed_after": []},
+          "spoken": {"missed_before": [], "missed_after": []},
+          "exact": {"missed_before": [], "missed_after": []}
+        },
+        "rng": {
+          "before": {"grounded": 1.0, "spoken": 1.0, "exact": 1.0, "recall": 1.0, "hallucinated": 0.0},
+          "grounded": {"missed_before": [], "missed_after": []},
+          "spoken": {"missed_before": [], "missed_after": []},
+          "exact": {"missed_before": [], "missed_after": []}
+        },
+        "current": {
+          "before": {"grounded": 1.0, "spoken": 1.0, "exact": 1.0, "recall": 1.0, "hallucinated": 0.0},
+          "grounded": {"missed_before": [], "missed_after": []},
+          "spoken": {"missed_before": [], "missed_after": []},
+          "exact": {"missed_before": [], "missed_after": []}
+        }
+      }
+    },
+    {
+      "seed": 4,
+      "way": "together",
+      "scores": {
+        "legacy": {
+          "new": {
+            "grounded": 1.0,
+            "spoken": 1.0,
+            "exact": 0.6666666666666666,
+            "recall": 0.8541666666666666,
+            "hallucinated": 0.0
+          },
+          "old": {
+            "grounded": 0.9583333333333334,
+            "spoken": 0.9583333333333334,
+            "exact": 0.9583333333333334,
+            "recall": 0.9791666666666666,
+            "hallucinated": 0.0
+          }
+        },
+        "rng": {
+          "new": {
+            "grounded": 1.0,
+            "spoken": 1.0,
+            "exact": 0.6666666666666666,
+            "recall": 0.8541666666666666,
+            "hallucinated": 0.0
+          },
+          "old": {
+            "grounded": 0.9583333333333334,
+            "spoken": 0.9583333333333334,
+            "exact": 0.9583333333333334,
+            "recall": 0.9791666666666666,
+            "hallucinated": 0.0
+          }
+        },
+        "current": {
+          "new": {
+            "grounded": 1.0,
+            "spoken": 1.0,
+            "exact": 0.6666666666666666,
+            "recall": 0.8541666666666666,
+            "hallucinated": 0.0
+          },
+          "old": {
+            "grounded": 0.9583333333333334,
+            "spoken": 0.9583333333333334,
+            "exact": 0.9583333333333334,
+            "recall": 0.9791666666666666,
+            "hallucinated": 0.0
+          }
+        }
+      },
+      "changes": {
+        "new": {
+          "rng_minus_legacy_gains": 0,
+          "rng_minus_legacy_losses": 0,
+          "rng_minus_legacy_different_sentences": 0,
+          "current_minus_rng_gains": 0,
+          "current_minus_rng_losses": 0,
+          "current_minus_rng_different_sentences": 0,
+          "current_minus_legacy_gains": 0,
+          "current_minus_legacy_losses": 0,
+          "current_minus_legacy_different_sentences": 0
+        },
+        "old": {
+          "rng_minus_legacy_gains": 0,
+          "rng_minus_legacy_losses": 0,
+          "rng_minus_legacy_different_sentences": 0,
+          "current_minus_rng_gains": 0,
+          "current_minus_rng_losses": 0,
+          "current_minus_rng_different_sentences": 0,
+          "current_minus_legacy_gains": 0,
+          "current_minus_legacy_losses": 0,
+          "current_minus_legacy_different_sentences": 0
+        }
+      },
+      "changed_sentences": {"new": [], "old": []},
+      "familiar": {
+        "legacy": {
+          "before": {
+            "grounded": 0.9583333333333334,
+            "spoken": 0.9583333333333334,
+            "exact": 0.9583333333333334,
+            "recall": 0.9583333333333334,
+            "hallucinated": 0.041666666666666664
+          },
+          "grounded": {"missed_before": ["coin"], "missed_after": ["coin"]},
+          "spoken": {"missed_before": ["coin"], "missed_after": ["coin"]},
+          "exact": {"missed_before": ["coin"], "missed_after": ["coin"]}
+        },
+        "rng": {
+          "before": {
+            "grounded": 0.9583333333333334,
+            "spoken": 0.9583333333333334,
+            "exact": 0.9583333333333334,
+            "recall": 0.9583333333333334,
+            "hallucinated": 0.041666666666666664
+          },
+          "grounded": {"missed_before": ["coin"], "missed_after": ["coin"]},
+          "spoken": {"missed_before": ["coin"], "missed_after": ["coin"]},
+          "exact": {"missed_before": ["coin"], "missed_after": ["coin"]}
+        },
+        "current": {
+          "before": {
+            "grounded": 0.9583333333333334,
+            "spoken": 0.9583333333333334,
+            "exact": 0.9583333333333334,
+            "recall": 0.9583333333333334,
+            "hallucinated": 0.041666666666666664
+          },
+          "grounded": {"missed_before": ["coin"], "missed_after": ["coin"]},
+          "spoken": {"missed_before": ["coin"], "missed_after": ["coin"]},
+          "exact": {"missed_before": ["coin"], "missed_after": ["coin"]}
+        }
+      }
+    },
+    {
+      "seed": 4,
+      "way": "operations",
+      "scores": {
+        "legacy": {
+          "new": {
+            "grounded": 1.0,
+            "spoken": 1.0,
+            "exact": 0.4583333333333333,
+            "recall": 0.8541666666666666,
+            "hallucinated": 0.0
+          },
+          "old": {"grounded": 1.0, "spoken": 1.0, "exact": 1.0, "recall": 1.0, "hallucinated": 0.0}
+        },
+        "rng": {
+          "new": {
+            "grounded": 0.9583333333333334,
+            "spoken": 0.9583333333333334,
+            "exact": 0.4583333333333333,
+            "recall": 0.8125,
+            "hallucinated": 0.041666666666666664
+          },
+          "old": {"grounded": 1.0, "spoken": 1.0, "exact": 1.0, "recall": 1.0, "hallucinated": 0.0}
+        },
+        "current": {
+          "new": {
+            "grounded": 0.9583333333333334,
+            "spoken": 0.9583333333333334,
+            "exact": 0.4583333333333333,
+            "recall": 0.8125,
+            "hallucinated": 0.041666666666666664
+          },
+          "old": {"grounded": 1.0, "spoken": 1.0, "exact": 1.0, "recall": 1.0, "hallucinated": 0.0}
+        }
+      },
+      "changes": {
+        "new": {
+          "rng_minus_legacy_gains": 0,
+          "rng_minus_legacy_losses": 0,
+          "rng_minus_legacy_different_sentences": 1,
+          "current_minus_rng_gains": 0,
+          "current_minus_rng_losses": 0,
+          "current_minus_rng_different_sentences": 0,
+          "current_minus_legacy_gains": 0,
+          "current_minus_legacy_losses": 0,
+          "current_minus_legacy_different_sentences": 1
+        },
+        "old": {
+          "rng_minus_legacy_gains": 0,
+          "rng_minus_legacy_losses": 0,
+          "rng_minus_legacy_different_sentences": 0,
+          "current_minus_rng_gains": 0,
+          "current_minus_rng_losses": 0,
+          "current_minus_rng_different_sentences": 0,
+          "current_minus_legacy_gains": 0,
+          "current_minus_legacy_losses": 0,
+          "current_minus_legacy_different_sentences": 0
+        }
+      },
+      "changed_sentences": {
+        "new": [
+          {
+            "index": 20,
+            "noun": "soup",
+            "expected": "it is the soup, it tastes savory and salty.",
+            "legacy": "it is the soup, it tastes salty and savory.",
+            "rng": "it is the peach, it tastes sweet and wet.",
+            "current": "it is the peach, it tastes sweet and wet."
+          }
+        ],
+        "old": []
+      },
+      "familiar": {
+        "legacy": {
+          "before": {"grounded": 1.0, "spoken": 1.0, "exact": 1.0, "recall": 1.0, "hallucinated": 0.0},
+          "grounded": {"missed_before": [], "missed_after": []},
+          "spoken": {"missed_before": [], "missed_after": []},
+          "exact": {"missed_before": [], "missed_after": []}
+        },
+        "rng": {
+          "before": {"grounded": 1.0, "spoken": 1.0, "exact": 1.0, "recall": 1.0, "hallucinated": 0.0},
+          "grounded": {"missed_before": [], "missed_after": []},
+          "spoken": {"missed_before": [], "missed_after": []},
+          "exact": {"missed_before": [], "missed_after": []}
+        },
+        "current": {
+          "before": {"grounded": 1.0, "spoken": 1.0, "exact": 1.0, "recall": 1.0, "hallucinated": 0.0},
+          "grounded": {"missed_before": [], "missed_after": []},
+          "spoken": {"missed_before": [], "missed_after": []},
+          "exact": {"missed_before": [], "missed_after": []}
+        }
+      }
+    }
+  ]
+}
