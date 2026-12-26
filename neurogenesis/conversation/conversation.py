@@ -667,14 +667,17 @@ class Conversation:
                 self.__dict__.update(copy.deepcopy(stood))
                 self.listener.compare(self.listener.plain(unclear), self.listener.plain(words))
         # A skill may answer the whole utterance without ever reaching _react.
-        self._incoming = self.begin_turn(words)
+        self._incoming = self._begin_turn(words)
         try:
             return self._reply(words)
         finally:
             self._incoming = (False, None)
 
-    def begin_turn(self, words: Sequence[str]) -> _Prompt:
-        """Save this turn for correction. A skill answering on its own discards the returned prompt."""
+    def begin_turn(self, words: Sequence[str]) -> None:
+        """Another skill is answering. Save this turn for correction and dismiss the pending question."""
+        self._begin_turn(words)
+
+    def _begin_turn(self, words: Sequence[str]) -> _Prompt:
         self._before = (list(words), {k: copy.deepcopy(self.__dict__[k]) for k in self._STANDING})
         return self._take_prompt()
 
@@ -1353,7 +1356,8 @@ def revisit_relations(model: SpikingCorticalTransformer, seed: int, n: int = 160
         if right < 0.8 * len(about[:20]):
             again.append(word)
             for x, lr in zip(about, np.geomspace(0.2, 0.02, len(about))):
-                model.learn_words(x, lr, frozenset(tokenize_text(x.question)) - {word})
+                if model.learn_words(x, lr, frozenset(tokenize_text(x.question)) - {word}):
+                    raise AssertionError(f"simultaneous spikes while revisiting {word}")
     return again
 
 

@@ -145,6 +145,55 @@ def test_a_wrapper_consumes_the_prompt_in_sentence_order(mind, handler, first):
     assert mind.scene == (["apple"] if first else [])
 
 
+@pytest.mark.parametrize("handler", ["photo", "story", "lookup", "recount"])
+@pytest.mark.parametrize("corrected", [False, True])
+def test_another_skill_consumes_a_guess_but_a_correction_can_restore_it(mind, handler, corrected):
+    from neurogenesis.mind.readings import Guess
+
+    mind.just_asked, mind.wondering = False, None
+    mind.gist = Mock()
+    mind._choose = lambda words: None
+    mind._around = lambda words: False
+    mind._take_for = Mock(return_value=Reply("that is what you meant", DESCRIBE))
+    mind.guess = Guess(["show", "apple"], [DESCRIBE])
+    _wrapped(mind, handler).say("pause .")
+    assert mind.guess is None
+    mind.say("in other words , yes ." if corrected else "yes .")
+    if corrected:
+        mind._take_for.assert_called_once_with(DESCRIBE, ["show", "apple"])
+        mind.gist.be_told.assert_called_once()
+    else:
+        mind._take_for.assert_not_called()
+        mind.gist.be_told.assert_not_called()
+
+
+def test_a_direct_answer_can_still_confirm_a_guess(mind):
+    from neurogenesis.mind.readings import Guess
+
+    mind.gist = Mock()
+    mind._around = lambda words: False
+    mind._take_for = Mock(return_value=Reply("that is what you meant", DESCRIBE))
+    mind.guess = Guess(["show", "apple"], [DESCRIBE])
+    assert mind.say("yes .").text == "that is what you meant"
+    mind._take_for.assert_called_once_with(DESCRIBE, ["show", "apple"])
+    assert mind.guess is None
+
+
+@pytest.mark.parametrize("first", [True, False])
+def test_events_that_also_change_the_scene_hear_answers_in_order(mind, first):
+    # Use the actual event forwarding path. The story concerns a thing in sight.
+    talk = Talk(mind, SimpleNamespace(seed=0))
+    talk._of_others = lambda words: False
+    talk._understand = lambda words: SimpleNamespace(form="say")
+    talk._tell = lambda event: "someone moved the apple ."
+    mind.takes = lambda text: text.startswith("yes")
+    mind.listener.understand.side_effect = lambda words, *_: (ADD if "apple" in words else REALLY, [], [])
+    mind._remember = lambda words: "okay" if "apple" in words else None
+    talk.say("someone moved the apple . yes ." if first else "yes . someone moved the apple .")
+    assert mind.scene == (["apple"] if first else [])
+    assert mind.listener.outcomes.be_told.call_count == int(not first)
+
+
 def test_an_event_already_heard_by_the_conversation_can_ask_a_new_question(mind):
     mind.just_asked, mind.wondering = False, None
     talk = _wrapped(mind, "story")

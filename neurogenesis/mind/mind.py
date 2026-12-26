@@ -207,7 +207,7 @@ class Mind(Readings, Recall):
         mind.worked_out = talk.worked_out
         return mind
 
-    _STANDING = (*Recall._STANDING, "sensed", "places", "states", "story", "told_last", "unknown")
+    _STANDING = (*Recall._STANDING, "sensed", "places", "states", "story", "told_last", "unknown", "guess")
 
     # -- What all skills live through --------------------------------------------------
     @property
@@ -390,6 +390,10 @@ class Mind(Readings, Recall):
             return True
         return (bool(self.unknown) or self._asks_for_what_was_said(words)
                 or self._calls_for(words, wish=self.actor is not None and self.wishes is not None) != TALK)
+
+    def begin_turn(self, words: Sequence[str]) -> None:
+        super().begin_turn(words)
+        self.guess = None
 
     def say(self, text: str) -> Reply:
         self.used_tool, self.calls = None, []

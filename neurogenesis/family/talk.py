@@ -49,6 +49,20 @@ class _Said:
     words: List[str]
 
 
+@dataclass
+class _SharedEvent:
+    """An event the family remembers that also changes the things in view."""
+    words: Tuple[str, ...]
+    answer: str
+    include_reply: bool
+
+    def tell(self, conversation: Conversation) -> str:
+        reply = conversation.say(" ".join(self.words)).text
+        if self.include_reply and reply != LOST:
+            return f"{reply} {self.answer}"
+        return self.answer
+
+
 class Talk:
     PRACTICE = 8        # times it goes over a correction at most, until it says it right
     IMAGINED = 6        # sentences of its own in which it then tries the word that was corrected
@@ -70,6 +84,8 @@ class Talk:
         for sentence, answer, passed_on in zip(sentences, answers, heard):
             if answer is None:
                 answer = self.conversation.say(" ".join(sentence)).text
+            elif isinstance(answer, _SharedEvent):
+                answer = answer.tell(self.conversation)
             elif not passed_on:
                 self.conversation.begin_turn(sentence)
             said.append(answer)
@@ -77,12 +93,13 @@ class Talk:
 
     def consider(self, text: str) -> Tuple[List[Tuple[str, ...]], List[Optional[str]]]:
         """The sentences in it, and what it says to each that is about something that happened."""
-        sentences, answers, heard = self._consider(text)
+        sentences, events, heard = self._consider(text)
+        answers = [event.tell(self.conversation) if isinstance(event, _SharedEvent) else event for event in events]
         if answers and all(a not in (None, LOST, UNKNOWN) for a in answers) and not heard[-1]:
             self.conversation.begin_turn(sentences[-1])
         return sentences, answers
 
-    def _consider(self, text: str) -> Tuple[List[Tuple[str, ...]], List[Optional[str]], List[bool]]:
+    def _consider(self, text: str) -> Tuple[List[Tuple[str, ...]], List[Optional[str | _SharedEvent]], List[bool]]:
         sentences: List[Tuple[str, ...]] = [()]
         for w in words_of(text.replace("!", ".")):
             sentences[-1] += (w,)
@@ -93,13 +110,14 @@ class Talk:
         for s in sentences:
             before = self.conversation._before
             answers.append(self._about_events(s))
-            # Some events also reach the conversation and may raise a fresh question of their own.
-            heard.append(self.conversation._before is not before)
+            # Forward shared events in sentence order, after any earlier answer
+            # to a pending question. Do not consume a fresh prompt a second time.
+            heard.append(isinstance(answers[-1], _SharedEvent) or self.conversation._before is not before)
         if all(a is None for a in answers):
             self.last = self.puzzle = None
         return sentences, answers, heard
 
-    def _about_events(self, words: Tuple[str, ...]) -> Optional[str]:
+    def _about_events(self, words: Tuple[str, ...]) -> Optional[str | _SharedEvent]:
         """A reply to a sentence about something that happened, or None if it is about something else."""
         if self.conversation.puzzle is not None:
             return None      # it has just asked what a word means
@@ -134,11 +152,11 @@ class Talk:
         self._keep(h)
         kind = self.conversation.listener.understand(words, False)[0]
         if kind in (ADD, REMOVE, TELL) and any(w in self.conversation._nouns for w in words):
-            reply = self.conversation.say(" ".join(words)).text      # it changes what is in view too
-            return f"{reply} {self._tell(h)}" if reply != LOST else self._tell(h)
+            return _SharedEvent(words, self._tell(h), include_reply=True)
         if self.conversation.events is not None and self.conversation.events.wants_what(words) == DONE_BY_THINGS:
-            self.conversation.say(" ".join(words))      # so that it can be asked in passive ways as well
-        elif isinstance(self.conversation, Recall):
+            # The conversation must hear this to answer passive questions later.
+            return _SharedEvent(words, self._tell(h), include_reply=False)
+        if isinstance(self.conversation, Recall):
             self.conversation.remember_said(words)      # so that it can be asked what was said on a day
         return self._tell(h)
 
