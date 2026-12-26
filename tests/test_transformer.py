@@ -72,6 +72,26 @@ def test_spiking_gpt_strict_sequential_and_coreference_order_invariance():
     assert "bell" in r_pos.generated_tokens
 
 
+def test_speaking_uses_the_models_own_nouns(monkeypatch):
+    from neurogenesis.transformer import episodes, spiking_transformer
+    from neurogenesis.world import sensory_world
+
+    model = SpikingCorticalTransformer.load_checkpoint(GPT_CKPT)
+    # Soup has a token in the fixed vocabulary but no word neuron until taught.
+    assert "soup" not in model.sensory_brain.noun_word_to_slot
+    assert model._previous_token_id("soup") == model.tok2id["soup"]
+    model.teach_concept_online("soup", n_exposures=6)
+    for module in (episodes, spiking_transformer, sensory_world):
+        monkeypatch.setattr(module, "CONCEPT_SPECS", None)
+    assert model._previous_token_id("soup") == model.tok2id["<UNK>"]
+    assert model._previous_token_id("cold") == model.tok2id["<PAD>"]
+    for prompt, noun in (("I see soup next to ice. I taste the hot one.", "soup"),
+                         ("I see a red apple next to hot coffee. I bite the cold one.", "apple")):
+        answer = model.think_and_generate(prompt)
+        assert answer.attended_entity == noun and noun in answer.generated_tokens
+        assert answer.strictly_sequential and answer.simultaneous_count == 0
+
+
 def test_spiking_gpt_stage8_online_neurogenesis_zero_retraining(tmp_path):
     gpt = SpikingCorticalTransformer.load_checkpoint(GPT_CKPT)
     info = gpt.teach_concept_online("soup", n_exposures=6, run_sleep=False)

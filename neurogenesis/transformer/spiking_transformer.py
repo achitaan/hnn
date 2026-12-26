@@ -2172,6 +2172,18 @@ class SpikingCorticalTransformer:
             calming = np.arange(*net.populations["LM_INH"].slice.indices(net.n_neurons))
             net.sprout("LM_INH->LM_OUT", calming, np.full(len(calming), post), -1.60, self.rng.uniform(0.15, 0.25, len(calming)))
 
+    def _previous_token_id(self, token: str) -> int:
+        """Use the same syntactic classes when hearing and producing a sentence.
+
+        A token in the fixed vocabulary becomes a known noun only when the
+        sensory brain has a slot for it. The simulated world is not consulted.
+        """
+        if token in self.sensory_brain.noun_word_to_slot:
+            return self.tok2id["<UNK>"]
+        if token in _ATTR_SET:
+            return self.tok2id["<PAD>"]
+        return self.tok2id.get(token, self.tok2id["<UNK>"])
+
     def _learn_sentence(
         self, target_toks: Sequence[str], plan_idx: int, noun: str, noun_slot: int, qualities: Tuple[int, int],
         routes: Dict[str, int], lr: float, skip_after: Optional[str] = None, own_plan_only: bool = False,
@@ -2191,19 +2203,6 @@ class SpikingCorticalTransformer:
         p_route = net.populations["LM_ROUTE_CTRL"].start_idx
         p_lm = net.populations["LM_OUT"].start_idx
 
-        # Syntactic class helper (Broca's area category abstraction -> 100% zero-shot generalization to novel nouns!)
-        known_nouns_set = set(self.sensory_brain.noun_word_to_slot.keys()) | set(CONCEPT_SPECS.keys())
-        attr_set = _ATTR_SET
-        noun_cls_id = self.tok2id["<UNK>"]
-        attr_cls_id = self.tok2id["<PAD>"]
-
-        def _prev_ctx_id(tok_str: str) -> int:
-            if tok_str in known_nouns_set:
-                return noun_cls_id
-            if tok_str in attr_set:
-                return attr_cls_id
-            return self.tok2id.get(tok_str, noun_cls_id)
-
         prev_tok_str = "<BOS>"
         spikes = ties = 0
         train_step_offset = 0
@@ -2215,7 +2214,7 @@ class SpikingCorticalTransformer:
                 train_step_offset = 2
             eff_step = min(N_GEN_STEPS - 1, step_k + train_step_offset)
             tok_id = self.tok2id[tok]
-            prev_id = _prev_ctx_id(prev_tok_str)
+            prev_id = self._previous_token_id(prev_tok_str)
             route_idx = 1 if tok == noun else routes.get(tok, 0)
 
             g_lr_step: Dict[str, float] = {
@@ -2789,19 +2788,7 @@ class SpikingCorticalTransformer:
         route_pop = net.populations["LM_ROUTE_CTRL"]
         route_names = ("SYNTAX_MODE", "ENTITY_SLOT", "ATTR1_SLOT", "ATTR2_SLOT")
 
-        known_nouns_set = set(self.sensory_brain.noun_word_to_slot.keys()) | set(CONCEPT_SPECS.keys())
-        attr_set = _ATTR_SET
-        noun_cls_id = self.tok2id["<UNK>"]
-        attr_cls_id = self.tok2id["<PAD>"]
         eos_id = self.tok2id["<EOS>"]
-
-        def _prev_ctx_id(tok_str: str) -> int:
-            if tok_str in known_nouns_set:
-                return noun_cls_id
-            if tok_str in attr_set:
-                return attr_cls_id
-            return self.tok2id.get(tok_str, noun_cls_id)
-
         gt_arr = self._gen_ext_t
         gc_arr = self._gen_ext_c
         gn_arr = self._gen_ext_n
@@ -2821,7 +2808,7 @@ class SpikingCorticalTransformer:
             if skip_after is not None and step_offset == 0 and prev_tok_str == skip_after:
                 step_offset = 2
             eff_step = min(N_GEN_STEPS - 1, step_k + step_offset)
-            prev_id = _prev_ctx_id(prev_tok_str)
+            prev_id = self._previous_token_id(prev_tok_str)
 
             # Feed ALL context & content-bridge signals continuously every step;
             # the learned spiking LM_ROUTE_CTRL + ENT/A1/A2_GATE NMDA circuit decides!

@@ -56,6 +56,12 @@ Replacing a neuron or synapse vector also refreshes the layout and native pointe
 
 The wheel was installed in both a target directory and a separate installation prefix. Each installation located the same Studio assets from `web/`. To select the training data and reports for Studio, put the directory options before the command, e.g. `python -m neurogenesis --checkpoint-dir my-run --results-dir my-scores serve`. Reference checkpoints stay in the source checkout.
 
+### Generating a sentence without the world’s answer table
+
+During training and generation the previous token goes into a class such as noun, quality or function word. The original decoder read the names from the simulator’s `CONCEPT_SPECS` table as well as the brain’s noun slots. It used the keys only. The revised decoder consults the brain's noun slots alone. A token reserved for a new object such as “soup” joins the noun class when the brain learns its name. See [the regression test](../tests/test_transformer.py).
+
+I replayed 372 prompts on each of two checkpoints, the bundled reference and a new `--everything` model at seed 42. The prompts included the 80 unseen pairs, 24 novel trials after teaching three objects, the 80 pairs again, and 188 stress cases including 20 conversation turns. The second pass disabled access to the concept table during every answer. All 744 replies, attention scores, attended objects, generated token traces, counts of active cells, spikes and synaptic operations matched their original runs. Together the two models produced 712,114 spikes per pass with zero ties. The world still supplies training stimuli and benchmark labels outside inference.
+
 ### Learning what words do
 
 ```bash
