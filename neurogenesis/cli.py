@@ -177,12 +177,12 @@ def cmd_sleep(args: argparse.Namespace) -> int:
 
 def cmd_serve(args: argparse.Namespace) -> int:
     import uvicorn
+    from neurogenesis.server.app import create_app
 
     uvicorn.run(
-        "neurogenesis.server.app:create_app",
+        create_app(checkpoint_dir=args.checkpoint_dir, results_dir=args.results_dir),
         host=args.host,
         port=args.port,
-        factory=True,
         log_level="info",
     )
     return 0

@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import base64
 import json
+from importlib import metadata
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -26,6 +27,25 @@ from neurogenesis.world.sensory_world import (
     NOVEL_CONCEPTS,
     EmbodiedWorld,
 )
+
+
+def studio_web_dir() -> Path:
+    """Find the same Studio assets in a checkout, a target install or a virtual environment."""
+    root = Path(__file__).resolve().parents[1]
+    if (root / "pyproject.toml").is_file() and (root / "web" / "index.html").is_file():
+        return root / "web"
+    assets = Path("share/neurogenesis/web")
+    if (root / assets / "index.html").is_file():
+        return root / assets
+    # A wheel installer can place data outside site-packages. Its RECORD
+    # locates that directory even for user installations and custom prefixes.
+    try:
+        for entry in metadata.files("neurogenesis") or ():
+            if entry.parts[-4:] == (*assets.parts, "index.html"):
+                return Path(entry.locate()).resolve().parent
+    except metadata.PackageNotFoundError:
+        pass
+    return root / assets
 
 
 def export_brain_bundle(
@@ -162,8 +182,8 @@ def export_standalone_studio(
     bundle_path.write_text(json.dumps(bundle))
 
     # Build self-contained HTML referencing embedded bundle + web studio UI
-    pkg_root = Path(__file__).resolve().parents[1]
-    css_text = (pkg_root / "web" / "styles.css").read_text() if (pkg_root / "web" / "styles.css").exists() else ""
+    css = studio_web_dir() / "styles.css"
+    css_text = css.read_text() if css.is_file() else ""
     html_out = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
