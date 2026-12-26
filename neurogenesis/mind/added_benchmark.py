@@ -51,7 +51,8 @@ def unknown_words(talk: Conversation, seed: int, final: bool) -> Dict[str, float
         for kind, scene, question, right in _questions(word, quality, book):
             say = talker(talk)()
             say(" ".join(f"i see a {t} ." for t in scene))
-            judged["no quality" if quality == NONE else "a quality"].append(_judge(say(question.replace("{w}", word)), kind, right))
+            reply = say(question.replace("{w}", word))
+            judged["no quality" if quality == NONE else "a quality"].append(_judge(reply, kind, right, word))
     return {f"word that means {group}: {k}": float(np.mean([x == k for x in v])) for group, v in judged.items() for k in ("right", "asked", "wrong")}
 
 

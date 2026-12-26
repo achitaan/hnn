@@ -4,7 +4,7 @@ Does the brain understand a word it was never taught, from what it knows about w
 Yes-or-no questions ("is the apple scarlet ?") and choices ("which one is scarlet ?") about two
 things in view, with the words of `held_out_words` and the wordings SECOND, which no lesson uses.
 A reply is right, a question back ("what does scarlet mean ?") or wrong. For words that mean no
-quality it can sense, asking is right.
+quality it can sense, the desired outcome is "asked". There is no correct yes, no or object name.
 
   with        with the word store: every word learned by heart
   dictionary  without the store, but with a dictionary to look words up in
@@ -53,8 +53,8 @@ def word_list(final: bool) -> List[Tuple[str, str]]:
     return out
 
 
-def _questions(word: str, quality: str, book: _Bookkeeper) -> List[Tuple[str, List[str], str, str]]:
-    """(kind, things in view, the question with {w} for the word, the right first word or name)."""
+def _questions(word: str, quality: str, book: _Bookkeeper) -> List[Tuple[str, List[str], str, Optional[str]]]:
+    """Question kind, scene, wording and target. An unknown quality has no target."""
     out = []
     for truth in ("yes", "no", "which"):
         for _ in range(200):
@@ -68,18 +68,30 @@ def _questions(word: str, quality: str, book: _Bookkeeper) -> List[Tuple[str, Li
         if book.rng.random() < 0.5:
             scene.reverse()
         if truth == "which":
-            out.append(("which", scene, book.pick([w for w in book.wordings["identify"] if "{r}" not in w]).replace("{q}", "{w}"), thing))
+            question = book.pick([w for w in book.wordings["identify"] if "{r}" not in w])
+            right = thing
         else:
-            out.append((truth, scene, book.pick(book.wordings["confirm"]).replace("{r}", f"the {thing}").replace("{q}", "{w}"), truth))
+            question = book.pick(book.wordings["confirm"]).replace("{r}", f"the {thing}")
+            right = truth
+        out.append((truth, scene, question.replace("{q}", "{w}"), None if quality == NONE else right))
     return out
 
 
-def _judge(reply: str, kind: str, right: str) -> str:
-    words = tokenize_text(reply.split("means", 1)[1].split(".", 1)[1] if reply.startswith("i think") else reply)
-    if words[:2] == ["what", "does"]:
+def _judge(reply: str, kind: str, right: Optional[str], word: str) -> str:
+    words = tokenize_text(reply)
+    if words[:2] == ["i", "think"]:
+        # Conversation can explain a guess before answering. A partial explanation
+        # or a guess about a different word cannot stand in for an answer.
+        if words[:4] != ["i", "think", word, "means"] or "." not in words or words.index(".") < 5:
+            return "wrong"
+        words = words[words.index(".") + 1:]
+    if words == ["what", "does", word, "mean", "?"]:
         return "asked"
+    if right is None or "?" in words:
+        return "wrong"
     if kind == "which":
-        return "right" if right in words else "wrong"
+        names = set(words).intersection(CORE_CONCEPTS)
+        return "right" if names == {right} and not {"no", "not"}.intersection(words) else "wrong"
     return "right" if words[:1] == [right] else "wrong"
 
 
@@ -103,11 +115,12 @@ def run_brain(job: Tuple[int, bool, str, str]) -> Dict[str, Any]:
                 fresh.words = store if way in ("with", "both") else None
                 fresh.dictionary = book_of_words if way in ("dictionary", "both") else None
                 fresh.say(" ".join(f"i see a {t} ." for t in scene))
-                reply = fresh.say(question.replace("{w}", quality if way == "told" else word))
+                asked_word = quality if way == "told" else word
+                reply = fresh.say(question.replace("{w}", asked_word))
                 if reply.simultaneous_count:
                     raise AssertionError("simultaneous spikes")
                 group = "no quality" if quality == NONE else kind
-                tally.setdefault(way, {}).setdefault(group, []).append(_judge(reply.text, kind, right))
+                tally.setdefault(way, {}).setdefault(group, []).append(_judge(reply.text, kind, right, asked_word))
                 if way in understood:
                     understood[way][word] = fresh.worked_out.get(word, understood[way].get(word))
     share = {

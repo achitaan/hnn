@@ -7,8 +7,30 @@ import json
 import pytest
 
 from neurogenesis.language.dictionary import Dictionary, Sense
+from neurogenesis.language.meaning_benchmark import NONE, _judge, _questions
 
 OPPOSITE = {"cold": "hot", "hot": "cold", "wet": "dry", "dry": "wet", "red": None, "loud": "quiet", "quiet": "loud"}
+
+
+def test_without_a_sensory_quality_the_only_good_reply_is_to_ask():
+    from neurogenesis.conversation.benchmark import WORDINGS, _Bookkeeper
+
+    questions = _questions("blicket", NONE, _Bookkeeper(1, *WORDINGS["second"]))
+    assert [q[0] for q in questions] == ["yes", "no", "which"]
+    for kind, scene, _, right in questions:
+        assert right is None
+        assert _judge("What does blicket mean?", kind, right, "blicket") == "asked"
+        for reply in ("yes .", "no .", *scene, "what does another mean ?", "what does blicket mean ? why ?"):
+            assert _judge(reply, kind, right, "blicket") == "wrong"
+
+
+def test_only_score_the_answer_after_a_complete_explanation():
+    assert _judge("I think moist means wet. Yes, it is.", "yes", "yes", "moist") == "right"
+    assert _judge("it is the apple .", "which", "apple", "moist") == "right"
+    assert _judge("what does moist mean ?", "which", "apple", "moist") == "asked"
+    for reply in ("i think", "i think moist means wet", "i think red means apple . apple .",
+                  "is it the apple ?", "not the apple .", "apple or bell ."):
+        assert _judge(reply, "which", "apple", "moist") == "wrong"
 
 
 @pytest.fixture(scope="module")
