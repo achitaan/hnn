@@ -1,0 +1,1022 @@
+{
+  "seeds": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "final": false,
+  "checkpoints": "Legacy saves with seeded random streams at load",
+  "pretraining": "97f0ff1",
+  "skill_training": {
+    "together": [
+      "6e64c3c",
+      "6e64c3c",
+      "e18aedf",
+      "e18aedf"
+    ],
+    "operations": [
+      "86f80d8",
+      "86f80d8",
+      "e18aedf",
+      "e18aedf"
+    ]
+  },
+  "scoring": "99b0765",
+  "summary": {
+    "together": {
+      "once": {
+        "accuracy": {
+          "before": 0.766578624374278,
+          "refresher": 0.874977061874278,
+          "after": 0.8756214602586317,
+          "after_minus_before": {
+            "mean": 0.10904283588435373,
+            "low": -0.23662837749469642,
+            "high": 0.45471404926340386
+          }
+        },
+        "all_four": {
+          "before": 0.6336278978209571,
+          "refresher": 0.7312841478209571,
+          "after": 0.7338617413583721,
+          "after_minus_before": {
+            "mean": 0.10023384353741498,
+            "low": -0.21336601112191983,
+            "high": 0.4138336981967498
+          }
+        }
+      },
+      "twice": {
+        "accuracy": {
+          "before": 0.10424934612360909,
+          "refresher": 0.046632158623609095,
+          "after": 0.04631328107258868,
+          "after_minus_before": {
+            "mean": -0.057936065051020405,
+            "low": -0.2409639010709888,
+            "high": 0.12509177096894802
+          }
+        },
+        "all_four": {
+          "before": 0.0,
+          "refresher": 0.0,
+          "after": 0.0,
+          "after_minus_before": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          }
+        }
+      }
+    },
+    "operations": {
+      "once": {
+        "accuracy": {
+          "before": 0.9217035088255185,
+          "after": 0.9217035088255185,
+          "after_minus_before": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          }
+        },
+        "all_four": {
+          "before": 0.7640978742730764,
+          "after": 0.7640978742730764,
+          "after_minus_before": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          }
+        }
+      },
+      "twice": {
+        "accuracy": {
+          "before": 0.9270269473899865,
+          "after": 0.9270269473899865,
+          "after_minus_before": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          }
+        },
+        "all_four": {
+          "before": 0.7640978742730764,
+          "after": 0.7640978742730764,
+          "after_minus_before": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          }
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "seed": 1,
+      "way": "operations",
+      "trials": 848,
+      "scores": {
+        "before": {
+          "once": {
+            "accuracy": 0.9198113207547169,
+            "all_four": 0.7547169811320755,
+            "left": 390,
+            "right": 390
+          },
+          "twice": {
+            "accuracy": 0.9292452830188679,
+            "all_four": 0.7547169811320755,
+            "left": 394,
+            "right": 394
+          }
+        },
+        "after": {
+          "once": {
+            "accuracy": 0.9198113207547169,
+            "all_four": 0.7547169811320755,
+            "left": 390,
+            "right": 390
+          },
+          "twice": {
+            "accuracy": 0.9292452830188679,
+            "all_four": 0.7547169811320755,
+            "left": 394,
+            "right": 394
+          }
+        }
+      },
+      "single_word_readout": {},
+      "changes": {
+        "before_to_after": {
+          "once": {
+            "questions": {
+              "both": 780,
+              "before_only": 0,
+              "after_only": 0,
+              "neither": 68
+            },
+            "groups": {
+              "both": 160,
+              "before_only": 0,
+              "after_only": 0,
+              "neither": 52
+            },
+            "changed_choices": 0,
+            "changed_left": 0,
+            "changed_right": 0
+          },
+          "twice": {
+            "questions": {
+              "both": 788,
+              "before_only": 0,
+              "after_only": 0,
+              "neither": 60
+            },
+            "groups": {
+              "both": 160,
+              "before_only": 0,
+              "after_only": 0,
+              "neither": 52
+            },
+            "changed_choices": 0,
+            "changed_left": 0,
+            "changed_right": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "way": "together",
+      "trials": 848,
+      "scores": {
+        "before": {
+          "once": {
+            "accuracy": 0.8985849056603774,
+            "all_four": 0.7547169811320755,
+            "left": 390,
+            "right": 372
+          },
+          "twice": {
+            "accuracy": 0.04009433962264151,
+            "all_four": 0.0,
+            "left": 8,
+            "right": 26
+          }
+        },
+        "refresher": {
+          "once": {
+            "accuracy": 0.8985849056603774,
+            "all_four": 0.7547169811320755,
+            "left": 390,
+            "right": 372
+          },
+          "twice": {
+            "accuracy": 0.04009433962264151,
+            "all_four": 0.0,
+            "left": 8,
+            "right": 26
+          }
+        },
+        "after": {
+          "once": {
+            "accuracy": 0.8985849056603774,
+            "all_four": 0.7547169811320755,
+            "left": 390,
+            "right": 372
+          },
+          "twice": {
+            "accuracy": 0.04009433962264151,
+            "all_four": 0.0,
+            "left": 8,
+            "right": 26
+          }
+        }
+      },
+      "single_word_readout": {
+        "before": {
+          "left": "rel_left",
+          "right": "rel_right",
+          "beside": "rel_other",
+          "next": "rel_adjacent",
+          "not": "not",
+          "other": "rel_other"
+        },
+        "refresher": {
+          "left": "rel_left",
+          "right": "rel_right",
+          "beside": "rel_adjacent",
+          "next": "rel_adjacent",
+          "not": "not",
+          "other": "rel_other"
+        },
+        "after": {
+          "left": "rel_left",
+          "right": "rel_right",
+          "beside": "rel_adjacent",
+          "next": "rel_adjacent",
+          "not": "not",
+          "other": "rel_other"
+        }
+      },
+      "changes": {
+        "before_to_after": {
+          "once": {
+            "questions": {
+              "both": 762,
+              "before_only": 0,
+              "after_only": 0,
+              "neither": 86
+            },
+            "groups": {
+              "both": 160,
+              "before_only": 0,
+              "after_only": 0,
+              "neither": 52
+            },
+            "changed_choices": 0,
+            "changed_left": 0,
+            "changed_right": 0
+          },
+          "twice": {
+            "questions": {
+              "both": 34,
+              "before_only": 0,
+              "after_only": 0,
+              "neither": 814
+            },
+            "groups": {
+              "both": 0,
+              "before_only": 0,
+              "after_only": 0,
+              "neither": 212
+            },
+            "changed_choices": 0,
+            "changed_left": 0,
+            "changed_right": 0
+          }
+        },
+        "refresher_to_after": {
+          "once": {
+            "questions": {
+              "both": 762,
+              "before_only": 0,
+              "after_only": 0,
+              "neither": 86
+            },
+            "groups": {
+              "both": 160,
+              "before_only": 0,
+              "after_only": 0,
+              "neither": 52
+            },
+            "changed_choices": 0,
+            "changed_left": 0,
+            "changed_right": 0
+          },
+          "twice": {
+            "questions": {
+              "both": 34,
+              "before_only": 0,
+              "after_only": 0,
+              "neither": 814
+            },
+            "groups": {
+              "both": 0,
+              "before_only": 0,
+              "after_only": 0,
+              "neither": 212
+            },
+            "changed_choices": 0,
+            "changed_left": 0,
+            "changed_right": 0
+          }
+        }
+      },
+      "refreshed": [
+        "beside"
+      ]
+    },
+    {
+      "seed": 2,
+      "way": "operations",
+      "trials": 624,
+      "scores": {
+        "before": {
+          "once": {
+            "accuracy": 0.9262820512820513,
+            "all_four": 0.7948717948717948,
+            "left": 289,
+            "right": 289
+          },
+          "twice": {
+            "accuracy": 0.9278846153846154,
+            "all_four": 0.7948717948717948,
+            "left": 289,
+            "right": 290
+          }
+        },
+        "after": {
+          "once": {
+            "accuracy": 0.9262820512820513,
+            "all_four": 0.7948717948717948,
+            "left": 289,
+            "right": 289
+          },
+          "twice": {
+            "accuracy": 0.9278846153846154,
+            "all_four": 0.7948717948717948,
+            "left": 289,
+            "right": 290
+          }
+        }
+      },
+      "single_word_readout": {},
+      "changes": {
+        "before_to_after": {
+          "once": {
+            "questions": {
+              "both": 578,
+              "before_only": 0,
+              "after_only": 0,
+              "neither": 46
+            },
+            "groups": {
+              "both": 124,
+              "before_only": 0,
+              "after_only": 0,
+              "neither": 32
+            },
+            "changed_choices": 0,
+            "changed_left": 0,
+            "changed_right": 0
+          },
+          "twice": {
+            "questions": {
+              "both": 579,
+              "before_only": 0,
+              "after_only": 0,
+              "neither": 45
+            },
+            "groups": {
+              "both": 124,
+              "before_only": 0,
+              "after_only": 0,
+              "neither": 32
+            },
+            "changed_choices": 0,
+            "changed_left": 0,
+            "changed_right": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "way": "together",
+      "trials": 624,
+      "scores": {
+        "before": {
+          "once": {
+            "accuracy": 0.875,
+            "all_four": 0.7564102564102564,
+            "left": 278,
+            "right": 268
+          },
+          "twice": {
+            "accuracy": 0.04487179487179487,
+            "all_four": 0.0,
+            "left": 6,
+            "right": 22
+          }
+        },
+        "refresher": {
+          "once": {
+            "accuracy": 0.875,
+            "all_four": 0.7564102564102564,
+            "left": 278,
+            "right": 268
+          },
+          "twice": {
+            "accuracy": 0.04487179487179487,
+            "all_four": 0.0,
+            "left": 6,
+            "right": 22
+          }
+        },
+        "after": {
+          "once": {
+            "accuracy": 0.875,
+            "all_four": 0.7564102564102564,
+            "left": 278,
+            "right": 268
+          },
+          "twice": {
+            "accuracy": 0.04487179487179487,
+            "all_four": 0.0,
+            "left": 6,
+            "right": 22
+          }
+        }
+      },
+      "single_word_readout": {
+        "before": {
+          "left": "rel_left",
+          "right": "rel_right",
+          "beside": "rel_adjacent",
+          "next": "rel_adjacent",
+          "not": "not",
+          "other": "rel_other"
+        },
+        "refresher": {
+          "left": "rel_left",
+          "right": "rel_right",
+          "beside": "rel_adjacent",
+          "next": "rel_adjacent",
+          "not": "not",
+          "other": "rel_other"
+        },
+        "after": {
+          "left": "rel_left",
+          "right": "rel_right",
+          "beside": "rel_adjacent",
+          "next": "rel_adjacent",
+          "not": "not",
+          "other": "rel_other"
+        }
+      },
+      "changes": {
+        "before_to_after": {
+          "once": {
+            "questions": {
+              "both": 546,
+              "before_only": 0,
+              "after_only": 0,
+              "neither": 78
+            },
+            "groups": {
+              "both": 118,
+              "before_only": 0,
+              "after_only": 0,
+              "neither": 38
+            },
+            "changed_choices": 0,
+            "changed_left": 0,
+            "changed_right": 0
+          },
+          "twice": {
+            "questions": {
+              "both": 28,
+              "before_only": 0,
+              "after_only": 0,
+              "neither": 596
+            },
+            "groups": {
+              "both": 0,
+              "before_only": 0,
+              "after_only": 0,
+              "neither": 156
+            },
+            "changed_choices": 0,
+            "changed_left": 0,
+            "changed_right": 0
+          }
+        },
+        "refresher_to_after": {
+          "once": {
+            "questions": {
+              "both": 546,
+              "before_only": 0,
+              "after_only": 0,
+              "neither": 78
+            },
+            "groups": {
+              "both": 118,
+              "before_only": 0,
+              "after_only": 0,
+              "neither": 38
+            },
+            "changed_choices": 0,
+            "changed_left": 0,
+            "changed_right": 0
+          },
+          "twice": {
+            "questions": {
+              "both": 28,
+              "before_only": 0,
+              "after_only": 0,
+              "neither": 596
+            },
+            "groups": {
+              "both": 0,
+              "before_only": 0,
+              "after_only": 0,
+              "neither": 156
+            },
+            "changed_choices": 0,
+            "changed_left": 0,
+            "changed_right": 0
+          }
+        }
+      },
+      "refreshed": []
+    },
+    {
+      "seed": 3,
+      "way": "operations",
+      "trials": 784,
+      "scores": {
+        "before": {
+          "once": {
+            "accuracy": 0.8954081632653061,
+            "all_four": 0.673469387755102,
+            "left": 351,
+            "right": 351
+          },
+          "twice": {
+            "accuracy": 0.9030612244897959,
+            "all_four": 0.673469387755102,
+            "left": 354,
+            "right": 354
+          }
+        },
+        "after": {
+          "once": {
+            "accuracy": 0.8954081632653061,
+            "all_four": 0.673469387755102,
+            "left": 351,
+            "right": 351
+          },
+          "twice": {
+            "accuracy": 0.9030612244897959,
+            "all_four": 0.673469387755102,
+            "left": 354,
+            "right": 354
+          }
+        }
+      },
+      "single_word_readout": {},
+      "changes": {
+        "before_to_after": {
+          "once": {
+            "questions": {
+              "both": 702,
+              "before_only": 0,
+              "after_only": 0,
+              "neither": 82
+            },
+            "groups": {
+              "both": 132,
+              "before_only": 0,
+              "after_only": 0,
+              "neither": 64
+            },
+            "changed_choices": 0,
+            "changed_left": 0,
+            "changed_right": 0
+          },
+          "twice": {
+            "questions": {
+              "both": 708,
+              "before_only": 0,
+              "after_only": 0,
+              "neither": 76
+            },
+            "groups": {
+              "both": 132,
+              "before_only": 0,
+              "after_only": 0,
+              "neither": 64
+            },
+            "changed_choices": 0,
+            "changed_left": 0,
+            "changed_right": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 3,
+      "way": "together",
+      "trials": 784,
+      "scores": {
+        "before": {
+          "once": {
+            "accuracy": 0.8239795918367347,
+            "all_four": 0.6275510204081632,
+            "left": 338,
+            "right": 308
+          },
+          "twice": {
+            "accuracy": 0.0625,
+            "all_four": 0.0,
+            "left": 7,
+            "right": 42
+          }
+        },
+        "refresher": {
+          "once": {
+            "accuracy": 0.8239795918367347,
+            "all_four": 0.6275510204081632,
+            "left": 338,
+            "right": 308
+          },
+          "twice": {
+            "accuracy": 0.0625,
+            "all_four": 0.0,
+            "left": 7,
+            "right": 42
+          }
+        },
+        "after": {
+          "once": {
+            "accuracy": 0.8252551020408163,
+            "all_four": 0.6326530612244898,
+            "left": 339,
+            "right": 308
+          },
+          "twice": {
+            "accuracy": 0.061224489795918366,
+            "all_four": 0.0,
+            "left": 6,
+            "right": 42
+          }
+        }
+      },
+      "single_word_readout": {
+        "before": {
+          "left": "rel_left",
+          "right": "rel_right",
+          "beside": "rel_adjacent",
+          "next": "rel_adjacent",
+          "not": "not",
+          "other": "rel_other"
+        },
+        "refresher": {
+          "left": "rel_left",
+          "right": "rel_right",
+          "beside": "rel_adjacent",
+          "next": "rel_adjacent",
+          "not": "not",
+          "other": "rel_other"
+        },
+        "after": {
+          "left": "rel_left",
+          "right": "rel_right",
+          "beside": "rel_adjacent",
+          "next": "rel_adjacent",
+          "not": "not",
+          "other": "rel_other"
+        }
+      },
+      "changes": {
+        "before_to_after": {
+          "once": {
+            "questions": {
+              "both": 646,
+              "before_only": 0,
+              "after_only": 1,
+              "neither": 137
+            },
+            "groups": {
+              "both": 123,
+              "before_only": 0,
+              "after_only": 1,
+              "neither": 72
+            },
+            "changed_choices": 1,
+            "changed_left": 1,
+            "changed_right": 0
+          },
+          "twice": {
+            "questions": {
+              "both": 48,
+              "before_only": 1,
+              "after_only": 0,
+              "neither": 735
+            },
+            "groups": {
+              "both": 0,
+              "before_only": 0,
+              "after_only": 0,
+              "neither": 196
+            },
+            "changed_choices": 1,
+            "changed_left": 1,
+            "changed_right": 0
+          }
+        },
+        "refresher_to_after": {
+          "once": {
+            "questions": {
+              "both": 646,
+              "before_only": 0,
+              "after_only": 1,
+              "neither": 137
+            },
+            "groups": {
+              "both": 123,
+              "before_only": 0,
+              "after_only": 1,
+              "neither": 72
+            },
+            "changed_choices": 1,
+            "changed_left": 1,
+            "changed_right": 0
+          },
+          "twice": {
+            "questions": {
+              "both": 48,
+              "before_only": 1,
+              "after_only": 0,
+              "neither": 735
+            },
+            "groups": {
+              "both": 0,
+              "before_only": 0,
+              "after_only": 0,
+              "neither": 196
+            },
+            "changed_choices": 1,
+            "changed_left": 1,
+            "changed_right": 0
+          }
+        }
+      },
+      "refreshed": [
+        "beside"
+      ]
+    },
+    {
+      "seed": 4,
+      "way": "operations",
+      "trials": 768,
+      "scores": {
+        "before": {
+          "once": {
+            "accuracy": 0.9453125,
+            "all_four": 0.8333333333333334,
+            "left": 363,
+            "right": 363
+          },
+          "twice": {
+            "accuracy": 0.9479166666666666,
+            "all_four": 0.8333333333333334,
+            "left": 364,
+            "right": 364
+          }
+        },
+        "after": {
+          "once": {
+            "accuracy": 0.9453125,
+            "all_four": 0.8333333333333334,
+            "left": 363,
+            "right": 363
+          },
+          "twice": {
+            "accuracy": 0.9479166666666666,
+            "all_four": 0.8333333333333334,
+            "left": 364,
+            "right": 364
+          }
+        }
+      },
+      "single_word_readout": {},
+      "changes": {
+        "before_to_after": {
+          "once": {
+            "questions": {
+              "both": 726,
+              "before_only": 0,
+              "after_only": 0,
+              "neither": 42
+            },
+            "groups": {
+              "both": 160,
+              "before_only": 0,
+              "after_only": 0,
+              "neither": 32
+            },
+            "changed_choices": 0,
+            "changed_left": 0,
+            "changed_right": 0
+          },
+          "twice": {
+            "questions": {
+              "both": 728,
+              "before_only": 0,
+              "after_only": 0,
+              "neither": 40
+            },
+            "groups": {
+              "both": 160,
+              "before_only": 0,
+              "after_only": 0,
+              "neither": 32
+            },
+            "changed_choices": 0,
+            "changed_left": 0,
+            "changed_right": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 4,
+      "way": "together",
+      "trials": 768,
+      "scores": {
+        "before": {
+          "once": {
+            "accuracy": 0.46875,
+            "all_four": 0.3958333333333333,
+            "left": 20,
+            "right": 340
+          },
+          "twice": {
+            "accuracy": 0.26953125,
+            "all_four": 0.0,
+            "left": 183,
+            "right": 24
+          }
+        },
+        "refresher": {
+          "once": {
+            "accuracy": 0.90234375,
+            "all_four": 0.7864583333333334,
+            "left": 353,
+            "right": 340
+          },
+          "twice": {
+            "accuracy": 0.0390625,
+            "all_four": 0.0,
+            "left": 6,
+            "right": 24
+          }
+        },
+        "after": {
+          "once": {
+            "accuracy": 0.9036458333333334,
+            "all_four": 0.7916666666666666,
+            "left": 354,
+            "right": 340
+          },
+          "twice": {
+            "accuracy": 0.0390625,
+            "all_four": 0.0,
+            "left": 6,
+            "right": 24
+          }
+        }
+      },
+      "single_word_readout": {
+        "before": {
+          "left": "pos_0",
+          "right": "rel_right",
+          "beside": "rel_adjacent",
+          "next": "rel_adjacent",
+          "not": "not",
+          "other": "rel_other"
+        },
+        "refresher": {
+          "left": "rel_left",
+          "right": "rel_right",
+          "beside": "rel_adjacent",
+          "next": "rel_adjacent",
+          "not": "not",
+          "other": "rel_other"
+        },
+        "after": {
+          "left": "rel_left",
+          "right": "rel_right",
+          "beside": "rel_adjacent",
+          "next": "rel_adjacent",
+          "not": "not",
+          "other": "rel_other"
+        }
+      },
+      "changes": {
+        "before_to_after": {
+          "once": {
+            "questions": {
+              "both": 345,
+              "before_only": 15,
+              "after_only": 349,
+              "neither": 59
+            },
+            "groups": {
+              "both": 76,
+              "before_only": 0,
+              "after_only": 76,
+              "neither": 40
+            },
+            "changed_choices": 367,
+            "changed_left": 367,
+            "changed_right": 0
+          },
+          "twice": {
+            "questions": {
+              "both": 27,
+              "before_only": 180,
+              "after_only": 3,
+              "neither": 558
+            },
+            "groups": {
+              "both": 0,
+              "before_only": 0,
+              "after_only": 0,
+              "neither": 192
+            },
+            "changed_choices": 367,
+            "changed_left": 367,
+            "changed_right": 0
+          }
+        },
+        "refresher_to_after": {
+          "once": {
+            "questions": {
+              "both": 693,
+              "before_only": 0,
+              "after_only": 1,
+              "neither": 74
+            },
+            "groups": {
+              "both": 151,
+              "before_only": 0,
+              "after_only": 1,
+              "neither": 40
+            },
+            "changed_choices": 1,
+            "changed_left": 1,
+            "changed_right": 0
+          },
+          "twice": {
+            "questions": {
+              "both": 30,
+              "before_only": 0,
+              "after_only": 0,
+              "neither": 738
+            },
+            "groups": {
+              "both": 0,
+              "before_only": 0,
+              "after_only": 0,
+              "neither": 192
+            },
+            "changed_choices": 1,
+            "changed_left": 1,
+            "changed_right": 0
+          }
+        }
+      },
+      "refreshed": [
+        "left"
+      ]
+    }
+  ],
+  "method": "Use the same scene, cue, order and direction as directions_after_skills_legacy_dev. For one step remove one copy of the repeated phrase and move a single place from the reference. For the middle condition apply only revisit_relations to a fresh reload of the before model.",
+  "counts": "One step always lands on an inner position, equally often the second or third. Two steps land equally often in any of the four positions. Matched choices are compared within the same question."
+}

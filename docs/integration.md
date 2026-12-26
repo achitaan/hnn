@@ -146,6 +146,28 @@ The [four-seed results](../results/directions_dev.json) show that the learned mo
 
 For the two-step questions the learned model got 92.43% at the endpoints and 92.98% in the interior. With invented words it got 88.99% and 93.64% respectively. The shortcut was perfect at the endpoints and never right in the interior. The direct comparison between learned and fixed word rules was +1.19 points (−0.14 to 2.51). These tests measure object selection in four-place scenes with distinctive cues. They leave sentence generation and less distinctive references untested.
 
+#### Did the same questions succeed?
+
+The rerun matched every earlier score and counted paired outcomes on the same scenes. The learned model was correct on 2,700 direct questions, and on every one of those trials the corresponding two-step answers were also right. The two-step questions recovered some individual answers the direct question missed.
+
+| Compared with the direct question | Both right | Direct only | Two steps only | Both wrong |
+|---|---:|---:|---:|---:|
+| Two steps in English | 2,700 | 0 | 103 | 221 |
+| Invented direction words | 2,700 | 0 | 61 | 263 |
+
+The mean gains over direct selection were +3.36 points in English (paired 95% interval +0.91 to +5.81) and +1.97 with invented words (−1.02 to +4.96). For all three forms the **same 576 of 756 groups** passed all four trials. That is 76.19% pooled or 76.41% when each seed gets equal weight. Every incomplete group still had at least one miss. The overlap identifies where performance is limited but cannot establish which part of the model causes those misses.
+
+#### Does a fixed movement explain the scores?
+
+The stronger control, `reference_steps`, starts at the learned model’s answer to the **direct** question. It moves exactly two positions in the direction predicted by the endpoint rule, stopping at the edge. The control is given the distance even for invented words. It uses the same 300 lessons to infer which way each invented word points. It receives no reference labels at test time. For both comparisons the reference comes from the original model. The invented questions go to a separate copy after the 300 lessons, which can also affect other words in the sentence. The paired trials hold the scene and cue constant while both training and wording change.
+
+| Wording | Fixed movement | Learned minus fixed movement, points (paired 95% interval) | Same choice out of 3,024 | Only learned right | Only control right |
+|---|---:|---:|---:|---:|---:|
+| English | 92.98% | −0.28 (−0.99 to +0.44) | 2,968 | 18 | 27 |
+| Invented | 92.98% | −1.67 (−2.55 to −0.78) | 2,866 | 28 | 79 |
+
+On 224 trials, moving twice from the predicted reference would go past the edge. **All** 103 and 61 extra correct answers in the previous table occurred on those trials. The fixed movement also completed 76.41% of groups. These data show sensitivity to the reference. A simple rule with the distance supplied explains much of the performance, and this experiment cannot tell how the brain represents the distance internally.
+
 ### What happens after learning conversation?
 
 A word such as “next” could be retrained to mean the second position because in three-object scenes that answer often worked. Learning how “not” changes a sentence could also switch off its effect on the object map. A listener with learned operations now reads one-step movements and suppression from the learned weights for words it recognizes as content. The correspondence to the conversation circuit’s roles is hand-written. More than one step still has no dedicated conversation role.
@@ -154,13 +176,58 @@ In a diagnostic on seed 1, the same checkpoint received 6,000 initial pointing l
 
 In a separate check on the same pointing model, varying the reference and direction in four-object follow-ups improved from 14/40 to 40/40. After three rounds of event lessons, the 16 follow-ups after cooling one of four objects went from 10 to 16 correct. The rule binding “it” to the last object is explicit. See `tests/test_operations.py` for the cases involving negation, pronouns and the object of the last event.
 
+### Comparing the same minds across skills
+
+Start with an empty directory. The first command saves two versions of each of four brains. The later commands reuse them and leave the checkpoints alone. Training requires the public language corpora. Use a fresh directory to compare a different training revision.
+
+```bash
+minds=$(mktemp -d)
+python -m neurogenesis.mind.operations_benchmark --dir "$minds" --workers 1 --out /tmp/mixed-dev.json
+python -m neurogenesis.mind.operations_benchmark --dir "$minds" --directions-only --workers 1 --out /tmp/after-skills-dev.json
+python -m neurogenesis.mind.added_benchmark --dir "$minds/together" --workers 1 --out /tmp/added-dev.json
+python -m neurogenesis.mind.gist_size_benchmark --dir "$minds/together" --ways 1 2 wide1 --workers 1 --out /tmp/listener-dev.json
+```
+
+Both versions of each brain learn from the same films with close-ups, pointing lessons and descriptions. The `together` version uses fixed word effects and can get extra pointing lessons on weak relations. The `operations` version learns the effects and skips that refresher. Both are then taught conversation, events and the other skills. The comparison covers these complete training paths. In the earlier `--everything` experiment, the brain also played with objects during pretraining.
+
+#### Do the same objects attract attention?
+
+The [attention check](../results/directions_after_skills_legacy_dev.json) uses the speech cortex before and after the other skills are taught. It bypasses dialogue and scores the position of the selected object. The original episode and pointing lessons excluded certain pairs. Later skill lessons have no such restriction. At each stage a separate copy gets 300 lessons with “wug” and “blick”. This measures whether the model can still learn these words. It does not test how long it remembers them after learning.
+
+These results use checkpoints made before the random state was saved. The base models were trained at `97f0ff1`. Skill training used `6e64c3c` for fixed rules and `86f80d8` for learned effects on seeds 1 and 2, and `e18aedf` for both on seeds 3 and 4. Both stages were scored at `99b0765`. As with other old files, each load restarts random draws at the seed. Use these figures to describe the saved runs. A new run also carries forward the state used for future lessons.
+
+The direction runs paired 18,144 individual choices, including wrong choices, across the two stages. Each cell below averages four development seeds. The difference compares the two training paths **after** skill training. The direct and two-step scores before skill training matched those in the earlier experiment. The fixed model with invented words started lower here (12.32% versus 19.40% in the separate `--everything` run).
+
+| Question | Fixed before | Fixed after | Learned before | Learned after | Learned minus fixed after, points (paired 95% interval) |
+|---|---:|---:|---:|---:|---:|
+| Direct | 88.16% | 88.16% | 89.35% | 89.35% | +1.19 (−0.14 to +2.51) |
+| Two steps in English | 10.42% | 4.63% | 92.70% | 92.70% | +88.07 (+83.59 to +92.55) |
+| Invented direction words | 12.32% | 12.32% | 91.31% | 91.31% | +79.00 (+60.67 to +97.33) |
+
+All 9,072 choices in the learned condition were unchanged. Of the 9,072 fixed-rule choices, 368 changed, all on two-step English questions. Of these, 181 went from right to wrong, three from wrong to right and 184 from one wrong position to another. Seed 4 alone accounted for 367 switches. The mean change for fixed rules was −5.79 points (−24.10 to +12.51), with no improvement on complete groups of four. The result on this seed alone is poor evidence for changing the training rule.
+
+#### What changed on seed 4?
+
+A [separate check](../results/direction_refresher_legacy_dev.json) isolated the short refresher on weak relations, using the same saved brains. For each two-step question in `direction_benchmark.blocks`, keep the scene, order and cue. Take out one occurrence of “the one left of” or “the one right of” and move the target one place back toward the reference. Score both questions before skill training, after calling `revisit_relations(model, seed)` alone on a fresh reload, and after full skill training. The single step ends in the two middle positions equally often. Two steps end in all four positions equally often. Compare each row across training stages.
+
+On seed 4 the fixed model initially read “left” as the first position. The refresher changed this to the relation “one place left”. The fixed parser keeps only the first relation in a question. This helps explain why learning the intended single step cost it a shortcut on repeated steps.
+
+| Correct on seed 4 | Before | Refresher alone | After all skills |
+|---|---:|---:|---:|
+| One place left, out of 384 | 20 | 353 | 354 |
+| Two places left, out of 384 | 183 | 6 | 6 |
+| One place right, out of 384 | 340 | 340 | 340 |
+| Two places right, out of 384 | 24 | 24 | 24 |
+
+Across four seeds, fixed one-step accuracy rose from 76.66% to 87.56% (+10.90 points, paired 95% interval −23.66 to +45.47). The learned model stayed at 92.17%. On seed 4, the refresher alone and complete training agreed on 767 of 768 answers at each distance. The large effects on this one seed point to a specific failure of the fixed parser. The four-seed uncertainty gives little support for removing the refresher.
+
 ### Conversation and the dictionary
 
-A conversation uses the model saved under `--memory` if present. Use a new name when switching checkpoints and a separate file for `--every-skill`. The command adds `.npz` to a new name if needed. Copy the entire set of files that share the memory’s stem. A basic conversation can include `.talk.npz`, `.sensory.npz`, `.consequences.npz`, `.family.npz` and `.happenings.json`. A full mind also saves `.mind.npz`, a diary and its other skills. The command checks the selected archive before downloading speech and refuses to overwrite companions left behind after a partial copy.
+A conversation uses the model saved under `--memory` if present. Use a new name when switching checkpoints and a separate file for `--every-skill`. The command adds `.npz` to a new name if needed. Copy the entire set of files that share the memory’s stem. A basic conversation can include `.talk.npz`, `.sensory.npz`, `.consequences.npz`, `.family.npz` and `.happenings.json`. A full mind also saves `.mind.npz`, a diary and its other skills. The command checks the selected archive before downloading speech and refuses to overwrite companions left behind when the main archive is missing. On a resumed save it also checks the enabled story, library and photo files before rebuilding a skill. For example, keep both `.teller.npz` and `.request.npz` for stories. Photo names live in `.photos.asking.npz` alongside `.photos.npz` and an optional `.photos.talker.npz`. The background speech learner fills in missing knowledge without replacing a session’s saved word classes.
 
 In a command-line check, a save without `--every-skill` refused to overwrite the full mind and left all 14 files unchanged. In the correct mode the mind heard “i soak the pillow” and “the girl kicked the bell”. After saving and starting a new process without the training checkpoints, it recalled who kicked the bell and that the pillow was wet. A read-only session left all 16 files, including the new family and event records, unchanged.
 
-Follow-up questions are enabled by default. A repeated question must have a plausible referent and two competing interpretations. Replies such as “yes” apply only to the immediately preceding prompt. Regression tests cover corrections, interruptions, requests for clarification and the cases where a different skill answers.
+Follow-up questions are enabled by default. A repeated question must have a plausible referent and two competing interpretations. A request for confirmation expires when another skill answers. If the listener asks whether to remove an object, “yes” followed by an event can confirm the removal. Reversing the order leaves the object alone. An explicit correction beginning “in other words” can restore the pending question. Regression tests cover interruptions by the photo, event, story and library skills. The experimental training that asks whether an unfamiliar verb removed something is off in the normal CLI.
 
 Use `gpt-talk --dictionary` to look up unfamiliar words in the bundled [WordNet 3.0 dictionary](../neurogenesis/language/WORDNET-LICENSE.txt). Its 35,055 entries are an external reference. The lookup and comparison of definitions happen outside the spiking model. The word store and the dictionary can be used together.
 
