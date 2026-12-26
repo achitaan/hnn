@@ -17,6 +17,8 @@ The [usage log](../results/language_test_final_uses.jsonl) includes six historic
 
 The [original report](../results/doing_final.json) used eight independently trained brains and eight verbs. With one demonstration per verb, success was 40.9% with the whole sentence and 45.1% with names alone. After ten demonstrations the scores were 77.3% and 65.9%. With the correct goal supplied, success was 85.9%. These scores used the earlier `Actor`. The recovered code comes from the final files at `6d01df4` and uses the hand-written verb table already on the main branch.
 
+The earlier benchmark reused an actor across conditions. Even with learning disabled, actions update its counts of prior attempts. Each condition now starts each trial with the same post-play experience and the same random seed for that trial. Its attempt counts, diary and plans are private to the trial.
+
 To run the current [benchmark](../neurogenesis/benchmarks/doing_benchmark.py) on development seeds 1–4, use
 
 ```bash
