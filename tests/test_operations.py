@@ -103,3 +103,16 @@ def test_causal_question_keeps_the_object_asked_about(taught):
     play_with_things(model, 42)
     answer = model.think_and_generate("i see a fire , a ice . is the fire hot ?")
     assert answer.attended_slot == 0
+
+
+def test_untold_folds_keep_independent_copies_of_learned_operations(taught, monkeypatch):
+    from neurogenesis.transformer import fair_benchmark
+
+    # Isolate the fold construction from the later speaking lessons.
+    monkeypatch.setattr(fair_benchmark, "hear_episodes", lambda *args: None)
+    monkeypatch.setattr(SpikingCorticalTransformer, "consolidate_sleep", lambda *args, **kwargs: None)
+    learner, withheld = next(fair_benchmark.untold_learners(taught, seed=42))
+    assert withheld and learner.heard_words == taught.heard_words
+    assert learner.operations is not taught.operations
+    np.testing.assert_array_equal(learner.operations.weights["not"], taught.operations.weights["not"])
+    assert not np.shares_memory(learner.operations.weights["not"], taught.operations.weights["not"])
