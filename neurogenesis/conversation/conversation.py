@@ -504,7 +504,11 @@ class Listener:
 
     def _expected(self, kind: str, cues: Sequence[Tuple[str, ...]]) -> str:
         """After a question the same about another thing is likely, so less evidence for that will do."""
-        (_, other), (_, same) = self.wants.sort([cues, cues], [frozenset({kind}), frozenset({SAME})])
+        (first, other), (second, same) = self.wants.sort([cues, cues], [frozenset({kind}), frozenset({SAME})])
+        # In older sorters a strongly supported kind can fire before the allowed
+        # kind is pushed. Its time tells us nothing about the other candidate.
+        if first != kind or second != SAME:
+            return kind
         steps = int(np.ceil((1.1 * (len(cues) + 1) + self.wants.MARGIN) / self.wants.PUSH))
         return SAME if (other - same) * steps * self.wants.PUSH < self.EXPECTS.get(kind, 0.0) else kind
 

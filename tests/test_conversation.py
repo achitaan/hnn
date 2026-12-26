@@ -10,7 +10,7 @@ import pytest
 from neurogenesis.conversation import held_out_wordings as held_out
 from neurogenesis.conversation.benchmark import WORDINGS, make_up
 from neurogenesis.conversation.conversation import Conversation, Listener, learn_to_converse
-from neurogenesis.conversation.lessons import LESSONS, REFERENCES, build_lessons
+from neurogenesis.conversation.lessons import DESCRIBE, LESSONS, REFERENCES, SAME, build_lessons
 from neurogenesis.conversation.nights_benchmark import understood
 from neurogenesis.conversation.sorting import Sorter
 from neurogenesis.language.dictionary import Dictionary
@@ -77,6 +77,21 @@ def test_the_sorter_learns_from_mistakes_and_both_engines_agree():
     assert [k for k, _ in fast.sort(items)] == ["a", "b"]
     assert fast.sort(items) == slow.sort(items)
     assert fast.growths == [4, 8] and fast.net.verify_dales_law()
+
+
+@pytest.mark.parametrize("use_cpp", [True, False])
+def test_follow_up_requires_evidence_for_the_same_question(trained, use_cpp):
+    listener = Listener(trained)
+    sorter = listener.wants = Sorter((DESCRIBE, SAME), seed=1, n_cues=42, use_cpp=use_cpp)
+    cues = [(str(i),) for i in range(42)]
+    sorter.cues = {c: i for i, c in enumerate(cues)}
+    assert listener._expected(DESCRIBE, cues[:2]) == SAME  # equally plausible
+
+    # In an older circuit enough cues can fire DESCRIBE before any push to SAME.
+    net = sorter.net
+    group = net.groups["CUE->KIND"].slice
+    net.syn_weight[group] = net.syn_post[group] == net.populations["KIND"].start_idx
+    assert listener._expected(DESCRIBE, cues) == DESCRIBE
 
 
 def test_it_follows_a_scene_over_several_turns(talk):

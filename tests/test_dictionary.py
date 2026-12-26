@@ -1,6 +1,8 @@
 """Tests for the dictionary: a book outside the brain."""
 
 import copy
+import gzip
+import json
 
 import pytest
 
@@ -40,3 +42,13 @@ def test_sentences_that_make_sense_fit_better(book):
 
 def test_copying_a_brain_does_not_copy_the_book(book):
     assert copy.deepcopy([book])[0] is book
+
+
+def test_no_distinctive_words_give_no_evidence(tmp_path):
+    path = tmp_path / "small.json.gz"
+    with gzip.open(path, "wt") as stream:
+        json.dump({"words": {
+            "red": [Sense("a", ["scarlet"], [], [], [], "")],
+            "scarlet": [Sense("a", ["red"], [], [], [], "")],
+        }}, stream)
+    assert Dictionary(path).fits(["red", "scarlet"]) == 0.0

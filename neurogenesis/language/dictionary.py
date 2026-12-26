@@ -135,7 +135,8 @@ class Dictionary:
             most = math.log(len(self.pages))
             weight = {w: x * self._rare.get(w, most) for w, x in weight.items()}
             size = math.sqrt(sum(x * x for x in weight.values()))
-            self._gists[word, sense] = {w: x / size for w, x in weight.items()}
+            # A small dictionary can give every word in a definition zero weight.
+            self._gists[word, sense] = {w: x / size for w, x in weight.items()} if size else {}
         return self._gists[word, sense]
 
     def _said(self, sense: Sense) -> Set[str]:
