@@ -168,6 +168,8 @@ The [four-seed results](../results/directions_dev.json) show that the learned mo
 
 For the two-step questions the learned model got 92.43% at the endpoints and 92.98% in the interior. With invented words it got 88.99% and 93.64% respectively. The shortcut was perfect at the endpoints and never right in the interior. The direct comparison between learned and fixed word rules was +1.19 points (−0.14 to 2.51). These tests measure object selection in four-place scenes with distinctive cues. They leave sentence generation and less distinctive references untested.
 
+[Testing familiar questions again](directions-and-familiar-words.md) exposed a failure in the fixed-rule model. After teaching “wug” and “blick”, “i” acquired the meaning “other” on seed 2 and “the” did so on seed 3. Restoring one word’s weights on each seed restored every original choice on familiar direct and two-step questions. The linked experiment gives the individual counts and a way to repeat the comparison.
+
 #### Did the same questions succeed?
 
 The rerun matched every earlier score and counted paired outcomes on the same scenes. The learned model was correct on 2,700 direct questions, and on every one of those trials the corresponding two-step answers were also right. The two-step questions recovered some individual answers the direct question missed.

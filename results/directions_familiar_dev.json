@@ -1,0 +1,185 @@
+{
+  "seeds": [1, 2, 3, 4],
+  "final": false,
+  "code": "2257606",
+  "lessons": 300,
+  "method": {
+    "runs": "Fixed word rules. Paired questions from direction_benchmark before and after the lessons in directions_transfer_dev.json. Direct and twice both use familiar words. The invented words are wug and blick.",
+    "changes": "Words for which hear() changed its preferred meaning. Null means no meaning read out. Earlier readouts used the old save format that restarts the random stream. All other checks used the current format.",
+    "held": "Train a separate copy with every previously encountered word in settled. This also changes the number of random draws.",
+    "restore_i": "If the pronoun i changed meaning, return only its HEARD_WORD to MEANING weights to their initial values.",
+    "insert_i": "Insert just those weights into a copy that never saw the lessons.",
+    "she": "Change the prefix of each direct question from i touch to she touches before and after the usual lessons.",
+    "restore_the and insert_the": "As for i, applied to the determiner the on seed 3.",
+    "omit_the": "Remove the from each direct question before and after the usual lessons on seed 3.",
+    "counts": "Correct answers are out of n questions per condition. Switches count every change of chosen position. The all_four fraction is out of n/4 groups."
+  },
+  "summary": {
+    "direct": {
+      "accuracy": {
+        "after": 0.47511841048102843,
+        "held": 0.88157281916758,
+        "held_minus_after": {"mean": 0.4064544086865515, "low": -0.3417304461348775, "high": 1.1546392635079805}
+      },
+      "all_four": {
+        "after": 0.38659591194968557,
+        "held": 0.7370668695635003,
+        "held_minus_after": {"mean": 0.35047095761381475, "low": -0.29956288661898434, "high": 1.0005048018466138}
+      },
+      "held_switches_from_before": 0,
+      "held_switches_from_after": 1376,
+      "actual_switches": 1376
+    },
+    "twice": {
+      "accuracy": {
+        "after": 0.24911787045641914,
+        "held": 0.10424934612360909,
+        "held_minus_after": {"mean": -0.14486852433281006, "low": -0.44088474128394317, "high": 0.15114769261832306}
+      },
+      "all_four": {"after": 0.0, "held": 0.0, "held_minus_after": {"mean": 0.0, "low": 0.0, "high": 0.0}},
+      "held_switches_from_before": 0,
+      "held_switches_from_after": 1199,
+      "actual_switches": 1199
+    },
+    "invented": {
+      "accuracy": {
+        "after": 0.19395271942231174,
+        "held": 0.06537965558139075,
+        "held_minus_after": {"mean": -0.128573063840921, "low": -0.4024400447809192, "high": 0.14529391709907724}
+      },
+      "all_four": {"after": 0.0, "held": 0.0, "held_minus_after": {"mean": 0.0, "low": 0.0, "high": 0.0}},
+      "held_switches_from_after": 1376
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 1,
+      "changes": {"wug": [null, "pos_0"], "blick": [null, "pos_last"]},
+      "occurrences": {"wug": 126, "blick": 174},
+      "frozen_readout": {"wug": "pos_0", "blick": "pos_last"},
+      "n": 848,
+      "scores": {
+        "before": {"direct": {"correct": 762, "all_four": 0.7547169811320755}, "twice": {"correct": 34, "all_four": 0.0}},
+        "after": {
+          "direct": {"correct": 762, "all_four": 0.7547169811320755},
+          "twice": {"correct": 34, "all_four": 0.0},
+          "invented": {"correct": 52, "all_four": 0.0}
+        },
+        "held": {
+          "direct": {"correct": 762, "all_four": 0.7547169811320755},
+          "twice": {"correct": 34, "all_four": 0.0},
+          "invented": {"correct": 52, "all_four": 0.0}
+        }
+      },
+      "held_switches_from_before": {"direct": 0, "twice": 0},
+      "held_switches_from_after": {"direct": 0, "twice": 0, "invented": 0},
+      "actual_switches": {"direct": 0, "twice": 0},
+      "earlier_readout_changes": {
+        "i": [null, "rel_other"],
+        "the": [null, "rel_other"],
+        "how": [null, "rel_other"],
+        "wug": [null, "pos_0"],
+        "blick": [null, "pos_last"]
+      },
+      "earlier_occurrences": {"i": 252, "the": 600, "how": 23, "wug": 126, "blick": 174}
+    },
+    {
+      "seed": 2,
+      "changes": {"i": [null, "rel_other"], "blick": [null, "pos_2"], "wug": [null, "pos_0"]},
+      "occurrences": {"i": 239, "blick": 152, "wug": 148},
+      "frozen_readout": {"wug": "pos_0", "blick": "pos_2"},
+      "n": 624,
+      "scores": {
+        "before": {"direct": {"correct": 552, "all_four": 0.7692307692307693}, "twice": {"correct": 28, "all_four": 0.0}},
+        "after": {
+          "direct": {"correct": 23, "all_four": 0.0},
+          "twice": {"correct": 271, "all_four": 0.0},
+          "invented": {"correct": 259, "all_four": 0.0}
+        },
+        "held": {
+          "direct": {"correct": 552, "all_four": 0.7692307692307693},
+          "twice": {"correct": 28, "all_four": 0.0},
+          "invented": {"correct": 32, "all_four": 0.0}
+        },
+        "restore_i": {
+          "direct": {"correct": 552, "all_four": 0.7692307692307693},
+          "twice": {"correct": 28, "all_four": 0.0},
+          "invented": {"correct": 32, "all_four": 0.0}
+        },
+        "insert_i": {"direct": {"correct": 23, "all_four": 0.0}, "twice": {"correct": 271, "all_four": 0.0}},
+        "she_before": {"direct": {"correct": 552, "all_four": 0.7692307692307693}},
+        "she_after": {"direct": {"correct": 552, "all_four": 0.7692307692307693}}
+      },
+      "held_switches_from_before": {"direct": 0, "twice": 0},
+      "held_switches_from_after": {"direct": 608, "twice": 586, "invented": 608},
+      "actual_switches": {"direct": 608, "twice": 586},
+      "undo_i_vs_before": {"direct": 0, "twice": 0},
+      "insert_i_vs_after": {"direct": 0, "twice": 0},
+      "she_switches": 0,
+      "earlier_readout_changes": {"blick": [null, "pos_2"], "wug": [null, "pos_0"]},
+      "earlier_occurrences": {"blick": 152, "wug": 148}
+    },
+    {
+      "seed": 3,
+      "changes": {"the": [null, "rel_other"], "blick": [null, "pos_last"], "wug": [null, "pos_0"]},
+      "occurrences": {"the": 600, "blick": 158, "wug": 142},
+      "frozen_readout": {"wug": "pos_0", "blick": "pos_last"},
+      "n": 784,
+      "scores": {
+        "before": {"direct": {"correct": 652, "all_four": 0.6326530612244898}, "twice": {"correct": 49, "all_four": 0.0}},
+        "after": {
+          "direct": {"correct": 42, "all_four": 0.0},
+          "twice": {"correct": 198, "all_four": 0.0},
+          "invented": {"correct": 198, "all_four": 0.0}
+        },
+        "held": {
+          "direct": {"correct": 652, "all_four": 0.6326530612244898},
+          "twice": {"correct": 49, "all_four": 0.0},
+          "invented": {"correct": 80, "all_four": 0.0}
+        },
+        "restore_the": {
+          "direct": {"correct": 652, "all_four": 0.6326530612244898},
+          "twice": {"correct": 49, "all_four": 0.0},
+          "invented": {"correct": 80, "all_four": 0.0}
+        },
+        "insert_the": {"direct": {"correct": 42, "all_four": 0.0}, "twice": {"correct": 198, "all_four": 0.0}},
+        "omit_the_before": {"direct": {"correct": 652, "all_four": 0.6326530612244898}},
+        "omit_the_after": {"direct": {"correct": 652, "all_four": 0.6326530612244898}}
+      },
+      "held_switches_from_before": {"direct": 0, "twice": 0},
+      "held_switches_from_after": {"direct": 768, "twice": 613, "invented": 768},
+      "actual_switches": {"direct": 768, "twice": 613},
+      "earlier_readout_changes": {"to": [null, "rel_other"], "blick": [null, "pos_2"], "wug": [null, "pos_0"]},
+      "earlier_occurrences": {"to": 130, "blick": 158, "wug": 142},
+      "undo_the_vs_before": {"direct": 0, "twice": 0},
+      "insert_the_vs_after": {"direct": 0, "twice": 0},
+      "omit_the_switches": 0,
+      "restore_the_vs_after_invented": 768
+    },
+    {
+      "seed": 4,
+      "changes": {"how": [null, "rel_other"], "wug": [null, "pos_0"], "blick": [null, "pos_last"]},
+      "occurrences": {"how": 33, "wug": 140, "blick": 160},
+      "frozen_readout": {"wug": "pos_0", "blick": "pos_last"},
+      "n": 768,
+      "scores": {
+        "before": {"direct": {"correct": 700, "all_four": 0.7916666666666666}, "twice": {"correct": 207, "all_four": 0.0}},
+        "after": {
+          "direct": {"correct": 700, "all_four": 0.7916666666666666},
+          "twice": {"correct": 207, "all_four": 0.0},
+          "invented": {"correct": 36, "all_four": 0.0}
+        },
+        "held": {
+          "direct": {"correct": 700, "all_four": 0.7916666666666666},
+          "twice": {"correct": 207, "all_four": 0.0},
+          "invented": {"correct": 36, "all_four": 0.0}
+        }
+      },
+      "held_switches_from_before": {"direct": 0, "twice": 0},
+      "held_switches_from_after": {"direct": 0, "twice": 0, "invented": 0},
+      "actual_switches": {"direct": 0, "twice": 0},
+      "earlier_readout_changes": {"how": [null, "rel_other"], "wug": [null, "pos_0"], "blick": [null, "pos_last"]},
+      "earlier_occurrences": {"how": 33, "wug": 140, "blick": 160}
+    }
+  ]
+}
