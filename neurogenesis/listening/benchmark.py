@@ -132,7 +132,7 @@ def puddle(learn: List[Heard], test: List[Heard], edge: int) -> Breaks:
 
 def known_ways(learn: List[Heard], test: List[Heard], tune: List[Heard], seed: int, edge: int) -> Dict[str, Breaks]:
     rng = random.Random(seed)
-    share = sum(sum(h.ends) for h in test) / sum(len(h.ends) for h in test)
+    share = sum(sum(h.ends) for h in test) / max(sum(len(h.ends) for h in test), 1)
     p = _transitions(learn)
     pairs = lambda h: list(zip(h.sounds, h.sounds[1:]))
     out = {

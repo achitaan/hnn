@@ -90,6 +90,7 @@ class Recording(NamedTuple):
     path: Path                                # 16 kHz
     word_ends: List[float]                    # seconds; for scoring only
     sounds: List[Tuple[float, float, str]]    # start, end, sound; for a taught ear only
+    word_spans: Tuple[Tuple[float, float], ...] = ()  # all non-silent intervals in this file, for scoring only
 
 
 def recordings(names: List[str]) -> Dict[str, List[Recording]]:
@@ -101,7 +102,8 @@ def recordings(names: List[str]) -> Dict[str, List[Recording]]:
             words, sounds = _tiers(path)
             ends = [b for (_, b, x), (_, _, y) in zip(words, words[1:]) if x != "<eps>" or y != "<eps>"]
             sounds = [(a, b, "silence" if x in SILENT else re.sub(r"\d", "", x)) for a, b, x in sounds]
-            out.setdefault(name, []).append(Recording(audio / name / f"{path.stem}.wav", ends, sounds))
+            spans = tuple((a, b) for a, b, x in words if x != "<eps>" and x not in SILENT)
+            out.setdefault(name, []).append(Recording(audio / name / f"{path.stem}.wav", ends, sounds, spans))
     return out
 
 
@@ -188,7 +190,7 @@ def strangers() -> Dict[str, List[Recording]]:
     for path in sorted((folder / "timit").glob("dr*/*.wrd")):
         times = [[int(x) / 16000 for x in line.split()[:2]] for line in path.read_text().splitlines() if line.strip()]
         ends = [t for (_, b), (a, _) in zip(times, times[1:]) for t in ([b, a] if a - b >= 0.03 else [b])]
-        out.setdefault(path.parent.name, []).append(Recording(path.with_suffix(".wav"), ends, []))
+        out.setdefault(path.parent.name, []).append(Recording(path.with_suffix(".wav"), ends, [], tuple((a, b) for a, b in times)))
     return out
 
 

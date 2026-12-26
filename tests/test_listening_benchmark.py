@@ -142,17 +142,18 @@ def test_recording_jobs_finish_one_seed_before_loading_the_next(monkeypatch):
     heard = []
     monkeypatch.setattr(b, "Pool", lambda n, **kw: ThreadPool(n))
     monkeypatch.setattr(b, "fetch", lambda source: None)
-    monkeypatch.setattr(b, "read_aloud", lambda: [str(n) for n in range(40)])
+    monkeypatch.setattr(b, "_readers", lambda: speech.readers([str(n) for n in range(40)]))
 
     def hear(job):
         kind, seed, learn, voices, _ = job
         heard.append(("heard", seed))
-        return [[v] for v in voices]
+        return [[b.Clip([v], ())] for v in voices]
 
     def judge(job):
         kind, seed, what, learn, tests, tune, _ = job
         assert tune == learn and len(learn) == 19
-        assert len(tests["readers"]) == 6 and not set(learn).intersection(tests["readers"])
+        test = [clip.stretches[0] for clip in tests["readers"]]
+        assert len(test) == 6 and not set(learn).intersection(test)
         heard.append(("judged", seed))
         return kind, seed, {what: {"readers": {"words": 5 * seed}}}
 
@@ -169,3 +170,88 @@ def test_bad_speech_jobs_stop_before_any_download(monkeypatch, seeds, kinds, wor
     monkeypatch.setattr(recordings_benchmark, "fetch", lambda _: pytest.fail("unexpected download"))
     with pytest.raises(ValueError):
         recordings_benchmark.run(seeds, False, kinds, processes=workers)
+
+
+def test_nearby_marks_can_both_match_in_time_order():
+    b = recordings_benchmark
+    phrase = b.Said(b.Stretch([{}] * 3, list("ABC"), [0., 0.0775, 0.1175, 0.24]), [0.10, 0.14])
+    assert b._as_heard([phrase])[0].ends == (True, True)
+    guess = [[0.1275, 0.1575]]
+    original = b.score([phrase], guess)
+    assert original["breaks"] == 50 and original["words"] == 0
+    ordered = b.score([phrase], guess, ordered=True)
+    assert ordered["breaks"] == ordered["words"] == 100
+    assert b._matches([.08, .101, .14, .15], [.10, .14]) == [None, 0, 1, None]
+    assert b._matches([.07, .171], [.10, .14]) == [0, None]
+
+
+def test_word_spans_exclude_silence_and_cover_files_without_detections():
+    b = recordings_benchmark
+    phrase = b.Said(b.Stretch([{}] * 3, list("ABC"), [0., .10, .14, .24]), [.10, .14])
+    clip = b.Clip([phrase], ((0., .10), (.14, .24)))
+    breaks = [[.10, .14]]
+    assert b.score([phrase], breaks)["words"] == 100
+    result = b._span_scores([clip], breaks)
+    assert result["word_spans"] == 80 and result["matched_words"] == 2
+    assert result["predicted_words"] == 3 and result["reference_words"] == 2
+    missed = b.Clip([], ((.10, .14),))  # cannot match the gap in another file
+    result = b._span_scores([missed, clip], breaks)
+    assert result["span_recall"] == pytest.approx(200 / 3)
+    assert result["reference_words"] == 3 and result["matched_words"] == 2
+    assert b._span_scores([missed], [])["word_spans"] == 0
+    for wrong in ([], [[], []], [[.14, .10]], [[.1, .1]], [[.24]]):
+        with pytest.raises(ValueError):
+            b._span_scores([clip], wrong)
+
+
+def test_word_spans_check_both_edges_even_at_pauses():
+    b = recordings_benchmark
+    phrase = b.Said(b.Stretch([{}, {}], ["A", "B"], [0.10, 0.15, 0.24]), [])
+    for interval, expected in [((.07, .27), 100), ((.069, .24), 0), ((.10, .271), 0)]:
+        clip = b.Clip([phrase], (interval,))
+        assert b._span_scores([clip], [[]])["word_spans"] == expected
+    assert b.score([phrase], [[]])["words"] == 100
+
+
+def test_reference_intervals_stay_out_of_decisions(monkeypatch):
+    b = recordings_benchmark
+    speech_part = _recorded()
+    missed = b.Clip([], ((0., .10),))
+    heard = b.Clip([speech_part], ((0., .10), (.10, .23)))
+
+    def decide(learn, test, tune, seed, edge):
+        assert test == [speech.Heard(tuple("ABC"), (False, False))]
+        assert learn[0].ends == (False, True)
+        return {"control": [[True, False]]}
+
+    monkeypatch.setattr(b, "known_ways", decide)
+    learn = [speech_part]
+    _, _, answers = b._judge(("untold", 1, "known ways", learn, {"missed": [missed], "heard": [heard]}, learn, 0.0))
+    assert answers["control"]["missed"]["word_spans"] == 0
+    assert answers["control"]["heard"]["word_spans"] == 100
+    assert answers["pauses alone"]["heard"]["matched_words"] == 0
+
+
+def test_recordings_keep_word_times_when_the_ear_retains_nothing(tmp_path, monkeypatch):
+    b = recordings_benchmark
+    (tmp_path / "one").mkdir()
+    (tmp_path / "one" / "1.TextGrid").touch()
+    tier = [(0., .10, "a"), (.10, .14, "<eps>"), (.14, .24, "test"), (.24, .30, "")]
+    monkeypatch.setattr(speech, "fetch", lambda name: tmp_path)
+    monkeypatch.setattr(speech, "_tiers", lambda path: (tier, []))
+    files = speech.recordings(["one"])["one"]
+    assert files[0].word_spans == ((0., .10), (.14, .24))
+
+    class Ear:
+        def __init__(self, **kwargs):
+            pass
+
+        def learn_untold(self, frames):
+            pass
+
+        def hear(self, x):
+            return [b.Stretch([{}], ["A"], [0., .10])]
+
+    monkeypatch.setattr(b, "_voice", lambda name: (["frames"], files))
+    monkeypatch.setattr(b, "RunningEar", Ear)
+    assert b._hear(("untold", 1, [], ["one"], False)) == [[b.Clip([], files[0].word_spans)]]

@@ -8,7 +8,10 @@ Every seed is a new ear and a new `WordFinder`, raised on four fifths of the rea
 that neither has heard. The "taught" ear was told which sound is spoken when; the "untold" one was told
 nothing. While the word finder learns, a taught ear hears readers it was not taught with, so that it is as
 unsure as it will be with strangers. A break counts as right within 30 ms of a true one, and a word when
-both its ends do and no break is put inside it. Words next to a pause need only their other end.
+both its ends do and no break is put inside it. The historical "words" score assumes perfect boundaries at
+pauses and only considers stretches retained by the ear. "ordered_words" uses a one-to-one alignment on
+those same stretches. "word_spans" checks both endpoints against every non-silent word in the recording,
+including words next to pauses and in stretches the ear failed to detect.
 
 The word finder of a taught ear has first heard speech to babies in clear sounds (from a dictionary). An
 untold ear has its own groups of sounds, which no dictionary knows, so its word finder starts from nothing.
@@ -26,6 +29,7 @@ import importlib.util
 import json
 import random
 from multiprocessing import Pool
+from pathlib import Path
 from typing import Dict, List, NamedTuple, Sequence, Tuple
 
 import numpy as np
@@ -34,7 +38,7 @@ from scipy.io import wavfile
 from neurogenesis.listening.benchmark import known_ways, puddle
 from neurogenesis.listening.running_ear import CENTRE, SILENCE, STEP, RunningEar, Stretch, shapes, used_to
 from neurogenesis.listening.speech import (
-    TUNING_FROM, Heard, fetch, fetch_stories, named_like_readers, read_aloud, readers, recordings, said_to_babies, stories, strangers,
+    TUNING_FROM, Heard, fetch, fetch_stories, named_like_readers, readers, recordings, said_to_babies, stories, strangers,
 )
 from neurogenesis.listening.word_finder import WordFinder
 from neurogenesis.listening.word_memory import WordHearer, WordMemory
@@ -56,6 +60,19 @@ class Said(NamedTuple):
     in_mind: List[float] = []   # those heard with words in mind
 
 
+class Clip(NamedTuple):
+    stretches: List[Said]   # what the ear retained, possibly nothing
+    words: Tuple[Tuple[float, float], ...]   # reference intervals in this file only
+
+
+def _readers() -> Tuple[List[str], List[str], List[str]]:
+    """Split by reader name without loading the other readers' annotations."""
+    names = {p.parent.name for p in fetch("books").glob("*/*.TextGrid")}
+    if len(names) != 40:
+        raise ValueError(f"expected 40 LibriSpeech readers, found {len(names)}")
+    return readers(sorted(names))
+
+
 def _voice(name: str) -> Tuple[List[np.ndarray], list]:
     said = strangers()[name] if name.startswith("dr") else recordings([name])[name]
     waves = [wavfile.read(r.path)[1].astype(np.float64) / 32768 for r in said]
@@ -73,7 +90,7 @@ def remember(seed: int) -> WordMemory:
     return memory
 
 
-def _hear(job) -> List[List[Said]]:
+def _hear(job) -> List[List[Clip]]:
     """Raise an ear on some readers and let it hear others. One list per reader heard."""
     kind, seed, learn, test, with_words = job
     ear = RunningEar(seed=seed, **EARS[kind])
@@ -95,49 +112,122 @@ def _hear(job) -> List[List[Said]]:
         ear.learn_untold(heard)
     del heard, sounds
     hearer = WordHearer(ear, remember(seed)) if with_words else None
-    out: List[List[Said]] = []
+    out: List[List[Clip]] = []
     for name in test:
         out.append([])
-        for x, r in zip(*_voice(name)):
+        for x, r in zip(*_voice(name), strict=True):
+            kept = []
             borders: List[float] = []
             for t in sorted({round(t, 4) for p in hearer.hear(x) for t in (p.start, p.end)}) if hearer else ():
                 if not borders or t - borders[-1] > 0.025:   # a very short silence between words is one break
                     borders.append(t)
             for s in ear.hear(x):
                 if len(s.guess) > 1:
-                    out[-1].append(Said(s, *([t for t in times if s.edges[0] + NEAR < t < s.edges[-1] - NEAR] for times in (r.word_ends, borders))))
+                    inside = [[t for t in times if s.edges[0] + NEAR < t < s.edges[-1] - NEAR]
+                              for times in (r.word_ends, borders)]
+                    kept.append(Said(s, *inside))
+            out[-1].append(Clip(kept, r.word_spans))
     return out
 
 
-def score(said: List[Said], found: List[List[float]]) -> Dict[str, float]:
+def _matches(guesses: Sequence[float], ends: Sequence[float]) -> List[int | None]:
+    """Most ordered one-to-one pairs within 30 ms, then least total timing error.
+
+    Keep the best alignment of every prefix of ends to the guesses so far.
+    A nearest-first choice can use up the only match for the next break.
+    """
+    row = [(0, 0.0, ())] * (len(ends) + 1)
+    for i, t in enumerate(guesses):
+        previous, row = row, [row[0]]
+        for j, y in enumerate(ends):
+            best = max(previous[j + 1], row[j])  # leave t or y unmatched
+            distance = abs(t - y)
+            if distance <= NEAR + 1e-9:
+                n, cost, pairs = previous[j]
+                best = max(best, (n + 1, cost - distance, pairs + ((i, j),)))
+            row.append(best)
+    aligned: List[int | None] = [None] * len(guesses)
+    for i, j in row[-1][2]:
+        aligned[i] = j
+    return aligned
+
+
+def _nearest(guesses: List[float], ends: List[float]) -> List[int | None]:
+    """The historical nearest-unused rule, retained for comparison."""
+    matched, taken = [], set()
+    for t in guesses:
+        near = [(abs(t - y), j) for j, y in enumerate(ends) if j not in taken and abs(t - y) <= NEAR + 1e-9]
+        j = min(near)[1] if near else None
+        matched.append(j)
+        if j is not None:
+            taken.add(j)
+    return matched
+
+
+def score(said: List[Said], found: List[List[float]], *, ordered: bool = False) -> Dict[str, float]:
+    """Score only the stretches the ear retained, assuming perfect edges at pauses."""
     b_right = b_put = b_real = right = put = real = 0
     for x, ours in zip(said, found, strict=True):
-        match, taken = [-1], set()
-        for t in ours:
-            near = [(abs(t - y), j) for j, y in enumerate(x.ends) if j not in taken and abs(t - y) <= NEAR + 1e-9]
-            match.append(min(near)[1] if near else None)
-            taken.add(match[-1])
-        match.append(len(x.ends))
-        b_right += len(taken - {None}); b_put += len(ours); b_real += len(x.ends)
+        inside = _matches(ours, x.ends) if ordered else _nearest(ours, x.ends)
+        match = [-1, *inside, len(x.ends)]
+        b_right += sum(j is not None for j in inside)
+        b_put += len(ours)
+        b_real += len(x.ends)
         right += sum(a is not None and b == a + 1 for a, b in zip(match, match[1:]))
-        put += len(ours) + 1; real += len(x.ends) + 1
-    f1 = lambda r, p, q: 200.0 * r / max(p + q, 1)
-    return {"words": f1(right, put, real), "breaks": f1(b_right, b_put, b_real), "breaks_right": 100.0 * b_right / max(b_put, 1), "breaks_found": 100.0 * b_right / max(b_real, 1)}
+        put += len(ours) + 1
+        real += len(x.ends) + 1
+    return {
+        "words": 200.0 * right / max(put + real, 1),
+        "breaks": 200.0 * b_right / max(b_put + b_real, 1),
+        "breaks_right": 100.0 * b_right / max(b_put, 1),
+        "breaks_found": 100.0 * b_right / max(b_real, 1),
+    }
+
+
+def _span_scores(clips: List[Clip], found: List[List[float]]) -> Dict[str, float]:
+    """Compare actual word intervals in each file, including speech the ear missed.
+
+    Both lists of intervals are ordered and non-overlapping. If either endpoint
+    is too early, this guess cannot match this or any later reference. Likewise
+    a late guess rules out this reference for any later guess.
+    """
+    right = put = real = offset = 0
+    margin = NEAR + 1e-9
+    for clip in clips:
+        real += len(clip.words)
+        index = 0
+        stops = found[offset:offset + len(clip.stretches)]
+        for x, breaks in zip(clip.stretches, stops, strict=True):
+            edges = [x.stretch.edges[0], *breaks, x.stretch.edges[-1]]
+            for a, b in zip(edges, edges[1:]):
+                if not a < b:
+                    raise ValueError("word boundaries must increase within the stretch")
+                put += 1
+                while index < len(clip.words):
+                    start, end = clip.words[index]
+                    if a < start - margin or b < end - margin:
+                        break
+                    index += 1
+                    if a <= start + margin and b <= end + margin:
+                        right += 1
+                        break
+        offset += len(clip.stretches)
+    if offset != len(found):
+        raise ValueError("expected one set of breaks per stretch")
+    return {
+        "word_spans": 200.0 * right / max(put + real, 1),
+        "span_precision": 100.0 * right / max(put, 1),
+        "span_recall": 100.0 * right / max(real, 1),
+        "reference_words": real,
+        "predicted_words": put,
+        "matched_words": right,
+    }
 
 
 def _as_heard(said: List[Said]) -> List[Heard]:
-    """Best guesses, with the true ends moved to the nearest border between sounds."""
-    out = []
-    for x in said:
-        edges = x.stretch.edges[1:-1]
-        marked = [False] * len(edges)
-        for y in x.ends:
-            # As in score(), each end can support just one decision.
-            near = [(abs(t - y), j) for j, t in enumerate(edges) if not marked[j] and abs(t - y) <= NEAR + 1e-9]
-            if near:
-                marked[min(near)[1]] = True
-        out.append(Heard(tuple(x.stretch.guess), tuple(marked)))
-    return out
+    """Align each annotation to at most one sound boundary for tuning controls."""
+    return [Heard(tuple(x.stretch.guess), tuple(j is not None for j in _matches(x.stretch.edges[1:-1], x.ends)))
+            for x in said]
 
 
 def _clear(seed: int) -> List[Heard]:
@@ -149,11 +239,24 @@ def _clear(seed: int) -> List[Heard]:
 
 def _judge(job) -> Tuple[str, int, Dict[str, Dict[str, float]]]:
     kind, seed, what, learn, tests, tune, head_start = job
+    groups = {who: [x for clip in clips for x in clip.stretches] for who, clips in tests.items()}
+    test = [x for part in groups.values() for x in part]
     table = {}
-    test = [x for part in tests.values() for x in part]
     for name, found in _find(kind, seed, what, learn, test, tune, head_start).items():
-        rest = iter(found)
-        table[name] = {who: score(part, [next(rest) for _ in part]) for who, part in tests.items()}
+        if len(found) != len(test):
+            raise ValueError("expected one set of breaks per stretch")
+        table[name] = {}
+        offset = 0
+        for who, part in groups.items():
+            predicted = found[offset:offset + len(part)]
+            offset += len(part)
+            ordered = score(part, predicted, ordered=True)
+            table[name][who] = {
+                **score(part, predicted),
+                "ordered_words": ordered["words"],
+                "ordered_breaks": ordered["breaks"],
+                **_span_scores(tests[who], predicted),
+            }
     return kind, seed, table
 
 
@@ -165,15 +268,16 @@ def _find(kind, seed, what, learn, test, tune, head_start) -> Dict[str, List[Lis
     if what == "words in mind":
         return {what: [x.in_mind for x in test]}
     if what == "known ways":
-        # with as many random breaks as there are ends of words
+        # Only the explicit random control is given the reference rate.
         rng, places = random.Random(seed), sum(len(x.stretch.edges) - 2 for x in test)
-        share = sum(len(x.ends) for x in test) / places
+        share = sum(len(x.ends) for x in test) / max(places, 1)
         learned = _as_heard(learn)
-        found = known_ways(learned, _as_heard(test), learned if tune is learn else _as_heard(tune), seed, 2)
+        unlabelled = [Heard(tuple(x.stretch.guess), (False,) * (len(x.stretch.guess) - 1)) for x in test]
+        found = known_ways(learned, unlabelled, learned if tune is learn else _as_heard(tune), seed, 2)
         found["pauses alone"] = [[False] * (len(x.stretch.edges) - 2) for x in test]
         found["random, right number of breaks"] = [[rng.random() < share for _ in x.stretch.edges[1:-1]] for x in test]
         if kind == "taught":
-            found["PUDDLE, clear speech before"] = puddle(_clear(seed) + learned, _as_heard(test), 2)
+            found["PUDDLE, clear speech before"] = puddle(_clear(seed) + learned, unlabelled, 2)
         return {k: times(f) for k, f in found.items()}
     several, clear = what != "brain, best guesses only", kind == "taught" and what != "brain, no clear speech before"
     brain = WordFinder(seed=seed, head_start=CLEAR, trust_in_expectation=1 if clear else 2)
@@ -189,7 +293,7 @@ def _find(kind, seed, what, learn, test, tune, head_start) -> Dict[str, List[Lis
 
 def hear_all(kind: str, seed: int, final: bool) -> List[Tuple]:
     """The jobs for one ear: what the word finder learns from, then what it is tested on."""
-    learn, tune, last = readers(sorted(read_aloud()))
+    learn, tune, last = _readers()
     if final:
         learn = learn + tune
     random.Random(seed).shuffle(learn)
@@ -206,9 +310,9 @@ def _one_ear(pool, kind: str, seed: int, final: bool, who: Dict[str, int]):
     parts = pool.map(_hear, hear_all(kind, seed, final), chunksize=1)
     each = [reader for part in parts for reader in part]
     n_test = sum(who.values())
-    learn = [x for reader in each[:-n_test] for x in reader]
+    learn = [x for reader in each[:-n_test] for clip in reader for x in clip.stretches]
     heard = iter(each[-n_test:])
-    tests = {w: [x for _ in range(n) for x in next(heard)] for w, n in who.items()}
+    tests = {w: [clip for _ in range(n) for clip in next(heard)] for w, n in who.items()}
     jobs = []
     for what in (*WAYS[kind], *(["words in mind"] if kind == "taught" else []), "known ways"):
         head_start = ALONE if what == "brain, no clear speech before" else HEAD_START[kind]
@@ -229,7 +333,7 @@ def run(seeds: Sequence[int], final: bool, kinds: Sequence[str], processes: int 
         fetch("babies")
         fetch_stories()
     fetch("recordings")
-    who = {"readers": len(readers(sorted(read_aloud()))[2 if final else 1])}
+    who = {"readers": len(_readers()[2 if final else 1])}
     if final:
         who["strangers"] = len(strangers())
     out: Dict[str, Dict] = {f"{k} ear, {w}": {} for k in kinds for w in who}
@@ -262,10 +366,13 @@ if __name__ == "__main__":
         ap.error(f"choose 1 to {len(seeds)} brains")
     result = run(seeds[: args.brains], args.final, args.ears, args.processes)
     for kind, table in result.items():
-        print(f"\n{kind:42s}  words  (sd)  breaks  (sd)  right/found")
-        for name, r in sorted(table.items(), key=lambda x: -x[1]["mean"]["words"]):
+        print(f"\n{kind:42s}   spans  (sd)    precision/recall   words  ordered  breaks")
+        for name, r in sorted(table.items(), key=lambda x: -x[1]["mean"]["word_spans"]):
             m, sd = r["mean"], r["sd"]
-            print(f"  {name:40s} {m['words']:5.1f} ({sd['words']:3.1f})  {m['breaks']:5.1f} ({sd['breaks']:3.1f})  {m['breaks_right']:5.1f} / {m['breaks_found']:5.1f}")
+            print(f"  {name:40s}  {m['word_spans']:5.1f} ({sd['word_spans']:3.1f})   "
+                  f"{m['span_precision']:5.1f} / {m['span_recall']:5.1f}      {m['words']:5.1f}  "
+                  f"{m['ordered_words']:5.1f}    {m['breaks']:5.1f}")
     if args.out:
-        with open(args.out, "w") as f:
-            json.dump(result, f, indent=1)
+        path = Path(args.out)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(result, indent=1) + "\n", encoding="utf8")

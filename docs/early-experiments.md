@@ -53,7 +53,7 @@ The [original results](../results/word_finding_final.json) and [comparison with 
 
 ### What counts as a boundary
 
-The recording benchmark keeps pauses found by the ear. Inside each stretch it judges predicted boundaries against the original times, matching each at most once within 30 ms. The new “pauses alone” control leaves every such stretch intact. For the simple transition counters, the benchmark tunes a threshold on the training readers. It needs to move the word endings onto boundaries between the sounds it heard. Previously one ending could mark every nearby sound boundary, even when the sounds were perfectly aligned. It now marks just the nearest available one.
+The recording benchmark keeps pauses found by the ear. Inside each stretch it judges predicted boundaries against the original times, matching each at most once within 30 ms. The new “pauses alone” control leaves every such stretch intact. For the simple transition counters, the benchmark tunes a threshold on the training readers. It needs to move the word endings onto boundaries between the sounds it heard. Previously one ending could mark every nearby sound boundary, even when the sounds were perfectly aligned. It now matches in time order, choosing the largest number of distinct pairs and then the smallest total timing error. This avoids using the only available boundary for the next word. The random control alone receives the test set’s average rate of breaks. All tuned controls get only sound identities and lengths for the test recordings.
 
 To isolate that conversion, take the aligned sounds of each utterance, use their end times as candidate boundaries, and keep word ends that coincide at millisecond precision. As in `read_aloud()`, split at 100 ms pauses and at the end of the recording. Exclude each utterance’s final boundary. The [loader](../neurogenesis/listening/speech.py) retained 115,139 sounds in the training pool and 30,112 in development. The [conversion](../neurogenesis/listening/recordings_benchmark.py) produced these counts with perfect input.
 
@@ -64,6 +64,14 @@ To isolate that conversion, take the aligned sounds of each utterance, use their
 
 Each development seed uses 19 of the 24 available training readers. These counts cover the whole pool. They measure label conversion only. Neither the scoring of the actual timestamps nor the spiking learner depends on these converted labels.
 
+### Checking both ends of each word
+
+The original `words` score assumes that every stretch begins and ends at a word boundary. It omits speech the ear skipped and can count a short silence as a third word between two real words. The benchmark keeps that score for comparison. The separate `ordered_words` score changes only how nearby breaks are paired. For example, with true breaks at 100 and 140 ms, guesses at 127.5 and 157.5 ms can both be correct. Matching the nearest break first loses one.
+
+The new `word_spans` score compares each pair of consecutive predicted boundaries, including the start and end of the stretch, with non-silent word intervals in that recording. Both times have to be within 30 ms. Each interval gets at most one match. A missed recording still contributes every word to the recall denominator. With two correct words and an extra prediction for the silence between them, precision is 2/3, recall is 2/2 and F1 is 80%. The historical measure gives 100% in this example.
+
+The development set has 8,029 word intervals in 389 recordings from six readers. Its 400 interior gaps shorter than 100 ms are excluded from the reference words. Every ear and method uses the same set of intervals. The alignments are automatic, and normalization uses the full set of recordings for each reader. This tests offline segmentation, with no assessment of whether the words were identified correctly.
+
 ### Reproducing the speech experiments
 
 The [development scores](../results/word_finding_dev.json) show sensitivity to sound errors. On books, replacing 10% of aligned sounds at random lowered word F1 from 42.4% to 26.4%. On the final test, automatically choosing the initial bias for a break scored 9.5% on books compared with 47.0% for a bias chosen on development speech.
@@ -71,7 +79,7 @@ The [development scores](../results/word_finding_dev.json) show sensitivity to s
 Run these synthetic tests offline from the repository root.
 
 ```bash
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 -m pytest -q tests/test_doing.py tests/test_running_ear.py tests/test_word_finder.py tests/test_word_memory.py tests/test_word_race.py
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 -m pytest -q tests/test_doing.py tests/test_listening_benchmark.py tests/test_running_ear.py tests/test_word_finder.py tests/test_word_memory.py tests/test_word_race.py
 ```
 
 For the real-speech development benchmarks, install the speech extra. The [data loader](../neurogenesis/listening/speech.py) fetches corpora on first use into `~/.cache/hnn-speech` or `$HNN_SPEECH`. Allow space for hundreds of MB of recordings. The optional final recording test also uses the TIMIT sample, which has non-commercial terms. The repository stores only scores.
