@@ -58,7 +58,7 @@ class Doer(Actor):
             return False
         if "room" in wish and s.where not in wish["room"]:
             return False
-        if "thing" in wish and (s.where == HAND) != (wish["thing"] == "held"):
+        if "thing" in wish and ("thing", wish["thing"]) not in s.facts():
             return False
         return True
 
