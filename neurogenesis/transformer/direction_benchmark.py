@@ -6,6 +6,8 @@ object. First score that shortcut on the original development questions.
 Then ask about four objects, changing just the quality in a question or just
 the order of the two reference objects. Either change must switch the answer.
 Both possible targets are held out with every other object in the scene.
+A second control takes the learned model's answer about the reference
+itself, moves two places in the indicated direction and stops at the edge.
 
     python -m neurogenesis.transformer.direction_benchmark --workers 2 --out /tmp/directions.json
 """
@@ -114,14 +116,23 @@ def ask(model: Any) -> Choose:
 
 def score(
     choose: Choose, items: Sequence[Scene], kind: str, *, outcomes: dict[str, np.ndarray] | None = None,
+    answers: dict[str, np.ndarray] | None = None,
 ) -> dict[str, float]:
     """Keep the order of scenes and cues so direct and relational answers can be paired."""
     trials = [trial for group in blocks(items, kind) for trial in group]
-    correct = np.array([choose(scene, question) == target for scene, question, target in trials])
-    ends = np.array([target in (0, 3) for _, _, target in trials])
-    hits = correct.reshape(-1, 2, 2)
+    selected = np.array([choose(scene, question) for scene, question, _ in trials])
+    targets = np.array([target for _, _, target in trials])
+    if answers is not None:
+        answers[kind] = selected
     if outcomes is not None:
-        outcomes[kind] = hits
+        outcomes[kind] = (selected == targets).reshape(-1, 2, 2)
+    return _rates(selected, targets)
+
+
+def _rates(selected: np.ndarray, targets: np.ndarray) -> dict[str, float]:
+    correct = selected == targets
+    ends = (targets == 0) | (targets == 3)
+    hits = correct.reshape(-1, 2, 2)
     return {
         "accuracy": float(hits.mean()),
         "endpoint": float(correct[ends].mean()),
@@ -132,16 +143,18 @@ def score(
     }
 
 
-def paired_outcomes(direct: np.ndarray, shifted: np.ndarray) -> dict[str, dict[str, int]]:
-    """Was each question about the reference itself answered correctly on the same scene?"""
+def paired_outcomes(
+    direct: np.ndarray, shifted: np.ndarray, *, labels: tuple[str, str] = ("direct", "shifted"),
+) -> dict[str, dict[str, int]]:
+    """Count joint successes, losses and gains on the same questions or entire groups."""
     if direct.shape != shifted.shape or direct.shape[1:] != (2, 2) or not len(direct):
         raise ValueError("expected matching groups with two reference orders and two cues")
 
     def counts(a, b):
         return {
             "both": int((a & b).sum()),
-            "direct_only": int((a & ~b).sum()),
-            "shifted_only": int((~a & b).sum()),
+            f"{labels[0]}_only": int((a & ~b).sum()),
+            f"{labels[1]}_only": int((~a & b).sum()),
             "neither": int((~a & ~b).sum()),
         }
 
@@ -149,6 +162,16 @@ def paired_outcomes(direct: np.ndarray, shifted: np.ndarray) -> dict[str, dict[s
         "questions": counts(direct, shifted),
         "groups": counts(direct.all(axis=(1, 2)), shifted.all(axis=(1, 2))),
     }
+
+
+def two_steps(direct: np.ndarray, endpoints: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Move the predicted reference, using only its position and the direction control."""
+    if direct.shape != endpoints.shape or direct.ndim != 1 or not direct.size:
+        raise ValueError("expected one reference and one direction for each question")
+    if not np.isin(direct, (0, 1, 2, 3)).all() or not np.isin(endpoints, (0, 3)).all():
+        raise ValueError("expected positions in a four-object scene and directions to its endpoints")
+    moved = direct.astype(int) + np.where(endpoints == 0, -2, 2)
+    return moved.clip(0, 3), (moved < 0) | (moved > 3)
 
 
 def original_question_counts(seed: int) -> dict[str, dict[str, int]]:
@@ -178,7 +201,7 @@ def run_seed(seed: int) -> dict[str, Any]:
     }
     items, rule = scenes(seed), endpoint_rule(lessons)
     counts = {k: {"n": len(qs), "three_objects": sum(len(s) == 3 for s, _, _ in qs)} for k, qs in original.items()}
-    scores, matched = {}, {}
+    scores, matched, answers = {}, {}, {}
     for way in ("endpoint", "listed", "learned"):
         if way == "endpoint":
             choices = {"twice": rule, "invented": rule}
@@ -187,19 +210,36 @@ def run_seed(seed: int) -> dict[str, Any]:
             choices = {"twice": ask(model), "invented": ask(teach_invented(model, lessons)), "direct": ask(model)}
         outcomes: dict[str, np.ndarray] = {}
         results = {}
+        answers[way] = {}
         for kind, choose in choices.items():
             if kind in original:
                 qs = original[kind]
                 correct = sum(choose(s, q) == t for s, q, t in qs)
                 results[f"original_{kind}"] = {"accuracy": float(correct / len(qs))}
-            results[kind] = score(choose, items, kind, outcomes=outcomes)
+            results[kind] = score(choose, items, kind, outcomes=outcomes, answers=answers[way])
         scores[way] = results
         if "direct" in outcomes:
             matched[way] = {kind: paired_outcomes(outcomes["direct"], outcomes[kind])
                             for kind in ("twice", "invented")}
         print(f"Finished {way}, seed {seed}, {len(items)} sets of targets and references", flush=True)
+    # Reuse the very same predictions. No new forward passes or access to
+    # the correct reference when choosing a position for this control.
+    details = {}
+    scores["reference_steps"] = {}
+    for kind in ("twice", "invented"):
+        control, outside = two_steps(answers["learned"]["direct"], answers["endpoint"][kind])
+        targets = np.array([t for group in blocks(items, kind) for _, _, t in group])
+        learned = answers["learned"][kind]
+        scores["reference_steps"][kind] = _rates(control, targets)
+        details[kind] = {
+            "outside": int(outside.sum()),
+            "learned_right_when_outside": int((outside & (learned == targets)).sum()),
+            "same_choice": int((learned == control).sum()),
+            "learned_only_right": int(((learned == targets) & (control != targets)).sum()),
+            "control_only_right": int(((control == targets) & (learned != targets)).sum()),
+        }
     return {"seed": seed, "original": counts, "trials_per_condition": 16 * len(items),
-            "scores": scores, "paired_with_direct": matched}
+            "scores": scores, "paired_with_direct": matched, "reference_steps": details}
 
 
 def summarize(rows: Sequence[dict[str, Any]]) -> dict[str, Any]:
@@ -210,6 +250,10 @@ def summarize(rows: Sequence[dict[str, Any]]) -> dict[str, Any]:
     for kind, metrics in rows[0]["scores"]["learned"].items():
         summary[kind] = {}
         ways = ("learned", "listed") if kind == "direct" else ("learned", "listed", "endpoint")
+        if kind in ("twice", "invented") and any("reference_steps" in r["scores"] for r in rows):
+            if not all("reference_steps" in r["scores"] for r in rows):
+                raise ValueError("missing reference steps for one or more seeds")
+            ways += ("reference_steps",)
         for metric in metrics:
             by = {w: [r["scores"][w][kind][metric] for r in rows] for w in ways}
             summary[kind][metric] = {

@@ -10,6 +10,8 @@ fetched object depend on a successful wish, so their counts can differ even
 within a seed. The question about temperature also needs a clear hot or cold case.
 
 Use an empty directory for a new run. Reuse it to repeat the tests on saved minds.
+Add --directions-only to compare object choices across training stages instead.
+Keep both the initial checkpoints and the saved minds for this test.
 
     python -m neurogenesis.mind.operations_benchmark --dir /tmp/operation-minds --workers 2 --out /tmp/talk.json
 """
@@ -29,10 +31,13 @@ from neurogenesis.conversation.benchmark import evaluate, follow_ups, joined_bra
 from neurogenesis.mind.benchmark import JOINED, get_mind, test_one_talk
 from neurogenesis.mind.mind import Mind, learn_skills
 from neurogenesis.shared.scoring import paired
+from neurogenesis.transformer import direction_benchmark as directions
+from neurogenesis.transformer.episodes import build_reasoning_datasets
 from neurogenesis.transformer.fair_benchmark import DEV_SEEDS, choose_objects
-from neurogenesis.transformer.operations_benchmark import combined
+from neurogenesis.transformer.operations_benchmark import INVENTED, combined, teach_invented
 from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
 from neurogenesis.transformer.whole_brain_benchmark import raise_brain
+from neurogenesis.transformer.word_learning import build_word_lessons
 
 WAYS = ("together", "operations")
 
@@ -85,6 +90,43 @@ def run_job(job: Tuple[Path, int, str]) -> Dict[str, Any]:
     return {"seed": seed, "way": way, "scores": scores, "one_talk_trials": trials}
 
 
+def directions_job(job: Tuple[Path, int, str]) -> Dict[str, Any]:
+    """Test the same raw attention choices before and after skill training.
+
+    Each stage teaches the invented directions anew on a separate copy. No
+    conversation is routed and neither stored model acquires the new words.
+    """
+    folder, seed, way = job
+    prepare(folder, seed, way)
+    items = directions.scenes(seed)
+    train = build_reasoning_datasets(seed=seed)["train"]
+    lessons = build_word_lessons(train, 300, seed + 2, kinds=("relation",), relation_phrases=INVENTED)
+    scores: Dict[str, Dict[str, float]] = {}
+    outcomes: Dict[str, Dict[str, np.ndarray]] = {}
+    answers: Dict[str, Dict[str, np.ndarray]] = {}
+    for stage in ("before", "after"):
+        if stage == "before":
+            model = SpikingCorticalTransformer.load_checkpoint(folder / str(seed) / f"{way}.npz")
+        else:
+            model = get_mind(seed, JOINED, folder / way).model
+        _check(model, seed, way)
+        outcomes[stage], answers[stage] = {}, {}
+        for kind in ("direct", "twice", "invented"):
+            probe = teach_invented(model, lessons) if kind == "invented" else model
+            result = directions.score(directions.ask(probe), items, kind, outcomes=outcomes[stage], answers=answers[stage])
+            _check(probe, seed, way)
+            scores.setdefault(kind, {})[stage] = result["accuracy"]
+            scores[kind][stage + "_all_four"] = result["all_four"]
+    matched = {}
+    for kind in scores:
+        matched[kind] = directions.paired_outcomes(outcomes["before"][kind], outcomes["after"][kind],
+                                                    labels=("before", "after"))
+        matched[kind]["changed_choices"] = int(np.count_nonzero(answers["before"][kind] != answers["after"][kind]))
+    print(f"Finished directions for {way}, seed {seed}", flush=True)
+    return {"seed": seed, "way": way, "scores": scores, "trials_per_condition": int(outcomes["before"]["direct"].size),
+            "matched": matched}
+
+
 def summarize(rows: Sequence[Dict[str, Any]], seeds: Sequence[int]) -> Dict[str, Any]:
     """Pair by seed, regardless of training order. Require complete measurements."""
     if len(seeds) < 2 or len(set(seeds)) != len(seeds):
@@ -111,13 +153,14 @@ def main(argv: List[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dir", required=True, type=Path, help="experiment directory for shared resources and both sets of minds")
     ap.add_argument("--workers", type=int, default=2)
+    ap.add_argument("--directions-only", action="store_true", help="compare raw directional attention before and after training other skills")
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args(argv)
     if args.workers < 1:
         ap.error("workers must be positive")
     jobs = [(args.dir, seed, way) for way in WAYS for seed in DEV_SEEDS]
     with ProcessPoolExecutor(args.workers) as pool:
-        rows = list(pool.map(run_job, jobs))
+        rows = list(pool.map(directions_job if args.directions_only else run_job, jobs))
     report = {"seeds": list(DEV_SEEDS), "final": False, "summary": summarize(rows, DEV_SEEDS), "per_seed": rows}
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")

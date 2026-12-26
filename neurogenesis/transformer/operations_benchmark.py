@@ -9,7 +9,7 @@ holds: "blick" is two places to the right of something, "wug" two places to the 
 `after_n_lessons` is the learned brain with only the first n lessons about whole sentences.
 Seeds follow `fair_benchmark`. Use `whole_brain_benchmark --brains operations` for every other skill.
 
-    python3 -m neurogenesis.transformer.operations_benchmark --final --out results/operations_final.json
+    python3 -m neurogenesis.transformer.operations_benchmark --workers 1 --out /tmp/operations-dev.json
 """
 
 from __future__ import annotations
@@ -47,7 +47,8 @@ def teach_invented(model: Any, lessons: Sequence[WordLesson]) -> Any:
     else:
         settled = frozenset(w for w, _ in learner.hear(list(learner.heard_words)))
         for lesson, lr in zip(lessons, np.geomspace(learner.WORD_LR, learner.WORD_LR_END, n_lessons)):
-            learner.learn_words(lesson, lr, settled)
+            if learner.learn_words(lesson, lr, settled):
+                raise AssertionError("simultaneous spikes during an invented word lesson")
     return learner
 
 

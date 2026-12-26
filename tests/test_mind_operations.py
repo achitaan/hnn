@@ -86,6 +86,56 @@ def test_mixed_trials_count_answers_and_skip_inapplicable_skill(tmp_path, monkey
     }
 
 
+def test_direction_comparison_keeps_changed_wrong_choices(tmp_path, monkeypatch):
+    # The two checkpoints have equal scores but never pick the same object.
+    # Both copies learn to give the same answer for the invented words.
+    scene = benchmark.directions.Scene(("apple", "coffee"), ("fire", "ice"), ("hot", "cold"))
+    monkeypatch.setattr(benchmark.directions, "scenes", lambda seed: [scene])
+    monkeypatch.setattr(benchmark, "build_reasoning_datasets", lambda seed: {"train": []})
+    monkeypatch.setattr(benchmark, "build_word_lessons", lambda *a, **kw: [None] * 300)
+    monkeypatch.setattr(benchmark, "prepare", lambda *args: None)
+    monkeypatch.setattr(benchmark, "_check", lambda *args: None)
+    monkeypatch.setattr(benchmark.SpikingCorticalTransformer, "load_checkpoint", lambda path: 0)
+    monkeypatch.setattr(benchmark, "get_mind", lambda *args: SimpleNamespace(model=1))
+    monkeypatch.setattr(benchmark.directions, "ask", lambda selected: lambda scene, question: selected)
+    taught = []
+
+    def teach(model, lessons):
+        taught.append((model, len(lessons)))
+        return 2
+
+    monkeypatch.setattr(benchmark, "teach_invented", teach)
+    row = benchmark.directions_job((tmp_path, 1, "operations"))
+    assert taught == [(0, 300), (1, 300)]
+    assert row["trials_per_condition"] == 16
+    for kind in ("direct", "twice"):
+        assert row["scores"][kind]["before"] == row["scores"][kind]["after"] == .25
+        assert row["matched"][kind]["changed_choices"] == 16
+        assert row["matched"][kind]["questions"] == {"both": 0, "before_only": 4, "after_only": 4, "neither": 8}
+        assert row["matched"][kind]["groups"]["neither"] == 4
+    assert row["matched"]["invented"]["changed_choices"] == 0
+    assert row["matched"]["invented"]["questions"]["both"] == 4
+
+
+def test_invented_lessons_reject_simultaneous_spikes():
+    model = SimpleNamespace(operations=None, heard_words=[], hear=lambda _: [], WORD_LR=.1, WORD_LR_END=.01,
+                            learn_words=lambda *args: 1)
+    with pytest.raises(AssertionError, match="simultaneous"):
+        benchmark.teach_invented(model, [object()])
+
+
+@pytest.mark.parametrize("ties, signs, error", [(1, True, "simultaneous"), (0, False, "Dale")])
+def test_joint_pretraining_rejects_invalid_models(monkeypatch, ties, signs, error):
+    from neurogenesis.transformer import whole_brain_benchmark as whole
+
+    net = SimpleNamespace(verify_dales_law=lambda: signs)
+    model = SimpleNamespace(cortex=net, sensory_brain=SimpleNamespace(net=net))
+    run = {"model": model, "summary": {"pretrain_simultaneous_ties": ties}}
+    monkeypatch.setattr(whole, "pretrain_neurogenesis_gpt", lambda **kw: run)
+    with pytest.raises(AssertionError, match=error):
+        whole.raise_brain("words", 1)
+
+
 def test_operations_comparison_requires_all_observations_once():
     rows = trials()
     for invalid in [rows[:-1], rows + rows[:1]]:

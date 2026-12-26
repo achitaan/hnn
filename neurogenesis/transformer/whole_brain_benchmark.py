@@ -67,9 +67,15 @@ def raise_brain(which: str, seed: int) -> SpikingCorticalTransformer:
     options = dict(BRAINS[which])
     world = RoomWorld(seed, films=True, close_ups=CLOSE_UPS) if options.pop("films", False) else None
     with tempfile.TemporaryDirectory() as tmp:
-        return pretrain_neurogenesis_gpt(
+        run = pretrain_neurogenesis_gpt(
             checkpoint_dir=tmp, seed=seed, reuse_sensory_checkpoint=False, world=world, verbose=False, **options
-        )["model"]
+        )
+    model = run["model"]
+    if run["summary"]["pretrain_simultaneous_ties"]:
+        raise AssertionError(f"simultaneous spikes while raising {which}, seed {seed}")
+    if not (model.cortex.verify_dales_law() and model.sensory_brain.net.verify_dales_law()):
+        raise AssertionError(f"Dale's law violated while raising {which}, seed {seed}")
+    return model
 
 
 def in_busy_rooms(model: SpikingCorticalTransformer, questions: Sequence[Any], seed: int) -> Dict[str, Dict[str, float]]:

@@ -6,7 +6,7 @@ from collections import Counter
 import numpy as np
 import pytest
 
-from neurogenesis.transformer.direction_benchmark import PHRASES, Scene, blocks, endpoint_rule, paired_outcomes, scenes, score, summarize
+from neurogenesis.transformer.direction_benchmark import PHRASES, Scene, blocks, endpoint_rule, paired_outcomes, scenes, score, summarize, two_steps
 from neurogenesis.transformer.episodes import build_reasoning_datasets
 from neurogenesis.transformer.word_learning import WordLesson, training_pairs
 
@@ -80,6 +80,28 @@ def test_completing_a_block_requires_both_the_reference_and_its_position():
     assert score(reference, ITEMS, "twice")["accuracy"] == 0.
 
 
+def test_two_steps_stop_at_edges_without_wrapping_or_using_the_target():
+    direct = np.tile(np.arange(4, dtype=np.uint8), 2)
+    endpoints = np.repeat([0, 3], 4)
+    selected, outside = two_steps(direct, endpoints)
+    np.testing.assert_array_equal(selected, [0, 0, 0, 1, 2, 3, 3, 3])
+    np.testing.assert_array_equal(outside, [True, True, False, False, False, False, True, True])
+    with pytest.raises(ValueError, match="each question"):
+        two_steps(direct, endpoints[1:])
+    with pytest.raises(ValueError, match="four-object"):
+        two_steps(direct, np.ones_like(endpoints))
+
+
+def test_reference_control_uses_the_model_answer_even_if_wrong():
+    answers = {}
+    score(lambda scene, q: scene.index("fire"), ITEMS, "direct", answers=answers)
+    score(lambda scene, q: 0 if "left" in q else 3, ITEMS, "twice", answers=answers)
+    moved, outside = two_steps(answers["direct"], answers["twice"])
+    targets = [t for group in blocks(ITEMS, "twice") for _, _, t in group]
+    assert not outside.any()
+    assert (moved == targets).sum() == 8
+
+
 def test_equal_group_scores_can_come_from_different_groups():
     # Each condition passes one group and misses one question in the other.
     direct = np.array([[[True, True], [True, True]], [[False, True], [True, True]]])
@@ -122,5 +144,11 @@ def test_comparison_uses_seed_means_and_fails_on_duplicate_brains():
 
     summary = summarize([row(2, .5), row(1, 1.)])["twice"]["accuracy"]
     assert summary["learned_minus_endpoint"]["mean"] == pytest.approx(0.25)
+    rows = [row(2, .5), row(1, 1.)]
+    rows[0]["scores"]["reference_steps"] = {"twice": {"accuracy": .8}}
+    with pytest.raises(ValueError, match="missing reference steps"):
+        summarize(rows)
+    rows[1]["scores"]["reference_steps"] = {"twice": {"accuracy": 1.}}
+    assert summarize(rows)["twice"]["accuracy"]["learned_minus_reference_steps"]["mean"] == pytest.approx(-.15)
     with pytest.raises(ValueError, match="distinct"):
         summarize([row(1, 1.), row(1, .5)])
