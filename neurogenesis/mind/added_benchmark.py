@@ -38,6 +38,8 @@ from neurogenesis.shared.scoring import paired
 from neurogenesis.transformer.fair_benchmark import DEV_SEEDS, FINAL_SEEDS
 
 WAYS = ("without", "follow_ups", "dictionary")
+PARTS = ("asked again", "unknown words", "only talking", "every skill")
+AGAINST = (("follow_ups", "without"), ("dictionary", "follow_ups"))
 EXPECTS = Listener.EXPECTS
 
 
@@ -78,30 +80,32 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--final", action="store_true", help="report on the reserved final seeds and wordings")
     ap.add_argument("--dir", type=Path, default=Path("/tmp/brains"), help="where raised minds are kept")
     ap.add_argument("--conversations", type=int, default=30, help="per mind and set of wordings")
+    ap.add_argument("--ways", nargs="+", default=WAYS, choices=WAYS)
+    ap.add_argument("--parts", nargs="+", default=PARTS, choices=PARTS)
     ap.add_argument("--seeds", type=int, nargs="+")
     ap.add_argument("--workers", type=int)
     ap.add_argument("--out", type=Path)
     args = ap.parse_args(argv)
     seeds = args.seeds or (FINAL_SEEDS if args.final else DEV_SEEDS)
     sets = ("final_3", "final_5") if args.final else ("second", "third")
-    parts = ("asked again", "unknown words", *(f"{who}, {s}" for who in ("only talking", "every skill") for s in sets))
-    jobs = [(s, way, part, args.dir, args.final, args.conversations) for part in parts for s in seeds for way in WAYS]
+    ways = [w for w in WAYS if w in args.ways]
+    against = [x for x in AGAINST if {*x} <= {*ways}] if len(seeds) > 1 else []
+    parts = [p for part in args.parts for p in ([part] if part in PARTS[:2] else [f"{part}, {s}" for s in sets])]
+    jobs = [(s, way, part, args.dir, args.final, args.conversations) for part in parts for s in seeds for way in ways]
     with ProcessPoolExecutor(args.workers or os.cpu_count() or 1) as pool:
         rows = list(pool.map(run_job, jobs))
-    per_seed: Dict[str, List[Dict[str, Any]]] = {way: [{"seed": s} for s in seeds] for way in WAYS}
+    per_seed: Dict[str, List[Dict[str, Any]]] = {way: [{"seed": s} for s in seeds] for way in ways}
     for row in rows:
         per_seed[row["way"]][list(seeds).index(row["seed"])].update(row["scores"])
     summary: Dict[str, Dict[str, Any]] = {}
-    for k in per_seed["without"][0]:
-        if k == "seed" or any(k not in r for way in WAYS for r in per_seed[way]):
+    for k in per_seed[ways[0]][0]:
+        if k == "seed" or any(k not in r for way in ways for r in per_seed[way]):
             continue
-        score = {way: [r[k] for r in per_seed[way]] for way in WAYS}
-        summary[k] = {way: round(float(np.mean(v)), 4) for way, v in score.items()}
-        if len(seeds) > 1:
-            for way, base in (("follow_ups", "without"), ("dictionary", "follow_ups")):
-                summary[k][f"{way} against {base}"] = [round(x, 4) for x in paired(score[way], score[base])]
-        print(f"{k:48s}" + "".join(f"{100 * summary[k][way]:8.1f}" for way in WAYS)
-              + "".join(f"   {100 * d[0]:+5.1f} [{100 * d[1]:+5.1f}, {100 * d[2]:+5.1f}]" for d in (summary[k].get(f"{a} against {b}") for a, b in (("follow_ups", "without"), ("dictionary", "follow_ups"))) if d))
+        score = {way: [r[k] for r in per_seed[way]] for way in ways}
+        differences = {f"{way} against {base}": [round(x, 4) for x in paired(score[way], score[base])] for way, base in against}
+        summary[k] = {**{way: round(float(np.mean(v)), 4) for way, v in score.items()}, **differences}
+        print(f"{k:52s}" + "".join(f"{100 * summary[k][way]:8.1f}" for way in ways)
+              + "".join("   {:+5.1f} [{:+5.1f}, {:+5.1f}]".format(*(100 * x for x in d)) for d in differences.values()))
     if args.out:
         args.out.write_text(json.dumps({"seeds": list(seeds), "conversations": args.conversations, "summary": summary, "per_seed": per_seed}, indent=1) + "\n")
     return 0

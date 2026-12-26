@@ -491,8 +491,11 @@ class Listener:
         return [p or LITTLE for p, _ in self.plays.sort([self._word_cues(shape, i, kind) for i in range(len(shape))], allowed)]
 
     def _could_ask_again(self, words: Sequence[str], sorts: Sequence[Optional[str]], kind: str, here: Container[str]) -> bool:
-        """Whether it speaks of nothing but things in view. With a word for sensing in it, it is a question of its own."""
-        if kind == DESCRIBE and "act" in sorts or any(s == THING and w not in here for w, s in zip(words, sorts)):
+        """
+        Whether it speaks of nothing but things in view. With a word for sensing in it, it is a question
+        of its own, and with a word it does not know it is about that word ("is the dax hot ?").
+        """
+        if NEW in sorts or kind == DESCRIBE and "act" in sorts or any(s == THING and w not in here for w, s in zip(words, sorts)):
             return False
         if kind != ADD or THING not in sorts or self.outcomes is None:
             return True

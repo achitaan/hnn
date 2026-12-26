@@ -45,6 +45,7 @@ Collected from the working notes of every line of work, December 2026. The score
 - **Adding lesson wordings gains mostly on practice wordings.** 25 more wordings against the commonest mistakes gave 1.3 points there and nothing on fresh ones. Twice as many lessons (12,000) gave nothing either.
 - **A rare way of asking loses inside a large group of lessons.** Each group gets the same number of lessons, so it needs a group of its own.
 - **Lessons share their little words, so one lesson can break another.** Teaching "i hold the apple" as mentioning a thing turned "i touched the apple" into "i see an apple" and cost word forms 28 points.
+- **Expecting a follow-up after every question** also swallowed questions about things it was only told of (71.4% to 62.3%). Leaving out sentences with an unknown word mended that and kept most of the gain.
 - **Three listeners voting are no better than one** (76.8% against 76.5%, tuning), and three circuits voting on what a sentence wants added under 1 point.
 - **Trust measured on sentences like its own lessons is too high:** it then asked back 0.3% of the time. Measured on wordings held back from the lessons it asks about 10%.
 - **When all cues of a question vote together,** one unfamiliar word turned every answer to that wording around, so brains were all right or all wrong. Using only the words right around the verb made 20 of 20 tuning brains agree.
