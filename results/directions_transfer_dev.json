@@ -1,0 +1,345 @@
+{
+  "seeds": [1, 2, 3, 4],
+  "final": false,
+  "training_and_test": "2257606",
+  "lessons": 300,
+  "method": {
+    "direct": "Direct question before and after the new word lessons.",
+    "twice": "Repeated English direction before and after.",
+    "only": "After all lessons, then with only the changes for blick and wug kept.",
+    "masked": "After all lessons, then with both invented words replaced by the same unfamiliar word zayvex at test.",
+    "counts": "Losses and gains are relative to the first of two conditions. A switch between wrong answers also changes a choice."
+  },
+  "summary": {
+    "together": {
+      "twice": {
+        "pooled_counts": {"right_both": 253, "losses": 65, "gains": 457, "wrong_both": 2249, "changed_choices": 1199},
+        "accuracy": {
+          "before": 0.10424934612360909,
+          "after": 0.24911787045641914,
+          "second_minus_first": {"mean": 0.14486852433281006, "low": -0.15114769261832306, "high": 0.44088474128394317}
+        },
+        "all_four": {"before": 0.0, "after": 0.0, "second_minus_first": {"mean": 0.0, "low": 0.0, "high": 0.0}}
+      },
+      "direct": {
+        "pooled_counts": {"right_both": 1470, "losses": 1196, "gains": 57, "wrong_both": 301, "changed_choices": 1376},
+        "accuracy": {
+          "before": 0.88157281916758,
+          "after": 0.47511841048102843,
+          "second_minus_first": {"mean": -0.4064544086865515, "low": -1.1546392635079805, "high": 0.3417304461348775}
+        },
+        "all_four": {
+          "before": 0.7370668695635003,
+          "after": 0.38659591194968557,
+          "second_minus_first": {"mean": -0.35047095761381475, "low": -1.0005048018466138, "high": 0.29956288661898434}
+        }
+      },
+      "only": {
+        "pooled_counts": {"right_both": 96, "losses": 449, "gains": 104, "wrong_both": 2375, "changed_choices": 1376},
+        "accuracy": {
+          "after": 0.19395271942231174,
+          "only": 0.06537965558139075,
+          "second_minus_first": {"mean": -0.128573063840921, "low": -0.4024400447809192, "high": 0.14529391709907724}
+        },
+        "all_four": {"after": 0.0, "only": 0.0, "second_minus_first": {"mean": 0.0, "low": 0.0, "high": 0.0}}
+      },
+      "masked": {
+        "pooled_counts": {"right_both": 481, "losses": 64, "gains": 44, "wrong_both": 2435, "changed_choices": 152},
+        "accuracy": {
+          "after": 0.19395271942231174,
+          "masked": 0.18889651628975246,
+          "second_minus_first": {"mean": -0.005056203132559269, "low": -0.03483128567662456, "high": 0.02471887941150602}
+        },
+        "all_four": {"after": 0.0, "masked": 0.0, "second_minus_first": {"mean": 0.0, "low": 0.0, "high": 0.0}}
+      }
+    },
+    "operations": {
+      "twice": {
+        "pooled_counts": {"right_both": 30, "losses": 2773, "gains": 62, "wrong_both": 159, "changed_choices": 2973},
+        "accuracy": {
+          "before": 0.9270269473899865,
+          "after": 0.03192917678682503,
+          "second_minus_first": {"mean": -0.8950977706031614, "low": -0.957558793211581, "high": -0.8326367479947419}
+        },
+        "all_four": {
+          "before": 0.7640978742730764,
+          "after": 0.0,
+          "second_minus_first": {"mean": -0.7640978742730765, "low": -0.8729624529999961, "high": -0.655233295546157}
+        }
+      },
+      "direct": {
+        "pooled_counts": {"right_both": 1596, "losses": 1104, "gains": 55, "wrong_both": 269, "changed_choices": 1182},
+        "accuracy": {
+          "before": 0.8934622504208505,
+          "after": 0.5521080841398606,
+          "second_minus_first": {"mean": -0.3413541662809899, "low": -0.8829524206146204, "high": 0.2002440880526406}
+        },
+        "all_four": {
+          "before": 0.7640978742730764,
+          "after": 0.355070615873345,
+          "second_minus_first": {"mean": -0.4090272583997315, "low": -0.9379590161684581, "high": 0.11990449936899511}
+        }
+      },
+      "only": {
+        "pooled_counts": {"right_both": 2060, "losses": 701, "gains": 72, "wrong_both": 191, "changed_choices": 823},
+        "accuracy": {
+          "after": 0.9131346966852778,
+          "only": 0.71345423374357,
+          "second_minus_first": {"mean": -0.19968046294170785, "low": -0.4930601785316512, "high": 0.0936992526482355}
+        },
+        "all_four": {
+          "after": 0.7640978742730764,
+          "only": 0.5216947809602797,
+          "second_minus_first": {"mean": -0.24240309331279686, "low": -0.5277310552197287, "high": 0.04292486859413497}
+        }
+      },
+      "masked": {
+        "pooled_counts": {"right_both": 1116, "losses": 1645, "gains": 42, "wrong_both": 221, "changed_choices": 1780},
+        "accuracy": {
+          "after": 0.9131346966852778,
+          "masked": 0.39499805387503334,
+          "second_minus_first": {"mean": -0.5181366428102445, "low": -0.9963296851150283, "high": -0.03994360050546081}
+        },
+        "all_four": {
+          "after": 0.7640978742730764,
+          "masked": 0.2214768118785976,
+          "second_minus_first": {"mean": -0.5426210623944788, "low": -0.8025277712618379, "high": -0.28271435352711966}
+        }
+      }
+    }
+  },
+  "per_seed": [
+    {
+      "way": "together",
+      "seed": 1,
+      "trials_per_condition": 848,
+      "changed_words": ["blick", "brighter", "does", "how", "i", "me", "one", "round", "she", "tell", "the", "to", "want", "wug"],
+      "scores": {
+        "before": {
+          "direct": {"accuracy": 0.8985849056603774, "all_four": 0.7547169811320755},
+          "twice": {"accuracy": 0.04009433962264151, "all_four": 0.0}
+        },
+        "after": {
+          "invented": {"accuracy": 0.06132075471698113, "all_four": 0.0},
+          "direct": {"accuracy": 0.8985849056603774, "all_four": 0.7547169811320755},
+          "twice": {"accuracy": 0.04009433962264151, "all_four": 0.0}
+        },
+        "only": {"invented": {"accuracy": 0.06132075471698113, "all_four": 0.0}},
+        "masked": {"invented": {"accuracy": 0.04009433962264151, "all_four": 0.0}}
+      },
+      "comparisons": {
+        "direct": {"right_both": 762, "losses": 0, "gains": 0, "wrong_both": 86, "changed_choices": 0},
+        "twice": {"right_both": 34, "losses": 0, "gains": 0, "wrong_both": 814, "changed_choices": 0},
+        "only": {"right_both": 52, "losses": 0, "gains": 0, "wrong_both": 796, "changed_choices": 0},
+        "masked": {"right_both": 34, "losses": 18, "gains": 0, "wrong_both": 796, "changed_choices": 36}
+      }
+    },
+    {
+      "way": "operations",
+      "seed": 1,
+      "trials_per_condition": 848,
+      "changed_words": ["blick", "brighter", "does", "how", "i", "me", "one", "round", "she", "tell", "the", "to", "want", "wug"],
+      "scores": {
+        "before": {
+          "direct": {"accuracy": 0.8985849056603774, "all_four": 0.7547169811320755},
+          "twice": {"accuracy": 0.9292452830188679, "all_four": 0.7547169811320755}
+        },
+        "after": {
+          "invented": {"accuracy": 0.9198113207547169, "all_four": 0.7547169811320755},
+          "direct": {"accuracy": 0.8820754716981132, "all_four": 0.6886792452830188},
+          "twice": {"accuracy": 0.01179245283018868, "all_four": 0.0}
+        },
+        "only": {"invented": {"accuracy": 0.8136792452830188, "all_four": 0.5283018867924528}},
+        "masked": {"invented": {"accuracy": 0.05660377358490566, "all_four": 0.0}}
+      },
+      "comparisons": {
+        "direct": {"right_both": 732, "losses": 30, "gains": 16, "wrong_both": 70, "changed_choices": 46},
+        "twice": {"right_both": 1, "losses": 787, "gains": 9, "wrong_both": 51, "changed_choices": 832},
+        "only": {"right_both": 674, "losses": 106, "gains": 16, "wrong_both": 52, "changed_choices": 138},
+        "masked": {"right_both": 48, "losses": 732, "gains": 0, "wrong_both": 68, "changed_choices": 766}
+      }
+    },
+    {
+      "way": "together",
+      "seed": 2,
+      "trials_per_condition": 624,
+      "changed_words": ["blick", "bright", "brighter", "does", "how", "i", "me", "one", "she", "tell", "the", "to", "want", "wug"],
+      "scores": {
+        "before": {
+          "direct": {"accuracy": 0.8846153846153846, "all_four": 0.7692307692307693},
+          "twice": {"accuracy": 0.04487179487179487, "all_four": 0.0}
+        },
+        "after": {
+          "invented": {"accuracy": 0.4150641025641026, "all_four": 0.0},
+          "direct": {"accuracy": 0.03685897435897436, "all_four": 0.0},
+          "twice": {"accuracy": 0.4342948717948718, "all_four": 0.0}
+        },
+        "only": {"invented": {"accuracy": 0.05128205128205128, "all_four": 0.0}},
+        "masked": {"invented": {"accuracy": 0.4342948717948718, "all_four": 0.0}}
+      },
+      "comparisons": {
+        "direct": {"right_both": 4, "losses": 548, "gains": 19, "wrong_both": 53, "changed_choices": 608},
+        "twice": {"right_both": 4, "losses": 24, "gains": 267, "wrong_both": 329, "changed_choices": 586},
+        "only": {"right_both": 4, "losses": 255, "gains": 28, "wrong_both": 337, "changed_choices": 608},
+        "masked": {"right_both": 259, "losses": 0, "gains": 12, "wrong_both": 353, "changed_choices": 24}
+      }
+    },
+    {
+      "way": "operations",
+      "seed": 2,
+      "trials_per_condition": 624,
+      "changed_words": ["blick", "bright", "brighter", "does", "how", "i", "me", "one", "she", "tell", "the", "to", "want", "wug"],
+      "scores": {
+        "before": {
+          "direct": {"accuracy": 0.9038461538461539, "all_four": 0.7948717948717948},
+          "twice": {"accuracy": 0.9278846153846154, "all_four": 0.7948717948717948}
+        },
+        "after": {
+          "invented": {"accuracy": 0.9166666666666666, "all_four": 0.7948717948717948},
+          "direct": {"accuracy": 0.8253205128205128, "all_four": 0.6025641025641025},
+          "twice": {"accuracy": 0.05448717948717949, "all_four": 0.0}
+        },
+        "only": {"invented": {"accuracy": 0.9294871794871795, "all_four": 0.7948717948717948}},
+        "masked": {"invented": {"accuracy": 0.44871794871794873, "all_four": 0.34615384615384615}}
+      },
+      "comparisons": {
+        "direct": {"right_both": 507, "losses": 57, "gains": 8, "wrong_both": 52, "changed_choices": 79},
+        "twice": {"right_both": 19, "losses": 560, "gains": 15, "wrong_both": 30, "changed_choices": 599},
+        "only": {"right_both": 570, "losses": 2, "gains": 10, "wrong_both": 42, "changed_choices": 20},
+        "masked": {"right_both": 274, "losses": 298, "gains": 6, "wrong_both": 46, "changed_choices": 322}
+      }
+    },
+    {
+      "way": "together",
+      "seed": 3,
+      "trials_per_condition": 784,
+      "changed_words": [
+        "blick",
+        "bright",
+        "brighter",
+        "does",
+        "how",
+        "i",
+        "me",
+        "one",
+        "round",
+        "she",
+        "tell",
+        "the",
+        "to",
+        "want",
+        "wug"
+      ],
+      "scores": {
+        "before": {
+          "direct": {"accuracy": 0.8316326530612245, "all_four": 0.6326530612244898},
+          "twice": {"accuracy": 0.0625, "all_four": 0.0}
+        },
+        "after": {
+          "invented": {"accuracy": 0.25255102040816324, "all_four": 0.0},
+          "direct": {"accuracy": 0.05357142857142857, "all_four": 0.0},
+          "twice": {"accuracy": 0.25255102040816324, "all_four": 0.0}
+        },
+        "only": {"invented": {"accuracy": 0.10204081632653061, "all_four": 0.0}},
+        "masked": {"invented": {"accuracy": 0.25255102040816324, "all_four": 0.0}}
+      },
+      "comparisons": {
+        "direct": {"right_both": 4, "losses": 648, "gains": 38, "wrong_both": 94, "changed_choices": 768},
+        "twice": {"right_both": 8, "losses": 41, "gains": 190, "wrong_both": 545, "changed_choices": 613},
+        "only": {"right_both": 4, "losses": 194, "gains": 76, "wrong_both": 510, "changed_choices": 768},
+        "masked": {"right_both": 166, "losses": 32, "gains": 32, "wrong_both": 554, "changed_choices": 64}
+      }
+    },
+    {
+      "way": "operations",
+      "seed": 3,
+      "trials_per_condition": 784,
+      "changed_words": [
+        "blick",
+        "bright",
+        "brighter",
+        "does",
+        "how",
+        "i",
+        "me",
+        "one",
+        "round",
+        "she",
+        "tell",
+        "the",
+        "to",
+        "want",
+        "wug"
+      ],
+      "scores": {
+        "before": {
+          "direct": {"accuracy": 0.8469387755102041, "all_four": 0.673469387755102},
+          "twice": {"accuracy": 0.9030612244897959, "all_four": 0.673469387755102}
+        },
+        "after": {
+          "invented": {"accuracy": 0.8915816326530612, "all_four": 0.673469387755102},
+          "direct": {"accuracy": 0.2002551020408163, "all_four": 0.05612244897959184},
+          "twice": {"accuracy": 0.05102040816326531, "all_four": 0.0}
+        },
+        "only": {"invented": {"accuracy": 0.5637755102040817, "all_four": 0.3469387755102041}},
+        "masked": {"invented": {"accuracy": 0.29081632653061223, "all_four": 0.09183673469387756}}
+      },
+      "comparisons": {
+        "direct": {"right_both": 139, "losses": 525, "gains": 18, "wrong_both": 102, "changed_choices": 549},
+        "twice": {"right_both": 10, "losses": 698, "gains": 30, "wrong_both": 46, "changed_choices": 774},
+        "only": {"right_both": 412, "losses": 287, "gains": 30, "wrong_both": 55, "changed_choices": 323},
+        "masked": {"right_both": 208, "losses": 491, "gains": 20, "wrong_both": 65, "changed_choices": 552}
+      }
+    },
+    {
+      "way": "together",
+      "seed": 4,
+      "trials_per_condition": 768,
+      "changed_words": ["blick", "brighter", "does", "how", "i", "me", "one", "round", "she", "tell", "the", "to", "want", "wug"],
+      "scores": {
+        "before": {
+          "direct": {"accuracy": 0.9114583333333334, "all_four": 0.7916666666666666},
+          "twice": {"accuracy": 0.26953125, "all_four": 0.0}
+        },
+        "after": {
+          "invented": {"accuracy": 0.046875, "all_four": 0.0},
+          "direct": {"accuracy": 0.9114583333333334, "all_four": 0.7916666666666666},
+          "twice": {"accuracy": 0.26953125, "all_four": 0.0}
+        },
+        "only": {"invented": {"accuracy": 0.046875, "all_four": 0.0}},
+        "masked": {"invented": {"accuracy": 0.028645833333333332, "all_four": 0.0}}
+      },
+      "comparisons": {
+        "direct": {"right_both": 700, "losses": 0, "gains": 0, "wrong_both": 68, "changed_choices": 0},
+        "twice": {"right_both": 207, "losses": 0, "gains": 0, "wrong_both": 561, "changed_choices": 0},
+        "only": {"right_both": 36, "losses": 0, "gains": 0, "wrong_both": 732, "changed_choices": 0},
+        "masked": {"right_both": 22, "losses": 14, "gains": 0, "wrong_both": 732, "changed_choices": 28}
+      }
+    },
+    {
+      "way": "operations",
+      "seed": 4,
+      "trials_per_condition": 768,
+      "changed_words": ["blick", "brighter", "does", "how", "i", "me", "one", "round", "she", "tell", "the", "to", "want", "wug"],
+      "scores": {
+        "before": {
+          "direct": {"accuracy": 0.9244791666666666, "all_four": 0.8333333333333334},
+          "twice": {"accuracy": 0.9479166666666666, "all_four": 0.8333333333333334}
+        },
+        "after": {
+          "invented": {"accuracy": 0.9244791666666666, "all_four": 0.8333333333333334},
+          "direct": {"accuracy": 0.30078125, "all_four": 0.07291666666666667},
+          "twice": {"accuracy": 0.010416666666666666, "all_four": 0.0}
+        },
+        "only": {"invented": {"accuracy": 0.546875, "all_four": 0.4166666666666667}},
+        "masked": {"invented": {"accuracy": 0.7838541666666666, "all_four": 0.4479166666666667}}
+      },
+      "comparisons": {
+        "direct": {"right_both": 218, "losses": 492, "gains": 13, "wrong_both": 45, "changed_choices": 508},
+        "twice": {"right_both": 0, "losses": 728, "gains": 8, "wrong_both": 32, "changed_choices": 768},
+        "only": {"right_both": 404, "losses": 306, "gains": 16, "wrong_both": 42, "changed_choices": 342},
+        "masked": {"right_both": 586, "losses": 124, "gains": 16, "wrong_both": 42, "changed_choices": 140}
+      }
+    }
+  ]
+}

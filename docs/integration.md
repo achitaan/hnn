@@ -264,6 +264,8 @@ The stronger control, `reference_steps`, starts at the learned model’s answer 
 
 On 224 trials, moving twice from the predicted reference would go past the edge. **All** 103 and 61 extra correct answers in the previous table occurred on those trials. The fixed movement also completed 76.41% of groups. These data show sensitivity to the reference. A simple rule with the distance supplied explains much of the performance, and this experiment cannot tell how the brain represents the distance internally.
 
+The invented-word result also conceals a cost. In a [follow-up on the same starting models](directions-and-familiar-words.md#what-if-the-brain-learns-what-each-word-does), the usual pointing lessons gave 91.31% on the new directions, while familiar two-step English accuracy fell from 92.70% to 3.19%. We checked each choice before and after the lesson.
+
 #### Can the same word switch from one step to two?
 
 The previous experiment gave the movement control the distance. This [test](../neurogenesis/transformer/distance_benchmark.py) varies the distance while keeping the words, scenes and lesson order the same.

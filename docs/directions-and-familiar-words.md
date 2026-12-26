@@ -39,6 +39,26 @@ It protected earlier answers. It also cost the fixed-rule model some apparent ga
 
 The fixed vocabulary of relations has no way to express a two-place move as a single word. “Wug” evoked the first position in all four runs. “Blick” evoked the last position on three seeds and the third position on one. Neither version answered any complete group of four invented-word questions correctly. The usual training rule remains unchanged.
 
+## What if the brain learns what each word does?
+
+A [second test](../results/directions_transfer_dev.json) used both sets of four base checkpoints, with and without learned word operations. After the usual lessons, the models with learned operations did well on the new directions. Repeating an English direction twice became much harder. Here are the correct choices on each seed. Every test in a row uses the same number of questions.
+
+| Seed | Questions | Direct, before → after | Twice in English, before → after | Invented, after | Keep only new effects | Hide the two words |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 | 848 | 762 → 748 | 788 → 10 | 780 | 690 | 48 |
+| 2 | 624 | 564 → 515 | 579 → 34 | 572 | 580 | 280 |
+| 3 | 784 | 664 → 157 | 708 → 40 | 699 | 442 | 228 |
+| 4 | 768 | 710 → 231 | 728 → 8 | 710 | 420 | 602 |
+
+Across seeds, the mean score on repeated English directions fell from 92.70% to 3.19%, a change of −89.51 points (paired 95% interval −95.76 to −83.26). Of the 3,024 choices, 2,773 went from correct to incorrect and 62 improved. The direct score fell from 89.35% to 55.21%. Each seed gets equal weight in the percentages. Counts refer to individual trials.
+
+The last two columns test the **same learned effects after training** with one intervention at a time.
+
+- Start from a copy of the original model and copy just `operations.weights["wug"]` and `operations.weights["blick"]` from the trained model. This leaves the other words as they were before the lessons. Accuracy was 71.35%, against 91.31% when keeping every update.
+- Use the trained model and replace both invented words with the same unfamiliar string, “zayvex”, in the questions. This removes the direction cue but leaves the reference object in the question. The score was 39.50% on average and 78.39% on seed 4. The reference alone still narrows the choice.
+
+As a control, with fixed word rules the invented-word score fell from 19.40% to 18.89% when the two words were hidden. Replacing the two weights after learning cannot tell us how the learner would have adapted if its familiar word effects had stayed fixed during the lessons. The [distance test](integration.md#can-the-same-word-switch-from-one-step-to-two) also asks whether new words can select different distances from the very same reference.
+
 ## Reproduce the comparison
 
 Use the `minds` directory from [the mixed-skill commands](integration.md#comparing-the-same-minds-across-skills). The script reads the fixed-rule base checkpoints only. The printed rates are for direct questions and repeated directions in English, followed by invented directions after the lessons.
