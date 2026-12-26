@@ -48,7 +48,7 @@ The two RunPod CPU hosts each exposed eight logical CPUs to the process. Both us
 | Many subthreshold probes | 16 | 1.826× | 1.930× |
 | All inputs at zero | 12 | 2.281× | 2.320× |
 
-The revised kernel was slower in 49 cases, 43 of them with multiple workers. Ten cases fell below 0.95×. The worst was 0.775× on the EPYC 4564P at seed 17, with eight workers learning on eight 4,096-neuron networks at 5% activity and fan-out 64. The corresponding process CPU ratio was 1.005×. Small wall-time differences deserve caution. A 24-case control using the same original binary twice on a separate EPYC 9575F gave a median of 0.995× and 10th to 90th percentiles of 0.955× to 1.080×.
+The revised kernel was slower in 49 cases, 43 of them with multiple workers. Ten cases fell below 0.95×. The worst was 0.775× on the EPYC 4564P at seed 17, with eight workers learning on eight 4,096-neuron networks at 5% activity and fan-out 64. The corresponding process CPU ratio was 1.005×. Small wall-time differences deserve caution. A [24-case control](../results/engine_control_dev.json) using the same original binary twice on a separate EPYC 9575F gave a median of 0.995×. The 10th and 90th percentiles across the 24 ratios were 0.955× and 1.080×, using linear interpolation between the observed endpoints. This control used five pairs per case and the original harness with edge reuse disabled. It illustrates timing variation on a shared host. It cannot determine the uncertainty for another workload or host.
 
 ### Network size, sparsity and activity
 
@@ -184,7 +184,8 @@ python -m benchmarks.engine.summarize "$run"/native/*.json --output "$run/native
 python -m benchmarks.engine.summarize --scaling "$run"/scaling-*.json --output "$run/scaling.json"
 
 # Optional same-build control
-python -m benchmarks.engine.bench "$run/baseline.so" "$run/baseline.so" --neurons 128 1024 \
+cp "$run/baseline.so" "$run/control.so"
+python -m benchmarks.engine.bench "$run/baseline.so" "$run/control.so" --neurons 128 1024 \
     --iterations 2 --repeats 5 --output "$run/control.json"
 ```
 
