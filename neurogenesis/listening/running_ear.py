@@ -47,6 +47,8 @@ _BANDS = _bands()
 
 def shapes(wave: np.ndarray) -> np.ndarray:
     """The shape of the sound at every moment: (moments, SHAPES)."""
+    if len(wave) < 400:
+        raise ValueError("at least 25 ms of 16 kHz audio is needed for one frame")
     x = np.append(wave[0], wave[1:] - 0.97 * wave[:-1])
     at = np.arange(400)[None] + int(STEP * RATE) * np.arange((len(x) - 400) // int(STEP * RATE) + 1)[:, None]
     power = np.abs(np.fft.rfft(x[at] * np.hamming(400), 512)) ** 2
@@ -57,6 +59,7 @@ def used_to(voice: Sequence[np.ndarray]) -> List[np.ndarray]:
     """Everything one person said, relative to how that person usually sounds, with what is heard around each moment."""
     every = np.concatenate(voice)
     mean, sd = every.mean(axis=0), every.std(axis=0)
+    sd[sd == 0] = 1.0   # a constant feature carries no variation, e.g. during silence
     out = []
     for x in voice:
         at = np.clip(np.arange(len(x))[:, None] + np.array(AROUND), 0, len(x) - 1)
@@ -194,6 +197,8 @@ class RunningEar:
 
     def hear(self, heard: np.ndarray, possible: int = 6) -> List[Stretch]:
         """What was said in a recording (`used_to`), cut at pauses, with the few likeliest sounds at each place."""
+        if possible < 1:
+            raise ValueError("at least one candidate sound is required")
         path, likely = self._weigh(heard)
         sound, silence = path // 3, len(self.sounds) - 1
         new = np.flatnonzero(np.r_[True, (sound[1:] != sound[:-1]) | (path[1:] < path[:-1])])
@@ -213,7 +218,9 @@ class RunningEar:
         for a, b, _ in runs:
             p = likely[a:b, :-1].mean(axis=0) + 1e-9
             p /= p.sum()
-            sounds.append({self.sounds[k]: float(p[k]) for k in np.argsort(-p)[:possible] if p[k] > 0.02})
+            best = np.argsort(-p)[:possible]
+            # A nearly uniform distribution over 50+ sounds can fall entirely below the cutoff.
+            sounds.append({self.sounds[k]: float(p[k]) for k in best if p[k] > 0.02 or k == best[0]})
         at = lambda m: CENTRE + (m - 0.5) * STEP
         edges = [at(runs[0][0])] + [at((x[1] + y[0]) / 2) for x, y in zip(runs, runs[1:])] + [at(runs[-1][1])]
         return Stretch(sounds, [self.sounds[s] for *_, s in runs], edges)

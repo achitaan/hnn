@@ -34,6 +34,10 @@ OPEN = 4                                 # words before that are kept in mind at
 
 
 def words_between(utterance: Sequence[str], breaks: Sequence[bool]) -> List[Word]:
+    if len(breaks) != max(len(utterance) - 1, 0):
+        raise ValueError("expected one boundary decision between adjacent sounds")
+    if len(utterance) == 0:
+        return []
     at = [0] + [i for i, b in enumerate(breaks, 1) if b] + [len(utterance)]
     return [tuple(utterance[a:b]) for a, b in zip(at, at[1:])]
 
@@ -48,7 +52,8 @@ class WordMemory:
 
     def __init__(self, vowels: Optional[frozenset] = VOWELS, spikes: bool = True):
         """`vowels`: sounds of which every word needs one. None when it is not known which sounds are vowels.
-        `spikes`: spiking neurons (`WordRace`) find the most familiar row of words. Computing it gives the same rows."""
+        `spikes`: spiking neurons (`WordRace`) find the most familiar row of words. The computed
+        alternative keeps the best OPEN predecessors per boundary and learns after each utterance."""
         self.vowels = vowels
         self.race = WordRace(LONGEST) if spikes else None
         self.words: Counter = Counter()
@@ -61,6 +66,8 @@ class WordMemory:
         self._inside_any: Counter = Counter()
 
     def _count(self, row: Sequence[Word], by: int) -> None:
+        if not row:
+            return
         for w in row:
             had = self.words[w]
             self.words[w] = had + by
@@ -118,8 +125,8 @@ class WordMemory:
             j, last = i, before
         return row[::-1]
 
-    def _contest(self, utterance: Sequence[str]) -> Contest:
-        """Everything that may be a word in these sounds, and how unlikely each is after each."""
+    def _contest(self, utterance: Sequence[str]) -> Optional[Contest]:
+        """Candidate words and transition costs, or None when no sequence can cover the sounds."""
         u, n = tuple(utterance), len(utterance)
         new = self.NEW[0] + self.NEW[1] * self.kinds
         opens, closes = [self._next_sound(EDGE, x) for x in u], [self._next_sound(x, EDGE) for x in u]
@@ -128,6 +135,8 @@ class WordMemory:
         ending: List[list] = [[] for _ in range(n + 1)]
         ending[0].append((-1, START, self.before_any.get(START, 0) + self.NEIGHBOURS))
         for i in range(n):
+            if not ending[i]:
+                continue   # no sequence of eligible words reaches this point
             like, vowel = opens[i], self.vowels is None
             for j in range(i + 1, min(n, i + LONGEST) + 1):
                 if j > i + 1:
@@ -137,6 +146,8 @@ class WordMemory:
                     w = u[i:j]
                     starting[i].append((j, w, (self.words.get(w, 0) + new * like * closes[j - 1]) / (self.total + new) * self.NEIGHBOURS))
                     ending[j].append((i, w, self.before_any.get(w, 0) + self.NEIGHBOURS))
+        if not ending[n]:
+            return None
         rows, after = [], self.after
         for i in range(n):
             for h, before, heard in ending[i]:
@@ -150,9 +161,17 @@ class WordMemory:
         """Like `cut`, for several utterances."""
         if self.race is None:
             return [self.cut(u) for u in utterances]
-        short = [u for u in utterances if len(u) > 1]
-        ends = iter(self.race.run([self._contest(u) for u in short]))
-        return [[tuple(u)] if len(u) < 2 else [tuple(u[a:b]) for e in [next(ends)] for a, b in zip([0] + e, e)] for u in utterances]
+        # As in cut(), leave the utterance whole if the length and vowel
+        # constraints admit no complete path. Empty utterances contain no word.
+        out = [[] if len(u) == 0 else [tuple(u)] for u in utterances]
+        indices, contests = [], []
+        for i, u in enumerate(utterances):
+            if len(u) > 1 and (contest := self._contest(u)) is not None:
+                indices.append(i)
+                contests.append(contest)
+        for i, ends in zip(indices, self.race.run(contests), strict=True):
+            out[i] = [tuple(utterances[i][a:b]) for a, b in zip([0] + ends, ends)]
+        return out
 
     def _stops(self, w: Word) -> float:
         return (self.after.get((w, END), 0) + 0.2 * self.NEIGHBOURS) / (self.before_any.get(w, 0) + self.NEIGHBOURS)
@@ -160,13 +179,14 @@ class WordMemory:
     def listen(self, utterances: Sequence[Sequence[str]], breaks: Optional[Sequence[Sequence[bool]]] = None) -> List[List[Word]]:
         """Hear utterances one after the other, cut each, and remember its words. `breaks`, as a `WordFinder`
         put them, are where to start from: every utterance is then cut anew with the others in mind."""
+        first = None
+        if breaks is not None:
+            first = [words_between(u, b) for u, b in zip(utterances, breaks, strict=True)]
         for u in utterances:
             self.sounds.update(u)
         every = sum(self.sounds.values()) + 40
         self.common = {None: 1 / every, **{x: (n + 1) / every for x, n in self.sounds.items()}}
-        first = None
-        if breaks is not None:
-            first = [words_between(u, b) for u, b in zip(utterances, breaks)]
+        if first is not None:
             for row in first:
                 self._count(row, 1)
         out: List[List[Word]] = []
@@ -206,6 +226,8 @@ class WordHearer:
         self.ear = ear
         number = {s: i for i, s in enumerate(ear.sounds)}
         known = [(w, n) for w, n in memory.words.most_common(words) if n >= heard and all(x in number for x in w)]
+        if not known:
+            raise ValueError("no sufficiently frequent word uses only sounds known to the ear")
         self.words = [w for w, _ in known]
         # words that begin alike are heard together as long as they are alike
         place: Dict[Word, int] = {}
@@ -242,6 +264,8 @@ class WordHearer:
 
     def _after(self, before: np.ndarray, word: np.ndarray) -> np.ndarray:
         """How expected these words are after those before them (logarithm of the chance)."""
+        if not len(self.pairs):   # every known word followed one outside the vocabulary
+            return self.other[before] + self.alone[word]
         key = before * (len(self.words) + 1) + word
         at = np.minimum(np.searchsorted(self.pairs, key), len(self.pairs) - 1)
         return np.where(self.pairs[at] == key, self.pair_log[at], self.other[before] + self.alone[word])
@@ -295,6 +319,8 @@ class WordHearer:
 
     def hear(self, heard: np.ndarray) -> List[Place]:
         """What was said in a recording (`used_to`)."""
+        if len(heard) < 3:
+            return []  # too short to finish the three parts of even one sound
         word, start, fit = self._may_end(self.TRUST * self.ear.fits(heard))
         n = len(self.words)
         good, came = np.full(word.shape, -1e30), np.full(word.shape, -1)

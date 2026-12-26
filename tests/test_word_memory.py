@@ -3,9 +3,10 @@
 import random
 
 import numpy as np
+import pytest
 
 from neurogenesis.listening.running_ear import SILENCE, RunningEar, shapes, used_to
-from neurogenesis.listening.word_memory import WordHearer, WordMemory
+from neurogenesis.listening.word_memory import LONGEST, WordHearer, WordMemory
 
 WORDS = [tuple(w.split()) for w in ("B EY B IY", "D AO G", "L UH K", "K IH T IY", "DH AH", "S IY", "M IH L K", "G OW")]
 
@@ -44,6 +45,41 @@ def test_every_word_holds_a_vowel():
     memory.listen([["S", "T", "AA", "P"]] * 5, [[True, True, True]] * 5)
     assert memory.cut(["S", "T", "AA", "P", "T"])[-1] != ("T",)
     assert memory.cut(["SH"]) == [("SH",)]      # unless it is all that was said
+
+
+def test_unsegmentable_or_empty_utterances_do_not_break_the_batch():
+    consonants = ["K"] * (LONGEST + 1)
+    talk = [[], ["SH"], consonants, ["AH", *consonants], [*consonants, "AH"], ["S", "IY"]]
+    memory = WordMemory()
+    expected = [memory.cut(u) for u in talk]
+    assert memory.cut_all(talk) == expected
+    assert memory.listen(talk) == expected
+    assert memory.words[()] == 0
+    assert memory.total == len(talk) - 1
+    assert memory.breaks(talk) == [[False] * (len(u) - 1) for u in talk]
+
+
+def test_misaligned_initial_boundaries_do_not_train_the_memory():
+    memory = WordMemory()
+    with pytest.raises(ValueError):
+        memory.listen([["SH"]], [])
+    with pytest.raises(ValueError):
+        memory.listen([["S", "IY"]], [[]])
+    assert not memory.sounds and not memory.words
+
+
+def test_word_hearer_handles_small_vocabularies_and_recordings():
+    ear, memory = RunningEar(), WordMemory()
+    ear.sounds = ["AH", SILENCE]
+    ear.follows = np.log(np.full((6, 6), 1.0 / 6))
+    with pytest.raises(ValueError, match="no sufficiently frequent word"):
+        WordHearer(ear, memory)
+    for i in range(5):
+        memory._count([(str(i),), ("AH",)], 1)
+    hearer = WordHearer(ear, memory)
+    assert not len(hearer.pairs)
+    assert np.isfinite(hearer._after(np.array([1]), np.array([0]))).all()
+    assert hearer.hear(np.zeros((2, 1))) == []
 
 
 TONES = {"AH": 300.0, "S": 1200.0, "IY": 3500.0}

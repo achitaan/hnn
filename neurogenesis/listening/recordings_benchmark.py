@@ -64,7 +64,7 @@ def remember(seed: int) -> WordMemory:
     babies = [h.sounds for h in _clear(seed)]
     finder = WordFinder(seed=seed, head_start=CLEAR)
     finder.listen(babies)
-    memory = WordMemory(spikes=False)   # quicker, and it chooses the same rows of words
+    memory = WordMemory(spikes=False)   # use the faster pruned search for the large story corpus
     memory.listen(babies, finder.breaks(babies))
     memory.listen(stories(seed, TOLD))
     return memory

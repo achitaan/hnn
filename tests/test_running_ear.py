@@ -71,3 +71,25 @@ def test_an_unsure_ear_can_leave_it_open():
     assert len(drawn) == 8 and sum(s[2] == "t" for s in drawn) == 4 and all(s[1] == "a" for s in drawn)
     assert f.breaks([unsure]) == f.breaks([unsure]) and len(f.breaks([unsure])[0]) == 3
     assert f.net.verify_dales_law()
+
+
+def test_silent_features_stay_finite_and_short_audio_has_a_clear_error():
+    with np.errstate(divide="raise", invalid="raise"):
+        silent, = used_to([shapes(np.zeros(RATE))])
+    assert np.isfinite(silent).all()
+    with pytest.raises(ValueError, match="25 ms"):
+        shapes(np.empty(0))
+
+
+def test_the_ear_always_offers_a_sound_even_when_an_untold_ear_is_unsure():
+    ear = RunningEar()
+    ear.sounds = [f"group {i}" for i in range(50)] + [SILENCE]
+    stretch = ear._stretch([(0, 10, 0)], np.full((10, 51), 1 / 51), possible=6)
+    assert stretch.sounds[0]
+    WordFinder().listen([stretch.sounds])
+
+
+@pytest.mark.parametrize("weights", [{}, {"a": 0.0}, {"a": -1.0}, {"a": np.nan}])
+def test_invalid_sound_weights_cannot_be_sampled(weights):
+    with pytest.raises(ValueError, match="weights"):
+        WordFinder().listen([[weights]])

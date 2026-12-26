@@ -114,7 +114,10 @@ class WordFinder:
         columns = []
         for x in u:
             if isinstance(x, Mapping):
-                each, upto = list(x), np.cumsum(list(x.values()))
+                each, weights = list(x), np.asarray(list(x.values()), dtype=float)
+                if not len(each) or not np.all(np.isfinite(weights)) or np.any(weights < 0) or not np.any(weights > 0):
+                    raise ValueError("sound weights must be finite, non-negative and have a positive sum")
+                upto = np.cumsum(weights)
                 draws = (rng.permutation(self.hearings) + rng.random(self.hearings)) / self.hearings   # evenly spread
                 columns.append([each[min(int(k), len(each) - 1)] for k in np.searchsorted(upto, draws * upto[-1], side="right")])
             else:
