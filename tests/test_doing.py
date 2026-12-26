@@ -6,11 +6,12 @@ import numpy as np
 import pytest
 
 from neurogenesis.benchmarks.doing_benchmark import GOALS, Trial, by_wish
+from neurogenesis.brain.acting import HAND, Situation
 from neurogenesis.brain.doing import Doer
 from neurogenesis.conversation.verb_learning import VerbLearner
 from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
-from neurogenesis.world.home_people import DOINGS, FACT_OF, PLACES, Person, is_done
-from neurogenesis.world.home_world import HomeWorld
+from neurogenesis.world.home_people import DOINGS, FACT_OF, PLACES, SAFE_THINGS, Person, is_done
+from neurogenesis.world.home_world import COIN, HomeWorld
 from neurogenesis.world.verb_world import VERBS, Scene, VerbWorld
 
 CHECKPOINT = Path(__file__).resolve().parents[1] / "checkpoints" / "gpt_latest.npz"
@@ -42,6 +43,32 @@ def test_the_person_does_what_is_said():
         assert a.doings[a.about].what == what and len(a.doings) == 3
         assert "gorp" in a.words and "?" not in a.words
         assert all(s in {*FACT_OF, "acts", "moves", "is_end", "is_place"} for d in a.doings for p in d.happening.who for s in p.seen)
+
+
+def test_the_person_can_demonstrate_a_fetch_from_a_locked_cupboard():
+    person = Person(HomeWorld.large(7), VerbWorld(7), 7)
+    home = person.home
+    thing = next(i for i, name in enumerate(home.things) if name != COIN and name in SAFE_THINGS)
+    home.where[thing], home.inside[thing] = home.cupboards[0], True
+    assert home.where[thing] in home.locked_cupboards
+    demonstration = person.do("fetch", thing, None)
+    assert home.held == thing
+    assert ("grab", False) in demonstration.steps  # the key
+    assert demonstration.steps[-1] == ("grab", True)
+
+
+def test_an_object_away_from_the_agent_is_not_here():
+    wish = {"thing": "here"}
+    s = Situation(0, 1, "free", "mild", None, False)
+    assert not Doer._holds(wish, s)
+    assert not Doer._holds(wish, s._replace(where=HAND))
+    assert Doer._holds(wish, s._replace(where=0))
+
+
+def test_a_demonstration_requires_more_than_one_thing():
+    person = Person(HomeWorld(3, things_per_day=1), VerbWorld(3), 3)
+    with pytest.raises(ValueError, match="two things"):
+        person.afternoon("heat", "gorp")
 
 
 def test_the_verb_becomes_a_wish(life):

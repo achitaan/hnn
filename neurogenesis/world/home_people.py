@@ -13,7 +13,7 @@ from typing import Dict, List, Optional, Sequence, Set, Tuple
 
 import numpy as np
 
-from neurogenesis.world.home_world import COLD, HOT, LOOSE_THINGS, HomeWorld, is_harmful
+from neurogenesis.world.home_world import COIN, COLD, HOT, LOOSE_THINGS, HomeWorld, is_harmful
 from neurogenesis.world.verb_world import Happening, Participant, VerbWorld
 
 SAFE_THINGS: Tuple[str, ...] = tuple(t for t in LOOSE_THINGS if not is_harmful(t))
@@ -70,6 +70,7 @@ class Person:
     SAME_THING = 0.5         # how often the next thing done is done with the same object
 
     def __init__(self, home: HomeWorld, world: VerbWorld, seed: int):
+        self.name = "girl"                 # afternoon chooses a new person for each demonstration
         self.home = home.copy(seed + 31)
         self.home.SLIP = 0.0
         self.eyes = world                  # how badly things are seen, as in the other lessons
@@ -82,9 +83,9 @@ class Person:
         me, it = {"acts"}, set()
         around: Dict[str, Set[str]] = {}
 
-        def act(action: str, on_it: bool = False) -> None:
+        def act(action: str, on_it: bool = False, target: Optional[int] = thing) -> None:
             before = home.place, home.held, set(home.shut), None if thing is None else home.temperature[thing]
-            event = home.act(action, thing)
+            event = home.act(action, target)
             if (home.place, home.held, home.shut) == before[:3] and event.sensed is None and action != "use":
                 return
             doing.steps.append((action, on_it))
@@ -105,16 +106,32 @@ class Person:
         def nearest(p: str) -> int:
             return min(rooms_of(home, p), key=lambda r: len(home.route(home.place, r)))
 
+        def open_here() -> None:
+            # In larger homes the person, like the brain, must use a coin as
+            # a key. Handling the key is separate from handling the thing.
+            locked = home.cupboard_here() == "locked"
+            if locked:
+                room, key = home.place, home.things.index(COIN)
+                if home.held != key:
+                    if home.held is not None:
+                        act("drop")
+                    go(home.where[key])
+                    act("grab", target=key)
+                    go(room)
+            act("open")
+            if locked:
+                act("drop")
+
         if what == "open":
             shut = sorted(home.shut)
             go(min(shut, key=lambda r: len(home.route(home.place, r))) if shut else nearest("cupboard"))
-            act("open")
+            open_here()
         elif home.held != thing:
             if home.held is not None:
                 home.act("drop")           # done before this begins
             go(home.where[thing])
             if home.inside[thing] and home.place in home.shut:
-                act("open")
+                open_here()
             act("grab", True)
         if what in ("heat", "taste hot", "cool"):
             go(home.freezer if what == "cool" else home.stove)
@@ -137,6 +154,8 @@ class Person:
     def afternoon(self, what: str, word: str, others: Sequence[str] = DOINGS) -> Afternoon:
         """Three things get done, and a sentence with `word` says one of them."""
         rng, home = self.rng, self.home
+        if home.things_per_day < 2:
+            raise ValueError("demonstrations require at least two things in the home")
         while True:
             home.new_day()
             self.name = str(rng.choice(("girl", "boy", "woman", "man")))
