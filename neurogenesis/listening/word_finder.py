@@ -32,6 +32,7 @@ where any word ends. It works for speech to babies, not for long sentences read 
 from __future__ import annotations
 
 from collections import Counter
+from itertools import chain
 from typing import Dict, Hashable, List, Mapping, Sequence, Tuple, Union
 
 import numpy as np
@@ -68,7 +69,7 @@ class WordFinder:
         self.rng = np.random.default_rng(seed)
         self.backend = "cpp" if use_cpp else "python"
         self.cues: Dict[Hashable, int] = {}
-        self.use: List[float] = []
+        self.use = np.zeros(n_cues)
         self.growths: List[int] = [n_cues]
         self.heard = 0
         self.spikes = 0
@@ -101,8 +102,9 @@ class WordFinder:
             grown = self._build(2 * self.growths[-1])
             grown.inherit(self.net)
             self.net = grown
+            self.use = np.pad(self.use, (0, self.growths[-1]))
             self.growths.append(2 * self.growths[-1])
-        self.use.append(self.USE[kind])
+        self.use[len(self.cues)] = self.USE[kind]
         self.cues[cue] = len(self.cues)
         return len(self.cues) - 1
 
@@ -140,7 +142,7 @@ class WordFinder:
                     n = self._new_neuron(cue, "run")
                     # a longer run starts out with the opinion of the shorter one
                     w = self._strengths()
-                    share = 1.0 / (1.0 + np.exp(np.diff(w[chain[-1]])[0])) if chain else 0.5
+                    share = 1.0 / (1.0 + np.exp(w[chain[-1], 1] - w[chain[-1], 0])) if chain else 0.5
                     w[n] = np.log(np.maximum(self.NEWBORN * np.array([share, 1.0 - share]), 1.0))
                 chain.append(n)
             longest += chain[-1:]
@@ -151,6 +153,20 @@ class WordFinder:
         wanted = [(("sound", s[i - 1]), "sound"), (("sound again", s[i]), "sound"), (("pair", s[i - 1], s[i]), "pair"), ("any", "any")]
         return [self._new_neuron(c, k) if c not in self.cues else self.cues[c] for c, k in wanted if learning or c in self.cues]
 
+    @staticmethod
+    def _cue_events(groups: Sequence[List[List[int]]], starts: np.ndarray) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+        """Flatten the cue volleys into event times, cue indices and counts per decision."""
+        lengths = np.array([[len(heard) for heard in place] for place in groups], dtype=int)
+        # Hearings are 0.6 ms apart so each cue can fire again. Within a
+        # hearing, stagger the individual neurons by 0.003 ms.
+        starts = starts[:, None] + 0.6 * np.arange(lengths.shape[1])
+        counts = lengths.ravel()
+        first = np.cumsum(counts) - counts
+        cues = np.fromiter(chain.from_iterable(chain.from_iterable(groups)), dtype=np.int32)
+        within = np.arange(len(cues)) - np.repeat(first, counts)
+        times = np.repeat(starts, counts) + 0.003 * within
+        return times, cues, lengths.sum(axis=1)
+
     def _race(self, places: List[Place]) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
         """
         Let BREAK and FLOW race at every place. Returns whether BREAK won at each, and which cue neurons
@@ -158,32 +174,34 @@ class WordFinder:
         """
         if not places:
             return np.zeros(0, bool), np.zeros(0, int), np.zeros(0, int)
-        w = self._strengths()
-        times, neurons, currents = [], [], []
+        starts = self.GAP_MS * np.arange(len(places))
+        before, after = zip(*places)
+        early, now, counts = self._cue_events(before, starts + 1.0)
+        late, then, _ = self._cue_events(after, starts + 100.0)
+
+        # Add the cue strengths in firing order, using the synapses' own
+        # precision. This only sets the shared initial push. The two neurons
+        # still race one spike at a time in the event engine.
+        evidence = np.zeros((len(places), 2), dtype=self.net.syn_weight.dtype)
+        np.add.at(evidence, np.repeat(np.arange(len(places)), counts), self._strengths()[now])
         head_start = self.head_start + (self.PAIR_OFFSET * self.trust_in_expectation if self.expectation else 0.0)
-        for p, (volleys, after) in enumerate(places):
-            t0 = p * self.GAP_MS
-            # a neuron can fire again for the next hearing 0.6 ms later
-            later = 0.6 * (len(volleys) - 1)
-            first = [t0 + 1.0 + 0.6 * h + 0.003 * np.arange(len(heard)) for h, heard in enumerate(volleys)]
-            steps = np.arange(60 + 4 * (len(volleys) - 1))   # a little evidence leaks away while hearing more
-            times += first + [t0 + 100.0 + 0.6 * h + 0.003 * np.arange(len(heard)) for h, heard in enumerate(after)]
-            now, then = [n for heard in volleys for n in heard], [n for heard in after for n in heard]
-            neurons += [self._cue0 + np.array(now, dtype=np.int64), self._cue0 + np.array(then, dtype=np.int64)]
-            currents += [np.full(len(now) + len(then), 1.85)]
-            # Pushes too weak to make either neuron fire are given at once: it saves time and changes nothing.
-            evidence = w[now].sum(axis=0) / self.hearings + (head_start, 0.0)
-            push = np.full(len(steps), self.PUSH)
-            push[0] = self.THETA - float(evidence.max()) - 1.0 - 0.1 * (len(volleys) - 1)
-            for k, extra in enumerate((head_start, 0.0)):
-                times.append(t0 + 5.0 + later + self.PUSH_MS * steps + 0.004 * k)
-                neurons.append(np.full(len(steps), self._kind0 + k))
-                currents.append(push + np.where(steps == 0, extra, 0.0))
-        t, n, c = np.concatenate(times), np.concatenate(neurons), np.concatenate(currents)
+        evidence = evidence / self.hearings + (head_start, 0.0)
+        extra = len(before[0]) - 1    # a little evidence leaks away while hearing more
+        steps = np.arange(60 + 4 * extra)
+        times = starts[:, None, None] + 5.0 + 0.6 * extra + self.PUSH_MS * steps
+        times = times + np.array([0.0, 0.004])[:, None]
+        kinds = np.broadcast_to(self._kind0 + np.arange(2, dtype=np.int32)[:, None], times.shape)
+        pushes = np.full(times.shape, self.PUSH, dtype=np.float32)
+        first = self.THETA - evidence.max(axis=1) - 1.0 - 0.1 * extra
+        pushes[:, 0, 0], pushes[:, 1, 0] = first + head_start, first
+
+        t = np.concatenate((early, late, times.ravel()))
+        n = np.concatenate((self._cue0 + now, self._cue0 + then, kinds.ravel()))
+        c = np.concatenate((np.full(len(now) + len(then), 1.85, dtype=np.float32), pushes.ravel()))
         order = np.argsort(t, kind="stable")
         sim = self.net.run(
-            ext_times=t[order], ext_neurons=n[order].astype(np.int32), ext_currents=c[order].astype(np.float32),
-            t_max=len(places) * self.GAP_MS, max_spikes=sum(sum(map(len, now + after)) + 4 for now, after in places) + 100,
+            ext_times=t[order], ext_neurons=n[order], ext_currents=c[order],
+            t_max=len(places) * self.GAP_MS, max_spikes=len(now) + len(then) + 4 * len(places) + 100,
             group_tx_gain={"CUE->KIND": 1.0 / self.hearings}, backend=self.backend,
         )
         if not sim.is_strictly_sequential():
@@ -202,7 +220,7 @@ class WordFinder:
         w = self._strengths()
         at = neurons * 2 + kinds
         used, times = np.unique(at, return_counts=True)
-        gain = np.asarray(self.use)[used // 2] * times / self.hearings
+        gain = self.use[used // 2] * times / self.hearings
         flat = w.reshape(-1)
         flat[used] = np.minimum(np.log(np.exp(flat[used].astype(np.float64)) + gain), 25.0)
 
@@ -227,7 +245,7 @@ class WordFinder:
                         at_pause += [n for now, after in runs_at for n in now + after]
             won, where, cue = self._race(places)
             if self.runs:
-                runs = np.asarray(self.use)[cue] == self.USE["run"]
+                runs = self.use[cue] == self.USE["run"]
                 if self.heard < self.PAUSES_ONLY or not self.own_breaks:
                     won = np.zeros_like(won)
                 self._strengthen(cue[runs], np.where(won[where[runs]], 0, 1))
@@ -236,7 +254,7 @@ class WordFinder:
             if counted:
                 # these grow by being used, whatever follows: sounds onto BREAK, pairs and "any" onto FLOW
                 counted_ = np.array(counted, dtype=int)
-                self._strengthen(counted_, (np.asarray(self.use)[counted_] == self.USE["pair"]) | (counted_ == self.cues["any"]))
+                self._strengthen(counted_, (self.use[counted_] == self.USE["pair"]) | (counted_ == self.cues["any"]))
             self.heard += len(batch)
 
     def breaks(self, utterances: Sequence[Utterance]) -> List[List[bool]]:
