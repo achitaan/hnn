@@ -71,6 +71,8 @@ The [CPU measurements and commands](engine-performance.md) compare the same two 
 
 At the same worker count the revised kernel was faster in 1,031 of 1,080 cases. The median speedup was 1.061× overall, 1.863× on probe-heavy inputs and 2.302× on coincident inputs. Of 240 scaling cases, 12 were slower. With 64 synapses per target the median speedups were 1.99× for normalization, 1.86× for capping and 3.66× for sleep. In [seven HNN tasks](../results/engine_workloads_dev.json), sorting practice on 32 items reached 1.62× and sensory learning came in at 0.99×. Both kernels made the same 35,076 sensory weight changes.
 
+A [separate test of the vector instructions](engine-performance.md#how-much-did-explicit-avx2-add) compared the original code, the revised code with explicit AVX2 disabled and the full revision across seven fan-ins. On the two additional processors at fan-in 64, normalization reached 1.51× with the compiler alone and 2.01× with explicit AVX2. Sleep came in at 1.00× and 4.38× respectively.
+
 A [batch of independent networks](engine-performance.md#running-independent-networks-in-python) can use several workers without changing the order of spikes within any member. On eight 4,096-cell networks, eight workers gave 3.88× the median throughput of one worker in the native harness. At 128 cells with fan-out 8 and 5% activity, that ratio dropped to 0.29×. Measure the workload before choosing the worker count.
 
 ### Which work benefits from sparse multiplication?

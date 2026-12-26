@@ -116,6 +116,28 @@ The [240 weight-scaling comparisons](../results/engine_scaling_dev.json) measure
 | Cap | 1.037× | 1.749× | 1.024× | 1.926× |
 | Sleep | 1.543× | 3.496× | 1.671× | 4.066× |
 
+### How much did explicit AVX2 add?
+
+A [second comparison](../results/engine_simd_dev.json) isolates explicit vector instructions from the other changes. Two more RunPod hosts with four vCPUs each, an EPYC 9655 and an EPYC 9575F, ran the single-threaded scaling test on seeds 1 and 17. The `compiler` build uses the revised source, keeps the same compiler optimization and instruction target, and undefines `__AVX2__` to omit the hand-written intrinsics. The compiler can still vectorize. The `final` build is the same binary used in the main comparison.
+
+Each cell shows the median wall speedup at the stated fan-in. The three comparisons used separate sets of 12 alternating pairs per case. Each starts from the same arrays. The medians in one column need not multiply to the overall median.
+
+| Operation and build comparison | 1 | 2 | 4 | 8 | 16 | 32 | 64 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Normalize, original → compiler | 1.064× | 1.059× | 1.180× | 1.290× | 1.362× | 1.416× | 1.506× |
+| Normalize, compiler → final | 0.987× | 1.026× | 1.074× | 1.149× | 1.268× | 1.232× | 1.291× |
+| Normalize, original → final | 1.045× | 1.117× | 1.294× | 1.469× | 1.757× | 1.790× | 2.010× |
+| Cap, original → compiler | 1.072× | 1.020× | 1.106× | 1.221× | 1.282× | 1.372× | 1.370× |
+| Cap, compiler → final | 0.974× | 1.040× | 1.058× | 1.103× | 1.160× | 1.174× | 1.270× |
+| Cap, original → final | 1.047× | 1.064× | 1.182× | 1.348× | 1.562× | 1.630× | 1.779× |
+| Sleep, original → compiler | 0.979× | 0.980× | 0.987× | 0.997× | 0.997× | 0.999× | 0.996× |
+| Sleep, compiler → final | 1.657× | 2.056× | 2.552× | 2.774× | 3.021× | 3.851× | 4.323× |
+| Sleep, original → final | 1.624× | 2.006× | 2.484× | 2.727× | 2.854× | 3.829× | 4.376× |
+
+At fan-in 1, normalization and capping skip both the factor cache and the explicit vector loop on these projections. Small changes there can reflect compiler layout and measurement noise. With more inputs, the compiler build benefits from reusing a scale factor per target. Explicit AVX2 helps most on sleep, which has no factor cache. It improved every one of the 168 sleep cases over the compiler build. Larger fan-in here also means more weights per call, so it amortizes fixed call overhead.
+
+The final build beat the original in 832 of 840 cases across all three rules on these two hosts. All 2,520 comparisons agreed on every threshold and weight. The cases at fan-in 1 and 64 also reproduced the digests from the first two hosts. The file names the three comparisons `factor`, `intrinsics` and `combined`, respectively. The first includes all changes outside the explicit intrinsics.
+
 ## End-to-end workloads
 
 The [workflow results](../results/engine_workloads_dev.json) include Python overhead on a shared AMD EPYC 9V74 with Python 3.12.14 and NumPy 2.3.5. These are single-thread CPU times, measured with 17 alternating pairs at seed 1. Each trial starts from a fresh model or checkpoint. The timer excludes setup, checkpoint loading and trace comparison. An untimed audit compared every call's spike log, state and weight digest. Timed runs also checked the final state and replies.
@@ -193,6 +215,32 @@ Each seed produces 270 native cases, excluding combinations with more workers th
 
 [scaling.py](../benchmarks/engine/scaling.py) adds 60 cases per seed. It times normalization, capping and sleep on independent copies of the initial weights. Every repetition verifies the resulting weights and thresholds byte for byte. A regular projection uses contiguous post IDs in repeated order. A mixed projection shuffles those IDs and masks some inhibitory and lesioned cells. The fan-in is one or 64, with either 0% or 80% of weights set to zero.
 
+For the separate AVX2 comparison, use the same shell variables and run the three pairs on each host. Reverse the order of the three comparisons for the second seed.
+
+```bash
+g++ "${flags[@]}" -U__AVX2__ neurogenesis/engine/spiking_core.cpp -o "$run/compiler.so"
+for seed in 1 17; do
+    pairs=(factor intrinsics combined)
+    if [[ $seed = 17 ]]; then pairs=(combined intrinsics factor); fi
+    for comparison in "${pairs[@]}"; do
+        case "$comparison" in
+            factor)     left=baseline; right=compiler ;;
+            intrinsics) left=compiler; right=candidate ;;
+            combined)   left=baseline; right=candidate ;;
+        esac
+        python -m benchmarks.engine.scaling "$run/$left.so" "$run/$right.so" \
+            --fan-in 1 2 4 8 16 32 64 --repeats 12 --seed "$seed" \
+            --output "$run/$comparison-$seed.json"
+    done
+done
+for comparison in factor intrinsics combined; do
+    python -m benchmarks.engine.summarize --scaling "$run/$comparison-"*.json \
+        --output "$run/$comparison.json"
+done
+```
+
+Compare the summaries by seed, rule, size, fan-in, fraction of zeros, layout and calls. Check that the hashes and changed-weight counts agree across all three. The report stores the three sets of timing columns on the same row.
+
 ### End-to-end checks, profiling and tests
 
 ```bash
@@ -214,3 +262,13 @@ The [engine tests](../tests/test_engine.py) compare spike timing and learning ag
 The [randomized comparison](../tests/compare_engine.py) tries out-of-window inputs, time increments near machine precision, shuffled and tied arrivals, lesions, transmission gains, learning, cached inference and spike caps. In the [saved run](../results/engine_parity_dev.json), four libraries and the Python heap agreed bit for bit on 1,500 episodes across 300 seeds, with 33,846 spikes and 150,345 deliveries. Independent tests compared 628,736 weights plus thresholds over 512 seeds with short rows, vector tails, signed zeros and values on both sides of a cutoff. Those tests also inject infinities and NaNs into isolated scaling calls.
 
 The library hashes in that report are in command-line order. We used the original and revised x86-64-v3 binaries, the revised native build and the revised generic x86-64 build with contraction off, in that order. The example above compares the first two with Python. Pass the other library paths as additional positional arguments for the full check. Different compilers, processor targets and source paths can change the library hashes.
+
+We replayed the same 1,500 episodes and 512 scaling seeds with GCC’s undefined-behavior sanitizer and floating-point cast checks. The run finished without a diagnostic and reproduced both digests. To repeat on Linux with GCC, run the commands below in the same shell.
+
+```bash
+g++ -O2 -march=native -g1 -fno-omit-frame-pointer -std=c++17 -shared -fPIC \
+    -fsanitize=undefined,float-cast-overflow -fno-sanitize-recover=all \
+    neurogenesis/engine/spiking_core.cpp -o "$run/instrumented.so"
+UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1 \
+    python tests/compare_engine.py "$run/instrumented.so" --output "$run/instrumented.json"
+```
