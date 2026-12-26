@@ -72,6 +72,23 @@ The new `word_spans` score compares each pair of consecutive predicted boundarie
 
 The development set has 8,029 word intervals in 389 recordings from six readers. Its 400 interior gaps shorter than 100 ms are excluded from the reference words. Every ear and method uses the same set of intervals. The alignments are automatic, and normalization uses the full set of recordings for each reader. This tests offline segmentation, with no assessment of whether the words were identified correctly.
 
+### Results on recordings from six readers
+
+The [recorded-speech comparison](../results/word_finding_recordings_dev.json) ran at `8f65dcb` on four development seeds. Each seed used 19 training readers. A labelled ear learned which sounds occurred when. The word finder paired with it first heard dictionary pronunciations of speech addressed to children, unless indicated. The unlabelled ear learned its own sound groups and started without this preparation. It could listen again to its training readers. The labelled system used separate folds to produce sound estimates for the word finder's lessons. The two paths therefore differ in several ways.
+
+| Ear and method | Historical F1 | Span precision | Span recall | Span F1 |
+|---|---:|---:|---:|---:|
+| Labelled, pauses alone | 0.58% | 2.24% | 0.28% | 0.49% |
+| Labelled, PUDDLE | 15.47% | 11.84% | 22.15% | 15.43% |
+| Labelled, no prior clear speech | 15.27% | 11.87% | 22.24% | 15.37% |
+| Labelled, best sound guess only | 19.72% | 19.06% | 20.73% | 19.85% |
+| Labelled, several sound guesses | 21.17% | 20.36% | 22.57% | 21.38% |
+| Labelled, learned vocabulary | 34.00% | 31.32% | 36.59% | 33.75% |
+| Unlabelled, best sound guess only | 7.93% | 5.17% | 4.78% | 4.88% |
+| Unlabelled, several sound guesses | 8.44% | 4.46% | 10.75% | 6.26% |
+
+The table gives the mean of the four scores for each column. Using several guesses increased span F1 on the labelled path by 1.53 points (paired 95% interval +1.10 to +1.96) and on the unlabelled path by 1.38 (−1.14 to +3.90). On the latter path recall increased but precision fell. Matching a whole vocabulary raised the labelled result another 12.37 points (+11.32 to +13.41). This version also heard 150,000 story utterances in dictionary sounds. All four seeds reused the six development readers, so the intervals describe variation across training draws on this set.
+
 ### Reproducing the speech experiments
 
 The [development scores](../results/word_finding_dev.json) show sensitivity to sound errors. On books, replacing 10% of aligned sounds at random lowered word F1 from 42.4% to 26.4%. On the final test, automatically choosing the initial bias for a break scored 9.5% on books compared with 47.0% for a bias chosen on development speech.
@@ -129,6 +146,17 @@ The table times `WordHearer._may_end` only. It excludes acoustic training, featu
 In the largest case, peak allocations traced by Python fell from 19.6 to 15.6 MiB. For each row, use `random.Random(47)` to draw a length from 1 through 8, that many symbols with replacement using `choices` on the strings “0” through “38”, then an occurrence count from 4 through 50. Assign the count to the word, overwriting any duplicate, until the requested vocabulary size is reached. Symbol “39” is silence. Use `np.random.default_rng(47)` to draw a 120 by 120 transition matrix as the log of uniform draws between 0.05 and 0.95, then 120 by 120 frame scores from a normal distribution with mean −6 and standard deviation 5.
 
 The candidate IDs, starting frames and scores agreed exactly on all four sizes and in another 350 small tests, half of them with tied scores. A separate check used seed 1, the first three of the 19 training readers, 10,000 story utterances and the first two recordings from each development reader. The vocabulary contained 2,572 words. On 12,916 frames the two searches took 7.51 and 3.33 CPU seconds. Every candidate score, ID and start frame matched, as did all 519 intervals after choosing a sequence, including unknown speech and pauses.
+
+With the full training set of 19 readers and 150,000 story utterances, the [four-seed comparison](../results/word_prefix_search_dev.json) used the same 12 development recordings for timing. Each row times 12,916 frames. We called the earlier and updated search in alternating order by recording. All three candidate arrays agreed in shape, dtype and values. The last column gives the time for the updated search over all 288,965 development frames.
+
+| Seed | Previous, 12 recordings | Updated, 12 recordings | Updated, 389 recordings |
+|---|---:|---:|---:|
+| 1 | 26.35 s | 11.93 s | 271.98 s |
+| 2 | 28.11 s | 12.51 s | 288.04 s |
+| 3 | 31.43 s | 13.95 s | 323.03 s |
+| 4 | 32.77 s | 13.55 s | 294.16 s |
+
+Mean CPU time on the 12 recordings fell from 29.67 to 12.99 seconds, a **2.28×** speedup. For each seed we checked the 12 aggregate measurements over all 389 recordings against the original evaluation at `8f65dcb`. They agreed exactly, including the counts of proposed, matched and reference words. Mean F1 for matching both ends of a word was 33.75%. This check does not compare every candidate on the remaining 377 recordings.
 
 ### Memory used to connect the word neurons
 
