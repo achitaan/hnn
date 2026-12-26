@@ -118,6 +118,13 @@ pytest -v
 
 ---
 
+## How it works, and how it compares
+
+- [The math inside the brain](docs/math.md): the calculations, its attention and how it learns, with a worked example and sources.
+- [The brain against Qwen](docs/against_qwen.md): the same questions put to the brain and to much larger language models.
+
+---
+
 ## Project Architecture
 
 ```text

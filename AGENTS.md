@@ -177,7 +177,7 @@ Paths are from the root of the repository. "Same seeds as `fair_benchmark`" mean
   - `asking.py` — `PhotoTalk`, held by `Mind.photos`: while photos are in view it takes every sentence first ("is there a dog ?", "which one has a train ?", "this is a zorp .") and leaves the rest to the conversation. `PhotoEar` learns the wordings (LESSONS), `NewWords` a word from a few photos.
   - `asking_benchmark.py` — all of that through `Mind.say`, with controls. `held_out_asking.py` — its test wordings: DEV for tuning, FINAL only for reporting (used twice, the second time after joining round 3), as are COCO's `fresh` photos. Never copy either into LESSONS.
   - `benchmark.py` — naming and caption matching on held-out photos. Same seeds as `fair_benchmark`. `tell.py` — raise one brain and ask it about your own photo.
-- `tests/` — Pytest suite, 61 files, about one per skill (section 4 says which).
+- `tests/` — Pytest suite, 62 files, about one per skill (section 4 says which).
 - `neurogenesis/mind/` — One brain with every skill (`gpt-talk --every-skill`, which also learns from corrections):
   - `mind.py` — `Mind`: a `Conversation` that also meets real things, asks what they are, fetches tools, thinks events through, gives reasons, carries out plans, gets what is wished for, and keeps a notebook. `Switchboard` learns which skill a sentence needs. `learn_everything` teaches it all, `save`/`load` keep it all.
   - `recalling.py` — `Recall`, between `Conversation` and `Mind`: writes what is said into `Diary.told`, brings it back when "the pillow" (never "a pillow", which is a new one) is spoken of on a later day, and answers "what did i tell you yesterday ?", "when did i say that the pillow is wet ?", "who kicked the bell ?". `Recaller` is the learned part: which questions ask for what was said.
@@ -212,6 +212,11 @@ Paths are from the root of the repository. "Same seeds as `fair_benchmark`" mean
   - `lessons.py` — what the ear hears said about every skill, with the things in view, and errands of practice homes. The ear learns from them which words go together, and which are said when what is in view.
   - `benchmark.py` — words, sentences, conversations and new words from people never heard. Same seeds as `fair_benchmark`. `whole_benchmark.py` — the brain with every skill (small talk, skills, errands at home) typed to and spoken to. `held_out_spoken.py` — its final wordings, only for reporting.
 - `checkpoints/` — Trained `.npz` weights and training history JSONs (committed on `main` only).
+- `neurogenesis/against_llm/` — The brain against language models such as Qwen, given the same history and the same questions (`docs/against_qwen.md`):
+  - `days_of_talk.py` — the ten days of talk of `mind/memory_benchmark.py` as text, and how replies are marked. `strange_home.py` — a home with unknown tools, played through text: journal, rules and errands. `known_world.py` — what the brain was tested on in its own world. `looking_up.py` — general knowledge, with and without pages.
+  - `chat.py` — `Local` (llama.cpp) and `Remote` (an API; stops before a spending limit). **`Remote` costs money: never run it unless the user asked for that.** `behind_vllm.py` — the same test with a model on a graphics card, also with thinking.
+  - `benchmark.py` — runs each side, keeps every reply, and shows the marks. The talk is marked again by the code at hand, so show it with the commit that it was asked with: `held_out_memory.FINAL` changed in 65f522e and again in 94a0408.
+- `docs/` — `math.md`: the calculations inside the brain and its attention, with sources (line links are to commit 339dc3f). `against_qwen.md`: the comparison with Qwen, and what it does not show.
 - `results/` — Benchmark JSONs and PNG plots (committed on `main` only).
 - `OPTIMIZATION_LOG.md` & `HANDOFF.md` — Log and notes of the first speed-up campaign. History only: their paths, branches and next steps no longer hold.
 
@@ -247,6 +252,7 @@ The slowest are `test_recalling`, `test_mind`, `test_whole`, `test_free_talk` an
 | One brain, which skill is meant, what skills share | `mind`, `what_helps`, `word_meanings`, `shared` | `mind.benchmark`, `mind.one_brain_benchmark`, `benchmarks.carry_over_benchmark` |
 | Everyday wordings | `free_talk` | `mind.free_talk_benchmark` |
 | Remembering what it was told | `recalling`, `diary` | `mind.memory_benchmark` |
+| Against language models | `against_llm` | `against_llm.benchmark` |
 | Stories, its own sentences | `teller`, `speaking`, `real_speech` | `speaking.fuller_benchmark`, `speaking.benchmark` |
 | Learning from a parent, corrections | `family` | `family.benchmark`, `family.talk_benchmark` |
 | Cause and effect, plans | `reasoning`, `trying`, `planning` | `transformer.reasoning_benchmark`, `benchmarks.planning_benchmark`, `benchmarks.two_step_benchmark` |
@@ -330,6 +336,7 @@ python3 -m neurogenesis.benchmarks.scaling_benchmark          # 24 to 300 object
 python3 -m neurogenesis.mind.benchmark --dir /tmp/brains     # one brain with all skills; the first time it raises brains and teaches them, about 12 min per 4 seeds
 python3 -m neurogenesis.library.benchmark                    # quiz and science questions with and without the library (downloads it first); --help for the parts
 python3 -m neurogenesis.mind.memory_benchmark --through-talk --dir /tmp/brains   # what it was told on ten days; uses the minds of mind.benchmark; about 2 min per brain, --misled 1 more
+python3 -m neurogenesis.against_llm.benchmark brain --parts talk --dir /tmp/brains   # the brain's side against a language model; about 3 min per brain. Without --parts also twenty days at home
 python3 -m neurogenesis.mind.one_brain_benchmark --dir /tmp/brains   # uses the minds of mind.benchmark; --whole adds the everyday things (raises them first, 13 min per brain)
 python3 -m neurogenesis.mind.free_talk_benchmark --dir /tmp/brains   # wordings nobody prepared; uses the minds of mind.benchmark; about 5 min (final seeds 10 min). --again: does an answer teach it the wording
 python3 -m neurogenesis.benchmarks.word_meanings_benchmark --dir /tmp/brains   # is a word heard in one skill understood in another; needs the minds of mind.benchmark; about 5 min (final seeds 10 min)
@@ -395,7 +402,7 @@ Averages of 8 final brains (seeds 1001-1008), against `main` at 339dc3f, the bra
 6. **Hearing**: with sound instead of typing, small talk loses about 12 points, and yes-or-no questions by ear fell from `79.3%` to `72.4%` with the last mend.
 7. **School science**: on hard questions it is near guessing (`27.8%`, guessing `25%`) and no better than plain word search (`30.2%`).
 
-The end goal is a small brain that beats much larger language models at what it does, and looks up what it does not know. **Do not shrink it to save parameters.**
+The end goal is a small brain that beats much larger language models at what it does, and looks up what it does not know. How far that is: `docs/against_qwen.md`. **Do not shrink it to save parameters.**
 
 ### Findings so far
 The rest of this file is the record, in no strict order, of what was tried, what helped and what did not. Each score is of the brain and test wordings of its time, so where it differs from the table above, the table holds.
@@ -602,6 +609,9 @@ The rest of this file is the record, in no strict order, of what was tried, what
 - **Choosing its own goals is not better than taking any of them** (`85.8%` against `88.9%`, difference -11.2 to +5.0). Both beat being sent on the same 12 errands every day (`66.3%`) and acting without goals (`65.1%`). Two of the eight brains that chose for themselves had stopped asking for names before they knew what the notebook is called, and can not look things up (`_pursue` lowers the worth of a sort of goal that taught nothing lately). Without going over the day at night `78.3%` with help (within the spread) and `55.4%` without (clearly less); with nobody answering `67.9%`; with a quarter of the answers false `80.7%`. Having learned at the workbench first did not help here (`79.0%`).
 - **Old skills after living (`results/living_old_skills_final.json`)**: the tests that each skill was built with, before and after the 20 days: no score is clearly worse by 2 points; the largest drop is `1.7` (describing six new things, within noise). On tuning seeds, trying plans out at the workbench fell from `91%` to `73%` until days at home were kept out of `Consequences.lived` (`Dweller.sleep`).
 - **New words by asking (`results/living_words_final.json`)**: hearing "something <word> .", it asks about things "is it <word> ?" and finds the quality that fits the answers. After 20 days `54.2%` of made-up words are right (never by false answers but for one in 24), and errands in these words `54.7%` against `20.3%` with the words forgotten. On the tuning seeds it was `83.3%` of words. A wrong meaning is never given up again, and words for tastes are mixed up with "edible" and with each other.
+- **Against Qwen4-35B-A3B (35 billion parameters; `docs/against_qwen.md`, `results/against_qwen_new_world.json`; 8 final seeds, one run)**: ten days of talk, then 121 questions: brain `93.1%`, Qwen with the whole history in its prompt `87.0%` when it answers at once (brain +3.1 to +9.0) and `96.3%` when it thinks first (brain -5.7 to -0.6). Errands with unknown tools, first ones (more are running): brain `74` of 80, Qwen thinking `65` (-2.5 to +25.0 points), not thinking `32`. General knowledge: Qwen `66%` of quiz questions from its head and `71%` with the pages the brain uses, brain `36%`; school science `99%` against `54%`.
+  - Weakest for the brain in the talk: invented ways of asking `60%`, "did i ever tell you that ..." `82%`. Part of the talk's wordings (`65f522e`) were in its lessons.
+  - **Pitfall**: a language model says true things in words that the marking did not expect, so a fair score needs its wrong answers read. A home told in words misled it several times; a scripted player that knows everything and acts only through the text shows such traps.
 - **Everything of round 3 in one brain (PRs 51 to 58; 8 final seeds)**, against main at 339dc3f. It was scored twice: as first joined (`results/round_3_joined_final.json`, `round_3_free_talk_final.json`, `round_3_photos_final.json`, `round_3_hearing_final.json`), and after the everyday listener was mended, on sentences written before looking for the cause and used once (`round_3_mended_final.json`).
   - Gains that the mend does not touch: errands of old kinds after 20 days alone `84.1%` to `91.2%`, two changes `64.4%` to `81.9%`, kinds that need unknown tools `9.4%` to `69.5%`. Lost: fetching without help `86.2%` to `82.5%` (-6.7 to -0.8).
   - **What was lost at first**: small talk `95.2%` to `92.7%` of turns, ten turns without a mistake `62.2%` to `50.3%`, "how do i make it hot ?" `87.8%` to `78.1%`, "make it hot" `98.1%` to `87.2%`. The everyday listener was the cause: it often asked back, or took a question for something else.
