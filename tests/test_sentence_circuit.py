@@ -143,6 +143,10 @@ def test_a_saved_circuit_judges_as_before(tmp_path):
     again = SentenceCircuit.load(path)
     assert np.array_equal(again.wrongness(test), circuit.wrongness(test))
     assert again.thing("blicks") == circuit.thing("blicks") is not None
+    assert again.expecting.backend == again.guess.__self__.sorter.backend == "cpp"
+    python = SentenceCircuit.load(path, use_cpp=False)
+    assert python.expecting.backend == python.guess.__self__.sorter.backend == "python"
+    np.testing.assert_array_equal(python.wrongness(test[-1:]), again.wrongness(test[-1:]))
 
 
 def test_batched_learning_matches_every_word_of_an_eager_replay():

@@ -1321,7 +1321,7 @@ class Conversation:
             model, ear, events, WordStore.load(words, use_cpp=use_cpp) if words.exists() else None,
             Speaker.load(speech, ear.meaning, use_cpp) if speech.exists() else None,
             Togetherness.load(together) if together.exists() else None,
-            SentenceCircuit.load(order) if order.exists() else None, dictionary,
+            SentenceCircuit.load(order, use_cpp=use_cpp) if order.exists() else None, dictionary,
         )
         talk.worked_out = meta.get("worked_out", {})
         return talk

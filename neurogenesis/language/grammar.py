@@ -174,7 +174,7 @@ class SentenceCircuit:
         if meta["kinds"] is not None:
             from neurogenesis.language.kinds import WordKinds
 
-            kinds = WordKinds.restore(meta["kinds"], kinds_synapses)
+            kinds = WordKinds.restore(meta["kinds"], kinds_synapses, use_cpp=use_cpp)
             kinds.kind_of = dict(meta["kind_of"])
             guess = kinds.guess
         out = cls(meta["kind_of"], [], seed=int(meta["expecting"]["seed"]), use=meta["use"], guess=guess)
