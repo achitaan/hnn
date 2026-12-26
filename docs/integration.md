@@ -388,6 +388,22 @@ python -m neurogenesis.transformer.ordinary_benchmark --workers 1 --out /tmp/ord
 python -m neurogenesis.transformer.paired_models --brain-results /tmp/whole.json --ordinary-results /tmp/ordinary.json
 ```
 
+#### Does the last name take over?
+
+After the [ordinary transformer](../results/ordinary_transformer_dev.json) learned the six new objects, we scored its replies to 192 familiar and 96 new-object questions in a plain room on each of four development seeds. A correct name anywhere in the reply earned credit. Before the six lessons the model named 93.10% of familiar objects correctly.
+
+| Practice per object | Familiar names | New names | Familiar descriptions | New descriptions |
+|---|---:|---:|---:|---:|
+| Latest target only, 60 updates, peak rate 0.0002 | 9.51% | 17.19% | 2.47% | 9.11% |
+| Latest target only, 400 updates, peak rate 0.001 | 0.00% | 16.67% | 0.00% | 9.38% |
+| With rehearsal, 400 updates, peak rate 0.001 | 96.09% | 75.78% | 90.23% | 53.91% |
+
+With the update count and peak rate held constant, rehearsal raised familiar naming by 96.09 points (paired 95% interval +91.01 to +101.18) and new naming by 59.11 points (+44.45 to +73.78). In a batch of 64, rehearsal uses 16 examples targeting the latest object, 16 targeting earlier new objects when available, and the remainder from the original lessons. With rehearsal the latest object is still a target in every update, but in fewer examples.
+
+The [order check](../results/ordinary_order_dev.json) helps explain the 16.67%. With only the latest target and 400 updates, “ember” was the last name taught and the sole object name in **all 1,152 replies**. Only 64 of the 384 questions about new objects had that answer. Reversing the lessons made “orange” the last object. It became the first object name in 1,141 replies. The other 11 had no object name. Again, the model named only the last object correctly, and got none of the 768 familiar-object questions right. With rehearsal in reverse order, familiar and new naming reached 96.22% and 77.60%. The intervals for the effects of reversing the order with rehearsal included zero.
+
+To repeat this check, start a new copy of each model after its original 5,000 updates. Follow `ordinary_benchmark.after_answers` in the plain room for both 400-update schedules. For each schedule make a second copy with the same parameters and random state. Reverse the loop over `NOVEL_CONCEPTS` only when teaching. Keep the two views and descriptions per object, the questions and their order fixed. Count tokens in `ordinary_transformer.NOUNS` before scoring the generated reply. The original-order naming and description results at `b50e19c` matched the full benchmark at `e059a18` on every seed.
+
 ### Reading and capacity
 
 ```bash

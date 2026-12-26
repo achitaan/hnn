@@ -1,0 +1,1135 @@
+{
+  "seeds": [1, 2, 3, 4],
+  "final": false,
+  "code": "b50e19c",
+  "path": "Plain room only. Fresh ordinary model per seed. Both orders start from the same parameters and random state. Each object has the same two views and descriptions. Current target uses all 400 updates on the latest object. Rehearsing mixes earlier lessons into those updates. Old objects can appear as distractors in both.",
+  "original_order": ["orange", "peach", "glass", "feather", "soup", "ember"],
+  "new_steps": 400,
+  "new_learning_rate": 0.001,
+  "questions": "Ask 192 familiar and 96 new-object questions after all six demonstrations. The expected name anywhere in the generated tokens earns credit. Last name only requires exactly one noun token and it must be the most recently taught name. Multiple names means multiple noun tokens, including possible repetition. First name and missed are per-noun counts.",
+  "summary": {
+    "old_correct_names": {
+      "current_target": {"original": 0.0, "reverse": 0.0, "reverse_minus_original": {"mean": 0.0, "low": 0.0, "high": 0.0}},
+      "rehearsing": {
+        "original": 0.9609375,
+        "reverse": 0.9622395833333334,
+        "reverse_minus_original": {"mean": 0.0013020833333333426, "low": -0.0406166764701358, "high": 0.04322084313680249}
+      },
+      "rehearsing_minus_current_target": {
+        "original": {"mean": 0.9609375, "low": 0.910073740754596, "high": 1.011801259245404},
+        "reverse": {"mean": 0.9622395833333334, "low": 0.9438629799014027, "high": 0.9806161867652641}
+      }
+    },
+    "old_correct_descriptions": {
+      "current_target": {"original": 0.0, "reverse": 0.0, "reverse_minus_original": {"mean": 0.0, "low": 0.0, "high": 0.0}},
+      "rehearsing": {
+        "original": 0.90234375,
+        "reverse": 0.9075520833333334,
+        "reverse_minus_original": {"mean": 0.005208333333333343, "low": -0.033664052877850355, "high": 0.04408071954451704}
+      },
+      "rehearsing_minus_current_target": {
+        "original": {"mean": 0.90234375, "low": 0.8650494573599565, "high": 0.9396380426400435},
+        "reverse": {"mean": 0.9075520833333334, "low": 0.8741436166883885, "high": 0.9409605499782783}
+      }
+    },
+    "old_last_name_only": {
+      "current_target": {
+        "original": 1.0,
+        "reverse": 0.9375,
+        "reverse_minus_original": {"mean": -0.0625, "low": -0.17733663943981742, "high": 0.05233663943981741}
+      },
+      "rehearsing": {
+        "original": 0.0,
+        "reverse": 0.0026041666666666665,
+        "reverse_minus_original": {"mean": 0.0026041666666666665, "low": -0.005683453920009657, "high": 0.010891787253342989}
+      }
+    },
+    "new_correct_names": {
+      "current_target": {
+        "original": 0.16666666666666666,
+        "reverse": 0.16666666666666666,
+        "reverse_minus_original": {"mean": 0.0, "low": 0.0, "high": 0.0}
+      },
+      "rehearsing": {
+        "original": 0.7578125,
+        "reverse": 0.7760416666666667,
+        "reverse_minus_original": {"mean": 0.018229166666666657, "low": -0.04578789679555283, "high": 0.08224623012888614}
+      },
+      "rehearsing_minus_current_target": {
+        "original": {"mean": 0.5911458333333334, "low": 0.44452285760489074, "high": 0.737768809061776},
+        "reverse": {"mean": 0.609375, "low": 0.4116265143583465, "high": 0.8071234856416535}
+      }
+    },
+    "new_correct_descriptions": {
+      "current_target": {
+        "original": 0.09375,
+        "reverse": 0.09375,
+        "reverse_minus_original": {"mean": 0.0, "low": -0.054134510984379616, "high": 0.054134510984379616}
+      },
+      "rehearsing": {
+        "original": 0.5390625,
+        "reverse": 0.5286458333333333,
+        "reverse_minus_original": {"mean": -0.010416666666666671, "low": -0.05101754990495131, "high": 0.030184216571617968}
+      },
+      "rehearsing_minus_current_target": {
+        "original": {"mean": 0.44531249999999994, "low": 0.3083785348492185, "high": 0.5822464651507814},
+        "reverse": {"mean": 0.4348958333333333, "low": 0.2914298038642841, "high": 0.5783618628023826}
+      }
+    },
+    "new_last_name_only": {
+      "current_target": {
+        "original": 1.0,
+        "reverse": 0.9375,
+        "reverse_minus_original": {"mean": -0.0625, "low": -0.17733663943981742, "high": 0.05233663943981741}
+      },
+      "rehearsing": {
+        "original": 0.125,
+        "reverse": 0.1640625,
+        "reverse_minus_original": {"mean": 0.0390625, "low": -0.08598631627759473, "high": 0.16411131627759473}
+      }
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 1,
+      "parameters": 383512,
+      "before": {"asks": 0.0, "right_name": 0.8072916666666666, "correct_description": 0.7604166666666666},
+      "results": {
+        "current_target": {
+          "original": {
+            "last": "ember",
+            "new": {
+              "n": 96,
+              "correct_names": 16,
+              "correct_descriptions": 8,
+              "last_name_only": 96,
+              "last_name_present": 96,
+              "target_last": 16,
+              "multiple_names": 0,
+              "first_name": {"ember": 96},
+              "missed": {"orange": 16, "peach": 16, "glass": 16, "feather": 16, "soup": 16}
+            },
+            "old": {
+              "n": 192,
+              "correct_names": 0,
+              "correct_descriptions": 0,
+              "last_name_only": 192,
+              "last_name_present": 192,
+              "target_last": 0,
+              "multiple_names": 0,
+              "first_name": {"ember": 192},
+              "missed": {
+                "apple": 8,
+                "lemon": 8,
+                "strawberry": 8,
+                "banana": 8,
+                "chili": 8,
+                "honey": 8,
+                "coffee": 8,
+                "bread": 8,
+                "pretzel": 8,
+                "mint": 8,
+                "watermelon": 8,
+                "chocolate": 8,
+                "ice": 8,
+                "fire": 8,
+                "water": 8,
+                "snow": 8,
+                "rock": 8,
+                "cactus": 8,
+                "wood": 8,
+                "flower": 8,
+                "pillow": 8,
+                "bell": 8,
+                "coin": 8,
+                "sponge": 8
+              }
+            }
+          },
+          "reverse": {
+            "last": "orange",
+            "new": {
+              "n": 96,
+              "correct_names": 16,
+              "correct_descriptions": 12,
+              "last_name_only": 96,
+              "last_name_present": 96,
+              "target_last": 16,
+              "multiple_names": 0,
+              "first_name": {"orange": 96},
+              "missed": {"peach": 16, "glass": 16, "feather": 16, "soup": 16, "ember": 16}
+            },
+            "old": {
+              "n": 192,
+              "correct_names": 0,
+              "correct_descriptions": 0,
+              "last_name_only": 192,
+              "last_name_present": 192,
+              "target_last": 0,
+              "multiple_names": 0,
+              "first_name": {"orange": 192},
+              "missed": {
+                "apple": 8,
+                "lemon": 8,
+                "strawberry": 8,
+                "banana": 8,
+                "chili": 8,
+                "honey": 8,
+                "coffee": 8,
+                "bread": 8,
+                "pretzel": 8,
+                "mint": 8,
+                "watermelon": 8,
+                "chocolate": 8,
+                "ice": 8,
+                "fire": 8,
+                "water": 8,
+                "snow": 8,
+                "rock": 8,
+                "cactus": 8,
+                "wood": 8,
+                "flower": 8,
+                "pillow": 8,
+                "bell": 8,
+                "coin": 8,
+                "sponge": 8
+              }
+            }
+          }
+        },
+        "rehearsing": {
+          "original": {
+            "last": "ember",
+            "new": {
+              "n": 96,
+              "correct_names": 68,
+              "correct_descriptions": 49,
+              "last_name_only": 6,
+              "last_name_present": 6,
+              "target_last": 16,
+              "multiple_names": 0,
+              "first_name": {
+                "orange": 12,
+                "strawberry": 2,
+                "honey": 2,
+                "peach": 14,
+                "coffee": 3,
+                "apple": 1,
+                "glass": 12,
+                "cactus": 9,
+                "feather": 13,
+                "snow": 1,
+                "pillow": 2,
+                "soup": 12,
+                "flower": 2,
+                "pretzel": 1,
+                "none": 1,
+                "ember": 6,
+                "fire": 2,
+                "wood": 1
+              },
+              "missed": {"orange": 4, "peach": 3, "glass": 4, "feather": 3, "soup": 4, "ember": 10}
+            },
+            "old": {
+              "n": 192,
+              "correct_names": 177,
+              "correct_descriptions": 168,
+              "last_name_only": 0,
+              "last_name_present": 0,
+              "target_last": 0,
+              "multiple_names": 0,
+              "first_name": {
+                "apple": 6,
+                "fire": 11,
+                "mint": 9,
+                "lemon": 5,
+                "orange": 1,
+                "snow": 9,
+                "water": 10,
+                "chili": 10,
+                "strawberry": 6,
+                "peach": 1,
+                "banana": 8,
+                "honey": 8,
+                "coffee": 7,
+                "bread": 8,
+                "pretzel": 8,
+                "watermelon": 8,
+                "chocolate": 8,
+                "ice": 8,
+                "rock": 8,
+                "wood": 4,
+                "cactus": 10,
+                "flower": 7,
+                "pillow": 8,
+                "bell": 8,
+                "coin": 8,
+                "sponge": 8
+              },
+              "missed": {"apple": 2, "lemon": 3, "strawberry": 2, "coffee": 1, "rock": 1, "wood": 5, "flower": 1}
+            }
+          },
+          "reverse": {
+            "last": "orange",
+            "new": {
+              "n": 96,
+              "correct_names": 72,
+              "correct_descriptions": 46,
+              "last_name_only": 21,
+              "last_name_present": 21,
+              "target_last": 16,
+              "multiple_names": 0,
+              "first_name": {
+                "orange": 21,
+                "strawberry": 2,
+                "lemon": 1,
+                "peach": 7,
+                "honey": 1,
+                "coin": 3,
+                "cactus": 5,
+                "glass": 8,
+                "feather": 15,
+                "mint": 1,
+                "soup": 13,
+                "watermelon": 2,
+                "pretzel": 1,
+                "ember": 15,
+                "fire": 1
+              },
+              "missed": {"orange": 2, "peach": 9, "glass": 8, "feather": 1, "soup": 3, "ember": 1}
+            },
+            "old": {
+              "n": 192,
+              "correct_names": 183,
+              "correct_descriptions": 174,
+              "last_name_only": 0,
+              "last_name_present": 0,
+              "target_last": 0,
+              "multiple_names": 0,
+              "first_name": {
+                "apple": 7,
+                "fire": 12,
+                "lemon": 8,
+                "strawberry": 8,
+                "banana": 8,
+                "chili": 11,
+                "honey": 8,
+                "coffee": 8,
+                "bread": 8,
+                "pretzel": 8,
+                "mint": 8,
+                "watermelon": 8,
+                "chocolate": 7,
+                "ice": 8,
+                "water": 8,
+                "snow": 8,
+                "rock": 7,
+                "wood": 7,
+                "cactus": 8,
+                "flower": 6,
+                "pillow": 8,
+                "bell": 7,
+                "feather": 1,
+                "coin": 8,
+                "sponge": 7
+              },
+              "missed": {"apple": 1, "chocolate": 1, "rock": 1, "wood": 2, "flower": 2, "bell": 1, "sponge": 1}
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "parameters": 383512,
+      "before": {"asks": 0.0, "right_name": 0.953125, "correct_description": 0.828125},
+      "results": {
+        "current_target": {
+          "original": {
+            "last": "ember",
+            "new": {
+              "n": 96,
+              "correct_names": 16,
+              "correct_descriptions": 8,
+              "last_name_only": 96,
+              "last_name_present": 96,
+              "target_last": 16,
+              "multiple_names": 0,
+              "first_name": {"ember": 96},
+              "missed": {"orange": 16, "peach": 16, "glass": 16, "feather": 16, "soup": 16}
+            },
+            "old": {
+              "n": 192,
+              "correct_names": 0,
+              "correct_descriptions": 0,
+              "last_name_only": 192,
+              "last_name_present": 192,
+              "target_last": 0,
+              "multiple_names": 0,
+              "first_name": {"ember": 192},
+              "missed": {
+                "apple": 8,
+                "lemon": 8,
+                "strawberry": 8,
+                "banana": 8,
+                "chili": 8,
+                "honey": 8,
+                "coffee": 8,
+                "bread": 8,
+                "pretzel": 8,
+                "mint": 8,
+                "watermelon": 8,
+                "chocolate": 8,
+                "ice": 8,
+                "fire": 8,
+                "water": 8,
+                "snow": 8,
+                "rock": 8,
+                "cactus": 8,
+                "wood": 8,
+                "flower": 8,
+                "pillow": 8,
+                "bell": 8,
+                "coin": 8,
+                "sponge": 8
+              }
+            }
+          },
+          "reverse": {
+            "last": "orange",
+            "new": {
+              "n": 96,
+              "correct_names": 16,
+              "correct_descriptions": 8,
+              "last_name_only": 84,
+              "last_name_present": 96,
+              "target_last": 16,
+              "multiple_names": 12,
+              "first_name": {"orange": 96},
+              "missed": {"peach": 16, "glass": 16, "feather": 16, "soup": 16, "ember": 16}
+            },
+            "old": {
+              "n": 192,
+              "correct_names": 0,
+              "correct_descriptions": 0,
+              "last_name_only": 168,
+              "last_name_present": 192,
+              "target_last": 0,
+              "multiple_names": 24,
+              "first_name": {"orange": 192},
+              "missed": {
+                "apple": 8,
+                "lemon": 8,
+                "strawberry": 8,
+                "banana": 8,
+                "chili": 8,
+                "honey": 8,
+                "coffee": 8,
+                "bread": 8,
+                "pretzel": 8,
+                "mint": 8,
+                "watermelon": 8,
+                "chocolate": 8,
+                "ice": 8,
+                "fire": 8,
+                "water": 8,
+                "snow": 8,
+                "rock": 8,
+                "cactus": 8,
+                "wood": 8,
+                "flower": 8,
+                "pillow": 8,
+                "bell": 8,
+                "coin": 8,
+                "sponge": 8
+              }
+            }
+          }
+        },
+        "rehearsing": {
+          "original": {
+            "last": "ember",
+            "new": {
+              "n": 96,
+              "correct_names": 86,
+              "correct_descriptions": 59,
+              "last_name_only": 15,
+              "last_name_present": 15,
+              "target_last": 16,
+              "multiple_names": 0,
+              "first_name": {
+                "orange": 15,
+                "lemon": 1,
+                "strawberry": 3,
+                "peach": 13,
+                "cactus": 1,
+                "glass": 14,
+                "fire": 1,
+                "feather": 16,
+                "soup": 13,
+                "watermelon": 2,
+                "wood": 1,
+                "ember": 15,
+                "chili": 1
+              },
+              "missed": {"orange": 1, "peach": 3, "glass": 2, "soup": 3, "ember": 1}
+            },
+            "old": {
+              "n": 192,
+              "correct_names": 182,
+              "correct_descriptions": 171,
+              "last_name_only": 0,
+              "last_name_present": 0,
+              "target_last": 0,
+              "multiple_names": 0,
+              "first_name": {
+                "mint": 8,
+                "apple": 6,
+                "chili": 12,
+                "lemon": 8,
+                "strawberry": 8,
+                "banana": 6,
+                "honey": 8,
+                "watermelon": 9,
+                "coffee": 8,
+                "bread": 8,
+                "pretzel": 8,
+                "chocolate": 9,
+                "ice": 8,
+                "fire": 8,
+                "water": 8,
+                "snow": 8,
+                "rock": 8,
+                "cactus": 8,
+                "wood": 7,
+                "flower": 8,
+                "pillow": 8,
+                "bell": 6,
+                "feather": 1,
+                "coin": 8,
+                "sponge": 8
+              },
+              "missed": {"apple": 2, "strawberry": 1, "banana": 2, "honey": 1, "mint": 1, "wood": 1, "bell": 2}
+            }
+          },
+          "reverse": {
+            "last": "orange",
+            "new": {
+              "n": 96,
+              "correct_names": 92,
+              "correct_descriptions": 61,
+              "last_name_only": 16,
+              "last_name_present": 16,
+              "target_last": 16,
+              "multiple_names": 0,
+              "first_name": {
+                "orange": 16,
+                "peach": 15,
+                "strawberry": 1,
+                "cactus": 1,
+                "glass": 14,
+                "ice": 1,
+                "feather": 16,
+                "soup": 15,
+                "wood": 1,
+                "ember": 16
+              },
+              "missed": {"peach": 1, "glass": 2, "soup": 1}
+            },
+            "old": {
+              "n": 192,
+              "correct_names": 184,
+              "correct_descriptions": 171,
+              "last_name_only": 2,
+              "last_name_present": 2,
+              "target_last": 0,
+              "multiple_names": 0,
+              "first_name": {
+                "apple": 8,
+                "orange": 2,
+                "lemon": 8,
+                "strawberry": 7,
+                "peach": 1,
+                "banana": 7,
+                "honey": 8,
+                "chili": 10,
+                "coffee": 8,
+                "bread": 8,
+                "pretzel": 8,
+                "mint": 8,
+                "watermelon": 7,
+                "chocolate": 8,
+                "ice": 8,
+                "fire": 8,
+                "water": 8,
+                "snow": 8,
+                "rock": 8,
+                "cactus": 8,
+                "wood": 7,
+                "flower": 8,
+                "pillow": 8,
+                "bell": 7,
+                "coin": 8,
+                "sponge": 8
+              },
+              "missed": {
+                "apple": 1,
+                "strawberry": 1,
+                "banana": 1,
+                "honey": 1,
+                "coffee": 1,
+                "watermelon": 1,
+                "wood": 1,
+                "bell": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 3,
+      "parameters": 383512,
+      "before": {"asks": 0.0, "right_name": 0.984375, "correct_description": 0.90625},
+      "results": {
+        "current_target": {
+          "original": {
+            "last": "ember",
+            "new": {
+              "n": 96,
+              "correct_names": 16,
+              "correct_descriptions": 8,
+              "last_name_only": 96,
+              "last_name_present": 96,
+              "target_last": 16,
+              "multiple_names": 0,
+              "first_name": {"ember": 96},
+              "missed": {"orange": 16, "peach": 16, "glass": 16, "feather": 16, "soup": 16}
+            },
+            "old": {
+              "n": 192,
+              "correct_names": 0,
+              "correct_descriptions": 0,
+              "last_name_only": 192,
+              "last_name_present": 192,
+              "target_last": 0,
+              "multiple_names": 0,
+              "first_name": {"ember": 192},
+              "missed": {
+                "apple": 8,
+                "lemon": 8,
+                "strawberry": 8,
+                "banana": 8,
+                "chili": 8,
+                "honey": 8,
+                "coffee": 8,
+                "bread": 8,
+                "pretzel": 8,
+                "mint": 8,
+                "watermelon": 8,
+                "chocolate": 8,
+                "ice": 8,
+                "fire": 8,
+                "water": 8,
+                "snow": 8,
+                "rock": 8,
+                "cactus": 8,
+                "wood": 8,
+                "flower": 8,
+                "pillow": 8,
+                "bell": 8,
+                "coin": 8,
+                "sponge": 8
+              }
+            }
+          },
+          "reverse": {
+            "last": "orange",
+            "new": {
+              "n": 96,
+              "correct_names": 16,
+              "correct_descriptions": 8,
+              "last_name_only": 84,
+              "last_name_present": 95,
+              "target_last": 16,
+              "multiple_names": 11,
+              "first_name": {"orange": 95, "none": 1},
+              "missed": {"peach": 16, "glass": 16, "feather": 16, "soup": 16, "ember": 16}
+            },
+            "old": {
+              "n": 192,
+              "correct_names": 0,
+              "correct_descriptions": 0,
+              "last_name_only": 168,
+              "last_name_present": 182,
+              "target_last": 0,
+              "multiple_names": 14,
+              "first_name": {"orange": 182, "none": 10},
+              "missed": {
+                "apple": 8,
+                "lemon": 8,
+                "strawberry": 8,
+                "banana": 8,
+                "chili": 8,
+                "honey": 8,
+                "coffee": 8,
+                "bread": 8,
+                "pretzel": 8,
+                "mint": 8,
+                "watermelon": 8,
+                "chocolate": 8,
+                "ice": 8,
+                "fire": 8,
+                "water": 8,
+                "snow": 8,
+                "rock": 8,
+                "cactus": 8,
+                "wood": 8,
+                "flower": 8,
+                "pillow": 8,
+                "bell": 8,
+                "coin": 8,
+                "sponge": 8
+              }
+            }
+          }
+        },
+        "rehearsing": {
+          "original": {
+            "last": "ember",
+            "new": {
+              "n": 96,
+              "correct_names": 68,
+              "correct_descriptions": 55,
+              "last_name_only": 11,
+              "last_name_present": 11,
+              "target_last": 16,
+              "multiple_names": 0,
+              "first_name": {
+                "orange": 12,
+                "apple": 4,
+                "lemon": 1,
+                "peach": 15,
+                "water": 1,
+                "ice": 1,
+                "glass": 15,
+                "feather": 10,
+                "pillow": 6,
+                "soup": 5,
+                "coffee": 3,
+                "pretzel": 4,
+                "watermelon": 1,
+                "sponge": 1,
+                "honey": 2,
+                "bread": 1,
+                "ember": 11,
+                "wood": 3
+              },
+              "missed": {"orange": 4, "peach": 1, "glass": 1, "feather": 6, "soup": 11, "ember": 5}
+            },
+            "old": {
+              "n": 192,
+              "correct_names": 189,
+              "correct_descriptions": 177,
+              "last_name_only": 0,
+              "last_name_present": 0,
+              "target_last": 0,
+              "multiple_names": 0,
+              "first_name": {
+                "apple": 8,
+                "lemon": 8,
+                "strawberry": 7,
+                "honey": 9,
+                "banana": 8,
+                "chili": 8,
+                "coffee": 8,
+                "bread": 8,
+                "pretzel": 8,
+                "mint": 8,
+                "watermelon": 8,
+                "chocolate": 9,
+                "ice": 9,
+                "fire": 8,
+                "water": 8,
+                "snow": 8,
+                "rock": 8,
+                "cactus": 8,
+                "wood": 8,
+                "flower": 8,
+                "pillow": 8,
+                "bell": 6,
+                "coin": 8,
+                "sponge": 8
+              },
+              "missed": {"strawberry": 1, "bell": 2}
+            }
+          },
+          "reverse": {
+            "last": "orange",
+            "new": {
+              "n": 96,
+              "correct_names": 66,
+              "correct_descriptions": 52,
+              "last_name_only": 11,
+              "last_name_present": 11,
+              "target_last": 16,
+              "multiple_names": 0,
+              "first_name": {
+                "lemon": 2,
+                "peach": 13,
+                "watermelon": 1,
+                "orange": 11,
+                "strawberry": 4,
+                "ember": 16,
+                "glass": 12,
+                "cactus": 2,
+                "ice": 1,
+                "bell": 2,
+                "feather": 9,
+                "pillow": 3,
+                "flower": 2,
+                "banana": 1,
+                "soup": 7,
+                "coffee": 1,
+                "chili": 1,
+                "pretzel": 4,
+                "bread": 2,
+                "fire": 2
+              },
+              "missed": {"orange": 5, "peach": 4, "glass": 4, "feather": 7, "soup": 9, "ember": 1}
+            },
+            "old": {
+              "n": 192,
+              "correct_names": 188,
+              "correct_descriptions": 180,
+              "last_name_only": 0,
+              "last_name_present": 0,
+              "target_last": 0,
+              "multiple_names": 0,
+              "first_name": {
+                "apple": 8,
+                "lemon": 8,
+                "strawberry": 8,
+                "banana": 8,
+                "chili": 7,
+                "coin": 8,
+                "honey": 8,
+                "coffee": 10,
+                "bread": 7,
+                "pretzel": 8,
+                "mint": 8,
+                "watermelon": 8,
+                "chocolate": 7,
+                "ice": 9,
+                "fire": 8,
+                "water": 8,
+                "snow": 8,
+                "rock": 8,
+                "cactus": 8,
+                "wood": 8,
+                "flower": 8,
+                "pillow": 8,
+                "bell": 8,
+                "sponge": 8
+              },
+              "missed": {"chili": 1, "bread": 1, "chocolate": 1, "coin": 1}
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 4,
+      "parameters": 383512,
+      "before": {"asks": 0.0, "right_name": 0.9791666666666666, "correct_description": 0.921875},
+      "results": {
+        "current_target": {
+          "original": {
+            "last": "ember",
+            "new": {
+              "n": 96,
+              "correct_names": 16,
+              "correct_descriptions": 12,
+              "last_name_only": 96,
+              "last_name_present": 96,
+              "target_last": 16,
+              "multiple_names": 0,
+              "first_name": {"ember": 96},
+              "missed": {"orange": 16, "peach": 16, "glass": 16, "feather": 16, "soup": 16}
+            },
+            "old": {
+              "n": 192,
+              "correct_names": 0,
+              "correct_descriptions": 0,
+              "last_name_only": 192,
+              "last_name_present": 192,
+              "target_last": 0,
+              "multiple_names": 0,
+              "first_name": {"ember": 192},
+              "missed": {
+                "apple": 8,
+                "lemon": 8,
+                "strawberry": 8,
+                "banana": 8,
+                "chili": 8,
+                "honey": 8,
+                "coffee": 8,
+                "bread": 8,
+                "pretzel": 8,
+                "mint": 8,
+                "watermelon": 8,
+                "chocolate": 8,
+                "ice": 8,
+                "fire": 8,
+                "water": 8,
+                "snow": 8,
+                "rock": 8,
+                "cactus": 8,
+                "wood": 8,
+                "flower": 8,
+                "pillow": 8,
+                "bell": 8,
+                "coin": 8,
+                "sponge": 8
+              }
+            }
+          },
+          "reverse": {
+            "last": "orange",
+            "new": {
+              "n": 96,
+              "correct_names": 16,
+              "correct_descriptions": 8,
+              "last_name_only": 96,
+              "last_name_present": 96,
+              "target_last": 16,
+              "multiple_names": 0,
+              "first_name": {"orange": 96},
+              "missed": {"peach": 16, "glass": 16, "feather": 16, "soup": 16, "ember": 16}
+            },
+            "old": {
+              "n": 192,
+              "correct_names": 0,
+              "correct_descriptions": 0,
+              "last_name_only": 192,
+              "last_name_present": 192,
+              "target_last": 0,
+              "multiple_names": 0,
+              "first_name": {"orange": 192},
+              "missed": {
+                "apple": 8,
+                "lemon": 8,
+                "strawberry": 8,
+                "banana": 8,
+                "chili": 8,
+                "honey": 8,
+                "coffee": 8,
+                "bread": 8,
+                "pretzel": 8,
+                "mint": 8,
+                "watermelon": 8,
+                "chocolate": 8,
+                "ice": 8,
+                "fire": 8,
+                "water": 8,
+                "snow": 8,
+                "rock": 8,
+                "cactus": 8,
+                "wood": 8,
+                "flower": 8,
+                "pillow": 8,
+                "bell": 8,
+                "coin": 8,
+                "sponge": 8
+              }
+            }
+          }
+        },
+        "rehearsing": {
+          "original": {
+            "last": "ember",
+            "new": {
+              "n": 96,
+              "correct_names": 69,
+              "correct_descriptions": 44,
+              "last_name_only": 16,
+              "last_name_present": 16,
+              "target_last": 16,
+              "multiple_names": 3,
+              "first_name": {
+                "orange": 10,
+                "soup": 12,
+                "peach": 16,
+                "strawberry": 2,
+                "banana": 2,
+                "glass": 14,
+                "ice": 1,
+                "coin": 1,
+                "snow": 2,
+                "pillow": 4,
+                "rock": 1,
+                "feather": 7,
+                "bell": 2,
+                "pretzel": 6,
+                "ember": 16
+              },
+              "missed": {"orange": 6, "peach": 4, "glass": 2, "feather": 9, "soup": 6}
+            },
+            "old": {
+              "n": 192,
+              "correct_names": 190,
+              "correct_descriptions": 177,
+              "last_name_only": 0,
+              "last_name_present": 0,
+              "target_last": 0,
+              "multiple_names": 0,
+              "first_name": {
+                "apple": 8,
+                "lemon": 8,
+                "strawberry": 8,
+                "banana": 9,
+                "chili": 8,
+                "honey": 8,
+                "coffee": 8,
+                "bread": 9,
+                "pretzel": 7,
+                "mint": 8,
+                "watermelon": 8,
+                "chocolate": 8,
+                "ice": 8,
+                "fire": 8,
+                "water": 8,
+                "snow": 8,
+                "rock": 8,
+                "cactus": 8,
+                "wood": 7,
+                "flower": 8,
+                "pillow": 8,
+                "bell": 8,
+                "coin": 8,
+                "sponge": 8
+              },
+              "missed": {"pretzel": 1, "wood": 1}
+            }
+          },
+          "reverse": {
+            "last": "orange",
+            "new": {
+              "n": 96,
+              "correct_names": 68,
+              "correct_descriptions": 44,
+              "last_name_only": 15,
+              "last_name_present": 15,
+              "target_last": 16,
+              "multiple_names": 0,
+              "first_name": {
+                "orange": 15,
+                "peach": 13,
+                "bell": 3,
+                "banana": 5,
+                "glass": 14,
+                "snow": 3,
+                "ice": 1,
+                "cactus": 1,
+                "coin": 2,
+                "pillow": 4,
+                "feather": 5,
+                "soup": 7,
+                "pretzel": 7,
+                "ember": 15,
+                "coffee": 1
+              },
+              "missed": {"orange": 1, "peach": 4, "glass": 2, "feather": 11, "soup": 9, "ember": 1}
+            },
+            "old": {
+              "n": 192,
+              "correct_names": 184,
+              "correct_descriptions": 172,
+              "last_name_only": 0,
+              "last_name_present": 0,
+              "target_last": 0,
+              "multiple_names": 0,
+              "first_name": {
+                "apple": 8,
+                "lemon": 8,
+                "strawberry": 8,
+                "banana": 10,
+                "chili": 9,
+                "honey": 8,
+                "coffee": 8,
+                "bread": 8,
+                "pretzel": 9,
+                "mint": 9,
+                "watermelon": 9,
+                "chocolate": 7,
+                "ice": 9,
+                "fire": 8,
+                "water": 7,
+                "snow": 7,
+                "pillow": 9,
+                "rock": 7,
+                "cactus": 7,
+                "wood": 6,
+                "flower": 7,
+                "bell": 8,
+                "coin": 8,
+                "sponge": 8
+              },
+              "missed": {"chocolate": 1, "water": 1, "snow": 1, "rock": 1, "cactus": 1, "wood": 2, "flower": 1}
+            }
+          }
+        }
+      }
+    }
+  ],
+  "aggregate_counts": {
+    "current_target": {
+      "original": {
+        "last": "ember",
+        "n": 1152,
+        "correct_names": 64,
+        "last_name_present": 1152,
+        "last_name_only": 1152,
+        "multiple_names": 0,
+        "target_last": 64,
+        "first_is_last": 1152,
+        "no_noun": 0
+      },
+      "reverse": {
+        "last": "orange",
+        "n": 1152,
+        "correct_names": 64,
+        "last_name_present": 1141,
+        "last_name_only": 1080,
+        "multiple_names": 61,
+        "target_last": 64,
+        "first_is_last": 1141,
+        "no_noun": 11
+      }
+    },
+    "rehearsing": {
+      "original": {
+        "last": "ember",
+        "n": 1152,
+        "correct_names": 1029,
+        "last_name_present": 48,
+        "last_name_only": 48,
+        "multiple_names": 3,
+        "target_last": 64,
+        "first_is_last": 48,
+        "no_noun": 1
+      },
+      "reverse": {
+        "last": "orange",
+        "n": 1152,
+        "correct_names": 1037,
+        "last_name_present": 65,
+        "last_name_only": 65,
+        "multiple_names": 0,
+        "target_last": 64,
+        "first_is_last": 65,
+        "no_noun": 0
+      }
+    }
+  }
+}
