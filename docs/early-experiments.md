@@ -1,0 +1,66 @@
+# Early language and action experiments
+
+The reports linked here came from earlier branches. They record the model and test items used at the time. A later run with the current brain can give different scores. The standalone experiments below do not change how `gpt-talk --every-skill` handles a conversation.
+
+## Grounding and the shared language test
+
+[PR 21](https://github.com/achitaan/hnn/pull/21) revised the sensory thresholds to distinguish events such as shrinking and disappearing. It also taught the brain again when it mixed up two verbs. Commit `fb8c624` brought those changes into the joined brain. The final report arrived later in `33f04a6`.
+
+* [Grounding](../results/grounding_fourth_final.json) keeps that report's `grounding_final.json` under a separate name. It reuses the questions from the [first report](../results/grounding_final.json). On eight seeds, accuracy on new combinations went from 94.0% to 94.7%, and accuracy on reworded questions went from 90.3% to 92.0%.
+* [Conversation](../results/grounded_talk_fourth_final.json) compares the third and fourth versions on the same set of fresh questions. Overall accuracy rose from 88.7% to 90.5% across 30 kinds of questions. Identifying who acted in a reported event fell from 47.4% to 40.2%. Without hearing the question, the fourth version scored 15.8%.
+
+The [usage log](../results/language_test_final_uses.jsonl) includes six historical measurements recovered from two branches. Four came from `results/language_test_final_uses_verbs.jsonl` in [PR 20](https://github.com/achitaan/hnn/pull/20) (`6d01df4`). They cover a baseline and three runs with the event listener on the earlier test (`d9a4f790384e`). Two came from [PR 23](https://github.com/achitaan/hnn/pull/23) (`a5b97fc`). They record the second and third tests of the grounded talker on the later items (`9a7cdd955153`). Topic scores informed further work on each branch. Treat these as repeated uses. The [test guide](../neurogenesis/language_test/README.md) explains which items to use for development.
+
+## Acting on an invented verb
+
+[PR 20](https://github.com/achitaan/hnn/pull/20) also included a second experiment. In the six-room home, a [person](../neurogenesis/world/home_people.py) does three things and describes one using a new verb. The [Doer](../neurogenesis/brain/doing.py) then gets a command such as “gorp the lemon” on a new day. It has 40 actions. The brain learns which event the verb describes and how its own actions change the world. A hand-written rule treats the observed change as a goal and uses the same vocabulary of effects for the other person and the brain.
+
+The [original report](../results/doing_final.json) used eight independently trained brains and eight verbs. With one demonstration per verb, success was 40.9% with the whole sentence and 45.1% with names alone. After ten demonstrations the scores were 77.3% and 65.9%. With the correct goal supplied, success was 85.9%. These scores used the earlier `Actor`. The recovered code comes from the final files at `6d01df4` and uses the hand-written verb table already on the main branch.
+
+To run the current [benchmark](../neurogenesis/benchmarks/doing_benchmark.py) on development seeds 1–4, use
+
+```bash
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 -m neurogenesis.benchmarks.doing_benchmark --workers 1 --out /tmp/doing-dev.json
+```
+
+The separate event-listener experiment used different question sets in each report. In order, the [first](../results/events_final_fewer_wordings.json), [second](../results/events_final_before_reminding.json), [third](../results/events_final_fewer_questions.json) and [fourth](../results/events_final.json) measured 54.6%, 67.7%, 96.3% and 96.9% across all questions. The first three sets became development material.
+
+## Finding words in continuous speech
+
+The [listening package](../neurogenesis/listening/) from [PR 27](https://github.com/achitaan/hnn/pull/27) (`20ddb41`) starts with an uninterrupted sequence of sounds. `WordFinder` learns from pauses and unexpected transitions. A pair of spiking neurons decides whether each sound ends a word. `WordMemory` counts plausible words and adjacent pairs. `WordRace` uses conduction delays to choose a sequence of words. For audio, `RunningEar` estimates sound probabilities from recordings and `WordHearer` matches them to words. These two acoustic stages run on numerical features and counts. The separate `neurogenesis.hearing` package handles isolated words in spoken conversation.
+
+The [original results](../results/word_finding_final.json) and [comparison with word competition](../results/word_finding_final_compete.json) report word F1 over eight seeds. Both ends of a word must be correct. Word competition used these held-out examples for the third time. On syllables it hurt performance in development, so the final comparison used individual sounds only.
+
+| Input | WordFinder | With word competition | Competition without vowel information |
+| --- | ---: | ---: | ---: |
+| Child-directed speech, dictionary sounds | 70.6% | 83.8% | 79.0% |
+| Books read aloud, aligned sounds | 47.0% | 65.0% | 61.1% |
+
+[Recorded speech](../results/word_finding_recordings_final.json) was harder. Word F1 on ten readers was 23.2% with a labelled ear and 9.1% with an unlabelled ear. In a [second run](../results/word_finding_recordings_final_words.json), giving the labelled ear a vocabulary learned with 150,000 extra story phrases brought F1 to 37.5% on the same readers and 28.3% on sixteen new speakers. A boundary counted as correct within 30 ms. This comparison changes the amount of training data as well as the method.
+
+The [development scores](../results/word_finding_dev.json) show sensitivity to sound errors. On books, replacing 10% of aligned sounds at random lowered word F1 from 42.4% to 26.4%. On the final test, automatically choosing the initial bias for a break scored 9.5% on books compared with 47.0% for a bias chosen on development speech.
+
+Run these synthetic tests offline from the repository root.
+
+```bash
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 -m pytest -q tests/test_doing.py tests/test_running_ear.py tests/test_word_finder.py tests/test_word_memory.py tests/test_word_race.py
+```
+
+For the real-speech development benchmarks, install the speech extra. The [data loader](../neurogenesis/listening/speech.py) fetches corpora on first use into `~/.cache/hnn-speech` or `$HNN_SPEECH`. Allow space for hundreds of MB of recordings. The optional final recording test also uses the TIMIT sample, which has non-commercial terms. The repository stores only scores.
+
+```bash
+python3 -m pip install -e '.[speech]'
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 -m neurogenesis.listening.benchmark --processes 1
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 -m neurogenesis.listening.recordings_benchmark --processes 1
+```
+
+### Memory used to connect the word neurons
+
+The original construction compared every possible word with every other one. The sparse construction connects each word directly to candidates starting where it ends. Both have exactly the same ordered pairs of neurons. At a maximum word length of 14 sounds, peak traced allocations during construction changed as follows on Python 3.12.
+
+| Positions | Synapses | Original | Sparse |
+| ---: | ---: | ---: | ---: |
+| 200 | 43,225 | 37.60 MiB | 3.83 MiB |
+| 500 | 110,425 | 234.14 MiB | 9.33 MiB |
+
+These are `tracemalloc` peaks around `WordRace(14)._build(positions)` after imports. The retained arrays took the same space. A separate check trained both implementations on the same 1,000 synthetic utterances and compared 200 new utterances (random seed 125, the eight words in `tests/test_word_memory.py`, one to seven words per utterance, 15% of training boundaries flipped). Both emitted 85,298 spikes across training and testing and returned the same boundaries. Each segmented 196 of 200 test utterances exactly.
