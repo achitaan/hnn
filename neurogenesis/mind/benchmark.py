@@ -42,7 +42,7 @@ from neurogenesis.benchmarks.acting_benchmark import get_brain
 from neurogenesis.benchmarks.wishes_benchmark import same, wishes_in_words
 from neurogenesis.brain.notebook import Notebook
 from neurogenesis.conversation import held_out_goals
-from neurogenesis.conversation.benchmark import evaluate, joined_brain
+from neurogenesis.conversation.benchmark import evaluate, joined_brain, talker
 from neurogenesis.conversation.conversation import Conversation
 from neurogenesis.conversation.joined_benchmark import who_did_what
 from neurogenesis.mind import held_out_wordings
@@ -157,13 +157,6 @@ def test_first_skills(model: SpikingCorticalTransformer, seed: int) -> Dict[str,
         **{f"old_{k}": v for k, v in ask_twice(learner, old, "clear", seed).items() if k != "asks"},
     }
     return out
-
-
-def talker(talk: Conversation) -> Callable[[], Callable[[str], str]]:
-    def start() -> Callable[[str], str]:
-        fresh = copy.deepcopy(talk)      # what one conversation teaches does not leak into the next
-        return lambda text: fresh.say(text).text
-    return start
 
 
 def only_talk(mind: Mind) -> Conversation:

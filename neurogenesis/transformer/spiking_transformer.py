@@ -725,10 +725,10 @@ class SpikingCorticalTransformer:
         lit_by.update({sl.entity_name: places[i] for i, sl in enumerate(slots)})
         if previous is not None and not lesson:
             # A pronoun supplies a reference, so a learned step can still move
-            # away from it. Leave "that rock" and "the one that is hot" alone.
+            # away from it. Before a name or in "the thing that is cold",
+            # "that" is grammatical and must not shift the named object.
             lit_by["it"] = places[previous]
-            if words and words[-1] == "that":
-                lit_by["that"] = places[previous]
+            lit_by["that"] = places[previous] if words and words[-1] == "that" else None
         return described_things(words, lit_by, previous, n, lesson)
 
     def _resolve_operations(
