@@ -13,6 +13,8 @@
 
 ---
 
+The measurements below describe the original sensory and speech models. For the current joined brain, see [the architecture and learning rules](docs/math.md), [the Qwen comparison](docs/against_qwen.md), and [the experiments recovered from earlier branches](docs/integration.md).
+
 ## Verified Scientific Benchmarks (120 Unseen Noisy Held-Out Views)
 
 All spiking models run the identical 932-neuron connectome with matched training budget (1,440 experiences across 24 embodied concepts). Evaluated on 120 unseen noisy multimodal views (`variation=0.90, sensory_noise=0.04`):
@@ -57,8 +59,9 @@ All spiking models run the identical 932-neuron connectome with matched training
 ## Quick Start
 
 ```bash
-# Install editable package
-pip install -e . --no-deps
+# From this checkout, install the package and the plotting and test dependencies.
+# Use Python 3.10+ and g++ with C++17 support for the native engine.
+python -m pip install -e ".[dev]"
 
 # 1. Train Sensory-First Stages 1–6 (saves checkpoints/stage_1.npz .. stage_6.npz)
 python -m neurogenesis train --seed 42
