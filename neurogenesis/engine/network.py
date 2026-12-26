@@ -102,10 +102,10 @@ _vector_refs = attrgetter(
 
 
 def _compatible_kernel(path: Path) -> Optional[ctypes.CDLL]:
-    """Timestamps do not identify the equations in an older checkout's binary."""
+    """The build timestamp alone cannot identify an older checkout's kernel."""
     try:
         lib = ctypes.CDLL(str(path))
-        return lib if lib.neurogenesis_kernel_revision() == 2 else None
+        return lib if lib.neurogenesis_kernel_revision() == 3 else None
     except (AttributeError, OSError):
         return None
 

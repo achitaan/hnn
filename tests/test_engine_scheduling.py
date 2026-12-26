@@ -95,3 +95,28 @@ def test_independent_workers_match_serial_and_python_through_cache_and_learning(
             for want, got in zip(reference, native):
                 for left, right in zip(want, got):
                     np.testing.assert_array_equal(left, right)
+
+
+def test_learning_reads_the_weight_after_an_earlier_in_flight_arrival():
+    # Both edges are scheduled before the post fires. The first arrival
+    # during refractoriness depresses the link enough that the second cannot
+    # fire it, even though the weight exceeded threshold at emission.
+    snapshots = []
+    for backend in ("cpp", "python"):
+        net = EventDrivenSpikingNetwork(seed=1)
+        for name in ("pre", "post"):
+            net.add_population(name, "test", 1, tau_ref=1., theta_adapt_inc=0.,
+                               v_reset=0., heterogeneity=0.)
+        net.add_projection("link", "pre", "post", w_init_range=(1.125, 1.125),
+                           w_max=1.5, delay_range=(2., 2.))
+        net.compile()
+        assert net._lib is not None
+        result = net.run(np.array([0., 1., 1.5]), np.array([0, 0, 1]), np.full(3, 1.5),
+                         enable_learning=True, group_lr={"link": .5}, a_minus=1.,
+                         ltd_inactive=0., backend=backend)
+        np.testing.assert_array_equal(result.spike_times, [0., 1., 1.5])
+        assert result.synaptic_ops == 2
+        assert 0. < net.syn_weight[0] < net.v[1] < 1.
+        snapshots.append(_snapshot(net, result))
+    for left, right in zip(*snapshots):
+        np.testing.assert_array_equal(left, right)

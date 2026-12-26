@@ -22,11 +22,16 @@ namespace {
 
 struct SpikeEvent {
     double time;         // Exact continuous time in ms
-    uint64_t seq_id;     // Strict deterministic tie-breaker
-    int32_t target;      // Target neuron index
-    int32_t syn_idx;     // Synapse index (-1 for external sensory spike)
-    int32_t source;      // Source pre-synaptic neuron (-1 for external sensory spike)
-    float ext_current;   // Current amplitude for external spikes
+    // External inputs are enqueued first. Then each spike enqueues its
+    // outgoing edges in row order. The pair (emission, position) preserves
+    // that ordering even when some edges are skipped. Each fits in 32 bits
+    // since both max_spikes and the array lengths are signed int32_t.
+    uint64_t seq_id;     // High half: 1-based emission or 0 for an input
+    int32_t target;
+    union {
+        float current;   // External input or frozen inference current
+        int32_t syn_idx; // Learning reads a live weight at arrival
+    };
 };
 
 inline bool event_less(const SpikeEvent& a, const SpikeEvent& b) {
@@ -87,7 +92,6 @@ struct ActiveEdge {
     float delay;
     float eff_w;
     int32_t post_k;
-    int32_t syn_idx;
 };
 
 // Sort vector in DESCENDING order of (time, seq_id) so minimum element is at .back()
@@ -127,6 +131,10 @@ struct HierWheelQueue {
     std::vector<SpikeEvent> l2_wheel[L2_SLOTS];
     uint64_t l2_occ = 0;
     std::vector<SpikeEvent> overflow;
+    // Ordered external inputs can span thousands of windows. Keep them
+    // in a linear stream. Out-of-order arrivals still use the heap.
+    std::vector<SpikeEvent> future_inputs;
+    size_t next_input = 0;
 
     int64_t l1_win_start = 0;
     int64_t l1_win_end = L1_SLOTS;
@@ -158,6 +166,8 @@ struct HierWheelQueue {
             }
             l2_occ = 0;
             overflow.clear();
+            future_inputs.clear();
+            next_input = 0;
         }
         l1_win_start = 0;
         l1_win_end = L1_SLOTS;
@@ -179,6 +189,12 @@ struct HierWheelQueue {
         l2_occ |= (1ULL << s2);
     }
 
+    inline void push_l1(int64_t tick, const SpikeEvent& ev) {
+        uint32_t slot = static_cast<uint32_t>(tick & L1_MASK);
+        l1_wheel[slot].push_back(ev);
+        l1_occ |= (1ULL << slot);
+    }
+
     inline void push(const SpikeEvent& ev) {
         double t_arr = ev.time;
         if (t_arr >= 0.0 && t_arr < MAX_WHEEL_T) {
@@ -196,13 +212,20 @@ struct HierWheelQueue {
                 return;
             }
             if (t1 < l1_win_end) {
-                uint32_t s1 = static_cast<uint32_t>(t1 & L1_MASK);
-                l1_wheel[s1].push_back(ev);
-                l1_occ |= (1ULL << s1);
+                push_l1(t1, ev);
                 return;
             }
         }
         heap_push(overflow, ev);
+    }
+
+    inline void push_input(const SpikeEvent& ev) {
+        if (ev.time >= L1_SLOTS / L1_INV && ev.time < MAX_WHEEL_T &&
+            (future_inputs.empty() || ev.time >= future_inputs.back().time)) {
+            future_inputs.push_back(ev);
+        } else {
+            push(ev);
+        }
     }
 
     inline bool advance() {
@@ -240,8 +263,12 @@ struct HierWheelQueue {
                 continue;
             }
 
-            if (overflow.empty()) return false;
-            double t0 = overflow[0].time;
+            // Refill from both sources, starting at the earlier window.
+            // Sorting each fine bucket also resolves ties between sources.
+            const bool more_inputs = next_input < future_inputs.size();
+            if (overflow.empty() && !more_inputs) return false;
+            double t0 = more_inputs ? future_inputs[next_input].time : overflow[0].time;
+            if (!overflow.empty() && overflow[0].time < t0) t0 = overflow[0].time;
             if (t0 >= MAX_WHEEL_T || t0 < 0.0) return true;
             int64_t min_t1 = static_cast<int64_t>(t0 * L1_INV);
             if (min_t1 < l1_win_end) min_t1 = l1_win_end;
@@ -249,43 +276,39 @@ struct HierWheelQueue {
             l1_win_end = l1_win_start + L1_SLOTS;
             cur_l1_slot = 0;
 
+            while (next_input < future_inputs.size()) {
+                const auto& ev = future_inputs[next_input];
+                int64_t t1 = static_cast<int64_t>(ev.time * L1_INV);
+                if (t1 >= l1_win_end) break;
+                push_l1(t1, ev);
+                ++next_input;
+            }
             while (!overflow.empty()) {
                 double ot = overflow[0].time;
                 if (ot >= MAX_WHEEL_T || ot < 0.0) break;
                 int64_t t1 = static_cast<int64_t>(ot * L1_INV);
                 if (t1 >= l1_win_end) break;
-                SpikeEvent ev = heap_pop(overflow);
-                uint32_t s1 = static_cast<uint32_t>(t1 & L1_MASK);
-                l1_wheel[s1].push_back(ev);
-                l1_occ |= (1ULL << s1);
+                push_l1(t1, heap_pop(overflow));
             }
             if (l1_occ == 0 && !overflow.empty()) return true;
         }
     }
 
-    inline bool ensure_nonempty(double t_max) {
-        if (!l2_wheel[cur_l2_slot].empty()) {
-            return l2_wheel[cur_l2_slot].back().time <= t_max;
-        }
-        l2_occ &= ~(1ULL << cur_l2_slot);
-        if (!advance()) return false;
-        if (!l2_wheel[cur_l2_slot].empty()) {
-            return l2_wheel[cur_l2_slot].back().time <= t_max;
-        }
-        return !overflow.empty() && overflow[0].time <= t_max;
-    }
-
-    inline SpikeEvent pop() {
-        auto& vec = l2_wheel[cur_l2_slot];
-        if (!vec.empty()) {
-            SpikeEvent ev = vec.back();
-            vec.pop_back();
-            if (vec.empty()) {
-                l2_occ &= ~(1ULL << cur_l2_slot);
+    // Every push already checked the horizon. Retire a drained slot
+    // here, once, when the next event actually needs a new slot.
+    inline bool pop(SpikeEvent& out) {
+        if (l2_wheel[cur_l2_slot].empty()) {
+            l2_occ &= ~(1ULL << cur_l2_slot);
+            if (!advance()) return false;
+            if (l2_wheel[cur_l2_slot].empty()) {
+                out = heap_pop(overflow);
+                return true;
             }
-            return ev;
         }
-        return heap_pop(overflow);
+        auto& vec = l2_wheel[cur_l2_slot];
+        out = vec.back();
+        vec.pop_back();
+        return true;
     }
 };
 
@@ -299,9 +322,9 @@ inline float clampf(float val, float lo, float hi) {
 
 extern "C" {
 
-// Bump alongside network._compatible_kernel for changes to the interface
-// or to the numerical contract with the Python reference.
-int neurogenesis_kernel_revision() { return 2; }
+// Keep in sync with network._compatible_kernel. Revision 3 shares the
+// revision-2 ABI but a stale binary lacks the optimized scheduler.
+int neurogenesis_kernel_revision() { return 3; }
 
 /**
  * Run a continuous-time, strictly one-at-a-time event-driven spiking simulation.
@@ -461,15 +484,13 @@ int run_event_driven_sim(
     const uint8_t* __restrict__ g_plastic_ptr = group_plastic.data();
     const float* __restrict__ g_eff_lr_ptr = group_eff_lr.data();
 
-    uint64_t seq_counter = 0;
-
     for (int32_t e = 0; e < n_ext; ++e) {
         int32_t target = ext_neurons[e];
         if (target < 0 || target >= n_neurons) continue;
         if (is_lesioned[target]) continue;
         double t_ev = ext_times[e];
         if (!(0.0 <= t_ev && t_ev <= t_max)) continue;
-        tq.push(SpikeEvent{t_ev, ++seq_counter, target, -1, -1, ext_currents[e]});
+        tq.push_input(SpikeEvent{t_ev, static_cast<uint64_t>(e), target, ext_currents[e]});
     }
 
     int32_t n_emitted = 0;
@@ -477,10 +498,8 @@ int run_event_driven_sim(
     int32_t simultaneous_count = 0;
     double last_global_spike_time = -1e9;
 
-    while (tq.ensure_nonempty(t_max)) {
-        if (n_emitted >= max_spikes) break;
-
-        SpikeEvent ev = tq.pop();
+    SpikeEvent ev;
+    while (n_emitted < max_spikes && tq.pop(ev)) {
         double t = ev.time;
         int32_t j = ev.target;
         if (is_lesioned[j]) continue;
@@ -510,15 +529,16 @@ int run_event_driven_sim(
         const bool not_refractory = (t >= t_ref_end[j]);
 
         // 2. Deliver the single incoming event impulse
-        if (ev.syn_idx >= 0) {
+        const uint32_t parent = static_cast<uint32_t>(ev.seq_id >> 32);
+        if (parent) {
             syn_ops += 1;
-            int32_t s = ev.syn_idx;
+            const int32_t s = enable_learning ? ev.syn_idx : -1;
             // During the absolute refractory period, high-conductance K+ rectifier channels
             // clamp membrane voltage at V_reset (preventing sub-E_K double-hyperpolarization).
             if (not_refractory) {
                 float new_v;
                 if (!enable_learning) {
-                    new_v = v[j] + ev.ext_current;
+                    new_v = v[j] + ev.current;
                 } else {
                     int32_t g_s = syn_group[s];
                     float tx_gain = (g_s >= 0 && g_s < n_groups) ? group_tx_gain[g_s] : 1.0f;
@@ -557,7 +577,7 @@ int run_event_driven_sim(
         } else {
             // External sensory receptor trigger
             if (not_refractory) {
-                v[j] += ev.ext_current;
+                v[j] += ev.current;
             }
         }
 
@@ -586,7 +606,8 @@ int run_event_driven_sim(
             // Record spike event
             out_spike_times[n_emitted] = spike_t;
             out_spike_neurons[n_emitted] = j;
-            out_spike_sources[n_emitted] = ev.source;
+            // The emitting neuron is already in the immutable log prefix.
+            out_spike_sources[n_emitted] = parent ? out_spike_neurons[parent - 1] : -1;
             out_spike_v[n_emitted] = v_before_reset;
             out_spike_theta[n_emitted] = th_at_spike;
             n_emitted += 1;
@@ -663,6 +684,7 @@ int run_event_driven_sim(
             }
 
             // 5. Schedule outgoing axonal spikes strictly into the future (spike_t + delay[s])
+            const uint64_t seq_base = static_cast<uint64_t>(n_emitted) << 32;
             if (!enable_learning) {
                 if (edge_start[j] < 0) {
                     int32_t est = static_cast<int32_t>(active_edges.size());
@@ -680,7 +702,7 @@ int run_event_driven_sim(
                             if (std::fabs(eff_w) <= 0.003f) continue;
                             int32_t post_k = syn_post[s];
                             if (is_lesioned[post_k]) continue;
-                            active_edges.push_back(ActiveEdge{syn_delay[s], eff_w, post_k, s});
+                            active_edges.push_back(ActiveEdge{syn_delay[s], eff_w, post_k});
                         }
                     }
                     edge_count[j] = static_cast<int32_t>(active_edges.size()) - est;
@@ -692,7 +714,7 @@ int run_event_driven_sim(
                     int32_t post_k = eptr[k].post_k;
                     double t_arr = spike_t + static_cast<double>(eptr[k].delay);
                     if (t_arr <= t_max && t_arr >= t_ref_end[post_k]) {
-                        tq.push(SpikeEvent{t_arr, ++seq_counter, post_k, eptr[k].syn_idx, j, eptr[k].eff_w});
+                        tq.push(SpikeEvent{t_arr, seq_base + k, post_k, eptr[k].eff_w});
                     }
                 }
             } else {
@@ -712,7 +734,9 @@ int run_event_driven_sim(
                         if (is_lesioned[post_k]) continue;
                         double t_arr = spike_t + static_cast<double>(syn_delay[s]);
                         if (t_arr <= t_max && (plastic_here || t_arr >= t_ref_end[post_k])) {
-                            tq.push(SpikeEvent{t_arr, ++seq_counter, post_k, s, j, 0.0f});
+                            SpikeEvent event{t_arr, seq_base + idx, post_k, {}};
+                            event.syn_idx = s;
+                            tq.push(event);
                         }
                     }
                 }

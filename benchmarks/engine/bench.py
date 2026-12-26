@@ -1,4 +1,4 @@
-"""Paired CPU trials for two libspiking_core builds with the revision-2 ABI.
+"""Paired CPU trials for two libspiking_core builds with the shared revision-2/3 ABI.
 
 Only Python, NumPy and the two libraries are needed. No checkpoints, package
 import, evaluation examples or learning across independent batch members.
@@ -24,7 +24,7 @@ import numpy as np
 
 def load(path):
     lib = ct.CDLL(str(path.resolve()))
-    if lib.neurogenesis_kernel_revision() != 2:
+    if lib.neurogenesis_kernel_revision() not in (2, 3):
         raise ValueError(f"Incompatible native kernel at {path}")
     return lib.run_event_driven_sim
 

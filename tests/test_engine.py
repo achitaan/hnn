@@ -136,14 +136,17 @@ def test_unloadable_library_is_rebuilt_once_or_falls_back(tmp_path, monkeypatch)
     assert lib is not None and lib is network._load_cpp_kernel()
 
 
-@pytest.mark.parametrize("version", [b"", b'extern "C" int neurogenesis_kernel_revision() { return 1; }'])
+@pytest.mark.parametrize("version", [
+    b"", b'extern "C" int neurogenesis_kernel_revision() { return 1; }',
+    b'extern "C" int neurogenesis_kernel_revision() { return 2; }',
+])
 def test_older_native_kernel_cannot_win_on_timestamp_alone(tmp_path, monkeypatch, version):
     import os
     import subprocess
     from neurogenesis.engine import network
 
     path = tmp_path / "libspiking_core.so"
-    # This library can be loaded, but predates the sequential timing fix.
+    # A loadable binary can predate either the timing fix or the faster scheduler.
     subprocess.run(["g++", "-shared", "-fPIC", "-x", "c++", "-", "-o", str(path)],
                    input=version + b'extern "C" int run_event_driven_sim() { return 0; }', check=True)
     newer = network._CPP_SRC.stat().st_mtime_ns + 1_000_000_000
@@ -153,7 +156,7 @@ def test_older_native_kernel_cannot_win_on_timestamp_alone(tmp_path, monkeypatch
     with monkeypatch.context() as unavailable:
         unavailable.setenv("PATH", str(tmp_path))
         assert network._load_cpp_kernel() is None
-    assert network._load_cpp_kernel().neurogenesis_kernel_revision() == 2
+    assert network._load_cpp_kernel().neurogenesis_kernel_revision() == 3
     net = _one_link()
     result = net.run(np.ones(2), np.arange(2), np.ones(2) * 1.5, min_spike_dt_epsilon=1e-24)
     assert result.is_strictly_sequential() and result.simultaneous_count == 0
