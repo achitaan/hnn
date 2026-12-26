@@ -120,3 +120,16 @@ def test_learning_reads_the_weight_after_an_earlier_in_flight_arrival():
         snapshots.append(_snapshot(net, result))
     for left, right in zip(*snapshots):
         np.testing.assert_array_equal(left, right)
+
+
+def test_unsorted_external_bursts_preserve_input_order_including_slot_zero():
+    net = _fanout(257)
+    cells = net.rng.permutation(np.arange(1, 258))
+    times = np.resize([0., 64., 16., .001, 32., 16., 0.], len(cells))
+    order = np.argsort(times, kind="stable")
+    for cap in (7, 512):
+        result = net.run(times, cells, np.full(len(cells), 1.25), group_tx_gain={"feedback": 0.},
+                         max_spikes=cap, min_spike_dt_epsilon=1e-24)
+        assert result.is_strictly_sequential() and result.simultaneous_count == 0
+        np.testing.assert_array_equal(result.spike_neurons, cells[order][:cap])
+        assert np.all(result.spike_sources == -1)

@@ -79,7 +79,8 @@ class Trial:
         spacing = 3000 if pattern in ("gapped", "probes") else 16
         cells = rng.integers(0, n, size=(bursts, count), dtype=np.int32)
         times = spacing * np.arange(bursts)[:, None] + rng.uniform(.25, 10., cells.shape)
-        times[:, ::8] = spacing * np.arange(bursts)[:, None]  # exact ties, including boundaries
+        stride = 1 if pattern == "coincident" else 8
+        times[:, ::stride] = spacing * np.arange(bursts)[:, None]  # exact ties at boundaries
         current = rng.uniform(1.2, 1.8, cells.shape).astype(np.float32)
         if pattern in ("gapped", "probes"):
             # Spread the same total subthreshold current over 4 or 64 probes.
@@ -205,7 +206,7 @@ def main():
         parser.add_argument("--" + name, type=dtype, nargs="+", default=default)
     parser.add_argument("--learning", nargs="+", type=int, choices=[0, 1])
     parser.add_argument("--reuse", action="store_true", help="Warm the inference edge cache on one thread")
-    parser.add_argument("--pattern", nargs="+", choices=["sorted", "shuffled", "gapped", "probes"], default=["sorted"])
+    parser.add_argument("--pattern", nargs="+", choices=["sorted", "shuffled", "gapped", "probes", "coincident"], default=["sorted"])
     parser.add_argument("--bursts", type=int, default=4)
     parser.add_argument("--seed", type=int, default=1)
     parser.add_argument("--iterations", type=int, default=3)

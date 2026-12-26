@@ -2,7 +2,7 @@
  * NeuroGenesis Event-Driven Continuous-Time Spiking Neural Kernel (C++17)
  *
  * Implements strictly sequential, asynchronous, one-event-at-a-time spiking dynamics:
- *   - Continuous-time min-heap priority queue of individual spike arrival events
+ *   - Continuous-time priority queue with a timing wheel and overflow heap
  *   - Exact analytical exponential decay of membrane potential V(t) and adaptive threshold theta(t)
  *   - Absolute refractory periods & spike-frequency adaptation (ALIF neurons)
  *   - Strict Dale's Law (excitatory weights >= 0, inhibitory weights <= 0)
@@ -135,8 +135,8 @@ struct HierWheelQueue {
     std::vector<SpikeEvent> l2_wheel[L2_SLOTS];
     uint64_t l2_occ = 0;
     std::vector<SpikeEvent> overflow;
-    // Ordered external inputs can span thousands of windows. Keep them
-    // in a linear stream. Out-of-order arrivals still use the heap.
+    // Future external inputs form a linear stream even across gaps of
+    // thousands of windows. In-flight synapses can still use the heap.
     std::vector<SpikeEvent> future_inputs;
     size_t next_input = 0;
 
@@ -224,11 +224,25 @@ struct HierWheelQueue {
     }
 
     inline void push_input(const SpikeEvent& ev) {
-        if (ev.time >= L1_SLOTS / L1_INV && ev.time < MAX_WHEEL_T &&
-            (future_inputs.empty() || ev.time >= future_inputs.back().time)) {
+        if (ev.time < 1.0 / L2_INV) {
+            // Collect the initial burst before sorting. Inserting ties one
+            // at a time into a reverse-sorted bucket would be quadratic.
+            l2_wheel[0].push_back(ev);
+            l2_occ |= 1;
+        } else if (ev.time >= L1_SLOTS / L1_INV && ev.time < MAX_WHEEL_T) {
             future_inputs.push_back(ev);
         } else {
             push(ev);
+        }
+    }
+
+    void finish_inputs() {
+        sort_desc(l2_wheel[0]);
+        // Only window order matters here. Fine buckets order exact ties
+        // by seq_id, including ties between external inputs and synapses.
+        const auto earlier = [](const SpikeEvent& a, const SpikeEvent& b) { return a.time < b.time; };
+        if (!std::is_sorted(future_inputs.begin(), future_inputs.end(), earlier)) {
+            std::sort(future_inputs.begin(), future_inputs.end(), earlier);
         }
     }
 
@@ -510,6 +524,8 @@ int run_event_driven_sim(
         if (!(0.0 <= t_ev && t_ev <= t_max)) continue;
         tq.push_input(SpikeEvent{t_ev, static_cast<uint64_t>(e), target, ext_currents[e]});
     }
+
+    tq.finish_inputs();
 
     int32_t n_emitted = 0;
     int64_t syn_ops = 0;
@@ -848,8 +864,8 @@ void apply_homeostasis(
             float scale = amount / sum;
             return normalize ? 1.0f + 0.5f * (scale - 1.0f) : scale;
         };
-        // Sparse tracts can span a large range of post IDs. Only cache
-        // the factors when this takes fewer divisions than scaling by edge.
+        // Sparse tracts can span a large range of post IDs. Cache factors
+        // only when that span is shorter than a second pass over the edges.
         const bool cache = (s1 - s0 > j_max - j_min + 1);
         int32_t s = s0;
         if (cache) {
