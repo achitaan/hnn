@@ -76,6 +76,24 @@ def test_answer_conditions_start_at_the_same_random_state(monkeypatch):
     assert len(draws) > 1 and draws == [model.rng.random()] * len(draws)
 
 
+def test_both_models_hear_the_same_descriptions_in_each_room(monkeypatch):
+    # Original whole-brain benchmark used consecutive draws for the two rooms.
+    seed = 1
+    rng = np.random.default_rng(seed + 85_000)
+    plain, film = [
+        [(word, set(rng.permutation(_actions_for(word))[: len(_actions_for(word)) // 2])) for word in NOVEL_CONCEPTS]
+        for _ in range(2)
+    ]
+    assert plain != film
+    heard = []
+    monkeypatch.setattr(ordinary_benchmark, "answer_about",
+                        lambda model, word, actions, seed, world: heard.append((word, actions)))
+    monkeypatch.setattr(ordinary_benchmark, "ask_twice", lambda *args, **kwargs: {})
+    model = SimpleNamespace(cfg=TINY, lessons=SimpleNamespace(of={}), rng=np.random.default_rng(seed))
+    ordinary_benchmark.after_answers(model, seed)
+    assert heard == plain * len(ordinary_benchmark.PRACTICE) + film
+
+
 def test_withholding_nothing_reproduces_the_original_lessons(grown):
     replay = grown.without(set())
     assert replay.steps_done == grown.steps_done

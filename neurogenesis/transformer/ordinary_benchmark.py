@@ -36,11 +36,11 @@ import numpy as np
 
 from neurogenesis.transformer.asking_benchmark import answer_about, ask as ask_twice
 from neurogenesis.transformer.fair_benchmark import (
-    DEV_SEEDS, FINAL_SEEDS, _actions_for, ask, build_fair_questions, choose_objects, summarize, withheld_folds,
+    DEV_SEEDS, FINAL_SEEDS, ask, build_fair_questions, choose_objects, summarize, withheld_folds,
 )
 from neurogenesis.transformer.noisy_senses_benchmark import CONDITIONS, evaluate_noisy_senses, sense_object
 from neurogenesis.transformer.operations_benchmark import combined
-from neurogenesis.transformer.whole_brain_benchmark import in_busy_rooms
+from neurogenesis.transformer.whole_brain_benchmark import actions_by_room, in_busy_rooms
 from neurogenesis.world.room_world import RoomWorld
 from neurogenesis.world.sensory_world import CORE_CONCEPTS, NOVEL_CONCEPTS, EmbodiedWorld
 
@@ -86,12 +86,11 @@ def after_answers(model: Any, seed: int) -> Dict[str, Any]:
     """As in `whole_brain_benchmark`: told what 6 new objects are, then asked about new and old ones."""
     few = {"plain": (2, 4), "busy_film": (1, 2)}
     out: Dict[str, Any] = {}
+    told = actions_by_room(seed)
     for room, (n_old, n_new) in few.items():
         world = EmbodiedWorld(seed=seed) if room == "plain" else RoomWorld(seed, films=True)
         old_q = build_fair_questions(seed, CORE_CONCEPTS, CORE_CONCEPTS, per_action=n_old)
         new_q = build_fair_questions(seed, NOVEL_CONCEPTS, CORE_CONCEPTS, per_action=n_new)
-        rng = np.random.default_rng(seed + 85_000)
-        told = {w: set(rng.permutation(_actions_for(w))[: len(_actions_for(w)) // 2]) for w in NOVEL_CONCEPTS}
         before = ask_twice(model, old_q, "clear", seed, world=world)
         for way, practice in PRACTICE.items():
             if room == "busy_film" and way != "rehearsing":
@@ -104,7 +103,7 @@ def after_answers(model: Any, seed: int) -> Dict[str, Any]:
             learner.cfg = replace(model.cfg, **practice, asks_below=np.inf)   # so that it is told in any case
             start = time.perf_counter()
             for w in NOVEL_CONCEPTS:
-                answer_about(learner, w, told[w], seed, world)
+                answer_about(learner, w, told[room][w], seed, world)
             learner.cfg = replace(learner.cfg, asks_below=0.0)
             out[f"seconds_per_new_object_{room}_{way}"] = (time.perf_counter() - start) / len(NOVEL_CONCEPTS)
             row = {f"old_before_{k}": v for k, v in before.items() if k != "asks"}

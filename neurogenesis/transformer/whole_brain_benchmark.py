@@ -79,6 +79,15 @@ def in_busy_rooms(model: SpikingCorticalTransformer, questions: Sequence[Any], s
     return out
 
 
+def actions_by_room(seed: int) -> Dict[str, Dict[str, set[str]]]:
+    """Use the original whole-brain draws for both models, including the second room."""
+    rng = np.random.default_rng(seed + 85_000)
+    return {
+        room: {w: set(rng.permutation(_actions_for(w))[: len(_actions_for(w)) // 2]) for w in NOVEL_CONCEPTS}
+        for room in ("plain", "busy_film")
+    }
+
+
 def run_job(job: Tuple[str, int]) -> Dict[str, Any]:
     which, seed = job
     model = raise_brain(which, seed)
@@ -103,11 +112,10 @@ def run_job(job: Tuple[str, int]) -> Dict[str, Any]:
         }
 
     # Asking what the 6 new objects are, and hearing the answer
-    rng = np.random.default_rng(seed + 85_000)
+    told = actions_by_room(seed)
     for room, (world, new_q, old_q) in rooms.items():
         learner = copy.deepcopy(model)
-        actions = {w: set(rng.permutation(_actions_for(w))[: len(_actions_for(w)) // 2]) for w in NOVEL_CONCEPTS}
-        asked = [answer_about(learner, w, actions[w], seed, world) for w in NOVEL_CONCEPTS]
+        asked = [answer_about(learner, w, told[room][w], seed, world) for w in NOVEL_CONCEPTS]
         out[f"answered_{room}"] = {
             "asked_first": float(np.mean(asked)),
             **{f"new_{k}": v for k, v in ask_twice(learner, new_q, "clear", seed, world=world).items() if k != "asks"},
