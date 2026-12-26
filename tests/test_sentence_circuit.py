@@ -143,3 +143,39 @@ def test_a_saved_circuit_judges_as_before(tmp_path):
     again = SentenceCircuit.load(path)
     assert np.array_equal(again.wrongness(test), circuit.wrongness(test))
     assert again.thing("blicks") == circuit.thing("blicks") is not None
+
+
+def test_batched_learning_matches_every_word_of_an_eager_replay():
+    """Unknown words, boundaries inside a sentence and a short last batch must keep the same schedule."""
+    def fresh():
+        circuit = SentenceCircuit({"dog": 0, "dogs": 1}, ["the", "is", "are", "."], seed=2, size=0.01)
+        circuit.expecting = Expecting(seed=2, n_cues=8, n_next=8, room=8)
+        circuit.BATCH = 3
+        return circuit
+
+    eager, batched = fresh(), fresh()
+    heard = [("the", "dog", "is", "new", "."), ("dogs", "are", ".")] * 86
+    items, came = [], []
+    for sentence in heard:
+        for i, word in enumerate(sentence):
+            thing = eager.thing(word)
+            if thing is not None:
+                items.append(eager.cues(sentence, i))
+                came.append(thing)
+    starts = range(0, len(items), eager.BATCH)
+    surprises = []
+    for start, lr in zip(starts, np.geomspace(*eager.LR, len(starts))):
+        part = slice(start, start + eager.BATCH)
+        surprises.append(eager.expecting.learn(items[part], came[part], float(lr)))
+
+    progress = []
+    actual = batched.listen(iter(heard), lambda *row: progress.append(row))
+    assert actual == np.mean(surprises[-(len(surprises) // 10):])
+    assert progress == [(199 * eager.BATCH, len(items), np.mean(surprises[:200]))]
+    np.testing.assert_array_equal(batched.expecting.net.syn_weight, eager.expecting.net.syn_weight)
+    assert batched.expecting.cues == eager.expecting.cues and not batched.expecting.met
+    assert len(batched.expecting.cues) == batched.expecting.room
+    judged = batched.word_by_word(heard[0])
+    assert judged[3] == ("new", None)
+    assert sum(v for _, v in judged if v is not None) == batched.wrongness(heard[:2], batch=3)[0]
+    assert batched.word_by_word(()) == []

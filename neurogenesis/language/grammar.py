@@ -19,7 +19,7 @@ import json
 import math
 from collections import Counter
 from pathlib import Path
-from typing import Callable, Dict, Hashable, List, Optional, Sequence, Tuple
+from typing import Callable, Dict, Hashable, Iterable, List, Optional, Sequence, Tuple
 
 import numpy as np
 
@@ -86,7 +86,10 @@ class SentenceCircuit:
         kind = self.kind_of.get(word)
         return None if kind is None else ("kind", kind)
 
-    def _items(self, sentences: Sequence[Sentence]):
+    def _batches(self, sentences: Sequence[Sentence], batch: int):
+        """Build only the next batch of cues. Batches may cross sentence boundaries."""
+        if batch < 1:
+            raise ValueError("batch must be positive")
         items, came, where = [], [], []
         for n, s in enumerate(sentences):
             for i, w in enumerate(s):
@@ -95,38 +98,47 @@ class SentenceCircuit:
                     items.append(self.cues(s, i))
                     came.append(thing)
                     where.append(n)
-        return items, came, where
+                    if len(items) == batch:
+                        yield items, came, where
+                        items, came, where = [], [], []
+        if items:
+            yield items, came, where
 
     # -- Listening ---------------------------------------------------------------
-    def listen(self, sentences: Sequence[Sentence], progress: Optional[Callable[[int, int, float], None]] = None) -> float:
+    def listen(self, sentences: Iterable[Sentence], progress: Optional[Callable[[int, int, float], None]] = None) -> float:
         """Hear the sentences once, in order. Returns the mean surprise per word over the last tenth."""
-        items, came, _ = self._items(sentences)
-        starts = range(0, len(items), self.BATCH)
+        # Count eligible words first to preserve the learning rate at every replay.
+        if not isinstance(sentences, Sequence):
+            sentences = list(sentences)
+        count = sum(self.thing(w) is not None for s in sentences for w in s)
+        starts = range(0, count, self.BATCH)
         surprises = []
-        for start, lr in zip(starts, np.geomspace(*self.LR, len(starts))):
-            surprises.append(self.expecting.learn(items[start:start + self.BATCH], came[start:start + self.BATCH], float(lr)))
+        batches = self._batches(sentences, self.BATCH)
+        for start, lr, (items, came, _) in zip(starts, np.geomspace(*self.LR, len(starts)), batches):
+            surprises.append(self.expecting.learn(items, came, float(lr)))
             if progress and len(surprises) % 200 == 0:
-                progress(start, len(items), float(np.mean(surprises[-200:])))
+                progress(start, count, float(np.mean(surprises[-200:])))
         return float(np.mean(surprises[-max(1, len(surprises) // 10):]))
 
     # -- Judging -------------------------------------------------------------------
-    def wrongness(self, sentences: Sequence[Sentence], batch: int = 400) -> np.ndarray:
-        """How wrong each sentence sounds: the surprise at each of its words, summed."""
+    def _guess_words(self, sentences: Sequence[Sentence]) -> None:
         if self.guess is not None:
             new = sorted({w for s in sentences for w in s if w not in self.kind_of and w not in self.own})
             self.kind_of.update(self.guess(new) if new else {})
-        items, came, where = self._items(sentences)
+
+    def wrongness(self, sentences: Sequence[Sentence], batch: int = 400) -> np.ndarray:
+        """How wrong each sentence sounds: the surprise at each of its words, summed."""
+        self._guess_words(sentences)
         out = np.zeros(len(sentences))
-        for start in range(0, len(items), batch):
-            part = slice(start, start + batch)
-            np.add.at(out, where[part], self.expecting.surprise(items[part], came[part]))
+        for items, came, where in self._batches(sentences, batch):
+            np.add.at(out, where, self.expecting.surprise(items, came))
         return out
 
     def word_by_word(self, sentence: Sentence) -> List[Tuple[str, Optional[float]]]:
         """Each word with the surprise at it; None for a word whose kind is unknown."""
-        self.wrongness([sentence])   # guesses kinds of new words first
-        items, came, _ = self._items([sentence])
-        surprises = iter(self.expecting.surprise(items, came))
+        self._guess_words([sentence])
+        surprises = (n for items, came, _ in self._batches([sentence], max(1, len(sentence)))
+                     for n in self.expecting.surprise(items, came))
         return [(w, float(next(surprises)) if self.thing(w) is not None else None) for w in sentence]
 
     def prefers(self, pairs: Sequence[Tuple[Sentence, Sentence]]) -> np.ndarray:

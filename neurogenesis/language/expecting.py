@@ -78,15 +78,19 @@ class Expecting:
         self.sizes.append((n_cues, n_next))
 
     def _cue_neurons(self, cues: Cues, learning: bool) -> np.ndarray:
-        if learning:
+        if learning and len(self.cues) < self.room:
             for c in cues:
                 if c not in self.cues:
                     self.met[c] = self.met.get(c, 0) + 1
-                    if self.met[c] >= self.SEEN and len(self.cues) < self.room:
+                    if self.met[c] >= self.SEEN:
                         if len(self.cues) >= self.sizes[-1][0]:
                             self._grow(2 * self.sizes[-1][0], self.sizes[-1][1])
                         self.cues[c] = len(self.cues)
                         del self.met[c]
+                        if len(self.cues) == self.room:
+                            # No further cue can acquire a neuron in this circuit.
+                            self.met.clear()
+                            break
         return np.array(sorted({self.cues[c] for c in cues if c in self.cues}), dtype=np.int32)
 
     def _thing(self, thing: Hashable, learning: bool) -> Optional[int]:
