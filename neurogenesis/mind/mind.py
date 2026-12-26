@@ -203,7 +203,7 @@ class Mind(Readings, Recall):
     @classmethod
     def of(cls, talk: Conversation, *skills: Any, **more: Any) -> "Mind":
         """The same brain as in the conversation, with these skills as well."""
-        mind = cls(talk.model, talk.listener, *skills, **more, **{k: getattr(talk, k) for k in ("events", "words", "speaker", "together", "order")})
+        mind = cls(talk.model, talk.listener, *skills, **more, **{k: getattr(talk, k) for k in ("events", "words", "speaker", "together", "order", "dictionary")})
         mind.worked_out = talk.worked_out
         return mind
 

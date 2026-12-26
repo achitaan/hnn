@@ -1171,7 +1171,8 @@ class SpikingCorticalTransformer:
             tau_m=10.0, tau_theta=10.0, tau_ref=1.0, theta_base=0.72, theta_adapt_inc=0.02, heterogeneity=0.005,
         )
 
-        # ===================== SYNAPTIC TRACT WIRING ==============        # 1. Dendritic Q-K Coincidence Tracts (Heads 0..3 sensory + Head 4 position)
+        # ===================== SYNAPTIC TRACT WIRING =====================
+        # 1. Dendritic Q-K Coincidence Tracts (Heads 0..3 sensory + Head 4 position)
         q_pop_map = _Q_POP_MAP
         for h_name, (a0, a1) in HEAD_ATTR_SLICES.items():
             dim = a1 - a0

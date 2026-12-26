@@ -6,8 +6,11 @@ things in view, with the words of `held_out_words` and the wordings SECOND, whic
 A reply is right, a question back ("what does scarlet mean ?") or wrong. For words that mean no
 quality it can sense, asking is right.
 
-  without     the same brain without the word store, which can only ask
-  told        without the store, but told what the word means (the quality itself is used instead),
+  with        with the word store: every word learned by heart
+  dictionary  without the store, but with a dictionary to look words up in
+  both        what the store leaves open is looked up
+  without     with neither, so that it can only ask
+  told        with neither, but told what the word means (the quality itself is used instead),
               which shows how well the brain does once it understands the word
 
 Seeds follow `fair_benchmark`. Raised brains and the taught word store are kept in /tmp.
@@ -31,6 +34,7 @@ from neurogenesis.conversation import held_out_wordings
 from neurogenesis.conversation.benchmark import QUALITIES, _Bookkeeper, raised_brain
 from neurogenesis.conversation.conversation import Conversation, learn_to_converse
 from neurogenesis.language import held_out_words
+from neurogenesis.language.dictionary import Dictionary
 from neurogenesis.language.word_store import WordStore, real_words, taught_store
 from neurogenesis.transformer.episodes import tokenize_text
 from neurogenesis.transformer.fair_benchmark import DEV_SEEDS, FINAL_SEEDS
@@ -82,29 +86,30 @@ def _judge(reply: str, kind: str, right: str) -> str:
 def run_brain(job: Tuple[int, bool, str, str]) -> Dict[str, Any]:
     seed, final, brains, store_path = job
     talk = learn_to_converse(raised_brain(seed, Path(brains)), seed)
-    store = WordStore.load(store_path)
+    store, book_of_words = WordStore.load(store_path), Dictionary()
     book = _Bookkeeper(seed, held_out_wordings.SECOND, held_out_wordings.SECOND_REFERENCES)
     tally: Dict[str, Dict[str, List[str]]] = {}
-    understood: Dict[str, Optional[str]] = {}
+    understood: Dict[str, Dict[str, Optional[str]]] = {way: {} for way in ("with", "dictionary", "both")}
     skipped: List[str] = []
     for word, quality in word_list(final):
         if talk.listener.sort_of(word) != "<new>":
             skipped.append(word)    # it came up in the lessons
             continue
         for kind, scene, question, right in _questions(word, quality, book):
-            for way in ("with", "without", "told"):
+            for way in (*understood, "without", "told"):
                 if way == "told" and quality == NONE:
                     continue
                 fresh: Conversation = copy.deepcopy(talk)     # what one question teaches does not leak into the next
-                fresh.words = store if way == "with" else None
+                fresh.words = store if way in ("with", "both") else None
+                fresh.dictionary = book_of_words if way in ("dictionary", "both") else None
                 fresh.say(" ".join(f"i see a {t} ." for t in scene))
                 reply = fresh.say(question.replace("{w}", quality if way == "told" else word))
                 if reply.simultaneous_count:
                     raise AssertionError("simultaneous spikes")
                 group = "no quality" if quality == NONE else kind
                 tally.setdefault(way, {}).setdefault(group, []).append(_judge(reply.text, kind, right))
-                if way == "with":
-                    understood[word] = fresh.worked_out.get(word, understood.get(word))
+                if way in understood:
+                    understood[way][word] = fresh.worked_out.get(word, understood[way].get(word))
     share = {
         way: {g: {k: float(np.mean([x == k for x in v])) for k in ("right", "asked", "wrong")} for g, v in groups.items()}
         for way, groups in tally.items()
@@ -131,12 +136,12 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
             row = {k: [float(f([b["share"][way][g][k] for b in brains])) for f in (np.mean, np.std)] for k in ("right", "asked", "wrong")}
             summary.setdefault(way, {})[g] = row
             print(f"  {g:12s}" + "".join(f"{k} {100 * m:5.1f}±{100 * sd:4.1f}   " for k, (m, sd) in row.items()))
-    meant, listed = brains[0]["taken_to_mean"], dict(word_list(args.final))
-    listed = {w: q for w, q in listed.items() if w in meant}
-    real = [w for w in listed if listed[w] != NONE]
-    print(f"{len(real)} words with a quality: worked out rightly {np.mean([meant[w] == listed[w] for w in real]):.1%}, "
-          f"wrongly {np.mean([meant[w] not in (None, listed[w]) for w in real]):.1%}; "
-          f"{len(listed) - len(real)} without: taken to mean one {np.mean([meant[w] is not None for w in listed if listed[w] == NONE]):.1%}")
+    for way, meant in brains[0]["taken_to_mean"].items():
+        listed = {w: q for w, q in word_list(args.final) if w in meant}
+        real = [w for w in listed if listed[w] != NONE]
+        print(f"{way}: {len(real)} words with a quality: worked out rightly {np.mean([meant[w] == listed[w] for w in real]):.1%}, "
+              f"wrongly {np.mean([meant[w] not in (None, listed[w]) for w in real]):.1%}; "
+              f"{len(listed) - len(real)} without: taken to mean one {np.mean([meant[w] is not None for w in listed if listed[w] == NONE]):.1%}")
     if args.out:
         args.out.write_text(json.dumps({"seeds": list(seeds), "summary": summary, "per_seed": brains}, indent=1))
 
