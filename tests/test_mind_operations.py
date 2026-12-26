@@ -52,6 +52,40 @@ def test_operations_comparison_pairs_by_seed():
     assert change == {"mean": 0.25, "low": 0.25, "high": 0.25}
 
 
+def test_mixed_trials_count_answers_and_skip_inapplicable_skill(tmp_path, monkeypatch):
+    from neurogenesis.mind import benchmark as mixed
+
+    asks = "mixed: asks what a new thing is"
+    fetched = "mixed: fetched, then asked"
+    changed = "mixed: fetched, then happens"
+    # The examiner records asking about a new object directly, outside its log.
+    marks = {asks: [(True, False)], fetched: [(True, True)], changed: [(True, True), (False, True)]}
+    entries = [(fetched, True, "is it hot ?", "yes .")]
+    examiner = SimpleNamespace(marks=marks, log=entries, events=lambda told: None,
+                               plans=lambda: None, real_things=lambda new: None)
+    mind = SimpleNamespace(model=object())
+    monkeypatch.setattr(mixed, "Examiner", lambda *args: examiner)
+    monkeypatch.setattr(mixed, "_wishes", lambda *args: [])
+    monkeypatch.setattr(mixed, "evaluate", lambda *args: {})
+    log = []
+    original = mixed.test_one_talk(mind, 1, False, log)
+    assert log == entries
+    assert original["one_talk: right skill"][asks] == 1
+
+    monkeypatch.setattr(benchmark, "prepare", lambda *args: None)
+    monkeypatch.setattr(benchmark, "get_mind", lambda *args: mind)
+    monkeypatch.setattr(benchmark, "_check", lambda *args: None)
+    for name in ("choose_objects", "combined", "evaluate"):
+        monkeypatch.setattr(benchmark, name, lambda *args: {})
+    monkeypatch.setattr(benchmark, "follow_ups", lambda *args, **kwargs: 0.5)
+    row = benchmark.run_job((tmp_path, 1, "operations"))
+    assert row["one_talk_trials"] == {asks: 1, fetched: 1, changed: 2}
+    assert row["scores"]["one_talk: right skill"] == {fetched: 1, changed: 0.5}
+    assert row["scores"]["one_talk: right answer"] == original["one_talk: right answer"] == {
+        asks: 0, fetched: 1, changed: 1,
+    }
+
+
 def test_operations_comparison_requires_all_observations_once():
     rows = trials()
     for invalid in [rows[:-1], rows + rows[:1]]:

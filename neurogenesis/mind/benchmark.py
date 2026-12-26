@@ -416,7 +416,10 @@ def _suits(world: HomeWorld, held: int, goal: Any) -> bool:
         or goal.avoid == "hot" and warmth >= HOT or goal.avoid == "cold" and warmth <= COLD)
 
 
-def test_one_talk(mind: Mind, seed: int, final: bool, log: Optional[List[Any]] = None) -> Dict[str, Section]:
+def test_one_talk(
+    mind: Mind, seed: int, final: bool, log: Optional[List[Any]] = None, *, trial_counts: Optional[Dict[str, int]] = None,
+) -> Dict[str, Section]:
+    """Optionally record how many mixed-skill trials contributed to each answer score."""
     talk = evaluate(talker(mind), seed, "final_3" if final else "second", 40)
     examiner = Examiner(mind, seed, final)
     todo: List[Callable[[], None]] = []
@@ -432,6 +435,8 @@ def test_one_talk(mind: Mind, seed: int, final: bool, log: Optional[List[Any]] =
         examiner.real_things(True)
     if log is not None:
         log += examiner.log
+    if trial_counts is not None:
+        trial_counts.update({k: len(v) for k, v in sorted(examiner.marks.items())})
     return {
         "one_talk: small talk": talk,
         "one_talk: right skill": {k: float(np.mean([m[0] for m in v])) for k, v in sorted(examiner.marks.items())},

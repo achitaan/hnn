@@ -5,6 +5,10 @@ This development comparison uses the "together" and "operations" brains from
 whole_brain_benchmark. As in mind.benchmark, both learn how events change things
 when the other skills are taught. They share language resources but never a model.
 
+Each seed reports one_talk_trials alongside its scores. Follow-ups about a
+fetched object depend on a successful wish, so their counts can differ even
+within a seed. The question about temperature also needs a clear hot or cold case.
+
 Use an empty directory for a new run. Reuse it to repeat the tests on saved minds.
 
     python -m neurogenesis.mind.operations_benchmark --dir /tmp/operation-minds --workers 2 --out /tmp/talk.json
@@ -66,15 +70,19 @@ def run_job(job: Tuple[Path, int, str]) -> Dict[str, Any]:
     # Keep raw questions out of the dialogue history. The mixed skill test
     # gives the mind new experiences, so that test must come last.
     model = copy.deepcopy(mind.model)
+    trials: Dict[str, int] = {}
     scores = {
         "object choice": choose_objects(model, seed),
         "combined": combined(model, seed),
         "follow-ups": {"asked again": follow_ups(mind, seed, n=40)},
         "third": evaluate(talker(mind), seed, "third", 40),
-        **test_one_talk(mind, seed, final=False),
+        **test_one_talk(mind, seed, final=False, trial_counts=trials),
     }
+    # A new object prompts the mind to ask a question. There is no user
+    # request to route, so only the answer mark is meaningful here.
+    scores["one_talk: right skill"].pop("mixed: asks what a new thing is", None)
     print(f"Finished {way}, seed {seed}", flush=True)
-    return {"seed": seed, "way": way, "scores": scores}
+    return {"seed": seed, "way": way, "scores": scores, "one_talk_trials": trials}
 
 
 def summarize(rows: Sequence[Dict[str, Any]], seeds: Sequence[int]) -> Dict[str, Any]:
