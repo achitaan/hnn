@@ -209,7 +209,7 @@ def cmd_export_web(args: argparse.Namespace) -> int:
         results_dir=args.results_dir,
         output_html=args.out,
     )
-    print(f"Exported standalone NeuroGenesis Brain Studio -> {out}")
+    print(f"Exported NeuroGenesis checkpoint snapshot -> {out}")
     return 0
 
 
@@ -683,7 +683,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_srv.add_argument("--port", type=int, default=8000)
     p_srv.set_defaults(func=cmd_serve)
 
-    p_exp = sub.add_parser("export-web", help="Export standalone self-contained HTML Brain Studio")
+    p_exp = sub.add_parser("export-web", help="Export a sensory checkpoint as a static HTML snapshot and JSON bundle")
     p_exp.add_argument("--out", default="results/neurogenesis_studio.html")
     p_exp.set_defaults(func=cmd_export_web)
 

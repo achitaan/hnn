@@ -1,23 +1,36 @@
 # NeuroGenesis — Developmental Event-Driven Spiking Brain
 
-**NeuroGenesis** is a biologically grounded neuromorphic machine learning model built from first principles around two core principles of real human cognition:
+NeuroGenesis learns to connect sights, touch, taste, sound and words. It can describe objects, answer questions about a scene and learn new names from examples. The larger `Mind` adds conversation, memory, planning and tool use in a simulated home.
 
-1. **Strictly Asynchronous, One-Neuron-at-a-Time Spiking Dynamics** — A compiled C++17 continuous-time min-heap priority queue (`std::priority_queue`) processes one individual spike event at a time in exact continuous milliseconds with analytical exponential membrane/threshold decay, delayed-rectifier K⁺ absolute refractory clamping, individualized axonal conduction delays ($d_{ij} > 0$), Dale's Law E/I microcircuits, and zero synchronous all-at-once layer matrix multiplications.
-2. **Human Sensory-First Developmental Curriculum** — Instead of learning from words first, the 932-neuron, 297,370-synapse 6-region connectome develops through six biological critical periods using strictly local plasticity (**zero global backpropagation**):
-   - **Stage 1 — Sight Awakening (0–3m)**: Retinal + LGN color-opponent + V1 Gabor edge receptors self-organize visual cortex `V_IT` (`120 E + 12 I`).
-   - **Stage 2 — Touch & Visuo-Tactile Binding (3–6m)**: Somatosensory cortex `S1_TOUCH` (`80 E + 8 I`) matures and binds with `V_IT` in the Multimodal Association Hub `MAC_HUB` (`160 E + 16 I`).
-   - **Stage 3 — Taste, Smell & Oral Grounding (6–10m)**: Gustatory/olfactory cortex `GC_TASTE` (`80 E + 8 I`) grounds flavor, aroma, and edibility/hazard valence onto visuo-tactile engrams.
-   - **Stage 4 — Auditory & Acoustic Grounding (10–14m)**: Auditory cortex `A1_SOUND` (`64 E + 6 I`) grounds crunch, splash, crackle, and harmonic acoustics.
-   - **Stage 5 — Dual-Stream Language Explosion (14–24m+)**: Object nouns (`LANG_NOUN`: `36 E + 6 I`) bind to `MAC_HUB` engrams while sensory adjectives (`LANG_ATTR`: `28 E + 4 I`) bind directly to primary sensory cortices, enabling naming, word-to-imagery mental simulation, and zero-shot compositional phrase grounding.
-   - **Stage 6 — NREM Sleep Replay & Consolidation**: Offline hippocampal replay reactivates episodic memories while Tononi–Cirelli synaptic downscaling (SHY) prunes cross-talk noise.
+The spiking networks learn locally, without backpropagation. A C++17 event queue processes individual spike arrivals in continuous time. Neurons have adaptive thresholds and refractory periods. Axonal delays are positive, and each neuron keeps the same sign for its outgoing connections. There is a [Python reference engine](neurogenesis/engine/network.py) for checking the [native implementation](neurogenesis/engine/spiking_core.cpp).
+
+## Checkpoints in this checkout
+
+| Model | Neurons | Synapses | Measurement |
+|---|---:|---:|---|
+| [Sensory brain](results/benchmark_report.json) | 1,028 | 304,378 | Named 120 of 120 views with four senses and 119 of 120 with vision alone. |
+| [Speech model including the senses](results/gpt_benchmark_report.json) | 3,413 | 366,918 | Grounded answers on 80 of 80 unseen object pairs, with 79 exact sentence matches. |
+
+The object tests use a small simulated world. These results measure specific tasks with a limited vocabulary. `gpt-train --everything` trains a new model with a larger sensory circuit. See [the integration checks](docs/integration.md) for the training comparison, controls for position bias and tests on development data. See [Quick Start](#quick-start) to use the supplied checkpoints.
+
+## Sensory curriculum
+
+The original model had 932 neurons and 297,370 synapses. The six stages introduce one sense at a time, then words and sleep.
+
+- **Stage 1 — Sight Awakening (0–3m)**: Retinal + LGN color-opponent + V1 Gabor edge receptors self-organize visual cortex `V_IT` (`120 E + 12 I`).
+- **Stage 2 — Touch & Visuo-Tactile Binding (3–6m)**: Somatosensory cortex `S1_TOUCH` (`80 E + 8 I`) matures and binds with `V_IT` in the Multimodal Association Hub `MAC_HUB` (`160 E + 16 I`).
+- **Stage 3 — Taste, Smell & Oral Grounding (6–10m)**: Gustatory/olfactory cortex `GC_TASTE` (`80 E + 8 I`) grounds flavor, aroma, and edibility/hazard valence onto visuo-tactile engrams.
+- **Stage 4 — Auditory & Acoustic Grounding (10–14m)**: Auditory cortex `A1_SOUND` (`64 E + 6 I`) grounds crunch, splash, crackle, and harmonic acoustics.
+- **Stage 5 — Dual-Stream Language Explosion (14–24m+)**: Object nouns (`LANG_NOUN`: `36 E + 6 I`) bind to `MAC_HUB` engrams while sensory adjectives (`LANG_ATTR`: `28 E + 4 I`) bind directly to primary sensory cortices, enabling naming, word-to-imagery mental simulation, and zero-shot compositional phrase grounding.
+- **Stage 6 — NREM Sleep Replay & Consolidation**: Offline hippocampal replay reactivates episodic memories while Tononi–Cirelli synaptic downscaling (SHY) prunes cross-talk noise.
 
 ---
 
 The measurements below describe the original sensory and speech models. For the current joined brain, see [the architecture and learning rules](docs/math.md), [the Qwen comparison](docs/against_qwen.md), and [the experiments recovered from earlier branches](docs/integration.md).
 
-## Verified Scientific Benchmarks (120 Unseen Noisy Held-Out Views)
+## Original sensory benchmarks on 120 noisy views
 
-All spiking models run the identical 932-neuron connectome with matched training budget (1,440 experiences across 24 embodied concepts). Evaluated on 120 unseen noisy multimodal views (`variation=0.90, sensory_noise=0.04`):
+All three spiking models used the same 932-neuron architecture and training budget of 1,440 experiences with 24 objects. The test used 120 new multimodal views with `variation=0.90` and `sensory_noise=0.04`.
 
 | Model / Curriculum | 4-Sense → Word | Vision-Only → Word (Top-1 / Top-3) | Touch+Taste → Word | Word → Vision Imagery (Cos) | Word → Touch Imagery (Cos) | Strictly 1-at-a-Time? | Active Neurons | Synaptic Ops |
 |---|---:|---:|---:|---:|---:|:---:|---:|---:|
@@ -26,7 +39,7 @@ All spiking models run the identical 932-neuron connectome with matched training
 | Word-First SNN (Language Before Senses) | 81.7% | 6.7% / 15.0% | 74.2% | 0.809 | 0.846 | YES (0 ties) | 29.6% | 125,920 |
 | Synchronous Dense ANN (Backprop MLP) | 100.0% | 25.8% / 65.8% | 77.5% | N/A | N/A | NO (all-at-once) | 100.0% | 106,720 |
 
-### Additional Verified Findings
+### Other findings from the original experiment
 - **Emergent Cortical Latency Wave (Vision-Only)**: `vis_in` (`0.55 ms`) → `V_IT` (`5.02 ms`) → `MAC_HUB` (`9.60 ms`) → `S1_TOUCH` (`11.34 ms`) / `A1_SOUND` (`11.73 ms`) / `GC_TASTE` (`12.90 ms`) → `LANG_ATTR` (`11.42 ms`) → `LANG_NOUN` (`13.50 ms`).
 - **Online Few-Shot Continual Learning (`orange`, `soup`, `glass` in 6 exposures each)**: **100%** accuracy on all 3 new concepts (4-Sense and Vision-Only, `0.851` Word→Vision cosine) with **91.7%–100.0%** retention of the 24 core concepts, vs **4.2%** retention for a fine-tuned Synchronous Dense ANN (catastrophic forgetting).
 - **Zero-Shot Compositional Phrases**: `"cold sweet"` → `watermelon (100%)` (`temp=0.29, sweet=0.83`), `"hot bitter"` → `coffee (84%)`, `"hard loud"` → `bell (79%), coin, rock`, `"wet cold"` → `water (100%)`, `"sharp hazard"` → `cactus (68%), chili (32%)`.
@@ -35,9 +48,9 @@ All spiking models run the identical 932-neuron connectome with matched training
 
 ---
 
-## NeuroGenesis-GPT — Human-Learning Multi-Column Spiking Cortical Transformer
+## Original NeuroGenesis-GPT speech experiment
 
-**NeuroGenesis-GPT** scales NeuroGenesis by combining the 932-neuron sensory-first foundation brain with **12+ tiled cortical columns** (**2,443 total spiking neurons, 335,738 synapses**) into a genuine **Generative Pretrained Transformer (GPT) equivalent** that learns and thinks like a human — **strictly one neuron at a time, zero backpropagation**:
+The first speech model combined the 932-neuron sensory brain with a spiking cortex for a total of 2,443 neurons and 335,738 synapses. The components below describe that version.
 
 - **Prefrontal Working-Memory Columns (`WM_SLOT_0..3`)** + **Hippocampal Time Cells (`TIME_CELL_0..3`)**: Holds up to 4 grounded multimodal objects in working memory with lateral cross-slot sensory contrast normalization (automatically resolving implicit relative physics such as *"red apple next to hot coffee → bite the cold one"* or *"apple next to ice → bite the warmer one"*).
 - **Layer 1 — 6-Head Spike-Driven Dendritic Self-Attention + TRN Sparse Softmax**: Parallel Visual, Tactile, Taste, Acoustic, Hippocampal Position, and Action heads compute `Q·K` via biophysical NMDA supralinear coincidence thresholds (`theta = 1.42`) while Topographic Thalamic Reticular Nucleus (`TRN_INH_0..3`) lateral cross-slot inhibition selects the winning memory slot **one spike at a time**.
@@ -45,11 +58,11 @@ All spiking models run the identical 932-neuron connectome with matched training
 - **Layer 3 — Autoregressive Causal Language Generator (`LM_PLAN_HID → LM_OUT`, 132 tokens)**: Generates grounded sentences token-by-token via Broca syntactic-category abstraction and local causal STDP until `<EOS>`.
 - **Stage 8 Online Adult Neurogenesis + CLS Episodic Recall**: Teaches unseen concepts (`orange`, `soup`, `glass`) in **6 exposures with 0 Transformer retraining**, immediately enabling zero-shot multi-step coreference reasoning without catastrophic forgetting.
 
-### Verified 4-Way Spiking GPT vs Standard Causal Mini-GPT Benchmarks (80 Held-Out Unseen Object Pairs)
+### Original speech benchmarks on 80 unseen object pairs
 
 | Architecture | Entity Coref (Unseen Pairs) | Sensory Attr Hit | Grounded Sentence | Hallucination Rate | Continual Old → New (`orange, soup, glass`) | Strictly 1-at-a-Time? | Active Neurons |
 |---|---:|---:|---:|---:|---:|:---:|---:|
-| **NeuroGenesis-GPT (Ours — Human Spiking)** | **92.5%** | **88.8%** | **72.5%** | **25.0%** | **91.2% → 95.8%** (6-shot, 0 BP) | **YES (0 ties)** | **14.7%** |
+| **NeuroGenesis-GPT (spiking)** | **92.5%** | **88.8%** | **72.5%** | **25.0%** | **91.2% → 95.8%** (6-shot, 0 BP) | **YES (0 ties)** | **14.7%** |
 | Word-First Spiking GPT (No Stages 1–4) | 61.3% | 28.7% | 2.5% | 91.2% | — | YES (0 ties) | 14.1% |
 | Multimodal Mini-GPT (2L 4H, Backprop + AdamW) | 58.8% | 62.5% | 48.8% | 37.5% | 0.0% → 77.8% (forgetting) | NO (sync) | 100.0% |
 | Text-Only Mini-GPT (2L 4H, Backprop + AdamW) | 55.0% | 57.5% | 46.2% | 38.8% | 0.0% → 50.0% (forgetting) | NO (sync) | 100.0% |
@@ -137,6 +150,9 @@ python -m neurogenesis gpt-teach --word soup --exposures 6 --prompt "I see soup 
 # 5. Launch the FastAPI NeuroGenesis Brain Studio server (all 4 tabs incl. Spiking GPT)
 python -m neurogenesis serve --port 8000
 
+# Save an offline snapshot of the sensory checkpoint and its JSON bundle.
+python -m neurogenesis export-web --out /tmp/hnn-snapshot.html
+
 # 6. Run full automated test suite (80 minutes one after the other; see AGENTS.md section 4 for running it in parallel)
 pytest -v
 ```
@@ -163,7 +179,7 @@ neurogenesis/
 │   ├── world/
 │   │   └── sensory_world.py          # 24 core + 6 novel embodied concepts & procedural 24x24 renderer
 │   ├── brain/
-│   │   └── connectome.py             # 932-neuron 6-region developmental connectome & neurogenesis
+│   │   └── connectome.py             # Developmental connectome and new neurons
 │   ├── transformer/
 │   │   ├── episodes.py               # Embodied multi-step sequence, coreference & parser dataset
 │   │   ├── spiking_transformer.py    # 2,443-neuron 6-head NeuroGenesis-GPT Spiking Transformer

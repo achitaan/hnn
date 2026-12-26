@@ -1,5 +1,7 @@
 """The command line should preserve the chosen training and conversation settings."""
 
+import json
+from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
@@ -169,3 +171,24 @@ def test_studio_respects_explicit_paths_and_falls_back_only_for_missing_data(tmp
     monkeypatch.chdir(checkout)
     assert cli.main(["serve"]) == 0
     assert launched.pop() == ("checkpoints", "results")
+
+
+@pytest.mark.parametrize("report", [None, {"note": "the closing </script> tag is part of the text"}])
+def test_export_web_describes_the_saved_brain_and_preserves_json(tmp_path, report):
+    if report is not None:
+        (tmp_path / "benchmark_report.json").write_text(json.dumps(report))
+    checkpoints = Path(__file__).resolve().parents[1] / "checkpoints"
+    out = tmp_path / "snapshot" / "check.html"
+    assert cli.main(["--checkpoint-dir", str(checkpoints), "--results-dir", str(tmp_path),
+                     "export-web", "--out", str(out)]) == 0
+    bundle = json.loads(out.with_suffix(".bundle.json").read_text())
+    page = out.read_text(encoding="utf8")
+    embedded = page.split('<script id="neurogenesis-bundle" type="application/json">')[1].split("</script>")[0]
+    assert json.loads(embedded) == bundle
+    assert bundle["benchmarks"] == report
+    assert ("A benchmark report is included." in page) == (report is not None)
+    count = sum(group["size"] for group in bundle["populations"])
+    assert count == bundle["n_neurons"] == bundle["summary"]["n_neurons"]
+    assert f"{count:,} neurons" in page.split("</title>")[0]
+    assert f"{bundle['n_synapses_exported']:,} synapses" in page
+    assert page.count("<tr>") == 1 + len(bundle["populations"])

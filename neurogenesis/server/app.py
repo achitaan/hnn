@@ -1,7 +1,7 @@
 """
 FastAPI Backend for NeuroGenesis Brain Studio.
 
-Exposes the live 932-neuron continuous-time event-driven spiking brain over REST JSON,
+Exposes the loaded continuous-time event-driven spiking brain over REST JSON,
 returning exact chronological one-neuron-at-a-time spike traces, top-down cross-modal
 mental imagery, developmental stage switching (Stages 1-6), online few-shot neurogenesis,
 offline sleep consolidation, cortical lesion simulation, and benchmark telemetry.
