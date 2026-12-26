@@ -139,20 +139,33 @@ def named_like_readers(heard: List[Heard]) -> List[Heard]:
     return [Heard(tuple(_NAMES[x] for x in h.sounds), h.ends) for h in heard]
 
 
+def fetch_stories() -> List[Path]:
+    """Populate the shared text cache once before raising several ears in parallel."""
+    folder = ROOT / "stories"
+    folder.mkdir(parents=True, exist_ok=True)
+    paths = []
+    for book in STORIES:
+        path = folder / f"{book}.txt"
+        if not path.exists():
+            tmp = path.with_suffix(f".{os.getpid()}.part")
+            with urllib.request.urlopen(f"https://www.gutenberg.org/cache/epub/{book}/pg{book}.txt", timeout=120) as page:
+                tmp.write_bytes(page.read())
+            tmp.replace(path)
+        paths.append(path)
+    return paths
+
+
 def stories(seed: int, n: int) -> List[List[str]]:
     """n phrases from stories, as sounds. Runs of 200 phrases stay together; their order depends on the seed."""
     import cmudict
     said = {w: [re.sub(r"\d", "", x) for x in ways[0]] for w, ways in cmudict.dict().items()}
-    folder = ROOT / "stories"
-    folder.mkdir(parents=True, exist_ok=True)
     runs = []
-    for book in STORIES:
-        path = folder / f"{book}.txt"
-        if not path.exists():
-            with urllib.request.urlopen(f"https://www.gutenberg.org/cache/epub/{book}/pg{book}.txt", timeout=120) as page:
-                path.write_bytes(page.read())
+    for path in fetch_stories():
         text = path.read_text(encoding="utf8", errors="ignore").replace("\u2019", "'").replace("\r", "")
-        text = re.search(r"\*\*\* ?START OF.*?\*\*\*(.*)\*\*\* ?END OF", text, re.S).group(1).lower()
+        contents = re.search(r"\*\*\* ?START OF.*?\*\*\*(.*)\*\*\* ?END OF", text, re.S)
+        if contents is None:
+            raise ValueError(f"missing Project Gutenberg start or end marker in {path}")
+        text = contents.group(1).lower()
         phrases = []
         for phrase in re.split(r'[.,;:!?()"\u201c\u201d\[\]_\u2014*]|--|\n\s*\n', text):
             words = [w for w in (x.strip("'") for x in re.findall(r"[a-z']+", phrase)) if w]

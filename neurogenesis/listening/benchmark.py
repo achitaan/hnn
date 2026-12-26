@@ -21,7 +21,7 @@ from typing import Callable, Dict, List, Sequence, Set, Tuple
 
 import numpy as np
 
-from neurogenesis.listening.speech import FINAL_FROM, TUNING_FROM, Heard, misheard, named_like_readers, read_aloud, readers, said_to_babies
+from neurogenesis.listening.speech import FINAL_FROM, TUNING_FROM, Heard, fetch, misheard, named_like_readers, read_aloud, readers, said_to_babies
 from neurogenesis.listening.word_finder import WordFinder, settle
 from neurogenesis.listening.word_memory import VOWELS, WordMemory
 from neurogenesis.transformer.fair_benchmark import DEV_SEEDS, FINAL_SEEDS
@@ -46,7 +46,9 @@ def score(heard: List[Heard], found: Breaks) -> Dict[str, float]:
     right = put = real = b_right = b_put = b_real = 0
     said: Set[tuple] = set()
     thought: Set[tuple] = set()
-    for h, f in zip(heard, found):
+    for h, f in zip(heard, found, strict=True):
+        if len(h.ends) != len(f):
+            raise ValueError("one boundary decision is needed between every pair of adjacent sounds")
         a, b = _words(h.ends), _words(f)
         right += len(set(a) & set(b)); put += len(b); real += len(a)
         b_right += sum(x and y for x, y in zip(h.ends, f)); b_put += sum(f); b_real += sum(h.ends)
@@ -188,10 +190,17 @@ def _one(job) -> Tuple[str, str, int, Dict[str, float]]:
         heard = [h.sounds for h in learn]
         brain = WordFinder(seed=seed, head_start=head_start)
         brain.listen(heard)
+        # Compare on the same phoneme inventory. Mapping the child-directed
+        # corpus to readers' sounds merges a few distinct source symbols.
+        probes = [h.sounds for h in test]
+        before = score(test, brain.breaks(probes))
         memory = WordMemory(COMPETE[what])
         memory.listen(heard, brain.breaks(heard))
-        result = score(test, memory.breaks([h.sounds for h in test]))
-        result["spikes_per_utterance"] = memory.race.spikes / memory.race.runs
+        result = score(test, memory.breaks(probes))
+        result["words_before_competition"] = before["words"]
+        result["spikes_per_utterance"] = memory.race.spikes / max(memory.race.runs, 1)
+        assert brain.net.verify_dales_law()
+        assert memory.race.net is None or memory.race.net.verify_dales_law()
         return setting, what, seed, {what: result}
     if head_start is None:
         brain = settle([h.sounds for h in learn], seed=seed)
@@ -220,6 +229,9 @@ def run(seeds: Sequence[int], final: bool, settings: Sequence[str], processes: i
                 jobs += [(setting, f"brain, {s:.0%} of sounds misheard", seed, final, h, {}, s) for s in MISHEARD]
     if only:
         jobs = [j for j in jobs if j[1] in only]
+    # Sparse Git checkouts must finish before workers read the same cache.
+    for source in sorted({"books" if j[0] == "sounds read aloud" else "babies" for j in jobs}):
+        fetch(source)
     out: Dict[str, Dict] = {s: {} for s in settings}
     with Pool(processes) as pool:
         for setting, _, seed, results in pool.imap_unordered(_one, jobs):

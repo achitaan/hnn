@@ -22,6 +22,7 @@ also tested on "strangers": 16 people of another collection, with word ends mark
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import random
 from multiprocessing import Pool
@@ -32,7 +33,9 @@ from scipy.io import wavfile
 
 from neurogenesis.listening.benchmark import known_ways, puddle
 from neurogenesis.listening.running_ear import CENTRE, SILENCE, STEP, RunningEar, Stretch, shapes, used_to
-from neurogenesis.listening.speech import TUNING_FROM, Heard, named_like_readers, read_aloud, readers, recordings, said_to_babies, stories, strangers
+from neurogenesis.listening.speech import (
+    TUNING_FROM, Heard, fetch, fetch_stories, named_like_readers, read_aloud, readers, recordings, said_to_babies, stories, strangers,
+)
 from neurogenesis.listening.word_finder import WordFinder
 from neurogenesis.listening.word_memory import WordHearer, WordMemory
 from neurogenesis.transformer.fair_benchmark import DEV_SEEDS, FINAL_SEEDS
@@ -106,7 +109,7 @@ def _hear(job) -> List[List[Said]]:
 
 def score(said: List[Said], found: List[List[float]]) -> Dict[str, float]:
     b_right = b_put = b_real = right = put = real = 0
-    for x, ours in zip(said, found):
+    for x, ours in zip(said, found, strict=True):
         match, taken = [-1], set()
         for t in ours:
             near = [(abs(t - y), j) for j, y in enumerate(x.ends) if j not in taken and abs(t - y) <= NEAR + 1e-9]
@@ -183,6 +186,13 @@ def hear_all(kind: str, seed: int, final: bool) -> List[Tuple]:
 
 
 def run(seeds: Sequence[int], final: bool, kinds: Sequence[str], processes: int = 4) -> Dict[str, Dict]:
+    # No worker should see a checkout or a book that is still being written.
+    if "taught" in kinds:
+        if importlib.util.find_spec("cmudict") is None:
+            raise ModuleNotFoundError("the taught ear needs cmudict, install the speech extra with pip install -e '.[speech]'")
+        fetch("babies")
+        fetch_stories()
+    fetch("recordings")
     who = {"readers": len(readers(sorted(read_aloud()))[2 if final else 1])}
     if final:
         who["strangers"] = len(strangers())
