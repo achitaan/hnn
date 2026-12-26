@@ -112,11 +112,16 @@ def ask(model: Any) -> Choose:
     return choose
 
 
-def score(choose: Choose, items: Sequence[Scene], kind: str) -> dict[str, float]:
+def score(
+    choose: Choose, items: Sequence[Scene], kind: str, *, outcomes: dict[str, np.ndarray] | None = None,
+) -> dict[str, float]:
+    """Keep the order of scenes and cues so direct and relational answers can be paired."""
     trials = [trial for group in blocks(items, kind) for trial in group]
     correct = np.array([choose(scene, question) == target for scene, question, target in trials])
     ends = np.array([target in (0, 3) for _, _, target in trials])
     hits = correct.reshape(-1, 2, 2)
+    if outcomes is not None:
+        outcomes[kind] = hits
     return {
         "accuracy": float(hits.mean()),
         "endpoint": float(correct[ends].mean()),
@@ -124,6 +129,25 @@ def score(choose: Choose, items: Sequence[Scene], kind: str) -> dict[str, float]
         "both_qualities": float(hits.all(axis=2).mean()),
         "both_orders": float(hits.all(axis=1).mean()),
         "all_four": float(hits.all(axis=(1, 2)).mean()),
+    }
+
+
+def paired_outcomes(direct: np.ndarray, shifted: np.ndarray) -> dict[str, dict[str, int]]:
+    """Was each question about the reference itself answered correctly on the same scene?"""
+    if direct.shape != shifted.shape or direct.shape[1:] != (2, 2) or not len(direct):
+        raise ValueError("expected matching groups with two reference orders and two cues")
+
+    def counts(a, b):
+        return {
+            "both": int((a & b).sum()),
+            "direct_only": int((a & ~b).sum()),
+            "shifted_only": int((~a & b).sum()),
+            "neither": int((~a & ~b).sum()),
+        }
+
+    return {
+        "questions": counts(direct, shifted),
+        "groups": counts(direct.all(axis=(1, 2)), shifted.all(axis=(1, 2))),
     }
 
 
@@ -154,23 +178,28 @@ def run_seed(seed: int) -> dict[str, Any]:
     }
     items, rule = scenes(seed), endpoint_rule(lessons)
     counts = {k: {"n": len(qs), "three_objects": sum(len(s) == 3 for s, _, _ in qs)} for k, qs in original.items()}
-    scores = {}
+    scores, matched = {}, {}
     for way in ("endpoint", "listed", "learned"):
         if way == "endpoint":
             choices = {"twice": rule, "invented": rule}
         else:
             model = fresh_model(way, seed)
             choices = {"twice": ask(model), "invented": ask(teach_invented(model, lessons)), "direct": ask(model)}
+        outcomes: dict[str, np.ndarray] = {}
         results = {}
         for kind, choose in choices.items():
             if kind in original:
                 qs = original[kind]
                 correct = sum(choose(s, q) == t for s, q, t in qs)
                 results[f"original_{kind}"] = {"accuracy": float(correct / len(qs))}
-            results[kind] = score(choose, items, kind)
+            results[kind] = score(choose, items, kind, outcomes=outcomes)
         scores[way] = results
+        if "direct" in outcomes:
+            matched[way] = {kind: paired_outcomes(outcomes["direct"], outcomes[kind])
+                            for kind in ("twice", "invented")}
         print(f"Finished {way}, seed {seed}, {len(items)} sets of targets and references", flush=True)
-    return {"seed": seed, "original": counts, "trials_per_condition": 16 * len(items), "scores": scores}
+    return {"seed": seed, "original": counts, "trials_per_condition": 16 * len(items),
+            "scores": scores, "paired_with_direct": matched}
 
 
 def summarize(rows: Sequence[dict[str, Any]]) -> dict[str, Any]:

@@ -3,9 +3,10 @@
 import itertools
 from collections import Counter
 
+import numpy as np
 import pytest
 
-from neurogenesis.transformer.direction_benchmark import PHRASES, Scene, blocks, endpoint_rule, scenes, score, summarize
+from neurogenesis.transformer.direction_benchmark import PHRASES, Scene, blocks, endpoint_rule, paired_outcomes, scenes, score, summarize
 from neurogenesis.transformer.episodes import build_reasoning_datasets
 from neurogenesis.transformer.word_learning import WordLesson, training_pairs
 
@@ -77,6 +78,32 @@ def test_completing_a_block_requires_both_the_reference_and_its_position():
     assert set(score(reference, ITEMS, "direct").values()) == {1.}
     assert set(score(two_steps, ITEMS, "twice").values()) == {1.}
     assert score(reference, ITEMS, "twice")["accuracy"] == 0.
+
+
+def test_equal_group_scores_can_come_from_different_groups():
+    # Each condition passes one group and misses one question in the other.
+    direct = np.array([[[True, True], [True, True]], [[False, True], [True, True]]])
+    shifted = direct[::-1]
+    pairs = paired_outcomes(direct, shifted)
+    assert pairs["questions"] == {"both": 6, "direct_only": 1, "shifted_only": 1, "neither": 0}
+    assert pairs["groups"] == {"both": 0, "direct_only": 1, "shifted_only": 1, "neither": 0}
+    with pytest.raises(ValueError, match="matching groups"):
+        paired_outcomes(direct, shifted[:1])
+
+
+def test_trial_pairing_preserves_the_scene_and_quality():
+    answers = {}
+
+    def choose(scene, question):
+        # Get every question about fire right and every question about ice wrong.
+        ref = scene.index("fire")
+        return ref + (-2 if "left" in question else 2 if "right" in question else 0)
+
+    for kind in ("direct", "twice"):
+        score(choose, ITEMS, kind, outcomes=answers)
+    result = paired_outcomes(answers["direct"], answers["twice"])
+    assert result["questions"] == {"both": 8, "direct_only": 0, "shifted_only": 0, "neither": 8}
+    assert result["groups"]["neither"] == 4
 
 
 def test_the_object_choice_is_invalid_if_two_spikes_share_a_time():
