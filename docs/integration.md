@@ -52,6 +52,15 @@ Both engines obeyed Dale’s law and produced zero timestamp ties. The tests req
 
 A restored checkout can give an old binary a newer timestamp than the source. The loader checks a kernel revision before using a library. The previous binary logged two simultaneous spikes at 2,100 ms when the requested minimum step was smaller than one representable tick. The current kernel advances by at least one tick. Separating coincident spikes used to push 11 of 12 spikes past the end of a 5 ms run when all 12 neurons were triggered at exactly 5 ms. Both engines now keep an arriving current but allow only spikes at or before the last instant to reset the neuron, begin a refractory period or trigger post-spike learning.
 
+A further [burst test](../tests/test_engine.py) sends 84 currents through a 32-neuron network with 287 synapses. Two bursts overlap across the native queue’s 16 ms boundary, and all 12 currents in the last burst arrive at 64 ms, exactly at the end. The network starts each episode at rest, retaining any learned weights. Run `python -m pytest -qs tests/test_engine.py -k bursts` to compare with the Python heap.
+
+| Mode | Episodes | Spikes | Delivered synaptic events |
+|---|---:|---:|---:|
+| Inference | 512 | 49,811 | 302,742 |
+| Learning | 512 | 53,702 | 427,532 |
+
+A standalone x86-64 program with the same synthetic inputs ran locally and on a two-vCPU RunPod instance. Both used glibc 2.41. For each mode the digest of the complete output matched the local Python and native runs. This includes the count, times, neuron and source IDs, voltage, threshold and all 287 weights after each episode. The test found no timestamp ties, late spikes or violations of Dale’s law. The hosts shared a math library version, so this leaves portability across different libraries open.
+
 Replacing a neuron or synapse vector also refreshes the layout and native pointers before either engine runs or applies plasticity. Call `rebuild_csr()` after changing connectivity or time constants.
 
 The wheel was installed in both a target directory and a separate installation prefix. Each installation located the same Studio assets from `web/`. To select the training data and reports for Studio, put the directory options before the command, e.g. `python -m neurogenesis --checkpoint-dir my-run --results-dir my-scores serve`. Reference checkpoints stay in the source checkout.
@@ -141,6 +150,8 @@ In a separate check on the same pointing model, varying the reference and direct
 ### Conversation and the dictionary
 
 A conversation uses the model saved under `--memory` if present. Use a new name when switching checkpoints and a separate file for `--every-skill`. The command adds `.npz` to a new name if needed. Copy the entire set of files that share the memory’s stem. A basic conversation can include `.talk.npz`, `.sensory.npz`, `.consequences.npz`, `.family.npz` and `.happenings.json`. A full mind also saves `.mind.npz`, a diary and its other skills. The command checks the selected archive before downloading speech and refuses to overwrite companions left behind after a partial copy.
+
+In a command-line check, a save without `--every-skill` refused to overwrite the full mind and left all 14 files unchanged. In the correct mode the mind heard “i soak the pillow” and “the girl kicked the bell”. After saving and starting a new process without the training checkpoints, it recalled who kicked the bell and that the pillow was wet. A read-only session left all 16 files, including the new family and event records, unchanged.
 
 Follow-up questions are enabled by default. A repeated question must have a plausible referent and two competing interpretations. Replies such as “yes” apply only to the immediately preceding prompt. Regression tests cover corrections, interruptions, requests for clarification and the cases where a different skill answers.
 

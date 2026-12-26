@@ -462,3 +462,42 @@ def test_separating_coincident_spikes_respects_the_end_of_the_run(backend, gap):
     longer = net.run(*inputs, t_max=end, **options)
     np.testing.assert_array_equal(longer.spike_times, [5.0, end])
     assert longer.is_strictly_sequential() and longer.simultaneous_count == 0
+
+
+@pytest.mark.parametrize("learning", [False, True], ids=["inference", "learning"])
+def test_bursts_across_the_event_queue_window(learning):
+    """Compare a heap against the native queue as it crosses 16 ms boundaries."""
+    native, reference = _make_small_network(11), _make_small_network(11)
+    assert native._lib is not None
+    options = dict(
+        t_max=64., max_spikes=1024, enable_learning=learning,
+        group_lr={"in->exc": .065}, group_mod={"in->exc": 1.1},
+        group_tx_gain={"in->exc": .9, "exc->inh": .76, "inh->exc": 1.1},
+    )
+    # Each burst has 12 currents. The second and third bursts overlap,
+    # arriving out of order. The last 12 currents all arrive at the horizon.
+    starts = np.repeat([0., 16. - 8 / 256, 16., 24., 32., 48., 64.], 12)
+    j = np.arange(len(starts))
+    spikes = deliveries = identical = 0
+    for i in range(512):
+        phase = (31 * i + 11 * j + 5 * (j // 12)) % 17
+        times = starts + np.where(phase % 4 == 0, 0., phase / 256)
+        times[-12:] = 64.
+        neurons = ((i + 7 * j) % 12).astype(np.int32)
+        currents = (1.3125 - ((3 * i + 5 * j) % 16) / 32).astype(np.float32)
+        left = native.run(times, neurons, currents, backend="cpp", **options)
+        right = reference.run(times, neurons, currents, backend="python", **options)
+        for net, result in ((native, left), (reference, right)):
+            assert net.verify_dales_law() and result.is_strictly_sequential(), i
+            assert 0 < result.total_spikes < options["max_spikes"], i
+            assert 0 <= result.spike_times[0] <= result.spike_times[-1] <= options["t_max"], i
+        for key in ("spike_times", "spike_neurons", "spike_sources", "spike_counts", "first_spike_times"):
+            np.testing.assert_array_equal(getattr(left, key), getattr(right, key), err_msg=f"{i} {key}")
+        for a, b in ((native.syn_weight, reference.syn_weight), (left.spike_v, right.spike_v),
+                     (left.spike_theta, right.spike_theta)):
+            np.testing.assert_allclose(a, b, rtol=1e-6, atol=5e-7, err_msg=f"episode {i}")
+        assert left.synaptic_ops == right.synaptic_ops, i
+        spikes += left.total_spikes
+        deliveries += left.synaptic_ops
+        identical += int(np.array_equal(native.syn_weight, reference.syn_weight))
+    print(f"{spikes} matching spikes, {deliveries} deliveries, {identical} identical weight arrays")
