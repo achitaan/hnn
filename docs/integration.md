@@ -67,7 +67,7 @@ The wheel was installed in both a target directory and a separate installation p
 
 ### Comparing like training runs
 
-The supplied checkpoint, a fresh run on `main` at `bbf9b65`, and fresh runs of this integration use the same seed 42 test cases. The weights supplied with the repository predate the larger sensory circuit. To compare code revisions, start each run with a separate, empty directory.
+The [matched runs](../results/training_control_dev.json) compare the supplied checkpoint, a fresh run on `main` at `bbf9b65`, and fresh runs of this integration on the same seed 42 test cases. The weights supplied with the repository predate the larger sensory circuit. To compare code revisions, start each run with a separate, empty directory.
 
 ```bash
 run=$(mktemp -d)
@@ -80,9 +80,16 @@ python -m neurogenesis.transformer.stress_benchmark --checkpoint "$run/gpt_lates
 |---|---:|---:|---:|---:|---:|---:|
 | Bundled reference | 3,413 | 80/80 | 79/80 | 99.374 | 23/24 | 24/24 |
 | Fresh on main | 3,557 | 80/80 | 79/80 | 97.929 | 24/24 | 24/24 |
-| Fresh on this branch | 3,557 | 80/80 | 79/80 | 97.929 | 24/24 | 24/24 |
+| Fresh on this branch, default | 3,557 | 80/80 | 79/80 | 97.929 | 24/24 | 24/24 |
+| Fresh on this branch, learned operations | 3,557 | 80/80 | 79/80 | 98.929 | 24/24 | 24/24 |
 
-The fresh models made the same three errors in the 188 stress cases. When asked for the yellow sour object, both chose the banana instead of the lemon. Both chose the watermelon in the two orders of the apple and watermelon question. Both objects are described as crunchy in the simulated world, with intensities 0.86 for the apple and 0.78 for the watermelon. The test requires the apple. All 14 pairs produced the same choice when reversed, with 13 correct in both orders. The reference model instead missed a question about a newly learned orange and peach. All scores use the unchanged evaluators.
+The two fresh models with default word rules made the same three errors in the 188 stress cases. When asked for the yellow sour object, both chose the banana instead of the lemon. Both chose the watermelon in the two orders of the apple and watermelon question. Both objects are described as crunchy in the simulated world, with intensities 0.86 for the apple and 0.78 for the watermelon. The test requires the apple. All 14 pairs produced the same choice when reversed, with 13 correct in both orders. The reference model instead missed a question about a newly learned orange and peach. All scores use the unchanged evaluators.
+
+Adding `--learned-operations` to the training command got the yellow sour object right and still gave watermelon in both orders. The extra point on the composite comes from one case. These 80 unseen pairs and 188 stress cases have been used repeatedly during development. The score differences on this seed do not estimate performance on new questions.
+
+The default and main runs matched on every numerical array across six sensory stages and the three final speech checkpoint files (160 arrays). With intermediate speech stages and copies marked latest, the count is 238 across 15 files. Metadata differed only in training times and a new `operations` field set to `null`. Two independent training runs on this branch reproduced the metrics and weights for each mode, including the 24 learned operation vectors stored in the metadata. A command-line conversation retained all 24 through a save and reload.
+
+The word-first spiking, multimodal Mini-GPT and text-only Mini-GPT controls gave 40/80, 39/80 and 37/80 grounded answers on the same pairs. These are the small controls in `gpt-benchmark`. A separate [ordinary transformer comparison](#comparing-with-an-ordinary-transformer) uses another architecture and protocol.
 
 For the fresh sensory benchmark, each spiking curriculum named 120/120 noisy views using all four senses and 120/120 using touch and taste. With vision alone the developmental and word-first brains named 119/120, and simultaneous training gave 120/120. The three were close on these tasks. Earlier comparisons of sensory training in the README used a different architecture.
 
