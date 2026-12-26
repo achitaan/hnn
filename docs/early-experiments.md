@@ -56,6 +56,29 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 -m neurogenesis.listening.bench
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 -m neurogenesis.listening.recordings_benchmark --processes 1
 ```
 
+### Does competition help on new utterances?
+
+In this [development run](../results/word_finding_competition_dev.json), each of four brains heard 16,000 utterances from the Brent corpus without word boundaries. All four were tested on the same 4,000 other utterances. After converting both sets to the readers' phoneme alphabet, 41.6% of those test utterances repeated a complete sound sequence from that brain's training set. The remaining 58.4% could still contain familiar words and phrases.
+
+Both variants of word competition start with the same `WordFinder` decisions. The table gives mean word F1 across seeds. The last column shows the change from `WordFinder` to competition with the vowel rule, in percentage points.
+
+| Utterances | WordFinder | Competition without vowel rule | Competition with vowel rule | Paired change (95% interval) |
+| --- | ---: | ---: | ---: | ---: |
+| All 4,000 | 69.33% | 78.03% | 84.13% | +14.80 (12.52 to 17.08) |
+| New sequence, 2,333–2,339 | 69.66% | 79.54% | 85.05% | +15.39 (13.81 to 16.97) |
+| Repeated sequence, 1,661–1,667 | 68.19% | 72.58% | 80.76% | +12.58 (6.15 to 19.00) |
+
+The gain persists on new sound sequences. The hand-written vowel rule also matters. On the full set, adding it to competition raised F1 by 6.10 points (3.01 to 9.20). The intervals use [paired differences](../neurogenesis/shared/scoring.py) across the four training draws. They describe variation on this development set, with the same dictionary pronunciations and bias of 2.3 for a break. They do not establish accuracy on new speakers or raw recordings.
+
+To repeat this check on development seeds 1–4, use
+
+```bash
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 -m neurogenesis.listening.benchmark \
+  --processes 1 --settings 'sounds to babies' \
+  --only 'then its words compete' 'then its words compete, any sound may be a word' \
+  --out /tmp/word-finding-dev.json
+```
+
 ### Memory used to connect the word neurons
 
 The original construction compared every possible word with every other one. The sparse construction connects each word directly to candidates starting where it ends. Both have exactly the same ordered pairs of neurons. At a maximum word length of 14 sounds, peak traced allocations during construction changed as follows on Python 3.12.
