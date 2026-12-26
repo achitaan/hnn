@@ -122,6 +122,7 @@ pytest -v
 
 - [The math inside the brain](docs/math.md): the calculations, its attention and how it learns, with a worked example and sources.
 - [The brain against Qwen](docs/against_qwen.md): the same questions put to the brain and to much larger language models.
+- [Research](docs/research/README.md): what was read, planned and tried, what did not help, pitfalls, data sources, and how to make the trained files again.
 
 ---
 

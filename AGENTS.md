@@ -187,7 +187,7 @@ Paths are from the root of the repository. "Same seeds as `fair_benchmark`" mean
   - `asking.py` — `PhotoTalk`, held by `Mind.photos`: while photos are in view it takes every sentence first ("is there a dog ?", "which one has a train ?", "this is a zorp .") and leaves the rest to the conversation. `PhotoEar` learns the wordings (LESSONS), `NewWords` a word from a few photos.
   - `asking_benchmark.py` — all of that through `Mind.say`, with controls. `held_out_asking.py` — its test wordings: DEV for tuning, FINAL only for reporting (used twice, the second time after joining round 3), as are COCO's `fresh` photos. Never copy either into LESSONS.
   - `benchmark.py` — naming and caption matching on held-out photos. Same seeds as `fair_benchmark`. `tell.py` — raise one brain and ask it about your own photo.
-- `tests/` — Pytest suite, 62 files, about one per skill (section 4 says which).
+- `tests/` — Pytest suite, 73 files, about one per skill (section 4 says which).
 - `neurogenesis/mind/` — One brain with every skill (`gpt-talk --every-skill`, which also learns from corrections):
   - `mind.py` — `Mind`: a `Conversation` that also meets real things, asks what they are, fetches tools, thinks events through, gives reasons, carries out plans, gets what is wished for, and keeps a notebook. `Switchboard` learns which skill a sentence needs. `learn_everything` teaches it all, `save`/`load` keep it all.
   - `recalling.py` — `Recall`, between `Conversation` and `Mind`: writes what is said into `Diary.told`, brings it back when "the pillow" (never "a pillow", which is a new one) is spoken of on a later day, and answers "what did i tell you yesterday ?", "when did i say that the pillow is wet ?", "who kicked the bell ?". `Recaller` is the learned part: which questions ask for what was said.
@@ -232,7 +232,8 @@ Paths are from the root of the repository. "Same seeds as `fair_benchmark`" mean
   - `days_of_talk.py` — the ten days of talk of `mind/memory_benchmark.py` as text, and how replies are marked. `strange_home.py` — a home with unknown tools, played through text: journal, rules and errands. `known_world.py` — what the brain was tested on in its own world. `looking_up.py` — general knowledge, with and without pages.
   - `chat.py` — `Local` (llama.cpp) and `Remote` (an API; stops before a spending limit). **`Remote` costs money: never run it unless the user asked for that.** `behind_vllm.py` — the same test with a model on a graphics card, also with thinking.
   - `benchmark.py` — runs each side, keeps every reply, and shows the marks. The talk is marked again by the code at hand, so show it with the commit that it was asked with: `held_out_memory.FINAL` changed in 65f522e and again in 94a0408.
-- `docs/` — `math.md`: the calculations inside the brain and its attention, with sources (line links are to commit 339dc3f). `against_qwen.md`: the comparison with Qwen, and what it does not show.
+- `docs/` — `math.md`: the calculations inside the brain and its attention, with sources (line links are to commit 339dc3f). `against_qwen.md`: the comparison with Qwen, and what it does not show. `research/`: the literature review, the plans of rounds 2 and 3, what did not help (`what_did_not_help.md`), pitfalls without an error message (`pitfalls.md`; read it before running or measuring anything), data sources, and how to make the trained files again.
+- `research/` — Throwaway scripts of some experiments, as they were run, and raw replies and scores (`research/README.md`). Nobody maintains them.
 - `results/` — Benchmark JSONs and PNG plots (committed on `main` only).
 - `OPTIMIZATION_LOG.md` & `HANDOFF.md` — Log and notes of the first speed-up campaign. History only: their paths, branches and next steps no longer hold.
 
@@ -264,7 +265,7 @@ The slowest are `test_recalling`, `test_mind`, `test_whole`, `test_free_talk` an
 | Exploring, asking what a thing is, overhearing | `exploration`, `asking`, `overhearing` | `benchmarks.exploration_benchmark`, `transformer.asking_benchmark`, `benchmarks.overhearing_benchmark` |
 | Everyday things from films (apart from `gpt-talk`) | `grounding`, `grounded_talk`, `whole` | `grounding.benchmark`, `grounding.talk_benchmark`, `grounding.whole_benchmark` |
 | Descriptions | `told_descriptions`, `combined_brain`, `growth_and_fair_benchmark`, `whole_brain` | `transformer.fair_benchmark`, `transformer.whole_brain_benchmark` |
-| Small talk and questions | `conversation`, `events`, `talk`, `word_forms`, `verb_learning`, `joined_language` | `conversation.benchmark`, `conversation.joined_benchmark`, `conversation.events_benchmark`, `word_forms.talk_benchmark` |
+| Small talk and questions | `conversation`, `events`, `talk`, `word_forms`, `verb_learning`, `outcomes`, `joined_language` | `conversation.benchmark`, `conversation.joined_benchmark`, `conversation.events_benchmark`, `word_forms.talk_benchmark` |
 | One brain, which skill is meant, what skills share | `mind`, `what_helps`, `word_meanings`, `shared` | `mind.benchmark`, `mind.one_brain_benchmark`, `benchmarks.carry_over_benchmark` |
 | Everyday wordings | `free_talk` | `mind.free_talk_benchmark` |
 | Remembering what it was told | `recalling`, `diary` | `mind.memory_benchmark` |
@@ -278,7 +279,12 @@ The slowest are `test_recalling`, `test_mind`, `test_whole`, `test_free_talk` an
 | Looking things up | `library` | `library.benchmark` |
 | Photos | `photos`, `photo_asking`, `photo_talking` | `photos.asking_benchmark` |
 | Hearing | `hearing` | `hearing.whole_benchmark` |
-| Real English | `language_test`, `word_kinds`, `word_store`, `sentence_circuit` | `language_test.run every_skill` |
+| Real English | `language_test`, `word_kinds`, `word_store`, `sentence_circuit`, `sizes` | `language_test.run every_skill` |
+| Looking words up (option) | `dictionary` | `mind.added_benchmark`, `language.meaning_benchmark` |
+| Words in speech without spaces (apart from `gpt-talk`) | `word_finder`, `word_memory`, `word_race`, `running_ear` | `listening.benchmark`, `listening.recordings_benchmark` |
+| Reading books (apart from `gpt-talk`) | `reading` | `reading.benchmark` |
+| Learned "not" and "next to" (option), against a transformer | `operations`, `ordinary_transformer` | `transformer.operations_benchmark`, `transformer.ordinary_benchmark` |
+| Doing what was seen (apart from `gpt-talk`) | `doing` | `benchmarks.doing_benchmark` |
 
 **Memory**: a brain with stories takes about 2.9 GB, one with an ear 3.7 GB, so run three at once in 15 GB (`--workers 3`) and set `OMP_NUM_THREADS=1`.
 
