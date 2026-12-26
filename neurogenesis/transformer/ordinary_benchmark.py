@@ -97,6 +97,8 @@ def after_answers(model: Any, seed: int) -> Dict[str, Any]:
             if room == "busy_film" and way != "rehearsing":
                 continue
             learner = copy.copy(model)
+            # Each practice condition must sample from the same initial state.
+            learner.rng = copy.deepcopy(model.rng)
             learner.lessons = copy.copy(model.lessons)
             learner.lessons.of, learner._new = dict(model.lessons.of), []
             learner.cfg = replace(model.cfg, **practice, asks_below=np.inf)   # so that it is told in any case

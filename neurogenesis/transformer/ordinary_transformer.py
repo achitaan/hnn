@@ -16,6 +16,7 @@ benchmarks run on both. Needs `pip install -e .[baseline]`.
 
 from __future__ import annotations
 
+import copy
 import re
 from dataclasses import dataclass, field, replace
 from functools import partial
@@ -373,8 +374,16 @@ class OrdinaryTransformer:
 
     # ---- learning ----
     def _batch(self, rows: Sequence[_Row]) -> Dict[str, np.ndarray]:
-        # Room for as many objects and pictures as nearly every batch needs; what does not fit is skipped
-        n, m, f = len(rows), 3 * len(rows) // 2, 3 * len(rows) // 4
+        # Reuse the usual JAX shapes for sparse batches. Double the buffers as
+        # needed so even a batch full of scenes keeps every training target.
+        n = len(rows)
+        objects = sum(len(row.shown) for row in rows)
+        pictures = sum("image" in senses for row in rows for _, senses in row.shown.values())
+        m, f = max(1, 3 * n // 2), max(1, 3 * n // 4)
+        while m < objects:
+            m *= 2
+        while f < pictures:
+            f *= 2
         b = {
             "words": np.full((n, LESSON_LEN), PAD, np.int32), "shown": np.full((n, LESSON_LEN), -1, np.int32),
             "say": np.zeros((n, LESSON_LEN), np.float32), "imagine_at": np.zeros(n, np.int32),
@@ -384,8 +393,6 @@ class OrdinaryTransformer:
         }
         k = seen = 0
         for i, row in enumerate(rows):
-            if k + len(row.shown) > m or seen + sum("image" in v for _, v in row.shown.values()) > f:
-                continue
             b["words"][i, : len(row.words)] = row.words
             b["say"][i, row.say_from: len(row.words)] = 1.0
             for place, (s, senses) in row.shown.items():
@@ -428,6 +435,9 @@ class OrdinaryTransformer:
         told, self.lessons.told = self.lessons.told, []
         self.practise(self.cfg.first_steps, self.cfg.learning_rate, self._old_rows)
         self.before_told = self.params
+        # Keep sampling and dropout at the same point when replaying a fold.
+        self._before_told_rng = copy.deepcopy(self.rng)
+        self._before_told_steps = self.steps_done
         self.lessons.told = told
         self.hear_told()
         return self
@@ -440,6 +450,8 @@ class OrdinaryTransformer:
         told = [e for e in self.lessons.told if (e.target_noun, e.action_mode) not in withheld]
         other = OrdinaryTransformer(self.cfg, self.seed, replace(self.lessons, told=told))
         other.params = self.before_told
+        other.rng = copy.deepcopy(self._before_told_rng)
+        other.steps_done = self._before_told_steps
         other.hear_told()
         return other
 

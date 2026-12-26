@@ -1,6 +1,7 @@
 """The yardstick must see only what the brain sees, and answer the same calls."""
 
 import copy
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -8,9 +9,10 @@ import pytest
 pytest.importorskip("jax")
 pytest.importorskip("optax")
 
+from neurogenesis.transformer import ordinary_benchmark
 from neurogenesis.transformer.episodes import build_reasoning_datasets
 from neurogenesis.transformer.fair_benchmark import _actions_for, ask, build_fair_questions, withheld_folds
-from neurogenesis.transformer.ordinary_transformer import Config, OrdinaryTransformer
+from neurogenesis.transformer.ordinary_transformer import PICTURE, Config, OrdinaryTransformer, Sensation, _Row
 from neurogenesis.transformer.asking_benchmark import answer_about
 from neurogenesis.world.sensory_world import CORE_CONCEPTS, NOVEL_CONCEPTS
 
@@ -38,6 +40,46 @@ def test_every_lesson_word_is_known_and_fits(grown):
     assert batch["say"].sum() > 0
     text = grown._encode("i see an object next to another object . what is it ?")
     assert grown.ids["<UNK>"] not in text
+
+
+@pytest.mark.parametrize("n, objects", [(1, 1), (8, 1), (8, 3), (64, 1)])
+def test_dense_batches_keep_every_picture_and_target(n, objects):
+    rows = []
+    for i in range(n):
+        shown = {}
+        for j in range(objects):
+            image = np.full((1, PICTURE, PICTURE, 3), i * objects + j + 1, np.uint8)
+            shown[j] = (Sensation("apple", {"image": image}), ("image",))
+        rows.append(_Row([1] * objects + [i + 2], shown, objects))
+    model = SimpleNamespace(rng=np.random.default_rng(1))
+    batch = OrdinaryTransformer._batch(model, rows)
+    np.testing.assert_array_equal(batch["words"][:, objects], np.arange(n) + 2)
+    np.testing.assert_array_equal(batch["say"][:, objects], np.ones(n))
+    slots = batch["shown"][:, :objects].ravel()
+    np.testing.assert_array_equal(slots, np.arange(n * objects))
+    # Follow the assignment from pictures back to their objects.
+    values = batch["pictures"][:, 0, 0, 0] @ batch["whose"][:, slots]
+    np.testing.assert_allclose(values * 255, slots + 1)
+
+
+def test_answer_conditions_start_at_the_same_random_state(monkeypatch):
+    model = SimpleNamespace(cfg=TINY, lessons=SimpleNamespace(of={}), rng=np.random.default_rng(1))
+    draws = []
+
+    def answer(learner, word, actions, seed, world):
+        if word == NOVEL_CONCEPTS[0]:
+            draws.append(learner.rng.random())
+
+    monkeypatch.setattr(ordinary_benchmark, "answer_about", answer)
+    monkeypatch.setattr(ordinary_benchmark, "ask_twice", lambda *args, **kwargs: {})
+    ordinary_benchmark.after_answers(model, seed=1)
+    assert len(draws) > 1 and draws == [model.rng.random()] * len(draws)
+
+
+def test_withholding_nothing_reproduces_the_original_lessons(grown):
+    replay = grown.without(set())
+    assert replay.steps_done == grown.steps_done
+    np.testing.assert_array_equal(replay.params["words"], grown.params["words"])
 
 
 def test_withheld_combinations_are_never_practised(grown):
