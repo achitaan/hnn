@@ -22,7 +22,7 @@ import re
 import tempfile
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 
@@ -31,18 +31,16 @@ from neurogenesis.transformer.curriculum import everything_on, pretrain_neurogen
 from neurogenesis.transformer.episodes import build_reasoning_datasets
 from neurogenesis.transformer.fair_benchmark import DEV_SEEDS, FINAL_SEEDS, choose_objects, summarize
 from neurogenesis.transformer.operations import Operations
-from neurogenesis.transformer.word_learning import ALL_KINDS, build_word_lessons, related_slots
+from neurogenesis.transformer.word_learning import ALL_KINDS, WordLesson, build_word_lessons, related_slots
 
 INVENTED = (("blick", "two_right"), ("wug", "two_left"))
 FEW = (70, 210, 700)
 
 
-def invented_words(model: Any, seed: int, n_lessons: int = 300, n_questions: int = 200) -> float:
-    """Right object for the invented words, on object pairs never seen together, after some lessons."""
-    train = build_reasoning_datasets(seed=seed)["train"]
+def teach_invented(model: Any, lessons: Sequence[WordLesson]) -> Any:
+    """Keep the original brain unchanged for questions in familiar words."""
     learner = copy.deepcopy(model)
-    kinds = {"kinds": ("relation",), "relation_phrases": INVENTED}
-    lessons = build_word_lessons(train, n_lessons, seed + 2, **kinds)
+    n_lessons = len(lessons)
     if learner.operations is not None:
         for lesson, lr in zip(lessons, np.geomspace(Operations.LR, Operations.LR_END, n_lessons)):
             learner.learn_operations(lesson, lr)
@@ -50,6 +48,14 @@ def invented_words(model: Any, seed: int, n_lessons: int = 300, n_questions: int
         settled = frozenset(w for w, _ in learner.hear(list(learner.heard_words)))
         for lesson, lr in zip(lessons, np.geomspace(learner.WORD_LR, learner.WORD_LR_END, n_lessons)):
             learner.learn_words(lesson, lr, settled)
+    return learner
+
+
+def invented_words(model: Any, seed: int, n_lessons: int = 300, n_questions: int = 200) -> float:
+    """Right object for the invented words, on object pairs never seen together, after some lessons."""
+    train = build_reasoning_datasets(seed=seed)["train"]
+    kinds = {"kinds": ("relation",), "relation_phrases": INVENTED}
+    learner = teach_invented(model, build_word_lessons(train, n_lessons, seed + 2, **kinds))
     questions = build_word_lessons(train, n_questions, seed, held_out=True, **kinds)
     return float(np.mean([
         learner.think_and_generate(q.prompt, max_gen_tokens=1).attended_slot == q.target_slot for q in questions]))
@@ -97,8 +103,9 @@ def combined(model: Any, seed: int) -> Dict[str, float]:
     }
 
 
-def run_job(job: Tuple[str, int]) -> Dict[str, Any]:
-    which, seed = job
+def fresh_model(which: str, seed: int) -> Any:
+    if which not in ("listed", "learned"):
+        raise ValueError(f"unknown operation condition {which}")
     with tempfile.TemporaryDirectory() as tmp:
         options = {**everything_on(seed), "learned_operations": which == "learned"}
         run = pretrain_neurogenesis_gpt(checkpoint_dir=tmp, seed=seed, verbose=False, **options)
@@ -107,6 +114,12 @@ def run_job(job: Tuple[str, int]) -> Dict[str, Any]:
             model.cortex.verify_dales_law() and model.sensory_brain.net.verify_dales_law()
         ):
             raise AssertionError(f"Invalid training run for {which}, seed {seed}")
+    return model
+
+
+def run_job(job: Tuple[str, int]) -> Dict[str, Any]:
+    which, seed = job
+    model = fresh_model(which, seed)
     out: Dict[str, Any] = {
         "brain": which, "seed": seed, "object_choice": choose_objects(model, seed),
         "invented": {"right_object": invented_words(model, seed)},
@@ -128,12 +141,14 @@ def run_job(job: Tuple[str, int]) -> Dict[str, Any]:
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--final", action="store_true", help="report on the reserved final seeds")
-    ap.add_argument("--workers", type=int)
+    ap.add_argument("--workers", type=int, default=min(2, os.cpu_count() or 1))
     ap.add_argument("--out", type=Path)
     args = ap.parse_args(argv)
+    if args.workers < 1:
+        ap.error("workers must be positive")
     seeds = FINAL_SEEDS if args.final else DEV_SEEDS
     jobs = [(which, seed) for which in ("listed", "learned") for seed in seeds]
-    with ProcessPoolExecutor(args.workers or os.cpu_count() or 1) as pool:
+    with ProcessPoolExecutor(args.workers) as pool:
         rows = list(pool.map(run_job, jobs))
     summary = {b: summarize([{k: v for k, v in r.items() if k != "weights"} for r in rows if r["brain"] == b])
                for b in ("listed", "learned")}
@@ -152,7 +167,8 @@ def main(argv: Optional[List[str]] = None) -> int:
                 f"{100*x['mean']:8.1f}±{100*x['std']:4.1f}" if x else f"{'-':>13s}" for x in (old, v)))
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
-        args.out.write_text(json.dumps({"seeds": list(seeds), "summary": summary, "learned_minus_listed": differences, "per_seed": rows}, indent=2))
+        args.out.write_text(json.dumps({"seeds": list(seeds), "summary": summary, "learned_minus_listed": differences,
+                                        "per_seed": rows}, indent=2, allow_nan=False) + "\n")
     return 0
 
 
