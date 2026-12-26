@@ -102,10 +102,10 @@ _vector_refs = attrgetter(
 
 
 def _compatible_kernel(path: Path) -> Optional[ctypes.CDLL]:
-    """Timestamps do not identify the equations in an older checkout's binary."""
+    """The build timestamp alone cannot identify an older checkout's kernel."""
     try:
         lib = ctypes.CDLL(str(path))
-        return lib if lib.neurogenesis_kernel_revision() == 2 else None
+        return lib if lib.neurogenesis_kernel_revision() == 3 else None
     except (AttributeError, OSError):
         return None
 
@@ -1479,23 +1479,20 @@ class EventDrivenSpikingNetwork:
                 # Match the sequential native sum instead of NumPy's pairwise reduction.
                 s_val = np.cumsum(self.syn_weight[g_syns], dtype=np.float32)[-1]
                 if target_sum > 0.0:
-                    if s_val > np.float32(1e-6):
-                        scale = target_sum / s_val
-                        blended = np.float32(1) + np.float32(0.5) * (scale - np.float32(1))
-                        self.syn_weight[g_syns] = np.clip(
-                            self.syn_weight[g_syns] * blended,
-                            self.syn_w_min[g_syns],
-                            self.syn_w_max[g_syns],
-                        )
+                    if not (s_val > np.float32(1e-6)):
+                        continue
+                    scale = target_sum / s_val
+                    scale = np.float32(1) + np.float32(0.5) * (scale - np.float32(1))
                 else:
                     cap = -target_sum
-                    if s_val > cap:
-                        scale = cap / s_val
-                        self.syn_weight[g_syns] = np.clip(
-                            self.syn_weight[g_syns] * scale,
-                            self.syn_w_min[g_syns],
-                            self.syn_w_max[g_syns],
-                        )
+                    if not (s_val > cap):
+                        continue
+                    scale = cap / s_val
+                # Unlike vector np.clip, clampf keeps the computed value
+                # when it equals a bound, including the sign of zero.
+                w = self.syn_weight[g_syns] * scale
+                lo, hi = self.syn_w_min[g_syns], self.syn_w_max[g_syns]
+                self.syn_weight[g_syns] = np.where(w < lo, lo, np.where(w > hi, hi, w))
 
     def apply_sleep_downscaling(
         self,
