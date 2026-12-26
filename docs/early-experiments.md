@@ -51,6 +51,21 @@ The [original results](../results/word_finding_final.json) and [comparison with 
 
 [Recorded speech](../results/word_finding_recordings_final.json) was harder. Word F1 on ten readers was 23.2% with a labelled ear and 9.1% with an unlabelled ear. In a [second run](../results/word_finding_recordings_final_words.json), giving the labelled ear a vocabulary learned with 150,000 extra story phrases brought F1 to 37.5% on the same readers and 28.3% on sixteen new speakers. A boundary counted as correct within 30 ms. This comparison changes the amount of training data as well as the method.
 
+### What counts as a boundary
+
+The recording benchmark keeps pauses found by the ear. Inside each stretch it judges predicted boundaries against the original times, matching each at most once within 30 ms. The new “pauses alone” control leaves every such stretch intact. For the simple transition counters, the benchmark tunes a threshold on the training readers. It needs to move the word endings onto boundaries between the sounds it heard. Previously one ending could mark every nearby sound boundary, even when the sounds were perfectly aligned. It now marks just the nearest available one.
+
+To isolate that conversion, take the aligned sounds of each utterance, use their end times as candidate boundaries, and keep word ends that coincide at millisecond precision. As in `read_aloud()`, split at 100 ms pauses and at the end of the recording. Exclude each utterance’s final boundary. The [loader](../neurogenesis/listening/speech.py) retained 115,139 sounds in the training pool and 30,112 in development. The [conversion](../neurogenesis/listening/recordings_benchmark.py) produced these counts with perfect input.
+
+| Readers | Utterances | Word ends | Old marks | Corrected marks |
+|---|---:|---:|---:|---:|
+| Training pool of 24 | 4,564 | 27,215 | 28,890 | 27,215 |
+| Six development readers | 970 | 7,059 | 7,518 | 7,059 |
+
+Each development seed uses 19 of the 24 available training readers. These counts cover the whole pool. They measure label conversion only. Neither the scoring of the actual timestamps nor the spiking learner depends on these converted labels.
+
+### Reproducing the speech experiments
+
 The [development scores](../results/word_finding_dev.json) show sensitivity to sound errors. On books, replacing 10% of aligned sounds at random lowered word F1 from 42.4% to 26.4%. On the final test, automatically choosing the initial bias for a break scored 9.5% on books compared with 47.0% for a bias chosen on development speech.
 
 Run these synthetic tests offline from the repository root.

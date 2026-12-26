@@ -149,6 +149,9 @@ class RunningEar:
         some = self.rng.choice(np.flatnonzero(~quiet), min(30000, int((~quiet).sum())), replace=False)
         group = _nearest(near, _typical(near[some], groups, self.rng, 15)[0])
         group[quiet] = groups
+        # Drop the concatenated recordings and their views before _learn
+        # joins the same frames again. A full training split is nearly 1 GB.
+        del x, near, loud
         names = [f"group {g}" for g in range(groups)] + [SILENCE]
         ends = np.cumsum([len(u) for u in heard])[:-1]
         sounds = np.split(group, ends)
