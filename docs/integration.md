@@ -190,6 +190,22 @@ The stronger control, `reference_steps`, starts at the learned model’s answer 
 
 On 224 trials, moving twice from the predicted reference would go past the edge. **All** 103 and 61 extra correct answers in the previous table occurred on those trials. The fixed movement also completed 76.41% of groups. These data show sensitivity to the reference. A simple rule with the distance supplied explains much of the performance, and this experiment cannot tell how the brain represents the distance internally.
 
+#### Can the same word switch from one step to two?
+
+The previous experiment gave the movement control the distance. This [test](../neurogenesis/transformer/distance_benchmark.py) varies the distance while keeping the words, scenes and lesson order the same.
+
+```bash
+python -m neurogenesis.transformer.distance_benchmark --out /tmp/distances.json
+```
+
+Each brain starts with the visual and pointing lessons of `whole_brain_benchmark`. Two copies then see the same 300 demonstrations. In one copy “wug” and “blick” mean two places left and right, “zup” and “dax” one. In the other, the teacher points one place away for the first two words and two places away for the others. Each word occurs 75 times. The lessons exclude eating and safety questions, since changing the object can make those actions inappropriate.
+
+Test both copies with the same question, such as “i touch the one wug the hot one”. Put two possible answers next to the reference. Neither answer has appeared in a training pair with any of the other three objects. A **correct pair** requires choosing the right object in both copies. Now move the fourth object from one end to the other. The reference and the answers move one position together. A **complete group** requires both pairs to be correct.
+
+A rule that learns a separate position for every word in each copy can get at most half the pairs and no complete groups. The position control takes the most frequent slot in the four-object demonstrations. A second control knows which phrase to remove. It asks the unmodified operations model about the reference alone, then counts how far the teacher pointed from that prediction. At test time it moves by the most common signed distance for the word and stops at the edge. It gets no correct reference positions or distances as labels.
+
+The experiment measures which object attracts attention. All four word assignments change together. The learned model has channels for signed movements built in, and the control has an explicit movement rule. The question is whether pointing changes what the brain does with the words.
+
 ### What happens after learning conversation?
 
 A word such as “next” could be retrained to mean the second position because in three-object scenes that answer often worked. Learning how “not” changes a sentence could also switch off its effect on the object map. A listener with learned operations now reads one-step movements and suppression from the learned weights for words it recognizes as content. The correspondence to the conversation circuit’s roles is hand-written. More than one step still has no dedicated conversation role.

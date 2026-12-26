@@ -113,6 +113,7 @@ Paths are from the root of the repository. "Same seeds as `fair_benchmark`" mean
 - `neurogenesis/transformer/ordinary_transformer.py`, `ordinary_benchmark.py` — An ordinary transformer with a similar parameter count for comparison only (needs `pip install -e ".[baseline]"`). The sensory draws differ. `paired_models.py` aligns saved runs by development seed, including the comparison of replay at equal update budgets.
 - `neurogenesis/transformer/operations.py`, `operations_benchmark.py` — What words such as "not" and "next to" do, learned from pointing (`learned_operations=True` or `gpt-train --learned-operations`; off by default), and its test against the listed version, with invented words.
 - `neurogenesis/transformer/direction_benchmark.py` — Four-object scenes with equal position frequencies. Each change of reference requires a different choice.
+- `neurogenesis/transformer/distance_benchmark.py` — Teach different distances with the same words and scenes. Compare both answers before and after moving the reference, with controls for memorizing a position and moving from a predicted reference.
 - `neurogenesis/reading/` — Reading real children's books:
   - `corpus.py` — three public-domain books (fetched on first use, cached in `HNN_BOOKS` or `~/.cache/hnn-books`), cut into stories; every fifth story is for testing, the next for tuning.
   - `reader.py` — `Reader`, a spiking circuit that guesses the next word and learns from every word it reads.
@@ -289,7 +290,7 @@ The slowest are `test_recalling`, `test_mind`, `test_whole`, `test_free_talk` an
 | Looking words up (option) | `dictionary` | `mind.added_benchmark`, `language.meaning_benchmark` |
 | Words in speech without spaces (apart from `gpt-talk`) | `word_finder`, `word_memory`, `word_race`, `running_ear` | `listening.benchmark`, `listening.recordings_benchmark` |
 | Reading books (apart from `gpt-talk`) | `reading` | `reading.benchmark` |
-| Learned "not" and "next to" (option) | `operations`, `directions`, `mind_operations` | `transformer.operations_benchmark`, `transformer.direction_benchmark`, `mind.operations_benchmark` |
+| Learned "not" and "next to" (option) | `operations`, `directions`, `distances`, `mind_operations` | `transformer.operations_benchmark`, `transformer.direction_benchmark`, `transformer.distance_benchmark`, `mind.operations_benchmark` |
 | Ordinary transformer comparison | `ordinary_transformer`, `paired_models` | `transformer.ordinary_benchmark`, `transformer.paired_models` |
 | Doing what was seen (apart from `gpt-talk`) | `doing` | `benchmarks.doing_benchmark` |
 
@@ -390,6 +391,7 @@ python3 -m neurogenesis.listening.recordings_benchmark       # words in recordin
 python3 -m neurogenesis.transformer.ordinary_benchmark       # optional JAX comparison, one independent model per seed
 python3 -m neurogenesis.transformer.operations_benchmark     # learned and listed effects on object selection
 python3 -m neurogenesis.transformer.direction_benchmark --counts-only --out /tmp/directions.json  # position and pair controls
+python3 -m neurogenesis.transformer.distance_benchmark --out /tmp/distances.json  # change only where the teacher points
 ```
 
 ---
