@@ -26,9 +26,17 @@ class Difference(NamedTuple):
 
 def paired(after: Sequence[float], before: Sequence[float], sure: float = 0.95) -> Difference:
     """The mean difference with its interval. The scores must be of the same brains (seeds), in the same order."""
-    d = np.asarray(after, float) - np.asarray(before, float)
-    if d.ndim != 1 or len(d) < 2:
+    a, b = np.asarray(after, float), np.asarray(before, float)
+    # A single baseline score must not be broadcast across independent brains.
+    if a.shape != b.shape or a.ndim != 1:
+        raise ValueError("paired scores must be one-dimensional and have the same length")
+    if len(a) < 2:
         raise ValueError("a difference needs the scores of at least two brains")
+    if not 0 < sure < 1:
+        raise ValueError("confidence must be strictly between zero and one")
+    if not (np.isfinite(a).all() and np.isfinite(b).all()):
+        raise ValueError("paired scores must be finite")
+    d = a - b
     half = float(stats.t.ppf(0.5 + sure / 2, len(d) - 1) * d.std(ddof=1) / np.sqrt(len(d)))
     return Difference(float(d.mean()), float(d.mean()) - half, float(d.mean()) + half)
 
