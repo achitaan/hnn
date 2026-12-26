@@ -284,6 +284,21 @@ A rule that learns a separate position for every word in each copy can get at mo
 
 The experiment measures which object attracts attention. All four word assignments change together. The learned model has channels for signed movements built in, and the control has an explicit movement rule. The question is whether pointing changes what the brain does with the words.
 
+The [four development seeds](../results/distance_dev.json) gave 6,048 question pairs, or 12,096 choices. Every pair used the same scene and wording across copies. The tests used separate prompts from the demonstrations. Both possible targets were absent from training pairs with the other objects in their test scene. We repeated the calculation using separately saved base models, grouping by wording and object identities. Every score and inferred movement matched the run with freshly trained models.
+
+| How a target was chosen | One step | Two steps | Different choices across copies | Both copies correct | Complete groups |
+|---|---:|---:|---:|---:|---:|
+| Frequent position per word | 50.00% | 50.00% | 100.00% | 50.00% | 0.00% |
+| Fixed word rules | 84.44% | 6.54% | 96.00% | 0.53% | 0.23% |
+| Learned word effects | 92.36% | 91.21% | 96.72% | 89.78% | 86.86% |
+| Fitted movement from the predicted reference | 89.35% | 92.98% | 92.86% | 89.35% | 86.86% |
+
+A change of answer alone is weak evidence. The position rule switched every time and got **no complete groups**. The learned model got 5,428 pairs correct versus 30 with fixed word rules. The fitted movement rule learned all four offsets in both copies on every seed and got 5,400 pairs correct. The difference between the learned model and this rule was +0.44 percentage points (paired 95% interval −0.30 to +1.17). The learned model did better on one step (+3.01 points, +1.36 to +4.66) but worse on two (−1.77, −3.65 to +0.10). The percentages give each seed equal weight. Counts pool the questions.
+
+The [choice-by-choice comparison](../results/distance_choices_dev.json) found that the learned model and the fitted rule disagreed on 770 of the 12,096 individual choices. Relative to the rule, the learned model gained 281 correct answers and lost 208. Both were wrong in different ways on the other 281 disagreements. The learned model got all 5,400 pairs that the fitted rule got right, plus 28 others. However, both got **exactly the same 2,624 of 3,024 complete groups** right. Holding familiar word effects fixed [during the lessons](directions-and-familiar-words.md#can-we-keep-the-familiar-effects-during-every-lesson) recovered another 24 pairs in total (52 gains, 28 losses) and still left the same 400 incomplete groups.
+
+To check the grouping, keep each method’s two rows of predictions in `questions(seed)` order. Mark a column correct only if both entries match the target for their respective copy. Combine consecutive pairs of columns by requiring both to be correct. On each seed, the three complete-group masks matched byte for byte. The report gives a SHA-256 digest for each prediction array and mask. This test distinguishes learning a movement from always choosing the same position. It provides no evidence for an advantage over the fitted movement rule on complete groups.
+
 ### What happens after learning conversation?
 
 A word such as “next” could be retrained to mean the second position because in three-object scenes that answer often worked. Learning how “not” changes a sentence could also switch off its effect on the object map. A listener with learned operations now reads one-step movements and suppression from the learned weights for words it recognizes as content. The correspondence to the conversation circuit’s roles is hand-written. More than one step still has no dedicated conversation role.

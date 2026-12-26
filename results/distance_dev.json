@@ -1,0 +1,207 @@
+{
+  "seeds": [1, 2, 3, 4],
+  "final": false,
+  "lessons": 300,
+  "summary": {
+    "accuracy": {
+      "together": 0.45488906142781854,
+      "operations": 0.9178050036970975,
+      "offset": 0.9116241647012578,
+      "position": 0.5,
+      "operations_minus_together": {"mean": 0.4629159422692789, "low": 0.4105544381810751, "high": 0.5152774463574827},
+      "operations_minus_offset": {"mean": 0.006180838995839655, "low": 0.0020518693917784556, "high": 0.010309808599900855},
+      "operations_minus_position": {"mean": 0.4178050036970975, "low": 0.3763942097986051, "high": 0.4592157975955899}
+    },
+    "one": {
+      "together": 0.8443984672742464,
+      "operations": 0.9235549067572421,
+      "offset": 0.8934622504208505,
+      "position": 0.5,
+      "operations_minus_together": {"mean": 0.07915643948299572, "low": -0.002845665161561886, "high": 0.16115854412755332},
+      "operations_minus_offset": {"mean": 0.030092656336391604, "low": 0.013626566505539159, "high": 0.04655874616724405},
+      "operations_minus_position": {"mean": 0.42355490675724217, "low": 0.3875537158428588, "high": 0.45955609767162553}
+    },
+    "two": {
+      "together": 0.06537965558139075,
+      "operations": 0.9120551006369528,
+      "offset": 0.9297860789816652,
+      "position": 0.5,
+      "operations_minus_together": {"mean": 0.8466754450555621, "low": 0.7606741704958665, "high": 0.9326767196152578},
+      "operations_minus_offset": {"mean": -0.017730978344712323, "low": -0.036455902098564474, "high": 0.0009939454091398327},
+      "operations_minus_position": {"mean": 0.41205510063695283, "low": 0.3650283265684255, "high": 0.4590818747054802}
+    },
+    "switched": {
+      "together": 0.9600314392130219,
+      "operations": 0.9672146738208165,
+      "offset": 0.928569210930018,
+      "position": 1.0,
+      "operations_minus_together": {"mean": 0.00718323460779452, "low": -0.042019392882369964, "high": 0.056385862097959004},
+      "operations_minus_offset": {"mean": 0.038645462890798565, "low": 0.023644087643473095, "high": 0.053646838138124035},
+      "operations_minus_position": {"mean": -0.03278532617918356, "low": -0.06034233284446891, "high": -0.005228319513898211}
+    },
+    "both_correct": {
+      "together": 0.005307375127119062,
+      "operations": 0.8978421355956208,
+      "offset": 0.8934622504208505,
+      "position": 0.5,
+      "operations_minus_together": {"mean": 0.8925347604685017, "low": 0.830146233880263, "high": 0.9549232870567403},
+      "operations_minus_offset": {"mean": 0.004379885174770198, "low": -0.002951283949005662, "high": 0.011711054298546058},
+      "operations_minus_position": {"mean": 0.39784213559562076, "low": 0.34009973973698027, "high": 0.45558453145426125}
+    },
+    "both_placements": {
+      "together": 0.0023139063317634745,
+      "operations": 0.8685865810402535,
+      "offset": 0.8685865810402535,
+      "position": 0.0,
+      "operations_minus_together": {"mean": 0.8662726747084901, "low": 0.791645609129285, "high": 0.9408997402876952},
+      "operations_minus_offset": {"mean": 0.0, "low": 0.0, "high": 0.0},
+      "operations_minus_position": {"mean": 0.8685865810402535, "low": 0.7995061740457093, "high": 0.9376669880347978}
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 1,
+      "pairs": 1696,
+      "scores": {
+        "position": {"accuracy": 0.5, "one": 0.5, "two": 0.5, "switched": 1.0, "both_correct": 0.5, "both_placements": 0.0},
+        "together": {
+          "accuracy": 0.47464622641509435,
+          "one": 0.8879716981132075,
+          "two": 0.06132075471698113,
+          "switched": 0.9504716981132075,
+          "both_correct": 0.0023584905660377358,
+          "both_placements": 0.0
+        },
+        "operations": {
+          "accuracy": 0.9209905660377359,
+          "one": 0.9268867924528302,
+          "two": 0.9150943396226415,
+          "switched": 0.9740566037735849,
+          "both_correct": 0.9068396226415094,
+          "both_placements": 0.8773584905660378
+        },
+        "offset": {
+          "accuracy": 0.9186320754716981,
+          "one": 0.8985849056603774,
+          "two": 0.9386792452830188,
+          "switched": 0.9292452830188679,
+          "both_correct": 0.8985849056603774,
+          "both_placements": 0.8773584905660378
+        }
+      },
+      "offsets": {
+        "first": {"blick": 2, "wug": -2, "zup": -1, "dax": 1},
+        "swapped": {"blick": 1, "wug": -1, "zup": -2, "dax": 2}
+      },
+      "positions": {"first": {"zup": 2, "dax": 2, "blick": 3, "wug": 1}, "swapped": {"zup": 1, "dax": 3, "blick": 2, "wug": 2}}
+    },
+    {
+      "seed": 2,
+      "pairs": 1248,
+      "scores": {
+        "position": {"accuracy": 0.5, "one": 0.5, "two": 0.5, "switched": 1.0, "both_correct": 0.5, "both_placements": 0.0},
+        "together": {
+          "accuracy": 0.41746794871794873,
+          "one": 0.7836538461538461,
+          "two": 0.05128205128205128,
+          "switched": 0.9399038461538461,
+          "both_correct": 0.011217948717948718,
+          "both_placements": 0.0016025641025641025
+        },
+        "operations": {
+          "accuracy": 0.9238782051282052,
+          "one": 0.9310897435897436,
+          "two": 0.9166666666666666,
+          "switched": 0.9775641025641025,
+          "both_correct": 0.9046474358974359,
+          "both_placements": 0.8846153846153846
+        },
+        "offset": {
+          "accuracy": 0.9166666666666666,
+          "one": 0.9038461538461539,
+          "two": 0.9294871794871795,
+          "switched": 0.9391025641025641,
+          "both_correct": 0.9038461538461539,
+          "both_placements": 0.8846153846153846
+        }
+      },
+      "offsets": {
+        "first": {"dax": 1, "wug": -2, "blick": 2, "zup": -1},
+        "swapped": {"dax": 2, "wug": -1, "blick": 1, "zup": -2}
+      },
+      "positions": {"first": {"wug": 0, "zup": 1, "dax": 1, "blick": 2}, "swapped": {"wug": 1, "zup": 0, "dax": 2, "blick": 1}}
+    },
+    {
+      "seed": 3,
+      "pairs": 1568,
+      "scores": {
+        "position": {"accuracy": 0.5, "one": 0.5, "two": 0.5, "switched": 1.0, "both_correct": 0.5, "both_placements": 0.0},
+        "together": {
+          "accuracy": 0.45153061224489793,
+          "one": 0.8010204081632653,
+          "two": 0.10204081632653061,
+          "switched": 0.9744897959183674,
+          "both_correct": 0.007653061224489796,
+          "both_placements": 0.007653061224489796
+        },
+        "operations": {
+          "accuracy": 0.8820153061224489,
+          "one": 0.8915816326530612,
+          "two": 0.8724489795918368,
+          "switched": 0.9413265306122449,
+          "both_correct": 0.8469387755102041,
+          "both_placements": 0.8061224489795918
+        },
+        "offset": {
+          "accuracy": 0.875,
+          "one": 0.8469387755102041,
+          "two": 0.9030612244897959,
+          "switched": 0.8954081632653061,
+          "both_correct": 0.8469387755102041,
+          "both_placements": 0.8061224489795918
+        }
+      },
+      "offsets": {
+        "first": {"blick": 2, "wug": -2, "zup": -1, "dax": 1},
+        "swapped": {"blick": 1, "wug": -1, "zup": -2, "dax": 2}
+      },
+      "positions": {"first": {"blick": 2, "dax": 1, "wug": 1, "zup": 2}, "swapped": {"blick": 1, "dax": 2, "wug": 2, "zup": 1}}
+    },
+    {
+      "seed": 4,
+      "pairs": 1536,
+      "scores": {
+        "position": {"accuracy": 0.5, "one": 0.5, "two": 0.5, "switched": 1.0, "both_correct": 0.5, "both_placements": 0.0},
+        "together": {
+          "accuracy": 0.4759114583333333,
+          "one": 0.9049479166666666,
+          "two": 0.046875,
+          "switched": 0.9752604166666666,
+          "both_correct": 0.0,
+          "both_placements": 0.0
+        },
+        "operations": {
+          "accuracy": 0.9443359375,
+          "one": 0.9446614583333334,
+          "two": 0.9440104166666666,
+          "switched": 0.9759114583333334,
+          "both_correct": 0.9329427083333334,
+          "both_placements": 0.90625
+        },
+        "offset": {
+          "accuracy": 0.9361979166666666,
+          "one": 0.9244791666666666,
+          "two": 0.9479166666666666,
+          "switched": 0.9505208333333334,
+          "both_correct": 0.9244791666666666,
+          "both_placements": 0.90625
+        }
+      },
+      "offsets": {
+        "first": {"wug": -2, "dax": 1, "zup": -1, "blick": 2},
+        "swapped": {"wug": -1, "dax": 2, "zup": -2, "blick": 1}
+      },
+      "positions": {"first": {"wug": 1, "blick": 2, "zup": 2, "dax": 1}, "swapped": {"wug": 2, "blick": 1, "zup": 1, "dax": 2}}
+    }
+  ]
+}

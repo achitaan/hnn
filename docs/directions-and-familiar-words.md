@@ -59,6 +59,25 @@ The last two columns test the **same learned effects after training** with one i
 
 As a control, with fixed word rules the invented-word score fell from 19.40% to 18.89% when the two words were hidden. Replacing the two weights after learning cannot tell us how the learner would have adapted if its familiar word effects had stayed fixed during the lessons. The [distance test](integration.md#can-the-same-word-switch-from-one-step-to-two) also asks whether new words can select different distances from the very same reference.
 
+## Can we keep the familiar effects during every lesson?
+
+The [follow-up experiment](../results/new_word_effects_dev.json) used the same four bases with learned word effects. Each lesson still used all familiar words to make its prediction. Immediately after each update we restored every familiar effect vector, keeping the new values for previously unknown words only. This changed which errors the next lesson saw. Copying just the new vectors at the **end** of training misses that effect.
+
+| Question | Before teaching | Ordinary lessons | Familiar effects held fixed |
+|---|---:|---:|---:|
+| Direct | 89.35% | 55.21% | 89.35% |
+| Two steps in English | 92.70% | 3.19% | 92.70% |
+| Two invented direction words | — | 91.31% | 91.97% |
+| Same test with invented words hidden | — | 39.50% | 3.63% |
+
+Holding familiar effects fixed preserved all 6,048 individual choices on the direct and English questions, including mistakes. Accuracy on the invented words changed by +0.66 percentage points (paired 95% interval −0.72 to +2.03). The two methods differed on 77 of the 3,024 invented-word questions. Ordinary lessons changed 12 or 13 of the original word vectors per seed, including those for “the” and “one”. The intervention changed none. We checked that the two neural weight arrays, the original vocabulary and the sensory and speech random states stayed unchanged during these lessons.
+
+This particular four-object task has a shortcut. Moving two slots from a valid reference, left or right, gives the opposite slot modulo four. Applying that rule to the predicted reference scored 89.35% without using the invented word. The model that held familiar effects fixed scored 2.62 points higher (+0.66 to +4.59). It is important to ask about more than one distance.
+
+In the [four-word test](integration.md#can-the-same-word-switch-from-one-step-to-two), the fraction correct in **both** copies was 89.78% with ordinary lessons and 90.28% with familiar effects held fixed (+0.50 points, −1.35 to +2.34). With all four words replaced by “zayvex” both copies still got 13.97% of pairs right after ordinary training. Other words could carry information about which version had been taught. With familiar effects held fixed, the two copies made identical choices on every hidden-word question and got no pair right.
+
+This intervention is specific to learning new word effects. It prevents revising familiar meanings and gave a different tradeoff with the fixed-rule speech model above. It was chosen after looking at these development results. The default teaching rule is unchanged.
+
 ## Reproduce the comparison
 
 Use the `minds` directory from [the mixed-skill commands](integration.md#comparing-the-same-minds-across-skills). The script reads the fixed-rule base checkpoints only. The printed rates are for direct questions and repeated directions in English, followed by invented directions after the lessons.
@@ -99,5 +118,66 @@ for seed in (1, 2, 3, 4):
         kinds = ["direct", "twice"] if model is base else ["direct", "twice", "invented"]
         scores = [directions.score(directions.ask(model), scenes, k)["accuracy"] for k in kinds]
         print(seed, name, model.hear(words), scores)
+PY
+```
+
+### Repeat the learned-effects comparison
+
+Use the same directory, this time with the learned word bases. The first line of results for each condition gives direct, repeated English and invented-word accuracy. The next two lines give all six distance scores with the words visible and hidden. The initial check used the benchmark at `b50e19c` and speech bases at `2257606`. Repeating these commands on the same bases with the revised kernel at `13ca775` matched all 120 values across the four seeds.
+
+```bash
+python - "$minds" <<'PY'
+import copy
+import sys
+from pathlib import Path
+
+import numpy as np
+
+from neurogenesis.transformer import direction_benchmark as direct
+from neurogenesis.transformer import distance_benchmark as dist
+from neurogenesis.transformer.episodes import build_reasoning_datasets
+from neurogenesis.transformer.operations_benchmark import INVENTED, teach_invented
+from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
+from neurogenesis.transformer.word_learning import build_word_lessons
+
+
+def teach_new_effects(base, lessons):
+    """Let known words shape the prediction but keep their weights fixed."""
+    learner = copy.deepcopy(base)
+    ops = learner.operations
+    prior = copy.deepcopy(ops.weights)
+    familiar = set(prior) | set(base.heard_words) | set(base.vocab)
+    rates = np.geomspace(ops.LR, ops.LR_END, len(lessons))
+    for lesson, rate in zip(lessons, rates, strict=True):
+        learner.learn_operations(lesson, rate)
+        new = {w: v for w, v in ops.weights.items() if w not in familiar}
+        ops.weights = {**copy.deepcopy(prior), **new}
+    return learner
+
+
+for seed in (1, 2, 3, 4):
+    checkpoint = Path(sys.argv[1]) / str(seed) / "operations.npz"
+    base = SpikingCorticalTransformer.load_checkpoint(checkpoint)
+    scenes = direct.scenes(seed)
+    lessons = build_word_lessons(
+        build_reasoning_datasets(seed=seed)["train"], 300, seed + 2,
+        kinds=("relation",), relation_phrases=INVENTED,
+    )
+    train, test = dist.training(seed), dist.questions(seed)
+    for name, teach in [("usual", teach_invented), ("held", teach_new_effects)]:
+        model = teach(base, lessons)
+        score = {k: direct.score(direct.ask(model), scenes, k)["accuracy"]
+                 for k in ("direct", "twice", "invented")}
+        print(seed, name, "two", score)
+
+        predictions, hidden = [], []
+        for swap in (False, True):
+            model = teach(base, [t.lesson(swap) for t in train])
+            choose = direct.ask(model)
+            predictions.append([choose(t.first.scene, t.first.question) for t in test])
+            hidden.append([choose(t.first.scene, t.first.question.replace(f" {t.word} ", " zayvex "))
+                           for t in test])
+        print(seed, name, "four", dist.rates(predictions, test))
+        print(seed, name, "hidden", dist.rates(hidden, test))
 PY
 ```

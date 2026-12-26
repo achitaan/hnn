@@ -1,0 +1,210 @@
+{
+  "seeds": [1, 2, 3, 4],
+  "final": false,
+  "code": "13ca775",
+  "checkpoints": "2257606",
+  "method": "Repeat distance_dev and new_word_effects_dev with the same learned word bases. Use the fitted movements already in distance_dev. Match all six rates for every seed and method before comparing individual choices. Transitions pool counts. Lost and gained refer to correct answers in the first and second named conditions respectively.",
+  "digests": "SHA-256 of uint8 values in C order. Choices are two rows, original and swapped, with one column per question in distance_benchmark.questions order. Complete uses one byte for each adjacent pair of columns. One means every choice was correct across both copies and both columns.",
+  "totals": {
+    "question_pairs": 6048,
+    "complete_groups": 3024,
+    "offset_to_operations": {
+      "same_choice": 11326,
+      "same_wrong": 510,
+      "different_wrong": 281,
+      "individual": {"both_right": 10816, "lost": 208, "gained": 281, "both_wrong": 791},
+      "pairs": {"both_right": 5400, "lost": 0, "gained": 28, "both_wrong": 620},
+      "groups": {"both_right": 2624, "lost": 0, "gained": 0, "both_wrong": 400}
+    },
+    "offset_to_held": {
+      "same_choice": 11374,
+      "same_wrong": 536,
+      "different_wrong": 253,
+      "individual": {"both_right": 10838, "lost": 186, "gained": 283, "both_wrong": 789},
+      "pairs": {"both_right": 5400, "lost": 0, "gained": 52, "both_wrong": 596},
+      "groups": {"both_right": 2624, "lost": 0, "gained": 0, "both_wrong": 400}
+    },
+    "operations_to_held": {
+      "same_choice": 11762,
+      "same_wrong": 763,
+      "different_wrong": 114,
+      "individual": {"both_right": 10999, "lost": 98, "gained": 122, "both_wrong": 877},
+      "pairs": {"both_right": 5400, "lost": 28, "gained": 52, "both_wrong": 568},
+      "groups": {"both_right": 2624, "lost": 0, "gained": 0, "both_wrong": 400}
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 1,
+      "question_pairs": 1696,
+      "complete_groups": 848,
+      "sha256_uint8": {
+        "offset": {
+          "choices": "0712f776bd064a6622d79691700324e8bd08967f658ab8ecc7deab04497dffdc",
+          "complete": "b7cb7c3003e3cc0a13d93eed6f3a6d900f0cbe39e0ff3b8255cc6c1c8f79655d"
+        },
+        "operations": {
+          "choices": "2a071b0e40aed85b04c1e30216a2209a2a8f2efb6d9bb22d11ebd763eae6f110",
+          "complete": "b7cb7c3003e3cc0a13d93eed6f3a6d900f0cbe39e0ff3b8255cc6c1c8f79655d"
+        },
+        "held": {
+          "choices": "e50881783a8ce938a375f7130d88ec0784099f000f509d204b5d64272165664e",
+          "complete": "b7cb7c3003e3cc0a13d93eed6f3a6d900f0cbe39e0ff3b8255cc6c1c8f79655d"
+        }
+      },
+      "offset_to_operations": {
+        "same_choice": 3212,
+        "same_wrong": 150,
+        "different_wrong": 64,
+        "individual": {"both_right": 3062, "lost": 54, "gained": 62, "both_wrong": 214},
+        "pairs": {"both_right": 1524, "lost": 0, "gained": 14, "both_wrong": 158},
+        "groups": {"both_right": 744, "lost": 0, "gained": 0, "both_wrong": 104}
+      },
+      "offset_to_held": {
+        "same_choice": 3184,
+        "same_wrong": 136,
+        "different_wrong": 60,
+        "individual": {"both_right": 3048, "lost": 68, "gained": 80, "both_wrong": 196},
+        "pairs": {"both_right": 1524, "lost": 0, "gained": 0, "both_wrong": 172},
+        "groups": {"both_right": 744, "lost": 0, "gained": 0, "both_wrong": 104}
+      },
+      "operations_to_held": {
+        "same_choice": 3300,
+        "same_wrong": 198,
+        "different_wrong": 44,
+        "individual": {"both_right": 3102, "lost": 22, "gained": 26, "both_wrong": 242},
+        "pairs": {"both_right": 1524, "lost": 14, "gained": 0, "both_wrong": 158},
+        "groups": {"both_right": 744, "lost": 0, "gained": 0, "both_wrong": 104}
+      }
+    },
+    {
+      "seed": 2,
+      "question_pairs": 1248,
+      "complete_groups": 624,
+      "sha256_uint8": {
+        "offset": {
+          "choices": "71ca40b08767a378aaa677e89ec7d6c0cdf56947ef9ec227647d51d586b48ff6",
+          "complete": "22a857761973dd1d4dff329fadd2b5289ba12574ebaa475b30a82fc8ee25bf34"
+        },
+        "operations": {
+          "choices": "4f466dee3b81364940f7feb8c8a8af62ba6e45b2ffc08e4c3fb28e492640de18",
+          "complete": "22a857761973dd1d4dff329fadd2b5289ba12574ebaa475b30a82fc8ee25bf34"
+        },
+        "held": {
+          "choices": "3d366198f0e293362729d6be1d11574ebb0bb934a45e121df24e892bcd0ad58b",
+          "complete": "22a857761973dd1d4dff329fadd2b5289ba12574ebaa475b30a82fc8ee25bf34"
+        }
+      },
+      "offset_to_operations": {
+        "same_choice": 2354,
+        "same_wrong": 96,
+        "different_wrong": 64,
+        "individual": {"both_right": 2258, "lost": 30, "gained": 48, "both_wrong": 160},
+        "pairs": {"both_right": 1128, "lost": 0, "gained": 1, "both_wrong": 119},
+        "groups": {"both_right": 552, "lost": 0, "gained": 0, "both_wrong": 72}
+      },
+      "offset_to_held": {
+        "same_choice": 2402,
+        "same_wrong": 122,
+        "different_wrong": 60,
+        "individual": {"both_right": 2280, "lost": 8, "gained": 26, "both_wrong": 182},
+        "pairs": {"both_right": 1128, "lost": 0, "gained": 24, "both_wrong": 96},
+        "groups": {"both_right": 552, "lost": 0, "gained": 0, "both_wrong": 72}
+      },
+      "operations_to_held": {
+        "same_choice": 2411,
+        "same_wrong": 129,
+        "different_wrong": 37,
+        "individual": {"both_right": 2282, "lost": 24, "gained": 24, "both_wrong": 166},
+        "pairs": {"both_right": 1128, "lost": 1, "gained": 24, "both_wrong": 95},
+        "groups": {"both_right": 552, "lost": 0, "gained": 0, "both_wrong": 72}
+      }
+    },
+    {
+      "seed": 3,
+      "question_pairs": 1568,
+      "complete_groups": 784,
+      "sha256_uint8": {
+        "offset": {
+          "choices": "1791afdb8e274198db5f44ed0dbcc0986dfc4a6b7ad072ac95ffd922ac11d340",
+          "complete": "89e55c6e630b3fbd9067d730005d4ea6135cc6443269ca04787d204e5955e18b"
+        },
+        "operations": {
+          "choices": "69f6623172b63d42fffc4b345d56613f08bc4ef31c3d47674de7d9c1aa4e1611",
+          "complete": "89e55c6e630b3fbd9067d730005d4ea6135cc6443269ca04787d204e5955e18b"
+        },
+        "held": {
+          "choices": "e0804e79a49bec45f1ea2cc6c3748397f23b19c0575857bc0353d9214cf32142",
+          "complete": "89e55c6e630b3fbd9067d730005d4ea6135cc6443269ca04787d204e5955e18b"
+        }
+      },
+      "offset_to_operations": {
+        "same_choice": 2832,
+        "same_wrong": 176,
+        "different_wrong": 106,
+        "individual": {"both_right": 2656, "lost": 88, "gained": 110, "both_wrong": 282},
+        "pairs": {"both_right": 1328, "lost": 0, "gained": 0, "both_wrong": 240},
+        "groups": {"both_right": 632, "lost": 0, "gained": 0, "both_wrong": 152}
+      },
+      "offset_to_held": {
+        "same_choice": 2832,
+        "same_wrong": 176,
+        "different_wrong": 82,
+        "individual": {"both_right": 2656, "lost": 88, "gained": 134, "both_wrong": 258},
+        "pairs": {"both_right": 1328, "lost": 0, "gained": 0, "both_wrong": 240},
+        "groups": {"both_right": 632, "lost": 0, "gained": 0, "both_wrong": 152}
+      },
+      "operations_to_held": {
+        "same_choice": 3069,
+        "same_wrong": 311,
+        "different_wrong": 27,
+        "individual": {"both_right": 2758, "lost": 8, "gained": 32, "both_wrong": 338},
+        "pairs": {"both_right": 1328, "lost": 0, "gained": 0, "both_wrong": 240},
+        "groups": {"both_right": 632, "lost": 0, "gained": 0, "both_wrong": 152}
+      }
+    },
+    {
+      "seed": 4,
+      "question_pairs": 1536,
+      "complete_groups": 768,
+      "sha256_uint8": {
+        "offset": {
+          "choices": "3af3a1c1b72ca1c8b38a9b1e42971ebcaa1329027043ac3d9053fe3cf2452ba0",
+          "complete": "d397e149ccb1dce4f6054f76cccfdfb4e098a14b92b456969be2c8fe6ef4547d"
+        },
+        "operations": {
+          "choices": "2611edb3d95c8aaa577c14e96dc88ce0f5afe12350bc0cc8d99093dd65658750",
+          "complete": "d397e149ccb1dce4f6054f76cccfdfb4e098a14b92b456969be2c8fe6ef4547d"
+        },
+        "held": {
+          "choices": "d8bfec84fceb89d4d48f373cbfe7315e90d13136046340522e9f6d16faaa0c65",
+          "complete": "d397e149ccb1dce4f6054f76cccfdfb4e098a14b92b456969be2c8fe6ef4547d"
+        }
+      },
+      "offset_to_operations": {
+        "same_choice": 2928,
+        "same_wrong": 88,
+        "different_wrong": 47,
+        "individual": {"both_right": 2840, "lost": 36, "gained": 61, "both_wrong": 135},
+        "pairs": {"both_right": 1420, "lost": 0, "gained": 13, "both_wrong": 103},
+        "groups": {"both_right": 696, "lost": 0, "gained": 0, "both_wrong": 72}
+      },
+      "offset_to_held": {
+        "same_choice": 2956,
+        "same_wrong": 102,
+        "different_wrong": 51,
+        "individual": {"both_right": 2854, "lost": 22, "gained": 43, "both_wrong": 153},
+        "pairs": {"both_right": 1420, "lost": 0, "gained": 28, "both_wrong": 88},
+        "groups": {"both_right": 696, "lost": 0, "gained": 0, "both_wrong": 72}
+      },
+      "operations_to_held": {
+        "same_choice": 2982,
+        "same_wrong": 125,
+        "different_wrong": 6,
+        "individual": {"both_right": 2857, "lost": 44, "gained": 40, "both_wrong": 131},
+        "pairs": {"both_right": 1420, "lost": 13, "gained": 28, "both_wrong": 75},
+        "groups": {"both_right": 696, "lost": 0, "gained": 0, "both_wrong": 72}
+      }
+    }
+  ]
+}
