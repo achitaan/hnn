@@ -126,6 +126,29 @@ blocks. Comparing resident times across the six sweeps, BSR beat CSR in
 57–60 of 81 packed cases on GPU and 27–45 on CPU. With random edges BSR
 never beat CSR on either device.
 
+### How full do the blocks need to be?
+
+The first sweep compared different graphs. To isolate storage layout, a [second experiment](../benchmarks/propagation/layouts.py) changed only the order of the target rows. It used 1,024, 2,048 and 8,192 neurons, with either 24 incoming edges per neuron or connections from 1/16 of all sources. The batches, active counts and ten implementations were the same as above.
+
+Start with full 8 × 8 blocks. Within each group of 64 targets, give the eight blocks of rows disjoint source blocks. Interleave rows from one, two, four or eight of these blocks. This leaves the **same graph**, weights, source IDs and arrival order. Every stored block is now 100%, 50%, 25% or 12.5% full. The number of stored weight slots doubles at each step. The script checks that reversing the permutation restores all CSR arrays byte for byte. It also restores the order of the reference currents and compares their digests across layouts.
+
+We ran seeds 1 and 2 on each GPU, reversing the order of layouts on seed 2. Both seeds used the same allocation per GPU. The RTX 4090 shared a host with a Xeon Gold 6133, and the A40 with a Xeon Gold 6342. For each row below, the same 216 comparisons contribute to the CPU and GPU columns. A win means BSR was faster than CSR on the same device. Speedup is the median of the individual CSR times divided by the corresponding BSR times. All of these times use resident data.
+
+| Nonzero fraction per block | CPU wins for BSR | CPU speedup | GPU wins for BSR | GPU speedup | GPU wins at batch 64, out of 72 |
+|---:|---:|---:|---:|---:|---:|
+| 100% | 68 | 0.644× | 188 | 2.147× | 72 |
+| 50% | 17 | 0.330× | 142 | 1.355× | 72 |
+| 25% | 0 | 0.167× | 49 | 0.750× | 18 |
+| 12.5% | 0 | 0.085× | 0 | 0.384× | 0 |
+
+On CPU, all 85 BSR wins were for single vectors. On GPU, the half-full layout won 82 of 108 times on the 4090 and 60 of 108 on the A40. All 49 quarter-full wins had 24 inputs per target. Going from full blocks to one-eighth occupancy increased GPU BSR time by a median factor of 5.85× across matched cases. For GPU CSR the corresponding factor was 1.005×.
+
+The fastest of all ten methods can be different. GPU BSR won 144 of 864 resident cases and only 20 when we included packing and transfers. One of the four active methods won 582 and 798 cases respectively. Each active method matched 78,938,112 ordered float32 outputs in this extra sweep, counting repeated layouts and allocations. These are development workloads, with the same inputs reused across methods and layouts.
+
+The test assumes that the next step can consume the chosen row order. It does not charge for choosing a permutation or rearranging each result. Altering neuron or event order inside a simulation can change a tie, so the engine does not apply this transformation. The graph generator deliberately controls occupied blocks. The measurements give no universal fill threshold for real projections with a mixture of full and almost empty blocks.
+
+See the reduced reports for [RTX 4090 seed 1](../results/layouts_4090_1_dev.json), [seed 2](../results/layouts_4090_2_dev.json), [A40 seed 1](../results/layouts_a40_1_dev.json) and [seed 2](../results/layouts_a40_2_dev.json).
+
 ### Numerical checks
 
 A separate ordered reference accumulates the same delivered values in float64
@@ -152,6 +175,56 @@ other. Each dense, CSR and BSR method disagreed with the ordered threshold
 decision on 256 of 512 outputs. The active methods had no disagreements.
 Even here, matching the final sum would leave the delay problem above.
 
+### One changed decision in the layout sweep
+
+On the second seed the 8,192-neuron projection with 512 incoming edges, 128 active inputs and batch 64 produced a threshold difference without tuning the weights. On both hosts and in all four row orders, the final result of each dense and BSR method and CPU CSR differed from the ordered decision at one position. The other methods had no flips. The repeated observations use the same underlying inputs.
+
+A local CPU CSR replay reproduced a [single changed decision](../results/layout_threshold_dev.json) at zero-based sample 26, target 4,895 in the original order. The hash of the original CSR matrix and the digest of all restored ordered sums matched the two GPU sweeps. All nine contributions to this target were positive. Their exact sum was 0.9999999348074198. In float32, arrival order gave 1.0 and increasing source ID gave 0.9999999403953552, the next float below 1. Both are within the usual summation error bound. Only the first reaches threshold.
+
+We replayed the nine weights in a separate ten-neuron network. The inputs spike 1/32 ms apart. Each source's delay makes its impulse arrive at 1 ms. We assign the source times and delays in two ways to reproduce the two enqueue orders at that instant. The first order fired the target and changed all nine weights with learning enabled. The second gave no target spike and no changes. Inference gave the same respective firing decisions and kept the weights fixed. C++ and Python agreed on every spike and weight within each condition. This example demonstrates a consequence of changing order. The frequency in HNN remains unknown.
+
+<details>
+<summary>Replay the nine currents with the native and Python engines</summary>
+
+```python
+import json
+from pathlib import Path
+import numpy as np
+from neurogenesis.engine import EventDrivenSpikingNetwork
+
+case = json.loads(Path("results/layout_threshold_dev.json").read_text())
+ids = case["active_source_ids_in_arrival_order"]
+weights = np.array(case["weight_fp32"], dtype=np.float32)
+times = np.arange(len(ids)) / 32
+for order in (np.arange(len(ids)), np.argsort(ids)):
+    for learning in (False, True):
+        outputs = []
+        for backend in ("python", "cpp"):
+            net = EventDrivenSpikingNetwork(seed=2)
+            net.add_population("in", "test", len(ids), is_input=True, heterogeneity=0)
+            net.add_population("out", "test", 1, heterogeneity=0)
+            net.add_projection("p", "in", "out", weights_matrix=weights[:, None])
+            net.compile()
+            assert net._lib is not None
+            net.syn_delay[order] = 1 - times
+            result = net.run(times, order, np.full(len(ids), 1.5), t_max=2.,
+                             enable_learning=learning, group_lr={"p": .25}, backend=backend)
+            assert result.is_strictly_sequential() and result.simultaneous_count == 0
+            assert net.verify_dales_law()
+            assert np.array_equal(result.spike_times[:len(ids)], times)
+            assert np.array_equal(result.spike_neurons[:len(ids)], order)
+            fired = bool(result.spike_counts[-1])
+            if fired:
+                assert result.spike_times[-1] == 1.
+            changes = np.count_nonzero(net.syn_weight != weights)
+            outputs.append([a.tobytes() for a in (result.spike_times, result.spike_neurons,
+                            result.spike_v, result.spike_sources, result.spike_theta, net.syn_weight)])
+        assert outputs[0] == outputs[1]
+        print(float(np.cumsum(weights[order])[-1]), learning, fired, changes)
+```
+
+</details>
+
 ## Reproduce
 
 On Linux, use Python 3.10 or newer, NumPy 1.26 or newer, SciPy 1.11 or newer
@@ -169,7 +242,13 @@ python3 benchmarks/propagation/run.py --cuda --suite smoke --samples 3 --output 
 python3 benchmarks/propagation/run.py --cuda --suite full --samples 7 --seed 1 --output /tmp/full.json
 python3 benchmarks/propagation/threshold.py --cuda --output /tmp/threshold.json
 python3 benchmarks/propagation/reduce.py /tmp/full.json --output /tmp/reduced.json
-python3 -m pytest -q tests/test_propagation.py
+for seed in 1 2; do
+    python3 -m benchmarks.propagation.layouts --cuda --suite full --seed "$seed" \
+        --output "/tmp/layouts-$seed.json"
+    python3 -m benchmarks.propagation.reduce "/tmp/layouts-$seed.json" \
+        --output "/tmp/layouts-$seed-reduced.json"
+done
+python3 -m pytest -q tests/test_propagation*.py
 ```
 
 Use `--seed 2` for the second data draw. The full suite keeps several
