@@ -53,7 +53,7 @@ python -m neurogenesis.reading.benchmark --workers 1 --out /tmp/books-dev.json
 python -m neurogenesis.language.size_benchmark --sizes 1 2 --heard 100000 --workers 2 --out /tmp/grammar-dev.json
 ```
 
-Both commands fetch their corpora on first use. The book reader allows inhibition from the preceding prediction to decay before the next one. Its probability calibration excludes positions reserved for unknown words and the start of a sentence.
+Both commands fetch their corpora on first use. See [the paired book-reader results](book_reader.md) for the two-seed rerun and the effect on rankings. The book reader allows inhibition from the preceding prediction to decay before the next one. Its probability calibration excludes positions reserved for unknown words and the start of a sentence.
 
 In the [offline instruction experiment](../results/instruction_sizes_practice.json), four seeds each learned word classes from 2,000 commands. With 500 versus 2,000 of those commands for learning order, accuracy on 285 adjacent swaps rose from 95.4% to 98.2% at the default size (+2.81 points, paired 95% interval +2.02 to +3.60). The larger circuit reached 97.5% (−0.61 points against default, −1.32 to +0.09). A trigram model reached 98.6%. This test measures word order in short commands. Reproduce it with `python -m neurogenesis.language.instruction_sizes --out /tmp/instructions.json`.
 

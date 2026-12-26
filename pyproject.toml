@@ -32,3 +32,7 @@ neurogenesis = ["world/data/*.npz"]
 "neurogenesis.engine" = ["spiking_core.cpp"]
 "neurogenesis.language_test" = ["data/SOURCES.md", "data/child_words.txt", "data/grammar_dev.json.gz", "data/final.lock"]
 "neurogenesis.word_forms" = ["data/english_forms.tsv"]
+
+[tool.pytest.ini_options]
+# Modules such as grounding/language_test.py are benchmark drivers.
+testpaths = ["tests"]
