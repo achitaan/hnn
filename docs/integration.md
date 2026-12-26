@@ -388,6 +388,31 @@ python -m neurogenesis.transformer.ordinary_benchmark --workers 1 --out /tmp/ord
 python -m neurogenesis.transformer.paired_models --brain-results /tmp/whole.json --ordinary-results /tmp/ordinary.json
 ```
 
+#### Where do the models differ?
+
+The [two spiking conditions](../results/whole_brain_dev.json) were trained and scored at `a261086`. Both learned to point at objects. “Fixed” assigns words to a fixed set of effects, while “learned” fits the effects of words such as “not” and “next to”. Neither run included the event lessons of `gpt-train --everything`. The [ordinary transformer](../results/ordinary_transformer_dev.json) ran at `e059a18` with the corrected batches and room assignments. It had 383,512 parameters. The [paired comparison](../results/models_paired_dev.json) reports all 178 contrasts from unrounded scores on four development seeds. Run `python -m neurogenesis.transformer.paired_models` without arguments to recompute it from the checked-in files.
+
+| Task | Fixed HNN | Learned HNN | Ordinary | Learned minus ordinary, points (paired 95% interval) |
+|---|---:|---:|---:|---:|
+| Action choice | 99.54% | 99.54% | 100.00% | −0.46 (−0.58 to −0.35) |
+| Object specified by a single quality | 97.50% | 98.00% | 99.00% | −1.00 (−2.30 to +0.30) |
+| Object specified by “not” | 97.75% | 96.50% | 52.00% | +44.50 (+33.14 to +55.86) |
+| One quality and a negated second quality | 89.25% | 90.75% | 35.50% | +55.25 (+30.18 to +80.32) |
+| Object specified by a relation | 97.25% | 97.75% | 63.75% | +34.00 (+31.75 to +36.25) |
+| Correct description, taught combinations | 99.22% | 99.35% | 87.24% | +12.11 (+1.42 to +22.80) |
+| Correct description, withheld combinations | 84.98% | 85.42% | 49.74% | +35.68 (+24.73 to +46.62) |
+| Right object, very noisy senses | 96.48% | 96.88% | 88.54% | +8.33 (−5.35 to +22.02) |
+| Right object, vision alone in a busy film | 73.18% | 73.44% | 21.88% | +51.56 (+35.69 to +67.43) |
+| New descriptions after an answer, plain room | 76.56% | 79.43% | 53.91% | +25.52 (+11.69 to +39.36) |
+| New descriptions after an answer, busy film | 78.65% | 82.29% | 40.62% | +41.67 (+32.29 to +51.04) |
+| Familiar names after new lessons, plain room | 99.09% | 99.61% | 96.09% | +3.52 (−1.91 to +8.94) |
+
+The ordinary transformer was slightly ahead on action choice. The two spiking models did better on negation and on vision in busy films. For withheld descriptions, each object and action combination was omitted from the description lessons once across four folds. Giving the ordinary transformer the action-specific list of possible qualities raised its score from 49.74% to 53.04%. Its contradiction rate also rose, from 33.42% to 36.02%. These comparisons involve different ways of representing objects, attending to parts of a picture and deciding what can be said about an action. They cannot isolate the effect of spiking.
+
+Both spiking models asked about all six new objects in each room on every seed. The comparison model was set to ask on each demonstration and then answer without asking again. The table uses its rehearsal schedule. A correct description must name the object in a grammatical answer with at least one expected attribute and no false attributes. The naming score only requires that the object's name occur in the response.
+
+When we compared learned with fixed effects directly, only two of the 90 intervals excluded zero, both for saying a true attribute about an unfamiliar object without inventing another. The gains were +3.26 points (+0.43 to +6.08) with clear senses and +2.21 (+0.80 to +3.63) with noise. Single negation fell by 1.25 points (−4.78 to +2.28). These intervals are exploratory given the number of comparisons. We kept learned effects opt-in.
+
 #### Does the last name take over?
 
 After the [ordinary transformer](../results/ordinary_transformer_dev.json) learned the six new objects, we scored its replies to 192 familiar and 96 new-object questions in a plain room on each of four development seeds. A correct name anywhere in the reply earned credit. Before the six lessons the model named 93.10% of familiar objects correctly.
