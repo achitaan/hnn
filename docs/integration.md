@@ -129,6 +129,21 @@ To interrupt training, load `gpt_stage_6.npz`, supply the original type of world
 
 With the new format the composite scores stayed at 97.929 and 98.929, and both models still had 24/24 grounded answers about newly learned objects. Exact sentences fell from 14 to 10 with fixed word rules and from 19 to 15 with learned effects. Both models substituted “smooth” for “sharp” once when describing glass and for “dry” three times when describing a feather. Restoring random streams alone reproduced those losses. Each reply still included one correct quality. The composite does not capture that loss of detail.
 
+#### Can a restart change which object a new word selects?
+
+Yes. We [repeated the fixed-rule direction lessons](../results/direction_checkpoint_dev.json) on seeds 1–4. All three copies of each model agreed on the network arrays before teaching. Each saw the same 300 examples of “wug” and “blick”. With the old reload behavior the learner started its random draws over. Saving the draws and calibration changed 2,224 choices in 3,024 questions, counting switches between two wrong choices as well.
+
+| Development seed | Old reload | Saved draws and calibration | Changed choices |
+|---|---:|---:|---:|
+| 1 | 248/848 | 52/848 | 848 |
+| 2 | 32/624 | 259/624 | 608 |
+| 3 | 80/784 | 198/784 | 768 |
+| 4 | 36/768 | 36/768 | 0 |
+
+Saving only the random streams preserved all 3,024 choices from the new format. It still left nine cortical weights different after the lessons on seed 1 and five on seed 2. Per-seed scores with the new format agreed with independent runs that went straight from training into the lessons. Averaging the seeds equally, accuracy moved from 12.32% to 19.40%, a change of +7.08 points (paired 95% interval −32.79 to +46.95). The reason to save this state is reproducibility. The direction of the accuracy change varied by seed.
+
+To repeat the comparison, make three copies of each fixed-rule base model from the [mixed-skill commands](#comparing-the-same-minds-across-skills). Keep every filename and companion file. In one copy remove `rng_state`, `world_rng_state` and `sensory_calibration` from the speech file’s `meta_json`, and `rng_state` from the sensory file’s `meta_json`. In another remove only `sensory_calibration`. Leave the third copy untouched. These fields are optional on load. Use the [same invented-word procedure](directions-and-familiar-words.md#reproduce-the-comparison) and record `answers["invented"]` from `direction_benchmark.score`. Compare the copies’ `cortex.syn_weight` arrays after the lessons.
+
 #### What if a save falls in the middle of adding new words?
 
 A second check used the bundled model and both newly trained seed 42 models. Each started with 24 names and 36 slots. The test added 27 names for familiar objects under different views, with three views per name and sleep after every sixth name starting with the first. One copy kept running. The other was saved and loaded once before the new lessons and eight times during training, including just before and after the vocabulary expanded to 48 and then 60 slots.
@@ -258,7 +273,7 @@ The [attention check](../results/directions_after_skills_legacy_dev.json) uses t
 
 These results use checkpoints made before the random state was saved. The base models were trained at `97f0ff1`. Skill training used `6e64c3c` for fixed rules and `86f80d8` for learned effects on seeds 1 and 2, and `e18aedf` for both on seeds 3 and 4. Both stages were scored at `99b0765`. As with other old files, each load restarts random draws at the seed. Use these figures to describe the saved runs. A new run also carries forward the state used for future lessons.
 
-The direction runs paired 18,144 individual choices, including wrong choices, across the two stages. Each cell below averages four development seeds. The difference compares the two training paths **after** skill training. The direct and two-step scores before skill training matched those in the earlier experiment. The fixed model with invented words started lower here (12.32% versus 19.40% in the separate `--everything` run).
+The direction runs paired 18,144 individual choices, including wrong choices, across the two stages. Each cell below averages four development seeds. The difference compares the two training paths **after** skill training. The direct and two-step scores before skill training matched those in the earlier experiment. The fixed model with invented words started lower here (12.32% versus 19.40% in the separate `--everything` run). The [restart comparison](#can-a-restart-change-which-object-a-new-word-selects) reproduced both scores with the same initial network arrays.
 
 | Question | Fixed before | Fixed after | Learned before | Learned after | Learned minus fixed after, points (paired 95% interval) |
 |---|---:|---:|---:|---:|---:|
