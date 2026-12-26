@@ -1,0 +1,42 @@
+"""Tests for the dictionary: a book outside the brain."""
+
+import copy
+
+import pytest
+
+from neurogenesis.language.dictionary import Dictionary, Sense
+
+OPPOSITE = {"cold": "hot", "hot": "cold", "wet": "dry", "dry": "wet", "red": None, "loud": "quiet", "quiet": "loud"}
+
+
+@pytest.fixture(scope="module")
+def book():
+    return Dictionary()
+
+
+def test_a_word_is_found_in_any_of_its_forms_and_the_page_is_remembered(book):
+    assert book.entry("chairs") == "chair" and book.entry("berries") == "berry"
+    assert book.look_up("chairs")[0].kind == "n" and "chair" in book.opened
+    assert book.look_up("blicket") == []
+
+
+def test_it_gives_the_known_quality_a_word_means_or_nothing(book):
+    assert [book.quality(w, OPPOSITE) for w in ("scarlet", "arctic", "moist", "noisy")] == ["red", "cold", "wet", "loud"]
+    assert [book.quality(w, OPPOSITE) for w in ("expensive", "blicket")] == [None, None]
+    assert book.quality("arctic", {"red": None}) is None
+
+
+def test_what_a_definition_denies_is_not_meant():
+    votes = Dictionary._pointed_to
+    assert votes([Sense("a", [], [], [], [], "free of wet or moist parts")], "a", OPPOSITE) is None
+    assert votes([Sense("a", [], [], ["wet"], [], "")], "a", OPPOSITE) == "dry"
+
+
+def test_sentences_that_make_sense_fit_better(book):
+    for good, bad in (("a hammer is a tool .", "a cloud is a tool ."), ("you sleep in a bed .", "you sleep in a spoon .")):
+        assert book.fits(good.split()) > book.fits(bad.split())
+    assert book.fits("the of .".split()) == 0.0
+
+
+def test_copying_a_brain_does_not_copy_the_book(book):
+    assert copy.deepcopy([book])[0] is book

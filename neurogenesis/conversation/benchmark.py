@@ -204,7 +204,7 @@ class _Bookkeeper:
                 return None
             self.scene.remove(thing)
             self.last = self.asked = None
-            return Turn("thing leaves", self.fill("remove", n=thing), _says(thing, "gone"))
+            return Turn("thing leaves", self.fill("remove", n=thing), _says(thing, "gone", never=("?",)), answer="yes .")
         if kind == "tell":
             options = [q for q in OPPOSITE if self.values[thing][q] <= 0.3]
             if not options:
@@ -283,6 +283,9 @@ WORDINGS: Dict[str, Tuple[Wordings, Wordings]] = {
     "final": (held_out.FINAL, held_out.FINAL_REFERENCES),
     "final_2": (held_out.FINAL_2, held_out.FINAL_2_REFERENCES),
     "final_3": (held_out.FINAL_3, held_out.FINAL_3_REFERENCES),
+    "watched": (held_out.WATCHED, held_out.WATCHED_REFERENCES),
+    "final_4": (held_out.FINAL_4, held_out.FINAL_4_REFERENCES),
+    "final_5": (held_out.FINAL_5, held_out.FINAL_5_REFERENCES),
     "nights": (held_out.NIGHTS, held_out.NIGHTS_REFERENCES),
     "fresh": (held_out.FRESH, held_out.FRESH_REFERENCES),
     "talk": (held_out.TALK, _POINTING),
@@ -295,11 +298,14 @@ WORDINGS: Dict[str, Tuple[Wordings, Wordings]] = {
 }
 
 
+ASKS = ("what does", "is the")      # how the brain asks what a word means, or whether a thing is gone
+
+
 def hold(say: Callable[[str], str], turns: Sequence[Turn], log: Optional[List[Any]] = None) -> List[Tuple[str, bool]]:
     out = []
     for turn in turns:
         reply = say(turn.text)
-        if turn.answer is not None and reply.startswith("what does"):
+        if turn.answer is not None and reply.startswith(ASKS):
             reply = say(turn.answer)
         ok = turn.right(reply)
         out.append((turn.kind, ok))
@@ -320,6 +326,27 @@ def evaluate(start: Callable[[], Callable[[str], str]], seed: int, which: str, n
     every = [ok for v in hits.values() for ok in v]
     return {"every turn": float(np.mean(every)), "flawless conversations": float(np.mean(flawless)),
             **{k: float(np.mean(v)) for k, v in sorted(hits.items())}}
+
+
+def follow_ups(talk: Conversation, seed: int, final: bool = False, references: str = "lesson", n: int = 20) -> float:
+    """
+    How often it understands that a question is asked again about another thing: `n` conversations of
+    four questions as in the lessons, each followed by two of `SAME_AGAIN`. `references`: whose ways to point things out.
+    """
+    again = held_out.SAME_AGAIN_FINAL if final else held_out.SAME_AGAIN
+    right = []
+    for k in range(n):
+        book = _Bookkeeper(1000 * seed + k + 700_000, {**WORDINGS["lesson"][0], "same": again}, WORDINGS[references][1])
+        say = talker(talk)()
+        say(book.begin().text)
+        for _ in range(4):
+            question = next(t for t in iter(lambda: book.next("ask"), 0) if t is not None)
+            say(question.text)
+            for _ in range(2):
+                turn = next((t for t in (book.next("same") for _ in range(20)) if t is not None), None)
+                if turn is not None:
+                    right.append(turn.right(say(turn.text)))
+    return float(np.mean(right))
 
 
 def raised_brain(seed: int, folder: Path) -> SpikingCorticalTransformer:
@@ -448,7 +475,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--final", action="store_true", help="report on the reserved final seeds and wordings")
     ap.add_argument("--conversations", type=int, default=60, help="per brain and column")
     ap.add_argument("--brains", default="/tmp/neurogenesis_brains", help="where raised brains are kept")
-    ap.add_argument("--wordings", choices=("dev", "second", "third", "final", "final_2", "fresh", "everyday"), help="use these instead of the usual ones")
+    ap.add_argument("--wordings", choices=("dev", "second", "third", "final", "final_2", "final_3", "final_4", "final_5", "fresh", "everyday"), help="use these instead of the usual ones")
     ap.add_argument("--usage", action="store_true", help="only compare with and without kinds of words found in real speech")
     ap.add_argument("--workers", type=int)
     ap.add_argument("--out", type=Path)

@@ -168,7 +168,7 @@ def talker(talk: Conversation) -> Callable[[], Callable[[str], str]]:
 
 def only_talk(mind: Mind) -> Conversation:
     """The same brain when it can do nothing but talk, so that nothing can be taken for another skill."""
-    talk = Conversation(mind.model, mind.listener, mind.events, mind.words, mind.speaker, mind.together, mind.order)
+    talk = Conversation(mind.model, mind.listener, mind.events, mind.words, mind.speaker, mind.together, mind.order, mind.dictionary)
     talk.worked_out = mind.worked_out
     return talk
 

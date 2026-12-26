@@ -221,6 +221,8 @@ def cmd_gpt_train(args: argparse.Namespace) -> int:
     options = everything_on(args.seed) if args.everything else {
         "reuse_sensory_checkpoint": not args.from_scratch, "learned_attention": args.learned_attention,
     }
+    if args.learned_operations:
+        options.update(learned_attention=True, learned_operations=True)
     out = pretrain_neurogenesis_gpt(
         checkpoint_dir=args.checkpoint_dir,
         seed=args.seed,
@@ -435,6 +437,10 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
             print("Learning to tell longer stories (about two minutes; --no-stories leaves it out) ...")
         talk = Telling.around(talk, saved)
     conversation = talk.conversation
+    if args.dictionary:
+        from neurogenesis.language.dictionary import Dictionary
+
+        conversation.dictionary = Dictionary()
     if conversation.words is None and args.words:
         from neurogenesis.language.word_store import taught_store
 
@@ -636,6 +642,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_gt.add_argument("--size", type=int, default=1, help="How many times larger to grow the sensory brain")
     p_gt.add_argument("--learned-attention", action="store_true", help="Learn what describing words refer to instead of wiring it in")
     p_gt.add_argument("--everything", action="store_true", help="Raise a new brain with every improvement: busy films, close-ups, learned word meanings")
+    p_gt.add_argument("--learned-operations", action="store_true", help="Also learn what \"not\" and \"next to\" do, instead of picking it from a list through spiking circuits")
     p_gt.set_defaults(func=cmd_gpt_train)
 
     p_gb = sub.add_parser("gpt-benchmark", help="Run 4-way NeuroGenesis-GPT vs CausalMiniGPT scientific benchmark")
@@ -675,6 +682,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_talk.add_argument("--notebook", default=None, help="JSON notebook to write in, and to look things up in when unsure")
     p_talk.add_argument("--library", action="store_true", help="An offline encyclopedia (Simple English Wikipedia) to look things up in")
     p_talk.add_argument("--more-books", action="store_true", help="With --library: also the longer articles of the full Wikipedia and 14 million sentences about science")
+    p_talk.add_argument("--dictionary", action="store_true", help="Let it look up words it does not know instead of asking")
     p_talk.add_argument("--save", action="store_true", help="Keep the words and things it learned for next time")
     p_talk.add_argument("--no-listen", action="store_true", help="Do without real speech, which tells it how words are used that no lesson had")
     p_talk.add_argument("--memory", default="talks/latest.npz", help="Where they are kept")
