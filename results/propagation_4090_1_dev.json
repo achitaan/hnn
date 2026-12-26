@@ -1,0 +1,1002 @@
+{
+  "suite": "full",
+  "seed": 1,
+  "samples": 7,
+  "block": 8,
+  "tile": 256,
+  "environment": {
+    "cpu": "AMD EPYC 7542 32-Core Processor",
+    "system": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+    "python": "3.11.10",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "BLIS_NUM_THREADS": "1"
+    },
+    "g++": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0",
+    "gpu": "NVIDIA GeForce RTX 4090, SM 8.9, CUDA runtime 12040, driver API 13020",
+    "nvcc": "Build cuda_12.4.r12.4/compiler.34097967_0"
+  },
+  "methods": [
+    "cpu_dense",
+    "gpu_dense",
+    "cpu_csr",
+    "gpu_csr",
+    "cpu_bsr",
+    "gpu_bsr",
+    "cpu_active",
+    "gpu_active",
+    "cpu_active_dense",
+    "gpu_active_dense"
+  ],
+  "gpu_setup_methods": [
+    "gpu_dense",
+    "gpu_csr",
+    "gpu_bsr",
+    "gpu_active",
+    "gpu_active_dense"
+  ],
+  "summary": {
+    "all": {
+      "cases": 162,
+      "resident_winners": {
+        "cpu_active": 30,
+        "cpu_active_dense": 13,
+        "gpu_active": 8,
+        "gpu_active_dense": 63,
+        "gpu_bsr": 23,
+        "gpu_csr": 16,
+        "gpu_dense": 9
+      },
+      "resident_gpu_wins": 119,
+      "resident_ordered_winners": {
+        "cpu_active": 33,
+        "cpu_active_dense": 13,
+        "gpu_active": 15,
+        "gpu_active_dense": 101
+      },
+      "resident_ordered_gpu_wins": 116,
+      "host_winners": {
+        "cpu_active": 69,
+        "cpu_active_dense": 23,
+        "gpu_active": 12,
+        "gpu_active_dense": 46,
+        "gpu_bsr": 2,
+        "gpu_csr": 9,
+        "gpu_dense": 1
+      },
+      "host_gpu_wins": 70,
+      "host_ordered_winners": {
+        "cpu_active": 69,
+        "cpu_active_dense": 23,
+        "gpu_active": 13,
+        "gpu_active_dense": 57
+      },
+      "host_ordered_gpu_wins": 70
+    },
+    "n=1024": {
+      "cases": 54,
+      "resident_gpu_wins": 31,
+      "resident_ordered_gpu_wins": 30,
+      "host_gpu_wins": 15,
+      "host_ordered_gpu_wins": 15
+    },
+    "batch=1": {
+      "cases": 54,
+      "resident_gpu_wins": 23,
+      "resident_ordered_gpu_wins": 20,
+      "host_gpu_wins": 12,
+      "host_ordered_gpu_wins": 12
+    },
+    "activity=one": {
+      "cases": 54,
+      "resident_gpu_wins": 26,
+      "resident_ordered_gpu_wins": 26,
+      "host_gpu_wins": 0,
+      "host_ordered_gpu_wins": 0
+    },
+    "density=0.0078125": {
+      "cases": 54,
+      "resident_gpu_wins": 36,
+      "resident_ordered_gpu_wins": 34,
+      "host_gpu_wins": 16,
+      "host_ordered_gpu_wins": 16
+    },
+    "random": {
+      "cases": 81,
+      "resident_gpu_wins": 59,
+      "resident_ordered_gpu_wins": 58,
+      "host_gpu_wins": 35,
+      "host_ordered_gpu_wins": 35,
+      "cpu_median_csr_over_bsr": 0.0365,
+      "cpu_bsr_wins": 0,
+      "gpu_median_csr_over_bsr": 0.1782,
+      "gpu_bsr_wins": 0
+    },
+    "activity=0.015625": {
+      "cases": 54,
+      "resident_gpu_wins": 42,
+      "resident_ordered_gpu_wins": 42,
+      "host_gpu_wins": 28,
+      "host_ordered_gpu_wins": 28
+    },
+    "activity=0.125": {
+      "cases": 54,
+      "resident_gpu_wins": 51,
+      "resident_ordered_gpu_wins": 48,
+      "host_gpu_wins": 42,
+      "host_ordered_gpu_wins": 42
+    },
+    "batch=8": {
+      "cases": 54,
+      "resident_gpu_wins": 42,
+      "resident_ordered_gpu_wins": 42,
+      "host_gpu_wins": 26,
+      "host_ordered_gpu_wins": 26
+    },
+    "batch=64": {
+      "cases": 54,
+      "resident_gpu_wins": 54,
+      "resident_ordered_gpu_wins": 54,
+      "host_gpu_wins": 32,
+      "host_ordered_gpu_wins": 32
+    },
+    "blocked": {
+      "cases": 81,
+      "resident_gpu_wins": 60,
+      "resident_ordered_gpu_wins": 58,
+      "host_gpu_wins": 35,
+      "host_ordered_gpu_wins": 35,
+      "cpu_median_csr_over_bsr": 0.7588,
+      "cpu_bsr_wins": 28,
+      "gpu_median_csr_over_bsr": 2.268,
+      "gpu_bsr_wins": 60
+    },
+    "density=0.03125": {
+      "cases": 54,
+      "resident_gpu_wins": 39,
+      "resident_ordered_gpu_wins": 38,
+      "host_gpu_wins": 25,
+      "host_ordered_gpu_wins": 25
+    },
+    "density=0.125": {
+      "cases": 54,
+      "resident_gpu_wins": 44,
+      "resident_ordered_gpu_wins": 44,
+      "host_gpu_wins": 29,
+      "host_ordered_gpu_wins": 29
+    },
+    "n=2048": {
+      "cases": 54,
+      "resident_gpu_wins": 40,
+      "resident_ordered_gpu_wins": 38,
+      "host_gpu_wins": 21,
+      "host_ordered_gpu_wins": 21
+    },
+    "n=8192": {
+      "cases": 54,
+      "resident_gpu_wins": 48,
+      "resident_ordered_gpu_wins": 48,
+      "host_gpu_wins": 34,
+      "host_ordered_gpu_wins": 34
+    }
+  },
+  "outputs_per_method": 14800896,
+  "numerical": {
+    "cpu_dense": {
+      "changed_outputs": 3974107,
+      "max_abs_vs_fp64": 4.4852495193481445e-06,
+      "max_abs_vs_ordered_fp32": 1.1444091796875e-05,
+      "threshold_1_flips": 0,
+      "changed_gpu_repeats": 0
+    },
+    "gpu_dense": {
+      "changed_outputs": 3960971,
+      "max_abs_vs_fp64": 4.09688800573349e-06,
+      "max_abs_vs_ordered_fp32": 1.1444091796875e-05,
+      "threshold_1_flips": 0,
+      "changed_gpu_repeats": 0
+    },
+    "cpu_csr": {
+      "changed_outputs": 4048964,
+      "max_abs_vs_fp64": 1.0096468031406403e-05,
+      "max_abs_vs_ordered_fp32": 1.33514404296875e-05,
+      "threshold_1_flips": 0,
+      "changed_gpu_repeats": 0
+    },
+    "gpu_csr": {
+      "changed_outputs": 3946313,
+      "max_abs_vs_fp64": 4.950910806655884e-06,
+      "max_abs_vs_ordered_fp32": 1.1444091796875e-05,
+      "threshold_1_flips": 0,
+      "changed_gpu_repeats": 252
+    },
+    "cpu_bsr": {
+      "changed_outputs": 4048838,
+      "max_abs_vs_fp64": 1.0096468031406403e-05,
+      "max_abs_vs_ordered_fp32": 1.239776611328125e-05,
+      "threshold_1_flips": 0,
+      "changed_gpu_repeats": 0
+    },
+    "gpu_bsr": {
+      "changed_outputs": 4048838,
+      "max_abs_vs_fp64": 1.0096468031406403e-05,
+      "max_abs_vs_ordered_fp32": 1.239776611328125e-05,
+      "threshold_1_flips": 0,
+      "changed_gpu_repeats": 0
+    },
+    "cpu_active": {
+      "changed_outputs": 0,
+      "max_abs_vs_fp64": 1.1196359992027283e-05,
+      "max_abs_vs_ordered_fp32": 0.0,
+      "threshold_1_flips": 0,
+      "changed_gpu_repeats": 0
+    },
+    "gpu_active": {
+      "changed_outputs": 0,
+      "max_abs_vs_fp64": 1.1196359992027283e-05,
+      "max_abs_vs_ordered_fp32": 0.0,
+      "threshold_1_flips": 0,
+      "changed_gpu_repeats": 0
+    },
+    "cpu_active_dense": {
+      "changed_outputs": 0,
+      "max_abs_vs_fp64": 1.1196359992027283e-05,
+      "max_abs_vs_ordered_fp32": 0.0,
+      "threshold_1_flips": 0,
+      "changed_gpu_repeats": 0
+    },
+    "gpu_active_dense": {
+      "changed_outputs": 0,
+      "max_abs_vs_fp64": 1.1196359992027283e-05,
+      "max_abs_vs_ordered_fp32": 0.0,
+      "threshold_1_flips": 0,
+      "changed_gpu_repeats": 0
+    }
+  },
+  "graphs": [
+    {
+      "n": 1024,
+      "pattern": "random",
+      "fan_in": 8,
+      "density": 0.0078125,
+      "edges": 8192,
+      "block_fill": 0.019820377825952307,
+      "formats": {
+        "csr": {
+          "pack_us": 0,
+          "bytes": 69636
+        },
+        "bsr": {
+          "pack_us": 1708.249,
+          "bytes": 1679596
+        },
+        "active": {
+          "pack_us": 117.713,
+          "bytes": 69636,
+          "gpu_offsets_us": 198.855,
+          "gpu_bytes": 81924
+        },
+        "dense": {
+          "pack_us": 3316.997,
+          "bytes": 4194304
+        },
+        "active_dense": {
+          "pack_us": 3309.216,
+          "bytes": 4194304
+        }
+      }
+    },
+    {
+      "n": 1024,
+      "pattern": "blocked",
+      "fan_in": 8,
+      "density": 0.0078125,
+      "edges": 8192,
+      "block_fill": 1.0,
+      "formats": {
+        "csr": {
+          "pack_us": 0,
+          "bytes": 69636
+        },
+        "bsr": {
+          "pack_us": 202.376,
+          "bytes": 33796
+        },
+        "active": {
+          "pack_us": 73.792,
+          "bytes": 69636,
+          "gpu_offsets_us": 114.153,
+          "gpu_bytes": 81924
+        },
+        "dense": {
+          "pack_us": 527.845,
+          "bytes": 4194304
+        },
+        "active_dense": {
+          "pack_us": 2012.379,
+          "bytes": 4194304
+        }
+      }
+    },
+    {
+      "n": 1024,
+      "pattern": "random",
+      "fan_in": 32,
+      "density": 0.03125,
+      "edges": 32768,
+      "block_fill": 0.03603096410978184,
+      "formats": {
+        "csr": {
+          "pack_us": 0,
+          "bytes": 266244
+        },
+        "bsr": {
+          "pack_us": 3534.743,
+          "bytes": 3695116
+        },
+        "active": {
+          "pack_us": 161.784,
+          "bytes": 266244,
+          "gpu_offsets_us": 216.116,
+          "gpu_bytes": 278532
+        },
+        "dense": {
+          "pack_us": 3083.609,
+          "bytes": 4194304
+        },
+        "active_dense": {
+          "pack_us": 3304.786,
+          "bytes": 4194304
+        }
+      }
+    },
+    {
+      "n": 1024,
+      "pattern": "blocked",
+      "fan_in": 32,
+      "density": 0.03125,
+      "edges": 32768,
+      "block_fill": 1.0,
+      "formats": {
+        "csr": {
+          "pack_us": 0,
+          "bytes": 266244
+        },
+        "bsr": {
+          "pack_us": 705.55,
+          "bytes": 133636
+        },
+        "active": {
+          "pack_us": 218.857,
+          "bytes": 266244,
+          "gpu_offsets_us": 214.196,
+          "gpu_bytes": 278532
+        },
+        "dense": {
+          "pack_us": 3429.59,
+          "bytes": 4194304
+        },
+        "active_dense": {
+          "pack_us": 3226.084,
+          "bytes": 4194304
+        }
+      }
+    },
+    {
+      "n": 1024,
+      "pattern": "random",
+      "fan_in": 128,
+      "density": 0.125,
+      "edges": 131072,
+      "block_fill": 0.12500762986022096,
+      "formats": {
+        "csr": {
+          "pack_us": 0,
+          "bytes": 1052676
+        },
+        "bsr": {
+          "pack_us": 5936.903,
+          "bytes": 4260096
+        },
+        "active": {
+          "pack_us": 1077.541,
+          "bytes": 1052676,
+          "gpu_offsets_us": 534.036,
+          "gpu_bytes": 1064964
+        },
+        "dense": {
+          "pack_us": 3284.236,
+          "bytes": 4194304
+        },
+        "active_dense": {
+          "pack_us": 4695.077,
+          "bytes": 4194304
+        }
+      }
+    },
+    {
+      "n": 1024,
+      "pattern": "blocked",
+      "fan_in": 128,
+      "density": 0.125,
+      "edges": 131072,
+      "block_fill": 1.0,
+      "formats": {
+        "csr": {
+          "pack_us": 0,
+          "bytes": 1052676
+        },
+        "bsr": {
+          "pack_us": 2407.441,
+          "bytes": 532996
+        },
+        "active": {
+          "pack_us": 1145.923,
+          "bytes": 1052676,
+          "gpu_offsets_us": 564.857,
+          "gpu_bytes": 1064964
+        },
+        "dense": {
+          "pack_us": 2945.216,
+          "bytes": 4194304
+        },
+        "active_dense": {
+          "pack_us": 4591.484,
+          "bytes": 4194304
+        }
+      }
+    },
+    {
+      "n": 2048,
+      "pattern": "random",
+      "fan_in": 16,
+      "density": 0.0078125,
+      "edges": 32768,
+      "block_fill": 0.019792029069542697,
+      "formats": {
+        "csr": {
+          "pack_us": 0,
+          "bytes": 270340
+        },
+        "bsr": {
+          "pack_us": 5619.544,
+          "bytes": 6726968
+        },
+        "active": {
+          "pack_us": 210.936,
+          "bytes": 270340,
+          "gpu_offsets_us": 302.479,
+          "gpu_bytes": 327684
+        },
+        "dense": {
+          "pack_us": 11217.857,
+          "bytes": 16777216
+        },
+        "active_dense": {
+          "pack_us": 11679.981,
+          "bytes": 16777216
+        }
+      }
+    },
+    {
+      "n": 2048,
+      "pattern": "blocked",
+      "fan_in": 16,
+      "density": 0.0078125,
+      "edges": 32768,
+      "block_fill": 1.0,
+      "formats": {
+        "csr": {
+          "pack_us": 0,
+          "bytes": 270340
+        },
+        "bsr": {
+          "pack_us": 590.788,
+          "bytes": 134148
+        },
+        "active": {
+          "pack_us": 150.484,
+          "bytes": 270340,
+          "gpu_offsets_us": 298.519,
+          "gpu_bytes": 327684
+        },
+        "dense": {
+          "pack_us": 5308.755,
+          "bytes": 16777216
+        },
+        "active_dense": {
+          "pack_us": 7402.236,
+          "bytes": 16777216
+        }
+      }
+    },
+    {
+      "n": 2048,
+      "pattern": "random",
+      "fan_in": 64,
+      "density": 0.03125,
+      "edges": 131072,
+      "block_fill": 0.035946852017622384,
+      "formats": {
+        "csr": {
+          "pack_us": 0,
+          "bytes": 1056772
+        },
+        "bsr": {
+          "pack_us": 12215.636,
+          "bytes": 14814008
+        },
+        "active": {
+          "pack_us": 1144.123,
+          "bytes": 1056772,
+          "gpu_offsets_us": 588.977,
+          "gpu_bytes": 1114116
+        },
+        "dense": {
+          "pack_us": 10601.039,
+          "bytes": 16777216
+        },
+        "active_dense": {
+          "pack_us": 13075.112,
+          "bytes": 16777216
+        }
+      }
+    },
+    {
+      "n": 2048,
+      "pattern": "blocked",
+      "fan_in": 64,
+      "density": 0.03125,
+      "edges": 131072,
+      "block_fill": 1.0,
+      "formats": {
+        "csr": {
+          "pack_us": 0,
+          "bytes": 1056772
+        },
+        "bsr": {
+          "pack_us": 2180.884,
+          "bytes": 533508
+        },
+        "active": {
+          "pack_us": 1061.94,
+          "bytes": 1056772,
+          "gpu_offsets_us": 635.528,
+          "gpu_bytes": 1114116
+        },
+        "dense": {
+          "pack_us": 10825.765,
+          "bytes": 16777216
+        },
+        "active_dense": {
+          "pack_us": 12856.514,
+          "bytes": 16777216
+        }
+      }
+    },
+    {
+      "n": 2048,
+      "pattern": "random",
+      "fan_in": 256,
+      "density": 0.125,
+      "edges": 524288,
+      "block_fill": 0.12503052503052503,
+      "formats": {
+        "csr": {
+          "pack_us": 0,
+          "bytes": 4202500
+        },
+        "bsr": {
+          "pack_us": 26211.004,
+          "bytes": 17036228
+        },
+        "active": {
+          "pack_us": 4908.373,
+          "bytes": 4202500,
+          "gpu_offsets_us": 1991.588,
+          "gpu_bytes": 4259844
+        },
+        "dense": {
+          "pack_us": 10624.36,
+          "bytes": 16777216
+        },
+        "active_dense": {
+          "pack_us": 17196.472,
+          "bytes": 16777216
+        }
+      }
+    },
+    {
+      "n": 2048,
+      "pattern": "blocked",
+      "fan_in": 256,
+      "density": 0.125,
+      "edges": 524288,
+      "block_fill": 1.0,
+      "formats": {
+        "csr": {
+          "pack_us": 0,
+          "bytes": 4202500
+        },
+        "bsr": {
+          "pack_us": 9169.658,
+          "bytes": 2130948
+        },
+        "active": {
+          "pack_us": 4160.961,
+          "bytes": 4202500,
+          "gpu_offsets_us": 2057.939,
+          "gpu_bytes": 4259844
+        },
+        "dense": {
+          "pack_us": 9945.71,
+          "bytes": 16777216
+        },
+        "active_dense": {
+          "pack_us": 17096.608,
+          "bytes": 16777216
+        }
+      }
+    },
+    {
+      "n": 8192,
+      "pattern": "random",
+      "fan_in": 64,
+      "density": 0.0078125,
+      "edges": 524288,
+      "block_fill": 0.01977903113652167,
+      "formats": {
+        "csr": {
+          "pack_us": 0,
+          "bytes": 4227076
+        },
+        "bsr": {
+          "pack_us": 88763.427,
+          "bytes": 107689860
+        },
+        "active": {
+          "pack_us": 7220.96,
+          "bytes": 4227076,
+          "gpu_offsets_us": 4214.352,
+          "gpu_bytes": 5242884
+        },
+        "dense": {
+          "pack_us": 178891.335,
+          "bytes": 268435456
+        },
+        "active_dense": {
+          "pack_us": 175460.825,
+          "bytes": 268435456
+        }
+      }
+    },
+    {
+      "n": 8192,
+      "pattern": "blocked",
+      "fan_in": 64,
+      "density": 0.0078125,
+      "edges": 524288,
+      "block_fill": 1.0,
+      "formats": {
+        "csr": {
+          "pack_us": 0,
+          "bytes": 4227076
+        },
+        "bsr": {
+          "pack_us": 9641.321,
+          "bytes": 2134020
+        },
+        "active": {
+          "pack_us": 3875.843,
+          "bytes": 4227076,
+          "gpu_offsets_us": 3845.382,
+          "gpu_bytes": 5242884
+        },
+        "dense": {
+          "pack_us": 119789.812,
+          "bytes": 268435456
+        },
+        "active_dense": {
+          "pack_us": 123790.409,
+          "bytes": 268435456
+        }
+      }
+    },
+    {
+      "n": 8192,
+      "pattern": "random",
+      "fan_in": 256,
+      "density": 0.03125,
+      "edges": 2097152,
+      "block_fill": 0.03595726563254414,
+      "formats": {
+        "csr": {
+          "pack_us": 0,
+          "bytes": 16809988
+        },
+        "bsr": {
+          "pack_us": 213466.863,
+          "bytes": 236943140
+        },
+        "active": {
+          "pack_us": 17436.849,
+          "bytes": 16809988,
+          "gpu_offsets_us": 7971.482,
+          "gpu_bytes": 17825796
+        },
+        "dense": {
+          "pack_us": 186974.291,
+          "bytes": 268435456
+        },
+        "active_dense": {
+          "pack_us": 197755.555,
+          "bytes": 268435456
+        }
+      }
+    },
+    {
+      "n": 8192,
+      "pattern": "blocked",
+      "fan_in": 256,
+      "density": 0.03125,
+      "edges": 2097152,
+      "block_fill": 1.0,
+      "formats": {
+        "csr": {
+          "pack_us": 0,
+          "bytes": 16809988
+        },
+        "bsr": {
+          "pack_us": 38371.45,
+          "bytes": 8523780
+        },
+        "active": {
+          "pack_us": 15356.722,
+          "bytes": 16809988,
+          "gpu_offsets_us": 8288.535,
+          "gpu_bytes": 17825796
+        },
+        "dense": {
+          "pack_us": 175120.434,
+          "bytes": 268435456
+        },
+        "active_dense": {
+          "pack_us": 188544.416,
+          "bytes": 268435456
+        }
+      }
+    },
+    {
+      "n": 8192,
+      "pattern": "random",
+      "fan_in": 1024,
+      "density": 0.125,
+      "edges": 8388608,
+      "block_fill": 0.12502253461746474,
+      "formats": {
+        "csr": {
+          "pack_us": 0,
+          "bytes": 67141636
+        },
+        "bsr": {
+          "pack_us": 349252.277,
+          "bytes": 272584720
+        },
+        "active": {
+          "pack_us": 68539.097,
+          "bytes": 67141636,
+          "gpu_offsets_us": 46595.763,
+          "gpu_bytes": 68157444
+        },
+        "dense": {
+          "pack_us": 182810.0,
+          "bytes": 268435456
+        },
+        "active_dense": {
+          "pack_us": 257775.675,
+          "bytes": 268435456
+        }
+      }
+    },
+    {
+      "n": 8192,
+      "pattern": "blocked",
+      "fan_in": 1024,
+      "density": 0.125,
+      "edges": 8388608,
+      "block_fill": 1.0,
+      "formats": {
+        "csr": {
+          "pack_us": 0,
+          "bytes": 67141636
+        },
+        "bsr": {
+          "pack_us": 170239.323,
+          "bytes": 34082820
+        },
+        "active": {
+          "pack_us": 61285.364,
+          "bytes": 67141636,
+          "gpu_offsets_us": 49091.289,
+          "gpu_bytes": 68157444
+        },
+        "dense": {
+          "pack_us": 190780.345,
+          "bytes": 268435456
+        },
+        "active_dense": {
+          "pack_us": 243126.674,
+          "bytes": 268435456
+        }
+      }
+    }
+  ],
+  "cases": [
+    {"n": 1024, "pattern": "random", "fan_in": 8, "batch": 1, "active": 1, "active_edges": 8, "resident_us": [87.5123, 5.596, 9.8411, 6.602, 162.315, 30.8, 1.0024, 3.156, 1.028, 3.098], "host_us": [91.2805, 20.8322, 13.6093, 21.5122, 166.0832, 51.4432, 1.0024, 14.02, 1.028, 13.64], "gpu_setup_us": [678.41, 91.92, 182.56, 41.2, 704.57]},
+    {"n": 1024, "pattern": "random", "fan_in": 8, "batch": 1, "active": 16, "active_edges": 133, "resident_us": [87.1657, 5.558, 9.7528, 6.5, 161.765, 30.848, 1.1919, 8.9, 2.3305, 3.142], "host_us": [91.0209, 21.155, 13.6081, 21.285, 165.6203, 51.625, 1.1919, 22.161, 2.3305, 13.73], "gpu_setup_us": [457.93, 45.89, 175.5, 36.29, 473.62]},
+    {"n": 1024, "pattern": "random", "fan_in": 8, "batch": 1, "active": 128, "active_edges": 1056, "resident_us": [78.169, 5.534, 9.8046, 6.464, 161.554, 30.846, 2.4418, 53.182, 13.8519, 8.882], "host_us": [82.4398, 21.4351, 14.0753, 21.9761, 165.8248, 52.5971, 2.4418, 64.322, 13.8519, 22.421], "gpu_setup_us": [450.8, 44.49, 177.28, 44.79, 464.65]},
+    {"n": 1024, "pattern": "random", "fan_in": 8, "batch": 8, "active": 1, "active_edges": 69, "resident_us": [309.729, 10.392, 28.0319, 9.682, 1775.262, 31.178, 1.5013, 3.142, 1.8854, 3.128], "host_us": [313.9883, 32.6322, 32.2912, 31.5012, 1779.5213, 58.0122, 1.5013, 17.15, 1.8854, 17.39], "gpu_setup_us": [454.61, 61.06, 193.65, 42.17, 730.41]},
+    {"n": 1024, "pattern": "random", "fan_in": 8, "batch": 8, "active": 16, "active_edges": 1013, "resident_us": [313.159, 10.342, 27.9199, 9.542, 1780.291, 31.202, 2.824, 8.91, 12.6008, 3.174], "host_us": [318.1984, 32.631, 32.9593, 31.171, 1785.3304, 57.431, 2.824, 25.691, 12.6008, 17.77], "gpu_setup_us": [459.16, 45.51, 166.43, 35.67, 515.6]},
+    {"n": 1024, "pattern": "random", "fan_in": 8, "batch": 8, "active": 128, "active_edges": 8213, "resident_us": [310.249, 10.122, 27.8788, 9.322, 1728.84, 31.188, 18.7033, 53.914, 106.603, 9.01], "host_us": [319.4983, 36.4493, 37.1281, 34.2793, 1738.0893, 61.6403, 18.7033, 74.482, 106.603, 25.841], "gpu_setup_us": [427.43, 42.18, 166.93, 35.1, 464.03]},
+    {"n": 1024, "pattern": "random", "fan_in": 8, "batch": 64, "active": 1, "active_edges": 505, "resident_us": [1495.263, 11.498, 103.983, 10.95, 12621.018, 33.458, 5.0804, 3.172, 17.0261, 3.128], "host_us": [1503.3821, 99.5192, 112.1021, 99.6702, 12629.1371, 119.3702, 5.0804, 43.791, 17.0261, 44.192], "gpu_setup_us": [528.33, 49.13, 442.31, 38.24, 510.94]},
+    {"n": 1024, "pattern": "random", "fan_in": 8, "batch": 64, "active": 16, "active_edges": 8263, "resident_us": [1486.443, 11.488, 104.113, 10.956, 12198.436, 33.498, 16.1864, 8.962, 104.5535, 3.13], "host_us": [1500.4658, 99.7124, 118.1358, 98.7924, 12212.4588, 124.9444, 16.1864, 52.862, 104.5535, 44.561], "gpu_setup_us": [490.61, 48.49, 284.99, 36.96, 467.87]},
+    {"n": 1024, "pattern": "random", "fan_in": 8, "batch": 64, "active": 128, "active_edges": 65595, "resident_us": [1486.344, 11.48, 102.553, 10.974, 11808.154, 33.468, 126.0785, 52.112, 776.522, 10.33], "host_us": [1537.9622, 131.9533, 154.1712, 137.6143, 11859.7722, 157.9643, 126.0785, 96.563, 776.522, 55.032], "gpu_setup_us": [500.22, 48.06, 296.4, 35.9, 436.81]},
+    {"n": 1024, "pattern": "blocked", "fan_in": 8, "batch": 1, "active": 1, "active_edges": 8, "resident_us": [58.5183, 5.476, 9.6181, 6.422, 7.7062, 3.218, 0.9944, 3.002, 1.0053, 3.0], "host_us": [62.3357, 21.1067, 13.4355, 21.0067, 11.5236, 17.6877, 0.9944, 13.34, 1.0053, 13.531], "gpu_setup_us": [471.78, 48.72, 36.9, 38.02, 625.89]},
+    {"n": 1024, "pattern": "blocked", "fan_in": 8, "batch": 1, "active": 16, "active_edges": 112, "resident_us": [84.7823, 5.428, 9.7521, 6.396, 7.7808, 3.21, 1.1096, 5.64, 2.0568, 3.048], "host_us": [88.6356, 20.4297, 13.6053, 21.1097, 11.634, 17.8387, 1.1096, 21.87, 2.0568, 13.34], "gpu_setup_us": [422.83, 40.33, 30.77, 36.77, 426.03]},
+    {"n": 1024, "pattern": "blocked", "fan_in": 8, "batch": 1, "active": 128, "active_edges": 1032, "resident_us": [68.702, 5.424, 9.6785, 6.348, 7.8059, 3.248, 2.2808, 29.48, 11.4153, 8.85], "host_us": [73.0759, 21.125, 14.0524, 21.485, 12.1798, 18.346, 2.2808, 46.871, 11.4153, 21.911], "gpu_setup_us": [425.02, 41.67, 30.77, 38.15, 417.39]},
+    {"n": 1024, "pattern": "blocked", "fan_in": 8, "batch": 8, "active": 1, "active_edges": 80, "resident_us": [309.129, 10.174, 27.5988, 9.448, 39.1211, 3.308, 1.5143, 3.072, 1.9096, 3.086], "host_us": [313.3933, 30.7107, 31.8631, 29.7707, 43.3855, 23.4197, 1.5143, 16.861, 1.9096, 17.281], "gpu_setup_us": [417.53, 48.47, 31.52, 36.34, 443.43]},
+    {"n": 1024, "pattern": "blocked", "fan_in": 8, "batch": 8, "active": 16, "active_edges": 1216, "resident_us": [309.099, 10.238, 27.4948, 9.51, 38.8226, 3.29, 2.8887, 6.61, 13.2823, 3.166], "host_us": [314.166, 32.1546, 32.5618, 30.7746, 43.8896, 24.8636, 2.8887, 26.021, 13.2823, 17.21], "gpu_setup_us": [440.78, 41.95, 31.74, 37.1, 479.67]},
+    {"n": 1024, "pattern": "blocked", "fan_in": 8, "batch": 8, "active": 128, "active_edges": 8192, "resident_us": [309.299, 10.282, 27.5718, 9.55, 39.3897, 3.302, 11.7847, 32.786, 119.9337, 9.022], "host_us": [318.5576, 36.8642, 36.8304, 35.2542, 48.6483, 28.8642, 11.7847, 50.722, 119.9337, 25.97], "gpu_setup_us": [603.55, 47.45, 31.39, 35.58, 568.38]},
+    {"n": 1024, "pattern": "blocked", "fan_in": 8, "batch": 64, "active": 1, "active_edges": 656, "resident_us": [1478.573, 11.5, 86.7323, 9.698, 250.647, 3.388, 5.3461, 3.148, 10.8795, 3.074], "host_us": [1486.5291, 92.4775, 94.6884, 91.7775, 258.6031, 85.3375, 5.3461, 43.441, 10.8795, 39.261], "gpu_setup_us": [479.78, 47.1, 31.94, 37.49, 472.49]},
+    {"n": 1024, "pattern": "blocked", "fan_in": 8, "batch": 64, "active": 16, "active_edges": 9416, "resident_us": [1477.833, 11.46, 86.5323, 9.65, 269.187, 3.366, 16.3679, 6.822, 102.333, 3.144], "host_us": [1491.6724, 97.9829, 100.3718, 97.3429, 283.0264, 91.1439, 16.3679, 52.661, 102.333, 43.692], "gpu_setup_us": [463.74, 45.35, 32.33, 35.73, 467.32]},
+    {"n": 1024, "pattern": "blocked", "fan_in": 8, "batch": 64, "active": 128, "active_edges": 65864, "resident_us": [1479.453, 11.47, 87.5727, 9.736, 264.277, 3.342, 114.233, 33.252, 767.663, 10.34], "host_us": [1527.6845, 131.6927, 135.8042, 130.0527, 312.5085, 124.8117, 114.233, 79.172, 767.663, 54.502], "gpu_setup_us": [507.94, 46.69, 32.62, 35.73, 469.37]},
+    {"n": 1024, "pattern": "random", "fan_in": 32, "batch": 1, "active": 1, "active_edges": 27, "resident_us": [61.9687, 5.51, 24.9389, 6.524, 346.27, 61.856, 0.9972, 3.194, 0.9882, 3.086], "host_us": [65.7511, 20.8285, 28.7214, 21.4585, 350.0525, 77.0405, 0.9972, 13.771, 0.9882, 13.941], "gpu_setup_us": [579.62, 67.73, 449.15, 62.74, 500.78]},
+    {"n": 1024, "pattern": "random", "fan_in": 32, "batch": 1, "active": 16, "active_edges": 508, "resident_us": [62.4383, 5.556, 24.948, 6.558, 346.09, 61.904, 1.4782, 8.908, 1.9036, 3.136], "host_us": [66.2894, 20.759, 28.799, 21.5, 349.941, 83.961, 1.4782, 22.631, 1.9036, 13.781], "gpu_setup_us": [444.37, 66.74, 429.78, 63.37, 465.27]},
+    {"n": 1024, "pattern": "random", "fan_in": 32, "batch": 1, "active": 128, "active_edges": 4054, "resident_us": [60.502, 5.568, 24.9716, 6.564, 346.81, 61.896, 5.3386, 58.41, 37.8178, 8.896], "host_us": [64.8188, 21.2198, 29.2885, 21.8898, 351.1268, 84.2228, 5.3386, 71.872, 37.8178, 22.461], "gpu_setup_us": [441.14, 64.18, 428.27, 62.01, 478.84]},
+    {"n": 1024, "pattern": "random", "fan_in": 32, "batch": 8, "active": 1, "active_edges": 256, "resident_us": [310.449, 10.464, 110.893, 9.74, 3765.87, 64.06, 1.6591, 3.124, 1.8036, 3.074], "host_us": [314.6831, 31.625, 115.1271, 38.875, 3770.1041, 90.056, 1.6591, 17.2, 1.8036, 17.341], "gpu_setup_us": [448.75, 64.38, 431.59, 63.34, 472.84]},
+    {"n": 1024, "pattern": "random", "fan_in": 32, "batch": 8, "active": 16, "active_edges": 4099, "resident_us": [310.439, 10.298, 108.728, 9.778, 3863.763, 64.102, 5.8739, 8.956, 13.3433, 3.164], "host_us": [315.4427, 32.5501, 113.7317, 40.1301, 3868.7667, 90.3921, 5.8739, 26.111, 13.3433, 17.201], "gpu_setup_us": [444.21, 64.11, 443.15, 62.9, 463.27]},
+    {"n": 1024, "pattern": "random", "fan_in": 32, "batch": 8, "active": 128, "active_edges": 32604, "resident_us": [310.389, 10.37, 108.833, 9.744, 3835.432, 64.034, 54.4959, 58.836, 97.863, 8.982], "host_us": [319.6179, 36.8081, 118.0619, 44.0191, 3844.6609, 94.1801, 54.4959, 75.543, 97.863, 26.17], "gpu_setup_us": [448.93, 64.36, 420.56, 60.01, 476.52]},
+    {"n": 1024, "pattern": "random", "fan_in": 32, "batch": 64, "active": 1, "active_edges": 2025, "resident_us": [1505.003, 11.518, 498.344, 16.754, 33140.626, 66.496, 6.7835, 3.088, 26.4854, 3.032], "host_us": [1513.076, 89.5607, 506.417, 97.1997, 33148.699, 147.7617, 6.7835, 42.781, 26.4854, 42.762], "gpu_setup_us": [579.82, 116.28, 604.29, 62.01, 472.42]},
+    {"n": 1024, "pattern": "random", "fan_in": 32, "batch": 64, "active": 16, "active_edges": 32663, "resident_us": [1491.933, 11.514, 360.271, 16.768, 28352.867, 66.528, 46.3613, 9.06, 176.895, 3.186], "host_us": [1505.7996, 94.1034, 374.1376, 113.4534, 28366.7336, 155.3044, 46.3613, 53.142, 176.895, 44.461], "gpu_setup_us": [460.79, 63.81, 647.6, 60.52, 457.46]},
+    {"n": 1024, "pattern": "random", "fan_in": 32, "batch": 64, "active": 128, "active_edges": 262044, "resident_us": [1573.006, 11.5, 366.291, 16.804, 28591.983, 66.506, 297.038, 56.722, 1310.788, 12.27], "host_us": [1623.3736, 133.8117, 416.6586, 140.0927, 28642.3506, 192.4847, 297.038, 118.074, 1310.788, 259.897], "gpu_setup_us": [635.32, 68.76, 616.37, 65.97, 75840.62]},
+    {"n": 1024, "pattern": "blocked", "fan_in": 32, "batch": 1, "active": 1, "active_edges": 56, "resident_us": [63.6153, 5.636, 25.7844, 6.58, 17.6593, 4.272, 1.0752, 3.148, 1.0466, 3.132], "host_us": [67.5823, 21.0929, 29.7513, 21.8129, 21.6262, 18.7829, 1.0752, 13.961, 1.0466, 13.62], "gpu_setup_us": [619.79, 68.8, 44.24, 60.31, 500.12]},
+    {"n": 1024, "pattern": "blocked", "fan_in": 32, "batch": 1, "active": 16, "active_edges": 520, "resident_us": [86.9923, 5.608, 25.5153, 6.49, 17.2161, 4.272, 1.51, 7.89, 2.311, 3.136], "host_us": [90.9201, 21.024, 29.443, 21.415, 21.1439, 18.714, 1.51, 22.751, 2.311, 13.851], "gpu_setup_us": [444.62, 61.73, 48.51, 60.62, 455.17]},
+    {"n": 1024, "pattern": "blocked", "fan_in": 32, "batch": 1, "active": 128, "active_edges": 4048, "resident_us": [81.5357, 5.516, 25.0698, 6.494, 17.3568, 4.24, 5.3266, 45.164, 15.0852, 8.902], "host_us": [85.8983, 21.3882, 29.4324, 21.8893, 21.7193, 18.8682, 5.3266, 63.122, 15.0852, 22.51], "gpu_setup_us": [445.13, 60.73, 43.27, 59.62, 462.96]},
+    {"n": 1024, "pattern": "blocked", "fan_in": 32, "batch": 8, "active": 1, "active_edges": 288, "resident_us": [319.9, 10.21, 163.295, 12.286, 314.099, 4.522, 3.129, 4.26, 3.7531, 4.28], "host_us": [324.1529, 31.5419, 167.5479, 37.7719, 318.3519, 29.0819, 3.129, 22.861, 3.7531, 23.651], "gpu_setup_us": [422.4, 132.11, 88.77, 111.87, 908.99]},
+    {"n": 1024, "pattern": "blocked", "fan_in": 32, "batch": 8, "active": 16, "active_edges": 3968, "resident_us": [323.92, 10.596, 113.628, 9.716, 157.175, 4.284, 5.8695, 8.196, 15.6488, 3.126], "host_us": [329.2574, 32.9854, 118.9654, 33.9044, 162.5124, 24.5654, 5.8695, 25.661, 15.6488, 17.15], "gpu_setup_us": [526.92, 72.03, 45.12, 67.2, 486.22]},
+    {"n": 1024, "pattern": "blocked", "fan_in": 32, "batch": 8, "active": 128, "active_edges": 32872, "resident_us": [310.659, 10.262, 109.213, 9.446, 139.259, 4.282, 37.4681, 49.064, 96.4025, 9.016], "host_us": [320.0793, 36.6423, 118.6333, 34.4323, 148.6793, 29.0513, 37.4681, 67.161, 96.4025, 26.141], "gpu_setup_us": [426.78, 59.19, 42.39, 56.68, 442.02]},
+    {"n": 1024, "pattern": "blocked", "fan_in": 32, "batch": 64, "active": 1, "active_edges": 2064, "resident_us": [1590.616, 11.516, 315.629, 10.888, 1074.151, 4.558, 6.8715, 3.092, 16.6605, 2.768], "host_us": [1602.3519, 94.5526, 327.3649, 99.1916, 1085.8869, 86.7816, 6.8715, 42.972, 16.6605, 38.731], "gpu_setup_us": [592.52, 66.82, 43.91, 61.2, 488.54]},
+    {"n": 1024, "pattern": "blocked", "fan_in": 32, "batch": 64, "active": 16, "active_edges": 32592, "resident_us": [1514.494, 15.448, 351.83, 10.854, 1080.311, 4.57, 87.2693, 8.466, 183.636, 3.168], "host_us": [1528.6479, 137.2221, 365.9839, 101.0211, 1094.4649, 88.7701, 87.2693, 52.221, 183.636, 43.601], "gpu_setup_us": [1302.71, 121.04, 44.38, 65.63, 559.04]},
+    {"n": 1024, "pattern": "blocked", "fan_in": 32, "batch": 64, "active": 128, "active_edges": 262624, "resident_us": [1569.136, 11.528, 306.239, 10.884, 1058.661, 4.594, 368.3, 48.112, 1379.93, 10.352], "host_us": [1620.7674, 131.3085, 357.8704, 137.6095, 1110.2924, 128.2785, 368.3, 93.742, 1379.93, 52.772], "gpu_setup_us": [600.53, 65.13, 44.15, 58.13, 471.52]},
+    {"n": 1024, "pattern": "random", "fan_in": 128, "batch": 1, "active": 1, "active_edges": 126, "resident_us": [85.0293, 5.464, 109.9435, 6.362, 398.222, 71.266, 1.1055, 3.072, 1.015, 3.038], "host_us": [88.8696, 20.6814, 113.7838, 21.0924, 402.0623, 91.9434, 1.1055, 13.38, 1.015, 13.74], "gpu_setup_us": [611.06, 134.21, 453.76, 149.14, 492.88]},
+    {"n": 1024, "pattern": "random", "fan_in": 128, "batch": 1, "active": 16, "active_edges": 2059, "resident_us": [60.8987, 5.486, 109.763, 6.426, 397.592, 71.316, 2.774, 10.614, 2.1307, 3.09], "host_us": [64.7083, 20.5827, 113.5726, 21.1227, 401.4016, 92.0647, 2.774, 22.69, 2.1307, 13.571], "gpu_setup_us": [430.0, 131.82, 446.01, 148.89, 468.63]},
+    {"n": 1024, "pattern": "random", "fan_in": 128, "batch": 1, "active": 128, "active_edges": 16564, "resident_us": [202.656, 7.886, 201.126, 8.712, 435.862, 71.284, 44.9447, 68.662, 15.1339, 8.88], "host_us": [208.2714, 28.8796, 206.7414, 29.1086, 441.4774, 94.2616, 44.9447, 80.182, 15.1339, 22.811], "gpu_setup_us": [698.85, 199.71, 640.73, 155.67, 487.45]},
+    {"n": 1024, "pattern": "random", "fan_in": 128, "batch": 8, "active": 1, "active_edges": 1052, "resident_us": [309.338, 10.336, 431.033, 10.006, 4589.663, 72.028, 2.3651, 3.14, 1.9637, 3.074], "host_us": [313.5689, 32.041, 435.2639, 38.221, 4593.8939, 98.093, 2.3651, 17.001, 1.9637, 17.09], "gpu_setup_us": [440.91, 142.99, 648.56, 158.51, 477.64]},
+    {"n": 1024, "pattern": "random", "fan_in": 128, "batch": 8, "active": 16, "active_edges": 16621, "resident_us": [311.649, 10.29, 431.322, 9.996, 4342.327, 72.178, 30.6821, 10.674, 17.6351, 3.122], "host_us": [316.694, 32.2539, 436.367, 39.1339, 4347.372, 110.4759, 30.6821, 35.541, 17.6351, 17.41], "gpu_setup_us": [432.8, 138.01, 451.37, 567.73, 625.62]},
+    {"n": 1024, "pattern": "random", "fan_in": 128, "batch": 8, "active": 128, "active_edges": 131132, "resident_us": [310.179, 10.12, 432.473, 10.008, 4361.448, 72.112, 125.8635, 69.32, 97.283, 9.002], "host_us": [319.5213, 36.1703, 441.8153, 42.9713, 4370.7903, 109.6033, 125.8635, 87.412, 97.283, 25.441], "gpu_setup_us": [443.82, 133.41, 1256.72, 181.93, 560.8]},
+    {"n": 1024, "pattern": "random", "fan_in": 128, "batch": 64, "active": 1, "active_edges": 8268, "resident_us": [1493.514, 11.48, 1359.85, 24.422, 34805.265, 74.316, 12.1538, 3.138, 11.5433, 3.032], "host_us": [1501.7213, 89.2184, 1368.0573, 104.3694, 34813.4723, 156.1004, 12.1538, 43.101, 11.5433, 42.581], "gpu_setup_us": [471.77, 159.07, 649.68, 156.38, 506.82]},
+    {"n": 1024, "pattern": "random", "fan_in": 128, "batch": 64, "active": 16, "active_edges": 131314, "resident_us": [2105.081, 11.504, 1367.86, 24.422, 32496.567, 74.408, 126.2985, 11.032, 204.566, 3.168], "host_us": [2119.4433, 95.9701, 1382.2223, 114.6311, 32510.9293, 164.1221, 126.2985, 52.861, 204.566, 44.161], "gpu_setup_us": [595.34, 157.88, 829.03, 159.65, 545.27]},
+    {"n": 1024, "pattern": "random", "fan_in": 128, "batch": 64, "active": 128, "active_edges": 1049385, "resident_us": [1504.214, 11.542, 1384.83, 24.434, 35263.968, 74.358, 951.258, 67.936, 1640.958, 10.46], "host_us": [1553.3672, 129.4335, 1433.9832, 144.4545, 35313.1212, 197.5855, 951.258, 112.153, 1640.958, 66.742], "gpu_setup_us": [599.5, 136.68, 637.04, 147.11, 971.7]},
+    {"n": 1024, "pattern": "blocked", "fan_in": 128, "batch": 1, "active": 1, "active_edges": 144, "resident_us": [72.2457, 5.646, 116.0835, 6.424, 59.2036, 11.03, 1.189, 3.19, 1.0647, 3.07], "host_us": [76.3014, 21.1333, 120.1392, 21.7533, 63.2593, 26.7333, 1.189, 13.85, 1.0647, 13.761], "gpu_setup_us": [603.05, 134.89, 80.95, 147.41, 492.74]},
+    {"n": 1024, "pattern": "blocked", "fan_in": 128, "batch": 1, "active": 16, "active_edges": 2176, "resident_us": [64.1853, 5.616, 112.7735, 6.502, 57.6398, 11.042, 2.9718, 11.196, 2.4663, 3.118], "host_us": [69.1947, 20.9905, 117.7829, 21.4595, 62.6492, 27.0905, 2.9718, 22.301, 2.4663, 13.66], "gpu_setup_us": [490.52, 137.47, 80.6, 149.15, 481.91]},
+    {"n": 1024, "pattern": "blocked", "fan_in": 128, "batch": 1, "active": 128, "active_edges": 16768, "resident_us": [64.112, 5.526, 110.913, 6.436, 56.6818, 11.028, 15.6638, 72.218, 14.852, 8.892], "host_us": [68.5536, 21.1463, 115.3546, 21.8653, 61.1234, 26.9963, 15.6638, 88.352, 14.852, 22.2], "gpu_setup_us": [424.25, 134.53, 79.6, 143.16, 447.97]},
+    {"n": 1024, "pattern": "blocked", "fan_in": 128, "batch": 8, "active": 1, "active_edges": 968, "resident_us": [695.99, 15.338, 482.545, 9.756, 556.837, 11.032, 2.3205, 3.162, 2.0477, 3.03], "host_us": [701.8223, 44.9232, 488.3773, 41.9132, 562.6693, 33.5532, 2.3205, 17.141, 2.0477, 17.361], "gpu_setup_us": [874.43, 149.14, 81.87, 152.04, 550.44]},
+    {"n": 1024, "pattern": "blocked", "fan_in": 128, "batch": 8, "active": 16, "active_edges": 15968, "resident_us": [313.069, 10.33, 432.833, 9.434, 573.387, 11.048, 15.3782, 11.176, 15.1932, 3.088], "host_us": [318.2265, 32.5048, 437.9905, 38.5648, 578.5445, 32.7348, 15.3782, 25.661, 15.1932, 16.861], "gpu_setup_us": [439.23, 132.87, 84.91, 154.21, 449.92]},
+    {"n": 1024, "pattern": "blocked", "fan_in": 128, "batch": 8, "active": 128, "active_edges": 131400, "resident_us": [635.218, 14.444, 616.848, 10.43, 577.637, 11.028, 120.8435, 72.512, 111.688, 9.002], "host_us": [644.4583, 45.7296, 626.0883, 45.1696, 586.8773, 37.3796, 120.8435, 92.683, 111.688, 25.97], "gpu_setup_us": [649.76, 201.68, 86.23, 145.57, 570.75]},
+    {"n": 1024, "pattern": "blocked", "fan_in": 128, "batch": 64, "active": 1, "active_edges": 8200, "resident_us": [1506.944, 11.512, 1144.613, 22.496, 4389.928, 11.544, 12.236, 3.22, 14.7673, 3.122], "host_us": [1515.4688, 92.9404, 1153.1378, 107.8704, 4398.4528, 94.4514, 12.236, 43.881, 14.7673, 44.772], "gpu_setup_us": [499.41, 145.33, 139.53, 152.59, 626.17]},
+    {"n": 1024, "pattern": "blocked", "fan_in": 128, "batch": 64, "active": 16, "active_edges": 130376, "resident_us": [1505.134, 11.502, 2113.132, 22.446, 4300.665, 11.554, 125.8485, 11.234, 158.505, 3.168], "host_us": [1519.2997, 98.4993, 2127.2977, 113.2993, 4314.8307, 100.2183, 125.8485, 52.972, 158.505, 44.221], "gpu_setup_us": [496.63, 194.96, 87.21, 146.73, 586.8]},
+    {"n": 1024, "pattern": "blocked", "fan_in": 128, "batch": 64, "active": 128, "active_edges": 1050680, "resident_us": [3412.33, 11.968, 1194.235, 22.504, 4174.922, 11.538, 958.098, 69.738, 1682.729, 10.384], "host_us": [3460.8013, 132.5012, 1242.7063, 144.7512, 4223.3933, 138.4202, 958.098, 127.804, 1682.729, 54.042], "gpu_setup_us": [809.43, 144.22, 153.43, 154.41, 599.06]},
+    {"n": 2048, "pattern": "random", "fan_in": 16, "batch": 1, "active": 1, "active_edges": 24, "resident_us": [444.553, 6.88, 23.514, 5.692, 643.998, 58.992, 1.5241, 4.24, 1.1882, 2.972], "host_us": [448.4214, 28.5511, 27.3824, 19.9411, 647.8664, 82.1921, 1.5241, 19.05, 1.1882, 13.89], "gpu_setup_us": [1457.86, 74.06, 645.79, 159.35, 2208.47]},
+    {"n": 2048, "pattern": "random", "fan_in": 16, "batch": 1, "active": 32, "active_edges": 520, "resident_us": [453.613, 6.872, 23.6366, 5.784, 641.139, 58.852, 1.6996, 15.182, 5.7149, 3.472], "host_us": [458.737, 29.0922, 28.7605, 20.6032, 646.263, 76.8342, 1.6996, 31.301, 5.7149, 12.94], "gpu_setup_us": [1460.59, 66.97, 669.78, 72.81, 1385.79]},
+    {"n": 2048, "pattern": "random", "fan_in": 16, "batch": 1, "active": 256, "active_edges": 4095, "resident_us": [443.573, 6.864, 23.4174, 5.922, 644.468, 58.886, 6.1159, 108.132, 70.3053, 16.494], "host_us": [448.6539, 30.0547, 28.4983, 21.8457, 649.5489, 77.5567, 6.1159, 130.444, 70.3053, 41.962], "gpu_setup_us": [1512.81, 68.8, 676.87, 72.11, 4587.63]},
+    {"n": 2048, "pattern": "random", "fan_in": 16, "batch": 8, "active": 1, "active_edges": 141, "resident_us": [1716.53, 13.87, 105.163, 10.408, 7155.788, 62.394, 1.9982, 3.116, 3.1915, 3.086], "host_us": [1721.5935, 44.8151, 110.2265, 43.6751, 7160.8515, 96.0171, 1.9982, 21.101, 3.1915, 19.22], "gpu_setup_us": [1475.21, 67.23, 786.21, 80.58, 1440.93]},
+    {"n": 2048, "pattern": "random", "fan_in": 16, "batch": 8, "active": 32, "active_edges": 4110, "resident_us": [1674.679, 13.894, 102.103, 10.336, 7368.905, 62.36, 7.0255, 15.302, 42.5645, 3.484], "host_us": [1680.9535, 46.4671, 108.3775, 43.4971, 7375.1795, 96.0981, 7.0255, 37.391, 42.5645, 18.62], "gpu_setup_us": [1518.85, 67.95, 751.82, 78.96, 1335.21]},
+    {"n": 2048, "pattern": "random", "fan_in": 16, "batch": 8, "active": 256, "active_edges": 32779, "resident_us": [1675.829, 13.838, 101.518, 10.324, 7048.186, 62.452, 47.3963, 108.282, 467.984, 16.33], "host_us": [1690.3426, 53.6859, 116.0316, 50.9059, 7062.6996, 106.0069, 47.3963, 128.384, 467.984, 36.271], "gpu_setup_us": [1445.29, 72.28, 771.72, 76.69, 1486.2]},
+    {"n": 2048, "pattern": "random", "fan_in": 16, "batch": 64, "active": 1, "active_edges": 1062, "resident_us": [6518.13, 62.32, 433.193, 21.92, 59430.053, 76.448, 10.1362, 3.164, 19.2319, 2.788], "host_us": [6530.7075, 196.706, 445.7705, 159.454, 59442.6305, 216.936, 10.1362, 73.662, 19.2319, 65.852], "gpu_setup_us": [2009.08, 78.57, 868.67, 74.69, 1477.68]},
+    {"n": 2048, "pattern": "random", "fan_in": 16, "batch": 64, "active": 32, "active_edges": 32757, "resident_us": [6358.645, 62.518, 522.515, 21.834, 54398.866, 76.678, 62.2268, 16.1, 482.454, 5.79], "host_us": [6383.2511, 252.0443, 547.1211, 172.0513, 54423.4721, 235.6843, 62.2268, 148.274, 482.454, 78.302], "gpu_setup_us": [2356.11, 120.16, 821.03, 73.93, 1627.92]},
+    {"n": 2048, "pattern": "random", "fan_in": 16, "batch": 64, "active": 256, "active_edges": 261392, "resident_us": [6764.727, 62.094, 415.422, 21.776, 47794.994, 76.66, 394.132, 106.564, 4985.825, 31.512], "host_us": [6859.0695, 259.764, 509.7645, 234.324, 47889.3365, 310.216, 394.132, 195.725, 4985.825, 103.633], "gpu_setup_us": [1509.7, 76.04, 1031.18, 73.93, 1617.96]},
+    {"n": 2048, "pattern": "blocked", "fan_in": 16, "batch": 1, "active": 1, "active_edges": 16, "resident_us": [378.591, 6.876, 23.6107, 5.586, 17.8149, 3.21, 1.0625, 2.898, 1.1596, 2.806], "host_us": [382.395, 29.2511, 27.4147, 20.0711, 21.619, 18.2501, 1.0625, 13.87, 1.1596, 13.291], "gpu_setup_us": [1418.59, 66.35, 42.34, 66.99, 1559.78]},
+    {"n": 2048, "pattern": "blocked", "fan_in": 16, "batch": 1, "active": 32, "active_edges": 472, "resident_us": [390.662, 6.866, 23.8065, 5.612, 17.8086, 3.058, 1.6305, 9.518, 6.4835, 3.44], "host_us": [394.778, 28.6634, 27.9225, 20.2744, 21.9246, 17.3644, 1.6305, 22.161, 6.4835, 12.711], "gpu_setup_us": [1367.85, 66.32, 39.25, 60.58, 1332.05]},
+    {"n": 2048, "pattern": "blocked", "fan_in": 16, "batch": 1, "active": 256, "active_edges": 4144, "resident_us": [419.173, 6.882, 23.9624, 5.568, 17.7492, 3.06, 5.8822, 62.948, 48.1654, 16.266], "host_us": [424.17, 29.6608, 28.9594, 21.1298, 22.7462, 18.3498, 5.8822, 80.012, 48.1654, 29.44], "gpu_setup_us": [1395.79, 65.95, 39.33, 66.94, 1381.98]},
+    {"n": 2048, "pattern": "blocked", "fan_in": 16, "batch": 8, "active": 1, "active_edges": 104, "resident_us": [1574.076, 13.888, 97.3663, 8.132, 143.9495, 3.164, 1.8566, 2.924, 2.7962, 2.636], "host_us": [1578.6791, 43.066, 101.9694, 32.076, 148.5526, 37.496, 1.8566, 20.9, 2.7962, 19.171], "gpu_setup_us": [1435.48, 64.14, 41.96, 68.11, 1383.19]},
+    {"n": 2048, "pattern": "blocked", "fan_in": 16, "batch": 8, "active": 32, "active_edges": 3480, "resident_us": [1523.394, 13.898, 97.513, 8.618, 147.554, 3.192, 6.0174, 9.67, 41.6841, 3.478], "host_us": [1529.5204, 44.8793, 103.6394, 35.6093, 153.6804, 38.5393, 6.0174, 28.651, 41.6841, 18.541], "gpu_setup_us": [1368.49, 74.71, 42.41, 66.46, 1257.65]},
+    {"n": 2048, "pattern": "blocked", "fan_in": 16, "batch": 8, "active": 256, "active_edges": 32184, "resident_us": [1569.866, 13.878, 97.713, 8.128, 150.1145, 3.212, 44.0097, 64.228, 385.481, 16.282], "host_us": [1584.3143, 53.3938, 112.1613, 42.1938, 164.5628, 47.2838, 44.0097, 87.163, 385.481, 36.121], "gpu_setup_us": [1401.41, 63.57, 42.47, 62.07, 1277.5]},
+    {"n": 2048, "pattern": "blocked", "fan_in": 16, "batch": 64, "active": 1, "active_edges": 928, "resident_us": [6154.47, 62.036, 317.689, 10.822, 1014.219, 3.908, 10.5818, 2.738, 24.2962, 2.64], "host_us": [6167.0438, 185.4991, 330.2628, 141.4881, 1026.7928, 140.6181, 10.5818, 67.862, 24.2962, 67.002], "gpu_setup_us": [1496.87, 69.25, 50.46, 62.7, 1358.13]},
+    {"n": 2048, "pattern": "blocked", "fan_in": 16, "batch": 64, "active": 32, "active_edges": 31984, "resident_us": [6161.36, 62.028, 315.909, 10.85, 1079.441, 3.888, 53.9876, 10.974, 590.027, 5.786], "host_us": [6184.8757, 197.8034, 339.4247, 162.2324, 1102.9567, 149.0424, 53.9876, 81.322, 590.027, 73.392], "gpu_setup_us": [1544.16, 70.63, 49.6, 64.34, 1368.69]},
+    {"n": 2048, "pattern": "blocked", "fan_in": 16, "batch": 64, "active": 256, "active_edges": 262232, "resident_us": [6273.373, 62.06, 315.419, 10.906, 962.058, 3.882, 381.682, 63.83, 3647.527, 31.458], "host_us": [6368.6793, 271.9677, 410.7253, 232.4167, 1057.3643, 223.4357, 381.682, 145.874, 3647.527, 108.423], "gpu_setup_us": [1587.16, 75.55, 47.93, 66.97, 1514.66]},
+    {"n": 2048, "pattern": "random", "fan_in": 64, "batch": 1, "active": 1, "active_edges": 64, "resident_us": [530.336, 6.992, 90.5127, 6.81, 1498.643, 122.514, 1.0933, 2.916, 1.1574, 2.606], "host_us": [535.0122, 32.7385, 95.1889, 25.2375, 1503.3192, 141.3115, 1.0933, 13.83, 1.1574, 12.571], "gpu_setup_us": [1750.35, 188.87, 2349.13, 184.43, 1465.63]},
+    {"n": 2048, "pattern": "random", "fan_in": 64, "batch": 1, "active": 32, "active_edges": 2066, "resident_us": [487.404, 6.866, 90.596, 5.644, 1489.623, 122.518, 3.0429, 16.164, 6.4172, 3.436], "host_us": [491.3437, 28.3233, 94.5357, 28.0033, 1493.5627, 141.9663, 3.0429, 30.171, 6.4172, 12.581], "gpu_setup_us": [1456.07, 119.28, 1431.42, 160.75, 1416.93]},
+    {"n": 2048, "pattern": "random", "fan_in": 64, "batch": 1, "active": 256, "active_edges": 16396, "resident_us": [484.484, 6.874, 90.316, 5.65, 1490.153, 122.54, 17.0199, 117.354, 46.9994, 16.254], "host_us": [489.4787, 29.8844, 95.3107, 29.5234, 1495.1477, 142.5574, 17.0199, 128.854, 46.9994, 29.611], "gpu_setup_us": [1490.12, 130.04, 1307.01, 159.09, 1369.91]},
+    {"n": 2048, "pattern": "random", "fan_in": 64, "batch": 8, "active": 1, "active_edges": 533, "resident_us": [1664.948, 13.878, 434.633, 12.114, 14910.275, 131.384, 2.216, 2.936, 3.0515, 2.61], "host_us": [1669.5595, 43.9645, 439.2445, 43.2245, 14914.8865, 162.2975, 2.216, 20.361, 3.0515, 18.4], "gpu_setup_us": [1466.83, 118.12, 1847.7, 161.69, 1931.13]},
+    {"n": 2048, "pattern": "random", "fan_in": 64, "batch": 8, "active": 32, "active_edges": 16436, "resident_us": [2041.52, 13.876, 435.573, 12.134, 14780.461, 131.298, 18.2025, 16.16, 49.7596, 3.528], "host_us": [2047.6231, 45.9995, 441.6761, 47.0795, 14786.5641, 163.0235, 18.2025, 38.351, 49.7596, 20.431], "gpu_setup_us": [1767.89, 147.13, 1431.18, 163.29, 1485.0]},
+    {"n": 2048, "pattern": "random", "fan_in": 64, "batch": 8, "active": 256, "active_edges": 130723, "resident_us": [1665.669, 13.882, 433.922, 12.096, 14634.106, 131.322, 136.949, 117.252, 412.252, 16.278], "host_us": [1679.9534, 54.15, 448.2064, 52.85, 14648.3904, 171.404, 136.949, 137.124, 412.252, 36.191], "gpu_setup_us": [1527.28, 138.68, 1420.44, 155.89, 1506.34]},
+    {"n": 2048, "pattern": "random", "fan_in": 64, "batch": 64, "active": 1, "active_edges": 4121, "resident_us": [6350.645, 62.096, 1592.326, 47.212, 127652.821, 161.974, 14.0715, 3.128, 28.6794, 2.746], "host_us": [6363.8032, 191.5071, 1605.4842, 202.3181, 127665.9792, 354.1021, 14.0715, 72.932, 28.6794, 65.142], "gpu_setup_us": [1584.39, 336.4, 1482.68, 207.88, 1510.93]},
+    {"n": 2048, "pattern": "random", "fan_in": 64, "batch": 64, "active": 32, "active_edges": 131312, "resident_us": [6645.484, 62.004, 1608.787, 47.218, 122330.556, 161.624, 146.544, 16.344, 834.894, 5.752], "host_us": [6669.7964, 205.0449, 1633.0994, 204.8349, 122354.8684, 312.6389, 146.544, 89.702, 834.894, 74.432], "gpu_setup_us": [1596.94, 356.46, 1461.46, 152.19, 1490.66]},
+    {"n": 2048, "pattern": "random", "fan_in": 64, "batch": 64, "active": 256, "active_edges": 1047300, "resident_us": [6685.725, 62.058, 1605.297, 47.262, 118126.814, 161.748, 1242.156, 116.228, 5711.476, 31.524], "host_us": [6784.7013, 272.751, 1704.2733, 272.431, 118225.7903, 384.385, 1242.156, 192.276, 5711.476, 122.924], "gpu_setup_us": [1595.53, 331.78, 1397.37, 215.33, 2014.07]},
+    {"n": 2048, "pattern": "blocked", "fan_in": 64, "batch": 1, "active": 1, "active_edges": 48, "resident_us": [469.453, 6.894, 92.7493, 5.908, 58.5578, 6.596, 1.0922, 3.144, 1.1902, 2.738], "host_us": [473.4137, 30.0436, 96.7101, 21.0526, 62.5185, 27.5936, 1.0922, 14.51, 1.1902, 13.39], "gpu_setup_us": [1545.41, 147.08, 86.21, 157.13, 1470.51]},
+    {"n": 2048, "pattern": "blocked", "fan_in": 64, "batch": 1, "active": 32, "active_edges": 2104, "resident_us": [459.833, 6.85, 90.406, 5.896, 57.3036, 6.554, 3.1084, 13.758, 6.47, 3.728], "host_us": [463.8595, 28.7535, 94.4325, 20.8835, 61.3301, 27.6125, 3.1084, 31.781, 6.47, 17.081], "gpu_setup_us": [1496.35, 130.52, 76.51, 156.43, 2014.47]},
+    {"n": 2048, "pattern": "blocked", "fan_in": 64, "batch": 1, "active": 256, "active_edges": 16288, "resident_us": [481.624, 6.882, 97.1063, 5.9, 61.577, 6.566, 18.0752, 91.976, 53.7792, 16.24], "host_us": [489.3761, 33.2489, 104.8584, 24.4779, 69.3291, 31.5089, 18.0752, 105.683, 53.7792, 29.771], "gpu_setup_us": [1477.68, 122.46, 81.22, 153.8, 1363.88]},
+    {"n": 2048, "pattern": "blocked", "fan_in": 64, "batch": 8, "active": 1, "active_edges": 496, "resident_us": [1745.681, 13.864, 433.302, 9.246, 569.127, 6.574, 2.2355, 2.964, 3.0573, 2.614], "host_us": [1750.4534, 43.4211, 438.0744, 43.3711, 573.8994, 37.4611, 2.2355, 20.951, 3.0573, 18.481], "gpu_setup_us": [1433.19, 136.27, 81.42, 155.6, 1372.38]},
+    {"n": 2048, "pattern": "blocked", "fan_in": 64, "batch": 8, "active": 32, "active_edges": 16608, "resident_us": [1787.012, 13.832, 452.273, 9.31, 578.116, 6.606, 46.643, 14.318, 145.264, 3.52], "host_us": [1796.7583, 48.8935, 462.0193, 48.9635, 587.8623, 42.4935, 46.643, 38.051, 145.264, 26.561], "gpu_setup_us": [1562.39, 137.58, 81.14, 157.76, 2476.75]},
+    {"n": 2048, "pattern": "blocked", "fan_in": 64, "batch": 8, "active": 256, "active_edges": 130872, "resident_us": [1809.533, 13.854, 434.263, 9.67, 580.736, 6.594, 192.676, 94.962, 1210.465, 16.272], "host_us": [1831.5264, 63.1024, 456.2564, 64.5624, 602.7294, 56.3724, 192.676, 120.324, 1210.465, 36.551], "gpu_setup_us": [1557.29, 168.03, 120.47, 153.47, 1510.54]},
+    {"n": 2048, "pattern": "blocked", "fan_in": 64, "batch": 64, "active": 1, "active_edges": 4160, "resident_us": [6594.693, 62.05, 1157.123, 22.594, 3954.475, 8.13, 12.7163, 3.18, 25.6963, 2.728], "host_us": [6607.2353, 184.8994, 1169.6653, 163.8584, 3967.0173, 151.3284, 12.7163, 74.473, 25.6963, 67.152], "gpu_setup_us": [1518.94, 329.53, 138.12, 168.94, 1602.89]},
+    {"n": 2048, "pattern": "blocked", "fan_in": 64, "batch": 64, "active": 32, "active_edges": 132000, "resident_us": [6515.36, 62.04, 1348.94, 22.63, 4145.061, 8.158, 147.294, 14.066, 590.247, 5.772], "host_us": [6541.359, 197.279, 1374.939, 178.339, 4171.06, 162.688, 147.294, 84.972, 590.247, 77.153], "gpu_setup_us": [1536.39, 453.5, 90.06, 154.9, 1582.57]},
+    {"n": 2048, "pattern": "blocked", "fan_in": 64, "batch": 64, "active": 256, "active_edges": 1050656, "resident_us": [7048.075, 62.024, 1196.145, 22.684, 4704.848, 8.18, 1312.838, 93.566, 5491.42, 31.462], "host_us": [7144.1213, 270.842, 1292.1913, 241.431, 4800.8943, 221.54, 1312.838, 175.635, 5491.42, 104.953], "gpu_setup_us": [1636.81, 460.57, 140.95, 143.87, 1578.58]},
+    {"n": 2048, "pattern": "random", "fan_in": 256, "batch": 1, "active": 1, "active_edges": 258, "resident_us": [460.123, 6.872, 447.003, 6.178, 1871.384, 138.096, 2.5763, 3.356, 1.2824, 2.928], "host_us": [463.94, 29.1342, 450.82, 28.2742, 1875.201, 164.9982, 2.5763, 15.43, 1.2824, 13.57], "gpu_setup_us": [1461.75, 601.47, 1461.23, 1025.1, 1781.12]},
+    {"n": 2048, "pattern": "random", "fan_in": 256, "batch": 1, "active": 32, "active_edges": 8137, "resident_us": [462.213, 6.858, 457.933, 5.898, 1861.814, 138.018, 7.6414, 19.268, 5.4371, 3.438], "host_us": [466.803, 28.804, 462.523, 28.834, 1866.404, 158.838, 7.6414, 31.281, 5.4371, 12.831], "gpu_setup_us": [1426.81, 551.57, 1454.0, 636.0, 1296.48]},
+    {"n": 2048, "pattern": "random", "fan_in": 256, "batch": 1, "active": 256, "active_edges": 65424, "resident_us": [474.804, 7.852, 677.729, 9.374, 1886.055, 138.04, 58.2156, 136.218, 41.5174, 16.242], "host_us": [479.7894, 36.8094, 682.7144, 31.3294, 1891.0404, 160.0034, 58.2156, 154.584, 41.5174, 29.911], "gpu_setup_us": [2099.83, 1627.77, 1545.62, 638.59, 1367.62]},
+    {"n": 2048, "pattern": "random", "fan_in": 256, "batch": 8, "active": 1, "active_edges": 2041, "resident_us": [1719.01, 15.118, 1754.731, 19.084, 17241.462, 138.382, 3.446, 3.104, 3.1342, 3.048], "host_us": [1723.584, 58.6306, 1759.305, 69.3006, 17246.036, 172.0636, 3.446, 22.791, 3.1342, 22.61], "gpu_setup_us": [2438.92, 670.83, 1593.86, 660.63, 1388.47]},
+    {"n": 2048, "pattern": "random", "fan_in": 256, "batch": 8, "active": 32, "active_edges": 65364, "resident_us": [1685.599, 13.636, 2405.03, 18.88, 16126.79, 138.514, 95.1527, 18.958, 91.138, 3.44], "host_us": [1691.6762, 46.5329, 2411.1072, 55.6439, 16132.8672, 173.3569, 95.1527, 52.782, 91.138, 22.66], "gpu_setup_us": [1508.5, 713.29, 4120.79, 2308.74, 88277.07]},
+    {"n": 2048, "pattern": "random", "fan_in": 256, "batch": 8, "active": 256, "active_edges": 523825, "resident_us": [1678.209, 13.606, 1733.36, 18.97, 18255.592, 138.608, 456.443, 134.75, 558.696, 16.038], "host_us": [1692.4557, 56.4281, 1747.6067, 67.5671, 18269.8387, 181.9011, 456.443, 156.395, 558.696, 37.531], "gpu_setup_us": [1508.08, 1259.22, 1632.49, 755.51, 1523.96]},
+    {"n": 2048, "pattern": "random", "fan_in": 256, "batch": 64, "active": 1, "active_edges": 16124, "resident_us": [6493.699, 61.06, 7700.654, 102.242, 123245.353, 181.17, 33.0184, 4.05, 25.7863, 2.608], "host_us": [6506.4384, 194.1446, 7713.3934, 249.1466, 123258.0924, 317.7786, 33.0184, 145.325, 25.7863, 65.072], "gpu_setup_us": [1610.83, 776.48, 2323.85, 1462.49, 1875.06]},
+    {"n": 2048, "pattern": "random", "fan_in": 256, "batch": 64, "active": 32, "active_edges": 523699, "resident_us": [6484.719, 62.196, 5966.754, 103.882, 136056.136, 181.14, 462.634, 19.836, 420.652, 5.772], "host_us": [6509.248, 195.0318, 5991.283, 251.8928, 136080.665, 330.2248, 462.634, 93.733, 420.652, 73.232], "gpu_setup_us": [1510.82, 748.14, 1662.51, 870.22, 1484.62]},
+    {"n": 2048, "pattern": "random", "fan_in": 256, "batch": 64, "active": 256, "active_edges": 4193754, "resident_us": [6361.775, 62.208, 5937.343, 104.048, 119099.722, 181.06, 3920.644, 138.772, 4294.736, 31.43], "host_us": [6455.943, 274.252, 6031.511, 327.523, 119193.89, 407.175, 3920.644, 217.486, 4294.736, 104.123], "gpu_setup_us": [1708.99, 678.14, 1846.38, 675.37, 1622.53]},
+    {"n": 2048, "pattern": "blocked", "fan_in": 256, "batch": 1, "active": 1, "active_edges": 232, "resident_us": [451.813, 6.882, 452.253, 5.622, 207.846, 20.238, 1.2304, 3.138, 1.1529, 2.732], "host_us": [455.6355, 29.638, 456.0755, 20.097, 211.6685, 36.238, 1.2304, 14.281, 1.1529, 13.23], "gpu_setup_us": [1557.23, 581.89, 319.7, 623.31, 1564.85]},
+    {"n": 2048, "pattern": "blocked", "fan_in": 256, "batch": 1, "active": 32, "active_edges": 7856, "resident_us": [457.633, 6.86, 446.593, 6.162, 207.166, 20.188, 7.4489, 19.816, 6.6771, 3.426], "host_us": [461.5497, 28.6334, 450.5097, 21.7834, 211.0827, 35.9444, 7.4489, 30.741, 6.6771, 12.441], "gpu_setup_us": [1500.62, 583.87, 323.67, 599.06, 1389.8]},
+    {"n": 2048, "pattern": "blocked", "fan_in": 256, "batch": 1, "active": 256, "active_edges": 65256, "resident_us": [453.184, 6.866, 452.533, 6.128, 208.056, 20.186, 56.6893, 145.514, 52.3536, 16.276], "host_us": [458.1642, 29.6358, 457.5132, 22.7358, 213.0362, 36.4558, 56.6893, 161.855, 52.3536, 29.65], "gpu_setup_us": [1494.91, 589.15, 337.85, 608.29, 1417.13]},
+    {"n": 2048, "pattern": "blocked", "fan_in": 256, "batch": 8, "active": 1, "active_edges": 1984, "resident_us": [1748.321, 13.86, 1739.8, 18.36, 2155.912, 20.35, 3.3218, 3.012, 3.096, 2.624], "host_us": [1752.9156, 44.0543, 1744.3946, 56.3933, 2160.5066, 53.3643, 3.3218, 20.961, 3.096, 19.491], "gpu_setup_us": [1623.77, 3123.25, 373.75, 632.05, 2425.73]},
+    {"n": 2048, "pattern": "blocked", "fan_in": 256, "batch": 8, "active": 32, "active_edges": 65344, "resident_us": [1851.223, 13.89, 1723.0, 18.472, 2188.314, 20.34, 57.8318, 20.12, 50.7336, 3.524], "host_us": [1857.3206, 47.8112, 1729.0976, 56.0112, 2194.4116, 56.3012, 57.8318, 41.911, 50.7336, 20.241], "gpu_setup_us": [3687.49, 11752.53, 483.35, 4477.77, 1662.34]},
+    {"n": 2048, "pattern": "blocked", "fan_in": 256, "batch": 8, "active": 256, "active_edges": 524696, "resident_us": [1688.149, 13.876, 1710.649, 18.456, 2254.485, 20.348, 588.207, 145.396, 490.215, 16.274], "host_us": [1702.3159, 54.6658, 1724.8159, 62.0148, 2268.6519, 64.6158, 588.207, 170.215, 490.215, 36.961], "gpu_setup_us": [8040.06, 18545.37, 353.24, 677.27, 2513.79]},
+    {"n": 2048, "pattern": "blocked", "fan_in": 256, "batch": 64, "active": 1, "active_edges": 16632, "resident_us": [6362.626, 62.026, 4529.802, 77.032, 15037.858, 24.934, 22.8832, 3.008, 29.2328, 2.598], "host_us": [6374.9833, 196.1425, 4542.1593, 303.0365, 15050.2153, 178.0125, 22.8832, 72.772, 29.2328, 68.162], "gpu_setup_us": [5728.74, 747.32, 546.38, 655.38, 1627.42]},
+    {"n": 2048, "pattern": "blocked", "fan_in": 256, "batch": 64, "active": 32, "active_edges": 525032, "resident_us": [6414.727, 62.044, 4585.464, 76.788, 15181.412, 24.94, 452.493, 20.388, 456.663, 5.782], "host_us": [6438.021, 198.2457, 4608.758, 230.9367, 15204.706, 170.0747, 452.493, 88.183, 456.663, 73.302], "gpu_setup_us": [1693.9, 760.67, 497.67, 614.81, 1476.59]},
+    {"n": 2048, "pattern": "blocked", "fan_in": 256, "batch": 64, "active": 256, "active_edges": 4199784, "resident_us": [6503.51, 62.128, 4552.073, 76.824, 17564.852, 24.916, 4470.06, 141.91, 4976.455, 31.506], "host_us": [6599.7063, 261.7507, 4648.2693, 294.2717, 17661.0483, 259.2307, 4470.06, 264.118, 4976.455, 105.623], "gpu_setup_us": [1603.2, 797.26, 614.35, 1571.76, 1592.78]},
+    {"n": 8192, "pattern": "random", "fan_in": 64, "batch": 1, "active": 1, "active_edges": 62, "resident_us": [11511.476, 282.838, 354.281, 7.644, 12015.971, 308.32, 1.4136, 3.164, 2.1715, 2.668], "host_us": [11515.6513, 308.5784, 358.4563, 35.3914, 12020.1463, 334.4994, 1.4136, 17.361, 2.1715, 15.1], "gpu_setup_us": [18073.46, 1160.66, 7433.41, 1272.11, 18117.39]},
+    {"n": 8192, "pattern": "random", "fan_in": 64, "batch": 1, "active": 128, "active_edges": 8158, "resident_us": [11135.625, 283.384, 357.921, 7.644, 12036.061, 308.296, 9.5479, 55.248, 114.5235, 9.096], "host_us": [11140.3026, 308.1306, 362.5986, 35.4726, 12040.7386, 335.7106, 9.5479, 75.913, 114.5235, 23.87], "gpu_setup_us": [17938.15, 1103.22, 7749.32, 752.67, 18943.35]},
+    {"n": 8192, "pattern": "random", "fan_in": 64, "batch": 1, "active": 1024, "active_edges": 65241, "resident_us": [11098.933, 283.478, 354.03, 7.62, 12200.296, 308.41, 78.823, 429.624, 2114.891, 55.474], "host_us": [11107.4855, 573.0142, 362.5825, 39.2792, 12208.8485, 338.9572, 78.823, 444.903, 2114.891, 73.652], "gpu_setup_us": [19525.18, 948.52, 7399.86, 1139.7, 32884.81]},
+    {"n": 8192, "pattern": "random", "fan_in": 64, "batch": 8, "active": 1, "active_edges": 493, "resident_us": [51872.032, 328.504, 1731.3, 52.55, 121651.177, 317.5, 4.4949, 2.998, 12.0595, 3.78], "host_us": [51879.7257, 410.1403, 1738.9937, 459.4313, 121658.8707, 398.5993, 4.4949, 42.721, 12.0595, 50.891], "gpu_setup_us": [18370.05, 853.18, 8060.43, 744.74, 23477.99]},
+    {"n": 8192, "pattern": "random", "fan_in": 64, "batch": 8, "active": 128, "active_edges": 65062, "resident_us": [44885.699, 330.758, 1738.061, 56.592, 120012.628, 317.558, 85.1993, 56.388, 2061.931, 10.464], "host_us": [44899.2137, 419.6398, 1751.5757, 145.0608, 120026.1427, 402.6588, 85.1993, 101.642, 2061.931, 56.281], "gpu_setup_us": [23329.33, 780.75, 10906.36, 786.16, 18332.09]},
+    {"n": 8192, "pattern": "random", "fan_in": 64, "batch": 8, "active": 1024, "active_edges": 523349, "resident_us": [42748.206, 330.724, 1791.142, 56.66, 117783.893, 317.546, 616.558, 425.712, 16785.71, 217.384], "host_us": [42796.1734, 455.1967, 1839.1094, 180.3687, 117831.8604, 435.2657, 616.558, 506.325, 16785.71, 258.797], "gpu_setup_us": [18314.74, 810.53, 8673.78, 778.51, 18396.2]},
+    {"n": 8192, "pattern": "random", "fan_in": 64, "batch": 64, "active": 1, "active_edges": 4090, "resident_us": [128375.502, 343.34, 7878.68, 399.204, 878782.579, 1059.252, 37.3454, 3.178, 92.486, 3.114], "host_us": [128411.2742, 766.977, 7914.4523, 810.439, 878818.3513, 1472.968, 37.3454, 193.126, 92.486, 181.806], "gpu_setup_us": [29049.75, 1185.06, 8124.67, 1115.9, 18602.39]},
+    {"n": 8192, "pattern": "random", "fan_in": 64, "batch": 64, "active": 128, "active_edges": 523796, "resident_us": [127415.054, 341.1, 7769.576, 366.36, 851175.034, 1058.444, 650.029, 57.042, 16735.358, 214.734], "host_us": [127496.9263, 837.2577, 7851.4483, 816.2467, 851256.9063, 1578.3497, 650.029, 241.997, 16735.358, 429.673], "gpu_setup_us": [18889.88, 1189.56, 8309.47, 1065.21, 21271.58]},
+    {"n": 8192, "pattern": "random", "fan_in": 64, "batch": 64, "active": 1024, "active_edges": 4194247, "resident_us": [129377.312, 343.992, 7919.681, 399.434, 855607.003, 1058.964, 4928.643, 433.33, 148520.35, 1649.518], "host_us": [129760.224, 1070.071, 8302.593, 1105.042, 855989.915, 1925.787, 4928.643, 686.1, 148520.35, 1907.085], "gpu_setup_us": [29195.18, 1156.61, 8662.57, 1001.75, 19249.71]},
+    {"n": 8192, "pattern": "blocked", "fan_in": 64, "batch": 1, "active": 1, "active_edges": 64, "resident_us": [9507.637, 283.13, 353.06, 6.198, 230.327, 6.064, 1.3833, 3.262, 3.3987, 2.598], "host_us": [9511.8898, 307.654, 357.3128, 26.086, 234.5798, 32.186, 1.3833, 18.05, 3.3987, 15.191], "gpu_setup_us": [16523.71, 739.5, 315.86, 831.73, 21484.38]},
+    {"n": 8192, "pattern": "blocked", "fan_in": 64, "batch": 1, "active": 128, "active_edges": 8104, "resident_us": [9728.864, 283.078, 348.04, 6.4, 225.046, 6.05, 9.4041, 30.618, 109.1035, 8.288], "host_us": [9733.6506, 308.8601, 352.8266, 27.5631, 229.8326, 32.3431, 9.4041, 50.281, 109.1035, 23.55], "gpu_setup_us": [16542.0, 766.52, 344.21, 687.79, 17489.27]},
+    {"n": 8192, "pattern": "blocked", "fan_in": 64, "batch": 1, "active": 1024, "active_edges": 64536, "resident_us": [11247.787, 283.096, 345.74, 6.264, 224.396, 6.07, 78.3557, 220.994, 1760.962, 55.554], "host_us": [11256.3482, 314.9771, 354.3012, 30.9081, 232.9572, 35.5991, 78.3557, 240.867, 1760.962, 74.642], "gpu_setup_us": [16500.4, 840.09, 320.13, 837.21, 16179.31]},
+    {"n": 8192, "pattern": "blocked", "fan_in": 64, "batch": 8, "active": 1, "active_edges": 536, "resident_us": [34539.467, 328.74, 1788.332, 15.254, 2299.217, 6.46, 6.724, 3.118, 11.8099, 2.782], "host_us": [34547.1957, 410.1288, 1796.0607, 99.0298, 2306.9457, 112.2998, 6.724, 43.461, 11.8099, 37.951], "gpu_setup_us": [25131.23, 794.39, 770.78, 777.02, 16334.03]},
+    {"n": 8192, "pattern": "blocked", "fan_in": 64, "batch": 8, "active": 128, "active_edges": 65376, "resident_us": [33729.794, 330.708, 2016.759, 16.784, 2276.627, 6.966, 81.899, 33.206, 1714.73, 10.514], "host_us": [33743.4012, 414.7966, 2030.3662, 101.5586, 2290.2342, 97.1186, 81.899, 77.343, 1714.73, 59.661], "gpu_setup_us": [16578.49, 875.84, 333.0, 677.94, 19415.6]},
+    {"n": 8192, "pattern": "blocked", "fan_in": 64, "batch": 8, "active": 1024, "active_edges": 525808, "resident_us": [33374.593, 330.998, 1706.749, 16.81, 2278.956, 6.992, 612.098, 244.826, 15933.775, 217.426], "host_us": [33421.976, 473.9718, 1754.132, 138.3928, 2326.339, 132.3528, 612.098, 326.61, 15933.775, 261.448], "gpu_setup_us": [16750.59, 800.62, 351.82, 685.17, 19835.26]},
+    {"n": 8192, "pattern": "blocked", "fan_in": 64, "batch": 64, "active": 1, "active_edges": 4128, "resident_us": [119181.864, 344.358, 4972.365, 67.222, 17968.084, 24.086, 39.004, 3.326, 90.956, 3.36], "host_us": [119217.7409, 796.9893, 5008.2419, 598.8142, 18003.9609, 395.7183, 39.004, 184.425, 90.956, 184.546], "gpu_setup_us": [17025.1, 1158.46, 981.71, 988.18, 16775.9]},
+    {"n": 8192, "pattern": "blocked", "fan_in": 64, "batch": 64, "active": 128, "active_edges": 527008, "resident_us": [111826.19, 344.054, 4713.977, 66.682, 15203.353, 23.97, 760.982, 35.242, 14126.161, 214.708], "host_us": [111907.6393, 806.5567, 4795.4263, 478.0777, 15284.8023, 439.6967, 760.982, 231.757, 14126.161, 420.682], "gpu_setup_us": [19311.06, 1185.72, 759.79, 997.96, 17933.97]},
+    {"n": 8192, "pattern": "blocked", "fan_in": 64, "batch": 64, "active": 1024, "active_edges": 4205080, "resident_us": [123480.87, 343.768, 4989.656, 66.822, 16760.919, 24.05, 6028.105, 251.032, 123359.966, 1649.94], "host_us": [124067.627, 1049.16, 5576.413, 731.542, 17347.676, 739.632, 6028.105, 486.664, 123359.966, 1926.466], "gpu_setup_us": [18127.73, 1154.23, 757.25, 965.87, 17246.14]},
+    {"n": 8192, "pattern": "random", "fan_in": 256, "batch": 1, "active": 1, "active_edges": 248, "resident_us": [11561.527, 283.06, 1927.646, 9.878, 26963.376, 605.466, 1.5747, 2.986, 2.1037, 2.638], "host_us": [11565.7, 309.6361, 1931.819, 35.0881, 26967.549, 632.1561, 1.5747, 16.531, 2.1037, 14.86], "gpu_setup_us": [22439.27, 1830.12, 16047.0, 2941.99, 17620.9]},
+    {"n": 8192, "pattern": "random", "fan_in": 256, "batch": 1, "active": 128, "active_edges": 32542, "resident_us": [11548.026, 283.102, 1882.225, 9.878, 27591.265, 606.652, 30.9342, 53.856, 101.703, 8.36], "host_us": [11552.7601, 308.1581, 1886.9591, 34.2711, 27595.9991, 632.5191, 30.9342, 73.292, 101.703, 28.421], "gpu_setup_us": [18212.28, 1833.95, 25226.37, 1871.01, 28017.13]},
+    {"n": 8192, "pattern": "random", "fan_in": 256, "batch": 1, "active": 1024, "active_edges": 262460, "resident_us": [13059.16, 283.096, 1839.013, 9.824, 26686.018, 606.8, 242.087, 421.302, 2284.476, 55.552], "host_us": [13067.719, 312.1173, 1847.572, 37.8103, 26694.577, 638.6973, 242.087, 443.363, 2284.476, 73.243], "gpu_setup_us": [20512.2, 1920.01, 15980.01, 1796.16, 19133.06]},
+    {"n": 8192, "pattern": "random", "fan_in": 256, "batch": 8, "active": 1, "active_edges": 2133, "resident_us": [45103.295, 328.978, 7196.46, 146.834, 265359.566, 673.904, 6.409, 2.8, 12.857, 2.748], "host_us": [45110.8013, 409.33, 7203.9663, 245.125, 265367.0723, 755.09, 6.409, 38.751, 12.857, 38.651], "gpu_setup_us": [18413.64, 1887.73, 16055.94, 1894.84, 17907.98]},
+    {"n": 8192, "pattern": "random", "fan_in": 256, "batch": 8, "active": 128, "active_edges": 262387, "resident_us": [47943.968, 328.804, 7422.976, 146.26, 241107.459, 673.936, 246.917, 59.37, 2179.584, 9.558], "host_us": [47958.923, 421.5067, 7437.9309, 238.1207, 241122.414, 763.6557, 246.917, 98.553, 2179.584, 46.922], "gpu_setup_us": [26250.83, 1980.01, 15726.2, 1879.99, 18157.85]},
+    {"n": 8192, "pattern": "random", "fan_in": 256, "batch": 8, "active": 1024, "active_edges": 2096636, "resident_us": [49014.338, 328.786, 7163.269, 146.178, 269859.997, 673.798, 2140.343, 460.036, 17261.503, 216.838], "host_us": [49062.4512, 449.885, 7211.3822, 269.97, 269908.1102, 799.245, 2140.343, 504.765, 17261.503, 259.508], "gpu_setup_us": [18965.74, 1929.24, 17138.89, 2083.64, 18030.01]},
+    {"n": 8192, "pattern": "random", "fan_in": 256, "batch": 64, "active": 1, "active_edges": 16471, "resident_us": [122321.936, 341.148, 28189.702, 1201.018, 1943621.661, 2328.5861, 83.229, 3.806, 104.273, 3.134], "host_us": [122357.2246, 763.862, 28224.9906, 1639.788, 1943656.9496, 2747.92, 83.229, 258.287, 104.273, 182.015], "gpu_setup_us": [20973.55, 2575.03, 33021.27, 87334.03, 19075.41]},
+    {"n": 8192, "pattern": "random", "fan_in": 256, "batch": 64, "active": 128, "active_edges": 2099183, "resident_us": [126161.228, 341.272, 29631.804, 1201.018, 1919134.27, 2329.016, 2370.813, 59.304, 17463.816, 214.546], "host_us": [126264.6947, 830.7945, 29735.2707, 1672.6095, 1919237.7367, 2931.0605, 2370.813, 253.788, 17463.816, 416.983], "gpu_setup_us": [33679.1, 2164.56, 29301.04, 2326.05, 17942.14]},
+    {"n": 8192, "pattern": "random", "fan_in": 256, "batch": 64, "active": 1024, "active_edges": 16778501, "resident_us": [129241.984, 344.108, 30002.162, 1200.85, 1931594.774, 2330.184, 17826.438, 452.17, 147054.881, 1649.894], "host_us": [129607.655, 1053.052, 30367.833, 1894.768, 1931960.445, 3086.945, 17826.438, 687.232, 147054.881, 1899.818], "gpu_setup_us": [29381.1, 2137.97, 26300.49, 2318.07, 23979.1]},
+    {"n": 8192, "pattern": "blocked", "fan_in": 256, "batch": 1, "active": 1, "active_edges": 320, "resident_us": [11661.989, 282.81, 1893.109, 8.25, 871.547, 18.758, 1.6155, 2.68, 2.121, 2.738], "host_us": [11666.1281, 308.4155, 1897.2481, 33.1675, 875.6861, 38.7885, 1.6155, 15.6, 2.121, 15.771], "gpu_setup_us": [29459.4, 1894.87, 732.85, 1822.52, 27988.37]},
+    {"n": 8192, "pattern": "blocked", "fan_in": 256, "batch": 1, "active": 128, "active_edges": 32088, "resident_us": [13453.963, 282.794, 1853.197, 8.268, 874.677, 18.79, 28.8279, 44.488, 102.773, 8.292], "host_us": [13458.6595, 309.2029, 1857.8935, 34.3349, 879.3735, 39.1649, 28.8279, 57.372, 102.773, 24.23], "gpu_setup_us": [21233.89, 2037.24, 784.39, 1712.1, 19955.56]},
+    {"n": 8192, "pattern": "blocked", "fan_in": 256, "batch": 1, "active": 1024, "active_edges": 261176, "resident_us": [13138.484, 282.82, 1840.677, 8.294, 864.746, 18.756, 228.867, 335.738, 2218.629, 55.554], "host_us": [13147.0567, 311.8881, 1849.2497, 39.1001, 873.3188, 42.4601, 228.867, 354.371, 2218.629, 73.362], "gpu_setup_us": [21239.79, 1829.95, 731.1, 1620.89, 18899.82]},
+    {"n": 8192, "pattern": "blocked", "fan_in": 256, "batch": 8, "active": 1, "active_edges": 2136, "resident_us": [49920.885, 331.116, 7207.471, 53.44, 9222.993, 21.562, 5.9466, 2.87, 12.259, 2.774], "host_us": [49928.5757, 417.6606, 7215.1617, 131.8526, 9230.6837, 107.1016, 5.9466, 38.472, 12.259, 38.231], "gpu_setup_us": [17973.36, 2580.89, 928.68, 1571.94, 18122.58]},
+    {"n": 8192, "pattern": "blocked", "fan_in": 256, "batch": 8, "active": 128, "active_edges": 265224, "resident_us": [43195.528, 330.63, 6933.173, 62.648, 8640.116, 21.562, 246.717, 48.596, 2190.548, 10.418], "host_us": [43209.3284, 428.9717, 6946.9734, 1217.8257, 8653.9164, 112.1917, 246.717, 87.833, 2190.548, 47.091], "gpu_setup_us": [17999.15, 4991.74, 990.39, 1558.66, 17576.07]},
+    {"n": 8192, "pattern": "blocked", "fan_in": 256, "batch": 8, "active": 1024, "active_edges": 2102224, "resident_us": [43420.755, 331.014, 6948.643, 53.486, 9522.433, 21.594, 2255.809, 366.134, 18328.673, 217.348], "host_us": [43469.3115, 490.5588, 6997.1995, 161.7388, 9570.9895, 168.6988, 2255.809, 438.383, 18328.673, 260.008], "gpu_setup_us": [18159.49, 1886.25, 1531.37, 1772.96, 19728.15]},
+    {"n": 8192, "pattern": "blocked", "fan_in": 256, "batch": 64, "active": 1, "active_edges": 17072, "resident_us": [126452.697, 343.828, 18773.697, 308.928, 69009.171, 84.6, 47.9465, 3.402, 92.6193, 3.346], "host_us": [126486.1267, 727.3955, 18807.1267, 813.1775, 69042.6007, 577.1295, 47.9465, 210.357, 92.6193, 202.306], "gpu_setup_us": [26583.88, 2180.18, 1787.16, 2441.05, 22373.27]},
+    {"n": 8192, "pattern": "blocked", "fan_in": 256, "batch": 64, "active": 128, "active_edges": 2103832, "resident_us": [113640.653, 344.0, 19584.422, 308.79, 74337.815, 85.18, 2719.824, 50.04, 17287.592, 215.046], "host_us": [113715.1253, 766.6233, 19658.8943, 740.6223, 74412.2873, 607.4183, 2719.824, 246.627, 17287.592, 514.326], "gpu_setup_us": [18240.07, 2171.15, 1793.68, 2210.83, 22132.35]},
+    {"n": 8192, "pattern": "blocked", "fan_in": 256, "batch": 64, "active": 1024, "active_edges": 16781256, "resident_us": [126135.298, 344.238, 18705.755, 308.898, 61637.015, 84.628, 20538.122, 370.614, 149929.449, 1650.56], "host_us": [126509.51, 1143.185, 19079.967, 1030.242, 62011.227, 901.368, 20538.122, 609.419, 149929.449, 1896.489], "gpu_setup_us": [18499.86, 2426.32, 1415.21, 1963.84, 17881.36]},
+    {"n": 8192, "pattern": "random", "fan_in": 1024, "batch": 1, "active": 1, "active_edges": 1057, "resident_us": [11204.894, 283.1, 7873.912, 26.114, 30354.973, 707.758, 2.2545, 2.792, 2.104, 2.708], "host_us": [11211.4522, 310.771, 7880.4702, 51.824, 30361.5312, 734.594, 2.2545, 15.6, 2.104, 15.02], "gpu_setup_us": [21261.38, 5167.3, 18078.03, 6830.41, 17404.58]},
+    {"n": 8192, "pattern": "random", "fan_in": 1024, "batch": 1, "active": 128, "active_edges": 131210, "resident_us": [11174.653, 283.082, 7973.725, 26.026, 30321.032, 658.228, 113.9185, 64.316, 118.6785, 8.326], "host_us": [11179.3206, 307.7131, 7978.3926, 49.7061, 30325.6996, 685.7541, 113.9185, 87.263, 118.6785, 24.76], "gpu_setup_us": [29015.46, 5189.84, 25136.3, 6815.41, 21922.63]},
+    {"n": 8192, "pattern": "random", "fan_in": 1024, "batch": 1, "active": 1024, "active_edges": 1049240, "resident_us": [12896.426, 283.212, 7642.485, 26.068, 29987.722, 658.26, 952.029, 495.342, 2192.617, 55.57], "host_us": [12904.9708, 321.0959, 7651.0298, 54.1279, 29996.2668, 686.3269, 952.029, 510.526, 2192.617, 73.242], "gpu_setup_us": [26445.93, 5775.22, 19841.65, 6368.93, 18632.77]},
+    {"n": 8192, "pattern": "random", "fan_in": 1024, "batch": 8, "active": 1, "active_edges": 8140, "resident_us": [41451.564, 328.542, 27646.75, 280.268, 300682.294, 748.332, 11.0764, 2.792, 12.084, 2.722], "host_us": [41459.1098, 418.6015, 27654.2958, 363.5405, 300689.8398, 831.2655, 11.0764, 38.352, 12.084, 37.931], "gpu_setup_us": [18761.22, 5304.83, 18189.38, 5658.73, 17456.02]},
+    {"n": 8192, "pattern": "random", "fan_in": 1024, "batch": 8, "active": 128, "active_edges": 1048551, "resident_us": [41676.551, 328.814, 28528.867, 280.264, 303375.976, 746.71, 942.739, 71.252, 2222.048, 10.422], "host_us": [41695.7944, 436.8175, 28548.1104, 372.9755, 303395.2194, 841.1895, 942.739, 114.264, 2222.048, 46.972], "gpu_setup_us": [18076.15, 6639.79, 27999.3, 5560.29, 17952.62]},
+    {"n": 8192, "pattern": "random", "fan_in": 1024, "batch": 8, "active": 1024, "active_edges": 8388755, "resident_us": [45681.054, 328.934, 29679.443, 280.364, 296166.665, 747.65, 9864.013, 499.026, 19730.606, 216.934], "host_us": [45729.1005, 457.8795, 29727.4895, 401.6165, 296214.7115, 873.6025, 9864.013, 551.607, 19730.606, 258.728], "gpu_setup_us": [17776.14, 5508.92, 19530.68, 5861.0, 19002.69]},
+    {"n": 8192, "pattern": "random", "fan_in": 1024, "batch": 64, "active": 1, "active_edges": 65534, "resident_us": [127316.714, 340.622, 143835.722, 2283.9341, 2427660.814, 2541.6019, 156.355, 3.774, 108.1885, 3.132], "host_us": [127352.7014, 733.9619, 143871.7094, 2782.1749, 2427696.8014, 3190.1469, 156.355, 185.916, 108.1885, 183.835], "gpu_setup_us": [18461.31, 5851.17, 26958.81, 5578.95, 19486.59]},
+    {"n": 8192, "pattern": "random", "fan_in": 1024, "batch": 64, "active": 128, "active_edges": 8390638, "resident_us": [140104.768, 343.762, 141616.814, 2482.244, 2226277.373, 2536.2539, 10043.899, 120.578, 17687.633, 214.526], "host_us": [140185.964, 809.562, 141698.01, 3017.059, 2226358.569, 3013.34, 10043.899, 330.45, 17687.633, 414.153], "gpu_setup_us": [24232.56, 5655.19, 27162.53, 6022.53, 19015.08]},
+    {"n": 8192, "pattern": "random", "fan_in": 1024, "batch": 64, "active": 1024, "active_edges": 67122123, "resident_us": [127233.301, 344.694, 120662.17, 2482.2199, 2088954.001, 2739.764, 78756.842, 944.05, 153099.517, 1649.398], "host_us": [127633.573, 1085.433, 121062.442, 3208.239, 2089354.273, 3480.957, 78756.842, 1184.616, 153099.517, 1889.918], "gpu_setup_us": [18760.44, 5798.94, 27952.43, 5656.38, 19047.25]},
+    {"n": 8192, "pattern": "blocked", "fan_in": 1024, "batch": 1, "active": 1, "active_edges": 1080, "resident_us": [11273.207, 283.08, 7829.41, 22.154, 3945.622, 68.228, 2.1908, 2.734, 2.1816, 2.636], "host_us": [11279.7126, 309.4026, 7835.9156, 50.5756, 3952.1276, 89.0366, 2.1908, 14.93, 2.1816, 15.201], "gpu_setup_us": [19926.69, 5389.14, 3187.09, 5483.5, 17938.5]},
+    {"n": 8192, "pattern": "blocked", "fan_in": 1024, "batch": 1, "active": 128, "active_edges": 130088, "resident_us": [11436.532, 283.118, 7757.008, 22.142, 3957.111, 68.214, 106.7135, 67.504, 111.4935, 8.288], "host_us": [11441.2041, 308.8308, 7761.6801, 49.4928, 3961.7831, 87.9548, 106.7135, 81.483, 111.4935, 23.351], "gpu_setup_us": [18916.41, 5761.98, 2790.61, 5220.03, 18855.43]},
+    {"n": 8192, "pattern": "blocked", "fan_in": 1024, "batch": 1, "active": 1024, "active_edges": 1045944, "resident_us": [11406.29, 283.382, 7815.99, 24.052, 3893.83, 75.06, 1239.818, 568.122, 2254.219, 60.896], "host_us": [11414.8541, 312.7951, 7824.5541, 54.1671, 3902.3941, 104.0191, 1239.818, 584.618, 2254.219, 73.672], "gpu_setup_us": [18783.51, 5597.27, 3494.56, 5217.37, 18641.98]},
+    {"n": 8192, "pattern": "blocked", "fan_in": 1024, "batch": 8, "active": 1, "active_edges": 7856, "resident_us": [41206.846, 329.732, 29867.239, 173.016, 41891.248, 72.802, 10.7636, 2.866, 12.3627, 3.04], "host_us": [41214.5165, 411.382, 29874.9095, 252.286, 41898.9185, 147.904, 10.7636, 40.671, 12.3627, 39.891], "gpu_setup_us": [23773.84, 5290.94, 2883.48, 5446.72, 23688.52]},
+    {"n": 8192, "pattern": "blocked", "fan_in": 1024, "batch": 8, "active": 128, "active_edges": 1050320, "resident_us": [45070.255, 329.122, 28286.59, 183.928, 37266.526, 77.858, 910.328, 74.178, 2201.718, 10.42], "host_us": [45083.6444, 416.7276, 28299.9794, 266.2136, 37279.9154, 155.9796, 910.328, 112.764, 2201.718, 47.122], "gpu_setup_us": [18412.83, 6258.03, 2735.7, 5083.77, 25568.27]},
+    {"n": 8192, "pattern": "blocked", "fan_in": 1024, "batch": 8, "active": 1024, "active_edges": 8383400, "resident_us": [44641.742, 330.608, 28957.75, 184.01, 34292.734, 77.976, 9277.285, 563.658, 18140.567, 217.446], "host_us": [44689.8335, 447.6302, 29005.8415, 306.4562, 34340.8255, 226.1442, 9277.285, 612.429, 18140.567, 286.078], "gpu_setup_us": [25630.89, 5622.99, 2862.16, 8399.09, 19553.66]},
+    {"n": 8192, "pattern": "blocked", "fan_in": 1024, "batch": 64, "active": 1, "active_edges": 65152, "resident_us": [128083.058, 344.464, 92945.518, 1300.32, 250348.776, 323.528, 88.2393, 3.784, 90.636, 3.37], "host_us": [128121.0506, 790.8191, 92983.5106, 1745.7681, 250386.7686, 748.9381, 88.2393, 183.596, 90.636, 181.795], "gpu_setup_us": [20083.18, 5711.59, 3512.78, 5484.04, 18383.42]},
+    {"n": 8192, "pattern": "blocked", "fan_in": 1024, "batch": 64, "active": 128, "active_edges": 8391624, "resident_us": [130924.915, 344.104, 83657.322, 1300.2861, 261818.73, 323.708, 11817.173, 78.038, 17816.807, 214.786], "host_us": [131006.6243, 825.699, 83739.0313, 1768.558, 261900.4393, 784.948, 11817.173, 276.208, 17816.807, 414.353], "gpu_setup_us": [26104.62, 6162.42, 3480.94, 5488.45, 18250.75]},
+    {"n": 8192, "pattern": "blocked", "fan_in": 1024, "batch": 64, "active": 1024, "active_edges": 67105824, "resident_us": [127571.512, 343.828, 92481.884, 1300.372, 278650.547, 323.608, 84340.323, 588.124, 149800.065, 1649.6561], "host_us": [127956.004, 1278.688, 92866.376, 2230.848, 279035.039, 1281.838, 84340.323, 818.535, 149800.065, 1888.938], "gpu_setup_us": [21729.49, 7574.37, 5212.79, 5816.92, 18581.61]}
+  ]
+}
