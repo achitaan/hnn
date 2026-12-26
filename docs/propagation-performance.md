@@ -23,6 +23,8 @@ Dale violations. HNN applies decay, checks threshold and refractory state, and
 can teach synapses between arrivals. Even a perfectly rounded sum can lose
 that information. The matrix kernels below stay outside the simulator.
 
+The [arrival audit](arrival-timing.md) counted 1,220,017 synaptic deliveries in seven HNN workloads. Only six of the 990,485 arrival times involved multiple sources, each sending to different targets. In a separate 960-lesson comparison, freezing the weight at emission changed 2,732 spike voltages. The times and learned weights still matched on those lessons. A two-neuron example produced an extra spike and changed the final weight from 0.306524 to 1.467752.
+
 ## Workloads and measurements
 
 The [runner](../benchmarks/propagation/run.py) uses synthetic directed graphs.

@@ -154,6 +154,8 @@ The [workflow results](../results/engine_workloads_dev.json) include Python over
 
 The clearest gain was in multi-item Sorter practice, which schedules many weak probes. The one-item result was close to even and sensory learning was slightly slower. Each Sorter row uses a different number of classes, so compare the two kernels within each row. Speedup is the median of the paired ratios. The times shown separately are medians over each build’s runs. The middle 50% uses the first and third quartiles from Python’s `statistics.quantiles`.
 
+The [arrival audit](arrival-timing.md) replays all seven cases with the Python reference and counts which deliveries coincide. It also checks the effect of using a weight from firing time during learning.
+
 ### Full training from scratch
 
 The [checkpoint comparison](../results/engine_training_dev.json) used the [training and evaluation commands](integration.md#comparing-like-training-runs) at seed 42. We ran both the default word rules and `--learned-operations`, each in a separate directory. We compared one fresh run of the revised engine at `961c73f` to two independent runs of the older build at `2257606`, within each setting.

@@ -1,0 +1,162 @@
+{
+  "seeds": [1, 2, 3, 4],
+  "final": false,
+  "method": "Production, a control that also stores the weight at emission, and a build using the stored weight just for the voltage calculation. All three read the current weight for plasticity. Start every sequence from the bundled stage_6 checkpoint and use stage_id=5. Input hashes matched on every lesson. New libraries were compiled independently for the replay.",
+  "conditions": "The short run uses the canonical inputs from the experience workload. The longer runs use ten draws per core concept with default variation and noise, from a separately seeded and shuffled dataset per run. No changes to the source or checkpoint in the repository.",
+  "hash": "For the longer runs, a SHA-256 over the series of input digest, state digest immediately after the kernel call, deliveries, spike trace digest, state digest after experience and spike count. The control matches the production build. The only differing fields in the third build were spike voltage and membrane voltage.",
+  "two_neurons": {
+    "live": {
+      "times": [0.0, 1.0, 1.5],
+      "cells": [0, 0, 1],
+      "sources": [-1, -1, -1],
+      "v": [1.5, 1.5, 1.5],
+      "weight": 0.30652350187301636,
+      "target_v": 0.5751398801803589
+    },
+    "control": {
+      "times": [0.0, 1.0, 1.5],
+      "cells": [0, 0, 1],
+      "sources": [-1, -1, -1],
+      "v": [1.5, 1.5, 1.5],
+      "weight": 0.30652350187301636,
+      "target_v": 0.5751398801803589
+    },
+    "at_send": {
+      "times": [0.0, 1.0, 1.5, 3.0],
+      "cells": [0, 0, 1, 1],
+      "sources": [-1, -1, -1, 0],
+      "v": [1.5, 1.5, 1.5, 1.125],
+      "weight": 1.4677519798278809,
+      "target_v": 0.0
+    }
+  },
+  "canonical": {
+    "seed": 1,
+    "repeats": 1,
+    "control_matches": true,
+    "objects": ["apple", "coffee", "ice", "bell"],
+    "live_sha256": "8146547b91b00721831a9c7b0433bd9da15fd27f9a1531adea8d8f17b0f7a22c",
+    "send_sha256": "6a01d749be661163f3e2824c4a55ae32600ed6203720178047e8b1c6ec3ce848",
+    "live_spikes": 2433,
+    "send_spikes": 2433,
+    "differences_after_return": {"v": 1},
+    "synapses": 304378,
+    "calls": [
+      {
+        "call": 1,
+        "live_spikes": 603,
+        "at_send_spikes": 603,
+        "live_events": 58215,
+        "at_send_events": 58215,
+        "spike_field_differences": {"spike_v": 3},
+        "state_differences": {}
+      },
+      {
+        "call": 2,
+        "live_spikes": 591,
+        "at_send_spikes": 591,
+        "live_events": 56870,
+        "at_send_events": 56870,
+        "spike_field_differences": {"spike_v": 3},
+        "state_differences": {}
+      },
+      {
+        "call": 3,
+        "live_spikes": 588,
+        "at_send_spikes": 588,
+        "live_events": 58566,
+        "at_send_events": 58566,
+        "spike_field_differences": {"spike_v": 7},
+        "state_differences": {}
+      },
+      {
+        "call": 4,
+        "live_spikes": 651,
+        "at_send_spikes": 651,
+        "live_events": 67367,
+        "at_send_events": 67367,
+        "spike_field_differences": {"spike_v": 4},
+        "state_differences": {"v": 1}
+      }
+    ],
+    "library_sha256": {
+      "control": "51ffb137b43a9977cc91e2ac5a63fae0fbf915451d63c81654dda9ca89a70d2d",
+      "frozen": "82dd9e640113d81dab3853878dfd28263cbc11ce5dbb65e878d418cc613299c6"
+    }
+  },
+  "noisy": [
+    {
+      "seed": 1,
+      "lessons": 240,
+      "spikes": 140213,
+      "deliveries": 13593594,
+      "different_spike_voltages": 681,
+      "lessons_with_different_spike_voltages": 209,
+      "lessons_with_different_end_state": 5,
+      "different_voltage_after_last_lesson": 0,
+      "inputs_sha256": "5fe771c304fe3a9904060af42d0aad82bdcf396bd4f8fa620c412f20fe91fca7",
+      "sha256": {
+        "live": "10143e5fec1544493b9c168828faba56b9541968cc132f9eac07bca536d98600",
+        "control": "10143e5fec1544493b9c168828faba56b9541968cc132f9eac07bca536d98600",
+        "at_send": "b7e2cf296607b5a9c200a268315d165779eabb1bb42e08d970b3e56e6a5da912"
+      }
+    },
+    {
+      "seed": 2,
+      "lessons": 240,
+      "spikes": 140096,
+      "deliveries": 13585094,
+      "different_spike_voltages": 687,
+      "lessons_with_different_spike_voltages": 209,
+      "lessons_with_different_end_state": 2,
+      "different_voltage_after_last_lesson": 0,
+      "inputs_sha256": "85cee6cb5ca4f2fe3ab566a1274c5134e37308f595a369267f0ad0be634b8c3c",
+      "sha256": {
+        "live": "5dcfb6c04a6c1ea0c3e22a5400bba63063d4b3a82a6f46e91c3e0b9d3f953e78",
+        "control": "5dcfb6c04a6c1ea0c3e22a5400bba63063d4b3a82a6f46e91c3e0b9d3f953e78",
+        "at_send": "aee6a084e93f72411d576723fda4910da25f43488d8036a8dec3d8cd08d3bf5a"
+      }
+    },
+    {
+      "seed": 3,
+      "lessons": 240,
+      "spikes": 140159,
+      "deliveries": 13609976,
+      "different_spike_voltages": 696,
+      "lessons_with_different_spike_voltages": 206,
+      "lessons_with_different_end_state": 4,
+      "different_voltage_after_last_lesson": 0,
+      "inputs_sha256": "b2e0c79a569aad5821854856bfd9594dcdb2ccb7760d7bb0fcc433d16c153039",
+      "sha256": {
+        "live": "0ba1105ce2f7dcaf49a7c5503b15ddbdabe83d2e3b73381c066b47d40cbbe3fc",
+        "control": "0ba1105ce2f7dcaf49a7c5503b15ddbdabe83d2e3b73381c066b47d40cbbe3fc",
+        "at_send": "da2ab867592fca6336f862b01d46a6e32ef71f8965ba2970f9b4bdf12e2d9fe6"
+      }
+    },
+    {
+      "seed": 4,
+      "lessons": 240,
+      "spikes": 139915,
+      "deliveries": 13566534,
+      "different_spike_voltages": 668,
+      "lessons_with_different_spike_voltages": 202,
+      "lessons_with_different_end_state": 3,
+      "different_voltage_after_last_lesson": 0,
+      "inputs_sha256": "e93b888f9ebe3f4690f59f4d8b9885f9038cd6273d5b782676c969026b9c2af6",
+      "sha256": {
+        "live": "d4e348d53956ae433433da7e15f802ad2e2b819832bc4266a31c0b146fd964ec",
+        "control": "d4e348d53956ae433433da7e15f802ad2e2b819832bc4266a31c0b146fd964ec",
+        "at_send": "83a1fa8775d924afa996f8559e657f9389e82dea1c6b9f0d33b108b45cfae271"
+      }
+    }
+  ],
+  "totals": {
+    "lessons": 960,
+    "spikes": 560383,
+    "deliveries": 54355198,
+    "different_spike_voltages": 2732,
+    "lessons_with_different_spike_voltages": 826,
+    "lessons_with_different_end_state": 14,
+    "different_voltage_after_last_lesson": 0
+  }
+}
