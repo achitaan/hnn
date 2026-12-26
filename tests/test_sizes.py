@@ -32,6 +32,15 @@ def test_bad_sizes_never_build_an_empty_circuit(size):
         SentenceCircuit({}, [], seed=0, size=size)
 
 
+@pytest.mark.parametrize("how", ["company", "usage"])
+def test_word_kind_budget_applies_to_both_sorters(how):
+    from neurogenesis.language.listener import find_kinds
+
+    heard = [("the", "dog", "runs", "."), ("a", "cat", "sits", ".")] * 32
+    kinds, _, _ = find_kinds(heard, seed=1, how=how, n_kinds=3)
+    assert kinds and set(kinds.values()) <= {0, 1, 2}
+
+
 def test_size_is_saved_and_older_circuits_still_load(tmp_path):
     sentences = [("the", "dog", "runs", "."), ("the", "dogs", "run", ".")]
     c = SentenceCircuit({}, sorted(set(sum(sentences, ()))), seed=1, size=2)
