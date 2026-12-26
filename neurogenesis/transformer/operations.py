@@ -58,6 +58,32 @@ class Operations:
     def __init__(self) -> None:
         self.weights: Dict[str, np.ndarray] = {}
 
+    def conversation_relation(self, word: str) -> Optional[str]:
+        """Read one learned effect in the vocabulary of the conversation circuit.
+
+        That circuit can track a side or a neighbour, or switch away from
+        the thing just mentioned. A longer step has no corresponding role.
+        """
+        weights = self.weights.get(word)
+        if weights is None:
+            return None
+        step = int(np.argmax(weights[1:]))
+        if weights[step + 1] <= self.DOES_NOTHING:
+            # With no strong step, a suppressed peak leaves the alternative.
+            return "rel_other" if 1 + weights[0] + weights[1 + STEPS.index(0)] < 0 else None
+        if abs(STEPS[step]) != 1:
+            return None
+        # A neighbour on either side can be valid. Try a named object at
+        # each end of a row, where there is only one possible neighbour.
+        row = np.eye(4)
+        for start, neighbour in ((0, 1), (3, 2)):
+            scores = self.evidence([([word], row[start])])
+            if scores[neighbour] <= max(s for i, s in enumerate(scores) if i != neighbour):
+                break
+        else:
+            return "rel_adjacent"
+        return "rel_left" if STEPS[step] < 0 else "rel_right"
+
     def _acting_together(self, words: Sequence[str]) -> List[List[str]]:
         """Runs of neighbouring words that do something, the last run first."""
         runs: List[List[str]] = [[]]

@@ -712,7 +712,10 @@ class SpikingCorticalTransformer:
         places = np.eye(n)
         maps: Dict[str, Optional[np.ndarray]] = {a: keys[:, i] for a, i in _ATTR_TO_IDX.items()}
         maps.update({POS_KEYS[k]: places[min(k, n - 1)] for k in range(3)}, pos_last=places[-1])
-        lit_by = {w: maps.get(meaning) for w, meaning in self.hear(list(dict.fromkeys(words)))}
+        # Conversation may also have taught a word a grammatical role, e.g.
+        # "not" can turn a claim around. Keep its learned effect for raw prompts.
+        lit_by = {w: maps.get(meaning) for w, meaning in self.hear(list(dict.fromkeys(words)))
+                  if meaning != NOT and meaning not in REL_KEYS}
         lit_by.update({sl.entity_name: places[i] for i, sl in enumerate(slots)})
         return described_things(words, lit_by, previous, n, lesson)
 

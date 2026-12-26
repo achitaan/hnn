@@ -166,6 +166,12 @@ class Listener:
         if word not in self._meanings:
             self._meanings[word] = dict(self.model.hear([word])).get(word)
         if self._meanings[word] is None and word not in self.little and word not in self.model.sensory_brain.noun_word_to_slot:
+            # Only consider content words from conversation lessons. A preposition
+            # such as "of" can share the effect of the words beside it.
+            if self.model.operations is not None and word in self.content:
+                relation = self.model.operations.conversation_relation(word)
+                if relation is not None:
+                    return relation
             return self.meanings.like(word, FELT_QUALITIES) or (word if self.meanings.has_own(word) else None)
         return self._meanings[word]
 
@@ -1326,6 +1332,10 @@ def revisit_relations(model: SpikingCorticalTransformer, seed: int, n: int = 160
     two things can pass for "not". Each such word that keeps leading to the wrong thing is
     learned again from pointing, among more things. Returns the words learned again.
     """
+    # The fixed-list refresher cannot teach an operation. It would reward a
+    # position that often happens to be correct, such as the middle of three.
+    if model.operations is not None:
+        return []
     train = build_reasoning_datasets(seed=seed)["train"]
     lessons = [
         x for x in build_word_lessons(train, 12 * n, seed + 7, ("relation",)) if len(x.scene) >= 3

@@ -89,6 +89,8 @@ def test_saving_keeps_what_was_learned(taught, tmp_path):
     q = "i see a fire , a ice , a rock . i touch the one that is not hard ."
     assert again.think_and_generate(q).generated_text == taught.think_and_generate(q).generated_text
     assert again.operations.weights.keys() == taught.operations.weights.keys()
+    for word, weights in taught.operations.weights.items():
+        np.testing.assert_array_equal(again.operations.weights[word], weights)
 
 
 def test_it_means_the_thing_talked_about(taught):
@@ -116,3 +118,71 @@ def test_untold_folds_keep_independent_copies_of_learned_operations(taught, monk
     assert learner.operations is not taught.operations
     np.testing.assert_array_equal(learner.operations.weights["not"], taught.operations.weights["not"])
     assert not np.shares_memory(learner.operations.weights["not"], taught.operations.weights["not"])
+
+
+def test_conversation_reads_the_induced_step_even_when_one_side_is_weaker():
+    from neurogenesis.transformer.operations import STEPS
+
+    ops = Operations()
+    for label, changes, meaning in (
+        ("leftward", {-1: .75}, "rel_left"),
+        ("rightward", {1: .75}, "rel_right"),
+        ("left_with_tied_alternatives", {-1: .8, 0: -1.2}, "rel_left"),
+        ("neighbour", {-1: .8, 0: -1.2, 1: .1}, "rel_adjacent"),
+        ("alternative", {0: -1.2}, "rel_other"),
+        ("invented", {2: .9}, None),
+        ("weak", {1: .01}, None),
+    ):
+        ops.weights[label] = np.array([0., *(changes.get(k, 0.) for k in STEPS)])
+        assert ops.conversation_relation(label) == meaning
+    assert ops.conversation_relation("unknown") is None
+
+
+def test_conversation_keeps_relations_instead_of_relearning_a_fixed_position(taught, tmp_path):
+    from neurogenesis.conversation.conversation import Conversation, Listener, revisit_relations
+    from neurogenesis.conversation.lessons import IDENTIFY, PHRASE, PICKS, Lesson, tag_reference
+    from neurogenesis.transformer.operations import STEPS
+
+    model = copy.deepcopy(taught)
+    # A learned effect alone is insufficient. The listener also has to learn
+    # which words pick an object and which are only part of the phrase.
+    weights = np.array([0., *({-1: .7, 0: -1.2, 1: .6}.get(k, 0.) for k in STEPS)])
+    model.operations.weights.update(glim=weights, ziff=weights.copy())
+    assert revisit_relations(model, 42) == []
+    listener = Listener(model)
+    listener.notice([Lesson(IDENTIFY, ("glim", "ziff"), (PICKS, PHRASE))])
+    assert listener.meaning("glim") == "rel_adjacent"
+    assert listener.meaning("ziff") is None
+    path = tmp_path / "conversation.npz"
+    Conversation(model, listener).save(path)
+    talk = Conversation.load(path)
+    assert talk.listener.meaning("glim") == "rel_adjacent"
+    assert talk.listener.meaning("ziff") is None
+    talk.scene = ["apple", "bell", "ice", "fire"]
+    for anchor, target in ((0, 1), (3, 2)):
+        tagged = tag_reference("the one beside the {n}", n=talk.scene[anchor])
+        words, parts = zip(*tagged)
+        reference = ["glim" if w == "beside" else w for w in words]
+        pointed = talk._point(reference, parts, "touch_feel")
+        result = talk._think(*pointed, 0)
+        assert result.attended_slot == target and result.simultaneous_count == 0
+
+
+def test_learning_the_grammatical_role_of_not_keeps_its_effect_on_a_map(taught):
+    from neurogenesis.conversation.conversation import Listener
+    from neurogenesis.conversation.lessons import CONFIRM, TURNS, Lesson
+    from neurogenesis.transformer.word_learning import NOT
+
+    model = copy.deepcopy(taught)
+    slots = model.encode_scene_to_working_memory(["fire", "ice"])
+
+    def scores():
+        described = model._described(["not", "hot"], slots, None)
+        return model.operations.evidence(described)
+
+    before = scores()
+    listener = Listener(model)
+    listener.notice([Lesson(CONFIRM, ("not",), (TURNS,))])
+    assert listener.meaning("not") == NOT
+    np.testing.assert_array_equal(scores(), before)
+    assert np.argmax(before) == 1
