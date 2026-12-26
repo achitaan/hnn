@@ -18,6 +18,10 @@
 #include <limits>
 #include <vector>
 
+#if defined(__AVX2__)
+#include <immintrin.h>
+#endif
+
 namespace {
 
 struct SpikeEvent {
@@ -317,6 +321,20 @@ inline float clampf(float val, float lo, float hi) {
     if (val > hi) return hi;
     return val;
 }
+
+#if defined(__AVX2__)
+// Each lane updates one weight, outside the event loop. As in clampf(),
+// a strict lower-bound violation wins. MINPS takes its second operand
+// on ties or unordered comparisons, preserving signed zero and NaNs.
+inline __m256 scale_weights(__m256 weights, __m256 factors, __m256 enabled,
+                            const float* lo, const float* hi) {
+    const __m256 scaled = _mm256_mul_ps(weights, factors);
+    const __m256 minimum = _mm256_loadu_ps(lo);
+    const __m256 capped = _mm256_min_ps(_mm256_loadu_ps(hi), scaled);
+    const __m256 clipped = _mm256_blendv_ps(capped, minimum, _mm256_cmp_ps(scaled, minimum, _CMP_LT_OQ));
+    return _mm256_blendv_ps(weights, clipped, enabled);
+}
+#endif
 
 }  // namespace
 
@@ -813,32 +831,47 @@ void apply_homeostasis(
         std::fill(post_sums.begin() + j_min, post_sums.begin() + j_max + 1, 0.0f);
         for (int32_t s = s0; s < s1; ++s) {
             int32_t j = syn_post[s];
-            if (!is_inhibitory[j] && !is_lesioned[j]) {
-                post_sums[j] += syn_weight[s];
-            }
+            post_sums[j] += syn_weight[s];
         }
 
-        if (target > 0.0f) {
-            for (int32_t s = s0; s < s1; ++s) {
-                int32_t j = syn_post[s];
-                if (is_inhibitory[j] || is_lesioned[j]) continue;
-                float gsum = post_sums[j];
-                if (gsum > 1e-6f) {
-                    float scale = target / gsum;
-                    float blended = 1.0f + 0.5f * (scale - 1.0f);
-                    syn_weight[s] = clampf(syn_weight[s] * blended, syn_w_min[s], syn_w_max[s]);
-                }
+        // Test eligibility per post. Contributions to each sum remain in
+        // synapse order, including when many edges share a post. A negative
+        // sentinel leaves a weight alone. Zero is a valid scale.
+        constexpr float unchanged = -1.0f;
+        const bool normalize = target > 0.0f;
+        const float cutoff = normalize ? 1e-6f : -target;
+        const float amount = normalize ? target : -target;
+        const auto factor_for = [&](int32_t j) {
+            if (is_inhibitory[j] || is_lesioned[j]) return unchanged;
+            float sum = post_sums[j];
+            if (!(sum > cutoff)) return unchanged;
+            float scale = amount / sum;
+            return normalize ? 1.0f + 0.5f * (scale - 1.0f) : scale;
+        };
+        // Sparse tracts can span a large range of post IDs. Only cache
+        // the factors when this takes fewer divisions than scaling by edge.
+        const bool cache = (s1 - s0 > j_max - j_min + 1);
+        int32_t s = s0;
+        if (cache) {
+            for (int32_t j = j_min; j <= j_max; ++j) {
+                post_sums[j] = factor_for(j);
             }
-        } else {
-            float cap = -target;
-            for (int32_t s = s0; s < s1; ++s) {
-                int32_t j = syn_post[s];
-                if (is_inhibitory[j] || is_lesioned[j]) continue;
-                float gsum = post_sums[j];
-                if (gsum > cap) {
-                    float scale = cap / gsum;
-                    syn_weight[s] = clampf(syn_weight[s] * scale, syn_w_min[s], syn_w_max[s]);
-                }
+#if defined(__AVX2__)
+            for (; s1 - s >= 8; s += 8) {
+                const auto* ids = reinterpret_cast<const __m256i*>(syn_post + s);
+                __m256 scales = _mm256_i32gather_ps(post_sums.data(), _mm256_loadu_si256(ids), 4);
+                __m256 active = _mm256_cmp_ps(scales, _mm256_set1_ps(unchanged), _CMP_NEQ_UQ);
+                __m256 w = _mm256_loadu_ps(syn_weight + s);
+                __m256 result = scale_weights(w, scales, active, syn_w_min + s, syn_w_max + s);
+                _mm256_storeu_ps(syn_weight + s, result);
+            }
+#endif
+        }
+        for (; s < s1; ++s) {
+            int32_t j = syn_post[s];
+            float factor = cache ? post_sums[j] : factor_for(j);
+            if (factor != unchanged) {
+                syn_weight[s] = clampf(syn_weight[s] * factor, syn_w_min[s], syn_w_max[s]);
             }
         }
     }
@@ -864,7 +897,18 @@ void apply_sleep_downscaling(
         if (!group_consolidate[g]) continue;
         int32_t s0 = group_start_syn[g];
         int32_t s1 = s0 + group_count[g];
-        for (int32_t s = s0; s < s1; ++s) {
+        int32_t s = s0;
+#if defined(__AVX2__)
+        for (; s1 - s >= 8; s += 8) {
+            __m256 w = _mm256_loadu_ps(syn_weight + s);
+            __m256 active = _mm256_cmp_ps(w, _mm256_setzero_ps(), _CMP_NLE_UQ);
+            __m256 prune = _mm256_cmp_ps(w, _mm256_set1_ps(prune_threshold), _CMP_LT_OQ);
+            __m256 scales = _mm256_blendv_ps(_mm256_set1_ps(downscale_factor), _mm256_set1_ps(prune_scale), prune);
+            __m256 result = scale_weights(w, scales, active, syn_w_min + s, syn_w_max + s);
+            _mm256_storeu_ps(syn_weight + s, result);
+        }
+#endif
+        for (; s < s1; ++s) {
             float w = syn_weight[s];
             if (w <= 0.0f) continue;
             w *= (w < prune_threshold) ? prune_scale : downscale_factor;

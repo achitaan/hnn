@@ -17,7 +17,10 @@ import time
 
 import numpy as np
 
-from bench import Trial, load
+if __package__:
+    from .bench import Trial, load
+else:
+    from bench import Trial, load
 
 
 def text_section(library, func):
