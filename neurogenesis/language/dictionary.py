@@ -110,11 +110,11 @@ class Dictionary:
         """
         content = [e for w in words if w not in _LITTLE and (e := self.entry(w)) is not None]
         pairs = [self._related(a, b) for a, b in combinations(content, 2)]
-        return sum(pairs) / len(pairs) if pairs else 0.0
+        return math.fsum(pairs) / len(pairs) if pairs else 0.0
 
     def _related(self, a: str, b: str) -> float:
         def overlap(x: Dict[str, float], y: Dict[str, float]) -> float:
-            return sum(v * y[w] for w, v in x.items() if w in y)
+            return math.fsum(v * y[w] for w, v in x.items() if w in y)
         gists = [[self._gist(w, i) for i in range(min(self.SENSES, len(self.pages[w])))] for w in (a, b)]
         return max(overlap(x, y) for x in gists[0] for y in gists[1])
 
@@ -134,7 +134,7 @@ class Dictionary:
                         weight[w2] = max(weight.get(w2, 0.0), self.READ_ON)
             most = math.log(len(self.pages))
             weight = {w: x * self._rare.get(w, most) for w, x in weight.items()}
-            size = math.sqrt(sum(x * x for x in weight.values()))
+            size = math.sqrt(math.fsum(x * x for x in weight.values()))
             # A small dictionary can give every word in a definition zero weight.
             self._gists[word, sense] = {w: x / size for w, x in weight.items()} if size else {}
         return self._gists[word, sense]

@@ -52,3 +52,9 @@ def test_no_distinctive_words_give_no_evidence(tmp_path):
             "scarlet": [Sense("a", ["red"], [], [], [], "")],
         }}, stream)
     assert Dictionary(path).fits(["red", "scarlet"]) == 0.0
+
+
+def test_dictionary_has_no_word_order_evidence(book):
+    words = "apple red leaf tree fruit garden plant".split()
+    # The language scorer uses exact ties on pairs of sentences.
+    assert book.fits(words) == book.fits(words[::-1])
