@@ -1,0 +1,161 @@
+{
+  "seeds": [1, 2, 3, 4],
+  "final": false,
+  "method": "Pairs excluded for every model and seed if either sentence occurred in any 400k sample. Swap pairs excluded within seed if either form occurred in its 400k sample.",
+  "pair_counts": {
+    "original": {"vocabulary": 117, "grammar": 1880},
+    "omitted": {"vocabulary": 7, "grammar": 1},
+    "retained": {"vocabulary": 110, "grammar": 1879},
+    "by_seed": {"1": {"vocabulary": 7, "grammar": 1}, "2": {"vocabulary": 2, "grammar": 1}, "3": {}, "4": {"vocabulary": 2}}
+  },
+  "summary": {
+    "original": {
+      "grammar": {
+        "three_100k": 0.6374589550714425,
+        "three_400k": 0.6543187818529073,
+        "size_1": 0.7299966934256621,
+        "size_2": 0.7197697398657964,
+        "size_2_minus_size_1": {"mean": -0.010226953559865665, "low": -0.020104712059676788, "high": -0.00034919506005453953},
+        "size_1_minus_three_100k": {"mean": 0.09253773835421963, "low": 0.07361328187567334, "high": 0.11146219483276593},
+        "size_1_minus_three_400k": {"mean": 0.0756779115727548, "low": 0.06258372957802948, "high": 0.08877209356748013}
+      },
+      "vocabulary": {
+        "three_100k": 0.5351851851851852,
+        "three_400k": 0.6041666666666666,
+        "size_1": 0.5258101851851852,
+        "size_2": 0.5423611111111111,
+        "size_2_minus_size_1": {"mean": 0.016550925925925913, "low": -0.04162443636487108, "high": 0.0747262882167229},
+        "size_1_minus_three_100k": {"mean": -0.009374999999999967, "low": -0.08770884309928986, "high": 0.06895884309928993},
+        "size_1_minus_three_400k": {"mean": -0.07835648148148144, "low": -0.13636368628515527, "high": -0.020349276677807608}
+      },
+      "swapped": {
+        "three_100k": 0.915,
+        "three_400k": 0.9277083333333334,
+        "size_1": 0.9133333333333333,
+        "size_2": 0.9122916666666666,
+        "size_2_minus_size_1": {"mean": -0.0010416666666666907, "low": -0.01707773065624015, "high": 0.014994397322906767},
+        "size_1_minus_three_100k": {"mean": -0.0016666666666666774, "low": -0.01670787990160171, "high": 0.013374546568268354},
+        "size_1_minus_three_400k": {"mean": -0.014375000000000027, "low": -0.033904732925190265, "high": 0.005154732925190208}
+      }
+    },
+    "without_matches": {
+      "grammar": {
+        "three_100k": 0.6379552978091645,
+        "three_400k": 0.6541968731103089,
+        "size_1": 0.7299531545890198,
+        "size_2": 0.7197087854944972,
+        "size_2_minus_size_1": {"mean": -0.010244369094522504, "low": -0.020111859552022746, "high": -0.00037687863702226196},
+        "size_1_minus_three_100k": {"mean": 0.09199785677985531, "low": 0.07292981658459735, "high": 0.11106589697511327},
+        "size_1_minus_three_400k": {"mean": 0.07575628147871089, "low": 0.06301185415045747, "high": 0.0885007088069643}
+      },
+      "vocabulary": {
+        "three_100k": 0.5502298280423281,
+        "three_400k": 0.5946130952380952,
+        "size_1": 0.5092625661375662,
+        "size_2": 0.5312003968253968,
+        "size_2_minus_size_1": {"mean": 0.021937830687830673, "low": -0.03235486321673256, "high": 0.0762305245923939},
+        "size_1_minus_three_100k": {"mean": -0.04096726190476194, "low": -0.11489287099725169, "high": 0.03295834718772782},
+        "size_1_minus_three_400k": {"mean": -0.0853505291005291, "low": -0.16677638476352707, "high": -0.003924673437531098}
+      },
+      "swapped": {
+        "three_100k": 0.9153836254869226,
+        "three_400k": 0.9280985670562047,
+        "size_1": 0.9137131329994435,
+        "size_2": 0.9126759877573734,
+        "size_2_minus_size_1": {"mean": -0.001037145242070131, "low": -0.017084515178587927, "high": 0.015010224694447665},
+        "size_1_minus_three_100k": {"mean": -0.001670492487479136, "low": -0.0167181495379116, "high": 0.013377164562953327},
+        "size_1_minus_three_400k": {"mean": -0.014385434056761293, "low": -0.03393434981604033, "high": 0.005163481702517743}
+      }
+    }
+  },
+  "rows": [
+    {
+      "seed": 1,
+      "excluded_swaps": 1,
+      "scores": {
+        "three_100k": {
+          "original": {"grammar": 0.6258175792301172, "vocabulary": 0.5222222222222223, "swapped": 0.9191666666666667},
+          "without_matches": {"grammar": 0.6263400452698246, "vocabulary": 0.5473412698412699, "swapped": 0.9207011686143572}
+        },
+        "three_400k": {
+          "original": {"grammar": 0.6612957175393981, "vocabulary": 0.5694444444444444, "swapped": 0.935},
+          "without_matches": {"grammar": 0.6610519000542013, "vocabulary": 0.5456349206349207, "swapped": 0.9365609348914858}
+        },
+        "size_1": {
+          "original": {"grammar": 0.7307153945930488, "vocabulary": 0.4921296296296297, "swapped": 0.91},
+          "without_matches": {"grammar": 0.7306805635237349, "vocabulary": 0.4714748677248678, "swapped": 0.9115191986644408}
+        },
+        "size_2": {
+          "original": {"grammar": 0.7183832766492017, "vocabulary": 0.5430555555555556, "swapped": 0.9208333333333333},
+          "without_matches": {"grammar": 0.7183136145105741, "vocabulary": 0.5304960317460318, "swapped": 0.9223706176961602}
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "excluded_swaps": 0,
+      "scores": {
+        "three_100k": {
+          "original": {"grammar": 0.6427949872843706, "vocabulary": 0.5050925925925925, "swapped": 0.9141666666666667},
+          "without_matches": {"grammar": 0.6434567776013332, "vocabulary": 0.5253902116402116, "swapped": 0.9141666666666667}
+        },
+        "three_400k": {
+          "original": {"grammar": 0.6475533903238656, "vocabulary": 0.6324074074074074, "swapped": 0.9283333333333333},
+          "without_matches": {"grammar": 0.6471354174920997, "vocabulary": 0.6543121693121693, "swapped": 0.9283333333333333}
+        },
+        "size_1": {
+          "original": {"grammar": 0.7286821705426356, "vocabulary": 0.5023148148148149, "swapped": 0.9066666666666666},
+          "without_matches": {"grammar": 0.7286473394733218, "vocabulary": 0.4937433862433862, "swapped": 0.9066666666666666}
+        },
+        "size_2": {
+          "original": {"grammar": 0.7228105115870536, "vocabulary": 0.5268518518518519, "swapped": 0.9033333333333333},
+          "without_matches": {"grammar": 0.7227756805177398, "vocabulary": 0.5213756613756614, "swapped": 0.9033333333333333}
+        }
+      }
+    },
+    {
+      "seed": 3,
+      "excluded_swaps": 0,
+      "scores": {
+        "three_100k": {
+          "original": {"grammar": 0.644704629714741, "vocabulary": 0.5185185185185185, "swapped": 0.9133333333333333},
+          "without_matches": {"grammar": 0.6452270957544484, "vocabulary": 0.5280423280423281, "swapped": 0.9133333333333333}
+        },
+        "three_400k": {
+          "original": {"grammar": 0.6562176364249166, "vocabulary": 0.6236111111111111, "swapped": 0.925},
+          "without_matches": {"grammar": 0.6559041568010922, "vocabulary": 0.5990277777777777, "swapped": 0.925}
+        },
+        "size_1": {
+          "original": {"grammar": 0.7241155232813474, "vocabulary": 0.5740740740740741, "swapped": 0.9116666666666666},
+          "without_matches": {"grammar": 0.7240458611427197, "vocabulary": 0.549074074074074, "swapped": 0.9116666666666666}
+        },
+        "size_2": {
+          "original": {"grammar": 0.7194595091460613, "vocabulary": 0.5388888888888889, "swapped": 0.8983333333333333},
+          "without_matches": {"grammar": 0.7193550159381198, "vocabulary": 0.5254365079365079, "swapped": 0.8983333333333333}
+        }
+      }
+    },
+    {
+      "seed": 4,
+      "excluded_swaps": 0,
+      "scores": {
+        "three_100k": {
+          "original": {"grammar": 0.6365186240565411, "vocabulary": 0.5949074074074074, "swapped": 0.9133333333333333},
+          "without_matches": {"grammar": 0.6367972726110518, "vocabulary": 0.6001455026455027, "swapped": 0.9133333333333333}
+        },
+        "three_400k": {
+          "original": {"grammar": 0.6522083831234489, "vocabulary": 0.5912037037037037, "swapped": 0.9225},
+          "without_matches": {"grammar": 0.6526960180938425, "vocabulary": 0.5794775132275132, "swapped": 0.9225}
+        },
+        "size_1": {
+          "original": {"grammar": 0.7364736852856165, "vocabulary": 0.5347222222222222, "swapped": 0.925},
+          "without_matches": {"grammar": 0.7364388542163027, "vocabulary": 0.5227579365079364, "swapped": 0.925}
+        },
+        "size_2": {
+          "original": {"grammar": 0.7184256620808692, "vocabulary": 0.5606481481481481, "swapped": 0.9266666666666666},
+          "without_matches": {"grammar": 0.7183908310115555, "vocabulary": 0.5474933862433862, "swapped": 0.9266666666666666}
+        }
+      }
+    }
+  ]
+}

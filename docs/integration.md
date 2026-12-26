@@ -397,6 +397,25 @@ python -m neurogenesis.language.size_benchmark --sizes 1 2 --heard 100000 --work
 
 Both commands fetch their corpora on first use. See [the paired book-reader results](book_reader.md) for the two-seed rerun and the effect on rankings. The book reader allows inhibition from the preceding prediction to decay before the next one. Its probability calibration excludes positions reserved for unknown words and the start of a sentence.
 
+#### Do more connections help with word order?
+
+Each [sentence circuit](../results/grammar_sizes_dev.json) used 400,000 utterances from AO-CHILDES to group words and find frequent cues. It learned order from the first 100,000. The size setting changes both the number of available cues and the limits on frequent words. For comparison, [a trigram model](../results/grammar_trigram_dev.json) counted word sequences in the first 100,000 or all 400,000 utterances. Its estimates fall back to shorter contexts when a longer sequence was absent.
+
+| Method | Grammar | Vocabulary | Adjacent swaps |
+|---|---:|---:|---:|
+| Default circuit, 0.81 million synapses in use | 73.00% | 52.58% | 91.33% |
+| Size 2 circuit, 1.50 million in use | 71.98% | 54.24% | 91.23% |
+| Trigrams, 100,000 utterances | 63.75% | 53.52% | 91.50% |
+| Trigrams, 400,000 utterances | 65.43% | 60.42% | 92.77% |
+
+The larger circuit lost 1.02 grammar points (paired 95% interval −2.01 to −0.03). The largest change was on sentences about the simulated world (−2.12, −3.30 to −0.94). Its vocabulary gain of 1.66 points was uncertain (−4.16 to +7.47). The default circuit beat the longer trigram run by 7.57 points on grammar (+6.26 to +8.88) and trailed it by 7.84 on vocabulary (−13.64 to −2.03). A high score on neighboring word swaps did not predict which model judged the broader grammar pairs best.
+
+In a [check for whole sentences repeated from training](../results/grammar_overlap_dev.json), we removed a practice pair for every model if either token sequence occurred in any seed's 400,000 utterances. This removed one of 1,880 grammar pairs and seven of 117 vocabulary pairs. We also removed one of 2,400 swap pairs, using each seed's own training sample. Grammar changed by at most 0.05 points. The default circuit still led the longer trigram run on grammar (+7.58 points) and trailed on vocabulary (−8.54). This check leaves shared phrases and patterns in place.
+
+To reproduce, use the size command above with a fresh `--dir`. The eight circuits were trained at `2e4d5bc`. For each seed, call `corpus.split_childes(seed, 400000)` and fit `grammar_benchmark.ThreeWords` on each prefix of the training split. Pass the `Pair` entries of `dev_items()` to `language_test.scoring.evaluate`. Scores average topics within each source, then sources within each section. For swaps, use the first 600 held-out utterances, calling `corpus.swapped` with one `np.random.default_rng(seed)` in order. Award half credit for a tie. All intervals compare four paired seeds, with no adjustment for multiple comparisons.
+
+#### Earlier instruction and grammar trials
+
 In the [offline instruction experiment](../results/instruction_sizes_practice.json), four seeds each learned word classes from 2,000 commands. With 500 versus 2,000 of those commands for learning order, accuracy on 285 adjacent swaps rose from 95.4% to 98.2% at the default size (+2.81 points, paired 95% interval +2.02 to +3.60). The larger circuit reached 97.5% (−0.61 points against default, −1.32 to +0.09). A trigram model reached 98.6%. This test measures word order in short commands. Reproduce it with `python -m neurogenesis.language.instruction_sizes --out /tmp/instructions.json`.
 
 The historical grammar trials used four practice seeds. Increasing exposure from 100,000 to 300,000 utterances changed accuracy by +0.82 percentage points at the default size (95% paired interval −0.54 to +2.18) and +1.67 points at five times the requested capacity (−0.79 to +4.14). Both intervals include zero. The earlier [listener trial](../results/gist_sizes_practice.json) used a previous version of the listener. These results do not justify changing the default sizes.
