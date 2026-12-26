@@ -37,14 +37,18 @@ INVENTED = (("blick", "two_right"), ("wug", "two_left"))
 FEW = (70, 210, 700)
 
 
-def teach_invented(model: Any, lessons: Sequence[WordLesson]) -> Any:
-    """Keep the original brain unchanged for questions in familiar words."""
+def teach_invented(
+    model: Any, lessons: Sequence[WordLesson], *, rng: Optional[np.random.Generator] = None
+) -> Any:
+    """Teach a copy. An optional common stream pairs the fixed-rule draws across checkpoints."""
     learner = copy.deepcopy(model)
     n_lessons = len(lessons)
     if learner.operations is not None:
         for lesson, lr in zip(lessons, np.geomspace(Operations.LR, Operations.LR_END, n_lessons)):
             learner.learn_operations(lesson, lr)
     else:
+        if rng is not None:
+            learner.rng = copy.deepcopy(rng)
         settled = frozenset(w for w, _ in learner.hear(list(learner.heard_words)))
         for lesson, lr in zip(lessons, np.geomspace(learner.WORD_LR, learner.WORD_LR_END, n_lessons)):
             if learner.learn_words(lesson, lr, settled):

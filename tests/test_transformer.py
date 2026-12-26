@@ -16,6 +16,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import numpy as np
 from fastapi.testclient import TestClient
 
 from neurogenesis.server.app import create_app
@@ -113,6 +114,45 @@ def test_spiking_gpt_stage8_online_neurogenesis_zero_retraining(tmp_path):
     reloaded = SpikingCorticalTransformer.load_checkpoint(out_ckpt)
     r_rel = reloaded.think_and_generate("I see soup next to ice. I taste the hot one.")
     assert r_rel.attended_entity == "soup"
+
+
+def test_resume_online_teaching_with_varied_views(tmp_path):
+    brain = SpikingCorticalTransformer.load_checkpoint(GPT_CKPT)
+    brain.teach_concept_online("soup", several_views=True)
+    path = tmp_path / "after_soup.npz"
+    brain.save_checkpoint(path)
+    resumed = SpikingCorticalTransformer.load_checkpoint(path)
+    for model in (brain, resumed):
+        model.teach_concept_online("orange", several_views=True, run_sleep=True)
+        assert model.sensory_brain.net.verify_dales_law()
+    np.testing.assert_array_equal(brain.sensory_brain.gen_vis, resumed.sensory_brain.gen_vis)
+    np.testing.assert_array_equal(brain.sensory_brain.net.syn_weight, resumed.sensory_brain.net.syn_weight)
+    # The sensory weights have changed since the speech cortex was built.
+    # Recalibration at load would change later word lessons and attention.
+    for field in ("sensory_baseline_mean", "sensory_baseline_std"):
+        np.testing.assert_array_equal(getattr(brain, field), getattr(resumed, field))
+    scene = ("apple", "orange", "coffee", "soup")
+    original = brain.encode_scene_to_working_memory(scene)
+    reloaded = resumed.encode_scene_to_working_memory(scene)
+    for a, b in zip(original, reloaded):
+        np.testing.assert_array_equal(a.sensory_profile, b.sensory_profile)
+        np.testing.assert_array_equal(a.contrast_keys, b.contrast_keys)
+
+
+def test_checkpoint_preserves_absent_calibration(tmp_path):
+    from neurogenesis.brain.connectome import NeuroGenesisBrain
+
+    senses = NeuroGenesisBrain(nouns=("apple", "coffee", "ice"))
+    brain = SpikingCorticalTransformer(sensory_brain=senses)
+    # Calibration needs four nouns at construction. Learning one later
+    # must not implicitly switch it on at the first save and reload.
+    brain.teach_concept_online("soup", n_exposures=1)
+    assert len(senses.noun_word_to_slot) == 4
+    path = tmp_path / "small.npz"
+    brain.save_checkpoint(path)
+    resumed = SpikingCorticalTransformer.load_checkpoint(path)
+    assert brain.sensory_baseline_mean is resumed.sensory_baseline_mean is None
+    assert brain.sensory_baseline_std is resumed.sensory_baseline_std is None
 
 
 def test_causal_mini_gpt_baseline_learns_sequences():

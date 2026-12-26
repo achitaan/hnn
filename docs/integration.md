@@ -67,7 +67,7 @@ The wheel was installed in both a target directory and a separate installation p
 
 ### Comparing like training runs
 
-The [matched runs](../results/training_control_dev.json) compare the supplied checkpoint, a fresh run on `main` at `bbf9b65`, and fresh runs of this integration on the same seed 42 test cases. The weights supplied with the repository predate the larger sensory circuit. To compare code revisions, start each run with a separate, empty directory.
+The [matched runs](../results/training_control_dev.json) predate the checkpoint changes below. They compare the supplied checkpoint, a fresh run on `main` at `bbf9b65`, and fresh runs of this integration on the same seed 42 test cases. The weights supplied with the repository predate the larger sensory circuit. To compare code revisions, start each run with a separate, empty directory.
 
 ```bash
 run=$(mktemp -d)
@@ -92,6 +92,28 @@ The default and main runs matched on every numerical array across six sensory st
 The word-first spiking, multimodal Mini-GPT and text-only Mini-GPT controls gave 40/80, 39/80 and 37/80 grounded answers on the same pairs. These are the small controls in `gpt-benchmark`. A separate [ordinary transformer comparison](#comparing-with-an-ordinary-transformer) uses another architecture and protocol.
 
 For the fresh sensory benchmark, each spiking curriculum named 120/120 noisy views using all four senses and 120/120 using touch and taste. With vision alone the developmental and word-first brains named 119/120, and simultaneous training gave 120/120. The three were close on these tasks. Earlier comparisons of sensory training in the README used a different architecture.
+
+### Resuming a lesson from disk
+
+A save used to keep the seed but lose the position of each random generator. Loading a trained model also recalculated the mean and standard deviation used to interpret the senses. A learner that carries on without a restart still uses its original calibration after sleep and new experiences. Those two differences can change the **next** lesson even if all weights were saved correctly.
+
+| Check | Earlier behavior | New save and reload |
+|---|---|---|
+| Second sensory lesson after a save | 326 spikes on reload, 330 without interruption | Same spike IDs and times, same weights |
+| Save after 8 of 24 pointing lessons | 406 different cortical weights and a different meaning for “blick” | All weights and both invented meanings matched |
+| Teach “soup”, reload, teach “orange” with varied views and sleep | 44,647 visual memory entries differed | Visual memories and sensory weights matched |
+| Reload after teaching both objects, then give 50 relation lessons | Restoring random draws alone left 59 profile entries and 5 cortical weights different | All profiles and weights matched |
+
+The last check used the bundled speech model, six views per object and sleep after “orange”. At that point the model had 26 named objects. Compare their 28-element profiles with `encode_scene_to_working_memory`, then apply `teach_invented` to each copy with 50 lessons from training seed 1 and lesson seed 3. Run the regression tests with
+
+```bash
+python -m pytest -q tests/test_brain.py tests/test_learned_attention.py tests/test_transformer.py \
+  -k 'test_resume or test_checkpoint_preserves_absent_calibration'
+```
+
+New files keep the random streams for sensory and speech learning, the default `EmbodiedWorld` sampler and the speech cortex’s sensory calibration, including the case where calibration never ran. Existing files still load with their old behavior. The first load cannot recover state absent from an old file. Keep the full set of companion files together.
+
+This covers the two learners and the built-in sampler. An externally supplied world, including the film world used during `--everything` training, stays separate. On reload the default world supplies new views. To repeat an experiment with a custom world, restore its sampling state separately or pass identical `views` to `teach_concept_online`. Other skills keep their own state and generators. The tests do not establish that every part of an ongoing conversation can resume identically.
 
 ### Generating a sentence without the world’s answer table
 
@@ -189,6 +211,8 @@ python -m neurogenesis.mind.gist_size_benchmark --dir "$minds/together" --ways 1
 ```
 
 Both versions of each brain learn from the same films with close-ups, pointing lessons and descriptions. The `together` version uses fixed word effects and can get extra pointing lessons on weak relations. The `operations` version learns the effects and skips that refresher. Both are then taught conversation, events and the other skills. The comparison covers these complete training paths. In the earlier `--everything` experiment, the brain also played with objects during pretraining.
+
+For the current `--directions-only` comparison, both fixed-rule copies start the 300 invented word lessons at the **same** point in the pre-skill random stream. This prevents prior consumption of random draws by the relation refresher from changing the initial draw. Which words still need to be learned can itself differ. The 300 lessons are identical in both conditions. In contrast, the original training compares two complete paths. Word learning can consume different numbers of draws before sleep, so the replay samples can differ even for the same seed.
 
 #### Do the same objects attract attention?
 

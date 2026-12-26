@@ -93,8 +93,9 @@ def run_job(job: Tuple[Path, int, str]) -> Dict[str, Any]:
 def directions_job(job: Tuple[Path, int, str]) -> Dict[str, Any]:
     """Test the same raw attention choices before and after skill training.
 
-    Each stage teaches the invented directions anew on a separate copy. No
-    conversation is routed and neither stored model acquires the new words.
+    Each stage teaches the invented directions anew on a separate copy.
+    For fixed word rules the two copies start with the same random draws,
+    even if skill training consumed some. Neither stored model changes.
     """
     folder, seed, way = job
     prepare(folder, seed, way)
@@ -104,15 +105,18 @@ def directions_job(job: Tuple[Path, int, str]) -> Dict[str, Any]:
     scores: Dict[str, Dict[str, float]] = {}
     outcomes: Dict[str, Dict[str, np.ndarray]] = {}
     answers: Dict[str, Dict[str, np.ndarray]] = {}
+    lesson_rng = None
     for stage in ("before", "after"):
         if stage == "before":
             model = SpikingCorticalTransformer.load_checkpoint(folder / str(seed) / f"{way}.npz")
         else:
             model = get_mind(seed, JOINED, folder / way).model
         _check(model, seed, way)
+        if stage == "before" and way == "together":
+            lesson_rng = copy.deepcopy(model.rng)
         outcomes[stage], answers[stage] = {}, {}
         for kind in ("direct", "twice", "invented"):
-            probe = teach_invented(model, lessons) if kind == "invented" else model
+            probe = teach_invented(model, lessons, rng=lesson_rng) if kind == "invented" else model
             result = directions.score(directions.ask(probe), items, kind, outcomes=outcomes[stage], answers=answers[stage])
             _check(probe, seed, way)
             scores.setdefault(kind, {})[stage] = result["accuracy"]
@@ -162,6 +166,8 @@ def main(argv: List[str] | None = None) -> int:
     with ProcessPoolExecutor(args.workers) as pool:
         rows = list(pool.map(directions_job if args.directions_only else run_job, jobs))
     report = {"seeds": list(DEV_SEEDS), "final": False, "summary": summarize(rows, DEV_SEEDS), "per_seed": rows}
+    if args.directions_only:
+        report["invented_lessons"] = "Both fixed-rule copies start with the pre-skill random stream for their seed."
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
     return 0

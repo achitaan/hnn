@@ -3390,6 +3390,9 @@ class SpikingCorticalTransformer:
         path.parent.mkdir(parents=True, exist_ok=True)
         sens_path = path.with_suffix(".sensory.npz")
         self.sensory_brain.save(sens_path)
+        calibration = None
+        if self.sensory_baseline_mean is not None:
+            calibration = np.stack((self.sensory_baseline_mean, self.sensory_baseline_std)).tolist()
         # Sprouted synapses can't be built again from the seed, so a grown brain saves them all
         grown = len(self.growths) > 1 and self.sprouts_speech
         synapses = {f"cortex_all_{k}": v for k, v in self.cortex.synapse_state().items()} if grown else {}
@@ -3404,10 +3407,15 @@ class SpikingCorticalTransformer:
             meta_json=json.dumps(
                 {
                     "seed": self.seed,
+                    "rng_state": self.rng.bit_generator.state,
+                    # The built-in sampler makes new views during online teaching.
+                    # Custom training worlds are supplied separately from the brain.
+                    "world_rng_state": self.world.rng.bit_generator.state if type(self.world) is EmbodiedWorld else None,
                     "stage": self.stage,
                     "sleep_cycles": self.sleep_cycles,
                     "pretrain_episodes_seen": self.pretrain_episodes_seen,
                     "sensory_first_grounded": self.sensory_first_grounded,
+                    "sensory_calibration": calibration,
                     "learned_attention": self.learned_attention,
                     "operations": None if self.operations is None else {
                         w: [float(x) for x in v] for w, v in self.operations.weights.items()},
@@ -3436,6 +3444,17 @@ class SpikingCorticalTransformer:
             learned_attention=bool(meta.get("learned_attention", False)),
             learned_operations=meta.get("operations") is not None,
         )
+        # Sleep and new lessons can change the sensory weights without
+        # recalibrating speech. Older files use the constructor's estimate.
+        if "sensory_calibration" in meta:
+            calibration = meta["sensory_calibration"]
+            if calibration is None:
+                model.sensory_baseline_mean = model.sensory_baseline_std = None
+            else:
+                values = np.asarray(calibration, dtype=np.float32)
+                if values.shape != (2, N_ATTRS) or not np.isfinite(values).all():
+                    raise ValueError("invalid sensory calibration in checkpoint")
+                model.sensory_baseline_mean, model.sensory_baseline_std = values
         # Grow in the same steps as the saved brain did, so that it gets the same synapses
         first, *later = meta.get("growths") or [model._sizes()]
         model.sprouts_speech = bool(meta.get("sprouts_speech", False))
@@ -3484,6 +3503,12 @@ class SpikingCorticalTransformer:
         model.vocab = list(meta["vocab"])
         model.tok2id = {t: i for i, t in enumerate(model.vocab)}
         model.id2tok = {i: t for i, t in enumerate(model.vocab)}
+        # Continue random draws for word lessons, sprouting and replay after
+        # rebuilding the network. Legacy files keep their seeded streams.
+        if "rng_state" in meta:
+            model.rng.bit_generator.state = meta["rng_state"]
+        if meta.get("world_rng_state") is not None:
+            model.world.rng.bit_generator.state = meta["world_rng_state"]
         if len(model.growths) == 1:
             model.sprouts_speech = True   # nothing has grown yet, so new words can sprout
         return model

@@ -2,6 +2,7 @@
 
 from types import SimpleNamespace
 
+import numpy as np
 import pytest
 
 from neurogenesis.conversation.conversation import Listener
@@ -86,7 +87,8 @@ def test_mixed_trials_count_answers_and_skip_inapplicable_skill(tmp_path, monkey
     }
 
 
-def test_direction_comparison_keeps_changed_wrong_choices(tmp_path, monkeypatch):
+@pytest.mark.parametrize("way", ["together", "operations"])
+def test_direction_comparison_keeps_changed_wrong_choices(tmp_path, monkeypatch, way):
     # The two checkpoints have equal scores but never pick the same object.
     # Both copies learn to give the same answer for the invented words.
     scene = benchmark.directions.Scene(("apple", "coffee"), ("fire", "ice"), ("hot", "cold"))
@@ -95,17 +97,22 @@ def test_direction_comparison_keeps_changed_wrong_choices(tmp_path, monkeypatch)
     monkeypatch.setattr(benchmark, "build_word_lessons", lambda *a, **kw: [None] * 300)
     monkeypatch.setattr(benchmark, "prepare", lambda *args: None)
     monkeypatch.setattr(benchmark, "_check", lambda *args: None)
-    monkeypatch.setattr(benchmark.SpikingCorticalTransformer, "load_checkpoint", lambda path: 0)
-    monkeypatch.setattr(benchmark, "get_mind", lambda *args: SimpleNamespace(model=1))
-    monkeypatch.setattr(benchmark.directions, "ask", lambda selected: lambda scene, question: selected)
+    before, after = (SimpleNamespace(choice=i, rng=np.random.default_rng(i)) for i in (0, 1))
+    monkeypatch.setattr(benchmark.SpikingCorticalTransformer, "load_checkpoint", lambda path: before)
+    monkeypatch.setattr(benchmark, "get_mind", lambda *args: SimpleNamespace(model=after))
+    monkeypatch.setattr(benchmark.directions, "ask", lambda model: lambda scene, question: model.choice)
     taught = []
 
-    def teach(model, lessons):
-        taught.append((model, len(lessons)))
-        return 2
+    def teach(model, lessons, *, rng):
+        if way == "together":
+            assert rng.bit_generator.state == np.random.default_rng(0).bit_generator.state
+        else:
+            assert rng is None
+        taught.append((model.choice, len(lessons)))
+        return SimpleNamespace(choice=2)
 
     monkeypatch.setattr(benchmark, "teach_invented", teach)
-    row = benchmark.directions_job((tmp_path, 1, "operations"))
+    row = benchmark.directions_job((tmp_path, 1, way))
     assert taught == [(0, 300), (1, 300)]
     assert row["trials_per_condition"] == 16
     for kind in ("direct", "twice"):
@@ -115,6 +122,16 @@ def test_direction_comparison_keeps_changed_wrong_choices(tmp_path, monkeypatch)
         assert row["matched"][kind]["groups"]["neither"] == 4
     assert row["matched"]["invented"]["changed_choices"] == 0
     assert row["matched"]["invented"]["questions"]["both"] == 4
+
+
+def test_paired_lessons_leave_both_generators_untouched():
+    model = SimpleNamespace(operations=None, heard_words=[], hear=lambda _: [], WORD_LR=.1, WORD_LR_END=.01,
+                            rng=np.random.default_rng(1))
+    stream = np.random.default_rng(2)
+    learner = benchmark.teach_invented(model, [], rng=stream)
+    assert learner.rng.random() == np.random.default_rng(2).random()
+    assert model.rng.random() == np.random.default_rng(1).random()
+    assert stream.random() == np.random.default_rng(2).random()
 
 
 def test_invented_lessons_reject_simultaneous_spikes():
