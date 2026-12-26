@@ -82,6 +82,39 @@ def test_word_hearer_handles_small_vocabularies_and_recordings():
     assert hearer.hear(np.zeros((2, 1))) == []
 
 
+def test_prefix_scores_keep_unknown_sounds_and_silence_separate():
+    ear, memory = RunningEar(), WordMemory(spikes=False)
+    ear.sounds = ["AH", "S", SILENCE]
+    ear.follows = np.log(np.full((9, 9), 0.5))
+    for _ in range(5):
+        memory._count([("AH",), ("AH", "S")], 1)
+    decoder = WordHearer(ear, memory)
+    short, long = decoder.words.index(("AH",)), decoder.words.index(("AH", "S"))
+
+    def endings(parts):
+        # Give exactly one third of one sound a good score in each frame.
+        fits = np.full((len(parts), 9), -1000.)
+        fits[np.arange(len(parts)), parts] = 0.
+        names, starts, scores = decoder._may_end(fits)
+        return [{(i, j): x for i, j, x in zip(row, start, values) if x > -1000}
+                for row, start, values in zip(names, starts, scores)]
+
+    go = decoder.go
+    words = endings(range(9))
+    assert words[3][short, 0] == pytest.approx(sum(go[:3]))
+    assert words[6][long, 0] == pytest.approx(sum(go[:6]))
+    assert words[6][-1, 3] == pytest.approx(sum(go[3:6]) - decoder.UNKNOWN[0])
+    assert words[9][-2, 6] == pytest.approx(sum(go[6:]) - decoder.PAUSE)
+
+    # Skipping the last third of AH still joins it to S. Two unmatched
+    # S sounds form one unknown run which stops at the pause.
+    clipped = endings([0, 1, 3, 4, 5])
+    assert clipped[5][long, 0] == pytest.approx(go[0] + decoder.SKIP + sum(go[3:6]))
+    unknown = endings([3, 4, 5, 3, 4, 5, 6, 7, 8])
+    assert unknown[6][-1, 0] == pytest.approx(2 * sum(go[3:6]) - sum(decoder.UNKNOWN))
+    assert unknown[9][-2, 6] == pytest.approx(sum(go[6:]) - decoder.PAUSE)
+
+
 TONES = {"AH": 300.0, "S": 1200.0, "IY": 3500.0}
 SAID = [("AH", "S"), ("S", "IY"), ("IY", "S", "AH")]
 

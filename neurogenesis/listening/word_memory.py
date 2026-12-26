@@ -271,50 +271,65 @@ class WordHearer:
         return np.where(self.pairs[at] == key, self.pair_log[at], self.other[before] + self.alone[word])
 
     def _may_end(self, fits: np.ndarray) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
-        """For each moment, the likeliest words to end there, where each began, and how well each fits what is heard.
-        Words are numbered; -1 are unknown sounds, -2 is silence, and -9 nothing."""
+        """Return the best endings at each frame, their start times and their scores.
+        Nonnegative IDs identify known words. Use -1 for unknown speech, -2
+        for silence and -9 for a vacant slot.
+        """
         nothing = -1e30
         n, sounds = len(self.sound), len(self.ear.sounds)
-        parts = 3 * self.sound[:, None] + np.arange(3)          # of the ear's sounds, for each place in the words
+
+        # A column is a dictionary prefix or a sound on its own (silence last).
+        # Keep each third of the sound contiguous across all candidates.
+        parts = 3 * np.r_[self.sound, np.arange(sounds)] + np.arange(3)[:, None]
         stay, go = self.stay[parts], self.go[parts]
-        top, below = self.came < 0, np.maximum(self.came, 0)
-        good, began = np.full((n, 3), nothing), np.zeros((n, 3), dtype=np.int64)
-        price = self.FIRST[0] * self.alone - self.FIRST[1]
-        # sounds on their own, the last being silence
-        own = 3 * np.arange(sounds)[:, None] + np.arange(3)
-        s_stay, s_go = self.stay[own], self.go[own]
-        s_good, s_began = np.full((sounds, 3), nothing), np.zeros((sounds, 3), dtype=np.int64)
-        enter = np.full(sounds, self.UNKNOWN[0])
-        enter[-1] = self.PAUSE
+        roots, below = np.flatnonzero(self.came < 0), np.maximum(self.came, 0)
+        good, began = np.full(parts.shape, nothing), np.zeros(parts.shape, dtype=np.int64)
+        enter, when = np.empty_like(good), np.empty_like(began)
+        cost = np.full(sounds, self.UNKNOWN[0])
+        cost[-1] = self.PAUSE
+
+        # A complete word ends at its last prefix. A standalone sound ends at itself.
+        last = np.r_[self.last, n + np.arange(sounds)]
+        price = np.r_[self.FIRST[0] * self.alone - self.FIRST[1], np.zeros(sounds)]
         named = np.r_[np.arange(len(self.words)), np.full(sounds - 1, -1), -2]
         k = min(self.KEPT, len(named))
         word, start = np.full((len(fits) + 1, k), -9), np.zeros((len(fits) + 1, k), dtype=np.int64)
         fit = np.full((len(fits) + 1, k), nothing)
-        came = np.zeros(len(fits) + 1)    # how good the best way is that has a word ending at each moment
-        here = 0.0
+        came = np.zeros(len(fits) + 1)
+        ended = good[2] + go[2]
+
         for t, f in enumerate(fits):
-            onward, skipped = good[below, 2] + go[below, 2], good[below, 1] + self.SKIP
-            by_skip = skipped > onward
-            new = np.where(top, here, np.where(by_skip, skipped, onward))
-            new_began = np.where(top, t, np.where(by_skip, began[below, 1], began[below, 2]))
-            good, began = _step(good, began, stay, go, new, new_began, f[parts])
-            # after one unknown sound another may follow
-            ended = s_good[:-1, 2] + s_go[:-1, 2]
-            j = int(ended.argmax())
-            new, new_began = here - enter, np.full(sounds, t)
+            # Extend a matching prefix, possibly skipping its last third.
+            skipped = good[1, :n] + self.SKIP
+            by_skip = skipped > ended[:n]
+            enter[0, :n] = np.where(by_skip, skipped, ended[:n])[below]
+            when[0, :n] = np.where(by_skip, began[1, :n], began[2, :n])[below]
+            enter[0, roots], when[0, roots] = came[t], t
+
+            # Only an unknown sound can continue a run of unknown sounds.
+            j = n + int(ended[n:-1].argmax())
+            new, since = enter[0, n:], when[0, n:]
+            new[:], since[:] = came[t] - cost, t
             more = ended[j] - self.UNKNOWN[1] > new
             more[-1] = False
-            new[more], new_began[more] = ended[j] - self.UNKNOWN[1], s_began[j, 2]
-            s_good, s_began = _step(s_good, s_began, s_stay, s_go, new, new_began, f[own])
-            all_good = np.r_[good[self.last, 2] + go[self.last, 2] + price, s_good[:, 2] + s_go[:, 2]]
-            all_began = np.r_[began[self.last, 2], s_began[:, 2]]
+            new[more], since[more] = ended[j] - self.UNKNOWN[1], began[2, j]
+
+            # Move to the next third or stay there. Staying wins ties.
+            np.add(good[:2], go[:2], out=enter[1:])
+            when[1:] = began[:2]
+            good += stay
+            longer = good >= enter
+            good = np.where(longer, good, enter) + f[parts]
+            began = np.where(longer, began, when)
+
+            ended = good[2] + go[2]
+            all_good = ended[last] + price
             best = np.argpartition(-all_good, k - 1)[:k]
             best = best[all_good[best] > nothing / 2]
-            m, a = len(best), all_began[best]
+            m, a = len(best), began[2, last[best]]
             word[t + 1, :m], start[t + 1, :m] = named[best], a
-            fit[t + 1, :m] = all_good[best] - came[a] - np.where(named[best] >= 0, price[np.maximum(named[best], 0)], 0.0)
-            here = float(all_good[best].max()) if m else nothing
-            came[t + 1] = here
+            fit[t + 1, :m] = all_good[best] - came[a] - price[best]
+            came[t + 1] = float(all_good[best].max()) if m else nothing
         return word, start, fit
 
     def hear(self, heard: np.ndarray) -> List[Place]:
@@ -347,12 +362,3 @@ class WordHearer:
             out.append(Place(when(s), when(t), () if w == -2 else None if w == -1 else self.words[w]))
             t, k = s, int(came[t, k])
         return out[::-1]
-
-
-def _step(good, began, stay, go, new, new_began, fit):
-    """One moment later: each third of a sound goes on, or the next one begins."""
-    enter = np.column_stack([new, good[:, :2] + go[:, :2]])
-    enter_began = np.column_stack([new_began, began[:, :2]])
-    on = good + stay
-    longer = on >= enter
-    return np.where(longer, on, enter) + fit, np.where(longer, began, enter_began)

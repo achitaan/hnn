@@ -113,6 +113,23 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 -m neurogenesis.listening.bench
   --out /tmp/word-finding-dev.json
 ```
 
+### Matching word prefixes in recorded speech
+
+The optional `words in mind` comparison uses a vocabulary learned from sound sequences. Each sound has three successive parts. The decoder used to repeat the same work separately for prefixes and for unfamiliar sounds. It now stores the scores for one part side by side, advances all candidates in one pass and reuses the previous frame’s ending scores. It keeps each candidate’s start frame and the original rule for ties. This change is confined to [the vocabulary search](../neurogenesis/listening/word_memory.py).
+
+The table times `WordHearer._may_end` only. It excludes acoustic training, feature extraction and the final search over sequences of words. These are single-thread CPU times on Linux, using the median of five alternating runs of 120 frames after one warm-up. The previous code is at `1a41ac3`.
+
+| Vocabulary | Distinct prefixes | Previous | Updated |
+|---|---:|---:|---:|
+| 64 | 269 | 17.1 ms | 7.5 ms |
+| 2,000 | 7,017 | 105.8 ms | 46.7 ms |
+| 10,000 | 32,193 | 511.7 ms | 244.3 ms |
+| 20,000 | 64,297 | 947.2 ms | 471.9 ms |
+
+In the largest case, peak allocations traced by Python fell from 19.6 to 15.6 MiB. For each row, use `random.Random(47)` to draw a length from 1 through 8, that many symbols with replacement using `choices` on the strings “0” through “38”, then an occurrence count from 4 through 50. Assign the count to the word, overwriting any duplicate, until the requested vocabulary size is reached. Symbol “39” is silence. Use `np.random.default_rng(47)` to draw a 120 by 120 transition matrix as the log of uniform draws between 0.05 and 0.95, then 120 by 120 frame scores from a normal distribution with mean −6 and standard deviation 5.
+
+The candidate IDs, starting frames and scores agreed exactly on all four sizes and in another 350 small tests, half of them with tied scores. A separate check used seed 1, the first three of the 19 training readers, 10,000 story utterances and the first two recordings from each development reader. The vocabulary contained 2,572 words. On 12,916 frames the two searches took 7.51 and 3.33 CPU seconds. Every candidate score, ID and start frame matched, as did all 519 intervals after choosing a sequence, including unknown speech and pauses.
+
 ### Memory used to connect the word neurons
 
 The original construction compared every possible word with every other one. The sparse construction connects each word directly to candidates starting where it ends. Both have exactly the same ordered pairs of neurons. At a maximum word length of 14 sounds, peak traced allocations during construction changed as follows on Python 3.12.
