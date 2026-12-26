@@ -114,9 +114,14 @@ class HomeWorld:
         self.locked_cupboards = frozenset(self.cupboards[:self.n_locked])
 
     def rearranged(self, seed: int) -> "HomeWorld":
-        """The same rooms and doors, with all furniture somewhere else."""
+        """Move both appliances and redistribute cupboards, keeping the same rooms and doors."""
         twin = self.copy(seed)
-        while {twin.stove, twin.freezer, *twin.cupboards} & {self.stove, self.freezer}:
+        # Leave the old appliance rooms empty whenever possible. In crowded
+        # homes some have to be reused, but both appliances must still move.
+        old = {self.stove, self.freezer}
+        reuse = max(0, 2 + len(self.cupboards) - (self.n_places - len(old)))
+        while (twin.stove == self.stove or twin.freezer == self.freezer
+               or len({twin.stove, twin.freezer, *twin.cupboards} & old) > reuse):
             twin._place_furniture()
         twin.new_day()
         return twin
