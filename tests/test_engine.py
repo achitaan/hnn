@@ -144,3 +144,167 @@ def test_learning_matches_spike_for_spike_across_seeds():
         largest_difference = max(largest_difference, difference)
         spikes += native.total_spikes
     print(f"{spikes} matching spikes, {identical_weights} identical weight arrays, max difference {largest_difference:g}")
+
+
+@pytest.mark.parametrize("learning, rate", [(False, 0.0), (True, 0.0), (True, 0.1)])
+def test_weak_link_cutoff_uses_the_transmitted_float32_current(learning, rate):
+    net = _one_link()
+    # A tiny link can make the difference between spiking and staying silent.
+    inputs = np.array([0.0, 1.0]), np.array([0, 1]), np.array([1.5, 0.998])
+    cutoff = np.float32(0.003)
+    for weight, gain, above in (
+        (cutoff, 1.0, False),
+        (np.float32(0.03), 0.1, False),
+        (np.nextafter(cutoff, np.float32(1)), 1.0, True),
+    ):
+        fires = above or rate > 0  # even faint arrivals can train a plastic link
+        for backend in ("cpp", "python"):
+            net.syn_weight[:] = weight
+            result = net.run(*inputs, backend=backend, enable_learning=learning,
+                             group_lr={"link": rate}, group_tx_gain={"link": gain})
+            assert result.synaptic_ops == int(fires), (backend, weight, gain)
+            assert result.spike_neurons.tolist() == ([0, 1] if fires else [0])
+            assert result.is_strictly_sequential() and result.simultaneous_count == 0
+
+
+def _one_link(weight=1.0, target=0.0):
+    net = EventDrivenSpikingNetwork(seed=9)
+    for name in ("pre", "post"):
+        net.add_population(name, "test", 1, is_input=name == "pre", tau_m=10.0,
+                           theta_base=1.0, heterogeneity=0.0)
+    net.add_projection("link", "pre", "post", w_init_range=(weight, weight), target_weight_sum=target,
+                       w_min=0.0, w_max=1.5, delay_range=(1.0, 1.0))
+    net.compile()
+    assert net._lib is not None
+    return net
+
+
+@pytest.mark.parametrize("backend", ["cpp", "python"])
+def test_group_vectors_use_one_float_per_group(backend):
+    net = _one_link()
+    inputs = np.array([1.0]), np.array([0]), np.array([1.25])
+    result = net.run(*inputs, group_tx_gain=np.ones(1), group_lr=np.array([0.2]),
+                     group_mod=np.ones(1), enable_learning=True, backend=backend)
+    assert result.spike_times.tolist() == [1.0, 2.0]
+    assert net.syn_weight[0] > 1.0
+    with pytest.raises(ValueError, match="matching vectors"):
+        net.run(*[x.reshape(1, 1) for x in inputs], backend=backend)
+    for name in ("group_tx_gain", "group_lr", "group_mod"):
+        for bad in (np.zeros(0), np.ones((1, 1)), np.ones(2)):
+            with pytest.raises(ValueError, match=name):
+                net.run(*inputs, backend=backend, **{name: bad})
+
+
+def test_strided_vectors_match_named_groups():
+    net = _make_small_network()
+    inputs = np.array([1.0, 2.0]), np.array([0, 1]), np.array([1.5, 1.5])
+    strided = np.array([1, 0, 1, 0, 1, 0], dtype=np.float32)[::2]
+    got = net._build_group_arrays(strided, strided, strided)
+    for vector in got:
+        assert vector.flags.c_contiguous and vector.dtype == np.float32
+        np.testing.assert_array_equal(vector, np.ones(3))
+    direct = net.run(*inputs, group_tx_gain=strided)
+    named = net.run(*inputs, group_tx_gain={name: 1.0 for name in net.group_order})
+    np.testing.assert_array_equal(direct.spike_times, named.spike_times)
+
+
+def test_decay_and_gain_rounding_at_spike_threshold():
+    net = _one_link(weight=0.65)
+    for backend in ("cpp", "python"):
+        result = net.run(np.array([1.0, 2.0]), np.array([1, 1]), np.array([0.8, 0.27613]), backend=backend)
+        assert result.spike_times.tolist() == [2.0]
+        result = net.run(np.array([1.0, 2.0]), np.array([0, 1]), np.array([1.2, 0.415]),
+                         group_tx_gain={"link": 0.9}, backend=backend)
+        assert result.spike_times.tolist() == [1.0, 2.0]
+
+
+def test_sleep_pruning_and_homeostasis_match_fallback():
+    native, fallback = _one_link(target=1.0), _one_link(target=1.0)
+    fallback._lib = None
+    threshold = np.float32(0.04)
+    for weight in (threshold, np.nextafter(threshold, np.float32(0))):
+        for net in (native, fallback):
+            net.syn_weight[:] = weight
+            net.apply_sleep_downscaling(["link"])
+        np.testing.assert_array_equal(native.syn_weight, fallback.syn_weight)
+    for net in (native, fallback):
+        net.syn_weight[:] = 0.15
+        net.apply_homeostasis(["link", "link"])
+        assert net.syn_weight[0] == pytest.approx(0.575)
+    np.testing.assert_array_equal(native.syn_weight, fallback.syn_weight)
+
+
+def test_reference_decay_without_system_expf(monkeypatch):
+    from neurogenesis.engine import network
+
+    monkeypatch.setattr(network, "_EXPF", None)
+    net = _one_link()
+    net._lib = None
+    result = net.run(np.array([1.0, 2.0]), np.array([1, 1]), np.array([0.8, 0.27613]))
+    assert result.spike_times.tolist() == [2.0]
+
+
+def test_rebuilding_after_time_constant_edits_refreshes_both_engines():
+    net = _one_link()
+    net.tau_m[1] = 0.5
+    net.rebuild_csr()
+    for backend in ("cpp", "python"):
+        result = net.run(np.array([1.0, 2.0]), np.array([1, 1]), np.array([0.8, 0.4]), backend=backend)
+        assert result.total_spikes == 0
+
+
+def test_replacing_delays_refreshes_native_pointers():
+    net = _one_link()
+    net.syn_delay = np.array([4.0], dtype=np.float32)
+    for backend in ("cpp", "python"):
+        result = net.run(np.array([1.0]), np.array([0]), np.array([1.5]), backend=backend)
+        assert result.spike_times.tolist() == [1.0, 5.0]
+
+
+@pytest.mark.parametrize("backend", ["cpp", "python"])
+def test_new_neurons_do_not_inherit_refractory_state(backend):
+    net = _one_link()
+    net.run(np.array([1.0]), np.array([0]), np.array([1.5]), backend=backend)
+    net.grow_populations(["post"], 1, [])
+    assert net.spike_count.tolist() == [1, 1, 0]
+    assert net.first_spike_time[2] == -1
+    assert net.x_trace[2] == net.y_trace[2] == 0
+    assert net.theta[2] == net.theta_base[2] and net.v[2] == net.v_rest[2]
+    again = net.run(np.array([3.0, 3.0]), np.array([1, 2]), np.ones(2) * 1.5, reset_state=False, backend=backend)
+    assert again.spike_neurons.tolist() == [2]  # the old cell is still refractory
+
+
+@pytest.mark.parametrize("rule", ["inference", "learning", "consolidation"])
+def test_repeated_rounds_with_transmission_gains(rule):
+    """Compare trajectories, including fallback updates between learning rounds."""
+    spikes = identical = 0
+    for seed in range(1, 101):
+        native, reference = _make_small_network(seed), _make_small_network(seed)
+        assert native._lib is not None
+        reference._lib = None  # also use Python for homeostasis and sleep
+        rng = np.random.default_rng(seed)
+        for _ in range(10):
+            acts = rng.uniform(0.2, 1.0, 12).astype(np.float32)
+            inputs = encode_to_asynchronous_spikes(acts, 0, t_start=0.5, latency_span=10.0, n_volleys=2)
+            results = []
+            for net in (native, reference):
+                result = net.run(
+                    *inputs, t_max=60.0, enable_learning=rule != "inference",
+                    group_lr={"in->exc": 0.065}, group_mod={"in->exc": 1.1},
+                    group_tx_gain={"in->exc": 0.9, "exc->inh": 0.76, "inh->exc": 1.1},
+                )
+                if rule == "consolidation":
+                    net.apply_calcium_covariance_ltd({"in->exc": 0.05})
+                    net.apply_homeostasis(["in->exc"], homeo_pops=("exc_pop",), theta_adapt_lr=0.03)
+                    net.apply_sleep_downscaling(["in->exc"], downscale_factor=0.95, prune_threshold=0.05)
+                assert net.verify_dales_law() and result.is_strictly_sequential() and not result.simultaneous_count
+                results.append(result)
+            left, right = results
+            assert np.array_equal(left.spike_neurons, right.spike_neurons), seed
+            assert np.array_equal(left.spike_times, right.spike_times), seed
+            for a, b in ((left.spike_v, right.spike_v), (left.spike_theta, right.spike_theta),
+                         (native.theta_base, reference.theta_base), (native.syn_weight, reference.syn_weight)):
+                np.testing.assert_allclose(a, b, rtol=1e-6, atol=5e-7, err_msg=f"seed {seed}")
+            spikes += left.total_spikes
+            identical += int(np.array_equal(native.syn_weight, reference.syn_weight))
+    print(f"{rule}: {spikes} matching spikes and {identical} identical weight arrays")
