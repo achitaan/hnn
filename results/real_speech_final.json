@@ -1,0 +1,2042 @@
+{
+ "seeds": [
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008
+ ],
+ "n_real": 40000,
+ "n_lessons": 8000,
+ "summary": {
+  "real | both | same as said": [
+   0.465,
+   0.0149
+  ],
+  "real | both | same as said, 6 words or more": [
+   0.271,
+   0.0281
+  ],
+  "real | both | link-grammar": [
+   0.6227,
+   0.0197
+  ],
+  "scenes | both | same as said": [
+   0.8937,
+   0.0246
+  ],
+  "scenes | both | same as said, 6 words or more": [
+   0.872,
+   0.0324
+  ],
+  "scenes | both | link-grammar": [
+   0.9663,
+   0.0072
+  ],
+  "scenes | both | well formed": [
+   0.9163,
+   0.0178
+  ],
+  "scenes | both | says what was meant": [
+   0.8937,
+   0.0246
+  ],
+  "real | real | same as said": [
+   0.4531,
+   0.0182
+  ],
+  "real | real | same as said, 6 words or more": [
+   0.263,
+   0.022
+  ],
+  "real | real | link-grammar": [
+   0.6191,
+   0.0188
+  ],
+  "scenes | real | same as said": [
+   0.1775,
+   0.0209
+  ],
+  "scenes | real | same as said, 6 words or more": [
+   0.0869,
+   0.0273
+  ],
+  "scenes | real | link-grammar": [
+   0.5392,
+   0.0289
+  ],
+  "scenes | real | well formed": [
+   0.2075,
+   0.0259
+  ],
+  "scenes | real | says what was meant": [
+   0.1775,
+   0.0209
+  ],
+  "real | lessons | same as said": [
+   0.0077,
+   0.0032
+  ],
+  "real | lessons | same as said, 6 words or more": [
+   0.0004,
+   0.001
+  ],
+  "real | lessons | link-grammar": [
+   0.2795,
+   0.0162
+  ],
+  "scenes | lessons | same as said": [
+   0.9046,
+   0.0257
+  ],
+  "scenes | lessons | same as said, 6 words or more": [
+   0.8906,
+   0.03
+  ],
+  "scenes | lessons | link-grammar": [
+   0.9683,
+   0.0094
+  ],
+  "scenes | lessons | well formed": [
+   0.9283,
+   0.0196
+  ],
+  "scenes | lessons | says what was meant": [
+   0.9046,
+   0.0257
+  ],
+  "real | trigram | same as said": [
+   0.3897,
+   0.0133
+  ],
+  "real | trigram | same as said, 6 words or more": [
+   0.2096,
+   0.0225
+  ],
+  "real | trigram | link-grammar": [
+   0.6292,
+   0.0102
+  ],
+  "scenes | trigram | same as said": [
+   0.0633,
+   0.0107
+  ],
+  "scenes | trigram | same as said, 6 words or more": [
+   0.0217,
+   0.0083
+  ],
+  "scenes | trigram | link-grammar": [
+   0.4875,
+   0.0088
+  ],
+  "scenes | trigram | well formed": [
+   0.1033,
+   0.0113
+  ],
+  "scenes | trigram | says what was meant": [
+   0.0646,
+   0.0105
+  ]
+ },
+ "per_seed": {
+  "1001": {
+   "both": {
+    "right while learning": 0.7080680977054035,
+    "real": {
+     "same as said": 0.4825,
+     "same as said, 6 words or more": 0.27906976744186046,
+     "link-grammar": 0.59625
+    },
+    "examples": [
+     "we 're not staying over | we 're not staying over",
+     "she 's wet | she 's wet",
+     "i know it is hard | i know it 's hard",
+     "there 's olivia with her hammer | there she 's olivia with a hammer",
+     "ross it 's not funny | ross do n't do it funny",
+     "which one you wan na read first | which one do you wan na read first",
+     "what 's that | what 's that",
+     "oh there 's more in here | oh there 's more in here",
+     "what 's wrong | what 's wrong",
+     "me too said lisa and gave him a big | i said lisa too and big gave him",
+     "how about your blocks | how about your blocks",
+     "what could we do if marky came with you | what we could if marky came with you",
+     "oh i see | oh i see",
+     "green stones wow | stones wow green",
+     "hm bloat bloat | hm bloat bloat",
+     "where 's the bus | where 's the bus",
+     "he fell down | he fell down",
+     "there is bottles all over the place | there 's the bottles all over the place",
+     "see baba he called to her | see he called her baba",
+     "hey what 's over his eyes | hey what 's his eyes over"
+    ],
+    "scenes": {
+     "same as said": 0.8966666666666666,
+     "same as said, 6 words or more": 0.8818181818181818,
+     "link-grammar": 0.96,
+     "well formed": 0.91,
+     "says what was meant": 0.8966666666666666
+    },
+    "scene examples": [
+     "when i look at the snow , it sounds quiet and crunchy | when i look at the snow , it sounds quiet and crunchy",
+     "the watermelons are not dangerous | the watermelons are not dangerous",
+     "i listened to the flower and it did not look green | i listened to the flower and it did not look green",
+     "the bread was not browner than the chili | the bread was not browner than the chili",
+     "the snow and the wood tasted spicy | the snow and the wood tasted spicy",
+     "i see four pillows | i see four pillows",
+     "the cactuses and the bells do not taste salty | the cactuses and the bells do not taste salty",
+     "the coffee is white but the pillow is not | the coffee is white but the pillow is not",
+     "i see some coffee | i see some coffee",
+     "the chilis were smooth but the coffee was rough | the chilis were smooth but the coffee was rough",
+     "the honey that i taste does not feel cold | the honey that i taste does not feel cold",
+     "the pretzel is edible but the flowers are not edible | the pretzel is edible but the flowers are not edible",
+     "i listen to an apple | i listen to a apple",
+     "do not hold the apple because it is hot | do not hold the apple because it is hot",
+     "it is bright | it 's bright",
+     "i do not look at the fire | i do not look at the fire",
+     "no , the chilis are hot | no , the chilis are hot",
+     "you can bite the coins because they are not sharp | you can bite the coins because they are not sharp",
+     "the chilis are quiet but the lemons are loud | the chilis are quiet but the lemons are loud",
+     "it is rougher than the rocks | it is rougher than the rocks"
+    ]
+   },
+   "real": {
+    "right while learning": 0.6441573033707866,
+    "real": {
+     "same as said": 0.4725,
+     "same as said, 6 words or more": 0.2703488372093023,
+     "link-grammar": 0.61625
+    },
+    "examples": [
+     "we 're not staying over | we 're not staying over",
+     "she 's wet | she 's wet",
+     "i know it is hard | i know it hard",
+     "there 's olivia with her hammer | there she 's olivia hammer with",
+     "ross it 's not funny | ross do n't be funny is it",
+     "which one you wan na read first | which one do you wan na read first",
+     "what 's that | what is that",
+     "oh there 's more in here | oh there 's more in here",
+     "what 's wrong | what 's wrong",
+     "me too said lisa and gave him a big | i said lisa too and he gave a big",
+     "how about your blocks | how about your blocks",
+     "what could we do if marky came with you | what we could if marky came with you",
+     "oh i see | oh i see",
+     "green stones wow | green stones wow",
+     "hm bloat bloat | hm bloat bloat",
+     "where 's the bus | where 's the bus",
+     "he fell down | he fell down",
+     "there is bottles all over the place | there 's all over the bottles of the place",
+     "see baba he called to her | see he called her baba",
+     "hey what 's over his eyes | hey what 's his eyes over"
+    ],
+    "scenes": {
+     "same as said": 0.19,
+     "same as said, 6 words or more": 0.07272727272727272,
+     "link-grammar": 0.5166666666666667,
+     "well formed": 0.20666666666666667,
+     "says what was meant": 0.19
+    },
+    "scene examples": [
+     "when i look at the snow , it sounds quiet and crunchy | when i snow to look at it sounds quiet and crunchy",
+     "the watermelons are not dangerous | not the watermelons dangerous",
+     "i listened to the flower and it did not look green | i listened the flower and it looks were green is n't",
+     "the bread was not browner than the chili | the browner than chili bread n't",
+     "the snow and the wood tasted spicy | snow and tasted the wood spicy",
+     "i see four pillows | i see four pillows",
+     "the cactuses and the bells do not taste salty | not the cactuses and the salty taste the bells",
+     "the coffee is white but the pillow is not | the coffee white but the pillow of a n't",
+     "i see some coffee | i see some coffee",
+     "the chilis were smooth but the coffee was rough | chili smooth but the coffee rough",
+     "the honey that i taste does not feel cold | honey that i do n't feel taste cold",
+     "the pretzel is edible but the flowers are not edible | the pretzel not a edible but the flowers edible",
+     "i listen to an apple | i listens a apple",
+     "do not hold the apple because it is hot | hold the apple because it hots to be a n't",
+     "it is bright | it 's bright",
+     "i do not look at the fire | i do n't look at the fire",
+     "no , the chilis are hot | no chili hot",
+     "you can bite the coins because they are not sharp | you can bite the coins because they 're not sharp",
+     "the chilis are quiet but the lemons are loud | chili quiet but the loud lemons",
+     "it is rougher than the rocks | it 's rougher than the rocks"
+    ]
+   },
+   "lessons": {
+    "right while learning": 0.9488732394366197,
+    "real": {
+     "same as said": 0.00375,
+     "same as said, 6 words or more": 0.0029069767441860465,
+     "link-grammar": 0.27625
+    },
+    "examples": [
+     "we 're not staying over | the an not a an the an , the a are do , a does , does are do does are do is to",
+     "she 's wet | the an , the wet , the an a are an a are a is to is were are were , were is to",
+     "i know it is hard | i hard , it",
+     "there 's olivia with her hammer | there is a hammer a an , the an , the an , the a are to is to are to is do",
+     "ross it 's not funny | it is not funny",
+     "which one you wan na read first | you first to a read the which",
+     "what 's that | the that",
+     "oh there 's more in here | there is a more",
+     "what 's wrong | the wrong",
+     "me too said lisa and gave him a big | i and the gave a , the a , the a , are does an does are do are does do is an do",
+     "how about your blocks | you blocks",
+     "what could we do if marky came with you | the a , the a , the a , are does is an is to is an are does are to does to was",
+     "oh i see | i see a",
+     "green stones wow | the stones green",
+     "hm bloat bloat | the",
+     "where 's the bus | the",
+     "he fell down | the an , the an , the an , a are a do a are does are do is do does is does was",
+     "there is bottles all over the place | there are",
+     "see baba he called to her | the called was an see a , the an , the an , a were a did was did were did was were",
+     "hey what 's over his eyes | the eyes are the an a an are the an a are a does , to is does , does is to is"
+    ],
+    "scenes": {
+     "same as said": 0.89,
+     "same as said, 6 words or more": 0.8772727272727273,
+     "link-grammar": 0.97,
+     "well formed": 0.9066666666666666,
+     "says what was meant": 0.89
+    },
+    "scene examples": [
+     "when i look at the snow , it sounds quiet and crunchy | when i look at the snow , it sounds quiet and crunchy",
+     "the watermelons are not dangerous | the watermelons are not dangerous",
+     "i listened to the flower and it did not look green | i listened to the flower and it did not look green",
+     "the bread was not browner than the chili | the bread was not browner than the chili",
+     "the snow and the wood tasted spicy | the snow and the wood tasted spicy",
+     "i see four pillows | i see four pillows",
+     "the cactuses and the bells do not taste salty | the cactuses and the bells do not taste salty",
+     "the coffee is white but the pillow is not | the coffee is white but the pillow is not",
+     "i see some coffee | i see some coffee",
+     "the chilis were smooth but the coffee was rough | the chili was smooth but the coffee was rough",
+     "the honey that i taste does not feel cold | the honey that i feel does not taste cold",
+     "the pretzel is edible but the flowers are not edible | the pretzel is edible but the flowers are not edible",
+     "i listen to an apple | i listen to a apple",
+     "do not hold the apple because it is hot | do not hold the apple because it is hot",
+     "it is bright | it is bright",
+     "i do not look at the fire | i do not look at the fire",
+     "no , the chilis are hot | no , the chili is hot",
+     "you can bite the coins because they are not sharp | you can bite the coins because they are not sharp",
+     "the chilis are quiet but the lemons are loud | the chilis are quiet but the lemons are loud",
+     "it is rougher than the rocks | it is rougher than the rocks"
+    ]
+   },
+   "trigram": {
+    "real": {
+     "same as said": 0.39375,
+     "same as said, 6 words or more": 0.22093023255813954,
+     "link-grammar": 0.61625
+    },
+    "examples": [
+     "we 're not staying over | we 're not staying over",
+     "she 's wet | she 's wet",
+     "i know it is hard | i know it 's hard",
+     "there 's olivia with her hammer | there olivia with her hammer",
+     "ross it 's not funny | it 's not funny ross",
+     "which one you wan na read first | which one do you wan na read first",
+     "what 's that | what 's that",
+     "oh there 's more in here | oh there 's more in here",
+     "what 's wrong | what 's wrong",
+     "me too said lisa and gave him a big | i 'm lisa said too and he gave big",
+     "how about your blocks | how about your blocks",
+     "what could we do if marky came with you | we could what if you came with marky",
+     "oh i see | oh i see",
+     "green stones wow | wow green stones",
+     "hm bloat bloat | hm bloat bloat",
+     "where 's the bus | where 's the bus",
+     "he fell down | he fell down",
+     "there is bottles all over the place | there 's all over the place bottles",
+     "see baba he called to her | he sees her baba called",
+     "hey what 's over his eyes | hey what 's over his eyes"
+    ],
+    "scenes": {
+     "same as said": 0.08,
+     "same as said, 6 words or more": 0.031818181818181815,
+     "link-grammar": 0.49333333333333335,
+     "well formed": 0.10333333333333333,
+     "says what was meant": 0.08
+    },
+    "scene examples": [
+     "when i look at the snow , it sounds quiet and crunchy | when does it look at my snow quiets sounds and crunchy",
+     "the watermelons are not dangerous | not watermelons dangerous",
+     "i listened to the flower and it did not look green | i 'm not a flower listened and look it 's a green",
+     "the bread was not browner than the chili | bread chilis browner than do n't",
+     "the snow and the wood tasted spicy | snow and tasted spicy wood",
+     "i see four pillows | i see the pillows four",
+     "the cactuses and the bells do not taste salty | not cactuses and tastes bells salty",
+     "the coffee is white but the pillow is not | is n't a coffee white but pillow",
+     "i see some coffee | i see some coffee",
+     "the chilis were smooth but the coffee was rough | chili smooth but rough coffee",
+     "the honey that i taste does not feel cold | honey that 's my tastes cold do n't feel",
+     "the pretzel is edible but the flowers are not edible | edibles pretzel but edible flowers did n't",
+     "i listen to an apple | listen to my apple",
+     "do not hold the apple because it is hot | hold apple because it 's not hot",
+     "it is bright | it was a bright",
+     "i do not look at the fire | i do n't look at the fire",
+     "no , the chilis are hot | no chili hot",
+     "you can bite the coins because they are not sharp | can you do n't bite coins because they 're sharp",
+     "the chilis are quiet but the lemons are loud | quiet chili but lemons loud",
+     "it is rougher than the rocks | it 's rocks rougher than"
+    ]
+   }
+  },
+  "1002": {
+   "both": {
+    "right while learning": 0.7021333254430866,
+    "real": {
+     "same as said": 0.46625,
+     "same as said, 6 words or more": 0.2508038585209003,
+     "link-grammar": 0.6075
+    },
+    "examples": [
+     "you wan na sit down while i fix your raisins | while i wan na sit down you fix your raisins",
+     "he did not do that | he 's not that",
+     "wow and this blue one goes this | wow and this blue one goes this",
+     "yeah we 're best friends | yeah we 're best friends",
+     "you can swim | you can swim",
+     "you might like this right | you might like this right",
+     "shall i get another puzzle to do | shall i get another puzzle",
+     "yes you did | yes you",
+     "the dogs lick you | lick your dogs",
+     "where 'd you get that at | where 'd you get that is at",
+     "dress dress dress | dress dress dress",
+     "her eyes close | her eyes close",
+     "my voice was tired | my voice was tired",
+     "this is really good | this really be good",
+     "mommy 's making a tower | mommy 's making a tower",
+     "what 's this | what 's this",
+     "there 's an ant | there 's a ant",
+     "be careful though | careful though",
+     "want to close the crayon box without those two crayons | without two crayons to close those crayon of the box is wants",
+     "look in the block | look in the block"
+    ],
+    "scenes": {
+     "same as said": 0.9033333333333333,
+     "same as said, 6 words or more": 0.8851063829787233,
+     "link-grammar": 0.9633333333333334,
+     "well formed": 0.92,
+     "says what was meant": 0.9033333333333333
+    },
+    "scene examples": [
+     "the sponges that i listened to did not feel hot | the sponges that i listened to did not feel hot",
+     "the ice was savory and sweet | the ice was savory and sweet",
+     "there is a cactus | there is a cactus",
+     "you can bite the chocolate because it is not hot | you can bite the chocolate because it is not hot",
+     "when i listened to the water , it was loud | when i listened to the water , it was loud",
+     "the coin felt cold but the sponges felt hot | the coin felt cold but the sponges felt hot",
+     "there is a fire next to an apple | there is a fire next to an apple",
+     "the water is not redder than the chocolate | the water is not redder than the chocolate",
+     "i see some snow | i see some snow",
+     "yes , the pillow is not dangerous | yes , the pillow is not dangerous",
+     "the chocolate tastes salty | the chocolate tastes salty",
+     "i held the strawberry and it was crunchy | i held the strawberry and it was crunchy",
+     "the coffee was blue but the watermelon was not | the coffee was blue but the watermelon is not",
+     "there were four flowers | there were four flowers",
+     "the pillow sounds loud and crunchy | the pillow sounds loud and crunchy",
+     "the mint is not sharp , so you can hold it | the mint is not sharp , so you can hold it",
+     "it was louder than the chilis | it was louder than the chilis",
+     "the cactuses look blue and the honey looks bright | the cactuses look blue and the honey looks bright",
+     "i bite it | i bite it",
+     "the mints are white | the mints are white"
+    ]
+   },
+   "real": {
+    "right while learning": 0.6455790413813636,
+    "real": {
+     "same as said": 0.45625,
+     "same as said, 6 words or more": 0.21864951768488747,
+     "link-grammar": 0.61625
+    },
+    "examples": [
+     "you wan na sit down while i fix your raisins | while i wan na fix your raisins are you sit down",
+     "he did not do that | he 's not that",
+     "wow and this blue one goes this | wow and this is this goes the blue one",
+     "yeah we 're best friends | yeah we are best friends",
+     "you can swim | you can swim",
+     "you might like this right | you might like this right",
+     "shall i get another puzzle to do | shall i get another puzzle",
+     "yes you did | yes you",
+     "the dogs lick you | lick your dogs",
+     "where 'd you get that at | where 'd you get that at",
+     "dress dress dress | dress dress dress",
+     "her eyes close | close her eyes",
+     "my voice was tired | i was tired voice",
+     "this is really good | this is really good",
+     "mommy 's making a tower | mommy 's making a tower",
+     "what 's this | what 's this",
+     "there 's an ant | there 's a ant",
+     "be careful though | careful though",
+     "want to close the crayon box without those two crayons | want to close those two crayons without the crayon box",
+     "look in the block | look in the block"
+    ],
+    "scenes": {
+     "same as said": 0.16333333333333333,
+     "same as said, 6 words or more": 0.08936170212765958,
+     "link-grammar": 0.57,
+     "well formed": 0.22666666666666666,
+     "says what was meant": 0.16333333333333333
+    },
+    "scene examples": [
+     "the sponges that i listened to did not feel hot | not the sponges that i feel listened hot",
+     "the ice was savory and sweet | the ice savory and sweet",
+     "there is a cactus | there 's a cactus",
+     "you can bite the chocolate because it is not hot | you can bite of chocolate because it hots do n't",
+     "when i listened to the water , it was loud | when i listened it was loud water",
+     "the coin felt cold but the sponges felt hot | the coin 's cold felt but sponges are hot felt",
+     "there is a fire next to an apple | there 's a fire next an apple",
+     "the water is not redder than the chocolate | the water is not than chocolate redder",
+     "i see some snow | i see some snow",
+     "yes , the pillow is not dangerous | yes pillow is n't dangerous",
+     "the chocolate tastes salty | chocolate is tastes salty",
+     "i held the strawberry and it was crunchy | i held the strawberry and it was crunchy",
+     "the coffee was blue but the watermelon was not | the coffee blue but watermelon is n't",
+     "there were four flowers | there are four flowers",
+     "the pillow sounds loud and crunchy | the pillow sounds loud and crunchy",
+     "the mint is not sharp , so you can hold it | the mint sharp so you can hold it is n't",
+     "it was louder than the chilis | it was louder than",
+     "the cactuses look blue and the honey looks bright | looks blue cactuses and looks honey bright",
+     "i bite it | i bite it",
+     "the mints are white | mints white"
+    ]
+   },
+   "lessons": {
+    "right while learning": 0.9620826259196378,
+    "real": {
+     "same as said": 0.00625,
+     "same as said, 6 words or more": 0.0,
+     "link-grammar": 0.26875
+    },
+    "examples": [
+     "you wan na sit down while i fix your raisins | i you you raisins",
+     "he did not do that | the a did not the an the a did to was a did to was an was to is an were , were is",
+     "wow and this blue one goes this | the and blue goes",
+     "yeah we 're best friends | the an best , the an , the an , a are a does a are to is are to is to was does",
+     "you can swim | you can swim",
+     "you might like this right | you",
+     "shall i get another puzzle to do | i do a puzzle",
+     "yes you did | yes , the you",
+     "the dogs lick you | you lick the dogs",
+     "where 'd you get that at | you that , the at",
+     "dress dress dress | the dress was a dress dress",
+     "her eyes close | the eyes closes are the an a are the an a are a an is were to is were is to was",
+     "my voice was tired | i did tired voice",
+     "this is really good | the",
+     "mommy 's making a tower | the a tower",
+     "what 's this | the",
+     "there 's an ant | there",
+     "be careful though | the though",
+     "want to close the crayon box without those two crayons | the crayon closes are two crayons are the box",
+     "look in the block | the block look"
+    ],
+    "scenes": {
+     "same as said": 0.9066666666666666,
+     "same as said, 6 words or more": 0.8893617021276595,
+     "link-grammar": 0.9633333333333334,
+     "well formed": 0.95,
+     "says what was meant": 0.9066666666666666
+    },
+    "scene examples": [
+     "the sponges that i listened to did not feel hot | the sponges that i listened to did not feel hot",
+     "the ice was savory and sweet | the ice was savory and sweet",
+     "there is a cactus | there is a cactus",
+     "you can bite the chocolate because it is not hot | you can bite the chocolate because it is not hot",
+     "when i listened to the water , it was loud | when i listened to the water , it was loud",
+     "the coin felt cold but the sponges felt hot | the coin felt cold but the sponges felt hot",
+     "there is a fire next to an apple | there is a fire next to a apple",
+     "the water is not redder than the chocolate | the water is not redder than the chocolate",
+     "i see some snow | i see some snow",
+     "yes , the pillow is not dangerous | yes , the pillow is not dangerous",
+     "the chocolate tastes salty | the chocolate tastes salty",
+     "i held the strawberry and it was crunchy | i held the strawberry and it was crunchy",
+     "the coffee was blue but the watermelon was not | the coffee was blue but the watermelon is not",
+     "there were four flowers | there were four flowers",
+     "the pillow sounds loud and crunchy | the pillow sounds loud and crunchy",
+     "the mint is not sharp , so you can hold it | the mint is not sharp , so you can hold it",
+     "it was louder than the chilis | it was louder than the chilis",
+     "the cactuses look blue and the honey looks bright | the cactuses look blue and the honey looks bright",
+     "i bite it | i bite it",
+     "the mints are white | the mints are white"
+    ]
+   },
+   "trigram": {
+    "real": {
+     "same as said": 0.37875,
+     "same as said, 6 words or more": 0.1864951768488746,
+     "link-grammar": 0.64375
+    },
+    "examples": [
+     "you wan na sit down while i fix your raisins | you wan na sit down while i fix your raisins",
+     "he did not do that | he did n't do that",
+     "wow and this blue one goes this | wow and this goes this blue one",
+     "yeah we 're best friends | yeah we best friends",
+     "you can swim | can you swim",
+     "you might like this right | you like this might be right",
+     "shall i get another puzzle to do | shall i get another puzzle",
+     "yes you did | yes you",
+     "the dogs lick you | you did lick dogs",
+     "where 'd you get that at | where 'd you get that at",
+     "dress dress dress | do dress dress dress",
+     "her eyes close | close her eyes",
+     "my voice was tired | i 'm tired voice",
+     "this is really good | this is really good",
+     "mommy 's making a tower | mommy 's making a tower",
+     "what 's this | what 's this",
+     "there 's an ant | there 's an ant",
+     "be careful though | careful though",
+     "want to close the crayon box without those two crayons | those two wants the crayon box crayons without close",
+     "look in the block | look in the block"
+    ],
+    "scenes": {
+     "same as said": 0.06,
+     "same as said, 6 words or more": 0.02553191489361702,
+     "link-grammar": 0.49333333333333335,
+     "well formed": 0.09666666666666666,
+     "says what was meant": 0.06
+    },
+    "scene examples": [
+     "the sponges that i listened to did not feel hot | sponges that feels listened i 'm not hot",
+     "the ice was savory and sweet | ice savory and sweets",
+     "there is a cactus | there 's cactus",
+     "you can bite the chocolate because it is not hot | can you do n't bite chocolate because it 's hot",
+     "when i listened to the water , it was loud | when i was it loud listened water",
+     "the coin felt cold but the sponges felt hot | cold felts coin but felt sponges hot",
+     "there is a fire next to an apple | next to the fire apple there",
+     "the water is not redder than the chocolate | water 's not chocolate redder than",
+     "i see some snow | i see some snow",
+     "yes , the pillow is not dangerous | yes is n't a pillow 's dangerous",
+     "the chocolate tastes salty | tastes salty chocolate",
+     "i held the strawberry and it was crunchy | i 'm a strawberry held and it crunchy",
+     "the coffee was blue but the watermelon was not | a blue 's not coffee but watermelon",
+     "there were four flowers | there 's four flowers",
+     "the pillow sounds loud and crunchy | sounds loud pillow and crunchy",
+     "the mint is not sharp , so you can hold it | not sharps mint so you can hold it",
+     "it was louder than the chilis | it 's than louder",
+     "the cactuses look blue and the honey looks bright | looks blue cactuses and bright look honey",
+     "i bite it | it 's a bite me",
+     "the mints are white | white mints"
+    ]
+   }
+  },
+  "1003": {
+   "both": {
+    "right while learning": 0.7046267553584626,
+    "real": {
+     "same as said": 0.46,
+     "same as said, 6 words or more": 0.24477611940298508,
+     "link-grammar": 0.6325
+    },
+    "examples": [
+     "we 've got his hat | we 've got his hat",
+     "wan na put pooh inside | wan na put pooh inside",
+     "is the lemon in the | the lemon is in",
+     "was that fun | that was fun",
+     "what 's that one doing | what 's that one doing",
+     "that 's all | that 's all",
+     "you 're in the middle of building a pen anyway | you 're building in the middle of a pen anyway",
+     "did they trade | they trade",
+     "why should i tell you that mom are you dumb | why should i tell you that is dumb of your mom",
+     "where is your ball | where 's your ball",
+     "that 's right side up | that 's right up the side",
+     "what 's that | what 's that",
+     "oh do n't put it in your eye | oh you do n't put it in the eye",
+     "there 's no words in this one | there 's no this one in the words",
+     "okay let 's make believe this is our refrigerator | okay let 's make this refrigerator our believe",
+     "are you gon na pick it up | you gon na pick it up",
+     "there are eggs in the bird 's nest | there 's the eggs in the nest bird",
+     "if you sit like that for a long time | if you like to sits that for a long time",
+     "i do n't know where it is | i do n't know where it",
+     "what is it | what is it"
+    ],
+    "scenes": {
+     "same as said": 0.9,
+     "same as said, 6 words or more": 0.8805309734513275,
+     "link-grammar": 0.9833333333333333,
+     "well formed": 0.9366666666666666,
+     "says what was meant": 0.9
+    },
+    "scene examples": [
+     "the bread was quiet but the cactuses were not quiet | the bread was quiet but the cactuses were not quiet",
+     "the rock and the pretzel did not look white | the rock and the pretzel did not look white",
+     "the bread and the cactus taste bitter | the bread and the cactus taste bitter",
+     "i saw it | i saw it",
+     "i touch the mint and it is white | i touch the mint and it is white",
+     "i tasted them | i tasted them",
+     "the strawberries were dangerous | the strawberries were dangerous",
+     "it is browner than the coffee | it is browner than the coffee",
+     "there was some snow beside the cactuses | there was some snow beside the cactuses",
+     "the water is not soft | the water is not soft",
+     "the chocolate sounds crunchy and the pretzels sound quiet | the chocolate sounds crunchy and the pretzels sound quiet",
+     "i do not listen to them | i do not listen to them",
+     "okay , the fire is rough | okay , the fire is rough",
+     "i do not look at it | i do not look at it",
+     "the bananas and the snow felt sharp | the bananas and the snow felt sharp",
+     "it is the snow | it is the snow",
+     "yes , the watermelon is red | yes , the watermelon is red",
+     "when i touch the chili , it is crunchy | when i touch the chili , it is crunchy",
+     "there were four bright chilis | there were four chilis were bright",
+     "the lemons that i tasted were red and round | the lemons that i tasted red and round"
+    ]
+   },
+   "real": {
+    "right while learning": 0.6434137429626039,
+    "real": {
+     "same as said": 0.46875,
+     "same as said, 6 words or more": 0.26865671641791045,
+     "link-grammar": 0.63625
+    },
+    "examples": [
+     "we 've got his hat | we 've got his hat",
+     "wan na put pooh inside | wan na put pooh inside",
+     "is the lemon in the | the lemon in",
+     "was that fun | that was fun",
+     "what 's that one doing | what 's that one doing",
+     "that 's all | that 's all",
+     "you 're in the middle of building a pen anyway | you 're building a middle in a pen anyway",
+     "did they trade | they trade",
+     "why should i tell you that mom are you dumb | why should i tell you that is dumb of your mom",
+     "where is your ball | where 's your ball",
+     "that 's right side up | that 's right up the side",
+     "what 's that | what 's that",
+     "oh do n't put it in your eye | oh you do n't put it in the eye",
+     "there 's no words in this one | there 's no words in this one",
+     "okay let 's make believe this is our refrigerator | okay let 's makes this refrigerator believe we",
+     "are you gon na pick it up | you gon na pick it up",
+     "there are eggs in the bird 's nest | there 's the eggs in the bird 's nest",
+     "if you sit like that for a long time | if you like to sits that for a long time",
+     "i do n't know where it is | i do n't know where it",
+     "what is it | what is it"
+    ],
+    "scenes": {
+     "same as said": 0.15666666666666668,
+     "same as said, 6 words or more": 0.08849557522123894,
+     "link-grammar": 0.5033333333333333,
+     "well formed": 0.17333333333333334,
+     "says what was meant": 0.15666666666666668
+    },
+    "scene examples": [
+     "the bread was quiet but the cactuses were not quiet | quiet bread but the cactuses quiet to the not",
+     "the rock and the pretzel did not look white | rock and looks the white pretzel 's not",
+     "the bread and the cactus taste bitter | bread and the cactus tastes bitter",
+     "i saw it | i saw it",
+     "i touch the mint and it is white | i touch the mint and white is it",
+     "i tasted them | i was tasted them",
+     "the strawberries were dangerous | was dangerous strawberries",
+     "it is browner than the coffee | it 's the coffee is browner than",
+     "there was some snow beside the cactuses | there was the cactuses beside snow 's some",
+     "the water is not soft | the water 's not soft",
+     "the chocolate sounds crunchy and the pretzels sound quiet | the chocolate sound crunchy and the pretzels are sounds quiet",
+     "i do not listen to them | i do n't listen them",
+     "okay , the fire is rough | okay fire rough",
+     "i do not look at it | i do n't look at it",
+     "the bananas and the snow felt sharp | bananas and snow felt sharp",
+     "it is the snow | it 's snow",
+     "yes , the watermelon is red | yes the watermelon red",
+     "when i touch the chili , it is crunchy | when i touch it crunchy to chili",
+     "there were four bright chilis | there 's chili bright four",
+     "the lemons that i tasted were red and round | lemons that 's my red tasted and round"
+    ]
+   },
+   "lessons": {
+    "right while learning": 0.9505752023860247,
+    "real": {
+     "same as said": 0.0075,
+     "same as said, 6 words or more": 0.0,
+     "link-grammar": 0.25875
+    },
+    "examples": [
+     "we 've got his hat | the a an a are the an a an the does are does is does , are were , were to is do is",
+     "wan na put pooh inside | the inside",
+     "is the lemon in the | the lemon",
+     "was that fun | the that fun",
+     "what 's that one doing | the that",
+     "that 's all | the that",
+     "you 're in the middle of building a pen anyway | you anyway to the",
+     "did they trade | they were",
+     "why should i tell you that mom are you dumb | i you that you",
+     "where is your ball | you",
+     "that 's right side up | that",
+     "what 's that | the that",
+     "oh do n't put it in your eye | it is not you the eye",
+     "there 's no words in this one | there is a no ,",
+     "okay let 's make believe this is our refrigerator | okay , the refrigerator is a is an is a believe the an , the an , a are does are were are does",
+     "are you gon na pick it up | you , it is pick",
+     "there are eggs in the bird 's nest | there is a eggs are the nest",
+     "if you sit like that for a long time | the a is the an the a is a are does are were , does are does is an , were , an were",
+     "i do n't know where it is | i do not , it",
+     "what is it | it is"
+    ],
+    "scenes": {
+     "same as said": 0.8966666666666666,
+     "same as said, 6 words or more": 0.8805309734513275,
+     "link-grammar": 0.9866666666666667,
+     "well formed": 0.94,
+     "says what was meant": 0.8966666666666666
+    },
+    "scene examples": [
+     "the bread was quiet but the cactuses were not quiet | the bread was quiet but the cactuses were not quiet",
+     "the rock and the pretzel did not look white | the rock and the pretzel did not look white",
+     "the bread and the cactus taste bitter | the bread and the cactus tastes bitter",
+     "i saw it | i saw it",
+     "i touch the mint and it is white | i touch the mint and it is white",
+     "i tasted them | i tasted them",
+     "the strawberries were dangerous | the strawberries were dangerous",
+     "it is browner than the coffee | it is browner than the coffee",
+     "there was some snow beside the cactuses | there was some snow beside the cactuses",
+     "the water is not soft | the water is not soft",
+     "the chocolate sounds crunchy and the pretzels sound quiet | the chocolate sounds crunchy and the pretzels sound quiet",
+     "i do not listen to them | i do not listen to them",
+     "okay , the fire is rough | okay , the fire is rough",
+     "i do not look at it | i do not look at it",
+     "the bananas and the snow felt sharp | the bananas and the snow felt sharp",
+     "it is the snow | it is the snow",
+     "yes , the watermelon is red | yes , the watermelon is red",
+     "when i touch the chili , it is crunchy | when i touch the chili , it is crunchy",
+     "there were four bright chilis | there were four bright chilis",
+     "the lemons that i tasted were red and round | the lemons that i tasted red and round"
+    ]
+   },
+   "trigram": {
+    "real": {
+     "same as said": 0.39,
+     "same as said, 6 words or more": 0.22388059701492538,
+     "link-grammar": 0.62625
+    },
+    "examples": [
+     "we 've got his hat | we 've got his hat",
+     "wan na put pooh inside | wan na put inside pooh",
+     "is the lemon in the | in the lemon",
+     "was that fun | that was fun",
+     "what 's that one doing | what does that one doing",
+     "that 's all | that 's all",
+     "you 're in the middle of building a pen anyway | you building in the middle pen anyway",
+     "did they trade | they trade",
+     "why should i tell you that mom are you dumb | you should tell me why is that your mom dumb",
+     "where is your ball | where 's your ball",
+     "that 's right side up | that 's right side up",
+     "what 's that | what 's that",
+     "oh do n't put it in your eye | oh you do n't put it in the eye",
+     "there 's no words in this one | no this one words in there",
+     "okay let 's make believe this is our refrigerator | okay let 's make believe we do this the refrigerator",
+     "are you gon na pick it up | you gon na pick it up",
+     "there are eggs in the bird 's nest | there 's the eggs in the bird 's nest",
+     "if you sit like that for a long time | if you sit like that for a long time",
+     "i do n't know where it is | i do n't know where it is",
+     "what is it | what 's it"
+    ],
+    "scenes": {
+     "same as said": 0.06,
+     "same as said, 6 words or more": 0.030973451327433628,
+     "link-grammar": 0.48333333333333334,
+     "well formed": 0.10666666666666667,
+     "says what was meant": 0.06
+    },
+    "scene examples": [
+     "the bread was quiet but the cactuses were not quiet | quiet bread but cactuses quiet do n't",
+     "the rock and the pretzel did not look white | the rock and white looks 's not a pretzel",
+     "the bread and the cactus taste bitter | bread and bitter cactus taste",
+     "i saw it | i saw it",
+     "i touch the mint and it is white | i touch mint and white it",
+     "i tasted them | they tasted me",
+     "the strawberries were dangerous | strawberries dangerous",
+     "it is browner than the coffee | coffee browner than it",
+     "there was some snow beside the cactuses | besides there some snows cactuses",
+     "the water is not soft | soft water does n't",
+     "the chocolate sounds crunchy and the pretzels sound quiet | sounds crunchy chocolate and pretzels sounds quiet",
+     "i do not listen to them | i do n't listen to them",
+     "okay , the fire is rough | rough fire okay",
+     "i do not look at it | i do n't look at it",
+     "the bananas and the snow felt sharp | the bananas and felts sharp snow",
+     "it is the snow | it 's snow",
+     "yes , the watermelon is red | yes watermelon red",
+     "when i touch the chili , it is crunchy | when i touch it crunchies chili",
+     "there were four bright chilis | there 's four chilis bright",
+     "the lemons that i tasted were red and round | lemons that 's my tasted red and round"
+    ]
+   }
+  },
+  "1004": {
+   "both": {
+    "right while learning": 0.6954500263173284,
+    "real": {
+     "same as said": 0.4425,
+     "same as said, 6 words or more": 0.234375,
+     "link-grammar": 0.6175
+    },
+    "examples": [
+     "you alright now | you 're alright now",
+     "you told mommy that | you told mommy 's that",
+     "there we go | there we go",
+     "there it goes | there it goes",
+     "what 's this | what 's this",
+     "that 's right | that 's right",
+     "who 's flying in the sky here | who 's flying in the sky here",
+     "where 's the kittie | where 's the kittie",
+     "get out the elephants | get the elephants out",
+     "um lily has her brown study now | um lily has to her brown study now",
+     "that 's a pretty good roll matty | that 's pretty good matty 's roll",
+     "yeah i spilled the eggnog | yeah i spilled eggnog",
+     "yeah that 's the bottom of the truck | yeah that 's the bottom truck",
+     "you had your turn | you had to turns you",
+     "please do n't | please 's not",
+     "do you know what that animal is called | do you know what that animal called",
+     "there you go | there you go",
+     "can i show with the orange what you can do | can i can show you what 's the orange with",
+     "he says do n't very clearly | he 's not clearly very says",
+     "do n't eat the backpack | not eat the backpack"
+    ],
+    "scenes": {
+     "same as said": 0.8333333333333334,
+     "same as said, 6 words or more": 0.7909090909090909,
+     "link-grammar": 0.96,
+     "well formed": 0.8766666666666667,
+     "says what was meant": 0.8333333333333334
+    },
+    "scene examples": [
+     "they are spicy and sour | they are spicy and sour",
+     "i listened to the watermelons and they were savory | i listened to the watermelons and they were savory",
+     "you can look at the honey because it is not hot | you can look at the honey because it is not hot",
+     "the flower feels smooth and wet | the flower feels smooth and wet",
+     "there was a pillow next to three rocks | there were three rocks next to a pillow",
+     "the cactuses are quiet but the apple is loud | the cactuses are quiet but the apple is loud",
+     "the apple is hot , so do not bite it | the apple is hot , so do not bite it",
+     "there was some snow next to four bells | there were four bells next to some snow",
+     "there is some honey next to the coins | there is some honey next to the coins",
+     "the mint tasted sour | the mint tasted sour",
+     "the snow tastes salty | the snow tastes salty",
+     "the ice and the apples did not sound crunchy | the ice and the apples did not sound crunchy",
+     "there is a watermelon and it is soft | there is a watermelon and it is soft",
+     "i listen to the apple | i listen to the apple",
+     "i did not taste it | i did not taste it",
+     "i looked at the ice | i looked at the ice",
+     "i hold the coffee | i hold the coffee",
+     "i did not bite the coins | i did not bite the coins",
+     "the strawberry was crunchy | the strawberry was crunchy",
+     "i touch the pillows and they are salty | i touch the pillows and they are salty"
+    ]
+   },
+   "real": {
+    "right while learning": 0.6372183916522252,
+    "real": {
+     "same as said": 0.4325,
+     "same as said, 6 words or more": 0.246875,
+     "link-grammar": 0.61125
+    },
+    "examples": [
+     "you alright now | you be alright now",
+     "you told mommy that | you told mommy 's that",
+     "there we go | there we go",
+     "there it goes | there it goes",
+     "what 's this | what 's this",
+     "that 's right | that 's right",
+     "who 's flying in the sky here | who 's flying in the sky here",
+     "where 's the kittie | where 's the kittie",
+     "get out the elephants | get the elephants out",
+     "um lily has her brown study now | um lily has her brown study now",
+     "that 's a pretty good roll matty | that 's pretty good matty roll",
+     "yeah i spilled the eggnog | yeah i spilled the eggnog",
+     "yeah that 's the bottom of the truck | yeah that 's the bottom truck",
+     "you had your turn | you had to turn the yours",
+     "please do n't | please 's not",
+     "do you know what that animal is called | you know what that animal called",
+     "there you go | there you go",
+     "can i show with the orange what you can do | can i show you can do what do with the orange",
+     "he says do n't very clearly | he 's not clearly very says",
+     "do n't eat the backpack | not the backpack to eat"
+    ],
+    "scenes": {
+     "same as said": 0.14,
+     "same as said, 6 words or more": 0.02727272727272727,
+     "link-grammar": 0.5133333333333333,
+     "well formed": 0.16333333333333333,
+     "says what was meant": 0.14
+    },
+    "scene examples": [
+     "they are spicy and sour | they 're spicy and sour",
+     "i listened to the watermelons and they were savory | i listened watermelons and savory they",
+     "you can look at the honey because it is not hot | you can look at honey because it hots to do n't",
+     "the flower feels smooth and wet | the flower smooth feel and wet",
+     "there was a pillow next to three rocks | there was three pillow next rocks",
+     "the cactuses are quiet but the apple is loud | the cactuses are quiet but the apple loud",
+     "the apple is hot , so do not bite it | the apple hot so it does n't bite",
+     "there was some snow next to four bells | there 's some snow bells four next",
+     "there is some honey next to the coins | there 's some coins next honey",
+     "the mint tasted sour | the mint tasted sour",
+     "the snow tastes salty | the snow is taste salty",
+     "the ice and the apples did not sound crunchy | not the ice and crunchy sound apples",
+     "there is a watermelon and it is soft | there 's a watermelon and soft is it",
+     "i listen to the apple | i listen the apple",
+     "i did not taste it | i did n't taste it",
+     "i looked at the ice | i looked at the ice",
+     "i hold the coffee | i hold the coffee",
+     "i did not bite the coins | i did n't bite the coins",
+     "the strawberry was crunchy | the strawberry crunchy",
+     "i touch the pillows and they are salty | i touch the pillows and salty they"
+    ]
+   },
+   "lessons": {
+    "right while learning": 0.9414356787491116,
+    "real": {
+     "same as said": 0.00375,
+     "same as said, 6 words or more": 0.0,
+     "link-grammar": 0.29
+    },
+    "examples": [
+     "you alright now | you",
+     "you told mommy that | you told the that",
+     "there we go | there is a an a do a an to the an to the does to the does , are do are does , are",
+     "there it goes | there is a it",
+     "what 's this | the",
+     "that 's right | the that",
+     "who 's flying in the sky here | the sky flying",
+     "where 's the kittie | the",
+     "get out the elephants | the elephants",
+     "um lily has her brown study now | the brown is the an the a an a , a an is to is was are were , are were are to was",
+     "that 's a pretty good roll matty | the that pretty",
+     "yeah i spilled the eggnog | i did",
+     "yeah that 's the bottom of the truck | the that bottom is truck",
+     "you had your turn | you you had the",
+     "please do n't | the an not",
+     "do you know what that animal is called | you is a that",
+     "there you go | there is a you",
+     "can i show with the orange what you can do | i you can show the orange can",
+     "he says do n't very clearly | the clearly not an the an , the an , a does , a does to is a does to is to are do",
+     "do n't eat the backpack | do not"
+    ],
+    "scenes": {
+     "same as said": 0.85,
+     "same as said, 6 words or more": 0.8272727272727273,
+     "link-grammar": 0.9566666666666667,
+     "well formed": 0.89,
+     "says what was meant": 0.85
+    },
+    "scene examples": [
+     "they are spicy and sour | they are spicy and sour",
+     "i listened to the watermelons and they were savory | i listened to the watermelons and they were savory",
+     "you can look at the honey because it is not hot | you can look at the honey because it is not hot",
+     "the flower feels smooth and wet | the flower feels smooth and wet",
+     "there was a pillow next to three rocks | there were three pillow next to the rocks",
+     "the cactuses are quiet but the apple is loud | the cactuses are quiet but the apple is loud",
+     "the apple is hot , so do not bite it | the apple is hot , so do not bite it",
+     "there was some snow next to four bells | there was some snow next to four bells",
+     "there is some honey next to the coins | there is some honey next to the coins",
+     "the mint tasted sour | the mint tasted sour",
+     "the snow tastes salty | the snow tastes salty",
+     "the ice and the apples did not sound crunchy | the ice and the apples did not sound crunchy",
+     "there is a watermelon and it is soft | there is a watermelon and it is soft",
+     "i listen to the apple | i listen to the apple",
+     "i did not taste it | i did not taste it",
+     "i looked at the ice | i looked at the ice",
+     "i hold the coffee | i hold the coffee",
+     "i did not bite the coins | i did not bite the coins",
+     "the strawberry was crunchy | the strawberry was crunchy",
+     "i touch the pillows and they are salty | i touch the pillows and they are salty"
+    ]
+   },
+   "trigram": {
+    "real": {
+     "same as said": 0.36,
+     "same as said, 6 words or more": 0.184375,
+     "link-grammar": 0.625
+    },
+    "examples": [
+     "you alright now | alright now you",
+     "you told mommy that | you told mommy that",
+     "there we go | there we go",
+     "there it goes | it goes there",
+     "what 's this | what 's this",
+     "that 's right | that 's right",
+     "who 's flying in the sky here | here 's a flying who 's in the sky",
+     "where 's the kittie | where 's the kittie",
+     "get out the elephants | get out of elephants",
+     "um lily has her brown study now | um lily has her brown now study",
+     "that 's a pretty good roll matty | that 's pretty good roll matty",
+     "yeah i spilled the eggnog | yeah i spilled eggnog",
+     "yeah that 's the bottom of the truck | yeah that 's a truck bottom",
+     "you had your turn | you had your turn",
+     "please do n't | please do n't",
+     "do you know what that animal is called | you know what that 's called the animal",
+     "there you go | there you go",
+     "can i show with the orange what you can do | what can i show you can do with the orange",
+     "he says do n't very clearly | he says 's not very clearly",
+     "do n't eat the backpack | do n't eat the backpack"
+    ],
+    "scenes": {
+     "same as said": 0.06333333333333334,
+     "same as said, 6 words or more": 0.022727272727272728,
+     "link-grammar": 0.49666666666666665,
+     "well formed": 0.1,
+     "says what was meant": 0.06333333333333334
+    },
+    "scene examples": [
+     "they are spicy and sour | they spicy and sour",
+     "i listened to the watermelons and they were savory | i 'm watermelons listened and they savory",
+     "you can look at the honey because it is not hot | can you do n't look at the honey because it 's hot",
+     "the flower feels smooth and wet | feel flower smooth and wet",
+     "there was a pillow next to three rocks | there 's three rocks next pillow",
+     "the cactuses are quiet but the apple is loud | quiet cactuses but apple loud",
+     "the apple is hot , so do not bite it | apple hot so do n't bite it",
+     "there was some snow next to four bells | there 's some bells four next to the snow",
+     "there is some honey next to the coins | there 's some honey next coins",
+     "the mint tasted sour | tasted mint sour",
+     "the snow tastes salty | snow taste salty",
+     "the ice and the apples did not sound crunchy | not ice and apples sounds crunchy",
+     "there is a watermelon and it is soft | there 's a watermelon and it 's soft",
+     "i listen to the apple | listen to me the apple",
+     "i did not taste it | i do n't do it taste",
+     "i looked at the ice | i looked at ice",
+     "i hold the coffee | hold my coffee",
+     "i did not bite the coins | i 'm not bites coins",
+     "the strawberry was crunchy | a strawberry crunchy",
+     "i touch the pillows and they are salty | i 'm pillows touch and they salty"
+    ]
+   }
+  },
+  "1005": {
+   "both": {
+    "right while learning": 0.7050382839441229,
+    "real": {
+     "same as said": 0.46625,
+     "same as said, 6 words or more": 0.3,
+     "link-grammar": 0.60875
+    },
+    "examples": [
+     "can you open my door | can you open my door",
+     "because it 's awfully cold | because it 's awfully cold",
+     "you have to tell me the story too | do you have to tell me the story too",
+     "what do you wan na look at here | what do you wan na look at here",
+     "take your jacket off | take your jacket off",
+     "did you want music | did you want music",
+     "is there anything good in there john | is there anything in there a good john",
+     "you wan na turn | you wan na turn",
+     "i 'm hiding it | i 'm hiding it",
+     "yay for yogurt | yay a yogurt for",
+     "it 's still on | it 's still on",
+     "what do you think this says | what do you think this say",
+     "what do bunnies do | what bunnies",
+     "that 's not a train | that 's not a train",
+     "that 's yours | that 's yours",
+     "oh my god | oh my god",
+     "you 're right | you 're right",
+     "could be worse | could be worse",
+     "what is this | what 's this",
+     "that 's quite a cut | that 's quite cut"
+    ],
+    "scenes": {
+     "same as said": 0.91,
+     "same as said, 6 words or more": 0.8925233644859814,
+     "link-grammar": 0.97,
+     "well formed": 0.92,
+     "says what was meant": 0.91
+    },
+    "scene examples": [
+     "the watermelons that i touch are savory | the watermelons that i touch savory",
+     "there were three loud fires | there were three loud fires",
+     "i listened to the coins and they were wet | i listened to the coins and they were wet",
+     "the wood that i bit sounded quiet | the wood that i bit sounded quiet",
+     "i see some water | i see some water",
+     "okay , the cactus is not quiet | okay , the cactus is not quiet",
+     "i see some ice | i see some ice",
+     "okay , the bananas are sour and sweet | okay , the bananas are sour and sweet",
+     "i touched the honey and it did not feel wet | i touched the honey and it did not feel wet",
+     "do not listen to the apples because they are dangerous | do not listen to the apples because they are dangerous",
+     "it is sweet | it is sweet",
+     "the lemon is not cold | the lemon is not cold",
+     "when i taste the bread , it is bright | when i taste the bread , it is bright",
+     "the lemon and the rocks did not look red | the lemon and the rocks did not look red",
+     "the honey that i bit sounded crunchy and quiet | the honey that i bit sounded crunchy and quiet",
+     "there was a flower and it was wet | there was a flower and it was wet",
+     "the ice tastes sour and the chocolate tastes salty | the ice tastes sour and the chocolate tastes salty",
+     "okay , the snow is gone | okay , the snow is gone",
+     "the coins looked brown and the chili looked yellow | the coins looked brown and the chili looked yellow",
+     "there is a chili next to the honey | there is a chili next to the honey"
+    ]
+   },
+   "real": {
+    "right while learning": 0.6413678373382625,
+    "real": {
+     "same as said": 0.435,
+     "same as said, 6 words or more": 0.2911764705882353,
+     "link-grammar": 0.59125
+    },
+    "examples": [
+     "can you open my door | can you open my door",
+     "because it 's awfully cold | because it 's awfully cold",
+     "you have to tell me the story too | do you have to tell me the story too",
+     "what do you wan na look at here | what do you wan na look at the here",
+     "take your jacket off | take your jacket off",
+     "did you want music | do you want music",
+     "is there anything good in there john | john is there anything in there good",
+     "you wan na turn | you wan na turn",
+     "i 'm hiding it | i 'm hiding it",
+     "yay for yogurt | yay yogurt for",
+     "it 's still on | it 's still on",
+     "what do you think this says | what do you think this say",
+     "what do bunnies do | what bunnies",
+     "that 's not a train | that 's not a train",
+     "that 's yours | that 's yours",
+     "oh my god | oh my god",
+     "you 're right | you 're right",
+     "could be worse | could worse",
+     "what is this | what 's this",
+     "that 's quite a cut | that 's quite to cut"
+    ],
+    "scenes": {
+     "same as said": 0.17666666666666667,
+     "same as said, 6 words or more": 0.10747663551401869,
+     "link-grammar": 0.53,
+     "well formed": 0.20333333333333334,
+     "says what was meant": 0.17666666666666667
+    },
+    "scene examples": [
+     "the watermelons that i touch are savory | watermelons that 's my touch savory",
+     "there were three loud fires | was three fires loud there",
+     "i listened to the coins and they were wet | i listened coins and wet of them",
+     "the wood that i bit sounded quiet | wood that i sounded be quiet bit",
+     "i see some water | i see some water",
+     "okay , the cactus is not quiet | okay do n't quiet cactus",
+     "i see some ice | i see some ice",
+     "okay , the bananas are sour and sweet | okay sour bananas and sweet",
+     "i touched the honey and it did not feel wet | i touched honey and wet it feels to be a n't",
+     "do not listen to the apples because they are dangerous | do n't listen the apples because they dangerous",
+     "it is sweet | is it sweet",
+     "the lemon is not cold | the lemon is n't cold",
+     "when i taste the bread , it is bright | when i taste it 's bright bread",
+     "the lemon and the rocks did not look red | lemon and looks the red rocks are n't",
+     "the honey that i bit sounded crunchy and quiet | honey that i soundeds crunchy bit and quiet",
+     "there was a flower and it was wet | there 's a flower and wet it",
+     "the ice tastes sour and the chocolate tastes salty | tastes sour ice and tastes salty chocolate",
+     "okay , the snow is gone | okay snow gone",
+     "the coins looked brown and the chili looked yellow | brown coins looked and the chili yellow looked",
+     "there is a chili next to the honey | there 's a chili next honey"
+    ]
+   },
+   "lessons": {
+    "right while learning": 0.9568633052421083,
+    "real": {
+     "same as said": 0.01,
+     "same as said, 6 words or more": 0.0,
+     "link-grammar": 0.27875
+    },
+    "examples": [
+     "can you open my door | i open can you",
+     "because it 's awfully cold | the because it is cold awfully",
+     "you have to tell me the story too | i you",
+     "what do you wan na look at here | you look at",
+     "take your jacket off | you",
+     "did you want music | you did , the music",
+     "is there anything good in there john | there is there",
+     "you wan na turn | you",
+     "i 'm hiding it | i hiding it",
+     "yay for yogurt | the yogurt",
+     "it 's still on | it",
+     "what do you think this says | you",
+     "what do bunnies do | the bunnies are",
+     "that 's not a train | that train is not",
+     "that 's yours | the that you",
+     "oh my god | i do god",
+     "you 're right | you",
+     "could be worse | the an worse",
+     "what is this | the",
+     "that 's quite a cut | the that quite cut"
+    ],
+    "scenes": {
+     "same as said": 0.9366666666666666,
+     "same as said, 6 words or more": 0.9252336448598131,
+     "link-grammar": 0.97,
+     "well formed": 0.9433333333333334,
+     "says what was meant": 0.9366666666666666
+    },
+    "scene examples": [
+     "the watermelons that i touch are savory | the watermelons that i touch are savory",
+     "there were three loud fires | there were three loud fires",
+     "i listened to the coins and they were wet | i listened to the coins and they were wet",
+     "the wood that i bit sounded quiet | the wood that i bit sounded quiet",
+     "i see some water | i see some water",
+     "okay , the cactus is not quiet | okay , the cactus is not quiet",
+     "i see some ice | i see some ice",
+     "okay , the bananas are sour and sweet | okay , the bananas are sour and sweet",
+     "i touched the honey and it did not feel wet | i touched the honey and it did not feel wet",
+     "do not listen to the apples because they are dangerous | do not listen to the apples because they are dangerous",
+     "it is sweet | it is sweet",
+     "the lemon is not cold | the lemon is not cold",
+     "when i taste the bread , it is bright | when i taste the bread , it is bright",
+     "the lemon and the rocks did not look red | the lemon and the rocks did not look red",
+     "the honey that i bit sounded crunchy and quiet | the honey that i bit sounded crunchy and quiet",
+     "there was a flower and it was wet | there was a flower and it was wet",
+     "the ice tastes sour and the chocolate tastes salty | the ice tastes sour and the chocolate tastes salty",
+     "okay , the snow is gone | okay , the snow is gone",
+     "the coins looked brown and the chili looked yellow | the coins looked brown and the chili looked yellow",
+     "there is a chili next to the honey | there is a chili next to the honey"
+    ]
+   },
+   "trigram": {
+    "real": {
+     "same as said": 0.405,
+     "same as said, 6 words or more": 0.24705882352941178,
+     "link-grammar": 0.61875
+    },
+    "examples": [
+     "can you open my door | i can you open the door",
+     "because it 's awfully cold | because it 's an awfully cold",
+     "you have to tell me the story too | you have to tell me the story too",
+     "what do you wan na look at here | what do you wan na look at here",
+     "take your jacket off | take your jacket off",
+     "did you want music | you want to the music",
+     "is there anything good in there john | is there anything in there good john",
+     "you wan na turn | you wan na turn",
+     "i 'm hiding it | it 's my hiding",
+     "yay for yogurt | yay yogurt for",
+     "it 's still on | it is still on",
+     "what do you think this says | what do you think this say",
+     "what do bunnies do | what 's the bunnies",
+     "that 's not a train | that 's not a train",
+     "that 's yours | that 's yours",
+     "oh my god | oh my god",
+     "you 're right | you 're right",
+     "could be worse | could worse",
+     "what is this | what 's this",
+     "that 's quite a cut | that 's quite a cut"
+    ],
+    "scenes": {
+     "same as said": 0.056666666666666664,
+     "same as said, 6 words or more": 0.014018691588785047,
+     "link-grammar": 0.48,
+     "well formed": 0.12666666666666668,
+     "says what was meant": 0.06
+    },
+    "scene examples": [
+     "the watermelons that i touch are savory | watermelons that savory i touch",
+     "there were three loud fires | there 's three fires loud",
+     "i listened to the coins and they were wet | i 'm the coins listened and they 're wet",
+     "the wood that i bit sounded quiet | the wood that 's my bits soundeds quiet",
+     "i see some water | i see some water",
+     "okay , the cactus is not quiet | okay do n't quiets cactus",
+     "i see some ice | i see some ice",
+     "okay , the bananas are sour and sweet | okay sour bananas and sweet",
+     "i touched the honey and it did not feel wet | honey i do n't touched and it feels wet",
+     "do not listen to the apples because they are dangerous | listen to the apples because they 're not a dangerous",
+     "it is sweet | it 's sweet",
+     "the lemon is not cold | lemon is not cold",
+     "when i taste the bread , it is bright | when i it tastes bright bread",
+     "the lemon and the rocks did not look red | lemon and the rocks looks red n't",
+     "the honey that i bit sounded crunchy and quiet | honey that 's my bits soundeds crunchy and quiet",
+     "there was a flower and it was wet | there 's a flower and it is wet",
+     "the ice tastes sour and the chocolate tastes salty | taste sour ice and tastes chocolate salty",
+     "okay , the snow is gone | okay the snow was gone",
+     "the coins looked brown and the chili looked yellow | brown looked coins and yellow looked chili",
+     "there is a chili next to the honey | there 's the next honeys chili"
+    ]
+   }
+  },
+  "1006": {
+   "both": {
+    "right while learning": 0.7041467070267728,
+    "real": {
+     "same as said": 0.47375,
+     "same as said, 6 words or more": 0.27936507936507937,
+     "link-grammar": 0.655
+    },
+    "examples": [
+     "okay simple simon says | okay , the simon says are simple",
+     "no red one first nomi | no nomi is red one first",
+     "what about lois | what about loi",
+     "can you make her look pretty | can you make her pretty look",
+     "that 's peanut butter | that 's peanut butter",
+     "oh you can do it | oh you can do it",
+     "what 's that | what 's that",
+     "bubbles taste awful too do n't they | they do n't taste too awful bubbles",
+     "give me your finger | give me your finger",
+     "oh peter you know you do n't play with pencils | oh you do n't know peter with you play pencils",
+     "here 's some change | here 's some change",
+     "i 'm giving you the wheat | i giving the wheat is yours",
+     "what 're you screaming | what 're you screaming",
+     "but rubber duckies never say quack | but never say quack duckies rubber",
+     "do n't throw them around | do n't throw them around",
+     "the mommy gave her to you | mommy gave her to you",
+     "you getting it | you getting it",
+     "i 'll take these leaves right off | i 'll take these off the leaves right",
+     "are his ears bigger | his ears bigger",
+     "i is for | i 'm for"
+    ],
+    "scenes": {
+     "same as said": 0.9066666666666666,
+     "same as said, 6 words or more": 0.8789237668161435,
+     "link-grammar": 0.9666666666666667,
+     "well formed": 0.9266666666666666,
+     "says what was meant": 0.9066666666666666
+    },
+    "scene examples": [
+     "i hold the pretzels and they do not sound loud | i hold the pretzels and they do not sound loud",
+     "there were two pillows | there were two pillows",
+     "the snow is sharp , so do not touch it | the snow is sharp , so do not touch it",
+     "do not listen to the chili because it is dangerous | do not listen to the chili because it is dangerous",
+     "i listen to the wood and it sounds loud and crunchy | i listen to the wood and it sounds loud and crunchy",
+     "there is some wood and it is quiet | there is some wood and it is quiet",
+     "there is some wood beside some snow | there is some snow beside some wood",
+     "no , the coffee is yellow and round | no , the coffee is yellow and round",
+     "the pretzels are not salty | the pretzels are not salty",
+     "the banana is dangerous , so do not listen to it | the banana is dangerous , so do not listen to it",
+     "the pretzel looked brown and the banana looked blue | the pretzel looked brown and the banana looked blue",
+     "the cactus feels smooth | the cactus feels smooth",
+     "i tasted it | i tasted it",
+     "when i looked at the mint , it did not sound quiet | when i looked at the mint , it did not sound quiet",
+     "the watermelon is not hot | the watermelon is not hot",
+     "the flower was louder than the pillow | the flower was louder than the pillow",
+     "when i taste the cactus , it is not red | when i taste the cactus , it is not red",
+     "they are not hot | they are not hot",
+     "the flower and the water were not sweet | the flower and the water were not sweet",
+     "the apples and the bananas were wet | the apples and the bananas were wet"
+    ]
+   },
+   "real": {
+    "right while learning": 0.645652657327107,
+    "real": {
+     "same as said": 0.44625,
+     "same as said, 6 words or more": 0.25396825396825395,
+     "link-grammar": 0.6375
+    },
+    "examples": [
+     "okay simple simon says | okay says simon simple",
+     "no red one first nomi | no red one of the first nomi",
+     "what about lois | what about a loi",
+     "can you make her look pretty | can you make her to look pretty",
+     "that 's peanut butter | that 's peanut butter",
+     "oh you can do it | oh you can do it",
+     "what 's that | what 's that",
+     "bubbles taste awful too do n't they | they 're not bubbles are tastes awful too",
+     "give me your finger | give me your finger",
+     "oh peter you know you do n't play with pencils | oh you do n't know you peter play with pencils",
+     "here 's some change | here 's some change",
+     "i 'm giving you the wheat | i 'm the wheat giving you",
+     "what 're you screaming | what are you screaming",
+     "but rubber duckies never say quack | but never rubber duckies say quack",
+     "do n't throw them around | do n't throw them around",
+     "the mommy gave her to you | you gave her mommy",
+     "you getting it | you getting it",
+     "i 'll take these leaves right off | i 'll takes off leaves these right",
+     "are his ears bigger | his ears bigger",
+     "i is for | i 'm for"
+    ],
+    "scenes": {
+     "same as said": 0.19666666666666666,
+     "same as said, 6 words or more": 0.11659192825112108,
+     "link-grammar": 0.5333333333333333,
+     "well formed": 0.21666666666666667,
+     "says what was meant": 0.19666666666666666
+    },
+    "scene examples": [
+     "i hold the pretzels and they do not sound loud | i hold the pretzels and they 're not sound loud",
+     "there were two pillows | there 's two pillows",
+     "the snow is sharp , so do not touch it | sharp snow so it 's not touch",
+     "do not listen to the chili because it is dangerous | listen the chili because it dangerous to the a n't",
+     "i listen to the wood and it sounds loud and crunchy | i listen to the wood and it loud sound and crunchy",
+     "there is some wood and it is quiet | there 's some wood and quiet it",
+     "there is some wood beside some snow | there 's some snow beside to wood some",
+     "no , the coffee is yellow and round | no yellow coffee and round",
+     "the pretzels are not salty | pretzels salties a n't",
+     "the banana is dangerous , so do not listen to it | the banana dangerous so listen it is n't",
+     "the pretzel looked brown and the banana looked blue | looked the brown pretzel and the banana looked blue",
+     "the cactus feels smooth | does the cactus feel smooth",
+     "i tasted it | i tasted it",
+     "when i looked at the mint , it did not sound quiet | when i was sounds it was n't looked at the mint quiet",
+     "the watermelon is not hot | the watermelon hots a n't",
+     "the flower was louder than the pillow | the flower of the pillow than louder",
+     "when i taste the cactus , it is not red | when it 's not red cactus i taste",
+     "they are not hot | they 're not hot",
+     "the flower and the water were not sweet | flower and sweet water to the a n't",
+     "the apples and the bananas were wet | apples and wet bananas"
+    ]
+   },
+   "lessons": {
+    "right while learning": 0.9596966718157562,
+    "real": {
+     "same as said": 0.01,
+     "same as said, 6 words or more": 0.0,
+     "link-grammar": 0.31625
+    },
+    "examples": [
+     "okay simple simon says | okay , the simon is simple",
+     "no red one first nomi | no , the red",
+     "what about lois | the",
+     "can you make her look pretty | you can looks are the an , the an is a , the an is a , a are do is to are",
+     "that 's peanut butter | the that peanut",
+     "oh you can do it | you can , it",
+     "what 's that | the that",
+     "bubbles taste awful too do n't they | they do not taste the bubbles do",
+     "give me your finger | i you a finger",
+     "oh peter you know you do n't play with pencils | you you not pencils",
+     "here 's some change | the some change",
+     "i 'm giving you the wheat | i you the wheat",
+     "what 're you screaming | you",
+     "but rubber duckies never say quack | but the duckies rubber",
+     "do n't throw them around | they do not throw",
+     "the mommy gave her to you | you gave a , the an , the an , the an a do a are do does do is does is to is",
+     "you getting it | you , it is",
+     "i 'll take these leaves right off | i",
+     "are his ears bigger | the an the are the an , a , an , a are a do are were to is to do is to is",
+     "i is for | i"
+    ],
+    "scenes": {
+     "same as said": 0.9033333333333333,
+     "same as said, 6 words or more": 0.8878923766816144,
+     "link-grammar": 0.9566666666666667,
+     "well formed": 0.92,
+     "says what was meant": 0.9033333333333333
+    },
+    "scene examples": [
+     "i hold the pretzels and they do not sound loud | i hold the pretzels and they do not sound loud",
+     "there were two pillows | there were two pillows",
+     "the snow is sharp , so do not touch it | the snow is sharp , so do not touch it",
+     "do not listen to the chili because it is dangerous | do not listen to the chili because it is dangerous",
+     "i listen to the wood and it sounds loud and crunchy | i listen to the wood and it sounds loud and crunchy",
+     "there is some wood and it is quiet | there is some wood and it is quiet",
+     "there is some wood beside some snow | there is some wood beside some snow",
+     "no , the coffee is yellow and round | no , the coffee is yellow and round",
+     "the pretzels are not salty | the pretzels are not salty",
+     "the banana is dangerous , so do not listen to it | the banana is dangerous , so do not listen to it",
+     "the pretzel looked brown and the banana looked blue | the pretzel looked brown and the banana looked blue",
+     "the cactus feels smooth | the cactus feels smooth",
+     "i tasted it | i tasted it",
+     "when i looked at the mint , it did not sound quiet | when i looked at the mint , it did not sound quiet",
+     "the watermelon is not hot | the watermelon is not hot",
+     "the flower was louder than the pillow | the flower was louder than the pillow",
+     "when i taste the cactus , it is not red | when i taste the cactus , it is not red",
+     "they are not hot | they are not hot",
+     "the flower and the water were not sweet | the flower and the water were not sweet",
+     "the apples and the bananas were wet | the apples and the bananas were wet"
+    ]
+   },
+   "trigram": {
+    "real": {
+     "same as said": 0.3925,
+     "same as said, 6 words or more": 0.17777777777777778,
+     "link-grammar": 0.62375
+    },
+    "examples": [
+     "okay simple simon says | simple simon says okay",
+     "no red one first nomi | no first nomi red one",
+     "what about lois | what about lois",
+     "can you make her look pretty | can you make her look pretty",
+     "that 's peanut butter | that peanut butter",
+     "oh you can do it | oh you can do it",
+     "what 's that | what 's that",
+     "bubbles taste awful too do n't they | they 're too tastes awful bubbles n't",
+     "give me your finger | give me your finger",
+     "oh peter you know you do n't play with pencils | oh you you play with pencils peter do n't know",
+     "here 's some change | here 's some change",
+     "i 'm giving you the wheat | you giving me the wheat",
+     "what 're you screaming | what are you screaming",
+     "but rubber duckies never say quack | but rubber duckies never says quack",
+     "do n't throw them around | do n't throw them around",
+     "the mommy gave her to you | she gave you the mommy",
+     "you getting it | you getting it",
+     "i 'll take these leaves right off | i 'll take these leaves off right",
+     "are his ears bigger | his ears are bigger",
+     "i is for | for me"
+    ],
+    "scenes": {
+     "same as said": 0.08,
+     "same as said, 6 words or more": 0.02242152466367713,
+     "link-grammar": 0.4766666666666667,
+     "well formed": 0.10333333333333333,
+     "says what was meant": 0.08333333333333333
+    },
+    "scene examples": [
+     "i hold the pretzels and they do not sound loud | i hold pretzels and they sounds loud was n't",
+     "there were two pillows | there 's two pillows",
+     "the snow is sharp , so do not touch it | snow sharp so it does n't touch",
+     "do not listen to the chili because it is dangerous | listen chili because it 's not do dangerous",
+     "i listen to the wood and it sounds loud and crunchy | is my wood listen and it was loud sound and crunchy",
+     "there is some wood and it is quiet | there 's some wood and quiet it",
+     "there is some wood beside some snow | besides some there 's some wood snow",
+     "no , the coffee is yellow and round | no yellow coffee and round",
+     "the pretzels are not salty | salty pretzels n't",
+     "the banana is dangerous , so do not listen to it | a banana dangerous so it does n't listen",
+     "the pretzel looked brown and the banana looked blue | brown looked pretzel and a blue banana looked",
+     "the cactus feels smooth | feel cactus smooth",
+     "i tasted it | it 's my tasted",
+     "when i looked at the mint , it did not sound quiet | when i looked at it sounds quiets mint do n't",
+     "the watermelon is not hot | do n't to the watermelon hot",
+     "the flower was louder than the pillow | flower than louder pillow",
+     "when i taste the cactus , it is not red | when do i do n't do it tastes reds cactus",
+     "they are not hot | they 're not hot",
+     "the flower and the water were not sweet | not a flower and sweet water",
+     "the apples and the bananas were wet | the apples and bananas wet"
+    ]
+   }
+  },
+  "1007": {
+   "both": {
+    "right while learning": 0.695640771606737,
+    "real": {
+     "same as said": 0.485,
+     "same as said, 6 words or more": 0.32298136645962733,
+     "link-grammar": 0.65
+    },
+    "examples": [
+     "it 's my cup there | it 's my cup there",
+     "not until you finish your breakfast | until you 're not finish you breakfast",
+     "this one goes in there | this one goes in there",
+     "keep doing it | keep it doing",
+     "you write on paper adam | you write on adam 's paper",
+     "mhm good how about this one | mhm how about this one good",
+     "but only one little duck came back | but only came back to the little duck one",
+     "the letters all fell down | the letters fell down all",
+     "that 's a cow | that 's a cow",
+     "excuse me because i keep coughing | excuse me because i keep coughing",
+     "what shall i do with it | what shall i do with it",
+     "tell her what happened | tell her what happened",
+     "let me see your new doll sarah | let me see your new doll sarah",
+     "that 's a bunny | is that a bunny",
+     "or the tractor | or the tractor",
+     "do you want to keep the jello juice | do you want to keep the jello juice",
+     "those are n't they | those are n't they",
+     "horsie ride horsie ride | horsie horsie ride ride",
+     "tinky winky is supposed to | tinky 's supposed to be an winky",
+     "you could put all your bugs together | you could put all together your bugs"
+    ],
+    "scenes": {
+     "same as said": 0.9166666666666666,
+     "same as said, 6 words or more": 0.9029126213592233,
+     "link-grammar": 0.9633333333333334,
+     "well formed": 0.9333333333333333,
+     "says what was meant": 0.9166666666666666
+    },
+    "scene examples": [
+     "there was some water and it was blue | there was some water and it was blue",
+     "when i bite the coins , they are rough | when i bite the coins , they are rough",
+     "the pillow looked bright and yellow | the pillow looked bright and yellow",
+     "the cactuses and the pretzels taste sour | the cactuses and the pretzels taste sour",
+     "there were three pillows | there were three pillows",
+     "okay , the coins are gone | okay , the coins are gone",
+     "the sponges are not rounder than the rocks | the sponges are not rounder than the rocks",
+     "the cactus is brown and the bread is white | the cactus is brown and the bread is white",
+     "it is the coin | it is the coin",
+     "i do not hold it | i do not hold it",
+     "you can taste the strawberry because it is not sharp | you can taste the strawberry because it is not sharp",
+     "there was some water and it was brown | there was some water and it was brown",
+     "the wood that i looked at tasted sweet | the wood that i looked at tasted sweet",
+     "the coins that i touched sounded loud | the coins that i touched sounded loud",
+     "there is a loud sponge | there is a loud sponge",
+     "there was a strawberry beside the lemons | there was a strawberry beside the lemons",
+     "there are four dangerous pretzels | there are four dangerous pretzels",
+     "when i hold the banana , it is loud | when i hold the banana , it is loud",
+     "it does not feel hard | it does not feel hard",
+     "the apple is hot , so do not bite it | the apple is hot , so do not bite it"
+    ]
+   },
+   "real": {
+    "right while learning": 0.6301197693331362,
+    "real": {
+     "same as said": 0.48125,
+     "same as said, 6 words or more": 0.2888198757763975,
+     "link-grammar": 0.6475
+    },
+    "examples": [
+     "it 's my cup there | it 's my cup there",
+     "not until you finish your breakfast | until you did n't finish your breakfast",
+     "this one goes in there | this one goes in there",
+     "keep doing it | keep it doing",
+     "you write on paper adam | you write on adam 's paper",
+     "mhm good how about this one | how about this one 's good mhm",
+     "but only one little duck came back | but only be the little duck came back to one",
+     "the letters all fell down | all the letters fell down",
+     "that 's a cow | that 's a cow",
+     "excuse me because i keep coughing | excuse me because i keep coughing",
+     "what shall i do with it | what shall i do with it",
+     "tell her what happened | tell her what happened",
+     "let me see your new doll sarah | let me see your new doll sarah",
+     "that 's a bunny | that 's a bunny",
+     "or the tractor | or the tractor",
+     "do you want to keep the jello juice | do you want to keep the jello juice",
+     "those are n't they | those are n't they",
+     "horsie ride horsie ride | horsie ride ride horsie",
+     "tinky winky is supposed to | tinky 's supposed to be winky",
+     "you could put all your bugs together | you could put all together your bugs"
+    ],
+    "scenes": {
+     "same as said": 0.19333333333333333,
+     "same as said, 6 words or more": 0.07766990291262135,
+     "link-grammar": 0.5933333333333334,
+     "well formed": 0.22333333333333333,
+     "says what was meant": 0.19333333333333333
+    },
+    "scene examples": [
+     "there was some water and it was blue | there 's some water and it 's blue",
+     "when i bite the coins , they are rough | when i bite them rough coins",
+     "the pillow looked bright and yellow | the pillow is bright looked and yellow",
+     "the cactuses and the pretzels taste sour | cactuses and sour to taste pretzels",
+     "there were three pillows | there 's three pillows",
+     "okay , the coins are gone | okay are the coins are gone",
+     "the sponges are not rounder than the rocks | the rocks sponges are n't be rounder than",
+     "the cactus is brown and the bread is white | the cactus brown and the white bread",
+     "it is the coin | it 's the coin",
+     "i do not hold it | i do n't hold it",
+     "you can taste the strawberry because it is not sharp | you can taste the strawberry because it 's not sharp",
+     "there was some water and it was brown | there 's some water and it 's brown",
+     "the wood that i looked at tasted sweet | wood that i tasted at sweet looked",
+     "the coins that i touched sounded loud | coins that 's loud sounded to be i touched",
+     "there is a loud sponge | there 's a loud sponge",
+     "there was a strawberry beside the lemons | there 's a lemons beside a strawberry",
+     "there are four dangerous pretzels | there 's a pretzels four dangerous",
+     "when i hold the banana , it is loud | when i hold it 's the banana loud",
+     "it does not feel hard | it 's hard to feels a not",
+     "the apple is hot , so do not bite it | the apple hot so bite it is n't"
+    ]
+   },
+   "lessons": {
+    "right while learning": 0.9604401727260065,
+    "real": {
+     "same as said": 0.01375,
+     "same as said, 6 words or more": 0.0,
+     "link-grammar": 0.27125
+    },
+    "examples": [
+     "it 's my cup there | i there it is the cup",
+     "not until you finish your breakfast | you you not finish until the breakfast",
+     "this one goes in there | there goes",
+     "keep doing it | it",
+     "you write on paper adam | you a paper",
+     "mhm good how about this one | the",
+     "but only one little duck came back | but the",
+     "the letters all fell down | the letters",
+     "that 's a cow | that",
+     "excuse me because i keep coughing | i because i",
+     "what shall i do with it | i do it",
+     "tell her what happened | the happened was a , the an , the are a , a are was an are was an do does is do does",
+     "let me see your new doll sarah | i see you new",
+     "that 's a bunny | that",
+     "or the tractor | the",
+     "do you want to keep the jello juice | you the jello",
+     "those are n't they | they are not",
+     "horsie ride horsie ride | the ride the ride",
+     "tinky winky is supposed to | the supposed",
+     "you could put all your bugs together | you you together"
+    ],
+    "scenes": {
+     "same as said": 0.9266666666666666,
+     "same as said, 6 words or more": 0.9271844660194175,
+     "link-grammar": 0.9666666666666667,
+     "well formed": 0.9333333333333333,
+     "says what was meant": 0.9266666666666666
+    },
+    "scene examples": [
+     "there was some water and it was blue | there was some water and it was blue",
+     "when i bite the coins , they are rough | when i bite the coins , they are rough",
+     "the pillow looked bright and yellow | the pillow looked bright and yellow",
+     "the cactuses and the pretzels taste sour | the cactuses and the pretzels taste sour",
+     "there were three pillows | there were three pillows",
+     "okay , the coins are gone | okay , the coins are gone",
+     "the sponges are not rounder than the rocks | the sponges are not rounder than the rocks",
+     "the cactus is brown and the bread is white | the cactus is brown and the bread is white",
+     "it is the coin | it is the coin",
+     "i do not hold it | i do not hold it",
+     "you can taste the strawberry because it is not sharp | you can taste the strawberry because it is not sharp",
+     "there was some water and it was brown | there was some water and it was brown",
+     "the wood that i looked at tasted sweet | the wood that i looked at tasted sweet",
+     "the coins that i touched sounded loud | the coins that i touched sounded loud",
+     "there is a loud sponge | there is a loud sponge",
+     "there was a strawberry beside the lemons | there was a strawberry beside the lemons",
+     "there are four dangerous pretzels | there are four dangerous pretzels",
+     "when i hold the banana , it is loud | when i hold the banana , it is loud",
+     "it does not feel hard | it does not feel hard",
+     "the apple is hot , so do not bite it | the apple is hot , so do not bite it"
+    ]
+   },
+   "trigram": {
+    "real": {
+     "same as said": 0.39875,
+     "same as said, 6 words or more": 0.21739130434782608,
+     "link-grammar": 0.645
+    },
+    "examples": [
+     "it 's my cup there | there it 's my cup",
+     "not until you finish your breakfast | until you finish your breakfast n't",
+     "this one goes in there | this one goes in there",
+     "keep doing it | keep it doing",
+     "you write on paper adam | you write on the paper adam",
+     "mhm good how about this one | how about this one 's good mhm",
+     "but only one little duck came back | but only the little duck one came back",
+     "the letters all fell down | all letters fell down",
+     "that 's a cow | that 's a cow",
+     "excuse me because i keep coughing | excuse me because i keeps coughing",
+     "what shall i do with it | what shall i do with it",
+     "tell her what happened | tell what happened to her",
+     "let me see your new doll sarah | let me see your new doll sarah",
+     "that 's a bunny | that 's the bunny",
+     "or the tractor | or the tractor",
+     "do you want to keep the jello juice | you want juice keep jello",
+     "those are n't they | those are n't they",
+     "horsie ride horsie ride | horsie ride horsie ride",
+     "tinky winky is supposed to | supposed to tinkies winky",
+     "you could put all your bugs together | you could you put all the bugs together"
+    ],
+    "scenes": {
+     "same as said": 0.04666666666666667,
+     "same as said, 6 words or more": 0.0048543689320388345,
+     "link-grammar": 0.4766666666666667,
+     "well formed": 0.08333333333333333,
+     "says what was meant": 0.05
+    },
+    "scene examples": [
+     "there was some water and it was blue | there 's some water and a blue it",
+     "when i bite the coins , they are rough | when coins they bite my rough",
+     "the pillow looked bright and yellow | a pillow looked bright and yellow",
+     "the cactuses and the pretzels taste sour | cactuses and sour pretzels taste",
+     "there were three pillows | three pillows there",
+     "okay , the coins are gone | okay coins gone",
+     "the sponges are not rounder than the rocks | the rocks sponges rounder thans do n't",
+     "the cactus is brown and the bread is white | brown cactus and white bread",
+     "it is the coin | it 's coin",
+     "i do not hold it | i do n't hold it",
+     "you can taste the strawberry because it is not sharp | can you taste strawberry because it was sharp n't",
+     "there was some water and it was brown | there 's some water and it was brown",
+     "the wood that i looked at tasted sweet | wood that looked at my sweet tasted",
+     "the coins that i touched sounded loud | the coins that sounded i touched loud",
+     "there is a loud sponge | there 's the sponge loud",
+     "there was a strawberry beside the lemons | besides lemons there 's a strawberry",
+     "there are four dangerous pretzels | there 's four pretzels dangerous",
+     "when i hold the banana , it is loud | when do i hold it loud banana",
+     "it does not feel hard | it was hard was n't feel",
+     "the apple is hot , so do not bite it | hot apple so it 's not a bite"
+    ]
+   }
+  },
+  "1008": {
+   "both": {
+    "right while learning": 0.6962564971091514,
+    "real": {
+     "same as said": 0.44375,
+     "same as said, 6 words or more": 0.2565597667638484,
+     "link-grammar": 0.61375
+    },
+    "examples": [
+     "joseph says yesterday was my birthday | say yesterday joseph 's my birthday",
+     "i fix you | i fix you",
+     "that 's enough | that 's enough",
+     "you want some more | you want some more",
+     "i did n't hide em | i did n't hide em",
+     "i do n't know which one is the daddy | i do n't know which one daddy",
+     "what do you call this | what do you call this",
+     "let 's sit down and read | let 's sit down and read",
+     "can you pick sally up off the floor please | can you pick up the floor off please sally",
+     "how do you want to wear you hair today | how do you want to wear you today hair",
+     "you helping me measure | you helping me measure",
+     "do you want another one | you want another one",
+     "how 's it go | how does it go",
+     "oh okay i like the rooster | oh okay i like the rooster",
+     "keep turning until the screw comes out | come out until to keep turning the screw",
+     "there 's liam | there liam",
+     "what 's he riding | what 's he riding",
+     "oh she wanted someone to watch her ride | oh someone did she wanted to watch her ride",
+     "what can we do with this old curtain | what can we do with this old curtain",
+     "no that 's okay that 's just the playdoh | no that 's okay that 's just the playdoh"
+    ],
+    "scenes": {
+     "same as said": 0.8833333333333333,
+     "same as said, 6 words or more": 0.8632478632478633,
+     "link-grammar": 0.9633333333333334,
+     "well formed": 0.9066666666666666,
+     "says what was meant": 0.8833333333333333
+    },
+    "scene examples": [
+     "the sponge is hot but the coin is not hot | the sponge is hot but the coin is not hot",
+     "when i look at the lemon , it is not quiet | when i look at the lemon , it is not quiet",
+     "i do not hold the lemon | i do not hold the lemon",
+     "it was not hotter than the fires | it was not hotter than the fires",
+     "the cactuses and the coffee do not feel wet | the cactuses and the coffee does not feel wet",
+     "i listened to them | i listened to them",
+     "you can bite the bell because it is not dangerous | you can bite the bell because it is not dangerous",
+     "i see some ice | i see some ice",
+     "i saw a pillow | i saw a pillow",
+     "the pillow looks blue and the apple looks brown | the pillow looks blue and the apple look brown",
+     "the flowers and the honey taste sweet | the flowers and the honey tastes sweet",
+     "the cactus is brighter than the honey | the cactus honey was brighter than",
+     "there were two coins and they were spicy | there were two coins and they were spicy",
+     "it was rougher than the apple | it was rougher than the apple",
+     "okay , the honey is crunchy | okay , the honey is crunchy",
+     "i look at it | i look at it",
+     "the coin and the coffee are not edible | the coin and the coffee are not edible",
+     "the cactus was not white but the ice was | the cactus was not white but the ice",
+     "they are crunchier than the coins | they are crunchier than the coins",
+     "yes , the water is crunchy | yes , the water is crunchy"
+    ]
+   },
+   "real": {
+    "right while learning": 0.6308436915630844,
+    "real": {
+     "same as said": 0.4325,
+     "same as said, 6 words or more": 0.2653061224489796,
+     "link-grammar": 0.59625
+    },
+    "examples": [
+     "joseph says yesterday was my birthday | say yesterday joseph my birthday",
+     "i fix you | i fix you",
+     "that 's enough | that 's enough",
+     "you want some more | you want some more",
+     "i did n't hide em | i did n't hide em",
+     "i do n't know which one is the daddy | i do n't know which one daddy",
+     "what do you call this | what do you call this",
+     "let 's sit down and read | let 's sit down and read",
+     "can you pick sally up off the floor please | can you pick up the floor sally off please",
+     "how do you want to wear you hair today | how do you want to wear you today hair",
+     "you helping me measure | you helping me measure",
+     "do you want another one | you want another one",
+     "how 's it go | how does it go",
+     "oh okay i like the rooster | oh i like the rooster okay",
+     "keep turning until the screw comes out | keep out until comes the screw of the turning",
+     "there 's liam | there liam",
+     "what 's he riding | what does he riding",
+     "oh she wanted someone to watch her ride | oh someone did she wanted to ride watch her",
+     "what can we do with this old curtain | what can we do with this old curtain",
+     "no that 's okay that 's just the playdoh | no that 's okay that 's just the playdoh"
+    ],
+    "scenes": {
+     "same as said": 0.20333333333333334,
+     "same as said, 6 words or more": 0.11538461538461539,
+     "link-grammar": 0.5533333333333333,
+     "well formed": 0.24666666666666667,
+     "says what was meant": 0.20333333333333334
+    },
+    "scene examples": [
+     "the sponge is hot but the coin is not hot | the sponge 's hot but the hot coin of the not",
+     "when i look at the lemon , it is not quiet | when i do n't look at it 's quiet lemon",
+     "i do not hold the lemon | i do n't hold the lemon",
+     "it was not hotter than the fires | it 's not hotter than the fires",
+     "the cactuses and the coffee do not feel wet | cactuses and feels the coffee wets do n't",
+     "i listened to them | i did listened them",
+     "you can bite the bell because it is not dangerous | you can bite the bell because it dangerouses are n't",
+     "i see some ice | i see some ice",
+     "i saw a pillow | i saw a pillow",
+     "the pillow looks blue and the apple looks brown | looks the blue pillow and looks the apple brown",
+     "the flowers and the honey taste sweet | flowers and tastes sweet honey",
+     "the cactus is brighter than the honey | the cactus honey brighter than",
+     "there were two coins and they were spicy | there are two coins and they were spicy",
+     "it was rougher than the apple | it was rougher than the apple",
+     "okay , the honey is crunchy | okay honey crunchy",
+     "i look at it | i look at it",
+     "the coin and the coffee are not edible | the coin and the coffee edibles do n't",
+     "the cactus was not white but the ice was | the cactus is white but ice 's not",
+     "they are crunchier than the coins | they are crunchier than the coins",
+     "yes , the water is crunchy | yes water crunchy"
+    ]
+   },
+   "lessons": {
+    "right while learning": 0.9616744449158535,
+    "real": {
+     "same as said": 0.00625,
+     "same as said, 6 words or more": 0.0,
+     "link-grammar": 0.27625
+    },
+    "examples": [
+     "joseph says yesterday was my birthday | i yesterday to a , the birthday",
+     "i fix you | i fix a you",
+     "that 's enough | that enough",
+     "you want some more | you more some",
+     "i did n't hide em | i did not hide the",
+     "i do n't know which one is the daddy | i do not which",
+     "what do you call this | you call",
+     "let 's sit down and read | and",
+     "can you pick sally up off the floor please | you can pick the floor",
+     "how do you want to wear you hair today | you you today to the wear",
+     "you helping me measure | i measure you the helping",
+     "do you want another one | you",
+     "how 's it go | it",
+     "oh okay i like the rooster | i okay , the",
+     "keep turning until the screw comes out | keep the until to the screw",
+     "there 's liam | there",
+     "what 's he riding | the an , the an , the an , does riding does to a does to a to are a are do are",
+     "oh she wanted someone to watch her ride | watch the an rides were an , the an , the a , were to a were to a was did to was",
+     "what can we do with this old curtain | can old , the an , the an , the an to a are to a are to a are does is does was",
+     "no that 's okay that 's just the playdoh | no , that okay , the that the playdoh"
+    ],
+    "scenes": {
+     "same as said": 0.9266666666666666,
+     "same as said, 6 words or more": 0.9102564102564102,
+     "link-grammar": 0.9766666666666667,
+     "well formed": 0.9433333333333334,
+     "says what was meant": 0.9266666666666666
+    },
+    "scene examples": [
+     "the sponge is hot but the coin is not hot | the sponge is hot but the coin is not hot",
+     "when i look at the lemon , it is not quiet | when i look at the lemon , it is not quiet",
+     "i do not hold the lemon | i do not hold the lemon",
+     "it was not hotter than the fires | it was not hotter than the fires",
+     "the cactuses and the coffee do not feel wet | the cactuses and the coffee does not feel wet",
+     "i listened to them | i listened to them",
+     "you can bite the bell because it is not dangerous | you can bite the bell because it is not dangerous",
+     "i see some ice | i see some ice",
+     "i saw a pillow | i saw a pillow",
+     "the pillow looks blue and the apple looks brown | the pillow looks blue and the apple looks brown",
+     "the flowers and the honey taste sweet | the flowers and the honey tastes sweet",
+     "the cactus is brighter than the honey | the honey is brighter than the cactus",
+     "there were two coins and they were spicy | there were two coins and they were spicy",
+     "it was rougher than the apple | it was rougher than the apple",
+     "okay , the honey is crunchy | okay , the honey is crunchy",
+     "i look at it | i look at it",
+     "the coin and the coffee are not edible | the coin and the coffee are not edible",
+     "the cactus was not white but the ice was | the cactus was not white but the ice",
+     "they are crunchier than the coins | they are crunchier than the coins",
+     "yes , the water is crunchy | yes , the water is crunchy"
+    ]
+   },
+   "trigram": {
+    "real": {
+     "same as said": 0.39875,
+     "same as said, 6 words or more": 0.21865889212827988,
+     "link-grammar": 0.635
+    },
+    "examples": [
+     "joseph says yesterday was my birthday | joseph says my birthday yesterday",
+     "i fix you | i fix yours",
+     "that 's enough | that 's enough",
+     "you want some more | you want some more",
+     "i did n't hide em | i 'm not hides em",
+     "i do n't know which one is the daddy | which one do i do n't know daddy",
+     "what do you call this | what do you call this",
+     "let 's sit down and read | let 's sit down and read",
+     "can you pick sally up off the floor please | can you pick up off the floor sally please",
+     "how do you want to wear you hair today | how do you want to wear today your hair",
+     "you helping me measure | you helping me to measure",
+     "do you want another one | you want another one",
+     "how 's it go | how does it go",
+     "oh okay i like the rooster | oh i 'm like okay rooster",
+     "keep turning until the screw comes out | keep turning until comes out of the screw",
+     "there 's liam | there 's liam",
+     "what 's he riding | what 's he riding",
+     "oh she wanted someone to watch her ride | oh she wanted to ride watch someone her",
+     "what can we do with this old curtain | what can we do with this old curtain",
+     "no that 's okay that 's just the playdoh | no that 's okay is that just the playdoh"
+    ],
+    "scenes": {
+     "same as said": 0.06,
+     "same as said, 6 words or more": 0.021367521367521368,
+     "link-grammar": 0.5,
+     "well formed": 0.10666666666666667,
+     "says what was meant": 0.06
+    },
+    "scene examples": [
+     "the sponge is hot but the coin is not hot | hot sponge but not the hots coin",
+     "when i look at the lemon , it is not quiet | when do i do n't look at it quiet lemon",
+     "i do not hold the lemon | i do n't hold 's a lemon",
+     "it was not hotter than the fires | it 's not fires hotter than",
+     "the cactuses and the coffee do not feel wet | the cactuses and feels wet is n't a coffee",
+     "i listened to them | they 're mine listened",
+     "you can bite the bell because it is not dangerous | can you do n't bite bell because it 's dangerous",
+     "i see some ice | i see some ice",
+     "i saw a pillow | i saw a pillow",
+     "the pillow looks blue and the apple looks brown | blue looks pillow and apple brown look",
+     "the flowers and the honey taste sweet | flowers and sweet taste honey",
+     "the cactus is brighter than the honey | honey brighter than cactus",
+     "there were two coins and they were spicy | there are two coins and they spicy",
+     "it was rougher than the apple | is it apple rougher than",
+     "okay , the honey is crunchy | okay honey crunchy",
+     "i look at it | look at it to me",
+     "the coin and the coffee are not edible | coin and edibles 's not the coffee",
+     "the cactus was not white but the ice was | white cactus but not the ice",
+     "they are crunchier than the coins | they coins crunchier than",
+     "yes , the water is crunchy | yes crunchy water"
+    ]
+   }
+  }
+ }
+}

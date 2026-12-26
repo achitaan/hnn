@@ -9,6 +9,7 @@ One brain with every skill, and one way to talk to it.
   plans and causes                "how do i make it hard ?", "why ?", "make it hard ."
   a notebook                      what it is told goes in there, and what is only there it reads up on
   wishes                          "i want to drink something cold .": it walks off and gets it
+  real photos                     `look_at` shows them; "is there a dog ?", "what do you see ?", "this is a zorp ." (`photos.asking`)
 
 Whatever is done to things, by which skill ever, is written into one `Diary`. `learn_from_diary` lets the
 part that answers "how do i make it hot ?" learn from all of it, also from what was only done at home.
@@ -37,7 +38,11 @@ from neurogenesis.conversation.events import build_event_lessons
 from neurogenesis.conversation.goals import LESSONS as WISH_LESSONS, GoalListener, say as say_wish, ways_to_say
 from neurogenesis.conversation.lessons import ADD, DEFINE, DEFINED, LITTLE, TELL, THING, Lesson, build_lessons
 from neurogenesis.conversation.sorting import Sorter
+from neurogenesis.mind.gist import Gist
 from neurogenesis.mind.lessons import CALLS, COMPARE, HAPPEN, HOW, MAKE, TALK, WHY, WISH, build
+from neurogenesis.mind.readings import LISTENING, Readings, learn_gist
+from neurogenesis.mind.recalling import Recall, Recaller, learn_to_recall
+from neurogenesis.photos.asking import PhotoTalk
 from neurogenesis.shared.experience import N_FELT, Diary, Episode, Moment, join
 from neurogenesis.shared.words import Meanings
 from neurogenesis.transformer.episodes import ParsedPrompt, tokenize_text
@@ -169,7 +174,7 @@ class Switchboard:
         return self.calls.sort([self._cues(words, in_view)], [possible])[0][0] or TALK
 
 
-class Mind(Conversation):
+class Mind(Readings, Recall):
     """`tools`, `wishes`, `actor` and `workshop` may be missing; the brain then does without that skill."""
 
     SURE_ENOUGH = 0.5        # a plan has to come out right in its head more often than this to be told to somebody
@@ -185,10 +190,12 @@ class Mind(Conversation):
         """
         self.switch, self.tools, self.wishes = switch, tools, wishes
         self.actor, self.workshop = actor, workshop
+        self.photos: Optional[PhotoTalk] = None     # sees real photos and talks about them
         self.chooser: Optional[Chooser] = None      # which help is worth it at home; in talk only if `tools.chooser` is this one
         self._told: Dict[str, Tuple[State, State]] = {}
         self.diary = Diary()
         self._learned_from = 0       # so many episodes of the diary
+        self.recaller: Optional[Recaller] = None    # tells which questions are about what was said on other days
         super().__init__(model, listener, **language)
         if tools is not None:      # a brain saved before they shared word meanings has only those for comparing
             self.meanings = listener.meanings if len(listener.meanings) else tools.tools.meanings
@@ -200,7 +207,7 @@ class Mind(Conversation):
         mind.worked_out = talk.worked_out
         return mind
 
-    _STANDING = (*Conversation._STANDING, "sensed", "places", "states", "story", "told_last", "unknown")
+    _STANDING = (*Recall._STANDING, "sensed", "places", "states", "story", "told_last", "unknown")
 
     # -- What all skills live through --------------------------------------------------
     @property
@@ -232,11 +239,12 @@ class Mind(Conversation):
     def sleep(self) -> None:
         """The day is over: it also goes over what was done, and what came of it."""
         super().sleep()
+        self.diary.day += 1
         self.learn_from_diary()
 
     def forget_shared(self) -> None:
-        """Lose the diary, and what was learned from it about the doings of other skills."""
-        self.diary = Diary()
+        """Lose the diary but for what was only told, and what was learned from it about the doings of other skills."""
+        self.diary = self.diary.only(lambda e: False)
         if self.model.consequences is not None:
             self.model.consequences.forget_doings()
 
@@ -252,6 +260,9 @@ class Mind(Conversation):
 
     def start_over(self) -> None:
         super().start_over()
+        self.guess = None                               # what it asked about, to find out what was meant
+        if self.photos is not None:
+            self.photos.look_away()
         self.sensed: Dict[str, Dict[str, Any]] = {}     # what was felt of the things that are really there
         self.places: Dict[str, int] = {}                # where each of them was met
         self.reach: Reach = {}
@@ -320,6 +331,13 @@ class Mind(Conversation):
             text.append(self._ask_what_it_is())
         return Reply(" ".join(text), "add", self.last, self._ties)
 
+    def look_at(self, pictures: np.ndarray) -> None:
+        """Be shown real photos (as `photo_world.shrink` gives them), and nothing else. They stay in view until `start_over`."""
+        if self.photos is None:
+            raise ValueError("this brain has never seen photos; see `photos.asking.PhotoTalk.raised_on`")
+        self.start_over()
+        self.photos.look(pictures)
+
     def _study(self, name: str) -> bool:
         """Learn a thing that it only has a page about in its notebook, from the sketches there."""
         page = self.model.notebook.page(name) if self.model.notebook is not None else None
@@ -368,13 +386,18 @@ class Mind(Conversation):
         """Whether one of its skills is meant, or it waits for an answer, so that this is no story about somebody."""
         words = [self.listener.own_name(w) for w in tokenize_text(text)]
         words = self.listener.plain(words)
-        return bool(self.unknown) or self._calls_for(words, wish=self.actor is not None and self.wishes is not None) != TALK
+        if self.guess is not None and self._answers(words):
+            return True
+        return (bool(self.unknown) or self._asks_for_what_was_said(words)
+                or self._calls_for(words, wish=self.actor is not None and self.wishes is not None) != TALK)
 
     def say(self, text: str) -> Reply:
         self.used_tool, self.calls = None, []
-        return super().say(text.lower().strip())
+        about_photo = self.photos.answer(self, text.lower().strip()) if self.photos is not None else None
+        return super().say(text.lower().strip()) if about_photo is None else about_photo
 
     def _reply(self, words: Sequence[str]) -> Reply:
+        self._as_before()
         text = " ".join(words)
         if self.unknown:
             learned = self._hear_what_it_is(text)
@@ -382,6 +405,11 @@ class Mind(Conversation):
                 return Reply(learned, DEFINE, self.last, self._ties)
         for word in words:
             self._study(word)
+        settled, told = self._settle(words), len(self.diary.told)
+        if settled is not None:
+            if told == self._before_last:                  # nothing came of it that could be asked for on another day
+                self._keep_as_said(words, settled.text)
+            return settled
         if self.actor is not None and self.wishes is not None and self.puzzle is None:
             if self._calls_for(words, wish=True) == WISH:
                 goal = self.wishes.understand(text)
@@ -664,15 +692,24 @@ class Mind(Conversation):
         if state is None:
             return LOST
         before = self._in_mind([thing])[0].sensory_profile
-        for event in (w for w in words if w in self.model.consequences.words):
+        events = [w for w in words if w in self.model.consequences.words]
+        for event in events:
             state = self.model.consequences.foresee(state, event)
             self.story.setdefault(thing, []).append(event)
         self._becomes(thing, state)
         rise = self._in_mind([thing])[0].sensory_profile - before
         news = [i for i in np.argsort(-rise) if rise[i] >= NEWS and ATTRIBUTE_WORDS[i] not in ("edible", "hazard")]
+        for event in events:
+            self._was_done(thing, event, [ATTRIBUTE_WORDS[int(i)] for i in news] if event == events[-1] else [])
         if news:
             return self._speak("noted", thing, ATTRIBUTE_WORDS[int(news[0])])
         return self._speak("see", thing)
+
+    def _relive(self, thing: str, deed: str) -> None:
+        state = self._now(thing) if self.model.consequences is not None and deed in self.model.consequences.words else None
+        if state is not None:
+            self.story.setdefault(thing, []).append(deed)
+            self._becomes(thing, self.model.consequences.foresee(state, deed))
 
     def _becomes(self, thing: str, state: State) -> None:
         self.states[thing] = state
@@ -759,6 +796,8 @@ class Mind(Conversation):
         self._write_down(lived[before:])
         self.story[thing] = list(attempt.events)
         self._becomes(thing, real.felt)
+        for event in attempt.events:
+            self._was_done(thing, event, [quality] if attempt.reached and event == attempt.events[-1] else [], by_me=True)
         if not attempt.reached:
             return f"i can not make it {quality} ."
         done = " , then ".join(f"i {e} it" for e in attempt.events)
@@ -804,6 +843,8 @@ class Mind(Conversation):
             meta["wishes"] = {"verbs": sorted(self.wishes.verbs), "little": sorted(self.wishes.little), "plays": self.wishes.plays.state(),
                               "seed": self.wishes.plays.seed - 5}
             arrays["wishes"] = self.wishes.plays.net.syn_weight
+        if self.gist is not None:
+            meta["gist"], arrays["gist"] = self.gist.state(), self.gist.wants.net.syn_weight
         if self.tools is not None:
             self.tools.tools.save(path.with_suffix(".tools.npz"))
             self.tools.save(path.with_suffix(".checking.npz"))
@@ -812,6 +853,11 @@ class Mind(Conversation):
         if self.chooser is not None:
             self.chooser.save(path.with_suffix(".choosing.npz"))
             meta["chooses_in_talk"] = self.tools is not None and self.tools.chooser is self.chooser
+        if self.recaller is not None:
+            meta["recaller"] = {"seed": self.recaller.seed, "heard": sorted(self.recaller.heard), "asks": self.recaller.asks.state()}
+            arrays["recaller"] = self.recaller.asks.net.syn_weight
+        if self.photos is not None:
+            self.photos.save(path.with_suffix(".photos.npz"))
         meta["has"] = [k for k in ("tools", "actor", "chooser") if getattr(self, k) is not None]
         np.savez_compressed(path.with_suffix(".mind.npz"), meta_json=json.dumps(meta), **arrays)
 
@@ -840,12 +886,22 @@ class Mind(Conversation):
         if "actor" in meta["has"] and home is not None:
             actor = Actor.load(path.with_suffix(".acting.npz"), model, home)
         mind = cls.of(talk, switch, tools, wishes, actor, workshop)
+        if "gist" in meta:
+            mind.listen_with(Gist.restore(ear, talk.words, meta["gist"], data["gist"]))
         if "chooser" in meta["has"]:
             mind.chooser = Chooser.load(path.with_suffix(".choosing.npz"))
             if meta["chooses_in_talk"]:
                 mind.tools.chooser = mind.chooser
+        if "recaller" in meta:
+            m = meta["recaller"]
+            mind.recaller = Recaller(m["seed"], use_cpp)
+            mind.recaller.heard = set(m["heard"])
+            mind.recaller.asks.restore(m["asks"], data["recaller"])
+        if path.with_suffix(".photos.npz").exists():
+            mind.photos = PhotoTalk.load(path.with_suffix(".photos.npz"), ear)
         if path.with_suffix(".diary.npz").exists():
             mind.diary, mind._learned_from = Diary.load(path.with_suffix(".diary.npz")), meta["learned_from"]
+            mind.start_over()       # with all that it was told
         return mind
 
 
@@ -931,21 +987,27 @@ def learn_what_is_called_for(mind: Mind, seed: int, knows_ways: Optional[bool] =
 
 def learn_everything(
     model: SpikingCorticalTransformer, seed: int = 0, home: Optional[HomeWorld] = None,
-    workshop: Optional[Callable[[str], Optional[Thing]]] = None, play: int = 3000, talks: int = 800, **language: Any,
+    workshop: Optional[Callable[[str], Optional[Thing]]] = None, play: int = 3000, talks: int = 800, listening: int = LISTENING, **language: Any,
 ) -> Mind:
     """Teach one brain that knows words and objects to converse, and then every other skill, one after
     another. `language`: what else to give `learn_to_converse`."""
     mind = Mind.of(learn_to_converse(model, seed, **language), workshop=workshop)
-    learn_skills(mind, seed, SKILLS, home, play, talks)
+    learn_skills(mind, seed, SKILLS, home, play, talks, listening)
     return mind
 
 
 def learn_skills(mind: Mind, seed: int, skills: Sequence[str] = SKILLS, home: Optional[HomeWorld] = None,
-                 play: int = 3000, talks: int = 800) -> None:
-    """Teach a brain that can converse these skills, and then what they have in common. It goes on learning at home."""
+                 play: int = 3000, talks: int = 800, listening: int = LISTENING) -> None:
+    """
+    Teach a brain that can converse these skills, and then what they have in common. It goes on learning at home.
+    `listening`: lessons per kind of sentence in listening loosely (see `gist`), 0 for none.
+    """
     for skill in skills:
         learn_skill(mind, skill, seed, home, play, talks, go_on=True)
     if "acting" in skills:
         mind.learn_from_diary()
     learn_shared_meanings(mind, seed)
     learn_what_is_called_for(mind, seed)
+    learn_to_recall(mind, seed)
+    if listening:
+        learn_gist(mind, seed, listening)

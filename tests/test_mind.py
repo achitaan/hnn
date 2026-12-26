@@ -9,6 +9,7 @@ from neurogenesis.benchmarks.carry_over_benchmark import chat_about, invent_word
 from neurogenesis.brain.notebook import Notebook
 from neurogenesis.conversation.conversation import Conversation
 from neurogenesis.family.talk import Talk, raise_speaker
+from neurogenesis.hearing.talk import gist_of, in_view
 from neurogenesis.mind import held_out_wordings
 from neurogenesis.mind.benchmark import what_happens, workshop
 from neurogenesis.mind.lessons import COMPARE, HAPPEN, HOW, LESSONS, MAKE, TALK, WHY, WISH
@@ -44,7 +45,7 @@ def come_upon(mind, kinds, condition="clear", odd=(None, None), seed=0):
 
 def test_no_held_out_wording_is_in_the_lessons():
     taught = {t for ways in LESSONS.values() for t in ways}
-    assert not taught & {t for words in (held_out_wordings.DEV, held_out_wordings.SECOND, held_out_wordings.THIRD, held_out_wordings.FOURTH, held_out_wordings.FIFTH, held_out_wordings.FINAL) for ways in words.values() for t in ways}
+    assert not taught & {t for words in (held_out_wordings.DEV, held_out_wordings.SECOND, held_out_wordings.THIRD, held_out_wordings.FOURTH, held_out_wordings.FIFTH, held_out_wordings.SIXTH, held_out_wordings.SEVENTH, held_out_wordings.FINAL) for ways in words.values() for t in ways}
 
 
 def test_small_talk_is_answered_as_without_the_other_skills(mind):
@@ -260,3 +261,20 @@ def test_still_hears_where_things_are_put(mind):
     mind.say("i see a bell and a pillow .")
     assert mind.say("the bell is on the left of the pillow .").text == "the bell is on the left . the pillow is on the right ."
     assert "pillow" in mind.say("what is on the right ?").text
+
+
+def test_what_misheard_words_would_change(mind):
+    """For hearing: another word only matters if the brain would do something else, and finding that out changes nothing."""
+    mind.say("i see a pillow and a bell .")
+    stood = {k: copy.deepcopy(getattr(mind, k)) for k in ("scene", "last", "changed", "states", "story", "happened", "puzzle", "question", "claim")}
+
+    def alike(a: str, b: str) -> bool:
+        return gist_of(mind, a.split()) == gist_of(mind, b.split())
+    assert alike("i soak the pillow .", "now i soak the pillow .")
+    assert not alike("i soak the pillow .", "i heat the pillow .") and not alike("i soak the pillow .", "i soak the bell .")
+    assert not alike("how do i make the pillow wet ?", "how do i make the pillow hot ?")
+    assert not alike("i want to drink something cold .", "i want to drink something hot .")
+    assert not alike("is the bell loud ?", "is the pillow loud ?")
+    assert in_view(mind) == ["pillow", "bell"]
+    assert stood == {k: getattr(mind, k) for k in stood}
+    assert mind.say("is it wet ?").text.startswith("no")

@@ -68,9 +68,10 @@ class Standards:
     Will people say that this is cold? For each word a row of cells, tuned to how clearly the thing has the
     quality, drives neurons that fire sooner the more likely a "yes" is (`ValueCircuit`). An answer is a
     surprise if something else was hoped for, and changes the synapses that were active. At first it takes
-    everything for cold that seems colder than not.
+    for cold what seems colder than not, but only when that is clear is it sure of it without ever having asked.
     """
     LEVELS = np.linspace(-0.6, 0.6, 13)
+    AT_FIRST = (-0.1, 0.0, 0.45), (0.0, 0.35, 1.0)      # how clear, and how likely a "yes" is then
     YES, NO = 1.0, 0.3               # strength of a synapse at first; below 0.3 the neurons do not fire in time
 
     def __init__(self, words: Sequence[str], seed: int = 0):
@@ -78,7 +79,7 @@ class Standards:
         self.circuit = ValueCircuit(len(self.words) * len(self.LEVELS), seed + 99_000)
         net, group = self.circuit.net, self.circuit.net.groups["OPTION->VALUE"].slice
         level = net.syn_pre[group] % len(self.LEVELS)
-        net.syn_weight[group] = np.where(self.LEVELS[level] > 0.05, self.YES, self.NO)
+        net.syn_weight[group] = self.NO + (self.YES - self.NO) * np.interp(self.LEVELS, *self.AT_FIRST)[level]
         self._hopes: Dict[int, float] = {}
 
     def _cells(self, word: str, clearly: float) -> np.ndarray:
@@ -120,7 +121,8 @@ class Aim:
 class Dweller(Housekeeper):
     UNSURE = 0.15            # below this chance, or above 1 minus this, it does not ask
     ALIKE = 0.12             # average difference in feeling below which things feel alike
-    SAME = 0.08              # and below which one thing feels as it did before
+    SAME = Consequences.SAME # a thing feels as it did before if no single sensation differs by this much
+    STILL = 0.1              # how little a quality may change for what the person said of it to hold still
     EFFORT = 8.0             # acts that any goal takes, besides walking
     LOOKS_AT = 5             # things that it thinks of changing at a time
     LATELY = 0.1             # how fast it notices that a sort of goal teaches it nothing any more
@@ -171,7 +173,7 @@ class Dweller(Housekeeper):
         self.whole: Dict[int, np.ndarray] = {}           # what a thing felt like by all senses, until something is done to it
         self.asked_names: Set[int] = set()
         self.silent = set()
-        self.tried: Dict[int, List[Tuple[np.ndarray, Optional[str]]]] = {}
+        self.tried: Dict[int, List[Tuple[np.ndarray, Tuple[str, Optional[str]]]]] = {}       # what was done to a thing, and what it felt like then
         self.lost: Set[int] = set()                      # what it could not get hold of again
         self.odd: Set[int] = set()                       # what does not feel like what it looks like
         super()._wake()
@@ -271,6 +273,11 @@ class Dweller(Housekeeper):
         usual = self._usual(known)
         known.felt = {**usual, **(known.felt or {})}
 
+    def _spot(self, using: str) -> Optional[Tuple[int, int]]:
+        """The number of what a doing takes, and the room where that is; None if there is none here."""
+        number = int(using.split()[1])
+        return (number, self.furniture[number]) if number in self.furniture else None
+
     def _facts(self) -> FrozenSet[Fact]:
         held = self.held is not None
         return frozenset({("place", self.place), ("thing", "held" if held else "here"), ("hand", "full" if held else "free")})
@@ -283,9 +290,12 @@ class Dweller(Housekeeper):
         before = self._whole(thing)
         if before is None:
             return None
-        device = None if using is None else int(using.split()[1])
-        if device is not None and not self._go(self.furniture.get(device)):
-            return None
+        device = None
+        if using is not None:
+            device, room = self._spot(using) or (None, None)
+            if not self._go(room):
+                return None
+        felt_before = dict(self.things[thing].felt)
         facts, known = self._facts(), self.mind.model.consequences
         event = known.known_as(action, using, facts) if known is not None else None
         expected = join(self._foresee(split(before), event)) if event is not None else before
@@ -297,14 +307,18 @@ class Dweller(Housekeeper):
             felt = self.things[thing].felt["touch"]
             if np.nanmax(np.abs(felt - before[:len(felt)])) > 0.2:
                 break
-        self.tried.setdefault(thing, []).append((before, event))
+        self.tried.setdefault(thing, []).append((before, (action, using)))
         self.whole.pop(thing, None)
+        answered = {word: yes for (i, word), yes in self.answers.items() if i == thing}
         self.answers = {k: v for k, v in self.answers.items() if k[0] != thing}
         if self.held != thing:
             self.things[thing].given_up = True
             return None
         self._sense_all_truly(thing)
         after = self.whole[thing]
+        for word, yes in answered.items():                # a lukewarm thing is no colder for having been dropped
+            if word in self.words and abs(self._clearly(word, self.things[thing].felt) - self._clearly(word, felt_before)) < self.STILL:
+                self.answers[thing, word] = yes
         if self.learning:
             self.done.append((before, action, using))
             self.mind.diary.add(Episode(Moment(before, facts), action, Moment(after, self._facts()), self.where, using))
@@ -314,7 +328,8 @@ class Dweller(Housekeeper):
     def _has_tried(self, thing: int, state: State, event: str) -> bool:
         """Whether it did this today to the same thing while it felt the same. That will not become any better."""
         felt = join(state)
-        return any(e == event and np.nanmean(np.abs(f - felt)) < self.SAME for f, e in self.tried.get(thing, ()))
+        act = self.mind.model.consequences.step(event)[:2]
+        return any(done == act and np.nanmax(np.abs(f - felt)) < self.SAME for f, done in self.tried.get(thing, ()))
 
     def _foresee(self, state: State, event: str) -> State:
         key = join(state).tobytes(), event
@@ -332,8 +347,10 @@ class Dweller(Housekeeper):
         known = self.mind.model.consequences
         if known is None:
             return []
-        steps = {e: known.step(e) for e in known.events if e not in self.elsewhere and (e not in known.doings or known.doings[e].reliable > known.TRUST)}
-        return [e for e, s in steps.items() if (s.action in self.home.actions if s.using is None else int(s.using.split()[1]) in self.furniture)]
+        here = {d[:2] for d in (known.step(n) for n in known.doings if n not in self.elsewhere)}     # better known than by the word alone
+        steps = {e: known.step(e) for e in known.events if e not in self.elsewhere
+                 and (known.doings[e].reliable > known.TRUST if e in known.doings else (e, None) not in here)}
+        return [e for e, s in steps.items() if (s.action in self.home.actions if s.using is None else self._spot(s.using) is not None)]
 
     # -- What people call cold ----------------------------------------------------------
 
@@ -343,6 +360,8 @@ class Dweller(Housekeeper):
             return float(self.answers[thing, word])
         if word in self.wondering:
             return 0.5
+        if word not in self.words:       # a colour, which it has never asked anybody about; without this "bring me something red ." failed
+            return float(np.clip(0.5 + self._clearly(word, state) / 2, 0.0, 1.0))
         return self.standards.likely(word, self._clearly(word, state))
 
     def _clearly(self, word: str, state: State) -> float:
@@ -525,13 +544,13 @@ class Dweller(Housekeeper):
         for e in steps:
             using = self.mind.model.consequences.step(e).using
             if using is not None:
-                room = self.furniture[int(using.split()[1])]
+                room = self._spot(using)[1]
                 walk, place = walk + self._between(place, room), room
         return walk + self._between(place, self.person_at) + 4 * len(steps)
 
     def _pursue(self, aim: Aim) -> None:
         before = self.acts
-        taught = {GO: self._pursue_go, DO: self._pursue_do, MAKE: self._pursue_make, NAME: self._pursue_name}[aim.sort](aim)
+        taught = getattr(self, f"_pursue_{aim.sort}")(aim)
         self.log.append((self.days, aim, taught))
         self.taught_lately[aim.sort] += self.LATELY * (taught - self.taught_lately[aim.sort])
         if self.acts == before:                    # nothing came of it; do not think of the same again and again

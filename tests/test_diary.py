@@ -5,7 +5,7 @@ from neurogenesis.brain.acting import ConsequenceNet
 from neurogenesis.brain.consequences import Consequences
 from neurogenesis.brain.outcomes import LearnedOutcomes
 from neurogenesis.brain.tinkering import Tinkerer
-from neurogenesis.shared.experience import Diary, Episode, Moment, join
+from neurogenesis.shared.experience import Diary, Episode, Moment, join, split
 from neurogenesis.world.living_home import DOES, LivingHome
 
 STOVE, FREEZER = 4, 7
@@ -124,3 +124,31 @@ def test_tinkering_finds_what_heats_without_being_told():
     furniture = {f"thing {i}": place for i, (kind, place) in enumerate(home.furniture) if kind in DOES}
     assert furniture.items() <= found.items()
     assert all(e.where == "home" and not {"stove", "heat"} & {e.action, e.using} for e in diary)
+
+
+def test_a_stove_and_the_word_heat_teach_each_other():
+    """What a doing is found to be like is gone over with it, and the word takes over what fits all of it better."""
+    rng, known, diary = np.random.default_rng(3), Consequences(3), Diary()
+
+    def heated(low, high):
+        before = rng.uniform(0.1, 0.9, 24).astype(np.float32)
+        before[1] = rng.uniform(low, high)
+        after = before.copy()
+        after[0], after[2] = 0.95, 0.95 if before[1] > 0.5 else 0.05        # what is hard gets rough, and soft things smooth
+        return before, after
+
+    for _ in range(50):
+        before, after = heated(0.1, 0.9)
+        known.watch(split(before), "heat", split(after))
+        known.lived.append((split(before), "heat", split(after)))
+    for _ in range(12):                                                     # here there are only hard things
+        before, after = heated(0.7, 0.9)
+        diary.add(Episode(Moment(before, facts(STOVE)), "use", Moment(after, facts(STOVE)), "home", "thing 0"))
+        known.live(diary.episodes[-1])
+    known.go_over(diary.episodes, rng)
+    (name, doing), = known.doings.items()
+    assert doing.like == "heat"
+    soft = [heated(0.1, 0.3)[0] for _ in range(10)]
+    assert np.mean([known.foresee(split(s), name)["touch"][2] < 0.3 for s in soft]) >= 0.8    # never seen here
+    assert np.mean([known.foresee(split(s), "heat")["touch"][2] < 0.3 for s in soft]) >= 0.8
+    assert known.net.verify_dales_law()

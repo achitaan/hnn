@@ -1,7 +1,7 @@
 """
 Ways of asking a brain with every skill to use one of them, which no lesson uses.
 
-Written before the code that understands them. DEV, SECOND, THIRD, FOURTH and FIFTH may be used while tuning. FINAL is only for
+Written before the code that understands them. DEV, SECOND, THIRD, FOURTH, FIFTH, SIXTH and SEVENTH may be used while tuning. FINAL is only for
 reporting a finished change: never tune on it, and never copy from it into the lessons.
 Wordings for talking about things and for wishes are in `conversation.held_out_wordings` and
 `conversation.held_out_goals`.
@@ -121,7 +121,7 @@ FIFTH: Wordings = {
 }
 
 # Written before the diary, shared word meanings and the planner were tried in one brain
-FINAL: Wordings = {
+SIXTH: Wordings = {
     "happen": (
         "with great care i {e} {r} .", "since you ask , i {e} {r} .", "both of us {e} {r} .", "for fun i {e} {r} .",
         "mind you , i {e} {r} right here .",
@@ -141,5 +141,53 @@ FINAL: Wordings = {
     "compare": (
         "if i asked you which one is {c} , what would you say ?", "forget the rest , which one is {c} ?", "touch both and say which one is {c} .",
         "so which of the pair is {c} ?", "they are not the same , which one is {c} ?",
+    ),
+}
+
+# Were FINAL for `results/round_3_joined_final.json`, and may be used while tuning since: "how" and "make" were worse than before there
+SEVENTH: Wordings = {
+    "happen": (
+        "now that you are here , i {e} {r} .", "just so you know , i {e} {r} .", "my friend and i {e} {r} .", "without asking anybody i {e} {r} .",
+        "right in front of you i {e} {r} .",
+    ),
+    "how": (
+        "give me a recipe for making {r} {q} .", "any tips on how to get {r} {q} ?", "i wish i knew how to make {r} {q} , can you help ?",
+        "what steps make {r} {q} ?", "could you explain how {r} could become {q} ?",
+    ),
+    "why": (
+        "{r} is {q} and i can not think why , can you ?", "{r} is {q} , how did that happen ?", "why on earth is {r} {q} now ?",
+        "i wonder why {r} turned {q} .", "what on earth could have made {r} {q} ?",
+    ),
+    "make": (
+        "i need you to make {r} {q} .", "go and get {r} {q} for me .", "see to it that {r} is {q} .",
+        "it would be nice if you made {r} {q} .", "how about you make {r} {q} ?",
+    ),
+    "compare": (
+        "between the two , which one is {c} ?", "which one would you call {c} ?", "one of them is {c} , which one ?",
+        "look closely , which one is {c} ?", "who wins if we ask which one is {c} ?",
+    ),
+}
+
+# Written after the losses with SEVENTH had been seen, before anybody looked into why, and before the code was changed because of them
+FINAL: Wordings = {
+    "happen": (
+        "pay attention , i {e} {r} .", "in no time i {e} {r} .", "with both hands i {e} {r} .", "to be on the safe side i {e} {r} .",
+        "please do not laugh when i {e} {r} .",
+    ),
+    "how": (
+        "which is the quickest way to get {r} {q} ?", "what do people do when they want {r} {q} ?", "my plan is to have {r} {q} , how does that work ?",
+        "say , how do we get {r} {q} ?", "i want to learn how to make {r} {q} .",
+    ),
+    "why": (
+        "i would like to know why {r} is {q} .", "what could be the reason that {r} is {q} ?", "why did {r} have to become {q} ?",
+        "{r} got {q} , do you know how come ?", "what did somebody do so that {r} is {q} ?",
+    ),
+    "make": (
+        "somebody should make {r} {q} , how about you ?", "i want you to get {r} {q} .", "use your skills and make {r} {q} .",
+        "{r} should be {q} , please take care of that .", "do not stop before {r} is {q} .",
+    ),
+    "compare": (
+        "tell me , which one is {c} ?", "if you compare them , which one is {c} ?", "we have a bet , which one is {c} ?",
+        "which one turns out to be {c} ?", "take your time , which one is {c} ?",
     ),
 }

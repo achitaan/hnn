@@ -8,12 +8,15 @@ a stove used on an errand can teach what heating does, and that can then be talk
 NaN where it was not sensed. `facts` is what else matters, as (group, value) pairs: ("place", 3),
 ("thing", "held"), ("lid", "shut"). The diary keeps what was sensed. It must never hold what only
 the world knows, and it draws no conclusions: learning from it is up to the skills.
+
+What the brain was only told ("the pillow is wet .") is kept apart, in `Diary.told`. It is hearsay and nothing
+that was lived through, so whatever learns from the episodes never sees it.
 """
 
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass
+from dataclasses import astuple, dataclass
 from pathlib import Path
 from typing import Callable, Dict, FrozenSet, Iterator, List, Mapping, Optional, Sequence, Tuple, Union
 
@@ -58,9 +61,29 @@ class Episode:
     words: Tuple[str, ...] = ()
 
 
+@dataclass(frozen=True)
+class Hearsay:
+    """
+    Something said in a conversation, and when. `kind` is "is" (`about` has the qualities `what` and lacks the
+    qualities `lacks`), "gone" (`about` is no longer there), "did" (`what` was done to `about`), "event" (`about`
+    did it to `what`) or "said" (anything else). `words` is the sentence.
+    """
+    day: int
+    talk: int
+    kind: str
+    words: Tuple[str, ...]
+    about: Optional[str] = None
+    what: Tuple[str, ...] = ()
+    lacks: Tuple[str, ...] = ()
+    became: Tuple[str, ...] = ()        # qualities that it has got from what was done to it
+    by_me: bool = False                 # done by the brain itself, and so not told by anybody
+
+
 class Diary:
-    def __init__(self, episodes: Sequence[Episode] = ()) -> None:
+    def __init__(self, episodes: Sequence[Episode] = (), told: Sequence[Hearsay] = (), day: int = 0, talk: int = 0) -> None:
         self.episodes: List[Episode] = list(episodes)
+        self.told: List[Hearsay] = list(told)
+        self.day, self.talk = day, talk         # so many nights and conversations ago it was begun
 
     def __len__(self) -> int:
         return len(self.episodes)
@@ -73,7 +96,7 @@ class Diary:
 
     def only(self, fits: Callable[[Episode], bool]) -> "Diary":
         """A part of it, for instance `diary.only(lambda e: e.where != "home")` as if it had never lived there."""
-        return Diary([e for e in self.episodes if fits(e)])
+        return Diary([e for e in self.episodes if fits(e)], self.told, self.day, self.talk)
 
     def sample(self, n: int, rng: np.random.Generator) -> List[Episode]:
         return [self.episodes[int(i)] for i in rng.permutation(len(self.episodes))[:n]]
@@ -83,7 +106,7 @@ class Diary:
         order = rng.permutation(len(self.episodes))
         return Diary([
             Episode(e.before, e.action, self.episodes[int(i)].after, e.where, e.using, e.words)
-            for e, i in zip(self.episodes, order)])
+            for e, i in zip(self.episodes, order)], self.told, self.day, self.talk)
 
     def save(self, path: str | Path) -> None:
         both = [(e.before, e.after) for e in self.episodes]
@@ -92,12 +115,15 @@ class Diary:
             after=np.array([a.felt for _, a in both], np.float32).reshape(-1, N_FELT),
             meta_json=json.dumps([
                 [e.action, e.where, e.using, e.words, sorted(map(list, e.before.facts), key=str), sorted(map(list, e.after.facts), key=str)]
-                for e in self.episodes]))
+                for e in self.episodes]),
+            told_json=json.dumps({"day": self.day, "talk": self.talk, "told": [astuple(t) for t in self.told]}))
 
     @classmethod
     def load(cls, path: str | Path) -> "Diary":
         with np.load(path, allow_pickle=False) as data:
             meta, before, after = json.loads(str(data["meta_json"])), data["before"], data["after"]
+            told = json.loads(str(data["told_json"])) if "told_json" in data else {"told": []}      # not in older ones
+        told["told"] = [Hearsay(*(tuple(x) if isinstance(x, list) else x for x in t)) for t in told["told"]]
         return cls([
             Episode(Moment(b, frozenset(map(tuple, was))), action, Moment(a, frozenset(map(tuple, now))), where, using, tuple(words))
-            for (action, where, using, words, was, now), b, a in zip(meta, before, after)])
+            for (action, where, using, words, was, now), b, a in zip(meta, before, after)], **told)

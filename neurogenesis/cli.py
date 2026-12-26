@@ -18,7 +18,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from typing import List, Optional
+from typing import Any, List, Optional
 
 from neurogenesis.benchmarks.evaluate import run_full_benchmark_suite
 from neurogenesis.brain.connectome import DEVELOPMENTAL_STAGES, NeuroGenesisBrain
@@ -376,12 +376,35 @@ def cmd_gpt_parent(args: argparse.Namespace) -> int:
     return 0
 
 
+DEFAULT_EAR = "/tmp/neurogenesis_speech/ears/ear_1.npz"
+NO_EAR = "No ear found at {}. `python -m neurogenesis.hearing.benchmark` raises some in /tmp/neurogenesis_speech/ears."
+
+
+def _with_library(talk: Any, saved: Path, more_books: bool) -> Any:
+    """The same brain with an encyclopedia at hand, and with what it found there on earlier days."""
+    from neurogenesis.library.encyclopedia import CACHE, MORE_BOOKS, Encyclopedia
+    from neurogenesis.library.learning import learn_to_look_up, learn_to_read
+    from neurogenesis.library.looking_up import LookingUp
+    from neurogenesis.library.reader import Reader, shelf_names
+
+    print("Getting the library ready (only the first time: downloads of about 900 MB and about half an hour, or 13 GB, two hours and 16 GB of disk with --more-books) ...")
+    shelves = [Encyclopedia(f) for f in (MORE_BOOKS if more_books else [CACHE])]
+    kept = CACHE / f"reader_{shelf_names([s.folder for s in shelves])}.npz"
+    if not kept.exists():
+        learn_to_read(shelves).save(kept)
+    reader, ear = Reader.load(kept, shelves), talk.conversation.listener
+    if saved.with_suffix(".elsewhere.npz").exists():
+        return LookingUp.load(saved, talk, ear, reader)
+    return learn_to_look_up(talk, ear, shelves, reader=reader)
+
+
 def cmd_gpt_talk(args: argparse.Namespace) -> int:
     from neurogenesis.brain.notebook import Notebook
     from neurogenesis.conversation.conversation import learn_to_converse
     from neurogenesis.family.talk import Talk, raise_speaker
     from neurogenesis.language.listening import Listening
     from neurogenesis.mind.mind import Mind, learn_everything
+    from neurogenesis.mind.recalling import learn_to_recall
     from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
     from neurogenesis.world.home_world import HomeWorld
 
@@ -394,6 +417,8 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
             print("Meanwhile it listens to 4.3 million words of real speech to children (only this once: a download of 29 MB, then about two and a half minutes).")
     if saved.exists():
         talk = Talk.load(saved, Mind.load(saved, home=home) if args.every_skill else None)
+        if args.every_skill and talk.conversation.recaller is None:
+            learn_to_recall(talk.conversation)          # saved before it could be asked what was said on other days
     elif ckpt.exists() and args.every_skill:
         print("Learning to talk, wish, foresee, use tools and find its way about a home (a few minutes) ...")
         talk = Talk(learn_everything(SpikingCorticalTransformer.load_checkpoint(ckpt)), raise_speaker())
@@ -403,6 +428,12 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
     else:
         print(f"Spiking GPT checkpoint not found at {ckpt}. Run `python -m neurogenesis gpt-train --everything` first.", file=sys.stderr)
         return 1
+    if args.stories:
+        from neurogenesis.speaking.recount import Telling
+
+        if not Telling.kept_at(saved):
+            print("Learning to tell longer stories (about two minutes; --no-stories leaves it out) ...")
+        talk = Telling.around(talk, saved)
     conversation = talk.conversation
     if conversation.words is None and args.words:
         from neurogenesis.language.word_store import taught_store
@@ -413,10 +444,40 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
         conversation.words = taught_store(kept, args.words)
     if args.notebook:
         conversation.model.notebook = Notebook(args.notebook)
+    if args.photos and args.every_skill and conversation.photos is None:
+        from neurogenesis.photos.asking import PhotoTalk
+
+        print("Learning to talk about what it sees in photos (about two minutes) ...")
+        conversation.photos = PhotoTalk.raised_on(Path(args.photos), conversation.listener, 0)
+    sees = getattr(conversation, "photos", None) is not None
+    if sees:
+        print('"/photo dog.jpg" shows it a photo, or several; then ask "what do you see ?" or "is there a dog ?", or say "this is a zorp .". "/photo" alone takes them away.')
+    if args.library:
+        talk = _with_library(talk, saved, args.more_books)
+        print('Ask it about the world at large, such as "what is the national flower of nepal ?", then "how do you know ?". If it is wrong, say "no , it is ...".')
     if args.every_skill:
         print('It can also do this: "i soak the pillow .", "why is it wet ?", "i want to drink something cold ."')
+        print('And it remembers on other days what you said: "is the pillow wet ?", "what did i tell you yesterday ?", "who kicked the bell ?"')
+    mouth = None
+    if args.ear or args.voices:
+        from neurogenesis.hearing.corpus import SpokenWords
+        from neurogenesis.hearing.ear import Ear
+        from neurogenesis.hearing.talk import UNSURE, Mouth, SpokenTalk
+
+        path = Path(args.ear or DEFAULT_EAR)
+        if not path.exists():
+            print(NO_EAR.format(path), file=sys.stderr)
+            return 1
+        ear = Ear.load(path)
+        ear.UNSURE = UNSURE
+        mouth, spoken = Mouth(ear, SpokenWords(args.voices) if args.voices else None), SpokenTalk(ear, talk)
+        print("Type _ for a word you say into the microphone, or name a recording (bell.wav).")
+        if args.voices:
+            print("The other words are said by strangers. When it asks for a word, press Enter to have it said again.")
     print('Say something, such as "there is a bell and a pillow .", then "which one is loud ?".')
     print('Or tell it what somebody did, such as "the girl found a coin yesterday .". If it says that wrongly, say "no , the girl found a coin yesterday .".')
+    if args.stories:
+        print('Ask for all of it with "tell me everything .", "tell me all about the bell .", "what happened ?" or "what did i tell you ?".')
     print('If it gets you wrong, say it again: "in other words , ...". "good night" lets it sleep and starts a new day; an empty line stops.')
     while True:
         try:
@@ -439,14 +500,64 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
         if line.lower().strip(" .!") == "good night":
             talk.sleep()
             print("good morning .")
-        else:
-            print(talk.say(line).text)
+            continue
+        if sees and line.split()[0] == "/photo":
+            import numpy as np
+
+            from neurogenesis.world.photo_world import shrink
+
+            files = [Path(x) for x in line.split()[1:5]]
+            missing = [str(x) for x in files if not x.is_file()]
+            if missing:
+                print(f"(There is no {', '.join(missing)}.)")
+            elif files:
+                conversation.look_at(np.stack([shrink(x.read_bytes()) for x in files]))
+            else:
+                talk.start_over()
+            continue
+        who = conversation if sees and conversation.photos.fits is not None else talk      # with photos in view, no stories
+        if mouth is None:
+            print(who.say(line).text)
+            continue
+        spoken.conversation = who
+        said, typed = mouth.say(line)
+
+        def repeat(i: int, question: str) -> Any:
+            print(question)
+            try:
+                answer = input("> ").strip()
+            except EOFError:
+                return None
+            answer = answer or (typed[i] if args.voices or typed[i] == "_" else "")
+            again, _ = mouth.say(answer)
+            return again[0] if again else None
+        reply = spoken.say(said, repeat)
+        print(f"  (heard: {' '.join(spoken.heard)})\n{reply.text}")
     if listening is not None and listening.still():
         print("It goes on listening to real speech, and will be ready next time.")
     if args.save:
         talk.sleep()
         talk.save(saved)
         print(f"What it learned is kept in {saved}")
+    return 0
+
+
+def cmd_hear(args: argparse.Namespace) -> int:
+    import numpy as np
+
+    from neurogenesis.hearing import Ear, cochlea
+    from neurogenesis.hearing.talk import read_wav
+
+    if not Path(args.ear).exists():
+        print(NO_EAR.format(args.ear), file=sys.stderr)
+        return 1
+    ear = Ear.load(args.ear)
+    sounds = [cochlea(*read_wav(path)) for path in args.recordings]
+    spikes = ear.fire(np.stack(sounds))
+    for i, path in enumerate(args.recordings):
+        print(f"{path}: {', '.join(ear.hear(spikes[i]).likely)}")
+    if len(sounds) > 1:
+        print("as a sentence:", " ".join(ear.hear_sentence([spikes[i] for i in range(len(sounds))])))
     return 0
 
 
@@ -558,14 +669,25 @@ def build_parser() -> argparse.ArgumentParser:
     p_speak.set_defaults(func=cmd_gpt_speak)
 
     p_talk = sub.add_parser("gpt-talk", help="Hold a conversation with a brain raised by gpt-train --everything")
+    p_talk.add_argument("--no-stories", dest="stories", action="store_false", help="Do not learn to tell everything it knows in longer sentences")
+    p_talk.add_argument("--photos", metavar="BRAIN", help="With --every-skill: give it the sight that `photos.tell --raise BRAIN` learned, to talk about photos")
     p_talk.add_argument("--every-skill", action="store_true", help="One brain with every skill (keep it in another --memory)")
     p_talk.add_argument("--notebook", default=None, help="JSON notebook to write in, and to look things up in when unsure")
+    p_talk.add_argument("--library", action="store_true", help="An offline encyclopedia (Simple English Wikipedia) to look things up in")
+    p_talk.add_argument("--more-books", action="store_true", help="With --library: also the longer articles of the full Wikipedia and 14 million sentences about science")
     p_talk.add_argument("--save", action="store_true", help="Keep the words and things it learned for next time")
     p_talk.add_argument("--no-listen", action="store_true", help="Do without real speech, which tells it how words are used that no lesson had")
     p_talk.add_argument("--memory", default="talks/latest.npz", help="Where they are kept")
     p_talk.add_argument("--words", type=int, default=10000, help="How many real words it knows from descriptions (0 for none)")
     p_talk.add_argument("--set-phrases", action="store_true", help="Answer in the few sentences it learned whole, instead of building its own")
+    p_talk.add_argument("--ear", help="Listen with this ear, kept by the hearing benchmark: words may be spoken, and it asks for those it did not catch")
+    p_talk.add_argument("--voices", nargs="?", const="/tmp/neurogenesis_speech", help="Have strangers from the prepared recordings in this folder say what you type")
     p_talk.set_defaults(func=cmd_gpt_talk)
+
+    p_hear = sub.add_parser("hear", help="Which words are said in recordings (.wav, about a second with one word in the middle)")
+    p_hear.add_argument("recordings", nargs="+")
+    p_hear.add_argument("--ear", default=DEFAULT_EAR, help="An ear kept by the hearing benchmark")
+    p_hear.set_defaults(func=cmd_hear)
 
     p_grammar = sub.add_parser("grammar", help="Raise a brain on real sentences and hear how wrong a sentence sounds to it")
     p_grammar.add_argument("--heard", type=int, default=20000, help="Sentences it hears first")

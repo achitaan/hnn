@@ -77,7 +77,7 @@ _ACROSS = {"rel_left": "rel_right", "rel_right": "rel_left"}
 LOST = "i do not understand ."
 AGAIN = ("in", "other", "words")   # how a person says once more, differently, what was not understood
 _SENSED_BY = {"visual": "look_see", "tactile": "touch_feel", "taste": "taste_bite", "acoustic": "listen_hear"}
-_STOPS = frozenset(".?!;")
+STOPS = frozenset(".?!;")
 _CLASS = {THING: "<thing>", "quality": "<quality>", "act": "<act>", "place": "<place>", "relation": "<relation>", "side": "<side>", "not": "not"}
 NEW = "<new>"
 FELT_QUALITIES = tuple(w for w in ATTRIBUTE_WORDS if _HEAD_OF[w] != "visual")     # colours and the like rest on pictures
@@ -86,11 +86,15 @@ MAX_EVENTS = 7          # told events that it keeps in mind
 
 
 def spelled_out(text: str) -> str:
-    """ "isn't it" is "is not it", "it's" is "it is"."""
+    """ "isn't it" is "is not it", "it's" is "it is", and so is "the bell's": somebody's own things are rarely talked about."""
     text = re.sub(r"\bwon't\b", "will not", text.lower().replace("\u2019", "'"))
     text = re.sub(r"\bcan't\b", "can not", text)
     text = re.sub(r"(\w)n't\b", r"\1 not", text)
-    return re.sub(r"\b(it|that|what|there|here|he|she|who|where|which)'s\b", r"\1 is", text)
+    text = re.sub(r"\blet's\b", "let us", text)
+    text = re.sub(r"\bi'm\b", "i am", text)
+    for short, long in (("re", "are"), ("ll", "will"), ("ve", "have"), ("d", "would"), ("s", "is")):
+        text = re.sub(rf"(\w)'{short}\b", rf"\1 {long}", text)
+    return text
 
 
 class Listener:
@@ -119,6 +123,7 @@ class Listener:
         self.model = model
         self.word_kinds = word_kinds
         self.literally = False      # whether to take every word as itself
+        self.wanted: Optional[str] = None      # what the sentence is already known to want, for instance from `mind.gist`
         self._stand_ins: Dict[str, str] = {}
         self.rng = np.random.default_rng(seed + 3)
         backend = model.backend == "cpp"
@@ -436,7 +441,7 @@ class Listener:
     def _interrupted(self, lesson: Lesson) -> Lesson:
         """People also say things that do not matter."""
         words, parts = list(lesson.words), list(lesson.parts)
-        stop = [words.pop()] if words[-1] in _STOPS else []
+        stop = [words.pop()] if words[-1] in STOPS else []
         for chance, at in ((self.INTERRUPTED, 0), (self.INTERRUPTED / 2, len(words))):
             if self.rng.random() < chance:
                 extra = ["mumble"] * int(self.rng.integers(1, 4))
@@ -459,7 +464,7 @@ class Listener:
         sorts = self.sorts_of(words)
         shape = self._shape(words, sorts)
         short = self._in_short(shape, self._parts(shape, sorts, "?"))
-        kind = self.wants.sort([self._sentence_cues(shape, short)], [self._may_want(sorts, puzzled, words[-1] == "?", "it" in words, self._does(words, sorts))])[0][0] or DESCRIBE
+        kind = self.wanted or self.wants.sort([self._sentence_cues(shape, short)], [self._may_want(sorts, puzzled, words[-1] == "?", "it" in words, self._does(words, sorts))])[0][0] or DESCRIBE
         parts = [LITTLE if p == PHRASE else p for p in self._parts(shape, sorts, kind)]
 
         # Some sentences make no sense without a certain part. Where none or several were found, the
@@ -584,7 +589,7 @@ class Conversation:
         if tuple(words[:len(AGAIN)]) == AGAIN and self._before is not None:
             words = words[len(AGAIN) + (words[len(AGAIN):][:1] == [","]):]
             unclear, stood = self._before
-            if any(w not in _STOPS for w in words):
+            if any(w not in STOPS for w in words):
                 self.__dict__.update(copy.deepcopy(stood))
                 self.listener.compare(self.listener.plain(unclear), self.listener.plain(words))
         self._before = (words, {k: copy.deepcopy(self.__dict__[k]) for k in self._STANDING})
@@ -594,14 +599,27 @@ class Conversation:
         """Whether this is meant for something else than talk that the brain can do; see `mind.Mind`."""
         return False
 
-    def _reply(self, words: Sequence[str]) -> Reply:
+    @staticmethod
+    def _sentences(words: Sequence[str]) -> List[List[str]]:
         sentences: List[List[str]] = [[]]
         for word in words:
             sentences[-1].append(word)
-            if word in _STOPS:
+            if word in STOPS:
                 sentences.append([])
+        return [words for words in sentences if any(w not in STOPS for w in words)]
+
+    def comes_to(self, words: Sequence[str]) -> List[Tuple[str, List[Tuple[str, str]]]]:
+        """What it would take these words to want, and the meanings that matter in them. Changes nothing."""
+        out = []
+        for sentence in self._sentences(words):
+            sentence = self.listener.plain(sentence)
+            kind, parts, _ = self.listener.understand(sentence, self.puzzle is not None)
+            out.append((kind, [(p, w if p == THING else self.listener.meaning(w) or w) for w, p in zip(sentence, parts) if p != LITTLE]))
+        return out
+
+    def _reply(self, words: Sequence[str]) -> Reply:
         said, kind = [], DESCRIBE
-        sentences = [words for words in sentences if any(w not in _STOPS for w in words)]
+        sentences = self._sentences(words)
         plain = [self.listener.plain(words) for words in sentences]
         self._as_said = {tuple(p): words for p, words in zip(plain, sentences)}
         sentences = plain
@@ -610,9 +628,13 @@ class Conversation:
             if word is not None:
                 self.puzzle = (word, [])
             else:
-                reply, kind = self._respond(words)
+                reply, kind = self._take_in(words)
                 said.append(reply)
-        return Reply(" ".join(said), kind, self.last, self._ties)
+        return Reply(" ".join(s for s in said if s), kind, self.last, self._ties)
+
+    def _take_in(self, words: List[str]) -> Tuple[str, str]:
+        """One sentence of an utterance; see `mind.recalling.Recall`."""
+        return self._respond(words)
 
     def _respond(self, words: List[str]) -> Tuple[str, str]:
         """What it says, and what it took the sentence to want."""

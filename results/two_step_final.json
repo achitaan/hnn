@@ -1,0 +1,937 @@
+{
+ "seeds": [
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008
+ ],
+ "final": true,
+ "days": 20,
+ "acts_a_day": 200,
+ "tasks": {
+  "fetch": 8,
+  "change": 20,
+  "two_changes": 40,
+  "measure": 8,
+  "ask": 8,
+  "look_up": 8
+ },
+ "summary": {
+  "all: fetch": {
+   "mean": 0.96875,
+   "before": 0.953125,
+   "difference": {
+    "mean": 0.015625,
+    "low": -0.02132225393113725,
+    "high": 0.05257225393113725
+   }
+  },
+  "all: change": {
+   "mean": 0.9249999999999999,
+   "before": 0.9312499999999999,
+   "difference": {
+    "mean": -0.0062500000000000056,
+    "low": -0.05835180426939297,
+    "high": 0.04585180426939296
+   }
+  },
+  "all: two_changes": {
+   "mean": 0.9375,
+   "before": 0.671875,
+   "difference": {
+    "mean": 0.265625,
+    "low": 0.2005426755105087,
+    "high": 0.3307073244894913
+   }
+  },
+  "all: measure": {
+   "mean": 1.0,
+   "before": 1.0,
+   "difference": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "all: ask": {
+   "mean": 1.0,
+   "before": 1.0,
+   "difference": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "all: look_up": {
+   "mean": 0.984375,
+   "before": 0.984375,
+   "difference": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "all: mean": {
+   "mean": 0.9692708333333333,
+   "before": 0.9234375,
+   "difference": {
+    "mean": 0.04583333333333335,
+    "low": 0.030366677295522254,
+    "high": 0.06129998937114445
+   }
+  },
+  "all: acts": {
+   "mean": 41.639945652173914,
+   "before": 50.974184782608695,
+   "difference": {
+    "mean": -9.334239130434783,
+    "low": -16.36416582149432,
+    "high": -2.304312439375246
+   }
+  },
+  "none: fetch": {
+   "mean": 0.96875,
+   "before": 0.96875,
+   "difference": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "none: change": {
+   "mean": 0.88125,
+   "before": 0.9,
+   "difference": {
+    "mean": -0.018750000000000003,
+    "low": -0.05704499928067926,
+    "high": 0.01954499928067925
+   }
+  },
+  "none: two_changes": {
+   "mean": 0.934375,
+   "before": 0.66875,
+   "difference": {
+    "mean": 0.26562499999999994,
+    "low": 0.20150870053462572,
+    "high": 0.32974129946537417
+   }
+  },
+  "none: measure": {
+   "mean": 0.484375,
+   "before": 0.484375,
+   "difference": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "none: ask": {
+   "mean": 0.21875,
+   "before": 0.234375,
+   "difference": {
+    "mean": -0.015625,
+    "low": -0.05257225393113725,
+    "high": 0.02132225393113725
+   }
+  },
+  "none: look_up": {
+   "mean": 0.3125,
+   "before": 0.25,
+   "difference": {
+    "mean": 0.0625,
+    "low": -0.01649655176711555,
+    "high": 0.14149655176711556
+   }
+  },
+  "none: mean": {
+   "mean": 0.6333333333333334,
+   "before": 0.584375,
+   "difference": {
+    "mean": 0.048958333333333354,
+    "low": 0.02875363642681921,
+    "high": 0.06916303023984749
+   }
+  },
+  "none: acts": {
+   "mean": 44.78125,
+   "before": 54.62092391304348,
+   "difference": {
+    "mean": -9.839673913043477,
+    "low": -15.882579485645746,
+    "high": -3.796768340441207
+   }
+  },
+  "wrong_person: fetch": {
+   "mean": 0.96875,
+   "before": 0.953125,
+   "difference": {
+    "mean": 0.015625,
+    "low": -0.02132225393113725,
+    "high": 0.05257225393113725
+   }
+  },
+  "wrong_person: change": {
+   "mean": 0.9249999999999999,
+   "before": 0.925,
+   "difference": {
+    "mean": -1.3877787807814457e-17,
+    "low": -0.04468719795590524,
+    "high": 0.044687197955905214
+   }
+  },
+  "wrong_person: two_changes": {
+   "mean": 0.9312499999999999,
+   "before": 0.66875,
+   "difference": {
+    "mean": 0.26249999999999996,
+    "low": 0.20029805293659497,
+    "high": 0.32470194706340494
+   }
+  },
+  "wrong_person: measure": {
+   "mean": 1.0,
+   "before": 1.0,
+   "difference": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "wrong_person: ask": {
+   "mean": 0.734375,
+   "before": 0.734375,
+   "difference": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "wrong_person: look_up": {
+   "mean": 0.984375,
+   "before": 0.984375,
+   "difference": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "wrong_person: mean": {
+   "mean": 0.9239583333333333,
+   "before": 0.8776041666666667,
+   "difference": {
+    "mean": 0.04635416666666664,
+    "low": 0.030182099897110022,
+    "high": 0.06252623343622327
+   }
+  },
+  "wrong_person: acts": {
+   "mean": 42.98233695652174,
+   "before": 51.86277173913044,
+   "difference": {
+    "mean": -8.880434782608695,
+    "low": -16.017308941802465,
+    "high": -1.7435606234149246
+   }
+  },
+  "foreseen: words 1": {
+   "mean": 0.8920454545454546,
+   "before": 0.8494318181818181,
+   "difference": {
+    "mean": 0.04261363636363641,
+    "low": 0.021830654565023828,
+    "high": 0.063396618162249
+   }
+  },
+  "foreseen: words 2": {
+   "mean": 0.8998579545454546,
+   "before": 0.8639914772727273,
+   "difference": {
+    "mean": 0.035866477272727224,
+    "low": 0.02362775856444562,
+    "high": 0.048105195981008826
+   }
+  },
+  "foreseen: doings 1": {
+   "mean": 0.8948863636363636,
+   "before": 0.8295454545454546,
+   "difference": {
+    "mean": 0.0653409090909091,
+    "low": 0.02479560648049875,
+    "high": 0.10588621170131945
+   }
+  },
+  "foreseen: doings 2": {
+   "mean": 0.9030539772727273,
+   "before": 0.8153409090909092,
+   "difference": {
+    "mean": 0.0877130681818182,
+    "low": 0.06367789918838569,
+    "high": 0.11174823717525072
+   }
+  }
+ },
+ "per_seed": [
+  {
+   "seed": 1001,
+   "foreseen": {
+    "words 1": 0.9204545454545455,
+    "words 2": 0.9289772727272727,
+    "doings 1": 0.9204545454545455,
+    "doings 2": 0.9261363636363636
+   },
+   "exams": {
+    "all": {
+     "fetch": 1.0,
+     "change": 1.0,
+     "two_changes": 0.95,
+     "measure": 1.0,
+     "ask": 1.0,
+     "look_up": 1.0,
+     "mean": 0.9916666666666667,
+     "acts": 34.5
+    },
+    "none": {
+     "fetch": 1.0,
+     "change": 1.0,
+     "two_changes": 0.95,
+     "measure": 0.375,
+     "ask": 0.375,
+     "look_up": 0.5,
+     "mean": 0.7000000000000001,
+     "acts": 41.08695652173913
+    },
+    "wrong_person": {
+     "fetch": 1.0,
+     "change": 1.0,
+     "two_changes": 0.95,
+     "measure": 1.0,
+     "ask": 0.625,
+     "look_up": 0.875,
+     "mean": 0.9083333333333333,
+     "acts": 35.98913043478261
+    }
+   }
+  },
+  {
+   "seed": 1002,
+   "foreseen": {
+    "words 1": 0.9318181818181819,
+    "words 2": 0.9034090909090909,
+    "doings 1": 0.9318181818181819,
+    "doings 2": 0.9034090909090909
+   },
+   "exams": {
+    "all": {
+     "fetch": 0.875,
+     "change": 0.9,
+     "two_changes": 0.975,
+     "measure": 1.0,
+     "ask": 1.0,
+     "look_up": 1.0,
+     "mean": 0.9583333333333334,
+     "acts": 36.78260869565217
+    },
+    "none": {
+     "fetch": 0.875,
+     "change": 0.8,
+     "two_changes": 0.975,
+     "measure": 0.5,
+     "ask": 0.25,
+     "look_up": 0.25,
+     "mean": 0.6083333333333333,
+     "acts": 40.95652173913044
+    },
+    "wrong_person": {
+     "fetch": 0.875,
+     "change": 0.9,
+     "two_changes": 0.975,
+     "measure": 1.0,
+     "ask": 0.625,
+     "look_up": 1.0,
+     "mean": 0.8958333333333334,
+     "acts": 38.27173913043478
+    }
+   }
+  },
+  {
+   "seed": 1003,
+   "foreseen": {
+    "words 1": 0.8636363636363636,
+    "words 2": 0.8721590909090908,
+    "doings 1": 0.8636363636363636,
+    "doings 2": 0.875
+   },
+   "exams": {
+    "all": {
+     "fetch": 1.0,
+     "change": 0.85,
+     "two_changes": 0.95,
+     "measure": 1.0,
+     "ask": 1.0,
+     "look_up": 1.0,
+     "mean": 0.9666666666666667,
+     "acts": 41.77173913043478
+    },
+    "none": {
+     "fetch": 1.0,
+     "change": 0.75,
+     "two_changes": 0.95,
+     "measure": 0.625,
+     "ask": 0.25,
+     "look_up": 0.25,
+     "mean": 0.6375000000000001,
+     "acts": 45.358695652173914
+    },
+    "wrong_person": {
+     "fetch": 1.0,
+     "change": 0.85,
+     "two_changes": 0.925,
+     "measure": 1.0,
+     "ask": 0.875,
+     "look_up": 1.0,
+     "mean": 0.9416666666666668,
+     "acts": 44.18478260869565
+    }
+   }
+  },
+  {
+   "seed": 1004,
+   "foreseen": {
+    "words 1": 0.9090909090909091,
+    "words 2": 0.8977272727272727,
+    "doings 1": 0.9204545454545455,
+    "doings 2": 0.9119318181818181
+   },
+   "exams": {
+    "all": {
+     "fetch": 1.0,
+     "change": 0.95,
+     "two_changes": 0.875,
+     "measure": 1.0,
+     "ask": 1.0,
+     "look_up": 0.875,
+     "mean": 0.9500000000000001,
+     "acts": 40.30434782608695
+    },
+    "none": {
+     "fetch": 1.0,
+     "change": 0.9,
+     "two_changes": 0.875,
+     "measure": 0.75,
+     "ask": 0.125,
+     "look_up": 0.375,
+     "mean": 0.6708333333333334,
+     "acts": 42.04347826086956
+    },
+    "wrong_person": {
+     "fetch": 1.0,
+     "change": 0.95,
+     "two_changes": 0.875,
+     "measure": 1.0,
+     "ask": 0.625,
+     "look_up": 1.0,
+     "mean": 0.9083333333333333,
+     "acts": 41.84782608695652
+    }
+   }
+  },
+  {
+   "seed": 1005,
+   "foreseen": {
+    "words 1": 0.8750000000000001,
+    "words 2": 0.8977272727272727,
+    "doings 1": 0.875,
+    "doings 2": 0.8977272727272728
+   },
+   "exams": {
+    "all": {
+     "fetch": 1.0,
+     "change": 0.85,
+     "two_changes": 0.975,
+     "measure": 1.0,
+     "ask": 1.0,
+     "look_up": 1.0,
+     "mean": 0.9708333333333333,
+     "acts": 38.71739130434783
+    },
+    "none": {
+     "fetch": 1.0,
+     "change": 0.85,
+     "two_changes": 0.975,
+     "measure": 0.5,
+     "ask": 0.125,
+     "look_up": 0.375,
+     "mean": 0.6375000000000001,
+     "acts": 43.15217391304348
+    },
+    "wrong_person": {
+     "fetch": 1.0,
+     "change": 0.85,
+     "two_changes": 0.95,
+     "measure": 1.0,
+     "ask": 1.0,
+     "look_up": 1.0,
+     "mean": 0.9666666666666667,
+     "acts": 39.16304347826087
+    }
+   }
+  },
+  {
+   "seed": 1006,
+   "foreseen": {
+    "words 1": 0.8863636363636362,
+    "words 2": 0.9005681818181818,
+    "doings 1": 0.8863636363636364,
+    "doings 2": 0.9005681818181819
+   },
+   "exams": {
+    "all": {
+     "fetch": 1.0,
+     "change": 0.95,
+     "two_changes": 0.95,
+     "measure": 1.0,
+     "ask": 1.0,
+     "look_up": 1.0,
+     "mean": 0.9833333333333334,
+     "acts": 41.17391304347826
+    },
+    "none": {
+     "fetch": 1.0,
+     "change": 0.95,
+     "two_changes": 0.95,
+     "measure": 0.5,
+     "ask": 0.0,
+     "look_up": 0.375,
+     "mean": 0.6291666666666667,
+     "acts": 43.71739130434783
+    },
+    "wrong_person": {
+     "fetch": 1.0,
+     "change": 0.95,
+     "two_changes": 0.95,
+     "measure": 1.0,
+     "ask": 0.875,
+     "look_up": 1.0,
+     "mean": 0.9625,
+     "acts": 42.95652173913044
+    }
+   }
+  },
+  {
+   "seed": 1007,
+   "foreseen": {
+    "words 1": 0.8522727272727273,
+    "words 2": 0.8892045454545454,
+    "doings 1": 0.8409090909090908,
+    "doings 2": 0.8778409090909092
+   },
+   "exams": {
+    "all": {
+     "fetch": 1.0,
+     "change": 0.95,
+     "two_changes": 0.975,
+     "measure": 1.0,
+     "ask": 1.0,
+     "look_up": 1.0,
+     "mean": 0.9874999999999999,
+     "acts": 48.03260869565217
+    },
+    "none": {
+     "fetch": 1.0,
+     "change": 0.95,
+     "two_changes": 0.9,
+     "measure": 0.25,
+     "ask": 0.375,
+     "look_up": 0.25,
+     "mean": 0.6208333333333333,
+     "acts": 49.58695652173913
+    },
+    "wrong_person": {
+     "fetch": 1.0,
+     "change": 0.95,
+     "two_changes": 0.975,
+     "measure": 1.0,
+     "ask": 0.75,
+     "look_up": 1.0,
+     "mean": 0.9458333333333333,
+     "acts": 48.32608695652174
+    }
+   }
+  },
+  {
+   "seed": 1008,
+   "foreseen": {
+    "words 1": 0.8977272727272728,
+    "words 2": 0.9090909090909091,
+    "doings 1": 0.9204545454545455,
+    "doings 2": 0.9318181818181819
+   },
+   "exams": {
+    "all": {
+     "fetch": 0.875,
+     "change": 0.95,
+     "two_changes": 0.85,
+     "measure": 1.0,
+     "ask": 1.0,
+     "look_up": 1.0,
+     "mean": 0.9458333333333333,
+     "acts": 51.83695652173913
+    },
+    "none": {
+     "fetch": 0.875,
+     "change": 0.85,
+     "two_changes": 0.9,
+     "measure": 0.375,
+     "ask": 0.25,
+     "look_up": 0.125,
+     "mean": 0.5625,
+     "acts": 52.34782608695652
+    },
+    "wrong_person": {
+     "fetch": 0.875,
+     "change": 0.95,
+     "two_changes": 0.85,
+     "measure": 1.0,
+     "ask": 0.5,
+     "look_up": 1.0,
+     "mean": 0.8624999999999999,
+     "acts": 53.119565217391305
+    }
+   }
+  }
+ ],
+ "per_seed_before": [
+  {
+   "seed": 1001,
+   "foreseen": {
+    "words 1": 0.8636363636363638,
+    "words 2": 0.9034090909090909,
+    "doings 1": 0.8409090909090909,
+    "doings 2": 0.8409090909090909
+   },
+   "exams": {
+    "all": {
+     "fetch": 1.0,
+     "change": 1.0,
+     "two_changes": 0.775,
+     "measure": 1.0,
+     "ask": 1.0,
+     "look_up": 1.0,
+     "mean": 0.9625,
+     "acts": 42.93478260869565
+    },
+    "none": {
+     "fetch": 1.0,
+     "change": 1.0,
+     "two_changes": 0.725,
+     "measure": 0.375,
+     "ask": 0.375,
+     "look_up": 0.375,
+     "mean": 0.6416666666666667,
+     "acts": 49.15217391304348
+    },
+    "wrong_person": {
+     "fetch": 1.0,
+     "change": 1.0,
+     "two_changes": 0.775,
+     "measure": 1.0,
+     "ask": 0.625,
+     "look_up": 0.875,
+     "mean": 0.8791666666666668,
+     "acts": 44.31521739130435
+    }
+   }
+  },
+  {
+   "seed": 1002,
+   "foreseen": {
+    "words 1": 0.8522727272727273,
+    "words 2": 0.8693181818181818,
+    "doings 1": 0.8295454545454546,
+    "doings 2": 0.8011363636363635
+   },
+   "exams": {
+    "all": {
+     "fetch": 0.875,
+     "change": 0.95,
+     "two_changes": 0.6,
+     "measure": 1.0,
+     "ask": 1.0,
+     "look_up": 1.0,
+     "mean": 0.9041666666666667,
+     "acts": 58.84782608695652
+    },
+    "none": {
+     "fetch": 0.875,
+     "change": 0.8,
+     "two_changes": 0.6,
+     "measure": 0.5,
+     "ask": 0.25,
+     "look_up": 0.125,
+     "mean": 0.525,
+     "acts": 63.65217391304348
+    },
+    "wrong_person": {
+     "fetch": 0.875,
+     "change": 0.95,
+     "two_changes": 0.6,
+     "measure": 1.0,
+     "ask": 0.625,
+     "look_up": 1.0,
+     "mean": 0.8416666666666667,
+     "acts": 60.25
+    }
+   }
+  },
+  {
+   "seed": 1003,
+   "foreseen": {
+    "words 1": 0.8295454545454546,
+    "words 2": 0.8267045454545454,
+    "doings 1": 0.7386363636363636,
+    "doings 2": 0.7556818181818182
+   },
+   "exams": {
+    "all": {
+     "fetch": 1.0,
+     "change": 0.95,
+     "two_changes": 0.65,
+     "measure": 1.0,
+     "ask": 1.0,
+     "look_up": 1.0,
+     "mean": 0.9333333333333332,
+     "acts": 55.25
+    },
+    "none": {
+     "fetch": 1.0,
+     "change": 0.75,
+     "two_changes": 0.675,
+     "measure": 0.625,
+     "ask": 0.25,
+     "look_up": 0.25,
+     "mean": 0.5916666666666667,
+     "acts": 57.70652173913044
+    },
+    "wrong_person": {
+     "fetch": 1.0,
+     "change": 0.9,
+     "two_changes": 0.65,
+     "measure": 1.0,
+     "ask": 0.875,
+     "look_up": 1.0,
+     "mean": 0.9041666666666667,
+     "acts": 56.09782608695652
+    }
+   }
+  },
+  {
+   "seed": 1004,
+   "foreseen": {
+    "words 1": 0.875,
+    "words 2": 0.8607954545454546,
+    "doings 1": 0.8409090909090908,
+    "doings 2": 0.78125
+   },
+   "exams": {
+    "all": {
+     "fetch": 1.0,
+     "change": 0.9,
+     "two_changes": 0.625,
+     "measure": 1.0,
+     "ask": 1.0,
+     "look_up": 0.875,
+     "mean": 0.9,
+     "acts": 51.119565217391305
+    },
+    "none": {
+     "fetch": 1.0,
+     "change": 0.85,
+     "two_changes": 0.675,
+     "measure": 0.75,
+     "ask": 0.125,
+     "look_up": 0.125,
+     "mean": 0.5875,
+     "acts": 52.0
+    },
+    "wrong_person": {
+     "fetch": 1.0,
+     "change": 0.9,
+     "two_changes": 0.625,
+     "measure": 1.0,
+     "ask": 0.625,
+     "look_up": 1.0,
+     "mean": 0.8583333333333334,
+     "acts": 52.630434782608695
+    }
+   }
+  },
+  {
+   "seed": 1005,
+   "foreseen": {
+    "words 1": 0.8068181818181818,
+    "words 2": 0.8323863636363636,
+    "doings 1": 0.7727272727272727,
+    "doings 2": 0.8267045454545455
+   },
+   "exams": {
+    "all": {
+     "fetch": 1.0,
+     "change": 0.9,
+     "two_changes": 0.625,
+     "measure": 1.0,
+     "ask": 1.0,
+     "look_up": 1.0,
+     "mean": 0.9208333333333334,
+     "acts": 55.98913043478261
+    },
+    "none": {
+     "fetch": 1.0,
+     "change": 0.95,
+     "two_changes": 0.65,
+     "measure": 0.5,
+     "ask": 0.125,
+     "look_up": 0.375,
+     "mean": 0.6,
+     "acts": 59.18478260869565
+    },
+    "wrong_person": {
+     "fetch": 1.0,
+     "change": 0.9,
+     "two_changes": 0.625,
+     "measure": 1.0,
+     "ask": 1.0,
+     "look_up": 1.0,
+     "mean": 0.9208333333333334,
+     "acts": 56.45652173913044
+    }
+   }
+  },
+  {
+   "seed": 1006,
+   "foreseen": {
+    "words 1": 0.8409090909090908,
+    "words 2": 0.8636363636363638,
+    "doings 1": 0.875,
+    "doings 2": 0.8323863636363636
+   },
+   "exams": {
+    "all": {
+     "fetch": 1.0,
+     "change": 0.95,
+     "two_changes": 0.8,
+     "measure": 1.0,
+     "ask": 1.0,
+     "look_up": 1.0,
+     "mean": 0.9583333333333334,
+     "acts": 46.54347826086956
+    },
+    "none": {
+     "fetch": 1.0,
+     "change": 1.0,
+     "two_changes": 0.775,
+     "measure": 0.5,
+     "ask": 0.0,
+     "look_up": 0.375,
+     "mean": 0.6083333333333333,
+     "acts": 50.08695652173913
+    },
+    "wrong_person": {
+     "fetch": 1.0,
+     "change": 0.95,
+     "two_changes": 0.8,
+     "measure": 1.0,
+     "ask": 0.875,
+     "look_up": 1.0,
+     "mean": 0.9375,
+     "acts": 47.34782608695652
+    }
+   }
+  },
+  {
+   "seed": 1007,
+   "foreseen": {
+    "words 1": 0.8409090909090908,
+    "words 2": 0.8693181818181819,
+    "doings 1": 0.8068181818181819,
+    "doings 2": 0.7954545454545455
+   },
+   "exams": {
+    "all": {
+     "fetch": 1.0,
+     "change": 0.95,
+     "two_changes": 0.725,
+     "measure": 1.0,
+     "ask": 1.0,
+     "look_up": 1.0,
+     "mean": 0.9458333333333333,
+     "acts": 48.130434782608695
+    },
+    "none": {
+     "fetch": 1.0,
+     "change": 1.0,
+     "two_changes": 0.7,
+     "measure": 0.25,
+     "ask": 0.375,
+     "look_up": 0.25,
+     "mean": 0.5958333333333333,
+     "acts": 52.891304347826086
+    },
+    "wrong_person": {
+     "fetch": 1.0,
+     "change": 0.95,
+     "two_changes": 0.725,
+     "measure": 1.0,
+     "ask": 0.75,
+     "look_up": 1.0,
+     "mean": 0.9041666666666667,
+     "acts": 48.16304347826087
+    }
+   }
+  },
+  {
+   "seed": 1008,
+   "foreseen": {
+    "words 1": 0.8863636363636362,
+    "words 2": 0.8863636363636364,
+    "doings 1": 0.9318181818181819,
+    "doings 2": 0.8892045454545454
+   },
+   "exams": {
+    "all": {
+     "fetch": 0.75,
+     "change": 0.85,
+     "two_changes": 0.575,
+     "measure": 1.0,
+     "ask": 1.0,
+     "look_up": 1.0,
+     "mean": 0.8624999999999999,
+     "acts": 48.97826086956522
+    },
+    "none": {
+     "fetch": 0.875,
+     "change": 0.85,
+     "two_changes": 0.55,
+     "measure": 0.375,
+     "ask": 0.375,
+     "look_up": 0.125,
+     "mean": 0.525,
+     "acts": 52.29347826086956
+    },
+    "wrong_person": {
+     "fetch": 0.75,
+     "change": 0.85,
+     "two_changes": 0.55,
+     "measure": 1.0,
+     "ask": 0.5,
+     "look_up": 1.0,
+     "mean": 0.775,
+     "acts": 49.641304347826086
+    }
+   }
+  }
+ ]
+}

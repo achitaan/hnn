@@ -127,6 +127,13 @@ def test_it_uses_other_peoples_names_for_things_it_knows(talk, tmp_path):
         assert conversation.listener.own_name("hot") == "hot"      # words it understands keep their meaning
 
 
+def test_the_gist_leaves_out_little_words_and_changes_nothing(talk):
+    talk.say("there is a bell and a pillow .")
+    before = talk.comes_to("is the bell loud ?".split())
+    assert before == talk.comes_to("is a bell loud ?".split()) != talk.comes_to("is the pillow loud ?".split())
+    assert talk.last == "pillow" and talk.scene == ["bell", "pillow"] and talk.question is None and talk.puzzle is None
+
+
 def test_sentences_it_cannot_make_sense_of_do_not_break_it(talk):
     for text in ("", "?", "is it hot ?", "the other one", "mumble mumble mumble .", "the dax is gone .", "i see a dax ."):
         assert isinstance(talk.say(text).text, str)
@@ -141,7 +148,7 @@ def test_test_wordings_are_not_lessons():
         "second": forms(held_out.SECOND, held_out.SECOND_REFERENCES), "third": forms(held_out.THIRD, held_out.THIRD_REFERENCES),
         "final": forms(held_out.FINAL, held_out.FINAL_REFERENCES),
         "nights": forms(held_out.NIGHTS, held_out.NIGHTS_REFERENCES), "nights_said": forms(WORDINGS["nights_said"][0]),
-        "talk": forms(held_out.TALK),
+        "talk": forms(held_out.TALK), "final_3": forms(held_out.FINAL_3, held_out.FINAL_3_REFERENCES),
     }
     for (a, first), (b, second) in combinations(sets.items(), 2):
         # NIGHTS and FINAL are both only for reporting, and share a few by chance

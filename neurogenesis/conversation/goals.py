@@ -290,8 +290,11 @@ class GoalListener:
                                 [may[i] for i in open_])
         self._learn_places(goals)
 
-    def understand(self, sentence: str) -> Optional[Goal]:
-        """The goal that the sentence asks for, or None if it seems to ask for nothing that can be sensed."""
+    def understand(self, sentence: str, surely: bool = False) -> Optional[Goal]:
+        """
+        The goal that the sentence asks for, or None if it seems to ask for nothing that can be sensed. If it is `surely`
+        a wish, one can also just want to have something: "i would love an apple".
+        """
         ear = self.listener
         words = tokenize_text(sentence)
         sorts = self._sorts(words)
@@ -314,7 +317,7 @@ class GoalListener:
         )
         doing = said[DO] or [w for w, s in zip(words, sorts) if s == "act"]
         acts = [_SENSE_OF_ACT[a] for w in doing if (a := ear.meaning(w)) in _SENSE_OF_ACT]
-        sense = acts[0] if acts else spoken_sense(goal)
+        sense = acts[0] if acts else spoken_sense(goal) or ("touch" if surely else None)
         if sense is None or not (goal.qualities or goal.temperature or goal.thing):
             return None
         return Goal(sense, goal.qualities, goal.temperature, goal.avoid, goal.thing)

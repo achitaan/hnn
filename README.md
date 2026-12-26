@@ -75,7 +75,7 @@ python -m neurogenesis gpt-think --prompt "I see a cactus next to a pillow. I to
 # Hold a conversation: it follows what is around, counts, knows who did what to whom, understands "are the
 # apples cold ?", works out words from a dictionary, answers in its own sentences, and learns from
 # "in other words , ..." and overnight ("good night"). Tell it what somebody did ("i broke a cup ."), and correct
-# it when it says that wrongly ("no , i broke a cup .")
+# it when it says that wrongly ("no , i broke a cup ."). Ask "tell me everything ." or "what happened ?" for the whole story
 python -m neurogenesis gpt-talk
 # The first time it also listens to real speech to children in the background, to find out how words are used (29 MB, 2.5 minutes; --no-listen skips it)
 
@@ -92,8 +92,19 @@ python -m neurogenesis gpt-speak apple*2 coffee bell
 # learns from corrections, and picks up words that are said in passing
 python -m neurogenesis gpt-talk --every-skill --memory talks/every_skill.npz --notebook talks/notes.json --save
 
+# With an offline encyclopedia: what it does not know it looks up, says where it read it, and still knows it days later
+# (needs `pip install -e ".[library]"`)
+python -m neurogenesis gpt-talk --every-skill --library --memory talks/every_skill.npz --save
+
 # Watch a brain that knows words but no grammar learn to speak from a parent ("you goed ? yes , you went .")
 python -m neurogenesis gpt-parent
+
+# Hear words said by real people (first `python -m neurogenesis.hearing.corpus` and `python -m neurogenesis.hearing.benchmark`)
+python -m neurogenesis hear one.wav two.wav
+
+# Talk out loud: strangers say what you type, and it asks "there is a what ?" for words it did not catch
+# (or use --ear and type _ for each word you say into the microphone, after `pip install -e ".[speech]"`)
+python -m neurogenesis gpt-talk --voices
 
 # 4. Stage 8 Online Continual Teaching + Zero-Shot Reasoning (no Transformer retraining!)
 python -m neurogenesis gpt-teach --word soup --exposures 6 --prompt "I see soup next to ice. I taste the hot one."
@@ -101,7 +112,7 @@ python -m neurogenesis gpt-teach --word soup --exposures 6 --prompt "I see soup 
 # 5. Launch the FastAPI NeuroGenesis Brain Studio server (all 4 tabs incl. Spiking GPT)
 python -m neurogenesis serve --port 8000
 
-# 6. Run full automated test suite (13 tests)
+# 6. Run full automated test suite (80 minutes one after the other; see AGENTS.md section 4 for running it in parallel)
 pytest -v
 ```
 

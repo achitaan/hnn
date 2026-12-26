@@ -57,6 +57,7 @@ class Doing:
     needs: FrozenSet[Fact] = frozenset()
     done: float = 0.0            # how often lately it was expected to change something, or did ...
     worked: float = 0.0          # ... and how often it did
+    like: Optional[str] = None   # another event that it was found to do the same as
 
     @property
     def reliable(self) -> float:
@@ -296,12 +297,36 @@ class Consequences:
             self._be_reminded(episodes)
         told = [(e, name) for e in episodes
                 for name in [self._doing(e.action, e.using, e.before.facts)] if name is not None and not np.isnan(e.before.felt - e.after.felt).all()]
+        cases = [(e.before.felt, name, e.after.felt) for e, name in told]
+        # What it knows from elsewhere about the same thing is gone over with it, or a few days here would wear that away
+        cases += [(_join(b), name, _join(a)) for name, d in self.doings.items() if d.like is not None for b, event, a in self.lived if event == d.like]
         for again in range(1, rounds + 1):
-            for i in rng.permutation(len(told)):
-                episode, name = told[int(i)]
-                felt = np.clip(episode.before.felt + rng.normal(0.0, 0.05, N_FELT), 0.0, 1.0)
-                self.watch(split(felt), name, split(episode.after.felt), calm=settle**again)
+            for i in rng.permutation(len(cases)):
+                before, name, after = cases[int(i)]
+                felt = np.clip(before + rng.normal(0.0, 0.05, N_FELT), 0.0, 1.0)
+                self.watch(_split(felt), name, _split(after), calm=settle**again)
+        self._tell_words(episodes)
         self.lived += [(split(e.before.felt), name, split(e.after.felt)) for e, name in told]
+
+    def _tell_words(self, episodes: Sequence[Episode]) -> None:
+        """
+        What the stove here has taught about heating holds for the word "heat" too: the word takes it over from the doing
+        that is like it, if that explains all that happened, elsewhere and here, better than the word itself does.
+        """
+        for word in {d.like for d in self.doings.values()} - {None}:
+            alike = [n for n, d in self.doings.items() if d.like == word]
+            lived = [(_join(b), _join(a)) for b, event, a in self.lived if event == word]
+            lived += [(e.before.felt, e.after.felt) for e in episodes if self._doing(e.action, e.using, e.before.facts) in alike]
+            fits = {n: np.mean([self._comes_true(n, b, a) for b, a in lived]) for n in (word, *alike)}
+            best = max(fits, key=fits.get)                 # the word itself, if none is better
+            if best != word:
+                self._case_weights()[self._cases(word)] = self._case_weights()[self._cases(best)]
+                self.sensed[self.events[word]] |= self.sensed[self.events[best]]
+
+    def _comes_true(self, name: str, before: np.ndarray, after: np.ndarray) -> bool:
+        """Whether nothing turns out clearly unlike what it foresees."""
+        with np.errstate(invalid="ignore"):
+            return not (np.abs(_join(self.foresee(_split(before), name)) - after) >= self.SAME).any()
 
     def _join_alike(self, episodes: Sequence[Episode], rng: np.random.Generator) -> None:
         """
@@ -364,7 +389,12 @@ class Consequences:
                      and (np.abs(e.after.felt - e.before.felt) >= self.SAME).any()]
             alike = {n: self._explains(n, lived) for n in self.words if n not in self.doings} if lived else {}
             best = max(alike, key=alike.get, default=None)
-            if best is not None and alike[best] >= self.REMINDS:
+            if d.using is None and d.action in alike:      # it goes by the same name
+                best = d.action
+            elif best is not None and alike[best] < self.REMINDS:
+                best = None
+            if best is not None and d.like != best:
+                d.like = best
                 self._case_weights()[self._cases(name)] = self._case_weights()[self._cases(best)]
                 self.sensed[self.events[name]] = self.sensed[self.events[best]]
 
@@ -418,7 +448,7 @@ class Consequences:
         before, after = (np.array([_join(case[i]) for case in self.lived], np.float32) for i in (0, 2))
         np.savez_compressed(path, weights=plastic, sensed=self.sensed, lived_before=before, lived_after=after, meta_json=json.dumps({
             "seed": self.seed, "events": self.events, "seen": self.seen, "lived": [e for _, e, _ in self.lived],
-            "doings": {n: [d.action, d.using, sorted(map(list, d.needs), key=str), d.done, d.worked] for n, d in self.doings.items()},
+            "doings": {n: [d.action, d.using, sorted(map(list, d.needs), key=str), d.done, d.worked, d.like] for n, d in self.doings.items()},
         }))
 
     @classmethod
@@ -433,6 +463,5 @@ class Consequences:
             if meta.get("lived"):
                 out.lived = [(_split(b), e, _split(a)) for b, e, a in zip(data["lived_before"], meta["lived"], data["lived_after"])]
         out.events, out.seen = dict(meta["events"]), int(meta["seen"])
-        out.doings = {n: Doing(action, using, frozenset(map(tuple, needs)), done, worked)
-                      for n, (action, using, needs, done, worked) in meta.get("doings", {}).items()}
+        out.doings = {n: Doing(action, using, frozenset(map(tuple, needs)), *record) for n, (action, using, needs, *record) in meta.get("doings", {}).items()}
         return out

@@ -1,0 +1,358 @@
+{
+ "final": true,
+ "seeds": [
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008
+ ],
+ "rates": {
+  "answered": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.8888888888888888,
+   1.0,
+   0.8333333333333334
+  ],
+  "not answered": [
+   0.0,
+   0.5,
+   0.0,
+   0.25,
+   0.0,
+   0.2222222222222222,
+   0.16666666666666666,
+   0.0
+  ]
+ },
+ "difference": {
+  "mean": 0.8229166666666666,
+  "low": 0.6719365486204543,
+  "high": 0.973896784712879
+ },
+ "rows": [
+  [
+   {
+    "kind": "real ask",
+    "wording": "does that seem {q} to you ?",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "real ask",
+    "wording": "it was so {q} wasn't it !",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "describe",
+    "wording": "What's the deal with this {a}?",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "how",
+    "wording": "What's your advice if the {a} should be {q}?",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "why",
+    "wording": "Any idea what turned the {a} {q}?",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "make",
+    "wording": "Mind getting the {a} {q}?",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "wish",
+    "wording": "I've been craving something {q} all day.",
+    "answered": true,
+    "not answered": false
+   }
+  ],
+  [
+   {
+    "kind": "ask",
+    "wording": "Tell me something, does the {a} seem {q} to you?",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "real ask",
+    "wording": "it was so {q} wasn't it !",
+    "answered": true,
+    "not answered": true
+   },
+   {
+    "kind": "which",
+    "wording": "I'm looking for whatever's {q}, can you help?",
+    "answered": true,
+    "not answered": true
+   },
+   {
+    "kind": "gone",
+    "wording": "You can forget the {a}, it's in the rubbish now.",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "how",
+    "wording": "What's your advice if the {a} should be {q}?",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "how",
+    "wording": "I'm trying to make the {a} {q}. How?",
+    "answered": true,
+    "not answered": true
+   },
+   {
+    "kind": "wish for a thing",
+    "wording": "Where's the {c}? Bring it to me.",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "nothing",
+    "wording": "Move the {a} a little closer to the {b}.",
+    "answered": true,
+    "not answered": true
+   }
+  ],
+  [
+   {
+    "kind": "do: cool",
+    "wording": "Could you refrigerate the {a}?",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "ask",
+    "wording": "What do you think, {a} {q} or not?",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "which",
+    "wording": "Pick out the {q} one for me.",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "wish for a thing",
+    "wording": "I really fancy a {c}.",
+    "answered": true,
+    "not answered": false
+   }
+  ],
+  [
+   {
+    "kind": "ask",
+    "wording": "What do you think, {a} {q} or not?",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "real ask",
+    "wording": "does that seem {q} to you ?",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "which",
+    "wording": "If I wanted the {q} one, which would I take?",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "nothing",
+    "wording": "I really should call my mother.",
+    "answered": true,
+    "not answered": true
+   }
+  ],
+  [
+   {
+    "kind": "do: heat",
+    "wording": "The {a} should go in the microwave now.",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "ask",
+    "wording": "Tell me something, does the {a} seem {q} to you?",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "real ask",
+    "wording": "does that seem {q} to you ?",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "real ask",
+    "wording": "it was so {q} wasn't it !",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "which",
+    "wording": "If I wanted the {q} one, which would I take?",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "gone",
+    "wording": "You can forget the {a}, it's in the rubbish now.",
+    "answered": true,
+    "not answered": false
+   }
+  ],
+  [
+   {
+    "kind": "do: heat",
+    "wording": "The {a} should go in the microwave now.",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "do: cool",
+    "wording": "Could you refrigerate the {a}?",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "ask",
+    "wording": "Do me a favour and check whether the {a}'s {q}.",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "ask",
+    "wording": "What do you think, {a} {q} or not?",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "which",
+    "wording": "If I wanted the {q} one, which would I take?",
+    "answered": false,
+    "not answered": false
+   },
+   {
+    "kind": "how",
+    "wording": "I'm trying to make the {a} {q}. How?",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "make",
+    "wording": "I need the {a} {q}, get on with it.",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "nothing",
+    "wording": "My neighbour plays the piano.",
+    "answered": true,
+    "not answered": true
+   },
+   {
+    "kind": "nothing",
+    "wording": "I really should call my mother.",
+    "answered": true,
+    "not answered": true
+   }
+  ],
+  [
+   {
+    "kind": "do: heat",
+    "wording": "Can we have the {a} heated up?",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "real ask",
+    "wording": "does that seem {q} to you ?",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "which",
+    "wording": "If I wanted the {q} one, which would I take?",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "gone",
+    "wording": "I gave the {a} to our neighbour this morning.",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "wish for a thing",
+    "wording": "Can you bring the {c} over here?",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "nothing",
+    "wording": "You're funny, you know that?",
+    "answered": true,
+    "not answered": true
+   }
+  ],
+  [
+   {
+    "kind": "ask",
+    "wording": "So, that {a}... {q}?",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "ask",
+    "wording": "What do you think, {a} {q} or not?",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "which",
+    "wording": "If I wanted the {q} one, which would I take?",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "gone",
+    "wording": "The {a} has vanished into thin air.",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "new",
+    "wording": "I picked up a {c} on the way home, here it is.",
+    "answered": true,
+    "not answered": false
+   },
+   {
+    "kind": "why",
+    "wording": "Who's to blame for the {a} being {q}?",
+    "answered": false,
+    "not answered": false
+   }
+  ]
+ ]
+}

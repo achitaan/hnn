@@ -123,9 +123,9 @@ def as_player(lived: Resident, name: str) -> Any:
     return who
 
 
-def asked_there(seed: int, tasks: int = TASKS) -> Tuple[List[Tuple[str, int]], List[FrozenSet[str]]]:
+def asked_there(seed: int, tasks: int = TASKS, start: int = ERRANDS_FROM) -> Tuple[List[Tuple[str, int]], List[FrozenSet[str]]]:
     """The errands of the exam, and what no goal of its own may be about."""
-    home, asked = strange_home(seed), errands(HOMES + seed, ERRANDS_FROM, tasks)
+    home, asked = strange_home(seed), errands(HOMES + seed, start, tasks)
     barred = []
     for kind, number in asked:
         home.begin(kind, number)
