@@ -39,6 +39,14 @@ except (AttributeError, OSError, TypeError):  # systems without a global libm
     _EXPF = None
 
 
+try:
+    _FMAF = ctypes.CDLL(None).fmaf
+    _FMAF.argtypes = [ctypes.c_float] * 3
+    _FMAF.restype = ctypes.c_float
+except (AttributeError, OSError, TypeError):
+    _FMAF = None
+
+
 def _decay(dt: float, inverse_tau: float) -> np.float32:
     exponent = -dt * inverse_tau
     if _EXPF is not None:
@@ -47,8 +55,11 @@ def _decay(dt: float, inverse_tau: float) -> np.float32:
 
 
 def _add_scaled(base: float, offset: float, scale: float) -> float:
-    # The native compiler can fuse a multiply and add. Keep the intermediate
-    # product of two float32 values in double precision until the final store.
+    # The native kernel uses std::fma(float, float, float). A separate float32
+    # multiply can round a subthreshold voltage up to the firing threshold.
+    if _FMAF is not None:
+        return _FMAF(offset, scale, base)
+    # The exact product of two float32 values fits in double precision.
     return float(base) + float(offset) * float(scale)
 
 
@@ -67,32 +78,40 @@ _NEURON_ARRAYS = (
 _SYNAPSE_ARRAYS = ("syn_pre", "syn_post", "syn_weight", "syn_delay", "syn_group", "syn_w_min", "syn_w_max")
 
 
+def _open_cpp_kernel() -> Optional[ctypes.CDLL]:
+    """Try the installed library first, rebuilding once if stale or incompatible."""
+    if _SO_PATH.exists() and (not _CPP_SRC.exists() or _SO_PATH.stat().st_mtime_ns > _CPP_SRC.stat().st_mtime_ns):
+        try:
+            return ctypes.CDLL(str(_SO_PATH))
+        except OSError:
+            pass  # e.g. a binary from a different architecture
+    if not _CPP_SRC.exists():
+        return None
+    # Several benchmark workers can import a fresh wheel at once. Publish
+    # only complete libraries, and never truncate one already in use.
+    try:
+        with tempfile.TemporaryDirectory(dir=_SO_PATH.parent) as tmp:
+            built = Path(tmp) / _SO_PATH.name
+            cmd = [
+                "g++", "-O3", "-march=native", "-funroll-loops", "-std=c++17", "-shared", "-fPIC",
+                str(_CPP_SRC), "-o", str(built),
+            ]
+            subprocess.run(cmd, capture_output=True, check=True)
+            built.replace(_SO_PATH)
+        return ctypes.CDLL(str(_SO_PATH))
+    except (OSError, subprocess.CalledProcessError):
+        # Compiler unavailable or read-only installation. Use the reference engine.
+        return None
+
+
 def _load_cpp_kernel() -> Optional[ctypes.CDLL]:
     """Compile (if needed) and load the C++17 continuous-time spiking kernel."""
     global _LIB_CACHE
     if _LIB_CACHE is not None:
         return _LIB_CACHE
-
-    if _CPP_SRC.exists() and (not _SO_PATH.exists() or _CPP_SRC.stat().st_mtime > _SO_PATH.stat().st_mtime):
-        # Several benchmark workers can import a fresh wheel at once. Publish
-        # only complete libraries, and never truncate one already in use.
-        try:
-            with tempfile.TemporaryDirectory(dir=_SO_PATH.parent) as tmp:
-                built = Path(tmp) / _SO_PATH.name
-                cmd = [
-                    "g++", "-O3", "-march=native", "-funroll-loops", "-std=c++17", "-shared", "-fPIC",
-                    str(_CPP_SRC), "-o", str(built),
-                ]
-                subprocess.run(cmd, capture_output=True, check=True)
-                built.replace(_SO_PATH)
-        except (OSError, subprocess.CalledProcessError):
-            # Compiler unavailable or read-only installation. Use the reference engine.
-            return None
-
-    if not _SO_PATH.exists():
+    lib = _open_cpp_kernel()
+    if lib is None:
         return None
-
-    lib = ctypes.CDLL(str(_SO_PATH))
 
     c_i32_p = _C_I32_P
     c_u8_p = _C_U8_P
@@ -921,6 +940,13 @@ class EventDrivenSpikingNetwork:
             )
 
     def _refresh_ptr_cache(self) -> None:
+        # Newly assigned arrays can have a different dtype or stride. Native
+        # pointers have no layout information, so normalize before binding them.
+        for name in ("syn_delay", "syn_weight"):
+            values = getattr(self, name)
+            if values.shape != (self.n_synapses,):
+                raise ValueError(f"{name} must have shape ({self.n_synapses},), got {values.shape}")
+            setattr(self, name, np.require(values, dtype=np.float32, requirements=("C", "A", "W")))
         self._ptr_cache_refs = (
             self.out_row_ptr,
             self.out_syn_idx,
@@ -1060,6 +1086,7 @@ class EventDrivenSpikingNetwork:
             ext_currents: Depolarization amplitudes for each external spike.
             t_max: Simulation horizon in milliseconds.
             max_spikes: Safety cap on total spikes in the window.
+            min_spike_dt_epsilon: Positive, finite time separation for coincident spikes.
             reset_state: Reset membrane/traces to rest before starting.
             enable_learning: Enable local STDP weight plasticity during this run.
             group_lr: Per-pathway learning rates (developmental critical-period gating).
@@ -1080,6 +1107,27 @@ class EventDrivenSpikingNetwork:
 
         lr_arr, mod_arr, tx_arr = self._build_group_arrays(group_lr, group_mod, group_tx_gain)
 
+        # Keep timestamps in double precision even for numpy.float32 arguments.
+        t_max, min_spike_dt_epsilon = float(t_max), float(min_spike_dt_epsilon)
+        if not math.isfinite(min_spike_dt_epsilon) or min_spike_dt_epsilon <= 0:
+            raise ValueError("min_spike_dt_epsilon must be positive and finite")
+
+        refs = self._ptr_cache_refs
+        if (
+            refs is None
+            or refs[0] is not self.out_row_ptr
+            or refs[1] is not self.out_syn_idx
+            or refs[2] is not self.in_row_ptr
+            or refs[3] is not self.in_syn_idx
+            or refs[4] is not self.syn_weight
+            or refs[5] is not self.syn_post
+            or refs[6] is not self.is_lesioned
+            or refs[7] is not self.v
+            or refs[8] is not self.theta_base
+            or refs[9] is not self.syn_delay
+        ):
+            self._refresh_ptr_cache()
+
         if backend == "python" or self._lib is None:
             return self._run_python_reference(
                 ext_t, ext_n, ext_c,
@@ -1097,22 +1145,6 @@ class EventDrivenSpikingNetwork:
             )
 
         self._ensure_out_scratch(max_spikes)
-        refs = self._ptr_cache_refs
-        if (
-            refs is None
-            or refs[0] is not self.out_row_ptr
-            or refs[1] is not self.out_syn_idx
-            or refs[2] is not self.in_row_ptr
-            or refs[3] is not self.in_syn_idx
-            or refs[4] is not self.syn_weight
-            or refs[5] is not self.syn_post
-            or refs[6] is not self.is_lesioned
-            or refs[7] is not self.v
-            or refs[8] is not self.theta_base
-            or refs[9] is not self.syn_delay
-        ):
-            self._refresh_ptr_cache()
-
         ptrs = self._ptr_cache
         g_ptrs = self._group_ptrs
         out_ptrs = self._out_ptrs
@@ -1275,10 +1307,9 @@ class EventDrivenSpikingNetwork:
             if float(self.v[j]) >= float(self.theta[j]) and t >= float(self.t_ref_end[j]):
                 spike_t = t
                 if spike_t <= last_global_t:
-                    if min_spike_dt_epsilon > 0.0:
-                        spike_t = last_global_t + min_spike_dt_epsilon
-                    else:
-                        sim_count += 1
+                    spike_t = last_global_t + min_spike_dt_epsilon
+                    if spike_t <= last_global_t:  # requested separation below the precision of the clock
+                        spike_t = math.nextafter(last_global_t, math.inf)
                 if spike_t <= last_global_t:
                     sim_count += 1
                 last_global_t = spike_t

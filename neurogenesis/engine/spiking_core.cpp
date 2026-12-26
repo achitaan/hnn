@@ -15,6 +15,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
+#include <limits>
 #include <vector>
 
 namespace {
@@ -482,19 +483,22 @@ int run_event_driven_sim(
         if (!enable_learning && t < t_ref_end[j]) continue;
 
         // 1. Exact analytical exponential decay of neuron j from t_last[j] to t
+        // Use an explicit fused multiply-add wherever network.py uses _add_scaled.
+        // Rounding the product separately can change which neurons reach threshold
+        // on builds without hardware FMA or with contraction disabled.
         double dt = t - t_last[j];
         if (dt > 0.0) {
             float vj = v[j];
             float vr = v_rest[j];
             if (vj != vr) {
                 float decay_m = std::exp(static_cast<float>(-dt * inv_m_ptr[j]));
-                v[j] = vr + (vj - vr) * decay_m;
+                v[j] = std::fma(vj - vr, decay_m, vr);
             }
             float thj = theta[j];
             float thb = theta_base[j];
             if (thj != thb) {
                 float decay_th = std::exp(static_cast<float>(-dt * inv_th_ptr[j]));
-                theta[j] = thb + (thj - thb) * decay_th;
+                theta[j] = std::fma(thj - thb, decay_th, thb);
             }
             t_last[j] = t;
         }
@@ -508,15 +512,14 @@ int run_event_driven_sim(
             // During the absolute refractory period, high-conductance K+ rectifier channels
             // clamp membrane voltage at V_reset (preventing sub-E_K double-hyperpolarization).
             if (not_refractory) {
-                float eff_w;
+                float new_v;
                 if (!enable_learning) {
-                    eff_w = ev.ext_current;
+                    new_v = v[j] + ev.ext_current;
                 } else {
                     int32_t g_s = syn_group[s];
                     float tx_gain = (g_s >= 0 && g_s < n_groups) ? group_tx_gain[g_s] : 1.0f;
-                    eff_w = syn_weight[s] * tx_gain;
+                    new_v = std::fma(syn_weight[s], tx_gain, v[j]);
                 }
-                float new_v = v[j] + eff_w;
                 if (new_v < -8.0f) new_v = -8.0f;
                 v[j] = new_v;
             }
@@ -559,10 +562,10 @@ int run_event_driven_sim(
             // Ensure biophysical strict monotonicity in spike timestamp log
             double spike_t = t;
             if (spike_t <= last_global_spike_time) {
-                if (min_spike_dt_epsilon > 0.0) {
-                    spike_t = last_global_spike_time + min_spike_dt_epsilon;
-                } else {
-                    simultaneous_count += 1;
+                spike_t = last_global_spike_time + min_spike_dt_epsilon;
+                if (spike_t <= last_global_spike_time) {
+                    // The requested separation can be smaller than one tick of a double.
+                    spike_t = std::nextafter(last_global_spike_time, std::numeric_limits<double>::infinity());
                 }
             }
             if (spike_t <= last_global_spike_time) {
@@ -746,7 +749,7 @@ void apply_homeostasis(
             if (is_inhibitory[j] || is_lesioned[j]) continue;
             if (neuron_target_rate[j] > 0.0f) {
                 float err = static_cast<float>(spike_count[j]) - neuron_target_rate[j];
-                theta_base[j] = clampf(theta_base[j] + theta_adapt_lr * err, theta_min, theta_max);
+                theta_base[j] = clampf(std::fma(theta_adapt_lr, err, theta_base[j]), theta_min, theta_max);
             }
         }
     }
@@ -874,7 +877,7 @@ void apply_calcium_covariance_ltd(
             if (spike_count[pre_i] > 0 && spike_count[post_j] == 0) {
                 float w = syn_weight[s];
                 if (w > syn_w_min[s]) {
-                    float new_w = w - ltd * (w - syn_w_min[s]);
+                    float new_w = std::fma(-ltd, w - syn_w_min[s], w);
                     syn_weight[s] = clampf(new_w, syn_w_min[s], syn_w_max[s]);
                 }
             }

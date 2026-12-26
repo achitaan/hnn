@@ -121,6 +121,21 @@ def test_missing_compiler_leaves_reference_engine_available(tmp_path, monkeypatc
     assert not list(tmp_path.iterdir())
 
 
+def test_unloadable_library_is_rebuilt_once_or_falls_back(tmp_path, monkeypatch):
+    from neurogenesis.engine import network
+
+    path = tmp_path / "libspiking_core.so"
+    path.write_bytes(b"incompatible binary")
+    monkeypatch.setattr(network, "_SO_PATH", path)
+    monkeypatch.setattr(network, "_LIB_CACHE", None)
+    with monkeypatch.context() as unavailable:
+        unavailable.setenv("PATH", str(tmp_path))
+        assert network._load_cpp_kernel() is None
+        assert path.read_bytes() == b"incompatible binary"
+    lib = network._load_cpp_kernel()
+    assert lib is not None and lib is network._load_cpp_kernel()
+
+
 def test_learning_matches_spike_for_spike_across_seeds():
     """Check native execution, event order and float32 weight drift separately."""
     spikes = identical_weights = 0
@@ -216,6 +231,40 @@ def test_decay_and_gain_rounding_at_spike_threshold():
         result = net.run(np.array([1.0, 2.0]), np.array([0, 1]), np.array([1.2, 0.415]),
                          group_tx_gain={"link": 0.9}, backend=backend)
         assert result.spike_times.tolist() == [1.0, 2.0]
+        # With plasticity active, the weight is multiplied at arrival. The
+        # fused multiply-add lands just below threshold on all architectures.
+        result = net.run(np.array([1.0, 2.0]), np.array([0, 1]), np.array([1.2, 0.415]),
+                         group_tx_gain={"link": 0.9}, backend=backend, enable_learning=True)
+        assert result.spike_times.tolist() == [1.0]
+
+
+def test_fused_rounding_just_below_a_halfway_value():
+    from neurogenesis.engine import network
+
+    if network._FMAF is None:
+        pytest.skip("system libm has no fmaf")
+    net = _one_link(31 / 32)
+    for backend in ("cpp", "python"):
+        result = net.run(np.array([1.0, 2.0]), np.array([0, 1]), np.array([1.2, -1e-17]),
+                         group_tx_gain={"link": 1082401 / 1048576}, backend=backend, enable_learning=True)
+        assert result.spike_times.tolist() == [1.0]
+
+
+@pytest.mark.parametrize("gap", [np.float32(1e-4), 1e-24])
+def test_time_arguments_preserve_strict_order_and_horizon(gap):
+    net = _one_link(0.1)
+    times = []
+    for backend in ("cpp", "python"):
+        result = net.run(np.array([2100., 2100.]), np.array([0, 1]), np.array([1.5, 1.5]),
+                         t_max=2110., backend=backend, min_spike_dt_epsilon=gap)
+        assert result.total_spikes == 2 and result.spike_times[1] > 2100. and result.simultaneous_count == 0
+        times.append(result.spike_times.copy())
+        after = net.run(np.array([5.0000001]), np.array([0]), np.array([1.5]), backend=backend, t_max=np.float32(5))
+        assert after.total_spikes == 0
+    np.testing.assert_array_equal(*times)
+    for invalid in (0, -1, np.inf, np.nan):
+        with pytest.raises(ValueError, match="min_spike_dt_epsilon"):
+            net.run(np.array([1.0]), np.array([0]), np.array([1.5]), min_spike_dt_epsilon=invalid)
 
 
 def test_sleep_pruning_and_homeostasis_match_fallback():
@@ -238,6 +287,7 @@ def test_reference_decay_without_system_expf(monkeypatch):
     from neurogenesis.engine import network
 
     monkeypatch.setattr(network, "_EXPF", None)
+    monkeypatch.setattr(network, "_FMAF", None)
     net = _one_link()
     net._lib = None
     result = net.run(np.array([1.0, 2.0]), np.array([1, 1]), np.array([0.8, 0.27613]))
@@ -253,12 +303,22 @@ def test_rebuilding_after_time_constant_edits_refreshes_both_engines():
         assert result.total_spikes == 0
 
 
-def test_replacing_delays_refreshes_native_pointers():
+@pytest.mark.parametrize("backend", ["cpp", "python"])
+def test_replacing_delays_refreshes_native_pointers(backend):
     net = _one_link()
-    net.syn_delay = np.array([4.0], dtype=np.float32)
-    for backend in ("cpp", "python"):
+    for dtype in (np.float64, np.float32):
+        net.syn_delay = np.array([4.0], dtype=dtype)
+        net.syn_weight = np.array([1.0], dtype=dtype)
         result = net.run(np.array([1.0]), np.array([0]), np.array([1.5]), backend=backend)
         assert result.spike_times.tolist() == [1.0, 5.0]
+    net = _make_small_network()
+    net.syn_delay = np.repeat(net.syn_delay, 2)[::2]
+    assert not net.syn_delay.flags.c_contiguous
+    net.run(np.array([1.0]), np.array([0]), np.array([1.5]), backend=backend)
+    assert net.syn_delay.flags.c_contiguous
+    net.syn_delay = net.syn_delay[:-1]
+    with pytest.raises(ValueError, match="syn_delay"):
+        net.run(np.array([1.0]), np.array([0]), np.array([1.5]), backend=backend)
 
 
 @pytest.mark.parametrize("backend", ["cpp", "python"])
