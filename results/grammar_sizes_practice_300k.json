@@ -1,0 +1,203 @@
+{
+ "final": false,
+ "seeds": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "summary": {
+  "size 5, 300k heard": {
+   "grammar": 0.7299559676645118,
+   "vocabulary": 0.517824074074074,
+   "swapped": 0.9293750000000001,
+   "synapses_used": 3501027.75,
+   "synapses_made": 3654840.0,
+   "minutes_to_raise": 103.65422311623892,
+   "most_memory_mb": 2150.369140625,
+   "parts": {
+    "vocabulary/real": 0.517824074074074,
+    "grammar/world": 0.8893939393939393,
+    "grammar/zorro": 0.6494565217391305,
+    "grammar/blimp": 0.6510174418604652
+   }
+  },
+  "size 1, 300k heard": {
+   "grammar": 0.7381857630909703,
+   "vocabulary": 0.5607638888888888,
+   "swapped": 0.9266666666666666,
+   "synapses_used": 807936.0,
+   "synapses_made": 1048832.0,
+   "minutes_to_raise": 58.29451809922854,
+   "most_memory_mb": 2151.185546875,
+   "parts": {
+    "vocabulary/real": 0.5607638888888888,
+    "grammar/world": 0.8965909090909092,
+    "grammar/zorro": 0.6695652173913044,
+    "grammar/blimp": 0.6484011627906977
+   }
+  }
+ },
+ "rows": [
+  {
+   "seed": 1,
+   "size": 5.0,
+   "heard": 300000,
+   "synapses_used": 3498738,
+   "synapses_made": 3654840,
+   "cue_neurons": 9159,
+   "things_expected": 382,
+   "minutes_to_raise": 102.63975563446681,
+   "most_memory_mb": 2130.859375,
+   "grammar": 0.7500702168295698,
+   "vocabulary": 0.5037037037037038,
+   "parts": {
+    "vocabulary/real": 0.5037037037037038,
+    "grammar/world": 0.9,
+    "grammar/zorro": 0.677536231884058,
+    "grammar/blimp": 0.6726744186046512
+   },
+   "swapped": 0.945
+  },
+  {
+   "seed": 2,
+   "size": 5.0,
+   "heard": 300000,
+   "synapses_used": 3507897,
+   "synapses_made": 3654840,
+   "cue_neurons": 9159,
+   "things_expected": 383,
+   "minutes_to_raise": 99.41881051460902,
+   "most_memory_mb": 2150.16796875,
+   "grammar": 0.7386174689258613,
+   "vocabulary": 0.5518518518518518,
+   "parts": {
+    "vocabulary/real": 0.5518518518518518,
+    "grammar/world": 0.896969696969697,
+    "grammar/zorro": 0.6543478260869565,
+    "grammar/blimp": 0.6645348837209302
+   },
+   "swapped": 0.9075
+  },
+  {
+   "seed": 3,
+   "size": 5.0,
+   "heard": 300000,
+   "synapses_used": 3498738,
+   "synapses_made": 3654840,
+   "cue_neurons": 9159,
+   "things_expected": 382,
+   "minutes_to_raise": 97.90620776414872,
+   "most_memory_mb": 2150.4765625,
+   "grammar": 0.7192266446058156,
+   "vocabulary": 0.48888888888888893,
+   "parts": {
+    "vocabulary/real": 0.48888888888888893,
+    "grammar/world": 0.8878787878787879,
+    "grammar/zorro": 0.6384057971014494,
+    "grammar/blimp": 0.6313953488372094
+   },
+   "swapped": 0.9183333333333333
+  },
+  {
+   "seed": 4,
+   "size": 5.0,
+   "heard": 300000,
+   "synapses_used": 3498738,
+   "synapses_made": 3654840,
+   "cue_neurons": 9159,
+   "things_expected": 382,
+   "minutes_to_raise": 114.6521185517311,
+   "most_memory_mb": 2169.97265625,
+   "grammar": 0.7119095402968001,
+   "vocabulary": 0.5268518518518519,
+   "parts": {
+    "vocabulary/real": 0.5268518518518519,
+    "grammar/world": 0.8727272727272727,
+    "grammar/zorro": 0.6275362318840579,
+    "grammar/blimp": 0.6354651162790698
+   },
+   "swapped": 0.9466666666666667
+  },
+  {
+   "seed": 1,
+   "size": 1.0,
+   "heard": 300000,
+   "synapses_used": 806912,
+   "synapses_made": 1048832,
+   "cue_neurons": 4096,
+   "things_expected": 197,
+   "minutes_to_raise": 65.48448692560196,
+   "most_memory_mb": 2150.58984375,
+   "grammar": 0.7476940793169305,
+   "vocabulary": 0.5523148148148148,
+   "parts": {
+    "vocabulary/real": 0.5523148148148148,
+    "grammar/world": 0.8999999999999999,
+    "grammar/zorro": 0.6797101449275363,
+    "grammar/blimp": 0.6633720930232557
+   },
+   "swapped": 0.94
+  },
+  {
+   "seed": 2,
+   "size": 1.0,
+   "heard": 300000,
+   "synapses_used": 811008,
+   "synapses_made": 1048832,
+   "cue_neurons": 4096,
+   "things_expected": 198,
+   "minutes_to_raise": 57.31872991720835,
+   "most_memory_mb": 2151.78125,
+   "grammar": 0.7418129730060974,
+   "vocabulary": 0.5449074074074074,
+   "parts": {
+    "vocabulary/real": 0.5449074074074074,
+    "grammar/world": 0.890909090909091,
+    "grammar/zorro": 0.6717391304347826,
+    "grammar/blimp": 0.6627906976744186
+   },
+   "swapped": 0.905
+  },
+  {
+   "seed": 3,
+   "size": 1.0,
+   "heard": 300000,
+   "synapses_used": 806912,
+   "synapses_made": 1048832,
+   "cue_neurons": 4096,
+   "things_expected": 197,
+   "minutes_to_raise": 55.82545495827993,
+   "most_memory_mb": 2151.78125,
+   "grammar": 0.7288075395001582,
+   "vocabulary": 0.6259259259259259,
+   "parts": {
+    "vocabulary/real": 0.6259259259259259,
+    "grammar/world": 0.9030303030303031,
+    "grammar/zorro": 0.6630434782608695,
+    "grammar/blimp": 0.6203488372093023
+   },
+   "swapped": 0.9216666666666666
+  },
+  {
+   "seed": 4,
+   "size": 1.0,
+   "heard": 300000,
+   "synapses_used": 806912,
+   "synapses_made": 1048832,
+   "cue_neurons": 4096,
+   "things_expected": 197,
+   "minutes_to_raise": 54.549400595823926,
+   "most_memory_mb": 2150.58984375,
+   "grammar": 0.7344284605406952,
+   "vocabulary": 0.5199074074074074,
+   "parts": {
+    "vocabulary/real": 0.5199074074074074,
+    "grammar/world": 0.8924242424242425,
+    "grammar/zorro": 0.663768115942029,
+    "grammar/blimp": 0.647093023255814
+   },
+   "swapped": 0.94
+  }
+ ]
+}

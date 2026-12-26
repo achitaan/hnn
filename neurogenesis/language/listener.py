@@ -22,14 +22,14 @@ HEARD = 100_000      # sentences whose word order a brain learns from; about 20 
 HEARD_FOR_KINDS = 400_000   # sentences it sorts words by, these included; that takes a minute
 
 
-def find_kinds(heard: Sequence[Sequence[str]], seed: int, how: str = "company"):
+def find_kinds(heard: Sequence[Sequence[str]], seed: int, how: str = "company", n_kinds: int = 48):
     """Kinds of the words heard, a way to guess the kind of a word never heard (or None), and the circuit that guesses."""
     freq = Counter(w for s in heard for w in s)
     if how == "company":     # one competitive layer over typical neighbours and word endings, 48 kinds
         from neurogenesis.language.kinds import WordKinds, company
 
         vocab = [w for w, n in freq.items() if n >= 5]
-        kinds = WordKinds(48, seed=seed)
+        kinds = WordKinds(n_kinds, seed=seed)
         kinds.learn(company(heard, vocab), {w: freq[w] ** 0.5 for w in vocab})
         return dict(kinds.kind_of), kinds.guess, kinds
     if how == "usage":       # the kinds of `word_kinds`, 100 of them, with guesses for words rarely heard
@@ -43,12 +43,15 @@ def find_kinds(heard: Sequence[Sequence[str]], seed: int, how: str = "company"):
 
 
 def raise_listener(seed: int, n_heard: int = HEARD, kinds: str = "company", use: Optional[Sequence[str]] = None,
-                   save: Optional[str] = None) -> SentenceCircuit:
-    """A new brain that sorts the words it hears into kinds and then learns what to expect. With `save`, it is kept in that .npz file."""
+                   save: Optional[str] = None, size: float = 1.0, n_kinds: int = 48) -> SentenceCircuit:
+    """
+    A new brain that sorts the words it hears into kinds and then learns what to expect. With `save`, it is kept in that .npz file.
+    `size` and `n_kinds`: see `SentenceCircuit` and `find_kinds`; the defaults are the circuit's usual size.
+    """
     more, _ = corpus.split_childes(seed, max(n_heard, HEARD_FOR_KINDS))
     heard = more[:n_heard]
-    kind_of, guess, sorter = find_kinds(more, seed, kinds)
-    circuit = SentenceCircuit(kind_of, common_words(more), seed, use, guess)
+    kind_of, guess, sorter = find_kinds(more, seed, kinds, n_kinds)
+    circuit = SentenceCircuit(kind_of, common_words(more), seed, use, guess, size=size)
     circuit.listen(heard)
     if save is not None:
         circuit.save(save, sorter)
