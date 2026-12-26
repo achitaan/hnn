@@ -70,6 +70,24 @@ def test_reference_engine_agrees():
     assert np.array_equal(out[0][1], out[1][1])
 
 
+def test_cues_keep_their_times_through_empty_and_repeated_hearings():
+    groups = [[[4, 1], [], [4]], [[], [2, 3, 1], [2]], [[], [], []]]
+    starts = 1.0 + WordFinder.GAP_MS * np.arange(len(groups))
+    times, cues, counts = WordFinder._cue_events(groups, starts)
+    expected = [(start + 0.6 * h + 0.003 * i, neuron)
+                for start, group in zip(starts, groups)
+                for h, hearing in enumerate(group)
+                for i, neuron in enumerate(hearing)]
+    assert list(zip(times, cues)) == expected
+    assert counts.tolist() == [3, 4, 0]
+
+
+def test_unknown_sounds_do_not_invent_cues_when_testing():
+    finder = WordFinder()
+    assert len(finder.breaks([["x", "y", "z"]])[0]) == 2
+    assert not finder.cues and not np.any(finder._strengths())
+
+
 def test_growing_keeps_what_was_learned():
     learn, test = _made_up_speech(300, 5), _made_up_speech(50, 6)
     small, large = WordFinder(seed=1, n_cues=64), WordFinder(seed=1, n_cues=8192)

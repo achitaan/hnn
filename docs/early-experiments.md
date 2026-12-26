@@ -66,3 +66,9 @@ The original construction compared every possible word with every other one. The
 | 500 | 110,425 | 234.14 MiB | 9.33 MiB |
 
 These are `tracemalloc` peaks around `WordRace(14)._build(positions)` after imports. The retained arrays took the same space. A separate check trained both implementations on the same 1,000 synthetic utterances and compared 200 new utterances (random seed 125, the eight words in `tests/test_word_memory.py`, one to seven words per utterance, 15% of training boundaries flipped). Both emitted 85,298 spikes across training and testing and returned the same boundaries. Each segmented 196 of 200 test utterances exactly.
+
+### Preparing spike events
+
+`WordFinder` now prepares the input times for a batch of decisions together and keeps a numeric array of learning rates as its vocabulary grows. The event engine still processes individual spikes. On a single CPU thread, median process time over five alternating runs went from 2.22 s to 0.96 s for training and inference together. All runs returned the same boundaries, learned identical weights and emitted 215,223 spikes. This measurement excludes downloads, data conversion and word competition.
+
+For that comparison, use `speech_for("sounds to babies", 1, False)` with the first 1,800 training and 400 development utterances, map each set through `named_like_readers`, and pass their sound sequences to `WordFinder(seed=1, head_start=2.3, n_cues=64)`. Time construction, `listen` on the training set and `breaks` on the development set with `time.process_time()`.
