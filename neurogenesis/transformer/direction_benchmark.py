@@ -24,7 +24,7 @@ import numpy as np
 from neurogenesis.shared.scoring import paired
 from neurogenesis.transformer.episodes import build_reasoning_datasets, concept_sensory_profile
 from neurogenesis.transformer.fair_benchmark import DEV_SEEDS
-from neurogenesis.transformer.operations_benchmark import INVENTED, combined_questions, fresh_model, teach_invented
+from neurogenesis.transformer.operations_benchmark import INVENTED, attended_slot, combined_questions, fresh_model, teach_invented
 from neurogenesis.transformer.word_learning import _GAP, _WORDS_FOR, WordLesson, build_word_lessons, training_pairs
 from neurogenesis.world.sensory_world import ATTRIBUTE_WORDS, CONCEPT_SPECS, CORE_CONCEPTS
 
@@ -107,10 +107,7 @@ def endpoint_rule(lessons: Sequence[WordLesson]) -> Choose:
 def ask(model: Any) -> Choose:
     def choose(scene: tuple[str, ...], question: str) -> int:
         prompt = f"i see a {' , a '.join(scene)} . {question} ."
-        answer = model.think_and_generate(prompt, max_gen_tokens=1)
-        if answer.simultaneous_count:
-            raise AssertionError(f"simultaneous spikes on {prompt!r}")
-        return answer.attended_slot
+        return attended_slot(model, prompt)
 
     return choose
 

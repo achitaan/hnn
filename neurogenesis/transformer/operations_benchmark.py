@@ -51,20 +51,29 @@ def teach_invented(model: Any, lessons: Sequence[WordLesson]) -> Any:
     return learner
 
 
+def attended_slot(model: Any, prompt: str) -> int:
+    """Score the chosen object only for a sequential run."""
+    result = model.think_and_generate(prompt, max_gen_tokens=1)
+    if result.simultaneous_count:
+        raise AssertionError(f"simultaneous spikes on {prompt!r}")
+    return result.attended_slot
+
+
 def invented_words(model: Any, seed: int, n_lessons: int = 300, n_questions: int = 200) -> float:
     """Right object for the invented words, on object pairs never seen together, after some lessons."""
     train = build_reasoning_datasets(seed=seed)["train"]
     kinds = {"kinds": ("relation",), "relation_phrases": INVENTED}
     learner = teach_invented(model, build_word_lessons(train, n_lessons, seed + 2, **kinds))
     questions = build_word_lessons(train, n_questions, seed, held_out=True, **kinds)
-    return float(np.mean([
-        learner.think_and_generate(q.prompt, max_gen_tokens=1).attended_slot == q.target_slot for q in questions]))
+    return float(np.mean([attended_slot(learner, q.prompt) == q.target_slot for q in questions]))
 
 
 def combined_questions(seed: int, n: int = 150) -> Dict[str, List[Tuple[Tuple[str, ...], str, int]]]:
     """
-    Up to `n` (scene, question, meant object) of each kind with two such words about one thing. No
-    lesson has two, and the object asked about first is never seen in lessons with the others.
+    Up to `n` (scene, question, meant object) per combination. The underlying
+    lesson holds out the reference with every other object. The extra step can
+    lead to a target previously paired with another object in this scene.
+    For held-out final targets and balanced positions use direction_benchmark.
     """
     train = build_reasoning_datasets(seed=seed)["train"]
     rng = np.random.default_rng(seed + 71_000)
@@ -97,7 +106,7 @@ def combined_questions(seed: int, n: int = 150) -> Dict[str, List[Tuple[Tuple[st
 def combined(model: Any, seed: int) -> Dict[str, float]:
     return {
         kind: float(np.mean([
-            model.think_and_generate(f"i see a {' , a '.join(scene)} . {said} .", max_gen_tokens=1).attended_slot == t
+            attended_slot(model, f"i see a {' , a '.join(scene)} . {said} .") == t
             for scene, said, t in questions]))
         for kind, questions in combined_questions(seed).items()
     }

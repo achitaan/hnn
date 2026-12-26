@@ -67,6 +67,15 @@ def test_completing_a_block_requires_both_the_reference_and_its_position():
     assert score(reference, ITEMS, "twice")["accuracy"] == 0.
 
 
+def test_the_object_choice_is_invalid_if_two_spikes_share_a_time():
+    from types import SimpleNamespace
+    from neurogenesis.transformer.operations_benchmark import attended_slot
+
+    model = SimpleNamespace(think_and_generate=lambda *a, **kw: SimpleNamespace(attended_slot=0, simultaneous_count=1))
+    with pytest.raises(AssertionError, match="simultaneous spikes"):
+        attended_slot(model, "i see a fire , a ice . i touch the hot one .")
+
+
 def test_comparison_uses_seed_means_and_fails_on_duplicate_brains():
     def row(seed, value):
         return {"seed": seed, "scores": {k: {"twice": {"accuracy": v}} for k, v in

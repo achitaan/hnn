@@ -171,7 +171,9 @@ def choose_objects(model: SpikingCorticalTransformer, seed: int, per_kind: int =
                 res = model.think_and_generate(q.prompt, max_gen_tokens=1)
             else:
                 scene = f"i see a {' , a '.join(q.scene)} . i look at the {q.scene[q.previous_slot]} ."
-                model.think_turn(scene, max_gen_tokens=1, reset=True)
+                first = model.think_turn(scene, max_gen_tokens=1, reset=True)
+                if first.simultaneous_count:
+                    raise AssertionError(f"simultaneous spikes on {scene!r}")
                 res = model.think_turn(f"{q.question} .", max_gen_tokens=1)
             if res.simultaneous_count:
                 raise AssertionError(f"simultaneous spikes on {q.prompt!r}")
