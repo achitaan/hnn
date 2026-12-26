@@ -45,6 +45,19 @@ QUESTION_SEED = 7
 Place = Tuple[int, int]   # story and word
 
 
+def training_data(stories: Sequence[corpus.Story], n_words: int) -> Tuple[List[str], List[List[int]], np.ndarray]:
+    """Build the vocabulary and word frequencies from reading material alone."""
+    vocab = corpus.vocabulary(stories, n_words)
+    if n_words < 6:
+        raise ValueError("word questions need four choices plus the two reserved symbols")
+    if len(vocab) < n_words:
+        raise ValueError(f"only {len(vocab)} vocabulary entries available for {n_words} requested")
+    read = corpus.as_numbers(stories, vocab)
+    common = np.bincount([w for s in read for w in s], minlength=n_words).astype(float)
+    common[:2] = 0.0
+    return vocab, read, common
+
+
 def known(stories: Sequence[Sequence[int]]) -> List[Place]:
     return [(s, i) for s in range(len(stories)) for i in range(1, len(stories[s])) if stories[s][i] > 1]
 
@@ -67,7 +80,8 @@ def sentences(story: Sequence[int]) -> List[Tuple[int, int]]:
 
 def story_questions(stories, rng, most: int = 400) -> List[Tuple[int, int, int, List[int]]]:
     """Story, where its next sentence starts and ends, and a sentence from another story instead."""
-    every = [(s, a, b) for s in range(len(stories)) for a, b in sentences(stories[s]) if a > 60]
+    every = [(s, a, b) for s, story in enumerate(stories) for a, b in sentences(story)
+             if a > 60 and any(w > 1 for w in story[a:b])]
     out = []
     for n in rng.permutation(len(every)):
         s, a, b = every[n]
@@ -92,13 +106,16 @@ class Calibration:
     """The chance that the word at each place of the order is the right one, counted on tuning stories."""
 
     def __init__(self, places_of_right: np.ndarray, n_words: int):
-        edges = np.unique(np.round(np.geomspace(1, n_words + 1, 40)).astype(int)) - 1
-        counts = np.histogram(places_of_right, bins=np.r_[edges, n_words + 1])[0] + 0.5
-        widths = np.diff(np.r_[edges, n_words + 1])
+        # Both the spiking reader and the count models exclude <unk> and <s>.
+        choices = n_words - 2
+        edges = np.unique(np.round(np.geomspace(1, choices + 1, 40)).astype(int)) - 1
+        counts = np.histogram(places_of_right, bins=edges)[0] + 0.5
+        widths = np.diff(edges)
         self.chance = np.repeat(counts / counts.sum() / widths, widths)
 
     def __call__(self, place: np.ndarray) -> np.ndarray:
-        return self.chance[np.minimum(place, len(self.chance) - 1)]
+        valid = (place >= 0) & (place < len(self.chance))
+        return np.where(valid, self.chance[np.clip(place, 0, len(self.chance) - 1)], 0.0)
 
 
 def places_from_chances(p: np.ndarray) -> np.ndarray:
@@ -166,11 +183,12 @@ def one_brain(args) -> Dict[str, object]:
     places, right, others, questions = data["places"], data["right"], data["others"], data["questions"]
     place = reader_places(reader, test, places)
     out = score(place, right, others, calibration, first=reader_first(reader, test, places))
+    # Every word of the real continuation has already been ranked above.
+    by_word = dict(zip(places, calibration(place[np.arange(len(right)), right])))
     real, other = [], []
     for q in questions:
         s, a, b, _ = q
-        here = [(0, i) for i in range(a, b) if test[s][i] > 1]
-        real.append(calibration(reader_places(reader, [test[s]], here)[np.arange(len(here)), [test[s][i] for _, i in here]]))
+        real.append(np.array([by_word[s, i] for i in range(a, b) if test[s][i] > 1]))
         text, where = instead(test, q)
         got = reader_places(reader, [text], [(0, i) for i in where])
         other.append(calibration(got[np.arange(len(where)), [text[i] for i in where]]))
@@ -187,10 +205,8 @@ def prepare(final: bool, n_words: int) -> Dict[str, object]:
         read_s, tune_s, test_s = corpus.load()
         if not final:   # tune on a split of the tuning stories, and leave the test stories alone
             tune_s, test_s = tune_s[::2], tune_s[1::2]
-        vocab = corpus.vocabulary(read_s, n_words)
-        read, tune, test = (corpus.as_numbers(x, vocab) for x in (read_s, tune_s, test_s))
-        common = np.bincount([w for s in read for w in s], minlength=n_words).astype(float)
-        common[:2] = 0.0
+        vocab, read, common = training_data(read_s, n_words)
+        tune, test = (corpus.as_numbers(x, vocab) for x in (tune_s, test_s))
         rng = np.random.default_rng(QUESTION_SEED)
         places = known(test)
         _PREPARED[(final, n_words)] = dict(
@@ -216,11 +232,11 @@ def count_models(final: bool, n_words: int) -> Dict[str, Dict[str, float]]:
         p = counts_chances(model, test, places)
         row = score(places_from_chances(p), right, others, calibration)
         row["surprise_own_chances"] = float(np.exp(-np.mean(np.log(p[np.arange(len(right)), right]))))
+        by_word = dict(zip(places, p[np.arange(len(right)), right]))
         real, other = [], []
         for q in questions:
             s, a, b, _ = q
-            here = [(s, i) for i in range(a, b) if test[s][i] > 1]
-            real.append(counts_chances(model, test, here)[np.arange(len(here)), [test[s][i] for _, i in here]])
+            real.append(np.array([by_word[s, i] for i in range(a, b) if test[s][i] > 1]))
             text, where = instead(test, q)
             other.append(counts_chances(model, [text], [(0, i) for i in where])[np.arange(len(where)), [text[i] for i in where]])
         row["story_question"] = story_question_score(real, other)

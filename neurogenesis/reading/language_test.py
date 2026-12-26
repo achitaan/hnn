@@ -26,10 +26,11 @@ class BookReader(Model):
     name = "book_reader"
 
     def __init__(self, seed: int):
-        data = benchmark.prepare(True, benchmark.N_WORDS)
-        self.index = {w: i for i, w in enumerate(data["vocab"])}
-        self.reader = benchmark.raise_reader(seed, data["read"], benchmark.N_WORDS, data["rarity"])
-        tune = data["tune"]
+        stories, tuning, _ = corpus.load()
+        vocab, read, common = benchmark.training_data(stories, benchmark.N_WORDS)
+        self.index = {w: i for i, w in enumerate(vocab)}
+        self.reader = benchmark.raise_reader(seed, read, benchmark.N_WORDS, -common)
+        tune = corpus.as_numbers(tuning, vocab)
         places = benchmark.known(tune)[:6000]
         at = benchmark.reader_places(self.reader, tune, places)[np.arange(len(places)), [tune[s][i] for s, i in places]]
         self.calibration = benchmark.Calibration(at, benchmark.N_WORDS)
@@ -57,6 +58,7 @@ def main() -> None:
     parser.add_argument("--note", default="")
     parser.add_argument("--out")
     args = parser.parse_args()
+    corpus.fetch()  # Populate the shared book cache before forking the workers.
     result = take_test(BookReader, seeds=FINAL_SEEDS if args.final else DEV_SEEDS, final=args.final, note=args.note, workers=4)
     print(show([result]))
     if args.out:

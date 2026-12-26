@@ -38,9 +38,11 @@ Pair = Tuple[int, int]
 
 
 class Reader:
-    GAP_MS = 3000.0   # between words, long enough for everything to calm down
     THETA = 40.0
     TAU_MS = 400.0
+    # At 7.5 time constants, the previous inhibition can still change a close
+    # guess. At 30, the residual is below the precision of the next input.
+    GAP_MS = 30 * TAU_MS
     MOST = 4.0        # with more evidence than this a word fires at the first push
     LEAST = 0.02      # with less evidence than this a word is not expected at all
     FINER = 0.9       # each push brings words with this share of the evidence of the last one to threshold
@@ -114,12 +116,16 @@ class Reader:
             ext_currents=currents[order].astype(np.float32), t_max=n_items * self.GAP_MS, max_spikes=max_spikes,
             backend=self.backend, **kw,
         )
-        if sim.simultaneous_count:
+        if not sim.is_strictly_sequential():
             raise AssertionError("simultaneous spikes while reading")
+        if sim.total_spikes >= max_spikes:
+            raise RuntimeError("spike limit reached while reading")
         return sim
 
-    def _fired(self, items: Sequence[np.ndarray], everything: bool, gains: np.ndarray, most: int) -> List[List[int]]:
+    def _fired(self, items: Sequence[np.ndarray], everything: bool, gains: np.ndarray) -> List[List[int]]:
         """The words that fire for each set of cues, in order. With `everything`, the last push fires all that are left."""
+        if not len(items):
+            return []
         steps = self.steps + (1 if everything else 0)
         pace_t = 5.0 + np.arange(steps) * self.PUSH_MS
         pace_n = self.start["PACE"] + np.arange(steps)
@@ -128,7 +134,9 @@ class Reader:
             t0 = i * self.GAP_MS
             events.append((t0 + 1.0 + 0.003 * np.arange(len(ids)), ids, np.full(len(ids), 1.85)))
             events.append((t0 + pace_t, pace_n, np.full(steps, 1.85)))
-        sim = self._run(events, len(items), max_spikes=len(items) * (steps + 40 + most), group_tx_gain=gains)
+        # Several words can fire before the inhibitory signal arrives.
+        limit = sum(len(ids) for ids in items) + len(items) * (steps + self.n_words + 2)
+        sim = self._run(events, len(items), max_spikes=limit, group_tx_gain=gains)
         words = (sim.spike_neurons >= self.word0) & (sim.spike_neurons < self.word0 + self.n_words)
         out: List[List[int]] = [[] for _ in items]
         for t, nid in zip(sim.spike_times[words], sim.spike_neurons[words]):
@@ -137,11 +145,11 @@ class Reader:
 
     def guess(self, items: Sequence[np.ndarray]) -> np.ndarray:
         """The word whose neuron fires first for each set of cues, silencing the rest (-1 if none does)."""
-        return np.array([f[0] if f else -1 for f in self._fired(items, False, self._first, self.n_words // 8)], dtype=np.int64)
+        return np.array([f[0] if f else -1 for f in self._fired(items, False, self._first)], dtype=np.int64)
 
     def expect(self, items: Sequence[np.ndarray]) -> List[List[int]]:
         """The few words that fire before the rest are silenced, as while reading."""
-        return self._fired(items, False, self._few, self.n_words // 4)
+        return self._fired(items, False, self._few)
 
     def order(self, items: Sequence[np.ndarray]) -> np.ndarray:
         """
@@ -149,23 +157,27 @@ class Reader:
         cues, the place at which each word fired (0 is first), for judging more than the first guess.
         """
         place = np.full((len(items), self.n_words), self.n_words - 1, dtype=np.int32)
-        for i, fired in enumerate(self._fired(items, True, self._all, self.n_words)):
+        for i, fired in enumerate(self._fired(items, True, self._all)):
             first = list(dict.fromkeys(fired))
+            if len(first) != self.n_words - 2:
+                raise RuntimeError("incomplete word ranking")
             place[i, first] = np.arange(len(first))
         return place
 
     def learn(self, items: Sequence[np.ndarray], right: Sequence[int], expected: Sequence[Sequence[int]], lr: float) -> None:
         """The words that were expected and did not come fire before the cues, the word that came fires after them."""
         events = []
-        for n, (ids, r, fired) in enumerate(zip(items, right, expected)):
+        for n, (ids, r, fired) in enumerate(zip(items, right, expected, strict=True)):
             t0 = n * self.GAP_MS
             wrong = np.array([w for w in dict.fromkeys(fired) if w != r], dtype=np.int64)
             events.append((t0 + 1.0 + 0.003 * np.arange(len(wrong)), self.word0 + wrong, np.full(len(wrong), 3 * self.THETA)))
             events.append((t0 + 3.0 + 0.003 * np.arange(len(ids)), ids, np.full(len(ids), 1.85)))
             events.append((np.array([t0 + 6.0]), np.array([self.word0 + r]), np.array([3 * self.THETA])))
         if events:
+            # Replay has silent transmission and one forced spike per event.
+            limit = sum(len(times) for times, _, _ in events) + 1
             self._run(
-                events, len(items), max_spikes=len(items) * 60, enable_learning=True, group_lr=self._learns * np.float32(lr),
+                events, len(items), max_spikes=limit, enable_learning=True, group_lr=self._learns * np.float32(lr),
                 group_tx_gain=self._silent, a_plus=1.0, a_minus=self.WEAKENING, ltd_inactive=0.0,
             )
 
