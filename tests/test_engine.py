@@ -136,7 +136,8 @@ def test_unloadable_library_is_rebuilt_once_or_falls_back(tmp_path, monkeypatch)
     assert lib is not None and lib is network._load_cpp_kernel()
 
 
-def test_older_native_kernel_cannot_win_on_timestamp_alone(tmp_path, monkeypatch):
+@pytest.mark.parametrize("version", [b"", b'extern "C" int neurogenesis_kernel_revision() { return 1; }'])
+def test_older_native_kernel_cannot_win_on_timestamp_alone(tmp_path, monkeypatch, version):
     import os
     import subprocess
     from neurogenesis.engine import network
@@ -144,7 +145,7 @@ def test_older_native_kernel_cannot_win_on_timestamp_alone(tmp_path, monkeypatch
     path = tmp_path / "libspiking_core.so"
     # This library can be loaded, but predates the sequential timing fix.
     subprocess.run(["g++", "-shared", "-fPIC", "-x", "c++", "-", "-o", str(path)],
-                   input=b'extern "C" int run_event_driven_sim() { return 0; }', check=True)
+                   input=version + b'extern "C" int run_event_driven_sim() { return 0; }', check=True)
     newer = network._CPP_SRC.stat().st_mtime_ns + 1_000_000_000
     os.utime(path, ns=(newer, newer))
     monkeypatch.setattr(network, "_SO_PATH", path)
@@ -152,7 +153,7 @@ def test_older_native_kernel_cannot_win_on_timestamp_alone(tmp_path, monkeypatch
     with monkeypatch.context() as unavailable:
         unavailable.setenv("PATH", str(tmp_path))
         assert network._load_cpp_kernel() is None
-    assert network._load_cpp_kernel().neurogenesis_kernel_revision() == 1
+    assert network._load_cpp_kernel().neurogenesis_kernel_revision() == 2
     net = _one_link()
     result = net.run(np.ones(2), np.arange(2), np.ones(2) * 1.5, min_spike_dt_epsilon=1e-24)
     assert result.is_strictly_sequential() and result.simultaneous_count == 0
@@ -436,3 +437,28 @@ def test_external_event_outside_the_time_window_is_ignored_by_both_engines():
         result = net.run(np.array([np.nan, -1., 1., np.inf]), np.zeros(4), np.ones(4) * 1.5,
                          backend=backend, t_max=5.)
         np.testing.assert_array_equal(result.spike_times, [1., 2.])
+
+
+@pytest.mark.parametrize("backend", ["cpp", "python"])
+@pytest.mark.parametrize("gap", [1e-4, 1e-24])
+def test_separating_coincident_spikes_respects_the_end_of_the_run(backend, gap):
+    net = _one_link(0.5)
+    weight = net.syn_weight.copy()
+    times = np.full(2, 5.0)
+    inputs = times, np.arange(2), np.full(2, 1.5)
+    options = dict(backend=backend, min_spike_dt_epsilon=gap, enable_learning=True, group_lr={"link": 0.1})
+    # The second current arrives on time but its spike would be emitted too
+    # late. It must not trigger a reset, a refractory period or potentiation.
+    result = net.run(*inputs, t_max=5.0, **options)
+    assert result.is_strictly_sequential() and result.simultaneous_count == 0
+    np.testing.assert_array_equal(result.spike_times, [5.0])
+    np.testing.assert_array_equal(result.spike_counts, [1, 0])
+    np.testing.assert_array_equal(result.first_spike_times, [5.0, -1.0])
+    assert net.v[1] == 1.5 and net.t_ref_end[1] < 0 and net.x_trace[1] == 0
+    np.testing.assert_array_equal(net.syn_weight, weight)
+
+    # An emission exactly on the boundary still counts.
+    end = max(5.0 + gap, np.nextafter(5.0, np.inf))
+    longer = net.run(*inputs, t_max=end, **options)
+    np.testing.assert_array_equal(longer.spike_times, [5.0, end])
+    assert longer.is_strictly_sequential() and longer.simultaneous_count == 0

@@ -105,7 +105,7 @@ def _compatible_kernel(path: Path) -> Optional[ctypes.CDLL]:
     """Timestamps do not identify the equations in an older checkout's binary."""
     try:
         lib = ctypes.CDLL(str(path))
-        return lib if lib.neurogenesis_kernel_revision() == 1 else None
+        return lib if lib.neurogenesis_kernel_revision() == 2 else None
     except (AttributeError, OSError):
         return None
 
@@ -1109,7 +1109,7 @@ class EventDrivenSpikingNetwork:
             ext_times: Continuous arrival timestamps (ms) of external sensory spikes.
             ext_neurons: Target input receptor neuron IDs.
             ext_currents: Depolarization amplitudes for each external spike.
-            t_max: Simulation horizon in milliseconds.
+            t_max: Last allowed arrival or spike emission time in milliseconds, inclusive.
             max_spikes: Safety cap on total spikes in the window.
             min_spike_dt_epsilon: Positive, finite time separation for coincident spikes.
             reset_state: Reset membrane/traces to rest before starting.
@@ -1321,6 +1321,8 @@ class EventDrivenSpikingNetwork:
                     spike_t = last_global_t + min_spike_dt_epsilon
                     if spike_t <= last_global_t:  # requested separation below the precision of the clock
                         spike_t = math.nextafter(last_global_t, math.inf)
+                if spike_t > t_max:  # keep the arrival, with no post-spike effects outside the run
+                    continue
                 if spike_t <= last_global_t:
                     sim_count += 1
                 last_global_t = spike_t

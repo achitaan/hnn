@@ -301,7 +301,7 @@ extern "C" {
 
 // Bump alongside network._compatible_kernel for changes to the interface
 // or to the numerical contract with the Python reference.
-int neurogenesis_kernel_revision() { return 1; }
+int neurogenesis_kernel_revision() { return 2; }
 
 /**
  * Run a continuous-time, strictly one-at-a-time event-driven spiking simulation.
@@ -572,6 +572,9 @@ int run_event_driven_sim(
                     spike_t = std::nextafter(last_global_spike_time, std::numeric_limits<double>::infinity());
                 }
             }
+            // The current arrived in time, but a separation can move a spike
+            // beyond the window. Do not reset the neuron or teach a late spike.
+            if (spike_t > t_max) continue;
             if (spike_t <= last_global_spike_time) {
                 simultaneous_count += 1;
             }
