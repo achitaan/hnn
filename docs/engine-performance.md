@@ -6,17 +6,17 @@ The revised engine gave a **median speedup of 1.061×** across the native tests.
 
 ## Where CPU time went
 
-On an AMD EPYC 9V74, [profile_kernel.py](../benchmarks/engine/profile_kernel.py) sampled the original library built with optimization and debug symbols for five CPU seconds per case. The table counts samples whose innermost C++ source line belongs to the comparator, heap, bucket sort or timing wheel. Only samples inside the library's executable code enter the denominator. Python and calls into other libraries, including the exponential function, are outside it. These shares locate hot code. Use the separate paired timings below to measure speed.
+On an AMD EPYC 9V74, [profile_kernel.py](../benchmarks/engine/profile_kernel.py) sampled each optimized build with debug symbols for five CPU seconds per case. The compiled instruction bytes in each library’s `.text` section matched the corresponding timed binary. See the [line counts and checksums](../results/engine_profile_dev.json). The table counts samples whose innermost C++ source line belongs to the comparator, heap, bucket sort or timing wheel. Only samples inside the library's executable code enter the denominator. Python and calls into other libraries, including the exponential function, are outside it. These shares locate hot code. Use the separate paired timings below to measure speed.
 
-| Inputs | Neurons | Fan-out | Learning | Queue samples | Share |
+| Inputs | Neurons | Fan-out | Learning | Queue samples, original | Revised |
 |---|---:|---:|---|---:|---:|
-| Sorted | 1,024 | 64 | Off | 214/414 | 51.7% |
-| Sorted | 1,024 | 64 | On | 156/428 | 36.4% |
-| Shuffled | 512 | 64 | Off | 240/427 | 56.2% |
-| Widely spaced | 512 | 8 | Off | 280/409 | 68.5% |
-| Many probes | 256 | 8 | Off | 362/475 | 76.2% |
+| Sorted | 1,024 | 64 | Off | 214/414 (51.7%) | 192/409 (46.9%) |
+| Sorted | 1,024 | 64 | On | 156/428 (36.4%) | 166/424 (39.2%) |
+| Shuffled | 512 | 64 | Off | 240/427 (56.2%) | 256/416 (61.5%) |
+| Widely spaced | 512 | 8 | Off | 280/409 (68.5%) | 174/345 (50.4%) |
+| Many probes | 256 | 8 | Off | 362/475 (76.2%) | 226/378 (59.8%) |
 
-The largest share came from workloads with many external probes in bursts several seconds apart. The earlier queue sent nearly every such input through a four-way heap, even when the caller had already supplied them in order. In the probe case the event comparison alone accounted for 155 of 475 samples.
+The largest share came from workloads with many external probes in bursts several seconds apart. The earlier queue sent nearly every such input through a four-way heap, even when the caller had already supplied them in order. In the original probe case the event comparison alone accounted for 155 of 475 samples. The revised profile had a smaller queue share on both widely spaced and probe-heavy workloads. The share rose for shuffled inputs and sorted training. These samples describe the distribution of work within each build. The profile uses one trial per case and a shared CPU, so changes in share do not measure absolute time saved.
 
 ## What changed
 
