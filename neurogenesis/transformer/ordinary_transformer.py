@@ -2,10 +2,10 @@
 An ordinary small transformer, raised on the brain's lessons. It is a yardstick, not a part of the brain.
 
 It learns the usual way: one network, backpropagation, AdamW, every lesson gone over many times.
-What it may learn from is what the brain gets (`pretrain_neurogenesis_gpt(**everything_on(seed))`):
-the same number of sensations in the same order of senses, the same sentences said while an
-object is pointed at, and the same descriptions. As it has no stages or wiring, it gets the
-usual help instead: lessons are mixed, and an object in a sentence may be shown instead of named.
+The number of sensory examples per stage, pointing sentences and descriptions match the
+whole-brain comparison. The draws of the sensory examples differ. Lessons are mixed and the
+transformer can pair a name or pointing target with any stored sensation of that object,
+including sensations originally encountered before hearing names.
 Tried on a tuning seed without gain: added noise, senses left out, shifted pictures, more dropout
 or weight decay, other splits of the layers.
 
@@ -253,7 +253,7 @@ class Spoken:
     attended_slot: int = -1
     action_mode: str = ""
     asked: bool = False
-    sure: float = 1.0               # probability it gave to the name it says
+    sure: float = 0.0               # probability of the name it says, zero if it says no name
     simultaneous_count: int = 0     # it has no spikes
 
 
@@ -509,7 +509,7 @@ class OrdinaryTransformer:
 
     def _speak(self, text: str, stimuli, take: str = "first") -> Tuple[List[str], float]:
         ids, shown, objects = self._prompt(text, stimuli, take)
-        ids, said, sure = [*ids, SEP], [], 1.0
+        ids, said, sure = [*ids, SEP], [], 0.0
         allowed = self.may_say.get(parse_prompt(text).action_mode) if self.may_say else None
         barred = [self.ids[w] for w in ATTRIBUTE_WORDS if allowed is not None and w not in allowed]
         while len(said) < 16 and len(ids) < MAX_LEN:

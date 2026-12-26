@@ -128,3 +128,51 @@ def test_answers_the_benchmark_calls_and_learns_a_name(grown):
     assert 0.0 <= scores["correct_description"] <= 1.0
     pointed = grown.think_and_generate("i see a fire , a ice . i touch the cold one .", max_gen_tokens=1)
     assert pointed.attended_slot in (0, 1)
+
+
+def test_confidence_requires_an_actual_name(grown, monkeypatch):
+    from neurogenesis.transformer.ordinary_transformer import EOS
+
+    model = copy.copy(grown)
+    monkeypatch.setattr(model, "_prompt", lambda *a: ([], None, None))
+    token = np.zeros(len(model.vocab))
+    token[EOS] = 1
+    monkeypatch.setattr(model, "_chances", lambda *a: token)
+    assert model._speak("what is it ?", {}) == ([], 0.0)
+    noun = np.zeros_like(token)
+    noun[model.ids["apple"]] = .7
+    noun[EOS] = .3
+    sequence = iter([noun, token])
+    monkeypatch.setattr(model, "_chances", lambda *a: next(sequence))
+    assert model._speak("what is it ?", {}) == (["apple"], .7)
+
+
+@pytest.mark.parametrize("known,new,rank", [(.2, .2, .5), (.9, .5, 1.), (.1, .4, 0.)])
+def test_novelty_ranking_shares_credit_for_ties(known, new, rank, monkeypatch):
+    monkeypatch.setattr(ordinary_benchmark, "sense_object", lambda world, word, *a: word)
+
+    def reply(text, raw_stimuli):
+        return SimpleNamespace(sure=known if raw_stimuli[0] in CORE_CONCEPTS else new)
+
+    scores = ordinary_benchmark.notices_new(SimpleNamespace(think_and_generate=reply), seed=1)
+    assert scores["told_apart"] == rank
+    assert scores["tied"] == float(known == new)
+
+
+def test_equal_budget_condition_changes_only_the_practice_mix():
+    from dataclasses import replace
+
+    settings = {k: replace(Config(), **v) for k, v in ordinary_benchmark.PRACTICE.items()}
+    assert settings["rehearsing"].rehearse
+    assert replace(settings["rehearsing"], rehearse=False) == settings["current_target"]
+    assert settings["only_new"].new_steps < settings["current_target"].new_steps
+    assert settings["only_new"].new_learning_rate < settings["current_target"].new_learning_rate
+
+
+def test_check_the_reference_before_starting_workers(tmp_path):
+    report = tmp_path / "reference.json"
+    for bad in ('{"seeds": [1]}', '{"seeds": [1, 2, 3, 4], "summary": {}}'):
+        report.write_text(bad)
+        with pytest.raises(SystemExit) as exc:
+            ordinary_benchmark.main(["--brain-results", str(report)])
+        assert exc.value.code == 2

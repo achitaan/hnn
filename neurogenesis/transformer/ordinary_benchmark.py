@@ -1,17 +1,18 @@
 """
-The brain against an ordinary small transformer: same lessons, same fresh questions.
+The brain against an ordinary small transformer on the same fresh questions.
 
 The transformer (`ordinary_transformer.py`) has about as many parameters as the brain has
-synapses, and is raised once per seed on what a brain with everything on gets. It answers the
-questions of `whole_brain_benchmark` through the same functions, so its rows sit next to the
-"operations" brain in `results/whole_brain_operations_final.json`. The brain has no use for a second pass
-over its lessons; the transformer goes over them thousands of times.
+synapses. It gets matching sensory counts and text lessons. Sensory draws differ and the
+transformer can pair earlier sensations with names during practice. For a side-by-side table
+pass --brain-results with a whole_brain_benchmark report for the same seeds.
 
-After growing up, it is told about 6 new objects, one after another, in two ways:
-  rehearsing   practises the new object mixed with all its old lessons
-  only_new     practises only the new object
-It never asks by itself. `sure_*` is how sure it was of the name it said, for known and for never-met
-objects: `told_apart` is how often it was less sure of a new object than of a known one (chance: 50%).
+After growing up, it is told about 6 new objects, one after another. In the plain room:
+  rehearsing       mixes the current target with lessons about earlier objects
+  current_target   keeps the steps and learning rate but targets only the current object
+  only_new         historical short, lower-rate version targeting the current object
+All can show familiar objects as distractors. The busy room uses rehearsing alone.
+The model is always told. `sure_*` is its confidence in the name it said, zero if it said none.
+`told_apart` ranks new objects below familiar ones by confidence, counting ties as half.
 
 Seeds follow `fair_benchmark`: tune on DEV_SEEDS, report on FINAL_SEEDS.
 
@@ -44,11 +45,9 @@ from neurogenesis.transformer.whole_brain_benchmark import actions_by_room, in_b
 from neurogenesis.world.room_world import RoomWorld
 from neurogenesis.world.sensory_world import CORE_CONCEPTS, NOVEL_CONCEPTS, EmbodiedWorld
 
-BRAIN_RESULTS = Path(__file__).resolve().parents[2] / "results" / "whole_brain_operations_final.json"
-
-
 PRACTICE = {
     "rehearsing": {},
+    "current_target": {"rehearse": False},
     "only_new": {"rehearse": False, "new_steps": 60, "new_learning_rate": 2e-4},
 }
 
@@ -119,8 +118,10 @@ def notices_new(model: Any, seed: int) -> Dict[str, float]:
     for which, concepts in (("known", CORE_CONCEPTS), ("new", NOVEL_CONCEPTS)):
         met = [sense_object(world, c, CONDITIONS["clear"], rng) for c in concepts for _ in range(8)]
         sure[which] = np.array([model.think_and_generate("what is it ?", raw_stimuli={0: s}).sure for s in met])
-    less = sure["new"][:, None] < sure["known"][None]
-    return {"sure_known": float(sure["known"].mean()), "sure_new": float(sure["new"].mean()), "told_apart": float(less.mean())}
+    delta = sure["known"][None, :] - sure["new"][:, None]
+    tied = float((delta == 0).mean())
+    return {"sure_known": float(sure["known"].mean()), "sure_new": float(sure["new"].mean()),
+            "tied": tied, "told_apart": float((delta > 0).mean()) + 0.5 * tied}
 
 
 def run_job(seed: int) -> Dict[str, Any]:
@@ -145,24 +146,41 @@ def _one_thread() -> None:
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--final", action="store_true", help="report on the reserved final seeds")
-    ap.add_argument("--workers", type=int)
+    ap.add_argument("--workers", type=int, default=min(2, os.cpu_count() or 1))
     ap.add_argument("--out", type=Path)
+    ap.add_argument("--brain-results", type=Path, help="also print scores for the operations brain on these seeds")
     args = ap.parse_args(argv)
+    if args.workers < 1:
+        ap.error("workers must be positive")
     seeds = FINAL_SEEDS if args.final else DEV_SEEDS
+    brain = {}
+    if args.brain_results:
+        reference = json.loads(args.brain_results.read_text())
+        if sorted(reference.get("seeds", [])) != sorted(seeds):
+            ap.error("the comparison requires the same seeds")
+        brain = reference.get("summary", {}).get("operations")
+        if not brain:
+            ap.error("the comparison needs an operations summary from whole_brain_benchmark")
     rows, context = [], multiprocessing.get_context("spawn")
-    with ProcessPoolExecutor(args.workers or os.cpu_count() or 1, mp_context=context, initializer=_one_thread) as pool:
+    with ProcessPoolExecutor(args.workers, mp_context=context, initializer=_one_thread) as pool:
         for seed, row in zip(seeds, pool.map(run_job, seeds)):
             rows.append(row)
             print(f"finished seed {seed}", flush=True)
             if args.out:   # after every one, since a whole run takes long
                 args.out.parent.mkdir(parents=True, exist_ok=True)
-                args.out.write_text(json.dumps({"seeds": list(seeds), "summary": summarize(rows), "per_seed": rows}, indent=2))
-    brain = json.loads(BRAIN_RESULTS.read_text())["summary"]["operations"] if args.final else {}
-    print(f"{'':50s}{'transformer':>16s}{'brain':>16s}")
+                report = {"seeds": [r["seed"] for r in rows], "final": args.final,
+                          "summary": summarize(rows), "per_seed": rows}
+                args.out.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
+    heading = f"{'brain':>16s}" if brain else ""
+    print(f"{'':50s}{'transformer':>16s}{heading}")
     for section, metrics in summarize(rows).items():
-        same = brain.get(section.removesuffix("_rehearsing").removesuffix("_only_new").removesuffix("_hinted"), {})
+        label = section.removesuffix("_hinted")
+        for way in PRACTICE:
+            label = label.removesuffix(f"_{way}")
+        same = brain.get(label, {})
         for metric, v in metrics.items():
-            both = "".join(f"{100*x['mean']:9.1f}±{100*x['std']:4.1f}  " if x else f"{'-':>16s}" for x in (v, same.get(metric)))
+            columns = (v, same.get(metric)) if brain else (v,)
+            both = "".join(f"{100*x['mean']:9.1f}±{100*x['std']:4.1f}  " if x else f"{'-':>16s}" for x in columns)
             print(f"{section + ' ' + metric:50s}{both}")
     return 0
 
