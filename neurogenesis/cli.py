@@ -413,6 +413,29 @@ def _with_library(talk: Any, saved: Path, more_books: bool) -> Any:
     return learn_to_look_up(talk, ear, shelves, reader=reader)
 
 
+def _incomplete_skill(saved: Path, args: argparse.Namespace) -> Optional[tuple[Path, Path]]:
+    """Return a surviving file and a missing partner before retraining would replace it."""
+    groups = []
+    if args.stories:
+        groups.append(((".teller.npz", ".request.npz"), ()))
+    if args.every_skill and args.photos:
+        groups.append(((".photos.npz", ".photos.asking.npz"), (".photos.talker.npz",)))
+    if args.library:
+        # Old lookup circuits can predate saved findings. A saved finding
+        # requires both the list and its weights as well as the circuit.
+        findings = (".findings.npz", ".findings.json")
+        groups.append(((".elsewhere.npz",), (*findings, ".days.json")))
+        groups.append((findings, ()))
+    for required, optional in groups:
+        files = [saved.with_suffix(s) for s in (*required, *optional)]
+        surviving = next((p for p in files if p.exists()), None)
+        if surviving is not None:
+            for path in files[:len(required)]:
+                if not path.is_file():
+                    return surviving, path
+    return None
+
+
 def cmd_gpt_talk(args: argparse.Namespace) -> int:
     from neurogenesis.brain.notebook import Notebook
     from neurogenesis.conversation.conversation import learn_to_converse
@@ -449,6 +472,10 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
         if args.every_skill and not has_skills:
             print(f"{saved} has no saved skills. Choose a separate --memory for --every-skill.", file=sys.stderr)
             return 1
+        if args.save and (incomplete := _incomplete_skill(saved, args)):
+            found, missing = incomplete
+            print(f"Found {found} without {missing}. Restore the file or choose a separate --memory.", file=sys.stderr)
+            return 1
     else:
         # The session is a family of files. Protect earlier memories even
         # when a partial copy is missing the main archive and both indexes.
@@ -456,7 +483,8 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
         if args.save:
             suffixes.extend(f".{part}.npz" for part in (
                 "family", "consequences", "diary", "tools", "checking", "acting", "choosing",
-                "photos", "words", "together", "order", "kinds", "speech", "teller", "request",
+                "photos", "photos.asking", "photos.talker", "words", "together", "order", "kinds",
+                "speech", "teller", "request",
                 "elsewhere", "findings",
             ))
             suffixes.extend((".happenings.json", ".days.json", ".findings.json"))
@@ -557,8 +585,10 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
         if listening is not None:
             waited = not listening.done
             kinds, together = listening.heard()
-            if kinds is not None:
-                conversation.listener.word_kinds, conversation.together = kinds, together
+            if kinds is not None and conversation.listener.word_kinds is None:
+                conversation.listener.word_kinds = kinds
+            if together is not None and conversation.together is None:
+                conversation.together = together
             if listening.failed is not None:
                 print(f"(It could not listen to real speech: {listening.failed}. It goes on without.)", file=sys.stderr)
             elif waited and listening.done:

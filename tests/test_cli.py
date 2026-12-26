@@ -76,6 +76,25 @@ def test_extensionless_memory_reopens_the_saved_archive(tmp_path, monkeypatch):
     assert loaded == [saved]
 
 
+def test_background_listening_keeps_word_kinds_from_the_session(tmp_path, monkeypatch):
+    from neurogenesis.family.talk import Talk
+
+    saved = tmp_path / "day.one.npz"
+    for suffix in (".talk.npz", ".kinds.npz"):
+        saved.with_suffix(suffix).touch()
+    saved.touch()
+    original, new, together = object(), object(), object()
+    conversation = SimpleNamespace(words=None, listener=SimpleNamespace(word_kinds=original), together=None)
+    talk = SimpleNamespace(conversation=conversation, say=lambda _: SimpleNamespace(text="okay"))
+    monkeypatch.setattr(Talk, "load", lambda *args: talk)
+    monkeypatch.setattr(listening, "Listening", lambda: SimpleNamespace(done=True, failed=None, heard=lambda: (new, together)))
+    lines = iter(["hello", ""])
+    monkeypatch.setattr("builtins.input", lambda _: next(lines))
+    assert cli.main(["gpt-talk", "--no-stories", "--words", "0", "--memory", str(saved)]) == 0
+    assert conversation.listener.word_kinds is original
+    assert conversation.together is together
+
+
 def test_saving_a_plain_conversation_cannot_overwrite_a_mind(tmp_path, monkeypatch, capsys):
     saved = tmp_path / "session.npz"
     for suffix in (".npz", ".talk.npz", ".mind.npz"):
@@ -96,7 +115,7 @@ def test_missing_ear_and_directory_memory_are_reported_before_training(tmp_path,
 
 @pytest.mark.parametrize("suffix", [
     ".talk.npz", ".mind.npz", ".sensory.npz", ".family.npz", ".consequences.npz",
-    ".diary.npz", ".happenings.json", ".findings.json",
+    ".diary.npz", ".happenings.json", ".findings.json", ".photos.asking.npz", ".photos.talker.npz",
 ])
 def test_missing_memory_cannot_overwrite_saved_companions(tmp_path, monkeypatch, capsys, suffix):
     saved = tmp_path / "session.npz"
@@ -108,6 +127,44 @@ def test_missing_memory_cannot_overwrite_saved_companions(tmp_path, monkeypatch,
     assert cli.main(["--checkpoint-dir", str(tmp_path), "gpt-talk", "--memory", str(saved), "--save"]) == 1
     err = capsys.readouterr().err
     assert str(companion) in err and str(saved) in err and "--memory" in err
+
+
+@pytest.mark.parametrize("flags, suffixes, missing", [
+    ([], [".teller.npz"], ".request.npz"),
+    ([], [".request.npz"], ".teller.npz"),
+    (["--photos", "camera", "--every-skill"], [".photos.asking.npz"], ".photos.npz"),
+    (["--photos", "camera", "--every-skill"], [".photos.talker.npz"], ".photos.npz"),
+    (["--library"], [".findings.json", ".findings.npz"], ".elsewhere.npz"),
+    (["--library"], [".elsewhere.npz", ".findings.npz"], ".findings.json"),
+    (["--library"], [".elsewhere.npz", ".findings.json"], ".findings.npz"),
+    (["--library"], [".days.json"], ".elsewhere.npz"),
+])
+def test_resumed_save_protects_partial_skills_before_training(tmp_path, monkeypatch, capsys, flags, suffixes, missing):
+    saved = tmp_path / "day.one.npz"
+    if "--every-skill" in flags:
+        suffixes = [*suffixes, ".mind.npz"]
+    for path in (saved, saved.with_suffix(".talk.npz"), *(saved.with_suffix(s) for s in suffixes)):
+        path.write_bytes(b"kept")
+    monkeypatch.setattr(SpikingCorticalTransformer, "load_checkpoint", lambda *a, **kw: pytest.fail("loaded model"))
+    monkeypatch.setattr(listening, "Listening", lambda: pytest.fail("started a download"))
+    assert cli.main(["gpt-talk", "--memory", str(saved), "--save", *flags]) == 1
+    err = capsys.readouterr().err
+    assert str(saved.with_suffix(missing)) in err and "--memory" in err
+    assert all(p.read_bytes() == b"kept" for p in tmp_path.iterdir())
+
+
+def test_older_skill_files_and_unused_skills_do_not_block_a_save(tmp_path):
+    saved = tmp_path / "session.npz"
+    flags = SimpleNamespace(stories=False, library=True, photos="camera", every_skill=True)
+    for suffix in (".teller.npz", ".elsewhere.npz", ".photos.npz", ".photos.asking.npz"):
+        saved.with_suffix(suffix).touch()
+    # No saved findings, no optional photo talker, no request file for the disabled storyteller.
+    assert cli._incomplete_skill(saved, flags) is None
+    flags.stories = True
+    saved.with_suffix(".request.npz").touch()
+    saved.with_suffix(".findings.npz").touch()
+    saved.with_suffix(".findings.json").touch()
+    assert cli._incomplete_skill(saved, flags) is None
 
 
 @pytest.mark.parametrize("skills", [False, True])
