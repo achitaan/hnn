@@ -76,11 +76,19 @@ python -m neurogenesis gpt-think --prompt "I see a red apple next to hot coffee.
 python -m neurogenesis gpt-think --prompt "I see a cactus next to a pillow. I touch the sharp one."
 
 # Hold a conversation: it follows what is around, counts, knows who did what to whom, understands "are the
-# apples cold ?", works out words from a dictionary, answers in its own sentences, and learns from
+# apples cold ?", answers in its own sentences, and learns from
 # "in other words , ..." and overnight ("good night"). Tell it what somebody did ("i broke a cup ."), and correct
 # it when it says that wrongly ("no , i broke a cup ."). Ask "tell me everything ." or "what happened ?" for the whole story
 python -m neurogenesis gpt-talk
 # The first time it also listens to real speech to children in the background, to find out how words are used (29 MB, 2.5 minutes; --no-listen skips it)
+
+# Optionally let it look up unfamiliar words in the bundled WordNet dictionary.
+python -m neurogenesis gpt-talk --dictionary
+
+# Train the experimental word operations separately. Use fresh conversation memory
+# so gpt-talk loads this checkpoint even if you already have a saved conversation.
+python -m neurogenesis --checkpoint-dir /tmp/hnn-operations gpt-train --everything --learned-operations
+python -m neurogenesis --checkpoint-dir /tmp/hnn-operations gpt-talk --memory /tmp/hnn-operations/talk.npz
 
 # Type a sentence and hear how wrong each word sounds to a brain that listened to real speech (6 minutes of listening first)
 python -m neurogenesis grammar
@@ -166,6 +174,6 @@ neurogenesis/
 ├── web/                              # 4-Tab NeuroGenesis Brain Studio frontend (incl. Spiking GPT Lab)
 ├── checkpoints/                      # Pre-trained checkpoints (Stages 1..6 + gpt_stage_6/7/latest)
 ├── results/                          # benchmark_report.json, benchmarks.png, gpt_benchmark_report.json, gpt_benchmarks.png
-└── tests/                            # 13 pytest unit, integration, Transformer & FastAPI endpoint tests
+└── tests/                            # Unit, integration, benchmark and FastAPI tests
 ```
 

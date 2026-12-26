@@ -11,11 +11,14 @@ The starting point was [main at bbf9b65](https://github.com/achitaan/hnn/commit/
 | [#23](https://github.com/achitaan/hnn/pull/23) `a5b97fc` | Two missing records of shared test use. |
 | [#27](https://github.com/achitaan/hnn/pull/27) `20ddb41` | Finding word boundaries in continuous speech. The circuit now connects only adjacent candidates. See [the measurements and data requirements](early-experiments.md). |
 | [#31](https://github.com/achitaan/hnn/pull/31) `0e4ede0` | Next-word prediction in books, tests and historical scores. [The book report](../results/book_reader_final.json) has a distinct name so the library's report survives. A seventh record of test use belongs to this reader. |
-| [#34](https://github.com/achitaan/hnn/pull/34) `5b0973a` | The local learning experiment for negation and relations is opt-in. The JAX/Optax comparison, changes to default routing and old scores stay on that branch for separate review. |
+| [#34](https://github.com/achitaan/hnn/pull/34) `5b0973a` | Learning negation and relations from pointing is opt-in. The [historical comparison](research/against_a_transformer.md) with an ordinary transformer came through #64. Only the separate comparison needs JAX and Optax. |
 | [#35](https://github.com/achitaan/hnn/pull/35) `7d71cf0` | The remaining notes on grammatical agreement and restoring the sentence circuit are in [AGENTS.md](../AGENTS.md). |
 | [#59](https://github.com/achitaan/hnn/pull/59) `83ddb53` | Sentence and listener capacity experiments. The wider listener now receives scene context. Reports distinguish training budgets and record paired comparisons for matching seeds. |
+| [#64](https://github.com/achitaan/hnn/pull/64) `1d3a4db` | Follow-up questions, optional WordNet lookup, earlier comparisons, [research notes](research/README.md) and [archives](../research/README.md). The scripts are preserved as text. The archive of scored replies omits intermediate model reasoning. |
 
-The [test usage log](../results/language_test_final_uses.jsonl) includes runs against two different versions of the locked test. Compare runs only when the lock and scoring procedure match. All recovered final scores are historical. The new experiments use development seeds and practice material.
+The [test usage log](../results/language_test_final_uses.jsonl) has 43 distinct records. Four came from #20, two from #23, one from #31 and one from the dictionary work in #64. Two versions of the locked test are represented. Compare runs only when the lock and scoring procedure match. All recovered final scores are historical. The new experiments use development seeds and practice material.
+
+Of 71 remote branch heads at review, 58 were ancestors of the starting commit and another ten were included by ancestry in this integration. Three have separate histories. The [Wave 1 integration](https://github.com/achitaan/hnn/commit/bccafc1) combined work from `exp/wave1-arch` and `exp/wave1-attention`, both superseded by later revisions. For #20 the final experiment was selected separately to avoid importing a superseded verb table with unresolved redistribution terms.
 
 ## Reproducing the checks
 
@@ -32,19 +35,52 @@ The [Qwen analysis](against_qwen.md) uses saved marks. A single unpaired baselin
 
 ### Native and reference engines
 
-Run `python -m pytest -qs tests/test_engine.py -k across_seeds` with the native library available. For seeds 1–1,000, two copies of the same small network received identical randomly chosen sensory inputs for 60 ms with learning enabled. All 40,618 spike IDs and timestamps matched exactly, with zero ties. Both networks satisfied Dale’s law. The largest absolute difference in a synaptic weight was 5.96 × 10⁻⁸. Only 7 of 1,000 final weight arrays were identical. C++ uses single precision for several intermediate operations where Python uses double precision. This check covers one short run per network.
+Run `python -m pytest -qs tests/test_engine.py` with a C++17 compiler. For seeds 1–1,000, two copies of the same small network received identical randomly chosen sensory inputs for 60 ms with learning enabled. All 40,618 spike IDs and timestamps matched, but only 7 of 1,000 final weight arrays agreed exactly. The largest absolute weight difference was 5.96 × 10⁻⁸.
+
+After matching the Python decay, current and learning calculations to the native kernel, **all 1,000 weight arrays matched exactly**. A second test used non-unit transmission gains for ten consecutive rounds on each of 100 seeds per condition.
+
+| Condition | Matching spikes | Identical weight arrays after each round |
+|---|---:|---:|
+| Inference | 41,590 | 1,000/1,000 |
+| Learning | 42,210 | 1,000/1,000 |
+| Learning with depression, homeostasis and sleep | 42,434 | 1,000/1,000 |
+
+Both engines obeyed Dale’s law and produced zero timestamp ties. These results describe the Linux build tested here. Floating-point contraction and the system exponential function can differ across machines. The tests require exact spike IDs and times and separately check the numerical error in the state.
 
 ### Learning what words do
 
 ```bash
 python -m pytest -q tests/test_operations.py
-python -m neurogenesis.transformer.operations_benchmark --workers 2 --out /tmp/operations-dev.json
+python -m neurogenesis.transformer.operations_benchmark --workers 1 --out /tmp/operations-dev.json
 python -m neurogenesis --checkpoint-dir /tmp/hnn-operations gpt-train --everything --learned-operations
 ```
 
 The last command explicitly enables learning from pointing. The same command without `--learned-operations` retains the existing list of effects. For a question like “the one left of the one left of the hot one”, the experimental rule works backward through the words, combining changes to a map of objects. The updates are local. The map calculation runs in NumPy and selects a position for spiking attention. The kinds of changes and the order in which they apply are hand-written.
 
 Conversation and causal reasoning can select a target before the question reaches attention. Those choices now take priority. A regression test asks whether fire is hot in a scene containing fire and ice. Applying the old branch directly selected ice. Each withheld-combination trial also gets its own copy of the learned weights.
+
+The [development comparison](../results/operations_dev.json) pairs two brains for each of seeds 1–4. Both see the same lessons. For the invented words, both get a further 300 examples followed by 200 questions per seed. Scores measure the object selected, even if the rest of the answer is wrong.
+
+| Question | Listed effects | Learned effects | Difference in percentage points, paired 95% interval |
+|---|---:|---:|---:|
+| Two steps left or two steps right | 11.42% | 94.63% | +83.20 [+64.15, +102.25] |
+| New words for two steps, “blick” and “wug” | 33.12% | 94.50% | +61.38 [+15.84, +106.91] |
+| Direction with a quality and negation | 82.17% | 91.67% | +9.50 [+0.28, +18.72] |
+| A single relation | 97.00% | 97.50% | +0.50 [−2.55, +3.55] |
+| A single negation | 97.50% | 96.25% | −1.25 [−4.78, +2.28] |
+| Two qualities | 94.75% | 94.00% | −0.75 [−4.28, +2.78] |
+
+The intervals use Student’s t with four seed pairs. They can extend past the possible range of a score difference. The report includes all 16 comparisons with no adjustment for multiple tests. The strongest evidence concerns two-step directions. The small losses on simpler questions and the limited number of seeds warrant keeping the feature optional.
+
+### Conversation and the dictionary
+
+Follow-up questions are enabled by default. A repeated question must have a plausible referent and two competing interpretations. Replies such as “yes” apply only to the immediately preceding prompt. Regression tests cover corrections, interruptions, requests for clarification and the cases where a different skill answers.
+
+Use `gpt-talk --dictionary` to look up unfamiliar words in the bundled [WordNet 3.0 dictionary](../neurogenesis/language/WORDNET-LICENSE.txt). Its 35,055 entries are an external reference. The lookup and comparison of definitions happen outside the spiking model. The word store and the dictionary can be used together.
+
+### Comparing with an ordinary transformer
+
+Install `python -m pip install -e ".[baseline]"` only for this separate comparison. In the [historical run](research/against_a_transformer.md), packing a batch into fixed-size arrays could omit targets. In a seed-1 development check of 100 batches of 64 examples before and after adding description lessons, the old code dropped targets in 23 and 226 rows respectively. The corrected code kept every target in all 12,800 rows. The sampling and replay streams are now separate. This check measures data coverage. The historical accuracy figures have not been recomputed with the correction.
 
 ### Reading and capacity
 

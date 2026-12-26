@@ -1,5 +1,7 @@
 # PR 34: the brain with learned "not" and "next to" against a transformer
 
+These are historical results. The optional comparison code now retains every training target in dense batches and gives the answer conditions independent copies of the same random state. See the [development checks](../integration.md#comparing-with-an-ordinary-transformer) before comparing a new run with these figures.
+
 ## Brain against transformer
 
 | Mean of 8 fresh seeds, % | Brain | Transformer |
@@ -52,8 +54,8 @@ Until now the brain learned which word means "not" or "next to", but what those 
 - **It took three versions.** The first could not combine two such words. The second took the filler word "one" to mean "not". All choices were made on tuning seeds, but the final seeds were looked at after each version, so these figures may be slightly flattering.
 - **Every other skill:** none got worse by more than chance, compared with the same brain using the list. Never-told descriptions stay level (85.3% to 85.5%). New objects described after one answer rise from 85.0% to 87.9%, since that also depends on picking the right object.
 
-## An option, not the default
-The saved brain in `checkpoints/` uses the built-in list, and so does `gpt-train --everything`. `gpt-train --learned-operations` raises a brain with learned effects. They bypass the spiking circuit for "next to", which two tests check on the saved brain, and the one brain with every skill was never measured with them.
+## Trying learned effects
+The saved brain in `checkpoints/` uses the built-in list, and so does `gpt-train --everything`. Add `--learned-operations` to learn the effects from pointing. This changes the route for "next to". The original comparison did not measure the brain with every skill. See [the integration experiments](../integration.md#learning-what-words-do) for the current protocol.
 
 ## What the comparison does and does not show
 - **It is not a clean win for the design.** Some of the brain is still written by hand: that such effects exist and apply in turn, how it finds objects in a picture, and how it compares sensations with memories. The transformer had to learn all of that from the lessons.
