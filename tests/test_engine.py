@@ -136,6 +136,28 @@ def test_unloadable_library_is_rebuilt_once_or_falls_back(tmp_path, monkeypatch)
     assert lib is not None and lib is network._load_cpp_kernel()
 
 
+def test_older_native_kernel_cannot_win_on_timestamp_alone(tmp_path, monkeypatch):
+    import os
+    import subprocess
+    from neurogenesis.engine import network
+
+    path = tmp_path / "libspiking_core.so"
+    # This library can be loaded, but predates the sequential timing fix.
+    subprocess.run(["g++", "-shared", "-fPIC", "-x", "c++", "-", "-o", str(path)],
+                   input=b'extern "C" int run_event_driven_sim() { return 0; }', check=True)
+    newer = network._CPP_SRC.stat().st_mtime_ns + 1_000_000_000
+    os.utime(path, ns=(newer, newer))
+    monkeypatch.setattr(network, "_SO_PATH", path)
+    monkeypatch.setattr(network, "_LIB_CACHE", None)
+    with monkeypatch.context() as unavailable:
+        unavailable.setenv("PATH", str(tmp_path))
+        assert network._load_cpp_kernel() is None
+    assert network._load_cpp_kernel().neurogenesis_kernel_revision() == 1
+    net = _one_link()
+    result = net.run(np.ones(2), np.arange(2), np.ones(2) * 1.5, min_spike_dt_epsilon=1e-24)
+    assert result.is_strictly_sequential() and result.simultaneous_count == 0
+
+
 def test_learning_matches_spike_for_spike_across_seeds():
     """Check native execution, event order and float32 weight drift separately."""
     spikes = identical_weights = 0
@@ -368,3 +390,49 @@ def test_repeated_rounds_with_transmission_gains(rule):
             spikes += left.total_spikes
             identical += int(np.array_equal(native.syn_weight, reference.syn_weight))
     print(f"{rule}: {spikes} matching spikes and {identical} identical weight arrays")
+
+
+@pytest.mark.parametrize("backend", ["cpp", "python"])
+def test_replacing_neuron_parameters_rebinds_contiguous_arrays(backend):
+    net = _one_link()
+    inputs = (np.array([0.1, 3, 6, 9]), np.zeros(4), np.array([.6, 1.2, 1.2, 1.2]))
+    original = net.run(*inputs, backend=backend)
+    np.testing.assert_array_equal(original.spike_times, [3, 4, 9])
+
+    net.theta_base = np.array([1., 5., 1., 5.])[::2]
+    np.testing.assert_array_equal(net.run(*inputs, backend=backend).spike_times, original.spike_times)
+    assert net.theta_base.dtype == np.float32 and net.theta_base.flags.c_contiguous
+    net.is_lesioned = np.array([0, 1])
+    np.testing.assert_array_equal(net.run(*inputs, backend=backend).spike_times, [3, 9])
+    net.is_lesioned[:] = 0
+    net.v_rest = np.full(2, .5, dtype=np.float32)
+    np.testing.assert_array_equal(net.run(*inputs, backend=backend).spike_times, [.1, 1.1, 9])
+
+    net.x_trace = np.empty(1)
+    with pytest.raises(ValueError, match="x_trace"):
+        net.run(*inputs, backend=backend)
+
+
+@pytest.mark.parametrize("rule", ["sleep", "ltd", "homeostasis"])
+def test_plasticity_checks_replacement_arrays_even_before_run(rule):
+    native, reference = _one_link(target=1.0), _one_link(target=1.0)
+    reference._lib = None
+    for net in (native, reference):
+        net.syn_weight = np.array([.5])
+        net.spike_count = np.array([1, 0])
+        if rule == "sleep":
+            net.apply_sleep_downscaling(["link"])
+        elif rule == "ltd":
+            net.apply_calcium_covariance_ltd({"link": .2})
+        else:
+            net.apply_homeostasis(["link"])
+        assert net.syn_weight.dtype == np.float32 and net.syn_weight[0] != .5
+    np.testing.assert_array_equal(native.syn_weight, reference.syn_weight)
+
+
+def test_external_event_outside_the_time_window_is_ignored_by_both_engines():
+    net = _one_link()
+    for backend in ("cpp", "python"):
+        result = net.run(np.array([np.nan, -1., 1., np.inf]), np.zeros(4), np.ones(4) * 1.5,
+                         backend=backend, t_max=5.)
+        np.testing.assert_array_equal(result.spike_times, [1., 2.])

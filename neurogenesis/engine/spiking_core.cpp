@@ -299,6 +299,10 @@ inline float clampf(float val, float lo, float hi) {
 
 extern "C" {
 
+// Bump alongside network._compatible_kernel for changes to the interface
+// or to the numerical contract with the Python reference.
+int neurogenesis_kernel_revision() { return 1; }
+
 /**
  * Run a continuous-time, strictly one-at-a-time event-driven spiking simulation.
  *
@@ -464,7 +468,7 @@ int run_event_driven_sim(
         if (target < 0 || target >= n_neurons) continue;
         if (is_lesioned[target]) continue;
         double t_ev = ext_times[e];
-        if (t_ev < 0.0 || t_ev > t_max) continue;
+        if (!(0.0 <= t_ev && t_ev <= t_max)) continue;
         tq.push(SpikeEvent{t_ev, ++seq_counter, target, -1, -1, ext_currents[e]});
     }
 

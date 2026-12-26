@@ -18,6 +18,7 @@ import math
 import subprocess
 import tempfile
 from dataclasses import dataclass
+from operator import attrgetter, is_
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
 
@@ -70,21 +71,51 @@ _C_F64_P = ctypes.POINTER(ctypes.c_double)
 _C_I64_P = ctypes.POINTER(ctypes.c_int64)
 
 
-_NEURON_ARRAYS = (
-    "is_lesioned", "tau_m", "tau_theta", "tau_ref", "v_rest", "v_reset", "theta_base", "theta_adapt_inc",
+_NEURON_PARAMETERS = (
+    "tau_m", "tau_theta", "tau_ref", "v_rest", "v_reset", "theta_base", "theta_adapt_inc",
     "tau_trace_pre", "tau_trace_post", "neuron_target_rate",
-    "inv_tau_m", "inv_tau_theta", "inv_tau_trace_pre", "inv_tau_trace_post",
 )
+_INVERSE_TIMES = ("inv_tau_m", "inv_tau_theta", "inv_tau_trace_pre", "inv_tau_trace_post")
+_NEURON_ARRAYS = ("is_lesioned", *_NEURON_PARAMETERS, *_INVERSE_TIMES)
 _SYNAPSE_ARRAYS = ("syn_pre", "syn_post", "syn_weight", "syn_delay", "syn_group", "syn_w_min", "syn_w_max")
+
+
+# The native functions receive bare pointers. Check the layout when a caller
+# replaces a vector, including before plasticity between simulation runs.
+_LAYOUTS = (
+    ("n_neurons", np.uint8, ("is_inhibitory", "is_lesioned")),
+    ("n_neurons", np.float32, (*_NEURON_PARAMETERS, "v", "theta", "x_trace", "y_trace")),
+    ("n_neurons", np.float64, (*_INVERSE_TIMES, "t_last", "t_ref_end", "t_last_spike", "first_spike_time")),
+    ("n_neurons", np.int32, ("spike_count",)),
+    ("n_synapses", np.int32, ("syn_pre", "syn_post", "syn_group")),
+    ("n_synapses", np.float32, ("syn_delay", "syn_weight", "syn_w_min", "syn_w_max")),
+    ("n_groups", np.uint8, ("group_sym",)),
+    ("n_groups", np.int32, ("group_start_syn", "group_count")),
+    ("n_groups", np.float32, ("group_target_sum",)),
+)
+# CSR indices are generated together by rebuild_csr().
+_vector_refs = attrgetter(
+    *(name for _, _, names in _LAYOUTS for name in names),
+    *(f"{side}_{key}" for side in ("in", "out") for key in
+      ("row_ptr", "syn_idx", "grp_ptr", "grp_id", "grp_start", "grp_end")),
+)
+
+
+def _compatible_kernel(path: Path) -> Optional[ctypes.CDLL]:
+    """Timestamps do not identify the equations in an older checkout's binary."""
+    try:
+        lib = ctypes.CDLL(str(path))
+        return lib if lib.neurogenesis_kernel_revision() == 1 else None
+    except (AttributeError, OSError):
+        return None
 
 
 def _open_cpp_kernel() -> Optional[ctypes.CDLL]:
     """Try the installed library first, rebuilding once if stale or incompatible."""
     if _SO_PATH.exists() and (not _CPP_SRC.exists() or _SO_PATH.stat().st_mtime_ns > _CPP_SRC.stat().st_mtime_ns):
-        try:
-            return ctypes.CDLL(str(_SO_PATH))
-        except OSError:
-            pass  # e.g. a binary from a different architecture
+        lib = _compatible_kernel(_SO_PATH)
+        if lib is not None:
+            return lib
     if not _CPP_SRC.exists():
         return None
     # Several benchmark workers can import a fresh wheel at once. Publish
@@ -97,8 +128,12 @@ def _open_cpp_kernel() -> Optional[ctypes.CDLL]:
                 str(_CPP_SRC), "-o", str(built),
             ]
             subprocess.run(cmd, capture_output=True, check=True)
-            built.replace(_SO_PATH)
-        return ctypes.CDLL(str(_SO_PATH))
+            # Load by the unique build path. dlopen may still have the old
+            # library cached under the installed name, even after replacement.
+            lib = _compatible_kernel(built)
+            if lib is not None:
+                built.replace(_SO_PATH)
+            return lib
     except (OSError, subprocess.CalledProcessError):
         # Compiler unavailable or read-only installation. Use the reference engine.
         return None
@@ -935,26 +970,20 @@ class EventDrivenSpikingNetwork:
                 self._tx_arr.ctypes.data_as(_C_F32_P),
             )
 
+    def _ensure_ptr_cache(self) -> None:
+        refs = self._ptr_cache_refs
+        if refs is None or not all(map(is_, refs, _vector_refs(self))):
+            self._refresh_ptr_cache()
+
     def _refresh_ptr_cache(self) -> None:
-        # Newly assigned arrays can have a different dtype or stride. Native
-        # pointers have no layout information, so normalize before binding them.
-        for name in ("syn_delay", "syn_weight"):
-            values = getattr(self, name)
-            if values.shape != (self.n_synapses,):
-                raise ValueError(f"{name} must have shape ({self.n_synapses},), got {values.shape}")
-            setattr(self, name, np.require(values, dtype=np.float32, requirements=("C", "A", "W")))
-        self._ptr_cache_refs = (
-            self.out_row_ptr,
-            self.out_syn_idx,
-            self.in_row_ptr,
-            self.in_syn_idx,
-            self.syn_weight,
-            self.syn_post,
-            self.is_lesioned,
-            self.v,
-            self.theta_base,
-            self.syn_delay,
-        )
+        for size, dtype, names in _LAYOUTS:
+            n = getattr(self, size)
+            for name in names:
+                values = np.require(getattr(self, name), dtype=dtype, requirements=("C", "A", "W"))
+                if values.shape != (n,):
+                    raise ValueError(f"{name} must have shape ({n},), got {values.shape}")
+                setattr(self, name, values)
+        self._ptr_cache_refs = _vector_refs(self)
         self._ptr_cache = (
             self.is_inhibitory.ctypes.data_as(_C_U8_P),
             self.is_lesioned.ctypes.data_as(_C_U8_P),
@@ -1108,21 +1137,7 @@ class EventDrivenSpikingNetwork:
         if not math.isfinite(min_spike_dt_epsilon) or min_spike_dt_epsilon <= 0:
             raise ValueError("min_spike_dt_epsilon must be positive and finite")
 
-        refs = self._ptr_cache_refs
-        if (
-            refs is None
-            or refs[0] is not self.out_row_ptr
-            or refs[1] is not self.out_syn_idx
-            or refs[2] is not self.in_row_ptr
-            or refs[3] is not self.in_syn_idx
-            or refs[4] is not self.syn_weight
-            or refs[5] is not self.syn_post
-            or refs[6] is not self.is_lesioned
-            or refs[7] is not self.v
-            or refs[8] is not self.theta_base
-            or refs[9] is not self.syn_delay
-        ):
-            self._refresh_ptr_cache()
+        self._ensure_ptr_cache()
 
         if backend == "python" or self._lib is None:
             return self._run_python_reference(
@@ -1404,6 +1419,7 @@ class EventDrivenSpikingNetwork:
     ) -> None:
         """Apply homeostatic synaptic scaling and critical-period intrinsic excitability adaptation."""
         assert self.compiled
+        self._ensure_ptr_cache()
         active_arr = np.zeros(self.n_groups, dtype=np.uint8)
         for name in active_groups:
             if name in self.groups:
@@ -1488,6 +1504,7 @@ class EventDrivenSpikingNetwork:
     ) -> None:
         """Apply biological sleep synaptic downscaling (SHY) to sharpen memory attractors."""
         assert self.compiled
+        self._ensure_ptr_cache()
         arr = np.zeros(self.n_groups, dtype=np.uint8)
         for name in consolidate_groups:
             if name in self.groups:
@@ -1516,6 +1533,7 @@ class EventDrivenSpikingNetwork:
     def apply_calcium_covariance_ltd(self, group_cov_ltd: Dict[str, float]) -> None:
         """Apply post-cycle local Shouval-Bear-Cooper calcium covariance LTD."""
         assert self.compiled
+        self._ensure_ptr_cache()
         if not group_cov_ltd:
             return
         arr = np.zeros(self.n_groups, dtype=np.float32)
