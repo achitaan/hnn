@@ -334,9 +334,13 @@ def run_seed(seed: int, folder: Optional[Path], final: bool, play: int, living: 
     learn_what_is_called_for(start, seed, knows_ways=True)
     homes = {"elsewhere": HomeWorld, "unrelated": UselessHome, "wrongly": FickleHome, "swapped": SwappedHome}
     out: Dict[str, Any] = {"seed": seed, "log": {}}
+    elsewhere = None
     for which in CONDITIONS:
         if which == "wiped":
-            mind.forget_shared()                 # `elsewhere` again, see below
+            if elsewhere is None:
+                raise ValueError("the wiped control needs the earlier elsewhere trial")
+            mind = elsewhere
+            mind.forget_shared()
         else:
             mind = copy.deepcopy(start)
         if which == "directly":
@@ -354,9 +358,7 @@ def run_seed(seed: int, folder: Optional[Path], final: bool, play: int, living: 
             if not known.net.verify_dales_law():
                 raise AssertionError("Dale's law is broken")
         if which == "elsewhere":
-            kept = mind
-        if which == "swapped":
-            mind = kept
+            elsewhere = mind
     return out
 
 
