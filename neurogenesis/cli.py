@@ -450,7 +450,17 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
             print(f"{saved} has no saved skills. Choose a separate --memory for --every-skill.", file=sys.stderr)
             return 1
     else:
-        for suffix in (".talk.npz", ".mind.npz", ".sensory.npz"):
+        # The session is a family of files. Protect earlier memories even
+        # when a partial copy is missing the main archive and both indexes.
+        suffixes = [".talk.npz", ".mind.npz", ".sensory.npz"]
+        if args.save:
+            suffixes.extend(f".{part}.npz" for part in (
+                "family", "consequences", "diary", "tools", "checking", "acting", "choosing",
+                "photos", "words", "together", "order", "kinds", "speech", "teller", "request",
+                "elsewhere", "findings",
+            ))
+            suffixes.extend((".happenings.json", ".days.json", ".findings.json"))
+        for suffix in suffixes:
             companion = saved.with_suffix(suffix)
             if companion.exists():
                 print(f"Found {companion} without {saved}. Restore the archive or choose a separate --memory.", file=sys.stderr)

@@ -94,7 +94,10 @@ def test_missing_ear_and_directory_memory_are_reported_before_training(tmp_path,
     assert "--memory" in capsys.readouterr().err
 
 
-@pytest.mark.parametrize("suffix", [".talk.npz", ".mind.npz", ".sensory.npz"])
+@pytest.mark.parametrize("suffix", [
+    ".talk.npz", ".mind.npz", ".sensory.npz", ".family.npz", ".consequences.npz",
+    ".diary.npz", ".happenings.json", ".findings.json",
+])
 def test_missing_memory_cannot_overwrite_saved_companions(tmp_path, monkeypatch, capsys, suffix):
     saved = tmp_path / "session.npz"
     companion = saved.with_suffix(suffix)

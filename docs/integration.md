@@ -109,7 +109,7 @@ In a separate check on the same pointing model, varying the reference and direct
 
 ### Conversation and the dictionary
 
-A conversation uses the model saved under `--memory` if present. Use a new name when switching checkpoints and a separate file for `--every-skill`. The command adds `.npz` to a new name if needed. Keep the matching `.talk.npz`, `.sensory.npz` and, for a full mind, `.mind.npz` files together. The command checks the selected archive before downloading speech and refuses to overwrite companions left behind after a partial copy.
+A conversation uses the model saved under `--memory` if present. Use a new name when switching checkpoints and a separate file for `--every-skill`. The command adds `.npz` to a new name if needed. Copy the entire set of files that share the memory’s stem. A basic conversation can include `.talk.npz`, `.sensory.npz`, `.consequences.npz`, `.family.npz` and `.happenings.json`. A full mind also saves `.mind.npz`, a diary and its other skills. The command checks the selected archive before downloading speech and refuses to overwrite companions left behind after a partial copy.
 
 Follow-up questions are enabled by default. A repeated question must have a plausible referent and two competing interpretations. Replies such as “yes” apply only to the immediately preceding prompt. Regression tests cover corrections, interruptions, requests for clarification and the cases where a different skill answers.
 
