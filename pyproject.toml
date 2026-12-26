@@ -29,7 +29,7 @@ include = ["neurogenesis*"]
 
 [tool.setuptools.package-data]
 "neurogenesis.language" = ["words.json.gz", "instructions.tsv.gz", "dictionary.json.gz", "WORDNET-LICENSE.txt"]
-neurogenesis = ["world/data/*.npz"]
+neurogenesis = ["world/data/*.npz", "DATA_SOURCES.md"]
 "neurogenesis.engine" = ["spiking_core.cpp"]
 "neurogenesis.language_test" = ["data/SOURCES.md", "data/child_words.txt", "data/grammar_dev.json.gz", "data/final.lock"]
 "neurogenesis.word_forms" = ["data/english_forms.tsv"]

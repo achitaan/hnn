@@ -58,6 +58,8 @@ All spiking models run the identical 932-neuron connectome with matched training
 
 ## Quick Start
 
+The checkout and Python package include small datasets for language, pictures and household instructions. See the [data sources and notices](neurogenesis/DATA_SOURCES.md).
+
 ```bash
 # From this checkout, install the package and the plotting and test dependencies.
 # Use Python 3.10+ and g++ with C++17 support for the native engine.
