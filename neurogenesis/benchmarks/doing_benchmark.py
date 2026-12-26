@@ -9,6 +9,7 @@ hot, bringing somewhere and opening. After 1, 3 and 10 such afternoons for each 
 to do it, on new days, mostly with other objects, with everything lying elsewhere.
 
 It has 40 actions and has to stop by itself. It counts as done if what the verb stands for is true then.
+Each condition starts the same trial with the same play experience and independent records of attempts.
 
   sentence        finds out what was meant from the whole sentence and what it saw
   names, word     while watching, knows only which names are in it, or only hears the verb (see
@@ -18,7 +19,7 @@ It has 40 actions and has to stop by itself. It counts as done if what the verb 
   random_actions  any action on anything in view; done as soon as it happens to be true
 
     python3 -m neurogenesis.benchmarks.doing_benchmark
-    python3 -m neurogenesis.benchmarks.doing_benchmark --final --out results/doing_final.json
+    python3 -m neurogenesis.benchmarks.doing_benchmark --final --out results/doing_independent_final.json
 """
 
 from __future__ import annotations
@@ -35,9 +36,11 @@ from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 
+from neurogenesis.brain.acting import SituationMap
 from neurogenesis.brain.doing import Doer, Wish
 from neurogenesis.conversation.benchmark import _SYLLABLES, raised_brain
 from neurogenesis.conversation.verb_learning import HEEDS, VerbLearner
+from neurogenesis.shared.experience import Diary
 from neurogenesis.transformer.fair_benchmark import DEV_SEEDS, FINAL_SEEDS
 from neurogenesis.world.home_people import DOINGS, PLACES, SAFE_THINGS, SAID, Afternoon, Doing, Person, is_done, rooms_of
 from neurogenesis.world.home_world import ACTIONS, HomeWorld
@@ -62,6 +65,7 @@ class Trial:
     """A new day, and something to do."""
 
     def __init__(self, home: HomeWorld, what: str, seed: int):
+        self.seed = seed
         rng = np.random.default_rng(seed + 230_000)
         self.what, self.world = what, home.copy(seed + 41)
         self.place = str(rng.choice(PLACES)) if what == "bring" else "cupboard" if what == "open" else None
@@ -82,6 +86,19 @@ class Trial:
 
     def fresh(self) -> "Trial":
         return copy.deepcopy(self)
+
+    def ready(self, trained: Doer) -> Tuple["Trial", Doer]:
+        """Share the frozen model, never the attempts or plans from another test."""
+        trial = self.fresh()
+        doer = copy.copy(trained)
+        doer.learning = False
+        doer.rng = np.random.default_rng(self.seed + 250_000)
+        doer.tried = trained.tried.copy()
+        doer.diary = Diary()
+        doer.map, doer.hunches = SituationMap(), SituationMap()
+        doer._predicted = {}
+        doer.move_to(trial.world)
+        return trial, doer
 
 
 def by_chance(trial: Trial, rng: np.random.Generator) -> bool:
@@ -133,18 +150,13 @@ def run_seed(seed: int, folder: str) -> Dict[str, Any]:
     trials = [Trial(home, d, 1000 * seed + 10 * k + i) for k in range(DAYS) for i, d in enumerate(DOINGS)]
     out: Dict[str, List[float]] = defaultdict(list)
 
-    def ready(trial: Trial) -> Tuple[Trial, Doer]:
-        trial = trial.fresh()
-        doer.move_to(trial.world)
-        return trial, doer
-
     def note(name: str, trial: Trial, right: bool) -> None:
         out[name].append(right)
         out[f"{name}: {trial.what}"].append(right)
 
     for trial in trials:
         note("random_actions", trial, by_chance(trial.fresh(), rng))
-        t, d = ready(trial)
+        t, d = trial.ready(doer)
         note("told_goal", trial, by_wish(t, d, t.name, GOALS[t.what](t.world, t.place)))
     for heeds in HEEDS:
         verbs = VerbLearner(model, seed, heeds)
@@ -159,11 +171,11 @@ def run_seed(seed: int, folder: str) -> Dict[str, Any]:
             if n not in TESTED_AFTER:
                 continue
             for trial in trials:
-                t, d = ready(trial)
+                t, d = trial.ready(doer)
                 thing, wish = d.understand(t.order(words[t.what]), verbs)
                 note(f"{heeds} {n}", trial, by_wish(t, d, thing, wish))
                 if heeds == "sentence":
-                    t, d = ready(trial)
+                    t, d = trial.ready(doer)
                     note(f"copying {n}", trial, by_copying(t, d, last[t.what]))
         if not verbs.net.verify_dales_law():
             raise AssertionError("Dale's law is broken")

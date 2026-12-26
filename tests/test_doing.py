@@ -68,3 +68,17 @@ def test_carries_out_what_it_wants(life):
 def test_without_a_wish_it_does_nothing(life):
     _, doer, _ = life
     assert doer.carry_out("lemon", {})[0] == 0
+
+
+def test_one_condition_cannot_teach_the_next_what_was_tried(life):
+    home, trained, _ = life
+    initial = trained.tried.copy()
+    trial = Trial(home, "heat", 172)
+    first, actor = trial.ready(trained)
+    outcome = actor.carry_out(first.name, GOALS["heat"](first.world, first.place))
+    again, other = trial.ready(trained)
+    assert len(actor.diary) > 0 and not other.diary
+    assert actor.tried != initial
+    assert trained.tried == other.tried == initial
+    assert actor.map is not other.map and actor.hunches is not other.hunches
+    assert other.carry_out(again.name, GOALS["heat"](again.world, again.place)) == outcome

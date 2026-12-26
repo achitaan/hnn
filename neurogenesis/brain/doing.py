@@ -13,7 +13,7 @@ the consequences of one's own actions, and that a verb is a wish to bring about 
 
 from __future__ import annotations
 
-from typing import Any, Dict, Optional, Sequence, Set, Tuple
+from typing import Any, Dict, Optional, Sequence, Tuple
 
 from neurogenesis.brain.acting import HAND, Actor, Situation
 from neurogenesis.conversation.verb_learning import SENTENCE, VerbLearner
