@@ -65,6 +65,14 @@ Replacing a neuron or synapse vector also refreshes the layout and native pointe
 
 The wheel was installed in both a target directory and a separate installation prefix. Each installation located the same Studio assets from `web/`. To select the training data and reports for Studio, put the directory options before the command, e.g. `python -m neurogenesis --checkpoint-dir my-run --results-dir my-scores serve`. Reference checkpoints stay in the source checkout.
 
+### Where the native kernel saves time
+
+The [CPU measurements and commands](engine-performance.md) compare the same two builds on EPYC 7713 and 4564P hosts. The revised queue keeps delayed external inputs in time order and consults the spike log to recover each source. It still resolves ties in enqueue order and reads plastic weights on arrival. Homeostasis reuses one scale per target where that helps. AVX2 applies independent updates while preserving each sum's order.
+
+At the same worker count the revised kernel was faster in 1,031 of 1,080 cases. The median speedup was 1.061× overall, 1.863× on probe-heavy inputs and 2.302× on coincident inputs. Of 240 scaling cases, 12 were slower. With 64 synapses per target the median speedups were 1.99× for normalization, 1.86× for capping and 3.66× for sleep. In [seven HNN tasks](../results/engine_workloads_dev.json), sorting practice on 32 items reached 1.62× and sensory learning came in at 0.99×. Both kernels made the same 35,076 sensory weight changes.
+
+A [batch of independent networks](engine-performance.md#running-independent-networks-in-python) can use several workers without changing the order of spikes within any member. On eight 4,096-cell networks, eight workers gave 3.88× the median throughput of one worker in the native harness. At 128 cells with fan-out 8 and 5% activity, that ratio dropped to 0.29×. Measure the workload before choosing the worker count.
+
 ### Which work benefits from sparse multiplication?
 
 The [CPU and GPU comparison](propagation-performance.md) times frozen projections separately from simulation. Six sweeps crossed three network sizes, three edge densities, two layouts, three activity levels and three batch sizes. Across all ten methods the GPU won 107–119 of the 162 cases per sweep with device-resident inputs, or 55–70 with packing and transfers. Requiring the same float32 addition order left 51–70 GPU wins with those costs. No GPU is needed for HNN.

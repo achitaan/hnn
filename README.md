@@ -13,6 +13,8 @@ The spiking networks learn locally, without backpropagation. A C++17 event queue
 
 The object tests use a small simulated world. These results measure specific tasks with a limited vocabulary. `gpt-train --everything` trains a new model with a larger sensory circuit. See [the integration checks](docs/integration.md) for the training comparison, controls for position bias and tests on development data. See [Quick Start](#quick-start) to use the supplied checkpoints.
 
+[CPU benchmarks](docs/engine-performance.md) cover the C++ event queue, vectorized weight updates and [running independent networks on several CPU cores](docs/engine-performance.md#running-independent-networks-in-python). A single network still fires one neuron at a time.
+
 [CPU and GPU experiments](docs/propagation-performance.md) compare sparse multiplication and ordered spike delivery. Large speech practice batches can skip unchanged weights. The simulator still runs on the CPU and needs no CUDA installation.
 
 ## Sensory curriculum
@@ -175,8 +177,9 @@ pytest -v
 neurogenesis/
 ├── neurogenesis/
 │   ├── engine/
-│   │   ├── spiking_core.cpp          # C++17 continuous-time min-heap ALIF + STDP + SHY kernel
+│   │   ├── spiking_core.cpp          # C++17 timing wheel and heap for ALIF, STDP and sleep
 │   │   ├── network.py                # Python wrapper + pure-Python heap reference engine
+│   │   ├── batch.py                  # Independent copies with one learning history each
 │   │   └── encoders.py               # 96D Retina/LGN/V1 + Gaussian Touch/Taste/Sound spike encoders
 │   ├── world/
 │   │   └── sensory_world.py          # 24 core + 6 novel embodied concepts & procedural 24x24 renderer

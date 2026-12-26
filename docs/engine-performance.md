@@ -36,7 +36,7 @@ An AVX2 gather experiment filtered outgoing currents in groups of eight during i
 
 Across [1,080 native comparisons](../results/engine_native_dev.json), the median wall speedup was **1.061×**. All spike, state and weight digests matched across kernels, worker counts and hosts for the same workload. All 444 learning cases changed weights and all 636 inference cases left them unchanged. The median was 1.071× for inference and 1.052× for learning. With the probe-heavy and coincident stress tests set aside, the other 1,024 cases had a median of 1.058×.
 
-The two RunPod CPU hosts each exposed eight logical CPUs to the process. Both used Python 3.12.16 and NumPy 2.3.5. Results pool seeds 1 and 17. Each speedup is the original elapsed time divided by the revised time at the **same worker count**, taking the median of the paired ratios for each case and then the median across cases. Each case counts equally. The workload mix determines the overall median.
+The two RunPod CPU hosts each exposed eight logical CPUs to the process. Both used Python 3.12.16 and NumPy 2.3.5. Results pool starting seeds 1 and 17. Each additional member uses the next seed, giving separate networks for indices 0–7 in each group. Each speedup is the original elapsed time divided by the revised time at the **same worker count**, taking the median of the paired ratios for each case and then the median across cases. Each case counts equally. The workload mix determines the overall median.
 
 | Native workload | Cases per host | EPYC 7713 | EPYC 4564P |
 |---|---:|---:|---:|
@@ -79,6 +79,32 @@ Here the baseline changes. The table compares the **same revised kernel** on eig
 | 4564P | 4,096 | 1.92× | 3.60× | 3.94× |
 
 For 4,096-neuron inference with 64 outgoing connections per neuron and 50% activity, throughput rose from 23.4 to 123.5 networks/s on the 7713 and from 52.9 to 261.3 on the 4564P with eight workers. For small tasks, dispatch costs can dominate. With 128 neurons, fan-out 8 and 5% activity, eight workers delivered only 0.29× and 0.30× serial throughput respectively. Time a representative batch before increasing the worker count.
+
+### Running independent networks in Python
+
+Use [NetworkBatch](../neurogenesis/engine/batch.py) when each input should have its own copy of a compiled network. Choose `workers=1` for serial execution, then measure a representative batch before adding workers. A single learning trajectory stays on the ordinary `net.run` path.
+
+```python
+import numpy as np
+from neurogenesis.engine import EventDrivenSpikingNetwork, NetworkBatch
+
+net = EventDrivenSpikingNetwork(seed=1)
+net.add_population("in", "example", 4, is_input=True)
+net.add_population("out", "example", 3)
+net.add_projection("forward", "in", "out", w_init_range=(.5, .9))
+net.compile()
+
+trains = [(np.array([0., .2]), np.array([i, (i + 1) % 4]),
+           np.array([1.6, 1.6])) for i in range(4)]
+with NetworkBatch(net, size=4, workers=2) as batch:
+    learning = batch.run(trains, enable_learning=True, group_lr={"forward": .05})
+    probes = batch.run(trains)
+    first_weights = batch.members[0].syn_weight.copy()
+```
+
+Every index keeps its own weights across calls. Each call resets membrane state and traces by default. Use `reset_state=False` with continuing timestamps to carry them over too. The template is unchanged. Results follow the input order. The batch holds a full copy of the network per slot plus per-worker scratch space. It rejects `reuse_edge_cache=True` because a member can move between threads. Wait for the call to finish before modifying members or input arrays. If a worker fails, other members may already have learned.
+
+The worker table above measures native calls and dispatch, excluding the public Python wrapper. To measure that wrapper with copies of a feedforward network, run `python -m benchmarks.engine.batches --output batches.json` on an otherwise idle host. The [driver](../benchmarks/engine/batches.py) times construction separately, warms each pool once, rotates the order of the worker counts and compares each slot's spikes, state and weights after every round. Its activity fraction counts a subset of the input half of the network, sampled without replacement.
 
 ### Weight updates between simulations
 
@@ -170,7 +196,8 @@ Each seed produces 270 native cases, excluding combinations with more workers th
 
 ```bash
 python -m benchmarks.engine.workloads "${pair[@]}" --repeats 17 --seed 1 --output "$run/workloads.json"
-python -m pytest -qs tests/test_engine.py tests/test_engine_scheduling.py tests/test_engine_scaling.py
+python tests/compare_engine.py "${pair[@]}" --output "$run/parity.json"
+python -m pytest -qs tests/test_engine*.py
 
 g++ "${flags[@]}" -g "$run/baseline.cpp" -o "$run/baseline-debug.so"
 g++ "${flags[@]}" -g neurogenesis/engine/spiking_core.cpp -o "$run/candidate-debug.so"
@@ -182,3 +209,7 @@ done
 The profiler needs Linux with glibc and GNU binutils. It uses the process profiling timer, so run it separately from other profilers. For the table above, sum the `inner` counts on lines 32–290 of the original source. The corresponding lines in the revised source are 41–331. These ranges end immediately before the floating-point clamp.
 
 The [engine tests](../tests/test_engine.py) compare spike timing and learning against the Python heap. [Scheduling tests](../tests/test_engine_scheduling.py) exercise equal arrivals, fractions of a tick, out-of-window inputs, early termination, a weight update between two in-flight arrivals, mixed network sizes and parallel runs with learning. [Scaling tests](../tests/test_engine_scaling.py) compare the bits of the weights and thresholds through repeated updates, including signed zeros, one-float32-step neighbours of the cutoffs, scalar tails and disabled posts.
+
+The [randomized comparison](../tests/compare_engine.py) tries out-of-window inputs, time increments near machine precision, shuffled and tied arrivals, lesions, transmission gains, learning, cached inference and spike caps. In the [saved run](../results/engine_parity_dev.json), four libraries and the Python heap agreed bit for bit on 1,500 episodes across 300 seeds, with 33,846 spikes and 150,345 deliveries. Independent tests compared 628,736 weights plus thresholds over 512 seeds with short rows, vector tails, signed zeros and values on both sides of a cutoff. Those tests also inject infinities and NaNs into isolated scaling calls.
+
+The library hashes in that report are in command-line order. We used the original and revised x86-64-v3 binaries, the revised native build and the revised generic x86-64 build with contraction off, in that order. The example above compares the first two with Python. Pass the other library paths as additional positional arguments for the full check. Different compilers, processor targets and source paths can change the library hashes.
