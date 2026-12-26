@@ -1,0 +1,103 @@
+{
+ "note": "Share of follow-ups in unheard wordings (SAME_AGAIN_FINAL, one run) that are answered rightly, with things pointed out as in the lessons and as in FINAL_5, and turns right in the conversations of FINAL_5 (its second use). Same brains with and without expecting a follow-up.",
+ "not expecting": [
+  {
+   "seed": 1001,
+   "lesson": 0.6319444444444444,
+   "final_5": 0.5,
+   "every turn": 0.8984848484848484
+  },
+  {
+   "seed": 1002,
+   "lesson": 0.6891891891891891,
+   "final_5": 0.5540540540540541,
+   "every turn": 0.8757575757575757
+  },
+  {
+   "seed": 1003,
+   "lesson": 0.656934306569343,
+   "final_5": 0.5036496350364964,
+   "every turn": 0.9075757575757576
+  },
+  {
+   "seed": 1004,
+   "lesson": 0.7253521126760564,
+   "final_5": 0.647887323943662,
+   "every turn": 0.906060606060606
+  },
+  {
+   "seed": 1005,
+   "lesson": 0.5869565217391305,
+   "final_5": 0.6159420289855072,
+   "every turn": 0.8757575757575757
+  },
+  {
+   "seed": 1006,
+   "lesson": 0.6304347826086957,
+   "final_5": 0.572463768115942,
+   "every turn": 0.9015151515151515
+  },
+  {
+   "seed": 1007,
+   "lesson": 0.6551724137931034,
+   "final_5": 0.6275862068965518,
+   "every turn": 0.8909090909090909
+  },
+  {
+   "seed": 1008,
+   "lesson": 0.668918918918919,
+   "final_5": 0.6013513513513513,
+   "every turn": 0.8787878787878788
+  }
+ ],
+ "expecting": [
+  {
+   "seed": 1001,
+   "lesson": 0.7916666666666666,
+   "final_5": 0.625,
+   "every turn": 0.906060606060606
+  },
+  {
+   "seed": 1002,
+   "lesson": 0.777027027027027,
+   "final_5": 0.6486486486486487,
+   "every turn": 0.8803030303030303
+  },
+  {
+   "seed": 1003,
+   "lesson": 0.781021897810219,
+   "final_5": 0.635036496350365,
+   "every turn": 0.9
+  },
+  {
+   "seed": 1004,
+   "lesson": 0.8169014084507042,
+   "final_5": 0.7605633802816901,
+   "every turn": 0.9106060606060606
+  },
+  {
+   "seed": 1005,
+   "lesson": 0.7536231884057971,
+   "final_5": 0.7608695652173914,
+   "every turn": 0.8818181818181818
+  },
+  {
+   "seed": 1006,
+   "lesson": 0.782608695652174,
+   "final_5": 0.7608695652173914,
+   "every turn": 0.9090909090909091
+  },
+  {
+   "seed": 1007,
+   "lesson": 0.7655172413793103,
+   "final_5": 0.6689655172413793,
+   "every turn": 0.8924242424242425
+  },
+  {
+   "seed": 1008,
+   "lesson": 0.7905405405405406,
+   "final_5": 0.75,
+   "every turn": 0.8833333333333333
+  }
+ ]
+}

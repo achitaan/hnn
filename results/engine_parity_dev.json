@@ -1,0 +1,22 @@
+{
+  "numpy": "2.3.5",
+  "python_reference": true,
+  "libraries": [
+    "ef315cd765953bd40b1f6d86bb33e52265aef129e7345d4960d6dc1054c2952a",
+    "f6f54a09f55094072642fd6a49ec86961bf0905799ceacef574e141882ad4471",
+    "09e241bf6760b7c15fe621a11d169156c240bb9a583225dc0815ce093e454ef1",
+    "fb61b681af7b96361f05b5165fa0bd5a616c15dce9361e51b4919fcd5daa7ade"
+  ],
+  "scheduling": {
+    "seeds": 300,
+    "episodes": 1500,
+    "spikes": 33846,
+    "deliveries": 150345,
+    "trace_state_sha256": "c76efbc068e18e36949a9b23e0e44d033f8d6bb8a127d8d3fa578d0542c261bd"
+  },
+  "scaling": {
+    "seeds": 512,
+    "weights_checked": 628736,
+    "weight_threshold_sha256": "863eab3912a2acadb1c7b6b5b85d2b7e470ad64bf87ecc49d164afeec10c7460"
+  }
+}

@@ -1,18 +1,17 @@
-"""
-Standalone Web Exporter for NeuroGenesis.
+"""Export a sensory checkpoint as a static HTML snapshot and a JSON bundle.
 
-Exports the trained 932-neuron Stage 6 developmental connectome (pruned sparse weights,
-generative mental imagery banks, all 30 embodied concepts, developmental stage metadata,
-and scientific benchmark report) into a self-contained JSON bundle and standalone HTML studio
-running the continuous-time min-heap event-driven ALIF spiking engine directly in JavaScript.
+The bundle stores pruned synapses, imagery, reference concepts, training stages
+and an optional benchmark report. The live Studio and simulation use `serve`.
 """
 
 from __future__ import annotations
 
 import base64
 import json
+from html import escape
+from importlib import metadata
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict
 
 import numpy as np
 
@@ -22,10 +21,27 @@ from neurogenesis.world.sensory_world import (
     ALL_CONCEPTS,
     ATTRIBUTE_WORDS,
     CONCEPT_SPECS,
-    CORE_CONCEPTS,
-    NOVEL_CONCEPTS,
     EmbodiedWorld,
 )
+
+
+def studio_web_dir() -> Path:
+    """Find the same Studio assets in a checkout, a target install or a virtual environment."""
+    root = Path(__file__).resolve().parents[1]
+    if (root / "pyproject.toml").is_file() and (root / "web" / "index.html").is_file():
+        return root / "web"
+    assets = Path("share/neurogenesis/web")
+    if (root / assets / "index.html").is_file():
+        return root / assets
+    # A wheel installer can place data outside site-packages. Its RECORD
+    # locates that directory even for user installations and custom prefixes.
+    try:
+        for entry in metadata.files("neurogenesis") or ():
+            if entry.parts[-4:] == (*assets.parts, "index.html"):
+                return Path(entry.locate()).resolve().parent
+    except metadata.PackageNotFoundError:
+        pass
+    return root / assets
 
 
 def export_brain_bundle(
@@ -159,29 +175,57 @@ def export_standalone_studio(
     out_path = Path(output_html)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     bundle_path = out_path.with_suffix(".bundle.json")
-    bundle_path.write_text(json.dumps(bundle))
+    data = json.dumps(bundle, allow_nan=False)
+    bundle_path.write_text(data, encoding="utf8")
 
-    # Build self-contained HTML referencing embedded bundle + web studio UI
-    pkg_root = Path(__file__).resolve().parents[1]
-    css_text = (pkg_root / "web" / "styles.css").read_text() if (pkg_root / "web" / "styles.css").exists() else ""
+    # The HTML parser recognizes an end tag even inside application/json.
+    embedded = data.replace("<", r"\u003c")
+    css = studio_web_dir() / "styles.css"
+    css_text = css.read_text(encoding="utf8") if css.is_file() else ""
+    title = f"NeuroGenesis · {bundle['n_neurons']:,} neurons"
+    summary = bundle["summary"]
+    rows = "".join(
+        f"<tr><td>{escape(p['name'])}</td><td>{escape(p['region'])}</td>"
+        f"<td>{'Input' if p['inp'] else 'Inhibitory' if p['inh'] else 'Excitatory'}</td>"
+        f"<td>{p['size']:,}</td></tr>"
+        for p in bundle["populations"]
+    )
+    report = "A benchmark report is included." if bundle["benchmarks"] is not None else ""
     html_out = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NeuroGenesis — Exported 932-Neuron Spiking Brain Bundle</title>
-  <style>{css_text}</style>
+  <title>{title}</title>
+  <style>{css_text}
+    .main-wrap {{ max-width: 860px }}
+    .panel {{ overflow-x: auto }}
+    summary {{ cursor: pointer }}
+  </style>
 </head>
 <body>
-  <div class="main-wrap">
-    <div class="panel">
-      <div class="panel-title"><span>NeuroGenesis Exported 932-Neuron Connectome Bundle</span><span class="pill ok">Self-Contained</span></div>
-      <p>Exported <strong>{bundle['n_neurons']}</strong> neurons and <strong>{bundle['n_synapses_exported']:,}</strong> active pruned synapses (from {bundle['n_synapses_full']:,} full connectome synapses), all {len(bundle['concepts'])} embodied concepts, top-down mental imagery fields, and benchmark results.</p>
-      <p>For live interactive exploration, open <code>neurogenesis_studio.html</code> in the Artifacts panel or run <code>python -m neurogenesis serve</code>.</p>
-    </div>
-  </div>
-  <script id="neurogenesis-bundle" type="application/json">{json.dumps(bundle)}</script>
+  <main class="main-wrap">
+    <header>
+      <h1>{title}</h1>
+      <p>Sensory checkpoint · Stage {summary['current_stage']} · {summary['total_experiences']:,} experiences</p>
+    </header>
+    <section class="panel">
+      <h2 class="panel-title">Connections</h2>
+      <p>The checkpoint has {bundle['n_synapses_full']:,} synapses across {len(bundle['group_order'])} pathways.
+         The export retains {bundle['n_synapses_exported']:,} synapses.</p>
+      <p>The embedded data include sensory imagery and {len(bundle['concepts'])} reference concepts. {report}</p>
+      <details>
+        <summary>Explore {len(bundle['populations'])} neuron populations</summary>
+        <table class="data-table">
+          <thead><tr><th>Population</th><th>Region</th><th>Type</th><th>Neurons</th></tr></thead>
+          <tbody>{rows}</tbody>
+        </table>
+      </details>
+    </section>
+    <p>Run <code>python -m neurogenesis serve</code> from the project directory for live simulation.</p>
+  </main>
+  <script id="neurogenesis-bundle" type="application/json">{embedded}</script>
 </body>
 </html>"""
-    out_path.write_text(html_out)
+    out_path.write_text(html_out, encoding="utf8")
     return out_path

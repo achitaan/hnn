@@ -1,7 +1,7 @@
 """
 FastAPI Backend for NeuroGenesis Brain Studio.
 
-Exposes the live 932-neuron continuous-time event-driven spiking brain over REST JSON,
+Exposes the loaded continuous-time event-driven spiking brain over REST JSON,
 returning exact chronological one-neuron-at-a-time spike traces, top-down cross-modal
 mental imagery, developmental stage switching (Stages 1-6), online few-shot neurogenesis,
 offline sleep consolidation, cortical lesion simulation, and benchmark telemetry.
@@ -23,6 +23,7 @@ from pydantic import BaseModel, Field
 
 from neurogenesis.brain.connectome import DEVELOPMENTAL_STAGES, NeuroGenesisBrain
 from neurogenesis.engine.encoders import SOUND_DIMS, TASTE_DIMS, TOUCH_DIMS
+from neurogenesis.export_web import studio_web_dir
 from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
 from neurogenesis.world.sensory_world import (
     ALL_CONCEPTS,
@@ -451,7 +452,7 @@ def create_app(
     pkg_root = Path(__file__).resolve().parents[2]
     ckpt_path = Path(checkpoint_dir) if checkpoint_dir is not None else pkg_root / "checkpoints"
     res_path = Path(results_dir) if results_dir is not None else pkg_root / "results"
-    web_path = Path(web_dir) if web_dir is not None else pkg_root / "web"
+    web_path = Path(web_dir) if web_dir is not None else studio_web_dir()
 
     runtime = BrainStudioRuntime(ckpt_path, res_path)
 

@@ -77,6 +77,27 @@ def test_only_a_coin_opens_a_locked_cupboard():
     assert moved.doors == home.doors and moved.stove != home.stove
 
 
+@pytest.mark.parametrize("columns,cupboards,reused", [(2, 2, 2), (3, 3, 1), (3, 2, 0)])
+def test_rearranging_a_crowded_home_reuses_only_unavoidable_rooms(monkeypatch, columns, cupboards, reused):
+    home = HomeWorld(1, columns=columns, cupboards=cupboards, locked=1)
+    place = HomeWorld._place_furniture
+    attempts = 0
+
+    def bounded(world):
+        nonlocal attempts
+        attempts += 1
+        assert attempts < 100, "no possible furniture layout"
+        place(world)
+
+    monkeypatch.setattr(HomeWorld, "_place_furniture", bounded)
+    moved = home.rearranged(3)
+    assert moved.stove != home.stove and moved.freezer != home.freezer
+    assert moved.doors == home.doors and moved.locked_cupboards == {moved.cupboards[0]}
+    occupied = {moved.stove, moved.freezer, *moved.cupboards}
+    assert len(occupied) == cupboards + 2
+    assert len(occupied & {home.stove, home.freezer}) == reused
+
+
 def test_learns_two_ways_to_the_same_change():
     """A shut cupboard opens for anyone, a locked one only with a coin in the hand."""
     net, rng = ConsequenceNet(0), np.random.default_rng(0)

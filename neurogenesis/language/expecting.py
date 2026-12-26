@@ -45,8 +45,9 @@ class Expecting:
     ROOM = 4096          # cues that can have a neuron of their own; later ones go unnoticed (more did not help, and cost time)
     SEEN = 3             # a cue gets a neuron of its own the third time it is met
 
-    def __init__(self, seed: int, n_cues: int = 4096, n_next: int = 256, use_cpp: bool = True):
+    def __init__(self, seed: int, n_cues: int = 4096, n_next: int = 256, use_cpp: bool = True, room: Optional[int] = None):
         self.seed = seed
+        self.room = self.ROOM if room is None else room
         self.backend = "cpp" if use_cpp else "python"
         self.cues: Dict[Hashable, int] = {}
         self.met: Dict[Hashable, int] = {}
@@ -77,15 +78,19 @@ class Expecting:
         self.sizes.append((n_cues, n_next))
 
     def _cue_neurons(self, cues: Cues, learning: bool) -> np.ndarray:
-        if learning:
+        if learning and len(self.cues) < self.room:
             for c in cues:
                 if c not in self.cues:
                     self.met[c] = self.met.get(c, 0) + 1
-                    if self.met[c] >= self.SEEN and len(self.cues) < self.ROOM:
+                    if self.met[c] >= self.SEEN:
                         if len(self.cues) >= self.sizes[-1][0]:
                             self._grow(2 * self.sizes[-1][0], self.sizes[-1][1])
                         self.cues[c] = len(self.cues)
                         del self.met[c]
+                        if len(self.cues) == self.room:
+                            # No further cue can acquire a neuron in this circuit.
+                            self.met.clear()
+                            break
         return np.array(sorted({self.cues[c] for c in cues if c in self.cues}), dtype=np.int32)
 
     def _thing(self, thing: Hashable, learning: bool) -> Optional[int]:
@@ -203,14 +208,14 @@ class Expecting:
     # -- Saving ----------------------------------------------------------------------
     def state(self) -> Dict[str, object]:
         """Everything but the synapses, as plain lists (see `restore`)."""
-        return {"seed": self.seed, "sizes": [list(s) for s in self.sizes], "cues": [list(c) for c in self.cues],
+        return {"seed": self.seed, "room": self.room, "sizes": [list(s) for s in self.sizes], "cues": [list(c) for c in self.cues],
                 "things": [list(t) if isinstance(t, tuple) else t for t in self.things]}
 
     @classmethod
     def restore(cls, state: Dict[str, object], weights: np.ndarray, use_cpp: bool = True) -> "Expecting":
         """The circuit as it was: grown again in the same steps, then given its synapses."""
         (n_cues, n_next), *later = [tuple(s) for s in state["sizes"]]
-        out = cls(seed=int(state["seed"]), n_cues=n_cues, n_next=n_next, use_cpp=use_cpp)
+        out = cls(seed=int(state["seed"]), n_cues=n_cues, n_next=n_next, use_cpp=use_cpp, room=state.get("room"))
         for size in later:
             out._grow(*size)
         assert len(weights) == len(out.net.syn_weight), "not the circuit these synapses belong to"

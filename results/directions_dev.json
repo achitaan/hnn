@@ -1,0 +1,1269 @@
+{
+  "seeds": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "final": false,
+  "original_combined": {
+    "1": {
+      "next_to_not": {
+        "n": 54,
+        "second_position": 53,
+        "target_paired_in_training": 41
+      },
+      "left_or_right_of_not": {
+        "n": 55,
+        "second_position": 32,
+        "target_paired_in_training": 45
+      },
+      "left_or_right_of_quality_not": {
+        "n": 150,
+        "second_position": 79,
+        "target_paired_in_training": 112
+      },
+      "next_to_quality_not": {
+        "n": 150,
+        "second_position": 144,
+        "target_paired_in_training": 112
+      },
+      "left_of_left_of": {
+        "n": 56,
+        "second_position": 3,
+        "target_paired_in_training": 45
+      }
+    },
+    "2": {
+      "next_to_not": {
+        "n": 67,
+        "second_position": 65,
+        "target_paired_in_training": 49
+      },
+      "left_or_right_of_not": {
+        "n": 56,
+        "second_position": 30,
+        "target_paired_in_training": 41
+      },
+      "next_to_quality_not": {
+        "n": 150,
+        "second_position": 146,
+        "target_paired_in_training": 112
+      },
+      "left_or_right_of_quality_not": {
+        "n": 150,
+        "second_position": 75,
+        "target_paired_in_training": 115
+      },
+      "left_of_left_of": {
+        "n": 62,
+        "second_position": 1,
+        "target_paired_in_training": 53
+      }
+    },
+    "3": {
+      "left_or_right_of_not": {
+        "n": 67,
+        "second_position": 29,
+        "target_paired_in_training": 49
+      },
+      "next_to_not": {
+        "n": 57,
+        "second_position": 55,
+        "target_paired_in_training": 41
+      },
+      "left_or_right_of_quality_not": {
+        "n": 150,
+        "second_position": 74,
+        "target_paired_in_training": 108
+      },
+      "next_to_quality_not": {
+        "n": 150,
+        "second_position": 148,
+        "target_paired_in_training": 110
+      },
+      "left_of_left_of": {
+        "n": 52,
+        "second_position": 3,
+        "target_paired_in_training": 41
+      }
+    },
+    "4": {
+      "left_or_right_of_not": {
+        "n": 76,
+        "second_position": 34,
+        "target_paired_in_training": 61
+      },
+      "next_to_not": {
+        "n": 69,
+        "second_position": 67,
+        "target_paired_in_training": 51
+      },
+      "next_to_quality_not": {
+        "n": 150,
+        "second_position": 148,
+        "target_paired_in_training": 114
+      },
+      "left_or_right_of_quality_not": {
+        "n": 150,
+        "second_position": 84,
+        "target_paired_in_training": 111
+      },
+      "left_of_left_of": {
+        "n": 58,
+        "second_position": 1,
+        "target_paired_in_training": 44
+      }
+    }
+  },
+  "summary": {
+    "original_twice": {
+      "accuracy": {
+        "learned": 0.9462566771382122,
+        "listed": 0.11424858511899669,
+        "endpoint": 0.9298197631067486,
+        "learned_minus_listed": {
+          "mean": 0.8320080920192156,
+          "low": 0.6414694350650048,
+          "high": 1.0225467489734263
+        },
+        "learned_minus_endpoint": {
+          "mean": 0.01643691403146355,
+          "low": -0.051980828622643346,
+          "high": 0.08485465668557045
+        }
+      }
+    },
+    "twice": {
+      "accuracy": {
+        "learned": 0.9270269473899864,
+        "listed": 0.10424934612360909,
+        "endpoint": 0.5,
+        "reference_steps": 0.9297860789816652,
+        "learned_minus_listed": {
+          "mean": 0.8227776012663773,
+          "low": 0.6657937732432835,
+          "high": 0.9797614292894712
+        },
+        "learned_minus_endpoint": {
+          "mean": 0.4270269473899865,
+          "low": 0.3977381686536392,
+          "high": 0.45631572612633375
+        },
+        "learned_minus_reference_steps": {
+          "mean": -0.0027591315916787595,
+          "low": -0.009941210151154862,
+          "high": 0.004422946967797344
+        }
+      },
+      "endpoint": {
+        "learned": 0.9242678157983076,
+        "listed": 0.19102072750362845,
+        "endpoint": 1.0,
+        "reference_steps": 0.941234238161883,
+        "learned_minus_listed": {
+          "mean": 0.7332470882946792,
+          "low": 0.4307528006147292,
+          "high": 1.0357413759746292
+        },
+        "learned_minus_endpoint": {
+          "mean": -0.07573218420169231,
+          "low": -0.10525791694314227,
+          "high": -0.046206451460242354
+        },
+        "learned_minus_reference_steps": {
+          "mean": -0.016966422363575345,
+          "low": -0.039959754656860434,
+          "high": 0.006026909929709744
+        }
+      },
+      "interior": {
+        "learned": 0.9297860789816652,
+        "listed": 0.017477964743589744,
+        "endpoint": 0.0,
+        "reference_steps": 0.9183379198014475,
+        "learned_minus_listed": {
+          "mean": 0.9123081142380753,
+          "low": 0.8843281935426216,
+          "high": 0.9402880349335291
+        },
+        "learned_minus_endpoint": {
+          "mean": 0.9297860789816652,
+          "low": 0.8990117271496142,
+          "high": 0.9605604308137162
+        },
+        "learned_minus_reference_steps": {
+          "mean": 0.01144815918021777,
+          "low": 0.0008034951428821692,
+          "high": 0.022092823217553372
+        }
+      },
+      "both_qualities": {
+        "learned": 0.8606378985737981,
+        "listed": 0.013271233974358974,
+        "endpoint": 0.0,
+        "reference_steps": 0.8653548797058735,
+        "learned_minus_listed": {
+          "mean": 0.8473666645994392,
+          "low": 0.8078534947035135,
+          "high": 0.8868798344953649
+        },
+        "learned_minus_endpoint": {
+          "mean": 0.8606378985737981,
+          "low": 0.8010768300708342,
+          "high": 0.9201989670767621
+        },
+        "learned_minus_reference_steps": {
+          "mean": -0.004716981132075471,
+          "low": -0.01972852030794201,
+          "high": 0.010294558043791072
+        }
+      },
+      "both_orders": {
+        "learned": 0.8685865810402535,
+        "listed": 0.0013020833333333333,
+        "endpoint": 0.0,
+        "reference_steps": 0.8685865810402535,
+        "learned_minus_listed": {
+          "mean": 0.8672844977069202,
+          "low": 0.800515113028386,
+          "high": 0.9340538823854544
+        },
+        "learned_minus_endpoint": {
+          "mean": 0.8685865810402535,
+          "low": 0.7995061740457093,
+          "high": 0.9376669880347978
+        },
+        "learned_minus_reference_steps": {
+          "mean": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        }
+      },
+      "all_four": {
+        "learned": 0.7640978742730765,
+        "listed": 0.0,
+        "endpoint": 0.0,
+        "reference_steps": 0.7640978742730765,
+        "learned_minus_listed": {
+          "mean": 0.7640978742730765,
+          "low": 0.655233295546157,
+          "high": 0.8729624529999961
+        },
+        "learned_minus_endpoint": {
+          "mean": 0.7640978742730765,
+          "low": 0.655233295546157,
+          "high": 0.8729624529999961
+        },
+        "learned_minus_reference_steps": {
+          "mean": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        }
+      }
+    },
+    "original_invented": {
+      "accuracy": {
+        "learned": 0.9450000000000001,
+        "listed": 0.33125,
+        "endpoint": 0.9275,
+        "learned_minus_listed": {
+          "mean": 0.61375,
+          "low": 0.15844625732749096,
+          "high": 1.069053742672509
+        },
+        "learned_minus_endpoint": {
+          "mean": 0.017499999999999988,
+          "low": -0.020099136198048942,
+          "high": 0.05509913619804892
+        }
+      }
+    },
+    "invented": {
+      "accuracy": {
+        "learned": 0.9131346966852779,
+        "listed": 0.19395271942231174,
+        "endpoint": 0.5,
+        "reference_steps": 0.9297860789816652,
+        "learned_minus_listed": {
+          "mean": 0.7191819772629661,
+          "low": 0.4311903452236673,
+          "high": 1.007173609302265
+        },
+        "learned_minus_endpoint": {
+          "mean": 0.4131346966852778,
+          "low": 0.38970741538307035,
+          "high": 0.43656197798748525
+        },
+        "learned_minus_reference_steps": {
+          "mean": -0.01665138229638735,
+          "low": -0.025481711728619398,
+          "high": -0.007821052864155305
+        }
+      },
+      "endpoint": {
+        "learned": 0.8899108037627242,
+        "listed": 0.26293687150114037,
+        "endpoint": 1.0,
+        "reference_steps": 0.941234238161883,
+        "learned_minus_listed": {
+          "mean": 0.6269739322615839,
+          "low": 0.2769628030061513,
+          "high": 0.9769850615170166
+        },
+        "learned_minus_endpoint": {
+          "mean": -0.11008919623727575,
+          "low": -0.17804675182125915,
+          "high": -0.04213164065329236
+        },
+        "learned_minus_reference_steps": {
+          "mean": -0.05132343439915879,
+          "low": -0.09586789449459557,
+          "high": -0.006778974303722013
+        }
+      },
+      "interior": {
+        "learned": 0.9363585896078316,
+        "listed": 0.12496856734348309,
+        "endpoint": 0.0,
+        "reference_steps": 0.9183379198014475,
+        "learned_minus_listed": {
+          "mean": 0.8113900222643484,
+          "low": 0.5244668258665497,
+          "high": 1.0983132186621472
+        },
+        "learned_minus_endpoint": {
+          "mean": 0.9363585896078316,
+          "low": 0.9099438758819538,
+          "high": 0.9627733033337094
+        },
+        "learned_minus_reference_steps": {
+          "mean": 0.018020669806384088,
+          "low": -0.03598263810752042,
+          "high": 0.0720239777202886
+        }
+      },
+      "both_qualities": {
+        "learned": 0.838809866290493,
+        "listed": 0.02622359039769754,
+        "endpoint": 0.0,
+        "reference_steps": 0.8653548797058735,
+        "learned_minus_listed": {
+          "mean": 0.8125862758927955,
+          "low": 0.7273962634021836,
+          "high": 0.8977762883834075
+        },
+        "learned_minus_endpoint": {
+          "mean": 0.838809866290493,
+          "low": 0.7930458030991074,
+          "high": 0.8845739294818786
+        },
+        "learned_minus_reference_steps": {
+          "mean": -0.026545013415380653,
+          "low": -0.04640172168651359,
+          "high": -0.00668830514424772
+        }
+      },
+      "both_orders": {
+        "learned": 0.8685865810402535,
+        "listed": 0.0,
+        "endpoint": 0.0,
+        "reference_steps": 0.8685865810402535,
+        "learned_minus_listed": {
+          "mean": 0.8685865810402535,
+          "low": 0.7995061740457093,
+          "high": 0.9376669880347978
+        },
+        "learned_minus_endpoint": {
+          "mean": 0.8685865810402535,
+          "low": 0.7995061740457093,
+          "high": 0.9376669880347978
+        },
+        "learned_minus_reference_steps": {
+          "mean": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        }
+      },
+      "all_four": {
+        "learned": 0.7640978742730765,
+        "listed": 0.0,
+        "endpoint": 0.0,
+        "reference_steps": 0.7640978742730765,
+        "learned_minus_listed": {
+          "mean": 0.7640978742730765,
+          "low": 0.655233295546157,
+          "high": 0.8729624529999961
+        },
+        "learned_minus_endpoint": {
+          "mean": 0.7640978742730765,
+          "low": 0.655233295546157,
+          "high": 0.8729624529999961
+        },
+        "learned_minus_reference_steps": {
+          "mean": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        }
+      }
+    },
+    "direct": {
+      "accuracy": {
+        "learned": 0.8934622504208505,
+        "listed": 0.88157281916758,
+        "learned_minus_listed": {
+          "mean": 0.01188943125327055,
+          "low": -0.0013667618573886889,
+          "high": 0.025145624363929787
+        }
+      },
+      "endpoint": {
+        "learned": 0.9183379198014475,
+        "listed": 0.9099776045214892,
+        "learned_minus_listed": {
+          "mean": 0.008360315279958175,
+          "low": -0.0007071573376846718,
+          "high": 0.01742778789760102
+        }
+      },
+      "interior": {
+        "learned": 0.8685865810402535,
+        "listed": 0.8531680338136706,
+        "learned_minus_listed": {
+          "mean": 0.015418547226582952,
+          "low": -0.002185146060278507,
+          "high": 0.033022240513444406
+        }
+      },
+      "both_qualities": {
+        "learned": 0.8061695786805289,
+        "listed": 0.78719840848168,
+        "learned_minus_listed": {
+          "mean": 0.01897117019884878,
+          "low": -0.0024853639217694533,
+          "high": 0.04042770431946702
+        }
+      },
+      "both_orders": {
+        "learned": 0.8685865810402535,
+        "listed": 0.8518659504803372,
+        "learned_minus_listed": {
+          "mean": 0.016720630559916294,
+          "low": -0.0014143146753693332,
+          "high": 0.03485557579520192
+        }
+      },
+      "all_four": {
+        "learned": 0.7640978742730765,
+        "listed": 0.7370668695635003,
+        "learned_minus_listed": {
+          "mean": 0.027031004709576117,
+          "low": -0.003944691867199573,
+          "high": 0.05800670128635181
+        }
+      }
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 1,
+      "original": {
+        "twice": {
+          "n": 56,
+          "three_objects": 47
+        },
+        "invented": {
+          "n": 200,
+          "three_objects": 173
+        }
+      },
+      "trials_per_condition": 848,
+      "scores": {
+        "endpoint": {
+          "original_twice": {
+            "accuracy": 0.9285714285714286
+          },
+          "twice": {
+            "accuracy": 0.5,
+            "endpoint": 1.0,
+            "interior": 0.0,
+            "both_qualities": 0.0,
+            "both_orders": 0.0,
+            "all_four": 0.0
+          },
+          "original_invented": {
+            "accuracy": 0.925
+          },
+          "invented": {
+            "accuracy": 0.5,
+            "endpoint": 1.0,
+            "interior": 0.0,
+            "both_qualities": 0.0,
+            "both_orders": 0.0,
+            "all_four": 0.0
+          }
+        },
+        "listed": {
+          "original_twice": {
+            "accuracy": 0.03571428571428571
+          },
+          "twice": {
+            "accuracy": 0.04009433962264151,
+            "endpoint": 0.08018867924528301,
+            "interior": 0.0,
+            "both_qualities": 0.0,
+            "both_orders": 0.0,
+            "all_four": 0.0
+          },
+          "original_invented": {
+            "accuracy": 0.13
+          },
+          "invented": {
+            "accuracy": 0.06132075471698113,
+            "endpoint": 0.10377358490566038,
+            "interior": 0.018867924528301886,
+            "both_qualities": 0.0,
+            "both_orders": 0.0,
+            "all_four": 0.0
+          },
+          "direct": {
+            "accuracy": 0.8985849056603774,
+            "endpoint": 0.9198113207547169,
+            "interior": 0.8773584905660378,
+            "both_qualities": 0.7971698113207547,
+            "both_orders": 0.8773584905660378,
+            "all_four": 0.7547169811320755
+          }
+        },
+        "learned": {
+          "original_twice": {
+            "accuracy": 0.9642857142857143
+          },
+          "twice": {
+            "accuracy": 0.9292452830188679,
+            "endpoint": 0.9198113207547169,
+            "interior": 0.9386792452830188,
+            "both_qualities": 0.8584905660377359,
+            "both_orders": 0.8773584905660378,
+            "all_four": 0.7547169811320755
+          },
+          "original_invented": {
+            "accuracy": 0.96
+          },
+          "invented": {
+            "accuracy": 0.9198113207547169,
+            "endpoint": 0.9198113207547169,
+            "interior": 0.9198113207547169,
+            "both_qualities": 0.839622641509434,
+            "both_orders": 0.8773584905660378,
+            "all_four": 0.7547169811320755
+          },
+          "direct": {
+            "accuracy": 0.8985849056603774,
+            "endpoint": 0.9198113207547169,
+            "interior": 0.8773584905660378,
+            "both_qualities": 0.7971698113207547,
+            "both_orders": 0.8773584905660378,
+            "all_four": 0.7547169811320755
+          }
+        },
+        "reference_steps": {
+          "twice": {
+            "accuracy": 0.9386792452830188,
+            "endpoint": 0.9575471698113207,
+            "interior": 0.9198113207547169,
+            "both_qualities": 0.8773584905660378,
+            "both_orders": 0.8773584905660378,
+            "all_four": 0.7547169811320755
+          },
+          "invented": {
+            "accuracy": 0.9386792452830188,
+            "endpoint": 0.9575471698113207,
+            "interior": 0.9198113207547169,
+            "both_qualities": 0.8773584905660378,
+            "both_orders": 0.8773584905660378,
+            "all_four": 0.7547169811320755
+          }
+        }
+      },
+      "paired_with_direct": {
+        "listed": {
+          "twice": {
+            "questions": {
+              "both": 0,
+              "direct_only": 762,
+              "shifted_only": 34,
+              "neither": 52
+            },
+            "groups": {
+              "both": 0,
+              "direct_only": 160,
+              "shifted_only": 0,
+              "neither": 52
+            }
+          },
+          "invented": {
+            "questions": {
+              "both": 0,
+              "direct_only": 762,
+              "shifted_only": 52,
+              "neither": 34
+            },
+            "groups": {
+              "both": 0,
+              "direct_only": 160,
+              "shifted_only": 0,
+              "neither": 52
+            }
+          }
+        },
+        "learned": {
+          "twice": {
+            "questions": {
+              "both": 762,
+              "direct_only": 0,
+              "shifted_only": 26,
+              "neither": 60
+            },
+            "groups": {
+              "both": 160,
+              "direct_only": 0,
+              "shifted_only": 0,
+              "neither": 52
+            }
+          },
+          "invented": {
+            "questions": {
+              "both": 762,
+              "direct_only": 0,
+              "shifted_only": 18,
+              "neither": 68
+            },
+            "groups": {
+              "both": 160,
+              "direct_only": 0,
+              "shifted_only": 0,
+              "neither": 52
+            }
+          }
+        }
+      },
+      "reference_steps": {
+        "twice": {
+          "outside": 68,
+          "learned_right_when_outside": 26,
+          "same_choice": 816,
+          "learned_only_right": 8,
+          "control_only_right": 16
+        },
+        "invented": {
+          "outside": 68,
+          "learned_right_when_outside": 18,
+          "same_choice": 816,
+          "learned_only_right": 0,
+          "control_only_right": 16
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "original": {
+        "twice": {
+          "n": 62,
+          "three_objects": 52
+        },
+        "invented": {
+          "n": 200,
+          "three_objects": 169
+        }
+      },
+      "trials_per_condition": 624,
+      "scores": {
+        "endpoint": {
+          "original_twice": {
+            "accuracy": 0.9193548387096774
+          },
+          "twice": {
+            "accuracy": 0.5,
+            "endpoint": 1.0,
+            "interior": 0.0,
+            "both_qualities": 0.0,
+            "both_orders": 0.0,
+            "all_four": 0.0
+          },
+          "original_invented": {
+            "accuracy": 0.94
+          },
+          "invented": {
+            "accuracy": 0.5,
+            "endpoint": 1.0,
+            "interior": 0.0,
+            "both_qualities": 0.0,
+            "both_orders": 0.0,
+            "all_four": 0.0
+          }
+        },
+        "listed": {
+          "original_twice": {
+            "accuracy": 0.06451612903225806
+          },
+          "twice": {
+            "accuracy": 0.04487179487179487,
+            "endpoint": 0.0641025641025641,
+            "interior": 0.02564102564102564,
+            "both_qualities": 0.019230769230769232,
+            "both_orders": 0.0,
+            "all_four": 0.0
+          },
+          "original_invented": {
+            "accuracy": 0.66
+          },
+          "invented": {
+            "accuracy": 0.4150641025641026,
+            "endpoint": 0.44871794871794873,
+            "interior": 0.3814102564102564,
+            "both_qualities": 0.038461538461538464,
+            "both_orders": 0.0,
+            "all_four": 0.0
+          },
+          "direct": {
+            "accuracy": 0.8846153846153846,
+            "endpoint": 0.9102564102564102,
+            "interior": 0.8589743589743589,
+            "both_qualities": 0.8141025641025641,
+            "both_orders": 0.8589743589743589,
+            "all_four": 0.7692307692307693
+          }
+        },
+        "learned": {
+          "original_twice": {
+            "accuracy": 0.9838709677419355
+          },
+          "twice": {
+            "accuracy": 0.9278846153846154,
+            "endpoint": 0.9262820512820513,
+            "interior": 0.9294871794871795,
+            "both_qualities": 0.8717948717948718,
+            "both_orders": 0.8846153846153846,
+            "all_four": 0.7948717948717948
+          },
+          "original_invented": {
+            "accuracy": 0.925
+          },
+          "invented": {
+            "accuracy": 0.9166666666666666,
+            "endpoint": 0.907051282051282,
+            "interior": 0.9262820512820513,
+            "both_qualities": 0.8525641025641025,
+            "both_orders": 0.8846153846153846,
+            "all_four": 0.7948717948717948
+          },
+          "direct": {
+            "accuracy": 0.9038461538461539,
+            "endpoint": 0.9230769230769231,
+            "interior": 0.8846153846153846,
+            "both_qualities": 0.8333333333333334,
+            "both_orders": 0.8846153846153846,
+            "all_four": 0.7948717948717948
+          }
+        },
+        "reference_steps": {
+          "twice": {
+            "accuracy": 0.9294871794871795,
+            "endpoint": 0.9358974358974359,
+            "interior": 0.9230769230769231,
+            "both_qualities": 0.8717948717948718,
+            "both_orders": 0.8846153846153846,
+            "all_four": 0.7948717948717948
+          },
+          "invented": {
+            "accuracy": 0.9294871794871795,
+            "endpoint": 0.9358974358974359,
+            "interior": 0.9230769230769231,
+            "both_qualities": 0.8717948717948718,
+            "both_orders": 0.8846153846153846,
+            "all_four": 0.7948717948717948
+          }
+        }
+      },
+      "paired_with_direct": {
+        "listed": {
+          "twice": {
+            "questions": {
+              "both": 0,
+              "direct_only": 552,
+              "shifted_only": 28,
+              "neither": 44
+            },
+            "groups": {
+              "both": 0,
+              "direct_only": 120,
+              "shifted_only": 0,
+              "neither": 36
+            }
+          },
+          "invented": {
+            "questions": {
+              "both": 250,
+              "direct_only": 302,
+              "shifted_only": 9,
+              "neither": 63
+            },
+            "groups": {
+              "both": 0,
+              "direct_only": 120,
+              "shifted_only": 0,
+              "neither": 36
+            }
+          }
+        },
+        "learned": {
+          "twice": {
+            "questions": {
+              "both": 564,
+              "direct_only": 0,
+              "shifted_only": 15,
+              "neither": 45
+            },
+            "groups": {
+              "both": 124,
+              "direct_only": 0,
+              "shifted_only": 0,
+              "neither": 32
+            }
+          },
+          "invented": {
+            "questions": {
+              "both": 564,
+              "direct_only": 0,
+              "shifted_only": 8,
+              "neither": 52
+            },
+            "groups": {
+              "both": 124,
+              "direct_only": 0,
+              "shifted_only": 0,
+              "neither": 32
+            }
+          }
+        }
+      },
+      "reference_steps": {
+        "twice": {
+          "outside": 32,
+          "learned_right_when_outside": 15,
+          "same_choice": 618,
+          "learned_only_right": 2,
+          "control_only_right": 3
+        },
+        "invented": {
+          "outside": 32,
+          "learned_right_when_outside": 8,
+          "same_choice": 606,
+          "learned_only_right": 1,
+          "control_only_right": 9
+        }
+      }
+    },
+    {
+      "seed": 3,
+      "original": {
+        "twice": {
+          "n": 52,
+          "three_objects": 45
+        },
+        "invented": {
+          "n": 200,
+          "three_objects": 170
+        }
+      },
+      "trials_per_condition": 784,
+      "scores": {
+        "endpoint": {
+          "original_twice": {
+            "accuracy": 0.9230769230769231
+          },
+          "twice": {
+            "accuracy": 0.5,
+            "endpoint": 1.0,
+            "interior": 0.0,
+            "both_qualities": 0.0,
+            "both_orders": 0.0,
+            "all_four": 0.0
+          },
+          "original_invented": {
+            "accuracy": 0.92
+          },
+          "invented": {
+            "accuracy": 0.5,
+            "endpoint": 1.0,
+            "interior": 0.0,
+            "both_qualities": 0.0,
+            "both_orders": 0.0,
+            "all_four": 0.0
+          }
+        },
+        "listed": {
+          "original_twice": {
+            "accuracy": 0.11538461538461539
+          },
+          "twice": {
+            "accuracy": 0.0625,
+            "endpoint": 0.125,
+            "interior": 0.0,
+            "both_qualities": 0.0,
+            "both_orders": 0.0,
+            "all_four": 0.0
+          },
+          "original_invented": {
+            "accuracy": 0.44
+          },
+          "invented": {
+            "accuracy": 0.25255102040816324,
+            "endpoint": 0.4107142857142857,
+            "interior": 0.09438775510204081,
+            "both_qualities": 0.061224489795918366,
+            "both_orders": 0.0,
+            "all_four": 0.0
+          },
+          "direct": {
+            "accuracy": 0.8316326530612245,
+            "endpoint": 0.8775510204081632,
+            "interior": 0.7857142857142857,
+            "both_qualities": 0.6989795918367347,
+            "both_orders": 0.7857142857142857,
+            "all_four": 0.6326530612244898
+          }
+        },
+        "learned": {
+          "original_twice": {
+            "accuracy": 0.9230769230769231
+          },
+          "twice": {
+            "accuracy": 0.9030612244897959,
+            "endpoint": 0.9030612244897959,
+            "interior": 0.9030612244897959,
+            "both_qualities": 0.8112244897959183,
+            "both_orders": 0.8061224489795918,
+            "all_four": 0.673469387755102
+          },
+          "original_invented": {
+            "accuracy": 0.935
+          },
+          "invented": {
+            "accuracy": 0.8915816326530612,
+            "endpoint": 0.826530612244898,
+            "interior": 0.9566326530612245,
+            "both_qualities": 0.798469387755102,
+            "both_orders": 0.8061224489795918,
+            "all_four": 0.673469387755102
+          },
+          "direct": {
+            "accuracy": 0.8469387755102041,
+            "endpoint": 0.8877551020408163,
+            "interior": 0.8061224489795918,
+            "both_qualities": 0.7295918367346939,
+            "both_orders": 0.8061224489795918,
+            "all_four": 0.673469387755102
+          }
+        },
+        "reference_steps": {
+          "twice": {
+            "accuracy": 0.9030612244897959,
+            "endpoint": 0.9183673469387755,
+            "interior": 0.8877551020408163,
+            "both_qualities": 0.8112244897959183,
+            "both_orders": 0.8061224489795918,
+            "all_four": 0.673469387755102
+          },
+          "invented": {
+            "accuracy": 0.9030612244897959,
+            "endpoint": 0.9183673469387755,
+            "interior": 0.8877551020408163,
+            "both_qualities": 0.8112244897959183,
+            "both_orders": 0.8061224489795918,
+            "all_four": 0.673469387755102
+          }
+        }
+      },
+      "paired_with_direct": {
+        "listed": {
+          "twice": {
+            "questions": {
+              "both": 1,
+              "direct_only": 651,
+              "shifted_only": 48,
+              "neither": 84
+            },
+            "groups": {
+              "both": 0,
+              "direct_only": 124,
+              "shifted_only": 0,
+              "neither": 72
+            }
+          },
+          "invented": {
+            "questions": {
+              "both": 188,
+              "direct_only": 464,
+              "shifted_only": 10,
+              "neither": 122
+            },
+            "groups": {
+              "both": 0,
+              "direct_only": 124,
+              "shifted_only": 0,
+              "neither": 72
+            }
+          }
+        },
+        "learned": {
+          "twice": {
+            "questions": {
+              "both": 664,
+              "direct_only": 0,
+              "shifted_only": 44,
+              "neither": 76
+            },
+            "groups": {
+              "both": 132,
+              "direct_only": 0,
+              "shifted_only": 0,
+              "neither": 64
+            }
+          },
+          "invented": {
+            "questions": {
+              "both": 664,
+              "direct_only": 0,
+              "shifted_only": 35,
+              "neither": 85
+            },
+            "groups": {
+              "both": 132,
+              "direct_only": 0,
+              "shifted_only": 0,
+              "neither": 64
+            }
+          }
+        }
+      },
+      "reference_steps": {
+        "twice": {
+          "outside": 88,
+          "learned_right_when_outside": 44,
+          "same_choice": 770,
+          "learned_only_right": 6,
+          "control_only_right": 6
+        },
+        "invented": {
+          "outside": 88,
+          "learned_right_when_outside": 35,
+          "same_choice": 712,
+          "learned_only_right": 27,
+          "control_only_right": 36
+        }
+      }
+    },
+    {
+      "seed": 4,
+      "original": {
+        "twice": {
+          "n": 58,
+          "three_objects": 48
+        },
+        "invented": {
+          "n": 200,
+          "three_objects": 164
+        }
+      },
+      "trials_per_condition": 768,
+      "scores": {
+        "endpoint": {
+          "original_twice": {
+            "accuracy": 0.9482758620689655
+          },
+          "twice": {
+            "accuracy": 0.5,
+            "endpoint": 1.0,
+            "interior": 0.0,
+            "both_qualities": 0.0,
+            "both_orders": 0.0,
+            "all_four": 0.0
+          },
+          "original_invented": {
+            "accuracy": 0.925
+          },
+          "invented": {
+            "accuracy": 0.5,
+            "endpoint": 1.0,
+            "interior": 0.0,
+            "both_qualities": 0.0,
+            "both_orders": 0.0,
+            "all_four": 0.0
+          }
+        },
+        "listed": {
+          "original_twice": {
+            "accuracy": 0.2413793103448276
+          },
+          "twice": {
+            "accuracy": 0.26953125,
+            "endpoint": 0.4947916666666667,
+            "interior": 0.044270833333333336,
+            "both_qualities": 0.033854166666666664,
+            "both_orders": 0.005208333333333333,
+            "all_four": 0.0
+          },
+          "original_invented": {
+            "accuracy": 0.095
+          },
+          "invented": {
+            "accuracy": 0.046875,
+            "endpoint": 0.08854166666666667,
+            "interior": 0.005208333333333333,
+            "both_qualities": 0.005208333333333333,
+            "both_orders": 0.0,
+            "all_four": 0.0
+          },
+          "direct": {
+            "accuracy": 0.9114583333333334,
+            "endpoint": 0.9322916666666666,
+            "interior": 0.890625,
+            "both_qualities": 0.8385416666666666,
+            "both_orders": 0.8854166666666666,
+            "all_four": 0.7916666666666666
+          }
+        },
+        "learned": {
+          "original_twice": {
+            "accuracy": 0.9137931034482759
+          },
+          "twice": {
+            "accuracy": 0.9479166666666666,
+            "endpoint": 0.9479166666666666,
+            "interior": 0.9479166666666666,
+            "both_qualities": 0.9010416666666666,
+            "both_orders": 0.90625,
+            "all_four": 0.8333333333333334
+          },
+          "original_invented": {
+            "accuracy": 0.96
+          },
+          "invented": {
+            "accuracy": 0.9244791666666666,
+            "endpoint": 0.90625,
+            "interior": 0.9427083333333334,
+            "both_qualities": 0.8645833333333334,
+            "both_orders": 0.90625,
+            "all_four": 0.8333333333333334
+          },
+          "direct": {
+            "accuracy": 0.9244791666666666,
+            "endpoint": 0.9427083333333334,
+            "interior": 0.90625,
+            "both_qualities": 0.8645833333333334,
+            "both_orders": 0.90625,
+            "all_four": 0.8333333333333334
+          }
+        },
+        "reference_steps": {
+          "twice": {
+            "accuracy": 0.9479166666666666,
+            "endpoint": 0.953125,
+            "interior": 0.9427083333333334,
+            "both_qualities": 0.9010416666666666,
+            "both_orders": 0.90625,
+            "all_four": 0.8333333333333334
+          },
+          "invented": {
+            "accuracy": 0.9479166666666666,
+            "endpoint": 0.953125,
+            "interior": 0.9427083333333334,
+            "both_qualities": 0.9010416666666666,
+            "both_orders": 0.90625,
+            "all_four": 0.8333333333333334
+          }
+        }
+      },
+      "paired_with_direct": {
+        "listed": {
+          "twice": {
+            "questions": {
+              "both": 181,
+              "direct_only": 519,
+              "shifted_only": 26,
+              "neither": 42
+            },
+            "groups": {
+              "both": 0,
+              "direct_only": 152,
+              "shifted_only": 0,
+              "neither": 40
+            }
+          },
+          "invented": {
+            "questions": {
+              "both": 0,
+              "direct_only": 700,
+              "shifted_only": 36,
+              "neither": 32
+            },
+            "groups": {
+              "both": 0,
+              "direct_only": 152,
+              "shifted_only": 0,
+              "neither": 40
+            }
+          }
+        },
+        "learned": {
+          "twice": {
+            "questions": {
+              "both": 710,
+              "direct_only": 0,
+              "shifted_only": 18,
+              "neither": 40
+            },
+            "groups": {
+              "both": 160,
+              "direct_only": 0,
+              "shifted_only": 0,
+              "neither": 32
+            }
+          },
+          "invented": {
+            "questions": {
+              "both": 710,
+              "direct_only": 0,
+              "shifted_only": 0,
+              "neither": 58
+            },
+            "groups": {
+              "both": 160,
+              "direct_only": 0,
+              "shifted_only": 0,
+              "neither": 32
+            }
+          }
+        }
+      },
+      "reference_steps": {
+        "twice": {
+          "outside": 36,
+          "learned_right_when_outside": 18,
+          "same_choice": 764,
+          "learned_only_right": 2,
+          "control_only_right": 2
+        },
+        "invented": {
+          "outside": 36,
+          "learned_right_when_outside": 0,
+          "same_choice": 732,
+          "learned_only_right": 0,
+          "control_only_right": 18
+        }
+      }
+    }
+  ]
+}

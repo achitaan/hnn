@@ -31,9 +31,10 @@ from pathlib import Path
 from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
-from scipy.sparse import _sparsetools, csr_matrix, hstack, vstack
+from scipy.sparse import csr_matrix, hstack, vstack
 
 from neurogenesis.engine.network import EventDrivenSpikingNetwork
+from neurogenesis.hearing import sound_update
 from neurogenesis.hearing.cochlea import BANDS, MOMENTS, cochlea
 
 HOP = 2             # moments between two looks
@@ -226,7 +227,7 @@ class Ear:
             for k in self.rng.permutation(len(order_of)):
                 i, j = order_of[k]
                 rows = shuffles[i][j:j + self.BATCH]
-                wrong += self._practise(sound, spikes[i][rows], y[rows], lr)
+                wrong += self._practise(sound, spikes[i][rows], y[rows], lr, zero_initialized=True)
             if verbose:
                 print(f"{cells.aspect}, round {r + 1}: {wrong / (len(y) * len(spikes)):.3f} wrong in practice", flush=True)
         return sound
@@ -244,14 +245,16 @@ class Ear:
         change[here, right] = (lead < margin).sum(axis=1)
         return change, int((lead.min(axis=1) <= 0).sum())
 
-    def _practise(self, sound: np.ndarray, spikes: csr_matrix, right: np.ndarray, lr: float) -> int:
+    def _practise(self, sound: np.ndarray, spikes: csr_matrix, right: np.ndarray, lr: float,
+                  *, zero_initialized: bool = False) -> int:
         spikes.data = (self.rng.random(spikes.nnz) >= self.LAPSES).astype(np.float32)
         spikes.eliminate_zeros()
         change, wrong = self._change(np.asarray(spikes @ sound), right, self.MARGIN)
         learns = np.flatnonzero(change.any(axis=1))
-        spikes, change = spikes[learns], change[learns]
-        # sound += lr * spikes.T @ change, without a copy of `sound`, which is large
-        _sparsetools.csc_matvecs(*spikes.shape[::-1], change.shape[1], spikes.indptr, spikes.indices, spikes.data * np.float32(lr), change.ravel(), sound.ravel())
+        # _learn_from starts at +0. On an arbitrary table, even adding zero
+        # can change the sign of a stored -0, so retain the full update.
+        apply = sound_update.update if zero_initialized else sound_update.all_words
+        apply(sound, spikes[learns], change[learns], lr)
         return wrong
 
     # -- Listening ---------------------------------------------------------------

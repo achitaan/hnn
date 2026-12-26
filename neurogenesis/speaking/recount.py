@@ -17,7 +17,7 @@ import json
 from collections import Counter
 from dataclasses import dataclass, replace
 from pathlib import Path
-from typing import Any, Dict, FrozenSet, List, Optional, Sequence, Set, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 
 import numpy as np
 
@@ -26,7 +26,7 @@ from neurogenesis.conversation.sorting import Sorter
 from neurogenesis.mind import recalling as memory
 from neurogenesis.mind.recalling import Recall
 from neurogenesis.speaking.account import CONTRAST, ME, NEW_VERBS, PEOPLE, REASON, RESULT, VERBS, YOU, Account, Clause, build_accounts
-from neurogenesis.speaking.lessons import MASS, SENSES
+from neurogenesis.speaking.lessons import SENSES
 from neurogenesis.speaking.meaning import ADVICE, BE, DO, GIVEN, GONE, HERE, KNOWN, MORE, NEW, Thing
 from neurogenesis.speaking.teller import Teller
 from neurogenesis.transformer.episodes import tokenize_text
@@ -476,6 +476,7 @@ class Telling:
         if asked != ELSE:
             said = " ".join(self.recount(asked, words)) or self._from_memory(words)
             if said:
+                mind.begin_turn(words)
                 return Reply(said, "tell all", mind.last)
         before = {t: tuple(s) for t, s in getattr(mind, "story", {}).items()}
         scene, self._was = list(mind.scene), list(mind.changed.get(mind.last, ())) if mind.last else None

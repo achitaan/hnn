@@ -1,0 +1,274 @@
+# CPU performance of the spiking engine
+
+These measurements compare [the original engine at dcb8376](https://github.com/achitaan/hnn/commit/dcb83768e2804fd56b07847233dd8367cef9f63d) with [the revised C++ kernel](../neurogenesis/engine/spiking_core.cpp). Each network still fires one neuron at a time. SIMD updates independent weights between simulations. Multiple CPU workers process independent networks.
+
+The revised engine gave a **median speedup of 1.061×** across the native tests. In end-to-end runs, Sorter practice on 32 items sped up by **1.617×**. Sensory learning was slightly slower at **0.991×**. See the [native results](#measured-gains-and-losses), [end-to-end timings](#end-to-end-workloads) and [reproduction commands](#reproduce-the-measurements).
+
+## Where CPU time went
+
+On an AMD EPYC 9V74, [profile_kernel.py](../benchmarks/engine/profile_kernel.py) sampled each optimized build with debug symbols for five CPU seconds per case. The compiled instruction bytes in each library’s `.text` section matched the corresponding timed binary. See the [line counts and checksums](../results/engine_profile_dev.json). The table counts samples whose innermost C++ source line belongs to the comparator, heap, bucket sort or timing wheel. Only samples inside the library's executable code enter the denominator. Python and calls into other libraries, including the exponential function, are outside it. These shares locate hot code. Use the separate paired timings below to measure speed.
+
+| Inputs | Neurons | Fan-out | Learning | Queue samples, original | Revised |
+|---|---:|---:|---|---:|---:|
+| Sorted | 1,024 | 64 | Off | 214/414 (51.7%) | 192/409 (46.9%) |
+| Sorted | 1,024 | 64 | On | 156/428 (36.4%) | 166/424 (39.2%) |
+| Shuffled | 512 | 64 | Off | 240/427 (56.2%) | 256/416 (61.5%) |
+| Widely spaced | 512 | 8 | Off | 280/409 (68.5%) | 174/345 (50.4%) |
+| Many probes | 256 | 8 | Off | 362/475 (76.2%) | 226/378 (59.8%) |
+
+The largest share came from workloads with many external probes in bursts several seconds apart. The earlier queue sent nearly every such input through a four-way heap, even when the caller had already supplied them in order. In the original probe case the event comparison alone accounted for 155 of 475 samples. The revised profile had a smaller queue share on both widely spaced and probe-heavy workloads. The share rose for shuffled inputs and sorted training. These samples describe the distribution of work within each build. The profile uses one trial per case and a shared CPU, so changes in share do not measure absolute time saved.
+
+## What changed
+
+* The queue holds future external inputs in a contiguous array. It checks whether the delayed part of the train is ordered and sorts it by time only if needed. When the 16 ms window empties, the queue jumps to the next occupied window across both the train and the heap of delayed synaptic arrivals. Times at or above 10¹² ms stay on the heap. An initial burst within the first 1/256 ms is sorted once, avoiding repeated shifts on large groups of inputs at zero.
+* A fine bucket still compares the original double timestamp and then the enqueue order. The upper 32 bits of the sequence key hold the one-based emitting spike number, or zero for external input. The lower 32 bits hold the position in the input array, outgoing CSR array or cached active row. Each is bounded by the signed 32-bit array lengths. Gaps from skipped edges preserve order. Ties between different input sources are resolved here, regardless of the order in which a window was filled.
+* The spike log already records the emitting neuron. Looking it up only when a new neuron fires saves a field in every pending event. Frozen inference keeps the current in the event. Learning keeps the synapse index and reads the weight at arrival, including any changes while the spike was in flight. On x86-64 the event shrank from 32 to 24 bytes and a cached active edge from 16 to 12 bytes. Per-worker vectors retain their capacity between calls.
+* Homeostasis accumulates each postsynaptic sum in the original float32 edge order. When there are more edges than posts in the ID range, a second pass caches one factor per post. Disabled posts keep their existing weights. AVX2 builds scale and clip eight independent weights at a time on this path and during sleep. Small tails and builds without AVX2 use scalar code. The Python reference now uses strict comparisons when clipping homeostatic weights, matching C++ even at a signed zero bound. No reduction was reassociated.
+* Each batch member has its own mutable weights, state and output arrays. Native calls release the Python GIL through `ctypes.CDLL`. Workers have separate scratch space. The steady-state cache test runs consecutive inference on one thread with unchanged weights, delays, gains, lesions and connectivity. Independent jobs start with edge reuse off. A new job can land on any worker.
+
+### Other designs tested
+
+The simpler two-level wheel remained useful. In exploratory single-process trials on a shared CPU, replacing it with 4,096 direct buckets or comparing the next external input at every pop slowed the median case. Smaller events that deferred reading the target, more fine buckets, a specialized loop for each learning mode, and directly sorting short coarse buckets gave inconsistent gains. A separate buffer for synapses in just the next window added another source to merge for a small, noisy change. The final design uses the existing heap for those synapses.
+
+An AVX2 gather experiment filtered outgoing currents in groups of eight during inference. Against the same scheduler with scalar filtering on an EPYC 9654, median wall speedups were 0.97× on mixed inputs and 0.95× across four fractions of weak links. The gate still has to check lesions, preserve edge order and enqueue individual arrivals. SIMD therefore stays in homeostasis and sleep. An EPYC 7713 pilot compared two ways to handle shuffled inputs. One streamed an ordered subsequence and put the remaining inputs on the heap. The other sorted the delayed train once when needed. On 32 shuffled bursts the latter raised median speedup over the original kernel from 1.01× to 1.12×. The default short sorted case went from 1.04× to 1.03×. These were development trials, separate from the reported comparisons.
+
+## Measured gains and losses
+
+Across [1,080 native comparisons](../results/engine_native_dev.json), the median wall speedup was **1.061×**. All spike, state and weight digests matched across kernels, worker counts and hosts for the same workload. All 444 learning cases changed weights and all 636 inference cases left them unchanged. The median was 1.071× for inference and 1.052× for learning. With the probe-heavy and coincident stress tests set aside, the other 1,024 cases had a median of 1.058×.
+
+The two RunPod CPU hosts each exposed eight logical CPUs to the process. Both used Python 3.12.16 and NumPy 2.3.5. Results pool starting seeds 1 and 17. Each additional member uses the next seed, giving separate networks for indices 0–7 in each group. Each speedup is the original elapsed time divided by the revised time at the **same worker count**, taking the median of the paired ratios for each case and then the median across cases. Each case counts equally. The workload mix determines the overall median.
+
+| Native workload | Cases per host | EPYC 7713 | EPYC 4564P |
+|---|---:|---:|---:|
+| Sorted, one or eight networks | 240 | 1.043× | 1.036× |
+| Sorted, shuffled and widely spaced, one or four networks | 144 | 1.077× | 1.081× |
+| Steady inference with reusable edges | 48 | 1.088× | 1.107× |
+| Inference with 0–99% weak links | 48 | 1.082× | 1.076× |
+| 32 bursts, sorted and shuffled | 32 | 1.135× | 1.131× |
+| Many subthreshold probes | 16 | 1.826× | 1.930× |
+| All inputs at zero | 12 | 2.281× | 2.320× |
+
+The revised kernel was slower in 49 cases, 43 of them with multiple workers. Ten cases fell below 0.95×. The worst was 0.775× on the EPYC 4564P at seed 17, with eight workers learning on eight 4,096-neuron networks at 5% activity and fan-out 64. The corresponding process CPU ratio was 1.005×. Small wall-time differences deserve caution. A [24-case control](../results/engine_control_dev.json) using the same original binary twice on a separate EPYC 9575F gave a median of 0.995×. The 10th and 90th percentiles across the 24 ratios were 0.955× and 1.080×, using linear interpolation between the observed endpoints. This control used five pairs per case and the original harness with edge reuse disabled. It illustrates timing variation on a shared host. It cannot determine the uncertainty for another workload or host.
+
+### Network size, sparsity and activity
+
+These rows use the sorted matrix with one network and one worker. The inference and learning columns pool both activity settings. The activity columns pool both learning settings. All four pool both hosts and seeds.
+
+| Neurons | Fan-out | Density | Inference | Learning | 5% activity | 50% activity |
+|---:|---:|---:|---:|---:|---:|---:|
+| 128 | 8 | 6.30% | 1.053× | 1.035× | 1.036× | 1.059× |
+| 128 | 64 | 50.39% | 1.034× | 1.017× | 1.033× | 1.028× |
+| 1,024 | 8 | 0.78% | 1.081× | 1.064× | 1.057× | 1.090× |
+| 1,024 | 64 | 6.26% | 1.046× | 1.023× | 1.030× | 1.032× |
+| 4,096 | 8 | 0.20% | 1.111× | 1.079× | 1.089× | 1.100× |
+| 4,096 | 64 | 1.56% | 1.037× | 1.029× | 1.032× | 1.034× |
+
+A separate test retained the graph and varied the fraction of links below the transmission cutoff. At 0%, 50%, 90% and 99% weak links, median inference speedups were 1.065×, 1.059×, 1.092× and 1.109× respectively.
+
+### Independent networks on multiple workers
+
+Here the baseline changes. The table compares the **same revised kernel** on eight independent networks against processing all eight serially. It measures median throughput ratios over fan-outs, activity levels, learning settings and seeds. Each row uses the same number of networks at every worker count.
+
+| EPYC CPU | Neurons per network | 2 workers | 4 workers | 8 workers |
+|---|---:|---:|---:|---:|
+| 7713 | 128 | 1.16× | 1.44× | 1.08× |
+| 4564P | 128 | 1.20× | 1.26× | 1.66× |
+| 7713 | 1,024 | 1.88× | 2.72× | 2.66× |
+| 4564P | 1,024 | 1.82× | 2.65× | 3.13× |
+| 7713 | 4,096 | 1.85× | 2.77× | 3.36× |
+| 4564P | 4,096 | 1.92× | 3.60× | 3.94× |
+
+For 4,096-neuron inference with 64 outgoing connections per neuron and 50% activity, throughput rose from 23.4 to 123.5 networks/s on the 7713 and from 52.9 to 261.3 on the 4564P with eight workers. For small tasks, dispatch costs can dominate. With 128 neurons, fan-out 8 and 5% activity, eight workers delivered only 0.29× and 0.30× serial throughput respectively. Time a representative batch before increasing the worker count.
+
+### Running independent networks in Python
+
+Use [NetworkBatch](../neurogenesis/engine/batch.py) when each input should have its own copy of a compiled network. Choose `workers=1` for serial execution, then measure a representative batch before adding workers. A single learning trajectory stays on the ordinary `net.run` path.
+
+```python
+import numpy as np
+from neurogenesis.engine import EventDrivenSpikingNetwork, NetworkBatch
+
+net = EventDrivenSpikingNetwork(seed=1)
+net.add_population("in", "example", 4, is_input=True)
+net.add_population("out", "example", 3)
+net.add_projection("forward", "in", "out", w_init_range=(.5, .9))
+net.compile()
+
+trains = [(np.array([0., .2]), np.array([i, (i + 1) % 4]),
+           np.array([1.6, 1.6])) for i in range(4)]
+with NetworkBatch(net, size=4, workers=2) as batch:
+    learning = batch.run(trains, enable_learning=True, group_lr={"forward": .05})
+    probes = batch.run(trains)
+    first_weights = batch.members[0].syn_weight.copy()
+```
+
+Every index keeps its own weights across calls. Each call resets membrane state and traces by default. Use `reset_state=False` with continuing timestamps to carry them over too. The template is unchanged. Results follow the input order. The batch holds a full copy of the network per slot plus per-worker scratch space. It rejects `reuse_edge_cache=True` because a member can move between threads. Wait for the call to finish before modifying members or input arrays. If a worker fails, other members may already have learned.
+
+The worker table above measures native calls and dispatch, excluding the public Python wrapper. To measure that wrapper with copies of a feedforward network, run `python -m benchmarks.engine.batches --output batches.json` on an otherwise idle host. The [driver](../benchmarks/engine/batches.py) times construction separately, warms each pool once, rotates the order of the worker counts and compares each slot's spikes, state and weights after every round. Its activity fraction counts a subset of the input half of the network, sampled without replacement.
+
+### Weight updates between simulations
+
+The [240 weight-scaling comparisons](../results/engine_scaling_dev.json) measure the combined effect of caching scale factors and using AVX2. Each column gives the median wall speedup at one fan-in. Final weight and threshold digests matched in every case. The revised build was slower in 12 cases with a minimum speedup of 0.974×.
+
+| Rule | 7713, fan-in 1 | 7713, fan-in 64 | 4564P, fan-in 1 | 4564P, fan-in 64 |
+|---|---:|---:|---:|---:|
+| Normalize | 1.018× | 1.907× | 1.011× | 2.067× |
+| Cap | 1.037× | 1.749× | 1.024× | 1.926× |
+| Sleep | 1.543× | 3.496× | 1.671× | 4.066× |
+
+### How much did explicit AVX2 add?
+
+A [second comparison](../results/engine_simd_dev.json) isolates explicit vector instructions from the other changes. Two more RunPod hosts with four vCPUs each, an EPYC 9655 and an EPYC 9575F, ran the single-threaded scaling test on seeds 1 and 17. The `compiler` build uses the revised source, keeps the same compiler optimization and instruction target, and undefines `__AVX2__` to omit the hand-written intrinsics. The compiler can still vectorize. The `final` build is the same binary used in the main comparison.
+
+Each cell shows the median wall speedup at the stated fan-in. The three comparisons used separate sets of 12 alternating pairs per case. Each starts from the same arrays. The medians in one column need not multiply to the overall median.
+
+| Operation and build comparison | 1 | 2 | 4 | 8 | 16 | 32 | 64 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Normalize, original → compiler | 1.064× | 1.059× | 1.180× | 1.290× | 1.362× | 1.416× | 1.506× |
+| Normalize, compiler → final | 0.987× | 1.026× | 1.074× | 1.149× | 1.268× | 1.232× | 1.291× |
+| Normalize, original → final | 1.045× | 1.117× | 1.294× | 1.469× | 1.757× | 1.790× | 2.010× |
+| Cap, original → compiler | 1.072× | 1.020× | 1.106× | 1.221× | 1.282× | 1.372× | 1.370× |
+| Cap, compiler → final | 0.974× | 1.040× | 1.058× | 1.103× | 1.160× | 1.174× | 1.270× |
+| Cap, original → final | 1.047× | 1.064× | 1.182× | 1.348× | 1.562× | 1.630× | 1.779× |
+| Sleep, original → compiler | 0.979× | 0.980× | 0.987× | 0.997× | 0.997× | 0.999× | 0.996× |
+| Sleep, compiler → final | 1.657× | 2.056× | 2.552× | 2.774× | 3.021× | 3.851× | 4.323× |
+| Sleep, original → final | 1.624× | 2.006× | 2.484× | 2.727× | 2.854× | 3.829× | 4.376× |
+
+At fan-in 1, normalization and capping skip both the factor cache and the explicit vector loop on these projections. Small changes there can reflect compiler layout and measurement noise. With more inputs, the compiler build benefits from reusing a scale factor per target. Explicit AVX2 helps most on sleep, which has no factor cache. It improved every one of the 168 sleep cases over the compiler build. Larger fan-in here also means more weights per call, so it amortizes fixed call overhead.
+
+The final build beat the original in 832 of 840 cases across all three rules on these two hosts. All 2,520 comparisons agreed on every threshold and weight. The cases at fan-in 1 and 64 also reproduced the digests from the first two hosts. The file names the three comparisons `factor`, `intrinsics` and `combined`, respectively. The first includes all changes outside the explicit intrinsics.
+
+## End-to-end workloads
+
+The [workflow results](../results/engine_workloads_dev.json) include Python overhead on a shared AMD EPYC 9V74 with Python 3.12.14 and NumPy 2.3.5. These are single-thread CPU times, measured with 17 alternating pairs at seed 1. Each trial starts from a fresh model or checkpoint. The timer excludes setup, checkpoint loading and trace comparison. An untimed audit compared every call's spike log, state and weight digest. Timed runs also checked the final state and replies.
+
+| Workload | Spikes | Changed weights | Original ms | Revised ms | Speedup | Middle 50% | Faster pairs |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Sorter practice, 1 item | 28 | 18 | 0.723 | 0.648 | 1.005× | 0.867–1.312× | 11/17 |
+| Sorter practice, 16 items | 670 | 240 | 5.809 | 4.411 | 1.342× | 1.228–1.500× | 17/17 |
+| Sorter practice, 32 items | 2,582 | 423 | 22.336 | 13.968 | 1.617× | 1.484–1.782× | 17/17 |
+| Reader, 4 stories | 5,135 | 404 | 32.859 | 31.056 | 1.085× | 0.937–1.179× | 10/17 |
+| Perception, 4 objects | 2,893 | 0 | 46.130 | 39.499 | 1.100× | 0.998–1.246× | 13/17 |
+| Sensory learning, 4 objects | 2,433 | 35,076 | 53.266 | 53.739 | 0.991× | 0.842–1.069× | 7/17 |
+| Speech, 4 prompts | 3,104 | 0 | 130.138 | 125.845 | 1.092× | 0.894–1.197× | 11/17 |
+
+The clearest gain was in multi-item Sorter practice, which schedules many weak probes. The one-item result was close to even and sensory learning was slightly slower. Each Sorter row uses a different number of classes, so compare the two kernels within each row. Speedup is the median of the paired ratios. The times shown separately are medians over each build’s runs. The middle 50% uses the first and third quartiles from Python’s `statistics.quantiles`.
+
+## Reproduce the measurements
+
+Run the Bash blocks in one shell from the repository root. The standalone scripts use Python, NumPy and the two shared libraries. The end-to-end comparisons and tests also need the project's development dependencies and the bundled checkpoints. These commands keep both comparison builds outside the checkout. The test suite uses its own loader and may rebuild the local kernel.
+
+```bash
+export PYTHONPATH="$PWD" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0
+run=$(mktemp -d)
+git show dcb83768e2804fd56b07847233dd8367cef9f63d:neurogenesis/engine/spiking_core.cpp > "$run/baseline.cpp"
+flags=(-O3 -funroll-loops -std=c++17 -shared -fPIC -march=x86-64-v3)
+g++ "${flags[@]}" "$run/baseline.cpp" -o "$run/baseline.so"
+g++ "${flags[@]}" neurogenesis/engine/spiking_core.cpp -o "$run/candidate.so"
+pair=("$run/baseline.so" "$run/candidate.so")
+```
+
+The measurements used GCC 14.2.0 on hosts supporting x86-64-v3. Use a target supported by the host for both binaries. A generic x86-64 check replaces `-march=x86-64-v3` with `-march=x86-64 -ffp-contract=off`. Avoid fast math. The production loader builds with `-march=native` and accepts kernel revision 3, so a newer file timestamp cannot select an old binary. The benchmark accepts revisions 2 and 3 because the C calling convention is unchanged.
+
+### Native matrix
+
+[bench.py](../benchmarks/engine/bench.py) builds recurrent networks with 25% inhibitory cells, distinct outgoing targets per source and no self-links. Density equals fan-out divided by the number of other cells. Activity sets the number of primary external arrivals per burst as a fraction of the neuron count, with replacement. It does not prescribe how many neurons fire. The weak fraction sets weights below the inference cutoff. Plastic groups retain the original learning rules for weak synapses.
+
+The default train has four bursts 16 ms apart with ties at the boundary. Shuffling changes the input order. Widely spaced bursts are 3,000 ms apart with four subthreshold probes per primary input. The probe-heavy case divides that same total probe current over 64 arrivals. The coincident stress case puts all primary inputs at zero. Input ties are allowed. Tied emitted spikes fail the comparison.
+
+```bash
+mkdir "$run/native"
+for seed in 1 17; do
+    native_case() {
+        local name="$1"
+        shift
+        python -m benchmarks.engine.bench "${pair[@]}" --seed "$seed" \
+            --output "$run/native/$name-$seed.json" "$@"
+    }
+    native_case ties --neurons 128 1024 4096 --fanout 8 --activity 1 --bursts 1 \
+        --pattern coincident --batch 1 --workers 1 --iterations 2 --repeats 8
+    native_case probes --neurons 256 1024 --fanout 8 64 --activity .125 --bursts 16 \
+        --pattern probes --batch 1 --workers 1 --iterations 2 --repeats 10
+    native_case matrix --neurons 128 1024 4096 --fanout 8 64 --activity .05 .5 \
+        --batch 1 8 --workers 1 2 4 8 --iterations 3 --repeats 8
+    native_case edge --neurons 1024 --fanout 8 64 --activity .125 --weak 0 .9 \
+        --pattern sorted shuffled gapped --batch 1 4 --workers 1 4 --iterations 3 --repeats 8
+    native_case reuse --neurons 128 1024 4096 --fanout 8 64 --activity .05 .5 \
+        --pattern sorted gapped --reuse --iterations 4 --repeats 10
+    native_case sparsity --neurons 256 1024 4096 --fanout 8 64 --activity .125 \
+        --weak 0 .5 .9 .99 --learning 0 --batch 1 --workers 1 --iterations 5 --repeats 10
+    native_case train --neurons 256 1024 --fanout 8 --activity .125 .5 --bursts 32 \
+        --pattern shuffled sorted --batch 1 --workers 1 --iterations 2 --repeats 10
+    python -m benchmarks.engine.scaling "${pair[@]}" --seed "$seed" --repeats 12 \
+        --output "$run/scaling-$seed.json"
+done
+python -m benchmarks.engine.summarize "$run"/native/*.json --output "$run/native.json"
+python -m benchmarks.engine.summarize --scaling "$run"/scaling-*.json --output "$run/scaling.json"
+
+# Optional same-build control
+cp "$run/baseline.so" "$run/control.so"
+python -m benchmarks.engine.bench "$run/baseline.so" "$run/control.so" --neurons 128 1024 \
+    --iterations 2 --repeats 5 --output "$run/control.json"
+```
+
+Each seed produces 270 native cases, excluding combinations with more workers than networks. Learning runs carry weights across iterations within each trial. Neuron state resets each episode. The harness restores initial weights before each timed trial, checks every episode in an untimed pass, then alternates baseline first and candidate first. Timings include the native calls and any worker dispatch. Network construction, the warmup, cache priming and digest checks are outside the timers. The run fails if it reaches the spike cap, emits a late or tied spike, or violates Dale’s law. SHA-256 covers the emitted times, neuron IDs, sources, voltage, threshold, neuron state, counts, synaptic operations and weights. Worker counts must agree.
+
+[scaling.py](../benchmarks/engine/scaling.py) adds 60 cases per seed. It times normalization, capping and sleep on independent copies of the initial weights. Every repetition verifies the resulting weights and thresholds byte for byte. A regular projection uses contiguous post IDs in repeated order. A mixed projection shuffles those IDs and masks some inhibitory and lesioned cells. The fan-in is one or 64, with either 0% or 80% of weights set to zero.
+
+For the separate AVX2 comparison, use the same shell variables and run the three pairs on each host. Reverse the order of the three comparisons for the second seed.
+
+```bash
+g++ "${flags[@]}" -U__AVX2__ neurogenesis/engine/spiking_core.cpp -o "$run/compiler.so"
+for seed in 1 17; do
+    pairs=(factor intrinsics combined)
+    if [[ $seed = 17 ]]; then pairs=(combined intrinsics factor); fi
+    for comparison in "${pairs[@]}"; do
+        case "$comparison" in
+            factor)     left=baseline; right=compiler ;;
+            intrinsics) left=compiler; right=candidate ;;
+            combined)   left=baseline; right=candidate ;;
+        esac
+        python -m benchmarks.engine.scaling "$run/$left.so" "$run/$right.so" \
+            --fan-in 1 2 4 8 16 32 64 --repeats 12 --seed "$seed" \
+            --output "$run/$comparison-$seed.json"
+    done
+done
+for comparison in factor intrinsics combined; do
+    python -m benchmarks.engine.summarize --scaling "$run/$comparison-"*.json \
+        --output "$run/$comparison.json"
+done
+```
+
+Compare the summaries by seed, rule, size, fan-in, fraction of zeros, layout and calls. Check that the hashes and changed-weight counts agree across all three. The report stores the three sets of timing columns on the same row.
+
+### End-to-end checks, profiling and tests
+
+```bash
+python -m benchmarks.engine.workloads "${pair[@]}" --repeats 17 --seed 1 --output "$run/workloads.json"
+python tests/compare_engine.py "${pair[@]}" --output "$run/parity.json"
+python -m pytest -qs tests/test_engine*.py
+
+g++ "${flags[@]}" -g "$run/baseline.cpp" -o "$run/baseline-debug.so"
+g++ "${flags[@]}" -g neurogenesis/engine/spiking_core.cpp -o "$run/candidate-debug.so"
+for build in baseline candidate; do
+    python -m benchmarks.engine.profile_kernel "$run/$build-debug.so" --seconds 5 > "$run/$build-profile.json"
+done
+```
+
+The profiler needs Linux with glibc and GNU binutils. It uses the process profiling timer, so run it separately from other profilers. For the table above, sum the `inner` counts on lines 32–290 of the original source. The corresponding lines in the revised source are 41–331. These ranges end immediately before the floating-point clamp.
+
+The [engine tests](../tests/test_engine.py) compare spike timing and learning against the Python heap. [Scheduling tests](../tests/test_engine_scheduling.py) exercise equal arrivals, fractions of a tick, out-of-window inputs, early termination, a weight update between two in-flight arrivals, mixed network sizes and parallel runs with learning. [Scaling tests](../tests/test_engine_scaling.py) compare the bits of the weights and thresholds through repeated updates, including signed zeros, one-float32-step neighbours of the cutoffs, scalar tails and disabled posts.
+
+The [randomized comparison](../tests/compare_engine.py) tries out-of-window inputs, time increments near machine precision, shuffled and tied arrivals, lesions, transmission gains, learning, cached inference and spike caps. In the [saved run](../results/engine_parity_dev.json), four libraries and the Python heap agreed bit for bit on 1,500 episodes across 300 seeds, with 33,846 spikes and 150,345 deliveries. Independent tests compared 628,736 weights plus thresholds over 512 seeds with short rows, vector tails, signed zeros and values on both sides of a cutoff. Those tests also inject infinities and NaNs into isolated scaling calls.
+
+The library hashes in that report are in command-line order. We used the original and revised x86-64-v3 binaries, the revised native build and the revised generic x86-64 build with contraction off, in that order. The example above compares the first two with Python. Pass the other library paths as additional positional arguments for the full check. Different compilers, processor targets and source paths can change the library hashes.
+
+We replayed the same 1,500 episodes and 512 scaling seeds with GCC’s undefined-behavior sanitizer and floating-point cast checks. The run finished without a diagnostic and reproduced both digests. To repeat on Linux with GCC, run the commands below in the same shell.
+
+```bash
+g++ -O2 -march=native -g1 -fno-omit-frame-pointer -std=c++17 -shared -fPIC \
+    -fsanitize=undefined,float-cast-overflow -fno-sanitize-recover=all \
+    neurogenesis/engine/spiking_core.cpp -o "$run/instrumented.so"
+UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1 \
+    python tests/compare_engine.py "$run/instrumented.so" --output "$run/instrumented.json"
+```

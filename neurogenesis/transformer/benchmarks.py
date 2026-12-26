@@ -25,9 +25,6 @@ import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
 
 from neurogenesis.transformer.curriculum import (
@@ -37,7 +34,6 @@ from neurogenesis.transformer.curriculum import (
 from neurogenesis.transformer.episodes import (
     ReasoningEpisode,
     build_reasoning_datasets,
-    tokenize_text,
 )
 from neurogenesis.transformer.gpt_baseline import CausalMiniGPT
 from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
@@ -244,6 +240,10 @@ def evaluate_mini_gpt(
 
 def _plot_gpt_benchmark_figure(report: Dict[str, Any], out_path: Path) -> None:
     """Generate a clean 4-panel publication-grade matplotlib figure comparing NeuroGenesis-GPT vs baselines."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
     plt.rcParams.update(
         {
             "font.family": "DejaVu Sans",

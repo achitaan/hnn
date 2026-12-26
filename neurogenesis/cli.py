@@ -15,10 +15,12 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import sys
 from pathlib import Path
 from typing import Any, List, Optional
+from zipfile import BadZipFile
 
 from neurogenesis.benchmarks.evaluate import run_full_benchmark_suite
 from neurogenesis.brain.connectome import DEVELOPMENTAL_STAGES, NeuroGenesisBrain
@@ -27,8 +29,19 @@ from neurogenesis.training.curriculum import train_developmental_curriculum
 from neurogenesis.world.sensory_world import ALL_CONCEPTS, EmbodiedWorld
 
 
-def _default_root() -> Path:
-    return Path.cwd()
+def _default_directory(command: str, name: str) -> Optional[str]:
+    """Let Studio use its checkout defaults if there is no local run."""
+    if command != "serve":
+        return name
+    root = Path(__file__).resolve().parents[1]
+    if not (root / "pyproject.toml").is_file() or not (root / name).is_dir():
+        return name
+    if name == "checkpoints":
+        files = ("latest.npz", "gpt_latest.npz", *(f"stage_{i}.npz" for i in range(1, 7)))
+    else:
+        files = ("benchmark_report.json", "gpt_benchmark_report.json", "benchmarks.png", "gpt_benchmarks.png")
+    # create_app resolves None relative to the checkout.
+    return name if any((Path(name) / file).is_file() for file in files) else None
 
 
 def _load_brain(checkpoint_dir: Path, stage: Optional[int]) -> NeuroGenesisBrain:
@@ -177,12 +190,12 @@ def cmd_sleep(args: argparse.Namespace) -> int:
 
 def cmd_serve(args: argparse.Namespace) -> int:
     import uvicorn
+    from neurogenesis.server.app import create_app
 
     uvicorn.run(
-        "neurogenesis.server.app:create_app",
+        create_app(checkpoint_dir=args.checkpoint_dir, results_dir=args.results_dir),
         host=args.host,
         port=args.port,
-        factory=True,
         log_level="info",
     )
     return 0
@@ -196,7 +209,7 @@ def cmd_export_web(args: argparse.Namespace) -> int:
         results_dir=args.results_dir,
         output_html=args.out,
     )
-    print(f"Exported standalone NeuroGenesis Brain Studio -> {out}")
+    print(f"Exported NeuroGenesis checkpoint snapshot -> {out}")
     return 0
 
 
@@ -221,6 +234,8 @@ def cmd_gpt_train(args: argparse.Namespace) -> int:
     options = everything_on(args.seed) if args.everything else {
         "reuse_sensory_checkpoint": not args.from_scratch, "learned_attention": args.learned_attention,
     }
+    if args.learned_operations:
+        options.update(learned_attention=True, learned_operations=True)
     out = pretrain_neurogenesis_gpt(
         checkpoint_dir=args.checkpoint_dir,
         seed=args.seed,
@@ -398,6 +413,29 @@ def _with_library(talk: Any, saved: Path, more_books: bool) -> Any:
     return learn_to_look_up(talk, ear, shelves, reader=reader)
 
 
+def _incomplete_skill(saved: Path, args: argparse.Namespace) -> Optional[tuple[Path, Path]]:
+    """Return a surviving file and a missing partner before retraining would replace it."""
+    groups = []
+    if args.stories:
+        groups.append(((".teller.npz", ".request.npz"), ()))
+    if args.every_skill and args.photos:
+        groups.append(((".photos.npz", ".photos.asking.npz"), (".photos.talker.npz",)))
+    if args.library:
+        # Old lookup circuits can predate saved findings. A saved finding
+        # requires both the list and its weights as well as the circuit.
+        findings = (".findings.npz", ".findings.json")
+        groups.append(((".elsewhere.npz",), (*findings, ".days.json")))
+        groups.append((findings, ()))
+    for required, optional in groups:
+        files = [saved.with_suffix(s) for s in (*required, *optional)]
+        surviving = next((p for p in files if p.exists()), None)
+        if surviving is not None:
+            for path in files[:len(required)]:
+                if not path.is_file():
+                    return surviving, path
+    return None
+
+
 def cmd_gpt_talk(args: argparse.Namespace) -> int:
     from neurogenesis.brain.notebook import Notebook
     from neurogenesis.conversation.conversation import learn_to_converse
@@ -410,24 +448,82 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
 
     ckpt = Path(args.checkpoint_dir) / "gpt_latest.npz"
     saved = Path(args.memory)
-    listening, home = None, HomeWorld.large(0).copy(7) if args.every_skill else None
-    if not args.no_listen and (saved.exists() or ckpt.exists()) and not saved.with_suffix(".together.npz").exists():
+    ear_path = Path(args.ear or DEFAULT_EAR)
+    if (args.ear or args.voices) and not ear_path.is_file():
+        print(NO_EAR.format(ear_path), file=sys.stderr)
+        return 1
+    # np.savez_compressed appends .npz. Use the same stem for every
+    # companion file and look for that archive before training again.
+    if not saved.name.endswith(".npz") and not saved.exists():
+        saved = Path(f"{saved}.npz")
+    if saved.is_dir():
+        print(f"--memory needs a file name, got the directory {saved}", file=sys.stderr)
+        return 1
+    # Check the selected model before starting a background corpus download.
+    resume = saved.exists()
+    if resume:
+        if not saved.with_suffix(".talk.npz").is_file():
+            print(f"{saved} has no companion conversation file. Choose a different --memory.", file=sys.stderr)
+            return 1
+        has_skills = saved.with_suffix(".mind.npz").is_file()
+        if has_skills and args.save and not args.every_skill:
+            print(f"{saved} has saved skills. Use --every-skill or save to a separate --memory.", file=sys.stderr)
+            return 1
+        if args.every_skill and not has_skills:
+            print(f"{saved} has no saved skills. Choose a separate --memory for --every-skill.", file=sys.stderr)
+            return 1
+        if args.save and (incomplete := _incomplete_skill(saved, args)):
+            found, missing = incomplete
+            print(f"Found {found} without {missing}. Restore the file or choose a separate --memory.", file=sys.stderr)
+            return 1
+    else:
+        # The session is a family of files. Protect earlier memories even
+        # when a partial copy is missing the main archive and both indexes.
+        suffixes = [".talk.npz", ".mind.npz", ".sensory.npz"]
+        if args.save:
+            suffixes.extend(f".{part}.npz" for part in (
+                "family", "consequences", "diary", "tools", "checking", "acting", "choosing",
+                "photos", "photos.asking", "photos.talker", "words", "together", "order", "kinds",
+                "speech", "teller", "request",
+                "elsewhere", "findings",
+            ))
+            suffixes.extend((".happenings.json", ".days.json", ".findings.json"))
+        for suffix in suffixes:
+            companion = saved.with_suffix(suffix)
+            if companion.exists():
+                print(f"Found {companion} without {saved}. Restore the archive or choose a separate --memory.", file=sys.stderr)
+                return 1
+        if not ckpt.is_file():
+            print(f"No checkpoint at {ckpt}. Run gpt-train --everything in this checkpoint directory first.", file=sys.stderr)
+            return 1
+    try:
+        if resume:
+            mind = Mind.load(saved, home=HomeWorld.large(0).copy(7)) if args.every_skill else None
+            talk = Talk.load(saved, mind)
+        else:
+            model = SpikingCorticalTransformer.load_checkpoint(ckpt)
+    except (OSError, EOFError, BadZipFile, KeyError, TypeError, ValueError) as error:
+        source = f"--memory {saved}" if resume else ckpt
+        print(f"Could not load {source}: {error}", file=sys.stderr)
+        return 1
+    if not resume and not model.learned_attention:
+        print(f"{ckpt} uses wired attention. Conversation needs gpt-train --learned-attention or --everything.",
+              file=sys.stderr)
+        return 1
+    listening = None
+    if not args.no_listen and not saved.with_suffix(".together.npz").exists():
         listening = Listening()
         if not listening.done:
             print("Meanwhile it listens to 4.3 million words of real speech to children (only this once: a download of 29 MB, then about two and a half minutes).")
-    if saved.exists():
-        talk = Talk.load(saved, Mind.load(saved, home=home) if args.every_skill else None)
+    if resume:
         if args.every_skill and talk.conversation.recaller is None:
             learn_to_recall(talk.conversation)          # saved before it could be asked what was said on other days
-    elif ckpt.exists() and args.every_skill:
+    elif args.every_skill:
         print("Learning to talk, wish, foresee, use tools and find its way about a home (a few minutes) ...")
-        talk = Talk(learn_everything(SpikingCorticalTransformer.load_checkpoint(ckpt)), raise_speaker())
-    elif ckpt.exists():
-        print("Learning to hold conversations (about three minutes, or half of that with --set-phrases) ...")
-        talk = Talk(learn_to_converse(SpikingCorticalTransformer.load_checkpoint(ckpt), own_sentences=not args.set_phrases), raise_speaker())
+        talk = Talk(learn_everything(model), raise_speaker())
     else:
-        print(f"Spiking GPT checkpoint not found at {ckpt}. Run `python -m neurogenesis gpt-train --everything` first.", file=sys.stderr)
-        return 1
+        print("Learning to hold conversations (about three minutes, or half of that with --set-phrases) ...")
+        talk = Talk(learn_to_converse(model, own_sentences=not args.set_phrases), raise_speaker())
     if args.stories:
         from neurogenesis.speaking.recount import Telling
 
@@ -435,6 +531,10 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
             print("Learning to tell longer stories (about two minutes; --no-stories leaves it out) ...")
         talk = Telling.around(talk, saved)
     conversation = talk.conversation
+    if args.dictionary:
+        from neurogenesis.language.dictionary import Dictionary
+
+        conversation.dictionary = Dictionary()
     if conversation.words is None and args.words:
         from neurogenesis.language.word_store import taught_store
 
@@ -464,11 +564,7 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
         from neurogenesis.hearing.ear import Ear
         from neurogenesis.hearing.talk import UNSURE, Mouth, SpokenTalk
 
-        path = Path(args.ear or DEFAULT_EAR)
-        if not path.exists():
-            print(NO_EAR.format(path), file=sys.stderr)
-            return 1
-        ear = Ear.load(path)
+        ear = Ear.load(ear_path)
         ear.UNSURE = UNSURE
         mouth, spoken = Mouth(ear, SpokenWords(args.voices) if args.voices else None), SpokenTalk(ear, talk)
         print("Type _ for a word you say into the microphone, or name a recording (bell.wav).")
@@ -489,8 +585,10 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
         if listening is not None:
             waited = not listening.done
             kinds, together = listening.heard()
-            if kinds is not None:
-                conversation.listener.word_kinds, conversation.together = kinds, together
+            if kinds is not None and conversation.listener.word_kinds is None:
+                conversation.listener.word_kinds = kinds
+            if together is not None and conversation.together is None:
+                conversation.together = together
             if listening.failed is not None:
                 print(f"(It could not listen to real speech: {listening.failed}. It goes on without.)", file=sys.stderr)
             elif waited and listening.done:
@@ -586,8 +684,8 @@ def build_parser() -> argparse.ArgumentParser:
         prog="neurogenesis",
         description="NeuroGenesis: Developmental Event-Driven Spiking Brain & Spiking Cortical Transformer (Sensory-First, One-at-a-Time Firing)",
     )
-    p.add_argument("--checkpoint-dir", default="checkpoints", help="Directory for stage checkpoints")
-    p.add_argument("--results-dir", default="results", help="Directory for benchmark outputs")
+    p.add_argument("--checkpoint-dir", help="Directory for stage checkpoints (default: checkpoints, with checkout fallback for serve)")
+    p.add_argument("--results-dir", help="Directory for benchmark outputs (default: results, with checkout fallback for serve)")
     sub = p.add_subparsers(dest="command", required=True)
 
     p_train = sub.add_parser("train", help="Train all 6 developmental stages and save checkpoints")
@@ -625,7 +723,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_srv.add_argument("--port", type=int, default=8000)
     p_srv.set_defaults(func=cmd_serve)
 
-    p_exp = sub.add_parser("export-web", help="Export standalone self-contained HTML Brain Studio")
+    p_exp = sub.add_parser("export-web", help="Export a sensory checkpoint as a static HTML snapshot and JSON bundle")
     p_exp.add_argument("--out", default="results/neurogenesis_studio.html")
     p_exp.set_defaults(func=cmd_export_web)
 
@@ -635,6 +733,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_gt.add_argument("--from-scratch", action="store_true", help="Retrain Stages 1-6 sensory brain instead of reusing checkpoint")
     p_gt.add_argument("--size", type=int, default=1, help="How many times larger to grow the sensory brain")
     p_gt.add_argument("--learned-attention", action="store_true", help="Learn what describing words refer to instead of wiring it in")
+    p_gt.add_argument("--learned-operations", action="store_true",
+                      help="Experimentally learn effects of words like 'not' from pointing (implies --learned-attention)")
     p_gt.add_argument("--everything", action="store_true", help="Raise a new brain with every improvement: busy films, close-ups, learned word meanings")
     p_gt.set_defaults(func=cmd_gpt_train)
 
@@ -675,9 +775,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_talk.add_argument("--notebook", default=None, help="JSON notebook to write in, and to look things up in when unsure")
     p_talk.add_argument("--library", action="store_true", help="An offline encyclopedia (Simple English Wikipedia) to look things up in")
     p_talk.add_argument("--more-books", action="store_true", help="With --library: also the longer articles of the full Wikipedia and 14 million sentences about science")
+    p_talk.add_argument("--dictionary", action="store_true", help="Let it look up words it does not know instead of asking")
     p_talk.add_argument("--save", action="store_true", help="Keep the words and things it learned for next time")
     p_talk.add_argument("--no-listen", action="store_true", help="Do without real speech, which tells it how words are used that no lesson had")
-    p_talk.add_argument("--memory", default="talks/latest.npz", help="Where they are kept")
+    p_talk.add_argument("--memory", default="talks/latest.npz", help="Conversation file (.npz), separate for --every-skill")
     p_talk.add_argument("--words", type=int, default=10000, help="How many real words it knows from descriptions (0 for none)")
     p_talk.add_argument("--set-phrases", action="store_true", help="Answer in the few sentences it learned whole, instead of building its own")
     p_talk.add_argument("--ear", help="Listen with this ear, kept by the hearing benchmark: words may be spoken, and it asks for those it did not catch")
@@ -700,6 +801,14 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: Optional[List[str]] = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+    if args.command in ("benchmark", "gpt-benchmark") and importlib.util.find_spec("matplotlib") is None:
+        print(f"{args.command} needs matplotlib for its report. Run python -m pip install matplotlib or install the dev extra.",
+              file=sys.stderr)
+        return 1
+    if args.checkpoint_dir is None:
+        args.checkpoint_dir = _default_directory(args.command, "checkpoints")
+    if args.results_dir is None:
+        args.results_dir = _default_directory(args.command, "results")
     return int(args.func(args))
 
 

@@ -64,3 +64,21 @@ def test_carrying_over_must_beat_its_controls():
     assert not carried_over(never, taught, directly, taught, never)["carries_over"]      # a wrong lesson helped as much
     assert not carried_over(never, taught, directly, never, taught)["carries_over"]      # it was not in the shared store
     assert not carried_over(never, [0.25, 0.3, 0.27], [0.3, 0.35, 0.32], never, never)["can_be_judged"]
+
+
+@pytest.mark.parametrize("before", [[0.4], 0.4, [[0.4], [0.5]], [0.4, 0.5, 0.6]])
+def test_a_single_score_or_wrong_shape_cannot_stand_in_for_paired_seeds(before):
+    with pytest.raises(ValueError, match="same length"):
+        paired([0.8, 0.9], before)
+
+
+@pytest.mark.parametrize("bad", [np.nan, np.inf, -np.inf])
+def test_paired_rejects_nonfinite_scores(bad):
+    with pytest.raises(ValueError, match="finite"):
+        paired([0.1, bad], [0.2, 0.3])
+
+
+@pytest.mark.parametrize("sure", [0, 1, -0.1, np.nan])
+def test_paired_rejects_invalid_confidence(sure):
+    with pytest.raises(ValueError, match="confidence"):
+        paired([0.1, 0.2], [0.2, 0.3], sure)

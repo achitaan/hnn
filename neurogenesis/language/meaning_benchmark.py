@@ -4,16 +4,18 @@ Does the brain understand a word it was never taught, from what it knows about w
 Yes-or-no questions ("is the apple scarlet ?") and choices ("which one is scarlet ?") about two
 things in view, with the words of `held_out_words` and the wordings SECOND, which no lesson uses.
 A reply is right, a question back ("what does scarlet mean ?") or wrong. For words that mean no
-quality it can sense, asking is right.
+quality it can sense, the desired outcome is "asked". There is no correct yes, no or object name.
 
-  without     the same brain without the word store, which can only ask
-  told        without the store, but told what the word means (the quality itself is used instead),
+  with        with the word store: every word learned by heart
+  dictionary  without the store, but with a dictionary to look words up in
+  both        what the store leaves open is looked up
+  without     with neither, so that it can only ask
+  told        with neither, but told what the word means (the quality itself is used instead),
               which shows how well the brain does once it understands the word
 
 Seeds follow `fair_benchmark`. Raised brains and the taught word store are kept in /tmp.
 
-    python3 -m neurogenesis.language.meaning_benchmark            # tuning seeds and words
-    python3 -m neurogenesis.language.meaning_benchmark --final --out results/words_meaning_final.json
+    python3 -m neurogenesis.language.meaning_benchmark --workers 1 --out /tmp/words-meaning-dev.json
 """
 
 from __future__ import annotations
@@ -31,6 +33,7 @@ from neurogenesis.conversation import held_out_wordings
 from neurogenesis.conversation.benchmark import QUALITIES, _Bookkeeper, raised_brain
 from neurogenesis.conversation.conversation import Conversation, learn_to_converse
 from neurogenesis.language import held_out_words
+from neurogenesis.language.dictionary import Dictionary
 from neurogenesis.language.word_store import WordStore, real_words, taught_store
 from neurogenesis.transformer.episodes import tokenize_text
 from neurogenesis.transformer.fair_benchmark import DEV_SEEDS, FINAL_SEEDS
@@ -49,8 +52,8 @@ def word_list(final: bool) -> List[Tuple[str, str]]:
     return out
 
 
-def _questions(word: str, quality: str, book: _Bookkeeper) -> List[Tuple[str, List[str], str, str]]:
-    """(kind, things in view, the question with {w} for the word, the right first word or name)."""
+def _questions(word: str, quality: str, book: _Bookkeeper) -> List[Tuple[str, List[str], str, Optional[str]]]:
+    """Question kind, scene, wording and target. An unknown quality has no target."""
     out = []
     for truth in ("yes", "no", "which"):
         for _ in range(200):
@@ -64,47 +67,61 @@ def _questions(word: str, quality: str, book: _Bookkeeper) -> List[Tuple[str, Li
         if book.rng.random() < 0.5:
             scene.reverse()
         if truth == "which":
-            out.append(("which", scene, book.pick([w for w in book.wordings["identify"] if "{r}" not in w]).replace("{q}", "{w}"), thing))
+            question = book.pick([w for w in book.wordings["identify"] if "{r}" not in w])
+            right = thing
         else:
-            out.append((truth, scene, book.pick(book.wordings["confirm"]).replace("{r}", f"the {thing}").replace("{q}", "{w}"), truth))
+            question = book.pick(book.wordings["confirm"]).replace("{r}", f"the {thing}")
+            right = truth
+        out.append((truth, scene, question.replace("{q}", "{w}"), None if quality == NONE else right))
     return out
 
 
-def _judge(reply: str, kind: str, right: str) -> str:
-    words = tokenize_text(reply.split("means", 1)[1].split(".", 1)[1] if reply.startswith("i think") else reply)
-    if words[:2] == ["what", "does"]:
+def _judge(reply: str, kind: str, right: Optional[str], word: str) -> str:
+    words = tokenize_text(reply)
+    if words[:2] == ["i", "think"]:
+        # Conversation can explain a guess before answering. A partial explanation
+        # or a guess about a different word cannot stand in for an answer.
+        if words[:4] != ["i", "think", word, "means"] or "." not in words or words.index(".") < 5:
+            return "wrong"
+        words = words[words.index(".") + 1:]
+    if words == ["what", "does", word, "mean", "?"]:
         return "asked"
+    if right is None or "?" in words:
+        return "wrong"
     if kind == "which":
-        return "right" if right in words else "wrong"
+        names = set(words).intersection(CORE_CONCEPTS)
+        return "right" if names == {right} and not {"no", "not"}.intersection(words) else "wrong"
     return "right" if words[:1] == [right] else "wrong"
 
 
 def run_brain(job: Tuple[int, bool, str, str]) -> Dict[str, Any]:
     seed, final, brains, store_path = job
     talk = learn_to_converse(raised_brain(seed, Path(brains)), seed)
-    store = WordStore.load(store_path)
+    store, book_of_words = WordStore.load(store_path), Dictionary()
     book = _Bookkeeper(seed, held_out_wordings.SECOND, held_out_wordings.SECOND_REFERENCES)
     tally: Dict[str, Dict[str, List[str]]] = {}
-    understood: Dict[str, Optional[str]] = {}
+    understood: Dict[str, Dict[str, Optional[str]]] = {way: {} for way in ("with", "dictionary", "both")}
     skipped: List[str] = []
     for word, quality in word_list(final):
         if talk.listener.sort_of(word) != "<new>":
             skipped.append(word)    # it came up in the lessons
             continue
         for kind, scene, question, right in _questions(word, quality, book):
-            for way in ("with", "without", "told"):
+            for way in (*understood, "without", "told"):
                 if way == "told" and quality == NONE:
                     continue
                 fresh: Conversation = copy.deepcopy(talk)     # what one question teaches does not leak into the next
-                fresh.words = store if way == "with" else None
+                fresh.words = store if way in ("with", "both") else None
+                fresh.dictionary = book_of_words if way in ("dictionary", "both") else None
                 fresh.say(" ".join(f"i see a {t} ." for t in scene))
-                reply = fresh.say(question.replace("{w}", quality if way == "told" else word))
+                asked_word = quality if way == "told" else word
+                reply = fresh.say(question.replace("{w}", asked_word))
                 if reply.simultaneous_count:
                     raise AssertionError("simultaneous spikes")
                 group = "no quality" if quality == NONE else kind
-                tally.setdefault(way, {}).setdefault(group, []).append(_judge(reply.text, kind, right))
-                if way == "with":
-                    understood[word] = fresh.worked_out.get(word, understood.get(word))
+                tally.setdefault(way, {}).setdefault(group, []).append(_judge(reply.text, kind, right, asked_word))
+                if way in understood:
+                    understood[way][word] = fresh.worked_out.get(word, understood[way].get(word))
     share = {
         way: {g: {k: float(np.mean([x == k for x in v])) for k in ("right", "asked", "wrong")} for g, v in groups.items()}
         for way, groups in tally.items()
@@ -131,12 +148,13 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
             row = {k: [float(f([b["share"][way][g][k] for b in brains])) for f in (np.mean, np.std)] for k in ("right", "asked", "wrong")}
             summary.setdefault(way, {})[g] = row
             print(f"  {g:12s}" + "".join(f"{k} {100 * m:5.1f}±{100 * sd:4.1f}   " for k, (m, sd) in row.items()))
-    meant, listed = brains[0]["taken_to_mean"], dict(word_list(args.final))
-    listed = {w: q for w, q in listed.items() if w in meant}
-    real = [w for w in listed if listed[w] != NONE]
-    print(f"{len(real)} words with a quality: worked out rightly {np.mean([meant[w] == listed[w] for w in real]):.1%}, "
-          f"wrongly {np.mean([meant[w] not in (None, listed[w]) for w in real]):.1%}; "
-          f"{len(listed) - len(real)} without: taken to mean one {np.mean([meant[w] is not None for w in listed if listed[w] == NONE]):.1%}")
+    print(f"Word interpretations for seed {seeds[0]} only")
+    for way, meant in brains[0]["taken_to_mean"].items():
+        listed = {w: q for w, q in word_list(args.final) if w in meant}
+        real = [w for w in listed if listed[w] != NONE]
+        print(f"{way}: {len(real)} words with a quality: worked out rightly {np.mean([meant[w] == listed[w] for w in real]):.1%}, "
+              f"wrongly {np.mean([meant[w] not in (None, listed[w]) for w in real]):.1%}; "
+              f"{len(listed) - len(real)} without: taken to mean one {np.mean([meant[w] is not None for w in listed if listed[w] == NONE]):.1%}")
     if args.out:
         args.out.write_text(json.dumps({"seeds": list(seeds), "summary": summary, "per_seed": brains}, indent=1))
 

@@ -1,0 +1,614 @@
+{
+  "seed": 42,
+  "versions": {
+    "main": "bbf9b653bb8a4fd65415ac04b14a12af8e530c34",
+    "integration": "e18aedf78aa97e4c7ebf86c2db7c6978d676f3e9"
+  },
+  "reference_checkpoint": {
+    "architecture": {
+      "total_neurons": 3413,
+      "sensory_foundation_neurons": 1028,
+      "transformer_cortex_neurons": 2385,
+      "total_synapses": 366918,
+      "attention_heads": 6,
+      "working_memory_slots": 4,
+      "vocab_size": 132,
+      "zero_backprop": true,
+      "strictly_one_at_a_time": true
+    },
+    "unseen": {
+      "n_episodes": 80,
+      "entity_coref_acc": 1.0,
+      "attr_hit_rate": 1.0,
+      "grounded_sentence_acc": 1.0,
+      "exact_match_acc": 0.9875,
+      "hallucination_rate": 0.0,
+      "strictly_sequential": true,
+      "total_simultaneous_spikes": 0,
+      "mean_spikes_per_episode": 880.3,
+      "mean_ops_per_episode": 61189,
+      "mean_active_neuron_fraction": 0.1134
+    },
+    "after_three_new_objects": {
+      "old_unseen_pair_entity_acc": 0.9875,
+      "old_unseen_pair_grounded_acc": 0.9875,
+      "novel_reasoning_entity_acc": 1.0,
+      "novel_reasoning_grounded_acc": 0.9583,
+      "exposures_per_concept": 6,
+      "transformer_retraining_steps": 0
+    },
+    "stress": {
+      "hard_stress_composite": 99.374,
+      "dales_law_valid": true,
+      "strictly_sequential": true,
+      "total_simultaneous_spikes": 0,
+      "sections": {
+        "wm_3_4_entity": {
+          "n_episodes": 24,
+          "entity_coref_acc": 1.0,
+          "grounded_sentence_acc": 1.0,
+          "spoken_grounded_acc": 1.0,
+          "hallucination_rate": 0.0
+        },
+        "multi_cue_conjunction": {
+          "n_episodes": 20,
+          "entity_coref_acc": 1.0,
+          "grounded_sentence_acc": 1.0,
+          "spoken_grounded_acc": 1.0,
+          "hallucination_rate": 0.0
+        },
+        "noisy_raw_sensory": {
+          "n_episodes": 20,
+          "entity_coref_acc": 1.0,
+          "grounded_sentence_acc": 1.0,
+          "spoken_grounded_acc": 1.0,
+          "hallucination_rate": 0.0
+        },
+        "adversarial_order_swaps": {
+          "n_episodes": 28,
+          "entity_coref_acc": 1.0,
+          "grounded_sentence_acc": 1.0,
+          "spoken_grounded_acc": 1.0,
+          "hallucination_rate": 0.0
+        },
+        "gabaergic_negation": {
+          "n_episodes": 12,
+          "entity_coref_acc": 1.0,
+          "grounded_sentence_acc": 1.0,
+          "spoken_grounded_acc": 1.0,
+          "hallucination_rate": 0.0
+        },
+        "novel_6_reasoning": {
+          "n_episodes": 24,
+          "entity_coref_acc": 0.9583,
+          "grounded_sentence_acc": 0.9583,
+          "spoken_grounded_acc": 0.9583,
+          "hallucination_rate": 0.0
+        },
+        "old_24_retention": {
+          "n_episodes": 24,
+          "entity_coref_acc": 1.0,
+          "grounded_sentence_acc": 1.0,
+          "spoken_grounded_acc": 1.0,
+          "hallucination_rate": 0.0
+        },
+        "relational_cross_slot": {
+          "n_episodes": 16,
+          "entity_coref_acc": 1.0,
+          "grounded_sentence_acc": 1.0,
+          "spoken_grounded_acc": 1.0,
+          "hallucination_rate": 0.0
+        },
+        "multi_turn_working_memory": {
+          "n_episodes": 20,
+          "entity_coref_acc": 1.0,
+          "grounded_sentence_acc": 1.0,
+          "spoken_grounded_acc": 1.0,
+          "hallucination_rate": 0.0
+        }
+      }
+    }
+  },
+  "main_fresh": {
+    "architecture": {
+      "total_neurons": 3557,
+      "sensory_foundation_neurons": 1172,
+      "transformer_cortex_neurons": 2385,
+      "total_synapses": 377430,
+      "attention_heads": 6,
+      "working_memory_slots": 4,
+      "vocab_size": 132,
+      "zero_backprop": true,
+      "strictly_one_at_a_time": true
+    },
+    "unseen": {
+      "n_episodes": 80,
+      "entity_coref_acc": 1.0,
+      "attr_hit_rate": 1.0,
+      "grounded_sentence_acc": 1.0,
+      "exact_match_acc": 0.9875,
+      "hallucination_rate": 0.0,
+      "strictly_sequential": true,
+      "total_simultaneous_spikes": 0,
+      "mean_spikes_per_episode": 865.8,
+      "mean_ops_per_episode": 59528,
+      "mean_active_neuron_fraction": 0.1165
+    },
+    "after_three_new_objects": {
+      "old_unseen_pair_entity_acc": 1.0,
+      "old_unseen_pair_grounded_acc": 1.0,
+      "novel_reasoning_entity_acc": 1.0,
+      "novel_reasoning_grounded_acc": 1.0,
+      "exposures_per_concept": 6,
+      "transformer_retraining_steps": 0
+    },
+    "stress": {
+      "hard_stress_composite": 97.929,
+      "dales_law_valid": true,
+      "strictly_sequential": true,
+      "total_simultaneous_spikes": 0,
+      "sections": {
+        "wm_3_4_entity": {
+          "n_episodes": 24,
+          "entity_coref_acc": 1.0,
+          "grounded_sentence_acc": 1.0,
+          "spoken_grounded_acc": 1.0,
+          "hallucination_rate": 0.0
+        },
+        "multi_cue_conjunction": {
+          "n_episodes": 20,
+          "entity_coref_acc": 0.95,
+          "grounded_sentence_acc": 0.95,
+          "spoken_grounded_acc": 0.95,
+          "hallucination_rate": 0.05
+        },
+        "noisy_raw_sensory": {
+          "n_episodes": 20,
+          "entity_coref_acc": 1.0,
+          "grounded_sentence_acc": 1.0,
+          "spoken_grounded_acc": 1.0,
+          "hallucination_rate": 0.0
+        },
+        "adversarial_order_swaps": {
+          "n_episodes": 28,
+          "entity_coref_acc": 0.9286,
+          "grounded_sentence_acc": 0.9286,
+          "spoken_grounded_acc": 0.9286,
+          "hallucination_rate": 0.0
+        },
+        "gabaergic_negation": {
+          "n_episodes": 12,
+          "entity_coref_acc": 1.0,
+          "grounded_sentence_acc": 1.0,
+          "spoken_grounded_acc": 1.0,
+          "hallucination_rate": 0.0
+        },
+        "novel_6_reasoning": {
+          "n_episodes": 24,
+          "entity_coref_acc": 1.0,
+          "grounded_sentence_acc": 1.0,
+          "spoken_grounded_acc": 1.0,
+          "hallucination_rate": 0.0
+        },
+        "old_24_retention": {
+          "n_episodes": 24,
+          "entity_coref_acc": 1.0,
+          "grounded_sentence_acc": 1.0,
+          "spoken_grounded_acc": 1.0,
+          "hallucination_rate": 0.0
+        },
+        "relational_cross_slot": {
+          "n_episodes": 16,
+          "entity_coref_acc": 1.0,
+          "grounded_sentence_acc": 1.0,
+          "spoken_grounded_acc": 1.0,
+          "hallucination_rate": 0.0
+        },
+        "multi_turn_working_memory": {
+          "n_episodes": 20,
+          "entity_coref_acc": 1.0,
+          "grounded_sentence_acc": 1.0,
+          "spoken_grounded_acc": 1.0,
+          "hallucination_rate": 0.0
+        }
+      }
+    },
+    "training": {
+      "seed": 42,
+      "train_episodes": 326,
+      "seq_epochs": 2,
+      "pretrain_total_spikes": 208469,
+      "pretrain_simultaneous_ties": 0,
+      "dales_law_valid": true
+    }
+  },
+  "integration_fresh": {
+    "architecture": {
+      "total_neurons": 3557,
+      "sensory_foundation_neurons": 1172,
+      "transformer_cortex_neurons": 2385,
+      "total_synapses": 377430,
+      "attention_heads": 6,
+      "working_memory_slots": 4,
+      "vocab_size": 132,
+      "zero_backprop": true,
+      "strictly_one_at_a_time": true
+    },
+    "unseen": {
+      "n_episodes": 80,
+      "entity_coref_acc": 1.0,
+      "attr_hit_rate": 1.0,
+      "grounded_sentence_acc": 1.0,
+      "exact_match_acc": 0.9875,
+      "hallucination_rate": 0.0,
+      "strictly_sequential": true,
+      "total_simultaneous_spikes": 0,
+      "mean_spikes_per_episode": 865.8,
+      "mean_ops_per_episode": 59528,
+      "mean_active_neuron_fraction": 0.1165
+    },
+    "after_three_new_objects": {
+      "old_unseen_pair_entity_acc": 1.0,
+      "old_unseen_pair_grounded_acc": 1.0,
+      "novel_reasoning_entity_acc": 1.0,
+      "novel_reasoning_grounded_acc": 1.0,
+      "exposures_per_concept": 6,
+      "transformer_retraining_steps": 0
+    },
+    "stress": {
+      "hard_stress_composite": 97.929,
+      "dales_law_valid": true,
+      "strictly_sequential": true,
+      "total_simultaneous_spikes": 0,
+      "sections": {
+        "wm_3_4_entity": {
+          "n_episodes": 24,
+          "entity_coref_acc": 1.0,
+          "grounded_sentence_acc": 1.0,
+          "spoken_grounded_acc": 1.0,
+          "hallucination_rate": 0.0
+        },
+        "multi_cue_conjunction": {
+          "n_episodes": 20,
+          "entity_coref_acc": 0.95,
+          "grounded_sentence_acc": 0.95,
+          "spoken_grounded_acc": 0.95,
+          "hallucination_rate": 0.05
+        },
+        "noisy_raw_sensory": {
+          "n_episodes": 20,
+          "entity_coref_acc": 1.0,
+          "grounded_sentence_acc": 1.0,
+          "spoken_grounded_acc": 1.0,
+          "hallucination_rate": 0.0
+        },
+        "adversarial_order_swaps": {
+          "n_episodes": 28,
+          "entity_coref_acc": 0.9286,
+          "grounded_sentence_acc": 0.9286,
+          "spoken_grounded_acc": 0.9286,
+          "hallucination_rate": 0.0
+        },
+        "gabaergic_negation": {
+          "n_episodes": 12,
+          "entity_coref_acc": 1.0,
+          "grounded_sentence_acc": 1.0,
+          "spoken_grounded_acc": 1.0,
+          "hallucination_rate": 0.0
+        },
+        "novel_6_reasoning": {
+          "n_episodes": 24,
+          "entity_coref_acc": 1.0,
+          "grounded_sentence_acc": 1.0,
+          "spoken_grounded_acc": 1.0,
+          "hallucination_rate": 0.0
+        },
+        "old_24_retention": {
+          "n_episodes": 24,
+          "entity_coref_acc": 1.0,
+          "grounded_sentence_acc": 1.0,
+          "spoken_grounded_acc": 1.0,
+          "hallucination_rate": 0.0
+        },
+        "relational_cross_slot": {
+          "n_episodes": 16,
+          "entity_coref_acc": 1.0,
+          "grounded_sentence_acc": 1.0,
+          "spoken_grounded_acc": 1.0,
+          "hallucination_rate": 0.0
+        },
+        "multi_turn_working_memory": {
+          "n_episodes": 20,
+          "entity_coref_acc": 1.0,
+          "grounded_sentence_acc": 1.0,
+          "spoken_grounded_acc": 1.0,
+          "hallucination_rate": 0.0
+        }
+      }
+    },
+    "training": {
+      "seed": 42,
+      "train_episodes": 326,
+      "seq_epochs": 2,
+      "pretrain_total_spikes": 208469,
+      "pretrain_simultaneous_ties": 0,
+      "dales_law_valid": true
+    }
+  },
+  "integration_fresh_learned_operations": {
+    "architecture": {
+      "total_neurons": 3557,
+      "sensory_foundation_neurons": 1172,
+      "transformer_cortex_neurons": 2385,
+      "total_synapses": 377430,
+      "attention_heads": 6,
+      "working_memory_slots": 4,
+      "vocab_size": 132,
+      "zero_backprop": true,
+      "strictly_one_at_a_time": true
+    },
+    "unseen": {
+      "n_episodes": 80,
+      "entity_coref_acc": 1.0,
+      "attr_hit_rate": 1.0,
+      "grounded_sentence_acc": 1.0,
+      "exact_match_acc": 0.9875,
+      "hallucination_rate": 0.0,
+      "strictly_sequential": true,
+      "total_simultaneous_spikes": 0,
+      "mean_spikes_per_episode": 865.2,
+      "mean_ops_per_episode": 59530,
+      "mean_active_neuron_fraction": 0.1164
+    },
+    "after_three_new_objects": {
+      "old_unseen_pair_entity_acc": 1.0,
+      "old_unseen_pair_grounded_acc": 1.0,
+      "novel_reasoning_entity_acc": 1.0,
+      "novel_reasoning_grounded_acc": 1.0,
+      "exposures_per_concept": 6,
+      "transformer_retraining_steps": 0
+    },
+    "stress": {
+      "hard_stress_composite": 98.929,
+      "dales_law_valid": true,
+      "strictly_sequential": true,
+      "total_simultaneous_spikes": 0,
+      "sections": {
+        "wm_3_4_entity": {
+          "n_episodes": 24,
+          "entity_coref_acc": 1.0,
+          "grounded_sentence_acc": 1.0,
+          "spoken_grounded_acc": 1.0,
+          "hallucination_rate": 0.0
+        },
+        "multi_cue_conjunction": {
+          "n_episodes": 20,
+          "entity_coref_acc": 1.0,
+          "grounded_sentence_acc": 1.0,
+          "spoken_grounded_acc": 1.0,
+          "hallucination_rate": 0.0
+        },
+        "noisy_raw_sensory": {
+          "n_episodes": 20,
+          "entity_coref_acc": 1.0,
+          "grounded_sentence_acc": 1.0,
+          "spoken_grounded_acc": 1.0,
+          "hallucination_rate": 0.0
+        },
+        "adversarial_order_swaps": {
+          "n_episodes": 28,
+          "entity_coref_acc": 0.9286,
+          "grounded_sentence_acc": 0.9286,
+          "spoken_grounded_acc": 0.9286,
+          "hallucination_rate": 0.0
+        },
+        "gabaergic_negation": {
+          "n_episodes": 12,
+          "entity_coref_acc": 1.0,
+          "grounded_sentence_acc": 1.0,
+          "spoken_grounded_acc": 1.0,
+          "hallucination_rate": 0.0
+        },
+        "novel_6_reasoning": {
+          "n_episodes": 24,
+          "entity_coref_acc": 1.0,
+          "grounded_sentence_acc": 1.0,
+          "spoken_grounded_acc": 1.0,
+          "hallucination_rate": 0.0
+        },
+        "old_24_retention": {
+          "n_episodes": 24,
+          "entity_coref_acc": 1.0,
+          "grounded_sentence_acc": 1.0,
+          "spoken_grounded_acc": 1.0,
+          "hallucination_rate": 0.0
+        },
+        "relational_cross_slot": {
+          "n_episodes": 16,
+          "entity_coref_acc": 1.0,
+          "grounded_sentence_acc": 1.0,
+          "spoken_grounded_acc": 1.0,
+          "hallucination_rate": 0.0
+        },
+        "multi_turn_working_memory": {
+          "n_episodes": 20,
+          "entity_coref_acc": 1.0,
+          "grounded_sentence_acc": 1.0,
+          "spoken_grounded_acc": 1.0,
+          "hallucination_rate": 0.0
+        }
+      }
+    },
+    "training": {
+      "seed": 42,
+      "train_episodes": 326,
+      "seq_epochs": 2,
+      "pretrain_total_spikes": 208469,
+      "pretrain_simultaneous_ties": 0,
+      "dales_law_valid": true
+    }
+  },
+  "main_vs_integration_fresh": {
+    "numerical_arrays": {
+      "stage_1.npz": {
+        "numeric_arrays": 19,
+        "different": []
+      },
+      "stage_2.npz": {
+        "numeric_arrays": 21,
+        "different": []
+      },
+      "stage_3.npz": {
+        "numeric_arrays": 22,
+        "different": []
+      },
+      "stage_4.npz": {
+        "numeric_arrays": 23,
+        "different": []
+      },
+      "stage_5.npz": {
+        "numeric_arrays": 23,
+        "different": []
+      },
+      "stage_6.npz": {
+        "numeric_arrays": 23,
+        "different": []
+      },
+      "gpt_latest.npz": {
+        "numeric_arrays": 3,
+        "different": []
+      },
+      "gpt_latest.sensory.npz": {
+        "numeric_arrays": 23,
+        "different": []
+      },
+      "gpt_latest.consequences.npz": {
+        "numeric_arrays": 3,
+        "different": []
+      }
+    },
+    "all_four_models_match": true,
+    "stress_matches_excluding_paths_and_timings": true,
+    "all_checkpoints": {
+      "npz_files": 15,
+      "arrays_including_metadata": 255,
+      "numeric_by_checkpoint": {
+        "gpt_latest.consequences.npz": 3,
+        "gpt_latest.npz": 3,
+        "gpt_latest.sensory.npz": 23,
+        "gpt_stage_6.npz": 3,
+        "gpt_stage_6.sensory.npz": 23,
+        "gpt_stage_7.consequences.npz": 3,
+        "gpt_stage_7.npz": 3,
+        "gpt_stage_7.sensory.npz": 23,
+        "latest.npz": 23,
+        "stage_1.npz": 19,
+        "stage_2.npz": 21,
+        "stage_3.npz": 22,
+        "stage_4.npz": 23,
+        "stage_5.npz": 23,
+        "stage_6.npz": 23
+      },
+      "all_arrays_match_excluding_metadata": true,
+      "metadata_differences_allowed": [
+        "stage_history[].elapsed_sec",
+        "operations absent on main and null on integration"
+      ],
+      "matched_operation_weight_vectors_in_final_model": 0
+    },
+    "unseen_by_model": {
+      "neurogenesis_gpt": {
+        "n_episodes": 80,
+        "entity_coref_acc": 1.0,
+        "grounded_sentence_acc": 1.0,
+        "exact_match_acc": 0.9875,
+        "hallucination_rate": 0.0
+      },
+      "word_first_spiking_gpt": {
+        "n_episodes": 80,
+        "entity_coref_acc": 0.6375,
+        "grounded_sentence_acc": 0.5,
+        "exact_match_acc": 0.425,
+        "hallucination_rate": 0.4
+      },
+      "multimodal_mini_gpt": {
+        "n_episodes": 80,
+        "entity_coref_acc": 0.5875,
+        "grounded_sentence_acc": 0.4875,
+        "exact_match_acc": 0.4875,
+        "hallucination_rate": 0.375
+      },
+      "text_only_mini_gpt": {
+        "n_episodes": 80,
+        "entity_coref_acc": 0.55,
+        "grounded_sentence_acc": 0.4625,
+        "exact_match_acc": 0.425,
+        "hallucination_rate": 0.3875
+      }
+    }
+  },
+  "repeat_training": {
+    "repeat_version": "86f80d853db8ee77abba2949ebaa158d3b477faf",
+    "default": {
+      "npz_files": 15,
+      "arrays_including_metadata": 255,
+      "numeric_by_checkpoint": {
+        "gpt_latest.consequences.npz": 3,
+        "gpt_latest.npz": 3,
+        "gpt_latest.sensory.npz": 23,
+        "gpt_stage_6.npz": 3,
+        "gpt_stage_6.sensory.npz": 23,
+        "gpt_stage_7.consequences.npz": 3,
+        "gpt_stage_7.npz": 3,
+        "gpt_stage_7.sensory.npz": 23,
+        "latest.npz": 23,
+        "stage_1.npz": 19,
+        "stage_2.npz": 21,
+        "stage_3.npz": 22,
+        "stage_4.npz": 23,
+        "stage_5.npz": 23,
+        "stage_6.npz": 23
+      },
+      "all_arrays_match_excluding_metadata": true,
+      "metadata_differences_allowed": [
+        "stage_history[].elapsed_sec"
+      ],
+      "matched_operation_weight_vectors_in_final_model": 0
+    },
+    "learned_operations": {
+      "npz_files": 15,
+      "arrays_including_metadata": 255,
+      "numeric_by_checkpoint": {
+        "gpt_latest.consequences.npz": 3,
+        "gpt_latest.npz": 3,
+        "gpt_latest.sensory.npz": 23,
+        "gpt_stage_6.npz": 3,
+        "gpt_stage_6.sensory.npz": 23,
+        "gpt_stage_7.consequences.npz": 3,
+        "gpt_stage_7.npz": 3,
+        "gpt_stage_7.sensory.npz": 23,
+        "latest.npz": 23,
+        "stage_1.npz": 19,
+        "stage_2.npz": 21,
+        "stage_3.npz": 22,
+        "stage_4.npz": 23,
+        "stage_5.npz": 23,
+        "stage_6.npz": 23
+      },
+      "all_arrays_match_excluding_metadata": true,
+      "metadata_differences_allowed": [
+        "stage_history[].elapsed_sec"
+      ],
+      "matched_operation_weight_vectors_in_final_model": 24
+    },
+    "reports_excluding_paths_and_timings_match": true,
+    "operation_vectors_preserved_in_talk_memory": 24
+  },
+  "conditions": {
+    "curriculum": "gpt-train --everything",
+    "optional_curriculum": "gpt-train --everything --learned-operations",
+    "fixed_questions": "gpt-benchmark and stress_benchmark at seed 42",
+    "training_replicates": "One main run, two integration runs per condition at the same seed.",
+    "array_counts": "The 15 files include intermediate stages and copies marked latest. Operation weight vectors are stored in metadata."
+  }
+}

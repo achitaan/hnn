@@ -1,0 +1,240 @@
+{
+  "final": false,
+  "source": "ALFRED train and valid_seen",
+  "pairs": 285,
+  "word_kind_sentences": 2000,
+  "seeds": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "summary": {
+    "size 1, 500 heard": {
+      "swapped": 0.9535087719298245,
+      "trigram": 0.9688596491228071,
+      "synapses_used": 349641.5,
+      "synapses_made": 1048832.0,
+      "swapped against trigram": {
+        "mean": -0.015350877192982476,
+        "low": -0.03136724960162472,
+        "high": 0.0006654952156597664
+      }
+    },
+    "size 2, 500 heard": {
+      "swapped": 0.9513157894736841,
+      "trigram": 0.9688596491228071,
+      "synapses_used": 432358.75,
+      "synapses_made": 1589004.5,
+      "swapped against trigram": {
+        "mean": -0.017543859649122834,
+        "low": -0.029387698402955346,
+        "high": -0.005700020895290323
+      },
+      "swapped against size 1, 500": {
+        "mean": -0.0021929824561403577,
+        "low": -0.010528978491204348,
+        "high": 0.006143013578923632
+      }
+    },
+    "size 1, 2k heard": {
+      "swapped": 0.981578947368421,
+      "trigram": 0.9855263157894737,
+      "synapses_used": 749568.0,
+      "synapses_made": 1048832.0,
+      "swapped against trigram": {
+        "mean": -0.003947368421052616,
+        "low": -0.016509656468225137,
+        "high": 0.008614919626119905
+      },
+      "swapped against size 1, 500": {
+        "mean": 0.028070175438596495,
+        "low": 0.020174282936041482,
+        "high": 0.03596606794115151
+      }
+    },
+    "size 2, 2k heard": {
+      "swapped": 0.975438596491228,
+      "trigram": 0.9855263157894737,
+      "synapses_used": 1042702.25,
+      "synapses_made": 1589004.5,
+      "swapped against trigram": {
+        "mean": -0.010087719298245618,
+        "low": -0.022229392490663642,
+        "high": 0.0020539538941724087
+      },
+      "swapped against size 1, 2k": {
+        "mean": -0.0061403508771930015,
+        "low": -0.013165772720476972,
+        "high": 0.0008850709660909685
+      },
+      "swapped against size 2, 500": {
+        "mean": 0.02412280701754385,
+        "low": 0.012416852342984785,
+        "high": 0.03582876169210292
+      }
+    }
+  },
+  "rows": [
+    {
+      "seed": 1,
+      "size": 1,
+      "heard": 500,
+      "swapped": 0.9649122807017544,
+      "trigram": 0.968421052631579,
+      "ties": 0,
+      "synapses_used": 354288,
+      "synapses_made": 1048832
+    },
+    {
+      "seed": 1,
+      "size": 2,
+      "heard": 500,
+      "swapped": 0.956140350877193,
+      "trigram": 0.968421052631579,
+      "ties": 1,
+      "synapses_used": 437536,
+      "synapses_made": 1593350
+    },
+    {
+      "seed": 1,
+      "size": 1,
+      "heard": 2000,
+      "swapped": 0.9929824561403509,
+      "trigram": 0.9859649122807017,
+      "ties": 0,
+      "synapses_used": 753664,
+      "synapses_made": 1048832
+    },
+    {
+      "seed": 1,
+      "size": 2,
+      "heard": 2000,
+      "swapped": 0.9824561403508771,
+      "trigram": 0.9859649122807017,
+      "ties": 0,
+      "synapses_used": 1042144,
+      "synapses_made": 1593350
+    },
+    {
+      "seed": 2,
+      "size": 1,
+      "heard": 500,
+      "swapped": 0.9473684210526315,
+      "trigram": 0.9719298245614035,
+      "ties": 0,
+      "synapses_used": 356776,
+      "synapses_made": 1048832
+    },
+    {
+      "seed": 2,
+      "size": 2,
+      "heard": 500,
+      "swapped": 0.9508771929824561,
+      "trigram": 0.9719298245614035,
+      "ties": 0,
+      "synapses_used": 436275,
+      "synapses_made": 1587556
+    },
+    {
+      "seed": 2,
+      "size": 1,
+      "heard": 2000,
+      "swapped": 0.9719298245614035,
+      "trigram": 0.980701754385965,
+      "ties": 0,
+      "synapses_used": 765952,
+      "synapses_made": 1048832
+    },
+    {
+      "seed": 2,
+      "size": 2,
+      "heard": 2000,
+      "swapped": 0.9649122807017544,
+      "trigram": 0.980701754385965,
+      "ties": 0,
+      "synapses_used": 1048251,
+      "synapses_made": 1587556
+    },
+    {
+      "seed": 3,
+      "size": 1,
+      "heard": 500,
+      "swapped": 0.9578947368421052,
+      "trigram": 0.968421052631579,
+      "ties": 0,
+      "synapses_used": 339742,
+      "synapses_made": 1048832
+    },
+    {
+      "seed": 3,
+      "size": 2,
+      "heard": 500,
+      "swapped": 0.9578947368421052,
+      "trigram": 0.968421052631579,
+      "ties": 0,
+      "synapses_used": 426720,
+      "synapses_made": 1599144
+    },
+    {
+      "seed": 3,
+      "size": 1,
+      "heard": 2000,
+      "swapped": 0.9824561403508771,
+      "trigram": 0.9859649122807017,
+      "ties": 0,
+      "synapses_used": 737280,
+      "synapses_made": 1048832
+    },
+    {
+      "seed": 3,
+      "size": 2,
+      "heard": 2000,
+      "swapped": 0.9824561403508771,
+      "trigram": 0.9859649122807017,
+      "ties": 0,
+      "synapses_used": 1040752,
+      "synapses_made": 1599144
+    },
+    {
+      "seed": 4,
+      "size": 1,
+      "heard": 500,
+      "swapped": 0.9438596491228071,
+      "trigram": 0.9666666666666667,
+      "ties": 0,
+      "synapses_used": 347760,
+      "synapses_made": 1048832
+    },
+    {
+      "seed": 4,
+      "size": 2,
+      "heard": 500,
+      "swapped": 0.9403508771929825,
+      "trigram": 0.9666666666666667,
+      "ties": 0,
+      "synapses_used": 428904,
+      "synapses_made": 1575968
+    },
+    {
+      "seed": 4,
+      "size": 1,
+      "heard": 2000,
+      "swapped": 0.9789473684210527,
+      "trigram": 0.9894736842105263,
+      "ties": 0,
+      "synapses_used": 741376,
+      "synapses_made": 1048832
+    },
+    {
+      "seed": 4,
+      "size": 2,
+      "heard": 2000,
+      "swapped": 0.9719298245614035,
+      "trigram": 0.9894736842105263,
+      "ties": 0,
+      "synapses_used": 1039662,
+      "synapses_made": 1575968
+    }
+  ]
+}
