@@ -56,11 +56,32 @@ Replacing a neuron or synapse vector also refreshes the layout and native pointe
 
 The wheel was installed in both a target directory and a separate installation prefix. Each installation located the same Studio assets from `web/`. To select the training data and reports for Studio, put the directory options before the command, e.g. `python -m neurogenesis --checkpoint-dir my-run --results-dir my-scores serve`. Reference checkpoints stay in the source checkout.
 
+### Comparing like training runs
+
+The supplied checkpoint, a fresh run on `main` at `bbf9b65`, and fresh runs of this integration use the same seed 42 test cases. The weights supplied with the repository predate the larger sensory circuit. To compare code revisions, start each run with a separate, empty directory.
+
+```bash
+run=$(mktemp -d)
+python -m neurogenesis --checkpoint-dir "$run" gpt-train --everything --seed 42
+python -m neurogenesis --checkpoint-dir "$run" --results-dir "$run/scores" gpt-benchmark --seed 42
+python -m neurogenesis.transformer.stress_benchmark --checkpoint "$run/gpt_latest.npz" --seed 42 --out "$run/stress.json"
+```
+
+| Speech checkpoint | Neurons | Grounded answers | Exact sentences | Stress, out of 100 | Six newly taught objects | Old objects retained |
+|---|---:|---:|---:|---:|---:|---:|
+| Bundled reference | 3,413 | 80/80 | 79/80 | 99.374 | 23/24 | 24/24 |
+| Fresh on main | 3,557 | 80/80 | 79/80 | 97.929 | 24/24 | 24/24 |
+| Fresh on this branch | 3,557 | 80/80 | 79/80 | 97.929 | 24/24 | 24/24 |
+
+The fresh models made the same three errors in the 188 stress cases. When asked for the yellow sour object, both chose the banana instead of the lemon. Both chose the watermelon in the two orders of the apple and watermelon question. Both objects are described as crunchy in the simulated world, with intensities 0.86 for the apple and 0.78 for the watermelon. The test requires the apple. All 14 pairs produced the same choice when reversed, with 13 correct in both orders. The reference model instead missed a question about a newly learned orange and peach. All scores use the unchanged evaluators.
+
+For the fresh sensory benchmark, each spiking curriculum named 120/120 noisy views using all four senses and 120/120 using touch and taste. With vision alone the developmental and word-first brains named 119/120, and simultaneous training gave 120/120. The three were close on these tasks. Earlier comparisons of sensory training in the README used a different architecture.
+
 ### Generating a sentence without the world’s answer table
 
 During training and generation the previous token goes into a class such as noun, quality or function word. The original decoder read the names from the simulator’s `CONCEPT_SPECS` table as well as the brain’s noun slots. It used the keys only. The revised decoder consults the brain's noun slots alone. A token reserved for a new object such as “soup” joins the noun class when the brain learns its name. See [the regression test](../tests/test_transformer.py).
 
-I replayed 372 prompts on each of two checkpoints, the bundled reference and a new `--everything` model at seed 42. The prompts included the 80 unseen pairs, 24 novel trials after teaching three objects, the 80 pairs again, and 188 stress cases including 20 conversation turns. The second pass disabled access to the concept table during every answer. All 744 replies, attention scores, attended objects, generated token traces, counts of active cells, spikes and synaptic operations matched their original runs. Together the two models produced 712,114 spikes per pass with zero ties. The world still supplies training stimuli and benchmark labels outside inference.
+The replay used 372 prompts on each of two checkpoints, the bundled reference and a new `--everything` model at seed 42. The prompts included the 80 unseen pairs, 24 novel trials after teaching three objects, the 80 pairs again, and 188 stress cases including 20 conversation turns. The second pass disabled access to the concept table during every answer. All 744 replies, attention scores, attended objects, generated token traces, counts of active cells, spikes and synaptic operations matched their original runs. Together the two models produced 712,114 spikes per pass with zero ties. The world still supplies training stimuli and benchmark labels outside inference.
 
 ### Learning what words do
 
@@ -98,6 +119,16 @@ python -m neurogenesis.transformer.direction_benchmark --workers 2 --out /tmp/di
 The original “next to” combinations have a second shortcut. Always picking the second position gets 240/247 questions with negation and 586/600 with a quality and negation. The split holds out pairs involving the original reference. After applying the extra step, the final target had appeared with another object from the scene on 1,455 of the 1,929 combined questions. This counts co-occurrence in training, not repetitions of a question. Add `--counts-only` to inspect these counts without training.
 
 In the new check, two candidate answers occupy one side of a four-object scene. Neither was seen in a training pair with any of the other three. Each of the two reference objects has a distinguishing quality. Ask about each quality, swap the two reference objects, then repeat both questions. Each change requires a different answer. The trials also reverse the two candidate answers and mirror left and right. Across four development seeds, 189 choices of roles give 3,024 trials per condition. Every position is correct equally often. A direction-only answer gets half the trials and no complete group of four. Intervals use independent seeds as the unit of comparison.
+
+The [four-seed results](../results/directions_dev.json) show that the learned model can follow the reference when the direction alone is insufficient. “Direct” means asking for the reference itself by the same quality, without moving. Each percentage averages the four seed rates, giving each brain equal weight. The paired intervals use the four brains, even though each row has 3,024 questions.
+
+| Question | Fixed word rules | Learned | Direction alone | Learned gain over direction alone, points (95% interval) |
+|---|---:|---:|---:|---:|
+| Direct | 88.16% | 89.35% | — | — |
+| Two steps in English | 10.42% | 92.70% | 50.00% | +42.70 (39.77 to 45.63) |
+| Invented direction words | 19.40% | 91.31% | 50.00% | +41.31 (38.97 to 43.66) |
+
+For the two-step questions the learned model got 92.43% at the endpoints and 92.98% in the interior. With invented words it got 88.99% and 93.64% respectively. The shortcut was perfect at the endpoints and never right in the interior. The direct comparison between learned and fixed word rules was +1.19 points (−0.14 to 2.51). These tests measure object selection in four-place scenes with distinctive cues. They leave sentence generation and less distinctive references untested.
 
 ### What happens after learning conversation?
 
