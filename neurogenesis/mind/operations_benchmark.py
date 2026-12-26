@@ -1,0 +1,120 @@
+"""
+Do learned word operations still help when the same brain learns other skills?
+
+This development comparison uses the "together" and "operations" brains from
+whole_brain_benchmark. As in mind.benchmark, both learn how events change things
+when the other skills are taught. They share language resources but never a model.
+
+Use an empty directory for a new run. Reuse it to repeat the tests on saved minds.
+
+    python -m neurogenesis.mind.operations_benchmark --dir /tmp/operation-minds --workers 2 --out /tmp/talk.json
+"""
+
+from __future__ import annotations
+
+import argparse
+import copy
+import json
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+from typing import Any, Dict, List, Sequence, Tuple
+
+import numpy as np
+
+from neurogenesis.conversation.benchmark import evaluate, follow_ups, joined_brain, talker
+from neurogenesis.mind.benchmark import JOINED, get_mind, test_one_talk
+from neurogenesis.mind.mind import Mind, learn_skills
+from neurogenesis.shared.scoring import paired
+from neurogenesis.transformer.fair_benchmark import DEV_SEEDS, choose_objects
+from neurogenesis.transformer.operations_benchmark import combined
+from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
+from neurogenesis.transformer.whole_brain_benchmark import raise_brain
+
+WAYS = ("together", "operations")
+
+
+def _check(model: SpikingCorticalTransformer, seed: int, way: str) -> None:
+    if model.seed != seed or not model.learned_attention or (model.operations is not None) != (way == "operations"):
+        raise ValueError(f"checkpoint does not match {way}, seed {seed}")
+    if not (model.cortex.verify_dales_law() and model.sensory_brain.net.verify_dales_law()):
+        raise AssertionError(f"Dale's law violated for {way}, seed {seed}")
+
+
+def prepare(folder: Path, seed: int, way: str) -> None:
+    """Cache each stage for this pair. The .mind file is the last part that Mind.save writes."""
+    saved = folder / way / "minds" / f"{seed}-{JOINED}.npz"
+    if saved.with_suffix(".mind.npz").exists():
+        return
+    base = folder / str(seed) / f"{way}.npz"
+    if not base.exists():
+        base.parent.mkdir(parents=True, exist_ok=True)
+        raise_brain(way, seed).save_checkpoint(base)
+    # Reload both brains, even on the first run, so resuming uses the same state.
+    model = SpikingCorticalTransformer.load_checkpoint(base)
+    _check(model, seed, way)
+    mind = Mind.of(joined_brain(seed, folder, model))
+    learn_skills(mind, seed)
+    saved.parent.mkdir(parents=True, exist_ok=True)
+    mind.save(saved)
+
+
+def run_job(job: Tuple[Path, int, str]) -> Dict[str, Any]:
+    folder, seed, way = job
+    prepare(folder, seed, way)
+    mind = get_mind(seed, JOINED, folder / way)
+    _check(mind.model, seed, way)
+    # Keep raw questions out of the dialogue history. The mixed skill test
+    # gives the mind new experiences, so that test must come last.
+    model = copy.deepcopy(mind.model)
+    scores = {
+        "object choice": choose_objects(model, seed),
+        "combined": combined(model, seed),
+        "follow-ups": {"asked again": follow_ups(mind, seed, n=40)},
+        "third": evaluate(talker(mind), seed, "third", 40),
+        **test_one_talk(mind, seed, final=False),
+    }
+    print(f"Finished {way}, seed {seed}", flush=True)
+    return {"seed": seed, "way": way, "scores": scores}
+
+
+def summarize(rows: Sequence[Dict[str, Any]], seeds: Sequence[int]) -> Dict[str, Any]:
+    """Pair by seed, regardless of training order. Require complete measurements."""
+    if len(seeds) < 2 or len(set(seeds)) != len(seeds):
+        raise ValueError("need at least two distinct seeds, each used once")
+    index = {(r["way"], r["seed"]): r["scores"] for r in rows}
+    if len(index) != len(rows) or set(index) != {(w, s) for w in WAYS for s in seeds}:
+        raise ValueError("expected one score per condition and seed")
+    first = next(iter(index.values()))
+    keys = {section: set(scores) for section, scores in first.items()}
+    if any({section: set(scores) for section, scores in row.items()} != keys for row in index.values()):
+        raise ValueError("measurements differ across conditions or seeds")
+    summary: Dict[str, Any] = {}
+    for section, scores in first.items():
+        summary[section] = {}
+        for key in scores:
+            values = {w: [index[w, s][section][key] for s in seeds] for w in WAYS}
+            row = {w: float(np.mean(v)) for w, v in values.items()}
+            change = paired(values["operations"], values["together"])
+            summary[section][key] = {**row, "operations_minus_together": change._asdict()}
+    return summary
+
+
+def main(argv: List[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--dir", required=True, type=Path, help="experiment directory for shared resources and both sets of minds")
+    ap.add_argument("--workers", type=int, default=2)
+    ap.add_argument("--out", type=Path, required=True)
+    args = ap.parse_args(argv)
+    if args.workers < 1:
+        ap.error("workers must be positive")
+    jobs = [(args.dir, seed, way) for way in WAYS for seed in DEV_SEEDS]
+    with ProcessPoolExecutor(args.workers) as pool:
+        rows = list(pool.map(run_job, jobs))
+    report = {"seeds": list(DEV_SEEDS), "final": False, "summary": summarize(rows, DEV_SEEDS), "per_seed": rows}
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

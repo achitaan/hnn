@@ -21,7 +21,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -30,7 +29,7 @@ import numpy as np
 
 from neurogenesis.conversation import held_out_wordings
 from neurogenesis.conversation.benchmark import _Bookkeeper, evaluate, follow_ups, talker
-from neurogenesis.conversation.conversation import NEW, Conversation, Listener
+from neurogenesis.conversation.conversation import NEW, Conversation
 from neurogenesis.language.dictionary import Dictionary
 from neurogenesis.language.meaning_benchmark import NONE, _judge, _questions, word_list
 from neurogenesis.mind.benchmark import JOINED, get_mind, only_talk
@@ -40,7 +39,6 @@ from neurogenesis.transformer.fair_benchmark import DEV_SEEDS, FINAL_SEEDS
 WAYS = ("without", "follow_ups", "dictionary")
 PARTS = ("asked again", "unknown words", "only talking", "every skill")
 AGAINST = (("follow_ups", "without"), ("dictionary", "follow_ups"))
-EXPECTS = Listener.EXPECTS
 
 
 def unknown_words(talk: Conversation, seed: int, final: bool) -> Dict[str, float]:
@@ -59,8 +57,9 @@ def unknown_words(talk: Conversation, seed: int, final: bool) -> Dict[str, float
 
 def run_job(job: Tuple[int, str, str, Path, bool, int]) -> Dict[str, Any]:
     seed, way, part, folder, final, n = job
-    Listener.EXPECTS = {} if way == "without" else EXPECTS
     mind = get_mind(seed, JOINED, folder)
+    if way == "without":
+        mind.listener.EXPECTS = {}  # disable follow-ups only for this mind
     mind.dictionary = Dictionary() if way == "dictionary" else None
     talk = only_talk(mind)
     scores: Dict[str, float] = {}
@@ -83,16 +82,20 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--ways", nargs="+", default=WAYS, choices=WAYS)
     ap.add_argument("--parts", nargs="+", default=PARTS, choices=PARTS)
     ap.add_argument("--seeds", type=int, nargs="+")
-    ap.add_argument("--workers", type=int)
+    ap.add_argument("--workers", type=int, default=2, help="each worker loads a complete mind")
     ap.add_argument("--out", type=Path)
     args = ap.parse_args(argv)
     seeds = args.seeds or (FINAL_SEEDS if args.final else DEV_SEEDS)
+    if len(set(seeds)) != len(seeds):
+        ap.error("each seed should appear only once")
+    if args.workers < 1 or args.conversations < 1:
+        ap.error("workers and conversations must be positive")
     sets = ("final_3", "final_5") if args.final else ("second", "third")
     ways = [w for w in WAYS if w in args.ways]
     against = [x for x in AGAINST if {*x} <= {*ways}] if len(seeds) > 1 else []
     parts = [p for part in args.parts for p in ([part] if part in PARTS[:2] else [f"{part}, {s}" for s in sets])]
     jobs = [(s, way, part, args.dir, args.final, args.conversations) for part in parts for s in seeds for way in ways]
-    with ProcessPoolExecutor(args.workers or os.cpu_count() or 1) as pool:
+    with ProcessPoolExecutor(args.workers) as pool:
         rows = list(pool.map(run_job, jobs))
     per_seed: Dict[str, List[Dict[str, Any]]] = {way: [{"seed": s} for s in seeds] for way in ways}
     for row in rows:
@@ -107,7 +110,10 @@ def main(argv: Optional[List[str]] = None) -> int:
         print(f"{k:52s}" + "".join(f"{100 * summary[k][way]:8.1f}" for way in ways)
               + "".join("   {:+5.1f} [{:+5.1f}, {:+5.1f}]".format(*(100 * x for x in d)) for d in differences.values()))
     if args.out:
-        args.out.write_text(json.dumps({"seeds": list(seeds), "conversations": args.conversations, "summary": summary, "per_seed": per_seed}, indent=1) + "\n")
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        report = {"seeds": list(seeds), "final": args.final, "conversations": args.conversations,
+                  "summary": summary, "per_seed": per_seed}
+        args.out.write_text(json.dumps(report, indent=1, allow_nan=False) + "\n")
     return 0
 
 
