@@ -65,6 +65,14 @@ Replacing a neuron or synapse vector also refreshes the layout and native pointe
 
 The wheel was installed in both a target directory and a separate installation prefix. Each installation located the same Studio assets from `web/`. To select the training data and reports for Studio, put the directory options before the command, e.g. `python -m neurogenesis --checkpoint-dir my-run --results-dir my-scores serve`. Reference checkpoints stay in the source checkout.
 
+### Which work benefits from sparse multiplication?
+
+The [CPU and GPU comparison](propagation-performance.md) times frozen projections separately from simulation. Six sweeps crossed three network sizes, three edge densities, two layouts, three activity levels and three batch sizes. Across all ten methods the GPU won 107–119 of the 162 cases per sweep with device-resident inputs, or 55–70 with packing and transfers. Requiring the same float32 addition order left 51–70 GPU wins with those costs. No GPU is needed for HNN.
+
+There are two reasons to leave the spiking loop sequential. One pair of [networks with the same sum](../tests/test_propagation.py) fires differently when a single inhibitory delay changes. The excitatory weight ends at 1.21875 in one and 1.125 in the other. In a [separate threshold check](../results/propagation_threshold_dev.json), even with no delays, each ordinary matrix product lost half the decisions because it could not distinguish two input orders.
+
+The practical gain is in the ear. A large speech lesson changes a small number of words. Updating only those synapses in the original order preserved the learned weights, cues and word races. On two EPYC processors a batch of 256 synthetic examples took about 73% of the previous time at the median, including scoring and ranking. See [the regimes that lost time](propagation-performance.md#speech-practice-experiments) before applying the cutoffs elsewhere.
+
 ### Comparing like training runs
 
 The [matched runs](../results/training_control_dev.json) predate the checkpoint changes below. They compare the supplied checkpoint, a fresh run on `main` at `bbf9b65`, and fresh runs of this integration on the same seed 42 test cases. The weights supplied with the repository predate the larger sensory circuit. To compare code revisions, start each run with a separate, empty directory.

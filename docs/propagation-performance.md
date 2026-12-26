@@ -56,7 +56,7 @@ starting from zero. All ten methods use the same float32 values and source IDs.
 | Active, sparse weights | C++ visits only the active sources' outgoing edges | Each warp owns up to 256 targets and synchronizes between sources |
 | Active, dense weights | C++ adds the active dense rows | Each thread adds one target's contributions in source order |
 
-**Resident** reports the median of seven warmed samples. CPU time includes
+**Resident** reports the median of seven warmed samples. CPU wall time includes
 Python dispatch, the SciPy or NumPy result allocation or a reusable C++ buffer
 cleared at every call. Short CPU calls are grouped. GPU time uses CUDA events
 around 16 launches, divided by 16. **Host** estimates time from active IDs
@@ -216,8 +216,7 @@ order on alternate trials. The four learning rates cycle from 0.02 to 0.002.
 After each step, including warmup, the [benchmark](../benchmarks/propagation/practice.py)
 compares the full weight tables bit for bit outside the timer. Each ratio divides
 the original median time by the new median over 11 trials, including the cost
-of deciding which path to take. Ranges
-span the four runs on each processor. Values above 1 favor the new code.
+of deciding which path to take. Ranges span the four runs on each processor. Values above 1 favor the new code.
 
 | 20,000 × 597 weights | EPYC 9654 | EPYC 9575F |
 |---|---:|---:|

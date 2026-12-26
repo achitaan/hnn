@@ -13,6 +13,8 @@ The spiking networks learn locally, without backpropagation. A C++17 event queue
 
 The object tests use a small simulated world. These results measure specific tasks with a limited vocabulary. `gpt-train --everything` trains a new model with a larger sensory circuit. See [the integration checks](docs/integration.md) for the training comparison, controls for position bias and tests on development data. See [Quick Start](#quick-start) to use the supplied checkpoints.
 
+[CPU and GPU experiments](docs/propagation-performance.md) compare sparse multiplication and ordered spike delivery. Large speech practice batches can skip unchanged weights. The simulator still runs on the CPU and needs no CUDA installation.
+
 ## Sensory curriculum
 
 The original model had 932 neurons and 297,370 synapses. The six stages introduce one sense at a time, then words and sleep.
@@ -194,6 +196,7 @@ neurogenesis/
 │   │   └── app.py                    # FastAPI REST backend (/api/* + /api/gpt/*) & Studio UI
 │   ├── export_web.py                 # Offline pruned connectome bundle exporter
 │   └── cli.py                        # CLI (`train`, `benchmark`, `infer`, `gpt-train`, `gpt-think`, `gpt-teach`, `serve`)
+├── benchmarks/                       # Native and CUDA experiments using synthetic inputs
 ├── web/                              # 4-Tab NeuroGenesis Brain Studio frontend (incl. Spiking GPT Lab)
 ├── checkpoints/                      # Pre-trained checkpoints (Stages 1..6 + gpt_stage_6/7/latest)
 ├── results/                          # benchmark_report.json, benchmarks.png, gpt_benchmark_report.json, gpt_benchmarks.png
