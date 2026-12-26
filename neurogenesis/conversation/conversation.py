@@ -31,6 +31,7 @@ from neurogenesis.conversation.lessons import (
 from neurogenesis.conversation.outcomes import GONE, OUTCOMES, STILL_THERE, Outcomes, learn_outcomes
 from neurogenesis.conversation.sorting import Sorter
 from neurogenesis.language.childes import split_word
+from neurogenesis.language.dictionary import Dictionary
 from neurogenesis.language.grammar import SentenceCircuit
 from neurogenesis.language.togetherness import Togetherness, described_alike
 from neurogenesis.language.word_kinds import WordKinds
@@ -81,6 +82,7 @@ LOST = "i do not understand ."
 AGAIN = ("in", "other", "words")   # how a person says once more, differently, what was not understood
 _SENSED_BY = {"visual": "look_see", "tactile": "touch_feel", "taste": "taste_bite", "acoustic": "listen_hear"}
 STOPS = frozenset(".?!;")
+_OPPOSITE = {q: ATTRIBUTE_WORDS[_OPP_MAP[i]] if i in _OPP_MAP else None for q, i in _ATTR_TO_IDX.items()}
 _CLASS = {THING: "<thing>", "quality": "<quality>", "act": "<act>", "place": "<place>", "relation": "<relation>", "side": "<side>", "not": "not"}
 NEW = "<new>"
 FELT_QUALITIES = tuple(w for w in ATTRIBUTE_WORDS if _HEAD_OF[w] != "visual")     # colours and the like rest on pictures
@@ -575,16 +577,17 @@ class Conversation:
     def __init__(
         self, model: SpikingCorticalTransformer, listener: Listener, events: Optional[EventListener] = None,
         words: Optional[WordStore] = None, speaker: Optional[Speaker] = None, together: Optional[Togetherness] = None,
-        order: Optional[SentenceCircuit] = None,
+        order: Optional[SentenceCircuit] = None, dictionary: Optional[Dictionary] = None,
     ):
         """
         `events`: understands who did what to whom. `words`: real words it knows from their
         descriptions; with them it can work out some words by itself. With a `speaker` it builds its
         own sentences; without one it answers in set phrases (`REPLIES`). `together`: which words are
         usually said together, and `order`: what usually comes next in a sentence, both for judging sentences.
+        `dictionary`: a book it opens at words that it cannot work out, before it asks.
         """
         self.model, self.listener, self.events, self.words, self.speaker = model, listener, events, words, speaker
-        self.together, self.order = together, order
+        self.together, self.order, self.dictionary = together, order, dictionary
         self.worked_out: Dict[str, str] = {}     # what it took such words to mean, until told otherwise
         self.start_over()
 
@@ -982,16 +985,20 @@ class Conversation:
 
     def _work_out(self, word: str) -> bool:
         """
-        Take a new word to mean the quality that comes to mind with it, if there is exactly one. The
-        brain says so, since a description can mislead; "scarlet means hot" would put it right.
+        Take a new word to mean the quality that comes to mind with it, if there is exactly one, else
+        the one that the dictionary gives. The brain says so, since a description can mislead;
+        "scarlet means hot" would put it right. Once looked up, the word is its own.
         """
-        if self.words is None or not (word.isascii() and word.isalpha()):
+        if not (word.isascii() and word.isalpha()):
             return False
-        qualities = [w for w in self.words.describe([word])[0] if w in _ATTR_TO_IDX]
-        if len(qualities) != 1:
+        qualities = [w for w in self.words.describe([word])[0] if w in _ATTR_TO_IDX] if self.words is not None else []
+        meaning = qualities[0] if len(qualities) == 1 else None
+        if meaning is None and self.dictionary is not None:
+            meaning = self.dictionary.quality(word, _OPPOSITE)
+        if meaning is None:
             return False
-        self.listener.told(word, qualities[0])
-        self.worked_out[word] = qualities[0]
+        self.listener.told(word, meaning)
+        self.worked_out[word] = meaning
         return True
 
     def _explains(self, words: Sequence[str], sorts: Sequence[Optional[str]]) -> bool:
@@ -1249,7 +1256,7 @@ class Conversation:
             self.speaker.save(path.with_suffix(".speech.npz"))
 
     @classmethod
-    def load(cls, path: str | Path, use_cpp: bool = True) -> "Conversation":
+    def load(cls, path: str | Path, use_cpp: bool = True, dictionary: Optional[Dictionary] = None) -> "Conversation":
         path = Path(path)
         model = SpikingCorticalTransformer.load_checkpoint(path, use_cpp=use_cpp)
         data = np.load(path.with_suffix(".talk.npz"), allow_pickle=False)
@@ -1283,7 +1290,7 @@ class Conversation:
             model, ear, events, WordStore.load(words, use_cpp=use_cpp) if words.exists() else None,
             Speaker.load(speech, ear.meaning, use_cpp) if speech.exists() else None,
             Togetherness.load(together) if together.exists() else None,
-            SentenceCircuit.load(order) if order.exists() else None,
+            SentenceCircuit.load(order) if order.exists() else None, dictionary,
         )
         talk.worked_out = meta.get("worked_out", {})
         return talk

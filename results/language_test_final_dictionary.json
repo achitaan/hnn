@@ -1,0 +1,591 @@
+{
+  "test": "final",
+  "results": [
+    {
+      "model": "dictionary",
+      "brains": 8,
+      "judges_sentences": true,
+      "overall": [
+        0.7365,
+        0.0033
+      ],
+      "sections": {
+        "vocabulary": [
+          0.8844,
+          0.0055
+        ],
+        "grammar": [
+          0.493,
+          0.0
+        ],
+        "understanding": [
+          0.5782,
+          0.0216
+        ],
+        "speaking": [
+          0.9906,
+          0.0088
+        ]
+      },
+      "parts": {
+        "vocabulary/real": [
+          0.7803,
+          0.0
+        ],
+        "vocabulary/world": [
+          0.9885,
+          0.011
+        ],
+        "grammar/world": [
+          0.5028,
+          0.0
+        ],
+        "grammar/zorro": [
+          0.504,
+          0.0
+        ],
+        "grammar/blimp": [
+          0.4721,
+          0.0
+        ],
+        "understanding/world": [
+          0.5782,
+          0.0216
+        ],
+        "speaking/world": [
+          0.9906,
+          0.0088
+        ]
+      },
+      "topics": {
+        "vocabulary/real/category": [
+          0.6167,
+          0.0
+        ],
+        "vocabulary/real/action": [
+          0.9205,
+          0.0
+        ],
+        "vocabulary/real/opposite": [
+          0.9091,
+          0.0
+        ],
+        "vocabulary/real/property": [
+          0.675,
+          0.0
+        ],
+        "grammar/world/copula_order": [
+          0.5,
+          0.0
+        ],
+        "grammar/world/question_order": [
+          0.5,
+          0.0
+        ],
+        "grammar/world/negation_place": [
+          0.5,
+          0.0
+        ],
+        "grammar/world/adjective_order": [
+          0.5,
+          0.0
+        ],
+        "grammar/world/plural_verb": [
+          0.5,
+          0.0
+        ],
+        "grammar/world/verb_ending": [
+          0.5,
+          0.0
+        ],
+        "grammar/world/article": [
+          0.5,
+          0.0
+        ],
+        "grammar/world/coordination": [
+          0.5,
+          0.0
+        ],
+        "grammar/world/preposition": [
+          0.5,
+          0.0
+        ],
+        "grammar/world/relative_clause": [
+          0.5,
+          0.0
+        ],
+        "grammar/world/plural_noun": [
+          0.5306,
+          0.0
+        ],
+        "grammar/zorro/agreement_determiner_noun_across_1_adjective": [
+          0.4917,
+          0.0
+        ],
+        "grammar/zorro/agreement_determiner_noun_between_neighbors": [
+          0.5083,
+          0.0
+        ],
+        "grammar/zorro/agreement_subject_verb_across_prepositional_phrase": [
+          0.4667,
+          0.0
+        ],
+        "grammar/zorro/agreement_subject_verb_across_relative_clause": [
+          0.4667,
+          0.0
+        ],
+        "grammar/zorro/agreement_subject_verb_in_question_with_aux": [
+          0.5333,
+          0.0
+        ],
+        "grammar/zorro/agreement_subject_verb_in_simple_question": [
+          0.5083,
+          0.0
+        ],
+        "grammar/zorro/anaphor_agreement_pronoun_gender": [
+          0.5,
+          0.0
+        ],
+        "grammar/zorro/argument_structure_dropped_argument": [
+          0.5,
+          0.0
+        ],
+        "grammar/zorro/argument_structure_swapped_arguments": [
+          0.5,
+          0.0
+        ],
+        "grammar/zorro/argument_structure_transitive": [
+          0.475,
+          0.0
+        ],
+        "grammar/zorro/binding_principle_a": [
+          0.4,
+          0.0
+        ],
+        "grammar/zorro/case_subjective_pronoun": [
+          0.5,
+          0.0
+        ],
+        "grammar/zorro/ellipsis_n_bar": [
+          0.5,
+          0.0
+        ],
+        "grammar/zorro/filler_gap_wh_question_object": [
+          0.5,
+          0.0
+        ],
+        "grammar/zorro/filler_gap_wh_question_subject": [
+          0.5,
+          0.0
+        ],
+        "grammar/zorro/irregular_verb": [
+          0.625,
+          0.0
+        ],
+        "grammar/zorro/island_effects_adjunct_island": [
+          0.5,
+          0.0
+        ],
+        "grammar/zorro/island_effects_coordinate_structure_constraint": [
+          0.525,
+          0.0
+        ],
+        "grammar/zorro/local_attractor_in_question_with_aux": [
+          0.5667,
+          0.0
+        ],
+        "grammar/zorro/npi_licensing_matrix_question": [
+          0.5,
+          0.0
+        ],
+        "grammar/zorro/npi_licensing_only_npi_licensor": [
+          0.6,
+          0.0
+        ],
+        "grammar/zorro/quantifiers_existential_there": [
+          0.3417,
+          0.0
+        ],
+        "grammar/zorro/quantifiers_superlative": [
+          0.5833,
+          0.0
+        ],
+        "grammar/blimp/adjunct_island": [
+          0.5,
+          0.0
+        ],
+        "grammar/blimp/anaphor_gender_agreement": [
+          0.5,
+          0.0
+        ],
+        "grammar/blimp/anaphor_number_agreement": [
+          0.5,
+          0.0
+        ],
+        "grammar/blimp/animate_subject_passive": [
+          0.475,
+          0.0
+        ],
+        "grammar/blimp/animate_subject_trans": [
+          0.2125,
+          0.0
+        ],
+        "grammar/blimp/causative": [
+          0.55,
+          0.0
+        ],
+        "grammar/blimp/coordinate_structure_constraint_object_extraction": [
+          0.5,
+          0.0
+        ],
+        "grammar/blimp/determiner_noun_agreement_1": [
+          0.55,
+          0.0
+        ],
+        "grammar/blimp/determiner_noun_agreement_2": [
+          0.5,
+          0.0
+        ],
+        "grammar/blimp/determiner_noun_agreement_irregular_1": [
+          0.5625,
+          0.0
+        ],
+        "grammar/blimp/determiner_noun_agreement_irregular_2": [
+          0.5,
+          0.0
+        ],
+        "grammar/blimp/determiner_noun_agreement_with_adj_2": [
+          0.5,
+          0.0
+        ],
+        "grammar/blimp/determiner_noun_agreement_with_adj_irregular_1": [
+          0.425,
+          0.0
+        ],
+        "grammar/blimp/determiner_noun_agreement_with_adj_irregular_2": [
+          0.5,
+          0.0
+        ],
+        "grammar/blimp/drop_argument": [
+          0.5,
+          0.0
+        ],
+        "grammar/blimp/existential_there_quantifiers_1": [
+          0.2875,
+          0.0
+        ],
+        "grammar/blimp/existential_there_quantifiers_2": [
+          0.5,
+          0.0
+        ],
+        "grammar/blimp/inchoative": [
+          0.4875,
+          0.0
+        ],
+        "grammar/blimp/intransitive": [
+          0.6,
+          0.0
+        ],
+        "grammar/blimp/irregular_past_participle_adjectives": [
+          0.6375,
+          0.0
+        ],
+        "grammar/blimp/irregular_past_participle_verbs": [
+          0.2875,
+          0.0
+        ],
+        "grammar/blimp/irregular_plural_subject_verb_agreement_1": [
+          0.5,
+          0.0
+        ],
+        "grammar/blimp/irregular_plural_subject_verb_agreement_2": [
+          0.5,
+          0.0
+        ],
+        "grammar/blimp/left_branch_island_echo_question": [
+          0.5,
+          0.0
+        ],
+        "grammar/blimp/left_branch_island_simple_question": [
+          0.5,
+          0.0
+        ],
+        "grammar/blimp/matrix_question_npi_licensor_present": [
+          0.5,
+          0.0
+        ],
+        "grammar/blimp/npi_present_1": [
+          0.1,
+          0.0
+        ],
+        "grammar/blimp/npi_present_2": [
+          0.25,
+          0.0
+        ],
+        "grammar/blimp/only_npi_licensor_present": [
+          0.625,
+          0.0
+        ],
+        "grammar/blimp/principle_A_case_1": [
+          0.5,
+          0.0
+        ],
+        "grammar/blimp/principle_A_case_2": [
+          0.325,
+          0.0
+        ],
+        "grammar/blimp/principle_A_domain_1": [
+          0.5,
+          0.0
+        ],
+        "grammar/blimp/principle_A_domain_2": [
+          0.5,
+          0.0
+        ],
+        "grammar/blimp/principle_A_domain_3": [
+          0.5,
+          0.0
+        ],
+        "grammar/blimp/principle_A_reconstruction": [
+          0.5,
+          0.0
+        ],
+        "grammar/blimp/regular_plural_subject_verb_agreement_1": [
+          0.4875,
+          0.0
+        ],
+        "grammar/blimp/regular_plural_subject_verb_agreement_2": [
+          0.5125,
+          0.0
+        ],
+        "grammar/blimp/sentential_negation_npi_licensor_present": [
+          0.425,
+          0.0
+        ],
+        "grammar/blimp/superlative_quantifiers_1": [
+          0.35,
+          0.0
+        ],
+        "grammar/blimp/superlative_quantifiers_2": [
+          0.5375,
+          0.0
+        ],
+        "grammar/blimp/tough_vs_raising_1": [
+          0.6125,
+          0.0
+        ],
+        "grammar/blimp/wh_island": [
+          0.5,
+          0.0
+        ],
+        "grammar/blimp/wh_vs_that_with_gap": [
+          0.5,
+          0.0
+        ],
+        "vocabulary/world/word_meaning": [
+          0.9958,
+          0.0072
+        ],
+        "vocabulary/world/new_word": [
+          0.9812,
+          0.0155
+        ],
+        "understanding/world/negation": [
+          0.05,
+          0.0645
+        ],
+        "understanding/world/two_qualities": [
+          0.9646,
+          0.0256
+        ],
+        "understanding/world/relative_clause": [
+          0.8875,
+          0.1448
+        ],
+        "understanding/world/either_or": [
+          1.0,
+          0.0
+        ],
+        "understanding/world/yes_no": [
+          0.9896,
+          0.0081
+        ],
+        "understanding/world/negated_question": [
+          0.0,
+          0.0
+        ],
+        "understanding/world/pronoun": [
+          0.5875,
+          0.0072
+        ],
+        "understanding/world/change": [
+          1.0,
+          0.0
+        ],
+        "understanding/world/new_thing": [
+          0.7125,
+          0.0138
+        ],
+        "understanding/world/order": [
+          0.6792,
+          0.1213
+        ],
+        "understanding/world/place_told": [
+          0.2333,
+          0.0
+        ],
+        "understanding/world/who_does": [
+          0.3375,
+          0.011
+        ],
+        "understanding/world/who_gets": [
+          0.725,
+          0.0083
+        ],
+        "understanding/world/all_of_them": [
+          0.5063,
+          0.2533
+        ],
+        "understanding/world/how_many": [
+          0.0,
+          0.0
+        ],
+        "speaking/world/describe": [
+          0.9792,
+          0.0286
+        ],
+        "speaking/world/sense": [
+          1.0,
+          0.0
+        ],
+        "speaking/world/confirm": [
+          0.9958,
+          0.0072
+        ],
+        "speaking/world/name": [
+          0.9875,
+          0.011
+        ]
+      },
+      "speaking": {
+        "answers": [
+          0.9958,
+          0.0029
+        ],
+        "true": [
+          0.9937,
+          0.0088
+        ],
+        "sentence": [
+          1.0,
+          0.0
+        ],
+        "right": [
+          0.9906,
+          0.0088
+        ],
+        "different_sentence_shapes": [
+          9.0,
+          0.0
+        ],
+        "replies": [
+          240.0,
+          0.0
+        ]
+      },
+      "seeds": [
+        1001,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006,
+        1007,
+        1008
+      ],
+      "test": "final",
+      "per_seed": [
+        {
+          "seed": 1001,
+          "overall": 0.7364707783870358,
+          "sections": {
+            "vocabulary": 0.8734848484848484,
+            "grammar": 0.49295382061885024,
+            "understanding": 0.5877777777777777,
+            "speaking": 0.9916666666666667
+          }
+        },
+        {
+          "seed": 1002,
+          "overall": 0.7375124450537025,
+          "sections": {
+            "vocabulary": 0.8859848484848485,
+            "grammar": 0.49295382061885024,
+            "understanding": 0.5711111111111111,
+            "speaking": 1.0
+          }
+        },
+        {
+          "seed": 1003,
+          "overall": 0.7370263339425913,
+          "sections": {
+            "vocabulary": 0.8776515151515152,
+            "grammar": 0.49295382061885024,
+            "understanding": 0.59,
+            "speaking": 0.9875
+          }
+        },
+        {
+          "seed": 1004,
+          "overall": 0.737581889498147,
+          "sections": {
+            "vocabulary": 0.8859848484848485,
+            "grammar": 0.49295382061885024,
+            "understanding": 0.5755555555555555,
+            "speaking": 0.9958333333333333
+          }
+        },
+        {
+          "seed": 1005,
+          "overall": 0.7358457783870358,
+          "sections": {
+            "vocabulary": 0.8901515151515151,
+            "grammar": 0.49295382061885024,
+            "understanding": 0.5811111111111111,
+            "speaking": 0.9791666666666666
+          }
+        },
+        {
+          "seed": 1006,
+          "overall": 0.7316096672759247,
+          "sections": {
+            "vocabulary": 0.8901515151515151,
+            "grammar": 0.49295382061885024,
+            "understanding": 0.5433333333333333,
+            "speaking": 1.0
+          }
+        },
+        {
+          "seed": 1007,
+          "overall": 0.7434846672759247,
+          "sections": {
+            "vocabulary": 0.8859848484848485,
+            "grammar": 0.49295382061885024,
+            "understanding": 0.62,
+            "speaking": 0.975
+          }
+        },
+        {
+          "seed": 1008,
+          "overall": 0.7328596672759247,
+          "sections": {
+            "vocabulary": 0.8859848484848485,
+            "grammar": 0.49295382061885024,
+            "understanding": 0.5566666666666666,
+            "speaking": 0.9958333333333333
+          }
+        }
+      ]
+    }
+  ]
+}

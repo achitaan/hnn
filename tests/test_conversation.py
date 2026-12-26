@@ -13,6 +13,7 @@ from neurogenesis.conversation.conversation import Conversation, Listener, learn
 from neurogenesis.conversation.lessons import LESSONS, REFERENCES, build_lessons
 from neurogenesis.conversation.nights_benchmark import understood
 from neurogenesis.conversation.sorting import Sorter
+from neurogenesis.language.dictionary import Dictionary
 from neurogenesis.language.word_store import WordStore
 from neurogenesis.transformer.spiking_transformer import SpikingCorticalTransformer
 from neurogenesis.world.big_world import BigWorld
@@ -369,3 +370,15 @@ def test_mentioning_describing_and_leaving_are_told_apart(talk):
 def test_familiar_words_are_not_what_gets_explained(talk):
     talk.say("i see a apple and a snow .")
     assert talk.say("let me teach you a word , blicky , it means cold .").text == "okay , blicky means cold ."
+
+
+def test_it_looks_words_up_before_it_asks_and_then_knows_them(talk):
+    talk.dictionary = Dictionary()
+    talk.say("i see a apple and a ice .")
+    assert not talk.dictionary.opened                    # nothing to look up yet
+    assert talk.say("is the apple scarlet ?").text == "i think scarlet means red . yes , the apple is red ."
+    assert "scarlet" in talk.dictionary.opened
+    assert talk.say("is the ice frigid ?").text.startswith("i think frigid means cold . yes ,")
+    assert talk.say("is the ice expensive ?").text == "what does expensive mean ?"
+    talk.dictionary = None
+    assert talk.say("is the apple scarlet ?").text.startswith("yes ,")
