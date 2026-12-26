@@ -32,6 +32,8 @@ python -m neurogenesis.against_llm.paired_home
 python -m neurogenesis.transformer.stress_benchmark --out /tmp/hnn-stress.json
 ```
 
+The `benchmark` and `gpt-benchmark` commands require Matplotlib to draw their reports. Installing the dev extra supplies it. Studio (`serve`) uses local checkpoints and results when present, otherwise it looks for the bundled data in a source checkout. Explicit directory arguments take priority. Training continues to write to the working directory by default.
+
 The [Qwen analysis](against_qwen.md) uses saved marks. A single unpaired baseline can no longer be silently repeated to produce a confidence interval. The photo loader checks image IDs across cached splits. In an offline fixture, changing training sizes and reusing the original cache put training images into the fresh set. This test does not establish overlap in historical COCO runs.
 
 ### Native and reference engines
@@ -101,7 +103,7 @@ In a separate check on the same pointing model, varying the reference and direct
 
 ### Conversation and the dictionary
 
-A conversation uses the model saved under `--memory` if present. Use a new name when switching checkpoints and a separate file for `--every-skill`. The command adds `.npz` to a new name if needed.
+A conversation uses the model saved under `--memory` if present. Use a new name when switching checkpoints and a separate file for `--every-skill`. The command adds `.npz` to a new name if needed. Keep the matching `.talk.npz`, `.sensory.npz` and, for a full mind, `.mind.npz` files together. The command checks the selected archive before downloading speech and refuses to overwrite companions left behind after a partial copy.
 
 Follow-up questions are enabled by default. A repeated question must have a plausible referent and two competing interpretations. Replies such as “yes” apply only to the immediately preceding prompt. Regression tests cover corrections, interruptions, requests for clarification and the cases where a different skill answers.
 
