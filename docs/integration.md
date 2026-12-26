@@ -137,6 +137,8 @@ This covers the two learners and the built-in sampler. An externally supplied wo
 
 The [training and restart check](../results/checkpoint_continuation_dev.json) repeated the seed 42 commands above in fresh directories, twice with each setting of `--learned-operations`. At `2257606`, the default still matched main on all 238 numerical arrays across 15 files. For both modes, the two runs reproduced all training arrays. The training history, stress results and GPT benchmark reports also agreed after excluding file paths and timings. The new fields are in the metadata.
 
+A further [comparison with the optimized kernel](engine-performance.md#full-training-from-scratch) repeated both training modes at `961c73f`. Each matched both runs at `2257606` on all 238 numeric arrays, any learned word effects and all scored outputs. See [the per-file digests](../results/engine_training_dev.json) for the two settings.
+
 To interrupt training, load `gpt_stage_6.npz`, supply the original type of world with `everything_on(42)["world"]`, run `consolidate_sleep` on the training episodes with `n_replay=36`, then `play_with_things(model, 42)` and save. No film samples are needed in these steps. Compare the three files against the uninterrupted run. Load each final copy and compare the sensory profiles of all 24 named objects, four at a time in noun-slot dictionary order. The two word-learning modes gave the same counts.
 
 | Information retained on restart | Matching numerical arrays out of 29 | Different sensory profile entries |

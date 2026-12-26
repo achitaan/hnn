@@ -154,6 +154,17 @@ The [workflow results](../results/engine_workloads_dev.json) include Python over
 
 The clearest gain was in multi-item Sorter practice, which schedules many weak probes. The one-item result was close to even and sensory learning was slightly slower. Each Sorter row uses a different number of classes, so compare the two kernels within each row. Speedup is the median of the paired ratios. The times shown separately are medians over each build’s runs. The middle 50% uses the first and third quartiles from Python’s `statistics.quantiles`.
 
+### Full training from scratch
+
+The [checkpoint comparison](../results/engine_training_dev.json) used the [training and evaluation commands](integration.md#comparing-like-training-runs) at seed 42. We ran both the default word rules and `--learned-operations`, each in a separate directory. We compared one fresh run of the revised engine at `961c73f` to two independent runs of the older build at `2257606`, within each setting.
+
+| Word effects | Matching numeric arrays per comparison | Pretraining spikes | Exact sentences | Stress score |
+|---|---:|---:|---:|---:|
+| Listed | 238/238 | 208,469 | 79/80 | 97.929 |
+| Learned | 238/238 | 208,469 | 79/80 | 98.929 |
+
+All 15 files contained the same array keys. Within each setting the non-metadata arrays matched in shape, type and each byte in C order. The structured metadata matched after excluding elapsed times. Training histories, stress results and speech reports matched after excluding paths and timing fields. Both modes grounded all 80 unseen pairs. Pretraining and both evaluations reported zero spike ties. The stress checks also confirmed Dale’s law. These checks cover one training seed. They do not measure training speed.
+
 ## Reproduce the measurements
 
 Run the Bash blocks in one shell from the repository root. The standalone scripts use Python, NumPy and the two shared libraries. The end-to-end comparisons and tests also need the project's development dependencies and the bundled checkpoints. These commands keep both comparison builds outside the checkout. The test suite uses its own loader and may rebuild the local kernel.
