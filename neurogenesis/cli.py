@@ -15,10 +15,12 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import sys
 from pathlib import Path
 from typing import Any, List, Optional
+from zipfile import BadZipFile
 
 from neurogenesis.benchmarks.evaluate import run_full_benchmark_suite
 from neurogenesis.brain.connectome import DEVELOPMENTAL_STAGES, NeuroGenesisBrain
@@ -27,8 +29,19 @@ from neurogenesis.training.curriculum import train_developmental_curriculum
 from neurogenesis.world.sensory_world import ALL_CONCEPTS, EmbodiedWorld
 
 
-def _default_root() -> Path:
-    return Path.cwd()
+def _default_directory(command: str, name: str) -> Optional[str]:
+    """Let Studio use its checkout defaults if there is no local run."""
+    if command != "serve":
+        return name
+    root = Path(__file__).resolve().parents[1]
+    if not (root / "pyproject.toml").is_file() or not (root / name).is_dir():
+        return name
+    if name == "checkpoints":
+        files = ("latest.npz", "gpt_latest.npz", *(f"stage_{i}.npz" for i in range(1, 7)))
+    else:
+        files = ("benchmark_report.json", "gpt_benchmark_report.json", "benchmarks.png", "gpt_benchmarks.png")
+    # create_app resolves None relative to the checkout.
+    return name if any((Path(name) / file).is_file() for file in files) else None
 
 
 def _load_brain(checkpoint_dir: Path, stage: Optional[int]) -> NeuroGenesisBrain:
@@ -416,16 +429,16 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
     if (args.ear or args.voices) and not ear_path.is_file():
         print(NO_EAR.format(ear_path), file=sys.stderr)
         return 1
-    if saved.is_dir():
-        print(f"--memory needs a file name, got the directory {saved}", file=sys.stderr)
-        return 1
     # np.savez_compressed appends .npz. Use the same stem for every
     # companion file and look for that archive before training again.
     if not saved.name.endswith(".npz") and not saved.exists():
         saved = Path(f"{saved}.npz")
+    if saved.is_dir():
+        print(f"--memory needs a file name, got the directory {saved}", file=sys.stderr)
+        return 1
     # Check the selected model before starting a background corpus download.
-    model = None
-    if saved.exists():
+    resume = saved.exists()
+    if resume:
         if not saved.with_suffix(".talk.npz").is_file():
             print(f"{saved} has no companion conversation file. Choose a different --memory.", file=sys.stderr)
             return 1
@@ -437,21 +450,34 @@ def cmd_gpt_talk(args: argparse.Namespace) -> int:
             print(f"{saved} has no saved skills. Choose a separate --memory for --every-skill.", file=sys.stderr)
             return 1
     else:
+        for suffix in (".talk.npz", ".mind.npz", ".sensory.npz"):
+            companion = saved.with_suffix(suffix)
+            if companion.exists():
+                print(f"Found {companion} without {saved}. Restore the archive or choose a separate --memory.", file=sys.stderr)
+                return 1
         if not ckpt.is_file():
             print(f"No checkpoint at {ckpt}. Run gpt-train --everything in this checkpoint directory first.", file=sys.stderr)
             return 1
-        model = SpikingCorticalTransformer.load_checkpoint(ckpt)
-        if not model.learned_attention:
-            print(f"{ckpt} uses wired attention. Conversation needs gpt-train --learned-attention or --everything.",
-                  file=sys.stderr)
-            return 1
-    listening, home = None, HomeWorld.large(0).copy(7) if args.every_skill else None
+    try:
+        if resume:
+            mind = Mind.load(saved, home=HomeWorld.large(0).copy(7)) if args.every_skill else None
+            talk = Talk.load(saved, mind)
+        else:
+            model = SpikingCorticalTransformer.load_checkpoint(ckpt)
+    except (OSError, EOFError, BadZipFile, KeyError, TypeError, ValueError) as error:
+        source = f"--memory {saved}" if resume else ckpt
+        print(f"Could not load {source}: {error}", file=sys.stderr)
+        return 1
+    if not resume and not model.learned_attention:
+        print(f"{ckpt} uses wired attention. Conversation needs gpt-train --learned-attention or --everything.",
+              file=sys.stderr)
+        return 1
+    listening = None
     if not args.no_listen and not saved.with_suffix(".together.npz").exists():
         listening = Listening()
         if not listening.done:
             print("Meanwhile it listens to 4.3 million words of real speech to children (only this once: a download of 29 MB, then about two and a half minutes).")
-    if model is None:
-        talk = Talk.load(saved, Mind.load(saved, home=home) if args.every_skill else None)
+    if resume:
         if args.every_skill and talk.conversation.recaller is None:
             learn_to_recall(talk.conversation)          # saved before it could be asked what was said on other days
     elif args.every_skill:
@@ -618,8 +644,8 @@ def build_parser() -> argparse.ArgumentParser:
         prog="neurogenesis",
         description="NeuroGenesis: Developmental Event-Driven Spiking Brain & Spiking Cortical Transformer (Sensory-First, One-at-a-Time Firing)",
     )
-    p.add_argument("--checkpoint-dir", default="checkpoints", help="Directory for stage checkpoints")
-    p.add_argument("--results-dir", default="results", help="Directory for benchmark outputs")
+    p.add_argument("--checkpoint-dir", help="Directory for stage checkpoints (default: checkpoints, with checkout fallback for serve)")
+    p.add_argument("--results-dir", help="Directory for benchmark outputs (default: results, with checkout fallback for serve)")
     sub = p.add_subparsers(dest="command", required=True)
 
     p_train = sub.add_parser("train", help="Train all 6 developmental stages and save checkpoints")
@@ -735,6 +761,14 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: Optional[List[str]] = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+    if args.command in ("benchmark", "gpt-benchmark") and importlib.util.find_spec("matplotlib") is None:
+        print(f"{args.command} needs matplotlib for its report. Run python -m pip install matplotlib or install the dev extra.",
+              file=sys.stderr)
+        return 1
+    if args.checkpoint_dir is None:
+        args.checkpoint_dir = _default_directory(args.command, "checkpoints")
+    if args.results_dir is None:
+        args.results_dir = _default_directory(args.command, "results")
     return int(args.func(args))
 
 

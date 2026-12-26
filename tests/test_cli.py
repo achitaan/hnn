@@ -2,6 +2,7 @@
 
 from types import SimpleNamespace
 
+import numpy as np
 import pytest
 
 from neurogenesis import cli
@@ -26,6 +27,14 @@ def test_training_options_stay_independent(tmp_path, monkeypatch, everything, op
     assert options.get("learned_operations", False) == operations
     assert options["learned_attention"] == (operations or everything)
     assert options.get("watches_events", False) == everything
+
+
+@pytest.mark.parametrize("command", ["benchmark", "gpt-benchmark"])
+def test_benchmarks_check_plot_dependencies_before_training(monkeypatch, capsys, command):
+    monkeypatch.setattr(cli.importlib.util, "find_spec", lambda name: None)
+    monkeypatch.setattr(cli, "cmd_" + command.replace("-", "_"), lambda args: pytest.fail("benchmark started"))
+    assert cli.main([command]) == 1
+    assert "pip install matplotlib" in capsys.readouterr().err
 
 
 def test_talk_checks_the_checkpoint_before_downloading_speech(tmp_path, monkeypatch, capsys):
@@ -81,3 +90,82 @@ def test_missing_ear_and_directory_memory_are_reported_before_training(tmp_path,
     assert str(ear) in capsys.readouterr().err
     assert cli.main([*args, "--memory", str(tmp_path)]) == 1
     assert "--memory" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("suffix", [".talk.npz", ".mind.npz", ".sensory.npz"])
+def test_missing_memory_cannot_overwrite_saved_companions(tmp_path, monkeypatch, capsys, suffix):
+    saved = tmp_path / "session.npz"
+    companion = saved.with_suffix(suffix)
+    companion.touch()
+    (tmp_path / "gpt_latest.npz").touch()
+    monkeypatch.setattr(SpikingCorticalTransformer, "load_checkpoint", lambda p: pytest.fail("started a new session"))
+    monkeypatch.setattr(listening, "Listening", lambda: pytest.fail("started an unnecessary download"))
+    assert cli.main(["--checkpoint-dir", str(tmp_path), "gpt-talk", "--memory", str(saved), "--save"]) == 1
+    err = capsys.readouterr().err
+    assert str(companion) in err and str(saved) in err and "--memory" in err
+
+
+@pytest.mark.parametrize("skills", [False, True])
+def test_missing_sensory_archive_is_reported_before_listening(tmp_path, monkeypatch, capsys, skills):
+    from neurogenesis.world.home_world import HomeWorld
+
+    saved = tmp_path / "session.npz"
+    np.savez(saved, meta_json='{"sensory_path":"original.sensory.npz"}')
+    np.savez(saved.with_suffix(".talk.npz"))
+    if skills:
+        np.savez(saved.with_suffix(".mind.npz"))
+        monkeypatch.setattr(HomeWorld, "large", lambda seed: SimpleNamespace(copy=lambda s: None))
+    monkeypatch.setattr(listening, "Listening", lambda: pytest.fail("started an unnecessary download"))
+    flags = ["--every-skill"] if skills else []
+    assert cli.main(["gpt-talk", "--memory", str(saved), *flags]) == 1
+    err = capsys.readouterr().err
+    assert str(saved) in err and "original.sensory.npz" in err
+
+
+@pytest.mark.parametrize("resume", [False, True])
+def test_broken_archive_is_reported_before_listening(tmp_path, monkeypatch, capsys, resume):
+    saved = tmp_path / "session.npz"
+    broken = saved if resume else tmp_path / "gpt_latest.npz"
+    broken.write_bytes(b"PK\x03\x04truncated")
+    if resume:
+        saved.with_suffix(".talk.npz").touch()
+    monkeypatch.setattr(listening, "Listening", lambda: pytest.fail("started an unnecessary download"))
+    assert cli.main(["--checkpoint-dir", str(tmp_path), "gpt-talk", "--memory", str(saved)]) == 1
+    assert str(broken) in capsys.readouterr().err
+
+
+def test_studio_respects_explicit_paths_and_falls_back_only_for_missing_data(tmp_path, monkeypatch):
+    import uvicorn
+    from neurogenesis.server import app
+
+    checkout = tmp_path / "checkout"
+    checkout.mkdir()
+    (checkout / "pyproject.toml").touch()
+    for name in ("checkpoints", "results"):
+        (checkout / name).mkdir()
+        (tmp_path / name).mkdir()
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(cli, "__file__", str(checkout / "neurogenesis" / "cli.py"))
+    monkeypatch.setattr(app, "create_app", lambda checkpoint_dir, results_dir: (checkpoint_dir, results_dir))
+    launched = []
+    monkeypatch.setattr(uvicorn, "run", lambda app, **kwargs: launched.append(app))
+
+    assert cli.main(["serve"]) == 0
+    assert launched.pop() == (None, None)
+    # Training in an empty directory must never target the bundled models.
+    monkeypatch.setattr(cli, "cmd_gpt_train", lambda args: launched.append((args.checkpoint_dir, args.results_dir)) or 0)
+    assert cli.main(["gpt-train"]) == 0
+    assert launched.pop() == ("checkpoints", "results")
+    assert cli.main(["--checkpoint-dir", "checkpoints", "--results-dir", "results", "serve"]) == 0
+    assert launched.pop() == ("checkpoints", "results")
+    (tmp_path / "checkpoints" / "gpt_latest.npz").touch()
+    assert cli.main(["serve"]) == 0
+    assert launched.pop() == ("checkpoints", None)
+    (tmp_path / "results" / "benchmark_report.json").touch()
+    assert cli.main(["serve"]) == 0
+    assert launched.pop() == ("checkpoints", "results")
+    # A wheel has no checkout with bundled data.
+    monkeypatch.setattr(cli, "__file__", str(tmp_path / "site-packages" / "neurogenesis" / "cli.py"))
+    monkeypatch.chdir(checkout)
+    assert cli.main(["serve"]) == 0
+    assert launched.pop() == ("checkpoints", "results")
