@@ -127,6 +127,23 @@ def score(choose: Choose, items: Sequence[Scene], kind: str) -> dict[str, float]
     }
 
 
+def original_question_counts(seed: int) -> dict[str, dict[str, int]]:
+    """How often a constant position suffices, and which pair the split holds out."""
+    pairs = training_pairs(build_reasoning_datasets(seed=seed)["train"])
+    counts = {}
+    for kind, questions in combined_questions(seed).items():
+        seen = sum(
+            any(frozenset((scene[target], other)) in pairs for other in scene if other != scene[target])
+            for scene, _, target in questions
+        )
+        counts[kind] = {
+            "n": len(questions),
+            "second_position": sum(target == 1 for _, _, target in questions),
+            "target_paired_in_training": seen,
+        }
+    return counts
+
+
 def run_seed(seed: int) -> dict[str, Any]:
     train = build_reasoning_datasets(seed=seed)["train"]
     lessons = build_word_lessons(train, 300, seed + 2, kinds=("relation",), relation_phrases=INVENTED)
@@ -177,12 +194,16 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--workers", type=int, default=2)
+    ap.add_argument("--counts-only", action="store_true", help="inspect the original questions without training")
     args = ap.parse_args(argv)
     if args.workers < 1:
         ap.error("workers must be positive")
-    with ProcessPoolExecutor(args.workers) as pool:
-        rows = list(pool.map(run_seed, DEV_SEEDS))
-    report = {"seeds": list(DEV_SEEDS), "final": False, "summary": summarize(rows), "per_seed": rows}
+    report = {"seeds": list(DEV_SEEDS), "final": False,
+              "original_combined": {str(seed): original_question_counts(seed) for seed in DEV_SEEDS}}
+    if not args.counts_only:
+        with ProcessPoolExecutor(args.workers) as pool:
+            rows = list(pool.map(run_seed, DEV_SEEDS))
+        report.update(summary=summarize(rows), per_seed=rows)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
     return 0

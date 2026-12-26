@@ -12,6 +12,18 @@ from neurogenesis.transformer.word_learning import WordLesson, training_pairs
 ITEMS = [Scene(("apple", "coffee"), ("fire", "ice"), ("hot", "cold"))]
 
 
+def test_original_counts_distinguish_the_reference_from_the_answer(monkeypatch):
+    from neurogenesis.transformer import direction_benchmark as experiment
+
+    scene = ("fire", "apple", "coffee")
+    questions = [("a", 0), ("b", 1), ("c", 2)]
+    monkeypatch.setattr(experiment, "combined_questions", lambda seed: {"group": [(scene, *q) for q in questions]})
+    monkeypatch.setattr(experiment, "training_pairs", lambda train: {frozenset(("fire", "coffee"))})
+    assert experiment.original_question_counts(1)["group"] == {
+        "n": 3, "second_position": 1, "target_paired_in_training": 2,
+    }
+
+
 def test_held_out_targets_never_occurred_with_any_of_the_other_three():
     pairs = training_pairs(build_reasoning_datasets(seed=1)["train"])
     items = scenes(1)
