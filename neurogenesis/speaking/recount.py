@@ -476,6 +476,7 @@ class Telling:
         if asked != ELSE:
             said = " ".join(self.recount(asked, words)) or self._from_memory(words)
             if said:
+                mind.begin_turn(words)
                 return Reply(said, "tell all", mind.last)
         before = {t: tuple(s) for t, s in getattr(mind, "story", {}).items()}
         scene, self._was = list(mind.scene), list(mind.changed.get(mind.last, ())) if mind.last else None

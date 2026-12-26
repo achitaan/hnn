@@ -63,24 +63,41 @@ class Talk:
 
     # -- One utterance -----------------------------------------------------------------
     def say(self, text: str) -> Reply:
-        sentences, answers = self.consider(text)
+        sentences, answers, heard = self._consider(text)
         if all(a is None for a in answers):
             return self.conversation.say(text)
-        said = [a if a is not None else self.conversation.say(" ".join(s)).text for a, s in zip(answers, sentences)]
+        said = []
+        for sentence, answer, passed_on in zip(sentences, answers, heard):
+            if answer is None:
+                answer = self.conversation.say(" ".join(sentence)).text
+            elif not passed_on:
+                self.conversation.begin_turn(sentence)
+            said.append(answer)
         return Reply(" ".join(said), EVENT)
 
     def consider(self, text: str) -> Tuple[List[Tuple[str, ...]], List[Optional[str]]]:
         """The sentences in it, and what it says to each that is about something that happened."""
+        sentences, answers, heard = self._consider(text)
+        if answers and all(a not in (None, LOST, UNKNOWN) for a in answers) and not heard[-1]:
+            self.conversation.begin_turn(sentences[-1])
+        return sentences, answers
+
+    def _consider(self, text: str) -> Tuple[List[Tuple[str, ...]], List[Optional[str]], List[bool]]:
         sentences: List[Tuple[str, ...]] = [()]
         for w in words_of(text.replace("!", ".")):
             sentences[-1] += (w,)
             if w in STOPS:
                 sentences.append(())
         sentences = [s for s in sentences if any(w not in STOPS for w in s)]
-        answers = [self._about_events(s) for s in sentences]
+        answers, heard = [], []
+        for s in sentences:
+            before = self.conversation._before
+            answers.append(self._about_events(s))
+            # Some events also reach the conversation and may raise a fresh question of their own.
+            heard.append(self.conversation._before is not before)
         if all(a is None for a in answers):
             self.last = self.puzzle = None
-        return sentences, answers
+        return sentences, answers, heard
 
     def _about_events(self, words: Tuple[str, ...]) -> Optional[str]:
         """A reply to a sentence about something that happened, or None if it is about something else."""

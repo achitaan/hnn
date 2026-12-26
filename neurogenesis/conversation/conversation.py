@@ -82,6 +82,7 @@ LOST = "i do not understand ."
 AGAIN = ("in", "other", "words")   # how a person says once more, differently, what was not understood
 _SENSED_BY = {"visual": "look_see", "tactile": "touch_feel", "taste": "taste_bite", "acoustic": "listen_hear"}
 STOPS = frozenset(".?!;")
+_Prompt = Tuple[bool, Optional[Tuple[str, str]]]    # follow-up allowed, and any pending (thing, verb)
 _OPPOSITE = {q: ATTRIBUTE_WORDS[_OPP_MAP[i]] if i in _OPP_MAP else None for q, i in _ATTR_TO_IDX.items()}
 _CLASS = {THING: "<thing>", "quality": "<quality>", "act": "<act>", "place": "<place>", "relation": "<relation>", "side": "<side>", "not": "not"}
 NEW = "<new>"
@@ -629,7 +630,7 @@ class Conversation:
         self.just_asked = False                          # whether that was the last thing said
         self.question: Optional[_Question] = None        # what was asked last ("and the other one ?")
         self.wondering: Optional[Tuple[str, str]] = None      # a thing of which it asked whether it is gone, and the verb it did not know
-        self._incoming: Tuple[bool, Optional[Tuple[str, str]]] = (False, None)   # prompt available to the current sentence
+        self._incoming: _Prompt = (False, None)          # prompt available to the current sentence
         self.puzzle: Optional[Tuple[str, List[str]]] = None   # a word it asked about, and the sentence it was in
         self.happened: List[Told] = []                   # who did what to whom, as far as it was told
         self._as_said: Dict[Tuple[str, ...], List[str]] = {}    # sentences of this utterance before `Listener.plain`
@@ -658,16 +659,19 @@ class Conversation:
             if any(w not in STOPS for w in words):
                 self.__dict__.update(copy.deepcopy(stood))
                 self.listener.compare(self.listener.plain(unclear), self.listener.plain(words))
-        self._before = (words, {k: copy.deepcopy(self.__dict__[k]) for k in self._STANDING})
         # A skill may answer the whole utterance without ever reaching _react.
-        # Take the prompt after saving it for an "in other words" correction.
-        self._incoming = self._take_prompt()
+        self._incoming = self.begin_turn(words)
         try:
             return self._reply(words)
         finally:
             self._incoming = (False, None)
 
-    def _take_prompt(self) -> Tuple[bool, Optional[Tuple[str, str]]]:
+    def begin_turn(self, words: Sequence[str]) -> _Prompt:
+        """Save this turn for correction. A skill answering on its own discards the returned prompt."""
+        self._before = (list(words), {k: copy.deepcopy(self.__dict__[k]) for k in self._STANDING})
+        return self._take_prompt()
+
+    def _take_prompt(self) -> _Prompt:
         prompt = self.just_asked, self.wondering
         self.just_asked, self.wondering = False, None
         return prompt

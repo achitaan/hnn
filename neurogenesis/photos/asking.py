@@ -364,6 +364,7 @@ class PhotoTalk:
                 said.append("i can not tell from the photo ." if meant and reply.text == LOST and mind.last is None else reply.text)
                 ties += reply.simultaneous_count
             else:
+                mind.begin_turn(words)
                 said.append(self._respond(kind, asked, words))
         return Reply(" ".join(said), kind, mind.last, ties)
 
