@@ -67,7 +67,14 @@ Three errands of each of ten kinds in 8 homes, 240 for each row, the same ones, 
 | Qwen4-35B, thinking | 82.1% (197) | +7.9 (+2.0 to +13.9) |
 | Qwen4-35B, no thinking | 35.4% (85) | +54.6 (+49.0 to +60.1) |
 
-With only the last three days of the journal, Qwen without thinking gets 37.5% of 80. So the longer journal does not seem to help it there.
+How much the journal helps Qwen, on 80 of these errands (one of each kind and home; the brain has 74 of them, 92.5%):
+
+| | Whole journal | Last three days | No journal |
+|---|---|---|---|
+| Qwen4-35B, thinking | 81.2% | 64.6% (79 errands) | not run |
+| Qwen4-35B, no thinking | 40.0% | 37.5% | 42.5% |
+
+So in these errands Qwen seems to make use of the journal only when it thinks.
 
 Right, of 24:
 
