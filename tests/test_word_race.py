@@ -46,3 +46,17 @@ def test_the_first_spike_to_arrive_is_the_best_of_all_rows_in_both_engines():
     best = [_best(c) for c in contests]
     assert WordRace(3).run(contests) == best
     assert WordRace(3, backend="python").run(contests) == best
+
+
+def test_sparse_connections_cover_every_adjacent_pair_in_order():
+    places, longest = 9, 3
+    race = WordRace(longest)
+    race._build(places)
+    words = [(i, i + length) for i in range(places) for length in range(1, longest + 1)]
+    first = race.net.populations["WORD"].start_idx
+    done = race.net.populations["DONE"].start_idx
+    expected = [(start, first + j) for j, (start, _) in enumerate(words)]
+    expected += [(first + i, first + j) for i, (_, end) in enumerate(words)
+                 for j, (start, _) in enumerate(words) if start == end]
+    expected += [(first + i, done + end) for i, (_, end) in enumerate(words) if end < places]
+    assert list(zip(race.net.syn_pre, race.net.syn_post)) == expected

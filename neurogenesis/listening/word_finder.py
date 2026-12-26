@@ -183,7 +183,7 @@ class WordFinder:
             t_max=len(places) * self.GAP_MS, max_spikes=sum(sum(map(len, now + after)) + 4 for now, after in places) + 100,
             group_tx_gain={"CUE->KIND": 1.0 / self.hearings}, backend=self.backend,
         )
-        if sim.simultaneous_count:
+        if not sim.is_strictly_sequential():
             raise AssertionError("simultaneous spikes while listening")
         self.spikes += sim.total_spikes
         place = (sim.spike_times // self.GAP_MS).astype(int)

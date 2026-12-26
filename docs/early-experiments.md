@@ -53,3 +53,14 @@ python3 -m pip install -e '.[speech]'
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 -m neurogenesis.listening.benchmark --processes 1
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 -m neurogenesis.listening.recordings_benchmark --processes 1
 ```
+
+### Memory used to connect the word neurons
+
+The original construction compared every possible word with every other one. The sparse construction connects each word directly to candidates starting where it ends. Both have exactly the same ordered pairs of neurons. At a maximum word length of 14 sounds, peak traced allocations during construction changed as follows on Python 3.12.
+
+| Positions | Synapses | Original | Sparse |
+| ---: | ---: | ---: | ---: |
+| 200 | 43,225 | 37.60 MiB | 3.83 MiB |
+| 500 | 110,425 | 234.14 MiB | 9.33 MiB |
+
+These are `tracemalloc` peaks around `WordRace(14)._build(positions)` after imports. The retained arrays took the same space. A separate check trained both implementations on the same 1,000 synthetic utterances and compared 200 new utterances (random seed 125, the eight words in `tests/test_word_memory.py`, one to seven words per utterance, 15% of training boundaries flipped). Both emitted 85,298 spikes across training and testing and returned the same boundaries. Each segmented 196 of 200 test utterances exactly.

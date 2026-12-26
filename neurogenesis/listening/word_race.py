@@ -48,12 +48,17 @@ class WordRace:
         net.add_population("PAUSE", "HEARING", places, is_input=True, **once)
         net.add_population("WORD", "HEARING", words, **once)
         net.add_population("DONE", "HEARING", places, **once)
-        start, long = np.divmod(np.arange(words), k)
+        indices = np.arange(words)
+        start, long = np.divmod(indices, k)
         end = start + long + 1
-        follows = (end[:, None] == start[None]).astype(np.float32)
-        net.add_projection("PAUSE->WORD", "PAUSE", "WORD", weights_matrix=(np.arange(places)[:, None] == start[None]).astype(np.float32))
-        net.add_projection("WORD->WORD", "WORD", "WORD", weights_matrix=follows)
-        net.add_projection("WORD->DONE", "WORD", "DONE", weights_matrix=(end[:, None] == np.arange(places)[None]).astype(np.float32))
+        # Each possible word connects only to the k words starting at its end.
+        # List those pairs directly so storage grows linearly with the utterance.
+        before = indices[end < places]
+        middle = end[before]
+        following = (middle[:, None] * k + np.arange(k)).ravel()
+        net.add_projection("PAUSE->WORD", "PAUSE", "WORD", pairs=(start, indices), w_init_range=(1.0, 1.0))
+        net.add_projection("WORD->WORD", "WORD", "WORD", pairs=(np.repeat(before, k), following), w_init_range=(1.0, 1.0))
+        net.add_projection("WORD->DONE", "WORD", "DONE", pairs=(before, middle), w_init_range=(1.0, 1.0))
         net.compile()
         self.net = net
         self._pause0, self._word0, self._done0 = (net.populations[p].start_idx for p in ("PAUSE", "WORD", "DONE"))
@@ -98,7 +103,7 @@ class WordRace:
             ext_times=1.0 + 0.013 * starts, ext_neurons=(self._pause0 + offsets[:-1]).astype(np.int32),
             ext_currents=np.full(len(contests), 1.0, dtype=np.float32), t_max=1e5, max_spikes=net.n_neurons + 10, backend=self.backend,
         )
-        if sim.simultaneous_count:
+        if not sim.is_strictly_sequential():
             raise AssertionError("simultaneous spikes while words compete")
         self.spikes += sim.total_spikes
         self.runs += len(contests)
