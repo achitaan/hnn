@@ -2,6 +2,19 @@
 
 The starting point was [main at bbf9b65](https://github.com/achitaan/hnn/commit/bbf9b65). The heads of [#25](https://github.com/achitaan/hnn/pull/25) (grammar), [#30](https://github.com/achitaan/hnn/pull/30) (photos) and [#32](https://github.com/achitaan/hnn/pull/32) (hearing) were already ancestors of that commit. The other branches had changes that had never reached main, even where earlier versions of the same experiments had landed.
 
+## Where to start a review
+
+| Question | Implementation and checks | Evidence |
+|---|---|---|
+| Are spikes and updates still sequential? | [C++ engine](../neurogenesis/engine/spiking_core.cpp), [Python reference](../neurogenesis/engine/network.py), [timing](../tests/test_engine_scheduling.py) and [scaling tests](../tests/test_engine_scaling.py) | [CPU measurements](engine-performance.md), [record sizes](engine-locality.md) and [arrival times](arrival-timing.md) |
+| Which computations run in parallel? | [Independent networks](../neurogenesis/engine/batch.py) and [isolation tests](../tests/test_engine_batch.py), [speech update](../neurogenesis/hearing/sound_update.py) and [rounding tests](../tests/test_hearing_update.py) | [Worker counts](engine-performance.md#independent-networks-on-multiple-workers), [CPU and GPU projections](propagation-performance.md) and [their limits](../tests/test_propagation.py) |
+| Can a lesson resume exactly? | [Speech checkpoints](../neurogenesis/transformer/spiking_transformer.py), [memory handling](../neurogenesis/cli.py) and [CLI tests](../tests/test_cli.py) | [Restart comparisons](#resuming-a-lesson-from-disk) and [fresh training](engine-performance.md#full-training-from-scratch) |
+| Which language changes affect normal use? | [Conversation](../neurogenesis/conversation/conversation.py) and [follow-up tests](../tests/test_conversation.py), [optional word lookup](../neurogenesis/language/dictionary.py) and [dictionary tests](../tests/test_dictionary.py) | [Saving, follow-ups and clarifications](#conversation-and-the-dictionary), [recorded speech](early-experiments.md#matching-word-prefixes-in-recorded-speech) |
+| How strong is the evidence for learned word effects? | [Word effects](../neurogenesis/transformer/operations.py), [balanced questions](../tests/test_directions.py) and [different distances](../tests/test_distances.py) | [Position bias](#can-a-direction-alone-give-away-the-answer), [teaching new words](directions-and-familiar-words.md) and [other skills](#comparing-the-same-minds-across-skills) |
+| Are the models compared on equal terms? | [Paired scoring](../neurogenesis/transformer/paired_models.py), [model comparison tests](../tests/test_paired_models.py) and [capacity checks](../tests/test_sizes.py) | [Ordinary transformer](#comparing-with-an-ordinary-transformer), [rehearsal](#does-the-last-name-take-over) and [capacity](#reading-and-capacity) |
+
+The [source PRs](#what-came-across) are listed below. Start with the [reproduction instructions](#reproducing-the-checks) to run the checks. Files under [results](../results/) include both development measurements and historical scores. The [research archive](../research/README.md) preserves earlier work separately from the executable package.
+
 ## What came across
 
 | PR and head at review | What to review |
