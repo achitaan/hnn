@@ -369,6 +369,22 @@ On seed 4 the fixed model initially read “left” as the first position. The r
 
 Across four seeds, fixed one-step accuracy rose from 76.66% to 87.56% (+10.90 points, paired 95% interval −23.66 to +45.47). The learned model stayed at 92.17%. On seed 4, the refresher alone and complete training agreed on 767 of 768 answers at each distance. The large effects on this one seed point to a specific failure of the fixed parser. The four-seed uncertainty gives little support for removing the refresher.
 
+#### Does a larger listener understand more?
+
+The [listener comparison](../results/gist_sizes_dev.json) at `2257606` starts from four saved `together` minds. Each time we retrain the part that guesses the intent of an utterance. The usual lesson setting is about 1,400 examples per kind. We doubled the setting to 2,800 or kept it at 1,400 and added triples of words and more distant pairs. All three listeners have access to the scene.
+
+Each listener faced the same 488 development items as the other two at that seed. The table gives equal weight to each of 23 kinds of request, then averages across the four seeds. “Asks” includes saying it does not know. The last two columns allow up to two replies to a request for clarification. The counts give each item equal weight, so the rates and counts use different denominators.
+
+| Listener | Mean synapses used | Right at first | Asks | Wrong | Right in the end | Correct items in the end |
+|---|---:|---:|---:|---:|---:|---:|
+| Default | 1,198,536 | 71.93% | 3.31% | 24.76% | 73.47% | 1,597/1,952 |
+| More lessons | 1,590,696 | 71.49% | 1.69% | 26.82% | 72.08% | 1,582/1,952 |
+| Wider | 2,567,502 | 70.93% | 2.38% | 26.69% | 71.73% | 1,576/1,952 |
+
+Against the default, accuracy after clarification changed by −1.39 percentage points with more lessons (paired 95% interval −5.10 to +2.31) and −1.74 with the wider listener (−4.80 to +1.31). Both intervals include zero. The wider listener scored lower on all four seeds. None of the three clearly led on the six groups of real utterances, which averaged between 89.13% and 89.40% after clarification. The timing fields include different amounts of contention, so they do not establish which variant trains fastest.
+
+The default got 53 out of 64 “how” questions right immediately, compared with 42 with more lessons. On “make” requests, correct first attempts rose from 32 to 42. These groups were selected after seeing the scores. The [scorer](../neurogenesis/mind/free_talk_benchmark.py) checks whether “how” selects the right skill and object while leaving the scene alone. It does not grade the explanation itself. For “make” it checks the selected skill, the object, the story and the requested quality in the reply.
+
 ### Conversation and the dictionary
 
 A conversation uses the model saved under `--memory` if present. Use a new name when switching checkpoints and a separate file for `--every-skill`. The command adds `.npz` to a new name if needed. Copy the entire set of files that share the memory’s stem. A basic conversation can include `.talk.npz`, `.sensory.npz`, `.consequences.npz`, `.family.npz` and `.happenings.json`. A full mind also saves `.mind.npz`, a diary and its other skills. The command checks the selected archive before downloading speech and refuses to overwrite companions left behind when the main archive is missing. On a resumed save it also checks the enabled story, library and photo files before rebuilding a skill. For example, keep both `.teller.npz` and `.request.npz` for stories. Photo names live in `.photos.asking.npz` alongside `.photos.npz` and an optional `.photos.talker.npz`. The background speech learner fills in missing knowledge without replacing a session’s saved word classes.
