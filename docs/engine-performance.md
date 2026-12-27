@@ -108,6 +108,16 @@ Every index keeps its own weights across calls. Each call resets membrane state 
 
 The worker table above measures native calls and dispatch, excluding the public Python wrapper. To measure that wrapper with copies of a feedforward network, run `python -m benchmarks.engine.batches --output batches.json` on an otherwise idle host. The [driver](../benchmarks/engine/batches.py) times construction separately, warms each pool once, rotates the order of the worker counts and compares each slot's spikes, state and weights after every round. Its activity fraction counts a subset of the input half of the network, sampled without replacement.
 
+Run `python -m benchmarks.engine.replay_batches --output replay.json` to measure recorded inputs from all seven workloads. Run it again with `--reverse --output reverse.json` to reverse both the workload order and the worker rotation. Both runs require the bundled checkpoints.
+
+The [application replay](../benchmarks/engine/replay_batches.py) takes the network immediately before its first call and captures trains with identical simulation options. It checks the first copy against that call. On each later round it rotates the trains one place. Each slot keeps its own weights and starts a fresh simulation. We count the spikes and synaptic operations once, including the warmup. We compare final weights with the template after the last round.
+
+- Sorter and Reader use their first call on four inputs generated with seeds 1–4. The template comes from seed 1. Sorter’s first call decides the class. The separate corrective update comes later.
+- Perception and sensory learning use the four recordings for apple, coffee, ice and bell. In sensory learning each copy learns from one object per round. Updates made outside the simulator are excluded.
+- Speech uses the first call for prompts 1 and 4, which give distinct trains with the same 650 ms horizon. Prompt 2 duplicates the first train and prompt 3 needs 780 ms.
+
+This measures the public `NetworkBatch.run` call, including Python and worker dispatch. Input encoding, capture, copying the template, reply generation and further calls within the original tasks fall outside the timer. Use the [end-to-end results](#end-to-end-workloads) to compare complete tasks.
+
 ### Weight updates between simulations
 
 The [240 weight-scaling comparisons](../results/engine_scaling_dev.json) measure the combined effect of caching scale factors and using AVX2. Each column gives the median wall speedup at one fan-in. Final weight and threshold digests matched in every case. The revised build was slower in 12 cases with a minimum speedup of 0.974×.
