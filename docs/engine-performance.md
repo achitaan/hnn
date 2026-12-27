@@ -179,6 +179,119 @@ The [checkpoint comparison](../results/engine_training_dev.json) used the [train
 
 All 15 files contained the same array keys. Within each setting the non-metadata arrays matched in shape, type and each byte in C order. The structured metadata matched after excluding elapsed times. Training histories, stress results and speech reports matched after excluding paths and timing fields. Both modes grounded all 80 unseen pairs. Pretraining and both evaluations reported zero spike ties. The stress checks also confirmed Dale’s law. These checks cover one training seed. They do not measure training speed.
 
+### Does listener training also reproduce the same spikes?
+
+We [retrained the intent listener](../results/listener_replay_dev.json) on the four saved fixed-rule minds used in the [capacity comparison](integration.md#does-a-larger-listener-understand-more). For each seed and lesson setting, a new process loaded the same mind and used one of the two x86-64-v3 kernels. We recorded the time, firing neuron, triggering source, membrane potential and threshold of every spike emitted by the simulator during `learn_gist`.
+
+| Lesson setting | Calls | Calls with learning enabled | Spikes | Synaptic operations | Final weight entries |
+|---|---:|---:|---:|---:|---:|
+| 1,400 | 486,897 | 105,924 | 22,735,813 | 515,943,235 | 6,291,648 |
+| 2,800 | 746,161 | 170,405 | 31,191,668 | 724,773,916 | 11,010,240 |
+| Total | 1,233,058 | 276,329 | 53,927,481 | 1,240,717,151 | 17,301,888 |
+
+The table counts each matched run once. Final weight entries include the unused capacity in the listener arrays. All eight pairs matched on the complete spike digest, final listener weights, neuron state and saved cue and trust data. Every training call had strictly increasing spike times. The final networks passed the sign check. After training, both kernels produced identical replies, skill selections and marks for all 256 development probes across the two settings. Those calls are outside the table. This check covers the default listener with two amounts of practice. The wider variant was evaluated separately.
+
+<details>
+<summary>Reproduce the listener training and reply checks</summary>
+
+Use the same Bash session as the [native build](#reproduce-the-measurements). Set `minds` to the [directory containing both sets of trained minds](integration.md#comparing-the-same-minds-across-skills). This is a separate training check and can take much longer than a single inference run. The exercise uses only development wordings.
+
+```bash
+mkdir "$run/intent"
+cat > "$run/intent/replay.py" <<'PY'
+"""Train one listener under one shared kernel, then replay how and make."""
+from pathlib import Path
+from unittest.mock import patch
+import hashlib
+import json
+import sys
+import time
+
+from benchmarks.engine.workloads import load, network, state, digest
+from neurogenesis.mind.benchmark import JOINED, get_mind
+from neurogenesis.mind.free_talk_benchmark import (
+    Scenes, SETS, PER_WORDING, PER_INSTRUCTION, examine, score)
+from neurogenesis.mind import readings
+
+libpath, saved, seed, way, output = sys.argv[1:]
+libpath, saved, output = map(Path, (libpath, saved, output))
+seed = int(seed)
+assert way in ("1", "2") and seed in range(1, 5)
+lib = load(libpath)
+orig = network.EventDrivenSpikingNetwork.run
+counts = dict(calls=0, learning_calls=0, spikes=0, synaptic_ops=0)
+traces = hashlib.sha256()
+
+def checked(net, *args, **kw):
+    assert net._lib is lib and kw.get("backend", "cpp") == "cpp"
+    result = orig(net, *args, **kw)
+    assert result.is_strictly_sequential() and not result.simultaneous_count
+    counts["calls"] += 1
+    counts["learning_calls"] += int(kw.get("enable_learning", False))
+    counts["spikes"] += int(result.total_spikes)
+    counts["synaptic_ops"] += int(result.synaptic_ops)
+    traces.update(digest(result.spike_times, result.spike_neurons, result.spike_sources,
+                         result.spike_v, result.spike_theta).encode())
+    if counts["calls"] % 50000 == 0:
+        print(seed, way, counts, round(time.process_time(), 1), flush=True)
+    return result
+
+def fingerprint(items):
+    return hashlib.sha256(json.dumps(items, sort_keys=True, allow_nan=False).encode()).hexdigest()
+
+with patch.object(network, "_LIB_CACHE", lib):
+    mind = get_mind(seed, JOINED, saved)
+    with patch.object(network.EventDrivenSpikingNetwork, "run", checked):
+        readings.learn_gist(mind, seed, readings.LISTENING * int(way))
+    g = mind.gist
+    net = g.wants.net
+    assert net._lib is lib and net.verify_dales_law() and counts["learning_calls"] > 0
+    items = Scenes(seed, SETS["dev"][0]).items(SETS["dev"][1], PER_WORDING, PER_INSTRUCTION)
+    keep = [item for item in items if item[0] in ("how", "make")]
+    assert len(items) == 488 and len(keep) == 32
+    answers = examine(mind, keep)
+    scores = score(answers)
+    rows = [dict(kind=r["kind"], first=r["mark"], end=r["in the end"],
+                 calls=r["took it for"][1:]) for r in answers]
+    summary = dict(seed=seed, way=way, **counts, training_spikes_sha256=traces.hexdigest(),
+                   listener_state_sha256=state(net), lookup_sha256=fingerprint(g.state()),
+                   weights=int(net.n_synapses), weights_sha256=digest(net.syn_weight),
+                   replies_sha256=fingerprint(answers), cues=len(g.wants.cues), rows=rows,
+                   scores={k: scores[k] for k in ("how", "make")})
+    print("complete", seed, way, counts, summary["scores"], round(time.process_time(), 1))
+    with output.open("x") as f:
+        json.dump(dict(library=hashlib.sha256(libpath.read_bytes()).hexdigest(),
+                       result=summary), f, indent=2, allow_nan=False)
+PY
+for seed in 1 2 3 4; do
+    for way in 1 2; do
+        for build in baseline candidate; do
+            python "$run/intent/replay.py" "$run/$build.so" "$minds/together" \
+                "$seed" "$way" "$run/intent/$seed-$way-$build.json"
+        done
+    done
+done
+python - "$run/intent" <<'PY'
+from collections import Counter
+from pathlib import Path
+import json, sys
+
+folder = Path(sys.argv[1])
+totals = Counter()
+for seed in (1, 2, 3, 4):
+    for way in (1, 2):
+        pair = [json.loads((folder / f"{seed}-{way}-{build}.json").read_text())
+                for build in ("baseline", "candidate")]
+        assert pair[0]["library"] != pair[1]["library"]
+        row = pair[0]["result"]
+        assert row == pair[1]["result"]
+        totals.update({k: row[k] for k in ("calls", "learning_calls", "spikes", "synaptic_ops", "weights")})
+print(totals)
+PY
+```
+
+</details>
+
 ## Reproduce the measurements
 
 Run the Bash blocks in one shell from the repository root. The standalone scripts use Python, NumPy and the two shared libraries. The end-to-end comparisons and tests also need the project's development dependencies and the bundled checkpoints. These commands keep both comparison builds outside the checkout. The test suite uses its own loader and may rebuild the local kernel.
