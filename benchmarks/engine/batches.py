@@ -32,8 +32,6 @@ def template(n, fanout, seed):
     post = np.concatenate([rng.choice(n - sources, fanout, replace=False) for _ in range(sources)])
     net.add_projection("forward", "in", "out", pairs=(pre, post), w_init_range=(.15, .4))
     net.compile()
-    if net._lib is None:
-        raise RuntimeError("The public API comparison requires the native engine")
     return net
 
 
@@ -61,7 +59,25 @@ def measure(n, fanout, activity, learning, size, workers, repeats, seed):
     inputs = list(trains(n, activity, size, seed))
     options = {"t_max": 24., "max_spikes": 2 * n, "enable_learning": learning,
                "group_lr": {"forward": .01}}
+    result = measure_copies(base, inputs, options, workers, repeats)
+    return {"neurons": n, "fanout": fanout, "activity": activity, "learning": learning, **result}
+
+
+def measure_copies(base, inputs, options, workers, repeats, *, rotate=False, first=None):
+    """Compare persistent copies after each round. Optionally rotate trains between slots.
+
+    The first slot of round zero can be checked against an original application call.
+    Construction and verification are separate from the wall time of batch.run.
+    """
+    size = len(inputs)
+    if (not workers or min(workers) != 1 or max(workers) > size
+            or len(set(workers)) != len(workers) or repeats < 1):
+        raise ValueError("Use distinct worker counts including 1, at most one per slot, and positive repeats")
+    if base._lib is None or options.get("backend", "cpp") != "cpp":
+        raise RuntimeError("The public API comparison requires the native engine")
+    initial = base.syn_weight.copy()
     wall = {w: [] for w in workers}
+    spikes, operations = 0, 0
     with ExitStack() as stack:
         pools, setup = {}, {}
         for w in workers:
@@ -71,6 +87,8 @@ def measure(n, fanout, activity, learning, size, workers, repeats, seed):
         history = hashlib.sha256()
         for i in range(repeats + 1):
             order = workers[i % len(workers):] + workers[:i % len(workers)]
+            if rotate and i:
+                inputs = inputs[1:] + inputs[:1]
             outputs = {}
             for w in order:
                 start = time.perf_counter_ns()
@@ -80,20 +98,30 @@ def measure(n, fanout, activity, learning, size, workers, repeats, seed):
                     wall[w].append(duration)
             # Check after timing every worker count, including the untimed warmup.
             reference = None
-            for w, pool in pools.items():
-                signature = [check(net, got) for net, got in zip(pool.members, outputs[w], strict=True)]
-                if reference is None:
+            for w in sorted(workers):
+                results = outputs[w]
+                if any(got.total_spikes >= options["max_spikes"] or
+                       (got.total_spikes and got.spike_times[-1] > options["t_max"]) for got in results):
+                    raise AssertionError("Reached the spike cap or exceeded the time horizon")
+                signature = [check(net, got) for net, got in zip(pools[w].members, results, strict=True)]
+                if w == 1:
                     reference = signature
+                    if not i and first is not None and reference[0] != first:
+                        raise AssertionError("First batch member differs from the original call")
+                    spikes += sum(int(r.total_spikes) for r in results)
+                    operations += sum(int(r.synaptic_ops) for r in results)
                 elif reference != signature:
                     raise AssertionError(f"Round {i} changed at {w} workers")
             history.update(json.dumps(reference).encode())
-        changed = sum(int(np.count_nonzero(net.syn_weight != base.syn_weight))
+        if base.syn_weight.tobytes() != initial.tobytes():
+            raise AssertionError("Batch changed the template")
+        changed = sum(int(np.count_nonzero(net.syn_weight != initial))
                       for net in pools[1].members)
-        if not learning and changed:
+        if not options.get("enable_learning") and changed:
             raise AssertionError("Inference changed weights")
     scale = {w: median(a / b for a, b in zip(wall[1], wall[w], strict=True)) for w in workers}
-    return {"neurons": n, "fanout": fanout, "activity": activity, "learning": learning,
-            "batch": size, "changed_weights": changed, "setup_ns": setup, "wall_ns": wall,
+    return {"batch": size, "spikes": spikes, "synaptic_ops": operations, "changed_weights": changed,
+            "setup_ns": setup, "wall_ns": wall,
             "speedup": scale, "history_sha256": history.hexdigest()}
 
 

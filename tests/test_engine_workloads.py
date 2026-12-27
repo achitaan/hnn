@@ -63,3 +63,31 @@ def test_public_runner_checks_independent_learning_after_each_round():
     row = measure(128, 8, .5, True, size=3, workers=[1, 2], repeats=3, seed=2)
     assert row["changed_weights"] > 0 and row["speedup"][1] == 1.
     assert len(row["wall_ns"][2]) == 3 and len(row["history_sha256"]) == 64
+
+
+@pytest.mark.parametrize(("name", "learning"), [("sort_1", False), ("experience", True), ("speak", False)])
+def test_recorded_batches_preserve_serial_result_and_history(name, learning):
+    from pathlib import Path
+    from benchmarks.engine.replay_batches import measure
+
+    examples = Path(__file__).resolve().parents[1] / "checkpoints"
+    a = measure(name, examples, 4, [1, 2], 3)
+    b = measure(name, examples, 4, [2, 1], 3)
+    assert len(a["input_sha256"]) == (2 if name == "speak" else 4)
+    assert a["spikes"] > 0 and a["synaptic_ops"] > 0
+    assert a["learning"] is learning and bool(a["changed_weights"]) is learning
+    for key in ("spikes", "synaptic_ops", "changed_weights", "history_sha256", "input_sha256"):
+        assert a[key] == b[key]
+
+
+def test_recorded_batches_reject_mismatched_original_and_incomplete_groups(tmp_path):
+    from benchmarks.engine.batches import measure_copies
+    from benchmarks.engine.replay_batches import capture, measure
+
+    base, trains, settings, _, _ = capture("sort_1", tmp_path)
+    with pytest.raises(AssertionError, match="original call"):
+        measure_copies(base, trains, settings, [1, 2], 2, rotate=True, first=("other",))
+    with pytest.raises(ValueError, match="multiple"):
+        measure("sort_1", tmp_path, 5, [1, 2], 2)
+    with pytest.raises(ValueError, match="distinct worker"):
+        measure_copies(base, trains, settings, [2, 2], 2)
