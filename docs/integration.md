@@ -369,6 +369,31 @@ On seed 4 the fixed model initially read “left” as the first position. The r
 
 Across four seeds, fixed one-step accuracy rose from 76.66% to 87.56% (+10.90 points, paired 95% interval −23.66 to +45.47). The learned model stayed at 92.17%. On seed 4, the refresher alone and complete training agreed on 767 of 768 answers at each distance. The large effects on this one seed point to a specific failure of the fixed parser. The four-seed uncertainty gives little support for removing the refresher.
 
+#### Do the gains carry into a mixed conversation?
+
+The [eight-mind comparison](../results/mind_operations_dev.json) tested the `2257606` models on development seeds 1–4. The table gives mean accuracy across seeds, with paired differences in percentage points computed before rounding. Of 81 comparisons, four had 95% intervals entirely above zero, all on combined object questions. The remaining 77 included zero. These are exploratory intervals without adjustment for multiple comparisons. The first five rows use the original combined questions, which have [strong position shortcuts](#can-a-direction-alone-give-away-the-answer).
+
+| Task | Fixed | Learned | Difference | Paired 95% interval |
+|---|---:|---:|---:|---:|
+| Two moves in the same direction | 6.25% | 94.63% | +88.37 | +79.62 to +97.13 |
+| Next to an object described by a quality and a negation | 86.50% | 93.67% | +7.17 | +5.58 to +8.76 |
+| Left or right of a quality and a negation | 85.50% | 92.17% | +6.67 | +1.40 to +11.94 |
+| Left or right of a negated description | 92.80% | 96.79% | +3.98 | +2.39 to +5.57 |
+| Next to a negated description | 94.33% | 97.35% | +3.02 | −1.21 to +7.25 |
+| One negation | 97.50% | 96.50% | −1.00 | −3.91 to +1.91 |
+| Same question about another object | 71.03% | 71.10% | +0.08 | −1.42 to +1.57 |
+| All turns, second set of wordings | 96.99% | 97.56% | +0.57 | −1.26 to +2.40 |
+| All turns, third set | 95.17% | 94.89% | −0.28 | −1.03 to +0.46 |
+| Acknowledging a removal, third set | 72.64% | 67.64% | −5.00 | −20.91 to +10.91 |
+| Comparing objects during mixed conversation | 91.62% | 95.19% | +3.57 | −7.79 to +14.94 |
+| Fetching the desired object | 98.12% | 97.50% | −0.63 | −2.61 to +1.36 |
+
+On each set of wordings, each model had 40 conversations. With the second set, 118 of 160 conversations were flawless with fixed word effects, compared with 124 of 160 with learned effects. On the third set the counts went from 107 to 105. The follow-up row comes from a separate test of repeating a question about another object.
+
+During mixed conversation, **15 of the 18 answer categories had identical accuracy on every seed**. The differences in object comparisons were concentrated on seed 4. Correct choices rose from 125 to 130 out of 137 overall, and from 42 to 43 out of 43 for just-named objects. The learned model missed one more fetch on seed 1.
+
+The file records how many trials contributed to each answer rate in `one_talk_trials`. The examiner asks what happened to an object only after the model has fetched it. Both versions answered every such follow-up correctly, but the fixed models had 157 opportunities and the learned ones had 156. A separate temperature question also requires a clear hot or cold case. Across all mixed trials, including these conditional questions, the totals were 2,569/2,643 and 2,573/2,642. When the brain itself asked what an unfamiliar object was, both versions got 48/48. That item has no user request to route to a skill, so only its answer is graded.
+
 #### Does a larger listener understand more?
 
 The [listener comparison](../results/gist_sizes_dev.json) at `2257606` starts from four saved `together` minds. Each time we retrain the part that guesses the intent of an utterance. The usual lesson setting is about 1,400 examples per kind. We doubled the setting to 2,800 or kept it at 1,400 and added triples of words and more distant pairs. All three listeners have access to the scene.
