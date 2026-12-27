@@ -118,6 +118,42 @@ The [application replay](../benchmarks/engine/replay_batches.py) takes the netwo
 
 This measures the public `NetworkBatch.run` call, including Python and worker dispatch. Input encoding, capture, copying the template, reply generation and further calls within the original tasks fall outside the timer. Use the [end-to-end results](#end-to-end-workloads) to compare complete tasks.
 
+### Choosing a worker count
+
+On an AMD EPYC 9V74 with four CPUs available, **neuron count alone was a poor guide to worker choice**. Eight copies of the 697-neuron Reader ran 3.08× as fast with four workers. At the same batch size the 2,385-neuron speech circuit reached 2.30×. Keep short calls serial and reuse a batch across rounds when each slot needs its own learning history.
+
+Both tables report wall speedups over one worker on the same build, including Python dispatch. A pair gives **two workers / four workers**. Each comparison used two runs, one warmup per run and 12 timed rounds per run. We rotated the worker order and took the median of all 24 paired ratios. The [reproduction commands](#public-batch-measurements) use Python 3.12.14 and NumPy 2.3.5 on this host. The two runs matched on every history digest, spike count and final count of changed weights.
+
+#### Feedforward networks
+
+The [240 cases](../results/engine_batches_dev.json) cover seeds 1 and 17, fan-outs 8 and 64, input activity of 5% and 50%, and learning both off and on. Each cell below is the median across those 16 combinations. The single-slot column gives serial wall time. Two slots use at most two workers.
+
+| Neurons | One slot | 2 slots | 4 slots | 8 slots | 16 slots |
+|---|---:|---:|---:|---:|---:|
+| 128 | 37.3 µs | 0.36× | 0.50× / 0.46× | 0.57× / 0.53× | 0.66× / 0.61× |
+| 1,024 | 173.4 µs | 1.00× | 1.18× / 1.25× | 1.39× / 1.69× | 1.38× / 1.88× |
+| 4,096 | 793.7 µs | 1.42× | 1.50× / 2.09× | 1.59× / 2.44× | 1.57× / 2.54× |
+
+With eight 1,024-neuron networks, four workers delivered 0.52× at fan-out 8 and 5% activity, but 2.60× at fan-out 64 and 50% activity. Across the 144 cases with at least four slots, four workers won 93 pooled comparisons. They won in both runs in 89 cases and lost in both in 49. Of the 120 learning cases, 94 changed weights. The remaining inputs produced no net change.
+
+#### Recorded inputs
+
+The [21 application replays](../results/engine_replay_batches_dev.json) reverse the order of both workloads and workers on the second run. The time column gives median serial wall time for a batch of eight divided by eight. Each row measures the simulation call described [above](#running-independent-networks-in-python).
+
+| Input | Neurons | Serial ms per slot | 4 slots | 8 slots | 16 slots |
+|---|---:|---:|---:|---:|---:|
+| Sorter, 1 item | 521 | 0.056 | 0.50× / 0.44× | 0.52× / 0.40× | 0.64× / 0.50× |
+| Sorter, 16 items | 537 | 0.957 | 1.49× / 1.93× | 1.70× / 2.30× | 1.64× / 2.54× |
+| Sorter, 32 items | 577 | 4.762 | 1.67× / 2.61× | 1.52× / 2.59× | 1.58× / 2.77× |
+| Reader | 697 | 7.849 | 1.61× / 3.00× | 1.77× / 3.08× | 1.73× / 2.99× |
+| Perception | 1,028 | 4.783 | 1.74× / 2.64× | 1.75× / 2.87× | 1.69× / 3.03× |
+| Sensory learning | 1,028 | 4.809 | 1.72× / 2.51× | 1.68× / 2.77× | 1.75× / 2.96× |
+| Speech | 2,385 | 0.941 | 1.44× / 1.98× | 1.55× / 2.30× | 1.57× / 2.44× |
+
+Both worker counts beat serial execution in the same 18 of 21 cases in each run. The one-item Sorter slowed down at every batch size. The comparisons covered 2,225,566 spikes and 593,600 final weight differences from the templates, counting each slot once in one run including warmup. Only sensory learning changed weights in these calls.
+
+Copying a network can cost more than a call. Building eight speech copies for four workers took 41.45 and 43.64 ms in the two runs. A warmed batch took 3.21 ms at the median, compared with 7.53 ms serially. Setup times exclude the first call and vary widely. For eight perception copies with four workers the two setup times were 317.18 and 41.01 ms. Measure setup separately if you plan to create a batch for a single round.
+
 ### Weight updates between simulations
 
 The [240 weight-scaling comparisons](../results/engine_scaling_dev.json) measure the combined effect of caching scale factors and using AVX2. Each column gives the median wall speedup at one fan-in. Final weight and threshold digests matched in every case. The revised build was slower in 12 cases with a minimum speedup of 0.974×.
@@ -378,6 +414,40 @@ done
 ```
 
 Compare the summaries by seed, rule, size, fan-in, fraction of zeros, layout and calls. Check that the hashes and changed-weight counts agree across all three. The report stores the three sets of timing columns on the same row.
+
+### Public batch measurements
+
+Use an idle host for these timings. The commands below use the library from the ordinary Python loader. We used CPUs 1–4 on Linux with a four-CPU quota. Adjust the affinity to the available cores or leave `pin=()` on platforms without `taskset`. The scripts compare workers within the same build.
+
+```bash
+(
+    set -e
+    export MALLOC_ARENA_MAX=2
+    pin=(taskset --cpu-list 1-4)
+    for trial in 1 2; do
+        seeds=(1 17)
+        if (( trial == 2 )); then seeds=(17 1); fi
+        for seed in "${seeds[@]}"; do
+            sizes=(1 2 4 8 16)
+            if (( (trial == 1 && seed == 17) || (trial == 2 && seed == 1) )); then
+                sizes=(16 8 4 2 1)
+            fi
+            for size in "${sizes[@]}"; do
+                workers=(1)
+                if (( size >= 2 )); then workers+=(2); fi
+                if (( size >= 4 )); then workers+=(4); fi
+                "${pin[@]}" python -m benchmarks.engine.batches --seed "$seed" \
+                    --batch "$size" --workers "${workers[@]}" --repeats 12 \
+                    --output "$run/trial-$trial-seed-$seed-size-$size.json"
+            done
+        done
+    done
+    "${pin[@]}" python -m benchmarks.engine.replay_batches --output "$run/replay-1.json"
+    "${pin[@]}" python -m benchmarks.engine.replay_batches --reverse --output "$run/replay-2.json"
+)
+```
+
+Match rows by seed, network parameters and batch size for the feedforward cases, and by workload and batch size for the replays. Check that both runs give identical `history_sha256` and counts. For each worker count, divide each serial `wall_ns` by its paired time, pool both runs and take the median. Run order and setup times are recorded separately from those ratios.
 
 ### End-to-end checks, profiling and tests
 

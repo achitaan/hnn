@@ -1,0 +1,559 @@
+{
+  "final": false,
+  "host": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "cpu_count": 5,
+    "affinity": [1, 2, 3, 4],
+    "cpu_max": "400000 100000"
+  },
+  "native_library_sha256": "09e241bf6760b7c15fe621a11d169156c240bb9a583225dc0815ce093e454ef1",
+  "runs": 2,
+  "repeats_per_run": 12,
+  "method": "benchmarks.engine.replay_batches, default arguments and --reverse. Reuse independent networks through the warmup and 12 timed rounds. First warmup slot reproduces its original application call. Rotate the captured inputs by one slot each round. Compare every slot across worker counts every round, including the warmup, and check both runs against each other. Times are ns per batch. The speedup uses the median of 24 paired serial/parallel ratios. Counts include one run with its warmup. Changed weights count the final difference from the template across all slots.",
+  "rows": [
+    {
+      "workload": "sort_1",
+      "neurons": 521,
+      "synapses": 4112,
+      "learning": false,
+      "input_lengths": [409, 269, 302, 409],
+      "input_sha256": [
+        "555798fae52d6f4faf97cd5ee99e7fe03b7c450cef9a44f1f37f2840a7939f5c",
+        "0946670950290019c45e8a0f25820ae6017a87a54d036d6923e2721e9e267cd0",
+        "82eff889ece1125c154263f80ce0564eb130ce1c49ff92797697d9c199d68b3d",
+        "b154e07e6d90479324859abed8c091fa2941f63e4b0fb8e9721db0cc390392b8"
+      ],
+      "batch": 4,
+      "spikes": 793,
+      "synaptic_ops": 3120,
+      "changed_weights": 0,
+      "history_sha256": "547b92a5fa78ded4fc6991abae840d31e19b7977761758b00f89e9b71ec3e01a",
+      "setup_ns": {"1": [1614238, 1421374], "2": [1971756, 1451229], "4": [1679685, 1398661]},
+      "median_wall_ns": {"1": 200195.0, "2": 398987.5, "4": 453257.5},
+      "speedup_per_run": {
+        "1": [1.0, 1.0],
+        "2": [0.511538713594021, 0.48127252913437274],
+        "4": [0.4616285221777424, 0.4230217926692532]
+      },
+      "speedup": {"1": 1.0, "2": 0.5028383777671463, "4": 0.43618872125651187},
+      "faster_pairs": {"1": 0, "2": 1, "4": 2}
+    },
+    {
+      "workload": "sort_1",
+      "neurons": 521,
+      "synapses": 4112,
+      "learning": false,
+      "input_lengths": [409, 269, 302, 409],
+      "input_sha256": [
+        "555798fae52d6f4faf97cd5ee99e7fe03b7c450cef9a44f1f37f2840a7939f5c",
+        "0946670950290019c45e8a0f25820ae6017a87a54d036d6923e2721e9e267cd0",
+        "82eff889ece1125c154263f80ce0564eb130ce1c49ff92797697d9c199d68b3d",
+        "b154e07e6d90479324859abed8c091fa2941f63e4b0fb8e9721db0cc390392b8"
+      ],
+      "batch": 8,
+      "spikes": 1586,
+      "synaptic_ops": 6240,
+      "changed_weights": 0,
+      "history_sha256": "ba3794e6351ad317a6aff77ec08913b210845ed03be4f8f9cefb4c5220335ecf",
+      "setup_ns": {"1": [2361880, 2503489], "2": [1665785, 2033567], "4": [2334570, 2283756]},
+      "median_wall_ns": {"1": 446337.5, "2": 799428.5, "4": 1137652.0},
+      "speedup_per_run": {
+        "1": [1.0, 1.0],
+        "2": [0.48696144007021513, 0.5438108334963296],
+        "4": [0.38170929083325034, 0.4110628276698549]
+      },
+      "speedup": {"1": 1.0, "2": 0.5244791138099749, "4": 0.39849743327288367},
+      "faster_pairs": {"1": 0, "2": 1, "4": 0}
+    },
+    {
+      "workload": "sort_1",
+      "neurons": 521,
+      "synapses": 4112,
+      "learning": false,
+      "input_lengths": [409, 269, 302, 409],
+      "input_sha256": [
+        "555798fae52d6f4faf97cd5ee99e7fe03b7c450cef9a44f1f37f2840a7939f5c",
+        "0946670950290019c45e8a0f25820ae6017a87a54d036d6923e2721e9e267cd0",
+        "82eff889ece1125c154263f80ce0564eb130ce1c49ff92797697d9c199d68b3d",
+        "b154e07e6d90479324859abed8c091fa2941f63e4b0fb8e9721db0cc390392b8"
+      ],
+      "batch": 16,
+      "spikes": 3172,
+      "synaptic_ops": 12480,
+      "changed_weights": 0,
+      "history_sha256": "5fbd4ae60281ca83d21094e9477589e9584300136a96b7c292badc5ec243be82",
+      "setup_ns": {"1": [3899657, 4915524], "2": [4399032, 4686797], "4": [5712859, 5680510]},
+      "median_wall_ns": {"1": 796879.5, "2": 1479300.0, "4": 1862229.0},
+      "speedup_per_run": {
+        "1": [1.0, 1.0],
+        "2": [0.6086896196493882, 0.6489545999143809],
+        "4": [0.5299002147640532, 0.4876831868405341]
+      },
+      "speedup": {"1": 1.0, "2": 0.6397361474409797, "4": 0.5041199860012884},
+      "faster_pairs": {"1": 0, "2": 0, "4": 0}
+    },
+    {
+      "workload": "sort_16",
+      "neurons": 537,
+      "synapses": 12336,
+      "learning": false,
+      "input_lengths": [21247, 22776, 21243, 22795],
+      "input_sha256": [
+        "bbeb7bf20cbf6eb1f633af714c9c0e85f42e6868300d3628ab137d386a544c2c",
+        "c5d907a61a8460bdceefb6cd5567b7fdfd1fa6002c05aa93c088de74535f80b1",
+        "0f677eb99aeae3ef5a3f6b2c92f47100a89d8b5ee68b3d999b2af451aafd67d5",
+        "8b05a42b1dd12648a5ea2da8ec7fb9c2c273a95ea46f291a58692d53b8aad377"
+      ],
+      "batch": 4,
+      "spikes": 26585,
+      "synaptic_ops": 160472,
+      "changed_weights": 0,
+      "history_sha256": "bc11a1eea3556e0f7f0eb0805ff4f93935d09dc2030b1dd9a1eea6b536e404c1",
+      "setup_ns": {"1": [1021936, 945544], "2": [935478, 971551], "4": [4453944, 2590367]},
+      "median_wall_ns": {"1": 3787822.0, "2": 2579859.0, "4": 1922178.0},
+      "speedup_per_run": {
+        "1": [1.0, 1.0],
+        "2": [1.5642848049164435, 1.4607795076992312],
+        "4": [1.803260540076387, 2.3092713612806017]
+      },
+      "speedup": {"1": 1.0, "2": 1.4876442952871842, "4": 1.925054012603911},
+      "faster_pairs": {"1": 0, "2": 23, "4": 24}
+    },
+    {
+      "workload": "sort_16",
+      "neurons": 537,
+      "synapses": 12336,
+      "learning": false,
+      "input_lengths": [21247, 22776, 21243, 22795],
+      "input_sha256": [
+        "bbeb7bf20cbf6eb1f633af714c9c0e85f42e6868300d3628ab137d386a544c2c",
+        "c5d907a61a8460bdceefb6cd5567b7fdfd1fa6002c05aa93c088de74535f80b1",
+        "0f677eb99aeae3ef5a3f6b2c92f47100a89d8b5ee68b3d999b2af451aafd67d5",
+        "8b05a42b1dd12648a5ea2da8ec7fb9c2c273a95ea46f291a58692d53b8aad377"
+      ],
+      "batch": 8,
+      "spikes": 53170,
+      "synaptic_ops": 320944,
+      "changed_weights": 0,
+      "history_sha256": "458773392368432fbfa8c15499e73ca71ef394a0e90a14ba834e6a4c6a3bfe72",
+      "setup_ns": {"1": [2182657, 2000538], "2": [2792335, 2184359], "4": [2312248, 2093855]},
+      "median_wall_ns": {"1": 7658620.5, "2": 5115568.5, "4": 3566120.5},
+      "speedup_per_run": {
+        "1": [1.0, 1.0],
+        "2": [1.8273707728772677, 1.5678058254315999],
+        "4": [2.3929271347018997, 2.247132130263277]
+      },
+      "speedup": {"1": 1.0, "2": 1.699430897353328, "4": 2.303145230635933},
+      "faster_pairs": {"1": 0, "2": 23, "4": 24}
+    },
+    {
+      "workload": "sort_16",
+      "neurons": 537,
+      "synapses": 12336,
+      "learning": false,
+      "input_lengths": [21247, 22776, 21243, 22795],
+      "input_sha256": [
+        "bbeb7bf20cbf6eb1f633af714c9c0e85f42e6868300d3628ab137d386a544c2c",
+        "c5d907a61a8460bdceefb6cd5567b7fdfd1fa6002c05aa93c088de74535f80b1",
+        "0f677eb99aeae3ef5a3f6b2c92f47100a89d8b5ee68b3d999b2af451aafd67d5",
+        "8b05a42b1dd12648a5ea2da8ec7fb9c2c273a95ea46f291a58692d53b8aad377"
+      ],
+      "batch": 16,
+      "spikes": 106340,
+      "synaptic_ops": 641888,
+      "changed_weights": 0,
+      "history_sha256": "a769eb3922fc114511d24e15f1de879a417f4c8c9453ce335d42fe9f1a2a7239",
+      "setup_ns": {"1": [4726956, 5236547], "2": [8652561, 35117310], "4": [21564119, 6312151]},
+      "median_wall_ns": {"1": 16027939.5, "2": 10403856.5, "4": 6751889.5},
+      "speedup_per_run": {"1": [1.0, 1.0], "2": [1.644591193445386, 1.6876985398495952], "4": [2.536509367762208, 2.5214928518313924]},
+      "speedup": {"1": 1.0, "2": 1.644591193445386, "4": 2.536509367762208},
+      "faster_pairs": {"1": 0, "2": 24, "4": 23}
+    },
+    {
+      "workload": "sort_32",
+      "neurons": 577,
+      "synapses": 32896,
+      "learning": false,
+      "input_lengths": [112875, 121070, 121085, 121097],
+      "input_sha256": [
+        "987f0aee7090ca9892cdc5298ce336b32c3e6ec264ba37359be46d5c7300facf",
+        "3d8bd1429229f366b46de4d74841cfbce6ab7a1cfb16fa2ef475fcb49a90e38a",
+        "940ced9a05822d062ff4060b7ea6557baedafb818e32d609f30948ef1014f23e",
+        "998e1761677d576749b340036d4819342e275b3056fa2f1100777a96281c7690"
+      ],
+      "batch": 4,
+      "spikes": 119379,
+      "synaptic_ops": 827840,
+      "changed_weights": 0,
+      "history_sha256": "def893042d1a6baca71aa9927f981ed691116bfe1f278dd106096802636b076f",
+      "setup_ns": {"1": [1478549, 1804710], "2": [1428174, 1734285], "4": [1459531, 2440246]},
+      "median_wall_ns": {"1": 17816935.5, "2": 10421332.0, "4": 6775530.0},
+      "speedup_per_run": {
+        "1": [1.0, 1.0],
+        "2": [1.7795212561011997, 1.5052177999020306],
+        "4": [2.6269864698446765, 2.501077665574636]
+      },
+      "speedup": {"1": 1.0, "2": 1.6748713161108655, "4": 2.608561948507355},
+      "faster_pairs": {"1": 0, "2": 23, "4": 24}
+    },
+    {
+      "workload": "sort_32",
+      "neurons": 577,
+      "synapses": 32896,
+      "learning": false,
+      "input_lengths": [112875, 121070, 121085, 121097],
+      "input_sha256": [
+        "987f0aee7090ca9892cdc5298ce336b32c3e6ec264ba37359be46d5c7300facf",
+        "3d8bd1429229f366b46de4d74841cfbce6ab7a1cfb16fa2ef475fcb49a90e38a",
+        "940ced9a05822d062ff4060b7ea6557baedafb818e32d609f30948ef1014f23e",
+        "998e1761677d576749b340036d4819342e275b3056fa2f1100777a96281c7690"
+      ],
+      "batch": 8,
+      "spikes": 238758,
+      "synaptic_ops": 1655680,
+      "changed_weights": 0,
+      "history_sha256": "1e056ad61ebcf42ddc243e7936543914e156806c3e290f7b44259e441060f0e6",
+      "setup_ns": {"1": [4561933, 3473498], "2": [4112871, 3277510], "4": [8901408, 3761052]},
+      "median_wall_ns": {"1": 38097290.0, "2": 24898677.5, "4": 13609570.5},
+      "speedup_per_run": {
+        "1": [1.0, 1.0],
+        "2": [1.4909515126018522, 1.5238506198867035],
+        "4": [2.6586574058427574, 2.4306936469881895]
+      },
+      "speedup": {"1": 1.0, "2": 1.5238506198867035, "4": 2.586021484720188},
+      "faster_pairs": {"1": 0, "2": 24, "4": 24}
+    },
+    {
+      "workload": "sort_32",
+      "neurons": 577,
+      "synapses": 32896,
+      "learning": false,
+      "input_lengths": [112875, 121070, 121085, 121097],
+      "input_sha256": [
+        "987f0aee7090ca9892cdc5298ce336b32c3e6ec264ba37359be46d5c7300facf",
+        "3d8bd1429229f366b46de4d74841cfbce6ab7a1cfb16fa2ef475fcb49a90e38a",
+        "940ced9a05822d062ff4060b7ea6557baedafb818e32d609f30948ef1014f23e",
+        "998e1761677d576749b340036d4819342e275b3056fa2f1100777a96281c7690"
+      ],
+      "batch": 16,
+      "spikes": 477516,
+      "synaptic_ops": 3311360,
+      "changed_weights": 0,
+      "history_sha256": "77d7ed0e744b280b6f2500c1cae7f0ef208f6e258ed459e63708561f163d9084",
+      "setup_ns": {"1": [7126752, 5797443], "2": [6621248, 6128460], "4": [56202534, 6199595]},
+      "median_wall_ns": {"1": 71174158.5, "2": 49708204.0, "4": 26650170.5},
+      "speedup_per_run": {
+        "1": [1.0, 1.0],
+        "2": [1.4270487054431151, 1.7645222999902481],
+        "4": [2.9036898212582907, 2.622985798695463]
+      },
+      "speedup": {"1": 1.0, "2": 1.582743258005086, "4": 2.767827617541052},
+      "faster_pairs": {"1": 0, "2": 24, "4": 24}
+    },
+    {
+      "workload": "reader",
+      "neurons": 697,
+      "synapses": 72982,
+      "learning": false,
+      "input_lengths": [1878, 1878, 1878, 1878],
+      "input_sha256": [
+        "842adf14a5d5c9481d6e65bd8f8871077df53c76741433cb66292252d3a00a69",
+        "19aa199e6e9e291e40164de26da9c78b705bb285464ed2951ca257653760cbdb",
+        "02ab2b807096825878df2bc1537ae7ce2fafc82ce5818a1a0802fb697ad1ae05",
+        "f57c3843d6ce095e82d75de0bdf3713277912447930f4184f6bf512bec8a9f0e"
+      ],
+      "batch": 4,
+      "spikes": 97656,
+      "synaptic_ops": 10902528,
+      "changed_weights": 0,
+      "history_sha256": "aa57aa2f88473042f91010ee39f831ad1244f9e6c32c165e2b4af29155c9c7b9",
+      "setup_ns": {"1": [2810661, 3315185], "2": [3319671, 3221017], "4": [2746737, 4551687]},
+      "median_wall_ns": {"1": 32106607.5, "2": 19840390.0, "4": 10724983.5},
+      "speedup_per_run": {"1": [1.0, 1.0], "2": [1.511675633963891, 1.6646168933982475], "4": [2.9951630581658706, 2.995087831049675]},
+      "speedup": {"1": 1.0, "2": 1.608895306824148, "4": 2.995087831049675},
+      "faster_pairs": {"1": 0, "2": 24, "4": 24}
+    },
+    {
+      "workload": "reader",
+      "neurons": 697,
+      "synapses": 72982,
+      "learning": false,
+      "input_lengths": [1878, 1878, 1878, 1878],
+      "input_sha256": [
+        "842adf14a5d5c9481d6e65bd8f8871077df53c76741433cb66292252d3a00a69",
+        "19aa199e6e9e291e40164de26da9c78b705bb285464ed2951ca257653760cbdb",
+        "02ab2b807096825878df2bc1537ae7ce2fafc82ce5818a1a0802fb697ad1ae05",
+        "f57c3843d6ce095e82d75de0bdf3713277912447930f4184f6bf512bec8a9f0e"
+      ],
+      "batch": 8,
+      "spikes": 195312,
+      "synaptic_ops": 21805056,
+      "changed_weights": 0,
+      "history_sha256": "0ba5a9fab03671002d5d5b439ed46942414a318f40387d67a88f327ba8da6231",
+      "setup_ns": {"1": [8773126, 6793130], "2": [7474331, 6207527], "4": [8039515, 7942463]},
+      "median_wall_ns": {"1": 62792420.0, "2": 34115057.0, "4": 21410314.0},
+      "speedup_per_run": {
+        "1": [1.0, 1.0],
+        "2": [1.6651965458345113, 1.8182920794279473],
+        "4": [3.0861524652141923, 2.9960494216339497]
+      },
+      "speedup": {"1": 1.0, "2": 1.7739494403793055, "4": 3.0760978096912712},
+      "faster_pairs": {"1": 0, "2": 24, "4": 24}
+    },
+    {
+      "workload": "reader",
+      "neurons": 697,
+      "synapses": 72982,
+      "learning": false,
+      "input_lengths": [1878, 1878, 1878, 1878],
+      "input_sha256": [
+        "842adf14a5d5c9481d6e65bd8f8871077df53c76741433cb66292252d3a00a69",
+        "19aa199e6e9e291e40164de26da9c78b705bb285464ed2951ca257653760cbdb",
+        "02ab2b807096825878df2bc1537ae7ce2fafc82ce5818a1a0802fb697ad1ae05",
+        "f57c3843d6ce095e82d75de0bdf3713277912447930f4184f6bf512bec8a9f0e"
+      ],
+      "batch": 16,
+      "spikes": 390624,
+      "synaptic_ops": 43610112,
+      "changed_weights": 0,
+      "history_sha256": "ce0adc90d7693d082d8b77a05f5d99855bbbaee4e716820a077d871887cbca23",
+      "setup_ns": {"1": [11546852, 11514327], "2": [9613264, 11679070], "4": [63965200, 13143789]},
+      "median_wall_ns": {"1": 130220892.5, "2": 78831493.5, "4": 42598819.5},
+      "speedup_per_run": {
+        "1": [1.0, 1.0],
+        "2": [1.7767266300515883, 1.7263122849193562],
+        "4": [2.9894443401151936, 2.9909509533020744]
+      },
+      "speedup": {"1": 1.0, "2": 1.7263122849193562, "4": 2.9894443401151936},
+      "faster_pairs": {"1": 0, "2": 24, "4": 24}
+    },
+    {
+      "workload": "perceive",
+      "neurons": 1028,
+      "synapses": 304378,
+      "learning": false,
+      "input_lengths": [2263, 2247, 2247, 2234],
+      "input_sha256": [
+        "2a112a1b1fd7a4228305bd8b01c9ffa3cdea15f5aecefd101a6c5ce63a67a088",
+        "8e6cb8679637c9137034100ce8d1c194f5d5226e51652febfe026e6fdb068c0c",
+        "ee7ad355b4e456c159ab7e56333a904f2d3631ec42bed208d847c4326fac9f60",
+        "0dc447f8eda3130504039fcf96c01a50f8ce14600fcf7beadbb37d10c89347ab"
+      ],
+      "batch": 4,
+      "spikes": 37609,
+      "synaptic_ops": 3462940,
+      "changed_weights": 0,
+      "history_sha256": "88010575d190a546f3136f0337b3471c93fcba25e0ad62eddaeb91ef0147b07a",
+      "setup_ns": {"1": [20014163, 11172414], "2": [12431489, 11132114], "4": [83384746, 12327486]},
+      "median_wall_ns": {"1": 19168351.0, "2": 11006158.0, "4": 7675380.5},
+      "speedup_per_run": {"1": [1.0, 1.0], "2": [1.7154035097351725, 1.7744192919148558], "4": [2.641298795754392, 2.63651352625718]},
+      "speedup": {"1": 1.0, "2": 1.7430422460718764, "4": 2.6378551968246287},
+      "faster_pairs": {"1": 0, "2": 24, "4": 24}
+    },
+    {
+      "workload": "perceive",
+      "neurons": 1028,
+      "synapses": 304378,
+      "learning": false,
+      "input_lengths": [2263, 2247, 2247, 2234],
+      "input_sha256": [
+        "2a112a1b1fd7a4228305bd8b01c9ffa3cdea15f5aecefd101a6c5ce63a67a088",
+        "8e6cb8679637c9137034100ce8d1c194f5d5226e51652febfe026e6fdb068c0c",
+        "ee7ad355b4e456c159ab7e56333a904f2d3631ec42bed208d847c4326fac9f60",
+        "0dc447f8eda3130504039fcf96c01a50f8ce14600fcf7beadbb37d10c89347ab"
+      ],
+      "batch": 8,
+      "spikes": 75218,
+      "synaptic_ops": 6925880,
+      "changed_weights": 0,
+      "history_sha256": "2d645799cb1249bf53699df220364e9af0f862d7ca530fce33cf74de432c80c8",
+      "setup_ns": {"1": [23012650, 18954852], "2": [144669901, 17947418], "4": [317181779, 41011905]},
+      "median_wall_ns": {"1": 38267295.5, "2": 23022932.0, "4": 13022079.0},
+      "speedup_per_run": {
+        "1": [1.0, 1.0],
+        "2": [1.7816973768844366, 1.7397944826840441],
+        "4": [3.0296105798367874, 2.820862615000183]
+      },
+      "speedup": {"1": 1.0, "2": 1.7464559772518444, "4": 2.871394184941648},
+      "faster_pairs": {"1": 0, "2": 24, "4": 24}
+    },
+    {
+      "workload": "perceive",
+      "neurons": 1028,
+      "synapses": 304378,
+      "learning": false,
+      "input_lengths": [2263, 2247, 2247, 2234],
+      "input_sha256": [
+        "2a112a1b1fd7a4228305bd8b01c9ffa3cdea15f5aecefd101a6c5ce63a67a088",
+        "8e6cb8679637c9137034100ce8d1c194f5d5226e51652febfe026e6fdb068c0c",
+        "ee7ad355b4e456c159ab7e56333a904f2d3631ec42bed208d847c4326fac9f60",
+        "0dc447f8eda3130504039fcf96c01a50f8ce14600fcf7beadbb37d10c89347ab"
+      ],
+      "batch": 16,
+      "spikes": 150436,
+      "synaptic_ops": 13851760,
+      "changed_weights": 0,
+      "history_sha256": "9ca35656bee054ecbd9d3150c10ea2a72b4da76882a68aa3228c1ac755b527f7",
+      "setup_ns": {"1": [187095417, 37422106], "2": [576828556, 72087820], "4": [189356640, 38856409]},
+      "median_wall_ns": {"1": 73409230.5, "2": 44107220.5, "4": 23953903.5},
+      "speedup_per_run": {"1": [1.0, 1.0], "2": [1.5984646378218121, 1.691456346661192], "4": [3.048455350315222, 2.965642590976951]},
+      "speedup": {"1": 1.0, "2": 1.6866233346324804, "4": 3.0346222548021267},
+      "faster_pairs": {"1": 0, "2": 24, "4": 24}
+    },
+    {
+      "workload": "experience",
+      "neurons": 1028,
+      "synapses": 304378,
+      "learning": true,
+      "input_lengths": [279, 270, 273, 264],
+      "input_sha256": [
+        "e46a5d8de732ec654def5f46aa63152895a2e2456b8dbd51bfda206ba239adf1",
+        "bf0e6b8bef83dd801740628bed5f034e888e2d8bbe2a0efca66bb22902c35c23",
+        "e6950904fe4dbe7300f51863ba415ba5e7b5431928e1d546061788ec60559b98",
+        "6a20aa72452840cef8904534fdb8a12030821a9172382a20d42a571cadc0c086"
+      ],
+      "batch": 4,
+      "spikes": 31496,
+      "synaptic_ops": 3121668,
+      "changed_weights": 84800,
+      "history_sha256": "530702069fe7933a322deb71e6c502612206a3e9bbfa3b5644f03707982d62b9",
+      "setup_ns": {"1": [10163837, 8613342], "2": [9506769, 8934336], "4": [9456705, 10529697]},
+      "median_wall_ns": {"1": 18803264.0, "2": 10820279.5, "4": 7286663.0},
+      "speedup_per_run": {
+        "1": [1.0, 1.0],
+        "2": [1.6708189618492804, 1.7418580825861532],
+        "4": [2.425457495638333, 2.5697378257052605]
+      },
+      "speedup": {"1": 1.0, "2": 1.719398437063828, "4": 2.5110052238337195},
+      "faster_pairs": {"1": 0, "2": 23, "4": 23}
+    },
+    {
+      "workload": "experience",
+      "neurons": 1028,
+      "synapses": 304378,
+      "learning": true,
+      "input_lengths": [279, 270, 273, 264],
+      "input_sha256": [
+        "e46a5d8de732ec654def5f46aa63152895a2e2456b8dbd51bfda206ba239adf1",
+        "bf0e6b8bef83dd801740628bed5f034e888e2d8bbe2a0efca66bb22902c35c23",
+        "e6950904fe4dbe7300f51863ba415ba5e7b5431928e1d546061788ec60559b98",
+        "6a20aa72452840cef8904534fdb8a12030821a9172382a20d42a571cadc0c086"
+      ],
+      "batch": 8,
+      "spikes": 62992,
+      "synaptic_ops": 6243336,
+      "changed_weights": 169600,
+      "history_sha256": "568979c58b1a9f61582656785d4bcfbbbf5066dbb3e5ba98246404178715a4be",
+      "setup_ns": {"1": [19867878, 18726135], "2": [20508382, 18181302], "4": [16671889, 27582105]},
+      "median_wall_ns": {"1": 38471628.0, "2": 22881278.5, "4": 13789420.5},
+      "speedup_per_run": {
+        "1": [1.0, 1.0],
+        "2": [1.6684158188043354, 1.7445675530162015],
+        "4": [2.8409992633654637, 2.756838245820301]
+      },
+      "speedup": {"1": 1.0, "2": 1.6766433997047696, "4": 2.7717303127610533},
+      "faster_pairs": {"1": 0, "2": 24, "4": 24}
+    },
+    {
+      "workload": "experience",
+      "neurons": 1028,
+      "synapses": 304378,
+      "learning": true,
+      "input_lengths": [279, 270, 273, 264],
+      "input_sha256": [
+        "e46a5d8de732ec654def5f46aa63152895a2e2456b8dbd51bfda206ba239adf1",
+        "bf0e6b8bef83dd801740628bed5f034e888e2d8bbe2a0efca66bb22902c35c23",
+        "e6950904fe4dbe7300f51863ba415ba5e7b5431928e1d546061788ec60559b98",
+        "6a20aa72452840cef8904534fdb8a12030821a9172382a20d42a571cadc0c086"
+      ],
+      "batch": 16,
+      "spikes": 125984,
+      "synaptic_ops": 12486672,
+      "changed_weights": 339200,
+      "history_sha256": "40007ea970e0c3acffc4f8e0030533d62b91a9708345b1ec329b87b0c8067857",
+      "setup_ns": {"1": [35777614, 264109790], "2": [42523744, 96065339], "4": [32391704, 53360236]},
+      "median_wall_ns": {"1": 81855206.5, "2": 47735161.5, "4": 26626041.5},
+      "speedup_per_run": {
+        "1": [1.0, 1.0],
+        "2": [1.5752184524632018, 1.8909161281227047],
+        "4": [2.910649477607956, 3.0035485722034867]
+      },
+      "speedup": {"1": 1.0, "2": 1.7462083016129322, "4": 2.9584618264620657},
+      "faster_pairs": {"1": 0, "2": 24, "4": 24}
+    },
+    {
+      "workload": "speak",
+      "neurons": 2385,
+      "synapses": 62540,
+      "learning": false,
+      "input_lengths": [21080, 21080],
+      "input_sha256": [
+        "9a0f5a98d1d50ea594e7ff1ed143770a7901b54409d1d394e88261e3e0775f12",
+        "d7295cd5f774be6ec0a54b5c599a1c2f78f09a8a74d1138f2b92ffc6a7129155"
+      ],
+      "batch": 4,
+      "spikes": 4420,
+      "synaptic_ops": 165672,
+      "changed_weights": 0,
+      "history_sha256": "d7ef991c7021e5237d82f2b1e048fd231109e1c45c08cea032ec5e7f0d16e054",
+      "setup_ns": {"1": [25089693, 23835726], "2": [22741603, 25273915], "4": [18891018, 40915566]},
+      "median_wall_ns": {"1": 3878795.5, "2": 2605219.0, "4": 1969016.5},
+      "speedup_per_run": {
+        "1": [1.0, 1.0],
+        "2": [1.4084993227790301, 1.4434502320606755],
+        "4": [1.7081549743330384, 2.0547109918647486]
+      },
+      "speedup": {"1": 1.0, "2": 1.4434502320606755, "4": 1.9784939484269088},
+      "faster_pairs": {"1": 0, "2": 23, "4": 21}
+    },
+    {
+      "workload": "speak",
+      "neurons": 2385,
+      "synapses": 62540,
+      "learning": false,
+      "input_lengths": [21080, 21080],
+      "input_sha256": [
+        "9a0f5a98d1d50ea594e7ff1ed143770a7901b54409d1d394e88261e3e0775f12",
+        "d7295cd5f774be6ec0a54b5c599a1c2f78f09a8a74d1138f2b92ffc6a7129155"
+      ],
+      "batch": 8,
+      "spikes": 8840,
+      "synaptic_ops": 331344,
+      "changed_weights": 0,
+      "history_sha256": "30125e9f5d9d30027e502c16b624c342fce8e2e7a62ef6304a566a65cc8e34a3",
+      "setup_ns": {"1": [37714998, 41869842], "2": [36714945, 42210495], "4": [41454028, 43642915]},
+      "median_wall_ns": {"1": 7528835.0, "2": 5000344.0, "4": 3213280.0},
+      "speedup_per_run": {
+        "1": [1.0, 1.0],
+        "2": [1.6187991963449604, 1.5063586663450006],
+        "4": [2.3993768985729536, 2.1795228204932773]
+      },
+      "speedup": {"1": 1.0, "2": 1.5549492958228799, "4": 2.303710090988721},
+      "faster_pairs": {"1": 0, "2": 24, "4": 24}
+    },
+    {
+      "workload": "speak",
+      "neurons": 2385,
+      "synapses": 62540,
+      "learning": false,
+      "input_lengths": [21080, 21080],
+      "input_sha256": [
+        "9a0f5a98d1d50ea594e7ff1ed143770a7901b54409d1d394e88261e3e0775f12",
+        "d7295cd5f774be6ec0a54b5c599a1c2f78f09a8a74d1138f2b92ffc6a7129155"
+      ],
+      "batch": 16,
+      "spikes": 17680,
+      "synaptic_ops": 662688,
+      "changed_weights": 0,
+      "history_sha256": "c4f04864d183691490d6b1a7d12110eaba44b2e962b9de1b47f82ff5ccbcfedd",
+      "setup_ns": {"1": [66066918, 100058092], "2": [64335467, 111323709], "4": [74316085, 117255372]},
+      "median_wall_ns": {"1": 15132070.0, "2": 9645960.5, "4": 6112673.0},
+      "speedup_per_run": {"1": [1.0, 1.0], "2": [1.4571478234854438, 1.6814496966189032], "4": [2.374726512125849, 2.628532406979047]},
+      "speedup": {"1": 1.0, "2": 1.5727673555725723, "4": 2.4404019385044986},
+      "faster_pairs": {"1": 0, "2": 24, "4": 23}
+    }
+  ]
+}
