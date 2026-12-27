@@ -368,6 +368,23 @@ Use `gpt-talk --dictionary` to look up unfamiliar words in the bundled [WordNet 
 
 In the original meaning test, a word with no sensory quality could earn credit from a guessed yes, no or object. In current runs the desired outcome for these items is “asked”. Only a clarification about the actual word counts. An arbitrary answer is wrong. Keep these scores separate from the historical dictionary reports.
 
+#### When should the brain ask again?
+
+In the [four-seed comparison](../results/added_dev.json) at `2257606`, enabling follow-ups raised accuracy from 70.99% to 80.14% on questions that repeat a request about a different object (+9.15 points, paired 95% interval +7.70 to +10.60). With every skill enabled, the effect on all conversation turns was much smaller. Accuracy stayed at 97.35% on the second set of wordings and rose from 94.92% to 95.08% on the third. Each set used 30 conversations per model. Dictionary lookup left these aggregate scores unchanged.
+
+The [word-by-word comparison](../results/dictionary_senses_dev.json) uses the conversation part of each saved mind with follow-ups and the word store enabled. It skips words the listener already recognizes. For each remaining word we score three questions, each on a fresh copy. The percentages average seeds equally. The counts below pool questions.
+
+| Desired outcome | No dictionary | Dictionary | Strict majority |
+|---|---:|---:|---:|
+| Correct answer for a known kind of sensory quality | 48.90% | 57.83% | 53.67% |
+| Clarification for a word with no matching quality | 74.82% | 70.66% | 72.45% |
+
+On 963 questions about sensory qualities, lookup turned 75 clarifications and 11 wrong answers into correct responses. Four clarifications became wrong answers. The net accuracy change was +8.93 points (+7.78 to +10.09). On 381 questions with no matching quality, lookup replaced 16 useful clarifications with errors, nine for “gray” and seven for “rare” (−4.17 points in clarification rate, −6.41 to −1.93). These words are marked as having no suitable quality in this test.
+
+The usual lookup chooses the quality with the most votes when there is a unique leader. To test a stricter rule, apply `Dictionary._pointed_to` to each eligible sense individually. Require a single quality to win more than half the senses, counting unresolved senses in the denominator. Apply the rule again if the usual lookup tries a stem. This recovered seven clarifications for “rare” but lost 40 correct answers on sensory questions. Of those 40, 35 became clarifications and five became errors. The loss was 4.15 points (−4.71 to −3.60), while the change in appropriate clarifications was +1.79 (−0.34 to +3.92). The strict rule remains experimental.
+
+A separate lookup with no conversation used all 124 development words. The dictionary directly identified the expected quality for 43 of 83 sensory words. Removing definition text and keeping the links between senses gave 33. Using the first eligible sense gave 32, and the strict majority rule gave 26. A conversation can also answer using knowledge in the word store, so these isolated counts measure a different ability.
+
 ### Comparing with an ordinary transformer
 
 Install `python -m pip install -e ".[baseline]"` only for this separate comparison. In the [historical run](research/against_a_transformer.md), packing a batch into fixed-size arrays could omit targets. In a [four-seed check](../results/ordinary_batch_coverage_dev.json), the old code dropped targets from 69 of 25,600 rows in the pointing stage and 789 of 25,600 with descriptions. The corrected code kept all 51,200 rows. For each seed the two packers received the same 100 batches of 64 examples per stage. Each started a batch at the same random state. The original sampler advanced the data stream for the next batch. The sampling and replay streams are now separate. This check measures data coverage. The historical accuracy figures have not been recomputed with the correction.

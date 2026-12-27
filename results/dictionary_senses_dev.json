@@ -1,0 +1,396 @@
+{
+  "seeds": [1, 2, 3, 4],
+  "final": false,
+  "code": "2257606",
+  "conditions": "All keep the word store and follow-ups. Dictionary uses WordNet on unresolved queries. Majority requires over half of eligible senses to give the same quality, counting unresolved senses. This rule is applied again on the usual fallback to a stem. Conversations only. Every question uses a new copy.",
+  "isolated_lookup": "All 124 development words, one dictionary lookup per word before consulting any model. Links omits definition text. First uses the first eligible sense. No conversations in this table.",
+  "isolated": {
+    "standard": {
+      "counts": {
+        "a quality": {"answer right": 43, "unresolved": 37, "incorrect": 3},
+        "no quality": {"unresolved": 34, "incorrect": 7}
+      },
+      "non_sensory_guesses": {
+        "cheap": "loud",
+        "dead": "cold",
+        "fragrant": "sweet",
+        "gray": "white",
+        "happy": "bright",
+        "pink": "red",
+        "rare": "red"
+      }
+    },
+    "links": {
+      "counts": {
+        "a quality": {"unresolved": 45, "answer right": 33, "incorrect": 5},
+        "no quality": {"unresolved": 37, "incorrect": 4}
+      },
+      "non_sensory_guesses": {"cheap": "loud", "dead": "cold", "fragrant": "sweet", "happy": "bright"}
+    },
+    "first": {
+      "counts": {
+        "a quality": {"unresolved": 45, "answer right": 32, "incorrect": 6},
+        "no quality": {"unresolved": 36, "incorrect": 5}
+      },
+      "non_sensory_guesses": {"dead": "cold", "fragrant": "sweet", "gray": "white", "happy": "bright", "pink": "red"}
+    },
+    "majority": {
+      "counts": {
+        "a quality": {"unresolved": 55, "answer right": 26, "incorrect": 2},
+        "no quality": {"unresolved": 38, "incorrect": 3}
+      },
+      "non_sensory_guesses": {"fragrant": "sweet", "gray": "white", "pink": "red"}
+    }
+  },
+  "summary": {
+    "no quality": {
+      "right": {
+        "follow_ups": 0.0,
+        "dictionary": 0.0,
+        "majority": 0.0,
+        "dictionary_minus_follow_ups": {"mean": 0.0, "low": 0.0, "high": 0.0},
+        "majority_minus_dictionary": {"mean": 0.0, "low": 0.0, "high": 0.0},
+        "majority_minus_follow_ups": {"mean": 0.0, "low": 0.0, "high": 0.0}
+      },
+      "asked": {
+        "follow_ups": 0.7482358870967742,
+        "dictionary": 0.7065625533367469,
+        "majority": 0.724465032428742,
+        "dictionary_minus_follow_ups": {"mean": -0.041673333760027326, "low": -0.06408548703013967, "high": -0.01926118048991498},
+        "majority_minus_dictionary": {"mean": 0.017902479091995244, "low": -0.0033578939161427943, "high": 0.03916285210013328},
+        "majority_minus_follow_ups": {"mean": -0.023770854668032082, "low": -0.032421146169773415, "high": -0.015120563166290745}
+      },
+      "wrong": {
+        "follow_ups": 0.2517641129032258,
+        "dictionary": 0.2934374466632531,
+        "majority": 0.2755349675712579,
+        "dictionary_minus_follow_ups": {"mean": 0.041673333760027305, "low": 0.019261180489914955, "high": 0.06408548703013965},
+        "majority_minus_dictionary": {"mean": -0.017902479091995202, "low": -0.03916285210013323, "high": 0.0033578939161428255},
+        "majority_minus_follow_ups": {"mean": 0.023770854668032103, "low": 0.0151205631662908, "high": 0.0324211461697734}
+      }
+    },
+    "a quality": {
+      "right": {
+        "follow_ups": 0.4889533163527838,
+        "dictionary": 0.5782677909848719,
+        "majority": 0.5367233328187713,
+        "dictionary_minus_follow_ups": {"mean": 0.0893144746320881, "low": 0.07777308023038354, "high": 0.10085586903379265},
+        "majority_minus_dictionary": {"mean": -0.04154445816610064, "low": -0.04705458354068966, "high": -0.03603433279151162},
+        "majority_minus_follow_ups": {"mean": 0.047770016465987455, "low": 0.04118093546188778, "high": 0.05435909747008713}
+      },
+      "asked": {
+        "follow_ups": 0.43225532571781417,
+        "dictionary": 0.35016948389420605,
+        "majority": 0.39069768189770504,
+        "dictionary_minus_follow_ups": {"mean": -0.08208584182360812, "low": -0.09010189364955858, "high": -0.07406978999765766},
+        "majority_minus_dictionary": {"mean": 0.04052819800349902, "low": 0.03632691155746297, "high": 0.044729484449535076},
+        "majority_minus_follow_ups": {"mean": -0.0415576438201091, "low": -0.047431448810185066, "high": -0.03568383883003313}
+      },
+      "wrong": {
+        "follow_ups": 0.07879135792940208,
+        "dictionary": 0.0715627251209221,
+        "majority": 0.07257898528352372,
+        "dictionary_minus_follow_ups": {"mean": -0.007228632808479985, "low": -0.021831252622276386, "high": 0.007373987005316414},
+        "majority_minus_dictionary": {"mean": 0.001016260162601628, "low": -0.005289725861939149, "high": 0.007322246187142405},
+        "majority_minus_follow_ups": {"mean": -0.006212372645878357, "low": -0.014720946088007697, "high": 0.0022962007962509835}
+      }
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 1,
+      "skipped": ["still", "asleep", "cheap", "clever", "female", "huge", "missing", "polite", "stupid", "useful"],
+      "counts": {"no quality": {"words": 32, "questions": 96}, "a quality": {"words": 82, "questions": 246}},
+      "scores": {
+        "no quality": {
+          "follow_ups": {"right": 0, "asked": 69, "wrong": 27},
+          "dictionary": {"right": 0, "asked": 64, "wrong": 32},
+          "majority": {"right": 0, "asked": 66, "wrong": 30}
+        },
+        "a quality": {
+          "follow_ups": {"right": 126, "asked": 99, "wrong": 21},
+          "dictionary": {"right": 148, "asked": 80, "wrong": 18},
+          "majority": {"right": 138, "asked": 89, "wrong": 19}
+        }
+      },
+      "transitions": {
+        "no quality": {
+          "follow_ups to dictionary": {
+            "all": {"asked to asked": 64, "wrong to wrong": 27, "asked to wrong": 5},
+            "changed_by_word": {"gray": {"asked to wrong": 3}, "rare": {"asked to wrong": 2}}
+          },
+          "dictionary to majority": {
+            "all": {"asked to asked": 64, "wrong to wrong": 30, "wrong to asked": 2},
+            "changed_by_word": {"rare": {"wrong to asked": 2}}
+          }
+        },
+        "a quality": {
+          "follow_ups to dictionary": {
+            "all": {
+              "asked to right": 18,
+              "asked to asked": 80,
+              "right to right": 126,
+              "wrong to wrong": 17,
+              "wrong to right": 4,
+              "asked to wrong": 1
+            },
+            "changed_by_word": {
+              "acerbic": {"asked to right": 3},
+              "jade": {"asked to right": 3},
+              "tropical": {"asked to right": 2, "wrong to right": 1},
+              "hushed": {"asked to right": 3},
+              "muffled": {"asked to right": 1, "asked to wrong": 1},
+              "maroon": {"asked to right": 2, "wrong to right": 1},
+              "polished": {"asked to right": 2, "wrong to right": 1},
+              "canary": {"asked to right": 2, "wrong to right": 1}
+            }
+          },
+          "dictionary to majority": {
+            "all": {
+              "right to asked": 8,
+              "asked to asked": 80,
+              "right to right": 138,
+              "wrong to wrong": 17,
+              "right to wrong": 2,
+              "wrong to asked": 1
+            },
+            "changed_by_word": {
+              "acerbic": {"right to asked": 3},
+              "tropical": {"right to asked": 2, "right to wrong": 1},
+              "muffled": {"right to asked": 1, "wrong to asked": 1},
+              "polished": {"right to asked": 2, "right to wrong": 1}
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "skipped": ["boiling", "still", "soaking", "alive", "asleep", "clever", "married", "missing"],
+      "counts": {"no quality": {"words": 36, "questions": 108}, "a quality": {"words": 80, "questions": 240}},
+      "scores": {
+        "no quality": {
+          "follow_ups": {"right": 0, "asked": 81, "wrong": 27},
+          "dictionary": {"right": 0, "asked": 77, "wrong": 31},
+          "majority": {"right": 0, "asked": 79, "wrong": 29}
+        },
+        "a quality": {
+          "follow_ups": {"right": 114, "asked": 101, "wrong": 25},
+          "dictionary": {"right": 133, "asked": 81, "wrong": 26},
+          "majority": {"right": 124, "asked": 91, "wrong": 25}
+        }
+      },
+      "transitions": {
+        "no quality": {
+          "follow_ups to dictionary": {
+            "all": {"wrong to wrong": 27, "asked to asked": 77, "asked to wrong": 4},
+            "changed_by_word": {"gray": {"asked to wrong": 2}, "rare": {"asked to wrong": 2}}
+          },
+          "dictionary to majority": {
+            "all": {"wrong to wrong": 29, "asked to asked": 77, "wrong to asked": 2},
+            "changed_by_word": {"rare": {"wrong to asked": 2}}
+          }
+        },
+        "a quality": {
+          "follow_ups to dictionary": {
+            "all": {
+              "asked to right": 19,
+              "right to right": 114,
+              "asked to asked": 81,
+              "wrong to wrong": 25,
+              "asked to wrong": 1
+            },
+            "changed_by_word": {
+              "acerbic": {"asked to right": 2},
+              "jade": {"asked to right": 3},
+              "tropical": {"asked to right": 3},
+              "hushed": {"asked to right": 3},
+              "muffled": {"asked to right": 2, "asked to wrong": 1},
+              "maroon": {"asked to right": 2},
+              "polished": {"asked to right": 2},
+              "canary": {"asked to right": 2}
+            }
+          },
+          "dictionary to majority": {
+            "all": {
+              "right to asked": 9,
+              "right to right": 124,
+              "asked to asked": 81,
+              "wrong to wrong": 25,
+              "wrong to asked": 1
+            },
+            "changed_by_word": {
+              "acerbic": {"right to asked": 2},
+              "tropical": {"right to asked": 3},
+              "muffled": {"right to asked": 2, "wrong to asked": 1},
+              "polished": {"right to asked": 2}
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 3,
+      "skipped": [
+        "firm",
+        "still",
+        "even",
+        "alive",
+        "asleep",
+        "cheap",
+        "clever",
+        "elastic",
+        "huge",
+        "married",
+        "missing",
+        "polite",
+        "stupid"
+      ],
+      "counts": {"no quality": {"words": 31, "questions": 93}, "a quality": {"words": 80, "questions": 240}},
+      "scores": {
+        "no quality": {
+          "follow_ups": {"right": 0, "asked": 72, "wrong": 21},
+          "dictionary": {"right": 0, "asked": 67, "wrong": 26},
+          "majority": {"right": 0, "asked": 70, "wrong": 23}
+        },
+        "a quality": {
+          "follow_ups": {"right": 115, "asked": 107, "wrong": 18},
+          "dictionary": {"right": 138, "asked": 88, "wrong": 14},
+          "majority": {"right": 127, "asked": 98, "wrong": 15}
+        }
+      },
+      "transitions": {
+        "no quality": {
+          "follow_ups to dictionary": {
+            "all": {"wrong to wrong": 21, "asked to asked": 67, "asked to wrong": 5},
+            "changed_by_word": {"gray": {"asked to wrong": 2}, "rare": {"asked to wrong": 3}}
+          },
+          "dictionary to majority": {
+            "all": {"wrong to wrong": 23, "asked to asked": 67, "wrong to asked": 3},
+            "changed_by_word": {"rare": {"wrong to asked": 3}}
+          }
+        },
+        "a quality": {
+          "follow_ups to dictionary": {
+            "all": {
+              "asked to right": 18,
+              "asked to asked": 88,
+              "right to right": 115,
+              "wrong to wrong": 13,
+              "wrong to right": 5,
+              "asked to wrong": 1
+            },
+            "changed_by_word": {
+              "acerbic": {"asked to right": 3},
+              "jade": {"asked to right": 3},
+              "tropical": {"asked to right": 2, "wrong to right": 1},
+              "hushed": {"asked to right": 2, "wrong to right": 1},
+              "muffled": {"asked to right": 2, "asked to wrong": 1},
+              "maroon": {"asked to right": 2, "wrong to right": 1},
+              "polished": {"asked to right": 2, "wrong to right": 1},
+              "canary": {"asked to right": 2, "wrong to right": 1}
+            }
+          },
+          "dictionary to majority": {
+            "all": {
+              "right to asked": 9,
+              "asked to asked": 88,
+              "right to right": 127,
+              "wrong to wrong": 13,
+              "right to wrong": 2,
+              "wrong to asked": 1
+            },
+            "changed_by_word": {
+              "acerbic": {"right to asked": 3},
+              "tropical": {"right to asked": 2, "right to wrong": 1},
+              "muffled": {"right to asked": 2, "wrong to asked": 1},
+              "polished": {"right to asked": 2, "right to wrong": 1}
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 4,
+      "skipped": [
+        "firm",
+        "roaring",
+        "still",
+        "soaking",
+        "alive",
+        "cheap",
+        "clever",
+        "elastic",
+        "famous",
+        "huge",
+        "married",
+        "missing",
+        "pregnant",
+        "rare",
+        "stupid",
+        "ugly",
+        "useful"
+      ],
+      "counts": {"no quality": {"words": 28, "questions": 84}, "a quality": {"words": 79, "questions": 237}},
+      "scores": {
+        "no quality": {
+          "follow_ups": {"right": 0, "asked": 63, "wrong": 21},
+          "dictionary": {"right": 0, "asked": 61, "wrong": 23},
+          "majority": {"right": 0, "asked": 61, "wrong": 23}
+        },
+        "a quality": {
+          "follow_ups": {"right": 116, "asked": 109, "wrong": 12},
+          "dictionary": {"right": 138, "asked": 88, "wrong": 11},
+          "majority": {"right": 128, "asked": 98, "wrong": 11}
+        }
+      },
+      "transitions": {
+        "no quality": {
+          "follow_ups to dictionary": {
+            "all": {"asked to asked": 61, "wrong to wrong": 21, "asked to wrong": 2},
+            "changed_by_word": {"gray": {"asked to wrong": 2}}
+          },
+          "dictionary to majority": {"all": {"asked to asked": 61, "wrong to wrong": 23}, "changed_by_word": {}}
+        },
+        "a quality": {
+          "follow_ups to dictionary": {
+            "all": {
+              "asked to right": 20,
+              "right to right": 116,
+              "asked to asked": 88,
+              "wrong to wrong": 10,
+              "wrong to right": 2,
+              "asked to wrong": 1
+            },
+            "changed_by_word": {
+              "acerbic": {"asked to right": 2},
+              "jade": {"asked to right": 3},
+              "tropical": {"asked to right": 2, "wrong to right": 1},
+              "hushed": {"asked to right": 2, "wrong to right": 1},
+              "muffled": {"asked to right": 2, "asked to wrong": 1},
+              "maroon": {"asked to right": 3},
+              "polished": {"asked to right": 3},
+              "canary": {"asked to right": 3}
+            }
+          },
+          "dictionary to majority": {
+            "all": {
+              "right to asked": 9,
+              "right to right": 128,
+              "asked to asked": 88,
+              "wrong to wrong": 10,
+              "right to wrong": 1,
+              "wrong to asked": 1
+            },
+            "changed_by_word": {
+              "acerbic": {"right to asked": 2},
+              "tropical": {"right to asked": 2, "right to wrong": 1},
+              "muffled": {"right to asked": 2, "wrong to asked": 1},
+              "polished": {"right to asked": 3}
+            }
+          }
+        }
+      }
+    }
+  ]
+}
