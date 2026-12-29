@@ -17,6 +17,8 @@ def compare(rows: list[dict], left: str, right: str) -> dict:
     """Positive differences favor left. Pair by life, never by individual question."""
     if len(rows) < 2 or len({r["seed"] for r in rows}) != len(rows):
         raise ValueError("Need distinct paired lives")
+    if any(left not in row["marks"] or right not in row["marks"] for row in rows):
+        raise ValueError("Each life needs both sets of answers")
     kinds = rows[0]["marks"][left]
     if not kinds:
         raise ValueError("No questions")
@@ -51,6 +53,6 @@ def compare(rows: list[dict], left: str, right: str) -> dict:
 if __name__ == "__main__":
     data = json.loads(Path("results/talk_replay_dev.json").read_text())
     print(json.dumps({
-        wording: {model: compare(rows, "updated", model) for model in ("original", "direct", "thinking")}
+        wording: {model: compare(rows, "updated", model) for model in rows[0]["marks"] if model != "updated"}
         for wording, rows in data["sets"].items()
     }, indent=2))

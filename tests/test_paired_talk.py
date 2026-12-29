@@ -20,7 +20,8 @@ def test_score_questions_and_kinds_separately():
 def test_require_distinct_lives_and_matching_questions():
     a = {"x": "011"}
     first = trial(1, a, a)
-    for second in (first, trial(2, a, {"y": "011"}), trial(2, a, {"x": "01"}),
+    for second in (first, {"seed": 2, "marks": {"a": a}},
+                   trial(2, a, {"y": "011"}), trial(2, a, {"x": "01"}),
                    trial(2, a, {"x": "01?"}), trial(2, {"x": ""}, {"x": ""})):
         with pytest.raises(ValueError):
             compare([first, second], "a", "b")
