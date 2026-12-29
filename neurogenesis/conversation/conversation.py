@@ -18,7 +18,7 @@ import json
 import re
 from dataclasses import dataclass, replace
 from pathlib import Path
-from typing import Any, Container, Dict, FrozenSet, List, Optional, Sequence, Set, Tuple
+from typing import Any, Container, Dict, FrozenSet, List, NamedTuple, Optional, Sequence, Set, Tuple
 
 import numpy as np
 
@@ -104,6 +104,21 @@ def spelled_out(text: str) -> str:
     return text
 
 
+class _Rephrasing(NamedTuple):
+    """One explicit question correction, with shared words bound by position."""
+    form: Tuple[str, ...]
+    clearer: Tuple[str | int, ...]
+    examples: Tuple[str, ...]
+
+
+def _single_question(words: Sequence[str]) -> bool:
+    return bool(words) and words[-1] == "?" and not STOPS.intersection(words[:-1])
+
+
+def _question_form(words: Sequence[str], sorts: Sequence[Optional[str]]) -> Tuple[str, ...]:
+    return tuple(_CLASS[s] if s in (THING, "quality") else w for w, s in zip(words, sorts))
+
+
 class Listener:
     """
     What a sentence wants, and which part each word plays in it.
@@ -145,6 +160,7 @@ class Listener:
         self.memories: List[Lesson] = []  # sentences to dream of, an even sample of all it ever heard
         self.heard = 0                    # how many that were
         self.mistaken: List[Lesson] = []  # the latest it got wrong in a conversation
+        self.rephrasings: List[_Rephrasing] = []
         self._nights = np.random.default_rng(seed + 4)
         self._meanings: Dict[str, Optional[str]] = {}
         self.meanings = Meanings()        # what words have to do with sensations; shared with other skills
@@ -238,6 +254,20 @@ class Listener:
         return [x if x is not None and (x[0] in _ONE or self._could_be_a_form(w)) else None for w, x in zip(words, found)]
 
     def plain(self, words: Sequence[str]) -> List[str]:
+        """Use familiar word forms, then a demonstrated wording for a single question."""
+        words = self._roots(words)
+        if not self.rephrasings or not _single_question(words):
+            return words
+        form = _question_form(words, self.sorts_of(words))
+        matches = [r for r in self.rephrasings if r.form == form]
+        if len(matches) < 2 or len({r.clearer for r in matches}) != 1:
+            return words
+        # Repeating the same example cannot show which words can vary.
+        if any(len(set(values)) < 2 for values in zip(*(r.examples for r in matches))):
+            return words
+        return [words[w] if isinstance(w, int) else w for w in matches[0].clearer]
+
+    def _roots(self, words: Sequence[str]) -> List[str]:
         """
         The words, with unheard ones that are only another form of a word it knows ("apples", "touched",
         "softest") put back into that word. Where there are many of something, so are "are" and "were".
@@ -374,6 +404,7 @@ class Listener:
 
     def learn(self, lessons: Sequence[Lesson]) -> None:
         """Grow better at both from sentences, with what the grown-up shows about them (see `lessons`)."""
+        self.rephrasings.clear()
         self.little, self.content, self.memories, self.mistaken, self.heard = set(), set(), [], [], 0
         lessons = [self._plain_lesson(lesson) for lesson in lessons]
         self.notice(lessons)
@@ -408,19 +439,42 @@ class Listener:
             return 0
         return sum(self.practise(memories[i], lr) for i in self._nights.integers(len(memories), size=n))
 
+    def _keep_question(self, words: Sequence[str], old: Sequence[Optional[str]],
+                       again: Sequence[str], sorts: Sequence[Optional[str]]) -> None:
+        """Some corrections explain a phrase without explaining any one word in it.
+        Remember how a speaker rephrases it, never the answer or the scene.
+        """
+        if not _single_question(words) or not _single_question(again) or NEW in sorts:
+            return
+        form = _question_form(words, old)
+        if NEW not in old and not any(r.form == form for r in self.rephrasings):
+            return  # leave established wordings to the ordinary listener
+        shared = [w for w, s in zip(words, old) if s in (THING, "quality")]
+        other = [w for w, s in zip(again, sorts) if s in (THING, "quality")]
+        if not shared or len(set(shared)) != len(shared) or sorted(shared) != sorted(other):
+            return  # ambiguous reference, or a correction to what was asked about
+        if old.count("not") != sorts.count("not"):
+            return
+        positions = {w: words.index(w) for w in shared}
+        clearer = tuple(positions.get(w, w) for w in again)
+        pair = _Rephrasing(form, clearer, tuple(shared))
+        self.rephrasings = [*self.rephrasings, pair][-self.MISTAKEN_ROOM:]
+
     def compare(self, words: Sequence[str], again: Sequence[str]) -> Optional[Lesson]:
         """
         Learn from hearing the same thing twice, first in words that were not understood, then in others.
         It takes the first to have wanted the same, and every word in both to play the same part. The rest
         are little words, unless exactly one unknown word stands where the second has another: then
-        that is what it means. None if the second leaves nothing to go by, or if the first was understood
-        just so: then it was the answer that was wrong, not the listening.
+        that is what it means. Return a lesson only when the correction supplies roles and changes
+        the reading. Even an unchanged reading may help explain a phrase on a later question.
         """
+        words, again = self._roots(words), self._roots(again)
         kind, parts, sorts = self.understand(again)
         roles = {w: p for w, p in zip(again, parts) if p != LITTLE}
         if not roles:
             return None
         took, played, old = self.understand(words)
+        self._keep_question(words, old, again, sorts)
         shape = self._shape(words, old)
         small = [p if p in (LITTLE, PHRASE) else LITTLE for p in self._parts(shape, old, kind)]
         missing = [(w, p) for w, p, s in zip(again, parts, sorts) if s in ("quality", "act") and p != LITTLE and w not in words]
@@ -665,7 +719,7 @@ class Conversation:
             unclear, stood = self._before
             if any(w not in STOPS for w in words):
                 self.__dict__.update(copy.deepcopy(stood))
-                self.listener.compare(self.listener.plain(unclear), self.listener.plain(words))
+                self.listener.compare(unclear, words)
         # A skill may answer the whole utterance without ever reaching _react.
         self._incoming = self._begin_turn(words)
         try:
@@ -1268,7 +1322,7 @@ class Conversation:
             path.with_suffix(".talk.npz"), wants=ear.wants.net.syn_weight, plays=ear.plays.net.syn_weight, **forms,
             meta_json=json.dumps({
                 "seed": ear.wants.seed - 1, "wants": ear.wants.state(), "plays": ear.plays.state(), "little": sorted(ear.little),
-                "content": sorted(ear.content), "heard": ear.heard,
+                "content": sorted(ear.content), "heard": ear.heard, "rephrasings": ear.rephrasings,
                 **{k: [[x.kind, x.words, x.parts, x.act, x.known, x.doing] for x in kept] for k, kept in (("memories", ear.memories), ("mistaken", ear.mistaken))},
                 "forms": ear.forms.state() if ear.forms is not None else None,
                 "events": self.events.state() if self.events is not None else None,
@@ -1310,6 +1364,7 @@ class Conversation:
         ear.heard = meta.get("heard", 6000)
         ear.memories = kept["memories"] or [ear._plain_lesson(x) for x in build_lessons(ear.ROOM, meta["seed"])]
         ear.mistaken = kept["mistaken"]
+        ear.rephrasings = [_Rephrasing(tuple(f), tuple(c), tuple(x)) for f, c, x in meta.get("rephrasings", ())]
         ear.meanings = Meanings.restore(data)
         if meta.get("outcomes"):       # nor about what verbs do to things
             ear.outcomes = Outcomes(meta["outcomes"]["seed"], use_cpp)
