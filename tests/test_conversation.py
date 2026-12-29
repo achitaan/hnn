@@ -341,6 +341,60 @@ def test_the_unknown_word_in_the_first_wording_is_explained_by_the_second(talk):
     assert talk.say("which one is warmish ?").text == "it is the coffee ."
 
 
+def test_repeated_rephrasings_move_the_current_words_and_answer_from_the_current_scene(talk, tmp_path):
+    # The speaker puts the quality before the object. Each correction concerns a different thing.
+    for thing, quality in (("bell", "hard"), ("ice", "cold")):
+        talk.start_over()
+        talk.say(f"i see a {thing} .")
+        talk.say(f"{quality} zendu viska {thing} ?")
+        talk.say(f"in other words , is the {thing} {quality} ?")
+    talk.sleep()
+    talk.save(tmp_path / "talk.npz")
+    again = Conversation.load(tmp_path / "talk.npz")
+    question = "hot zendu viska apple ?"
+    assert again.listener.plain(question.split()) == "is the apple hot ?".split()
+    again.say("i see a apple .")
+    assert again.say(question).text.startswith("no ,")
+    again.say("the apple is hot now .")
+    assert again.say(question).text.startswith("yes ,")
+
+
+def test_rephrasing_needs_different_examples_and_agreement(talk):
+    ear = talk.listener
+    probe = "the coffee zundu kala ?".split()
+
+    def correct(thing, sense):
+        ear.compare(f"the {thing} zundu kala ?".split(), f"how does the {thing} {sense} ?".split())
+
+    correct("ice", "taste")
+    correct("ice", "taste")
+    assert ear.plain(probe) == probe
+    correct("bread", "taste")
+    assert ear.plain(probe) == "how does the coffee taste ?".split()
+    for other in ("the coffee zundu kala .", "the sweet zundu kala ?", "the coffee zundu kala ? what ?",
+                  "the coffee zundu kala now ?", "the coffee zundu nala ?"):
+        assert ear.plain(other.split()) == other.split()
+    corrected = copy.deepcopy(ear)
+    corrected.compare("the apple zundu kala ?".split(), "how does the apple look ?".split())
+    assert corrected.plain(probe) == probe
+    assert ear.plain(probe) == "how does the coffee taste ?".split()
+
+
+def test_a_change_of_subject_or_polarity_is_not_a_rephrasing(talk):
+    for first, second in [
+        ("the apple zundu kala ?", "how does the ice taste ?"),
+        ("the apple zundu kala ?", "is the apple hot ?"),
+        ("hot zundu kala apple ?", "is the apple not hot ?"),
+        ("hot zundu kala apple ?", "the apple is hot ."),
+        ("the apple zundu kala ?", "how does the apple look ? is it hot ?"),
+        ("the apple zundu kala ?", "the apple zundu kala ?"),
+        ("is the apple hot ?", "is the apple hot ?"),
+    ]:
+        ear = copy.deepcopy(talk.listener)
+        ear.compare(first.split(), second.split())
+        assert not ear.rephrasings
+
+
 def test_an_answer_that_was_wrong_for_other_reasons_teaches_no_wording(talk):
     talk.say("i see a apple and a bell .")
     talk.say("is the apple hot ?")
