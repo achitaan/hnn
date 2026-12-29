@@ -385,17 +385,20 @@ class Recall(Conversation):
             return ("the", t.about, "is", "gone", ".")
         return ("the", t.about, "is", *([" and ".join(t.what)] if t.what else ["not", " or ".join(t.lacks)]), ".")
 
-    def _with_day(self, words: Sequence[str]) -> List[str]:
+    def _with_day(self, words: Sequence[str], when: Optional[int] = None) -> List[str]:
         """ "And was it hot then ?" is about the day that was just spoken of."""
-        if self._day_meant is None or "then" not in words or words[-1] != "?" or time_in(words)[0] is not None:
+        when = self._day_meant if when is None else when
+        if when is None or "then" not in words or words[-1] != "?" or time_in(words)[0] is not None:
             return list(words)
-        return [x for w in words for x in (ago(self._day_meant).split() if w == "then" else [w])]
+        return [x for w in words for x in (ago(when).split() if w == "then" else [w])]
 
     def _aside(self, words: Sequence[str]) -> int:
         """How many words at the start only lead up to what is said and could be taken for more: "by the way ,"."""
         if self.switch is None or "," not in words[:5]:
             return 0
         head = words[:words.index(",")]
+        if time_in(head)[0] is not None:
+            return 0
         means = any(w in _ASKING or w in self._nouns or self.listener.sort_of(w) not in (None, NEW) or self._is_unexplained(w) for w in head)     # "i made a zorp , it is hot"
         return len(head) + 1 if head and not means and self.switch.may_call_for(head) and len(words) > len(head) + 2 else 0
 
@@ -423,6 +426,16 @@ class Recall(Conversation):
         possible = {ELSE, *([ABOUT] if some else ()), *([WHEN, DID] if said else ()), *([DAY] if when is not None else ()),
                     *([THEN] if when and some and qualities else ())}
         kind = self.recaller.sort(shape, frozenset(possible))
+        # A short confirmation tag can hide the dated assertion from the
+        # recaller. Accept only a single state predicate, with no request,
+        # reporting clause or competing subject.
+        if (kind == ELSE and THEN in possible and words[-1] == "?" and "was" in shape
+                and len(qualities) == len(things) == 1 and not deeds):
+            clause = shape[:-1]
+            if clause[-2] == "," and clause[-1] not in _ASKING:
+                clause = clause[:-2]
+            if set(clause) <= _THE | {"<thing>", "<quality>", "<when>", "was", "still", "already", "not", "or", ","}:
+                return THEN
         if kind == ABOUT and things and self.name(things[0]) in self.scene and not _SAID_BEFORE & {*words} and not self._still_so(self.name(things[0])):
             return ELSE         # nobody said anything about it and it is right here, so "what do you know about the bell ?" asks what it is like
         if kind == WHEN and qualities and not (_SAID_BEFORE | _KNOWN_FOR) & {*words}:
@@ -430,6 +443,26 @@ class Recall(Conversation):
             if not any(t.about == thing and about & {*t.what, *t.lacks, *t.became} for t in self.diary.told):
                 return ELSE     # "since when is the bell loud ?", when nobody ever said so, asks whether it is
         return kind
+
+    def _asks_about_then(self, words: Sequence[str]) -> bool:
+        """A question about a past state can sound like a request to change it.
+
+        Read the clauses separately, as in Conversation._reply. A day question
+        can supply the date of a following question before either is answered.
+        Do not change the last day mentioned just to test this interpretation.
+        """
+        if self.recaller is None or not words or words[-1] != "?":
+            return False
+        if "then" not in words and time_in(words)[0] is None:
+            return False
+        parts = self._sentences(words)
+        if len(parts) == 1:
+            return self._kind_of_recall(parts[0]) == THEN
+        if len(parts) == 2 and "then" in parts[1] and self._kind_of_recall(parts[0]) == DAY:
+            when, _ = time_in(parts[0])
+            if when and time_in(parts[1])[0] is None:
+                return self._kind_of_recall(self._with_day(parts[1], when)) == THEN
+        return False
 
     def _asks_for_what_was_said(self, words: Sequence[str]) -> bool:
         return self._kind_of_recall(words) != ELSE or self._said_once(words) is not None
@@ -457,15 +490,13 @@ class Recall(Conversation):
         told = self.diary.told
         if kind == DAY:
             rest = list(self._as_said.values())
-            if any("then" in s for s in rest[rest.index(words) + 1:] if words in rest):
+            if words in rest and any("then" in s for s in rest[rest.index(words) + 1:]):
                 return ""                       # "what about yesterday ? was it hot then ?" is one question
             that = [t for t in told if self.diary.day - t.day == when]
             that.sort(key=lambda t: ("event", "did", "is", "gone", "said").index(t.kind))
             return self._again(that[:self.MANY]) if that else NOTHING_THEN.format(when=ago(when))
         if kind == ABOUT:
-            fits = self._still_so(things[0])
-            if when is not None:
-                fits = [t for t in fits if self.diary.day - t.day == when]
+            fits = self._still_so(things[0], when)
             self.last = things[0] if things[0] in self._nouns else self.last
             return self._again(fits[-self.MANY:]) if fits else NOTHING_TOLD.format(n=things[0])
         if qualities:
@@ -476,9 +507,12 @@ class Recall(Conversation):
             return NEVER_TOLD if kind == WHEN else f"no , {NEVER_TOLD}"
         return self._again(fits[-1:]) if kind == WHEN else f"yes , {self._again(fits[-1:])}"
 
-    def _still_so(self, thing: Optional[str] = None) -> List[Hearsay]:
+    def _still_so(self, thing: Optional[str] = None, when: Optional[int] = None) -> List[Hearsay]:
         """What was said, about one thing or about anything, but for what has been said differently since."""
         told = [t for t in self.diary.told if thing is None or thing in (t.about, *(t.what if t.kind == "event" else ())) or t.kind == "said" and thing in t.words]
+        # A later change cannot undo what we heard on a specified day.
+        if when is not None:
+            told = [t for t in told if self.diary.day - t.day == when]
         return [t for i, t in enumerate(told) if not self._outdated(t, [s for s in told[i + 1:] if s.about == t.about])]
 
     def all_told(self, thing: Optional[str] = None) -> Optional[str]:
@@ -499,15 +533,25 @@ class Recall(Conversation):
 
     def _about_quality(self, kind: str, thing: str, quality: str, when: Optional[int], no: bool) -> Optional[str]:
         opposite = self._opposite(quality)
-        touching = [t for t in self.diary.told if t.about == thing and t.kind in ("is", "did") and {quality, opposite} & {*t.what, *t.lacks, *t.became}]
+
+        def relevant(t: Hearsay) -> bool:
+            return t.kind in ("is", "did") and not {quality, opposite}.isdisjoint((*t.what, *t.lacks, *t.became))
+
+        touching = [t for t in self.diary.told if t.about == thing and relevant(t)]
         is_so = lambda t: quality in (*t.what, *t.became) or opposite is not None and opposite in t.lacks
         so = (lambda t: not is_so(t)) if no else is_so
         self.last = thing if thing in self._nouns else self.last
         if kind == THEN:
             if not touching:
                 return None                          # nothing was ever said, so it goes by what such things are like
-            until = [t for t in touching if self.diary.day - t.day >= when]
-            return f"{'yes' if so(until[-1]) else 'no'} , {self._again(until[-1:])}" if until else NOBODY_KNOWS
+            for t in reversed(self.diary.told):
+                if t.about != thing or self.diary.day - t.day < when:
+                    continue
+                if t.kind == "gone":
+                    break
+                if relevant(t):
+                    return f"{'yes' if so(t) else 'no'} , {self._again([t])}"
+            return NOBODY_KNOWS
         fits = [t for t in touching if so(t) and (when is None or self.diary.day - t.day == when)]
         if not fits:
             return NEVER_TOLD if kind == WHEN else f"no , {NEVER_TOLD}"

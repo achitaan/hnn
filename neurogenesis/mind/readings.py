@@ -152,6 +152,13 @@ class Readings:
             answer = self._hear_whether(words)
             if answer is not None:
                 return answer
+        # Recall strips short asides when it hears a fact. Give the two
+        # readings the same clause here, before an aside can trigger an
+        # unrelated request for clarification and lose the fact entirely.
+        if self.gist is not None and self.puzzle is None and words[-1:] == ["."] and not set(words[:-1]) & STOPS:
+            aside = self._aside(words)
+            if aside and self._first_reading(words[aside:])[0].wants == TELL:
+                words = words[aside:]
         chosen = self._choose(words)
         if chosen is None:
             return None
