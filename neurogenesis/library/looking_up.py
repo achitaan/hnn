@@ -22,7 +22,7 @@ from typing import Any, Hashable, List, Optional, Sequence, Set
 
 import numpy as np
 
-from neurogenesis.conversation.conversation import LOST, NEW, Listener, Reply
+from neurogenesis.conversation.conversation import LOST, NEW, Conversation, Listener, Reply
 from neurogenesis.conversation.sorting import Sorter
 from neurogenesis.library.encyclopedia import words_in
 from neurogenesis.library.questions import plain
@@ -99,14 +99,21 @@ class LookingUp:
         self.looked_up = 0
 
     # -- One utterance ------------------------------------------------------------------
+    def _library_turn(self, text: str) -> None:
+        conversation = getattr(self.talk, "conversation", self.talk)
+        if isinstance(conversation, Conversation):
+            conversation.begin_turn(words_in(text.lower()))
+
     def say(self, text: str) -> Reply:
         text = text.strip()
         if self.last is not None:
             bare = " ".join(w for w in words_in(text.lower()) if w[0].isalnum())
             if bare in _SOURCE:
+                self._library_turn(text)
                 return Reply(self._source(self.last), LOOK_UP)
             told = _NO.match(text)
             if told and "?" not in text and len(told.group(1).split()) <= 8 and told.group(1).lower() not in ("no", "it is not", "that is wrong"):
+                self._library_turn(text)
                 return Reply(self._be_told(told.group(1)), LOOK_UP)
         question = _ORDER.sub("", text)
         if question == text and not self.elsewhere.is_at_large(text):
@@ -114,6 +121,8 @@ class LookingUp:
             reply = self.talk.say(text)
             if reply.text != LOST or not text.endswith("?") or not self.elsewhere.has_strange(text):
                 return reply                # else its own world has no answer, and it names something not of that world
+        else:
+            self._library_turn(text)
         return Reply(self._put(self.find_out(question)), LOOK_UP)
 
     def find_out(self, question: str, options: Sequence[str] = ()) -> Optional[Finding]:

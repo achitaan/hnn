@@ -1,5 +1,7 @@
 # The brain against Qwen
 
+The [new conversation comparison](talk-replay.md) covers learning an unfamiliar question and recalling a fact after it changes. It includes fresh runs of Qwen4-35B-A3B and Qwen3.5-9B on the same development histories as HNN. The earlier evaluation below used different lives.
+
 26 December 2026. The aim is a small brain that beats much larger language models at what it does. This is how far that is, tested on Qwen, a family of open language models by Alibaba. The test is `neurogenesis/against_llm`; every mark is in `results/against_qwen_new_world.json` and `results/against_qwen_known_world.json`.
 
 **In short:** the brain (11 to 20 million connections, depending on its parts) beats Qwen4-35B-A3B (35 billion parameters) at remembering ten days of talk as long as Qwen answers straight away, and loses once Qwen may think first. In errands in a strange home it beats Qwen both ways, though with thinking the lead comes from two kinds that need measuring. In general knowledge it is far behind.
@@ -74,7 +76,7 @@ How much the journal helps Qwen, on 80 of these errands (one of each kind and ho
 | Qwen4-35B, thinking | 81.2% | 64.6% (79 errands) | not run |
 | Qwen4-35B, no thinking | 40.0% | 37.5% | 42.5% |
 
-So in these errands Qwen seems to make use of the journal only when it thinks.
+The last-three-days run with thinking lacks the first `reach` errand in home 1003. On the same 79 errands, Qwen with thinking got 64 right with the whole journal and 51 with the last three days. Giving each home equal weight, the difference was +16.4 percentage points (95% paired interval +12.2 to +20.6). Without thinking, the difference over 80 errands was +2.5 points (−7.2 to +12.2).
 
 Right, of 24:
 
@@ -91,7 +93,9 @@ Right, of 24:
 | `ask`: a name only the person knows | 22 | 24 | 12 |
 | `look_up`: a name from the notebook | 23 | 24 | 15 |
 
-**With thinking, Qwen loses clearly only on the two kinds that need measuring.** On the other eight together it gets 177 of 192, the brain 172.
+**With thinking, Qwen loses clearly only on the two kinds that need measuring.** On the other eight together it gets 177 of 192, the brain 172. The brain’s lead was +50.0 points on measuring (95% paired interval +21.2 to +78.8) and −2.6 on the rest (−10.3 to +5.1). This breakdown was chosen after seeing the scores. The intervals describe variation across the eight homes.
+
+Run `python -m neurogenesis.against_llm.paired_home` from the repository root to reproduce the comparisons from saved marks. The script pairs the first errands of each kind in each home. It makes no model or API calls.
 
 ## General knowledge
 

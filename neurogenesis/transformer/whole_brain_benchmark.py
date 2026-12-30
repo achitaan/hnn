@@ -11,7 +11,12 @@ answer and from exploring, and still know the old objects afterwards.
   sight      grew up on close-ups and on films of a busy room, learned from them what objects
              look like, turns its eyes to them, and has a direct path from eye to words
   words      learned from pointing what question words mean
-  together   both; `gpt-train --everything` raises this one
+  together   both the visual and pointing lessons
+  operations as together, but it also learns what words such as "not" and "next to" do
+
+Neither of these last two brains watches events during pretraining. The CLI
+option `gpt-train --everything` adds that stage. In mind.operations_benchmark
+the brains encounter events later while learning the other skills.
 
 All brains get the same questions and pictures: plain ones, and busy rooms with the everyday
 objects that they can speak about (`RoomWorld`).
@@ -53,6 +58,7 @@ BRAINS: Dict[str, Dict[str, Any]] = {
     "sight": {"films": True},
     "words": {"brain_options": OLD_SIGHT, "learned_attention": True},
     "together": {"films": True, "learned_attention": True},
+    "operations": {"films": True, "learned_attention": True, "learned_operations": True},
 }
 EXPERIENCES = 36   # self-chosen, with every known object and 6 new ones around
 
@@ -61,9 +67,15 @@ def raise_brain(which: str, seed: int) -> SpikingCorticalTransformer:
     options = dict(BRAINS[which])
     world = RoomWorld(seed, films=True, close_ups=CLOSE_UPS) if options.pop("films", False) else None
     with tempfile.TemporaryDirectory() as tmp:
-        return pretrain_neurogenesis_gpt(
+        run = pretrain_neurogenesis_gpt(
             checkpoint_dir=tmp, seed=seed, reuse_sensory_checkpoint=False, world=world, verbose=False, **options
-        )["model"]
+        )
+    model = run["model"]
+    if run["summary"]["pretrain_simultaneous_ties"]:
+        raise AssertionError(f"simultaneous spikes while raising {which}, seed {seed}")
+    if not (model.cortex.verify_dales_law() and model.sensory_brain.net.verify_dales_law()):
+        raise AssertionError(f"Dale's law violated while raising {which}, seed {seed}")
+    return model
 
 
 def in_busy_rooms(model: SpikingCorticalTransformer, questions: Sequence[Any], seed: int) -> Dict[str, Dict[str, float]]:
@@ -74,6 +86,15 @@ def in_busy_rooms(model: SpikingCorticalTransformer, questions: Sequence[Any], s
             res = ask_from_senses(model, questions, cond, seed, world)
             out[f"busy_{shown}_{senses}"] = {k: res[k] for k in ("right_object", "correct_description", "contradiction")}
     return out
+
+
+def actions_by_room(seed: int) -> Dict[str, Dict[str, set[str]]]:
+    """Use the original whole-brain draws for both models, including the second room."""
+    rng = np.random.default_rng(seed + 85_000)
+    return {
+        room: {w: set(rng.permutation(_actions_for(w))[: len(_actions_for(w)) // 2]) for w in NOVEL_CONCEPTS}
+        for room in ("plain", "busy_film")
+    }
 
 
 def run_job(job: Tuple[str, int]) -> Dict[str, Any]:
@@ -100,11 +121,10 @@ def run_job(job: Tuple[str, int]) -> Dict[str, Any]:
         }
 
     # Asking what the 6 new objects are, and hearing the answer
-    rng = np.random.default_rng(seed + 85_000)
+    told = actions_by_room(seed)
     for room, (world, new_q, old_q) in rooms.items():
         learner = copy.deepcopy(model)
-        actions = {w: set(rng.permutation(_actions_for(w))[: len(_actions_for(w)) // 2]) for w in NOVEL_CONCEPTS}
-        asked = [answer_about(learner, w, actions[w], seed, world) for w in NOVEL_CONCEPTS]
+        asked = [answer_about(learner, w, told[room][w], seed, world) for w in NOVEL_CONCEPTS]
         out[f"answered_{room}"] = {
             "asked_first": float(np.mean(asked)),
             **{f"new_{k}": v for k, v in ask_twice(learner, new_q, "clear", seed, world=world).items() if k != "asks"},

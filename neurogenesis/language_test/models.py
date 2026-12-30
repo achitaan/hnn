@@ -112,6 +112,17 @@ class Talker(Model):
         return said
 
 
+class Reader(Talker):
+    """
+    The same with a dictionary at hand: it looks up words it does not know, and tells how much sense
+    a sentence makes by reading what its words mean. It knows no grammar.
+    """
+    name = "dictionary"
+
+    def judge(self, sentences: Sequence[str]) -> List[float]:
+        return [self.conversation.dictionary.fits(words_of(s)) for s in sentences]
+
+
 class TalkerProbe(Talker):
     """
     The same, with a guess at grammar that it was never built for: a sentence counts as better the

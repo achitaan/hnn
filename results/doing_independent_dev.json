@@ -1,0 +1,1273 @@
+{
+  "seeds": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "play": 800,
+  "summary": {
+    "random_actions": {
+      "mean": 0.13020833333333334,
+      "std": 0.01727408744976771
+    },
+    "random_actions: fetch": {
+      "mean": 0.041666666666666664,
+      "std": 0.07216878364870323
+    },
+    "told_goal": {
+      "mean": 0.9479166666666666,
+      "std": 0.05609546674098443
+    },
+    "told_goal: fetch": {
+      "mean": 0.9166666666666666,
+      "std": 0.14433756729740646
+    },
+    "random_actions: heat": {
+      "mean": 0.125,
+      "std": 0.13819269959814165
+    },
+    "told_goal: heat": {
+      "mean": 0.9583333333333334,
+      "std": 0.0721687836487032
+    },
+    "random_actions: cool": {
+      "mean": 0.041666666666666664,
+      "std": 0.07216878364870323
+    },
+    "told_goal: cool": {
+      "mean": 0.9583333333333334,
+      "std": 0.0721687836487032
+    },
+    "random_actions: taste": {
+      "mean": 0.125,
+      "std": 0.13819269959814165
+    },
+    "told_goal: taste": {
+      "mean": 0.9166666666666666,
+      "std": 0.14433756729740646
+    },
+    "random_actions: listen": {
+      "mean": 0.08333333333333333,
+      "std": 0.08333333333333333
+    },
+    "told_goal: listen": {
+      "mean": 0.9583333333333334,
+      "std": 0.0721687836487032
+    },
+    "random_actions: taste hot": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "told_goal: taste hot": {
+      "mean": 0.875,
+      "std": 0.13819269959814168
+    },
+    "random_actions: bring": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "told_goal: bring": {
+      "mean": 1.0,
+      "std": 0.0
+    },
+    "random_actions: open": {
+      "mean": 0.625,
+      "std": 0.18162078931419476
+    },
+    "told_goal: open": {
+      "mean": 1.0,
+      "std": 0.0
+    },
+    "sentence: meant 1": {
+      "mean": 0.625,
+      "std": 0.2651650429449553
+    },
+    "sentence 1": {
+      "mean": 0.59375,
+      "std": 0.18191926246430187
+    },
+    "sentence 1: fetch": {
+      "mean": 0.9166666666666666,
+      "std": 0.14433756729740646
+    },
+    "copying 1": {
+      "mean": 0.0625,
+      "std": 0.029462782549439483
+    },
+    "copying 1: fetch": {
+      "mean": 0.041666666666666664,
+      "std": 0.07216878364870323
+    },
+    "sentence 1: heat": {
+      "mean": 0.5,
+      "std": 0.5
+    },
+    "copying 1: heat": {
+      "mean": 0.08333333333333333,
+      "std": 0.08333333333333333
+    },
+    "sentence 1: cool": {
+      "mean": 0.25,
+      "std": 0.4330127018922193
+    },
+    "copying 1: cool": {
+      "mean": 0.041666666666666664,
+      "std": 0.07216878364870322
+    },
+    "sentence 1: taste": {
+      "mean": 0.6666666666666666,
+      "std": 0.408248290463863
+    },
+    "copying 1: taste": {
+      "mean": 0.125,
+      "std": 0.13819269959814165
+    },
+    "sentence 1: listen": {
+      "mean": 0.7083333333333334,
+      "std": 0.414578098794425
+    },
+    "copying 1: listen": {
+      "mean": 0.041666666666666664,
+      "std": 0.07216878364870323
+    },
+    "sentence 1: taste hot": {
+      "mean": 0.45833333333333337,
+      "std": 0.39747466725706065
+    },
+    "copying 1: taste hot": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "sentence 1: bring": {
+      "mean": 0.75,
+      "std": 0.4330127018922193
+    },
+    "copying 1: bring": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "sentence 1: open": {
+      "mean": 0.5,
+      "std": 0.5
+    },
+    "copying 1: open": {
+      "mean": 0.16666666666666666,
+      "std": 0.11785113019775792
+    },
+    "sentence: meant 2": {
+      "mean": 0.84375,
+      "std": 0.05412658773652741
+    },
+    "sentence: meant 3": {
+      "mean": 0.84375,
+      "std": 0.16237976320958225
+    },
+    "sentence 3": {
+      "mean": 0.734375,
+      "std": 0.14536755975992566
+    },
+    "sentence 3: fetch": {
+      "mean": 0.9166666666666666,
+      "std": 0.14433756729740646
+    },
+    "copying 3": {
+      "mean": 0.09375,
+      "std": 0.052083333333333336
+    },
+    "copying 3: fetch": {
+      "mean": 0.125,
+      "std": 0.07216878364870323
+    },
+    "sentence 3: heat": {
+      "mean": 0.9583333333333334,
+      "std": 0.0721687836487032
+    },
+    "copying 3: heat": {
+      "mean": 0.16666666666666666,
+      "std": 0.2041241452319315
+    },
+    "sentence 3: cool": {
+      "mean": 0.45833333333333337,
+      "std": 0.46210568776705907
+    },
+    "copying 3: cool": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "sentence 3: taste": {
+      "mean": 0.6666666666666666,
+      "std": 0.408248290463863
+    },
+    "copying 3: taste": {
+      "mean": 0.16666666666666666,
+      "std": 0.16666666666666666
+    },
+    "sentence 3: listen": {
+      "mean": 0.7083333333333334,
+      "std": 0.414578098794425
+    },
+    "copying 3: listen": {
+      "mean": 0.125,
+      "std": 0.07216878364870323
+    },
+    "sentence 3: taste hot": {
+      "mean": 0.6666666666666666,
+      "std": 0.408248290463863
+    },
+    "copying 3: taste hot": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "sentence 3: bring": {
+      "mean": 0.75,
+      "std": 0.4330127018922193
+    },
+    "copying 3: bring": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "sentence 3: open": {
+      "mean": 0.75,
+      "std": 0.4330127018922193
+    },
+    "copying 3: open": {
+      "mean": 0.16666666666666666,
+      "std": 0.28867513459481287
+    },
+    "sentence: meant 4": {
+      "mean": 0.8125,
+      "std": 0.0625
+    },
+    "sentence: meant 5": {
+      "mean": 0.78125,
+      "std": 0.05412658773652741
+    },
+    "sentence: meant 6": {
+      "mean": 0.8125,
+      "std": 0.0625
+    },
+    "sentence: meant 7": {
+      "mean": 0.90625,
+      "std": 0.05412658773652741
+    },
+    "sentence: meant 8": {
+      "mean": 0.8125,
+      "std": 0.13975424859373686
+    },
+    "sentence: meant 9": {
+      "mean": 0.875,
+      "std": 0.08838834764831845
+    },
+    "sentence: meant 10": {
+      "mean": 0.875,
+      "std": 0.08838834764831845
+    },
+    "sentence 10": {
+      "mean": 0.9479166666666666,
+      "std": 0.05609546674098443
+    },
+    "sentence 10: fetch": {
+      "mean": 0.9166666666666666,
+      "std": 0.14433756729740646
+    },
+    "copying 10": {
+      "mean": 0.09375,
+      "std": 0.06987712429686843
+    },
+    "copying 10: fetch": {
+      "mean": 0.08333333333333333,
+      "std": 0.08333333333333333
+    },
+    "sentence 10: heat": {
+      "mean": 0.9583333333333334,
+      "std": 0.0721687836487032
+    },
+    "copying 10: heat": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "sentence 10: cool": {
+      "mean": 0.9583333333333334,
+      "std": 0.0721687836487032
+    },
+    "copying 10: cool": {
+      "mean": 0.041666666666666664,
+      "std": 0.07216878364870323
+    },
+    "sentence 10: taste": {
+      "mean": 0.9166666666666666,
+      "std": 0.14433756729740646
+    },
+    "copying 10: taste": {
+      "mean": 0.16666666666666666,
+      "std": 0.11785113019775792
+    },
+    "sentence 10: listen": {
+      "mean": 0.9583333333333334,
+      "std": 0.0721687836487032
+    },
+    "copying 10: listen": {
+      "mean": 0.125,
+      "std": 0.21650635094610965
+    },
+    "sentence 10: taste hot": {
+      "mean": 0.875,
+      "std": 0.13819269959814168
+    },
+    "copying 10: taste hot": {
+      "mean": 0.041666666666666664,
+      "std": 0.07216878364870323
+    },
+    "sentence 10: bring": {
+      "mean": 1.0,
+      "std": 0.0
+    },
+    "copying 10: bring": {
+      "mean": 0.041666666666666664,
+      "std": 0.07216878364870323
+    },
+    "sentence 10: open": {
+      "mean": 1.0,
+      "std": 0.0
+    },
+    "copying 10: open": {
+      "mean": 0.25,
+      "std": 0.25
+    },
+    "names: meant 1": {
+      "mean": 0.5,
+      "std": 0.19764235376052372
+    },
+    "names 1": {
+      "mean": 0.36458333333333337,
+      "std": 0.03755782578608323
+    },
+    "names 1: fetch": {
+      "mean": 0.875,
+      "std": 0.13819269959814168
+    },
+    "names 1: heat": {
+      "mean": 0.5,
+      "std": 0.5
+    },
+    "names 1: cool": {
+      "mean": 0.2916666666666667,
+      "std": 0.32004773949452536
+    },
+    "names 1: taste": {
+      "mean": 0.20833333333333331,
+      "std": 0.27322660517925
+    },
+    "names 1: listen": {
+      "mean": 0.2916666666666667,
+      "std": 0.4145780987944249
+    },
+    "names 1: taste hot": {
+      "mean": 0.25,
+      "std": 0.4330127018922193
+    },
+    "names 1: bring": {
+      "mean": 0.25,
+      "std": 0.4330127018922193
+    },
+    "names 1: open": {
+      "mean": 0.25,
+      "std": 0.4330127018922193
+    },
+    "names: meant 2": {
+      "mean": 0.71875,
+      "std": 0.13621559198564606
+    },
+    "names: meant 3": {
+      "mean": 0.8125,
+      "std": 0.1875
+    },
+    "names 3": {
+      "mean": 0.5104166666666666,
+      "std": 0.08001193487363135
+    },
+    "names 3: fetch": {
+      "mean": 0.7916666666666667,
+      "std": 0.27322660517925
+    },
+    "names 3: heat": {
+      "mean": 0.8333333333333333,
+      "std": 0.28867513459481287
+    },
+    "names 3: cool": {
+      "mean": 0.5416666666666667,
+      "std": 0.3796013991310125
+    },
+    "names 3: taste": {
+      "mean": 0.33333333333333337,
+      "std": 0.39086797998528583
+    },
+    "names 3: listen": {
+      "mean": 0.5,
+      "std": 0.42491829279939874
+    },
+    "names 3: taste hot": {
+      "mean": 0.08333333333333333,
+      "std": 0.08333333333333333
+    },
+    "names 3: bring": {
+      "mean": 0.25,
+      "std": 0.4330127018922193
+    },
+    "names 3: open": {
+      "mean": 0.75,
+      "std": 0.4330127018922193
+    },
+    "names: meant 4": {
+      "mean": 0.625,
+      "std": 0.15309310892394862
+    },
+    "names: meant 5": {
+      "mean": 0.6875,
+      "std": 0.0625
+    },
+    "names: meant 6": {
+      "mean": 0.78125,
+      "std": 0.05412658773652741
+    },
+    "names: meant 7": {
+      "mean": 0.71875,
+      "std": 0.10364452469860624
+    },
+    "names: meant 8": {
+      "mean": 0.53125,
+      "std": 0.22316963839196408
+    },
+    "names: meant 9": {
+      "mean": 0.78125,
+      "std": 0.05412658773652741
+    },
+    "names: meant 10": {
+      "mean": 0.8125,
+      "std": 0.13975424859373686
+    },
+    "names 10": {
+      "mean": 0.6822916666666667,
+      "std": 0.0664955486187693
+    },
+    "names 10: fetch": {
+      "mean": 0.75,
+      "std": 0.27638539919628335
+    },
+    "names 10: heat": {
+      "mean": 0.9583333333333334,
+      "std": 0.0721687836487032
+    },
+    "names 10: cool": {
+      "mean": 0.5,
+      "std": 0.42491829279939874
+    },
+    "names 10: taste": {
+      "mean": 0.6666666666666666,
+      "std": 0.408248290463863
+    },
+    "names 10: listen": {
+      "mean": 0.5833333333333333,
+      "std": 0.4330127018922193
+    },
+    "names 10: taste hot": {
+      "mean": 0.25,
+      "std": 0.24999999999999997
+    },
+    "names 10: bring": {
+      "mean": 0.75,
+      "std": 0.4330127018922193
+    },
+    "names 10: open": {
+      "mean": 1.0,
+      "std": 0.0
+    },
+    "word: meant 1": {
+      "mean": 0.5,
+      "std": 0.23385358667337133
+    },
+    "word 1": {
+      "mean": 0.3854166666666667,
+      "std": 0.047735163489123336
+    },
+    "word 1: fetch": {
+      "mean": 0.9166666666666666,
+      "std": 0.14433756729740646
+    },
+    "word 1: heat": {
+      "mean": 0.5,
+      "std": 0.5
+    },
+    "word 1: cool": {
+      "mean": 0.2916666666666667,
+      "std": 0.32004773949452536
+    },
+    "word 1: taste": {
+      "mean": 0.20833333333333331,
+      "std": 0.27322660517925
+    },
+    "word 1: listen": {
+      "mean": 0.16666666666666666,
+      "std": 0.11785113019775792
+    },
+    "word 1: taste hot": {
+      "mean": 0.25,
+      "std": 0.4330127018922193
+    },
+    "word 1: bring": {
+      "mean": 0.25,
+      "std": 0.4330127018922193
+    },
+    "word 1: open": {
+      "mean": 0.5,
+      "std": 0.5
+    },
+    "word: meant 2": {
+      "mean": 0.4375,
+      "std": 0.2072890493972125
+    },
+    "word: meant 3": {
+      "mean": 0.4375,
+      "std": 0.1875
+    },
+    "word 3": {
+      "mean": 0.4166666666666667,
+      "std": 0.09547032697824666
+    },
+    "word 3: fetch": {
+      "mean": 0.7083333333333334,
+      "std": 0.24650332429581734
+    },
+    "word 3: heat": {
+      "mean": 0.75,
+      "std": 0.34359213546813844
+    },
+    "word 3: cool": {
+      "mean": 0.2916666666666667,
+      "std": 0.32004773949452536
+    },
+    "word 3: taste": {
+      "mean": 0.33333333333333337,
+      "std": 0.39086797998528583
+    },
+    "word 3: listen": {
+      "mean": 0.37500000000000006,
+      "std": 0.27322660517925007
+    },
+    "word 3: taste hot": {
+      "mean": 0.125,
+      "std": 0.13819269959814165
+    },
+    "word 3: bring": {
+      "mean": 0.25,
+      "std": 0.4330127018922193
+    },
+    "word 3: open": {
+      "mean": 0.5,
+      "std": 0.5
+    },
+    "word: meant 4": {
+      "mean": 0.53125,
+      "std": 0.16237976320958225
+    },
+    "word: meant 5": {
+      "mean": 0.375,
+      "std": 0.2651650429449553
+    },
+    "word: meant 6": {
+      "mean": 0.5,
+      "std": 0.19764235376052372
+    },
+    "word: meant 7": {
+      "mean": 0.5,
+      "std": 0.08838834764831845
+    },
+    "word: meant 8": {
+      "mean": 0.40625,
+      "std": 0.22316963839196408
+    },
+    "word: meant 9": {
+      "mean": 0.4375,
+      "std": 0.0625
+    },
+    "word: meant 10": {
+      "mean": 0.4375,
+      "std": 0.0625
+    },
+    "word 10": {
+      "mean": 0.421875,
+      "std": 0.09702050005311019
+    },
+    "word 10: fetch": {
+      "mean": 0.7083333333333334,
+      "std": 0.24650332429581734
+    },
+    "word 10: heat": {
+      "mean": 0.6249999999999999,
+      "std": 0.37960139913101243
+    },
+    "word 10: cool": {
+      "mean": 0.25,
+      "std": 0.34359213546813844
+    },
+    "word 10: taste": {
+      "mean": 0.16666666666666666,
+      "std": 0.2886751345948129
+    },
+    "word 10: listen": {
+      "mean": 0.37500000000000006,
+      "std": 0.27322660517925007
+    },
+    "word 10: taste hot": {
+      "mean": 0.25,
+      "std": 0.24999999999999997
+    },
+    "word 10: bring": {
+      "mean": 0.25,
+      "std": 0.4330127018922193
+    },
+    "word 10: open": {
+      "mean": 0.75,
+      "std": 0.4330127018922193
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 1,
+      "random_actions": 0.10416666666666667,
+      "random_actions: fetch": 0.0,
+      "told_goal": 0.9583333333333334,
+      "told_goal: fetch": 1.0,
+      "random_actions: heat": 0.3333333333333333,
+      "told_goal: heat": 0.8333333333333334,
+      "random_actions: cool": 0.16666666666666666,
+      "told_goal: cool": 0.8333333333333334,
+      "random_actions: taste": 0.0,
+      "told_goal: taste": 1.0,
+      "random_actions: listen": 0.0,
+      "told_goal: listen": 1.0,
+      "random_actions: taste hot": 0.0,
+      "told_goal: taste hot": 1.0,
+      "random_actions: bring": 0.0,
+      "told_goal: bring": 1.0,
+      "random_actions: open": 0.3333333333333333,
+      "told_goal: open": 1.0,
+      "sentence: meant 1": 0.5,
+      "sentence 1": 0.5208333333333334,
+      "sentence 1: fetch": 1.0,
+      "copying 1": 0.0625,
+      "copying 1: fetch": 0.0,
+      "sentence 1: heat": 0.0,
+      "copying 1: heat": 0.0,
+      "sentence 1: cool": 0.0,
+      "copying 1: cool": 0.0,
+      "sentence 1: taste": 1.0,
+      "copying 1: taste": 0.16666666666666666,
+      "sentence 1: listen": 0.0,
+      "copying 1: listen": 0.0,
+      "sentence 1: taste hot": 0.16666666666666666,
+      "copying 1: taste hot": 0.0,
+      "sentence 1: bring": 1.0,
+      "copying 1: bring": 0.0,
+      "sentence 1: open": 1.0,
+      "copying 1: open": 0.3333333333333333,
+      "sentence: meant 2": 0.875,
+      "sentence: meant 3": 0.625,
+      "sentence 3": 0.8333333333333334,
+      "sentence 3: fetch": 1.0,
+      "copying 3": 0.020833333333333332,
+      "copying 3: fetch": 0.0,
+      "sentence 3: heat": 0.8333333333333334,
+      "copying 3: heat": 0.16666666666666666,
+      "sentence 3: cool": 0.8333333333333334,
+      "copying 3: cool": 0.0,
+      "sentence 3: taste": 1.0,
+      "copying 3: taste": 0.0,
+      "sentence 3: listen": 0.0,
+      "copying 3: listen": 0.0,
+      "sentence 3: taste hot": 1.0,
+      "copying 3: taste hot": 0.0,
+      "sentence 3: bring": 1.0,
+      "copying 3: bring": 0.0,
+      "sentence 3: open": 1.0,
+      "copying 3: open": 0.0,
+      "sentence: meant 4": 0.75,
+      "sentence: meant 5": 0.75,
+      "sentence: meant 6": 0.75,
+      "sentence: meant 7": 0.875,
+      "sentence: meant 8": 1.0,
+      "sentence: meant 9": 1.0,
+      "sentence: meant 10": 0.75,
+      "sentence 10": 0.9583333333333334,
+      "sentence 10: fetch": 1.0,
+      "copying 10": 0.020833333333333332,
+      "copying 10: fetch": 0.0,
+      "sentence 10: heat": 0.8333333333333334,
+      "copying 10: heat": 0.0,
+      "sentence 10: cool": 0.8333333333333334,
+      "copying 10: cool": 0.0,
+      "sentence 10: taste": 1.0,
+      "copying 10: taste": 0.16666666666666666,
+      "sentence 10: listen": 1.0,
+      "copying 10: listen": 0.0,
+      "sentence 10: taste hot": 1.0,
+      "copying 10: taste hot": 0.0,
+      "sentence 10: bring": 1.0,
+      "copying 10: bring": 0.0,
+      "sentence 10: open": 1.0,
+      "copying 10: open": 0.0,
+      "names: meant 1": 0.625,
+      "names 1": 0.4166666666666667,
+      "names 1: fetch": 1.0,
+      "names 1: heat": 0.0,
+      "names 1: cool": 0.16666666666666666,
+      "names 1: taste": 0.16666666666666666,
+      "names 1: listen": 0.0,
+      "names 1: taste hot": 0.0,
+      "names 1: bring": 1.0,
+      "names 1: open": 1.0,
+      "names: meant 2": 0.875,
+      "names: meant 3": 0.625,
+      "names 3": 0.4791666666666667,
+      "names 3: fetch": 1.0,
+      "names 3: heat": 0.3333333333333333,
+      "names 3: cool": 0.16666666666666666,
+      "names 3: taste": 0.16666666666666666,
+      "names 3: listen": 0.0,
+      "names 3: taste hot": 0.16666666666666666,
+      "names 3: bring": 1.0,
+      "names 3: open": 1.0,
+      "names: meant 4": 0.5,
+      "names: meant 5": 0.625,
+      "names: meant 6": 0.75,
+      "names: meant 7": 0.625,
+      "names: meant 8": 0.5,
+      "names: meant 9": 0.75,
+      "names: meant 10": 0.625,
+      "names 10": 0.7708333333333334,
+      "names 10: fetch": 1.0,
+      "names 10: heat": 0.8333333333333334,
+      "names 10: cool": 0.16666666666666666,
+      "names 10: taste": 1.0,
+      "names 10: listen": 1.0,
+      "names 10: taste hot": 0.16666666666666666,
+      "names 10: bring": 1.0,
+      "names 10: open": 1.0,
+      "word: meant 1": 0.625,
+      "word 1": 0.4375,
+      "word 1: fetch": 1.0,
+      "word 1: heat": 0.0,
+      "word 1: cool": 0.16666666666666666,
+      "word 1: taste": 0.16666666666666666,
+      "word 1: listen": 0.16666666666666666,
+      "word 1: taste hot": 0.0,
+      "word 1: bring": 1.0,
+      "word 1: open": 1.0,
+      "word: meant 2": 0.625,
+      "word: meant 3": 0.25,
+      "word 3": 0.5625,
+      "word 3: fetch": 0.8333333333333334,
+      "word 3: heat": 0.8333333333333334,
+      "word 3: cool": 0.16666666666666666,
+      "word 3: taste": 0.16666666666666666,
+      "word 3: listen": 0.16666666666666666,
+      "word 3: taste hot": 0.3333333333333333,
+      "word 3: bring": 1.0,
+      "word 3: open": 1.0,
+      "word: meant 4": 0.375,
+      "word: meant 5": 0.125,
+      "word: meant 6": 0.25,
+      "word: meant 7": 0.5,
+      "word: meant 8": 0.25,
+      "word: meant 9": 0.375,
+      "word: meant 10": 0.375,
+      "word 10": 0.4583333333333333,
+      "word 10: fetch": 0.8333333333333334,
+      "word 10: heat": 0.3333333333333333,
+      "word 10: cool": 0.16666666666666666,
+      "word 10: taste": 0.0,
+      "word 10: listen": 0.16666666666666666,
+      "word 10: taste hot": 0.16666666666666666,
+      "word 10: bring": 1.0,
+      "word 10: open": 1.0
+    },
+    {
+      "seed": 2,
+      "random_actions": 0.125,
+      "random_actions: fetch": 0.16666666666666666,
+      "told_goal": 1.0,
+      "told_goal: fetch": 1.0,
+      "random_actions: heat": 0.0,
+      "told_goal: heat": 1.0,
+      "random_actions: cool": 0.0,
+      "told_goal: cool": 1.0,
+      "random_actions: taste": 0.0,
+      "told_goal: taste": 1.0,
+      "random_actions: listen": 0.16666666666666666,
+      "told_goal: listen": 1.0,
+      "random_actions: taste hot": 0.0,
+      "told_goal: taste hot": 1.0,
+      "random_actions: bring": 0.0,
+      "told_goal: bring": 1.0,
+      "random_actions: open": 0.6666666666666666,
+      "told_goal: open": 1.0,
+      "sentence: meant 1": 0.25,
+      "sentence 1": 0.375,
+      "sentence 1: fetch": 1.0,
+      "copying 1": 0.020833333333333332,
+      "copying 1: fetch": 0.0,
+      "sentence 1: heat": 0.0,
+      "copying 1: heat": 0.0,
+      "sentence 1: cool": 0.0,
+      "copying 1: cool": 0.0,
+      "sentence 1: taste": 0.0,
+      "copying 1: taste": 0.0,
+      "sentence 1: listen": 1.0,
+      "copying 1: listen": 0.16666666666666666,
+      "sentence 1: taste hot": 1.0,
+      "copying 1: taste hot": 0.0,
+      "sentence 1: bring": 0.0,
+      "copying 1: bring": 0.0,
+      "sentence 1: open": 0.0,
+      "copying 1: open": 0.0,
+      "sentence: meant 2": 0.875,
+      "sentence: meant 3": 0.75,
+      "sentence 3": 0.5,
+      "sentence 3: fetch": 1.0,
+      "copying 3": 0.10416666666666667,
+      "copying 3: fetch": 0.16666666666666666,
+      "sentence 3: heat": 1.0,
+      "copying 3: heat": 0.5,
+      "sentence 3: cool": 0.0,
+      "copying 3: cool": 0.0,
+      "sentence 3: taste": 0.0,
+      "copying 3: taste": 0.0,
+      "sentence 3: listen": 1.0,
+      "copying 3: listen": 0.16666666666666666,
+      "sentence 3: taste hot": 1.0,
+      "copying 3: taste hot": 0.0,
+      "sentence 3: bring": 0.0,
+      "copying 3: bring": 0.0,
+      "sentence 3: open": 0.0,
+      "copying 3: open": 0.0,
+      "sentence: meant 4": 0.75,
+      "sentence: meant 5": 0.75,
+      "sentence: meant 6": 0.75,
+      "sentence: meant 7": 1.0,
+      "sentence: meant 8": 0.875,
+      "sentence: meant 9": 0.75,
+      "sentence: meant 10": 1.0,
+      "sentence 10": 1.0,
+      "sentence 10: fetch": 1.0,
+      "copying 10": 0.20833333333333334,
+      "copying 10: fetch": 0.16666666666666666,
+      "sentence 10: heat": 1.0,
+      "copying 10: heat": 0.0,
+      "sentence 10: cool": 1.0,
+      "copying 10: cool": 0.0,
+      "sentence 10: taste": 1.0,
+      "copying 10: taste": 0.16666666666666666,
+      "sentence 10: listen": 1.0,
+      "copying 10: listen": 0.5,
+      "sentence 10: taste hot": 1.0,
+      "copying 10: taste hot": 0.16666666666666666,
+      "sentence 10: bring": 1.0,
+      "copying 10: bring": 0.16666666666666666,
+      "sentence 10: open": 1.0,
+      "copying 10: open": 0.5,
+      "names: meant 1": 0.25,
+      "names 1": 0.375,
+      "names 1: fetch": 1.0,
+      "names 1: heat": 0.0,
+      "names 1: cool": 0.0,
+      "names 1: taste": 0.0,
+      "names 1: listen": 1.0,
+      "names 1: taste hot": 1.0,
+      "names 1: bring": 0.0,
+      "names 1: open": 0.0,
+      "names: meant 2": 0.75,
+      "names: meant 3": 0.625,
+      "names 3": 0.6458333333333334,
+      "names 3: fetch": 1.0,
+      "names 3: heat": 1.0,
+      "names 3: cool": 1.0,
+      "names 3: taste": 1.0,
+      "names 3: listen": 1.0,
+      "names 3: taste hot": 0.16666666666666666,
+      "names 3: bring": 0.0,
+      "names 3: open": 0.0,
+      "names: meant 4": 0.875,
+      "names: meant 5": 0.625,
+      "names: meant 6": 0.875,
+      "names: meant 7": 0.875,
+      "names: meant 8": 0.875,
+      "names: meant 9": 0.75,
+      "names: meant 10": 1.0,
+      "names 10": 0.6875,
+      "names 10: fetch": 1.0,
+      "names 10: heat": 1.0,
+      "names 10: cool": 1.0,
+      "names 10: taste": 1.0,
+      "names 10: listen": 0.3333333333333333,
+      "names 10: taste hot": 0.16666666666666666,
+      "names 10: bring": 0.0,
+      "names 10: open": 1.0,
+      "word: meant 1": 0.5,
+      "word 1": 0.4166666666666667,
+      "word 1: fetch": 1.0,
+      "word 1: heat": 1.0,
+      "word 1: cool": 0.0,
+      "word 1: taste": 0.0,
+      "word 1: listen": 0.3333333333333333,
+      "word 1: taste hot": 1.0,
+      "word 1: bring": 0.0,
+      "word 1: open": 0.0,
+      "word: meant 2": 0.625,
+      "word: meant 3": 0.25,
+      "word 3": 0.4375,
+      "word 3: fetch": 1.0,
+      "word 3: heat": 1.0,
+      "word 3: cool": 0.0,
+      "word 3: taste": 1.0,
+      "word 3: listen": 0.3333333333333333,
+      "word 3: taste hot": 0.16666666666666666,
+      "word 3: bring": 0.0,
+      "word 3: open": 0.0,
+      "word: meant 4": 0.75,
+      "word: meant 5": 0.125,
+      "word: meant 6": 0.375,
+      "word: meant 7": 0.625,
+      "word: meant 8": 0.625,
+      "word: meant 9": 0.5,
+      "word: meant 10": 0.5,
+      "word 10": 0.3125,
+      "word 10: fetch": 1.0,
+      "word 10: heat": 1.0,
+      "word 10: cool": 0.0,
+      "word 10: taste": 0.0,
+      "word 10: listen": 0.3333333333333333,
+      "word 10: taste hot": 0.16666666666666666,
+      "word 10: bring": 0.0,
+      "word 10: open": 0.0
+    },
+    {
+      "seed": 3,
+      "random_actions": 0.14583333333333334,
+      "random_actions: fetch": 0.0,
+      "told_goal": 0.8541666666666666,
+      "told_goal: fetch": 0.6666666666666666,
+      "random_actions: heat": 0.0,
+      "told_goal: heat": 1.0,
+      "random_actions: cool": 0.0,
+      "told_goal: cool": 1.0,
+      "random_actions: taste": 0.3333333333333333,
+      "told_goal: taste": 0.6666666666666666,
+      "random_actions: listen": 0.16666666666666666,
+      "told_goal: listen": 0.8333333333333334,
+      "random_actions: taste hot": 0.0,
+      "told_goal: taste hot": 0.6666666666666666,
+      "random_actions: bring": 0.0,
+      "told_goal: bring": 1.0,
+      "random_actions: open": 0.6666666666666666,
+      "told_goal: open": 1.0,
+      "sentence: meant 1": 0.875,
+      "sentence 1": 0.6041666666666666,
+      "sentence 1: fetch": 0.6666666666666666,
+      "copying 1": 0.10416666666666667,
+      "copying 1: fetch": 0.16666666666666666,
+      "sentence 1: heat": 1.0,
+      "copying 1: heat": 0.16666666666666666,
+      "sentence 1: cool": 0.0,
+      "copying 1: cool": 0.0,
+      "sentence 1: taste": 0.6666666666666666,
+      "copying 1: taste": 0.3333333333333333,
+      "sentence 1: listen": 0.8333333333333334,
+      "copying 1: listen": 0.0,
+      "sentence 1: taste hot": 0.6666666666666666,
+      "copying 1: taste hot": 0.0,
+      "sentence 1: bring": 1.0,
+      "copying 1: bring": 0.0,
+      "sentence 1: open": 0.0,
+      "copying 1: open": 0.16666666666666666,
+      "sentence: meant 2": 0.75,
+      "sentence: meant 3": 1.0,
+      "sentence 3": 0.7291666666666666,
+      "sentence 3: fetch": 0.6666666666666666,
+      "copying 3": 0.08333333333333333,
+      "copying 3: fetch": 0.16666666666666666,
+      "sentence 3: heat": 1.0,
+      "copying 3: heat": 0.0,
+      "sentence 3: cool": 0.0,
+      "copying 3: cool": 0.0,
+      "sentence 3: taste": 0.6666666666666666,
+      "copying 3: taste": 0.3333333333333333,
+      "sentence 3: listen": 0.8333333333333334,
+      "copying 3: listen": 0.16666666666666666,
+      "sentence 3: taste hot": 0.6666666666666666,
+      "copying 3: taste hot": 0.0,
+      "sentence 3: bring": 1.0,
+      "copying 3: bring": 0.0,
+      "sentence 3: open": 1.0,
+      "copying 3: open": 0.0,
+      "sentence: meant 4": 0.875,
+      "sentence: meant 5": 0.875,
+      "sentence: meant 6": 0.875,
+      "sentence: meant 7": 0.875,
+      "sentence: meant 8": 0.625,
+      "sentence: meant 9": 0.875,
+      "sentence: meant 10": 0.875,
+      "sentence 10": 0.8541666666666666,
+      "sentence 10: fetch": 0.6666666666666666,
+      "copying 10": 0.08333333333333333,
+      "copying 10: fetch": 0.16666666666666666,
+      "sentence 10: heat": 1.0,
+      "copying 10: heat": 0.0,
+      "sentence 10: cool": 1.0,
+      "copying 10: cool": 0.16666666666666666,
+      "sentence 10: taste": 0.6666666666666666,
+      "copying 10: taste": 0.3333333333333333,
+      "sentence 10: listen": 0.8333333333333334,
+      "copying 10: listen": 0.0,
+      "sentence 10: taste hot": 0.6666666666666666,
+      "copying 10: taste hot": 0.0,
+      "sentence 10: bring": 1.0,
+      "copying 10: bring": 0.0,
+      "sentence 10: open": 1.0,
+      "copying 10: open": 0.0,
+      "names: meant 1": 0.75,
+      "names 1": 0.3125,
+      "names 1: fetch": 0.6666666666666666,
+      "names 1: heat": 1.0,
+      "names 1: cool": 0.16666666666666666,
+      "names 1: taste": 0.6666666666666666,
+      "names 1: listen": 0.0,
+      "names 1: taste hot": 0.0,
+      "names 1: bring": 0.0,
+      "names 1: open": 0.0,
+      "names: meant 2": 0.5,
+      "names: meant 3": 1.0,
+      "names 3": 0.4375,
+      "names 3: fetch": 0.3333333333333333,
+      "names 3: heat": 1.0,
+      "names 3: cool": 0.16666666666666666,
+      "names 3: taste": 0.16666666666666666,
+      "names 3: listen": 0.8333333333333334,
+      "names 3: taste hot": 0.0,
+      "names 3: bring": 0.0,
+      "names 3: open": 1.0,
+      "names: meant 4": 0.5,
+      "names: meant 5": 0.75,
+      "names: meant 6": 0.75,
+      "names: meant 7": 0.625,
+      "names: meant 8": 0.25,
+      "names: meant 9": 0.875,
+      "names: meant 10": 0.75,
+      "names 10": 0.5833333333333334,
+      "names 10: fetch": 0.3333333333333333,
+      "names 10: heat": 1.0,
+      "names 10: cool": 0.0,
+      "names 10: taste": 0.6666666666666666,
+      "names 10: listen": 0.0,
+      "names 10: taste hot": 0.6666666666666666,
+      "names 10: bring": 1.0,
+      "names 10: open": 1.0,
+      "word: meant 1": 0.75,
+      "word 1": 0.3125,
+      "word 1: fetch": 0.6666666666666666,
+      "word 1: heat": 1.0,
+      "word 1: cool": 0.16666666666666666,
+      "word 1: taste": 0.6666666666666666,
+      "word 1: listen": 0.0,
+      "word 1: taste hot": 0.0,
+      "word 1: bring": 0.0,
+      "word 1: open": 0.0,
+      "word: meant 2": 0.375,
+      "word: meant 3": 0.625,
+      "word 3": 0.3125,
+      "word 3: fetch": 0.3333333333333333,
+      "word 3: heat": 1.0,
+      "word 3: cool": 0.16666666666666666,
+      "word 3: taste": 0.16666666666666666,
+      "word 3: listen": 0.8333333333333334,
+      "word 3: taste hot": 0.0,
+      "word 3: bring": 0.0,
+      "word 3: open": 0.0,
+      "word: meant 4": 0.375,
+      "word: meant 5": 0.75,
+      "word: meant 6": 0.75,
+      "word: meant 7": 0.5,
+      "word: meant 8": 0.625,
+      "word: meant 9": 0.375,
+      "word: meant 10": 0.5,
+      "word 10": 0.5625,
+      "word 10: fetch": 0.3333333333333333,
+      "word 10: heat": 1.0,
+      "word 10: cool": 0.0,
+      "word 10: taste": 0.6666666666666666,
+      "word 10: listen": 0.8333333333333334,
+      "word 10: taste hot": 0.6666666666666666,
+      "word 10: bring": 0.0,
+      "word 10: open": 1.0
+    },
+    {
+      "seed": 4,
+      "random_actions": 0.14583333333333334,
+      "random_actions: fetch": 0.0,
+      "told_goal": 0.9791666666666666,
+      "told_goal: fetch": 1.0,
+      "random_actions: heat": 0.16666666666666666,
+      "told_goal: heat": 1.0,
+      "random_actions: cool": 0.0,
+      "told_goal: cool": 1.0,
+      "random_actions: taste": 0.16666666666666666,
+      "told_goal: taste": 1.0,
+      "random_actions: listen": 0.0,
+      "told_goal: listen": 1.0,
+      "random_actions: taste hot": 0.0,
+      "told_goal: taste hot": 0.8333333333333334,
+      "random_actions: bring": 0.0,
+      "told_goal: bring": 1.0,
+      "random_actions: open": 0.8333333333333334,
+      "told_goal: open": 1.0,
+      "sentence: meant 1": 0.875,
+      "sentence 1": 0.875,
+      "sentence 1: fetch": 1.0,
+      "copying 1": 0.0625,
+      "copying 1: fetch": 0.0,
+      "sentence 1: heat": 1.0,
+      "copying 1: heat": 0.16666666666666666,
+      "sentence 1: cool": 1.0,
+      "copying 1: cool": 0.16666666666666666,
+      "sentence 1: taste": 1.0,
+      "copying 1: taste": 0.0,
+      "sentence 1: listen": 1.0,
+      "copying 1: listen": 0.0,
+      "sentence 1: taste hot": 0.0,
+      "copying 1: taste hot": 0.0,
+      "sentence 1: bring": 1.0,
+      "copying 1: bring": 0.0,
+      "sentence 1: open": 1.0,
+      "copying 1: open": 0.16666666666666666,
+      "sentence: meant 2": 0.875,
+      "sentence: meant 3": 1.0,
+      "sentence 3": 0.875,
+      "sentence 3: fetch": 1.0,
+      "copying 3": 0.16666666666666666,
+      "copying 3: fetch": 0.16666666666666666,
+      "sentence 3: heat": 1.0,
+      "copying 3: heat": 0.0,
+      "sentence 3: cool": 1.0,
+      "copying 3: cool": 0.0,
+      "sentence 3: taste": 1.0,
+      "copying 3: taste": 0.3333333333333333,
+      "sentence 3: listen": 1.0,
+      "copying 3: listen": 0.16666666666666666,
+      "sentence 3: taste hot": 0.0,
+      "copying 3: taste hot": 0.0,
+      "sentence 3: bring": 1.0,
+      "copying 3: bring": 0.0,
+      "sentence 3: open": 1.0,
+      "copying 3: open": 0.6666666666666666,
+      "sentence: meant 4": 0.875,
+      "sentence: meant 5": 0.75,
+      "sentence: meant 6": 0.875,
+      "sentence: meant 7": 0.875,
+      "sentence: meant 8": 0.75,
+      "sentence: meant 9": 0.875,
+      "sentence: meant 10": 0.875,
+      "sentence 10": 0.9791666666666666,
+      "sentence 10: fetch": 1.0,
+      "copying 10": 0.0625,
+      "copying 10: fetch": 0.0,
+      "sentence 10: heat": 1.0,
+      "copying 10: heat": 0.0,
+      "sentence 10: cool": 1.0,
+      "copying 10: cool": 0.0,
+      "sentence 10: taste": 1.0,
+      "copying 10: taste": 0.0,
+      "sentence 10: listen": 1.0,
+      "copying 10: listen": 0.0,
+      "sentence 10: taste hot": 0.8333333333333334,
+      "copying 10: taste hot": 0.0,
+      "sentence 10: bring": 1.0,
+      "copying 10: bring": 0.0,
+      "sentence 10: open": 1.0,
+      "copying 10: open": 0.5,
+      "names: meant 1": 0.375,
+      "names 1": 0.3541666666666667,
+      "names 1: fetch": 0.8333333333333334,
+      "names 1: heat": 1.0,
+      "names 1: cool": 0.8333333333333334,
+      "names 1: taste": 0.0,
+      "names 1: listen": 0.16666666666666666,
+      "names 1: taste hot": 0.0,
+      "names 1: bring": 0.0,
+      "names 1: open": 0.0,
+      "names: meant 2": 0.75,
+      "names: meant 3": 1.0,
+      "names 3": 0.4791666666666667,
+      "names 3: fetch": 0.8333333333333334,
+      "names 3: heat": 1.0,
+      "names 3: cool": 0.8333333333333334,
+      "names 3: taste": 0.0,
+      "names 3: listen": 0.16666666666666666,
+      "names 3: taste hot": 0.0,
+      "names 3: bring": 0.0,
+      "names 3: open": 1.0,
+      "names: meant 4": 0.625,
+      "names: meant 5": 0.75,
+      "names: meant 6": 0.75,
+      "names: meant 7": 0.75,
+      "names: meant 8": 0.5,
+      "names: meant 9": 0.75,
+      "names: meant 10": 0.875,
+      "names 10": 0.6875,
+      "names 10: fetch": 0.6666666666666666,
+      "names 10: heat": 1.0,
+      "names 10: cool": 0.8333333333333334,
+      "names 10: taste": 0.0,
+      "names 10: listen": 1.0,
+      "names 10: taste hot": 0.0,
+      "names 10: bring": 1.0,
+      "names 10: open": 1.0,
+      "word: meant 1": 0.125,
+      "word 1": 0.375,
+      "word 1: fetch": 1.0,
+      "word 1: heat": 0.0,
+      "word 1: cool": 0.8333333333333334,
+      "word 1: taste": 0.0,
+      "word 1: listen": 0.16666666666666666,
+      "word 1: taste hot": 0.0,
+      "word 1: bring": 0.0,
+      "word 1: open": 1.0,
+      "word: meant 2": 0.125,
+      "word: meant 3": 0.625,
+      "word 3": 0.3541666666666667,
+      "word 3: fetch": 0.6666666666666666,
+      "word 3: heat": 0.16666666666666666,
+      "word 3: cool": 0.8333333333333334,
+      "word 3: taste": 0.0,
+      "word 3: listen": 0.16666666666666666,
+      "word 3: taste hot": 0.0,
+      "word 3: bring": 0.0,
+      "word 3: open": 1.0,
+      "word: meant 4": 0.625,
+      "word: meant 5": 0.5,
+      "word: meant 6": 0.625,
+      "word: meant 7": 0.375,
+      "word: meant 8": 0.125,
+      "word: meant 9": 0.5,
+      "word: meant 10": 0.375,
+      "word 10": 0.3541666666666667,
+      "word 10: fetch": 0.6666666666666666,
+      "word 10: heat": 0.16666666666666666,
+      "word 10: cool": 0.8333333333333334,
+      "word 10: taste": 0.0,
+      "word 10: listen": 0.16666666666666666,
+      "word 10: taste hot": 0.0,
+      "word 10: bring": 0.0,
+      "word 10: open": 1.0
+    }
+  ]
+}

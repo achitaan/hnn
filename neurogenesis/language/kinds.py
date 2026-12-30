@@ -63,9 +63,9 @@ class WordKinds:
     FAIRNESS = 2.0      # how much less a kind is pushed for winning twice its share
     BATCH = 400
 
-    def __init__(self, n_kinds: int, seed: int):
+    def __init__(self, n_kinds: int, seed: int, use_cpp: bool = True):
         self.n_kinds = n_kinds
-        self.sorter = Sorter([f"K{k}" for k in range(n_kinds)], seed=seed, n_cues=4096)
+        self.sorter = Sorter([f"K{k}" for k in range(n_kinds)], seed=seed, n_cues=4096, use_cpp=use_cpp)
         self.rng = np.random.default_rng(seed)
         self.kind_of: Dict[str, int] = {}
         # start from different random weights, so that kinds differ before they learn
@@ -141,8 +141,8 @@ class WordKinds:
         return {"n_kinds": self.n_kinds, "seed": self.sorter.seed, "sorter": self.sorter.state()}
 
     @classmethod
-    def restore(cls, state: Dict[str, object], weights: np.ndarray) -> "WordKinds":
-        out = cls(int(state["n_kinds"]), seed=int(state["seed"]))
+    def restore(cls, state: Dict[str, object], weights: np.ndarray, use_cpp: bool = True) -> "WordKinds":
+        out = cls(int(state["n_kinds"]), seed=int(state["seed"]), use_cpp=use_cpp)
         out.sorter.restore(state["sorter"], weights)
         return out
 

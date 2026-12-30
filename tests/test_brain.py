@@ -61,6 +61,21 @@ def test_checkpoint_save_and_load_exact_roundtrip(tmp_path: Path) -> None:
     assert np.allclose(p_orig.sim.spike_times, p_load.sim.spike_times, atol=1e-6)
 
 
+def test_resume_sensory_lessons_reproduces_spike_times(tmp_path):
+    world = EmbodiedWorld(seed=1)
+    brain = NeuroGenesisBrain(seed=1)
+    brain.experience(world.canonical("apple"), stage_id=1)
+    resumed = NeuroGenesisBrain.load(brain.save(tmp_path / "sensory.npz"))
+    sample = world.canonical("coffee")
+    first = brain.experience(sample, stage_id=2)
+    again = resumed.experience(sample, stage_id=2)
+    assert first.is_strictly_sequential() and again.is_strictly_sequential()
+    assert first.simultaneous_count == again.simultaneous_count == 0
+    np.testing.assert_array_equal(first.spike_neurons, again.spike_neurons)
+    np.testing.assert_array_equal(first.spike_times, again.spike_times)
+    np.testing.assert_array_equal(brain.net.syn_weight, resumed.net.syn_weight)
+
+
 def test_trained_stage6_checkpoint_cognitive_benchmarks() -> None:
     """Validate trained Stage 6 brain if checkpoints exist (runs after curriculum training)."""
     ckpt = Path(__file__).resolve().parents[1] / "checkpoints" / "stage_6.npz"

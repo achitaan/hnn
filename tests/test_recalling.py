@@ -71,6 +71,51 @@ def test_the_last_word_counts_and_the_day_before_is_remembered(mind):
     assert mind.say("was the pillow wet two days ago ?").text.startswith("yes")
 
 
+def test_dated_confirmation_uses_a_past_state_without_changing_it(mind, tmp_path):
+    mind.say("the pillow is dry .")
+    mind.sleep()
+    path = tmp_path / "dated.npz"
+    mind.save(path)
+    restored = Mind.load(path)
+    for m in (mind, restored):
+        before = list(m.diary.told)
+        assert m.say("two days ago the pillow was still wet , correct ?").text.startswith("yes")
+        assert m.say("was the pillow not wet two days ago ?").text.startswith("no")
+        assert m.say("was the pillow not wet yesterday ?").text.startswith("yes")
+        assert m.say("is the pillow wet ?").text.startswith("no")
+        assert m.diary.told == before
+
+
+def test_date_question_can_carry_over_to_the_next_clause(mind, monkeypatch):
+    mind.say("the pillow is dry .")
+    mind.sleep()
+    words = "what happened two days ago ? was the pillow still wet then ?".split()
+    assert mind._asks_about_then(words)
+    assert mind._day_meant is None
+    # A loose guess can interpret the whole utterance as an action request.
+    monkeypatch.setattr(mind, "_settle", lambda _: pytest.fail("treated a dated state as a request"))
+    assert mind.say(" ".join(words)).text.startswith("yes")
+    assert mind._day_meant == 2
+
+
+def test_temporal_route_leaves_other_speech_acts_alone(mind):
+    for text in ("the bell was loud yesterday .", "was the bell loud ?", "please soak the pillow .",
+                 "what did i tell you yesterday ?", "did i tell you yesterday that the bell is loud ?",
+                 "what happened yesterday ? dry the pillow ."):
+        assert not mind._asks_about_then(text.split()), text
+
+
+def test_historical_report_survives_later_changes_but_not_removal(mind):
+    mind.say("the pillow is dry .")
+    assert [t.what for t in mind._still_so("pillow", when=1)] == [("wet",)]
+    assert [t.what for t in mind._still_so("pillow")] == [("dry",)]
+    mind.diary.told.append(Hearsay(mind.diary.day, mind.diary.talk, "gone", ("the", "pillow", "left", "."), "pillow"))
+    mind.start_over()
+    mind.sleep()
+    assert mind.say("was the pillow wet yesterday ?").text == "i do not know ."
+    assert mind.say("was the pillow wet two days ago ?").text.startswith("yes")
+
+
 def test_who_did_it_days_ago(mind):
     for _ in range(3):
         mind.sleep()

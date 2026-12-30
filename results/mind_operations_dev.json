@@ -1,0 +1,1247 @@
+{
+  "seeds": [1, 2, 3, 4],
+  "final": false,
+  "summary": {
+    "object choice": {
+      "quality": {
+        "together": 0.975,
+        "operations": 0.98,
+        "operations_minus_together": {"mean": 0.0050000000000000044, "low": -0.004186931155185397, "high": 0.014186931155185406}
+      },
+      "position": {"together": 1.0, "operations": 1.0, "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}},
+      "two_qualities": {
+        "together": 0.9475,
+        "operations": 0.9400000000000001,
+        "operations_minus_together": {"mean": -0.007499999999999979, "low": -0.04278307858930688, "high": 0.027783078589306925}
+      },
+      "not": {
+        "together": 0.9750000000000001,
+        "operations": 0.965,
+        "operations_minus_together": {"mean": -0.009999999999999981, "low": -0.039051627157547626, "high": 0.019051627157547664}
+      },
+      "quality_not": {
+        "together": 0.885,
+        "operations": 0.905,
+        "operations_minus_together": {"mean": 0.020000000000000018, "low": -0.0143743488185831, "high": 0.054374348818583135}
+      },
+      "relation": {
+        "together": 0.97,
+        "operations": 0.9750000000000001,
+        "operations_minus_together": {"mean": 0.0050000000000000044, "low": -0.02546960361657627, "high": 0.03546960361657628}
+      },
+      "other": {
+        "together": 0.9824999999999999,
+        "operations": 0.975,
+        "operations_minus_together": {"mean": -0.007500000000000007, "low": -0.02752245225335928, "high": 0.012522452253359267}
+      },
+      "act": {
+        "together": 0.9925,
+        "operations": 0.9925,
+        "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}
+      },
+      "new_phrasing_object": {
+        "together": 0.965,
+        "operations": 0.9675,
+        "operations_minus_together": {"mean": 0.0025000000000000022, "low": -0.01118633149178646, "high": 0.016186331491786464}
+      },
+      "new_phrasing_act": {"together": 1.0, "operations": 1.0, "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}}
+    },
+    "combined": {
+      "next_to_not": {
+        "together": 0.9432914248994033,
+        "operations": 0.9734723281634037,
+        "operations_minus_together": {"mean": 0.03018090326400036, "low": -0.012107596673468723, "high": 0.07246940320146944}
+      },
+      "left_or_right_of_not": {
+        "together": 0.9280428428602034,
+        "operations": 0.9678577167137654,
+        "operations_minus_together": {"mean": 0.03981487385356197, "low": 0.02388795450972208, "high": 0.055741793197401864}
+      },
+      "left_or_right_of_quality_not": {
+        "together": 0.855,
+        "operations": 0.9216666666666666,
+        "operations_minus_together": {"mean": 0.06666666666666665, "low": 0.013980686664778419, "high": 0.11935264666855488}
+      },
+      "next_to_quality_not": {
+        "together": 0.865,
+        "operations": 0.9366666666666666,
+        "operations_minus_together": {"mean": 0.07166666666666663, "low": 0.05575443514024808, "high": 0.08757889819308518}
+      },
+      "left_of_left_of": {
+        "together": 0.06252444718796221,
+        "operations": 0.9462566771382122,
+        "operations_minus_together": {"mean": 0.88373222995025, "low": 0.7961853222305552, "high": 0.9712791376699449}
+      }
+    },
+    "follow-ups": {
+      "asked again": {
+        "together": 0.7102632999223242,
+        "operations": 0.7110322302184016,
+        "operations_minus_together": {"mean": 0.0007689302960773026, "low": -0.014165833783558601, "high": 0.015703694375713208}
+      }
+    },
+    "third": {
+      "every turn": {
+        "together": 0.9517045454545455,
+        "operations": 0.9488636363636365,
+        "operations_minus_together": {"mean": -0.002840909090909116, "low": -0.010296342195762156, "high": 0.004614524013943924}
+      },
+      "flawless conversations": {
+        "together": 0.66875,
+        "operations": 0.65625,
+        "operations_minus_together": {"mean": -0.012500000000000011, "low": -0.08140198366389052, "high": 0.0564019836638905}
+      },
+      "ask about new thing": {
+        "together": 0.9761904761904762,
+        "operations": 0.9761904761904762,
+        "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}
+      },
+      "describe": {
+        "together": 0.8787314079109745,
+        "operations": 0.8738294471266608,
+        "operations_minus_together": {"mean": -0.004901960784313708, "low": -0.020502187770998492, "high": 0.010698266202371078}
+      },
+      "new thing described": {"together": 1.0, "operations": 1.0, "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}},
+      "new word used": {
+        "together": 0.9807692307692308,
+        "operations": 0.9495192307692308,
+        "operations_minus_together": {"mean": -0.03125, "low": -0.13070144704011588, "high": 0.06820144704011587}
+      },
+      "same question, other thing": {
+        "together": 0.781013431013431,
+        "operations": 0.8002442002442002,
+        "operations_minus_together": {"mean": 0.019230769230769246, "low": -0.041970121255455954, "high": 0.08043165971699445}
+      },
+      "scene": {"together": 1.0, "operations": 1.0, "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}},
+      "thing arrives": {
+        "together": 0.967391304347826,
+        "operations": 0.9554865424430641,
+        "operations_minus_together": {"mean": -0.011904761904761918, "low": -0.04979102744385372, "high": 0.025981503634329883}
+      },
+      "thing changes": {"together": 1.0, "operations": 1.0, "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}},
+      "thing leaves": {
+        "together": 0.7263986013986014,
+        "operations": 0.6763986013986013,
+        "operations_minus_together": {"mean": -0.05, "low": -0.2091223152641854, "high": 0.10912231526418541}
+      },
+      "unknown word": {"together": 1.0, "operations": 1.0, "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}},
+      "which one": {
+        "together": 0.9848223880138774,
+        "operations": 0.9848223880138774,
+        "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}
+      },
+      "word explained": {
+        "together": 0.8931977559607294,
+        "operations": 0.8931977559607294,
+        "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}
+      },
+      "yes or no": {
+        "together": 0.9416817258244327,
+        "operations": 0.9370894319176226,
+        "operations_minus_together": {"mean": -0.004592293906810041, "low": -0.03573487001675631, "high": 0.026550282203136228}
+      }
+    },
+    "one_talk: small talk": {
+      "every turn": {
+        "together": 0.9698863636363637,
+        "operations": 0.9755681818181818,
+        "operations_minus_together": {"mean": 0.005681818181818177, "low": -0.012639771299130596, "high": 0.02400340766276695}
+      },
+      "flawless conversations": {
+        "together": 0.7375,
+        "operations": 0.7750000000000001,
+        "operations_minus_together": {"mean": 0.037500000000000006, "low": -0.10956265386848646, "high": 0.18456265386848647}
+      },
+      "ask about new thing": {"together": 1.0, "operations": 1.0, "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}},
+      "describe": {
+        "together": 0.9094430852944785,
+        "operations": 0.9034277641862782,
+        "operations_minus_together": {"mean": -0.0060153211082003555, "low": -0.045838283422844774, "high": 0.03380764120644406}
+      },
+      "new thing described": {"together": 1.0, "operations": 1.0, "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}},
+      "new word used": {"together": 1.0, "operations": 1.0, "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}},
+      "same question, other thing": {
+        "together": 0.9236263736263737,
+        "operations": 0.9428571428571428,
+        "operations_minus_together": {"mean": 0.019230769230769218, "low": -0.04197012125545589, "high": 0.08043165971699433}
+      },
+      "scene": {"together": 1.0, "operations": 1.0, "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}},
+      "thing arrives": {"together": 1.0, "operations": 1.0, "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}},
+      "thing changes": {"together": 1.0, "operations": 1.0, "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}},
+      "thing leaves": {"together": 1.0, "operations": 1.0, "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}},
+      "unknown word": {
+        "together": 0.953125,
+        "operations": 0.9711538461538461,
+        "operations_minus_together": {"mean": 0.018028846153846145, "low": -0.18149831775254507, "high": 0.21755601006023736}
+      },
+      "which one": {
+        "together": 0.9821699134199134,
+        "operations": 0.9849476911976912,
+        "operations_minus_together": {"mean": 0.002777777777777768, "low": -0.006062350848010278, "high": 0.011617906403565813}
+      },
+      "word explained": {"together": 1.0, "operations": 1.0, "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}},
+      "yes or no": {
+        "together": 0.9273669100106687,
+        "operations": 0.9527112477673487,
+        "operations_minus_together": {"mean": 0.02534433775667999, "low": -0.003982877179449444, "high": 0.054671552692809426}
+      }
+    },
+    "one_talk: right skill": {
+      "after events, changed": {"together": 1.0, "operations": 1.0, "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}},
+      "after events, unchanged": {"together": 1.0, "operations": 1.0, "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}},
+      "compare": {
+        "together": 0.9642857142857143,
+        "operations": 1.0,
+        "operations_minus_together": {"mean": 0.035714285714285726, "low": -0.0779445109029896, "high": 0.14937308233156105}
+      },
+      "happen": {"together": 1.0, "operations": 1.0, "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}},
+      "how": {"together": 1.0, "operations": 1.0, "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}},
+      "is it hot or loud": {"together": 1.0, "operations": 1.0, "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}},
+      "make": {"together": 1.0, "operations": 1.0, "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}},
+      "mixed: fetched, then asked": {"together": 1.0, "operations": 1.0, "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}},
+      "mixed: fetched, then happens": {"together": 1.0, "operations": 1.0, "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}},
+      "mixed: just named, compare": {
+        "together": 0.9772727272727273,
+        "operations": 1.0,
+        "operations_minus_together": {"mean": 0.022727272727272735, "low": -0.049601052392811554, "high": 0.09505559784735702}
+      },
+      "mixed: just named, is it hot or loud": {"together": 1.0, "operations": 1.0, "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}},
+      "mixed: just named, then happens": {"together": 1.0, "operations": 1.0, "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}},
+      "mixed: sensed, then happens": {"together": 1.0, "operations": 1.0, "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}},
+      "mixed: told, then happens, changed": {"together": 1.0, "operations": 1.0, "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}},
+      "the thing nothing happened to": {"together": 1.0, "operations": 1.0, "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}},
+      "why": {"together": 1.0, "operations": 1.0, "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}},
+      "wish": {
+        "together": 0.98125,
+        "operations": 0.975,
+        "operations_minus_together": {"mean": -0.0062500000000000056, "low": -0.0261402894080232, "high": 0.013640289408023188}
+      }
+    },
+    "one_talk: right answer": {
+      "after events, changed": {
+        "together": 0.9371785534024624,
+        "operations": 0.9371785534024624,
+        "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}
+      },
+      "after events, unchanged": {
+        "together": 0.9125,
+        "operations": 0.9125,
+        "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}
+      },
+      "compare": {
+        "together": 0.9162162162162162,
+        "operations": 0.951930501930502,
+        "operations_minus_together": {"mean": 0.0357142857142857, "low": -0.07794451090298953, "high": 0.14937308233156094}
+      },
+      "happen": {"together": 1.0, "operations": 1.0, "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}},
+      "how": {
+        "together": 0.96875,
+        "operations": 0.96875,
+        "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}
+      },
+      "is it hot or loud": {
+        "together": 0.9957627118644068,
+        "operations": 0.9957627118644068,
+        "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}
+      },
+      "make": {"together": 1.0, "operations": 1.0, "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}},
+      "mixed: asks what a new thing is": {"together": 1.0, "operations": 1.0, "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}},
+      "mixed: fetched, then asked": {
+        "together": 0.9770220588235294,
+        "operations": 0.9770220588235294,
+        "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}
+      },
+      "mixed: fetched, then happens": {"together": 1.0, "operations": 1.0, "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}},
+      "mixed: just named, compare": {
+        "together": 0.9772727272727273,
+        "operations": 1.0,
+        "operations_minus_together": {"mean": 0.022727272727272735, "low": -0.049601052392811554, "high": 0.09505559784735702}
+      },
+      "mixed: just named, is it hot or loud": {"together": 1.0, "operations": 1.0, "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}},
+      "mixed: just named, then happens": {
+        "together": 0.9285714285714286,
+        "operations": 0.9285714285714286,
+        "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}
+      },
+      "mixed: sensed, then happens": {
+        "together": 0.9447751322751323,
+        "operations": 0.9447751322751323,
+        "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}
+      },
+      "mixed: told, then happens, changed": {
+        "together": 0.9563235467884424,
+        "operations": 0.9563235467884424,
+        "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}
+      },
+      "the thing nothing happened to": {
+        "together": 0.9624999999999999,
+        "operations": 0.9624999999999999,
+        "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}
+      },
+      "why": {
+        "together": 0.973389355742297,
+        "operations": 0.973389355742297,
+        "operations_minus_together": {"mean": 0.0, "low": 0.0, "high": 0.0}
+      },
+      "wish": {
+        "together": 0.98125,
+        "operations": 0.975,
+        "operations_minus_together": {"mean": -0.0062500000000000056, "low": -0.0261402894080232, "high": 0.013640289408023188}
+      }
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 1,
+      "way": "together",
+      "scores": {
+        "object choice": {
+          "quality": 0.97,
+          "position": 1.0,
+          "two_qualities": 0.94,
+          "not": 0.95,
+          "quality_not": 0.88,
+          "relation": 0.97,
+          "other": 0.98,
+          "act": 0.9928571428571429,
+          "new_phrasing_object": 0.9585714285714285,
+          "new_phrasing_act": 1.0
+        },
+        "combined": {
+          "next_to_not": 0.9259259259259259,
+          "left_or_right_of_not": 0.9090909090909091,
+          "left_or_right_of_quality_not": 0.8,
+          "next_to_quality_not": 0.8466666666666667,
+          "left_of_left_of": 0.03571428571428571
+        },
+        "follow-ups": {"asked again": 0.7323943661971831},
+        "third": {
+          "every turn": 0.9545454545454546,
+          "flawless conversations": 0.675,
+          "ask about new thing": 1.0,
+          "describe": 0.9090909090909091,
+          "new thing described": 1.0,
+          "new word used": 1.0,
+          "same question, other thing": 0.8095238095238095,
+          "scene": 1.0,
+          "thing arrives": 1.0,
+          "thing changes": 1.0,
+          "thing leaves": 0.6363636363636364,
+          "unknown word": 1.0,
+          "which one": 0.9888888888888889,
+          "word explained": 0.8695652173913043,
+          "yes or no": 0.9354838709677419
+        },
+        "one_talk: small talk": {
+          "every turn": 0.9477272727272728,
+          "flawless conversations": 0.575,
+          "ask about new thing": 1.0,
+          "describe": 0.9090909090909091,
+          "new thing described": 1.0,
+          "new word used": 1.0,
+          "same question, other thing": 0.9047619047619048,
+          "scene": 1.0,
+          "thing arrives": 1.0,
+          "thing changes": 1.0,
+          "thing leaves": 1.0,
+          "unknown word": 0.8125,
+          "which one": 0.9555555555555556,
+          "word explained": 1.0,
+          "yes or no": 0.8870967741935484
+        },
+        "one_talk: right skill": {
+          "after events, changed": 1.0,
+          "after events, unchanged": 1.0,
+          "compare": 1.0,
+          "happen": 1.0,
+          "how": 1.0,
+          "is it hot or loud": 1.0,
+          "make": 1.0,
+          "mixed: fetched, then asked": 1.0,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 1.0,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 1.0,
+          "mixed: sensed, then happens": 1.0,
+          "mixed: told, then happens, changed": 1.0,
+          "the thing nothing happened to": 1.0,
+          "why": 1.0,
+          "wish": 1.0
+        },
+        "one_talk: right answer": {
+          "after events, changed": 0.9629629629629629,
+          "after events, unchanged": 0.95,
+          "compare": 0.8648648648648649,
+          "happen": 1.0,
+          "how": 0.975,
+          "is it hot or loud": 1.0,
+          "make": 1.0,
+          "mixed: asks what a new thing is": 1.0,
+          "mixed: fetched, then asked": 1.0,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 1.0,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 1.0,
+          "mixed: sensed, then happens": 0.8888888888888888,
+          "mixed: told, then happens, changed": 0.967741935483871,
+          "the thing nothing happened to": 0.9,
+          "why": 1.0,
+          "wish": 1.0
+        }
+      },
+      "one_talk_trials": {
+        "after events, changed": 27,
+        "after events, unchanged": 40,
+        "compare": 37,
+        "happen": 98,
+        "how": 40,
+        "is it hot or loud": 54,
+        "make": 40,
+        "mixed: asks what a new thing is": 12,
+        "mixed: fetched, then asked": 33,
+        "mixed: fetched, then happens": 40,
+        "mixed: just named, compare": 10,
+        "mixed: just named, is it hot or loud": 16,
+        "mixed: just named, then happens": 9,
+        "mixed: sensed, then happens": 18,
+        "mixed: told, then happens, changed": 31,
+        "the thing nothing happened to": 80,
+        "why": 15,
+        "wish": 40
+      }
+    },
+    {
+      "seed": 2,
+      "way": "together",
+      "scores": {
+        "object choice": {
+          "quality": 0.98,
+          "position": 1.0,
+          "two_qualities": 0.93,
+          "not": 0.97,
+          "quality_not": 0.9,
+          "relation": 0.96,
+          "other": 0.99,
+          "act": 0.9914285714285714,
+          "new_phrasing_object": 0.9614285714285714,
+          "new_phrasing_act": 1.0
+        },
+        "combined": {
+          "next_to_not": 0.9402985074626866,
+          "left_or_right_of_not": 0.9285714285714286,
+          "next_to_quality_not": 0.86,
+          "left_or_right_of_quality_not": 0.8666666666666667,
+          "left_of_left_of": 0.06451612903225806
+        },
+        "follow-ups": {"asked again": 0.7649253731343284},
+        "third": {
+          "every turn": 0.9613636363636363,
+          "flawless conversations": 0.675,
+          "ask about new thing": 1.0,
+          "describe": 0.8823529411764706,
+          "new thing described": 1.0,
+          "new word used": 1.0,
+          "same question, other thing": 0.7333333333333333,
+          "scene": 1.0,
+          "thing arrives": 0.8695652173913043,
+          "thing changes": 1.0,
+          "thing leaves": 1.0,
+          "unknown word": 1.0,
+          "which one": 0.9893617021276596,
+          "word explained": 1.0,
+          "yes or no": 0.9583333333333334
+        },
+        "one_talk: small talk": {
+          "every turn": 0.975,
+          "flawless conversations": 0.775,
+          "ask about new thing": 1.0,
+          "describe": 0.9019607843137255,
+          "new thing described": 1.0,
+          "new word used": 1.0,
+          "same question, other thing": 0.8666666666666667,
+          "scene": 1.0,
+          "thing arrives": 1.0,
+          "thing changes": 1.0,
+          "thing leaves": 1.0,
+          "unknown word": 1.0,
+          "which one": 1.0,
+          "word explained": 1.0,
+          "yes or no": 0.9444444444444444
+        },
+        "one_talk: right skill": {
+          "after events, changed": 1.0,
+          "after events, unchanged": 1.0,
+          "compare": 1.0,
+          "happen": 1.0,
+          "how": 1.0,
+          "is it hot or loud": 1.0,
+          "make": 1.0,
+          "mixed: fetched, then asked": 1.0,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 1.0,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 1.0,
+          "mixed: sensed, then happens": 1.0,
+          "mixed: told, then happens, changed": 1.0,
+          "the thing nothing happened to": 1.0,
+          "why": 1.0,
+          "wish": 0.975
+        },
+        "one_talk: right answer": {
+          "after events, changed": 0.9090909090909091,
+          "after events, unchanged": 0.925,
+          "compare": 1.0,
+          "happen": 1.0,
+          "how": 0.95,
+          "is it hot or loud": 1.0,
+          "make": 1.0,
+          "mixed: asks what a new thing is": 1.0,
+          "mixed: fetched, then asked": 1.0,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 1.0,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 0.7142857142857143,
+          "mixed: sensed, then happens": 0.9259259259259259,
+          "mixed: told, then happens, changed": 0.9117647058823529,
+          "the thing nothing happened to": 1.0,
+          "why": 0.9523809523809523,
+          "wish": 0.975
+        }
+      },
+      "one_talk_trials": {
+        "after events, changed": 33,
+        "after events, unchanged": 40,
+        "compare": 30,
+        "happen": 98,
+        "how": 40,
+        "is it hot or loud": 64,
+        "make": 40,
+        "mixed: asks what a new thing is": 12,
+        "mixed: fetched, then asked": 33,
+        "mixed: fetched, then happens": 39,
+        "mixed: just named, compare": 11,
+        "mixed: just named, is it hot or loud": 21,
+        "mixed: just named, then happens": 7,
+        "mixed: sensed, then happens": 27,
+        "mixed: told, then happens, changed": 34,
+        "the thing nothing happened to": 80,
+        "why": 21,
+        "wish": 40
+      }
+    },
+    {
+      "seed": 3,
+      "way": "together",
+      "scores": {
+        "object choice": {
+          "quality": 0.97,
+          "position": 1.0,
+          "two_qualities": 0.95,
+          "not": 0.99,
+          "quality_not": 0.87,
+          "relation": 0.96,
+          "other": 0.97,
+          "act": 0.9942857142857143,
+          "new_phrasing_object": 0.9671428571428572,
+          "new_phrasing_act": 1.0
+        },
+        "combined": {
+          "left_or_right_of_not": 0.9402985074626866,
+          "next_to_not": 0.9649122807017544,
+          "left_or_right_of_quality_not": 0.8733333333333333,
+          "next_to_quality_not": 0.8733333333333333,
+          "left_of_left_of": 0.11538461538461539
+        },
+        "follow-ups": {"asked again": 0.6380597014925373},
+        "third": {
+          "every turn": 0.9545454545454546,
+          "flawless conversations": 0.65,
+          "ask about new thing": 1.0,
+          "describe": 0.8157894736842105,
+          "new thing described": 1.0,
+          "new word used": 0.9230769230769231,
+          "same question, other thing": 0.6923076923076923,
+          "scene": 1.0,
+          "thing arrives": 1.0,
+          "thing changes": 1.0,
+          "thing leaves": 0.7692307692307693,
+          "unknown word": 1.0,
+          "which one": 1.0,
+          "word explained": 0.9032258064516129,
+          "yes or no": 0.9743589743589743
+        },
+        "one_talk: small talk": {
+          "every turn": 0.9704545454545455,
+          "flawless conversations": 0.725,
+          "ask about new thing": 1.0,
+          "describe": 0.8421052631578947,
+          "new thing described": 1.0,
+          "new word used": 1.0,
+          "same question, other thing": 0.9230769230769231,
+          "scene": 1.0,
+          "thing arrives": 1.0,
+          "thing changes": 1.0,
+          "thing leaves": 1.0,
+          "unknown word": 1.0,
+          "which one": 0.9861111111111112,
+          "word explained": 1.0,
+          "yes or no": 0.9358974358974359
+        },
+        "one_talk: right skill": {
+          "after events, changed": 1.0,
+          "after events, unchanged": 1.0,
+          "compare": 1.0,
+          "happen": 1.0,
+          "how": 1.0,
+          "is it hot or loud": 1.0,
+          "make": 1.0,
+          "mixed: fetched, then asked": 1.0,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 1.0,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 1.0,
+          "mixed: sensed, then happens": 1.0,
+          "mixed: told, then happens, changed": 1.0,
+          "the thing nothing happened to": 1.0,
+          "why": 1.0,
+          "wish": 0.95
+        },
+        "one_talk: right answer": {
+          "after events, changed": 0.9411764705882353,
+          "after events, unchanged": 0.875,
+          "compare": 1.0,
+          "happen": 1.0,
+          "how": 0.95,
+          "is it hot or loud": 1.0,
+          "make": 1.0,
+          "mixed: asks what a new thing is": 1.0,
+          "mixed: fetched, then asked": 0.9375,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 1.0,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 1.0,
+          "mixed: sensed, then happens": 0.9642857142857143,
+          "mixed: told, then happens, changed": 0.9714285714285714,
+          "the thing nothing happened to": 0.9625,
+          "why": 1.0,
+          "wish": 0.95
+        }
+      },
+      "one_talk_trials": {
+        "after events, changed": 34,
+        "after events, unchanged": 40,
+        "compare": 35,
+        "happen": 98,
+        "how": 40,
+        "is it hot or loud": 56,
+        "make": 40,
+        "mixed: asks what a new thing is": 12,
+        "mixed: fetched, then asked": 32,
+        "mixed: fetched, then happens": 38,
+        "mixed: just named, compare": 11,
+        "mixed: just named, is it hot or loud": 15,
+        "mixed: just named, then happens": 10,
+        "mixed: sensed, then happens": 28,
+        "mixed: told, then happens, changed": 35,
+        "the thing nothing happened to": 80,
+        "why": 22,
+        "wish": 40
+      }
+    },
+    {
+      "seed": 4,
+      "way": "together",
+      "scores": {
+        "object choice": {
+          "quality": 0.98,
+          "position": 1.0,
+          "two_qualities": 0.97,
+          "not": 0.99,
+          "quality_not": 0.89,
+          "relation": 0.99,
+          "other": 0.99,
+          "act": 0.9914285714285714,
+          "new_phrasing_object": 0.9728571428571429,
+          "new_phrasing_act": 1.0
+        },
+        "combined": {
+          "left_or_right_of_not": 0.9342105263157895,
+          "next_to_not": 0.9420289855072463,
+          "next_to_quality_not": 0.88,
+          "left_or_right_of_quality_not": 0.88,
+          "left_of_left_of": 0.034482758620689655
+        },
+        "follow-ups": {"asked again": 0.7056737588652482},
+        "third": {
+          "every turn": 0.9363636363636364,
+          "flawless conversations": 0.675,
+          "ask about new thing": 0.9047619047619048,
+          "describe": 0.9076923076923077,
+          "new thing described": 1.0,
+          "new word used": 1.0,
+          "same question, other thing": 0.8888888888888888,
+          "scene": 1.0,
+          "thing arrives": 1.0,
+          "thing changes": 1.0,
+          "thing leaves": 0.5,
+          "unknown word": 1.0,
+          "which one": 0.961038961038961,
+          "word explained": 0.8,
+          "yes or no": 0.8985507246376812
+        },
+        "one_talk: small talk": {
+          "every turn": 0.9863636363636363,
+          "flawless conversations": 0.875,
+          "ask about new thing": 1.0,
+          "describe": 0.9846153846153847,
+          "new thing described": 1.0,
+          "new word used": 1.0,
+          "same question, other thing": 1.0,
+          "scene": 1.0,
+          "thing arrives": 1.0,
+          "thing changes": 1.0,
+          "thing leaves": 1.0,
+          "unknown word": 1.0,
+          "which one": 0.987012987012987,
+          "word explained": 1.0,
+          "yes or no": 0.9420289855072463
+        },
+        "one_talk: right skill": {
+          "after events, changed": 1.0,
+          "after events, unchanged": 1.0,
+          "compare": 0.8571428571428571,
+          "happen": 1.0,
+          "how": 1.0,
+          "is it hot or loud": 1.0,
+          "make": 1.0,
+          "mixed: fetched, then asked": 1.0,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 0.9090909090909091,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 1.0,
+          "mixed: sensed, then happens": 1.0,
+          "mixed: told, then happens, changed": 1.0,
+          "the thing nothing happened to": 1.0,
+          "why": 1.0,
+          "wish": 1.0
+        },
+        "one_talk: right answer": {
+          "after events, changed": 0.9354838709677419,
+          "after events, unchanged": 0.9,
+          "compare": 0.8,
+          "happen": 1.0,
+          "how": 1.0,
+          "is it hot or loud": 0.9830508474576272,
+          "make": 1.0,
+          "mixed: asks what a new thing is": 1.0,
+          "mixed: fetched, then asked": 0.9705882352941176,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 0.9090909090909091,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 1.0,
+          "mixed: sensed, then happens": 1.0,
+          "mixed: told, then happens, changed": 0.9743589743589743,
+          "the thing nothing happened to": 0.9875,
+          "why": 0.9411764705882353,
+          "wish": 1.0
+        }
+      },
+      "one_talk_trials": {
+        "after events, changed": 31,
+        "after events, unchanged": 40,
+        "compare": 35,
+        "happen": 100,
+        "how": 40,
+        "is it hot or loud": 59,
+        "make": 40,
+        "mixed: asks what a new thing is": 12,
+        "mixed: fetched, then asked": 34,
+        "mixed: fetched, then happens": 40,
+        "mixed: just named, compare": 11,
+        "mixed: just named, is it hot or loud": 18,
+        "mixed: just named, then happens": 7,
+        "mixed: sensed, then happens": 24,
+        "mixed: told, then happens, changed": 39,
+        "the thing nothing happened to": 80,
+        "why": 17,
+        "wish": 40
+      }
+    },
+    {
+      "seed": 1,
+      "way": "operations",
+      "scores": {
+        "object choice": {
+          "quality": 0.97,
+          "position": 1.0,
+          "two_qualities": 0.94,
+          "not": 0.93,
+          "quality_not": 0.93,
+          "relation": 0.95,
+          "other": 0.97,
+          "act": 0.9928571428571429,
+          "new_phrasing_object": 0.9728571428571429,
+          "new_phrasing_act": 1.0
+        },
+        "combined": {
+          "next_to_not": 0.9259259259259259,
+          "left_or_right_of_not": 0.9454545454545454,
+          "left_or_right_of_quality_not": 0.9133333333333333,
+          "next_to_quality_not": 0.9266666666666666,
+          "left_of_left_of": 0.9642857142857143
+        },
+        "follow-ups": {"asked again": 0.7464788732394366},
+        "third": {
+          "every turn": 0.9477272727272728,
+          "flawless conversations": 0.6,
+          "ask about new thing": 1.0,
+          "describe": 0.9090909090909091,
+          "new thing described": 1.0,
+          "new word used": 0.875,
+          "same question, other thing": 0.8095238095238095,
+          "scene": 1.0,
+          "thing arrives": 1.0,
+          "thing changes": 1.0,
+          "thing leaves": 0.6363636363636364,
+          "unknown word": 1.0,
+          "which one": 0.9888888888888889,
+          "word explained": 0.8695652173913043,
+          "yes or no": 0.9032258064516129
+        },
+        "one_talk: small talk": {
+          "every turn": 0.9681818181818181,
+          "flawless conversations": 0.725,
+          "ask about new thing": 1.0,
+          "describe": 0.9090909090909091,
+          "new thing described": 1.0,
+          "new word used": 1.0,
+          "same question, other thing": 0.9047619047619048,
+          "scene": 1.0,
+          "thing arrives": 1.0,
+          "thing changes": 1.0,
+          "thing leaves": 1.0,
+          "unknown word": 1.0,
+          "which one": 0.9666666666666667,
+          "word explained": 1.0,
+          "yes or no": 0.9193548387096774
+        },
+        "one_talk: right skill": {
+          "after events, changed": 1.0,
+          "after events, unchanged": 1.0,
+          "compare": 1.0,
+          "happen": 1.0,
+          "how": 1.0,
+          "is it hot or loud": 1.0,
+          "make": 1.0,
+          "mixed: fetched, then asked": 1.0,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 1.0,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 1.0,
+          "mixed: sensed, then happens": 1.0,
+          "mixed: told, then happens, changed": 1.0,
+          "the thing nothing happened to": 1.0,
+          "why": 1.0,
+          "wish": 0.975
+        },
+        "one_talk: right answer": {
+          "after events, changed": 0.9629629629629629,
+          "after events, unchanged": 0.95,
+          "compare": 0.8648648648648649,
+          "happen": 1.0,
+          "how": 0.975,
+          "is it hot or loud": 1.0,
+          "make": 1.0,
+          "mixed: asks what a new thing is": 1.0,
+          "mixed: fetched, then asked": 1.0,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 1.0,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 1.0,
+          "mixed: sensed, then happens": 0.8888888888888888,
+          "mixed: told, then happens, changed": 0.967741935483871,
+          "the thing nothing happened to": 0.9,
+          "why": 1.0,
+          "wish": 0.975
+        }
+      },
+      "one_talk_trials": {
+        "after events, changed": 27,
+        "after events, unchanged": 40,
+        "compare": 37,
+        "happen": 98,
+        "how": 40,
+        "is it hot or loud": 54,
+        "make": 40,
+        "mixed: asks what a new thing is": 12,
+        "mixed: fetched, then asked": 33,
+        "mixed: fetched, then happens": 39,
+        "mixed: just named, compare": 10,
+        "mixed: just named, is it hot or loud": 16,
+        "mixed: just named, then happens": 9,
+        "mixed: sensed, then happens": 18,
+        "mixed: told, then happens, changed": 31,
+        "the thing nothing happened to": 80,
+        "why": 15,
+        "wish": 40
+      }
+    },
+    {
+      "seed": 2,
+      "way": "operations",
+      "scores": {
+        "object choice": {
+          "quality": 0.99,
+          "position": 1.0,
+          "two_qualities": 0.93,
+          "not": 0.97,
+          "quality_not": 0.91,
+          "relation": 0.98,
+          "other": 1.0,
+          "act": 0.9914285714285714,
+          "new_phrasing_object": 0.9642857142857143,
+          "new_phrasing_act": 1.0
+        },
+        "combined": {
+          "next_to_not": 1.0,
+          "left_or_right_of_not": 0.9821428571428571,
+          "next_to_quality_not": 0.94,
+          "left_or_right_of_quality_not": 0.9333333333333333,
+          "left_of_left_of": 0.9838709677419355
+        },
+        "follow-ups": {"asked again": 0.7649253731343284},
+        "third": {
+          "every turn": 0.9613636363636363,
+          "flawless conversations": 0.675,
+          "ask about new thing": 1.0,
+          "describe": 0.8627450980392157,
+          "new thing described": 1.0,
+          "new word used": 1.0,
+          "same question, other thing": 0.7333333333333333,
+          "scene": 1.0,
+          "thing arrives": 0.8695652173913043,
+          "thing changes": 1.0,
+          "thing leaves": 1.0,
+          "unknown word": 1.0,
+          "which one": 0.9893617021276596,
+          "word explained": 1.0,
+          "yes or no": 0.9722222222222222
+        },
+        "one_talk: small talk": {
+          "every turn": 0.9727272727272728,
+          "flawless conversations": 0.75,
+          "ask about new thing": 1.0,
+          "describe": 0.8823529411764706,
+          "new thing described": 1.0,
+          "new word used": 1.0,
+          "same question, other thing": 0.8666666666666667,
+          "scene": 1.0,
+          "thing arrives": 1.0,
+          "thing changes": 1.0,
+          "thing leaves": 1.0,
+          "unknown word": 1.0,
+          "which one": 1.0,
+          "word explained": 1.0,
+          "yes or no": 0.9444444444444444
+        },
+        "one_talk: right skill": {
+          "after events, changed": 1.0,
+          "after events, unchanged": 1.0,
+          "compare": 1.0,
+          "happen": 1.0,
+          "how": 1.0,
+          "is it hot or loud": 1.0,
+          "make": 1.0,
+          "mixed: fetched, then asked": 1.0,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 1.0,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 1.0,
+          "mixed: sensed, then happens": 1.0,
+          "mixed: told, then happens, changed": 1.0,
+          "the thing nothing happened to": 1.0,
+          "why": 1.0,
+          "wish": 0.975
+        },
+        "one_talk: right answer": {
+          "after events, changed": 0.9090909090909091,
+          "after events, unchanged": 0.925,
+          "compare": 1.0,
+          "happen": 1.0,
+          "how": 0.95,
+          "is it hot or loud": 1.0,
+          "make": 1.0,
+          "mixed: asks what a new thing is": 1.0,
+          "mixed: fetched, then asked": 1.0,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 1.0,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 0.7142857142857143,
+          "mixed: sensed, then happens": 0.9259259259259259,
+          "mixed: told, then happens, changed": 0.9117647058823529,
+          "the thing nothing happened to": 1.0,
+          "why": 0.9523809523809523,
+          "wish": 0.975
+        }
+      },
+      "one_talk_trials": {
+        "after events, changed": 33,
+        "after events, unchanged": 40,
+        "compare": 30,
+        "happen": 98,
+        "how": 40,
+        "is it hot or loud": 64,
+        "make": 40,
+        "mixed: asks what a new thing is": 12,
+        "mixed: fetched, then asked": 33,
+        "mixed: fetched, then happens": 39,
+        "mixed: just named, compare": 11,
+        "mixed: just named, is it hot or loud": 21,
+        "mixed: just named, then happens": 7,
+        "mixed: sensed, then happens": 27,
+        "mixed: told, then happens, changed": 34,
+        "the thing nothing happened to": 80,
+        "why": 21,
+        "wish": 40
+      }
+    },
+    {
+      "seed": 3,
+      "way": "operations",
+      "scores": {
+        "object choice": {
+          "quality": 0.98,
+          "position": 1.0,
+          "two_qualities": 0.96,
+          "not": 0.96,
+          "quality_not": 0.87,
+          "relation": 0.98,
+          "other": 0.95,
+          "act": 0.9942857142857143,
+          "new_phrasing_object": 0.9614285714285714,
+          "new_phrasing_act": 1.0
+        },
+        "combined": {
+          "left_or_right_of_not": 0.9701492537313433,
+          "next_to_not": 0.9824561403508771,
+          "left_or_right_of_quality_not": 0.9133333333333333,
+          "next_to_quality_not": 0.94,
+          "left_of_left_of": 0.9230769230769231
+        },
+        "follow-ups": {"asked again": 0.6305970149253731},
+        "third": {
+          "every turn": 0.9568181818181818,
+          "flawless conversations": 0.675,
+          "ask about new thing": 1.0,
+          "describe": 0.8157894736842105,
+          "new thing described": 1.0,
+          "new word used": 0.9230769230769231,
+          "same question, other thing": 0.7692307692307693,
+          "scene": 1.0,
+          "thing arrives": 1.0,
+          "thing changes": 1.0,
+          "thing leaves": 0.7692307692307693,
+          "unknown word": 1.0,
+          "which one": 1.0,
+          "word explained": 0.9032258064516129,
+          "yes or no": 0.9743589743589743
+        },
+        "one_talk: small talk": {
+          "every turn": 0.9795454545454545,
+          "flawless conversations": 0.8,
+          "ask about new thing": 1.0,
+          "describe": 0.868421052631579,
+          "new thing described": 1.0,
+          "new word used": 1.0,
+          "same question, other thing": 1.0,
+          "scene": 1.0,
+          "thing arrives": 1.0,
+          "thing changes": 1.0,
+          "thing leaves": 1.0,
+          "unknown word": 1.0,
+          "which one": 0.9861111111111112,
+          "word explained": 1.0,
+          "yes or no": 0.9615384615384616
+        },
+        "one_talk: right skill": {
+          "after events, changed": 1.0,
+          "after events, unchanged": 1.0,
+          "compare": 1.0,
+          "happen": 1.0,
+          "how": 1.0,
+          "is it hot or loud": 1.0,
+          "make": 1.0,
+          "mixed: fetched, then asked": 1.0,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 1.0,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 1.0,
+          "mixed: sensed, then happens": 1.0,
+          "mixed: told, then happens, changed": 1.0,
+          "the thing nothing happened to": 1.0,
+          "why": 1.0,
+          "wish": 0.95
+        },
+        "one_talk: right answer": {
+          "after events, changed": 0.9411764705882353,
+          "after events, unchanged": 0.875,
+          "compare": 1.0,
+          "happen": 1.0,
+          "how": 0.95,
+          "is it hot or loud": 1.0,
+          "make": 1.0,
+          "mixed: asks what a new thing is": 1.0,
+          "mixed: fetched, then asked": 0.9375,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 1.0,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 1.0,
+          "mixed: sensed, then happens": 0.9642857142857143,
+          "mixed: told, then happens, changed": 0.9714285714285714,
+          "the thing nothing happened to": 0.9625,
+          "why": 1.0,
+          "wish": 0.95
+        }
+      },
+      "one_talk_trials": {
+        "after events, changed": 34,
+        "after events, unchanged": 40,
+        "compare": 35,
+        "happen": 98,
+        "how": 40,
+        "is it hot or loud": 56,
+        "make": 40,
+        "mixed: asks what a new thing is": 12,
+        "mixed: fetched, then asked": 32,
+        "mixed: fetched, then happens": 38,
+        "mixed: just named, compare": 11,
+        "mixed: just named, is it hot or loud": 15,
+        "mixed: just named, then happens": 10,
+        "mixed: sensed, then happens": 28,
+        "mixed: told, then happens, changed": 35,
+        "the thing nothing happened to": 80,
+        "why": 22,
+        "wish": 40
+      }
+    },
+    {
+      "seed": 4,
+      "way": "operations",
+      "scores": {
+        "object choice": {
+          "quality": 0.98,
+          "position": 1.0,
+          "two_qualities": 0.93,
+          "not": 1.0,
+          "quality_not": 0.91,
+          "relation": 0.99,
+          "other": 0.98,
+          "act": 0.9914285714285714,
+          "new_phrasing_object": 0.9714285714285714,
+          "new_phrasing_act": 1.0
+        },
+        "combined": {
+          "left_or_right_of_not": 0.9736842105263158,
+          "next_to_not": 0.9855072463768116,
+          "next_to_quality_not": 0.94,
+          "left_or_right_of_quality_not": 0.9266666666666666,
+          "left_of_left_of": 0.9137931034482759
+        },
+        "follow-ups": {"asked again": 0.7021276595744681},
+        "third": {
+          "every turn": 0.9295454545454546,
+          "flawless conversations": 0.675,
+          "ask about new thing": 0.9047619047619048,
+          "describe": 0.9076923076923077,
+          "new thing described": 1.0,
+          "new word used": 1.0,
+          "same question, other thing": 0.8888888888888888,
+          "scene": 1.0,
+          "thing arrives": 0.9523809523809523,
+          "thing changes": 1.0,
+          "thing leaves": 0.3,
+          "unknown word": 1.0,
+          "which one": 0.961038961038961,
+          "word explained": 0.8,
+          "yes or no": 0.8985507246376812
+        },
+        "one_talk: small talk": {
+          "every turn": 0.9818181818181818,
+          "flawless conversations": 0.825,
+          "ask about new thing": 1.0,
+          "describe": 0.9538461538461539,
+          "new thing described": 1.0,
+          "new word used": 1.0,
+          "same question, other thing": 1.0,
+          "scene": 1.0,
+          "thing arrives": 1.0,
+          "thing changes": 1.0,
+          "thing leaves": 1.0,
+          "unknown word": 0.8846153846153846,
+          "which one": 0.987012987012987,
+          "word explained": 1.0,
+          "yes or no": 0.9855072463768116
+        },
+        "one_talk: right skill": {
+          "after events, changed": 1.0,
+          "after events, unchanged": 1.0,
+          "compare": 1.0,
+          "happen": 1.0,
+          "how": 1.0,
+          "is it hot or loud": 1.0,
+          "make": 1.0,
+          "mixed: fetched, then asked": 1.0,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 1.0,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 1.0,
+          "mixed: sensed, then happens": 1.0,
+          "mixed: told, then happens, changed": 1.0,
+          "the thing nothing happened to": 1.0,
+          "why": 1.0,
+          "wish": 1.0
+        },
+        "one_talk: right answer": {
+          "after events, changed": 0.9354838709677419,
+          "after events, unchanged": 0.9,
+          "compare": 0.9428571428571428,
+          "happen": 1.0,
+          "how": 1.0,
+          "is it hot or loud": 0.9830508474576272,
+          "make": 1.0,
+          "mixed: asks what a new thing is": 1.0,
+          "mixed: fetched, then asked": 0.9705882352941176,
+          "mixed: fetched, then happens": 1.0,
+          "mixed: just named, compare": 1.0,
+          "mixed: just named, is it hot or loud": 1.0,
+          "mixed: just named, then happens": 1.0,
+          "mixed: sensed, then happens": 1.0,
+          "mixed: told, then happens, changed": 0.9743589743589743,
+          "the thing nothing happened to": 0.9875,
+          "why": 0.9411764705882353,
+          "wish": 1.0
+        }
+      },
+      "one_talk_trials": {
+        "after events, changed": 31,
+        "after events, unchanged": 40,
+        "compare": 35,
+        "happen": 100,
+        "how": 40,
+        "is it hot or loud": 59,
+        "make": 40,
+        "mixed: asks what a new thing is": 12,
+        "mixed: fetched, then asked": 34,
+        "mixed: fetched, then happens": 40,
+        "mixed: just named, compare": 11,
+        "mixed: just named, is it hot or loud": 18,
+        "mixed: just named, then happens": 7,
+        "mixed: sensed, then happens": 24,
+        "mixed: told, then happens, changed": 39,
+        "the thing nothing happened to": 80,
+        "why": 17,
+        "wish": 40
+      }
+    }
+  ]
+}

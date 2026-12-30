@@ -496,7 +496,7 @@ function drawBrainFrame() {
     }
   }
 
-  // 3. Base neurons (932 real dots)
+  // 3. One dot per neuron in the loaded checkpoint
   for (let i = 0; i < state.neuronPos.length; i++) {
     const p = state.neuronPos[i];
     if (!p) continue;
@@ -967,6 +967,8 @@ async function loadGptInfo() {
     }
     pill.textContent = `${info.total_neurons.toLocaleString()} neurons · ${info.attention_heads} heads · Stage ${info.stage} · ${info.known_nouns.length} nouns`;
   } catch (err) {
+    const status = document.getElementById("gptStatusPill");
+    if (status) status.textContent = "Speech checkpoint unavailable";
     console.warn("GPT info unavailable:", err);
   }
 }

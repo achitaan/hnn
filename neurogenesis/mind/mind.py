@@ -203,11 +203,11 @@ class Mind(Readings, Recall):
     @classmethod
     def of(cls, talk: Conversation, *skills: Any, **more: Any) -> "Mind":
         """The same brain as in the conversation, with these skills as well."""
-        mind = cls(talk.model, talk.listener, *skills, **more, **{k: getattr(talk, k) for k in ("events", "words", "speaker", "together", "order")})
+        mind = cls(talk.model, talk.listener, *skills, **more, **{k: getattr(talk, k) for k in ("events", "words", "speaker", "together", "order", "dictionary")})
         mind.worked_out = talk.worked_out
         return mind
 
-    _STANDING = (*Recall._STANDING, "sensed", "places", "states", "story", "told_last", "unknown")
+    _STANDING = (*Recall._STANDING, "sensed", "places", "states", "story", "told_last", "unknown", "guess")
 
     # -- What all skills live through --------------------------------------------------
     @property
@@ -391,6 +391,10 @@ class Mind(Readings, Recall):
         return (bool(self.unknown) or self._asks_for_what_was_said(words)
                 or self._calls_for(words, wish=self.actor is not None and self.wishes is not None) != TALK)
 
+    def begin_turn(self, words: Sequence[str]) -> None:
+        super().begin_turn(words)
+        self.guess = None
+
     def say(self, text: str) -> Reply:
         self.used_tool, self.calls = None, []
         about_photo = self.photos.answer(self, text.lower().strip()) if self.photos is not None else None
@@ -405,6 +409,8 @@ class Mind(Readings, Recall):
                 return Reply(learned, DEFINE, self.last, self._ties)
         for word in words:
             self._study(word)
+        if self.puzzle is None and self.guess is None and self._asks_about_then(words):
+            return super()._reply(words)
         settled, told = self._settle(words), len(self.diary.told)
         if settled is not None:
             if told == self._before_last:                  # nothing came of it that could be asked for on another day

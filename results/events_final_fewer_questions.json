@@ -1,0 +1,316 @@
+{
+  "seeds": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008
+  ],
+  "summary": {
+    "before: active, doer": {
+      "mean": 0.0375,
+      "std": 0.035355339059327376
+    },
+    "before: active, done to": {
+      "mean": 0.334375,
+      "std": 0.1082080605823799
+    },
+    "before: all": {
+      "mean": 0.175,
+      "std": 0.052756071925419167
+    },
+    "before: familiar verbs": {
+      "mean": 0.17956424732038345,
+      "std": 0.05945397016704322
+    },
+    "before: new verbs": {
+      "mean": 0.16794516812917357,
+      "std": 0.059396670354150576
+    },
+    "before: passive, doer": {
+      "mean": 0.275,
+      "std": 0.08838834764831845
+    },
+    "before: passive, done to": {
+      "mean": 0.053125000000000006,
+      "std": 0.02633171804117612
+    },
+    "before: two": {
+      "mean": 0.16875,
+      "std": 0.054126587736527426
+    },
+    "brain: active, doer": {
+      "mean": 0.934375,
+      "std": 0.07899515412352838
+    },
+    "brain: active, done to": {
+      "mean": 0.9437500000000001,
+      "std": 0.07261843774138908
+    },
+    "brain: all": {
+      "mean": 0.9632812500000001,
+      "std": 0.035826935899369076
+    },
+    "brain: familiar verbs": {
+      "mean": 0.951816405430904,
+      "std": 0.04327242730135759
+    },
+    "brain: new verbs": {
+      "mean": 0.9749954066782064,
+      "std": 0.032664944223521196
+    },
+    "brain: ordinary unchanged": {
+      "mean": 0.9875,
+      "std": 0.021650635094610987
+    },
+    "brain: passive, doer": {
+      "mean": 0.9875,
+      "std": 0.017677669529663705
+    },
+    "brain: passive, done to": {
+      "mean": 0.9875,
+      "std": 0.017677669529663705
+    },
+    "brain: two": {
+      "mean": 0.925,
+      "std": 0.07603453162872774
+    },
+    "first_named: active, doer": {
+      "mean": 1.0,
+      "std": 0.0
+    },
+    "first_named: active, done to": {
+      "mean": 1.0,
+      "std": 0.0
+    },
+    "first_named: all": {
+      "mean": 0.5,
+      "std": 0.0
+    },
+    "first_named: passive, doer": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "first_named: passive, done to": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "first_named: two": {
+      "mean": 0.5,
+      "std": 0.0
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 1001,
+      "brain: active, doer": 1.0,
+      "brain: all": 0.99375,
+      "brain: familiar verbs": 0.9885057471264368,
+      "before: active, doer": 0.025,
+      "before: all": 0.16875,
+      "before: familiar verbs": 0.21839080459770116,
+      "first_named: active, doer": 1.0,
+      "first_named: all": 0.5,
+      "brain: two": 0.975,
+      "before: two": 0.225,
+      "first_named: two": 0.5,
+      "brain: ordinary unchanged": 1.0,
+      "brain: passive, doer": 0.975,
+      "brain: new verbs": 1.0,
+      "before: passive, doer": 0.275,
+      "before: new verbs": 0.1095890410958904,
+      "first_named: passive, doer": 0.0,
+      "brain: active, done to": 1.0,
+      "before: active, done to": 0.3,
+      "first_named: active, done to": 1.0,
+      "brain: passive, done to": 1.0,
+      "before: passive, done to": 0.075,
+      "first_named: passive, done to": 0.0
+    },
+    {
+      "seed": 1002,
+      "brain: active, doer": 0.825,
+      "brain: all": 0.91875,
+      "brain: familiar verbs": 0.9012345679012346,
+      "before: active, doer": 0.05,
+      "before: all": 0.25,
+      "before: familiar verbs": 0.2839506172839506,
+      "first_named: active, doer": 1.0,
+      "first_named: all": 0.5,
+      "brain: two": 0.775,
+      "before: two": 0.175,
+      "first_named: two": 0.5,
+      "brain: ordinary unchanged": 0.95,
+      "brain: passive, doer": 1.0,
+      "brain: new verbs": 0.9367088607594937,
+      "before: passive, doer": 0.425,
+      "before: new verbs": 0.21518987341772153,
+      "first_named: passive, doer": 0.0,
+      "brain: active, done to": 0.85,
+      "before: active, done to": 0.475,
+      "first_named: active, done to": 1.0,
+      "brain: passive, done to": 1.0,
+      "before: passive, done to": 0.05,
+      "first_named: passive, done to": 0.0
+    },
+    {
+      "seed": 1003,
+      "brain: active, doer": 0.975,
+      "brain: all": 0.96875,
+      "brain: new verbs": 1.0,
+      "before: active, doer": 0.0,
+      "before: all": 0.1875,
+      "before: new verbs": 0.18666666666666668,
+      "first_named: active, doer": 1.0,
+      "first_named: all": 0.5,
+      "brain: two": 0.975,
+      "before: two": 0.1,
+      "first_named: two": 0.5,
+      "brain: ordinary unchanged": 1.0,
+      "brain: passive, doer": 0.95,
+      "before: passive, doer": 0.25,
+      "first_named: passive, doer": 0.0,
+      "brain: active, done to": 1.0,
+      "brain: familiar verbs": 0.9411764705882353,
+      "before: active, done to": 0.4,
+      "before: familiar verbs": 0.18823529411764706,
+      "first_named: active, done to": 1.0,
+      "brain: passive, done to": 0.95,
+      "before: passive, done to": 0.1,
+      "first_named: passive, done to": 0.0
+    },
+    {
+      "seed": 1004,
+      "brain: active, doer": 1.0,
+      "brain: all": 0.9875,
+      "brain: new verbs": 1.0,
+      "before: active, doer": 0.05,
+      "before: all": 0.08125,
+      "before: new verbs": 0.06493506493506493,
+      "first_named: active, doer": 1.0,
+      "first_named: all": 0.5,
+      "brain: two": 0.975,
+      "before: two": 0.125,
+      "first_named: two": 0.5,
+      "brain: ordinary unchanged": 1.0,
+      "brain: passive, doer": 0.975,
+      "before: passive, doer": 0.125,
+      "first_named: passive, doer": 0.0,
+      "brain: active, done to": 1.0,
+      "before: active, done to": 0.125,
+      "first_named: active, done to": 1.0,
+      "brain: passive, done to": 0.975,
+      "brain: familiar verbs": 0.9759036144578314,
+      "before: passive, done to": 0.025,
+      "before: familiar verbs": 0.0963855421686747,
+      "first_named: passive, done to": 0.0
+    },
+    {
+      "seed": 1005,
+      "brain: active, doer": 1.0,
+      "brain: all": 1.0,
+      "brain: familiar verbs": 1.0,
+      "before: active, doer": 0.1,
+      "before: all": 0.20625,
+      "before: familiar verbs": 0.16216216216216217,
+      "first_named: active, doer": 1.0,
+      "first_named: all": 0.5,
+      "brain: two": 1.0,
+      "before: two": 0.175,
+      "first_named: two": 0.5,
+      "brain: ordinary unchanged": 1.0,
+      "brain: passive, doer": 1.0,
+      "brain: new verbs": 1.0,
+      "before: passive, doer": 0.35,
+      "before: new verbs": 0.2441860465116279,
+      "first_named: passive, doer": 0.0,
+      "brain: active, done to": 1.0,
+      "before: active, done to": 0.325,
+      "first_named: active, done to": 1.0,
+      "brain: passive, done to": 1.0,
+      "before: passive, done to": 0.05,
+      "first_named: passive, done to": 0.0
+    },
+    {
+      "seed": 1006,
+      "brain: active, doer": 0.85,
+      "brain: all": 0.925,
+      "brain: new verbs": 0.922077922077922,
+      "before: active, doer": 0.0,
+      "before: all": 0.18125,
+      "before: new verbs": 0.18181818181818182,
+      "first_named: active, doer": 1.0,
+      "first_named: all": 0.5,
+      "brain: two": 0.85,
+      "before: two": 0.125,
+      "first_named: two": 0.5,
+      "brain: ordinary unchanged": 1.0,
+      "brain: passive, doer": 1.0,
+      "before: passive, doer": 0.3,
+      "first_named: passive, doer": 0.0,
+      "brain: active, done to": 0.85,
+      "brain: familiar verbs": 0.927710843373494,
+      "before: active, done to": 0.4,
+      "before: familiar verbs": 0.18072289156626506,
+      "first_named: active, done to": 1.0,
+      "brain: passive, done to": 1.0,
+      "before: passive, done to": 0.025,
+      "first_named: passive, done to": 0.0
+    },
+    {
+      "seed": 1007,
+      "brain: active, doer": 1.0,
+      "brain: all": 1.0,
+      "brain: familiar verbs": 1.0,
+      "before: active, doer": 0.0,
+      "before: all": 0.10625,
+      "before: familiar verbs": 0.09333333333333334,
+      "first_named: active, doer": 1.0,
+      "first_named: all": 0.5,
+      "brain: two": 0.975,
+      "before: two": 0.15,
+      "first_named: two": 0.5,
+      "brain: ordinary unchanged": 1.0,
+      "brain: passive, doer": 1.0,
+      "brain: new verbs": 1.0,
+      "before: passive, doer": 0.175,
+      "before: new verbs": 0.11764705882352941,
+      "first_named: passive, doer": 0.0,
+      "brain: active, done to": 1.0,
+      "before: active, done to": 0.225,
+      "first_named: active, done to": 1.0,
+      "brain: passive, done to": 1.0,
+      "before: passive, done to": 0.025,
+      "first_named: passive, done to": 0.0
+    },
+    {
+      "seed": 1008,
+      "brain: active, doer": 0.825,
+      "brain: all": 0.9125,
+      "brain: familiar verbs": 0.88,
+      "before: active, doer": 0.075,
+      "before: all": 0.21875,
+      "before: familiar verbs": 0.21333333333333335,
+      "first_named: active, doer": 1.0,
+      "first_named: all": 0.5,
+      "brain: two": 0.875,
+      "before: two": 0.275,
+      "first_named: two": 0.5,
+      "brain: ordinary unchanged": 0.95,
+      "brain: passive, doer": 1.0,
+      "brain: new verbs": 0.9411764705882353,
+      "before: passive, doer": 0.3,
+      "before: new verbs": 0.2235294117647059,
+      "first_named: passive, doer": 0.0,
+      "brain: active, done to": 0.85,
+      "before: active, done to": 0.425,
+      "first_named: active, done to": 1.0,
+      "brain: passive, done to": 0.975,
+      "before: passive, done to": 0.075,
+      "first_named: passive, done to": 0.0
+    }
+  ]
+}

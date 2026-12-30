@@ -171,7 +171,9 @@ def choose_objects(model: SpikingCorticalTransformer, seed: int, per_kind: int =
                 res = model.think_and_generate(q.prompt, max_gen_tokens=1)
             else:
                 scene = f"i see a {' , a '.join(q.scene)} . i look at the {q.scene[q.previous_slot]} ."
-                model.think_turn(scene, max_gen_tokens=1, reset=True)
+                first = model.think_turn(scene, max_gen_tokens=1, reset=True)
+                if first.simultaneous_count:
+                    raise AssertionError(f"simultaneous spikes on {scene!r}")
                 res = model.think_turn(f"{q.question} .", max_gen_tokens=1)
             if res.simultaneous_count:
                 raise AssertionError(f"simultaneous spikes on {q.prompt!r}")
@@ -239,6 +241,13 @@ def evaluate_forgetting(
     return out
 
 
+def withheld_folds(seed: int, folds: int = 4) -> List[Set[Tuple[str, str]]]:
+    """Splits every sensible object/action combination into parts, each to be left untold once."""
+    combos = [(c, a) for c in CORE_CONCEPTS for a in _actions_for(c)]
+    order = np.random.default_rng(seed + 80_000).permutation(len(combos))
+    return [{combos[int(i)] for i in order[fold::folds]} for fold in range(folds)]
+
+
 def untold_learners(
     model: SpikingCorticalTransformer, seed: int, folds: int = 4
 ) -> Iterator[Tuple[SpikingCorticalTransformer, Set[Tuple[str, str]]]]:
@@ -247,19 +256,17 @@ def untold_learners(
     combinations, which are returned with each; over all folds each combination is withheld once.
     """
     episodes = build_reasoning_datasets(seed=seed)["train"]
-    combos = [(c, a) for c in CORE_CONCEPTS for a in _actions_for(c)]
-    order = np.random.default_rng(seed + 80_000).permutation(len(combos))
-    for fold in range(folds):
-        withheld = {combos[int(i)] for i in order[fold::folds]}
+    for withheld in withheld_folds(seed, folds):
         told = [ep for ep in episodes if (ep.target_noun, ep.action_mode) not in withheld]
         learner = SpikingCorticalTransformer(
             sensory_brain=copy.deepcopy(model.sensory_brain), seed=seed,
-            learned_attention=model.learned_attention,
+            learned_attention=model.learned_attention, learned_operations=model.operations is not None,
         )
         if model.learned_attention:  # keep what the brain learned from pointing
             words = "HEARD_WORD->MEANING"
             learner.cortex.syn_weight[learner.cortex.groups[words].slice] = model.cortex.syn_weight[model.cortex.groups[words].slice]
             learner.heard_words = dict(model.heard_words)
+            learner.operations = copy.deepcopy(model.operations)
         hear_episodes(learner, told)
         learner.consolidate_sleep(told, n_replay=36)
         yield learner, withheld

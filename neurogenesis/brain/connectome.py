@@ -1735,6 +1735,7 @@ class NeuroGenesisBrain:
         p.parent.mkdir(parents=True, exist_ok=True)
         meta = {
             "seed": self.seed,
+            "rng_state": self.rng.bit_generator.state,
             "size": self.size,
             "eye_to_words": self.eye_to_words,
             "senses_to_words": self.senses_to_words,
@@ -1835,6 +1836,9 @@ class NeuroGenesisBrain:
                 **{k: next(lived[k]).copy() if k in m["senses"] else None for k in _MEMORY_SENSES},
             })
         brain.max_episodic_buffer = max(brain.max_episodic_buffer, len(brain.episodic_buffer))
+        # Resume sensory jitter and replay order. Older checkpoints only have a seed.
+        if "rng_state" in meta:
+            brain.rng.bit_generator.state = meta["rng_state"]
         return brain
 
     def summary(self) -> Dict[str, Any]:

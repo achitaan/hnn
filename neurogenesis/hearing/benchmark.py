@@ -15,10 +15,11 @@ Every seed learns to hear from scratch, from other recordings in another order. 
 
 Seeds follow `fair_benchmark`: DEV_SEEDS hear the `tuning` people, FINAL_SEEDS the `final` ones.
 
-One thread per brain, or they get in each other's way:
+First prepare the recordings and clone the AO-CHILDES transcripts into the same speech
+folder (see the hearing setup in README.md). Use one BLAS thread per brain.
 
     export OPENBLAS_NUM_THREADS=1
-    python3 -m neurogenesis.hearing.benchmark                 # 3 brains at a time; an ear takes about 35 minutes to learn
+    python3 -m neurogenesis.hearing.benchmark --workers 3     # allow about 55 minutes and 4.3 GB per ear
     python3 -m neurogenesis.hearing.benchmark --final --out results/hearing_final.json
 """
 

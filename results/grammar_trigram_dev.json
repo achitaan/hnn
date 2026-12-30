@@ -1,0 +1,195 @@
+{
+  "seeds": [1, 2, 3, 4],
+  "final": false,
+  "model": "ThreeWords",
+  "heard": [100000, 400000],
+  "source": "AO-CHILDES subset from split_childes(seed, 400000). First n utterances, first 600 test swaps.",
+  "items": "Pair instances from dev_items(). The alternate for each practice item is its negative example.",
+  "summary": {
+    "grammar": {
+      "100000": 0.6374589550714425,
+      "400000": 0.6543187818529073,
+      "longer_minus_shorter": {"mean": 0.01685982678146483, "low": -0.004150817815041605, "high": 0.03787047137797127}
+    },
+    "vocabulary": {
+      "100000": 0.5351851851851852,
+      "400000": 0.6041666666666666,
+      "longer_minus_shorter": {"mean": 0.06898148148148148, "low": -0.024992299815897054, "high": 0.16295526277886002}
+    },
+    "swapped": {
+      "100000": 0.915,
+      "400000": 0.9277083333333334,
+      "longer_minus_shorter": {"mean": 0.01270833333333335, "low": 0.008067265804794594, "high": 0.017349400861872102}
+    }
+  },
+  "rows": [
+    {
+      "seed": 1,
+      "heard": 100000,
+      "n_grams": [10619, 96209, 209761],
+      "grammar": 0.6258175792301172,
+      "vocabulary": 0.5222222222222223,
+      "parts": {
+        "vocabulary/real": 0.5222222222222223,
+        "grammar/world": 0.7075757575757575,
+        "grammar/zorro": 0.6123188405797102,
+        "grammar/blimp": 0.5575581395348838
+      },
+      "swapped": 0.9191666666666667,
+      "swapped_right": 548,
+      "swapped_tied": 7,
+      "overlap": {
+        "grammar": {"pairs": 1880, "original_in_sample": 0, "alternate_in_sample": 0},
+        "vocabulary": {"pairs": 117, "original_in_sample": 0, "alternate_in_sample": 0},
+        "swapped": {"pairs": 600, "original_in_sample": 0, "alternate_in_sample": 0}
+      }
+    },
+    {
+      "seed": 1,
+      "heard": 400000,
+      "n_grams": [18984, 233316, 616564],
+      "grammar": 0.6612957175393981,
+      "vocabulary": 0.5694444444444444,
+      "parts": {
+        "vocabulary/real": 0.5694444444444444,
+        "grammar/world": 0.7606060606060606,
+        "grammar/zorro": 0.6413043478260869,
+        "grammar/blimp": 0.5819767441860466
+      },
+      "swapped": 0.935,
+      "swapped_right": 559,
+      "swapped_tied": 4,
+      "overlap": {
+        "grammar": {"pairs": 1880, "original_in_sample": 1, "alternate_in_sample": 0},
+        "vocabulary": {"pairs": 117, "original_in_sample": 7, "alternate_in_sample": 0},
+        "swapped": {"pairs": 600, "original_in_sample": 0, "alternate_in_sample": 1}
+      }
+    },
+    {
+      "seed": 2,
+      "heard": 100000,
+      "n_grams": [10565, 96557, 210387],
+      "grammar": 0.6427949872843706,
+      "vocabulary": 0.5050925925925925,
+      "parts": {
+        "vocabulary/real": 0.5050925925925925,
+        "grammar/world": 0.7106060606060607,
+        "grammar/zorro": 0.6340579710144928,
+        "grammar/blimp": 0.5837209302325582
+      },
+      "swapped": 0.9141666666666667,
+      "swapped_right": 545,
+      "swapped_tied": 7,
+      "overlap": {
+        "grammar": {"pairs": 1880, "original_in_sample": 0, "alternate_in_sample": 0},
+        "vocabulary": {"pairs": 117, "original_in_sample": 0, "alternate_in_sample": 0},
+        "swapped": {"pairs": 600, "original_in_sample": 0, "alternate_in_sample": 0}
+      }
+    },
+    {
+      "seed": 2,
+      "heard": 400000,
+      "n_grams": [19025, 233646, 617234],
+      "grammar": 0.6475533903238656,
+      "vocabulary": 0.6324074074074074,
+      "parts": {
+        "vocabulary/real": 0.6324074074074074,
+        "grammar/world": 0.7257575757575757,
+        "grammar/zorro": 0.6355072463768117,
+        "grammar/blimp": 0.5813953488372093
+      },
+      "swapped": 0.9283333333333333,
+      "swapped_right": 556,
+      "swapped_tied": 2,
+      "overlap": {
+        "grammar": {"pairs": 1880, "original_in_sample": 1, "alternate_in_sample": 0},
+        "vocabulary": {"pairs": 117, "original_in_sample": 2, "alternate_in_sample": 0},
+        "swapped": {"pairs": 600, "original_in_sample": 0, "alternate_in_sample": 0}
+      }
+    },
+    {
+      "seed": 3,
+      "heard": 100000,
+      "n_grams": [10576, 95584, 209057],
+      "grammar": 0.644704629714741,
+      "vocabulary": 0.5185185185185185,
+      "parts": {
+        "vocabulary/real": 0.5185185185185185,
+        "grammar/world": 0.7363636363636363,
+        "grammar/zorro": 0.6239130434782608,
+        "grammar/blimp": 0.5738372093023256
+      },
+      "swapped": 0.9133333333333333,
+      "swapped_right": 543,
+      "swapped_tied": 10,
+      "overlap": {
+        "grammar": {"pairs": 1880, "original_in_sample": 0, "alternate_in_sample": 0},
+        "vocabulary": {"pairs": 117, "original_in_sample": 0, "alternate_in_sample": 0},
+        "swapped": {"pairs": 600, "original_in_sample": 0, "alternate_in_sample": 0}
+      }
+    },
+    {
+      "seed": 3,
+      "heard": 400000,
+      "n_grams": [18993, 233364, 616952],
+      "grammar": 0.6562176364249166,
+      "vocabulary": 0.6236111111111111,
+      "parts": {
+        "vocabulary/real": 0.6236111111111111,
+        "grammar/world": 0.7606060606060606,
+        "grammar/zorro": 0.6318840579710145,
+        "grammar/blimp": 0.5761627906976744
+      },
+      "swapped": 0.925,
+      "swapped_right": 553,
+      "swapped_tied": 4,
+      "overlap": {
+        "grammar": {"pairs": 1880, "original_in_sample": 0, "alternate_in_sample": 0},
+        "vocabulary": {"pairs": 117, "original_in_sample": 0, "alternate_in_sample": 0},
+        "swapped": {"pairs": 600, "original_in_sample": 0, "alternate_in_sample": 0}
+      }
+    },
+    {
+      "seed": 4,
+      "heard": 100000,
+      "n_grams": [10525, 96790, 211114],
+      "grammar": 0.6365186240565411,
+      "vocabulary": 0.5949074074074074,
+      "parts": {
+        "vocabulary/real": 0.5949074074074074,
+        "grammar/world": 0.6909090909090909,
+        "grammar/zorro": 0.6355072463768117,
+        "grammar/blimp": 0.583139534883721
+      },
+      "swapped": 0.9133333333333333,
+      "swapped_right": 543,
+      "swapped_tied": 10,
+      "overlap": {
+        "grammar": {"pairs": 1880, "original_in_sample": 0, "alternate_in_sample": 0},
+        "vocabulary": {"pairs": 117, "original_in_sample": 2, "alternate_in_sample": 0},
+        "swapped": {"pairs": 600, "original_in_sample": 0, "alternate_in_sample": 0}
+      }
+    },
+    {
+      "seed": 4,
+      "heard": 400000,
+      "n_grams": [19053, 234200, 618401],
+      "grammar": 0.6522083831234489,
+      "vocabulary": 0.5912037037037037,
+      "parts": {
+        "vocabulary/real": 0.5912037037037037,
+        "grammar/world": 0.7227272727272728,
+        "grammar/zorro": 0.6391304347826088,
+        "grammar/blimp": 0.5947674418604652
+      },
+      "swapped": 0.9225,
+      "swapped_right": 553,
+      "swapped_tied": 1,
+      "overlap": {
+        "grammar": {"pairs": 1880, "original_in_sample": 0, "alternate_in_sample": 0},
+        "vocabulary": {"pairs": 117, "original_in_sample": 2, "alternate_in_sample": 0},
+        "swapped": {"pairs": 600, "original_in_sample": 0, "alternate_in_sample": 0}
+      }
+    }
+  ]
+}

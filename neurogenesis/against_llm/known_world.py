@@ -118,7 +118,7 @@ def talk(chats: Chats, seeds: Sequence[int], final: bool, conversations: int = 4
         for n in range(max(map(len, some))):
             turns = {i: t[n] for i, t in enumerate(some) if n < len(t)}
             replies = say({i: t.text + senses(t) for i, t in turns.items()})
-            if asks := {i: t.answer for i, t in turns.items() if t.answer is not None and replies[i].startswith("what does")}:
+            if asks := {i: answer for i, t in turns.items() if (answer := t.answer_to(replies[i])) is not None}:
                 replies.update(say(asks))
             for i, t in turns.items():
                 ok = bool(t.right(replies[i]))

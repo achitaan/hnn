@@ -1,0 +1,720 @@
+{
+  "seeds": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "final": false,
+  "checkpoints": "Legacy saves with seeded random streams at load",
+  "pretraining": "97f0ff1",
+  "skill_training": {
+    "together": [
+      "6e64c3c",
+      "6e64c3c",
+      "e18aedf",
+      "e18aedf"
+    ],
+    "operations": [
+      "86f80d8",
+      "86f80d8",
+      "e18aedf",
+      "e18aedf"
+    ]
+  },
+  "scoring": "99b0765",
+  "summary": {
+    "direct": {
+      "before": {
+        "together": 0.88157281916758,
+        "operations": 0.8934622504208505,
+        "operations_minus_together": {
+          "mean": 0.01188943125327055,
+          "low": -0.0013667618573886889,
+          "high": 0.025145624363929787
+        }
+      },
+      "before_all_four": {
+        "together": 0.7370668695635003,
+        "operations": 0.7640978742730765,
+        "operations_minus_together": {
+          "mean": 0.027031004709576117,
+          "low": -0.003944691867199573,
+          "high": 0.05800670128635181
+        }
+      },
+      "after": {
+        "together": 0.88157281916758,
+        "operations": 0.8934622504208505,
+        "operations_minus_together": {
+          "mean": 0.01188943125327055,
+          "low": -0.0013667618573886889,
+          "high": 0.025145624363929787
+        }
+      },
+      "after_all_four": {
+        "together": 0.7370668695635003,
+        "operations": 0.7640978742730765,
+        "operations_minus_together": {
+          "mean": 0.027031004709576117,
+          "low": -0.003944691867199573,
+          "high": 0.05800670128635181
+        }
+      }
+    },
+    "twice": {
+      "before": {
+        "together": 0.10424934612360909,
+        "operations": 0.9270269473899864,
+        "operations_minus_together": {
+          "mean": 0.8227776012663773,
+          "low": 0.6657937732432835,
+          "high": 0.9797614292894712
+        }
+      },
+      "before_all_four": {
+        "together": 0.0,
+        "operations": 0.7640978742730765,
+        "operations_minus_together": {
+          "mean": 0.7640978742730765,
+          "low": 0.655233295546157,
+          "high": 0.8729624529999961
+        }
+      },
+      "after": {
+        "together": 0.04631328107258868,
+        "operations": 0.9270269473899864,
+        "operations_minus_together": {
+          "mean": 0.8807136663173978,
+          "low": 0.8358970954875828,
+          "high": 0.9255302371472127
+        }
+      },
+      "after_all_four": {
+        "together": 0.0,
+        "operations": 0.7640978742730765,
+        "operations_minus_together": {
+          "mean": 0.7640978742730765,
+          "low": 0.655233295546157,
+          "high": 0.8729624529999961
+        }
+      }
+    },
+    "invented": {
+      "before": {
+        "together": 0.12316267444931528,
+        "operations": 0.9131346966852779,
+        "operations_minus_together": {
+          "mean": 0.7899720222359625,
+          "low": 0.6066707615456687,
+          "high": 0.9732732829262564
+        }
+      },
+      "before_all_four": {
+        "together": 0.0,
+        "operations": 0.7640978742730765,
+        "operations_minus_together": {
+          "mean": 0.7640978742730765,
+          "low": 0.655233295546157,
+          "high": 0.8729624529999961
+        }
+      },
+      "after": {
+        "together": 0.12316267444931528,
+        "operations": 0.9131346966852779,
+        "operations_minus_together": {
+          "mean": 0.7899720222359625,
+          "low": 0.6066707615456687,
+          "high": 0.9732732829262564
+        }
+      },
+      "after_all_four": {
+        "together": 0.0,
+        "operations": 0.7640978742730765,
+        "operations_minus_together": {
+          "mean": 0.7640978742730765,
+          "low": 0.655233295546157,
+          "high": 0.8729624529999961
+        }
+      }
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 1,
+      "way": "together",
+      "scores": {
+        "direct": {
+          "before": 0.8985849056603774,
+          "before_all_four": 0.7547169811320755,
+          "after": 0.8985849056603774,
+          "after_all_four": 0.7547169811320755
+        },
+        "twice": {
+          "before": 0.04009433962264151,
+          "before_all_four": 0.0,
+          "after": 0.04009433962264151,
+          "after_all_four": 0.0
+        },
+        "invented": {
+          "before": 0.29245283018867924,
+          "before_all_four": 0.0,
+          "after": 0.29245283018867924,
+          "after_all_four": 0.0
+        }
+      },
+      "trials_per_condition": 848,
+      "matched": {
+        "direct": {
+          "questions": {
+            "both": 762,
+            "before_only": 0,
+            "after_only": 0,
+            "neither": 86
+          },
+          "groups": {
+            "both": 160,
+            "before_only": 0,
+            "after_only": 0,
+            "neither": 52
+          },
+          "changed_choices": 0
+        },
+        "twice": {
+          "questions": {
+            "both": 34,
+            "before_only": 0,
+            "after_only": 0,
+            "neither": 814
+          },
+          "groups": {
+            "both": 0,
+            "before_only": 0,
+            "after_only": 0,
+            "neither": 212
+          },
+          "changed_choices": 0
+        },
+        "invented": {
+          "questions": {
+            "both": 248,
+            "before_only": 0,
+            "after_only": 0,
+            "neither": 600
+          },
+          "groups": {
+            "both": 0,
+            "before_only": 0,
+            "after_only": 0,
+            "neither": 212
+          },
+          "changed_choices": 0
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "way": "together",
+      "scores": {
+        "direct": {
+          "before": 0.8846153846153846,
+          "before_all_four": 0.7692307692307693,
+          "after": 0.8846153846153846,
+          "after_all_four": 0.7692307692307693
+        },
+        "twice": {
+          "before": 0.04487179487179487,
+          "before_all_four": 0.0,
+          "after": 0.04487179487179487,
+          "after_all_four": 0.0
+        },
+        "invented": {
+          "before": 0.05128205128205128,
+          "before_all_four": 0.0,
+          "after": 0.05128205128205128,
+          "after_all_four": 0.0
+        }
+      },
+      "trials_per_condition": 624,
+      "matched": {
+        "direct": {
+          "questions": {
+            "both": 552,
+            "before_only": 0,
+            "after_only": 0,
+            "neither": 72
+          },
+          "groups": {
+            "both": 120,
+            "before_only": 0,
+            "after_only": 0,
+            "neither": 36
+          },
+          "changed_choices": 0
+        },
+        "twice": {
+          "questions": {
+            "both": 28,
+            "before_only": 0,
+            "after_only": 0,
+            "neither": 596
+          },
+          "groups": {
+            "both": 0,
+            "before_only": 0,
+            "after_only": 0,
+            "neither": 156
+          },
+          "changed_choices": 0
+        },
+        "invented": {
+          "questions": {
+            "both": 32,
+            "before_only": 0,
+            "after_only": 0,
+            "neither": 592
+          },
+          "groups": {
+            "both": 0,
+            "before_only": 0,
+            "after_only": 0,
+            "neither": 156
+          },
+          "changed_choices": 0
+        }
+      }
+    },
+    {
+      "seed": 3,
+      "way": "together",
+      "scores": {
+        "direct": {
+          "before": 0.8316326530612245,
+          "before_all_four": 0.6326530612244898,
+          "after": 0.8316326530612245,
+          "after_all_four": 0.6326530612244898
+        },
+        "twice": {
+          "before": 0.0625,
+          "before_all_four": 0.0,
+          "after": 0.061224489795918366,
+          "after_all_four": 0.0
+        },
+        "invented": {
+          "before": 0.10204081632653061,
+          "before_all_four": 0.0,
+          "after": 0.10204081632653061,
+          "after_all_four": 0.0
+        }
+      },
+      "trials_per_condition": 784,
+      "matched": {
+        "direct": {
+          "questions": {
+            "both": 652,
+            "before_only": 0,
+            "after_only": 0,
+            "neither": 132
+          },
+          "groups": {
+            "both": 124,
+            "before_only": 0,
+            "after_only": 0,
+            "neither": 72
+          },
+          "changed_choices": 0
+        },
+        "twice": {
+          "questions": {
+            "both": 48,
+            "before_only": 1,
+            "after_only": 0,
+            "neither": 735
+          },
+          "groups": {
+            "both": 0,
+            "before_only": 0,
+            "after_only": 0,
+            "neither": 196
+          },
+          "changed_choices": 1
+        },
+        "invented": {
+          "questions": {
+            "both": 80,
+            "before_only": 0,
+            "after_only": 0,
+            "neither": 704
+          },
+          "groups": {
+            "both": 0,
+            "before_only": 0,
+            "after_only": 0,
+            "neither": 196
+          },
+          "changed_choices": 0
+        }
+      }
+    },
+    {
+      "seed": 4,
+      "way": "together",
+      "scores": {
+        "direct": {
+          "before": 0.9114583333333334,
+          "before_all_four": 0.7916666666666666,
+          "after": 0.9114583333333334,
+          "after_all_four": 0.7916666666666666
+        },
+        "twice": {
+          "before": 0.26953125,
+          "before_all_four": 0.0,
+          "after": 0.0390625,
+          "after_all_four": 0.0
+        },
+        "invented": {
+          "before": 0.046875,
+          "before_all_four": 0.0,
+          "after": 0.046875,
+          "after_all_four": 0.0
+        }
+      },
+      "trials_per_condition": 768,
+      "matched": {
+        "direct": {
+          "questions": {
+            "both": 700,
+            "before_only": 0,
+            "after_only": 0,
+            "neither": 68
+          },
+          "groups": {
+            "both": 152,
+            "before_only": 0,
+            "after_only": 0,
+            "neither": 40
+          },
+          "changed_choices": 0
+        },
+        "twice": {
+          "questions": {
+            "both": 27,
+            "before_only": 180,
+            "after_only": 3,
+            "neither": 558
+          },
+          "groups": {
+            "both": 0,
+            "before_only": 0,
+            "after_only": 0,
+            "neither": 192
+          },
+          "changed_choices": 367
+        },
+        "invented": {
+          "questions": {
+            "both": 36,
+            "before_only": 0,
+            "after_only": 0,
+            "neither": 732
+          },
+          "groups": {
+            "both": 0,
+            "before_only": 0,
+            "after_only": 0,
+            "neither": 192
+          },
+          "changed_choices": 0
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "way": "operations",
+      "scores": {
+        "direct": {
+          "before": 0.8985849056603774,
+          "before_all_four": 0.7547169811320755,
+          "after": 0.8985849056603774,
+          "after_all_four": 0.7547169811320755
+        },
+        "twice": {
+          "before": 0.9292452830188679,
+          "before_all_four": 0.7547169811320755,
+          "after": 0.9292452830188679,
+          "after_all_four": 0.7547169811320755
+        },
+        "invented": {
+          "before": 0.9198113207547169,
+          "before_all_four": 0.7547169811320755,
+          "after": 0.9198113207547169,
+          "after_all_four": 0.7547169811320755
+        }
+      },
+      "trials_per_condition": 848,
+      "matched": {
+        "direct": {
+          "questions": {
+            "both": 762,
+            "before_only": 0,
+            "after_only": 0,
+            "neither": 86
+          },
+          "groups": {
+            "both": 160,
+            "before_only": 0,
+            "after_only": 0,
+            "neither": 52
+          },
+          "changed_choices": 0
+        },
+        "twice": {
+          "questions": {
+            "both": 788,
+            "before_only": 0,
+            "after_only": 0,
+            "neither": 60
+          },
+          "groups": {
+            "both": 160,
+            "before_only": 0,
+            "after_only": 0,
+            "neither": 52
+          },
+          "changed_choices": 0
+        },
+        "invented": {
+          "questions": {
+            "both": 780,
+            "before_only": 0,
+            "after_only": 0,
+            "neither": 68
+          },
+          "groups": {
+            "both": 160,
+            "before_only": 0,
+            "after_only": 0,
+            "neither": 52
+          },
+          "changed_choices": 0
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "way": "operations",
+      "scores": {
+        "direct": {
+          "before": 0.9038461538461539,
+          "before_all_four": 0.7948717948717948,
+          "after": 0.9038461538461539,
+          "after_all_four": 0.7948717948717948
+        },
+        "twice": {
+          "before": 0.9278846153846154,
+          "before_all_four": 0.7948717948717948,
+          "after": 0.9278846153846154,
+          "after_all_four": 0.7948717948717948
+        },
+        "invented": {
+          "before": 0.9166666666666666,
+          "before_all_four": 0.7948717948717948,
+          "after": 0.9166666666666666,
+          "after_all_four": 0.7948717948717948
+        }
+      },
+      "trials_per_condition": 624,
+      "matched": {
+        "direct": {
+          "questions": {
+            "both": 564,
+            "before_only": 0,
+            "after_only": 0,
+            "neither": 60
+          },
+          "groups": {
+            "both": 124,
+            "before_only": 0,
+            "after_only": 0,
+            "neither": 32
+          },
+          "changed_choices": 0
+        },
+        "twice": {
+          "questions": {
+            "both": 579,
+            "before_only": 0,
+            "after_only": 0,
+            "neither": 45
+          },
+          "groups": {
+            "both": 124,
+            "before_only": 0,
+            "after_only": 0,
+            "neither": 32
+          },
+          "changed_choices": 0
+        },
+        "invented": {
+          "questions": {
+            "both": 572,
+            "before_only": 0,
+            "after_only": 0,
+            "neither": 52
+          },
+          "groups": {
+            "both": 124,
+            "before_only": 0,
+            "after_only": 0,
+            "neither": 32
+          },
+          "changed_choices": 0
+        }
+      }
+    },
+    {
+      "seed": 3,
+      "way": "operations",
+      "scores": {
+        "direct": {
+          "before": 0.8469387755102041,
+          "before_all_four": 0.673469387755102,
+          "after": 0.8469387755102041,
+          "after_all_four": 0.673469387755102
+        },
+        "twice": {
+          "before": 0.9030612244897959,
+          "before_all_four": 0.673469387755102,
+          "after": 0.9030612244897959,
+          "after_all_four": 0.673469387755102
+        },
+        "invented": {
+          "before": 0.8915816326530612,
+          "before_all_four": 0.673469387755102,
+          "after": 0.8915816326530612,
+          "after_all_four": 0.673469387755102
+        }
+      },
+      "trials_per_condition": 784,
+      "matched": {
+        "direct": {
+          "questions": {
+            "both": 664,
+            "before_only": 0,
+            "after_only": 0,
+            "neither": 120
+          },
+          "groups": {
+            "both": 132,
+            "before_only": 0,
+            "after_only": 0,
+            "neither": 64
+          },
+          "changed_choices": 0
+        },
+        "twice": {
+          "questions": {
+            "both": 708,
+            "before_only": 0,
+            "after_only": 0,
+            "neither": 76
+          },
+          "groups": {
+            "both": 132,
+            "before_only": 0,
+            "after_only": 0,
+            "neither": 64
+          },
+          "changed_choices": 0
+        },
+        "invented": {
+          "questions": {
+            "both": 699,
+            "before_only": 0,
+            "after_only": 0,
+            "neither": 85
+          },
+          "groups": {
+            "both": 132,
+            "before_only": 0,
+            "after_only": 0,
+            "neither": 64
+          },
+          "changed_choices": 0
+        }
+      }
+    },
+    {
+      "seed": 4,
+      "way": "operations",
+      "scores": {
+        "direct": {
+          "before": 0.9244791666666666,
+          "before_all_four": 0.8333333333333334,
+          "after": 0.9244791666666666,
+          "after_all_four": 0.8333333333333334
+        },
+        "twice": {
+          "before": 0.9479166666666666,
+          "before_all_four": 0.8333333333333334,
+          "after": 0.9479166666666666,
+          "after_all_four": 0.8333333333333334
+        },
+        "invented": {
+          "before": 0.9244791666666666,
+          "before_all_four": 0.8333333333333334,
+          "after": 0.9244791666666666,
+          "after_all_four": 0.8333333333333334
+        }
+      },
+      "trials_per_condition": 768,
+      "matched": {
+        "direct": {
+          "questions": {
+            "both": 710,
+            "before_only": 0,
+            "after_only": 0,
+            "neither": 58
+          },
+          "groups": {
+            "both": 160,
+            "before_only": 0,
+            "after_only": 0,
+            "neither": 32
+          },
+          "changed_choices": 0
+        },
+        "twice": {
+          "questions": {
+            "both": 728,
+            "before_only": 0,
+            "after_only": 0,
+            "neither": 40
+          },
+          "groups": {
+            "both": 160,
+            "before_only": 0,
+            "after_only": 0,
+            "neither": 32
+          },
+          "changed_choices": 0
+        },
+        "invented": {
+          "questions": {
+            "both": 710,
+            "before_only": 0,
+            "after_only": 0,
+            "neither": 58
+          },
+          "groups": {
+            "both": 160,
+            "before_only": 0,
+            "after_only": 0,
+            "neither": 32
+          },
+          "changed_choices": 0
+        }
+      }
+    }
+  ]
+}

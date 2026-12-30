@@ -11,6 +11,13 @@ def test_api_end_to_end_lifecycle() -> None:
     app = create_app()
     client = TestClient(app)
 
+    page = client.get("/")
+    assert page.status_code == 200
+    for asset in ("/static/app.js", "/static/styles.css"):
+        assert asset in page.text
+        response = client.get(asset)
+        assert response.status_code == 200 and response.content
+
     r = client.get("/api/health")
     assert r.status_code == 200
     body = r.json()
@@ -56,3 +63,23 @@ def test_api_end_to_end_lifecycle() -> None:
     slp = client.post("/api/sleep", json={"cycles": 1})
     assert slp.status_code == 200
     assert slp.json()["sleep"]["sleep_cycles"] >= 1
+
+
+def test_serve_uses_selected_checkpoints_and_results(tmp_path, monkeypatch):
+    import uvicorn
+    from neurogenesis import cli
+
+    ckpt, results = tmp_path / "new", tmp_path / "results"
+    results.mkdir()
+    (results / "benchmark_report.json").write_text('{"example": 42}')
+    started = []
+
+    def run(app, **kwargs):
+        started.append(kwargs["port"])
+        assert app.state.runtime.checkpoint_dir == ckpt
+        assert app.state.runtime.results_dir == results
+        assert TestClient(app).get("/api/benchmarks").json()["report"] == {"example": 42}
+
+    monkeypatch.setattr(uvicorn, "run", run)
+    assert cli.main(["--checkpoint-dir", str(ckpt), "--results-dir", str(results), "serve", "--port", "8123"]) == 0
+    assert started == [8123]

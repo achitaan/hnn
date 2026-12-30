@@ -32,6 +32,7 @@ SOURCE = "https://s3.amazonaws.com/images.cocodataset.org"
 CAPTIONS = "annotations_trainval2017.zip"
 HOME = Path.home() / ".cache" / "neurogenesis" / "photos"
 SIDE = 96
+SPLITS = ("lessons", "talk", "more", "fresh", "dev", "final")
 
 
 def words_of(sentence: str) -> List[str]:
@@ -53,6 +54,28 @@ class Photos:
         return Photos(self.pictures[which], [self.captions[i] for i in which], self.objects[which], self.kinds)
 
 
+def _check_split_ids(home: Path, planned: Optional[Dict[str, List[int]]] = None) -> None:
+    """Check only the small ID arrays, including caches written by earlier versions."""
+    seen = set()
+    for name in SPLITS:
+        file = home / f"{name}.npz"
+        requested = (planned or {}).get(name)
+        if file.exists():
+            with np.load(file, allow_pickle=False) as data:
+                if "ids" not in data.files:
+                    raise ValueError(f"Cannot verify photo split {file} without image IDs")
+                ids = set(data["ids"].tolist())
+        else:
+            ids = set(requested or ())
+        # Failed downloads may leave a subset of the requested photos.
+        if requested and not ids.issubset(requested):
+            raise ValueError(f"Cached photo split {file} conflicts with the requested sizes or seed. "
+                             "Use the original settings or prepare a separate cache with --home.")
+        if not ids.isdisjoint(seen):
+            raise ValueError(f"Photo splits overlap in {home}. Check {file.name} before training or scoring.")
+        seen.update(ids)
+
+
 def load(split: str, home: Path = HOME) -> Photos:
     """
     `lessons`, `talk` and `more` (all from COCO's training photos, `talk` for learning to speak about photos
@@ -62,6 +85,7 @@ def load(split: str, home: Path = HOME) -> Photos:
     file = home / f"{split}.npz"
     if not file.exists():
         raise FileNotFoundError(f"{file} is missing; run python3 -m neurogenesis.world.photo_world first")
+    _check_split_ids(home)
     with np.load(file, allow_pickle=False) as d:
         captions = json.loads(str(d["captions"]))
         return Photos(d["pictures"], captions, d["objects"], tuple(str(k) for k in d["kinds"]))
@@ -108,6 +132,8 @@ def _fetch(url: str) -> Optional[np.ndarray]:
 
 
 def prepare(n_lessons: int, n_talk: int, n_more: int = 0, n_fresh: int = 0, home: Path = HOME, seed: int = 0, workers: int = 32) -> None:
+    if min(n_lessons, n_talk, n_more, n_fresh) < 0:
+        raise ValueError("Photo split sizes must be nonnegative")
     home.mkdir(parents=True, exist_ok=True)
     if not (home / CAPTIONS).exists():
         partial = home / (CAPTIONS + ".part")
@@ -128,6 +154,7 @@ def prepare(n_lessons: int, n_talk: int, n_more: int = 0, n_fresh: int = 0, home
                 splits = {"lessons": order[:n_lessons], "talk": order[n_lessons:talk], "more": order[talk:more], "fresh": order[more:more + n_fresh]}
             else:
                 splits = {"dev": order[:2500], "final": order[2500:]}
+            _check_split_ids(home, splits)
             for split, ids in splits.items():
                 if not ids or (home / f"{split}.npz").exists():
                     continue

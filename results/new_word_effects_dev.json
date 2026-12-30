@@ -1,0 +1,419 @@
+{
+  "seeds": [1, 2, 3, 4],
+  "final": false,
+  "code": "b50e19c",
+  "checkpoint": "2257606, speech model with learned operations, before conversation and skill training",
+  "method": {
+    "usual": "Standard teach_invented. Compare every rate for the two-word lessons to directions_transfer_dev and the four-word lessons to distance_dev.",
+    "held": "Use identical lessons. After every step, keep the new effect vectors only for words not already in heard_words, vocab or the original operation weights. All other vectors retain their pre-lesson values throughout training.",
+    "changed_by_usual_lessons": "Existing vectors that changed. Booleans indicate whether the largest absolute weight exceeded DOES_NOTHING before and after the lessons.",
+    "masked": "At test time replace each invented word with zayvex. In the four-word task this creates two identical questions with different correct answers in each copy.",
+    "opposite_half": "On the two-word task, add two modulo four to the original answer to the direct question. This predicts the same distance in both directions. Correctness is identical to that of the direct question on every trial.",
+    "uncertainty": "Paired Student t intervals at 95 percent over the four seeds. This comparison was chosen after inspecting development behavior."
+  },
+  "summary": {
+    "direct": {
+      "accuracy": {
+        "usual": 0.5521080841398606,
+        "held": 0.8934622504208505,
+        "held_minus_usual": {"mean": 0.3413541662809899, "low": -0.2002440880526406, "high": 0.8829524206146204}
+      },
+      "all_four": {
+        "usual": 0.355070615873345,
+        "held": 0.7640978742730764,
+        "held_minus_usual": {"mean": 0.4090272583997315, "low": -0.11990449936899511, "high": 0.9379590161684581}
+      }
+    },
+    "twice": {
+      "accuracy": {
+        "usual": 0.03192917678682503,
+        "held": 0.9270269473899865,
+        "held_minus_usual": {"mean": 0.8950977706031614, "low": 0.8326367479947419, "high": 0.957558793211581}
+      },
+      "all_four": {
+        "usual": 0.0,
+        "held": 0.7640978742730764,
+        "held_minus_usual": {"mean": 0.7640978742730765, "low": 0.655233295546157, "high": 0.8729624529999961}
+      }
+    },
+    "invented": {
+      "accuracy": {
+        "usual": 0.9131346966852778,
+        "held": 0.9196951934801497,
+        "usual_masked": 0.39499805387503334,
+        "held_masked": 0.036323828560814744,
+        "opposite_half": 0.8934622504208505,
+        "held_minus_usual": {"mean": 0.006560496794871834, "low": -0.007199898860728372, "high": 0.020320892450472042},
+        "held_minus_held_masked": {"mean": 0.883371364919335, "low": 0.8264186052659246, "high": 0.9403241245727454},
+        "usual_minus_usual_masked": {"mean": 0.5181366428102445, "low": 0.03994360050546081, "high": 0.9963296851150283},
+        "held_minus_opposite_half": {"mean": 0.026232943059299185, "low": 0.006589091184122237, "high": 0.045876794934476134}
+      },
+      "all_four": {
+        "usual": 0.7640978742730764,
+        "held": 0.7640978742730764,
+        "usual_masked": 0.2214768118785976,
+        "held_masked": 0.0,
+        "opposite_half": 0.7640978742730764,
+        "held_minus_usual": {"mean": 0.0, "low": 0.0, "high": 0.0},
+        "held_minus_held_masked": {"mean": 0.7640978742730765, "low": 0.655233295546157, "high": 0.8729624529999961},
+        "usual_minus_usual_masked": {"mean": 0.5426210623944788, "low": 0.28271435352711966, "high": 0.8025277712618379},
+        "held_minus_opposite_half": {"mean": 0.0, "low": 0.0, "high": 0.0}
+      }
+    },
+    "four_words": {
+      "accuracy": {
+        "usual": 0.9178050036970975,
+        "held": 0.9196875594906413,
+        "held_masked": 0.023885993870516275,
+        "usual_masked": 0.3538637898805204,
+        "held_minus_usual": {"mean": 0.001882555793543822, "low": -0.004447721187067782, "high": 0.008212832774155427},
+        "held_minus_held_masked": {"mean": 0.895801565620125, "low": 0.8455737025710732, "high": 0.9460294286691768},
+        "usual_minus_usual_masked": {"mean": 0.563941213816577, "low": 0.5025303467501455, "high": 0.6253520808830085}
+      },
+      "one": {
+        "usual": 0.9235549067572422,
+        "held": 0.9210371991798352,
+        "held_masked": 0.011448159180217805,
+        "usual_masked": 0.46254895395204526,
+        "held_minus_usual": {"mean": -0.0025177075774068802, "low": -0.006923018787311399, "high": 0.0018876036324976383},
+        "held_minus_held_masked": {"mean": 0.9095890399996174, "low": 0.8683361456883711, "high": 0.9508419343108636},
+        "usual_minus_usual_masked": {"mean": 0.46100595280519685, "low": 0.3120939885893106, "high": 0.6099179170210831}
+      },
+      "two": {
+        "usual": 0.9120551006369528,
+        "held": 0.9183379198014474,
+        "held_masked": 0.036323828560814744,
+        "usual_masked": 0.24517862580899558,
+        "held_minus_usual": {"mean": 0.006282819164494552, "low": -0.00464224742342023, "high": 0.017207885752409335},
+        "held_minus_held_masked": {"mean": 0.8820140912406327, "low": 0.8226928100389079, "high": 0.9413353724423574},
+        "usual_minus_usual_masked": {"mean": 0.6668764748279573, "low": 0.5418412862743411, "high": 0.7919116633815735}
+      },
+      "switched": {
+        "usual": 0.9672146738208165,
+        "held": 0.9612912668355622,
+        "held_masked": 0.0,
+        "usual_masked": 0.5449059561914389,
+        "held_minus_usual": {"mean": -0.005923406985254204, "low": -0.04335033488130159, "high": 0.031503520910793184},
+        "held_minus_held_masked": {"mean": 0.9612912668355622, "low": 0.900486588453074, "high": 1.0220959452180503},
+        "usual_minus_usual_masked": {"mean": 0.4223087176293776, "low": -0.24014419702564016, "high": 1.0847616322843954}
+      },
+      "both_correct": {
+        "usual": 0.8978421355956208,
+        "held": 0.9028272343952095,
+        "held_masked": 0.0,
+        "usual_masked": 0.13969080891382316,
+        "held_minus_usual": {"mean": 0.004985098799588805, "low": -0.013474665874575933, "high": 0.023444863473753543},
+        "held_minus_held_masked": {"mean": 0.9028272343952095, "low": 0.8369493843162551, "high": 0.9687050844741639},
+        "usual_minus_usual_masked": {"mean": 0.7581513266817976, "low": 0.6347880803573334, "high": 0.8815145730062619}
+      },
+      "both_placements": {
+        "usual": 0.8685865810402535,
+        "held": 0.8685865810402535,
+        "held_masked": 0.0,
+        "usual_masked": 0.04871669334007188,
+        "held_minus_usual": {"mean": 0.0, "low": 0.0, "high": 0.0},
+        "held_minus_held_masked": {"mean": 0.8685865810402535, "low": 0.7995061740457093, "high": 0.9376669880347978},
+        "usual_minus_usual_masked": {"mean": 0.8198698877001817, "low": 0.6705863022588552, "high": 0.9691534731415081}
+      }
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 1,
+      "initial_effects": 24,
+      "changed_by_usual_lessons": {
+        "i": [false, false],
+        "the": [false, true],
+        "one": [false, true],
+        "want": [false, false],
+        "to": [false, false],
+        "round": [true, true],
+        "brighter": [true, true],
+        "tell": [false, false],
+        "me": [false, false],
+        "how": [false, false],
+        "she": [false, true],
+        "does": [false, true]
+      },
+      "two_words": {
+        "questions": 848,
+        "before": {
+          "direct": {"accuracy": 0.8985849056603774, "all_four": 0.7547169811320755},
+          "twice": {"accuracy": 0.9292452830188679, "all_four": 0.7547169811320755}
+        },
+        "usual": {
+          "direct": {"accuracy": 0.8820754716981132, "all_four": 0.6886792452830188},
+          "twice": {"accuracy": 0.01179245283018868, "all_four": 0.0},
+          "invented": {"accuracy": 0.9198113207547169, "all_four": 0.7547169811320755}
+        },
+        "held": {
+          "direct": {"accuracy": 0.8985849056603774, "all_four": 0.7547169811320755},
+          "twice": {"accuracy": 0.9292452830188679, "all_four": 0.7547169811320755},
+          "invented": {"accuracy": 0.9198113207547169, "all_four": 0.7547169811320755}
+        },
+        "held_masked": {"invented": {"accuracy": 0.04009433962264151, "all_four": 0.0}},
+        "opposite_half": {"accuracy": 0.8985849056603774, "all_four": 0.7547169811320755},
+        "held_vs_before_changes": {"direct": 0, "twice": 0},
+        "invented_choices_changed": 8
+      },
+      "four_words": {
+        "pairs": 1696,
+        "usual": {
+          "accuracy": 0.9209905660377359,
+          "one": 0.9268867924528302,
+          "two": 0.9150943396226415,
+          "switched": 0.9740566037735849,
+          "both_correct": 0.9068396226415094,
+          "both_placements": 0.8773584905660378
+        },
+        "held": {
+          "accuracy": 0.9221698113207547,
+          "one": 0.9245283018867925,
+          "two": 0.9198113207547169,
+          "switched": 0.9528301886792453,
+          "both_correct": 0.8985849056603774,
+          "both_placements": 0.8773584905660378
+        },
+        "usual_masked": {
+          "accuracy": 0.31485849056603776,
+          "one": 0.33254716981132076,
+          "two": 0.2971698113207547,
+          "switched": 0.8643867924528302,
+          "both_correct": 0.20106132075471697,
+          "both_placements": 0.17570754716981132
+        },
+        "held_masked": {
+          "accuracy": 0.0294811320754717,
+          "one": 0.018867924528301886,
+          "two": 0.04009433962264151,
+          "switched": 0.0,
+          "both_correct": 0.0,
+          "both_placements": 0.0
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "initial_effects": 24,
+      "changed_by_usual_lessons": {
+        "i": [false, false],
+        "the": [false, true],
+        "one": [false, true],
+        "want": [false, true],
+        "to": [false, true],
+        "brighter": [true, true],
+        "tell": [false, false],
+        "me": [false, false],
+        "how": [false, false],
+        "does": [false, true],
+        "bright": [true, true],
+        "she": [false, false]
+      },
+      "two_words": {
+        "questions": 624,
+        "before": {
+          "direct": {"accuracy": 0.9038461538461539, "all_four": 0.7948717948717948},
+          "twice": {"accuracy": 0.9278846153846154, "all_four": 0.7948717948717948}
+        },
+        "usual": {
+          "direct": {"accuracy": 0.8253205128205128, "all_four": 0.6025641025641025},
+          "twice": {"accuracy": 0.05448717948717949, "all_four": 0.0},
+          "invented": {"accuracy": 0.9166666666666666, "all_four": 0.7948717948717948}
+        },
+        "held": {
+          "direct": {"accuracy": 0.9038461538461539, "all_four": 0.7948717948717948},
+          "twice": {"accuracy": 0.9278846153846154, "all_four": 0.7948717948717948},
+          "invented": {"accuracy": 0.9246794871794872, "all_four": 0.7948717948717948}
+        },
+        "held_masked": {"invented": {"accuracy": 0.02564102564102564, "all_four": 0.0}},
+        "opposite_half": {"accuracy": 0.9038461538461539, "all_four": 0.7948717948717948},
+        "held_vs_before_changes": {"direct": 0, "twice": 0},
+        "invented_choices_changed": 16
+      },
+      "four_words": {
+        "pairs": 1248,
+        "usual": {
+          "accuracy": 0.9238782051282052,
+          "one": 0.9310897435897436,
+          "two": 0.9166666666666666,
+          "switched": 0.9775641025641025,
+          "both_correct": 0.9046474358974359,
+          "both_placements": 0.8846153846153846
+        },
+        "held": {
+          "accuracy": 0.9238782051282052,
+          "one": 0.9246794871794872,
+          "two": 0.9230769230769231,
+          "switched": 0.9887820512820513,
+          "both_correct": 0.9230769230769231,
+          "both_placements": 0.8846153846153846
+        },
+        "usual_masked": {
+          "accuracy": 0.37059294871794873,
+          "one": 0.47996794871794873,
+          "two": 0.26121794871794873,
+          "switched": 0.9583333333333334,
+          "both_correct": 0.2267628205128205,
+          "both_placements": 0.0
+        },
+        "held_masked": {
+          "accuracy": 0.016025641025641024,
+          "one": 0.00641025641025641,
+          "two": 0.02564102564102564,
+          "switched": 0.0,
+          "both_correct": 0.0,
+          "both_placements": 0.0
+        }
+      }
+    },
+    {
+      "seed": 3,
+      "initial_effects": 25,
+      "changed_by_usual_lessons": {
+        "i": [false, true],
+        "the": [false, true],
+        "one": [false, true],
+        "to": [false, false],
+        "want": [false, false],
+        "tell": [false, false],
+        "me": [false, false],
+        "how": [false, false],
+        "bright": [true, true],
+        "she": [false, false],
+        "brighter": [true, true],
+        "round": [true, true],
+        "does": [false, false]
+      },
+      "two_words": {
+        "questions": 784,
+        "before": {
+          "direct": {"accuracy": 0.8469387755102041, "all_four": 0.673469387755102},
+          "twice": {"accuracy": 0.9030612244897959, "all_four": 0.673469387755102}
+        },
+        "usual": {
+          "direct": {"accuracy": 0.2002551020408163, "all_four": 0.05612244897959184},
+          "twice": {"accuracy": 0.05102040816326531, "all_four": 0.0},
+          "invented": {"accuracy": 0.8915816326530612, "all_four": 0.673469387755102}
+        },
+        "held": {
+          "direct": {"accuracy": 0.8469387755102041, "all_four": 0.673469387755102},
+          "twice": {"accuracy": 0.9030612244897959, "all_four": 0.673469387755102},
+          "invented": {"accuracy": 0.8915816326530612, "all_four": 0.673469387755102}
+        },
+        "held_masked": {"invented": {"accuracy": 0.05612244897959184, "all_four": 0.0}},
+        "opposite_half": {"accuracy": 0.8469387755102041, "all_four": 0.673469387755102},
+        "held_vs_before_changes": {"direct": 0, "twice": 0},
+        "invented_choices_changed": 22
+      },
+      "four_words": {
+        "pairs": 1568,
+        "usual": {
+          "accuracy": 0.8820153061224489,
+          "one": 0.8915816326530612,
+          "two": 0.8724489795918368,
+          "switched": 0.9413265306122449,
+          "both_correct": 0.8469387755102041,
+          "both_placements": 0.8061224489795918
+        },
+        "held": {
+          "accuracy": 0.8896683673469388,
+          "one": 0.8915816326530612,
+          "two": 0.8877551020408163,
+          "switched": 0.9107142857142857,
+          "both_correct": 0.8469387755102041,
+          "both_placements": 0.8061224489795918
+        },
+        "usual_masked": {
+          "accuracy": 0.36607142857142855,
+          "one": 0.4725765306122449,
+          "two": 0.25956632653061223,
+          "switched": 0.11862244897959184,
+          "both_correct": 0.0274234693877551,
+          "both_placements": 0.017857142857142856
+        },
+        "held_masked": {
+          "accuracy": 0.03571428571428571,
+          "one": 0.015306122448979591,
+          "two": 0.05612244897959184,
+          "switched": 0.0,
+          "both_correct": 0.0,
+          "both_placements": 0.0
+        }
+      }
+    },
+    {
+      "seed": 4,
+      "initial_effects": 24,
+      "changed_by_usual_lessons": {
+        "i": [false, true],
+        "the": [false, true],
+        "one": [false, true],
+        "want": [false, false],
+        "to": [false, false],
+        "how": [false, false],
+        "does": [false, false],
+        "me": [false, true],
+        "tell": [false, false],
+        "round": [true, true],
+        "she": [false, false],
+        "brighter": [true, true]
+      },
+      "two_words": {
+        "questions": 768,
+        "before": {
+          "direct": {"accuracy": 0.9244791666666666, "all_four": 0.8333333333333334},
+          "twice": {"accuracy": 0.9479166666666666, "all_four": 0.8333333333333334}
+        },
+        "usual": {
+          "direct": {"accuracy": 0.30078125, "all_four": 0.07291666666666667},
+          "twice": {"accuracy": 0.010416666666666666, "all_four": 0.0},
+          "invented": {"accuracy": 0.9244791666666666, "all_four": 0.8333333333333334}
+        },
+        "held": {
+          "direct": {"accuracy": 0.9244791666666666, "all_four": 0.8333333333333334},
+          "twice": {"accuracy": 0.9479166666666666, "all_four": 0.8333333333333334},
+          "invented": {"accuracy": 0.9427083333333334, "all_four": 0.8333333333333334}
+        },
+        "held_masked": {"invented": {"accuracy": 0.0234375, "all_four": 0.0}},
+        "opposite_half": {"accuracy": 0.9244791666666666, "all_four": 0.8333333333333334},
+        "held_vs_before_changes": {"direct": 0, "twice": 0},
+        "invented_choices_changed": 31
+      },
+      "four_words": {
+        "pairs": 1536,
+        "usual": {
+          "accuracy": 0.9443359375,
+          "one": 0.9446614583333334,
+          "two": 0.9440104166666666,
+          "switched": 0.9759114583333334,
+          "both_correct": 0.9329427083333334,
+          "both_placements": 0.90625
+        },
+        "held": {
+          "accuracy": 0.9430338541666666,
+          "one": 0.943359375,
+          "two": 0.9427083333333334,
+          "switched": 0.9928385416666666,
+          "both_correct": 0.9427083333333334,
+          "both_placements": 0.90625
+        },
+        "usual_masked": {
+          "accuracy": 0.3639322916666667,
+          "one": 0.5651041666666666,
+          "two": 0.16276041666666666,
+          "switched": 0.23828125,
+          "both_correct": 0.103515625,
+          "both_placements": 0.0013020833333333333
+        },
+        "held_masked": {
+          "accuracy": 0.014322916666666666,
+          "one": 0.005208333333333333,
+          "two": 0.0234375,
+          "switched": 0.0,
+          "both_correct": 0.0,
+          "both_placements": 0.0
+        }
+      }
+    }
+  ]
+}

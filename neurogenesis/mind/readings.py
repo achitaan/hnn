@@ -152,6 +152,13 @@ class Readings:
             answer = self._hear_whether(words)
             if answer is not None:
                 return answer
+        # Recall strips short asides when it hears a fact. Give the two
+        # readings the same clause here, before an aside can trigger an
+        # unrelated request for clarification and lose the fact entirely.
+        if self.gist is not None and self.puzzle is None and words[-1:] == ["."] and not set(words[:-1]) & STOPS:
+            aside = self._aside(words)
+            if aside and self._first_reading(words[aside:])[0].wants == TELL:
+                words = words[aside:]
         chosen = self._choose(words)
         if chosen is None:
             return None
@@ -324,7 +331,8 @@ def _garbled(gist: Gist, words: Sequence[str], other: Sequence[str], keep: Froze
     return out
 
 
-def learn_gist(mind: "Mind", seed: int, n: int = LISTENING, n_overheard: int = 5000, n_tried: int = 2500) -> None:
+def learn_gist(mind: "Mind", seed: int, n: int = LISTENING, n_overheard: int = 5000, n_tried: int = 2500,
+               *, gist_type: type[Gist] = Gist) -> None:
     """
     Learn to listen loosely, first without some of the wordings. When it meets those for the first time, it finds out how
     far each way of listening can be trusted with something new; only then does it learn them too. Comes after everything
@@ -332,7 +340,7 @@ def learn_gist(mind: "Mind", seed: int, n: int = LISTENING, n_overheard: int = 5
     """
     ear, rng, deeds = mind.listener, np.random.default_rng(seed + 251_000), sorted(mind._deeds())
     ways = (HOW, WHY, MAKE) if deeds else ()
-    gist = Gist(ear, mind.words, (*KINDS, *deeds, *ways, WISH, NOTHING, TAKE), seed)
+    gist = gist_type(ear, mind.words, (*KINDS, *deeds, *ways, WISH, NOTHING, TAKE), seed)
     talk, about = [], []
     lines = said_to_children()
     for i in rng.permutation(len(lines)):

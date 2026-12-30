@@ -1,6 +1,9 @@
 """Learning words from photos and captions. None of this needs the real photos."""
 
 import io
+import json
+import zipfile
+from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 import pytest
@@ -9,6 +12,7 @@ from neurogenesis.photos.benchmark import measure
 from neurogenesis.photos.deep_eye import DeepEye
 from neurogenesis.photos.eye import PLACES, Eye, FirstEye
 from neurogenesis.photos.words import PhotoWords, common_words, said_about
+from neurogenesis.world import photo_world
 from neurogenesis.world.photo_world import SIDE, Photos, Shown, shrink, words_of
 
 COLOURS = {"red": (200, 40, 40), "green": (40, 180, 40), "blue": (40, 60, 210)}
@@ -192,3 +196,30 @@ def test_photos_are_shown_in_order_without_copying_them_all():
     pictures = np.arange(10)[:, None]
     shown = Shown(pictures, np.array([3, 1, 7]))
     assert len(shown) == 3 and shown[1:9].ravel().tolist() == [1, 7]
+
+
+def test_preparing_more_photos_cannot_reuse_lesson_ids_for_testing(tmp_path, monkeypatch):
+    with zipfile.ZipFile(tmp_path / photo_world.CAPTIONS, "w") as archive:
+        for part, ids in (("val2017", range(21, 24)), ("train2017", range(1, 21))):
+            captions = [{"image_id": i, "caption": str(i)} for i in ids]
+            archive.writestr(f"annotations/captions_{part}.json", json.dumps({"annotations": captions}))
+            archive.writestr(f"annotations/instances_{part}.json", '{"annotations": [], "categories": []}')
+    monkeypatch.setattr(photo_world, "ProcessPoolExecutor", ThreadPoolExecutor)
+    monkeypatch.setattr(photo_world, "_fetch", lambda url: np.zeros((2, 2, 3), dtype=np.uint8))
+    photo_world.prepare(8, 2, 4, home=tmp_path, workers=1)
+    # Shrinking the earlier splits would place all four fresh photos in the old training set.
+    with pytest.raises(ValueError, match="split"):
+        photo_world.prepare(4, 2, 2, 4, home=tmp_path, workers=1)
+    with pytest.raises(ValueError, match="split"):
+        photo_world.prepare(8, 2, 4, 4, home=tmp_path, seed=7, workers=1)
+    assert not (tmp_path / "fresh.npz").exists()
+    photo_world.prepare(8, 2, 4, 4, home=tmp_path, workers=1)
+    assert len(photo_world.load("fresh", tmp_path)) == 4
+
+
+def test_rejects_preexisting_overlapping_photo_splits(tmp_path):
+    for name, ids in (("lessons", [1, 2]), ("fresh", [2, 3])):
+        np.savez(tmp_path / f"{name}.npz", ids=ids, pictures=np.zeros((2, 2, 2, 3)),
+                 objects=np.eye(2, dtype=bool), kinds=["dog", "cat"], captions='[["dog"], ["cat"]]')
+    with pytest.raises(ValueError, match="overlap"):
+        photo_world.load("fresh", tmp_path)

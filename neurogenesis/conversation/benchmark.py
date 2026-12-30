@@ -66,8 +66,15 @@ class Turn:
     kind: str
     text: str
     right: Callable[[str], bool]     # whether these words are a right reply
-    answer: Optional[str] = None     # what to say if the brain asks what a word means
+    answer: Optional[str] = None     # what to say if the brain asks the expected question
     again: Optional[str] = None      # the same in the wording of a lesson, to help if it was not understood
+    clarification: Optional[str] = None
+
+    def answer_to(self, question: str) -> Optional[str]:
+        """Only supply the answer for the intended question about the right word or thing."""
+        if self.clarification is not None and tokenize_text(question) == tokenize_text(self.clarification):
+            return self.answer
+        return None
 
 
 def _says(*words: str, never: Sequence[str] = ()) -> Callable[[str], bool]:
@@ -204,7 +211,8 @@ class _Bookkeeper:
                 return None
             self.scene.remove(thing)
             self.last = self.asked = None
-            return Turn("thing leaves", self.fill("remove", n=thing), _says(thing, "gone"))
+            return Turn("thing leaves", self.fill("remove", n=thing), _says(thing, "gone", never=("?",)),
+                        answer="yes .", clarification=f"is the {thing} gone ?")
         if kind == "tell":
             options = [q for q in OPPOSITE if self.values[thing][q] <= 0.3]
             if not options:
@@ -224,7 +232,8 @@ class _Bookkeeper:
                 self.words[w] = q
                 return Turn("word explained", self.fill("define", w=w, m=q), _says(w, q))
             text = self.fill("confirm", [("the", ""), (thing, "")], q=w)
-            return Turn("unknown word", text, _says("yes", thing), answer=self.pick((f"it means {q} .", f"{q} .")))
+            return Turn("unknown word", text, _says("yes", thing), answer=self.pick((f"it means {q} .", f"{q} .")),
+                        clarification=f"what does {w} mean ?")
         if kind == "use":
             fitting = [w for w, q in self.words.items() if q in self.singles_out(thing)]
             if not fitting:
@@ -283,6 +292,9 @@ WORDINGS: Dict[str, Tuple[Wordings, Wordings]] = {
     "final": (held_out.FINAL, held_out.FINAL_REFERENCES),
     "final_2": (held_out.FINAL_2, held_out.FINAL_2_REFERENCES),
     "final_3": (held_out.FINAL_3, held_out.FINAL_3_REFERENCES),
+    "watched": (held_out.WATCHED, held_out.WATCHED_REFERENCES),
+    "final_4": (held_out.FINAL_4, held_out.FINAL_4_REFERENCES),
+    "final_5": (held_out.FINAL_5, held_out.FINAL_5_REFERENCES),
     "nights": (held_out.NIGHTS, held_out.NIGHTS_REFERENCES),
     "fresh": (held_out.FRESH, held_out.FRESH_REFERENCES),
     "talk": (held_out.TALK, _POINTING),
@@ -299,8 +311,8 @@ def hold(say: Callable[[str], str], turns: Sequence[Turn], log: Optional[List[An
     out = []
     for turn in turns:
         reply = say(turn.text)
-        if turn.answer is not None and reply.startswith("what does"):
-            reply = say(turn.answer)
+        if (answer := turn.answer_to(reply)) is not None:
+            reply = say(answer)
         ok = turn.right(reply)
         out.append((turn.kind, ok))
         if log is not None:
@@ -320,6 +332,27 @@ def evaluate(start: Callable[[], Callable[[str], str]], seed: int, which: str, n
     every = [ok for v in hits.values() for ok in v]
     return {"every turn": float(np.mean(every)), "flawless conversations": float(np.mean(flawless)),
             **{k: float(np.mean(v)) for k, v in sorted(hits.items())}}
+
+
+def follow_ups(talk: Conversation, seed: int, final: bool = False, references: str = "lesson", n: int = 20) -> float:
+    """
+    How often it understands that a question is asked again about another thing: `n` conversations of
+    four questions as in the lessons, each followed by two of `SAME_AGAIN`. `references`: whose ways to point things out.
+    """
+    again = held_out.SAME_AGAIN_FINAL if final else held_out.SAME_AGAIN
+    right = []
+    for k in range(n):
+        book = _Bookkeeper(1000 * seed + k + 700_000, {**WORDINGS["lesson"][0], "same": again}, WORDINGS[references][1])
+        say = talker(talk)()
+        say(book.begin().text)
+        for _ in range(4):
+            question = next(t for t in iter(lambda: book.next("ask"), 0) if t is not None)
+            say(question.text)
+            for _ in range(2):
+                turn = next((t for t in (book.next("same") for _ in range(20)) if t is not None), None)
+                if turn is not None:
+                    right.append(turn.right(say(turn.text)))
+    return float(np.mean(right))
 
 
 def raised_brain(seed: int, folder: Path) -> SpikingCorticalTransformer:
@@ -350,13 +383,12 @@ def learn_many_names(model: SpikingCorticalTransformer, seed: int, n: int = 40) 
 
 
 def kinds_heard(seed: int, folder: Path) -> WordKinds:
-    path = folder / str(seed) / "word_kinds.npz"
-    if not path.exists():
-        path.parent.mkdir(parents=True, exist_ok=True)
+    def learn(path: Path) -> None:
         kinds = WordKinds(seed)
         kinds.listen(heard_speech())
         kinds.save(path)
-    return WordKinds.load(path)
+
+    return WordKinds.load(_made_once(folder / str(seed) / "word_kinds.npz", learn))
 
 
 def _made_once(path: Path, make: Callable[[Path], None]) -> Path:
@@ -448,7 +480,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--final", action="store_true", help="report on the reserved final seeds and wordings")
     ap.add_argument("--conversations", type=int, default=60, help="per brain and column")
     ap.add_argument("--brains", default="/tmp/neurogenesis_brains", help="where raised brains are kept")
-    ap.add_argument("--wordings", choices=("dev", "second", "third", "final", "final_2", "fresh", "everyday"), help="use these instead of the usual ones")
+    ap.add_argument("--wordings", choices=("dev", "second", "third", "final", "final_2", "final_3", "final_4", "final_5", "fresh", "everyday"), help="use these instead of the usual ones")
     ap.add_argument("--usage", action="store_true", help="only compare with and without kinds of words found in real speech")
     ap.add_argument("--workers", type=int)
     ap.add_argument("--out", type=Path)

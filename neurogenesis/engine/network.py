@@ -16,7 +16,9 @@ import ctypes
 import heapq
 import math
 import subprocess
-from dataclasses import dataclass, field
+import tempfile
+from dataclasses import dataclass
+from operator import attrgetter, is_
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
 
@@ -28,6 +30,40 @@ _CPP_SRC = _ENGINE_DIR / "spiking_core.cpp"
 _SO_PATH = _ENGINE_DIR / "libspiking_core.so"
 _LIB_CACHE: Optional[ctypes.CDLL] = None
 
+# Match std::exp(float) in the C++ kernel. Python's math.exp uses double
+# precision, which occasionally rounds to a different final float32 value.
+try:
+    _EXPF = ctypes.CDLL(None).expf
+    _EXPF.argtypes = [ctypes.c_float]
+    _EXPF.restype = ctypes.c_float
+except (AttributeError, OSError, TypeError):  # systems without a global libm
+    _EXPF = None
+
+
+try:
+    _FMAF = ctypes.CDLL(None).fmaf
+    _FMAF.argtypes = [ctypes.c_float] * 3
+    _FMAF.restype = ctypes.c_float
+except (AttributeError, OSError, TypeError):
+    _FMAF = None
+
+
+def _decay(dt: float, inverse_tau: float) -> np.float32:
+    exponent = -dt * inverse_tau
+    if _EXPF is not None:
+        return np.float32(_EXPF(exponent))
+    return np.float32(math.exp(np.float32(exponent)))
+
+
+def _add_scaled(base: float, offset: float, scale: float) -> float:
+    # The native kernel uses std::fma(float, float, float). A separate float32
+    # multiply can round a subthreshold voltage up to the firing threshold.
+    if _FMAF is not None:
+        return _FMAF(offset, scale, base)
+    # The exact product of two float32 values fits in double precision.
+    return float(base) + float(offset) * float(scale)
+
+
 _C_I32_P = ctypes.POINTER(ctypes.c_int32)
 _C_U8_P = ctypes.POINTER(ctypes.c_uint8)
 _C_F32_P = ctypes.POINTER(ctypes.c_float)
@@ -35,12 +71,72 @@ _C_F64_P = ctypes.POINTER(ctypes.c_double)
 _C_I64_P = ctypes.POINTER(ctypes.c_int64)
 
 
-_NEURON_ARRAYS = (
-    "is_lesioned", "tau_m", "tau_theta", "tau_ref", "v_rest", "v_reset", "theta_base", "theta_adapt_inc",
+_NEURON_PARAMETERS = (
+    "tau_m", "tau_theta", "tau_ref", "v_rest", "v_reset", "theta_base", "theta_adapt_inc",
     "tau_trace_pre", "tau_trace_post", "neuron_target_rate",
-    "inv_tau_m", "inv_tau_theta", "inv_tau_trace_pre", "inv_tau_trace_post",
 )
+_INVERSE_TIMES = ("inv_tau_m", "inv_tau_theta", "inv_tau_trace_pre", "inv_tau_trace_post")
+_NEURON_ARRAYS = ("is_lesioned", *_NEURON_PARAMETERS, *_INVERSE_TIMES)
 _SYNAPSE_ARRAYS = ("syn_pre", "syn_post", "syn_weight", "syn_delay", "syn_group", "syn_w_min", "syn_w_max")
+
+
+# The native functions receive bare pointers. Check the layout when a caller
+# replaces a vector, including before plasticity between simulation runs.
+_LAYOUTS = (
+    ("n_neurons", np.uint8, ("is_inhibitory", "is_lesioned")),
+    ("n_neurons", np.float32, (*_NEURON_PARAMETERS, "v", "theta", "x_trace", "y_trace")),
+    ("n_neurons", np.float64, (*_INVERSE_TIMES, "t_last", "t_ref_end", "t_last_spike", "first_spike_time")),
+    ("n_neurons", np.int32, ("spike_count",)),
+    ("n_synapses", np.int32, ("syn_pre", "syn_post", "syn_group")),
+    ("n_synapses", np.float32, ("syn_delay", "syn_weight", "syn_w_min", "syn_w_max")),
+    ("n_groups", np.uint8, ("group_sym",)),
+    ("n_groups", np.int32, ("group_start_syn", "group_count")),
+    ("n_groups", np.float32, ("group_target_sum",)),
+)
+# CSR indices are generated together by rebuild_csr().
+_vector_refs = attrgetter(
+    *(name for _, _, names in _LAYOUTS for name in names),
+    *(f"{side}_{key}" for side in ("in", "out") for key in
+      ("row_ptr", "syn_idx", "grp_ptr", "grp_id", "grp_start", "grp_end")),
+)
+
+
+def _compatible_kernel(path: Path) -> Optional[ctypes.CDLL]:
+    """The build timestamp alone cannot identify an older checkout's kernel."""
+    try:
+        lib = ctypes.CDLL(str(path))
+        return lib if lib.neurogenesis_kernel_revision() == 3 else None
+    except (AttributeError, OSError):
+        return None
+
+
+def _open_cpp_kernel() -> Optional[ctypes.CDLL]:
+    """Try the installed library first, rebuilding once if stale or incompatible."""
+    if _SO_PATH.exists() and (not _CPP_SRC.exists() or _SO_PATH.stat().st_mtime_ns > _CPP_SRC.stat().st_mtime_ns):
+        lib = _compatible_kernel(_SO_PATH)
+        if lib is not None:
+            return lib
+    if not _CPP_SRC.exists():
+        return None
+    # Several benchmark workers can import a fresh wheel at once. Publish
+    # only complete libraries, and never truncate one already in use.
+    try:
+        with tempfile.TemporaryDirectory(dir=_SO_PATH.parent) as tmp:
+            built = Path(tmp) / _SO_PATH.name
+            cmd = [
+                "g++", "-O3", "-march=native", "-funroll-loops", "-std=c++17", "-shared", "-fPIC",
+                str(_CPP_SRC), "-o", str(built),
+            ]
+            subprocess.run(cmd, capture_output=True, check=True)
+            # Load by the unique build path. dlopen may still have the old
+            # library cached under the installed name, even after replacement.
+            lib = _compatible_kernel(built)
+            if lib is not None:
+                built.replace(_SO_PATH)
+            return lib
+    except (OSError, subprocess.CalledProcessError):
+        # Compiler unavailable or read-only installation. Use the reference engine.
+        return None
 
 
 def _load_cpp_kernel() -> Optional[ctypes.CDLL]:
@@ -48,21 +144,9 @@ def _load_cpp_kernel() -> Optional[ctypes.CDLL]:
     global _LIB_CACHE
     if _LIB_CACHE is not None:
         return _LIB_CACHE
-
-    if not _SO_PATH.exists() or (_CPP_SRC.exists() and _CPP_SRC.stat().st_mtime > _SO_PATH.stat().st_mtime):
-        if _CPP_SRC.exists():
-            cmd = [
-                "g++", "-O3", "-march=native", "-funroll-loops", "-std=c++17", "-shared", "-fPIC",
-                str(_CPP_SRC), "-o", str(_SO_PATH),
-            ]
-            res = subprocess.run(cmd, capture_output=True, text=True)
-            if res.returncode != 0:
-                return None
-
-    if not _SO_PATH.exists():
+    lib = _open_cpp_kernel()
+    if lib is None:
         return None
-
-    lib = ctypes.CDLL(str(_SO_PATH))
 
     c_i32_p = _C_I32_P
     c_u8_p = _C_U8_P
@@ -437,10 +521,6 @@ class EventDrivenSpikingNetwork:
                     f"Dale's Law violation in {name}: excitatory pre-population must have weights >= 0"
                 )
 
-        pre_list: List[int] = []
-        post_list: List[int] = []
-        w_list: List[float] = []
-
         if pairs is not None:
             pre_idx = (np.asarray(pairs[0]) + p_pre.start_idx).astype(np.int32)
             post_idx = (np.asarray(pairs[1]) + p_post.start_idx).astype(np.int32)
@@ -575,12 +655,6 @@ class EventDrivenSpikingNetwork:
 
         self.n_synapses = int(len(self.syn_pre))
 
-        # Cache compile-time 1.0 / tau reciprocals (eliminates per-call divisions in C++ kernel)
-        self.inv_tau_m = np.ascontiguousarray(1.0 / self.tau_m.astype(np.float64), dtype=np.float64)
-        self.inv_tau_theta = np.ascontiguousarray(1.0 / self.tau_theta.astype(np.float64), dtype=np.float64)
-        self.inv_tau_trace_pre = np.ascontiguousarray(1.0 / self.tau_trace_pre.astype(np.float64), dtype=np.float64)
-        self.inv_tau_trace_post = np.ascontiguousarray(1.0 / self.tau_trace_post.astype(np.float64), dtype=np.float64)
-
         self.group_sym = np.array(
             [1 if self.groups[g].symmetric_stdp else 0 for g in self.group_order],
             dtype=np.uint8,
@@ -640,7 +714,14 @@ class EventDrivenSpikingNetwork:
         for key, value in list(self.__dict__.items()):
             if isinstance(value, np.ndarray) and value.shape == (old_n,) and not key.startswith(("syn_", "group_", "_")):
                 setattr(self, key, np.ascontiguousarray(value[like]))
+        # Copy the population's parameters, never a neighbour's firing history.
         self.is_lesioned[is_new] = 0
+        self.v[is_new] = self.v_rest[is_new]
+        self.theta[is_new] = self.theta_base[is_new]
+        self.t_last[is_new] = self.spike_count[is_new] = 0
+        self.t_ref_end[is_new] = self.t_last_spike[is_new] = -1e9
+        self.x_trace[is_new] = self.y_trace[is_new] = 0
+        self.first_spike_time[is_new] = -1.0
         self._n_neurons = self.n_neurons = len(like)
 
         parts: Dict[str, List[np.ndarray]] = {k: [] for k in ("pre", "post", "weight", "delay")}
@@ -726,7 +807,17 @@ class EventDrivenSpikingNetwork:
         )
 
     def rebuild_csr(self) -> None:
-        """Build outgoing/incoming CSR adjacency and per-neuron group-run headers for active-group fast-skip."""
+        """Rebuild adjacency, inverse time constants and native pointers.
+
+        Call after editing a compiled network's time constants or connectivity.
+        Ordinary weight updates do not require rebuilding.
+        """
+        # The two engines use the same derived decay constants.
+        self.inv_tau_m = np.ascontiguousarray(1.0 / self.tau_m.astype(np.float64), dtype=np.float64)
+        self.inv_tau_theta = np.ascontiguousarray(1.0 / self.tau_theta.astype(np.float64), dtype=np.float64)
+        self.inv_tau_trace_pre = np.ascontiguousarray(1.0 / self.tau_trace_pre.astype(np.float64), dtype=np.float64)
+        self.inv_tau_trace_post = np.ascontiguousarray(1.0 / self.tau_trace_post.astype(np.float64), dtype=np.float64)
+
         out_order = np.argsort(self.syn_pre, kind="stable").astype(np.int32)
         out_counts = np.bincount(self.syn_pre, minlength=self.n_neurons)
         self.out_row_ptr = np.zeros(self.n_neurons + 1, dtype=np.int32)
@@ -879,18 +970,20 @@ class EventDrivenSpikingNetwork:
                 self._tx_arr.ctypes.data_as(_C_F32_P),
             )
 
+    def _ensure_ptr_cache(self) -> None:
+        refs = self._ptr_cache_refs
+        if refs is None or not all(map(is_, refs, _vector_refs(self))):
+            self._refresh_ptr_cache()
+
     def _refresh_ptr_cache(self) -> None:
-        self._ptr_cache_refs = (
-            self.out_row_ptr,
-            self.out_syn_idx,
-            self.in_row_ptr,
-            self.in_syn_idx,
-            self.syn_weight,
-            self.syn_post,
-            self.is_lesioned,
-            self.v,
-            self.theta_base,
-        )
+        for size, dtype, names in _LAYOUTS:
+            n = getattr(self, size)
+            for name in names:
+                values = np.require(getattr(self, name), dtype=dtype, requirements=("C", "A", "W"))
+                if values.shape != (n,):
+                    raise ValueError(f"{name} must have shape ({n},), got {values.shape}")
+                setattr(self, name, values)
+        self._ptr_cache_refs = _vector_refs(self)
         self._ptr_cache = (
             self.is_inhibitory.ctypes.data_as(_C_U8_P),
             self.is_lesioned.ctypes.data_as(_C_U8_P),
@@ -938,6 +1031,12 @@ class EventDrivenSpikingNetwork:
             self.group_sym.ctypes.data_as(_C_U8_P),
         )
 
+    def _group_vector(self, values: np.ndarray, name: str) -> np.ndarray:
+        """Each group needs one float32 value, in group order, on both backends."""
+        if values.shape != (self.n_groups,):
+            raise ValueError(f"{name} must have shape ({self.n_groups},), got {values.shape}")
+        return np.ascontiguousarray(values, dtype=np.float32)
+
     def _build_group_arrays(
         self,
         group_lr: Optional[Dict[str, float] | np.ndarray],
@@ -952,7 +1051,7 @@ class EventDrivenSpikingNetwork:
         groups_get = self.groups.get
 
         if isinstance(group_lr, np.ndarray):
-            lr_arr = group_lr
+            lr_arr = self._group_vector(group_lr, "group_lr")
         else:
             lr_arr.fill(0.0)
             if group_lr:
@@ -962,7 +1061,7 @@ class EventDrivenSpikingNetwork:
                         lr_arr[grp.group_id] = float(val)
 
         if isinstance(group_mod, np.ndarray):
-            mod_arr = group_mod
+            mod_arr = self._group_vector(group_mod, "group_mod")
         else:
             mod_arr.fill(1.0)
             if group_mod:
@@ -972,7 +1071,7 @@ class EventDrivenSpikingNetwork:
                         mod_arr[grp.group_id] = float(val)
 
         if isinstance(group_tx_gain, np.ndarray):
-            tx_arr = group_tx_gain
+            tx_arr = self._group_vector(group_tx_gain, "group_tx_gain")
         else:
             tx_arr.fill(1.0)
             if group_tx_gain:
@@ -1010,23 +1109,35 @@ class EventDrivenSpikingNetwork:
             ext_times: Continuous arrival timestamps (ms) of external sensory spikes.
             ext_neurons: Target input receptor neuron IDs.
             ext_currents: Depolarization amplitudes for each external spike.
-            t_max: Simulation horizon in milliseconds.
+            t_max: Last allowed arrival or spike emission time in milliseconds, inclusive.
             max_spikes: Safety cap on total spikes in the window.
+            min_spike_dt_epsilon: Positive, finite time separation for coincident spikes.
             reset_state: Reset membrane/traces to rest before starting.
             enable_learning: Enable local STDP weight plasticity during this run.
             group_lr: Per-pathway learning rates (developmental critical-period gating).
             group_mod: Per-pathway neuromodulator gains (ACh / DA / NE).
             group_tx_gain: Per-pathway cholinergic presynaptic transmission gain (Hasselmo 1999).
             backend: "cpp" (default fast C++17 kernel) or "python" (reference implementation).
+            reuse_edge_cache: Only for successive inference calls on this thread
+                with identical connectivity, delays, gains, lesions and weights.
+                Start each new sequence with False, including after state edits.
         """
         assert self.compiled, "Must call compile() before run()"
 
         ext_t = ext_times if (ext_times.dtype == np.float64 and ext_times.flags.c_contiguous) else np.ascontiguousarray(ext_times, dtype=np.float64)
         ext_n = ext_neurons if (ext_neurons.dtype == np.int32 and ext_neurons.flags.c_contiguous) else np.ascontiguousarray(ext_neurons, dtype=np.int32)
         ext_c = ext_currents if (ext_currents.dtype == np.float32 and ext_currents.flags.c_contiguous) else np.ascontiguousarray(ext_currents, dtype=np.float32)
-        assert len(ext_t) == len(ext_n) == len(ext_c)
+        if ext_t.ndim != 1 or ext_n.shape != ext_t.shape or ext_c.shape != ext_t.shape:
+            raise ValueError("external spike times, neurons and currents must be matching vectors")
 
         lr_arr, mod_arr, tx_arr = self._build_group_arrays(group_lr, group_mod, group_tx_gain)
+
+        # Keep timestamps in double precision even for numpy.float32 arguments.
+        t_max, min_spike_dt_epsilon = float(t_max), float(min_spike_dt_epsilon)
+        if not math.isfinite(min_spike_dt_epsilon) or min_spike_dt_epsilon <= 0:
+            raise ValueError("min_spike_dt_epsilon must be positive and finite")
+
+        self._ensure_ptr_cache()
 
         if backend == "python" or self._lib is None:
             return self._run_python_reference(
@@ -1045,21 +1156,6 @@ class EventDrivenSpikingNetwork:
             )
 
         self._ensure_out_scratch(max_spikes)
-        refs = self._ptr_cache_refs
-        if (
-            refs is None
-            or refs[0] is not self.out_row_ptr
-            or refs[1] is not self.out_syn_idx
-            or refs[2] is not self.in_row_ptr
-            or refs[3] is not self.in_syn_idx
-            or refs[4] is not self.syn_weight
-            or refs[5] is not self.syn_post
-            or refs[6] is not self.is_lesioned
-            or refs[7] is not self.v
-            or refs[8] is not self.theta_base
-        ):
-            self._refresh_ptr_cache()
-
         ptrs = self._ptr_cache
         g_ptrs = self._group_ptrs
         out_ptrs = self._out_ptrs
@@ -1127,7 +1223,11 @@ class EventDrivenSpikingNetwork:
         ltd_inactive: float,
         min_spike_dt_epsilon: float,
     ) -> SimulationResult:
-        """Pure-Python exact reference implementation of the continuous-time event queue."""
+        """Reference event queue. Keep times in float64 and currents and plasticity in float32."""
+        a_plus, a_minus, ltd_inactive = map(np.float32, (a_plus, a_minus, ltd_inactive))
+        rates = lr_arr * mod_arr
+        cutoff = np.float32(0.003)
+        pre_threshold, post_threshold = np.float32(0.02), np.float32(0.03)
         if reset_state:
             self.v[:] = self.v_rest
             self.theta[:] = self.theta_base
@@ -1173,32 +1273,38 @@ class EventDrivenSpikingNetwork:
 
             dt = t - float(self.t_last[j])
             if dt > 0.0:
-                self.v[j] = float(self.v_rest[j]) + (float(self.v[j]) - float(self.v_rest[j])) * math.exp(-dt / float(self.tau_m[j]))
-                self.theta[j] = float(self.theta_base[j]) + (float(self.theta[j]) - float(self.theta_base[j])) * math.exp(-dt / float(self.tau_theta[j]))
+                if self.v[j] != self.v_rest[j]:
+                    offset = self.v[j] - self.v_rest[j]
+                    self.v[j] = _add_scaled(self.v_rest[j], offset, _decay(dt, self.inv_tau_m[j]))
+                if self.theta[j] != self.theta_base[j]:
+                    offset = self.theta[j] - self.theta_base[j]
+                    self.theta[j] = _add_scaled(self.theta_base[j], offset, _decay(dt, self.inv_tau_theta[j]))
                 self.t_last[j] = t
 
             if syn_idx >= 0:
                 syn_ops += 1
                 g_s = int(self.syn_group[syn_idx])
-                tx_gain = float(tx_arr[g_s])
-                w = float(self.syn_weight[syn_idx])
-                eff_w = w * tx_gain
+                w = self.syn_weight[syn_idx]
                 if t >= float(self.t_ref_end[j]):
-                    self.v[j] = max(-8.0, float(self.v[j]) + eff_w)
+                    # Inference queues an already rounded current. During learning
+                    # the weight can change in flight, so C++ scales it at arrival.
+                    voltage = (_add_scaled(self.v[j], w, tx_arr[g_s]) if enable_learning
+                               else self.v[j] + w * tx_arr[g_s])
+                    self.v[j] = max(-8.0, voltage)
 
                 if enable_learning and not self.is_inhibitory[j]:
                     g = g_s
-                    lr = float(lr_arr[g]) * float(mod_arr[g])
+                    lr = rates[g]
                     if lr > 0.0 and float(self.t_last_spike[j]) > -1e8:
                         dt_post = t - float(self.t_last_spike[j])
                         if 0.05 < dt_post < 4.5 * float(self.tau_trace_post[j]):
-                            y_now = float(self.y_trace[j]) * math.exp(-dt_post / float(self.tau_trace_post[j]))
-                            if y_now > 0.03:
+                            y_now = self.y_trace[j] * _decay(dt_post, self.inv_tau_trace_post[j])
+                            if y_now > post_threshold:
                                 if self.group_sym[g]:
-                                    dw = lr * (0.75 * a_plus) * y_now * (float(self.syn_w_max[syn_idx]) - w)
+                                    dw = lr * (np.float32(0.75) * a_plus) * y_now * (self.syn_w_max[syn_idx] - w)
                                 else:
-                                    dw = -lr * a_minus * y_now * (w - float(self.syn_w_min[syn_idx]))
-                                new_w = min(max(w + dw, float(self.syn_w_min[syn_idx])), float(self.syn_w_max[syn_idx]))
+                                    dw = -lr * a_minus * y_now * (w - self.syn_w_min[syn_idx])
+                                new_w = min(max(w + dw, self.syn_w_min[syn_idx]), self.syn_w_max[syn_idx])
                                 pre_i = int(self.syn_pre[syn_idx])
                                 if not self.is_inhibitory[pre_i] and new_w < 0.0:
                                     new_w = 0.0
@@ -1212,10 +1318,11 @@ class EventDrivenSpikingNetwork:
             if float(self.v[j]) >= float(self.theta[j]) and t >= float(self.t_ref_end[j]):
                 spike_t = t
                 if spike_t <= last_global_t:
-                    if min_spike_dt_epsilon > 0.0:
-                        spike_t = last_global_t + min_spike_dt_epsilon
-                    else:
-                        sim_count += 1
+                    spike_t = last_global_t + min_spike_dt_epsilon
+                    if spike_t <= last_global_t:  # requested separation below the precision of the clock
+                        spike_t = math.nextafter(last_global_t, math.inf)
+                if spike_t > t_max:  # keep the arrival, with no post-spike effects outside the run
+                    continue
                 if spike_t <= last_global_t:
                     sim_count += 1
                 last_global_t = spike_t
@@ -1233,8 +1340,8 @@ class EventDrivenSpikingNetwork:
                 if float(self.t_last_spike[j]) > -1e8:
                     dt_sp = spike_t - float(self.t_last_spike[j])
                     if dt_sp > 0.0:
-                        self.x_trace[j] *= math.exp(-dt_sp / float(self.tau_trace_pre[j]))
-                        self.y_trace[j] *= math.exp(-dt_sp / float(self.tau_trace_post[j]))
+                        self.x_trace[j] *= _decay(dt_sp, self.inv_tau_trace_pre[j])
+                        self.y_trace[j] *= _decay(dt_sp, self.inv_tau_trace_post[j])
                 self.x_trace[j] = min(float(self.x_trace[j]) + 1.0, 4.0)
                 self.y_trace[j] = min(float(self.y_trace[j]) + 1.0, 4.0)
                 self.t_last_spike[j] = spike_t
@@ -1247,25 +1354,25 @@ class EventDrivenSpikingNetwork:
                     for idx in range(int(self.in_row_ptr[j]), int(self.in_row_ptr[j + 1])):
                         s = int(self.in_syn_idx[idx])
                         g = int(self.syn_group[s])
-                        lr = float(lr_arr[g]) * float(mod_arr[g])
+                        lr = rates[g]
                         if lr <= 0.0:
                             continue
                         pre_i = int(self.syn_pre[s])
-                        w = float(self.syn_weight[s])
+                        w = self.syn_weight[s]
                         dw = 0.0
                         causal_hit = False
                         if float(self.t_last_spike[pre_i]) > -1e8:
                             t_arr = float(self.t_last_spike[pre_i]) + float(self.syn_delay[s])
                             dt_causal = spike_t - t_arr
                             if -0.25 <= dt_causal < 4.5 * float(self.tau_trace_pre[pre_i]):
-                                x_now = float(self.x_trace[pre_i]) * math.exp(-max(0.0, dt_causal) / float(self.tau_trace_pre[pre_i]))
-                                if x_now > 0.02:
-                                    dw = lr * a_plus * x_now * (float(self.syn_w_max[s]) - w)
+                                x_now = self.x_trace[pre_i] * _decay(max(0.0, dt_causal), self.inv_tau_trace_pre[pre_i])
+                                if x_now > pre_threshold:
+                                    dw = lr * a_plus * x_now * (self.syn_w_max[s] - w)
                                     causal_hit = True
                         if not causal_hit and ltd_inactive > 0.0:
-                            dw = -lr * ltd_inactive * (w - float(self.syn_w_min[s]))
+                            dw = -lr * ltd_inactive * (w - self.syn_w_min[s])
                         if dw != 0.0:
-                            new_w = min(max(w + dw, float(self.syn_w_min[s])), float(self.syn_w_max[s]))
+                            new_w = min(max(w + dw, self.syn_w_min[s]), self.syn_w_max[s])
                             if not self.is_inhibitory[pre_i] and new_w < 0.0:
                                 new_w = 0.0
                             if self.is_inhibitory[pre_i] and new_w > 0.0:
@@ -1275,11 +1382,11 @@ class EventDrivenSpikingNetwork:
                 for idx in range(int(self.out_row_ptr[j]), int(self.out_row_ptr[j + 1])):
                     s = int(self.out_syn_idx[idx])
                     g_s = int(self.syn_group[s])
-                    tx_g = float(tx_arr[g_s])
-                    plastic_here = enable_learning and (float(lr_arr[g_s]) * float(mod_arr[g_s]) > 0.0)
+                    tx_g = tx_arr[g_s]
+                    plastic_here = enable_learning and (rates[g_s] > 0.0)
                     if tx_g == 0.0 and not plastic_here:
                         continue
-                    if not plastic_here and abs(float(self.syn_weight[s]) * tx_g) <= 0.003:
+                    if not plastic_here and abs(self.syn_weight[s] * tx_g) <= cutoff:
                         continue
                     post_k = int(self.syn_post[s])
                     if self.is_lesioned[post_k]:
@@ -1314,6 +1421,7 @@ class EventDrivenSpikingNetwork:
     ) -> None:
         """Apply homeostatic synaptic scaling and critical-period intrinsic excitability adaptation."""
         assert self.compiled
+        self._ensure_ptr_cache()
         active_arr = np.zeros(self.n_groups, dtype=np.uint8)
         for name in active_groups:
             if name in self.groups:
@@ -1349,45 +1457,42 @@ class EventDrivenSpikingNetwork:
             return
 
         # Pure-Python fallback
+        active = np.flatnonzero(active_arr)
+        theta_adapt_lr, theta_min, theta_max = map(np.float32, (theta_adapt_lr, theta_min, theta_max))
         for j in range(self.n_neurons):
             if self.is_inhibitory[j] or self.is_lesioned[j]:
                 continue
             if target_rates[j] > 0.0 and theta_adapt_lr > 0.0:
-                err = float(self.spike_count[j]) - float(target_rates[j])
-                self.theta_base[j] = np.clip(self.theta_base[j] + theta_adapt_lr * err, theta_min, theta_max)
+                err = np.float32(self.spike_count[j]) - target_rates[j]
+                self.theta_base[j] = np.clip(_add_scaled(self.theta_base[j], theta_adapt_lr, err), theta_min, theta_max)
             in_syns = self.in_syn_idx[self.in_row_ptr[j]:self.in_row_ptr[j + 1]]
             if len(in_syns) == 0:
                 continue
-            for name in active_groups:
-                if name not in self.groups:
-                    continue
-                g = self.groups[name].group_id
-                target_sum = float(self.group_target_sum[g])
+            for g in active:
+                target_sum = self.group_target_sum[g]
                 if target_sum == 0.0:
                     continue
                 mask = self.syn_group[in_syns] == g
                 g_syns = in_syns[mask]
                 if len(g_syns) == 0:
                     continue
-                s_val = float(np.sum(self.syn_weight[g_syns]))
+                # Match the sequential native sum instead of NumPy's pairwise reduction.
+                s_val = np.cumsum(self.syn_weight[g_syns], dtype=np.float32)[-1]
                 if target_sum > 0.0:
-                    if s_val > 1e-6:
-                        scale = target_sum / s_val
-                        blended = 1.0 + 0.5 * (scale - 1.0)
-                        self.syn_weight[g_syns] = np.clip(
-                            self.syn_weight[g_syns] * blended,
-                            self.syn_w_min[g_syns],
-                            self.syn_w_max[g_syns],
-                        )
+                    if not (s_val > np.float32(1e-6)):
+                        continue
+                    scale = target_sum / s_val
+                    scale = np.float32(1) + np.float32(0.5) * (scale - np.float32(1))
                 else:
                     cap = -target_sum
-                    if s_val > cap:
-                        scale = cap / s_val
-                        self.syn_weight[g_syns] = np.clip(
-                            self.syn_weight[g_syns] * scale,
-                            self.syn_w_min[g_syns],
-                            self.syn_w_max[g_syns],
-                        )
+                    if not (s_val > cap):
+                        continue
+                    scale = cap / s_val
+                # Unlike vector np.clip, clampf keeps the computed value
+                # when it equals a bound, including the sign of zero.
+                w = self.syn_weight[g_syns] * scale
+                lo, hi = self.syn_w_min[g_syns], self.syn_w_max[g_syns]
+                self.syn_weight[g_syns] = np.where(w < lo, lo, np.where(w > hi, hi, w))
 
     def apply_sleep_downscaling(
         self,
@@ -1398,6 +1503,7 @@ class EventDrivenSpikingNetwork:
     ) -> None:
         """Apply biological sleep synaptic downscaling (SHY) to sharpen memory attractors."""
         assert self.compiled
+        self._ensure_ptr_cache()
         arr = np.zeros(self.n_groups, dtype=np.uint8)
         for name in consolidate_groups:
             if name in self.groups:
@@ -1414,16 +1520,19 @@ class EventDrivenSpikingNetwork:
                 float(downscale_factor), float(prune_threshold),
             )
             return
+        downscale_factor, prune_threshold = np.float32(downscale_factor), np.float32(prune_threshold)
+        prune_scale = downscale_factor * np.float32(0.65)
         for s in range(self.n_synapses):
             g = int(self.syn_group[s])
             if arr[g] and self.syn_weight[s] > 0.0:
-                w = float(self.syn_weight[s])
-                w *= (downscale_factor * 0.65) if w < prune_threshold else downscale_factor
+                w = self.syn_weight[s]
+                w *= prune_scale if w < prune_threshold else downscale_factor
                 self.syn_weight[s] = np.clip(w, self.syn_w_min[s], self.syn_w_max[s])
 
     def apply_calcium_covariance_ltd(self, group_cov_ltd: Dict[str, float]) -> None:
         """Apply post-cycle local Shouval-Bear-Cooper calcium covariance LTD."""
         assert self.compiled
+        self._ensure_ptr_cache()
         if not group_cov_ltd:
             return
         arr = np.zeros(self.n_groups, dtype=np.float32)
@@ -1458,7 +1567,7 @@ class EventDrivenSpikingNetwork:
             if self.spike_count[pre_i] > 0 and self.spike_count[post_j] == 0:
                 w = float(self.syn_weight[s])
                 if w > float(self.syn_w_min[s]):
-                    new_w = w - ltd * (w - float(self.syn_w_min[s]))
+                    new_w = _add_scaled(w, -ltd, self.syn_weight[s] - self.syn_w_min[s])
                     self.syn_weight[s] = np.clip(new_w, self.syn_w_min[s], self.syn_w_max[s])
 
     def get_population_activity(

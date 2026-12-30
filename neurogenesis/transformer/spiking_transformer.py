@@ -65,6 +65,7 @@ from neurogenesis.transformer.episodes import (
     tokenize_text,
 )
 from neurogenesis.transformer import reasoning
+from neurogenesis.transformer.operations import Described, Operations, described_things
 from neurogenesis.transformer.word_learning import MEANINGS, NOT, WordLesson, related_slots
 from neurogenesis.world.sensory_world import (
     ATTRIBUTE_WORDS,
@@ -488,6 +489,7 @@ class SpikingCorticalTransformer:
         sensory_first_grounded: bool = True,
         learned_attention: bool = False,
         notebook: Optional[Notebook] = None,
+        learned_operations: bool = False,
     ) -> None:
         """
         `notebook`: where the brain writes down what it is told, and looks things up when it is
@@ -496,7 +498,13 @@ class SpikingCorticalTransformer:
         `learned_attention`: start without knowing what any word of a question means, and learn
         it from sentences said while the meant object is pointed at (see `learn_words`).
         When False, a hand-written word list and parser decide it (the original design).
+
+        `learned_operations`: also learn what words such as "not" and "next to" do (see
+        `operations.py`), instead of only which of the listed effects each of them has.
         """
+        if learned_operations and not learned_attention:
+            raise ValueError("learned_operations needs learned_attention")
+        self.operations: Optional[Operations] = Operations() if learned_operations else None
         self.learned_attention = learned_attention
         self.notebook = notebook
         self.max_names: Optional[int] = None   # names it gives neurons to; further ones go on paper only
@@ -657,6 +665,12 @@ class SpikingCorticalTransformer:
     def _understand(self, parsed: ParsedPrompt) -> ParsedPrompt:
         """Replace what the hand-written parser says about which object is meant and what is done to it."""
         nouns = set(self._known_names())
+        if self.operations is not None:  # which object is found in `_resolve_operations`, once the scene is in mind
+            heard = self.hear([w for w in parsed.query_tokens if w not in nouns])
+            act = next((m for _, m in heard if m in ACTION_MODES), "look_see")
+            return replace(
+                parsed, query_cues=[], negated_cues=[], position_cue=None, relation_cue=None, action_mode=act
+            )
         qualities: List[Tuple[str, str]] = []
         negated: List[Tuple[str, str]] = []
         position = relation = act = None
@@ -688,6 +702,50 @@ class SpikingCorticalTransformer:
             parsed, query_cues=qualities, negated_cues=negated, position_cue=position, relation_cue=relation,
             action_mode=act or "look_see",
         )
+
+    def _described(
+        self, words: Sequence[str], slots: Sequence[WorkingMemorySlotState], previous: Optional[int], lesson: bool = False
+    ) -> Described:
+        """What the words of a question describe, as maps over the objects in mind."""
+        n = len(slots)
+        keys = np.stack([sl.contrast_keys for sl in slots])
+        places = np.eye(n)
+        if previous is not None and not lesson and len(words) >= 2 and words[0] == "is":
+            # In "is it not hot?", the quality is being asked about. It
+            # should not compete with the subject for attention.
+            if words[1] == "it" or (words[1] == "that" and "one" not in words
+                                     and not any(sl.entity_name in words for sl in slots)):
+                return [([], places[previous])]
+        maps: Dict[str, Optional[np.ndarray]] = {a: keys[:, i] for a, i in _ATTR_TO_IDX.items()}
+        maps.update({POS_KEYS[k]: places[min(k, n - 1)] for k in range(3)}, pos_last=places[-1])
+        # Conversation may also have taught a word a grammatical role, e.g.
+        # "not" can turn a claim around. Keep its learned effect for raw prompts.
+        lit_by = {w: maps.get(meaning) for w, meaning in self.hear(list(dict.fromkeys(words)))
+                  if meaning != NOT and meaning not in REL_KEYS}
+        lit_by.update({sl.entity_name: places[i] for i, sl in enumerate(slots)})
+        if previous is not None and not lesson:
+            # A pronoun supplies a reference, so a learned step can still move
+            # away from it. Before a name or in "the thing that is cold",
+            # "that" is grammatical and must not shift the named object.
+            lit_by["it"] = places[previous]
+            lit_by["that"] = places[previous] if words and words[-1] == "that" else None
+        return described_things(words, lit_by, previous, n, lesson)
+
+    def _resolve_operations(
+        self, parsed: ParsedPrompt, slots: Sequence[WorkingMemorySlotState], previous: Optional[int] = None,
+    ) -> ParsedPrompt:
+        """Resolve raw questions only. Conversation and causal answers supply their own target."""
+        if self.operations is None:
+            return parsed
+        described = self._described(parsed.query_tokens, slots, previous)
+        found = int(np.argmax(self.operations.evidence(described)))
+        return replace(parsed, query_cues=[], position_cue=POS_KEYS[found], relation_cue=None)
+
+    def learn_operations(self, lesson: WordLesson, lr: float) -> None:
+        """Someone says a sentence and points at an object; words that describe nothing learn what they do."""
+        slots = self.encode_scene_to_working_memory(lesson.scene)
+        words = tokenize_text(lesson.question)
+        self.operations.learn(self._described(words, slots, lesson.previous_slot, lesson=True), lesson.target_slot, lr)
 
     @staticmethod
     def _imagine(meanings: Sequence[str], keys: np.ndarray, previous_slot: Optional[int]) -> List[int]:
@@ -783,6 +841,9 @@ class SpikingCorticalTransformer:
             else:
                 good[i_not] = 0.0
             bad[i_not] = 0.0 if (settled and anchor is None) else 1.0 - good[i_not]
+            if self.operations is not None:  # such words mean nothing by themselves, they do something
+                unlisted = [i_not, *(_MEANING_IDX[r] for r in REL_KEYS)]
+                good[unlisted], bad[unlisted] = 0.0, 1.0
             draw = self.rng.random(len(MEANINGS))
             ev.append((t0 + 3.0, word0 + self.heard_words[words[i]], 1.85))
             ev += [(t0 + 6.0 + 0.01 * m, meaning0 + int(m), 12.0) for m in np.nonzero(draw < good)[0]]
@@ -2111,6 +2172,18 @@ class SpikingCorticalTransformer:
             calming = np.arange(*net.populations["LM_INH"].slice.indices(net.n_neurons))
             net.sprout("LM_INH->LM_OUT", calming, np.full(len(calming), post), -1.60, self.rng.uniform(0.15, 0.25, len(calming)))
 
+    def _previous_token_id(self, token: str) -> int:
+        """Use the same syntactic classes when hearing and producing a sentence.
+
+        A token in the fixed vocabulary becomes a known noun only when the
+        sensory brain has a slot for it. The simulated world is not consulted.
+        """
+        if token in self.sensory_brain.noun_word_to_slot:
+            return self.tok2id["<UNK>"]
+        if token in _ATTR_SET:
+            return self.tok2id["<PAD>"]
+        return self.tok2id.get(token, self.tok2id["<UNK>"])
+
     def _learn_sentence(
         self, target_toks: Sequence[str], plan_idx: int, noun: str, noun_slot: int, qualities: Tuple[int, int],
         routes: Dict[str, int], lr: float, skip_after: Optional[str] = None, own_plan_only: bool = False,
@@ -2130,19 +2203,6 @@ class SpikingCorticalTransformer:
         p_route = net.populations["LM_ROUTE_CTRL"].start_idx
         p_lm = net.populations["LM_OUT"].start_idx
 
-        # Syntactic class helper (Broca's area category abstraction -> 100% zero-shot generalization to novel nouns!)
-        known_nouns_set = set(self.sensory_brain.noun_word_to_slot.keys()) | set(CONCEPT_SPECS.keys())
-        attr_set = _ATTR_SET
-        noun_cls_id = self.tok2id["<UNK>"]
-        attr_cls_id = self.tok2id["<PAD>"]
-
-        def _prev_ctx_id(tok_str: str) -> int:
-            if tok_str in known_nouns_set:
-                return noun_cls_id
-            if tok_str in attr_set:
-                return attr_cls_id
-            return self.tok2id.get(tok_str, noun_cls_id)
-
         prev_tok_str = "<BOS>"
         spikes = ties = 0
         train_step_offset = 0
@@ -2154,7 +2214,7 @@ class SpikingCorticalTransformer:
                 train_step_offset = 2
             eff_step = min(N_GEN_STEPS - 1, step_k + train_step_offset)
             tok_id = self.tok2id[tok]
-            prev_id = _prev_ctx_id(prev_tok_str)
+            prev_id = self._previous_token_id(prev_tok_str)
             route_idx = 1 if tok == noun else routes.get(tok, 0)
 
             g_lr_step: Dict[str, float] = {
@@ -2647,6 +2707,7 @@ class SpikingCorticalTransformer:
             wm_reused = False
 
         self._wm_turn_count += 1
+        parsed = self._resolve_operations(parsed, wm_slots, self._wm_last_attended_slot if wm_reused else None)
         res = self._think_and_generate_with_slots(
             prompt=prompt,
             parsed=parsed,
@@ -2697,6 +2758,7 @@ class SpikingCorticalTransformer:
             explicit_attrs=parsed.entity_explicit_attrs,
             raw_stimuli=raw_stimuli,
         )
+        parsed = self._resolve_operations(parsed, wm_slots)
         return self._think_and_generate_with_slots(
             prompt=prompt,
             parsed=parsed,
@@ -2726,19 +2788,7 @@ class SpikingCorticalTransformer:
         route_pop = net.populations["LM_ROUTE_CTRL"]
         route_names = ("SYNTAX_MODE", "ENTITY_SLOT", "ATTR1_SLOT", "ATTR2_SLOT")
 
-        known_nouns_set = set(self.sensory_brain.noun_word_to_slot.keys()) | set(CONCEPT_SPECS.keys())
-        attr_set = _ATTR_SET
-        noun_cls_id = self.tok2id["<UNK>"]
-        attr_cls_id = self.tok2id["<PAD>"]
         eos_id = self.tok2id["<EOS>"]
-
-        def _prev_ctx_id(tok_str: str) -> int:
-            if tok_str in known_nouns_set:
-                return noun_cls_id
-            if tok_str in attr_set:
-                return attr_cls_id
-            return self.tok2id.get(tok_str, noun_cls_id)
-
         gt_arr = self._gen_ext_t
         gc_arr = self._gen_ext_c
         gn_arr = self._gen_ext_n
@@ -2758,7 +2808,7 @@ class SpikingCorticalTransformer:
             if skip_after is not None and step_offset == 0 and prev_tok_str == skip_after:
                 step_offset = 2
             eff_step = min(N_GEN_STEPS - 1, step_k + step_offset)
-            prev_id = _prev_ctx_id(prev_tok_str)
+            prev_id = self._previous_token_id(prev_tok_str)
 
             # Feed ALL context & content-bridge signals continuously every step;
             # the learned spiking LM_ROUTE_CTRL + ENT/A1/A2_GATE NMDA circuit decides!
@@ -3340,6 +3390,9 @@ class SpikingCorticalTransformer:
         path.parent.mkdir(parents=True, exist_ok=True)
         sens_path = path.with_suffix(".sensory.npz")
         self.sensory_brain.save(sens_path)
+        calibration = None
+        if self.sensory_baseline_mean is not None:
+            calibration = np.stack((self.sensory_baseline_mean, self.sensory_baseline_std)).tolist()
         # Sprouted synapses can't be built again from the seed, so a grown brain saves them all
         grown = len(self.growths) > 1 and self.sprouts_speech
         synapses = {f"cortex_all_{k}": v for k, v in self.cortex.synapse_state().items()} if grown else {}
@@ -3354,11 +3407,18 @@ class SpikingCorticalTransformer:
             meta_json=json.dumps(
                 {
                     "seed": self.seed,
+                    "rng_state": self.rng.bit_generator.state,
+                    # The built-in sampler makes new views during online teaching.
+                    # Custom training worlds are supplied separately from the brain.
+                    "world_rng_state": self.world.rng.bit_generator.state if type(self.world) is EmbodiedWorld else None,
                     "stage": self.stage,
                     "sleep_cycles": self.sleep_cycles,
                     "pretrain_episodes_seen": self.pretrain_episodes_seen,
                     "sensory_first_grounded": self.sensory_first_grounded,
+                    "sensory_calibration": calibration,
                     "learned_attention": self.learned_attention,
+                    "operations": None if self.operations is None else {
+                        w: [float(x) for x in v] for w, v in self.operations.weights.items()},
                     "heard_words": self.heard_words,
                     "vocab": self.vocab,
                     "growths": self.growths,
@@ -3382,7 +3442,19 @@ class SpikingCorticalTransformer:
             use_cpp=use_cpp,
             sensory_first_grounded=bool(meta["sensory_first_grounded"]),
             learned_attention=bool(meta.get("learned_attention", False)),
+            learned_operations=meta.get("operations") is not None,
         )
+        # Sleep and new lessons can change the sensory weights without
+        # recalibrating speech. Older files use the constructor's estimate.
+        if "sensory_calibration" in meta:
+            calibration = meta["sensory_calibration"]
+            if calibration is None:
+                model.sensory_baseline_mean = model.sensory_baseline_std = None
+            else:
+                values = np.asarray(calibration, dtype=np.float32)
+                if values.shape != (2, N_ATTRS) or not np.isfinite(values).all():
+                    raise ValueError("invalid sensory calibration in checkpoint")
+                model.sensory_baseline_mean, model.sensory_baseline_std = values
         # Grow in the same steps as the saved brain did, so that it gets the same synapses
         first, *later = meta.get("growths") or [model._sizes()]
         model.sprouts_speech = bool(meta.get("sprouts_speech", False))
@@ -3396,6 +3468,8 @@ class SpikingCorticalTransformer:
             model.grow(**sizes)
         if "cortex_all_syn_pre" in data:
             model.cortex.restore_synapses({k: data[f"cortex_all_{k}"] for k in model.cortex.synapse_state()})
+        if model.operations is not None:
+            model.operations.weights = {w: np.array(v) for w, v in meta["operations"].items()}
         saved_w = data["cortex_syn_weight"].astype(np.float32)
         saved_post = data["cortex_syn_post"].astype(np.int32)
         saved_th = data["cortex_theta_base"].astype(np.float32)
@@ -3429,6 +3503,12 @@ class SpikingCorticalTransformer:
         model.vocab = list(meta["vocab"])
         model.tok2id = {t: i for i, t in enumerate(model.vocab)}
         model.id2tok = {i: t for i, t in enumerate(model.vocab)}
+        # Continue random draws for word lessons, sprouting and replay after
+        # rebuilding the network. Legacy files keep their seeded streams.
+        if "rng_state" in meta:
+            model.rng.bit_generator.state = meta["rng_state"]
+        if meta.get("world_rng_state") is not None:
+            model.world.rng.bit_generator.state = meta["world_rng_state"]
         if len(model.growths) == 1:
             model.sprouts_speech = True   # nothing has grown yet, so new words can sprout
         return model

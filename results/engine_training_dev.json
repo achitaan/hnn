@@ -1,0 +1,308 @@
+{
+  "seed": 42,
+  "baseline": "2257606088044a2a3cbeaa168cbcf894a7124525",
+  "candidate": "961c73fbefd8796ba14f45e96f8388c48ba341ca",
+  "method": "Train --everything in a fresh directory per condition. Compare every array by key, dtype, shape and bytes in C order. Compare structured metadata after removing per-stage time. Compare training history, stress and speech reports after removing paths and timing fields. Repeat the older build from scratch as a second control. The two modes have separate histories.",
+  "modes": {
+    "listed": {
+      "matches_each_previous_run": true,
+      "matching_archives": 15,
+      "matching_numeric_arrays": 238,
+      "files": {
+        "gpt_latest.consequences.npz": {"numeric_arrays": 3, "content_sha256": "43a6eb48099fe758c2f1d22907df2a25be649dd04259af82d5712651440fd33d"},
+        "gpt_latest.npz": {"numeric_arrays": 3, "content_sha256": "dc401ba9512f8d081f15e3e87ffaf6df7641f209c24dc9da2b5ac63f11887813"},
+        "gpt_latest.sensory.npz": {
+          "numeric_arrays": 23,
+          "content_sha256": "70310254a167b2933813f775dda6dfa62796f5a096b4c137fe33cb737312a493"
+        },
+        "gpt_stage_6.npz": {"numeric_arrays": 3, "content_sha256": "f519591fc13a292ac392b3393bc14cce5013059993313e01c5977c653e7dede2"},
+        "gpt_stage_6.sensory.npz": {
+          "numeric_arrays": 23,
+          "content_sha256": "bd68da3fe611b665060fc5872df58f755c0870d6e453c1ff0de2f6c1df8009a5"
+        },
+        "gpt_stage_7.consequences.npz": {"numeric_arrays": 3, "content_sha256": "43a6eb48099fe758c2f1d22907df2a25be649dd04259af82d5712651440fd33d"},
+        "gpt_stage_7.npz": {"numeric_arrays": 3, "content_sha256": "17eb27e2f060593f0c8d7ecd59d923a09566b43857adb69ef3f424ec6b9af684"},
+        "gpt_stage_7.sensory.npz": {
+          "numeric_arrays": 23,
+          "content_sha256": "70310254a167b2933813f775dda6dfa62796f5a096b4c137fe33cb737312a493"
+        },
+        "latest.npz": {
+          "numeric_arrays": 23,
+          "content_sha256": "bd68da3fe611b665060fc5872df58f755c0870d6e453c1ff0de2f6c1df8009a5"
+        },
+        "stage_1.npz": {
+          "numeric_arrays": 19,
+          "content_sha256": "4234c23680f70f48d6a05082cea96c0653cb8cbdee447d3214b1a0478bb1a6e7"
+        },
+        "stage_2.npz": {
+          "numeric_arrays": 21,
+          "content_sha256": "91b48c76a314a3933f300c1e93df4a3ab3aa2d4c3b6d38e05973250c89448d7c"
+        },
+        "stage_3.npz": {
+          "numeric_arrays": 22,
+          "content_sha256": "5268915ef63e6743e3ad4ecb0fd91a31e8d00a451f539f202f46687af783446b"
+        },
+        "stage_4.npz": {
+          "numeric_arrays": 23,
+          "content_sha256": "eacbeef8974c77d8c4a8326aebfa591b175009564db72e1bee4dbcf90728c1cb"
+        },
+        "stage_5.npz": {
+          "numeric_arrays": 23,
+          "content_sha256": "48ddfc7ad342cf8a8c68acdbfdaaa06bafca2195d0b2d3ec15c9997c71696d4d"
+        },
+        "stage_6.npz": {
+          "numeric_arrays": 23,
+          "content_sha256": "bd68da3fe611b665060fc5872df58f755c0870d6e453c1ff0de2f6c1df8009a5"
+        }
+      },
+      "report_sha256": {
+        "training_history.json": "4230d692536b71d2e88cd45e2692862df21b0d373f8e5196e3e94f319dc68d74",
+        "gpt_training_history.json": "9bf7bdc38e54b2e23b5ae0cdc81df6ba4ec27881e283290d740aa7502a843e2a",
+        "stress.json": "9f059a321b5a7a85ebfa3d1803b63ff1683f9f2a5352cfe0d0e4f79c6a99e697",
+        "scores/gpt_benchmark_report.json": "64d77accb884246accc8da2415ef75451092fef1fba0d0aa1dc690564419f39c"
+      },
+      "training": {
+        "seed": 42,
+        "train_episodes": 326,
+        "seq_epochs": 2,
+        "pretrain_total_spikes": 208469,
+        "pretrain_simultaneous_ties": 0,
+        "dales_law_valid": true
+      },
+      "unseen": {
+        "n_episodes": 80,
+        "entity_coref_acc": 1.0,
+        "attr_hit_rate": 1.0,
+        "grounded_sentence_acc": 1.0,
+        "exact_match_acc": 0.9875,
+        "hallucination_rate": 0.0,
+        "strictly_sequential": true,
+        "total_simultaneous_spikes": 0,
+        "mean_spikes_per_episode": 865.8,
+        "mean_ops_per_episode": 59528,
+        "mean_active_neuron_fraction": 0.1165
+      },
+      "stress": {
+        "hard_stress_composite": 97.929,
+        "dales_law_valid": true,
+        "strictly_sequential": true,
+        "total_simultaneous_spikes": 0,
+        "sections": {
+          "wm_3_4_entity": {
+            "n_episodes": 24,
+            "entity_coref_acc": 1.0,
+            "grounded_sentence_acc": 1.0,
+            "spoken_grounded_acc": 1.0,
+            "hallucination_rate": 0.0
+          },
+          "multi_cue_conjunction": {
+            "n_episodes": 20,
+            "entity_coref_acc": 0.95,
+            "grounded_sentence_acc": 0.95,
+            "spoken_grounded_acc": 0.95,
+            "hallucination_rate": 0.05
+          },
+          "noisy_raw_sensory": {
+            "n_episodes": 20,
+            "entity_coref_acc": 1.0,
+            "grounded_sentence_acc": 1.0,
+            "spoken_grounded_acc": 1.0,
+            "hallucination_rate": 0.0
+          },
+          "adversarial_order_swaps": {
+            "n_episodes": 28,
+            "entity_coref_acc": 0.9286,
+            "grounded_sentence_acc": 0.9286,
+            "spoken_grounded_acc": 0.9286,
+            "hallucination_rate": 0.0
+          },
+          "gabaergic_negation": {
+            "n_episodes": 12,
+            "entity_coref_acc": 1.0,
+            "grounded_sentence_acc": 1.0,
+            "spoken_grounded_acc": 1.0,
+            "hallucination_rate": 0.0
+          },
+          "novel_6_reasoning": {
+            "n_episodes": 24,
+            "entity_coref_acc": 1.0,
+            "grounded_sentence_acc": 1.0,
+            "spoken_grounded_acc": 1.0,
+            "hallucination_rate": 0.0
+          },
+          "old_24_retention": {
+            "n_episodes": 24,
+            "entity_coref_acc": 1.0,
+            "grounded_sentence_acc": 1.0,
+            "spoken_grounded_acc": 1.0,
+            "hallucination_rate": 0.0
+          },
+          "relational_cross_slot": {
+            "n_episodes": 16,
+            "entity_coref_acc": 1.0,
+            "grounded_sentence_acc": 1.0,
+            "spoken_grounded_acc": 1.0,
+            "hallucination_rate": 0.0
+          },
+          "multi_turn_working_memory": {
+            "n_episodes": 20,
+            "entity_coref_acc": 1.0,
+            "grounded_sentence_acc": 1.0,
+            "spoken_grounded_acc": 1.0,
+            "hallucination_rate": 0.0
+          }
+        }
+      }
+    },
+    "learned": {
+      "matches_each_previous_run": true,
+      "matching_archives": 15,
+      "matching_numeric_arrays": 238,
+      "files": {
+        "gpt_latest.consequences.npz": {"numeric_arrays": 3, "content_sha256": "43a6eb48099fe758c2f1d22907df2a25be649dd04259af82d5712651440fd33d"},
+        "gpt_latest.npz": {"numeric_arrays": 3, "content_sha256": "dfc291d27e3288ffae5a552aa86160c478124962ffe55ff75fed998d7c8f138f"},
+        "gpt_latest.sensory.npz": {
+          "numeric_arrays": 23,
+          "content_sha256": "70310254a167b2933813f775dda6dfa62796f5a096b4c137fe33cb737312a493"
+        },
+        "gpt_stage_6.npz": {"numeric_arrays": 3, "content_sha256": "b5c3c02222006d006a77cc643a205bdfc2c047ad13869108a88582d32b520e5e"},
+        "gpt_stage_6.sensory.npz": {
+          "numeric_arrays": 23,
+          "content_sha256": "bd68da3fe611b665060fc5872df58f755c0870d6e453c1ff0de2f6c1df8009a5"
+        },
+        "gpt_stage_7.consequences.npz": {"numeric_arrays": 3, "content_sha256": "43a6eb48099fe758c2f1d22907df2a25be649dd04259af82d5712651440fd33d"},
+        "gpt_stage_7.npz": {"numeric_arrays": 3, "content_sha256": "5c727187f55ab6a245d490aaab49ad043a9695337a369caeaee363544c03f333"},
+        "gpt_stage_7.sensory.npz": {
+          "numeric_arrays": 23,
+          "content_sha256": "70310254a167b2933813f775dda6dfa62796f5a096b4c137fe33cb737312a493"
+        },
+        "latest.npz": {
+          "numeric_arrays": 23,
+          "content_sha256": "bd68da3fe611b665060fc5872df58f755c0870d6e453c1ff0de2f6c1df8009a5"
+        },
+        "stage_1.npz": {
+          "numeric_arrays": 19,
+          "content_sha256": "4234c23680f70f48d6a05082cea96c0653cb8cbdee447d3214b1a0478bb1a6e7"
+        },
+        "stage_2.npz": {
+          "numeric_arrays": 21,
+          "content_sha256": "91b48c76a314a3933f300c1e93df4a3ab3aa2d4c3b6d38e05973250c89448d7c"
+        },
+        "stage_3.npz": {
+          "numeric_arrays": 22,
+          "content_sha256": "5268915ef63e6743e3ad4ecb0fd91a31e8d00a451f539f202f46687af783446b"
+        },
+        "stage_4.npz": {
+          "numeric_arrays": 23,
+          "content_sha256": "eacbeef8974c77d8c4a8326aebfa591b175009564db72e1bee4dbcf90728c1cb"
+        },
+        "stage_5.npz": {
+          "numeric_arrays": 23,
+          "content_sha256": "48ddfc7ad342cf8a8c68acdbfdaaa06bafca2195d0b2d3ec15c9997c71696d4d"
+        },
+        "stage_6.npz": {
+          "numeric_arrays": 23,
+          "content_sha256": "bd68da3fe611b665060fc5872df58f755c0870d6e453c1ff0de2f6c1df8009a5"
+        }
+      },
+      "report_sha256": {
+        "training_history.json": "4230d692536b71d2e88cd45e2692862df21b0d373f8e5196e3e94f319dc68d74",
+        "gpt_training_history.json": "8d2b640bd05d95b3ae0aa095b2c98a36c1260842bcce300b08fc75bb389b41e2",
+        "stress.json": "a054337ec9f2f873debc26203ca6bdf675e9ee6091acccc89161ea73d1ad6fd3",
+        "scores/gpt_benchmark_report.json": "ac51dcedf7d72b9283143945331f5406c3da58b0ec1fd14fe3889032b492b9d0"
+      },
+      "training": {
+        "seed": 42,
+        "train_episodes": 326,
+        "seq_epochs": 2,
+        "pretrain_total_spikes": 208469,
+        "pretrain_simultaneous_ties": 0,
+        "dales_law_valid": true
+      },
+      "unseen": {
+        "n_episodes": 80,
+        "entity_coref_acc": 1.0,
+        "attr_hit_rate": 1.0,
+        "grounded_sentence_acc": 1.0,
+        "exact_match_acc": 0.9875,
+        "hallucination_rate": 0.0,
+        "strictly_sequential": true,
+        "total_simultaneous_spikes": 0,
+        "mean_spikes_per_episode": 865.2,
+        "mean_ops_per_episode": 59530,
+        "mean_active_neuron_fraction": 0.1164
+      },
+      "stress": {
+        "hard_stress_composite": 98.929,
+        "dales_law_valid": true,
+        "strictly_sequential": true,
+        "total_simultaneous_spikes": 0,
+        "sections": {
+          "wm_3_4_entity": {
+            "n_episodes": 24,
+            "entity_coref_acc": 1.0,
+            "grounded_sentence_acc": 1.0,
+            "spoken_grounded_acc": 1.0,
+            "hallucination_rate": 0.0
+          },
+          "multi_cue_conjunction": {
+            "n_episodes": 20,
+            "entity_coref_acc": 1.0,
+            "grounded_sentence_acc": 1.0,
+            "spoken_grounded_acc": 1.0,
+            "hallucination_rate": 0.0
+          },
+          "noisy_raw_sensory": {
+            "n_episodes": 20,
+            "entity_coref_acc": 1.0,
+            "grounded_sentence_acc": 1.0,
+            "spoken_grounded_acc": 1.0,
+            "hallucination_rate": 0.0
+          },
+          "adversarial_order_swaps": {
+            "n_episodes": 28,
+            "entity_coref_acc": 0.9286,
+            "grounded_sentence_acc": 0.9286,
+            "spoken_grounded_acc": 0.9286,
+            "hallucination_rate": 0.0
+          },
+          "gabaergic_negation": {
+            "n_episodes": 12,
+            "entity_coref_acc": 1.0,
+            "grounded_sentence_acc": 1.0,
+            "spoken_grounded_acc": 1.0,
+            "hallucination_rate": 0.0
+          },
+          "novel_6_reasoning": {
+            "n_episodes": 24,
+            "entity_coref_acc": 1.0,
+            "grounded_sentence_acc": 1.0,
+            "spoken_grounded_acc": 1.0,
+            "hallucination_rate": 0.0
+          },
+          "old_24_retention": {
+            "n_episodes": 24,
+            "entity_coref_acc": 1.0,
+            "grounded_sentence_acc": 1.0,
+            "spoken_grounded_acc": 1.0,
+            "hallucination_rate": 0.0
+          },
+          "relational_cross_slot": {
+            "n_episodes": 16,
+            "entity_coref_acc": 1.0,
+            "grounded_sentence_acc": 1.0,
+            "spoken_grounded_acc": 1.0,
+            "hallucination_rate": 0.0
+          },
+          "multi_turn_working_memory": {
+            "n_episodes": 20,
+            "entity_coref_acc": 1.0,
+            "grounded_sentence_acc": 1.0,
+            "spoken_grounded_acc": 1.0,
+            "hallucination_rate": 0.0
+          }
+        }
+      }
+    }
+  }
+}

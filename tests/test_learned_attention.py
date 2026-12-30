@@ -53,6 +53,28 @@ def test_words_survive_saving(taught, tmp_path):
     assert ("bite", "taste_bite") in loaded.hear(words)
 
 
+def test_resume_word_lessons_preserves_plasticity(tmp_path):
+    # The original checkpoint predates saved random states. Start it once,
+    # then compare an uninterrupted series of pointing lessons with a restart.
+    from neurogenesis.transformer.operations_benchmark import INVENTED
+
+    brain = SpikingCorticalTransformer.load_checkpoint("checkpoints/gpt_latest.npz")
+    settled = frozenset(w for w, _ in brain.hear(list(brain.heard_words)))
+    train = build_reasoning_datasets(seed=1)["train"]
+    lessons = build_word_lessons(train, 24, 3, kinds=("relation",), relation_phrases=INVENTED)
+    for lesson in lessons[:8]:
+        assert brain.learn_words(lesson, brain.WORD_LR, settled) == 0
+    path = tmp_path / "learner.npz"
+    brain.save_checkpoint(path)
+    resumed = SpikingCorticalTransformer.load_checkpoint(path)
+    for model in (brain, resumed):
+        for lesson in lessons[8:]:
+            assert model.learn_words(lesson, model.WORD_LR, settled) == 0
+        assert model.cortex.verify_dales_law()
+    np.testing.assert_array_equal(resumed.cortex.syn_weight, brain.cortex.syn_weight)
+    assert resumed.hear(["wug", "blick"]) == brain.hear(["wug", "blick"])
+
+
 def test_unknown_words_mean_nothing(taught):
     assert taught.hear(["zorp"]) == []
 

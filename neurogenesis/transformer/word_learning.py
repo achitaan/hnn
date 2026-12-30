@@ -95,7 +95,10 @@ class WordLesson:
 def related_slots(relation: str, anchor: int, n_slots: int) -> List[int]:
     if relation == "rel_other":
         return [s for s in range(n_slots) if s != anchor]
-    steps = {"rel_adjacent": (-1, 1), "rel_left": (-1,), "rel_right": (1,)}[relation]
+    steps = {
+        "rel_adjacent": (-1, 1), "rel_left": (-1,), "rel_right": (1,),
+        "two_left": (-2,), "two_right": (2,),   # for invented words, not among the brain's MEANINGS
+    }[relation]
     return [anchor + d for d in steps if 0 <= anchor + d < n_slots]
 
 
@@ -111,12 +114,13 @@ def build_word_lessons(
     held_out: bool = False,
     concepts: Sequence[str] = CORE_CONCEPTS,
     new_phrasing: bool = False,
+    relation_phrases: Sequence[Tuple[str, str]] = _RELATION_PHRASES,
 ) -> List[WordLesson]:
     """
     `n` lessons, cycling through `kinds`. By default every pair in a scene also occurs in
     `train_episodes`; with `held_out`, the meant object never occurs there with any other
     object in the scene. `new_phrasing` wraps the same kinds of question in sentences that
-    lessons never use.
+    lessons never use. `relation_phrases` replaces the ways to say "next to".
     """
     seen = training_pairs(train_episodes)
     values = {c: concept_sensory_profile(CONCEPT_SPECS[c]) for c in concepts}
@@ -199,7 +203,7 @@ def build_word_lessons(
         if anchor == t:
             return None
         if kind == "relation":
-            phrase, relation = pick(_RELATION_PHRASES)
+            phrase, relation = pick(relation_phrases)
             options = quality_of(scene, anchor)
             if related_slots(relation, anchor, size) != [t] or not options:
                 return None

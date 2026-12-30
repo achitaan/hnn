@@ -1,0 +1,36 @@
+{
+  "seeds": [1, 2, 3, 4],
+  "final": false,
+  "model": "together",
+  "code": "2257606",
+  "method": "Teach the same 300 lessons after loading the fixed-rule model. Legacy reload starts from the seed. RNG preserves random draws and recalculates sensory gain. Current keeps both. All per-seed accuracies were also checked against a separate training run with event play. Counts are changes from current, including wrong to wrong.",
+  "mean": {"legacy": 0.12316267444931528, "rng": 0.19395271942231174, "current": 0.19395271942231174},
+  "current_minus_legacy": {"mean": 0.07079004497299646, "low": -0.3279352739041117, "high": 0.4695153638501046},
+  "changed_choices": {"legacy": 2224, "rng": 0},
+  "per_seed": [
+    {
+      "seed": 1,
+      "n": 848,
+      "scores": {"legacy": 0.29245283018867924, "rng": 0.06132075471698113, "current": 0.06132075471698113},
+      "differences_from_current": {"legacy": {"choices": 848, "weights": 578}, "rng": {"choices": 0, "weights": 9}}
+    },
+    {
+      "seed": 2,
+      "n": 624,
+      "scores": {"legacy": 0.05128205128205128, "rng": 0.4150641025641026, "current": 0.4150641025641026},
+      "differences_from_current": {"legacy": {"choices": 608, "weights": 578}, "rng": {"choices": 0, "weights": 5}}
+    },
+    {
+      "seed": 3,
+      "n": 784,
+      "scores": {"legacy": 0.10204081632653061, "rng": 0.25255102040816324, "current": 0.25255102040816324},
+      "differences_from_current": {"legacy": {"choices": 768, "weights": 615}, "rng": {"choices": 0, "weights": 0}}
+    },
+    {
+      "seed": 4,
+      "n": 768,
+      "scores": {"legacy": 0.046875, "rng": 0.046875, "current": 0.046875},
+      "differences_from_current": {"legacy": {"choices": 0, "weights": 578}, "rng": {"choices": 0, "weights": 0}}
+    }
+  ]
+}

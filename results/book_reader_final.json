@@ -1,0 +1,264 @@
+{
+ "stories": {
+  "read": 52,
+  "tune": 15,
+  "test": 16
+ },
+ "words_read": 68817,
+ "vocabulary": 1000,
+ "times_read": 1,
+ "rate": 0.05,
+ "final": true,
+ "seeds": [
+  101,
+  102,
+  103,
+  104,
+  105,
+  106,
+  107,
+  108
+ ],
+ "words_tested": 16393,
+ "story_questions": 400,
+ "reader": {
+  "with gist": {
+   "summary": {
+    "first_guess": {
+     "mean": 0.20397425730494723,
+     "sd": 0.0043353838796213635
+    },
+    "in_first_five": {
+     "mean": 0.4297184773988898,
+     "sd": 0.004544821007015394
+    },
+    "surprise": {
+     "mean": 81.5607980706105,
+     "sd": 1.2919809415731096
+    },
+    "word_question": {
+     "mean": 0.5105990361739767,
+     "sd": 0.006018698222740552
+    },
+    "story_question": {
+     "mean": 0.5181250000000001,
+     "sd": 0.01279343093153671
+    }
+   },
+   "brains": [
+    {
+     "first_guess": 0.19294820960165923,
+     "in_first_five": 0.4276215457817361,
+     "surprise": 83.07527485552153,
+     "word_question": 0.5073506984688586,
+     "story_question": 0.5125,
+     "seed": 101,
+     "gist": true,
+     "seconds": 621.1
+    },
+    {
+     "first_guess": 0.20496553406941986,
+     "in_first_five": 0.4244494601354237,
+     "surprise": 82.16401494618154,
+     "word_question": 0.5105227841151712,
+     "story_question": 0.545,
+     "seed": 102,
+     "gist": true,
+     "seconds": 617.2
+    },
+    {
+     "first_guess": 0.20508753736350882,
+     "in_first_five": 0.43079363142804855,
+     "surprise": 79.66141203313406,
+     "word_question": 0.5108277923503934,
+     "story_question": 0.515,
+     "seed": 103,
+     "gist": true,
+     "seconds": 614.0
+    },
+    {
+     "first_guess": 0.20850362959799915,
+     "in_first_five": 0.4405538949551638,
+     "surprise": 79.20911546776577,
+     "word_question": 0.5240651497590435,
+     "story_question": 0.525,
+     "seed": 104,
+     "gist": true,
+     "seconds": 614.2
+    },
+    {
+     "first_guess": 0.20581955712804245,
+     "in_first_five": 0.43036661989873726,
+     "surprise": 82.09941803816845,
+     "word_question": 0.5123528335265052,
+     "story_question": 0.505,
+     "seed": 105,
+     "gist": true,
+     "seconds": 672.6
+    },
+    {
+     "first_guess": 0.20453852254010857,
+     "in_first_five": 0.4284145671933142,
+     "surprise": 81.56320053685425,
+     "word_question": 0.5101567742329043,
+     "story_question": 0.51,
+     "seed": 106,
+     "gist": true,
+     "seconds": 617.8
+    },
+    {
+     "first_guess": 0.20539254559873116,
+     "in_first_five": 0.4262185078997133,
+     "surprise": 82.36742794305057,
+     "word_question": 0.5011285304703227,
+     "story_question": 0.505,
+     "seed": 107,
+     "gist": true,
+     "seconds": 648.4
+    },
+    {
+     "first_guess": 0.20453852254010857,
+     "in_first_five": 0.4293295918989813,
+     "surprise": 82.34652074420792,
+     "word_question": 0.5083877264686146,
+     "story_question": 0.5275,
+     "seed": 108,
+     "gist": true,
+     "seconds": 673.2
+    }
+   ]
+  },
+  "last three words only": {
+   "summary": {
+    "first_guess": {
+     "mean": 0.20606356371622034,
+     "sd": 0.004303859661946238
+    },
+    "in_first_five": {
+     "mean": 0.4338055877508693,
+     "sd": 0.0046544434083065
+    },
+    "surprise": {
+     "mean": 84.85534742788002,
+     "sd": 1.327431940806481
+    },
+    "word_question": {
+     "mean": 0.5508829988409687,
+     "sd": 0.0071035453776169865
+    },
+    "story_question": {
+     "mean": 0.49468749999999995,
+     "sd": 0.009555553032137905
+    }
+   },
+   "brains": [
+    {
+     "first_guess": 0.19514426889526018,
+     "in_first_five": 0.42591349966449094,
+     "surprise": 86.36676304146249,
+     "word_question": 0.546452754224364,
+     "story_question": 0.4825,
+     "seed": 101,
+     "gist": false,
+     "seconds": 632.6
+    },
+    {
+     "first_guess": 0.20832062465686574,
+     "in_first_five": 0.42817056060513636,
+     "surprise": 85.61647933574629,
+     "word_question": 0.5529799304581223,
+     "story_question": 0.4925,
+     "seed": 102,
+     "gist": false,
+     "seconds": 595.3
+    },
+    {
+     "first_guess": 0.20685658512779845,
+     "in_first_five": 0.43536875495638383,
+     "surprise": 82.89723327574322,
+     "word_question": 0.5478557921063869,
+     "story_question": 0.505,
+     "seed": 103,
+     "gist": false,
+     "seconds": 602.1
+    },
+    {
+     "first_guess": 0.20874763618617703,
+     "in_first_five": 0.44213993777832,
+     "surprise": 82.97423278755367,
+     "word_question": 0.5654852681022388,
+     "story_question": 0.4875,
+     "seed": 104,
+     "gist": false,
+     "seconds": 598.4
+    },
+    {
+     "first_guess": 0.20728359665710974,
+     "in_first_five": 0.43610077472091746,
+     "surprise": 84.1387313837993,
+     "word_question": 0.5542609650460563,
+     "story_question": 0.495,
+     "seed": 105,
+     "gist": false,
+     "seconds": 581.9
+    },
+    {
+     "first_guess": 0.20844262795095467,
+     "in_first_five": 0.4352467516622949,
+     "surprise": 84.92762491368993,
+     "word_question": 0.5510278777526993,
+     "story_question": 0.4975,
+     "seed": 106,
+     "gist": false,
+     "seconds": 596.3
+    },
+    {
+     "first_guess": 0.20880863783322148,
+     "in_first_five": 0.4338437137802721,
+     "surprise": 85.29114275165209,
+     "word_question": 0.5388275483438053,
+     "story_question": 0.485,
+     "seed": 107,
+     "gist": false,
+     "seconds": 581.1
+    },
+    {
+     "first_guess": 0.2049045324223754,
+     "in_first_five": 0.43366070883913865,
+     "surprise": 86.63057193339306,
+     "word_question": 0.5501738546940768,
+     "story_question": 0.5125,
+     "seed": 108,
+     "gist": false,
+     "seconds": 582.1
+    }
+   ]
+  }
+ },
+ "counts": {
+  "how common each word is": {
+   "first_guess": 0.08735435856768133,
+   "in_first_five": 0.25742695052766423,
+   "surprise": 182.93531487297014,
+   "word_question": 0.2770084792289392,
+   "surprise_own_chances": 181.26702474853332,
+   "story_question": 0.53
+  },
+  "counts after one word": {
+   "first_guess": 0.1975233331299945,
+   "in_first_five": 0.42329042884157875,
+   "surprise": 75.89974020376731,
+   "word_question": 0.5261392057585554,
+   "surprise_own_chances": 73.83868662164184,
+   "story_question": 0.5
+  },
+  "counts after two words": {
+   "first_guess": 0.212895748185201,
+   "in_first_five": 0.44860611236503384,
+   "surprise": 69.49594517331059,
+   "word_question": 0.5643262368083938,
+   "surprise_own_chances": 74.06758191145418,
+   "story_question": 0.4775
+  }
+ }
+}

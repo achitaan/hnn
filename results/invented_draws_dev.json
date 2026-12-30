@@ -1,0 +1,118 @@
+{
+  "seeds": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "final": false,
+  "per_seed": [
+    {
+      "paired": {
+        "accuracy": 0.06132075471698113,
+        "endpoint": 0.10377358490566038,
+        "interior": 0.018867924528301886,
+        "both_qualities": 0.0,
+        "both_orders": 0.0,
+        "all_four": 0.0,
+        "correct": 52
+      },
+      "natural": {
+        "accuracy": 0.29245283018867924,
+        "endpoint": 0.4481132075471698,
+        "interior": 0.13679245283018868,
+        "both_qualities": 0.0589622641509434,
+        "both_orders": 0.07075471698113207,
+        "all_four": 0.0,
+        "correct": 248
+      },
+      "changed_choices": 848,
+      "seed": 1,
+      "different_start": true,
+      "trials_per_condition": 848
+    },
+    {
+      "paired": {
+        "accuracy": 0.4150641025641026,
+        "endpoint": 0.44871794871794873,
+        "interior": 0.3814102564102564,
+        "both_qualities": 0.038461538461538464,
+        "both_orders": 0.0,
+        "all_four": 0.0,
+        "correct": 259
+      },
+      "natural": {
+        "accuracy": 0.4150641025641026,
+        "endpoint": 0.44871794871794873,
+        "interior": 0.3814102564102564,
+        "both_qualities": 0.038461538461538464,
+        "both_orders": 0.0,
+        "all_four": 0.0,
+        "correct": 259
+      },
+      "changed_choices": 0,
+      "seed": 2,
+      "different_start": true,
+      "trials_per_condition": 624
+    },
+    {
+      "paired": {
+        "accuracy": 0.25255102040816324,
+        "endpoint": 0.413265306122449,
+        "interior": 0.09183673469387756,
+        "both_qualities": 0.058673469387755105,
+        "both_orders": 0.0,
+        "all_four": 0.0,
+        "correct": 198
+      },
+      "natural": {
+        "accuracy": 0.25255102040816324,
+        "endpoint": 0.413265306122449,
+        "interior": 0.09183673469387756,
+        "both_qualities": 0.058673469387755105,
+        "both_orders": 0.0,
+        "all_four": 0.0,
+        "correct": 198
+      },
+      "changed_choices": 0,
+      "seed": 3,
+      "different_start": true,
+      "trials_per_condition": 784
+    },
+    {
+      "paired": {
+        "accuracy": 0.046875,
+        "endpoint": 0.08854166666666667,
+        "interior": 0.005208333333333333,
+        "both_qualities": 0.005208333333333333,
+        "both_orders": 0.0,
+        "all_four": 0.0,
+        "correct": 36
+      },
+      "natural": {
+        "accuracy": 0.046875,
+        "endpoint": 0.08854166666666667,
+        "interior": 0.005208333333333333,
+        "both_qualities": 0.005208333333333333,
+        "both_orders": 0.0,
+        "all_four": 0.0,
+        "correct": 36
+      },
+      "changed_choices": 0,
+      "seed": 4,
+      "different_start": true,
+      "trials_per_condition": 768
+    }
+  ],
+  "pretraining_and_scoring": "2257606",
+  "method": "Keep the post-skill fixed-rule network and 300 invented-word lessons constant. Pass the pre-skill random state to teach_invented for paired, or use the post-skill state for natural. Different start compares those two generator states before the lessons. Average accuracy within seed. The interval uses paired differences over four seeds.",
+  "summary": {
+    "paired": 0.19395271942231174,
+    "natural": 0.25173573829023627,
+    "natural_minus_paired": {
+      "mean": 0.05778301886792453,
+      "low": -0.12610833603644064,
+      "high": 0.2416743737722897
+    }
+  }
+}

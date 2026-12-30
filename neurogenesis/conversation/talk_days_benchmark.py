@@ -32,7 +32,7 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 import numpy as np
 
 from neurogenesis.conversation.benchmark import WORDINGS, evaluate, make_up, raised_brain
-from neurogenesis.conversation.conversation import AGAIN, Conversation, learn_to_converse
+from neurogenesis.conversation.conversation import AGAIN, learn_to_converse
 from neurogenesis.conversation.lessons import LESSONS
 from neurogenesis.transformer.fair_benchmark import DEV_SEEDS, FINAL_SEEDS
 
@@ -69,8 +69,8 @@ def run_job(job: Tuple[int, str, str, str, str, int, str]) -> Dict[str, Any]:
             talk.start_over()
             for turn in make_up(1000 * seed + 100 * d + k, wordings, WORDINGS["lesson"][1], simpler=WORDINGS["lesson"][0]):
                 reply = talk.say(turn.text).text
-                if turn.answer is not None and reply.startswith("what does"):
-                    reply = talk.say(turn.answer).text
+                if (answer := turn.answer_to(reply)) is not None:
+                    reply = talk.say(answer).text
                 ok = turn.right(reply)
                 turns, right = turns + 1, right + ok
                 if not ok and turn.again is not None and condition != "not corrected":

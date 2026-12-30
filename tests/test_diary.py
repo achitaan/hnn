@@ -152,3 +152,34 @@ def test_a_stove_and_the_word_heat_teach_each_other():
     assert np.mean([known.foresee(split(s), name)["touch"][2] < 0.3 for s in soft]) >= 0.8    # never seen here
     assert np.mean([known.foresee(split(s), "heat")["touch"][2] < 0.3 for s in soft]) >= 0.8
     assert known.net.verify_dales_law()
+
+
+def test_wiped_control_forgets_the_elsewhere_trial_even_without_swapped(monkeypatch):
+    from types import SimpleNamespace
+
+    from neurogenesis.benchmarks import diary_benchmark as bench
+
+    class Trial:
+        def __init__(self, model, listener):
+            self.model = model
+            self.visited = None
+            self.wiped = False
+
+        def forget_shared(self):
+            self.wiped = True
+
+    def visit(mind, home, *args):
+        mind.visited = home
+        mind.model.consequences = SimpleNamespace(doings={}, net=SimpleNamespace(verify_dales_law=lambda: True))
+
+    monkeypatch.setattr(bench, "CONDITIONS", ("elsewhere", "unrelated", "wiped"))
+    monkeypatch.setattr(bench, "get_brain", lambda *args: SimpleNamespace())
+    monkeypatch.setattr(bench, "learn_to_converse", lambda *args: SimpleNamespace(listener=None))
+    monkeypatch.setattr(bench, "learn_what_is_called_for", lambda *args, **kwargs: None)
+    monkeypatch.setattr(bench, "Mind", Trial)
+    monkeypatch.setattr(bench, "live", visit)
+    monkeypatch.setattr(bench, "ask_how", lambda mind, *args: {"home": mind.visited, "wiped": mind.wiped})
+    scores = bench.run_seed(1, None, False, 1, False)
+    assert scores["unrelated"]["home"] == bench.UselessHome
+    assert scores["wiped"] == {"home": bench.HomeWorld, "wiped": True}
+    assert not scores["elsewhere"]["wiped"]
