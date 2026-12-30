@@ -1,7 +1,7 @@
 """Compare saved ten-day practice trials by question and by life.
 
 Run python -m neurogenesis.against_llm.paired_talk from the repository root.
-The archive groups the four sets of answers under the same history and
+The archive groups each model’s answers under the same history and
 question list. Each bit string follows the order within one question type.
 """
 from __future__ import annotations

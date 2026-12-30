@@ -1,5 +1,7 @@
 # The brain against Qwen
 
+The [new conversation comparison](talk-replay.md) covers learning an unfamiliar question and recalling a fact after it changes. It includes fresh runs of Qwen4-35B-A3B and Qwen3.5-9B on the same development histories as HNN. The earlier evaluation below used different lives.
+
 26 December 2026. The aim is a small brain that beats much larger language models at what it does. This is how far that is, tested on Qwen, a family of open language models by Alibaba. The test is `neurogenesis/against_llm`; every mark is in `results/against_qwen_new_world.json` and `results/against_qwen_known_world.json`.
 
 **In short:** the brain (11 to 20 million connections, depending on its parts) beats Qwen4-35B-A3B (35 billion parameters) at remembering ten days of talk as long as Qwen answers straight away, and loses once Qwen may think first. In errands in a strange home it beats Qwen both ways, though with thinking the lead comes from two kinds that need measuring. In general knowledge it is far behind.
